@@ -27,7 +27,7 @@
     "learn-size": {
       route: "learn", title: "Estimate actual cell size", intro: `<p class="osm-eyebrow">Worked example</p>${sizeTeaching}<p>On a printed micrograph, an image of a root-tip cell is 18.0 mm long. The magnification is ×300 at this exact printed size.</p>`,
       prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 60, tolerance: 0.01,
-      hints: ["Divide the image length by the stated magnification, then convert millimetres to micrometres."],
+      hints: ["If the image length is in millimetres, what unit will the calculated size be in, and what unit does the answer require?"],
       correct: "Correct. 18.0 ÷ 300 = 0.060 mm; 0.060 × 1,000 = 60 µm.",
       retry: "Divide image size by magnification first. One millimetre is 1,000 micrometres.",
       model: "18.0 mm ÷ 300 = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
@@ -53,7 +53,7 @@
       prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.2, tolerance: 0.000001,
       hints: ["Use all 70 clearly classified cells as the denominator."],
       correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
-      retry: "Divide the 14 cells in mitosis by the 70 classified cells and enter a decimal proportion.",
+      retry: "Which cells belong in the numerator, and which counted cells belong in the denominator? Enter a decimal proportion.",
       model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
     },
     "revise-size": {
@@ -68,7 +68,7 @@
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
       prompt: "Which sampling decision best reduces bias towards dividing cells?", kind: "choice",
       choices: [["positions", "Choose field positions across the meristem before looking for dividing cells"], ["clusters", "Choose only fields with many clear chromosome clusters"], ["first", "Count one field chosen because it gives the highest index"]], answer: "positions",
-      hints: ["Would choosing fields because of the dividing cells already visible affect the sample?"],
+      hints: ["How can the way fields are chosen affect whether the sample reflects the meristem?"],
       correct: "Correct. Choosing positions without selecting for visible dividing cells reduces selection bias. Use the same region and consistent counting rules.",
       retry: "Consider whether selecting fields because they contain many dividing cells makes them representative of the meristem. Try again.",
       model: "Choose field positions across the same meristem region without selecting for visible dividing cells. This reduces selection bias; it does not guarantee a representative sample.", next: "challenge-evaluate"

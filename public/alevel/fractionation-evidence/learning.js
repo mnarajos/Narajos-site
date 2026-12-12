@@ -13,7 +13,7 @@
       route:'challenge',title:'Follow the material',intro:setup,
       prompt:'A student transfers the first pellet instead of its supernatant to the second tube. What is the consequence?',kind:'choice',
       choices:[['liquid','The material still in the first supernatant is not included in the second spin'],['same','The same material is tested because the pellet and supernatant are identical'],['pure','The second pellet must consist of pure mitochondria']],answer:'liquid',
-      hints:['Which part of the first tube was supposed to move to the next spin?'],
+      hints:['What happens to material left behind when the pellet is transferred?'],
       correct:'The first supernatant contains material that has not sedimented; transferring the pellet instead leaves that material out of the second spin.',
       retry:'Trace the material transferred: the first pellet and the liquid above it are different fractions.',
       model:'The first supernatant is left out, so its suspended material is not included in the second spin.',next:'challenge-enrichment'
@@ -24,7 +24,7 @@
       choices:[['a','Pellet A'],['b','Pellet B'],['same','The two activities per mg are the same']],answer:'a',
       hints:['Compare the mitochondrial-marker row across A and B, rather than comparing different marker assays.'],
       correct:'A has 12 U mg⁻¹ compared with 8 U mg⁻¹ for B. This supports greater relative enrichment of the mitochondrial marker in A; it does not establish purity.',
-      retry:'Use the mitochondrial-marker row: A is 12 U mg⁻¹ and B is 8 U mg⁻¹.',
+      retry:'Which value in the mitochondrial-marker row is greater?',
       model:'A has the higher mitochondrial marker activity per mg protein: 12 U mg⁻¹ compared with 8 U mg⁻¹ for B.',next:'challenge-recovery'
     },
     'challenge-recovery': {
@@ -32,7 +32,7 @@
       prompt:'Calculate the total mitochondrial marker activity in selected pellet B, in U.',kind:'number',answer:64,tolerance:0,unitLabel:'U',
       hints:['Multiply the activity per mg protein by the total mg of protein in B.'],
       correct:'B contains 8 mg × 8 U mg⁻¹ = 64 U of mitochondrial marker activity. A contains 4 mg × 12 U mg⁻¹ = 48 U.',
-      retry:'Multiply B’s 8 U mg⁻¹ by its 8 mg total protein; give the total in U.',
+      retry:'How does the activity per mg of protein relate to the total protein in B? Give the total activity in U.',
       model:'B contains 8 mg × 8 U mg⁻¹ = 64 U of mitochondrial marker activity.',next:'challenge-decision'
     },
     'challenge-decision': {

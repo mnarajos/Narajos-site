@@ -62,7 +62,9 @@ try{
    await verifyTableFits(page,'#fractionation-pilot .fraction-table-scroll',`Challenge ${width}`);
    await audit(page,'#fractionation-pilot',`Challenge table ${width}`);
    await pilot.getByRole('radio',{name:'Pellet B'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/A is 12.*B is 8/is);
+   const enrichmentRetry=await pilot.locator('.osm-feedback').innerText();
+   assert.match(enrichmentRetry,/Which value in the mitochondrial-marker row is greater/i);
+   assert.doesNotMatch(enrichmentRetry,/A is 12|B is 8|Pellet A/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.getByRole('radio',{name:'Pellet A'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/12 U mg⁻¹.*8 U mg⁻¹.*does not establish purity/is);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
@@ -70,7 +72,10 @@ try{
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-viewport-${width}.png`});
    await pilot.getByRole('link',{name:/Continue: Calculate recovered activity/}).press('Enter');
    await pilot.getByRole('heading',{name:'Calculate recovered activity'}).waitFor();
-   await pilot.locator('#osmosis-answer').fill('8');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/8 U mg⁻¹.*8 mg/is);
+   await pilot.locator('#osmosis-answer').fill('8');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+   const recoveryRetry=await pilot.locator('.osm-feedback').innerText();
+   assert.match(recoveryRetry,/activity per mg of protein relate to the total protein/i);
+   assert.doesNotMatch(recoveryRetry,/8 U mg⁻¹|8 mg|64 U/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('64');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/64 U.*48 U/is);
    await pilot.getByRole('link',{name:/Back: Compare enrichment/}).press('Enter');
    await pilot.getByRole('heading',{name:'Compare enrichment'}).waitFor();
