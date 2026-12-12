@@ -67,7 +67,7 @@
     legend.className = "gen-legend";
     legend.innerHTML = genes.map((pair, g) => `Gene ${g + 1}: dominant ${colour(pair[0], genes)}, recessive ${colour(pair[1], genes)}`).join(" · ");
     const grid = document.createElement("table");
-    grid.className = "gen-table gen-build";
+    grid.className = "gen-table gen-build" + (genes.length > 1 ? " gen-two" : "");
     grid.innerHTML = `<caption class="sr-only">Punnett square. Gametes from one parent are along the top and from the other parent down the side. Press a box to choose its genotype.</caption>`;
     const thead = grid.createTHead().insertRow();
     thead.insertCell();

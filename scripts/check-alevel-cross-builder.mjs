@@ -47,6 +47,32 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
   }
+  // Dihybrid: four boxes are left to fill, one gene at a time.
+  for (const width of [320, 375, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(`${base}/alevel/#catchup-a7-dihybrid`);
+    const host = page.locator('.al-catchup-journey');
+    await host.getByRole('button', { name: /^(See worked example|Start step by step)$/ }).click();
+    const kinds = await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.checks.map(c => c.kind));
+    for (let i = 0; i < kinds.indexOf('square'); i++) await host.getByRole('button', { name: 'Next step' }).click();
+    const box = host.locator('.al-step-check');
+    const picks = box.locator('.gen-pick');
+    assert.equal(await picks.count(), 8, 'four boxes, two genes each');
+    assert.equal(await box.locator('.gen-given').count(), 24, 'twelve boxes are given');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `dihybrid reflow at ${width}px`);
+    const want = ['RR', 'yy', 'Rr', 'Yy', 'Rr', 'Yy', 'rr', 'YY'];
+    for (let k = 0; k < 8; k++) {
+      while (((await picks.nth(k).innerText()).replace(/\s*✗/, '').trim()) !== want[k]) await picks.nth(k).click();
+    }
+    await box.getByRole('button', { name: 'Check', exact: true }).click();
+    assert.match(await box.locator('[role=status]').innerText(), /RRyy, RrYy, RrYy and rrYY/);
+    const widest = await box.locator('.gen-builder').evaluate(el => el.scrollWidth <= el.clientWidth + 1);
+    assert.ok(widest, `the square fits its panel at ${width}px`);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
   console.log('A-level cross builder: empty, wrong and right squares verified at phone and desktop widths.');
 } finally {
   await browser?.close();
