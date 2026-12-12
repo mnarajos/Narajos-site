@@ -3441,4 +3441,270 @@ Object.assign(window.ALevelTeachingFamilies, {
     "specification": "3.6.4.2",
     "schemaVersion": 1
   },
+  a6sarcomere: {
+    "id": "a6sarcomere",
+    "title": "Sarcomeres: structure and calculations",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "A sarcomere runs from one Z line to the next. When it contracts, actin slides over myosin, so the sarcomere, the I band and the H zone get shorter. The A band stays the same length.",
+    "stepFigures": [
+      null,
+      "sarc/0",
+      "sarc/0",
+      null,
+      null,
+      null,
+      "sarc/1",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Parts of a sarcomere",
+      "What changes in contraction",
+      "Sarcomere length",
+      "Find a band length",
+      "How much it shortens",
+      "Percentage change",
+      "Lengths from a micrograph",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "A muscle is made of muscle fibres. Each fibre contains myofibrils, and each myofibril is a row of repeating units called sarcomeres. A sarcomere runs from one Z line to the next. Thin actin filaments are attached to the Z lines. Thick myosin filaments are in the middle. The A band is the length of the myosin. The I band has actin only. The H zone has myosin only.",
+      "When the muscle contracts, myosin heads pull the actin filaments inwards, so the filaments slide past each other. The filaments do not get shorter. The Z lines move closer together, so the sarcomere, the I band and the H zone get shorter. The A band stays the same length because the myosin filaments do not change length.",
+      "Sarcomere length is the distance from one Z line to the next. Each sarcomere has one whole A band. Each end has half an I band, and the two halves make one whole I band. So sarcomere length = A band + I band.",
+      "The A band does not change during contraction, so you can use one A band length for the relaxed and the contracted sarcomere. To find the I band, subtract: I band = sarcomere length − A band.",
+      "To find how much a sarcomere shortens, subtract: shortening = relaxed length − contracted length. Use the same units for both lengths.",
+      "Percentage change = change ÷ original value × 100. The original value is the relaxed length, so percentage shortening = shortening ÷ relaxed length × 100. The table shows the lengths used in this lesson.",
+      "An electron micrograph shows a sarcomere larger than it really is. Actual length = image length ÷ magnification. Convert the image length to the unit you want first: 1 mm = 1000 µm.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "Muscles are arranged in antagonistic pairs. What does this mean?",
+        "options": [
+          [
+            "When one muscle contracts, the other relaxes",
+            ""
+          ],
+          [
+            "Both muscles contract together to push the bone",
+            "Muscles can only pull. They cannot push."
+          ],
+          [
+            "Each muscle can contract and relax without the other",
+            "In an antagonistic pair the two muscles work against each other. One contracts while the other relaxes."
+          ]
+        ],
+        "answer": 0,
+        "why": "Muscles can only pull. In an antagonistic pair, one contracts and pulls the bone while the other relaxes, and then the roles swap to move the bone back.",
+        "hints": [
+          "Muscles can only pull, not push. How could a bone be moved back?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which region of a sarcomere contains only actin filaments?",
+        "options": [
+          [
+            "The I band",
+            ""
+          ],
+          [
+            "The H zone",
+            "The H zone has myosin only."
+          ],
+          [
+            "The A band",
+            "The A band is the whole length of the myosin. Part of it also contains actin."
+          ]
+        ],
+        "answer": 0,
+        "why": "The I band is the region where there is only actin. The H zone has only myosin. The A band is the length of the myosin.",
+        "hints": [
+          "Which band is on either side of a Z line?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "During contraction, which of these stays the same length?",
+        "options": [
+          [
+            "The A band",
+            ""
+          ],
+          [
+            "The I band",
+            "The I band gets shorter because the actin slides over the myosin."
+          ],
+          [
+            "The H zone",
+            "The H zone gets shorter and may disappear."
+          ],
+          [
+            "The sarcomere",
+            "The Z lines move closer together, so the sarcomere gets shorter."
+          ]
+        ],
+        "answer": 0,
+        "why": "The A band is the length of the myosin filaments. They do not get shorter, so the A band stays the same.",
+        "hints": [
+          "Which part is made by the filaments that do not change length?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere has an A band of 1.6 µm and an I band of 0.8 µm. Calculate the length of the sarcomere in µm.",
+        "answer": 2.4,
+        "why": "Sarcomere length = A band + I band = 1.6 + 0.8 = 2.4 µm.",
+        "hints": [
+          "Add the A band and the I band."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.8": "That is the I band. Add the A band as well.",
+          "1.6": "That is the A band. Add the I band as well."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A contracted sarcomere is 1.8 µm long. Its A band is 1.6 µm. Calculate the length of its I band in µm.",
+        "answer": 0.2,
+        "why": "I band = sarcomere length − A band = 1.8 − 1.6 = 0.2 µm.",
+        "hints": [
+          "Subtract the A band from the sarcomere length."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "3.4": "That adds the two lengths. Subtract the A band from the sarcomere length.",
+          "1.6": "That is the A band, which does not change. Subtract it from 1.8."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sarcomere is 2.4 µm long when relaxed and 1.8 µm long when contracted. By how many µm does it shorten?",
+        "answer": 0.6,
+        "why": "Shortening = 2.4 − 1.8 = 0.6 µm.",
+        "hints": [
+          "Subtract the contracted length from the relaxed length."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "4.2": "That adds the two lengths. Subtract them.",
+          "1.8": "That is the contracted length. Subtract it from 2.4."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The sarcomere shortens by 0.6 µm from a relaxed length of 2.4 µm. Calculate the percentage decrease in its length.",
+        "answer": 25,
+        "why": "0.6 ÷ 2.4 × 100 = 25%.",
+        "hints": [
+          "Divide the change by the relaxed length, then multiply by 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "33.3": "That divides by the contracted length (1.8 µm). Use the relaxed length, the original value.",
+          "0.25": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "0.6": "That is the shortening in µm. Divide it by 2.4 and multiply by 100."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sarcomere measures 36 mm on a micrograph with a magnification of ×15 000. Calculate its actual length in µm.",
+        "answer": 2.4,
+        "why": "36 mm = 36 000 µm. Actual length = 36 000 ÷ 15 000 = 2.4 µm.",
+        "hints": [
+          "Change mm to µm first, then divide by the magnification."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.0024": "That is the length in mm. Multiply by 1000 to give µm.",
+          "540000": "That multiplies by the magnification. Actual length = image length ÷ magnification."
+        }
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere measures 44 mm on a micrograph with a magnification of ×20 000. When the muscle contracts, the sarcomere is 1.7 µm long. Calculate the percentage decrease in the length of the sarcomere. Give your answer to 3 significant figures.",
+        "answer": 22.7,
+        "why": "Relaxed length = 44 000 µm ÷ 20 000 = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = 0.5 ÷ 2.2 × 100 = 22.7%.",
+        "hints": [
+          "Find the actual relaxed length first. Then find the shortening, then the percentage."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "29.4": "That divides by the contracted length (1.7 µm). Use the relaxed length, the original value.",
+          "0.227": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "0.5": "That is the shortening in µm. Divide it by the relaxed length and multiply by 100."
+        },
+        "worked": [
+          "Convert 44 mm to µm: 44 × 1000 = 44 000 µm.",
+          "Actual relaxed length = 44 000 ÷ 20 000 = 2.2 µm.",
+          "Shortening = 2.2 − 1.7 = 0.5 µm.",
+          "Percentage decrease = 0.5 ÷ 2.2 × 100 = 22.7% (3 significant figures)."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere is 2.5 µm long and its A band is 1.6 µm long. When the muscle contracts, the sarcomere shortens by 28%. Calculate the length of the I band in the contracted sarcomere in µm.",
+        "answer": 0.2,
+        "why": "Shortening = 28% of 2.5 = 0.7 µm. Contracted length = 2.5 − 0.7 = 1.8 µm. I band = 1.8 − 1.6 = 0.2 µm.",
+        "hints": [
+          "Find 28% of 2.5 µm. Subtract it to get the contracted length, then subtract the A band."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.7": "That is the shortening. Subtract it from 2.5, then subtract the A band.",
+          "1.8": "That is the contracted sarcomere length. Subtract the A band to find the I band.",
+          "0.9": "That is the I band of the relaxed sarcomere. Use the contracted length."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "A sarcomere is 2.2 µm long when relaxed and 1.6 µm long when contracted. By how many µm does it shorten?",
+        "answer": 0.6,
+        "unit": "µm",
+        "hints": [
+          "Subtract the contracted length from the relaxed length."
+        ],
+        "why": "2.2 − 1.6 = 0.6 µm."
+      },
+      {
+        "kind": "number",
+        "prompt": "A sarcomere is 2.0 µm long when relaxed and 1.5 µm long when contracted. Calculate the percentage decrease in its length.",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          "Shortening = 0.5 µm. Divide by the relaxed length, then multiply by 100."
+        ],
+        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. 0.5 ÷ 2.0 × 100 = 25%."
+      }
+    ],
+    "catchup": "a6-muscle",
+    "specification": "3.6.3",
+    "schemaVersion": 1
+  },
 });

@@ -373,6 +373,19 @@
    caption: "More glucose leaves a paler solution, so the absorbance falls as the concentration rises.",
    html: numTable("Absorbance of treated glucose standards", ["Glucose concentration (mmol dm⁻³)", "Absorbance"], [[0, "0.90"], [2, "0.72"], [4, "0.54"], [6, "0.36"], [8, "0.18"]])
   },
+  "sarc/0": {
+   h: 336,
+   title: "A relaxed and a contracted sarcomere",
+   alt: "Two sarcomeres drawn between Z lines. In the relaxed sarcomere, 2.4 micrometres long, thin actin filaments reach in from each Z line towards the middle of the thick myosin filaments, leaving a gap called the H zone, 0.4 micrometres long. The A band, the length of the myosin, is 1.6 micrometres. In the contracted sarcomere, 1.8 micrometres long, the actin has slid inwards, the Z lines are closer together and there is no H zone. The A band is still 1.6 micrometres.",
+   caption: "Actin slides over myosin. The filaments keep their length, so the A band does not change.",
+   art: `<text x="150" y="32" text-anchor="middle" font-weight="700">Relaxed: 2.4 µm</text><rect x="70" y="78" width="160" height="12" rx="3" fill="#344958"/><path d="M30 70H130" stroke="#537a94" stroke-width="3"/><path d="M270 70H170" stroke="#537a94" stroke-width="3"/><path d="M30 98H130" stroke="#537a94" stroke-width="3"/><path d="M270 98H170" stroke="#537a94" stroke-width="3"/><path d="M30 54V114" stroke="#233e4c" stroke-width="4"/><text x="30" y="48" text-anchor="middle" font-size="14">Z</text><path d="M270 54V114" stroke="#233e4c" stroke-width="4"/><text x="270" y="48" text-anchor="middle" font-size="14">Z</text><path d="M70 124H230M70 118V130M230 118V130" stroke="#233e4c" stroke-width="2" fill="none"/><text x="150" y="146" text-anchor="middle" font-size="14">A band (myosin) 1.6 µm</text><path d="M130 156H170M130 150V162M170 150V162" stroke="#233e4c" stroke-width="2" fill="none"/><text x="150" y="178" text-anchor="middle" font-size="14">H zone 0.4 µm</text><text x="150" y="210" text-anchor="middle" font-weight="700">Contracted: 1.8 µm</text><rect x="70" y="256" width="160" height="12" rx="3" fill="#344958"/><path d="M60 248H160" stroke="#537a94" stroke-width="3"/><path d="M240 248H140" stroke="#537a94" stroke-width="3"/><path d="M60 276H160" stroke="#537a94" stroke-width="3"/><path d="M240 276H140" stroke="#537a94" stroke-width="3"/><path d="M60 232V292" stroke="#233e4c" stroke-width="4"/><text x="60" y="226" text-anchor="middle" font-size="14">Z</text><path d="M240 232V292" stroke="#233e4c" stroke-width="4"/><text x="240" y="226" text-anchor="middle" font-size="14">Z</text><path d="M70 302H230M70 296V308M230 296V308" stroke="#233e4c" stroke-width="2" fill="none"/><text x="150" y="324" text-anchor="middle" font-size="14">A band 1.6 µm (unchanged)</text>`
+  },
+  "sarc/1": {
+   title: "Lengths in this lesson",
+   alt: "",
+   caption: "The A band stays the same. The I band is the sarcomere length minus the A band.",
+   html: numTable("Sarcomere lengths in µm", ["Part", "Relaxed", "Contracted"], [["Sarcomere (Z line to Z line)", "2.4", "1.8"], ["A band (myosin)", "1.6", "1.6"], ["I band (actin only)", "0.8", "0.2"], ["H zone (myosin only)", "0.4", "0"]])
+  },
   "mono/2": {
    title: "Tt × Tt: the four boxes",
    alt: "A Punnett square. Gametes T and t from one parent are along the top and T and t from the other parent are down the side. The boxes show TT, Tt, Tt and tt.",
