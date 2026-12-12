@@ -25,8 +25,7 @@ export async function checkAssessmentJourneys(browser,base) {
     await food.goto(base+"/gcse/#topic-b2",{waitUntil:"domcontentloaded"});
     const teaching=food.getByRole("heading",{name:"Learn the method",exact:true});
     const routes=food.getByRole("navigation",{name:"Learning routes"});
-    await food.locator("details.gcse-teaching > summary").click();
-    await food.locator("details.gcse-teaching").getByRole("link",{name:"Food tests",exact:true}).press("Enter");
+    await food.getByRole('link',{name:'Learn: Food tests',exact:true}).press("Enter");
     await teaching.waitFor();
     assert.equal(await routes.getByRole("link",{name:"Learn",exact:true}).getAttribute("aria-current"),"page");
     await routes.getByRole("link",{name:"Revise",exact:true}).press("Enter");
