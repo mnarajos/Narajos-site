@@ -117,7 +117,6 @@ try {
         if(await p.locator('#rtgo').count()){await p.locator('#rtgo').press('Enter');continue;}
         if(!await p.locator('#qf').count())break;
         if(pattern.test(await p.locator('#qf legend').first().innerText()))return;
-        await p.locator('#qhelp summary').press('Enter');
         await p.locator('#idk').press('Enter');
         await p.locator('#act').press('Enter');
       }
@@ -199,7 +198,6 @@ try {
       if(!await p.locator('#qf').count())break;
       const prompt=await p.locator('#qf legend').first().innerText();
       if(/mean \+ 1 SD/i.test(prompt)){found=true;break;}
-      await p.locator('#qhelp summary').press('Enter');
       await p.locator('#idk').press('Enter');
       await p.locator('#act').press('Enter');
     }
@@ -218,7 +216,7 @@ try {
         if(await p.locator('#rtgo').count()){await p.locator('#rtgo').press('Enter');continue;}
         if(!await p.locator('#qf').count())break;
         if(pattern.test(await p.locator('#qf legend').first().innerText()))return;
-        await p.locator('#qhelp summary').press('Enter');await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
+        await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
       }
       assert.fail(`seed ${seed}: question not reached`);
     };
@@ -231,7 +229,7 @@ try {
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#numin').waitFor();
     assert.equal(await p.locator('#numin').inputValue(),'12','numeric draft restored');
-    await p.locator('#qhelp summary').press('Enter');await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
+    await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
     await seek(/mean \+ 1 SD/i);
     assert.equal(await p.getByRole('link',{name:'Reteach',exact:true}).count(),0,'no unrelated mean + SD worked example');
     assert.equal(await p.getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a4-sampling');

@@ -80,7 +80,6 @@ export async function findQuestion(page, url, target) {
       continue;
     }
     assert(await page.locator('#qf').count(), 'Question set ended before ' + target);
-    await page.locator('#qhelp summary').press('Enter');
     await page.locator('#idk').press('Enter');
     await page.locator('#act').press('Enter');
   }

@@ -98,7 +98,6 @@ async function openQuestion(page, concept, text) {
     if (await page.locator('#rtgo').count()) { await page.locator('#rtgo').press('Enter'); continue; }
     assert(await page.locator('#qf').count(), `${concept}: ran out of questions`);
     if ((await page.locator('#qf legend').first().innerText()).includes(text)) return;
-    await page.locator('#qhelp summary').press('Enter');
     await page.locator('#idk').press('Enter');
     await page.locator('#act').press('Enter');
   }

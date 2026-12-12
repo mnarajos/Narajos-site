@@ -65,8 +65,6 @@ async function skipUntil(page,part){
   assert(await page.locator('#qf').count(),`lesson ended before ${part}`);
   if(await page.locator('#qf legend').filter({hasText:part}).isVisible()&&await page.locator('#fb').isHidden())return;
   if(await page.locator('#fb').isVisible()){await next(page);continue;}
-  const summary=page.locator('#qhelp summary');
-  if(await page.locator('#qhelp').getAttribute('open')===null)await summary.press('Enter');
   await page.locator('#idk').press('Enter');await next(page);
  }
  assert.fail(`retry not reached: ${part}`);
@@ -76,8 +74,7 @@ async function revealToFinish(page){
   if(await page.locator('#rtgo').count()){await page.locator('#rtgo').press('Enter');continue;}
   if(!(await page.locator('#qf').count()))return;
   if(await page.locator('#fb').isHidden()){
-   if(await page.locator('#qhelp').getAttribute('open')===null)await page.locator('#qhelp summary').press('Enter');
-   await page.locator('#idk').press('Enter');
+   if(await page.locator('#qhelp').getAttribute('open')===null)await page.locator('#idk').press('Enter');
   }
   await next(page);
  }

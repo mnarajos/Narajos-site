@@ -195,7 +195,9 @@ body.inl main{padding-top:.75rem}
 
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;margin:0 0 .3rem}.qtop .qh{margin:0}
 .hintic{flex:none;min-height:40px;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.hintic:hover{border-color:var(--acc)}.hintic.wait{cursor:default;color:var(--muted,#667);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,var(--card)) calc(var(--p,0)*100%),var(--card) 0)}.hintic.wait:hover{border-color:var(--line)}
+.hintic:hover{border-color:var(--acc)}.hintic.wait,.btn.wait{cursor:default;color:var(--muted,#667);border-color:var(--line)}
+/* One row of question controls in every course: Check, then Hint, Reteach and Show answer (docs/course-skin-standard.md). */
+.actions.q-actions{display:flex;flex-wrap:wrap;gap:.5rem}.q-actions #act{flex:1 0 100%}.q-actions .btn:not(#act){flex:1 1 0;width:auto;min-width:0;margin-top:0}.q-actions .btn[hidden]{display:none}.hintic.wait:hover{border-color:var(--line)}
 details.sci{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:.6rem 0;padding:0 .9rem}
 details.sci summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font-weight:700;font-size:1.1rem}
 details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sci[open]{padding-bottom:.6rem}
@@ -4974,14 +4976,26 @@ function hintWait(resume){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur
   if(f>=1){clearInterval(me.hwI);b.disabled=false;b.classList.remove("wait");b.removeAttribute("aria-label");return true;}return false;}
  // A deadline that expired while teaching was open is effective immediately on return.
  if(!update())me.hwI=setInterval(update,150);}
+/* Show answer must not become a crutch: it appears 10 s after Hint is used, with no countdown.
+   A multiple-choice question in a lesson also needs one checked attempt first. */
+function idkGate(){var b=$("#idk"),me=L&&L.cur;if(!b||!me||!me.hintAt)return;
+ if(me.q.t==="mcq"&&!L.slop&&!me.tries)return;
+ clearTimeout(me.idkT);me.idkT=setTimeout(function(){if(L&&L.cur===me&&(L.phase==="q"||L.phase==="retry")&&document.body.contains(b))b.hidden=false;},Math.max(0,10000-(Date.now()-me.hintAt)));}
+/* Try again on a multiple-choice question: back to the question with the choice cleared. */
+function retryQ(){var f=$("#qf");if(!f)return;
+ $$(".opt",f).forEach(function(l){l.classList.remove("right","wrong");var mk=$(".mark",l);if(mk)mk.textContent="";});
+ $$("input",f).forEach(function(x){x.disabled=false;x.checked=false;});
+ $("#fb").hidden=true;$("#msg").textContent="";$("#act").textContent="Check";L.phase="q";
+ var h=$("#hint");if(h&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))h.hidden=false;
+ idkGate();var first=$("input[name=a]",f);if(first)first.focus({preventScroll:true});}
 function showHint(silent){
  var q=L.cur.q,box=$("#hintbox"),btn=$("#hint");
  if(!L.cur.rungs||L.cur.rungFor!==(L.cur.step||0)){L.cur.rungs=hintRungs(q);L.cur.rungFor=L.cur.step||0;L.cur.rung=0;L.cur.hintHTML="";}
  var t="";while(!t&&L.cur.rung<L.cur.rungs.length){t=L.cur.rungs[L.cur.rung]();L.cur.rung++;}
  if(!t&&!L.cur.hintHTML){btn.hidden=true;return;}
  if(t)L.cur.hintHTML+='<p>'+fmt(t)+'</p>';
- box.innerHTML='<p><strong>Hint</strong></p>'+L.cur.hintHTML;box.hidden=false;var panel=$("#qhelp");if(panel)panel.open=true;
- var more=L.cur.rung<L.cur.rungs.length;btn.hidden=!more;if(more){btn.textContent="More help";btn.removeAttribute("aria-label");btn.removeAttribute("title");}
+ box.innerHTML='<p><strong>Hint</strong></p>'+L.cur.hintHTML;box.hidden=false;if(!L.cur.hintAt)L.cur.hintAt=Date.now();idkGate();
+ var more=L.cur.rung<L.cur.rungs.length;btn.hidden=!more;if(more){btn.removeAttribute("aria-label");btn.removeAttribute("title");}
  if(silent)return;if(more)hintWait();L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
@@ -7698,17 +7712,17 @@ function showQ(){
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
   /* (GCSE physics equation sheet removed: Paper 3 ids also start with p) */
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div>'+(!L.slop&&q.teaching?'<p><a class="al-quiet-link" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a></p>':'')+'<details class="lesson-help" id="qhelp"><summary>Hint and answer</summary><div class="actions"><button type="button" class="hintic" id="hint">Hint</button><button class="linkbtn idk" id="idk" type="button">Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></details></form>';
+  '<div class="actions q-actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button><button type="button" class="btn" id="hint">Hint</button>'+(!L.slop&&q.teaching?'<a class="btn q-reteach" href="'+esc(q.teaching)+'">Reteach</a>':!L.slop&&L.t&&L.c?'<a class="btn q-reteach" href="#catchup-'+L.t+'-'+L.c.id+'">Reteach</a>':'')+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';
  render(h);wireTop();
  if(q.staticActions)$("#qf").classList.add("static-actions-question");
  questionWordHelp($("#qf"));
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
  if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="pairs")wirePairs(q);
- $("#hint").onclick=function(){showHint();};hintWait();
- $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else next();};
+ $("#hint").onclick=function(){if(L.phase==="retry")retryQ();showHint();};hintWait();
+ $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else if(L.phase==="retry")retryQ();else next();};
  if(S.quick!==false)wireQuick(q);
- var idb=$("#idk");if(idb)idb.onclick=function(){if(L.phase==="q"){L.cur.idk=true;check();}};
+ var idb=$("#idk");if(idb)idb.onclick=function(){if(L.phase==="q"||L.phase==="retry"){L.phase="q";L.cur.idk=true;check();}};
 }
 /* Quick answer: a tap (not a keyboard press) on a single-choice answer checks it at once. */
 function quickReady(q,f){
@@ -7822,14 +7836,16 @@ function answerHTML(q,idk){
 }
 
 function check(){
- var q=L.cur.q,q0=L.cur.q0,f=$("#qf"),ok=false,given=true,whyNot="",head="",note="";
+ var q=L.cur.q,q0=L.cur.q0,f=$("#qf"),ok=false,given=true,whyNot="",head="",note="",retry=false;
  if(L.cur.idk){ok=false;head="Explanation";
  }else if(q.t==="mcq"){
   var r=$("input[name=a]:checked",f);
   if(!r)given=false;else{var v=+r.value;ok=v===q.a;
    if(!ok&&q.fb&&q.fb[v])whyNot=q.fb[v];
+   /* In a lesson a wrong choice is marked but the correct one stays hidden, so the student can try again. */
+   retry=!ok&&!L.slop;
    $$(".opt",f).forEach(function(l){var i=+l.dataset.i,mk=$(".mark",l);
-    if(i===q.a){l.classList.add("right");mk.textContent=i===v?"✓ Your answer":"✓ Correct answer";}
+    if(i===q.a&&!retry){l.classList.add("right");mk.textContent=i===v?"✓ Your answer":"✓ Correct answer";}
     else if(i===v){l.classList.add("wrong");mk.textContent="✗ Your answer";}});}
  }else if(q.t==="multi"){
   var sel=$$("input[name=a]:checked",f).map(function(x){return +x.value;});
@@ -7871,7 +7887,7 @@ function check(){
    if(q.six){var got=gs.filter(function(s){return s.classList.contains("right");}).length;ok=got===gs.length;head=got+" of "+gs.length+" gaps correct";note=ok?"Read the completed explanation.":"Review the corrected gaps above.";}}
  }else{var ex=checkExtra(q,f);if(ex===null)return;ok=ex.ok;head=ex.head||"";note=ex.note||"";}
  if(!given){$("#msg").textContent=(q.t==="match"||q.t==="cloze")?"Choose an answer for every gap first.":q.t==="num"?"Type an answer first.":q.t==="multi"?"Select "+q.n+" answers first.":"Choose an answer first.";return;}
- $("#msg").textContent="";$("#hint").hidden=true;var idb=$("#idk");if(idb)idb.hidden=true;$("#qhelp").hidden=true;
+ $("#msg").textContent="";$("#hint").hidden=true;var idb=$("#idk");if(idb)idb.hidden=true;
  $$("input,select,textarea",f).forEach(function(x){x.disabled=true;});
  var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.rung||L.cur.vocabularyHelp||L.cur.teachingViewed);
  // A unit nudge or a revealed answer alone is insufficient evidence of a corrected mistake.
@@ -7905,8 +7921,16 @@ function check(){
   L.maxLv=Math.max(L.maxLv,L.lv);if(independent&&was===mx)L.top++;
   L.lvMsg=L.lv>was?"Level up – you’re on a roll! Next: Level "+L.lv+" of "+mx+" – "+LADDER[L.lv].n+".":L.lv<was?"No worries – the next one is a step easier.":"";
   if(L.top===3&&!L.done3){L.done3=true;L.lvMsg="Three questions correct without help at the top level. Finish here, or try the next skill.";L.showNext=true;}var tl=$("#tally");if(tl)tl.textContent="Score: "+L.right+" of "+L.n;}
+ var fb=$("#fb");
+ if(retry){L.phase="retry";L.cur.tries=(L.cur.tries||0)+1;fb.className="fb bad";
+  fb.innerHTML='<h2 tabindex="-1">Not quite.</h2>'+(whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'<p>Look again at the question, then try again.</p>')+(L.retried.has(q0)?'<p class="small">This question will come back at the end of the lesson.</p>':'');
+  fb.hidden=false;$("#act").textContent="Try again";var rh=$("#hint");if(rh&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))rh.hidden=false;idkGate();
+  var rold=$(".ltop .bar");if(rold)rold.outerHTML=bar(L.first.size,L.total,"Lesson progress");
+  $("h2",fb).focus({preventScroll:true});
+  var rtop=fb.getBoundingClientRect().top+window.scrollY-80,rend=document.documentElement.scrollHeight-window.innerHeight;
+  window.scrollTo(0,Math.max(0,Math.min(rtop,rend)));return;}
  L.phase="fb";
- var fb=$("#fb");fb.className="fb "+(written||L.cur.idk?"idk":ok?"good":"bad");
+ fb.className="fb "+(written||L.cur.idk?"idk":ok?"good":"bad");
  fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+(fastOK(ok)?fastHTML():'')+(backOK(ok)?backHTML():'')+(ok?'':answerHTML(q,L.cur.idk))+(whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'')+(note?'<p>'+fmt(note)+'</p>':'')+(q.why?'<p>'+fmt(q.why)+'</p>':'')+(!ok&&q.aqa?aqaHTML(q.aqa):'')+((ok||L.slop||q.warm||!(L.reteachQ===q&&reteachLines(q).length))?mnemHTML(mnemQ(q)):'')+(requeue?'<p class="small">This question will come back at the end of the lesson.</p>':'');
  if(!L.slop&&L.t&&L.c&&q.teaching==null&&(!ok||hinted)){fb.insertAdjacentHTML("beforeend",'<p><a class="al-quiet-link" href="#catchup-'+L.t+'-'+L.c.id+'">'+((L.t==="a4"||L.t==="a5"||L.t==="a6"||L.c.learnRoutes)&&topicLearnAvailable(L.t,L.c)?"Reteach":"Revisit the catch-up explanation")+'</a></p>');}
  fb.hidden=false;

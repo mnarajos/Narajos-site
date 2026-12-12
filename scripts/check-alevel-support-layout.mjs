@@ -15,7 +15,7 @@ try{
   const leave=page.getByRole('link',{name:'Leave lesson',exact:true});
   assert(await leave.isVisible());
   assert.equal(await leave.locator('span').last().textContent(),'Leave lesson');
-  const panel=page.locator('#qhelp');await panel.locator('summary').press('Enter');
+  const panel=page.locator('#qf');
   const answer=page.getByText('A protein that binds specifically to an antigen',{exact:true}).locator('..').locator('input');
   await answer.check();
   await page.clock.fastForward(10000);
