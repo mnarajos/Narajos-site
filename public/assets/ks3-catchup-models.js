@@ -147,12 +147,13 @@ function respiration(root) {
       `<path d="M${(bx + nx * 5.5).toFixed(1)} ${(by + ny * 5.5).toFixed(1)}L${x2} ${y2}L${(bx - nx * 5.5).toFixed(1)} ${(by - ny * 5.5).toFixed(1)}Z" fill="${color}"/>`;
   };
   const mito = (x, y, turn = 0, size = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})">` +
-    `<ellipse rx="12" ry="6.5" fill="#f3c27a" stroke="${rust}" stroke-width="1.8"/>` +
-    `<path d="M-7 0q2-4 4 0t4 0t4 0t4 0" fill="none" stroke="${rust}" stroke-width="1.4"/></g>`;
+    `<rect x="-13" y="-6.5" width="26" height="13" rx="6.5" fill="#ffd58a" stroke="${rust}" stroke-width="1.6"/>` +
+    `<path d="M-8 2l2-4l2 4l2-4l2 4l2-4l2 4l2-4l2 4" fill="none" stroke="${rust}" stroke-width="1.2" stroke-linejoin="round"/></g>`;
+  const dots = (pts) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#000"/>`).join("");
   const dna = (x, y, width, flip = 1) => `<path d="M${x} ${y}q${width / 8} ${-5 * flip} ${width / 4} 0t${width / 4} 0t${width / 4} 0t${width / 4} 0" fill="none" stroke="${violet}" stroke-width="1.5" stroke-linecap="round"/>`;
   if (!root) {
-    const cell = `<path d="M14 120C66 54 254 54 306 120C254 186 66 186 14 120Z" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>`;
-    const nucleus = `<ellipse cx="222" cy="148" rx="22" ry="9" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>` + dna(208, 146, 28) + dna(208, 151, 28, -1);
+    const cell = `<path d="M14 120C66 54 254 54 306 120C254 186 66 186 14 120Z" fill="#f7c9c0" stroke="${rust}" stroke-width="2.5"/>`;
+    const nucleus = `<ellipse cx="222" cy="148" rx="22" ry="9" fill="#8b5fb0" stroke="${violet}" stroke-width="2"/>` + dots([[92, 150], [118, 118], [186, 130], [196, 100], [262, 140], [124, 84]]);
     const mitochondria = [[72, 112, -8], [96, 132, 6], [110, 98, 0], [162, 124, 4], [168, 92, -6], [140, 142, 0], [206, 112, 8], [236, 98, -4], [250, 128, 6], [272, 114, 0]]
       .map(([x, y, t]) => mito(x, y, t)).join("");
     return picture("Inside a muscle cell",
@@ -171,18 +172,19 @@ function respiration(root) {
     return `M${l + 12} ${t}H${r - 12}Q${r} ${t} ${r} ${t + 12}V${ht}H${tip - rr}A${rr} ${rr} 0 0 1 ${tip - rr} ${hb}H${r}V${b - 12}Q${r} ${b} ${r - 12} ${b}H${l + 12}Q${l} ${b} ${l} ${b - 12}V${t + 12}Q${l} ${t} ${l + 12} ${t}Z`;
   };
   const drawing = `
-    <path d="${outline(0)}" fill="#d6ecdd" stroke="${teal}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="${outline(5)}" fill="none" stroke="#2f7d5c" stroke-width="1.6" stroke-linejoin="round"/>
-    <rect x="72" y="82" width="52" height="56" rx="14" fill="#dfeaf6" stroke="#7fa5cc" stroke-width="1.8"/>
-    <ellipse cx="92" cy="172" rx="14" ry="9" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>${dna(83, 171, 18)}${dna(83, 175, 18, -1)}
+    <path d="${outline(0)}" fill="#f3fae9" stroke="${teal}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="${outline(5)}" fill="#bfe3a8" stroke="#2f6d3a" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M74 84Q98 76 122 86Q128 112 118 136Q96 142 76 134Q68 110 74 84Z" fill="#fff" stroke="#2f6d3a" stroke-width="1.6"/>
+    <ellipse cx="92" cy="172" rx="14" ry="9" fill="#8b5fb0" stroke="${violet}" stroke-width="2"/>
+    ${dots([[70, 150], [118, 168], [140, 116], [66, 108], [112, 152], [146, 204]])}
     ${[[140, 146, 90], [98, 202, 0]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
     ${wavy(140, 30, 140, 96, GLU)}${wavy(128, 196, 128, 256, CO2)}
     ${wavy(188, 236, 188, 169, O2)}${wavy(236, 256, 236, 169, H2O)}${wavy(284, 236, 284, 169, MIN)}
     ${lab(140, 22, "Glucose")}${lab(128, 276, "Carbon dioxide")}
     ${lab(188, 252, "Oxygen")}${lab(236, 274, "Water")}${lab(318, 252, "Minerals", "end")}
-    ${lab(176, 46, "Cell wall", "start")}${label(172, 46, 161, 78)}
+    ${lab(176, 46, "Cell wall", "start")}${label(172, 46, 158, 78)}
     ${lab(176, 84, "Cell membrane", "start")}${label(172, 82, 155, 104)}
-    ${lab(176, 118, "Vacuole", "start")}${label(172, 113, 124, 113)}
+    ${lab(176, 118, "Vacuole", "start")}${label(172, 113, 124, 112)}
     ${lab(176, 146, "Mitochondrion", "start")}${label(172, 142, 149, 145)}
     ${lab(2, 252, "Nucleus", "start")}${label(30, 236, 81, 177)}`;
   return picture("Inside a root hair cell",
