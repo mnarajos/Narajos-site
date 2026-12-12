@@ -18,7 +18,7 @@ content is paused and is not part of this completion work.
 | Delivered: fractionation, 3.2.1 | #283 is in production. Existing Learn and marker/recovery work, progressive `#challenge-a2-fract` and the distinct `/alevel/independent-practice/fractionation-evidence/` are maintained. Live 320/1280 CSS-pixel checks opened Challenge Hint/Help and the assignment's first review. | Preserve; no duplicate fractionation package. Full screen-reader and learner timing evidence remain unavailable. |
 | Delivered: ADH, 3.6.4.3 | #286 is in production. Existing Learn, five-task `#challenge-a6-adh` and ten-question `/alevel/independent-practice/adh-evidence/` are maintained. Live 320/1280 checks opened Hint/Help and the first independent review. | Preserve; distinguish the medullary gradient from duct response. The shared MCQ-variant regression repair is already on main as `f936d71b`; its full focused check passed again on 12 December. The redundant #475 was closed without adding a duplicate change. |
 | Delivered: RP5, 3.3.4.1 | #295 is in production. The maintained practical retains the lamb-heart teaching, porcine Challenge and `/alevel/independent-practice/heart-dissection-evidence/`. Its independent first review was exercised live at 320/1280; the credited Challenge entrance also rendered. | Retain the existing source attribution and limits. Online observation does not demonstrate practical competence. Live 320/1280 checks also exercised incorrect/correct feedback and a Learn → Challenge return restoring the checked selection and feedback. |
-| **P2: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. The direct `#challenge-a6-glucose` was confirmed live as a development state at 320/1280; no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Develop a coherent Challenge sequence and separately assignable comparison, reusing current teaching and RP11. Use the supplied commission's control 5→8→5 versus X 5→12→10 example with stated time points and insulin sampling, then fresh independent contexts. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
+| **Delivered: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. Before #606, the direct `#challenge-a6-glucose` was a development state at 320/1280 and no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Delivered in #606: four linked Challenge tasks and a distinct nine-question comparison assignment reuse teaching and RP11. Final-head CI and live 320/1280 checks passed. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
 | Refine: insulin transport wording, 3.6.4.2 | Current teaching already distinguishes AQA's channel wording from GLUT4 carrier proteins. A remaining sorting item and a diabetes distractor still used “glucose channels”. | Corrected those items to carrier proteins, retaining their positions and answers; Topic 6 precision browser checks and site validation passed. This is a precision correction, not evidence that the glucose topic lacks teaching. |
 | Investigation required: remaining assignment suitability | Existing genetic-crosses, co-transport, plant-transport, RP2, RP7–RP12 and evidence assignments cover substantial overlapping objectives. The later checkpoint below identifies microscope transfer, lipid absorption, biodiversity, muscle and receptor/cardiac applications requiring narrower adequacy decisions. | Inspect representative actual tasks before ranking; no new whole-topic bank is authorised merely by a missing direct Challenge link. |
 
@@ -32,8 +32,8 @@ co-transport remains distinct. Existing assessment vocabulary restrictions apply
 
 ### Blood-glucose evidence · 12 December 2026
 
-**P2 addressed locally, integration pending.** AQA 7402 §3.6.4.2 and RP11.
-Current main `abf885e9` retains the developed glucose, second-messenger and diabetes
+**P2 delivered in [#606](https://github.com/mnarajos/Narajos-site/pull/606).** AQA 7402 §3.6.4.2 and RP11.
+The inspected baseline `abf885e9` retained the developed glucose, second-messenger and diabetes
 Learn/Revise, meal figures, RP11 calibration and their question identifiers. Open
 #500 and #544 revise existing hints; this package does not edit those questions,
 practical simulators or shared support components. #599 changes shared components
@@ -87,6 +87,17 @@ were inspected. Final CI and deployment are recorded with the package PR. Physic
 learner timing and learning-outcome evidence remain unavailable. The remaining
 assignment-suitability investigations above are still open; this package is not
 completion of the whole Topics 1–7 audit.
+
+Glucose release: all final-head checks passed on `fd79de32`; merged as
+`88695ae38fa2e1a9f9880d4a6b2a4ff9f836d5b3`. Cloudflare successfully deployed
+that commit and descendant `d3a5438d`. The live four-task Challenge, nine
+independent reviews, wrong/correct/retry, Hint/answer timing, reload, unavailable
+storage, checked/unchecked Revise returns and scoped axe passed at 320/1280px.
+The glucose-carrier panel also passed keyboard, focus-return and reflow checks;
+its rendered narrow panel and desktop Challenge were inspected with the newer
+shared styles. Browser verification used the execution proxy certificate bypass,
+not a physical phone. The next biodiversity package aligns the new sequences'
+visible Question labels with the latest shared standard.
 
 These live checks are representative release checks, not a statement-level audit
 of the whole course. Browser automation used a 320 px viewport rather than a
@@ -149,7 +160,8 @@ written response has question-specific criteria and a defensible model; no
 prose marking or performance-calibration claim is made. The 25–45-minute time
 estimate is not learner-tested. Existing `biodiv`, `ctx4`, `traps4`, RP12,
 worked calculation and generators remain. The worked calculation opens in a
-labelled new tab, preserving the task. One repeated Learn figure is removed,
+labelled new tab, preserving the task. The two new evidence sequences have explicit Question labels in line with the
+current shared standard. One repeated Learn figure is removed,
 while its maintained original remains. The unsupported numerical performance
 claim in `stock`'s evaluation prompt is replaced by a specific reasoning cue.
 
