@@ -200,6 +200,22 @@
         ["What was actually measured?"], "Go back to the paragraph on outcomes.")
     ];
 
+    const retinalLink = mc("retinal-link", "Link", "Why might a specialist offer eye injections for some people with retinal disease?", 1,
+      "To treat the particular retinal change and protect vision.",
+      [["To guarantee that all lost vision returns permanently.", "Treatment can slow worsening or improve vision for some people, but a full recovery is not guaranteed."],
+       ["To replace the whole retina with a donor organ.", "An injection delivers medicine; it is not a retinal transplant."],
+       ["To show that every type of retinal disease has the same treatment.", "The condition, stage and assessment affect the choice."]],
+      "Anti-VEGF medicine can reduce abnormal blood-vessel growth and leakage in selected retinal conditions. The aim and likely benefit depend on the condition and stage.",
+      ["Consider what the medicine targets and what outcome matters."], "Review the retinal management explanation.");
+
+    const retinalApply = mc("retinal-apply", "Apply", "A fictional patient has wet age-related macular degeneration and finds reading difficult. After a specialist recommends anti-VEGF injections, the patient asks whether the plan guarantees normal sight. Which response best links treatment to their goal?", 2,
+      "Injections can help limit worsening or sometimes improve vision; discuss reading support too.",
+      [["Every person recovers normal vision, so reading support is unnecessary.", "Response varies and full recovery is not guaranteed."],
+       ["Injections are a cure for every form of macular degeneration.", "Treatment depends on the type and stage; this is not a guaranteed cure."],
+       ["Vision support can help only if the underlying condition has been cured.", "Low-vision support can help with daily tasks while disease persists."]],
+      "Anti-VEGF injections may slow worsening or improve vision in some people with wet AMD. They do not guarantee normal vision. Discussing magnification or other low-vision support can address the person's reading goal alongside specialist treatment.",
+      ["Separate the treatment's possible effect from the person's daily goal."], "Review the retinal management explanation.");
+
     const recap = [
       mc("physio", "Interpret", "After physiotherapy, balance improves and a person stands from a chair more easily. Which conclusion fits?", 1,
         "The person shows improvement in two measured functions.",
@@ -231,6 +247,9 @@
       { type: "ask", id: "reflux-medicine", q: reflux },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
+      { type: "input", key: "retinal-management", heading: "Managing retinal disease and daily life", paragraphs: ["Diabetic retinopathy damages blood vessels in the retina. Management depends on the stage: an eye specialist may monitor the condition or offer treatment such as laser or injections for particular changes. Managing diabetes and attending follow-up are also important. Treatment may reduce the risk of further sight loss; it does not guarantee that sight already lost will return.", "Age-related macular degeneration (AMD) affects central vision. In wet AMD, abnormal blood vessels can leak. Anti-VEGF medicine injected into the eye can reduce vessel growth and leakage and may slow sight loss or improve vision for some people. Care depends on the type and stage; the response varies. Low-vision support, such as magnification or adapted lighting, may help with a person's daily goals alongside specialist care."] },
+      { type: "ask", id: "retinal-link", q: retinalLink },
+      { type: "ask", id: "retinal-apply", q: retinalApply },
       { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
       { type: "ask", id: "swallowing-support", q: swallowing },
       { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
