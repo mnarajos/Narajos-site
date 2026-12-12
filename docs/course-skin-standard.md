@@ -1,6 +1,6 @@
 # Course skin standard
 
-Status: approved by the teacher for a Human Biology pilot on 11 December 2026. Human Biology is the only skin built so far, in light and dark (`public/human-biology/human-biology-dark.css`).
+Status: approved by the teacher on 11 December 2026. Built so far, in light and dark: Human Biology (`public/human-biology/human-biology-dark.css`) and the A-level Biology course app (`public/alevel/alevel-skin.css`). The A-level practical simulations and independent-practice pages are separate pages and are not skinned yet.
 
 Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
 
@@ -64,5 +64,4 @@ Text is `#e8ecef`, quieter text `#a9b4be`. Filled buttons use the light accent w
 
 ## Not yet decided
 
-- Hint timing (immediate, or after a wait).
 - Simulations are not covered.
