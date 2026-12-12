@@ -169,8 +169,9 @@ reload, unavailable storage, the worked-calculation new tab, keyboard table
 scrolling, scoped axe and page reflow, plus 150% base-text table scrolling at
 320 px. All 17 existing Topic 4 mappings and
 RP6 journeys passed; site and diff checks passed. Rendered desktop/narrow
-Challenge and assignment pages were inspected. CI and production are pending;
-manual screen-reader, physical-device, learner-duration and outcome evidence
+Challenge and assignment pages were inspected. The combined local tree including #606 and #478 also passed the glucose,
+support-layout and diversity suites and site validation. CI and production are
+pending; manual screen-reader, physical-device, learner-duration and outcome evidence
 remain unavailable.
 
 ## Rules and evidence
