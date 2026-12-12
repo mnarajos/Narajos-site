@@ -1,0 +1,8 @@
+/* Keep the evidence beside the question at narrow widths. */
+@media (max-width: 30rem) {
+  main #productivity-evidence-pilot .osm-routes > a { padding-inline: .2rem; }
+  main #productivity-evidence-pilot .osm-table-wrap table { min-width: 0; width: 100%; table-layout: fixed; }
+  main #productivity-evidence-pilot .osm-table-wrap th:first-child { width: 54%; }
+  main #productivity-evidence-pilot .osm-table-wrap th,
+  main #productivity-evidence-pilot .osm-table-wrap td { padding: .5rem .3rem; overflow-wrap: anywhere; }
+}

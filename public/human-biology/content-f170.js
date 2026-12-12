@@ -1404,7 +1404,7 @@ window.KeystoneHumanData={
           "points": [
             "Virions contain genetic material (DNA or RNA) inside a protein capsid; some also have a lipid envelope and glycoprotein spikes.",
             "Viruses lack ribosomes and independent metabolic machinery, so they depend on living cells to reproduce.",
-            "Bacteriophages infect bacteria, often with specialised structures for attachment and genome delivery."
+            "Most viruses are smaller than bacteria, although their size ranges can overlap. Bacteriophages infect bacteria; some have tails for attachment and genome delivery."
           ],
           "cards": [
             {
@@ -1441,6 +1441,55 @@ window.KeystoneHumanData={
                 "They require host machinery"
               ],
               "explain": ""
+            },
+            {
+              "id": "4.1.5-05",
+              "q": "How do the sizes of most viruses compare with bacteria?",
+              "a": "Most viruses are smaller than bacteria, although the size ranges can overlap.",
+              "aliases": [],
+              "explain": "Do not assume that every virus is smaller than every bacterium; use the measurements given for particular examples."
+            },
+            {
+              "id": "4.1.5-06",
+              "q": "How can glycoprotein spikes help some viruses infect a host cell?",
+              "a": "They can bind suitable molecules on the host-cell surface, helping the virus attach.",
+              "aliases": [],
+              "explain": "Attachment depends on compatible viral and host features. Not every virus has the same envelope or spikes."
+            },
+            {
+              "id": "4.1.5-07",
+              "q": "In a tailed bacteriophage, how do tail structures help infection?",
+              "a": "They can attach to a suitable bacterial cell and help deliver the viral genome into it.",
+              "aliases": [],
+              "explain": "A bacteriophage infects bacteria. Tailed phages are one group; phages do not all have the same shape."
+            },
+            {
+              "id": "4.1.5-08",
+              "q": "Why can viral genetic information not by itself make capsid protein in an empty test tube?",
+              "a": "Making protein also needs suitable protein-synthesis machinery, including ribosomes and materials.",
+              "aliases": [],
+              "explain": "The genome supplies information. In an infected cell, host ribosomes provide the machinery for making viral proteins."
+            },
+            {
+              "id": "4.1.5-09",
+              "q": "A virus and a bacterium are drawn the same width, but at different scales. What information is needed to compare their actual sizes?",
+              "a": "Use stated actual dimensions or scale information for both drawings; displayed widths alone are insufficient.",
+              "aliases": [],
+              "explain": "Images at different scales can make objects of different actual sizes look the same width."
+            },
+            {
+              "id": "4.1.5-10",
+              "q": "What is the role of a viral capsid?",
+              "a": "It encloses and helps protect the viral genetic material.",
+              "aliases": [],
+              "explain": "The capsid is made of protein. Some viruses also have a lipid envelope outside it."
+            },
+            {
+              "id": "4.1.5-11",
+              "q": "A bacterium is 1.4 µm long and a virus is 70 nm across. How many times larger is the bacterium's stated dimension?",
+              "a": "20 times.",
+              "aliases": [],
+              "explain": "Convert to the same unit: 1.4 µm = 1400 nm. Divide 1400 nm by 70 nm to get 20. The ratio compares the stated dimensions, not volume; using 1.4 ÷ 70 without converting mixes units."
             }
           ],
           "scenario": {
@@ -1494,6 +1543,62 @@ window.KeystoneHumanData={
                 "Immune support"
               ],
               "explain": ""
+            },
+            {
+              "id": "4.2-05",
+              "q": "The human microbiota includes bacteria. Name another group of organisms it can contain, which also includes moulds.",
+              "a": "Fungi",
+              "aliases": ["Fungus"],
+              "explain": "Communities vary between sites and people; not all resident microbes are bacteria."
+            },
+            {
+              "id": "4.2-06",
+              "q": "How can competition by resident microbes make it harder for a pathogen to establish?",
+              "a": "Residents use space or nutrients that the pathogen could otherwise use.",
+              "aliases": [],
+              "explain": "This can limit establishment; it does not make infection impossible."
+            },
+            {
+              "id": "4.2-07",
+              "q": "Besides competition, how can some resident bacteria limit a susceptible pathogen?",
+              "a": "They produce substances that inhibit or kill it.",
+              "aliases": [],
+              "explain": "The microbial product acts on the pathogen; this differs from using up a shared resource."
+            },
+            {
+              "id": "4.2-08",
+              "q": "Give one way the microbiota can interact with the immune system.",
+              "a": "It can help the development or responses of the immune system.",
+              "aliases": [],
+              "explain": "Effects depend on the organisms and context; microbes do not guarantee protection from infection."
+            },
+            {
+              "id": "4.2-09",
+              "q": "Name one vitamin made by some intestinal bacteria.",
+              "a": "Vitamin K; some bacteria also make B vitamins such as folate.",
+              "aliases": ["K", "Vitamin K", "Folate", "Vitamin B9", "B9"],
+              "explain": "Accept a valid example such as vitamin K or folate. Production does not imply that all dietary requirements are met."
+            },
+            {
+              "id": "4.2-10",
+              "q": "How does faecal microbiota transplantation differ from using a probiotic product?",
+              "a": "FMT transfers a screened donor microbial community; a probiotic contains live microorganisms intended to provide a health benefit.",
+              "aliases": [],
+              "explain": "The interventions differ in their material and evidence for particular uses. Screening reduces, but does not eliminate, risk."
+            },
+            {
+              "id": "4.2-11",
+              "q": "How could a probiotic food change the gut microbial community?",
+              "a": "Live microorganisms may survive and remain or grow for a time, changing the abundance or groups detected.",
+              "aliases": [],
+              "explain": "Effects vary with the product and person; increased variety or a lasting change is not guaranteed."
+            },
+            {
+              "id": "4.2-12",
+              "q": "Why does a measured increase in one gut bacterial group not by itself show that a product improved health?",
+              "a": "A change in abundance is not a measured health benefit; an appropriate health outcome and comparison are needed.",
+              "aliases": [],
+              "explain": "Also avoid assuming that a result for one product applies to all probiotics or all people."
             }
           ],
           "scenario": {

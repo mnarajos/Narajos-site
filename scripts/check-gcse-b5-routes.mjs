@@ -75,7 +75,7 @@ try {
     await page.goto(base + '/gcse/#topic-b5');
     await activate(page.getByRole('link', {name: 'Learn: Reaction time', exact: true}));
     await page.getByRole('heading', {name: 'Reaction time', exact: true}).waitFor();
-    await activate(page.getByRole('link', {name: 'Revise: The nervous system and reflexes', exact: true}));
+    await activate(page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise: The nervous system and reflexes', exact: true}));
     await page.waitForURL('**/gcse/#lesson-b5-nervous');
     await reach(8);
     assert.equal(await page.getByRole('button', {name: /^Reteach:/}).count(), 1);

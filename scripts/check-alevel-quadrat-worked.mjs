@@ -14,27 +14,32 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`${base}/alevel/#${route}`, { waitUntil: 'domcontentloaded' });
-      const worked = page.getByRole('button', { name: 'See worked example' });
+      // Step-by-step lesson: each step has a heading, a figure that fits a phone and a checked question.
+      const worked = page.getByRole('button', { name: /^(See worked example|Start step by step)$/ });
       await worked.focus();
       await page.keyboard.press('Enter');
-      for (let step = 0; step < 4; step++) {
-        assert.ok(await page.getByText('This coordinate diagram shows a separate 4 m by 4 m habitat, not the 100 m² field in the worked example.', { exact: true }).isVisible());
-        const svg = page.locator('figure').filter({ hasText: 'Selecting quadrat positions' }).first().locator('svg');
-        assert.ok((await svg.boundingBox()).width <= 320);
-        assert.match(await svg.getAttribute('aria-label'), /coordinates 1,3/);
-        if (step < 3) {
+      const steps = await page.evaluate(() => window.ALevelTeachingFamilies.a7fieldwork.model.length);
+      for (let step = 0; step < steps; step++) {
+        assert.equal(await page.locator('.al-model .al-step-check').count(), 1, 'every step has a check');
+        for (const svg of await page.locator('.al-model figure svg').all()) {
+          assert.ok((await svg.boundingBox()).width <= 320);
+          assert.ok((await svg.getAttribute('aria-label')).length > 40, 'figure has a text description');
+        }
+        if (step < steps - 1) {
           await page.getByRole('button', { name: 'Next step', exact: true }).focus();
           await page.keyboard.press('Enter');
         }
       }
-      await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
-      await page.keyboard.press('Enter');
-      assert.ok(await page.getByText('3 of 4', { exact: true }).isVisible());
+      for (let step = steps - 1; step > 1; step--) {
+        await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
+        await page.keyboard.press('Enter');
+      }
+      assert.ok(await page.locator('.al-model .al-step-heading').filter({ hasText: 'Random sampling' }).isVisible());
       assert.deepEqual(errors, []);
       await page.close();
     }
   }
-  console.log('A-level quadrat worked diagram and navigation passed.');
+  console.log('A-level quadrat step lesson diagram and navigation passed.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

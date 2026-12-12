@@ -3,9 +3,10 @@ import {readFile,stat} from "node:fs/promises";
 import {gzipSync} from "node:zlib";
 import {resolve,extname,sep} from "node:path";
 
-export async function servePublic({directory="public", compress=false}={}) {
+export async function servePublic({directory="public", compress=false, resume=false}={}) {
+ // Most checks re-enter lessons expecting a fresh start; lesson resume is checked on its own.
  const root=resolve(directory);
- const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2"};
+ const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json",".png":"image/png",".mp4":"video/mp4",".jpg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2"};
  // Model exact-path redirects declared for Cloudflare's static asset host.
  // Keep this intentionally narrow: do not silently approximate wildcard rules.
  const redirectText=await readFile(resolve(root,"_redirects"),"utf8").catch(()=>"");
@@ -19,7 +20,8 @@ export async function servePublic({directory="public", compress=false}={}) {
    if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}
    const meta=await stat(path).catch(()=>null);
    if(meta?.isDirectory()||url.pathname.endsWith("/"))path=resolve(path,"index.html");
-   const content=await readFile(path);
+   let content=await readFile(path);
+   if(!resume&&/[\\/](alevel|gcse)[\\/]index\.html$/.test(path))content=Buffer.from(String(content).replace("<head>","<head><script>window.__ksNoResume=true</script>"));
    const extension=extname(path);
    const headers={"Content-Type":types[extension]||"application/octet-stream","Cache-Control":"no-store"};
    if(compress && [".html",".css",".js",".svg",".json"].includes(extension) && req.headers["accept-encoding"]?.includes("gzip")){

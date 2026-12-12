@@ -186,7 +186,7 @@ function plantGlucose() {
     ${[29,59,89,119].map(x=>circle(x,77,10,"#e7b783",rust,2)).join("")}${arrow(145,77,177,77,teal,2)}
     ${line(201,77,285,77,rust,3)}${[201,229,257,285].map(x=>circle(x,77,10,"#e7b783",rust,2)).join("")}
     ${text(83,47,"Glucose",rust,17)}${text(243,47,"Starch",teal,17)}${text(160,130,"Building a storage substance",ink,17)}`,320,150),
-    "Follow glucose units into the simplified starch chain. Water released as bonds form is omitted. Plants can also use glucose in respiration, including in darkness.");
+    "Follow glucose units into the simplified starch chain. The diagram leaves out the water made when the glucose units join. Plants can also use glucose in respiration, including in darkness.");
 }
 
 function meltingGraph() {

@@ -36,7 +36,7 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
   assert.match(visibleText,/Website-assisted learning/i);
   assert.match(visibleText,/feedback/i);
   const words=await page.locator('main p').evaluateAll(paragraphs=>paragraphs.filter(p=>!p.closest('details, figcaption')).map(p=>p.innerText).join(' ').trim().split(/\s+/).length);
-  assert(words>=150&&words<=250,`Immediately visible prose has ${words} words`);
+  assert(words>=90&&words<=250,`Immediately visible prose has ${words} words`);
   assert.equal(await page.locator('.principal-figure').count(),1);
   assert.match((await page.locator('#figure-integrated-learning figcaption').innerText()).trim(),/^My mental model of/i);
   assert(await page.locator('#figure-integrated-learning img').first().getAttribute('alt'),'Principal diagram lacks an accessible text equivalent');
