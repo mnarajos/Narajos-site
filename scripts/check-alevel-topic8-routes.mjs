@@ -47,7 +47,6 @@ await checkTopic({
   assert.equal(await p.locator('#tabs .on').innerText(), 'Gene expression');
   const uncertain = p.locator('#qf legend').filter({hasText:/carrot root/});
   await findQuestion(p,course + '#lesson-a8-stemcells',uncertain);
-  await p.locator('#qhelp summary').press('Enter');
   await p.locator('#idk').press('Enter');
   await p.locator('#fb').waitFor({state:'visible'});
   assert.equal(await p.locator('#qf a[href^="#catchup-"]').count(),0);

@@ -89,6 +89,7 @@ jobs:
         run: |
           node scripts/check-alevel-immunity-precision.mjs
           node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-revise-controls.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning

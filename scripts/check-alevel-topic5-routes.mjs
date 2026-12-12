@@ -180,7 +180,7 @@ try{
     if(!await p.locator('#qf').count())break;
     if(await p.locator(`#qf a[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
     if(alternate&&await p.locator(`#qf a[href="${alternate}"]`).count())return alternate;
-    await p.locator('#qhelp summary').press('Enter');await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
+    await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
    }
    assert.fail(`${id}: ${href} question not reached`);
   };

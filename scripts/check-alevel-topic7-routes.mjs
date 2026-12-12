@@ -58,7 +58,6 @@ await checkTopic({
   }
   const bloodGroups = p.locator('#qf legend').filter({hasText:/Two people with blood group AB/});
   await findQuestion(p,course + '#lesson-a7-codom',bloodGroups);
-  await p.locator('#qhelp summary').press('Enter');
   await p.locator('#idk').press('Enter');
   await p.locator('#fb').waitFor({state:'visible'});
   assert.match(await p.locator('#fb').innerText(), /1 A : 2 AB : 1 B/);

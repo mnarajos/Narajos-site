@@ -70,6 +70,13 @@ async function check(page) {
   await page.locator('#act').press('Enter'); await page.locator('#fb').waitFor({state:'visible'});
   return await page.locator('#fb').innerText();
 }
+// A wrong multiple-choice answer in a lesson conceals the correct option; the explanation follows a corrected attempt.
+async function correctAfterTryAgain(page, text) {
+  assert.equal(await page.locator('#qf label.opt.right').count(), 0, 'correct option stays hidden');
+  await page.getByRole('button', {name:'Try again', exact:true}).press('Enter');
+  await select(page, text);
+  return await check(page);
+}
 async function layout(page) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'page fits viewport');
   const clipped = await page.locator('#qf legend, #qf label, #fb').evaluateAll(nodes => nodes.filter(n => n.clientWidth && n.scrollWidth > n.clientWidth + 2).map(n => n.innerText));
@@ -105,8 +112,9 @@ try {
       const lipidWrong = await select(page, lipid.opts[2]);
       let feedback = await check(page);
       assert.match(feedback, /insoluble.*water potential/i);
-      assert.match(feedback, /overall oxidation transfers energy.*breaking a C–H bond alone requires energy/i);
+      assert.doesNotMatch(feedback, /overall oxidation transfers energy/i);
       await layout(page); await teachingReturn(page, lipidWrong, feedback);
+      assert.match(await correctAfterTryAgain(page, lipid.opts[0]), /overall oxidation transfers energy.*breaking a C–H bond alone requires energy/i);
       await page.screenshot({path:`/tmp/narajos-topic1-lipid-wrong-${width}.png`, fullPage:true});
 
       await seek(page, 'lipids', lipid.q);
@@ -120,8 +128,9 @@ try {
       await seek(page, 'enzymes', specificity.q);
       const enzymeWrong = await select(page, specificity.opts[3]); feedback = await check(page);
       assert.match(feedback, /not used up/i);
-      assert.match(feedback, /chemical interactions.*more than one related substrate.*binding alone does not guarantee a reaction/i);
+      assert.doesNotMatch(feedback, /binding alone does not guarantee a reaction/i);
       await layout(page); await teachingReturn(page, enzymeWrong, feedback);
+      assert.match(await correctAfterTryAgain(page, specificity.opts[0]), /chemical interactions.*more than one related substrate.*binding alone does not guarantee a reaction/i);
 
       await seek(page, 'enzymes', specificity.q);
       await select(page, specificity.opts[1]); feedback = await check(page);

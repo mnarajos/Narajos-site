@@ -667,14 +667,12 @@ export async function checkALevelExam(browser, base) {
     await page.goto(base + "/alevel/#lesson-a2-mitosis");
     const originalQuestion = page.locator("#qf fieldset.q > legend").first();
     const originalPrompt = await originalQuestion.innerText();
-    assert.equal(await page.locator("#qhelp").getAttribute("open"), null);
-    await page.locator("#qhelp > summary").press("Enter");
     assert(await page.locator("#hint").isDisabled());
     await page.clock.fastForward(10000);
     await page.locator("#hint").click();
     assert(await page.locator("#hintbox").isVisible());
     await page.getByRole("button", { name: "Show answer", exact: true }).click();
-    assert(await page.locator("#qhelp").isHidden());
+    assert(await page.locator("#hint").isHidden());
     await page.clock.resume();
     const offer = page.locator("#qf #fb button.al-question-skill");
     await offer.press("Enter");
