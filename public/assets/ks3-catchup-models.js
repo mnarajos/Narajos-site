@@ -176,19 +176,19 @@ function respiration(root) {
     <path d="${outline(5)}" fill="#bfe3a8" stroke="#2f6d3a" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M74 84Q98 76 122 86Q128 112 118 136Q96 142 76 134Q68 110 74 84Z" fill="#fff" stroke="#2f6d3a" stroke-width="1.6"/>
     <ellipse cx="92" cy="172" rx="14" ry="9" fill="#8b5fb0" stroke="${violet}" stroke-width="2"/>
-    ${dots([[70, 150], [118, 168], [140, 116], [66, 108], [112, 152], [146, 204]])}
-    ${[[140, 146, 90], [98, 202, 0]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
-    ${wavy(140, 30, 140, 96, GLU)}${wavy(128, 196, 128, 256, CO2)}
-    ${wavy(188, 236, 188, 169, O2)}${wavy(236, 256, 236, 169, H2O)}${wavy(284, 236, 284, 169, MIN)}
-    ${lab(140, 22, "Glucose")}${lab(128, 276, "Carbon dioxide")}
-    ${lab(188, 252, "Oxygen")}${lab(236, 274, "Water")}${lab(318, 252, "Minerals", "end")}
+    ${dots([[70, 150], [118, 168], [140, 116], [66, 108], [112, 140], [148, 184]])}
+    ${[[140, 146, 90], [120, 172, 90]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
+    ${wavy(140, 30, 140, 96, GLU)}${wavy(136, 196, 136, 270, CO2)}${wavy(100, 256, 100, 194, O2)}
+    ${wavy(214, 236, 214, 169, H2O)}${wavy(284, 236, 284, 169, MIN)}
+    ${lab(150, 22, "Glucose")}${lab(140, 296, "Carbon dioxide", "start")}${lab(92, 274, "Oxygen")}
+    ${lab(214, 254, "Water")}${lab(284, 254, "Minerals")}
     ${lab(176, 46, "Cell wall", "start")}${label(172, 46, 158, 78)}
     ${lab(176, 84, "Cell membrane", "start")}${label(172, 82, 155, 104)}
-    ${lab(176, 118, "Vacuole", "start")}${label(172, 113, 124, 112)}
+    ${lab(98, 22, "Vacuole", "end")}${label(78, 30, 92, 80)}
     ${lab(176, 146, "Mitochondrion", "start")}${label(172, 142, 149, 145)}
     ${lab(2, 252, "Nucleus", "start")}${label(30, 236, 81, 177)}`;
   return picture("Inside a root hair cell",
-    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 286),
+    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 302),
     "A root hair cell takes in oxygen, water and minerals from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities.");
 }
 
