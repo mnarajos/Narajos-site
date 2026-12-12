@@ -303,6 +303,8 @@ function showLeave(callback,stay,reteachTo){
  var keep=document.getElementById("leave-stay"),go=document.getElementById("leave-confirm");
  if(window.KeystoneHumanChallenge?.isActive())window.KeystoneHumanChallenge.prepareLeave();
  var failed=window.KeystoneHumanChallenge?.isActive()&&window.KeystoneHumanChallenge.saveFailed();
+ // Work is saved as the pupil goes, so leaving needs no confirmation. Only warn when this device could not save.
+ if(!failed){modal.hidden=true;pending=null;active=null;if(window.KeystoneHumanChallenge){if(reteachTo)window.KeystoneHumanChallenge.prepareReteach(reteachTo);window.KeystoneHumanChallenge.pause();}if(callback)callback();return;}
  document.getElementById("leave-desc").textContent=failed
   ? "Your work could not be saved on this device. It may be lost if you leave or reload this page or close the tab."
   : "Your work is saved in this browser. You can resume from the Human Biology overview.";

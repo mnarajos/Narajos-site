@@ -80,28 +80,20 @@ export async function checkLearningNavigation(browser, base) {
     await main.locator(".k-question-paper").waitFor();
     const route = new URL(page.url()).hash;
     const question = await main.locator("h1").textContent();
+    // Saved work: Back leaves the question set straight away, with no box.
     await page.goBack();
-    await stay.waitFor();
-    assert(await stay.evaluate(button => button === document.activeElement));
-    await page.keyboard.press("Escape");
-    await page.waitForURL(url => url.hash === route);
-    assert.equal(await main.locator("h1").textContent(), question);
-    await page.goBack();
-    await leave.press("Enter");
     await page.waitForURL("**/#catchup/f171/4.2.1");
     await main.getByRole("heading", { name: "Interpreting screening and diagnostic results" }).waitFor();
     await page.goForward();
     await main.locator(".k-question-paper").waitFor();
     assert.equal(await main.locator("h1").textContent(), question);
     await overview.press("Enter");
-    await leave.press("Enter");
     await main.getByRole("heading", { name: "Continue learning" }).waitFor();
     await main.getByRole("link", { name: /Resume F171/ }).press("Enter");
     await main.locator(".k-question-paper").waitFor();
     assert.equal(await main.locator("h1").textContent(), question);
 
     await go("home"); // Accept the same guard for a direct address change.
-    await leave.press("Enter");
     // Saved written drafts: use a lesson that still has the step-by-step layout. One-page lessons keep their
     // answers in their own saved record, which the sequence checks cover.
     const stagedKey = await page.evaluate(() => Object.entries(window.KeystoneHumanLessons).find(([key, lesson]) =>
@@ -124,7 +116,6 @@ export async function checkLearningNavigation(browser, base) {
     await main.getByRole("heading", { name: "Recall the biology" }).waitFor();
     await main.locator("#typed").fill("A saved recall attempt");
     await overview.press("Enter");
-    await leave.press("Enter");
     const saved = main.getByRole("region", { name: "Continue learning" });
     await saved.getByText("Other saved activities", { exact: true }).press("Enter");
     assert.equal(await saved.getByRole("link").count(), hasDraft ? 3 : 2);

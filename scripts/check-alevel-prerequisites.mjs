@@ -8,7 +8,7 @@ const {server,base}=await servePublic();
 const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
 const browser=await chromium.launch({executablePath});
 try {
- for(const width of [320,1280]) {
+ for(const width of [320,375,1280]) {
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({best:{'a2:euk':{F:90,FH:70,checkedIndependent:{F:90,FH:70}}}}));});
@@ -21,6 +21,15 @@ try {
    assert.equal(await disclosure.getAttribute('open'),'');
    const links=await disclosure.locator('a[href*="?task=prerequisite-"]').evaluateAll(as=>as.map(a=>({href:a.getAttribute('href'),text:a.querySelector('.rt').firstChild.textContent.trim()})));
    assert(links.length>0); total+=links.length;
+   const layout=await disclosure.locator('.rows a').evaluateAll(as=>as.map(a=>{
+    const icon=a.querySelector('svg').getBoundingClientRect(),text=a.querySelector('.rt').getBoundingClientRect();
+    return {iconWidth:icon.width,iconHeight:icon.height,textWidth:text.width,rowWidth:a.getBoundingClientRect().width};
+   }));
+   for(const row of layout){
+    assert(row.iconWidth<=24 && row.iconHeight<=24,'Prerequisite arrows must remain small icons');
+    assert(row.textWidth>row.rowWidth*.65,'The question text must retain most of the row width');
+   }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    if(width===1280) for(const link of links) {
     await page.goto(base+'/alevel/'+link.href);
     assert.equal((await page.locator('#qf legend').innerText()).replace(/^From GCSE:\s*/,''),link.text);
@@ -76,5 +85,5 @@ try {
   assert.match(await page.locator('#qf legend').innerText(),/inner mitochondrial membrane leaky to protons/i);
   assert.deepEqual(errors,[]);await page.close();
  }
- console.log('All 44 optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/1280 px.');
+ console.log('All 44 optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/375/1280 px.');
 } finally {await browser.close();server.close();}

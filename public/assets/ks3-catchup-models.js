@@ -106,9 +106,11 @@ function vacuum() {
 }
 
 function food() {
-  return compare(photo("wholemeal-bread","Wholemeal bread","Carbohydrate and fibre.",true),
+  const comparison = compare(photo("wholemeal-bread","Wholemeal bread","Carbohydrate and fibre.",true),
     photo("lentils","Lentils","Protein, carbohydrate, and fibre.",true),
     photo("sunflower-oil","Sunflower oil","Lipid.",true));
+  comparison.classList.add("ks3-food-comparison");
+  return comparison;
 }
 
 function cart(distance, work) {

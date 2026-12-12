@@ -64,7 +64,6 @@ try {
     const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/a1-revise")));
     assert(draft?.queue.length);
     await main.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await main.locator(".k-catchup-concept").waitFor();
     await main.locator("[data-hb-resume]").press("Enter");
     await selected("Revise");

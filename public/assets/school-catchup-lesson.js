@@ -4,6 +4,7 @@ import { createWritingPractice, year9Writing } from "./school-catchup-writing.js
 import { year9 } from "./school-catchup-year9.js";
 import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js";
 import { gcseCatchup } from "./gcse-catchup-data.js";
+import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
@@ -123,6 +124,8 @@ function loadLesson() {
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
+  // The course skin takes its subject colour from the lesson's topic code (B, C or P).
+  if (/^[BCP]/.test(lesson.code || "")) document.body.dataset.sci = lesson.code[0].toLowerCase();
   const back = senior && params.get("year") === "11" && [ "B5", "C4" ].includes(lesson.code) ? 11 : lesson.year;
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   const canonical = new URL(canonicalLink.href);
@@ -181,7 +184,11 @@ function loadLesson() {
   const nativeModes = id === "respiration-exercise" || id === "salt-electrolysis";
   if (!(nativeModes || questionReturn || mountLessonRoutes(heading, host, lesson, pair, matchingRevision))) return;
   const title = document.createElement("h2");
-  title.textContent = "Lesson notes";
+  // The inline Year 9 journey keeps the enquiry that introduced the earlier
+  // staged journey, together with the opening explanation and model.
+  const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting", "gas-exchange"];
+  title.textContent = senior ? "Lesson notes" : lesson.hook;
+  if (!senior) title.className = "school-opening-hook";
   const notice = document.createElement("p");
   notice.className = "ks3-instruction";
   const noticeLabel = document.createElement("strong");
@@ -192,9 +199,25 @@ function loadLesson() {
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
+  const takeHome = schoolTakeHomeBox(id);
+  if (takeHome) model.append(takeHome);
+  if (!senior) model.append(idea);
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
   model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
+  if (!senior && id === "periodic-table") {
+    // The full table is useful reference, but the opening task concerns the
+    // two shell models. Keep the reference available after those models.
+    const table = visual.querySelector(".catchup-periodic-scroll")?.parentElement;
+    if (table) {
+      const reference = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Explore the full periodic table (optional)";
+      table.replaceWith(reference);
+      reference.append(summary, table);
+      visual.firstElementChild.append(reference);
+    }
+  }
   if (visual) model.append(visual);
   if (!senior && lesson.visual) {
     const [caption, columns, rows] = lesson.visual;
@@ -227,11 +250,9 @@ function loadLesson() {
       model.append(tableView);
     } else model.append(box);
   }
-  model.append(idea);
-  if (!senior) {
-    const supplemental = year9OpeningSupplement(id);
-    if (supplemental) model.append(supplemental);
-  }
+  if (senior) model.append(idea);
+  const supplemental = senior ? null : year9OpeningSupplement(id);
+  if (supplemental) model.append(supplemental);
   const earlier = lesson.earlier ? [lesson.earlier[0], "/science-catch-up/lesson/?topic=" + lesson.earlier[1]] : {
     osmosis: ["States of matter", "/ks3/lesson/?topic=states-of-matter&guided=1"],
     "active-transport": ["Osmosis and partially permeable membranes", "/science-catch-up/lesson/?topic=osmosis"],
@@ -294,7 +315,7 @@ function loadLesson() {
     model.append(extension);
   }
   host.replaceChildren(model);
-  if (!senior && year9Writing[id]) {
+  if (!senior && year9Writing[id] && !inlineWritingLessons.includes(id)) {
     const extra = document.createElement("details");
     extra.className = "school-lesson-extras";
     const summary = document.createElement("summary");
@@ -316,6 +337,16 @@ function loadLesson() {
   // The pilot and the two native-route lessons keep their own flows.
   if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
   else mountInlineJourney(model, model, journey);
+  if (id === "gas-exchange" && supplemental) {
+    // The concentration and surface-area models extend the first check;
+    // keep them before the folded-surface application, not all at the start.
+    model.querySelector("#catchup-q1").closest("[data-catchup-check]").after(supplemental);
+  }
+  // Put the existing independent application before onward navigation. Its
+  // draft and model use the same keys and reveal as the former disclosure.
+  if (!senior && inlineWritingLessons.includes(id)) {
+    model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});

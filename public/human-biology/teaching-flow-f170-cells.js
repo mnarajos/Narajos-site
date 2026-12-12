@@ -162,13 +162,13 @@
     const apply = lesson.apply;
     apply.reteach = "Separate what the single cell can do from what the junctions do. Then say what a weaker spread of excitation means for how many cells contract together.";
 
-    const pre = mc("pre", "", "What do actin and myosin do in a muscle cell?", 2,
-      "Slide past each other to generate force.",
+    const pre = mc("pre", "", "What do contractile filaments help a muscle cell do?", 2,
+      "Help the cell shorten and generate force.",
       [["Store the energy for contraction.", "Energy comes from respiration. The filaments produce movement."],
        ["Carry impulses along the cell membrane.", "Impulses travel along membranes, not along the filaments."],
        ["Join muscle cells to each other.", "Cell junctions hold cells together, not the filaments."]],
-      "Actin and myosin filaments slide past each other, which generates the force of contraction.",
-      ["Which proteins produce movement?"], "Read the opening paragraph.");
+      "Contractile filaments help muscle cells shorten and generate force.",
+      ["Which cell structures help produce force?"], "Read the opening paragraph.");
 
     const stripes = mc("stripes", "Apply", "A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 1,
       "Branched cells join end to end at intercalated discs.",

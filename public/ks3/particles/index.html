@@ -47,8 +47,12 @@
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
 <script defer src="/assets/vocabulary-courses.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/course-skin-learn-generated.css">
+<link rel="stylesheet" href="/assets/course-skin-learn.css">
 </head>
-<body>
+<body class="course-ks3" data-skin-learn data-skin-dark>
  <a class="skip" href="#main">Skip to main content</a>
  <header class="topbar"><div class="wrap topbar-inner">
   <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
@@ -190,12 +194,15 @@
     <p class="ks3-feedback" role="status"></p>
     <noscript><details><summary>Check the answer</summary><p>Correct. In the smaller volume the particles hit the walls more frequently.</p></details></noscript>
    </article>
-   <diagram-practice topic="syringe"></diagram-practice>
    <article class="practice-card" data-ks3-transfer>
     <h3>Try it yourself</h3>
     <p>A syringe contains air. Its tip is sealed. Explain why it gets harder to push the plunger in.</p>
     <details><summary>Compare your explanation</summary><p>The air is compressed into a smaller space. Its particles hit the walls and plunger more often, increasing the pressure. The greater pressure pushes back on the plunger.</p></details>
    </article>
+   <details data-gas-diagram-practice>
+    <summary>More practice (optional)</summary>
+    <diagram-practice topic="syringe"></diagram-practice>
+   </details>
   </section>
   <div data-ks3-home="gas-pressure"></div>
   <details class="practice-card writing-task-menu">

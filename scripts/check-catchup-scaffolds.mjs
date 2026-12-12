@@ -60,6 +60,8 @@ export async function checkCatchupScaffolds(browser, base) {
           // The complete table is optional on KS3 pages: open it to inspect.
           const full = page.locator("details.ks3-full-periodic").first();
           if (await full.count()) await full.locator(":scope > summary").click();
+          const year9Reference = page.getByText("Explore the full periodic table (optional)", {exact: true});
+          if (await year9Reference.count()) await year9Reference.click();
           assert.match(await grid.locator("..").locator("..").innerText(), /Hydrogen is shown separately.*not an alkali metal/);
           assert(await grid.getByText("H", {exact: true}).isVisible());
           assert(await grid.getByText("He", {exact: true}).isVisible());

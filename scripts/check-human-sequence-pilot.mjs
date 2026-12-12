@@ -15,7 +15,8 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
     const headings = await page.locator(".hb-sequence h2").allInnerTexts();
-    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
+    assert.equal(headings[0], "Take home messages", "take home messages come first");
+    assert.deepEqual(headings.slice(1, 4), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
     for (const name of ["Check", "Hint"]) assert.equal(await first.getByRole("button", { name, exact: true }).count(), 1, name);
@@ -225,7 +226,9 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       const ids = await page.locator("[data-hb-seq-card]").evaluateAll(forms => forms.map(form => form.dataset.hbSeqCard));
       assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
       assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
-      assert.equal(plan.filter(step => step.written).length, 1, `${key}: one written question`);
+      const writtenSteps = plan.filter(step => step.written);
+      assert.equal(writtenSteps.length, key === "f171/2.2" ? 2 : 1, `${key}: expected written applications`);
+      if (key === "f171/2.2") assert(writtenSteps.some(step => step.id === "crohn-care-episode"), "Keep the independent care-episode application");
       assert(plan.at(-1).written, `${key}: the written question is last`);
       assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, `${key}: no question counter`);
       const missing = await page.locator("a[data-hb-seq-back]").evaluateAll(links => links.filter(link => !document.getElementById(link.getAttribute("href").slice(1))).length);
@@ -233,7 +236,7 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       for (const step of plan) {
         const card = page.locator(`[data-hb-seq-card="${step.id}"]`);
         if (step.written) {
-          await card.locator("textarea").fill("A written answer to compare with the model.");
+          await card.locator("textarea").fill(`A written answer for ${key}/${step.id} to compare with the model.`);
           await card.getByRole("button", { name: "Check", exact: true }).click();
           assert.equal(await card.getByText("Compare with the model").count(), 1, `${key}/${step.id}: the model answer is offered`);
         } else {
@@ -243,6 +246,13 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
           const next = card.getByRole("button", { name: "Next question" });
           if (await next.isVisible()) await next.click();
         }
+      }
+      await page.reload();
+      await page.locator(".hb-sequence").waitFor();
+      for (const step of writtenSteps) {
+        const restored = page.locator(`[data-hb-seq-card="${step.id}"]`);
+        assert.equal(await restored.locator("textarea").inputValue(), `A written answer for ${key}/${step.id} to compare with the model.`, `${key}/${step.id}: its own draft survives reload`);
+        assert.equal(await restored.getByText("Compare with the model").count(), 1, `${key}/${step.id}: review state survives reload`);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${key}: no horizontal overflow at 390px`);
       // Every teaching figure loads and has a description.

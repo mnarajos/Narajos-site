@@ -6,6 +6,49 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Current Topics 1–7 checkpoint · 10 December 2026
+
+Reconciled against main and successful production build `57ada6a3`. This section
+supersedes older **integration** labels such as “local” and “awaiting integration”
+below; the historical scientific and verification limitations still apply. Topic 8
+content is paused and is not part of this completion work.
+
+| Priority / objective | Current evidence and decision | Remaining work |
+| --- | --- | --- |
+| Delivered: fractionation, 3.2.1 | #283 is in production. Existing Learn and marker/recovery work, progressive `#challenge-a2-fract` and the distinct `/alevel/independent-practice/fractionation-evidence/` are maintained. Live 320/1280 CSS-pixel checks opened Challenge Hint/Help and the assignment's first review. | Preserve; no duplicate fractionation package. Full screen-reader and learner timing evidence remain unavailable. |
+| Delivered: ADH, 3.6.4.3 | #286 is in production. Existing Learn, five-task `#challenge-a6-adh` and ten-question `/alevel/independent-practice/adh-evidence/` are maintained. Live 320/1280 checks opened Hint/Help and the first independent review. | Preserve; distinguish the medullary gradient from duct response. The shared MCQ-variant regression repair is #475, separately awaiting CI/integration. |
+| Delivered: RP5, 3.3.4.1 | #295 is in production. The maintained practical retains the lamb-heart teaching, porcine Challenge and `/alevel/independent-practice/heart-dissection-evidence/`. Its independent first review was exercised live at 320/1280; the credited Challenge entrance also rendered. | Retain the existing source attribution and limits. Online observation does not demonstrate practical competence. Live 320/1280 checks also exercised incorrect/correct feedback and a Learn → Challenge return restoring the checked selection and feedback. |
+| **P2: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. The direct `#challenge-a6-glucose` was confirmed live as a development state at 320/1280; no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Develop a coherent Challenge sequence and separately assignable comparison, reusing current teaching and RP11. Use the supplied commission's control 5→8→5 versus X 5→12→10 example with stated time points and insulin sampling, then fresh independent contexts. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
+| Refine: insulin transport wording, 3.6.4.2 | Current teaching already distinguishes AQA's channel wording from GLUT4 carrier proteins. A remaining sorting item and a diabetes distractor still used “glucose channels”. | Corrected those items to carrier proteins, retaining their positions and answers; Topic 6 precision browser checks and site validation passed. This is a precision correction, not evidence that the glucose topic lacks teaching. |
+| Investigation required: remaining assignment suitability | Existing genetic-crosses, co-transport, plant-transport, RP2, RP7–RP12 and evidence assignments cover substantial overlapping objectives. The later checkpoint below identifies microscope transfer, lipid absorption, biodiversity, muscle and receptor/cardiac applications requiring narrower adequacy decisions. | Inspect representative actual tasks before ranking; no new whole-topic bank is authorised merely by a missing direct Challenge link. |
+
+Terminology clarification: use **glucose carrier** for facilitated-diffusion
+transport in the Topic 2/6 questions, insulin teaching, figure and essay example.
+The existing vocabulary panel now provides the AQA wording note on the clickable
+term in teaching, rather than a separate visible paragraph. The official June
+2019 7402/2 mark scheme, Q05.3, explicitly accepts carrier proteins or GLUT4 for
+channel proteins; the note is scoped to insulin-stimulated uptake. Sodium–glucose
+co-transport remains distinct. Existing assessment vocabulary restrictions apply.
+
+The next bounded package is glucose/insulin evidence: reuse `glucose`,
+`secondmsg`, `diabetes`, RP11 and the shared learning pilot; do not rebuild the
+assay. Planned task IDs are `glucose-compare`, `glucose-response`,
+`glucose-limit` and `glucose-design`, progressing from the supplied paired
+meal response to a matched-condition tissue comparison and evaluation. A
+separate `independent-practice/glucose-evidence/` should use fresh traces,
+mechanism questions and an explicitly specified assay calculation, with
+question-specific review rather than prose marking. State sampling times,
+units, repeat structure and simulated-data assumptions. Equal sampled insulin
+concentrations do not demonstrate equal secretion or prove resistance; altered
+absorption, production and disposal are alternatives. No diagnosis should be
+inferred. This package has not yet been implemented.
+
+These live checks are representative release checks, not a statement-level audit
+of the whole course. Browser automation used a 320 px viewport rather than a
+physical phone, and bypassed the execution proxy's certificate error. No lasting
+learning gain or verified assignment duration is claimed. The objective-level
+provision audit remains open; do not mark the programme complete from this table.
+
 ## Rules and evidence
 
 - Assess Learn (L), Challenge-demand learning (C), and a separately assignable,
