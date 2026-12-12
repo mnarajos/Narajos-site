@@ -124,7 +124,8 @@ try {
       if (interact) {
         let changed = await press(page.locator("main label.opt, main .ks3-choices button, main .school-check-options label"));
         for (const name of ["Check", "Hint", "Reteach", "Show answer"]) changed = await press(page.getByRole("button", { name, exact: true })) || changed;
-        if (changed) { await page.waitForTimeout(250); await contrast(page, `${scheme} ${route} after Check, Hint, Reteach and Show answer`); }
+        // Wait for the answer panel's fade-in to finish, or mid-fade colours are measured.
+        if (changed) { await page.waitForTimeout(900); await contrast(page, `${scheme} ${route} after Check, Hint, Reteach and Show answer`); }
         if (await press(page.locator("main .context-vocabulary-term"))) { await page.waitForTimeout(300); await contrast(page, `${scheme} ${route} key-term pop-up`); }
       }
       return found;
