@@ -431,6 +431,16 @@
    alt: "The frequency of carriers is 0.42. The population is 500 people. The number of carriers is 0.42 times 500, left for you to work out.",
    caption: "Multiply by the population size only when the question asks how many individuals. For a percentage, multiply the frequency by 100: 0.42 is 42%.",
    art: `<text x="150" y="32" text-anchor="middle">Frequency of carriers = 0.42</text><text x="150" y="64" text-anchor="middle">Population = 500</text><text x="150" y="110" text-anchor="middle" font-weight="700">Number = 0.42 × 500 = ?</text>`
+  },
+  "hardy/11": {
+   title: "Move q and watch the genotypes",
+   caption: "The bar shows the whole population as 1 (100%).",
+   html: `<div class="hw-live" data-hw-live><label class="hw-live-label">Frequency of the recessive allele, <span class="hwc-q">q</span>: <output data-out="q">0.30</output><input type="range" min="0.05" max="0.95" step="0.05" value="0.3" aria-label="Frequency of the recessive allele, q"></label><table class="hw-live-table"><caption class="sr-only">Allele and genotype frequencies for the chosen q</caption><tbody><tr><th scope="row"><span class="hwc-p">p</span></th><td>allele A</td><td data-out="p">0.70</td></tr><tr><th scope="row"><span class="hwc-q">q</span></th><td>allele a</td><td data-out="qq">0.30</td></tr><tr><th scope="row"><span class="hwc-p2">p²</span></th><td>AA</td><td data-out="AA">0.49</td></tr><tr><th scope="row"><span class="hwc-pq">2pq</span></th><td>Aa (carriers)</td><td data-out="Aa">0.42</td></tr><tr><th scope="row"><span class="hwc-q2">q²</span></th><td>aa</td><td data-out="aa">0.09</td></tr></tbody></table><div class="hw-live-bar" aria-hidden="true"><span class="hw-seg hw-seg-AA" style="width:49%"></span><span class="hw-seg hw-seg-Aa" style="width:42%"></span><span class="hw-seg hw-seg-aa" style="width:9%"></span></div><p class="hw-live-note" data-out="note" aria-live="polite"></p></div>`
+  },
+  "hardy/12": {
+   title: "Estimate q from a sample",
+   caption: "Simulated population. You can see phenotypes only, as in a real survey.",
+   html: `<div class="hw-sample" data-hw-sample><label>Sample size <select><option value="50">50 individuals</option><option value="200">200 individuals</option><option value="1000">1000 individuals</option></select></label><div class="hw-sample-buttons"><button type="button" class="btn" data-act="take">Take a sample</button><button type="button" class="btn" data-act="reveal">Show the true q</button><button type="button" class="btn" data-act="new">New population</button></div><div class="hw-sample-out" aria-live="polite"><p>Take a sample to see an estimate of q.</p></div><ul class="hw-sample-log" aria-label="Your estimates so far"></ul></div>`
   }
  };
  window.ALevelGuidedFigures = {render(family,index) {
@@ -457,4 +467,35 @@
    const term = event.target.closest?.(".hw-term");
    if (term) show(term);
   });
+})();
+
+// Hardy–Weinberg live slider and sampling figures (moved from the retired explorer page, December 2026).
+(function () {
+ if (typeof document === "undefined") return;
+ const f = (x, d = 2) => x.toFixed(d);
+ function live(root) {
+  const q = Math.round(parseFloat(root.querySelector("input").value) * 100) / 100, p = 1 - q;
+  const g = {AA: p * p, Aa: 2 * p * q, aa: q * q};
+  const out = name => root.querySelector(`[data-out="${name}"]`);
+  out("q").textContent = f(q); out("p").textContent = f(p); out("qq").textContent = f(q);
+  for (const k of ["AA", "Aa", "aa"]) { out(k).textContent = f(g[k]); root.querySelector(".hw-seg-" + k).style.width = (g[k] * 100) + "%"; }
+  out("note").textContent = `aa (recessive phenotype): ${f(g.aa * 100, 0)}% of the population. Carriers (Aa): ${f(g.Aa * 100, 0)}%.`;
+ }
+ function sample(root, act) {
+  const st = root._hw || (root._hw = {});
+  if (act === "new" || st.q == null) { st.q = Math.round((0.1 + Math.floor(Math.random() * 9) * 0.05) * 100) / 100; root.querySelector(".hw-sample-log").innerHTML = ""; }
+  const box = root.querySelector(".hw-sample-out");
+  if (act === "new") { box.innerHTML = "<p>A new population is ready. Take a sample.</p>"; return; }
+  if (act === "reveal") { box.insertAdjacentHTML("beforeend", `<p><strong>True q for this population: ${f(st.q)}.</strong> Compare it with your estimates.</p>`); return; }
+  const n = parseInt(root.querySelector("select").value, 10), aa = st.q * st.q;
+  let rec = 0; for (let i = 0; i < n; i++) if (Math.random() < aa) rec++;
+  const q2 = rec / n, qe = Math.sqrt(q2);
+  box.innerHTML = `<p>Sample of <strong>${n}</strong>: <strong>${rec}</strong> show the recessive phenotype.</p><p><span class="hwc-q2">q²</span> = ${rec} ÷ ${n} = ${f(q2, 3)}, so <span class="hwc-q">q</span> = √${f(q2, 3)} = <strong>${f(qe)}</strong>.</p>`;
+  root.querySelector(".hw-sample-log").insertAdjacentHTML("beforeend", `<li>${n} individuals: q ≈ ${f(qe)}</li>`);
+ }
+ document.addEventListener("input", e => { const r = e.target.closest?.("[data-hw-live]"); if (r) live(r); });
+ document.addEventListener("click", e => { const b = e.target.closest?.("[data-hw-sample] [data-act]"); if (b) sample(b.closest("[data-hw-sample]"), b.dataset.act); });
+ const css = document.createElement("style");
+ css.textContent = `.hw-live label,.hw-sample label{display:block;font-weight:600;margin:.25rem 0 .5rem}.hw-live input[type=range]{display:block;width:100%;margin-top:.35rem;accent-color:#b0461a}.hw-live-table{border-collapse:collapse;width:100%;margin:.25rem 0}.hw-live .hw-live-table th,.hw-live .hw-live-table td{padding:.2rem .4rem;border:0;border-bottom:1px solid #d8dfdc;text-align:left;background:none}.hw-live .hw-live-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.hw-live-bar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:.5rem 0}.hw-seg-AA{background:#2a5aa6}.hw-seg-Aa{background:#7b3c9e}.hw-seg-aa{background:#a3264f}.hw-live-note{margin:.25rem 0 0}.hw-sample select{margin-left:.4rem;font:inherit}.hw-sample-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.hw-sample-out p{margin:.3rem 0}.hw-sample-log{margin:.3rem 0 0;padding-left:1.2rem}`;
+ document.head.append(css);
 })();

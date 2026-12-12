@@ -392,6 +392,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .lesson-help summary{cursor:pointer;min-height:44px;padding:.6rem 0}
 .lesson-help .actions{margin-top:0}
 .companion-key{margin:.9rem 0;padding:0;border:0;background:transparent}
+.al-take-home{margin:.9rem 0 1.1rem;padding:.8rem 1rem .9rem;border:1px solid var(--line,#cfd8dc);border-left:4px solid var(--acc,currentColor);border-radius:8px}.al-take-home h2{margin:0 0 .4rem;font-size:1.05rem}.al-take-home ul{margin:0;padding-left:1.25em}.al-take-home li+li{margin-top:.35em}.al-take-home{overflow-wrap:anywhere;min-width:0}
 .companion-chunk{max-width:42rem}
 .companion-chunk + .companion-chunk{margin-top:1.1rem}
 .companion-chunk p{line-height:1.55;margin:.55rem 0}
@@ -532,6 +533,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/catchup-sticky-ends.js"></script>
 <script src="/alevel/catchup-diabetes-treatment.js"></script>
 <script src="/alevel/catchup-quadrat-estimate.js"></script>
+<script src="/alevel/take-home.js"></script>
+<script src="/alevel/take-home-data-1.js"></script>
 <script src="/alevel/catchup-abo-dominance.js"></script>
 <script src="/alevel/catchup-promoter-terminator.js"></script>
 <script src="/alevel/catchup-running-mean.js"></script>
@@ -7014,7 +7017,7 @@ function showReplicationEvidence(params,focus){
 function showHardyChallenge(params,focus){
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a7-hardy';
  L=null;window._tc='a7';
- render('<p class="crumb"><a href="#topic-a7">← Topic 7</a></p><h1 id="hardy-challenge-heading">Hardy–Weinberg challenge</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a7-hardy">Return to your question</a></p>':'')+'<div id="hardy-challenge-pilot"></div><p><a href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Independent Practice: Hardy–Weinberg explorer (opens in a new tab)</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a7">← Topic 7</a></p><h1 id="hardy-challenge-heading">Hardy–Weinberg challenge</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a7-hardy">Return to your question</a></p>':'')+'<div id="hardy-challenge-pilot"></div>',focus);
  var host=$('#hardy-challenge-pilot');leaveOsmosisPilot=window.ALevelHardyChallenge.mount(host,{task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
@@ -7082,7 +7085,6 @@ function showTopic(t,focus){
    if(isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: HIV evidence, opens in a new tab</span></a>';
    if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
-   if(isHardyExplorerConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: Hardy–Weinberg explorer, opens in a new tab</span></a>';
    if(isPopulationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: population evidence, opens in a new tab</span></a>';
    if(isProductivityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice<span class="sr-only">: productivity and farming evidence</span></a>';
    if(isProbeConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/">Independent Practice<span class="sr-only">: DNA probes and screening</span></a>';
@@ -7340,6 +7342,7 @@ function catchupChunks(notes,synapse,topic,concept){
  }
  return h;
 }
+function takeHomeBox(t,id){return window.ALevelTakeHome?window.ALevelTakeHome.box(t,id):'';}
 function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  L=null;
  // Numbered links from earlier sessions still resolve to this complete recap.
@@ -7373,7 +7376,6 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  // Trusted AQA videos (Miss Estruch) linked at the top of Learn for lessons that are hard to catch up on.
  var learnVideo={'a7/hweq':['mpm8-pTEmJ4','the Hardy–Weinberg equation'],'a7/hardy':['mpm8-pTEmJ4','the Hardy–Weinberg equation'],'a7/dihybrid':['_1H9S7QixwY','dihybrid inheritance and autosomal linkage'],'a7/linkage':['_1H9S7QixwY','dihybrid inheritance and autosomal linkage'],'a7/epistasis':['PnKPj0pkzdU','epistasis'],'a7/chisq':['8LrPbBkflfU','chi-squared in inheritance'],'a2/active':['zn9ypKnhQZA','co-transport and active transport'],'a2/phago':['GTbqp5La8ls','phagocytosis'],'a2/cellmed':['VtMguo7P_k0','the cell-mediated response'],'a2/humoral':['mrCnPEHFCs4','the humoral response']}[t+'/'+c.id];
  if(learnVideo)practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a class="al-video" href="https://www.youtube.com/watch?v='+learnVideo[0]+'" target="_blank" rel="noopener noreferrer"><span class="al-sr">Video by Miss Estruch: </span><span aria-hidden="true">▶ </span>'+learnVideo[1].charAt(0).toUpperCase()+learnVideo[1].slice(1)+'<span aria-hidden="true"> · Miss Estruch ↗</span><span class="al-sr"> (opens YouTube in a new tab)</span></a></li></ul>';
- if(t==='a7'&&(c.id==='genepool'||c.id==='hweq'||c.id==='hardy'))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Interactive: Hardy–Weinberg explorer (opens in a new tab)</a></p>';
  if(isProductivityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice: productivity and farming evidence</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
@@ -7412,7 +7414,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   return;
  }
  if(exam&&exam.hasCatchup(t,c.id)){
-  render(h+'<div class="al-catchup-journey"></div>',focus);
+  render(h+takeHomeBox(t,c.id)+'<div class="al-catchup-journey"></div>',focus);
   var recap=document.createElement('details');
   recap.className='al-key-notes';
   // Arriving from a question (with a return link), open the notes so the reference is in view.
@@ -7432,7 +7434,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   exam.catchup(main.querySelector('.al-catchup-journey'),t,c.id,{notes:recap,extra:extra,topic7Actions:t==='a7'?{primaryLabel:returningTopic7?'Return to your question':'Revise this subtopic',primaryHref:'#lesson-a7-'+c.id,nextLabel:nextTopic7?'Next subtopic: '+nextTopic7.title:'',nextHref:nextTopic7?topicLearnHref('a7',nextTopic7):''}:null});
   return;
  }
- var contents=pilotContents(t,c.id);h+=contents;
+ var contents=pilotContents(t,c.id);h+=takeHomeBox(t,c.id)+contents;
  h+='<p class="spec">'+esc(DATA[t].code)+'</p>';
  h+='<section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+catchupChunks(notes,synapse,t,c.id)+(c.gate?'<details class="companion-why"><summary>Why it matters</summary><p>'+fmt(c.gate)+'</p></details>':'')+'</section>';
  var visual=window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'';

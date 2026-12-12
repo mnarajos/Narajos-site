@@ -422,7 +422,7 @@ window.ALevelTeachingFamilies = {
       "p and q are allele frequencies, and p + q = 1. p², 2pq and q² are the frequencies of the genotypes AA, Aa and aa, and they also add up to 1.",
     figureFamily: "hardy",
     keyFigure: 1,
-    stepFigures: [null, 1, 0, 2, 3, 4, 5, 6],
+    stepFigures: [null, 1, 0, 2, 3, 4, 5, 11, 6],
     stepHeadings: [
       "Check of earlier learning",
       "Two equations",
@@ -431,6 +431,7 @@ window.ALevelTeachingFamilies = {
       "The genotype terms",
       "Putting numbers into the terms",
       "The genotypes add up to 1",
+      "Move q and watch the genotypes",
       "Allele or genotype?",
     ],
     model: [
@@ -441,6 +442,7 @@ window.ALevelTeachingFamilies = {
       "In p² + 2pq + q² = 1, each term is the frequency of one genotype: p² for homozygous dominant (AA), 2pq for heterozygous (Aa) and q² for homozygous recessive (aa).",
       "To use a term, put in the values of p and q. p² means p × p, q² means q × q, and 2pq means 2 × p × q.",
       "Every individual is AA, Aa or aa, so the three genotype frequencies add up to 1. If you know two of them, take them away from 1 to get the third.",
+      "Predict: when q = 0.3, which genotype is the most common: AA, Aa or aa? Move the slider to q = 0.3 to check. Then try smaller values of q and watch how 2pq and q² change.",
       "p and q are allele frequencies. p², 2pq and q² are genotype frequencies: they describe individuals. Mixing them up is the most common mistake.",
     ],
     checks: [
@@ -451,6 +453,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Which term is the frequency of heterozygous individuals (Aa)?", "options": [["p²", "p² is homozygous dominant (AA)."], ["pq", "The term is 2pq. The 2 is part of it."], ["2pq", ""], ["q²", "q² is homozygous recessive (aa)."]], "answer": 2, "why": "2pq is the frequency of heterozygotes (Aa).", "hints": ["Look at the middle box in the diagram."]},
       {"label": "Quick check", "kind": "number", "prompt": "p = 0.7 and q = 0.3. What is the frequency of heterozygotes (2pq)? Give a decimal.", "answer": 0.42, "unit": "frequency", "why": "2 × 0.7 × 0.3 = 0.42.", "hints": ["2pq means 2 × p × q."], "numberFeedback": {"0.21": "That is pq. Multiply by 2 as well: 2 × 0.7 × 0.3.", "1": "That adds p and q. 2pq means multiply: 2 × 0.7 × 0.3."}},
       {"label": "Quick check", "kind": "number", "prompt": "p² = 0.49 and q² = 0.09. What is 2pq?", "answer": 0.42, "unit": "frequency", "why": "1 − 0.49 − 0.09 = 0.42.", "hints": ["Take both known terms away from 1."], "numberFeedback": {"0.51": "That only takes away p². Take q² away too: 1 − 0.49 − 0.09.", "0.91": "That only takes away q². Take p² away too: 1 − 0.49 − 0.09.", "0.58": "That adds p² and q². Take them away from 1 instead."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Set the slider to q = 0.10. Which group is larger?", "options": [["Carriers (Aa), frequency 2pq", ""], ["aa individuals, frequency q²", "At q = 0.10, q² = 0.01 but 2pq = 0.18. Read the table under the slider."], ["They are the same size", "Read the table: 2pq = 0.18 and q² = 0.01."]], "answer": 0, "why": "2pq = 2 × 0.9 × 0.1 = 0.18 and q² = 0.01, so there are 18 carriers for every aa individual. A rare recessive allele is mostly hidden in carriers.", "hints": ["Move the slider to 0.10 and read the 2pq and q² rows."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which of these is an allele frequency?", "options": [["q²", "q² is the frequency of aa individuals, a genotype frequency."], ["2pq", "2pq is the frequency of heterozygous individuals, a genotype frequency."], ["q", ""], ["p²", "p² is the frequency of AA individuals, a genotype frequency."]], "answer": 2, "why": "q is an allele frequency: the share of copies in the gene pool that are a.", "hints": ["Allele frequencies are the letters on their own."]},
     ],
     tasks: [
@@ -707,7 +710,7 @@ window.ALevelTeachingFamilies = {
       "Exam questions usually give the share with the recessive phenotype. That share is q², so work from q² to q, then to p, then to the term you need.",
     figureFamily: "hardy",
     keyFigure: 7,
-    stepFigures: [null, 7, 8, 2, 9, 10, null, null],
+    stepFigures: [null, 7, 8, 2, 9, 10, null, null, 12, null],
     stepHeadings: [
       "Check of earlier learning",
       "Start from the recessive phenotype",
@@ -717,6 +720,8 @@ window.ALevelTeachingFamilies = {
       "How many individuals?",
       "Put it together",
       "Try another",
+      "Estimates come from samples",
+      "When is the estimate valid?",
     ],
     model: [
       "",
@@ -727,6 +732,8 @@ window.ALevelTeachingFamilies = {
       "If the question asks how many individuals, multiply the frequency by the population size.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
       "The same method, with different numbers.",
+      "Real surveys only sample part of a population, so q is an estimate. Take several samples of each size from the same population, then show the true q and compare. Notice how much the estimates vary for each sample size.",
+      "The calculation only works if the population is in Hardy–Weinberg equilibrium: a large population, random mating, and no selection, mutation or migration. It also assumes that only aa individuals show the recessive phenotype."
     ],
     checks: [
       {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which term is the frequency of homozygous recessive individuals (aa)?", "options": [["q", "q is the frequency of the recessive allele, not of aa individuals."], ["q²", ""], ["2pq", "2pq is the frequency of heterozygotes (Aa)."], ["p²", "p² is the frequency of homozygous dominant individuals (AA)."]], "answer": 1, "why": "q² is the frequency of aa individuals.", "hints": ["Homozygous recessive means two recessive alleles."]},
@@ -737,6 +744,8 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "number", "prompt": "0.42 of a population of 500 are carriers. How many people is that?", "answer": 210, "unit": "people", "why": "0.42 × 500 = 210 people.", "hints": ["Multiply the frequency by the population size."], "numberFeedback": {"0.42": "That is the frequency. Multiply it by the population size: 0.42 × 500."}},
       {"label": "Try this question", "kind": "number", "prompt": "1 in 100 people has a recessive condition. What percentage of the population are carriers?", "answer": 18, "why": "q² = 0.01, so q = 0.1 and p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18 = 18%.", "hints": ["Start with q² = 1 ÷ 100."], "unit": "%", "numberFeedback": {"9": "That is pq. Carriers are 2pq.", "1": "That is the percentage affected (q²).", "10": "That is q as a percentage. Find p, then 2pq."}, "worked": ["Affected people are aa, so q² = 1 ÷ 100 = 0.01.", "q = √0.01 = 0.1.", "p = 1 − 0.1 = 0.9.", "Carriers are Aa: 2pq = 2 × 0.9 × 0.1 = 0.18.", "As a percentage: 0.18 × 100 = 18%."]},
       {"label": "Try another", "kind": "number", "prompt": "36% of a population show a recessive phenotype. What fraction of the population is heterozygous? Give a decimal.", "answer": 0.48, "why": "q = √0.36 = 0.6, p = 0.4, 2pq = 2 × 0.4 × 0.6 = 0.48.", "hints": ["q² = 0.36."], "numberFeedback": {"0.24": "That is pq. Heterozygotes are 2pq.", "0.6": "That is q. Find p, then 2pq."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two surveys of the same population estimate q. Survey A sampled 50 individuals and survey B sampled 1000. Which estimate is likely to be closer to the true q?", "options": [["Survey B, because larger samples vary less by chance", ""], ["Survey A, because a small sample is easier to count accurately", "Counting is not the problem. A small sample can, by chance, contain more or fewer aa individuals than the population does."], ["Both equally, because the population has only one q", "The population has one q, but each sample is random, so small samples give estimates that vary more."]], "answer": 0, "why": "Each sample is random, so estimates vary around the true value by chance. Larger samples vary less, so their estimates are usually closer.", "hints": ["Take several samples of 50 and several of 1000. Which set of estimates is more spread out?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "In which situation would q = √(frequency of the recessive phenotype) give a wrong estimate?", "options": [["aa individuals leave fewer offspring than the others", ""], ["The population is very large", "A large population is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["Individuals mate at random", "Random mating is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["The sample is chosen at random", "A random sample is what you want: it avoids bias."]], "answer": 0, "why": "If aa individuals leave fewer offspring, there is selection, so the population is not in Hardy–Weinberg equilibrium and the genotype frequencies do not follow p², 2pq and q².", "hints": ["Which option breaks one of the Hardy–Weinberg conditions?"]},
     ],
     tasks: [
       {
