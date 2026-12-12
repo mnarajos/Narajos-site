@@ -1046,7 +1046,7 @@ bounded decisions, not completion of every Topic 1–7 objective.
 | Lipid structure → digestion → absorption, §§3.1.3/3.3.3 · **P2 candidate: Extend application; Refine Learn** | Lipid Learn has ester/saturation/bilayer/oxidation representations and 17 source questions; digestion/absorption already teach bile, lipase, micelles, ER/Golgi and lacteals. The co-transport assignment develops glucose transport, not lipid passage. Direct lipid/absorption Challenge routes remain development pages. Assess one integrated fresh-evidence assignment and guided perturbation sequence rather than another structure-recognition bank. Reuse the diagrams and coordinate with pending #565 before editing micelles. Assessment calibration and wider assignment suitability still need checking. |
 | Receptor and autonomic evidence, §§3.6.1.2–3.6.1.3 · **P2 candidate: Extend independent application** | Pacinian and heart-rate Learn explicitly teach causal chains with diagrams. Existing Revise, the flytrap passage and caffeine evaluation are useful; the neural evidence assignment concerns synapses, not mechanical transduction or autonomic regulation. Direct Pacinian and heart-rate Challenge remain development pages. The cardiac model supports electrical conduction and does not replace autonomic teaching. Scope sustained intervention/evidence work after assessment calibration; keep myogenic initiation distinct from rate modulation and Pacinian structure distinct from arterial receptor anatomy. |
 | Muscle, §3.6.3 · **Preserve; Refine access** | The maintained model already has Learn, Revise and six Challenge tasks, including enzyme/receptor perturbations, band calculations and an extended explanation. Do not duplicate these because the theory Challenge entrance is a development page. Investigate stable direct entry/return into the existing model's Challenge before adding tasks; separate book-work assignment value and duration remain unverified. |
-| Local precision · **Correct** | `heartrate.key[3]` calls the apex the “base”; use consistent apex wording (the take-home message already does). `fibres` source Q9 feedback asserts “Only 5%” without an identifiable report/question: verify or remove the figure and retain the structural-comparison reasoning. These are queued local corrections, not implemented in #615/#618. |
+| Local precision · **Corrected locally; release pending** | `heartrate.key[3]` now uses apex wording consistently. The `fibres` source Q9 stem now asks for structural adaptations for ATP supply, matching the keyed comparison rather than implying all general comparisons need structural detail. Its unsupported “Only 5%” figure is removed; feedback and hint explain the relevant criterion. Positions and keyed indices 0/0 are retained. These changes are separate from #615/#618. |
 
 Verification: the named Learn and development entrances were rendered at 320 and
 1280px without page overflow; the complete seven-step microscopy journey was
@@ -1057,3 +1057,13 @@ assistive-technology states or model controls were exercised. The current AQA
 generator potentials, myogenic/autonomic control and muscle mechanisms; troponin
 is explicitly not required. Preserve that scope. Pending hint/diagram work must
 be reconciled before implementation. Topic 8 remains paused.
+
+Precision source: [OpenStax cardiac electrical activity](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity)
+distinguishes apex from base and describes contraction beginning at the apex.
+AQA §3.6.3 requires slow/fast fibre structure and properties; the new prompt makes
+the authored comparison criterion explicit rather than assuming a public mark
+scheme. The existing Topic 6 precision regression now exercises incorrect and
+correct two-part responses, Learn/Back restoration and narrow/desktop feedback;
+the required static validation sequence passed. This is local QA, not CI or
+production verification. Broader lipid/receptor extension remains provisional;
+the muscle model and direct URLs are retained unchanged.
