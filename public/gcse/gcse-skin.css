@@ -1,0 +1,20 @@
+/* Course skin: GCSE Combined Science (subject colours). Values come from
+   /assets/course-skins.css; see docs/course-skin-standard.md. The subject
+   colour (--acc) is already set by the app from the page being viewed. */
+body.course-gcse{--bg:var(--skin-bg);--card:var(--skin-panel);--line:var(--skin-line)}
+body.course-gcse header.top{background:var(--skin-header-bg);border-bottom:3px solid var(--acc)}
+
+/* Corners: 14px panels, 12px options and controls. Pills and circles keep their shape. */
+body.course-gcse :is(.btn,.qback,.lookagain,.snd,select,input[type=text],textarea,.settings select,.actions .help-hint){border-radius:var(--skin-radius-control)}
+body.course-gcse .opt{border-radius:var(--skin-radius-option);border-width:var(--skin-border)}
+body.course-gcse :is(.topic,.concept,.mbox,.note,.key,.food-worked,.gate,.sae,.hintbox,.mrow,.oitem,.fb,details.sci,.srow,.pick,.chip,.tile,.bline,.pcard,.today,.gearpanel,.settings,.modebar,.fig,.bank,.ptile,.tipbox,.mastered,.ionrow,.fast){border-radius:var(--skin-radius-panel)}
+body.course-gcse :is(.topic,.concept){border-width:var(--skin-border)}
+body.course-gcse h1{font-weight:var(--skin-heading-weight)}
+
+@media (prefers-color-scheme:dark){
+  /* Every diagram, photograph and graph sits on a white panel with dark labels. */
+  body.course-gcse main :is(figure.fig,figure.rp-diagram,figure.kc-visual,svg.dcsvg,.dp-question,.topic-diagram-activity){color-scheme:light;background:#fff;color:#24323e;--bg:#faf9f6;--card:#fff;--ink:#24323e;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--brand:#0a6b66;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--focus:#1f4fd1;border-radius:8px}
+  body.course-gcse main :is(figure.fig,figure.rp-diagram,figure.kc-visual){padding:.5rem}
+  body.course-gcse main img{background:#fff}
+}
+body.course-gcse .feedback-key > summary{color:var(--ink)}
