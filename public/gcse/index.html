@@ -2229,7 +2229,8 @@ DATA.b6={
    {"t":"cloze","tier":"F","q":"Complete the sentences about inheritance.","text":"Polydactyly is caused by a/an {dominant} allele. Cystic fibrosis is caused by a/an {recessive} allele. Human body cells have {23} pairs of chromosomes.","extra":["46","mutated"],"why":"Polydactyly – dominant. Cystic fibrosis – recessive."},
    {"t":"num","tier":"F","q":"Look at the Punnett square. What is the probability that a child is male? Give your answer as a percentage.","a":50,"unit":"%","why":"Two of the four boxes are XY (male), so the probability is 2 in 4, or 50%.","fig":"sexPunnett"},
    {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]},
-   {"t":"square","tier":"HT","q":"Cystic fibrosis is caused by a recessive allele (f). Two carriers (Ff × Ff) have children. Complete the Punnett square for their offspring.","genes":["Ff"],"top":["F","f"],"side":["F","f"],"caption":"Cross between two carriers of cystic fibrosis (Ff × Ff).","why":"Each box takes one allele from the top and one from the side: FF, Ff, Ff and ff. Only ff has cystic fibrosis."}
+   {"t":"square","tier":"HT","q":"Cystic fibrosis is caused by a recessive allele (f). Two carriers (Ff × Ff) have children. Complete the Punnett square for their offspring.","genes":["Ff"],"top":["F","f"],"side":["F","f"],"caption":"Cross between two carriers of cystic fibrosis (Ff × Ff).","why":"Each box takes one allele from the top and one from the side: FF, Ff, Ff and ff. Only ff has cystic fibrosis."},
+   {"t":"square","tier":"F","q":"Look at the sex chromosomes. All eggs carry an X chromosome. Sperm carry either an X or a Y. Two boxes are already filled in. Complete the other two boxes to show the sex chromosomes of the children.","mode":"sexdet","genes":["XY"],"top":["X","X"],"side":["X","Y"],"given":[[0,0],[1,1]],"caption":"Sex chromosomes of the children of one mother (XX) and one father (XY).","why":"Each box takes one chromosome from the egg (top) and one from the sperm (side). A box with two X chromosomes is a girl (XX). A box with an X and a Y is a boy (XY)."}
   ]},
 
  {id:"variation",st:2,title:"Variation and mutation",spec:"4.6.2.1",needs:["dna"],key:["Differences in the characteristics of individuals in a population are called <b>variation</b>. It may be due to: the <b>genes</b> they inherited (genetic causes); the conditions in which they developed (<b>environmental</b> causes); or a <b>combination</b> of both.","There is usually extensive genetic variation within a population of a species.","All variants arise from <b>mutations</b> – changes to DNA. Mutations occur continuously. Most have <b>no effect</b> on the phenotype; some influence it; very few determine it.","Very rarely, a mutation leads to a new phenotype. If it suits an environmental change, it can lead to a relatively rapid change in the species."],gate:"Without variation there is nothing for natural selection to select.",
@@ -6053,8 +6054,8 @@ function pairLines(f){var P=f&&$(".pairs",f);if(!P)return;var sv=$(".plines",P);
    if(L.cur.done===q.pairs.length)setTimeout(function(){var c=$("#act");if(c&&c.textContent==="Check")c.click();},250);}
   else{L.cur.miss++;[a,b].forEach(function(x){x.classList.add("bad");setTimeout(function(){x.classList.remove("bad");},450);});}});}
 // Build-it Punnett square (question type "square"): shares the tap-to-fill builder with the A-level lessons.
-function sqCfg(q){return {genes:q.genes,top:q.top,side:q.side,given:q.given||[],caption:q.caption||""};}
-function sqHTML(q){L.cur.sq={cross:{}};return '<p class="hint">Press a box to choose its genotype. Press again to change it. Write the capital letter first.</p><div id="sqhost"></div>';}
+function sqCfg(q){return {genes:q.genes,mode:q.mode,allele:q.allele,top:q.top,side:q.side,given:q.given||[],caption:q.caption||""};}
+function sqHTML(q){L.cur.sq={cross:{}};return '<p class="hint">'+(q.mode==="sexdet"?'Press a box to choose its sex chromosomes. Press again to change it.':'Press a box to choose its genotype. Press again to change it. Write the capital letter first.')+'</p><div id="sqhost"></div>';}
 function wireSquare(q){var h=$("#sqhost");if(h&&window.ALevelCross)h.appendChild(ALevelCross.square(sqCfg(q),L.cur.sq,function(){var m=$("#msg");if(m)m.textContent="";},false));}
 function sqCheck(q){
  var cfg=sqCfg(q),m=ALevelCross.mark(cfg,L.cur.sq.cross);
@@ -6064,6 +6065,7 @@ function sqCheck(q){
  if(m.correct)return {ok:true,head:""};
  var seen={};m.wrong.forEach(function(k){seen[k.split("-").slice(0,2).join("-")]=1;});
  var n=Object.keys(seen).length,p=m.wrong[0].split("-");
+ if(q.mode)return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+ALevelCross.name(cfg,q.side[+p[0]])+" and the column for "+ALevelCross.name(cfg,q.top[+p[1]])+", take one sex chromosome from the row and one from the column."};
  return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+q.side[+p[0]]+" and the column for "+q.top[+p[1]]+", take one allele from the row and one from the column. Write the capital letter first."};
 }
 function sqAnswer(q){return '<p><strong>The completed Punnett square:</strong></p>'+ALevelCross.table(sqCfg(q));}

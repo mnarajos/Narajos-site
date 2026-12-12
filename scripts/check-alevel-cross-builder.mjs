@@ -73,6 +73,40 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
   }
+  // Sex linkage: gametes Xᴴ, Xʰ and Y, with boxes that can be XX or XY.
+  for (const width of [320, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(`${base}/alevel/#catchup-a7-sexlink`);
+    const host = page.locator('.al-catchup-journey');
+    await host.getByRole('button', { name: /^(See worked example|Start step by step)$/ }).click();
+    const kinds = await page.evaluate(() => window.ALevelTeachingFamilies.a7pedigree.checks.map(c => c.kind));
+    for (let i = 0; i < kinds.indexOf('square'); i++) await host.getByRole('button', { name: 'Next step' }).click();
+    const box = host.locator('.al-step-check');
+    const picks = box.locator('.gen-pick');
+    assert.equal(await picks.count(), 4, 'four empty boxes');
+    assert.match(await box.locator('.gen-legend').innerText(), /Dominant allele XH.*recessive allele Xh/);
+    assert.match(await picks.first().getAttribute('aria-label'), /Row Xʰ, column Xᴴ: empty/);
+    await box.getByRole('button', { name: 'Check', exact: true }).click();
+    assert.match(await box.locator('[role=status]').innerText(), /Fill every box/);
+    // The five choices in turn (innerText shows superscripts as plain letters).
+    const seen = [];
+    for (let n = 0; n < 5; n++) { await picks.first().click(); seen.push((await picks.first().innerText()).replace(/\s/g, '')); }
+    assert.deepEqual(seen, ['XHXH', 'XHXh', 'XhXh', 'XHY', 'XhY']);
+    // All four boxes wrong (XʰXʰ), then right: carriers (XᴴXʰ) in the top row, sons (XᴴY) in the bottom row.
+    const cycleTo = async (pick, text) => { for (let n = 0; n < 7 && (await pick.innerText()).replace(/[\s✗]/g, '') !== text; n++) await pick.click(); };
+    for (let k = 0; k < 4; k++) await cycleTo(picks.nth(k), 'XhXh');
+    await box.getByRole('button', { name: 'Check', exact: true }).click();
+    assert.match(await box.locator('[role=status]').innerText(), /marked ✗/);
+    assert.equal(await box.locator('.gen-wrong').count(), 4);
+    for (const [k, text] of [[0, 'XHXh'], [1, 'XHXh'], [2, 'XHY'], [3, 'XHY']]) await cycleTo(picks.nth(k), text);
+    await box.getByRole('button', { name: /^(Check|Try again)$/ }).click();
+    assert.match(await box.locator('[role=status]').innerText(), /carriers|XᴴXʰ/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `sex-linked reflow at ${width}px`);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
   console.log('A-level cross builder: empty, wrong and right squares verified at phone and desktop widths.');
 } finally {
   await browser?.close();

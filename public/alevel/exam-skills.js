@@ -596,8 +596,12 @@
           saved.crossWrong = result.wrong;
           if (!correct) {
             const [i, j, g] = result.wrong[0].split("-").map(Number);
-            feedback = "Check the boxes marked ✗. For example, the box in row " + c.side[i] + " and column " + c.top[j] +
-              " takes " + c.side[i][g] + " from the row and " + c.top[j][g] + " from the column, with the capital letter first.";
+            const name = token => window.ALevelCross.name(c, token);
+            feedback = c.mode
+              ? "Check the boxes marked ✗. For example, the box in row " + name(c.side[i]) + " and column " + name(c.top[j]) +
+                " takes one chromosome from the row and one from the column."
+              : "Check the boxes marked ✗. For example, the box in row " + c.side[i] + " and column " + c.top[j] +
+                " takes " + c.side[i][g] + " from the row and " + c.top[j][g] + " from the column, with the capital letter first.";
           }
         } else {
           const raw = form.elements.number.value;
