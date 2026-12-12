@@ -57,7 +57,7 @@ try {
     }
     async function leaveCards() {
       await activate(link(/Leave flashcards/));
-      await page.locator('#site-leave-confirm').press('Enter');
+      assert.equal(await page.locator('.navleave-overlay').count(),0,'No leave box: the deck is saved');
     }
     await page.goto(base+'/');
     await activate(page.locator('main a[href="/alevel/"]'));

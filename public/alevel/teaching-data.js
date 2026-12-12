@@ -2252,7 +2252,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     model: [
       "",
       "Epistasis is when one gene affects, often masks, the expression of a different gene. It often happens when two genes control steps in the same pathway.",
-      "In this animal, gene E codes for an enzyme that makes pigment. ee makes no enzyme, so no pigment: the animal is white. Gene B sets the pigment colour: B_ black, bb brown.",
+      "In this animal, gene E codes for an enzyme that makes pigment. ee makes no enzyme, so no pigment: the animal is white. Gene B sets the pigment colour: B_ is black and bb is brown. B_ means BB or Bb: the dash stands for either allele.",
       "EeBb × EeBb gives the usual four classes out of 16: 9 E_B_, 3 E_bb, 3 eeB_ and 1 eebb. The _ means either allele.",
       "Both ee classes are white, whatever gene B is, so they join together: 3 + 1 = 4. The ratio becomes 9 black : 3 brown : 4 white.",
       "Sometimes a dominant allele masks the other gene. If any W makes a squash white, W_Y_ and W_yy are both white: 9 + 3 = 12. The ratio becomes 12 white : 3 yellow : 1 green.",
@@ -2986,7 +2986,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "model": [
       "",
-      "Gross primary production (GPP) is the chemical energy store in the biomass that producers make by photosynthesis. Producers use some of it in respiration (R). What is left is net primary production: NPP = GPP − R.",
+      "Gross primary production (GPP) is the chemical energy store in the biomass that producers make by photosynthesis. Producers use some of it in respiration (R). What is left is net primary production: NPP = GPP − R. Production is a rate: energy stored per square metre of ground in one year, written kJ m⁻² year⁻¹.",
       "Consumers do not photosynthesise. For a consumer, N = I − (F + R). I is the chemical energy in the food it takes in. F is the energy lost in faeces and urine. R is the energy lost in respiration. N is the net production of the consumer.",
       "Only the net production of one trophic level is stored in biomass that the next level can eat. So the energy available to primary consumers is the producers' NPP, not their GPP.",
       "Percentage efficiency of energy transfer = (net production of a trophic level ÷ net production of the level before) × 100.",
@@ -3764,25 +3764,25 @@ Object.assign(window.ALevelTeachingFamilies, {
       {
         "label": "Check of earlier learning",
         "kind": "choice",
-        "prompt": "A woodlouse is placed in a dry chamber. It moves around quickly and settles in a damp corner. What is a likely reason it ends up in the damp corner?",
+        "prompt": "What is a stimulus?",
         "options": [
           [
-            "It moves more slowly in damp air, so it stays there",
+            "A change in the environment that an organism detects",
             ""
           ],
           [
-            "Its legs only work in damp air",
-            "Woodlice can move in dry air. They move faster there."
+            "A movement made by a muscle",
+            "That is a response. A stimulus is the change that triggers it."
           ],
           [
-            "Damp air pulls it towards the corner",
-            "Nothing pulls the woodlouse. It changes how it moves in response to the conditions."
+            "A chemical made by a gland",
+            "That describes a hormone."
           ]
         ],
         "answer": 0,
-        "why": "Woodlice move faster in dry air and slower in damp air, so they tend to stay in damp places.",
+        "why": "A stimulus is a change in the environment that an organism detects. The organism then responds to it.",
         "hints": [
-          "How does a woodlouse move differently in dry and in damp air?"
+          "Is it the change, or what the organism does about it?"
         ]
       },
       {
