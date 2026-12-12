@@ -145,6 +145,93 @@
     "Taking material into a cell inside a vesicle formed from the membrane is endocytosis. Exocytosis releases material by vesicles fusing with the membrane.",
     "Is the material entering or leaving the cell?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-dna-copy-transfer",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A DNA molecule is copied before a body cell divides. Explain how the original strands help preserve the base sequence in the resulting molecules.",
+  "markPoints": [
+    "The original strands separate and each acts as a template for a new strand.",
+    "Complementary pairing, A with T and C with G, determines the bases added to each new strand.",
+    "Each resulting molecule has an original strand and a new complementary strand, preserving the information for daughter cells."
+  ],
+  "model": "Each original strand guides a new partner. A pairs with T and C with G, so the existing order determines the new bases. Each resulting molecule contains an original strand and a complementary new strand, allowing the information to pass to daughter cells.",
+  "explain": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "markNotes": [
+    {
+      "accept": [
+        "Each separated existing strand is a template."
+      ],
+      "notEnough": [
+        "DNA doubles, without explaining the template."
+      ]
+    },
+    {
+      "accept": [
+        "A–T and C–G select the partners at corresponding positions."
+      ],
+      "notEnough": [
+        "Any bases join at random."
+      ]
+    },
+    {
+      "accept": [
+        "One existing and one new complementary strand form each molecule."
+      ],
+      "notEnough": [
+        "Both original strands are discarded."
+      ]
+    }
+  ],
+  "misconception": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-genome-reference-use",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "markPoints": [
+    "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
+    "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
+  ],
+  "model": "The reference provides a comparison that can help researchers investigate a gene associated with the condition. Finding a sequence difference is not a test showing that a treatment works; suitability needs further evidence and people differ.",
+  "explain": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "markNotes": [
+    {
+      "accept": [
+        "Comparison with a reference supports investigation of relevant sequences or genes."
+      ],
+      "notEnough": [
+        "It helps research, without describing any use."
+      ]
+    },
+    {
+      "accept": [
+        "An association or comparison is not evidence that a treatment works."
+      ],
+      "notEnough": [
+        "Everyone has the same DNA, so the treatment must work."
+      ]
+    }
+  ],
+  "misconception": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.1.5 cell division
   Q("div-meiosis-count", "1.1.5", "core", "A human cell with 46 chromosomes divides by meiosis. How many chromosomes are in each cell produced?",
     ["92", "23", "46", "12"], 1,

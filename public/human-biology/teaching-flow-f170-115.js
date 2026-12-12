@@ -188,3 +188,13 @@
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
 })();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.5.dna"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-dna-copy-transfer", "Apply: DNA copying"]];
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.5.dna"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-genome-reference-use", "Apply: genome-reference evidence"]];
+})();
