@@ -35,6 +35,22 @@
       "Identify the problem and the goal before comparing treatments.",
       ["What does a treatment need to achieve?"], "Read the first paragraph and the diagram.");
 
+    const koch = mc("koch-carrier", "Interpret", "A bacterium associated with illness is also found in some healthy people. What does this mean for the first of Koch's postulates?", 1,
+      "Healthy carriage challenges the postulate; the bacterium could still contribute to disease.",
+      [["The bacterium cannot be associated with disease.", "Some people can carry a pathogen without symptoms."],
+       ["Its presence alone proves the cause of illness in every person.", "Presence alone does not establish causation in each case."],
+       ["Healthy carriers must immediately develop the same illness.", "Carriage can occur without symptoms."]],
+      "The first postulate expects absence from healthy hosts. Asymptomatic carriage is a limitation, not proof that the organism cannot cause disease; assess other evidence.",
+      ["Can a person carry a pathogen without symptoms?"], "Review the postulates and their limitations.");
+
+    const resistance = mc("resistance-selection", "Apply", "A population includes a few bacteria with resistance before an antibiotic is used. Susceptible bacteria are killed, while resistant bacteria survive and multiply. What has happened?", 2,
+      "The antibiotic has selected bacteria already able to resist it.",
+      [["The person's body has become resistant to the antibiotic.", "Resistance here is a property of the bacteria."],
+       ["The antibiotic made every bacterium acquire the same resistance gene.", "The resistant bacteria were already present."],
+       ["The resistant bacteria were all killed by the antibiotic.", "The case says they survived and multiplied."]],
+      "The antibiotic killed susceptible bacteria, leaving resistant bacteria more likely to reproduce. The proportion of resistant bacteria can increase.",
+      ["Which bacteria were already present and which survived?"], "Review the explanation of resistance.");
+
     const set1 = [
       mc("supportive", "Apply", "A treatment manages effects or helps recovery without aiming to resolve the condition. Which type is it?", 0,
         "Supportive care.",
@@ -86,6 +102,10 @@
       { type: "ask", id: "goal", q: goal },
       { type: "input", key: "choice", heading: "Choosing between mechanisms", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "choice", heading: "Weigh the mechanism and the risk", reteachInput: "choice", qs: set1 },
+      { type: "input", key: "resistance", heading: "Antibiotics and resistance", paragraphs: [lesson.explain[2]] },
+      { type: "ask", id: "resistance-selection", q: resistance },
+      { type: "input", key: "koch", heading: "Investigate a possible microbial cause", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "koch-carrier", q: koch },
       { type: "input", key: "worked", heading: lesson.modelTitle || "Compare immobilisation with surgical fixation", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
