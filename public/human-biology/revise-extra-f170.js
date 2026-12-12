@@ -207,6 +207,45 @@
     "Cartilage has a firm but flexible matrix, which cushions the joint and gives smooth surfaces that reduce friction.",
     "Compare cartilage with bone.");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-culture-maintenance-needs",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.2.3",
+  "catchup": "1.2.3",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Suggest two maintenance changes and explain how each could help continued growth.",
+  "markPoints": [
+    "Transfer some cells to another suitable vessel or provide additional suitable growth surface, reducing crowding.",
+    "Supply suitable fresh medium to replenish nutrients; replacement also helps remove accumulated waste."
+  ],
+  "model": "Subculture some cells into a suitable fresh vessel to provide more growth space. Replace the medium appropriately to replenish nutrients and help remove waste. Conditions and handling must still suit the cells.",
+  "explain": "Connect each change to a stated need. Accept an equivalent way of providing suitable growth space and nutrient supply; a detailed laboratory protocol or fixed schedule is not required.",
+  "markNotes": [
+    {
+      "accept": [
+        "Passage or transfer some cells to provide more space."
+      ],
+      "notEnough": [
+        "Move the vessel, without providing more growth space."
+      ]
+    },
+    {
+      "accept": [
+        "Refresh suitable medium to replace used nutrients."
+      ],
+      "notEnough": [
+        "Add any liquid, without suitable nutrients."
+      ]
+    }
+  ],
+  "misconception": "Connect each change to a stated need. Accept an equivalent way of providing suitable growth space and nutrient supply; a detailed laboratory protocol or fixed schedule is not required.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.2.3 cultures and organoids
   Q("cul-aseptic", "1.2.3", "core", "Why is aseptic technique used when growing human cells in culture?",
     ["To make the cells divide faster in the culture", "To stop microorganisms contaminating the culture", "To turn the cells into a small organoid in the dish", "To supply the cells with nutrients and oxygen"], 1,
