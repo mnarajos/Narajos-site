@@ -94,6 +94,52 @@ physical phone, and bypassed the execution proxy's certificate error. No lasting
 learning gain or verified assignment duration is claimed. The objective-level
 provision audit remains open; do not mark the programme complete from this table.
 
+## Next scoped priority · community diversity evidence (12 December)
+
+**P2: sustained community-diversity interpretation, 7401/7402 §3.4.6.**
+Bounded source and rendered review on `abf885e9`, with the glucose package
+preserved on dependent branch `codex/biodiversity-evidence`. Do not implement
+another overlapping A-level-page package until #606 and the support-layout
+repair #478 have been safely integrated or otherwise sequenced.
+
+- **Preserve:** `#catchup-a4-biodiv` explicitly teaches richness, abundance,
+  the specified index and farming/conservation, with a useful richness/evenness
+  figure. `#practice-indiv` already provides a complete worked calculation,
+  including each n(n − 1), followed by graded independent calculations. Do not
+  author another basic index calculator or claim this reasoning is absent.
+- **Refine:** connect that existing mathematical modelling from the relevant
+  Learn context. The current teaching renders the same richness/evenness visual
+  twice; remove only the redundant instance when touching this sequence,
+  preserving the maintained figure and its explanation.
+- **Extend:** the inspected `biodiv` bank has definitions, several fixed/generated
+  calculations, formula construction and evenness comparisons; `ctx4` adds
+  two snail calculations, while `traps4` contrasts richness and index. Preserve
+  these. The direct Challenge is a development state, and these inspected
+  resources do not supply a sustained multi-community sampling/conservation
+  argument. Add a short progressive sequence that joins calculation,
+  interpretation, sampling assumptions and a justified management decision.
+- **Independent Practice gap:** the existing transect assignment evaluates
+  access barriers and one plant's cover; population evidence evaluates allele
+  frequencies and competing mechanisms; productivity evidence evaluates energy
+  budgets, animal housing and crop production. None of these is a coherent
+  assignment on multi-species community diversity. Reuse their relevant
+  teaching links and RP12 sampling, rather than replacing them. A fresh
+  multi-species assignment should compare richness and abundance distributions,
+  calculate the specified index, distinguish samples from full communities,
+  evaluate independent replication and weigh crop production against
+  conservation. Time remains an estimated 25–45 minutes.
+
+Authority: the current [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms)
+requires calculating and interpreting d = N(N − 1) / Σn(n − 1), and balancing
+conservation and farming. Assessment references need checking before authoring
+new tasks. Do not silently substitute a different Simpson index, claim a value
+is bounded by species richness, infer statistical significance from two indices,
+or treat within-plot quadrats as independent management replicates. Counts and
+sampling units must be explicit; label invented data simulated. This is a
+bounded P2 finding for an integrated evidence objective, not a claim that the
+whole topic or all its teaching is missing. No new learning content has been
+implemented by this register entry.
+
 ## Rules and evidence
 
 - Assess Learn (L), Challenge-demand learning (C), and a separately assignable,
