@@ -128,7 +128,7 @@
 
   lesson.flow = [
     {type: "ask", id: "pre", heading: "Check your prior understanding", q: pre},
-    {type: "input", key: "chrom", visual: true, heading: "Interphase and chromosomes", paragraphs: [interphase], explain: [0]},
+    {type: "input", key: "chrom", visual: true, prior: true, heading: "Interphase and chromosomes", paragraphs: [interphase], explain: [0]},
     {type: "ask", id: "chrom", q: chromosome},
     {type: "set", id: "count", heading: "Count chromosomes and DNA", reteachInput: "chrom", qs: count},
     {type: "input", key: "mitosis", heading: "Mitosis", explain: [1]},
@@ -139,6 +139,51 @@
     {type: "set", id: "marrow", heading: "Cells that divide, and cells that cannot", reteachInput: "cyto", qs: marrow},
     {type: "set", id: "recap", heading: "Check the lesson", qs: recap},
     {type: "ask", id: "apply", heading: "Try it yourself", q: apply}
+  ];
+  delete lesson.activate;
+  lesson.skipModelTeachingDiagram = true;
+})();
+
+/* DNA foundations: keep the existing staged-check ids when placing teaching and practice on
+   one page. The main division lesson above retains every existing flow and question key. */
+(function () {
+  "use strict";
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.5.dna"];
+  const T = window.KeystoneHumanTeaching;
+  if (!lesson || !T) return;
+  const choice = (id, label, prompt, answer, options, explanation, hints, reteach) =>
+    Object.assign(T.choice(prompt, answer, options, explanation, hints), {id, label, reteach});
+  const gene = choice("gene-context", "Apply",
+    "A researcher compares a DNA sequence carrying information for one protein with a person's complete DNA set. Which description distinguishes them?", 2,
+    [["The sequence is a genome; the complete set is one gene.", "This reverses the scale: a gene is a sequence within the genome."],
+     ["Both are genes, because both contain DNA bases.", "Containing bases does not make the complete DNA set a single gene."],
+     ["The sequence is a gene; the complete set is the genome.", ""],
+     ["The complete set contains only genes, with no other DNA.", "The genome also includes DNA outside genes."]],
+    "A gene carries information for a functional product, such as this protein. The genome is the complete DNA set and includes genes and other DNA.",
+    ["Compare a sequence carrying one set of instructions with the complete set."],
+    "Return to the paragraph distinguishing genes from the genome.");
+  const project = Object.assign(T.written(
+    "A team uses the human reference genome to investigate a condition. Explain one way the reference can help, and why having a reference does not guarantee a treatment for every person with the condition.",
+    ["The reference supports comparisons that help locate or investigate genes associated with the condition.",
+     "Understanding an association can support research into tests or treatments, but does not itself demonstrate a successful treatment.",
+     "People's DNA and other influences on health vary; a reference is not an identical genome shared by everyone."],
+    "Comparing sequences with a reference can help researchers investigate genes associated with a condition. This is a starting point for research: it does not establish that a proposed treatment works or is suitable for every person. Accept another relevant use of the reference, linked to a sound limitation; all three illustrative points are not compulsory.",
+    ["Distinguish a research resource from evidence that a treatment works."]),
+    {id: "project-context", label: "Explain", reteach: "Return to the paragraph on what the Human Genome Project provides and what it cannot guarantee."});
+  Object.assign(lesson.guided, {id: "guided", label: "Apply", reteach: "Match each base with its complementary partner using the worked example."});
+  Object.assign(lesson.apply, {id: "apply", label: "Explain", reteach: "Trace how each original strand guides a new complementary strand."});
+  Object.assign(lesson.followup, {id: "followup", label: "Link", reteach: "Follow one original strand into a copied DNA molecule."});
+  lesson.flow = [
+    {type: "input", key: "pairing", heading: "How are the strands joined?", explain: [0, 1]},
+    {type: "input", key: "template-model", heading: lesson.modelTitle, paragraphs: lesson.model},
+    {type: "ask", id: "guided", q: lesson.guided},
+    {type: "input", key: "gene-genome", heading: "A gene within a genome", explain: [2]},
+    {type: "ask", id: "gene-context", q: gene},
+    {type: "input", key: "copying", heading: "How does pairing preserve information?", explain: [3]},
+    {type: "ask", id: "apply", heading: "Explain it independently", q: lesson.apply},
+    {type: "ask", id: "followup", q: lesson.followup},
+    {type: "input", key: "genome-project", heading: "What can a reference genome help us do?", explain: [4]},
+    {type: "ask", id: "project-context", heading: "Use the idea in research", q: project}
   ];
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;

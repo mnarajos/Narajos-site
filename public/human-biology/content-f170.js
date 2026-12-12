@@ -323,7 +323,7 @@ window.KeystoneHumanData={
               "q": "Distinguish a gene from a genome.",
               "a": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA.",
               "aliases": [],
-              "explain": "A genome includes genes and other DNA. Some gene products are functional RNA molecules rather than proteins."
+              "explain": "A genome includes genes and other DNA. A gene is part of the genome, not a separate complete set of DNA."
             },
             {
               "id": "1.1.5-10",

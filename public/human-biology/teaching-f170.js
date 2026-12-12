@@ -829,9 +829,9 @@ window.KeystoneHumanLessons = {
         "Before cell division the strands separate. Each existing strand acts as a template: complementary bases are used to make a new strand alongside it. Each resulting DNA molecule contains an existing strand and a new strand, allowing genetic information to be passed to new cells and, through gametes, to the next generation.",
         "The Human Genome Project produced a reference human DNA sequence for research. Comparing DNA with a reference helps scientists investigate genes associated with conditions and can support the development of tests or treatments. A reference does not mean every person has an identical genome or that DNA alone predicts every aspect of health."
       ],
-      explainDiagrams: {1:[{src:"/human-biology/f170-dna-pairing.svg",width:360,height:300,compact:true,
+      explainDiagrams: {1:[{src:"/human-biology/f170-dna-pairing.svg",width:360,height:260,compact:true,
         alt:"Flattened DNA model: sugar–phosphate backbones are on the outside. The paired bases from top to bottom are A opposite T, C opposite G, T opposite A, and G opposite C. Dotted links represent hydrogen bonds without showing their number. Twist and strand directions are omitted.",
-        caption:"Read across the model to compare each pair. The backbone line stands for repeating sugar and phosphate units; the drawing does not show the helix or strand directions."}]},
+        caption:"Read across the model to compare each pair. The backbone line stands for repeating sugar and phosphate units. Dotted links represent hydrogen bonds without showing their number. The helix and strand directions are omitted."}]},
       modelTitle: "Use one strand as a template",
       model: [
         "Imagine three bases on one strand, read from top to bottom: A, G, T.",
@@ -839,14 +839,14 @@ window.KeystoneHumanLessons = {
         "The pairing rule selects a complementary partner for each position. During copying, each original strand can guide the construction of a new complementary strand."
       ],
       guided: choice("One DNA strand has the bases T, C, A from top to bottom. Which partners pair with them in that same order?", 1,
-        [["T, G, A", "C pairs with G, but check the partner of each A and T as well."], ["A, G, T", ""], ["A, C, T", "A pairs with T, but C pairs with G rather than C."]],
+        [["T, G, A", "C pairs with G, but check the partner of each A and T as well."], ["A, G, T", ""], ["A, C, T", "A pairs with T, but C pairs with G rather than C."], ["T, C, A", "Repeating the existing strand does not give its complementary partner. Match each base across."]],
         "T pairs with A, C with G and A with T. Match each position in the order shown.", ["Match one base at a time across the two strands."]),
       apply: written("Before a cell divides, its two DNA strands separate. Explain how complementary base pairing helps genetic information to be copied into two DNA molecules.",
         ["Each existing strand acts as a template.", "A pairs with T and C pairs with G, determining the order of bases in a new strand.", "A complementary new strand is made alongside each original strand, so the information can be passed to the new cells."],
         "Each original strand guides the order of its new partner: A pairs with T and C with G. The two resulting DNA molecules each contain an original strand and a new complementary strand, allowing the information to be passed to daughter cells.",
         ["What determines the base added opposite each position on an existing strand?"]),
       followup: choice("After DNA has been copied, which describes each resulting molecule?", 0,
-        [["One original strand and one new complementary strand.", ""], ["Two original strands, with no newly made strands.", "The original strands separate and each guides a new strand."], ["Two new strands, with both original strands discarded.", "Each original strand remains in one of the resulting molecules."]],
+        [["One original strand and one new complementary strand.", ""], ["Two original strands, with no newly made strands.", "The original strands separate and each guides a new strand."], ["Two new strands, with both original strands discarded.", "Each original strand remains in one of the resulting molecules."], ["One strand only, because the original molecule has split in two.", "A new complementary strand is built alongside each existing strand, restoring two strands per molecule."]],
         "Each original strand acts as a template for a new partner; the original strands are not discarded."),
       practice: false,
       further: [["cards/1.1.5","Recall DNA and cell-division ideas"],["catchup/f170/1.1.5","Trace chromosomes through mitosis"]]
