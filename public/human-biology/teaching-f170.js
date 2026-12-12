@@ -52,6 +52,47 @@ window.KeystoneHumanLessons = {
     "Nephron", "BY-SA 3.0", 479, 590, "A pale central lumen is edged by several layers of cells. Fine dark profiles project into the lumen.");
 
   Object.assign(window.KeystoneHumanLessons, {
+    "f170/4.1.5": {
+      revision: 1,
+      goal: "Use viral structures and host dependence to explain how virus particles can be produced.",
+      activate: ["What does a ribosome do?", "A ribosome joins amino acids to make a polypeptide. Viruses do not have their own ribosomes."],
+      explain: [
+        "A virus particle is not a cell. It contains genetic material, either DNA or RNA, surrounded by a protein coat called a capsid. Some viruses also have a lipid envelope. In some enveloped viruses, glycoprotein spikes help the virus attach to suitable molecules on a host cell. Viral structures vary: not every virus has an envelope or the same spikes.",
+        "Most viruses are smaller than bacteria, although the size ranges can overlap. Compare stated measurements or scale bars when deciding how large particular examples are; pictures drawn at different scales cannot be compared directly.",
+        "Viruses lack ribosomes and do not carry out independent cellular metabolism, so they are not classified as living cells. A virus needs a suitable living host cell to produce new particles. Viral genetic information directs production of viral components; the host's ribosomes make viral proteins. Viral components are assembled into new particles, which can leave the cell. Details vary between viruses.",
+        "A bacteriophage is a virus that infects bacteria. In the tailed example shown, genetic material is enclosed in the capsid head. Tail structures attach to a suitable bacterium and help deliver the genome into it. Not every bacteriophage has the same shape."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/virus-particle.svg",width:280,height:300,compact:true,
+          alt:"A labelled schematic of one enveloped virus: surface spikes surround an outer envelope, with a protein capsid and genetic material inside.",
+          caption:"Locate the genetic material, capsid, envelope and spikes in this example. Envelopes and the structures on them vary between viruses."}],
+        3: [{src:"/human-biology/bacteriophage.svg",width:280,height:300,compact:true,
+          alt:"A schematic tailed bacteriophage has a capsid head and tail above a bacterial cell; an arrow indicates genome delivery into the bacterium.",
+          caption:"Follow the genome from the capsid head towards the bacterial cell. This is one type of bacteriophage, not a scale drawing."}]
+      },
+      compare: {caption:"Compare a virus particle with a bacterium",head:["Feature","Virus particle","Bacterium"],rows:[
+        ["Organisation","Not a cell; contains a genome and protein capsid","A cell with cytoplasm, a cell membrane and ribosomes"],
+        ["Making proteins","Uses ribosomes in a suitable host cell","Uses its own ribosomes"],
+        ["Producing more","New particles are made using a suitable host cell","A bacterial cell can divide when conditions allow"]
+      ]},
+      modelTitle: "Trace what happens after entry",
+      model: [
+        "In this example, viral genetic information enters a suitable cell. It supplies instructions for viral components, but the particle has no ribosomes of its own.",
+        "Host-cell ribosomes make viral proteins, including capsid proteins. Copies of the genome and viral components can be assembled into new particles.",
+        "If capsid proteins are unavailable, genome copies alone cannot form complete particles in this example. The evidence does not by itself identify why the proteins are missing."
+      ],
+      guided: choice("A virus has entered a cell and its genome is copied, but capsid proteins are unavailable. Which later event is most directly affected?", 1,
+        [["The earlier attachment of the original particle.", "Attachment happened before the stated observations."], ["Assembly of complete new virus particles.", ""], ["The original genome entering the cell.", "Its entry is already given in the question."]],
+        "Capsid proteins are needed to form the protein coat of new particles. The observations do not identify the cause of the protein shortage.", ["Separate an earlier event from a later step that needs the missing component."]),
+      apply: written("A tailed phage's attachment fibres are damaged. Its capsid and genome remain intact. Explain why fewer new phages may be produced when it is mixed with suitable bacteria.",
+        ["Damaged fibres can reduce attachment to the bacterial surface.", "Less viral genetic material may enter bacterial cells.", "Fewer infections can mean fewer host cells making components for new phage particles."],
+        "An intact genome still needs to reach a suitable host. Reduced attachment can limit delivery and therefore the production of new particles. This predicts a possible reduction, not necessarily complete prevention.",
+        ["Trace what the damaged surface structures normally do before the genome can be used."]),
+      followup: choice("A second phage variant binds bacterial cells, but tests find no viral genetic material inside them. Which conclusion best fits?", 0,
+        [["Attachment can occur even when genome delivery is unsuccessful.", ""], ["The phage was unable to recognise and bind the bacterial cells.", "Binding was observed, even though viral genetic material was not detected inside."], ["Complete new phage particles have already been released.", "The finding concerns material inside cells; it does not show that new particles were produced or released."]],
+        "Binding and delivery are separate steps. Attachment alone does not establish that a viral genome entered a cell.", ["Compare the observed binding with the result from inside the cells."]),
+      further: [["challenge/f170/p-micro-virus", "Practise viral dependence on host cells"]]
+    },
     "f170/1.1.2.counting": {
       revision: 1,
       goal: "Compare how a haemocytometer and a Coulter counter obtain a cell count and choose a method for a stated purpose.",
@@ -86,8 +127,8 @@ window.KeystoneHumanLessons = {
       activate: ["What do ribosomes make?", "They join amino acids into a polypeptide. Some ribosomes are attached to the rough endoplasmic reticulum (RER)."],
       explain: [
         "The nuclear envelope surrounds most of the cell’s DNA. Its pores allow selected molecules, such as messenger RNA and ribosome subunits, to pass into the cytoplasm. The nucleolus is a region inside the nucleus where ribosomal RNA is made and ribosome subunits are assembled.",
-        "Mitochondria supply much of the ATP for cell processes. Their own DNA specifies a small fraction of their proteins. Most mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported. Nuclear gene expression can therefore affect ATP supply even if mitochondrial DNA is unchanged.",
-        "Rough ER has ribosomes on its cytoplasmic surface and receives many proteins made for secretion. Smooth ER lacks these attached ribosomes and makes many lipids. Cytoplasmic ribosomes in human cells are 80S. Typical bacterial ribosomes are 70S. The S values describe sedimentation behaviour. Human mitochondrial ribosomes differ from both.",
+        "Mitochondria have an inner membrane folded into cristae, providing a large surface for aerobic ATP production. ATP supplies energy for processes including protein synthesis, vesicle transport and activities in the nucleus such as making RNA. Mitochondria contain their own ribosomes, which make some mitochondrial proteins using instructions in mitochondrial DNA. Some of these proteins form part of the machinery for aerobic respiration. Most mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported. Nuclear gene expression can therefore affect ATP supply even if mitochondrial DNA is unchanged.",
+        "Rough and smooth ER are connected membrane networks. Rough ER has ribosomes on its cytoplasmic surface and receives many proteins made for secretion. Smooth ER lacks these attached ribosomes and makes lipids, including phospholipids used in cell and organelle membranes. Membrane can form vesicles that transport materials. Cytoplasmic ribosomes in human cells are 80S. Typical bacterial ribosomes are 70S. The S values describe sedimentation behaviour. Human mitochondrial ribosomes differ from both.",
         "The Golgi modifies and sorts proteins. For example, it sends some hydrolytic enzymes towards lysosomes. A lysosome is a membrane-bound compartment where these enzymes work in acidic conditions to break down material, such as components of worn-out organelles."
       ],
       table: {caption: "Route of a secreted digestive enzyme", head: ["Structure", "What happens to the protein"], rows: [
@@ -135,6 +176,47 @@ window.KeystoneHumanLessons = {
       apply: choice("Two fictional samples contain rods of similar size. X has a single cell membrane and a thick peptidoglycan layer. Y has thin peptidoglycan between two membranes. Which interpretation is supported?",
         0, [["X usually stains purple and Y usually stains pink; the shared shape does not make their envelopes alike.", ""], ["Both should stain purple because both are rods.", "Gram staining depends on envelope structure rather than cell shape."], ["X usually stains pink because thick peptidoglycan makes it Gram-negative.", "Thick peptidoglycan favours retention of the purple stain in a typical Gram-positive envelope."]],
         "Use both observations about layers. Cell shape is a separate feature.")
+    },
+    "f170/4.2": {
+      revision: 1,
+      goal: "Explain distinct benefits of the gut microbiota and assess claims about interventions.",
+      activate: ["What is a microbiota?", "A community of microorganisms living at a particular site, such as the gut."],
+      explain: [
+        "Microbiota at different body sites can contain bacteria and fungi. Communities differ between sites and people. Some microorganisms are beneficial; others may be harmless in one situation but harmful in another.",
+        "Some gut bacteria make vitamins, including vitamin K. Resident microbes can also compete with potential pathogens for nutrients and space, making establishment harder. Some produce substances that inhibit or kill other microbes. These are different ways of limiting pathogens; neither guarantees protection from infection.",
+        "Some gut microbes ferment dietary fibre, producing substances such as butyrate that colon cells can use for energy. Microorganisms and their products also interact with the immune system and can help its development and responses. This does not mean every microbe or product will improve every immune response.",
+        "A probiotic food or product contains live microorganisms intended to provide a health benefit in an adequate amount. Some may survive passage through the gut and remain or grow for a time, adding microorganisms or changing the abundance of residents. A product might increase the variety detected if it adds a group not previously detected. Effects vary with the product, person and outcome measured; an increase is not guaranteed or necessarily lasting.",
+        "Faecal microbiota transplantation (FMT) transfers a community from screened donor material to a recipient's gut, sometimes by a rectal route. It is a clinical option for selected recurrent C. difficile infections. Donor screening reduces infection risks but cannot make them zero. Using FMT to treat obesity remains under investigation; it is not an established cure."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-microbiota-sites.svg",width:280,height:420,compact:true,alt:"A schematic body marks the mouth, skin, gut and genital tract as examples of sites with microbiota.",caption:"Communities vary between sites and people; the markers are examples, not measurements of microbial numbers."}],
+        1: [{src:"/human-biology/f170-microbiota-benefits.svg",width:280,height:395,compact:true,alt:"A schematic shows resident microbes competing with a pathogen for nutrients and space near the gut lining. A second panel shows a bacterium making a vitamin.",caption:"Compare competition with vitamin synthesis. The symbols do not show measured populations or a guarantee of protection."}],
+        2: [{src:"/human-biology/f170-microbial-metabolites.svg",width:280,height:385,compact:true,alt:"A schematic shows some microbes fermenting dietary fibre to make short-chain fatty acids such as butyrate. Colon cells can use butyrate for energy, and microbial products can influence immune responses.",caption:"Follow one example of a microbial product. The effects vary and not every microbe carries out this pathway."}],
+        4: [{src:"/human-biology/f170-microbiota-interventions.svg",width:280,height:480,compact:true,alt:"A schematic compares a probiotic containing live microbes with a faecal microbiota transplant using screened donor material. It identifies selected recurrent C. difficile infection as a clinical use and obesity as investigational.",caption:"Both approaches involve microorganisms, but their materials, evidence and clinical uses differ."}]
+      },
+      table: {caption:"Separate the contribution from the evidence",head:["Contribution or intervention","What it can mean"],rows:[
+        ["Competition","Residents use space or nutrients a pathogen might otherwise use."],
+        ["Inhibitory substances","Some residents make substances that inhibit or kill other microbes."],
+        ["Probiotic","A particular live-microbe product is intended to benefit health; check evidence for that product and outcome."],
+        ["FMT","A screened donor community is transferred; evidence and safety must be assessed for the intended condition."]
+      ]},
+      modelTitle:"What does a change in microbes establish?",
+      nodes:["Identify the observation", "Separate the health claim"],
+      model:[
+        "Imagine a study detects a greater variety of gut microbes after a particular probiotic food. This is an observation about the community in that study; it does not show that every probiotic has the same effect.",
+        "If the researchers did not assess a health outcome, the microbial observation alone cannot establish that people's health improved. To assess that claim, compare an appropriate health outcome with a suitable comparison group."
+      ],
+      guided: choice("In a laboratory, a resident gut bacterium releases a substance that kills a susceptible pathogen. Which mechanism is illustrated?",1,
+        [["Competition for space alone.","Competition concerns shared resources or space; the observation here is of a released substance."],["Direct inhibition or killing by a microbial product.",""],["Human cells producing antibodies.","The observation describes a substance released by a bacterium, not an antibody made by a human cell."]],
+        "A product of the resident bacterium kills the susceptible pathogen. This is distinct from competition for a limited resource."),
+      apply: written("After a fictional treatment, the numbers of two resident bacterial groups fall. One normally competes with a pathogen for nutrients; the other makes a substance that inhibits it. Explain two ways this change could make pathogen establishment more likely, and why infection is not certain.",
+        ["Less competition may leave more nutrients available to the pathogen.","Less of the inhibitory substance may allow more pathogen survival or growth.","Establishment or infection also depends on other conditions, so a greater likelihood is not a guarantee."],
+        "With fewer competitors, more nutrients may be available. With fewer producers, less inhibitory substance may be present, so the pathogen may survive or grow more readily. Other microbes and host defences still matter. Credit other linked, scientifically sound explanations; the change alone does not prove infection will occur.",
+        ["Trace each resident group's usual activity to a possible effect on the pathogen."]),
+      followup: choice("A resident bacterial group remains numerous but no longer produces its usual pathogen-inhibiting substance. What is a reasonable prediction?",1,
+        [["Pathogens must disappear because resident numbers are unchanged.","The resident count alone does not establish whether its inhibitory activity still occurs."],["A susceptible pathogen may survive more readily, although other factors still matter.",""],["Every pathogen will certainly cause infection.","A possible loss of inhibition does not make infection certain."]],
+        "The abundance of residents and the activity they perform are different observations. Loss of inhibition may allow a susceptible pathogen to survive more readily."),
+      further:[["challenge/f170/p-micro-microbiota","Practise evaluating microbiota claims"]]
     },
     "f170/4.1.4": {
       revision: 1,
@@ -620,7 +702,7 @@ window.KeystoneHumanLessons = {
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
       goal: "Use cell shape and connections to explain how three muscle tissues produce movement.",
-      explain: ["Actin and myosin filaments slide to generate force. In skeletal and cardiac muscle, repeating sarcomeres give the cells a banded appearance. The way cells are arranged affects where force is applied."],
+      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
       compare: {caption: "Three arrangements of contractile cells", head: ["Muscle", "Structure and consequence"], rows: [
         ["Skeletal", "Long, multinucleate striated fibres contain parallel myofibrils. Shortening along the fibres pulls on a tendon."],
         ["Cardiac", "Branched, striated cells meet at intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
@@ -630,7 +712,7 @@ window.KeystoneHumanLessons = {
       model: ["Imagine a ring of smooth muscle around a lumen. Shortening around the ring makes the lumen narrower.",
         "The absence of stripes does not mean these cells lack contractile proteins. It reflects how the filaments are organised."],
       guided: choice("A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 2,
-        [["It contains actin and myosin.", "Both tissues contain those filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
+        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
         "Striations occur in both. Look at the boundaries between cells.", ["Which feature links one cell to its neighbours?"]),
       apply: written("In an experimental strip of heart muscle, a single cell still shortens when directly stimulated. Electrical signals spread poorly across its junctions with neighbouring cells. Explain how the strip can produce a weaker coordinated contraction.",
         ["Direct stimulation shows that the cell can still generate force.", "Poor electrical coupling impairs excitation of neighbouring cells.", "Fewer cells contract together, reducing coordinated force."],

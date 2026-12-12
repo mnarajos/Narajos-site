@@ -98,6 +98,7 @@ function showHome(section){
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
  var h='<div class="k-wrap hb-overview"><section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section>';
  h+='<p><a href="/dictionary/?course=aaq">Science Dictionary</a></p>'+continueLearning()+unitLinks(units);
+ h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  h+='<p class="k-privacy-small">Your progress stays in this browser. <button class="k-local-reset" id="clear-human-bio" type="button">Clear progress on this device</button></p></div>';
  render(h);
@@ -164,7 +165,7 @@ function showFlashMenu(){
  var h=crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Active recall</div><h1>Flashcards</h1></div>';
  h+='<div class="k-mini-stats"><span><strong>'+st.due+'</strong> due today</span><span><strong>'+st.weak+'</strong> previously missed</span><span><strong>'+st.newCards+'</strong> new</span></div>';
  h+='<div class="k-action-grid"><a class="k-action teal" href="#cards/due"><span class="k-mini-symbol">↻</span><span><strong>Review due cards</strong><small>Spaced practice</small></span><span>›</span></a><a class="k-action orange" href="#cards/weak"><span class="k-mini-symbol">'+kIcon("alert")+'</span><span><strong>Weak cards</strong><small>Revisit errors</small></span><span>›</span></a><a class="k-action blue" href="#cards/new"><span class="k-mini-symbol">'+kIcon("layers")+'</span><span><strong>Learn new cards</strong><small>Try unfamiliar terms</small></span><span>›</span></a><a class="k-action purple" href="#cards/all"><span class="k-mini-symbol">▤</span><span><strong>Mixed revision</strong><small>Across F170</small></span><span>›</span></a></div>';
- if(f171Cards.length)h+='<p>'+link("flashcards/f171","Open F171 flashcards")+'</p>';
+ h+='<p>'+(f171Cards.length?link("flashcards/f171","Open F171 flashcards")+" ":"")+link("keyterms/f170","Key-term rounds: Timed, Reverse and Quick 2 minutes","primary")+'</p>';
  h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards")+'<p class="k-small-note">Type first, reveal, then self-assess equivalent scientific wording. Your review progress remains in this browser.</p>';
  render('<div class="k-wrap">'+h+'</div>');
 }
@@ -176,7 +177,7 @@ function showF171FlashMenu(){
   return '<h2 class="k-subhead">'+esc(title)+'</h2><div class="grid">'+links+'</div>';
  }).join("");
  const due=review.stats(f171Cards.map(c=>c.id)).due;
- render('<div class="k-wrap">'+crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F171 · Active recall</div><h1>F171 flashcards</h1><p>'+f171Cards.length+' focused cards across all five topic areas.</p></div><div class="actions">'+link("cards/f171","Mix these topics","primary")+(due?link("cards/f171-due","Review "+due+" due cards"):"")+link("flashcards","F170 flashcards")+'</div>'+groups+'</div>');
+ render('<div class="k-wrap">'+crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F171 · Active recall</div><h1>F171 flashcards</h1><p>'+f171Cards.length+' focused cards across all five topic areas.</p></div><div class="actions">'+link("cards/f171","Mix these topics","primary")+(due?link("cards/f171-due","Review "+due+" due cards"):"")+link("keyterms/f171","F171 key-term rounds")+link("flashcards","F170 flashcards")+'</div>'+groups+'</div>');
 }
 function showPracticeMenu(){
  var st=stats();
@@ -284,6 +285,7 @@ function runRoute(){
  }
  if(r==="knowledge"||r.startsWith("unit/")||r==="challenge"||r.startsWith("challenge/")||r.startsWith("revise/f170/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
  if(r==="topics"){showTopics();return;}
+ if(r==="keyterms"||r.startsWith("keyterms/")){if(window.KeystoneHumanKeyTerms)return window.KeystoneHumanKeyTerms.route(r,render);return notFound();}
  if(r==="flashcards"){showFlashMenu();return;}
  if(r==="flashcards/f171"){showF171FlashMenu();return;}
  if(r==="practice"){showPracticeMenu();return;}
@@ -301,6 +303,8 @@ function showLeave(callback,stay,reteachTo){
  var keep=document.getElementById("leave-stay"),go=document.getElementById("leave-confirm");
  if(window.KeystoneHumanChallenge?.isActive())window.KeystoneHumanChallenge.prepareLeave();
  var failed=window.KeystoneHumanChallenge?.isActive()&&window.KeystoneHumanChallenge.saveFailed();
+ // Work is saved as the pupil goes, so leaving needs no confirmation. Only warn when this device could not save.
+ if(!failed){modal.hidden=true;pending=null;active=null;if(window.KeystoneHumanChallenge){if(reteachTo)window.KeystoneHumanChallenge.prepareReteach(reteachTo);window.KeystoneHumanChallenge.pause();}if(callback)callback();return;}
  document.getElementById("leave-desc").textContent=failed
   ? "Your work could not be saved on this device. It may be lost if you leave or reload this page or close the tab."
   : "Your work is saved in this browser. You can resume from the Human Biology overview.";

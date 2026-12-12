@@ -29,6 +29,7 @@ try {
   await page.getByRole("navigation", {name: "GCSE Science subjects"}).getByRole("link", {name: "Biology"}).tap();
   await page.locator('a[href="#topic-b2"]').first().press("Enter");
   await selected("Learn");
+  await page.locator("details.gcse-teaching > summary").click();
   await page.locator(".gcse-teaching-links").getByRole("link", {name: "Measuring amylase activity at different pH values"}).tap();
   await page.locator(".resource-breadcrumb").getByRole("link", {name: "Organisation", exact: true}).press("Enter");
   await routes.getByRole("link", {name: /Challenge/}).tap();
@@ -46,7 +47,7 @@ try {
       const fragment = "#topic-" + subject + i + "?route=learn";
       await page.goto(base + "/gcse/" + fragment);
       await routes.locator('a[aria-current="page"][href="' + fragment + '"]').waitFor();
-      await page.locator(".gcse-teaching-links a").first().waitFor();
+      await page.locator(".gcse-teaching-links a").first().waitFor({state: "attached"});
     }
   }
 
@@ -90,7 +91,7 @@ try {
   }
   await page.goto(base + "/ks3/lesson/?topic=fair-tests&guided=1&route=revise");
   const question = page.locator(".school-check-inline");
-  const wrong = question.getByRole("radio", {name: /same wings|Ramp surface and distance rolled/});
+  const wrong = question.getByRole("radio", {name: /test is unfair because the numbers are different/});
   await wrong.press("Space");
   await question.getByRole("button", {name: "Check", exact: true}).press("Enter");
   const feedback = await question.locator(".school-check-feedback").innerText();
@@ -101,7 +102,8 @@ try {
   assert(await wrong.isChecked());
   assert.equal(await question.locator(".school-check-feedback").innerText(), feedback);
   await routes.getByRole("link", {name: /Challenge/}).tap();
-  await page.getByRole("heading", {name: "Site in development", exact: true}).waitFor();
+  await page.getByRole("heading", {name: "Challenge", exact: true}).waitFor();
+  assert(await page.locator("[data-ks3-transfer] textarea").isVisible());
   await page.getByRole("button", {name: "Back to Revise", exact: true}).press("Enter");
   assert(await wrong.isChecked());
   await fitsPhone();

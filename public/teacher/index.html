@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focused Questions – Narajos Keystone</title>
+<title>Focused Questions | Narajos Keystone</title>
 <meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
 <link rel="canonical" href="https://narajos.com/teacher/">
 <meta property="og:type" content="website">
@@ -754,11 +754,12 @@ contam:`<svg viewBox="0 0 560 300" class="rt-svg rt-contam" role="img" aria-labe
  <circle cx="420" cy="80" r="22" class="body"/><rect x="395" y="104" width="50" height="80" rx="18" class="body"/>
  <text x="420" y="216" class="lb c">exposed to</text><text x="420" y="245" class="lb c">radiation</text><text x="420" y="277" class="lb c hl">no material deposited</text></g>
 </svg>`,
-states:`<svg viewBox="0 0 560 220" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random">
- ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="190" class="lb b c">${n}</text></g>`).join("")}
- ${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i=>`<circle cx="${47+(i%4)*32}" cy="${50+Math.floor(i/4)*32}" r="14" class="ptc"/>`).join("")}
- ${[[230,140],[258,138],[286,142],[314,139],[244,113],[272,112],[300,114],[236,86],[264,88],[318,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" class="ptc pop d1"/>`).join("")}
- ${[[410,50],[480,70],[440,120],[505,135],[420,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" class="ptc pop d2"/>`).join("")}
+states:`<svg viewBox="0 0 560 232" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random. Each box has the same number of particles.">
+ ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="186" class="lb b c">${n}</text></g>`).join("")}
+ ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${67+(i%3)*28}" cy="${62+Math.floor(i/3)*28}" r="12" class="ptc"/>`).join("")}
+ ${[[236,140],[262,143],[289,141],[315,139],[248,116],[276,114],[303,117],[257,90],[290,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d1"/>`).join("")}
+ ${[[418,52],[470,40],[516,56],[410,96],[462,92],[520,104],[422,138],[474,146],[514,134]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d2"/>`).join("")}
+ <text x="280" y="222" class="lb c pop d2">Same number of particles in each box</text>
 </svg>`
 };
 
@@ -2541,6 +2542,15 @@ ivgraphs:`<svg viewBox="0 0 600 250" class="rt-svg" role="img" aria-label="I–V
  <line x1="35" y1="175" x2="165" y2="45" class="ray pop d0"/><text x="100" y="225" class="lb b c pop d0">resistor</text><text x="100" y="245" class="lb c pop d0">straight line</text>
  <path d="M225 170 C255 168 270 140 300 110 C330 80 345 52 375 50" class="ray pop d1" fill="none"/><text x="300" y="225" class="lb b c pop d1">filament lamp</text><text x="300" y="245" class="lb c pop d1">curve flattens: R rises</text>
  <path d="M425 110 L520 110 C540 108 548 80 560 40" class="ray hlr pop d2" fill="none"/><text x="500" y="225" class="lb b c pop d2">diode</text><text x="500" y="245" class="lb c pop d2">one direction only</text>
+</svg>`,
+dtgraph11:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
+ <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
+ <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
+ <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="90" class="lb b pop d0">gets steeper: accelerating</text>
+ <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="132" class="lb b pop d1">tangent</text>
+ <line x1="300" y1="181.6" x2="400" y2="181.6" class="ray dash pop d2"/><line x1="400" y1="181.6" x2="400" y2="124.6" class="ray dash pop d2"/>
+ <text x="350" y="204" class="lb c pop d2">run</text><text x="410" y="158" class="lb pop d2">rise</text>
+ <text x="75" y="118" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
 </svg>`
 });
 Object.assign(RETEACH,{
@@ -2573,7 +2583,7 @@ fbd11:{key:"A free body diagram shows only the forces acting on one object, as a
 work11:{key:"Work done = force × distance moved along the line of the force (W = F s). Work done = energy transferred; 1 J = 1 N moving 1 m. Work against friction raises temperature.",vis:{t:"steps",steps:["20 N force moves a box 50 cm","Distance in metres: 0.5 m","W = F × s = 20 × 0.5","= 10 J"]},say:"No movement along the force – no work done.",slip:"Pupils use cm, or think pushing a wall does work."},
 elastic11:{key:"Elastic: returns to its original shape. Inelastic: does not. Up to the limit of proportionality, F = k × e – extension is proportional to force. Extension = new length − original length.",vis:{t:"steps",steps:["Original 10 cm, stretched 14 cm","Extension = 4 cm = 0.04 m","2 N force, 0.05 m extension","k = F ÷ e = 2 ÷ 0.05 = 40 N/m"]},say:"Extension is the change in length, not the new length.",slip:"Pupils use the new length as the extension."},
 velocity11:{key:"Distance and speed are scalars. Displacement and velocity are vectors – they include direction. Distance = speed × time. Typical speeds: walking 1.5 m/s, running 3 m/s, cycling 6 m/s, sound 330 m/s.",vis:{t:"steps",steps:["One lap of a 400 m track","Distance = 400 m","Displacement = 0 m (back at the start)","Roundabout at steady speed: velocity changes because direction changes"]},say:"Velocity = speed + direction.",slip:"Pupils treat speed and velocity as the same."},
-dtgraph11:{key:"Distance–time graph: gradient = speed. Flat = stationary. Steeper = faster. Curving upwards = accelerating. Higher: speed at a point = gradient of the tangent.",vis:{t:"svg",svg:"dtgraph"},say:"Gradient = rise ÷ run = distance ÷ time.",slip:"Pupils read a flat line as steady speed."},
+dtgraph11:{key:"Distance–time graph: gradient = speed. Flat = stationary. Steeper = faster. A curve that gets steeper = accelerating. Higher: speed at a point = gradient of the tangent.",vis:{t:"svg",svg:"dtgraph11"},say:"Gradient = rise ÷ run = distance ÷ time.",slip:"Pupils read a flat line as steady speed."},
 accel11:{key:"Acceleration = change in velocity ÷ time (a = Δv ÷ t), in m/s². Slowing down gives a negative acceleration (deceleration). Free fall near Earth: about 9.8 m/s². Also v² − u² = 2as.",vis:{t:"steps",steps:["12 m/s → 4 m/s in 4 s","Change in velocity = 4 − 12 = −8 m/s","a = −8 ÷ 4","= −2 m/s² (decelerating)"]},say:"Final minus initial – the sign tells you speeding up or slowing down.",slip:"Pupils confuse fast with accelerating."},
 vtgraph11:{key:"Velocity–time graph: gradient = acceleration. Flat = constant velocity. Sloping down = deceleration. Higher: area under the graph = distance travelled.",vis:{t:"steps",steps:["Flat at 10 m/s for 6 s → constant velocity","Area = 10 × 6 = 60 m","Line 0 → 15 m/s in 3 s","Gradient = 15 ÷ 3 = 5 m/s²"]},say:"First check which graph it is – distance or velocity.",slip:"Pupils read a flat v–t line as stationary."},
 falling11:{key:"A freely falling object accelerates at about 9.8 m/s². Air resistance increases with speed. When air resistance equals weight, the resultant force is zero and the object falls at a steady speed.",vis:{t:"steps",steps:["Just dropped: weight only → accelerates","Faster → more air resistance → smaller resultant","Air resistance = weight → steady speed","Parachute opens: air resistance > weight → slows down"]},say:"Balanced forces on a falling object: steady speed, not stopped.",slip:"Pupils think balanced forces mean the object stops."},

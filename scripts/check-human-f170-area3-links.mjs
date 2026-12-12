@@ -11,10 +11,10 @@ const key=scope=>`narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const saved=(page,scope)=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key(scope));
 const cases=[
   {section:'3.2.1',scope:'p-endo-reflex-arc',label:/reflex pathways/i,origin:'catchup/f170/3.2.1/1',target:'catchup/f170/3.2.1?explain=reflex',teaching:/motor neurone.*muscle/i},
-  {section:'3.2.2',scope:'p-endo-brain',label:/brain regions.*functions/i,origin:'catchup/f170/3.2.2/1',target:'catchup/f170/3.2.2',teaching:/cerebellum.*coordination/i},
+  {section:'3.2.2',scope:'p-endo-brain',label:/brain regions.*functions/i,origin:'catchup/f170/3.2.2',target:'catchup/f170/3.2.2?review=2',teaching:/cerebellum.*coordination/i},
   {section:'3.3.1',scope:'cell-testis-photo-evidence',label:/recognis.*testicular tissue/i,origin:'catchup/f170/3.3.1/1',target:'catchup/f170/3.3.1?explain=testis',teaching:/layers.*germ cells/i},
   {section:'3.3.2',scope:'p-endo-repro-hormones',label:/reproductive hormones.*ovulation/i,origin:'catchup/f170/3.3.2/1',target:'catchup/f170/3.3.2?explain=reproductive-hormones',teaching:/surge.*ovulation/i},
-  {section:'3.3.3',scope:'p-endo-menopause',label:/ovarian ageing.*menopause/i,origin:'catchup/f170/3.3.3/1',target:'catchup/f170/3.3.3',teaching:/ovarian follicular/i}
+  {section:'3.3.3',scope:'p-endo-menopause',label:/ovarian ageing.*menopause/i,origin:'catchup/f170/3.3.3',target:'catchup/f170/3.3.3?review=1',teaching:/function of the ovarian follicles/i}
 ];
 
 async function openPair(page,item){
@@ -46,11 +46,11 @@ try{
         await choice.focus();await page.keyboard.press('Space');await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
         await page.locator('.k-feedback.incorrect').waitFor();const before=await saved(page,item.scope),prompt=await page.locator('.k-question-paper h1').innerText(),feedback=await page.locator('.k-feedback').innerText();
         assert.deepEqual(before.answers[id].selected,[wrong]);
-        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
+        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
         await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${item.target}`);
-        await page.getByText(item.teaching).first().waitFor({state:'visible'});
+        await page.locator('p, li, figcaption, h2, h3').filter({hasText:item.teaching}).first().waitFor({state:'visible'});
         if(item.scope==='cell-testis-photo-evidence'){
-          const figure=page.locator('[data-hb-explanation="testis"] + figure');
+          const figure=page.locator('[data-hb-explanation="testis"]');
           await figure.locator('img[src="/assets/micrographs/hb-testis.webp"]').waitFor({state:'visible'});
           assert.equal(await figure.locator('img[src="/assets/micrographs/hb-endometrium.webp"]').count(),0);
         }
@@ -60,7 +60,7 @@ try{
         assert.equal(await page.locator('.k-question-paper h1').innerText(),prompt);assert.equal(await page.locator('.k-feedback').innerText(),feedback);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'phone width has no horizontal overflow');
         const learn=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});assert.equal(await learn.getAttribute('href'),`#${item.origin}`);
-        await learn.press('Enter');await page.locator('#leave-confirm').press('Enter');await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${item.origin}`);
+        await learn.press('Enter');await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${item.origin}`);
       }finally{await page.close();}
     }
   }
@@ -71,7 +71,7 @@ try{
       const state=await openPair(page,item),id=state.queue.at(-1);assert.equal(id,'p-endo-reflex-arc-challenge');state.index=state.queue.length-1;
       await page.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),[key(item.scope),state]);await page.reload();
       const draft='A damaged sensory neurone can prevent the signal reaching the spinal cord.';
-      await page.locator('#k-written').fill(draft);await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
+      await page.locator('#k-written').fill(draft);await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
       await page.locator('.k-catchup-concept').waitFor();await page.locator('[data-hb-resume]').press('Enter');
       assert.equal(await page.locator('#k-written').inputValue(),draft);assert(await page.locator('#k-written').isEditable());
       await page.getByRole('button',{name:'Review answer',exact:true}).press('Enter');assert.equal(await page.locator('[data-learning-feedback="correct"]').count(),0);
@@ -103,8 +103,8 @@ try{
         await page.getByRole('button',{name:'Check',exact:true}).press('Enter');await page.locator('.k-feedback.incorrect').waitFor();feedback=await page.locator('.k-feedback').innerText();
       }
       const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
-      await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
-      await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${related.target}`);await page.getByText(related.teaching).first().waitFor({state:'visible'});
+      await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
+      await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${related.target}`);await page.locator('p, li, figcaption, h2, h3').filter({hasText:related.teaching}).first().waitFor({state:'visible'});
       await page.locator('[data-hb-resume]').press('Enter');await page.locator('.k-question-view').waitFor();
       if(related.written)assert.equal(await page.locator('#k-written').inputValue(),'The egg contributes cytoplasm as well as chromosomes.');
       else{await page.locator('.k-feedback.incorrect').waitFor();assert.equal(await page.locator('.k-feedback').innerText(),feedback);assert.deepEqual((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),k)).answers[id],before.answers[id]);}

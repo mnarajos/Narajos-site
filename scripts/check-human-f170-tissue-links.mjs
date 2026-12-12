@@ -9,8 +9,8 @@ const root = `${base}/human-biology/`;
 const sessionKey = scope => `narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const cases = [
   { section: "1.2.1", scope: "p-f170-tissue-hierarchy", origin: "catchup/f170/1.2.1", teaching: /Several tissues work together in an organ/i },
-  { section: "1.2.2", scope: "p-cell-epithelium", origin: "catchup/f170/1.2.2/1", teaching: /thin squamous epithelium gives substances a short path for exchange/i },
-  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3/1", teaching: /Organoids are three-dimensional, self-organised tissue models/i }
+  { section: "1.2.2", scope: "p-cell-epithelium", origin: "catchup/f170/1.2.2", teaching: /thin squamous layer gives substances a short path for exchange/i },
+  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3", teaching: /Organoids are three-dimensional, self-organised tissue models/i }
 ];
 
 async function saved(page, scope) {
@@ -68,14 +68,21 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 320, height: 820 } });
     try {
-      const unavailable = "catchup/f170/1.1.2.counting";
+      // Any lesson still without a Challenge set; every Human Biology lesson now has one, so this check is skipped unless one appears.
+      await page.goto(root);
+      const missing = await page.evaluate(() => window.KeystoneHumanCatchup.unitList.flatMap(u => window.KeystoneHumanCatchup.lessonSequence(u.id).map(it => [u.id, it.id]))
+        .find(([u, id]) => !window.KeystoneHumanChallenge.lessonChallengeRoute(u, id, "catchup/" + u + "/" + id)));
+      if (!missing) { await page.close(); }
+      else {
+      const unavailable = "catchup/" + missing[0] + "/" + missing[1];
       await page.goto(root + "#" + unavailable + "?route=challenge");
       await page.getByRole("heading", { name: "Site in development" }).waitFor();
       assert.equal(await page.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
       await page.getByRole("link", { name: "Back to Learn" }).press("Enter");
       await page.getByRole("navigation", { name: "Learning routes" }).locator('[aria-current="page"]').filter({hasText: "Learn"}).waitFor();
       assert.equal(new URL(page.url()).hash, "#" + unavailable);
-    } finally { await page.close(); }
+      }
+    } finally { if (!page.isClosed()) await page.close(); }
   }
   for (const item of cases) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -93,7 +100,6 @@ try {
       assert.deepEqual(before.answers[id].selected, [wrong]);
       assert.equal(before.phase, "feedback");
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       const teaching = page.getByText(item.teaching).first();
       await teaching.waitFor({ state: "visible" });
       const resume = page.locator("[data-hb-resume]");
@@ -118,7 +124,6 @@ try {
       await choice.check();
       const selected = (await saved(page, item.scope)).answers[state.queue[0]].selected;
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(item.teaching).first().waitFor({ state: "visible" });
       const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
       const dedicated = page.locator("[data-hb-resume]");
@@ -143,9 +148,8 @@ try {
       const learn = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true });
       assert.equal(await learn.getAttribute("href"), `#${item.origin}`);
       await learn.press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.locator(".k-catchup-concept").waitFor();
-      assert.match(page.url(), /#catchup\/f170\/1\.2\.2\/1$/, `${returnPath} return retains the actual Learn destination`);
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.2$/, `${returnPath} return retains the actual Learn destination`);
     } finally { await page.close(); }
   }
 
@@ -159,9 +163,8 @@ try {
       await page.reload();
       assert.match(await page.locator(".k-question-paper").innerText(), /drug.*organoid/i);
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
-      assert.match(page.url(), /#catchup\/f170\/1\.2\.3\/2$/);
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.3\?review=3$/);
     } finally { await page.close(); }
   }
 
@@ -172,6 +175,11 @@ try {
     try {
       await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
       const state = await openPair(page, item);
+      // Show answer needs one checked attempt as well as Hint.
+      const right = await page.evaluate(id => window.KeystoneHumanChallenges.questions.find(q => q.id === id).correct, state.queue[0]);
+      await page.locator(`input[name="kchoice"]:not([value="${right}"])`).first().check();
+      await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+      await page.getByRole("button", { name: "Try again", exact: true }).press("Enter");
       await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
       await page.clock.fastForward(10010);
       await page.locator('[data-k-action="help"]').press("Enter");
@@ -207,7 +215,6 @@ try {
       const id = state.queue.at(-1);
       assert.equal(before.answers[id].text, draft);
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       const after = await saved(page, item.scope);
@@ -276,30 +283,25 @@ try {
       await choice.check();
       const legacy = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey);
       await page.evaluate(() => { location.hash = "#revise/f170/1.2.1"; });
-      await page.locator("#leave-confirm").click();
       await page.getByRole("navigation", { name: "Learning routes" }).getByText("Revise", { exact: true }).waitFor();
       const revise = await saved(page, scope);
       assert.equal(revise.returnTo, "catchup/f170/1.2.1");
       assert.equal((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).returnTo, "catchup/f170/1.1.1.muscle");
       assert.deepEqual((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).answers, legacy.answers);
       await page.evaluate(id => { location.hash = `#challenge/f170/${id}?from=catchup/f170/1.1.1.muscle`; }, scope);
-      await page.locator("#leave-confirm").click();
       await page.locator(".k-question-view").waitFor();
       assert(await choice.isChecked(), "existing Challenge draft remains available");
       assert.equal((await saved(page, scope)).returnTo, "catchup/f170/1.2.1");
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/Several tissues work together in an organ/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       assert.match(page.url(), /#challenge\/f170\/p-f170-tissue-hierarchy\?from=catchup\/f170\/1\.1\.1\.muscle$/);
       assert(await choice.isChecked(), "Reteach resumes the current Challenge rather than the newer Revise draft");
       await page.evaluate(() => { location.hash = "#revise/f170/1.2.1"; });
-      await page.locator("#leave-confirm").click();
       await page.getByRole("navigation", { name: "Learning routes" }).getByText("Revise", { exact: true }).waitFor();
       const reviseChoice = page.locator('input[name="kchoice"]').last();
       await reviseChoice.check();
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/Several tissues work together in an organ/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       assert.match(page.url(), /#revise\/f170\/1\.2\.1$/);

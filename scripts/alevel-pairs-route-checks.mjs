@@ -3,7 +3,7 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
-export async function checkTopic({topic, concepts, mixed, passages, targets}, journey) {
+export async function checkTopic({topic, concepts, mixed, passages, targets, learnOverrides = {}}, journey) {
   const {server, base} = await servePublic();
   const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
   const browser = await chromium.launch(systemChromium ? {executablePath:'/usr/bin/chromium'} : {});
@@ -24,9 +24,9 @@ export async function checkTopic({topic, concepts, mixed, passages, targets}, jo
     await page.goto(overview);
     const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
     const hashes = await learnCards.evaluateAll(links => links.map(link => link.hash).sort());
-    assert.deepEqual(hashes, concepts.map(id => '#catchup-' + topic + '-' + id).sort());
+    assert.deepEqual(hashes, concepts.map(id => learnOverrides[id] || '#catchup-' + topic + '-' + id).sort());
     for (const id of [...concepts, ...mixed, ...passages]) {
-      const learn = '#catchup-' + topic + '-' + id, revise = '#lesson-' + topic + '-' + id;
+      const learn = learnOverrides[id] || '#catchup-' + topic + '-' + id, revise = '#lesson-' + topic + '-' + id;
       const card = page.locator('.concept').filter({has:page.locator('.concept-links a[href="' + learn + '"]')});
       await revealCard(card);
       const title = await card.locator('h3 a').innerText();

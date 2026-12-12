@@ -5,7 +5,7 @@ const {server,base}=await servePublic();
 const browser=await chromium.launch({headless:true});
 const tasks=[
  {id:'states-of-matter',prompt:'Pure ice at its melting point',wrong:[['The ice stops taking in energy until it has melted.','Energy is still transferred'],['The particles gain kinetic energy, but the thermometer cannot detect it.','would raise the temperature']],right:'The energy helps overcome attractions between particles rather than increasing their average kinetic energy.',rightFeedback:'overcoming attractions'},
- {id:'health-and-lifestyle',prompt:'How can starch from bread reach body cells',wrong:[['Starch passes unchanged through the stomach wall directly into cells.','before absorption'],['Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.','respiration can release energy']],right:'Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.',rightFeedback:'small intestine wall'}
+ {id:'health-and-lifestyle',prompt:'How can starch from bread reach body cells',wrong:[['Starch passes unchanged through the stomach wall directly into cells.','before absorption'],['Digestion transfers energy from starch in the intestine, and the blood carries the energy to cells.','respiration can transfer energy']],right:'Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.',rightFeedback:'small intestine wall'}
 ];
 try {
  for(const width of [320,1280]){

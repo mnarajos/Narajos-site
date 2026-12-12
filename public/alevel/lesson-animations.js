@@ -1,0 +1,25 @@
+/* Looping animations (see /assets/lesson-animation.js) in the A-level Learn pages.
+ * Each one sits directly above the still figure of the same note group, stacked.
+ * The still figures stay: they are removed only when the teacher decides the
+ * animation covers them completely. Key: topic/concept/note group.
+ */
+(function () {
+ "use strict";
+ const placements = {
+  // Above "Two routes down a concentration gradient" and "A carrier changes shape".
+  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein"],
+  // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
+  // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
+  "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
+  // Above "Follow the osmosis chain".
+  "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
+  // Above "Induced fit at the active site".
+  "a1/enzymes/1": ["enzyme-binding"]
+ };
+ window.ALevelLessonAnimations = {
+  render(topic, concept, group) {
+   const names = placements[topic + "/" + concept + "/" + group];
+   return names ? names.map(name => `<lesson-animation resource="${name}"></lesson-animation>`).join("") : "";
+  }
+ };
+})();

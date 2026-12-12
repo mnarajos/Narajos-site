@@ -4,6 +4,7 @@ import {checkHumanAssessment} from "./check-human-assessment.mjs";
 import {checkHumanReliability} from "./check-human-reliability.mjs";
 import {checkHumanCatchup} from "./check-human-catchup.mjs";
 import {checkHumanMembranePilot} from "./check-human-membrane-pilot.mjs";
+import {checkHumanSequencePilot, checkHumanSequenceSavedAnswers, checkHumanSequence113, checkHumanSequenceLayout, checkHumanSequenceFeedbackFigures, checkHumanSequenceQuality, checkHumanSequenceWalkthrough, checkHumanSequenceBatchTwo} from "./check-human-sequence-pilot.mjs";
 import {checkALevelExam} from "./check-alevel-exam.mjs";
 import {checkGCSECatchup} from "./check-gcse-catchup.mjs";
 import {checkGCSEPhotosynthesisPilot} from "./check-gcse-photosynthesis-pilot.mjs";
@@ -27,6 +28,14 @@ const pages = [
 try {
   await checkGCSEPhotosynthesisPilot(browser,base);
   await checkHumanMembranePilot(browser,base);
+  await checkHumanSequencePilot(browser,base);
+  await checkHumanSequenceSavedAnswers(browser,base);
+  await checkHumanSequence113(browser,base);
+  await checkHumanSequenceLayout(browser,base);
+  await checkHumanSequenceFeedbackFigures(browser,base);
+  await checkHumanSequenceQuality(browser,base);
+  await checkHumanSequenceWalkthrough(browser,base);
+  await checkHumanSequenceBatchTwo(browser,base);
   await checkTeachingArticle(browser,base,{audit:axe.source});
   await checkCompactCatchupFigures(browser,base);
   await checkLearningNavigation(browser,base);
@@ -118,6 +127,7 @@ try {
     assert.deepEqual(violations,[],name);
   }
   await page.goto(base+"/ks3/lesson/?topic=separating-techniques");
+  await page.getByText("More practice (optional)",{exact:true}).tap();
   const diagram=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await diagram.locator(":scope > summary").tap();
   await diagram.getByRole("button",{name:"Enlarge diagram"}).tap();
@@ -131,7 +141,7 @@ try {
   await page.evaluate(()=>localStorage.setItem("narajos.catchup.v1.10.amylase-endpoint",JSON.stringify({step:2,done:true})));
   await page.goto(base+"/science-catch-up/lesson/?topic=amylase-endpoint&year=10");
   await page.getByRole("spinbutton").fill("25");
-  await page.getByRole("button",{name:"Check calculation"}).tap();
+  await page.locator(".school-transfer").getByRole("button",{name:"Check",exact:true}).tap();
   await scanState("Independent calculation after feedback");
 
   await page.goto(base + "/teaching/");

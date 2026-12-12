@@ -1,0 +1,9 @@
+/* Keep route choices and evidence tables usable on narrow screens. */
+@media (max-width: 30rem) {
+  main #nutrient-cycles-pilot .osm-routes > a { padding-inline: .2rem; }
+  main #nutrient-cycles-pilot .osm-table-wrap table { min-width: 0; width: 100%; table-layout: fixed; }
+  main #nutrient-cycles-pilot .osm-table-wrap th:first-child { width: 42%; }
+  main #nutrient-cycles-pilot .osm-table-wrap .water-evidence th:first-child { width: 60%; }
+  main #nutrient-cycles-pilot .osm-table-wrap th,
+  main #nutrient-cycles-pilot .osm-table-wrap td { padding: .5rem .375rem; overflow-wrap: anywhere; }
+}

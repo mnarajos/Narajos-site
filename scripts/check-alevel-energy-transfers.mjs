@@ -48,9 +48,9 @@ try {
   const written=host.getByRole('textbox');
   if(width===320){
    await host.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-   assert.equal(await host.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0,'Help is not immediate');
-   await host.getByRole('button',{name:/Help \(shows answer explanation\)/}).waitFor({state:'visible',timeout:12000});
-   await host.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+   assert.equal(await host.getByRole('button',{name:/Show answer/}).count(),0,'Help is not immediate');
+   await host.getByRole('button',{name:/Show answer/}).waitFor({state:'visible',timeout:12000});
+   await host.getByRole('button',{name:/Show answer/}).press('Enter');
    assert.equal(await host.locator('.osm-teaching summary').count(),1,'only one Reteach disclosure');
    assert.equal(await host.locator('.osm-hints').getByRole('link',{name:'Reteach',exact:true}).count(),0,'Help does not duplicate Reteach');
   }

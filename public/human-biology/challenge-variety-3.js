@@ -1,0 +1,518 @@
+/* Varied-format questions, batch V3 (10 December 2026).
+   Original questions mapped to OCR Human Biology specification v8 (October 2026).
+   Target: F170 1.2, 2.2, 3.2 and F171 2.1, 2.2, 2.3, 3.2 and 4.2, concentrating on
+   curriculum register rows marked "Unresolved" or "Review".
+   Each item records the register row it samples ("register") and, for apply and
+   stretch items, the CRAS dimension(s) raised compared with core practice ("cras").
+   CRAS is used qualitatively to order demand, not as a measured difficulty.
+   Load after challenge-variety-2.js and before challenge.js. */
+(function(){
+"use strict";
+var bank=window.KeystoneHumanChallenges;
+if(!bank||!Array.isArray(bank.questions))return;
+var additions=[
+
+/* ---------- F170 1.2 Tissues ---------- */
+{
+ id:"var3-f170-levels-sort",unit:"f170",area:1,section:"1.2.1",type:"sort",level:"core",
+ register:"1.2.1-r01",
+ stem:"Sort each example by its level of organisation.",
+ groups:["Cell","Tissue","Organ","Organ system"],
+ rows:[["A red blood cell",0],["A neurone",0],["Squamous epithelium",1],["Cardiac muscle",1],["The kidney",2],["The stomach",2],["The respiratory system",3],["The digestive system",3]],
+ model:"Cell: red blood cell, neurone. Tissue: squamous epithelium, cardiac muscle. Organ: kidney, stomach. Organ system: respiratory system, digestive system.",
+ explain:"Cells of the same type form a tissue. Different tissues form an organ. Organs working together form an organ system.",
+ misconception:"Blood is a tissue, not a cell, because it contains several cell types in plasma.",
+ hintCue:"A tissue is a group of similar cells. An organ contains more than one tissue."
+},
+{
+ id:"var3-f170-levels-order",unit:"f170",area:1,section:"1.2.1",type:"order",level:"core",
+ register:"1.2.1-r01",
+ stem:"Put these levels of organisation in order, from smallest to largest.",
+ items:["Cell","Tissue","Organ","Organ system","Organism"],
+ model:"Cell → tissue → organ → organ system → organism.",
+ explain:"Each level is made from the one before it. An organism needs all its organ systems working together.",
+ misconception:"An organ is larger than a tissue because it is made of several tissues.",
+ hintCue:"Start with the smallest unit that can carry out life processes."
+},
+{
+ id:"var3-f170-epithelium-match",unit:"f170",area:1,section:"1.2.2",type:"match",level:"core",
+ register:"1.2.2-r01, r02, r03, r04",
+ stem:"Match each tissue feature to its job.",
+ pairs:[["Squamous epithelium","Thin, flat cells that let substances diffuse across quickly"],["Ciliated epithelium","Hair-like cilia that move mucus along"],["Cuboidal epithelium","Cube-shaped cells that help transport substances"],["Basement membrane","A thin layer that holds epithelial cells in place"]],
+ model:"Squamous → thin and flat for diffusion; ciliated → cilia move mucus; cuboidal → transport substances; basement membrane → holds epithelial cells in place.",
+ explain:"The shape and surface of each cell type fits what the tissue does.",
+ misconception:"Cilia move mucus; they do not make it.",
+ hintCue:"Which tissue is thin enough for quick diffusion?"
+},
+{
+ id:"var3-f170-muscle-sort",unit:"f170",area:1,section:"1.2.2",type:"sort",level:"core",
+ register:"1.2.2-r05, r06, r07",
+ stem:"Sort each feature by the type of muscle.",
+ groups:["Skeletal muscle","Smooth muscle","Cardiac muscle"],
+ rows:[["Attached to bones by tendons",0],["Under conscious control",0],["Found in the walls of the gut and blood vessels",1],["Has no stripes (striations)",1],["Found only in the wall of the heart",2],["Contracts rhythmically without conscious control",2]],
+ model:"Skeletal: attached to bones, conscious control. Smooth: gut and vessel walls, no stripes. Cardiac: heart wall only, contracts rhythmically without conscious control.",
+ explain:"Each type of muscle fits a different job: moving the skeleton, moving materials through tubes and pumping blood.",
+ misconception:"Smooth muscle is not under conscious control; skeletal muscle is.",
+ hintCue:"Which muscle is found only in the heart?"
+},
+{
+ id:"var3-f170-connective-match",unit:"f170",area:1,section:"1.2.2",type:"match",level:"core",
+ register:"1.2.2-r08, r09, r11",
+ stem:"Match each connective tissue to its job.",
+ pairs:[["Bone","Hard tissue that supports the body and protects organs"],["Cartilage","Flexible tissue that cushions joints"],["Tendon","Tough tissue that joins muscle to bone"],["Blood","Liquid tissue that transports substances"]],
+ model:"Bone → supports and protects; cartilage → cushions joints; tendon → joins muscle to bone; blood → transports substances.",
+ explain:"Connective tissues support, join or transport. Blood is counted as a tissue because it contains different cells in a liquid.",
+ misconception:"A tendon joins muscle to bone. A ligament joins bone to bone.",
+ hintCue:"Which one is a liquid?"
+},
+{
+ id:"var3-f170-tissue-feature-sort",unit:"f170",area:1,section:"1.2.2",type:"sort",level:"apply",
+ register:"1.2.2-r12",cras:"Resources: identify a tissue from its features alone.",
+ stem:"Sort each feature by the tissue it describes.",
+ groups:["Squamous epithelium","Skeletal muscle","Nervous tissue"],
+ rows:[["A single layer of very thin, flat cells",0],["Lines the alveoli of the lungs",0],["Long fibres with stripes that contract to move bones",1],["Cells need a lot of mitochondria for energy",1],["Cells with long extensions that carry electrical impulses",2],["Found in the brain, spinal cord and nerves",2]],
+ model:"Squamous epithelium: thin flat cells, lining the alveoli. Skeletal muscle: striped contracting fibres, many mitochondria. Nervous tissue: long cell extensions, found in the brain, spinal cord and nerves.",
+ explain:"Features such as shape, thickness and location help to identify a tissue in a diagram or image.",
+ misconception:"Nervous tissue is made of cells with long extensions, not of fibres that contract.",
+ hintCue:"Which feature links to moving bones and which to carrying impulses?"
+},
+{
+ id:"var3-f170-neurone-structure",unit:"f170",area:1,section:"1.2.2",type:"written",level:"apply",
+ register:"1.2.2-r10",cras:"Complexity: link structure to function in three parts.",
+ stem:"Explain how the structure of a neurone suits its job of carrying impulses.",
+ markPoints:["A long axon carries impulses over long distances.","Branched ends or dendrites receive signals from other cells.","A fatty myelin sheath insulates the axon so impulses travel faster."],
+ model:"A neurone has a long axon to carry impulses over long distances, branched ends to receive signals from other cells, and a myelin sheath that insulates the axon so impulses travel faster.",
+ explain:"A good answer names a feature, then says how it helps the job.",
+ misconception:"Myelin does not carry the impulse; it insulates the axon.",
+ hintCue:"Name each feature, then say how it helps."
+},
+{
+ id:"var3-f170-ciliated-best",unit:"f170",area:1,section:"1.2.2",type:"best",level:"apply",
+ register:"1.2.2-r03, r12",cras:"Abstractness: apply tissue features to a description of a section.",
+ stem:"A tissue section from the trachea shows cells with tiny hair-like projections and cells that make mucus. Which tissue is it, and why?",
+ options:["Ciliated epithelium","Squamous epithelium","Cuboidal epithelium","Smooth muscle"],
+ correct:0,
+ reasons:["The projections are cilia, which move mucus out of the airway","The cells are very flat, which allows fast diffusion of gases","The cells are cube-shaped, which suits transport of substances","The cells contract, which makes the airway wider or narrower"],
+ reasonCorrect:0,
+ model:"Ciliated epithelium, because the projections are cilia, which move mucus out of the airway.",
+ explain:"Cilia and mucus together trap and remove microbes and dust from the airway.",
+ misconception:"Cilia move; they are not the same as villi, which absorb.",
+ hintCue:"What are tiny hair-like projections on a cell called?"
+},
+{
+ id:"var3-f170-tissue-culture-evaluate",unit:"f170",area:1,section:"1.2.3",type:"written",level:"stretch",
+ register:"1.2.3-r01, r04",cras:"Strategy: weigh a benefit against a limit without a structure being given.",
+ stem:"Give one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
+ markPoints:["Benefit: it is faster or cheaper, uses human cells, or uses fewer animals.","Limitation: cultured cells lack a blood supply and other organs, so they cannot show effects on the whole body."],
+ model:"Benefit: it is quicker and uses human cells without using animals. Limitation: cultured cells have no blood supply or other organs, so they cannot show effects on the whole body.",
+ explain:"Models are simpler than the real body, which makes them easier to use and less able to predict whole-body effects.",
+ misconception:"A good result in cultured cells does not prove a drug is safe in people.",
+ hintCue:"What does a dish of cells have that a whole body has, and what does it lack?"
+},
+{
+ id:"var3-f170-model-sort",unit:"f170",area:1,section:"1.2.3",type:"sort",level:"apply",
+ register:"1.2.3-r03, r04, r05",cras:"Complexity: compare two models on several features.",
+ stem:"Sort each statement: is it about an organoid or about an animal model?",
+ groups:["Organoid","Animal model"],
+ rows:[["Can be grown from stem cells taken from a patient",0],["Lacks other organs and a blood supply",0],["Can be used to test how a drug affects human cells",0],["Shows how a whole body responds, including the immune system",1],["Allows effects on several organs to be studied together",1],["Raises welfare concerns about the animals used",1]],
+ model:"Organoid: grown from a patient's stem cells, lacks other organs, tests drugs on human cells. Animal model: shows whole-body response, several organs together, welfare concerns.",
+ explain:"An organoid is simple and human, and an animal model is complex but not human, so each has limits.",
+ misconception:"Neither model gives certain results for humans.",
+ hintCue:"Which model is a whole living body?"
+},
+
+/* ---------- F170 2.2 Systems ---------- */
+{
+ id:"var3-f170-blood-lymph-sort",unit:"f170",area:2,section:"2.2.2",type:"sort",level:"apply",
+ register:"2.2.2-r03",cras:"Complexity: three groups, with an overlap, between two similar systems.",
+ stem:"Sort each feature: blood system, lymphatic system, or both?",
+ groups:["Blood system","Lymphatic system","Both"],
+ rows:[["Has a pump, the heart",0],["Carries oxygen on red blood cells",0],["Has lymph nodes",1],["Returns excess tissue fluid to the blood",1],["Carries immune cells",2],["Has vessels with valves",2]],
+ model:"Blood only: the heart, oxygen on red blood cells. Lymphatic only: lymph nodes, returning excess tissue fluid. Both: carry immune cells, vessels with valves.",
+ explain:"The lymphatic system returns fluid and supports immunity. It works with the blood system but is a separate system.",
+ misconception:"Lymph does not carry oxygen on red blood cells.",
+ hintCue:"Which feature belongs to only one system?"
+},
+{
+ id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",type:"written",level:"apply",
+ register:"2.2.2-r02",cras:"Abstractness: apply circulation to temperature control.",
+ stem:"Explain how the circulatory system helps the body lose heat when it is too hot.",
+ markPoints:["Blood vessels near the skin surface widen.","More blood flows near the skin surface.","More heat is transferred to the surroundings."],
+ model:"Blood vessels near the skin widen, so more blood flows near the surface and more heat is transferred to the surroundings.",
+ explain:"The circulatory system carries heat around the body, so changing the flow of blood to the skin changes how much heat is lost.",
+ misconception:"Blood vessels do not move closer to the surface; they widen so more blood flows through them.",
+ hintCue:"Think about how much blood flows through the skin when you are hot."
+},
+{
+ id:"var3-f170-gut-order",unit:"f170",area:2,section:"2.2.2",type:"order",level:"core",
+ register:"2.2.2-r06",
+ stem:"Put these stages of digestion in order.",
+ items:["Food is chewed and mixed with saliva in the mouth","Swallowed food passes down the oesophagus","The stomach mixes food with acid and enzymes","Digested food is absorbed in the small intestine","Water is absorbed and faeces form in the large intestine"],
+ model:"Mouth → oesophagus → stomach → small intestine absorbs → large intestine absorbs water and forms faeces.",
+ explain:"Each organ does a different job, so food is changed step by step as it moves through the gut.",
+ misconception:"Most absorption of digested food happens in the small intestine, not the stomach.",
+ hintCue:"Follow the food from the mouth to the end of the gut."
+},
+{
+ id:"var3-f170-waste-match",unit:"f170",area:2,section:"2.2.2",type:"match",level:"core",
+ register:"2.2.2-r07, r08",
+ stem:"Match each waste product to the way it leaves the body.",
+ pairs:[["Carbon dioxide","Breathed out from the lungs"],["Urea","Removed by the kidneys in urine"],["Excess water and salts","Lost in sweat and urine"]],
+ model:"Carbon dioxide → breathed out; urea → urine; excess water and salts → sweat and urine.",
+ explain:"Several organs are involved in excretion. The lungs remove carbon dioxide, and the kidneys remove urea.",
+ misconception:"The lungs are an excretory organ because they remove carbon dioxide.",
+ hintCue:"Which waste product is a gas?"
+},
+{
+ id:"var3-f170-bp-term-match",unit:"f170",area:2,section:"2.2.3",type:"match",level:"core",
+ register:"2.2.3-r01",
+ stem:"Match each blood-pressure term to its meaning.",
+ pairs:[["Systolic pressure","The highest pressure, when the ventricles contract"],["Diastolic pressure","The lowest pressure, when the heart relaxes between beats"],["mmHg","The unit used for blood pressure"],["Sphygmomanometer","The device used to measure blood pressure"]],
+ model:"Systolic → highest pressure; diastolic → lowest pressure; mmHg → unit; sphygmomanometer → measuring device.",
+ explain:"A reading such as 120/80 shows the systolic pressure first and the diastolic pressure second.",
+ misconception:"The systolic pressure is the higher number, and it is written first.",
+ hintCue:"Systolic comes from the Greek for contraction."
+},
+{
+ id:"var3-f170-pulse-number",unit:"f170",area:2,section:"2.2.3",type:"number",level:"core",
+ register:"2.2.3-r02",
+ stem:"A student counts 18 beats of the radial pulse in 15 seconds. Calculate the heart rate in beats per minute.",
+ correct:72,tolerance:0,answerUnit:"beats/min",
+ numberFeedback:[[18,"This is the number of beats in 15 seconds. Multiply to find beats in 60 seconds."],[4.5,"You divided by 4. There are four 15-second periods in a minute, so multiply by 4."]],
+ model:"72 beats/min",
+ explain:"There are four 15-second periods in one minute, so 18 × 4 = 72 beats per minute.",
+ misconception:"Count the beats, then scale to one minute.",
+ hintCue:"How many 15-second periods are there in 60 seconds?"
+},
+{
+ id:"var3-f170-ultrasound-evaluate",unit:"f170",area:2,section:"2.2.3",type:"written",level:"stretch",
+ register:"2.2.3-r04",cras:"Strategy: weigh a use against a limit for a test.",
+ stem:"Give one use and one limitation of ultrasound as a medical test.",
+ markPoints:["Use: it can show soft tissue, such as an unborn baby or the liver, without using ionising radiation.","Limitation: images are poor through bone or gas, or the quality depends on the skill of the operator."],
+ model:"Use: it shows soft tissues such as an unborn baby without ionising radiation. Limitation: bone and gas block the image, so some organs cannot be seen well.",
+ explain:"Sound waves reflect from boundaries between tissues. Bone and gas reflect most of the waves, so the images behind them are poor.",
+ misconception:"Ultrasound uses sound waves, not X-rays.",
+ hintCue:"What are the waves used, and what can they not pass through well?"
+},
+{
+ id:"var3-f170-colonoscopy-sort",unit:"f170",area:2,section:"2.2.3",type:"sort",level:"core",
+ register:"2.2.3-r05",
+ stem:"Sort each statement about colonoscopy: is it a benefit or a limitation?",
+ groups:["Benefit","Limitation"],
+ rows:[["The doctor can see the lining of the colon directly",0],["A biopsy can be taken during the test",0],["Polyps can be removed at the same time",0],["The bowel must be emptied before the test",1],["It is invasive and can be uncomfortable",1],["There is a small risk of damage to the bowel wall",1]],
+ model:"Benefits: direct view, biopsy possible, polyps can be removed. Limitations: bowel must be emptied, invasive and uncomfortable, small risk of damage.",
+ explain:"Colonoscopy gives direct evidence but it is invasive, so it is used when the benefits outweigh the risks.",
+ misconception:"A test that finds nothing is still useful because it can rule a disease out.",
+ hintCue:"Which statements make the test more useful, and which make it harder or riskier?"
+},
+{
+ id:"var3-f170-urinalysis-match",unit:"f170",area:2,section:"2.2.3",type:"match",level:"core",
+ register:"2.2.3-r06",
+ stem:"Match each urine test result to what it may suggest.",
+ pairs:[["Glucose in urine","Blood glucose may be too high, as in diabetes"],["Protein in urine","The kidneys may be damaged"],["Blood in urine","There may be an infection or damage in the urinary tract"],["White blood cells or nitrite in urine","There may be a urinary tract infection"]],
+ model:"Glucose → possible diabetes; protein → possible kidney damage; blood → possible infection or damage; white blood cells or nitrite → possible urinary tract infection.",
+ explain:"A urine test result suggests a problem, but more tests are usually needed to find the cause.",
+ misconception:"A positive urine test does not give a diagnosis by itself.",
+ hintCue:"Which substance should be reabsorbed by healthy kidneys and not appear in urine?"
+},
+{
+ id:"var3-f170-feno-limit",unit:"f170",area:2,section:"2.2.3",type:"written",level:"stretch",
+ register:"2.2.3-r11",cras:"Strategy and Abstractness: judge what one measurement can and cannot show.",
+ stem:"A patient's fractional exhaled nitric oxide (FeNO) is raised. Explain why this alone cannot diagnose asthma.",
+ markPoints:["FeNO is a marker of inflammation in the airways.","Inflammation can have other causes, so it is not specific to asthma.","Diagnosis also uses symptoms and other tests such as peak flow or spirometry."],
+ model:"FeNO shows inflammation in the airways, but inflammation can have other causes, so a raised result is not specific to asthma. Symptoms and other tests such as peak flow or spirometry are also needed.",
+ explain:"A single test result gives one piece of evidence. Diagnosis combines several pieces of evidence.",
+ misconception:"A raised result does not prove a particular disease.",
+ hintCue:"Ask what else could raise the result, and what other evidence would help."
+},
+
+/* ---------- F170 3.2 Nervous system ---------- */
+{
+ id:"var3-f170-cns-pns-sort",unit:"f170",area:3,section:"3.2.1",type:"sort",level:"core",
+ register:"3.2.1-r01",
+ stem:"Sort each item: central nervous system or peripheral nervous system?",
+ groups:["Central nervous system","Peripheral nervous system"],
+ rows:[["The brain",0],["The spinal cord",0],["Processes information and coordinates responses",0],["Nerves carrying impulses from receptors to the CNS",1],["Nerves carrying impulses from the CNS to effectors",1],["Autonomic nerves that control heart rate",1]],
+ model:"CNS: brain, spinal cord, processes information. PNS: nerves to the CNS, nerves from the CNS, autonomic nerves.",
+ explain:"The central nervous system coordinates responses. The peripheral nervous system carries information to and from it.",
+ misconception:"Autonomic nerves are part of the peripheral nervous system, even though they control involuntary actions.",
+ hintCue:"Which parts are the brain and spinal cord, and which are the nerves outside them?"
+},
+{
+ id:"var3-f170-action-potential-order",unit:"f170",area:3,section:"3.2.1",type:"order",level:"apply",
+ register:"3.2.1-r03",cras:"Complexity: link ion movements to changes in membrane potential.",
+ stem:"Put these stages of an action potential in order.",
+ items:["At rest, the inside of the neurone is negative compared with the outside","Sodium ions enter and the membrane depolarises","Potassium ions leave and the membrane repolarises","The membrane briefly becomes more negative than at rest (hyperpolarisation)","The resting potential is restored"],
+ model:"Resting potential → depolarisation (sodium in) → repolarisation (potassium out) → hyperpolarisation → resting potential restored.",
+ explain:"Each step depends on the movement of ions across the membrane. After the action potential, the neurone returns to its resting state.",
+ misconception:"Depolarisation means the inside becomes less negative, not more.",
+ hintCue:"The neurone must be at rest before anything changes."
+},
+{
+ id:"var3-f170-brain-region-match",unit:"f170",area:3,section:"3.2.2",type:"match",level:"core",
+ register:"3.2.2-r02, r03",
+ stem:"Match each part of the brain to its function.",
+ pairs:[["Cerebrum","Thinking, memory and conscious actions"],["Cerebellum","Balance and coordination of movement"],["Medulla","Controls heart rate and breathing"],["Hypothalamus","Controls body temperature and water balance"],["Pituitary gland","Releases hormones that control other glands"]],
+ model:"Cerebrum → thinking and memory; cerebellum → balance and coordination; medulla → heart rate and breathing; hypothalamus → temperature and water balance; pituitary → releases hormones.",
+ explain:"Different regions have different functions. The medulla controls actions that must continue without thought.",
+ misconception:"The cerebellum is not the main thinking area. That is the cerebrum.",
+ hintCue:"Which part controls breathing without you thinking about it?"
+},
+{
+ id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
+ register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
+ stem:"Give one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
+ markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
+ model:"Cerebrospinal fluid cushions the brain and spinal cord. A sample may be taken to test for infection such as meningitis.",
+ explain:"The fluid surrounds the brain and spinal cord, so changes in it can show problems in the central nervous system.",
+ misconception:"Cerebrospinal fluid is not blood. It is a clear fluid around the brain and spinal cord.",
+ hintCue:"Think about what a liquid around the brain can protect, and what a change in it might show."
+},
+
+/* ---------- F171 2.1 Treatment ---------- */
+{
+ id:"var3-f171-antimicrobial-sort",unit:"f171",area:2,section:"2.1",type:"sort",level:"core",
+ register:"2.1-r01",
+ stem:"Sort each use by the type of medicine needed.",
+ groups:["Antibiotic","Antifungal","Antiviral"],
+ rows:[["Treats a bacterial urinary tract infection",0],["Treats bacterial pneumonia",0],["Treats a fungal skin infection such as athlete's foot",1],["Treats thrush caused by Candida",1],["Treats influenza by stopping virus replication",2],["Treats cold sores caused by a herpes virus",2]],
+ model:"Antibiotic: urinary tract infection, bacterial pneumonia. Antifungal: athlete's foot, thrush. Antiviral: influenza, cold sores.",
+ explain:"Each type of medicine acts on one group of pathogens. An antibiotic does not work on a virus or a fungus.",
+ misconception:"Antibiotics do not treat viral infections such as colds and flu.",
+ hintCue:"Match the type of pathogen to the type of medicine."
+},
+{
+ id:"var3-f171-resistance-order",unit:"f171",area:2,section:"2.1",type:"order",level:"apply",
+ register:"2.1-r02",cras:"Complexity: link mutation, selection and spread.",
+ stem:"Put these stages of antibiotic resistance developing in order.",
+ items:["A mutation makes a few bacteria resistant to an antibiotic","The antibiotic kills the non-resistant bacteria","The resistant bacteria survive and reproduce","Resistant bacteria become common in the population","The antibiotic no longer works well against the infection"],
+ model:"Mutation → antibiotic kills non-resistant bacteria → resistant bacteria survive and reproduce → resistant bacteria become common → antibiotic no longer works.",
+ explain:"Using antibiotics when they are not needed, or not finishing a course, gives resistant bacteria more chances to survive and spread.",
+ misconception:"The bacteria become resistant, not the person.",
+ hintCue:"The resistant bacteria must exist before the antibiotic is used."
+},
+{
+ id:"var3-f171-chemo-written",unit:"f171",area:2,section:"2.1",type:"written",level:"apply",
+ register:"2.1-r06",cras:"Complexity: link how a treatment works to its side effects.",
+ stem:"Chemotherapy can cause hair loss and nausea. Explain why.",
+ markPoints:["Chemotherapy drugs target cells that divide rapidly.","Cancer cells divide rapidly, so they are damaged.","Some healthy cells also divide rapidly, such as hair follicle cells and cells lining the gut.","Damage to these cells causes hair loss and nausea."],
+ model:"Chemotherapy drugs target rapidly dividing cells, so they damage cancer cells. Hair follicle cells and gut lining cells also divide rapidly, so they are damaged too, causing hair loss and nausea.",
+ explain:"The drugs cannot tell cancer cells from healthy cells that divide quickly.",
+ misconception:"Hair loss is a side effect on healthy cells, not a sign the treatment has failed.",
+ hintCue:"What do cancer cells and hair follicle cells have in common?"
+},
+{
+ id:"var3-f171-intervention-match",unit:"f171",area:2,section:"2.1",type:"match",level:"core",
+ register:"2.1-r09",
+ stem:"Match each type of treatment to what it does.",
+ pairs:[["Drug treatment","Uses a chemical to act on a body process or a pathogen"],["Gene therapy","Replaces or changes a faulty gene"],["Cell therapy","Gives a patient new or modified cells"],["Organ transplant","Replaces a whole organ with a donor organ"]],
+ model:"Drug → acts on a process or pathogen; gene therapy → changes a faulty gene; cell therapy → gives new cells; transplant → replaces a whole organ.",
+ explain:"Treatments work at different levels: molecules, genes, cells and organs.",
+ misconception:"Cell therapy is not the same as a transplant. It gives cells, not a whole organ.",
+ hintCue:"Which treatment changes a gene, and which gives whole organs?"
+},
+{
+ id:"var3-f171-cure-rate",unit:"f171",area:2,section:"2.1",type:"number",level:"apply",
+ register:"2.1-r11",cras:"Strategy: choose the method to turn counts into a percentage.",
+ stem:"In a fictional trial, 45 of 60 patients were free of the disease after treatment. Calculate the percentage of patients who were free of the disease.",
+ correct:75,tolerance:0,answerUnit:"%",
+ numberFeedback:[[0.75,"This is the fraction. Multiply by 100 to give a percentage."],[25,"This is the percentage who still had the disease. The question asks for those free of it."]],
+ model:"75%",
+ explain:"Percentage = (45 ÷ 60) × 100 = 75%.",
+ misconception:"Divide the number who were free of disease by the total, then multiply by 100.",
+ hintCue:"Divide the part by the whole, then multiply by 100."
+},
+{
+ id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"stretch",
+ register:"2.1-r04",cras:"Abstractness and Strategy: judge what evidence can and cannot show about a cause.",
+ stem:"A bacterium is found in a patient with a disease. Explain why this alone does not prove the bacterium causes the disease.",
+ markPoints:["The bacterium might be harmless or present in healthy people too.","To show it causes the disease it should be found in every case and grown in pure culture.","It should then cause the disease when given to a healthy host and be recovered from that host."],
+ model:"The bacterium might be harmless or also be found in healthy people. To show it causes the disease, it must be found in every case, grown in pure culture, cause the disease in a healthy host and be recovered again.",
+ explain:"Finding an organism is correlation. Koch's postulates set out steps that show it causes the disease, but they have limits, for example some pathogens cannot be grown in culture.",
+ misconception:"Finding a microbe in a patient does not prove it is the cause of the illness.",
+ hintCue:"Could the same bacterium be present in people who are not ill?"
+},
+
+/* ---------- F171 2.2 Management ---------- */
+{
+ id:"var3-f171-outcome-match",unit:"f171",area:2,section:"2.2",type:"match",level:"core",
+ register:"2.2-r01, r02",
+ stem:"Match each term to its meaning.",
+ pairs:[["Cure","The disease is gone and is not expected to return"],["Remission","Symptoms reduce or disappear for a time, but the disease may return"],["Management","Treatment that controls symptoms of a long-term condition"],["Palliative care","Care that aims to improve comfort and quality of life when a cure is not possible"]],
+ model:"Cure → disease gone; remission → symptoms reduce but may return; management → controls a long-term condition; palliative care → comfort and quality of life.",
+ explain:"Not every treatment aims to cure. Many long-term conditions are managed instead.",
+ misconception:"Remission does not mean cure.",
+ hintCue:"Which term means the disease might come back?"
+},
+{
+ id:"var3-f171-therapy-match",unit:"f171",area:2,section:"2.2",type:"match",level:"core",
+ register:"2.2-r09",
+ stem:"Match each therapy to what it helps with.",
+ pairs:[["Occupational therapy","Daily tasks and independence, such as dressing and cooking"],["Physiotherapy","Exercises to improve movement and strength"],["Speech and language therapy","Speaking, swallowing and communication"]],
+ model:"Occupational therapy → daily tasks; physiotherapy → movement and strength; speech and language therapy → speaking and swallowing.",
+ explain:"These therapies help people live with long-term conditions, such as Parkinson's disease or multiple sclerosis.",
+ misconception:"Occupational therapy is about daily activities, not only about jobs.",
+ hintCue:"Which therapy is linked to talking and swallowing?"
+},
+{
+ id:"var3-f171-dialysis-management",unit:"f171",area:2,section:"2.2",type:"written",level:"stretch",
+ register:"2.2-r03",cras:"Abstractness: explain why a treatment is management, not a cure.",
+ stem:"Dialysis is described as management of kidney failure, not a cure. Explain why.",
+ markPoints:["Dialysis removes waste and extra water from the blood, doing part of the kidneys' work.","It does not repair the damaged kidneys.","It has to be repeated regularly, or the waste builds up again."],
+ model:"Dialysis removes waste and extra water from the blood, doing part of the kidneys' job, but it does not repair the kidneys. It must be repeated regularly or waste builds up again.",
+ explain:"Management controls the effects of a condition. A transplant can replace the failed organ, but dialysis cannot.",
+ misconception:"Dialysis does not cure kidney disease; it replaces some of the kidneys' work.",
+ hintCue:"Does dialysis repair the kidneys, or does it replace some of what they do?"
+},
+
+/* ---------- F171 2.3 Prevention ---------- */
+{
+ id:"var3-f171-prevention-match",unit:"f171",area:2,section:"2.3",type:"match",level:"core",
+ register:"2.3-r02, r03, r05, r06",
+ stem:"Match each preventive measure to what it does.",
+ pairs:[["Screening","Looks for disease early in people with no symptoms"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
+ model:"Screening → finds disease early in people without symptoms; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
+ explain:"Prevention aims to stop disease starting, find it early or reduce its effects.",
+ misconception:"Screening does not prevent a disease starting. It finds it earlier, so treatment can start sooner.",
+ hintCue:"Which measure is used before any infection happens?"
+},
+{
+ id:"var3-f171-allergy-intolerance-sort",unit:"f171",area:2,section:"2.3",type:"sort",level:"apply",
+ register:"2.3-r01",cras:"Complexity: separate two conditions that can look alike.",
+ stem:"Sort each statement: food allergy or food intolerance?",
+ groups:["Food allergy","Food intolerance"],
+ rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["Can be tested with a skin prick test or a blood test",0],["Does not involve the immune system",1],["Symptoms usually affect digestion, such as bloating",1],["Often found by removing a food and then reintroducing it",1]],
+ model:"Allergy: immune system, anaphylaxis, skin prick or blood test. Intolerance: no immune system, digestive symptoms, remove then reintroduce a food.",
+ explain:"Allergy and intolerance have different mechanisms, so they are tested in different ways.",
+ misconception:"An intolerance can be unpleasant, but it does not cause anaphylaxis.",
+ hintCue:"Which condition involves the immune system?"
+},
+{
+ id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"stretch",
+ register:"2.3-r07",cras:"Strategy: compare two measures using one similarity and one difference.",
+ stem:"Give one similarity and one difference between screening and vaccination as preventive measures.",
+ markPoints:["Similarity: both are used before a person has symptoms, or both reduce harm from disease.","Difference: vaccination prevents an infection, but screening finds a disease early so treatment can start sooner."],
+ model:"Both are used before a person has symptoms. Vaccination prevents an infection, whereas screening finds a disease early so treatment can start sooner.",
+ explain:"Comparison needs both a point they share and a point where they differ.",
+ misconception:"Screening does not stop the disease starting.",
+ hintCue:"Think about when each is used, and what each one does."
+},
+
+/* ---------- F171 3.2 Immune dysfunction and vaccines ---------- */
+{
+ id:"var3-f171-dysfunction-sort",unit:"f171",area:3,section:"3.2.1",type:"sort",level:"core",
+ register:"3.2.1-r01, r02, r04",
+ stem:"Sort each statement by the type of immune system problem.",
+ groups:["Immunodeficiency","Allergy","Autoimmune disease"],
+ rows:[["The immune system is weak, so infections are more frequent",0],["HIV reduces the number of helper T cells",0],["The immune system overreacts to a harmless substance",1],["Histamine release causes sneezing and swelling",1],["The immune system attacks the body's own tissue",2],["Rheumatoid arthritis damages the joints",2]],
+ model:"Immunodeficiency: weak immune system, HIV reduces helper T cells. Allergy: overreaction to a harmless substance, histamine release. Autoimmune: attacks own tissue, rheumatoid arthritis.",
+ explain:"In immunodeficiency the response is too weak. In allergy it is too strong against a harmless substance. In autoimmune disease it is aimed at the body itself.",
+ misconception:"An allergy is not an infection. The immune system reacts to a harmless substance.",
+ hintCue:"Is the immune system too weak, too strong against something harmless, or attacking the body?"
+},
+{
+ id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",type:"best",level:"stretch",
+ register:"3.2.1-r07",cras:"Resources and Strategy: choose the category from limited evidence.",
+ stem:"A patient has frequent severe infections, a normal allergy test and no joint or tissue damage. Which category fits best, and why?",
+ options:["Immunodeficiency","Allergy","Autoimmune disease","A healthy immune response"],
+ correct:0,
+ reasons:["Frequent severe infections suggest that the immune response is too weak","An allergy is a response to a harmless substance, and the allergy test is normal","Autoimmune disease always causes infections, which are the main sign","A healthy immune response normally causes severe infections"],
+ reasonCorrect:0,
+ model:"Immunodeficiency, because frequent severe infections suggest the immune response is too weak.",
+ explain:"The evidence points to a weak response: infections are common and severe, with no sign of allergy or attack on the body's own tissue.",
+ misconception:"A normal test result is evidence too: it helps to rule out a category.",
+ hintCue:"Which type of problem would make infections more common?"
+},
+{
+ id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
+ register:"3.2.1-r03",cras:"Complexity: link an immune response to a change in the airway.",
+ stem:"Put these stages of an allergic asthma attack in order.",
+ items:["An allergen is breathed in","Mast cells release histamine and other chemicals","The airway lining swells and the muscles around it contract","The airways narrow","The person wheezes and finds it hard to breathe"],
+ model:"Allergen breathed in → mast cells release histamine → airway lining swells and muscles contract → airways narrow → wheezing and difficulty breathing.",
+ explain:"The immune response causes the airway changes, and the changes cause the symptoms.",
+ misconception:"Asthma is not an infection. The trigger can be a harmless allergen.",
+ hintCue:"A trigger starts the process and the symptoms come last."
+},
+{
+ id:"var3-f171-vaccine-type-sort",unit:"f171",area:3,section:"3.2.2",type:"sort",level:"core",
+ register:"3.2.2-r01, r03, r04, r05",
+ stem:"Sort each vaccine by what it gives the body.",
+ groups:["Whole pathogen","Part of the pathogen","Genetic instructions"],
+ rows:[["An inactivated (killed) virus",0],["A live attenuated (weakened) virus",0],["A protein from the pathogen's surface (subunit)",1],["A toxoid, a harmless form of a toxin",1],["mRNA that tells cells to make an antigen",2],["A harmless virus carrying a gene for an antigen (viral vector)",2]],
+ model:"Whole pathogen: inactivated, live attenuated. Part of the pathogen: subunit, toxoid. Genetic instructions: mRNA, viral vector.",
+ explain:"All the vaccines lead to cells meeting an antigen, so the body can make memory cells.",
+ misconception:"An mRNA vaccine does not change a person's DNA. It carries instructions for cells to make an antigen.",
+ hintCue:"Does the vaccine contain the pathogen, a piece of it, or instructions for making a piece?"
+},
+{
+ id:"var3-f171-booster-written",unit:"f171",area:3,section:"3.2.2",type:"written",level:"apply",
+ register:"3.2.2-r06",cras:"Complexity: link a second dose to the memory response.",
+ stem:"Some vaccines need a booster dose. Explain why a booster improves protection.",
+ markPoints:["The first dose produces memory cells.","A booster dose makes the memory cells respond quickly.","More antibodies and more memory cells are made, so protection is stronger or lasts longer."],
+ model:"The first dose produces memory cells. A booster makes them respond quickly, so more antibodies and more memory cells are made, which gives stronger and longer protection.",
+ explain:"The second exposure acts like a secondary response, which is quicker and larger than the first.",
+ misconception:"A booster does not restart the process; it builds on memory cells that are already there.",
+ hintCue:"What does the immune system keep after the first dose?"
+},
+
+/* ---------- F171 4.2 Monitoring ---------- */
+{
+ id:"var3-f171-clinic-match",unit:"f171",area:4,section:"4.2.1",type:"match",level:"core",
+ register:"4.2.1-r02, r03, r04",
+ stem:"Match each check or clinic to its purpose.",
+ pairs:[["Child development check","Compares growth and milestones with expected ranges"],["Occupational health check","Finds work-related health problems early"],["Diabetes clinic","Reviews blood glucose control and possible complications"],["Asthma clinic","Reviews symptoms, peak flow readings and medicines"]],
+ model:"Child development check → growth and milestones; occupational health → work-related problems; diabetes clinic → glucose control; asthma clinic → symptoms, peak flow and medicines.",
+ explain:"Regular monitoring picks up changes early and shows whether treatment is working.",
+ misconception:"Monitoring a condition is not the same as treating it, but it guides treatment.",
+ hintCue:"Which check is for children and which is linked to a workplace?"
+},
+{
+ id:"var3-f171-screening-match",unit:"f171",area:4,section:"4.2.1",type:"match",level:"core",
+ register:"4.2.1-r05",
+ stem:"Match each screening programme to how it targets people.",
+ pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to women, using a sample of cells from the cervix"]],
+ model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → women, sample of cells.",
+ explain:"Programmes target the groups with the highest risk, so more cases are found for each person screened.",
+ misconception:"A screening test does not diagnose a disease. A positive result needs follow-up tests.",
+ hintCue:"Which programme uses a mammogram?"
+},
+{
+ id:"var3-f171-monitor-tool-match",unit:"f171",area:4,section:"4.2.2",type:"match",level:"core",
+ register:"4.2.2-r02, r04",
+ stem:"Match each monitoring tool to what it is.",
+ pairs:[["DAS28","A structured score of rheumatoid arthritis disease activity"],["UPDRS","A structured rating of Parkinson's disease symptoms"],["Reagent strip","A strip that changes colour to give a quick result, but a less exact value"]],
+ model:"DAS28 → rheumatoid arthritis activity score; UPDRS → Parkinson's symptom rating; reagent strip → quick colour-change result.",
+ explain:"A structured score gives repeated measurements a common format so changes over time can be compared.",
+ misconception:"A colour-change strip is quick, but it is less exact than a laboratory measurement.",
+ hintCue:"Which tool is for rheumatoid arthritis and which is for Parkinson's disease?"
+},
+{
+ id:"var3-f171-electronic-monitor-sort",unit:"f171",area:4,section:"4.2.2",type:"sort",level:"apply",
+ register:"4.2.2-r03",cras:"Strategy: judge strengths and limitations of one method.",
+ stem:"Sort each statement about electronic monitoring: is it a strength or a limitation?",
+ groups:["Strength","Limitation"],
+ rows:[["Readings can be taken often, even at home",0],["Results can be stored and compared over time",0],["There is less chance of a mistake when reading a value",0],["The device must be calibrated and powered",1],["A reading can be wrong if the device is used incorrectly",1],["The device can be expensive to buy",1]],
+ model:"Strengths: frequent readings, stored results, less reading error. Limitations: calibration and power, wrong use gives wrong readings, cost.",
+ explain:"Every method has strengths and limitations. Good monitoring uses a method suited to the condition and the patient.",
+ misconception:"An electronic reading is not always right. It depends on correct use.",
+ hintCue:"Which statements make the device more useful, and which make it harder to use?"
+},
+{
+ id:"var3-f171-trend-decision",unit:"f171",area:4,section:"4.2.2",type:"written",level:"apply",
+ register:"4.2.2-r01, r05",cras:"Abstractness: use repeated readings to decide what happens next.",
+ stem:"A patient's resting systolic blood pressure over three visits is 150, 138 and 129 mmHg. Explain how a doctor could use these readings to decide what to do next.",
+ markPoints:["The readings are falling, so the treatment may be working.","The doctor can compare the latest reading with the target.","More readings under the same conditions should be taken to check the fall continues."],
+ model:"The readings are falling, so the treatment may be working. The doctor can compare the latest reading with the target and take more readings under the same conditions to check the fall continues.",
+ explain:"Repeated readings under the same conditions show a trend, which is more useful than a single reading.",
+ misconception:"One reading does not show a trend. Repeated readings do.",
+ hintCue:"What do the three numbers show about the direction of change?"
+}
+
+];
+var seen={};bank.questions.forEach(function(q){seen[q.id]=true;});
+additions.forEach(function(q){
+ if(seen[q.id])return;
+ if(q.samAligned===undefined)q.samAligned=false;
+ bank.questions.push(q);
+});
+})();

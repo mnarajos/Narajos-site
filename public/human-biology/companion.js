@@ -200,6 +200,14 @@ var notes={
         "BMI can be useful for population screening but does not directly distinguish fat from muscle or diagnose health.",
         "Interpret biological measurements alongside other evidence rather than from one number."
       ]
+    },
+    "4.3.3": {
+      title: "Evaluating evidence for meditation, counselling and other support",
+      lines: ["Judge evidence by the outcome measured, the comparison group, the sample size and the follow-up.", "Better wellbeing is a real benefit and does not show that the condition is treated."]
+    },
+    "3.1.2": {
+      title: "Physical activity, energy needs and lifestyle change",
+      lines: ["More physical activity raises respiration and metabolic rate, so estimated energy needs rise.", "Lifestyle change is judged by the outcome it aims to change, not by body mass alone."]
     }
   },
   "f175": {
@@ -317,11 +325,11 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
- "f170/1.1.2.counting":{area:"a1",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
+ "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
- "f170/2.1.4.graft":{area:"a2",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
+ "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
@@ -341,7 +349,7 @@ function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
  const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
-  focusedLessons[key]={area,title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
+  focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
 }
 }
@@ -382,8 +390,14 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
- if(lessonFor(unit,id)?.practice===false)return null;
- return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6"})[unit+"/"+id]||id;
+ // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
+ // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
+ const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
+ if(lessonFor(unit,id)?.practice===false||ownRevise[unit+"/"+id]){
+  const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
+  return own?"lesson-"+id+"-revise":null;
+ }
+ return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
  var scope=practiceScope(unit,id);
@@ -413,6 +427,18 @@ function practiceLabel(unit,id,topic){
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
 }
+// Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
+var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};
+function simulationLink(unit,id){
+ if(!simulationLessons[unit+"/"+id])return "";
+ var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
+ return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
+}
+// The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
+function simulationRow(unit,id){
+ if(!((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2")))return "";
+ return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
+}
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
@@ -435,8 +461,8 @@ function relatedLinks(unit,id,origin,practice,label,back){
   const deck=(window.KeystoneF171Recall||[]).find(d=>d[0]===id);
   further+='<a href="#'+(deck?"cards/f171-"+id:"flashcards/f171")+'">'+(deck?"Flashcards for this topic":"F171 flashcards")+'</a>';
  }
- return '<nav class="hb-teach-related" aria-label="Related learning">'+primary+
-  (further?'<details><summary>'+(other.length?'Related learning and practice':'More practice for this topic')+'</summary>'+further+'</details>':"")+'</nav>';
+ return '<nav class="hb-teach-related" aria-label="Related learning">'+simulationLink(unit,id)+primary+
+  (further?'<h2 class="hb-related-heading">'+(other.length?'Related learning and practice':'More practice for this topic')+'</h2><div class="hb-teach-related-more">'+further+'</div>':"")+'</nav>';
 }
 function showHome(render){
  var h='<div class="k-wrap">'+crumb("home","Home")+'<div class="k-unit-hero"><div class="k-eyebrow">Your learning companion</div><h1>Learn</h1><p>Choose a unit to find explanations and worked examples.</p></div><div class="k-unit-tiles">';
@@ -448,23 +474,29 @@ function showHome(render){
 }
 function focusedLessonLinks(unit,area){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return links.map(([key,lesson])=>'<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/'+
-  esc(key)+'">'+esc(lesson.title)+'</a></div>').join("");
+ return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+  esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
+}
+// Extra lessons sit directly under the numbered lesson whose section they belong to.
+function focusedSubRows(unit,sectionId){
+ // Further lessons within the same specification section: numbered as parts, not presented as optional extension.
+ return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson],i)=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">In context ('+(i+1)+')</span><strong>'+esc(contextTitles[key]||lesson.title)+'</strong></div></a>').join("");
 }
 function areaLessons(unit,a,heading){
  var h="";
   if(unit==="f170"){
    h+='<section class="hb-learn-sections">'+(heading?'<h2>'+esc(a.title)+'</h2>':'')+'<div class="lesson-list">';
-   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div><small>'+(lessonFor(unit,s.id)?'Guided lesson':'Recap')+'</small></a>';});
-   h+=focusedLessonLinks(unit,a.code)+'</div></section>';
+   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id)+simulationRow(unit,s.id);});
+   h+='</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
-   h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<details class="hb-area-lessons"><summary>Focused lessons</summary><div class="hb-area-lesson-links">':'');
+   h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
+    h+=simulationRow(unit,a.code);
    }
    if(unit==="f171"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/4.1">Choosing a physiological measurement</a><a class="button secondary" href="#catchup/f171/4.2.1">Interpreting screening results</a><a class="button secondary" href="#catchup/f171/4.2.2">Taking repeat measurements</a></div>';
@@ -472,13 +504,144 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f174"&&a.code==="a4"){
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
+   }
+   if(unit==="f174"&&a.code==="a3"){
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
+   }
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a></div>';
    }
-   if(hasFocusedLessons)h+='</div></details>';
+   if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
   }
  return h;
+}
+
+/* Topic-area lesson rows and the lesson-end "Next steps" block share one ordered list,
+   read from the same markup the Learn list already shows, so the two cannot drift apart. */
+
+/* Topic-page labels. Main rows use the OCR v8 specification wording for their number; every other
+   lesson is an "In context" lesson within the section above it, with a short title. */
+const specTitles={
+ f170:{"1.1.1":"Generalised human cell and cell specialisation","1.1.2":"Observing cells and organelles","1.1.3":"Link between organelle structure and function","1.1.4":"Structure and function of the cell surface membrane","1.1.5":"Mitosis and meiosis","1.2.1":"Definition of a tissue","1.2.2":"The link between tissue structure and function","1.2.3":"Use of tissues in research and development","2.1.1":"The concept of human physiology","2.1.2":"The organ","2.1.3":"Biological basis of disease/failure of organs","2.1.4":"Transplanted and artificial organs","2.2.1":"The system","2.2.2":"Structure and function of different systems","2.2.3":"Measuring the activity of systems","3.1.1":"The endocrine system and homeostasis","3.1.2":"Monitoring homeostasis","3.2.1":"The structure and function of the nervous system","3.2.2":"Basic features of the brain and spinal cord","3.3.1":"Structure and function of the reproductive system","3.3.2":"Hormonal control of gametogenesis","3.3.3":"Reproductive changes during ageing","4.1.1":"Features of bacteria found in humans","4.1.2":"Features of fungi found in humans","4.1.3":"Location of bacteria in the human body and external environment","4.1.4":"Reproduction and culture of bacteria","4.1.5":"Viruses","4.2":"Beneficial microbes"},
+ f171:{"a1":"Topic overview","a2":"Topic overview","a3":"Topic overview","a4":"Topic overview","a5":"Topic overview","1.1":"Definitions of health and disease","1.2.1":"Physiological disorders/diseases and their effects","1.2.2":"Causes of physiological disorders/diseases","1.3.1":"Causes of communicable diseases","1.3.2":"Effects of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies","3.1":"The immune system","3.2.1":"Clinical immunology as the study of disease caused by immune system dysfunction","3.2.2":"Vaccines","4.1":"Diagnostic techniques","4.2.1":"Groups requiring monitoring","4.2.2":"Methods of monitoring","5.1.1":"Types of health data gathered","5.1.2":"The process of analytics","5.2":"Research","5.3":"Confidentiality"}
+};
+const contextTitles={
+ "f170/1.1.1.surfaces":"Cell surfaces","f170/1.1.1.signals":"Rod cells","f170/1.1.1.muscle":"Muscle cells","f170/1.1.2.counting":"Counting cells",
+ "f170/1.1.3.evidence":"Organelle evidence","f170/1.1.4.surface":"Membrane components","f170/1.1.5.meiosis":"Chromosomes in meiosis",
+ "f170/2.1.3.cirrhosis":"Cirrhosis","f170/2.1.4.graft":"Kidney transplant",
+ "f171/1.2.1.hiatus":"Reflux","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
+ "f171/1.2.1.movement":"Motor neurone disease and Parkinson’s","f171/1.2.1.aorta":"Aortic aneurysm and hypertension","f171/1.2.1.airways":"Asthma and COPD",
+ "f171/1.2.1.digestive":"Crohn’s disease and hiatus hernia","f171/1.2.1.renal":"Nephritis and polycystic kidney disease","f171/1.2.1.oxygen":"Cystic fibrosis and anaemia",
+ "f171/1.2.1.tissues":"MS, arthritis, melanoma and rickets","f171/1.3.1.viruses":"COVID-19 and HIV","f171/1.3.1.bacteria":"Lyme disease, MRSA and TB",
+ "f171/1.3.1.fungi":"Thrush and histoplasmosis","f171/1.3.1.protozoa":"Malaria and toxoplasmosis","f171/1.3.1.worms":"Fasciolosis and hydatid disease"
+};
+// A lesson is a main row when its id is a specification number (or an F171 topic-area overview) with known wording.
+// F171 1.2.1 has no overview lesson: its numbered lesson teaches only airway and alveolar damage, so it is shown In context under a 1.2.1 heading.
+const notMain={"f171/1.2.1":"Airways and alveoli"};
+function mainSpecTitle(unit,id){return specTitles[unit]?.[id]||"";}
+function rowLabel(unit,item){
+ const spec=notMain[unit+"/"+item.id]?"":mainSpecTitle(unit,item.id);
+ if(notMain[unit+"/"+item.id])return {main:false,num:"",title:notMain[unit+"/"+item.id]};
+ return spec?{main:true,num:/^\d/.test(item.id)?item.id:"",title:spec}:{main:false,num:"",title:contextTitles[unit+"/"+item.id]||item.title};
+}
+function stripTags(html){return String(html).replace(/<span class="(?:num|hb-sub-kicker|sr-only)">[\s\S]*?<\/span>/g,"").replace(/<small>[\s\S]*?<\/small>/g,"").replace(/<[^>]+>/g," ").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
+function areaLessonItems(unit,a){
+ const html=areaLessons(unit,a,false),items=[],seen=new Set();
+ const re=/<a ([^>]*)href="#catchup\/(f17[0-7])\/([a-z0-9.]+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
+ while((m=re.exec(html))){
+  if(m[2]!==unit||seen.has(m[3]))continue;seen.add(m[3]);
+  const strong=/<strong>([\s\S]*?)<\/strong>/.exec(m[4]);
+  const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
+  items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
+ }
+ return items;
+}
+function lessonSequence(unit){
+ const u=units.find(item=>item.id===unit);
+ return u?u.areas.flatMap(area=>areaLessonItems(unit,area)):[];
+}
+function lessonRouteTargets(unit,id){
+ const origin="catchup/"+unit+"/"+id;
+ const revise=lessonRevision(unit,id,origin,topicPracticeScope(unit,id)).href||"";
+ const challenge=window.KeystoneHumanChallenge?.lessonChallengeRoute(unit,id,origin)||"";
+ return {learn:origin,revise,challenge};
+}
+function areaSkillLinks(unit,items){
+ const library=window.KeystoneHumanSkills;if(!library)return "";
+ const ids=[...new Set(items.flatMap(item=>lessonFor(unit,item.id)?.skills||[]))].map(id=>library.get(id)).filter(Boolean);
+ if(!ids.length)return "";
+ return '<section class="hb-area-skills" aria-labelledby="hb-area-skills-heading"><h2 id="hb-area-skills-heading">Skills used in this topic</h2><ul>'+
+  ids.map(skill=>'<li><a href="#skills/'+skill.unit+'/'+skill.id+'">'+esc(skill.name)+'</a></li>').join("")+'</ul></section>';
+}
+
+/* Lessons a pupil has marked as done, on this device only. */
+const DONE_KEY="narajos-hb-lessons-done";
+function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||"{}")||{};}catch(_){return {};}}
+function isDone(unit,id){return !!doneMap()[unit+"/"+id];}
+function setDone(unit,id,on){const m=doneMap();if(on)m[unit+"/"+id]=1;else delete m[unit+"/"+id];try{localStorage.setItem(DONE_KEY,JSON.stringify(m));return true;}catch(_){return false;}}
+function areaProgress(unit,a){const items=areaLessonItems(unit,a);return {done:items.filter(it=>isDone(unit,it.id)).length,total:items.length};}
+document.addEventListener("click",function(e){
+ const b=e.target.closest&&e.target.closest("[data-hb-done]");if(!b)return;
+ const [unit,id]=b.getAttribute("data-hb-done").split("|"),on=b.getAttribute("aria-pressed")!=="true";
+ if(!setDone(unit,id,on)){b.nextElementSibling&&(b.nextElementSibling.textContent="Could not save on this device.");return;}
+ document.querySelectorAll('[data-hb-done="'+b.getAttribute("data-hb-done")+'"]').forEach(x=>{x.setAttribute("aria-pressed",on?"true":"false");x.innerHTML=doneLabel(on);});
+ const st=b.nextElementSibling;if(st)st.textContent=on?"Marked as done on this device.":"";
+});
+function doneLabel(on){return on?'<span aria-hidden="true">✓</span> Done':'Mark lesson as done';}
+function areaRows(unit,a){
+ const items=areaLessonItems(unit,a);
+ if(!items.length)return "";
+ const hasSpec=!!specTitles[unit];let n=0,current="",upNext="";
+ // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
+ return '<ul class="hb-lesson-rows">'+items.map(item=>{
+  let label=item.num,title=item.title,sub=item.sub;
+  let head="";
+  if(hasSpec){
+   const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
+   const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
+   if(r.main){n=0;current=section;}
+   else{
+    // An In context lesson whose specification section has no main lesson gets that section as an unlinked heading.
+    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;n=0;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
+    label="Applied:";
+   }
+  }
+  const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
+  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong>'+
+   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+
+   '<span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
+ }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
+}
+function lessonNextSteps(unit,id,resuming){
+ const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
+ const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
+
+ const label=item=>esc(specTitles[unit]?rowLabel(unit,item).title:item.title)+(seq[i]&&item.area!==seq[i].area?' <span class="lp-dir">(next topic)</span>':'');
+ return '<section class="hb-next-steps" aria-labelledby="hb-next-steps-heading"><h2 id="hb-next-steps-heading">Next steps</h2>'+
+  '<div class="hb-next-actions"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span>'+
+  (t.revise&&!resuming?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+'</div>'+
+  ((prev||next)?'<nav class="lesson-pager" aria-label="Previous and next lessons">'+
+   (prev?'<a class="lp-prev" href="#catchup/'+unit+'/'+esc(prev.id)+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
+   (next?'<a class="lp-next" href="#catchup/'+unit+'/'+esc(next.id)+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>':'')+
+  '</section>';
+}
+function withNextSteps(render,unit,id){
+ return function(html){
+  if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
+   // While a question set is unfinished, the page already has one Resume link; do not add a second route back.
+   // A done toggle also sits under the route tabs at the top, for pupils who already know the lesson.
+   const top='<div class="hb-done-top"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span></div>';
+   const navAt=html.indexOf('aria-label="Learning routes"');
+   if(navAt>-1){const end=html.indexOf('</nav>',navAt);if(end>-1)html=html.slice(0,end+6)+top+html.slice(end+6);}
+   const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
+   if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
+  }
+  return render(html);
+ };
 }
 function showUnit(unit,render){
  var u=units.find(item=>item.id===unit);if(!u)return showHome(render);
@@ -817,8 +980,8 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   var interactive=sim?'<details class="hb-inline-model"'+(simulationStage?' open':'')+'><summary>Open the reproductive pathway model</summary>'+sim.render(reviewFigures)+'</details>':"";
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+breadcrumb+
    '<div class="k-eyebrow">'+esc(learningContext)+'</div><h1>'+esc(topic)+'</h1>'+routes+
-   teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
-  teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+   (lesson.flow&&window.KeystoneHumanSequence?window.KeystoneHumanSequence.render:teaching.render)(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(lesson.flow?"":unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
+  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson,review);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
@@ -860,26 +1023,26 @@ function reteachFor(q,answer){
  var area3Point=q.point||(q.family?"p-"+q.family:"");
  if(area3Point==="p-endo-reflex-arc")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=reflex",label:"Reteach"};
  if(q.id==="endo-ms-myelin"||q.family==="endo-ms-myelin")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=myelin",label:"Reteach"};
- if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2",label:"Reteach"};
+ if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2?review=2",label:"Reteach"};
  if(q.id==="cell-testis-photo-evidence")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=testis",label:"Reteach"};
  if(q.id==="f170-gamete-contributions")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=gamete-contributions",label:"Reteach"};
  if(area3Point==="p-endo-gametes")return {route:"catchup/f170/3.3.1/1",href:"catchup/f170/3.3.1/1",label:"Reteach"};
  if(area3Point==="p-endo-repro-hormones")return {route:"catchup/f170/3.3.2",href:"catchup/f170/3.3.2?explain=reproductive-hormones",label:"Reteach"};
- if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3",label:"Reteach"};
+ if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3?review=1",label:"Reteach"};
  // The focused sequences use the explanation that teaches the question's idea.
  if(q.point==="p-endo-insulin-loop"||q.family==="endo-insulin-loop")return {route:"catchup/f170/3.1.1",href:"catchup/f170/3.1.1?review="+(q.stage==="foundation"?1:q.stage==="diagnostic"?3:4),label:"Reteach"};
  if(q.point==="p-endo-type1"||q.family==="endo-type1")return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?explain=diabetes",label:"Reteach"};
  if(["learn-glucose-guided","learn-glucose-followup","learn-glucose-apply"].includes(q.id))return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?review=3",label:"Reteach"};
- if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1",label:"Reteach"};
+ if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1?review=1",label:"Reteach"};
  if(q.family==="phys-ventilation")return {route:"catchup/f170/2.2.3",href:"catchup/f170/2.2.3?review=2",label:"Reteach"};
  if(q.point==="p-phys-homeostasis-cross"||q.family==="phys-homeostasis-cross")return {route:"catchup/f170/2.2.2",href:"catchup/f170/2.2.2?review="+(q.stage==="foundation"?2:3),label:"Reteach"};
  var organPoint=q.point||(q.family?"p-"+q.family:"");
  if(organPoint==="p-phys-heart-septum")return {route:"catchup/f170/2.1.2",href:"catchup/f170/2.1.2?explain=septum",label:"Reteach"};
- var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4"}[organPoint];
- if(organTeaching)return {route:organTeaching,href:organTeaching,label:"Reteach"};
- var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3/1":
-  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
- if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
+ var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1?review=1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4?review=1"}[organPoint];
+ if(organTeaching)return {route:organTeaching.split("?")[0],href:organTeaching,label:"Reteach"};
+ var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3?review=2":
+  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2?review=1","p-cell-organoid":"catchup/f170/1.2.3?review=3"}[q.point||(q.family?"p-"+q.family:"")];
+ if(tissueTeaching)return {route:tissueTeaching.split("?")[0],href:tissueTeaching,label:"Reteach"};
  var targets={
   "f170/1.1.2":[3,"Revisit the scale-bar calculation"],
   "f170/1.1.3":[2,"Revisit how proteins move through the cell"],
@@ -984,8 +1147,9 @@ window.KeystoneHumanCatchup={route:function(hash,render){
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
-},unitList:units,areaLessons:areaLessons,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
+ const plainLearn=!m[3]&&!m[4]&&!m[5]&&!m[6]&&!m[7]&&(!m[8]||m[8]==="learn");
+ return showConcept(m[1],m[2],m[3],plainLearn?withNextSteps(render,m[1],m[2]):render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
+},unitList:units,areaLessons:areaLessons,areaRows:areaRows,areaProgress:areaProgress,lessonSequence:lessonSequence,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
   "f171/1.2.1.hiatus":"sliding hiatal hernia heartburn gastro oesophageal reflux",

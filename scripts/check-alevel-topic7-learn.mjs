@@ -37,7 +37,7 @@ try {
         assert(await figure.isVisible(), 'the maintained sperm-and-egg illustration is visible in Learn');
         assert.match(await figure.innerText(), /one sperm fuses with one egg/i);
       }
-      await host.getByRole('button',{name:'See worked example'}).click();
+      await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).click();
       while (await host.getByRole('button',{name:'Next step'}).count())
         await host.getByRole('button',{name:'Next step'}).click();
       await host.getByRole('button',{name:'Try with support'}).click();
@@ -48,9 +48,9 @@ try {
         await page.getByRole('link',{name:/Return to your question/}).click();
         assert.equal(await host.getByRole('textbox').inputValue(), '0.5');
         await host.getByRole('button',{name:'Hint',exact:true}).click();
-        const help = host.getByRole('button',{name:'Help: reveal and explain the answer'});
+        const help = host.getByRole('button',{name:'Show answer'});
         assert.equal(await help.count(), 0, 'answer-revealing help is initially hidden');
-        await host.getByRole('button',{name:'Help: reveal and explain the answer'}).waitFor({state:'visible', timeout:12000});
+        await host.getByRole('button',{name:'Show answer'}).waitFor({state:'visible', timeout:12000});
       }
       if (answer instanceof RegExp) await host.getByRole('radio',{name:answer}).check();
       else await host.getByRole('textbox').fill(answer);
