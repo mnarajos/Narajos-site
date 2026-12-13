@@ -1,10 +1,24 @@
-// Lesson hub in GCSE (docs/learning-and-ui-standards.md): lesson boxes, topic buttons, no tabs, no concept counts.
+// Lesson hub in GCSE (docs/learning-and-ui-standards.md): lesson boxes in specification order, icons, topic buttons,
+// no tabs, no concept counts, and the "More:" line on Learn pages.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const site=await servePublic();
 const app=site.base+'/gcse/';
+// The shared list of practicals and skills must agree with the course's own lists.
+{
+ const source=readFileSync(new URL('../public/gcse/index.html',import.meta.url),'utf8');
+ const shared=readFileSync(new URL('../public/gcse/lesson-extras.js',import.meta.url),'utf8');
+ const practicals=JSON.parse(/var PRACTICALS=(\{.*\});/.exec(shared)[1]),skills=JSON.parse(/var SKILLS=(\{.*\});/.exec(shared)[1]);
+ const rps=[...source.slice(source.indexOf('var RPS=['),source.indexOf('var EQS=[')).matchAll(/\[(\d+),"([^"]+)","([a-z0-9]+)","([a-z0-9]+)"/g)];
+ assert.equal(rps.length,21);
+ for(const [,n,name,t,c] of rps)assert((practicals[t+'-'+c]||[]).some(p=>p[0]===Number(n)&&p[1]===name),'required practical '+n+' is on its lesson');
+ assert.equal(Object.values(practicals).flat().length,21);
+ const names=Object.fromEntries([...source.slice(source.indexOf('var SKILLS=[')).matchAll(/\{id:"([a-z0-9]+)",sci:"\w+",t:"([a-z0-9]*)",(?:all:1,)?(?:ht:(?:true|1),)?name:"([^"]+)"/g)].map(m=>[m[1],[m[2],m[3]]]));
+ for(const [key,list] of Object.entries(skills))for(const [id,name] of list){assert(names[id],'skill '+id+' exists');assert.equal(names[id][1],name);assert.equal(names[id][0],key.split('-')[0],'skill '+id+' sits in its own topic');}
+}
 const browser=await chromium.launch();
 try{
  for(const width of [320,390,1280]){
@@ -20,11 +34,14 @@ try{
   // No topic-level tabs; Flashcards and Mixed practice are compact buttons on one line.
   assert.equal(await page.locator('main nav[aria-label="Learning routes"]').count(),0);
   const actions=page.getByRole('navigation',{name:'Whole-topic revision'}).locator('a');
-  assert.deepEqual(await actions.evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-p2','Mixed practice>#mix-p1-p2']);
+  assert.deepEqual(await actions.evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-p2','Revise>#mix-p1-p2']);
+  assert.equal(await actions.nth(1).getAttribute('aria-label'),'Revise the whole topic');
+  // Lessons run in specification order under the specification's section headings.
+  assert.deepEqual(await page.locator('main section.stage > h2').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['6.2.1 CURRENT, POTENTIAL DIFFERENCE AND RESISTANCE','6.2.2 SERIES AND PARALLEL CIRCUITS','6.2.3 DOMESTIC USES AND SAFETY','6.2.4 ENERGY TRANSFERS']);
   assert.equal(new Set(await actions.evaluateAll(list=>list.map(a=>Math.round(a.getBoundingClientRect().top)))).size,1);
   const data=await rows.evaluateAll(list=>list.map(li=>{
    const title=li.querySelector('.hub-row-title'),revise=li.querySelector('.hub-row-revise'),box=li.getBoundingClientRect(),r=revise.getBoundingClientRect();
-   return {title:title.textContent.trim(),href:title.getAttribute('href'),revise:revise.getAttribute('href'),reviseName:revise.getAttribute('aria-label'),also:[...li.querySelectorAll('.hub-row-also')].map(a=>a.textContent.trim()),
+   return {title:title.textContent.trim(),href:title.getAttribute('href'),revise:revise.getAttribute('href'),reviseName:revise.getAttribute('aria-label'),also:[...li.querySelectorAll('.hub-row-also')].map(a=>a.textContent.trim()),icons:[...li.querySelectorAll('.hub-row-icon')].map(i=>i.dataset.tip),
     mid:Math.abs((r.top+r.bottom)/2-(box.top+box.bottom)/2),fits:box.right<=innerWidth+1,reviseHeight:r.height};
   }));
   assert.equal(data.length,7);
@@ -35,8 +52,14 @@ try{
   }
   // A lesson with a second Learn lesson names it as a link inside the box.
   assert.deepEqual(data.find(row=>row.title==='Series and parallel circuits').also,['The current–potential difference practical']);
-  // Below the lessons: required practicals, then exam technique and skills.
-  assert.deepEqual(await page.locator('main .hub-topic-more > details > summary').allInnerTexts(),['Required practicals','Exam technique and skills']);
+  assert.deepEqual(data.map(row=>row.title),['Circuits, charge, and current','Potential difference and resistance','Resistors and I–V characteristics','Series and parallel circuits','Mains electricity','Power and energy transfer','The National Grid']);
+  assert.doesNotMatch(await page.locator('main').innerText(),/Builds on/);
+  // Required practicals and maths skills are icons on the lesson that uses them, practicals first.
+  assert.deepEqual(data[1].icons,['Required practical 15: Resistance of a wire','Maths skill: Potential difference, current, and resistance']);
+  assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Maths skill: Circuit symbols']);
+  // Below the lessons: exam technique only. Nothing matched to a lesson is repeated there.
+  assert.deepEqual(await page.locator('main .hub-topic-more > details > summary').allInnerTexts(),['Exam technique']);
+  assert.equal(await page.locator('main .hub-topic-more a[href^="#practice-"], main .hub-topic-more a[href^="#practical-"]').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   // A click on the empty part of a box opens the lesson; Revise opens the questions.
   const second=rows.nth(1);await second.scrollIntoViewIfNeeded();const box=await second.boundingBox();
@@ -44,6 +67,21 @@ try{
   await page.waitForURL(url=>url.href.endsWith(target)||url.hash===target);
   await page.goto(app+'#topic-p2');await rows.first().waitFor();
   await rows.first().locator('.hub-row-revise').press('Enter');await page.locator('#qf').waitFor();
+  // A Learn lesson opened from a box shows the lesson's practical and skills in a "More:" line under the tabs.
+  await page.goto(app+'#topic-b1');await rows.first().waitFor();
+  const micro=rows.filter({hasText:'Microscopy and magnification (part 1)'});
+  assert.deepEqual(await micro.locator('.hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip)),['Required practical 1: Microscopy','Maths skill: Magnification']);
+  await micro.locator('a.hub-row-title').press('Enter');
+  const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor();
+  assert.equal(await more.locator('.hub-more-label').innerText(),'More:');
+  assert.deepEqual(await more.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+new URL(a.href).pathname+new URL(a.href).hash)),['Required practical 1>/gcse/#practical-1','Maths skill: Magnification>/gcse/#practice-mag']);
+  assert.deepEqual(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').evaluateAll(list=>list.map(a=>a.dataset.routeIcon)).then(list=>list.slice(0,2)),['learn','revise']);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await more.getByRole('link',{name:'Required practical 1',exact:true}).press('Enter');
+  await page.waitForFunction(()=>location.pathname==='/gcse/'&&location.hash.startsWith('#practical-1'));
+  // An unmatched skill stays under Exam technique (Choose the equation, in Energy).
+  await page.goto(app+'#topic-p1');await rows.first().waitFor();
+  assert.equal(await page.locator('main .hub-topic-more a[href="#practice-eqpick"]').count(),1);
   // The earlier Revise address of a topic shows the same page; the Challenge address still opens.
   await page.goto(app+'#topic-p2?route=revise');await rows.first().waitFor();assert.equal(await rows.count(),7);
   await page.goto(app+'#topic-p2?route=challenge');await page.getByRole('heading',{name:'Site in development',exact:true}).waitFor();
