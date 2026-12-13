@@ -43,16 +43,13 @@ try {
   assert.equal(await osmosis.locator('.concept-links a[href="#lesson-a2-osmosis"]').count(),1);
   await page.goto(app+'#lesson-a2-osmosis');
   assert(await page.locator('#qf, #go').count(),'old direct osmosis questions remain available');
-  for(const [id,title] of [['pass2b','']]){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a2-${id}"]`)});
-    await page.goto(app+'#topic-a2');
-    assert.equal(await card.count(),1,`${id}: direct passage activity`);
-    assert.equal(await card.locator(`a[href="#catchup-a2-${id}"]`).count(),1,`${id}: passage guidance`);
-    await page.goto(app+'#catchup-a2-'+id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
-  }
   await page.goto(app+'#topic-a2');
   await page.locator('h1').filter({hasText:'Topic 2'}).waitFor();
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a2-pass2b"]').count(),0,'phages have no duplicate Exam technique row');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a2-pass2b"]').count(),1,'phages are a Topic Challenge activity');
+  await page.goto(app+'#lesson-a2-pass2b');
+  assert.match(await page.locator('#psg summary').innerText(),/phage therapy/i,'old phage URL opens maintained content');
+  await page.goto(app+'#topic-a2');
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a2-pass2"]').count(),0,'cholera has no duplicate Exam technique row');
   assert.equal(await page.locator('.concept-links a[href="#lesson-a2-pass2"]').count(),1,'cholera is a named active-transport Challenge activity');
   await page.goto(app+'#lesson-a2-pass2');

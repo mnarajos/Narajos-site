@@ -48,16 +48,14 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
     await page.goto(app+'#topic-a3');
   }
-  for(const id of ['pass3','pass3b']){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a3-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage`);
-    assert.equal(await card.locator(`a[href="#catchup-a3-${id}"]`).count(),1,`${id}: existing guidance`);
-    await page.goto(app+'#catchup-a3-'+id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a3-pass3"], .topic-exam-technique a[href="#lesson-a3-pass3b"]').count(),0,'passages have no duplicate Exam technique rows');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a3-pass3"]').count(),1,'geese are a Topic Challenge activity');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a3-pass3b"]').count(),1,'aphid passage is a named phloem Challenge activity');
+  for(const [id,title] of [['pass3','geese'],['pass3b','aphid']]){
     await page.goto(app+'#lesson-a3-'+id);
-    assert(await page.locator('#go, #qf').count(),`${id}: passage entry`);
-    await page.goto(app+'#topic-a3');
+    assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: old URL opens maintained content`);
   }
+  await page.goto(app+'#topic-a3');
   assert.deepEqual(errors,[]);
   await page.close();
 

@@ -45,7 +45,7 @@ try {
       for(const concept of ['polysac','enzymes']){
         const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#catchup-a1-${concept}"]`)});
         assert.equal(await card.count(),1);
-        assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),`#polymer-${concept}?route=challenge`);
+        assert.equal(await card.locator(`a[href="#polymer-${concept}?route=challenge"]`).count(),1,'existing polymer Challenge remains available');
         assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/polymer-evidence/');
         await card.getByRole('link',{name:'Unfamiliar polymers: Learn'}).press('Enter');
         await pilot.getByRole('heading',{name:'Read the structure'}).waitFor();
