@@ -57,7 +57,8 @@ jobs:
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
-    timeout-minutes: 35
+    # The complete cross-course suite exceeds 35 minutes on hosted runners.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
