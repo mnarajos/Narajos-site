@@ -5071,6 +5071,7 @@ function addPilotPracticeLink(host,number){
  if(routes)routes.insertAdjacentHTML("afterend",practicalPracticeLink(number)+practicalResources(number));
 }
 function practicalResources(number){
+ if(number===2)return ""; // RP2 has one explicit simulation entrance; Learn is already the current route.
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
  var newTab=number===3||number===4||number===6||number===7||number===9||number===11||number===12;
