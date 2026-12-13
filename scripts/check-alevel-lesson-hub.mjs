@@ -55,11 +55,11 @@ try{
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
   assert.equal(by('Eukaryotic cell structure').also,'');
-  assert.equal(by('Osmosis and water potential (RP3)').also,'Challenge, Required practical 3, Simulation, Maths skill: Percentage change in mass');
-  assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)','practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)']);
-  assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['#challenge-a2-hiv','/alevel/independent-practice/hiv-evidence/']);
+  assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Challenge');
+  assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
+  assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
   assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units');
-  assert.equal(by('Active transport and co-transport').also,'Independent Practice');
+  assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
   const spec=by('Eukaryotic cell structure').spec;
   assert.equal(spec.text,'2.1.1');
@@ -70,7 +70,7 @@ try{
   assert(spec.sameLine,'the reference sits on the title line');assert(spec.height>=24,'the reference keeps a minimum target size');
   assert(data.filter(row=>row.spec).length>=15,'lessons carry their specification reference');
   assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
-  assert.equal(by('B lymphocytes and antibodies').also,'Challenge, Independent Practice');
+  assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Model: the immune response, Challenge');
   const questionSets=data.filter(row=>!/^Revise/.test(row.second));
   assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
   // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
@@ -106,9 +106,10 @@ try{
   if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
-  assert(geometry.every(g=>g.places===5&&g.names),'each box has a place for each kind of icon the topic uses, and each icon carries its name');
-  for(const kind of ['challenge','practice','practical','simulation','skill'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
+  assert(geometry.every(g=>g.places===6&&g.names),'each box has a place for each kind of icon the topic uses, and each icon carries its name');
+  for(const kind of ['video','practice','practical','simulation','skill','challenge'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
   assert.equal(new Set(Object.values(geometry.find(g=>Object.keys(g.icons).length===4).icons)).size,4);
+  assert(geometry.every(g=>g.icons.challenge===undefined||Object.values(g.icons).every(x=>x<=g.icons.challenge)),'Challenge is always the right-most icon');
   // Hovering an icon shows its name at once (no browser tooltip delay), and with a mouse the icon is a shortcut.
   const hint=page.locator('main li.lesson-row',{hasText:'Cell fractionation'}).locator('.lesson-icon[data-icon="challenge"]');
   await hint.scrollIntoViewIfNeeded();await page.evaluate(()=>scrollBy(0,-150));
@@ -176,9 +177,11 @@ try{
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
+  assert.equal(await stepMore.getByRole('link',{name:/^Video: the humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');
+  assert.equal(await stepMore.getByRole('link',{name:'Open the immune response model'}).getAttribute('href'),'/alevel/immunity/');
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');
   await page.waitForFunction(()=>document.querySelectorAll('main .lesson-more').length===1);
-  assert.equal(await stepMore.locator('a').getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
+  assert.equal(await stepMore.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
 
   // Nothing is added where there is nothing to offer, or away from Learn.
   for(const hash of ['#catchup-a2-euk','#immunity-humoral?route=challenge','#lesson-a2-active','#catchup-a6-reflex','#topic-a2']){

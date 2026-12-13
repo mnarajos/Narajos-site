@@ -32,7 +32,7 @@ try{
    const card=page.locator('.concept').filter({has:page.locator('h3 a[href="#catchup-a2-fract"]')});
    // Lesson hub: the row names what else the lesson has; the links are on the lesson page.
    assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a2-fract');
-   assert.deepEqual(await card.locator('.lesson-icon .sr-only').allTextContents(),['Challenge','Independent Practice']);
+   {const hints=await card.locator('.lesson-icon .sr-only').allTextContents();assert(hints.includes('Independent Practice')&&hints.at(-1)==='Challenge');}
    await page.goto(app+'#catchup-a2-fract');
    assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fractionation-evidence/');
    assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).getAttribute('href'),'#challenge-a2-fract');

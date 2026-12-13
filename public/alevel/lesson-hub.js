@@ -6,10 +6,13 @@
  "use strict";
  var TOPICS=["a2"];
  var IMMUNITY={href:"/alevel/independent-practice/immunity-evidence/",name:"specific immunity and evidence"};
+ var IMMUNE_MODEL={href:"/alevel/immunity/",label:"Model: the immune response",link:"Open the immune response model"};
  /* Independent Practice and required practical for each lesson, where one exists. */
  var EXTRAS={a2:{
-  active:{practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
-  cellmed:{practice:IMMUNITY},humoral:{practice:IMMUNITY},vaccines:{practice:IMMUNITY},
+  /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
+  active:{video:true,practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
+  phago:{video:true},
+  cellmed:{video:{id:"VtMguo7P_k0",name:"the cell-mediated response"},practice:IMMUNITY,model:IMMUNE_MODEL},humoral:{video:{id:"mrCnPEHFCs4",name:"the humoral response"},practice:IMMUNITY,model:IMMUNE_MODEL},vaccines:{practice:IMMUNITY,model:IMMUNE_MODEL},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   micro:{skill:{id:"magu",name:"Magnification and units"}},
@@ -36,13 +39,14 @@
     pictures of 13 December 2026. On a topic row they say a lesson has something more and are not links: hovering
     names them, and a click on one opens the lesson like the rest of the box. The same icons label the links in
     "More for this lesson", so their meaning is learned there. */
- var ICON_ORDER=["challenge","practice","practical","simulation","skill","video"];
+ /* Challenge is always the right-most icon. */
+ var ICON_ORDER=["video","practice","practical","simulation","skill","challenge"];
  /* A topic page keeps a place only for the kinds of icon that some lesson in that topic uses. */
  function kindsFor(t){
   var all=EXTRAS[t]||{};
   return ICON_ORDER.filter(function(kind){
    if(kind==="challenge")return true;
-   return Object.keys(all).some(function(id){return all[id][kind];});
+   return Object.keys(all).some(function(id){return all[id][kind]||(kind==="simulation"&&all[id].model);});
   });
  }
  /* With a mouse or trackpad an icon is also a shortcut to what it stands for. On touch screens it stays a hint. */
@@ -78,12 +82,12 @@
     sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
   var x=extras(o.t,o.id),any=false,links=finePointer();
-  var where={challenge:o.challenge,practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation,skill:x.skill&&"#practice-"+x.skill.id,video:x.video};
+  var where={challenge:o.challenge,practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),skill:x.skill&&"#practice-"+x.skill.id,video:x.video&&o.href};
   /* Every row keeps the same icon places, so an icon is always found in the same position; a place is left blank when the lesson has nothing there. */
   var icons=kindsFor(o.t).map(function(kind){
    if(!where[kind])return '<span class="lesson-icon-slot" aria-hidden="true"></span>';
    any=true;
-   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:"";
+   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:kind==="simulation"&&x.model?x.model.label:kind==="video"?"Video in this lesson":"";
    return icon(kind,label,links?where[kind]:"",o.title);
   });
   var second=o.second||{href:o.revise,label:"Revise"};
@@ -162,7 +166,7 @@
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical||x.skill)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.model)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
@@ -171,6 +175,9 @@
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
   if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Open simulation</a>');
+  /* These two step-by-step Learn pages do not show their video themselves, so it is linked here. */
+  if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'Video: '+esc(x.video.name)+' <span class="sr-only">(Miss Estruch, opens YouTube in a new tab)</span></a>');
+  if(x.model)links.push('<a class="al-quiet-link" href="'+esc(x.model.href)+'">'+moreIcon("simulation")+esc(x.model.link)+'</a>');
   if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'Maths skill: '+esc(x.skill.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
