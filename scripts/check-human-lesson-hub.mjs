@@ -49,6 +49,7 @@ try{
   const tip=await star.evaluate(el=>{const css=getComputedStyle(el,'::after'),box=el.getBoundingClientRect();return {text:css.content,width:parseFloat(css.width),right:box.right};});
   assert.match(tip.text,/Challenge/);assert(tip.width>40&&tip.right-tip.width>=0,'the icon name is readable and on the screen');await page.mouse.move(0,0);
   // A click on the empty part of a box opens the lesson.
+  await rows.nth(1).scrollIntoViewIfNeeded();
   const meta=await rows.nth(1).boundingBox();
   await page.mouse.click(meta.x+6,meta.y+meta.height-3);
   await page.waitForFunction(()=>location.hash==='#catchup/f170/1.1.1.surfaces');
