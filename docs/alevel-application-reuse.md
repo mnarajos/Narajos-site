@@ -84,6 +84,8 @@ Nine more coherent passages now have one primary entrance: `a1/pass1` → `a1/en
 
 The layout check verifies one visible topic entrance, no duplicate Exam technique row, Paper 3 access, and direct old URLs for all fourteen consolidated passages at 320 and 1280 px. The application return check verifies checked and unchecked response restoration after Reteach for all fourteen at both widths. These are functional checks; they do not certify every item’s science or demand. Topic 8 content adaptation remains deferred.
 
+The source inventory was reconciled against the integrated checkout: all 37 sets retain their source positions, formats, variant IDs and question counts. Comparing the full source question objects with the inventory's `2f054bae` base identifies only `a1/ctx1` position 11, `a1/pass1b` position 6 and `a2/ctx2` position 4 as changed. These are the three documented scientific refinements; subsequent main merges did not silently change another inventoried question.
+
 ## Evidence and completion boundary
 
 ### Commission implementation on `codex/alevel-commission-implementation`
