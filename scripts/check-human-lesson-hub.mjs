@@ -44,6 +44,10 @@ try{
   const applied=data.find(row=>row.title==='Applied: Cell surfaces');assert(applied&&applied.sub,'applied lessons are indented boxes under their parent lesson');
   assert(data.find(row=>/Observing cells and organelles/.test(row.title)).icons.filter(x=>x.startsWith('skill:Maths skill: ')).length===2,'maths skills are shown on the lesson that uses them');
   assert.equal(await page.locator('main .hb-area-skills').count(),0,'no separate skills list on the topic page');
+  // Hovering over an icon shows its name, kept on the screen.
+  const star=rows.first().locator('.hub-row-icon[data-icon="challenge"]');await star.hover();
+  const tip=await star.evaluate(el=>{const css=getComputedStyle(el,'::after'),box=el.getBoundingClientRect();return {text:css.content,width:parseFloat(css.width),right:box.right};});
+  assert.match(tip.text,/Challenge/);assert(tip.width>40&&tip.right-tip.width>=0,'the icon name is readable and on the screen');await page.mouse.move(0,0);
   // A click on the empty part of a box opens the lesson.
   const meta=await rows.nth(1).boundingBox();
   await page.mouse.click(meta.x+6,meta.y+meta.height-3);
