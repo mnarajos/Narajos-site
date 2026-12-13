@@ -7096,7 +7096,7 @@ function showTopicDevelopment(t,c,mode,focus){
  render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · '+esc(DATA[t].code)+'</p>'+
   topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
-function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
 function showTopic(t,focus,paper){
  L=null;var T=DATA[t];window._tc=t;
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
@@ -8638,7 +8638,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if((isImmunityConcept(lesson.t,lesson.c)||lesson.t==='a2'&&lesson.c.id==='hiv'&&lesson.cur?.q?.teaching==='#'+hash)&&new RegExp('^immunity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
- if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
+ if(hash==="catchup-"+concept&&(subtopicHasLearn(lesson.t,lesson.c)||transferredPassageIds.has(lesson.c.id)))return true;
  if(!topicLearnAvailable(lesson.t,lesson.c))return false;
  if(lesson.t==="a2"&&lesson.c.id==="osmosis"&&/^theory-a2-osmosis(?:\?|$)/.test(hash))return true;
  if(isPlantConcept(lesson.t,lesson.c)&&/^plant-transport(?:\?|$)/.test(hash))return true;
