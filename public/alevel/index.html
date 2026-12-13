@@ -8703,7 +8703,7 @@ function route(focus){
   return;
  }
  var nextPractical=legacyPracticalRoute(nextHash);
- if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
+ if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){NAVG.on=false;viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
  var currentPractical=legacyPracticalRoute(viewedRoute);
  var currentPracticalNumber=currentPractical?currentPractical.number:previousPilotNumber;
  if(!pilotRoute&&nextPractical&&nextPractical.number===currentPracticalNumber&&main.querySelector('#rp-activity')){
