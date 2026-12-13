@@ -130,8 +130,8 @@ try {
     await page.goto(course + "#lesson-a2-mitindex");
     await page.locator("#qf").waitFor();
     await page.getByRole("link",{name:"Learn",exact:true}).click();
-    await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
-    await page.waitForURL("**/#practical-2");
+    await page.getByRole("heading",{name:"What does mitotic index measure?",exact:true}).waitFor();
+    assert.match(new URL(page.url()).hash,/^#practical-2(?:\?|$)/);
     assert.equal(await page.getByRole("dialog").count(), 0);
     await page.close();
   }
