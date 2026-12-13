@@ -7111,12 +7111,12 @@ function showTopic(t,focus,paper){
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
  var skillsHTML='';if(sks.length)skillsHTML+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
  var headings=t==="a7"
-  ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice and exam traps","Passage practice"]
+  ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice","Passage practice","Mixed revision"]
   : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
  var stages=[],coreHTML="",examHTML="";
  AL.forEach(function(c){
   var group;
-  if(t==="a7")group=c.practiceLabel?(c.passage?5:4):/^traps[1-8]$/.test(c.id)?3:Number(c.spec.split(".")[2])-1;
+  if(t==="a7")group=c.practiceLabel?(c.passage?5:4):/^traps[1-8]$/.test(c.id)?6:Number(c.spec.split(".")[2])-1;
   else group=/^(traps[1-8]|linkp[12])$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||/^ctx[1-8]$/.test(c.id)||c.practiceLabel)?4:(c.st||1)-1;
   (stages[group]=stages[group]||[]).push(c);
  });
