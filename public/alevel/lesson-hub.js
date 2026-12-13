@@ -84,15 +84,15 @@
  function row(o){
   var x=extras(o.t,o.id),any=false,links=finePointer();
   var where={challenge:o.challenge,practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),skill:x.skill&&"#practice-"+x.skill.id,video:x.video&&o.href};
-  /* Every row keeps the same icon places, so an icon is always found in the same position; a place is left blank when the lesson has nothing there. */
+  /* Icons sit on an even grid under the title, pushed to the left with no blank places, always in the same order. */
   var icons=kindsFor(o.t).map(function(kind){
-   if(!where[kind])return '<span class="lesson-icon-slot" aria-hidden="true"></span>';
+   if(!where[kind])return "";
    any=true;
    var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:kind==="simulation"&&x.model?x.model.label:kind==="video"?"Video in this lesson":"";
    return icon(kind,label,links?where[kind]:"",o.title);
   });
   var second=o.second||{href:o.revise,label:"Revise"};
-  var notes=[o.stretch?'<span class="badge">Stretch</span>':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
+  var notes=[o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
   return '<li class="concept lesson-row '+esc(o.cls||"ready")+'">'+
    '<div class="chead"><h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3>'+specLinks(o.spec)+'</div>'+
    '<a class="lesson-row-revise" href="'+esc(second.href)+'">'+esc(second.label)+'<span class="sr-only">: '+esc(o.title)+'</span></a>'+
@@ -103,7 +103,7 @@
  /* Topic page tidy. The count of concepts goes. With lessons in specification order the separate prerequisite list is
     not shown. What is left for the whole topic sits under the lessons in two fold-outs: More revision, and Skills
     (maths skills and exam skills together). Each maths skill is also linked from the lesson that uses it. */
- var MORE_NOTES={"Skills":"Maths skills and exam skills for this topic","More revision":"Exam traps, unfamiliar contexts and passages"};
+ var MORE_NOTES={"Skills Practice":"Maths skills and exam skills for this topic","Exam technique":"Common exam traps, unfamiliar contexts and passages"};
  var FLASH_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3.5" width="13" height="13" rx="2" fill="#f2c94c"/><rect x="3.5" y="7.5" width="13" height="13" rx="2" fill="var(--icon-paper)"/><path d="M7 12h6M7 15.5h3.5"/></svg>';
  var QUICK_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v3.2c0 2 4 3.6 4 5.3s-4 3.3-4 5.3v3.2h8v-3.2c0-2-4-3.6-4-5.3s4-3.3 4-5.3V3.5z" fill="var(--icon-paper)"/><path d="M9.6 7.6h4.8c-.5 1.3-2.4 2.3-2.4 3.4 0-1.100-1.900-2.100-2.400-3.400z" fill="#e0a526" stroke="none"/><path d="M9.300 19.300c.3-1.500 1.700-2.300 2.700-3 1 .7 2.400 1.500 2.700 3z" fill="#e0a526" stroke="none"/></svg>';
  function summaryText(d){var s=d.querySelector("summary");return s?s.firstChild.textContent.trim():"";}
@@ -132,12 +132,16 @@
    var name=summaryText(d);
    if(name==="Prerequisite questions")d.remove();
    else if(name==="Exam Skills")exam=d;
-   else if(name==="More revision")revision=d;
+   else if(name==="More revision"){
+    revision=d;d.querySelector("summary").textContent="Exam technique";
+    /* The fold-out now carries the name, so the heading inside it is kept for "Jump to" and screen readers only. */
+    [].slice.call(d.querySelectorAll("h2")).forEach(function(h){if(/^exam technique$/i.test(h.textContent.trim()))h.classList.add("sr-only");});
+   }
    else region.appendChild(d);
   });
   if(revision)region.insertBefore(revision,region.children[1]||null);
   if(skills&&skills.parentNode===main){
-   var summary=skills.querySelector("summary");summary.textContent="Skills";
+   var summary=skills.querySelector("summary");summary.textContent="Skills Practice";
    summary.insertAdjacentHTML("afterend",'<h3 class="topic-more-sub">Maths skills</h3>');
    if(exam){
     skills.insertAdjacentHTML("beforeend",'<h3 class="topic-more-sub">Exam skills</h3>');

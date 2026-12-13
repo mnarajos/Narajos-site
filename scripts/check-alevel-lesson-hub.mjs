@@ -46,7 +46,8 @@ try{
    assert.equal(row.links,2,`${row.title}: a title and one shortcut`);
    assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
    assert.doesNotMatch(row.text,/AQA spec|Also:|Challenge|Independent Practice|Questions only/,`${row.title}: no extra words in the box`);
-   assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
+   // A passage set has questions only, so its box and its Revise button both open the questions.
+   if(!/^Read the passage/.test(row.title))assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
    assert(row.titleHeight>=48&&row.secondHeight>=44,`${row.title}: touch-sized targets`);
    assert(row.second.endsWith(': '+row.title),`${row.title}: the shortcut is named for its lesson`);
   }
@@ -72,7 +73,10 @@ try{
   assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
   assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Challenge');
   const questionSets=data.filter(row=>!/^Revise/.test(row.second));
-  assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
+  assert.equal(questionSets.length,0,'every row offers Revise; there is no separate Key ideas or Passage guidance button');
+  // Common exam traps is a lesson like any other: the box opens its Learn page and Revise opens its questions.
+  assert.equal(by('Common exam traps in Topic 2').titleHref,'#catchup-a2-traps2');assert.equal(by('Read the passage: cholera and oral rehydration').titleHref,'#lesson-a2-pass2');
+  assert.equal(await page.locator('main li.lesson-row .badge').count(),0,'no Stretch badge');
   // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
   const flash=page.locator('main section.topic-flash');
   assert.deepEqual(await flash.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-a2','Two-minute round>#quick-a2']);
@@ -88,17 +92,17 @@ try{
   assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
   const more=page.locator('main section.topic-more');
   assert.equal(await more.count(),1);
-  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['More revision','Skills']);
+  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Exam technique','Skills Practice']);
   assert(await more.evaluate(el=>[...document.querySelectorAll('main section.stage')].filter(s=>!el.contains(s)).every(s=>s.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'the whole-topic sections come after every lesson');
   assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),2,'each section says what it is for');
   assert.doesNotMatch(await page.locator('main').textContent(),/Prerequisite questions/,'the separate prerequisite list is not shown');
   assert.deepEqual(await more.locator('details.topic-skills h3').allTextContents(),['Maths skills','Exam skills']);
   assert.equal(await more.locator('details.topic-skills a[href="#practice-magu"]').count(),1);
   assert(await more.locator('details.topic-skills a[href^="#exam-"]').count()>=3,'exam skills sit with the maths skills');
-  // Every box is the same height, Revise sits in the middle of its side, and each kind of icon has its own fixed place.
+  // Every box is the same height, Revise sits in the middle of its side, and icons sit on an even grid, pushed left, always in the same order.
   const geometry=await rows.evaluateAll(items=>items.filter(li=>!li.closest('details:not([open])')).map(li=>{
    const box=li.getBoundingClientRect(),revise=li.querySelector('.lesson-row-revise').getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
-   const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-box.left);});
+   const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-title.left);});
    return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
@@ -107,9 +111,9 @@ try{
   if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
-  assert(geometry.every(g=>g.places===6&&g.names),'each box has a place for each kind of icon the topic uses, and each icon carries its name');
-  for(const kind of ['video','practice','practical','simulation','skill','challenge'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
-  assert.equal(new Set(Object.values(geometry.find(g=>Object.keys(g.icons).length===4).icons)).size,4);
+  assert(geometry.every(g=>g.places===Object.keys(g.icons).length&&g.names),'no blank icon places, and each icon carries its name');
+  const iconOrder=['video','practice','practical','simulation','skill','challenge'];
+  for(const g of geometry){const kinds=Object.keys(g.icons);assert.deepEqual(kinds,iconOrder.filter(k=>kinds.includes(k)),'icons keep one order');kinds.forEach((k,i)=>assert(Math.abs(g.icons[k]-g.icons[kinds[0]]-i*30)<=1&&Math.abs(g.icons[kinds[0]])<=4,'icons sit on an even grid from the left edge of the title'));}
   assert(geometry.every(g=>g.icons.challenge===undefined||Object.values(g.icons).every(x=>x<=g.icons.challenge)),'Challenge is always the right-most icon');
   // Hovering an icon shows its name at once (no browser tooltip delay), and with a mouse the icon is a shortcut.
   const hint=page.locator('main li.lesson-row',{hasText:'Cell fractionation'}).locator('.lesson-icon[data-icon="challenge"]');
@@ -119,9 +123,14 @@ try{
   await hint.click();
   await page.waitForFunction(()=>location.hash==='#challenge-a2-fract');
   await page.goto(app+'#topic-a2');await rows.first().waitFor();
-  // A click on a blank icon place still opens the lesson.
-  const blank=page.locator('main li.lesson-row').first().locator('.lesson-icon-slot').first();
-  await blank.scrollIntoViewIfNeeded();await blank.click();
+  // A click on the empty part of a box still opens the lesson.
+  const blank=page.locator('main li.lesson-row').first().locator('.lesson-row-meta');
+  await blank.scrollIntoViewIfNeeded();const spot=await blank.boundingBox();await page.mouse.click(spot.x+spot.width/2,spot.y+spot.height/2);
+  await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
+  // Earlier passage guidance addresses open the passage set, which starts with the same guidance.
+  await page.goto(app+'#catchup-a2-pass2');await page.waitForFunction(()=>location.hash==='#lesson-a2-pass2');await page.getByText('Key idea',{exact:true}).first().waitFor();
+  await page.goto(app+'#catchup-a2-traps2');assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-traps2');
+  await page.goto(app+'#topic-a2');await rows.first().waitFor();await rows.first().locator('.lesson-row-title').click();
   await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
   await page.goto(app+'#catchup-a2-fract');
   // On the lesson page the same icons label where they lead.
