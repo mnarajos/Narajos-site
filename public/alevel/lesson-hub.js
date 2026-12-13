@@ -265,9 +265,12 @@
     and the icons on the topic page explain each other. */
  function markChallengeTab(main){
   [].slice.call(main.querySelectorAll("nav.learning-routes a,.osm-routes a")).forEach(function(a){
-   if(a.querySelector(".lesson-more-icon"))return;
-   var m=/^\s*(Learn|Revise|Challenge)\s*$/.exec(a.textContent);if(!m)return;
-   a.insertAdjacentHTML("afterbegin",moreIcon(m[1].toLowerCase()));
+   if(a.classList.contains("route-has-icon"))return;
+   var m=/^\s*(Learn|Revise|Challenge)\b/.exec(a.textContent);if(!m)return;
+   /* Drawn as a background before the word, so the tab's text stays one plain run for layout and for the older checks. */
+   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+getComputedStyle(a).color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[m[1].toLowerCase()][1]+'</svg>';
+   a.style.setProperty("--route-icon",'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+   a.classList.add("route-has-icon");a.dataset.routeIcon=m[1].toLowerCase();
   });
  }
  /* Pages and step-by-step lessons redraw themselves, so keep the extras in place after each redraw. */

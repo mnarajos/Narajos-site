@@ -6929,7 +6929,8 @@ function topicLearnHref(t,c){return isAuxinEvidenceConcept(t,c)?'#auxin-evidence
 function hubIndependentPractice(t,c){
  var base='/alevel/independent-practice/',cross={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  if(t==='a2'&&c.id==='active')return [base+'co-transport/','co-transport'];
- if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses'];
+ var crossName={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
+ if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses — '+crossName[c.id]];
  var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
   [isTransectEvidenceConcept,base+'transect-evidence/','transect evidence'],[isAuxinEvidenceConcept,base+'auxin-evidence/','IAA evidence'],[isEnzymeEvidenceConcept,base+'enzyme-rate-evidence/','enzyme-rate evidence'],
   [isHIVEvidenceConcept,base+'hiv-evidence/','HIV evidence'],[isDiversityEvidenceConcept,base+'diversity-evidence/','community-diversity evidence'],[isGlucoseEvidenceConcept,base+'glucose-evidence/','blood-glucose evidence'],
@@ -7153,7 +7154,7 @@ function showTopic(t,focus,paper){
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
  var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
- if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
+ if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';

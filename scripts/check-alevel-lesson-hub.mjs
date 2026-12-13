@@ -142,11 +142,11 @@ try{
   await page.goto(app+'#catchup-a2-fract');
   // On the lesson page the same icons label where they lead.
   await page.getByRole('navigation',{name:'More for this lesson'}).waitFor();
-  await page.waitForFunction(()=>document.querySelector('nav.learning-routes svg.lesson-more-icon'));
-  if(width>=380)assert(await page.locator('nav.learning-routes svg.lesson-more-icon').first().isVisible(),'the route tabs show their icons where there is room');
+  await page.waitForFunction(()=>document.querySelector('nav.learning-routes a.route-has-icon'));
+  if(width>=380)assert.notEqual(await page.locator('nav.learning-routes a.route-has-icon').first().evaluate(el=>getComputedStyle(el,'::before').display),'none','the route tabs show their icons where there is room');
   assert.match(await page.locator('.lesson-more-label').innerText(),/^More:$/);
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).locator('svg.lesson-more-icon').count(),1);
-  for(const tab of ['Learn','Revise','Challenge'])assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:tab,exact:true}).locator('svg.lesson-more-icon').count(),1,tab+' tab icon');
+  for(const tab of ['Learn','Revise','Challenge'])assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:tab,exact:true}).getAttribute('data-route-icon'),tab.toLowerCase(),tab+' tab icon');
   await page.goto(app+'#topic-a2');await rows.first().waitFor();
   // The whole box opens the lesson; Revise and the specification reference keep their own targets.
   const box=page.locator('main li.lesson-row').first();
@@ -166,9 +166,13 @@ try{
   assert.equal(await page.evaluate(()=>document.activeElement.className),'lesson-row-revise');
   await page.screenshot({path:`/tmp/alevel-lesson-hub-topic-${width}.png`});
 
-  // Topics outside the pilot keep their present cards.
-  await page.goto(app+'#topic-a6');await page.locator('main li.concept').first().waitFor();
-  assert.equal(await page.locator('main li.lesson-row').count(),0);assert(await page.locator('main li.concept .concept-links').count()>10);
+  // Every A-level topic uses the same rows.
+  for(const topic of ['a1','a3','a4','a5','a6','a7','a8']){
+   await page.goto(app+'#topic-'+topic);await page.locator('main li.lesson-row').first().waitFor();
+   assert.equal(await page.locator('main li.concept:not(.lesson-row)').count(),0,topic+': every lesson is a lesson row');
+   assert.equal(await page.locator('main details.topic-skills').count(),0,topic+': no Skills fold-out');
+   assert((await page.locator('main > section.stage > h2').first().innerText()).toUpperCase().startsWith(topic.slice(1)+'A '),topic+': lessons sit under headings for parts of the topic');
+  }
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
   await page.goto(app+'#catchup-a2-active');
