@@ -55,7 +55,7 @@ try {
     await page.goto(topic);
   }
   for (const id of ['ctx6','traps6','pass6','pass6b']) {
-    await page.locator('.topic-revision-options > summary').press('Enter');
+    await page.locator('.topic-exam-technique > summary').press('Enter');
     await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
     await page.goto(topic);
