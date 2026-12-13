@@ -16,7 +16,7 @@ try {
   await page.goto(app+'#topic-a2');
   const rendered = await page.locator('.concept-links a').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn') && a.getAttribute('href') !== '#theory-a2-osmosis').map(a => a.getAttribute('href')).sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
-  assert(await page.locator('.topic-exam-technique a[href="#lesson-a2-ctx2"]').count()>0,'mixed context questions remain in Exam technique');
+  assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a2-ctx2"]').count()>0,'mixed context questions are in topic revision');
   await page.goto(app+'#lesson-a2-ctx2');
   assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
   await page.goto(app+'#topic-a2');

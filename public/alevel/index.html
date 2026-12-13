@@ -7113,7 +7113,7 @@ function showTopic(t,focus,paper){
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
- var applicationFirst=/^a[1-8]$/.test(t)&&parent[1]==='#paper-p3';
+ var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
  var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
  if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
@@ -7123,12 +7123,12 @@ function showTopic(t,focus,paper){
  var skillsHTML='';if(sks.length)skillsHTML+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
  var headings=t==="a7"
   ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice","Passage practice","Mixed revision"]
-  : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
+  : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique","Mixed revision"];
  var stages=[],coreHTML="",examHTML="";
  AL.forEach(function(c){
   var group;
-  if(t==="a7")group=c.practiceLabel?(c.passage?5:4):/^traps[1-8]$/.test(c.id)?6:Number(c.spec.split(".")[2])-1;
-  else group=/^(traps[1-8]|linkp[12])$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||/^ctx[1-8]$/.test(c.id)||c.practiceLabel)?4:(c.st||1)-1;
+  if(t==="a7")group=/^(traps7|ctx7)$/.test(c.id)?6:c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
+  else group=/^(traps[1-8]|ctx[1-8])$/.test(c.id)?5:/^linkp[12]$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||c.practiceLabel)?4:(c.st||1)-1;
   (stages[group]=stages[group]||[]).push(c);
  });
  stages.forEach(function(list,d){  if(!list)return;
@@ -7187,7 +7187,7 @@ function showTopic(t,focus,paper){
   });
   if(t==="p3w"&&d===2)h+='<li class="concept ready"><div class="chead"><h3>Brainstorm: a warm-up for planning</h3></div><p class="spec">Name as many enzymes, proteins, hormones or ions as you can against the clock, then use them to plan an essay.</p><a class="btn primary" href="#brain">Start<span class="sr-only">: Brainstorm</span></a></li>';
   h+='</ul></section>';
-  if(/^a[1-8]$/.test(t)&&(d===4||d===5))examHTML+=h;else coreHTML+=h;h=beforeStage;
+  if(/^a[1-8]$/.test(t)&&(d===4||(t==='a7'&&d===5)))examHTML+=h;else coreHTML+=h;h=beforeStage;
  });
  if(/^a[1-8]$/.test(t)){
   var topicAlternatives=topicChallengePassages[t]||[];

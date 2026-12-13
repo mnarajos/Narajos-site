@@ -97,10 +97,9 @@ try {
     const other=main.locator('.topic-revision-options');
     await activate(other.locator('summary'));
     assert(await other.getByRole('heading',{name:'Flashcards'}).isVisible());
-    const examTechnique=main.locator('.topic-exam-technique');
-    await activate(examTechnique.locator('summary'));
-    assert.equal(await examTechnique.locator('a[href="#lesson-a2-traps2"]').count(),0);
+    assert.equal(await main.locator('.topic-exam-technique a[href="#lesson-a2-osmchain"]').count(),1,'Topic 2 retains its answer-construction activity');
     const content=main.locator('.stage').filter({has:page.locator('a[href="#lesson-a2-traps2"]')});
+    assert.equal(await content.getByRole('heading',{name:'Mixed revision'}).count(),1);
     assert(await content.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
     assert(await content.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
     await activate(crumb());

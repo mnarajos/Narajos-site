@@ -13,7 +13,7 @@ try {
   await page.goto(app+'#topic-a3');
   const rendered=await page.locator('.concept-links a[href^="#catchup-a3-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).sort());
   assert.deepEqual(rendered,[...ids].sort(),'all Topic 3 mappings are covered');
-  assert(await page.locator('.topic-exam-technique a[href="#lesson-a3-ctx3"]').count()>0,'mixed context remains in Exam technique');
+  assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a3-ctx3"]').count()>0,'mixed context remains in topic revision');
   await page.goto(app+'#lesson-a3-ctx3');
   assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
   await page.goto(app+'#topic-a3');
