@@ -51,11 +51,7 @@ a.lesson-icon:hover,a.lesson-icon:focus-visible{background:var(--acc-soft,transp
 .route-has-icon::before{content:"";display:inline-block;width:16px;height:16px;margin-right:.25rem;vertical-align:-.15em;background:var(--route-icon) center/contain no-repeat}
 /* On a narrow phone the tab has no room for the icon beside the word. */
 @media (max-width:379px){.route-has-icon::before{display:none}}
-<<<<<<< HEAD
-@media (min-width:560px){.route-has-icon::before{width:24px;height:24px;vertical-align:-.3em;margin-right:.35rem}}
-=======
 @media (min-width:560px){.route-has-icon::before{width:20px;height:20px;vertical-align:-.25em;margin-right:.3rem}}
->>>>>>> nav/topic2-lesson-rows
 .lesson-row-icons{flex:none}
 .lesson-row-notes{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topic-flash{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.25rem}

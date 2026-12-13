@@ -56,7 +56,7 @@ try {
   }
   for (const id of ['ctx6','traps6']) {
     assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a6-' + id + '"]').count()>0);
-    await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
+    await page.locator('a.lesson-row-revise[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
     await page.goto(topic);
   }
@@ -105,7 +105,8 @@ try {
     const learn = p.getByRole('link',{name:'Learn', exact:true});
     for (const [link, viaTeaching] of [[inverse, false], [inverse, true], [learn, false]]) {
       await link.press('Enter');
-      await p.getByRole('link',{name:/^Explore the practical/}).press('Enter');
+      // On the lesson's Learn page the practical is in the "More:" line; on the Paper 3 skills page it is still an "Explore the practical" link.
+      await p.locator('main a[href="#practical-11"]').first().press('Enter');
       await p.locator('#rp-activity .rp-question').first().waitFor();
       assert.equal(new URL(p.url()).hash, '#practical-11');
       if (viaTeaching) {

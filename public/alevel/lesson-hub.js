@@ -218,7 +218,7 @@
 
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
-  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)$/.exec(h)))return {t:m[1],id:m[2],bottom:true};
+  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
   if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis"};
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
   return window.ALevelHubLesson?window.ALevelHubLesson(location.hash):null;
@@ -230,7 +230,7 @@
  /* Adds the extras to a Topic 2 Learn page. Safe to call repeatedly: it only writes when something is missing or stale. */
  function place(main){
   if(!main)return;
-  var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
+  var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{skills:[]};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
   var key=lesson&&nav&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
