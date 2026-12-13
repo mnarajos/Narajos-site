@@ -56,9 +56,6 @@ try {
   assert.equal(await page.locator('li.lesson-row').filter({hasText:'Active transport and co-transport'}).locator('.lesson-icon[data-icon="challenge"]').getAttribute('data-tip'),'Challenge activity: Cholera and oral rehydration');
   await page.goto(app+'#lesson-a2-pass2');
   assert.match(await page.locator('#psg summary').innerText(),/cholera/i,'old passage URL opens maintained content');
-  // Lesson hub: the earlier passage guidance address opens the passage itself, which starts with the guidance.
-  await page.goto(app+'#catchup-a2-pass2');
-  await page.waitForFunction(()=>location.hash==='#lesson-a2-pass2');
   assert.deepEqual(errors,[],'destinations should not throw');
   await page.close();
 

@@ -134,8 +134,6 @@ try{
   // The topic's own exam skill is linked from its lesson and opens a real page.
   await page.goto(app+'#theory-a2-osmosis');const examSkill=page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Exam skill: Water potential and calibration'});await examSkill.waitFor();await examSkill.click();
   await page.waitForFunction(()=>location.hash==='#exam-osmosis');await page.locator('#exam-host h1').waitFor();
-  // Earlier passage guidance addresses open the passage set, which starts with the same guidance.
-  await page.goto(app+'#catchup-a2-pass2');await page.waitForFunction(()=>location.hash==='#lesson-a2-pass2');await page.getByText('Key idea',{exact:true}).first().waitFor();
   await page.goto(app+'#catchup-a2-traps2');assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-traps2');
   await page.goto(app+'#topic-a2');await rows.first().waitFor();await rows.first().locator('.lesson-row-title').click();
   await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');

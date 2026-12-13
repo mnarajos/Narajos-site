@@ -8843,8 +8843,6 @@ function route(focus){
   if((pt==='productivity'&&['challenge-npp','challenge-consumer','challenge-denominator'].includes(pid))||(pt==='farming'&&['challenge-predict','challenge-evaluate','challenge-design'].includes(pid)))return showCatchup('a5',DATA.a5.byId[pt],null,focus,'productivity-'+pt+'?route=challenge&task='+pid);
  }
  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9-]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
-  /* Lesson hub pilot topics: passage guidance pages are retired, because a passage set opens with the same guidance and the passage itself. Earlier addresses lead there. */
-  if(window.ALevelLessonHub&&window.ALevelLessonHub.active(m[1])&&DATA[m[1]].byId[m[2]]&&DATA[m[1]].byId[m[2]].passage){history.replaceState(null,"","#lesson-"+m[1]+"-"+m[2]);return route(focus);}
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
   if(parts){
    var valid=parts[0]==="exam"?window.ALevelExamSkills.validFamily(parts.slice(1).join('-')):DATA[parts[1]]&&DATA[parts[1]].byId[parts[2]];
