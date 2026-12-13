@@ -40,7 +40,7 @@ try {
     assert.deepEqual(results.violations.map(v => v.id), []);
     await page.close();
   }
-  // Two tabs and Word help must update the same collection without replacing
+  // Two tabs and Glossary must update the same collection without replacing
   // a newer snapshot or losing review history from another tab.
   {
     const context = await browser.newContext();

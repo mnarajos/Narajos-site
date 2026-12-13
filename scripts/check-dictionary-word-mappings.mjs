@@ -54,5 +54,5 @@ try {
  await protectedPanel.getByRole('button',{name:'Show definition with help'}).click();
  assert.equal(await protectedPanel.getByRole('button',{name:'Add to flashcards',exact:true}).count(),0,'an unfinished assessment must not expose dictionary cards');
  await assessment.close();
- console.log('Reviewed Word help mappings: IDs, course and meaning, keyboard saves and layouts passed.');
+ console.log('Reviewed Glossary mappings: IDs, course and meaning, keyboard saves and layouts passed.');
 } finally {await browser.close();server.close();}
