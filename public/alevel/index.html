@@ -6950,7 +6950,7 @@ function topicChallengeHref(t,c){
  return "#challenge-"+t+"-"+c.id;
 }
 function examTechniqueSet(c){
- return /^wordp[1-3]$/.test(c.id);
+ return /^(traps[1-8]|linkp[12]|wordp[1-3])$/.test(c.id);
 }
 // These passages have one primary catalogue home beside the receiving lesson.
 // Keep their original lesson routes and question IDs for bookmarks and progress.

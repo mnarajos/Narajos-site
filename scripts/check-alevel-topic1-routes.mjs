@@ -31,7 +31,7 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct question entry`);
     await page.goto(base+'/alevel/#topic-a1');
   }
-  for (const [id,title] of [['pass1','Lactose intolerance'],['pass1b','Spider silk']]) {
+  for (const [id,title] of [['pass1','Lactose intolerance']]) {
     const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a1-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: direct passage activity remains available`);
     assert.equal(await card.locator(`.concept-links a[href="#catchup-a1-${id}"]`).count(),1,`${id}: existing reading guidance remains accessible`);
@@ -44,6 +44,13 @@ try {
     assert(await page.locator('#qf').count(),`${id}: questions start`);
     await page.goto(base+'/alevel/#topic-a1');
   }
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a1-pass1b"]').count(),0,'spider silk is not listed twice');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a1-pass1b"]').count(),1,'spider silk is a named proteins Challenge activity');
+  await page.goto(base+'/alevel/#lesson-a1-pass1b');
+  assert.match(await page.locator('#psg summary').innerText(),/spider silk/i,'old passage URL opens its maintained content');
+  await page.goto(base+'/alevel/#lesson-a1-ctx1');
+  assert(await page.locator('#qf, #go').count(),'mixed context legacy URL still opens');
+  await page.goto(base+'/alevel/#topic-a1');
   // Older numbered teaching anchors still open the underlying teaching.
   await page.goto(base+'/alevel/#catchup-a1-monopoly-1');
   await page.locator('main h1').filter({hasText:/monomers/i}).waitFor();
