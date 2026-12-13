@@ -203,3 +203,7 @@ Some current resources need later changes to meet this standard. The [Human Biol
 4. Adopt in phases, prioritising A-level, Human Biology and GCSE while ensuring KS3 remains supported. Link available routes to content; clearly identify any Learn or Challenge route that is still in development.
 
 After this standard is merged, content authors can prepare and review scientific explanations, diagrams, questions and prepared feedback to the specification independently. Integration relying on new shared components waits for the pilot implementation to merge. Coordinate shared CSS, navigation, feedback, vocabulary, practical scripts and osmosis files with the pilot owner. The pilot must check scientific accuracy and pedagogical sequence, desktop/mobile and keyboard use, direct links, feedback and reveals, return-to-task behaviour, and truthful save and progress descriptions. Practical teaching must not be presented as proof of hands-on competence. Course-wide reset work is separate from this rollout.
+
+### A-level Revise entry
+
+Revise opens questions directly, including passages and practical/Exam Skills question sets. The former Key ideas intermediary is retired. Preserve authored summary content in existing Learn/review destinations and keep existing teaching URLs meaningful; no new summary copy is required. First-question Back returns to the originating catalogue, while Back after Reteach returns to the same question. Saved work resumes; warn only where work cannot be saved. Reteach remains fuller teaching, distinct from question hints.
