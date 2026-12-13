@@ -118,7 +118,7 @@ try {
     }
     // RP5 remains linked from dissection teaching and returns to the original question.
     await p.goto(app+'#lesson-a3-dissect');
-    await p.locator('#go').press('Enter');
+    await p.locator("#qf").waitFor();
     const scalpel=p.getByText('Scalpel',{exact:true}).locator('..').locator('input');
     await scalpel.focus();await p.keyboard.press('Space');
     const dissectionQuestion=await p.locator('#qf legend').innerText();

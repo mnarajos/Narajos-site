@@ -6959,6 +6959,8 @@ window.ALevelHubInfo=function(t,id){
 /* The lesson a Learn address belongs to, so its page can show the lesson's "More:" line. */
 window.ALevelHubLesson=function(hash){
  var bare=hash.replace(/^#/,''),found=null;
+ // Maintained practical pages already provide their own resource and return controls.
+ if(/^practical-/.test(bare))return null;
  ['a1','a2','a3','a4','a5','a6','a7','a8'].some(function(t){return DATA[t]&&DATA[t].concepts.some(function(c){
   if(!subtopicHasLearn(t,c))return false;
   var href=topicLearnHref(t,c).slice(1);
@@ -7655,13 +7657,13 @@ function startLesson(t,c,firstQuestion,prerequisite){
  if(firstQuestion&&!prerequisite)qq=[firstQuestion].concat(qq.filter(function(q){return q!==firstQuestion;}));
  L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qq.length,prerequisite:!!prerequisite,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
  if(!firstQuestion&&!prerequisite&&restorePaused(t,c)){showQ();return;}
- if(!prerequisite&&!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
+ L.phase="q";showQ();
 }
 
 function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'"><span aria-hidden="true">×</span><span>'+(L.fromRP12?'Return to the practical':'Leave lesson')+'</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
 function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};
  var bk=$("#qback");if(bk){if(L.i<=0&&L.slop)bk.disabled=true;bk.onclick=goBack;}
- var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
+ var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0&&!siteWorkSaved()){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
  guardOn();}
 /* Back and forward (20 November, teacher): inside a lesson or Skills practice, the browser's Back (button, Alt + ←,
    or a phone's swipe-back gesture) goes to the previous question instead of leaving. A guard history entry with the
@@ -7674,7 +7676,7 @@ window.addEventListener("popstate",function(e){
  if(!NAVG.on||location.hash!==NAVG.h)return;NAVG.on=false;
  if(!L||L.fin){if(siteWorkActive()){siteLeavePrompt(function(){guardOn();},function(){history.back();});return;}history.back();return;}
  if($(".lvdlg")){guardOn();return;}
- var canBack=L.slop?L.i>0:L.phase!=="intro";
+ var canBack=L.i>0||L.phase==="rt";
  if(canBack){goBack();guardOn();return;}
  if(L&&!L.fin){if(siteWorkSaved()){siteLeaveAllowed=true;history.back();return;}askLeave({stay:guardOn,leave:function(){history.back();}});return;}
  history.back();});
@@ -7748,20 +7750,12 @@ function reteachTarget(q){
 function goBack(){if(!L)return;var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
  // The two added lessons return from quick reteach only to their own cached wrong answer.
  var cachedReteach=wasReteach&&topic6AnswerReturn(L)&&view&&view.phase==="fb"&&view.q0===L.queue[L.i]&&view.cur&&view.reteachQ===view.cur.q;
- saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&(topicLessonRestorable(L)||cachedReteach)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){L.phase="intro";showIntro();}}
+ saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&(topicLessonRestorable(L)||cachedReteach)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){var target="#"+(L.fromRP12?"practical-12":backTo(L.t).h);if(siteWorkSaved())location.hash=target;else askLeave({leave:function(){location.hash=target;}});}}
 
 function introCues(c){if(typeof MNEM==="undefined"||c.passage)return "";var txt=c.title+" "+c.key.join(" ").replace(/<[^>]+>/g," "),seen=[];
  MNEM.forEach(function(m){if(seen.length>=3||!m.t||(m.t.indexOf("*")<0&&m.t.indexOf(L.t)<0))return;try{if(new RegExp(m.k,"i").test(txt))seen.push(m.m);}catch(e){}});
  return seen.length?'<h3 class="mnemh"><span aria-hidden="true">🧠</span> Memory cues</h3><ul class="mnemlist">'+seen.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>':"";}
-function showIntro(){
- var c=L.c,practical=practicalFor(L.t,c.id);
- var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">'+(/^\d/.test(c.spec)?'AQA spec ref ':'')+esc(c.spec)+' · '+L.total+' questions</p>'+(subtopicHasRoutes(L.t,c)?topicRouteNav(L.t,c,'revise'):'')+
- '<section class="key" aria-labelledby="kh"><h2 id="kh">Key idea</h2><ul>'+c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul>'+
- (c.gate?'<p class="gate"><strong>Why it matters:</strong> '+fmt(c.gate)+'</p>':'')+introCues(c)+'</section>'+(c.passage?passageHTML(c.passage,true):'')+
- '<div class="actions"><button type="button" class="btn primary big" id="go">Start questions</button>'+(practical?practicalLink(practical[0]):"")+'</div>'+(L.t==='a2'&&c.id==='active'?'<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a> · approximately 20–25 minutes</p>':'');
- render(h);wireTop();
- $("#go").onclick=function(){L.phase="q";if(!restoreTopicOneQuestion())showQ();};
-}
+// Former Key ideas intermediary retired. Authored c.key remains in Learn and review summaries.
 /* Comprehension passage: numbered lines, kept above every question; open or closed as the pupil last left it */
 function passageHTML(p,open){return '<details class="passage" id="psg"'+(open?' open':'')+'><summary>Passage: '+esc(p.title)+'</summary><p class="psh">'+p.lines.length+' numbered lines – scroll inside the box. Tap the title to hide it.</p><ol>'+p.lines.map(function(l){return '<li>'+fmt(l)+'</li>';}).join("")+'</ol>'+(p.src?'<p class="psrc">'+esc(p.src)+'</p>':'')+'</details>';}
 /* Enter = Check (or Continue). Text boxes already submit on Enter; in a long answer box use Ctrl/Cmd + Enter.
@@ -7830,7 +7824,7 @@ function showQ(){
  }else{body=renderExtra(q);}
  var badge=!L.slop&&L.qc===q0&&!L.first.has(q0)?'<span class="badge">Quick check</span>':L.slop&&q.lv?'<span class="badge">Level '+q.lv+' of '+slopMax(L.slop)+': '+LADDER[q.lv].n+'</span>':q.warm?'<span class="badge">Warm-up</span>':q.tier==="H"?'<span class="badge">Stretch</span>':q.tier==="HT"?'<span class="badge">Stretch</span>':'';
  var h=lessonTop()+(L.prerequisite?'<p class="spec">Optional prerequisite check · Does not change recorded topic progress</p>':'')+(subtopicHasRoutes(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf"'+(q.fig==="gelFig"||q.fig==="dblBact"||q.fig==="dblDNA"||q.fig==="abLogW"||q.fig==="logPairW"||q.fig==="hivLogW"||q.fig==="logLadderW"||q.fig==="rateTemp"||q.fig==="glucMeal"||q.fig==="chromFig"||q.fig==="gillFlow"||q.fig==="cardiacGraph"||q.fig==="dissocCurve"||q.fig==="beetGraph"||q.fig==="wpConcentrationGraph"||q.fig==="wpGraph"||q.fig==="dnaGraph"||q.fig==="antibodyGraph"||q.fig==="mouseCurve"||q.fig==="fetalCurve"||q.fig==="spiroGraph"||q.fig==="dcpipGraph"||q.fig==="limitGraph"||q.fig==="predPrey"||q.fig==="apGraph"||q.fig==="ringFig"||q.fig==="ebEnzyme"||["ebSeedlings","ebStomata","ebBP","ebBand","ebScatter"].indexOf(q.fig)!==-1||String(q.fig||"").indexOf("_lg")===0?' class="log-figure-question"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):(L.rev===L.i||L.prerequisite)&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
-  (L.c&&L.c.passage&&!q.warm?passageHTML(L.c.passage,L.psgOpen!==false):'')+
+  (L.c&&L.c.passage?passageHTML(L.c.passage,L.psgOpen!==false):'')+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?slopEx(q,q.lv===1):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
@@ -8825,7 +8819,7 @@ function route(focus){
   return;
  }
  var nextPractical=legacyPracticalRoute(nextHash);
- if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
+ if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){NAVG.on=false;viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
  var currentPractical=legacyPracticalRoute(viewedRoute);
  var currentPracticalNumber=currentPractical?currentPractical.number:previousPilotNumber;
  if(!pilotRoute&&nextPractical&&nextPractical.number===currentPracticalNumber&&main.querySelector('#rp-activity')){

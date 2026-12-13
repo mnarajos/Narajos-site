@@ -74,7 +74,9 @@ try {
             await page.waitForURL('**/#lesson-a7-fieldwork');
             assert.match(await page.locator('#qf legend').first().innerText(),/which piece of equipment is used to sample plants in a field/i);
             assert.equal(await page.locator('a.exit').getAttribute('href'),'#practical-12');
+            await page.evaluate(()=>{window.testPracticalExit=new Promise(resolve=>addEventListener('hashchange',()=>resolve(),{once:true}));});
             await page.locator('a.exit').press('Enter');
+            await page.evaluate(()=>window.testPracticalExit);
             await page.waitForURL('**/#practical-12');
           };
           await checkFieldwork();

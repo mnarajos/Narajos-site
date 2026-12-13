@@ -17,7 +17,7 @@ try {
     assert(await page.locator('a[href="#practice-stats"]').count());
   }
   await page.goto(base + '/alevel/#lesson-p3s-stats');
-  await page.locator('#go').click();
+  await page.locator("#qf").waitFor();
   for (let i = 0; i < 7; i++) {
     await page.evaluate(index => window.__k.selectStats(index), i);
     if (i === 3 || i === 4) {
