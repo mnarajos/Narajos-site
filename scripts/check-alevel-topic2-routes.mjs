@@ -15,7 +15,7 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a2');
   // Lesson hub: the row's title opens Learn and the shortcut beside it opens Revise. Common exam traps is also a lesson now; it is checked in check-alevel-lesson-hub.
-  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => row.querySelector('.lesson-row-revise').textContent.trim().startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && href !== '#catchup-a2-traps2' && !/^#lesson-a2-pass/.test(href)).sort());
+  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => (row.querySelector('.lesson-row-revise')?.textContent.trim()||'').startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && href !== '#catchup-a2-traps2' && !/^#lesson-a2-pass/.test(href)).sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
   for(const id of ids){
     const learn=learnHref(id), revise='#lesson-a2-'+id;

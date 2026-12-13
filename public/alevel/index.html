@@ -7129,7 +7129,7 @@ function showTopic(t,focus){
    if(window.ALevelLessonHub&&window.ALevelLessonHub.active(t)){
     var questionSet=Boolean(c.practiceLabel||(examTechniqueSet(c)&&!hubTrapsLesson(t,c))||!subtopicHasLearn(t,c));
     h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,status:st,best:best,spec:c.spec,
-     href:questionSet?'#lesson-'+t+'-'+c.id:hubTrapsLesson(t,c)?'#catchup-'+t+'-'+c.id:conceptHref,revise:'#lesson-'+t+'-'+c.id,
+     href:questionSet?'#lesson-'+t+'-'+c.id:hubTrapsLesson(t,c)?'#catchup-'+t+'-'+c.id:conceptHref,revise:c.passage?'':'#lesson-'+t+'-'+c.id,
      second:questionSet&&!c.passage?{href:'#catchup-'+t+'-'+c.id,label:'Key ideas'}:null,
      challenge:!questionSet&&topicChallengeAvailable(t,c)?topicChallengeHref(t,c):""});
     return;

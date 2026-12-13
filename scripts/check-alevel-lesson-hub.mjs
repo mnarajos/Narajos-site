@@ -35,19 +35,20 @@ try{
   const data=await rows.evaluateAll(items=>items.map(li=>{
    const links=[...li.querySelectorAll('a:not(.lesson-row-spec):not(.lesson-icon)')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise'),spec=li.querySelector('.lesson-row-spec');
    const visible=li.offsetParent!==null;
-   return {links:links.length,title:title.textContent.trim(),titleHref:title.getAttribute('href'),second:second.textContent.replace(/\s+/g,' ').trim(),secondHref:second.getAttribute('href'),
-    titleHeight:visible?li.getBoundingClientRect().height:48,secondHeight:visible?second.getBoundingClientRect().height:44,
+   return {links:links.length,title:title.textContent.trim(),titleHref:title.getAttribute('href'),second:second?second.textContent.replace(/\s+/g,' ').trim():'',secondHref:second?second.getAttribute('href'):'',
+    titleHeight:visible?li.getBoundingClientRect().height:48,secondHeight:visible&&second?second.getBoundingClientRect().height:44,
     also:[...li.querySelectorAll('.lesson-icon .sr-only')].map(x=>x.textContent).join(', '),iconLinks:[...li.querySelectorAll('a.lesson-icon')].map(a=>a.dataset.icon+'>'+a.getAttribute('href')+'>'+a.getAttribute('aria-label')),plainIcons:li.querySelectorAll('span.lesson-icon').length,
     meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
     spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
   assert.equal(data.length,20,'Topic 2 lists its 20 lessons');
   for(const row of data){
-   assert.equal(row.links,2,`${row.title}: a title and one shortcut`);
+   assert.equal(row.links,/^Read the passage/.test(row.title)?1:2,`${row.title}: a title and one shortcut`);
    assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
    assert.doesNotMatch(row.text,/AQA spec|Also:|Challenge|Independent Practice|Questions only/,`${row.title}: no extra words in the box`);
-   // A passage set has questions only, so its box and its Revise button both open the questions.
-   if(!/^Read the passage/.test(row.title))assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
+   // A passage set is one activity with no separate Revise page, so its box has no Revise button.
+   if(/^Read the passage/.test(row.title)){assert.equal(row.second,'',`${row.title}: no Revise button`);continue;}
+   assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
    assert(row.titleHeight>=48&&row.secondHeight>=44,`${row.title}: touch-sized targets`);
    assert(row.second.endsWith(': '+row.title),`${row.title}: the shortcut is named for its lesson`);
   }
@@ -56,8 +57,8 @@ try{
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
   assert.equal(by('Eukaryotic cell structure').also,'');
-  assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Challenge');
-  assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
+  assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
+  assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
   assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units');
   assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice');
@@ -72,7 +73,7 @@ try{
   assert(data.filter(row=>row.spec).length>=15,'lessons carry their specification reference');
   assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
   assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Challenge');
-  const questionSets=data.filter(row=>!/^Revise/.test(row.second));
+  const questionSets=data.filter(row=>row.second&&!/^Revise/.test(row.second));
   assert.equal(questionSets.length,0,'every row offers Revise; there is no separate Key ideas or Passage guidance button');
   // Common exam traps is a lesson like any other: the box opens its Learn page and Revise opens its questions.
   assert.equal(by('Common exam traps in Topic 2').titleHref,'#catchup-a2-traps2');assert.equal(by('Read the passage: cholera and oral rehydration').titleHref,'#lesson-a2-pass2');
@@ -92,16 +93,16 @@ try{
   assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
   const more=page.locator('main section.topic-more');
   assert.equal(await more.count(),1);
-  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Exam technique','Skills Practice']);
+  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Exam technique']);
   assert(await more.evaluate(el=>[...document.querySelectorAll('main section.stage')].filter(s=>!el.contains(s)).every(s=>s.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'the whole-topic sections come after every lesson');
-  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),2,'each section says what it is for');
+  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),1,'the section says what it is for');
   assert.doesNotMatch(await page.locator('main').textContent(),/Prerequisite questions/,'the separate prerequisite list is not shown');
-  assert.deepEqual(await more.locator('details.topic-skills h3').allTextContents(),['Maths skills','Exam skills']);
-  assert.equal(await more.locator('details.topic-skills a[href="#practice-magu"]').count(),1);
-  assert(await more.locator('details.topic-skills a[href^="#exam-"]').count()>=3,'exam skills sit with the maths skills');
+  // No Skills fold-out: maths skills and the topic's own exam skill are reached from their lessons, the general exam skills from the course's Exam Skills page.
+  assert.equal(await page.locator('main details.topic-skills').count(),0);assert.equal(await page.locator('main a[href^="#exam-"]:not(.lesson-icon)').count(),0);
+  for(const name of ['Maths skill: Magnification and units','Maths skill: Mitotic index','Maths skill: Percentage change in mass','Exam skill: Water potential and calibration'])assert.equal(data.filter(row=>row.also.split(', ').includes(name)).length,1,name+' is shown on one lesson');
   // Every box is the same height, Revise sits in the middle of its side, and icons sit on an even grid, pushed left, always in the same order.
   const geometry=await rows.evaluateAll(items=>items.filter(li=>!li.closest('details:not([open])')).map(li=>{
-   const box=li.getBoundingClientRect(),revise=li.querySelector('.lesson-row-revise').getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
+   const box=li.getBoundingClientRect(),revise=(li.querySelector('.lesson-row-revise')||li).getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
    const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-title.left);});
    return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
@@ -112,7 +113,7 @@ try{
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
   assert(geometry.every(g=>g.places===Object.keys(g.icons).length&&g.names),'no blank icon places, and each icon carries its name');
-  const iconOrder=['video','practice','practical','simulation','skill','challenge'];
+  const iconOrder=['video','practice','practical','simulation','skill','exam','challenge'];
   for(const g of geometry){const kinds=Object.keys(g.icons);assert.deepEqual(kinds,iconOrder.filter(k=>kinds.includes(k)),'icons keep one order');kinds.forEach((k,i)=>assert(Math.abs(g.icons[k]-g.icons[kinds[0]]-i*30)<=1&&Math.abs(g.icons[kinds[0]])<=4,'icons sit on an even grid from the left edge of the title'));}
   assert(geometry.every(g=>g.icons.challenge===undefined||Object.values(g.icons).every(x=>x<=g.icons.challenge)),'Challenge is always the right-most icon');
   // Hovering an icon shows its name at once (no browser tooltip delay), and with a mouse the icon is a shortcut.
@@ -127,6 +128,9 @@ try{
   const blank=page.locator('main li.lesson-row').first().locator('.lesson-row-meta');
   await blank.scrollIntoViewIfNeeded();const spot=await blank.boundingBox();await page.mouse.click(spot.x+spot.width/2,spot.y+spot.height/2);
   await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
+  // The topic's own exam skill is linked from its lesson and opens a real page.
+  await page.goto(app+'#theory-a2-osmosis');const examSkill=page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Exam skill: Water potential and calibration'});await examSkill.waitFor();await examSkill.click();
+  await page.waitForFunction(()=>location.hash==='#exam-osmosis');await page.locator('#exam-host h1').waitFor();
   // Earlier passage guidance addresses open the passage set, which starts with the same guidance.
   await page.goto(app+'#catchup-a2-pass2');await page.waitForFunction(()=>location.hash==='#lesson-a2-pass2');await page.getByText('Key idea',{exact:true}).first().waitFor();
   await page.goto(app+'#catchup-a2-traps2');assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-traps2');
