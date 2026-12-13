@@ -98,6 +98,7 @@ jobs:
           node scripts/check-alevel-revise-controls.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
