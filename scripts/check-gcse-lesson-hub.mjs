@@ -26,6 +26,7 @@ try{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   // Topic cards and topic headers do not show a number of concepts.
   await page.goto(app+'#subject-biology');await page.locator('main a.topic').first().waitFor();
+  assert.equal(await page.locator('main a.topic[href="#topic-b1"] .code').innerText(),'Topic B1');
   assert.doesNotMatch(await page.locator('main').innerText(),/\d+ concepts?/);
   await page.goto(app+'#topic-p2');
   const rows=page.locator('main li.hub-row');await rows.first().waitFor();
@@ -37,7 +38,10 @@ try{
   assert.deepEqual(await actions.evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-p2','Revise>#mix-p1-p2']);
   assert.equal(await actions.nth(1).getAttribute('aria-label'),'Revise the whole topic');
   // Lessons run in specification order under the specification's section headings.
-  assert.deepEqual(await page.locator('main section.stage > h2').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['6.2.1 CURRENT, POTENTIAL DIFFERENCE AND RESISTANCE','6.2.2 SERIES AND PARALLEL CIRCUITS','6.2.3 DOMESTIC USES AND SAFETY','6.2.4 ENERGY TRANSFERS']);
+  assert.deepEqual(await page.locator('main section.stage > h2').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['P2.1 CURRENT, POTENTIAL DIFFERENCE AND RESISTANCE','P2.2 SERIES AND PARALLEL CIRCUITS','P2.3 DOMESTIC USES AND SAFETY','P2.4 ENERGY TRANSFERS']);
+  // A topic is "Topic P2", never "6.2"; a specification point is written from the topic (P2.1).
+  assert.equal(await page.locator('main h1').innerText(),'Topic P2: Electricity');
+  assert.doesNotMatch(await page.locator('main').innerText(),/\b[456]\.\d+(\.\d+)* [A-Z]/);
   assert.equal(new Set(await actions.evaluateAll(list=>list.map(a=>Math.round(a.getBoundingClientRect().top)))).size,1);
   const data=await rows.evaluateAll(list=>list.map(li=>{
    const title=li.querySelector('.hub-row-title'),revise=li.querySelector('.hub-row-revise'),box=li.getBoundingClientRect(),r=revise.getBoundingClientRect();
