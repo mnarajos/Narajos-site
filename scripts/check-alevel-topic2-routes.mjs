@@ -5,7 +5,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','osmchain'];
 const immunityIds = new Set(['cellmed','humoral','vaccines']);
-const learnHref = id => immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
+const learnHref = id => id==='mitindex'?'#practical-2?route=learn':immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const app = base+'/alevel/';
@@ -22,7 +22,7 @@ try {
   assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
   await page.goto(app+'#topic-a2');
   for(const id of ids){
-    const learn=learnHref(id), revise='#lesson-a2-'+id;
+    const learn=learnHref(id), revise=id==='mitindex'?'#practical-2?route=revise':'#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
     await card.waitFor({state:'attached'});
     assert.equal(await card.count(),1,`${id}: concept card`);
@@ -35,7 +35,7 @@ try {
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
     assert((await page.locator('main').innerText()).length > 120,`${id}: teaching content`);
     await page.goto(app+revise);
-    assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
+    assert(await page.locator('#qf, #go, #mitosis-pilot').count(),`${id}: direct questions`);
     await page.goto(app+'#topic-a2');
   }
   const osmosis=page.locator('.concept').filter({has:page.locator('h3 a[href="#theory-a2-osmosis"]')});
@@ -88,9 +88,7 @@ try {
     await mitAnswer.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:/^(Explore the practical|Required practical 2)$/}).first().press('Enter');
     await p.locator('#mitosis-pilot').waitFor();
-    await p.goBack();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();
     assert(await mitAnswer.isChecked(),'RP2 detour restores the lesson draft');

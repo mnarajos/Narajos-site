@@ -5073,6 +5073,7 @@ function addPilotPracticeLink(host,number){
  if(routes)routes.insertAdjacentHTML("afterend",practicalPracticeLink(number)+practicalResources(number));
 }
 function practicalResources(number){
+ if(number===2)return ""; // RP2 has one explicit simulation entrance; Learn is already the current route.
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
  var newTab=number===3||number===4||number===6||number===7||number===9||number===11||number===12;
@@ -5159,13 +5160,14 @@ function showPractical(number,focus,pilot){
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
  var isPilot=number===2||number===3||number===7;
+ var rp2QuestionReturn=number===2&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-mitindex';
  var legacy=legacyPracticalRoute(location.hash.slice(1)), mode=legacy?legacy.mode:"learn";
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+((suspendedA1Lesson&&/^lesson-a[567]-/.test(suspendedA1Lesson.lesson))?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
-   number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
+   number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Root-tip squash and mitotic index</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
    '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
-  '<p class="lead">'+esc(RP_DETAILS[number-1][1])+'</p>'+
+  (rp2QuestionReturn?'<p><a href="#lesson-a2-mitindex">Return to your question</a></p>':'')+'<p class="lead">'+esc(number===2?'Understand mitotic index, prepare a root-tip squash and interpret cell counts.':RP_DETAILS[number-1][1])+'</p>'+(number===2?'<p><a class="btn" href="/alevel/root-tip-mitosis/" target="_blank" rel="noopener">Open simulation<span class="sr-only"> (opens in a new tab)</span></a> Prepare a virtual squash, identify stages and count cells.</p>':'')+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
@@ -5178,6 +5180,7 @@ function showPractical(number,focus,pilot){
    (number===11?'<p class="small">Your answers stay in this tab when you review key ideas and return. Refreshing or going elsewhere can clear them.</p>':'')+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></section>'+
    "");
+ if(number===2)h+=takeHomeBox("a2","mitindex");
  render(h,focus);
  if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
  if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
@@ -6924,7 +6927,7 @@ function isHaemoglobinConcept(t,c){return t==='a3'&&!!c&&['haemo','bohr'].includ
 function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
 function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
-function topicLearnHref(t,c){return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
+function topicLearnHref(t,c){if(t==='a2'&&c.id==='mitindex')return '#practical-2?route=learn';return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
 /* Lesson hub (public/alevel/lesson-hub.js): what else a lesson has, from the same rules the older topic list used. */
 function hubIndependentPractice(t,c){
  var base='/alevel/independent-practice/',cross={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
@@ -7182,6 +7185,10 @@ function showTopic(t,focus,paper){
   var beforeStage=h;h='';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
+   if(t==='a2'&&c.id==='mitindex'){
+    if(hubGroups){h+=window.ALevelLessonHub.row({t:t,id:c.id,title:'Root-tip squash and mitotic index',cls:'ready',status:'',best:bestFor(t,c),spec:c.spec,href:'#practical-2?route=learn',revise:'#practical-2?route=revise',challenge:'#practical-2?route=challenge'});return;}
+    h+='<li class="concept ready"><div class="chead"><h3><a href="#practical-2?route=learn">Root-tip squash and mitotic index · RP2</a></h3></div><p>Understand the count, calculation and preparation method.</p><div class="concept-links"><a class="al-quiet-link" href="#practical-2?route=learn">Learn</a><a class="al-quiet-link" href="#practical-2?route=revise">Revise</a><a class="al-quiet-link" href="#practical-2?route=challenge">Challenge</a></div></li>';return;
+   }
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
@@ -7495,6 +7502,7 @@ function catchupChunks(notes,synapse,topic,concept){
 }
 function takeHomeBox(t,id){return window.ALevelTakeHome?window.ALevelTakeHome.box(t,id):'';}
 function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
+ if(t==="a2"&&c.id==="mitindex"&&!returnRoute&&!suspendedA1Lesson)return showPractical(2,focus,{route:"learn",task:step?"learn-count":null});
  L=null;
  // Numbered links from earlier sessions still resolve to this complete recap.
  var notes=Array.isArray(c.key)?c.key:[];
@@ -8685,6 +8693,7 @@ function resumeNestedPractice(work){
 }
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
+ if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  var concept=lesson.t+"-"+lesson.c.id;
  if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
