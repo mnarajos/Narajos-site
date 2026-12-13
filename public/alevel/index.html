@@ -6952,6 +6952,8 @@ window.ALevelHubInfo=function(t,id){
 /* The lesson a Learn address belongs to, so its page can show the lesson's "More:" line. */
 window.ALevelHubLesson=function(hash){
  var bare=hash.replace(/^#/,''),found=null;
+ // Maintained practical pages already provide their own resource and return controls.
+ if(/^practical-/.test(bare))return null;
  ['a1','a2','a3','a4','a5','a6','a7','a8'].some(function(t){return DATA[t]&&DATA[t].concepts.some(function(c){
   if(!subtopicHasLearn(t,c))return false;
   var href=topicLearnHref(t,c).slice(1);
