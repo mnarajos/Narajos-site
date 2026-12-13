@@ -73,7 +73,7 @@ try {
 
     // A lesson draft survives a detour through its matching practical pilot.
     await p.goto(app+'#lesson-a2-mitindex');
-    await p.locator('#go').press('Enter');
+    await p.locator("#qf").waitFor();
     const mitAnswer=p.getByText('The tips of roots and shoots',{exact:true}).locator('..').locator('input');
     await mitAnswer.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
@@ -96,7 +96,7 @@ try {
 
     // The legacy osmosis questions use targeted teaching with a return to the draft.
     await p.goto(app+'#lesson-a2-osmosis');
-    await p.locator('#go').press('Enter');
+    await p.locator("#qf").waitFor();
     const water=p.getByText('From where there is more free water to where there is less free water',{exact:true}).locator('..').locator('input');
     await water.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
@@ -110,7 +110,7 @@ try {
 
     // Nested RP4 teaching must preserve both the pilot answer and the original lesson.
     await p.goto(app+'#lesson-a2-membrane');
-    await p.locator('#go').press('Enter');
+    await p.locator("#qf").waitFor();
     const outer=p.getByText('The phospholipids can move',{exact:true}).locator('..').locator('input');
     await outer.focus(); await p.keyboard.press('Space');
     await p.locator('#act').press('Enter');

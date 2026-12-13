@@ -39,7 +39,7 @@ try {
     assert.equal(await page.getByRole('link',{name:'Start questions'}).getAttribute('href'),`#lesson-a1-${id}`);
     await page.goto(base+'/alevel/#lesson-a1-'+id);
     assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: matching passage opens`);
-    await page.locator('#go').click();
+    await page.locator("#qf").waitFor();
     assert(await page.locator('#qf').count(),`${id}: questions start`);
     await page.goto(base+'/alevel/#topic-a1');
   }

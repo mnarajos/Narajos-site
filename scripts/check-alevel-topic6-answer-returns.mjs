@@ -100,15 +100,15 @@ async function ordinaryReturns(width,lesson){
   await openLesson(page,lesson.route);await expectQuestion(page,lesson.warm);
   const exit=await page.locator('a.exit').getAttribute('href');
   const first=await answer(page,lesson.warmAnswer);
-  await page.locator('#qback').press('Enter');await page.locator('#go').press('Enter');
+  await page.locator('#qf .q-reteach').press('Enter');await page.goBack();await page.locator('#qf').waitFor();
   await expectQuestion(page,lesson.warm);assert(await first.isChecked());assert(await page.locator('#fb').isHidden());
   await check(page);
   assert(await page.locator('#fb [data-learning-feedback="correct"]').count());
   assert(await page.locator('#fb [data-feedback-animate]').count(),'first success can animate');
   const feedback=await page.locator('#fb').innerText();
-  await page.locator('#qback').press('Enter');await page.locator('#go').press('Enter');
+  await page.locator('#qf .q-reteach').press('Enter');await page.goBack();await page.locator('#qf').waitFor();
   await expectQuestion(page,lesson.warm);assert(await first.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
-  assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'intro return does not replay feedback');
+  assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'teaching return does not replay feedback');
   await next(page);await page.locator('#qf legend').waitFor();
   const second=await page.locator('#qf legend').innerText(),draft=await saveDraft(page);
   await page.locator('#qback').press('Enter');await expectQuestion(page,lesson.warm);
