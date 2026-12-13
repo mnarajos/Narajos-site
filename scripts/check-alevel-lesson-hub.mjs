@@ -70,7 +70,7 @@ try{
   assert(spec.sameLine,'the reference sits on the title line');assert(spec.height>=24,'the reference keeps a minimum target size');
   assert(data.filter(row=>row.spec).length>=15,'lessons carry their specification reference');
   assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
-  assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Model: the immune response, Challenge');
+  assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Challenge');
   const questionSets=data.filter(row=>!/^Revise/.test(row.second));
   assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
   // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
@@ -126,9 +126,10 @@ try{
   // On the lesson page the same icons label where they lead.
   await page.getByRole('navigation',{name:'More for this lesson'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('nav.learning-routes svg.lesson-more-icon'));
-  if(width>420)assert(await page.locator('nav.learning-routes svg.lesson-more-icon').isVisible(),'the Challenge tab shows its icon where there is room');
+  if(width>=380)assert(await page.locator('nav.learning-routes svg.lesson-more-icon').first().isVisible(),'the route tabs show their icons where there is room');
+  assert.match(await page.locator('.lesson-more-label').innerText(),/^More:$/);
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).locator('svg.lesson-more-icon').count(),1);
-  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).locator('svg.lesson-more-icon').count(),1);
+  for(const tab of ['Learn','Revise','Challenge'])assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:tab,exact:true}).locator('svg.lesson-more-icon').count(),1,tab+' tab icon');
   await page.goto(app+'#topic-a2');await rows.first().waitFor();
   // The whole box opens the lesson; Revise and the specification reference keep their own targets.
   const box=page.locator('main li.lesson-row').first();
@@ -155,6 +156,7 @@ try{
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
+  assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');
   assert.equal(await lessonMore.locator('a').count(),1);
   assert.equal(await lessonMore.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
   assert(await lessonMore.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
@@ -178,7 +180,6 @@ try{
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
   assert.equal(await stepMore.getByRole('link',{name:/^Video: the humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');
-  assert.equal(await stepMore.getByRole('link',{name:'Open the immune response model'}).getAttribute('href'),'/alevel/immunity/');
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');
   await page.waitForFunction(()=>document.querySelectorAll('main .lesson-more').length===1);
   assert.equal(await stepMore.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
@@ -196,6 +197,11 @@ try{
     const heading=(await page.locator('main h1').first().textContent()).trim();
     assert(heading&&!/not found/i.test(heading),`${hash} opens a page`);
     assert.doesNotMatch(await page.locator('main').innerText(),/(page|topic|lesson) (was )?not found/i,hash);
+   }
+   // Every link the pilot adds from a lesson page opens a real page.
+   for(const lessonHash of ['#catchup-a2-membrane','#catchup-a2-mitindex','#catchup-a2-micro','#theory-a2-osmosis','#immunity-cellmed?route=learn']){
+    await page.goto(app+lessonHash);const added=await page.getByRole('navigation',{name:'More for this lesson'}).locator('a').evaluateAll(list=>list.map(a=>a.getAttribute('href')));
+    for(const href of added.filter(h=>h.startsWith('/'))){const response=await page.goto(site.base+href);assert.equal(response.status(),200,href);assert.doesNotMatch(await page.locator('body').innerText(),/not found/i,href);}
    }
    for(const path of practicePages){const response=await page.goto(site.base+path);assert.equal(response.status(),200,path);await page.locator('h1').waitFor();}
    // Return to a question after opening Learn still restores the answer.

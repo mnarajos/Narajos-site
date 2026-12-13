@@ -6,13 +6,12 @@
  "use strict";
  var TOPICS=["a2"];
  var IMMUNITY={href:"/alevel/independent-practice/immunity-evidence/",name:"specific immunity and evidence"};
- var IMMUNE_MODEL={href:"/alevel/immunity/",label:"Model: the immune response",link:"Open the immune response model"};
  /* Independent Practice and required practical for each lesson, where one exists. */
  var EXTRAS={a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
   active:{video:true,practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
   phago:{video:true},
-  cellmed:{video:{id:"VtMguo7P_k0",name:"the cell-mediated response"},practice:IMMUNITY,model:IMMUNE_MODEL},humoral:{video:{id:"mrCnPEHFCs4",name:"the humoral response"},practice:IMMUNITY,model:IMMUNE_MODEL},vaccines:{practice:IMMUNITY,model:IMMUNE_MODEL},
+  cellmed:{video:{id:"VtMguo7P_k0",name:"the cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"the humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   micro:{skill:{id:"magu",name:"Magnification and units"}},
@@ -56,6 +55,8 @@
   practice:["Independent Practice",'<path d="M3.5 21h9"/><path d="M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z" fill="#8a63d2"/><path d="M16.2 6.2l3 3"/>'],
   practical:["Required practical",'<path d="M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z" fill="var(--icon-paper)"/><path d="M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z" fill="#2fa7a0" stroke="none"/>'],
   skill:["Maths skill",'<rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="var(--icon-paper)"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="#57b86b"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.2"/>'],
+  learn:["Learn",'<path d="M12 5.2C10.6 3.4 7.6 3.6 6.6 5.6 4.4 6 3.4 8.4 4.6 10.2c-1.4 1.6-.8 4.2 1.2 4.9.2 2.3 2.8 3.5 4.6 2.2.6-.4 1.2-.9 1.6-1.6z" fill="#f29bb0"/><path d="M12 5.2c1.4-1.8 4.4-1.6 5.4.4 2.2.4 3.2 2.8 2 4.6 1.4 1.6.8 4.2-1.2 4.9-.2 2.3-2.8 3.5-4.6 2.2-.6-.4-1.2-.9-1.6-1.6z" fill="#f29bb0"/><path d="M12 5.2v10.5"/>'],
+  revise:["Revise",'<path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9" stroke="#1f9d8f" stroke-width="2.2"/><path d="M17.9 3.6v3.7h-3.7M6.1 20.4v-3.7h3.7" stroke="#1f9d8f" stroke-width="2.2"/>'],
   video:["Video",'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="var(--icon-paper)"/><path d="M10 8.8l5.2 3.2-5.2 3.2z" fill="#d94f4f"/>'],
   simulation:["Simulation",'<rect x="2.5" y="3.5" width="19" height="17" rx="2.5" fill="var(--icon-paper)"/><path d="M6 9h12M6 15h12"/><circle cx="9.5" cy="9" r="2.4" fill="#3b82c4"/><circle cx="14.8" cy="15" r="2.4" fill="#3b82c4"/>']
  };
@@ -179,7 +180,7 @@
   if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'Video: '+esc(x.video.name)+' <span class="sr-only">(Miss Estruch, opens YouTube in a new tab)</span></a>');
   if(x.model)links.push('<a class="al-quiet-link" href="'+esc(x.model.href)+'">'+moreIcon("simulation")+esc(x.model.link)+'</a>');
   if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'Maths skill: '+esc(x.skill.name)+'</a>');
-  nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
+  nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
   if(same.length)main.querySelectorAll(same.join(",")).forEach(function(a){
@@ -193,12 +194,14 @@
    if(pager)pager.insertAdjacentHTML("beforebegin",html);else main.insertAdjacentHTML("beforeend",html);
   }
  }
- /* The Challenge tab of a pilot lesson carries the Challenge icon, so the icon on the topic page is explained where it leads. */
+ /* The route tabs of a pilot lesson carry icons (Learn: brain; Revise: repeat arrows; Challenge: star), so the tabs
+    and the icons on the topic page explain each other. */
  function markChallengeTab(main){
   if(!/^#((catchup|lesson|challenge)-a2-|theory-a2-|immunity-)/.test(location.hash))return;
   [].slice.call(main.querySelectorAll("nav.learning-routes a,.osm-routes a")).forEach(function(a){
-   if(a.querySelector(".lesson-more-icon")||!/^\s*Challenge\s*$/.test(a.textContent))return;
-   a.insertAdjacentHTML("afterbegin",moreIcon("challenge"));
+   if(a.querySelector(".lesson-more-icon"))return;
+   var m=/^\s*(Learn|Revise|Challenge)\s*$/.exec(a.textContent);if(!m)return;
+   a.insertAdjacentHTML("afterbegin",moreIcon(m[1].toLowerCase()));
   });
  }
  /* Pages and step-by-step lessons redraw themselves, so keep the extras in place after each redraw. */
