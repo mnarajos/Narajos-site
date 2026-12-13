@@ -47,6 +47,11 @@ try {
       assert.equal(new URL(page.url()).hash, hash);
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
+      if(index===1){
+        await page.locator('#mitosis-pilot').getByRole('heading',{name:'What does mitotic index measure?',exact:true}).waitFor();
+        assert.equal(await page.locator('h1').innerText(),'Root-tip squash and mitotic index');
+        await page.goto(course+'#practicals');continue;
+      }
       await page.getByRole("link", { name: index === 2 ? "Osmosis theory" : index === 3 ? "Review membrane structure and permeability" : "Review key ideas", exact: true }).click();
       // On Topic 2 Learn pages the practical link is in the "More for this lesson" line.
       const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : /^(Explore the practical|Required practical \d+)$/ }).first();
