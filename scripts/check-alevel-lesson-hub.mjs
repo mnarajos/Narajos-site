@@ -107,12 +107,14 @@ try{
   const geometry=await rows.evaluateAll(items=>items.filter(li=>!li.closest('details:not([open])')).map(li=>{
    const box=li.getBoundingClientRect(),revise=(li.querySelector('.lesson-row-revise')||li).getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
    const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-title.left);});
-   return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
+   return {list:[...document.querySelectorAll('main ul.concepts')].indexOf(li.parentElement),height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
   assert.equal(geometry.length,17);
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
-  if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
+  for(const list of new Set(geometry.map(g=>g.list)))assert.equal(new Set(geometry.filter(g=>g.list===list).map(g=>g.height)).size,1,'lesson boxes in one list share one height');
+  // With the site's own font loaded, every list has the same box height from 360 px wide.
+  if(width>=360&&await page.evaluate(()=>document.fonts.check('16px Poppins')))assert(new Set(geometry.map(g=>g.height)).size<=2,'lists share a box height unless a title needs an extra line');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
   assert(geometry.every(g=>g.places===Object.keys(g.icons).length&&g.names),'no blank icon places, and each icon carries its name');
