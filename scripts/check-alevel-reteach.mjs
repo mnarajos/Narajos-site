@@ -18,6 +18,18 @@ try{
   assert(href.startsWith("#catchup-"),lesson+": Reteach opens a Learn page ("+href+")");
   if(href===learn)assert.equal(await link.innerText(),"Reteach");
  }
+ // Paper 3 writing and investigation lessons have no Learn page, so Reteach opens that paper's exam-skills page.
+ for(const [lesson,skills] of [["#lesson-p3w-eplan","#exam-essaywriting"],["#lesson-p3e-stock","#exam-investigations"]]){
+  await page.goto(base+"/alevel/"+lesson);
+  if(await page.locator("#go").count())await page.locator("#go").click();
+  await page.locator("#qf").waitFor();
+  const link=page.locator("#qf .q-reteach");
+  assert.equal(await link.count(),1,lesson+": Reteach is offered before answering");
+  assert.equal(await link.getAttribute("href"),skills,lesson+": Reteach opens the exam-skills page");
+  await link.click();
+  await page.waitForURL(new RegExp(skills+"$"));
+  assert(await page.locator("main h1").first().isVisible(),lesson+": the exam-skills page opens");
+ }
  assert.deepEqual(errors,[],"no page errors");
  console.log("A-level Reteach checks passed.");
 }finally{await browser.close();server.close();}
