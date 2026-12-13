@@ -51,7 +51,7 @@ try {
         assert.equal(await card.count(),1,`${concept} Learn entry`);
         assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),`#lesson-a2-${concept}`);
         // Lesson hub: Challenge and Independent Practice are reached from the lesson page.
-        assert.equal(await card.locator('.lesson-row-also').innerText(),'Also: Challenge, Independent Practice');
+        assert.deepEqual(await card.locator('.lesson-icon .sr-only').allTextContents(),['Challenge','Independent Practice']);
         await card.locator('h3 a').press('Enter');
         await pilot.getByRole('heading',{name:heading}).waitFor();
         assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Challenge',exact:true}).getAttribute('href').then(href=>href.split('&')[0]),`#immunity-${concept}?route=challenge`);

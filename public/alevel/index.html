@@ -7122,8 +7122,8 @@ function showTopic(t,focus){
    /* Lesson hub pilot: the title opens the lesson and one Revise shortcut sits beside it (public/alevel/lesson-hub.js). */
    if(window.ALevelLessonHub&&window.ALevelLessonHub.active(t)){
     var questionSet=Boolean(c.practiceLabel||examTechniqueSet(c)||!subtopicHasLearn(t,c));
-    h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,stretch:c.tier==="H",status:st,best:best,spec:/^\d/.test(c.spec)?c.spec:"",
-     href:questionSet?'#lesson-'+t+'-'+c.id:conceptHref,revise:'#lesson-'+t+'-'+c.id,questionsOnly:questionSet,
+    h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,stretch:c.tier==="H",status:st,best:best,spec:c.spec,
+     href:questionSet?'#lesson-'+t+'-'+c.id:conceptHref,revise:'#lesson-'+t+'-'+c.id,
      second:questionSet?{href:'#catchup-'+t+'-'+c.id,label:c.passage?'Passage guidance':'Key ideas'}:null,
      challenge:!questionSet&&topicChallengeAvailable(t,c)});
     return;

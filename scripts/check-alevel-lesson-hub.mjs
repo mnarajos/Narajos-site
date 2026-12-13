@@ -33,14 +33,19 @@ try{
   const rows=page.locator('main li.lesson-row');
   await rows.first().waitFor();
   const data=await rows.evaluateAll(items=>items.map(li=>{
-   const links=[...li.querySelectorAll('a')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise');
+   const links=[...li.querySelectorAll('a:not(.lesson-row-spec)')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise'),spec=li.querySelector('.lesson-row-spec');
    const visible=li.offsetParent!==null;
    return {links:links.length,title:title.textContent.trim(),titleHref:title.getAttribute('href'),second:second.textContent.replace(/\s+/g,' ').trim(),secondHref:second.getAttribute('href'),
-    titleHeight:visible?title.getBoundingClientRect().height:48,secondHeight:visible?second.getBoundingClientRect().height:44,also:li.querySelector('.lesson-row-also')?.textContent||'',meta:li.querySelector('.lesson-row-meta')?.textContent||''};
+    titleHeight:visible?li.getBoundingClientRect().height:48,secondHeight:visible?second.getBoundingClientRect().height:44,
+    also:[...li.querySelectorAll('.lesson-icon .sr-only')].map(x=>x.textContent).join(', '),iconLinks:li.querySelectorAll('.lesson-row-icons a,.lesson-row-icons button').length,
+    meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
+    spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
   assert.equal(data.length,20,'Topic 2 lists its 20 lessons');
   for(const row of data){
    assert.equal(row.links,2,`${row.title}: a title and one shortcut`);
+   assert.equal(row.iconLinks,0,`${row.title}: hint icons are not links`);
+   assert.doesNotMatch(row.text,/AQA spec|Also:|Challenge|Independent Practice|Questions only/,`${row.title}: no extra words in the box`);
    assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
    assert(row.titleHeight>=48&&row.secondHeight>=44,`${row.title}: touch-sized targets`);
    assert(row.second.endsWith(': '+row.title),`${row.title}: the shortcut is named for its lesson`);
@@ -50,16 +55,43 @@ try{
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
   assert.equal(by('Eukaryotic cell structure').also,'');
-  assert.equal(by('Osmosis and water potential (RP3)').also,'Also: Challenge, required practical 3');
-  assert.equal(by('Active transport and co-transport').also,'Also: Independent Practice');
+  assert.equal(by('Osmosis and water potential (RP3)').also,'Challenge, Required practical 3, Simulation');
+  assert.equal(by('Active transport and co-transport').also,'Independent Practice');
+  // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
+  const spec=by('Eukaryotic cell structure').spec;
+  assert.equal(spec.text,'2.1.1');
+  assert.equal(spec.href,'https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells#:~:text=3.2.1.1');
+  assert.match(spec.label,/^AQA specification 3\.2\.1\.1 \(opens the AQA website in a new tab\)$/);
+  assert.equal(spec.target,'_blank');assert.match(spec.rel,/noopener/);
+  assert.equal(spec.underline,'none');assert(Number(spec.weight)<=400,'the reference is not bold');
+  assert(spec.sameLine,'the reference sits on the title line');assert(spec.height>=24,'the reference keeps a minimum target size');
+  assert(data.filter(row=>row.spec).length>=15,'lessons carry their specification reference');
   assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
-  assert.equal(by('B lymphocytes and antibodies').also,'Also: Challenge, Independent Practice');
-  const questionSets=data.filter(row=>/Questions only/.test(row.meta));
-  assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&!/^Revise/.test(row.second)),'question sets open their questions and offer their guidance');
+  assert.equal(by('B lymphocytes and antibodies').also,'Challenge, Independent Practice');
+  const questionSets=data.filter(row=>!/^Revise/.test(row.second));
+  assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
+  // Topic header and the whole-topic sections under the lessons.
+  assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
+  const more=page.locator('main section.topic-more');
+  assert.equal(await more.count(),1);
+  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Skills practice','More revision','Prerequisite questions','Exam Skills']);
+  assert(await more.evaluate(el=>[...document.querySelectorAll('main section.stage')].filter(s=>!el.contains(s)).every(s=>s.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'the whole-topic sections come after every lesson');
+  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),4,'each section says what it is for');
+  // The whole box opens the lesson; Revise and the specification reference keep their own targets.
+  const box=page.locator('main li.lesson-row').first();
+  const size=await box.boundingBox();
+  await page.mouse.click(size.x+12,size.y+size.height-5);
+  await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
+  await page.goBack();await rows.first().waitFor();
+  await box.locator('.lesson-row-revise').click();
+  await page.waitForFunction(()=>location.hash==='#lesson-a2-euk');
+  await page.goto(app+'#topic-a2');await rows.first().waitFor();
   assert.equal(await page.locator('main li.lesson-row .concept-links').count(),0,'no extra links on a row');
   assert(await fits(page),'topic page fits the screen');
   // Keyboard: the title comes before its shortcut.
   await page.locator('.lesson-row-title').first().focus();await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.className),'lesson-row-spec');
+  await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.className),'lesson-row-revise');
   await page.screenshot({path:`/tmp/alevel-lesson-hub-topic-${width}.png`});
 
@@ -69,10 +101,10 @@ try{
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
   await page.goto(app+'#catchup-a2-active');
-  const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor();
-  assert.equal(await more.locator('a').count(),1);
-  assert.equal(await more.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
-  assert(await more.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
+  const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
+  assert.equal(await lessonMore.locator('a').count(),1);
+  assert.equal(await lessonMore.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
+  assert(await lessonMore.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
   assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').count(),3,'the three route tabs stay');
   const next=page.locator('.lesson-next');
   assert.equal(await next.count(),1);assert.match(await next.innerText(),/approximately 20–25 minutes/);
@@ -86,6 +118,7 @@ try{
   await page.goto(app+'#catchup-a2-membrane');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Required practical 4'}).getAttribute('href'),'#practical-4');
   assert.equal(await visibleCount(page,'main a[href="#practical-4"]'),1);assert.equal(await page.locator('.lesson-next').count(),0);
+  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Open simulation'}).getAttribute('href'),'/alevel/beetroot/');
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');

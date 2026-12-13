@@ -12,25 +12,68 @@
   cellmed:{practice:IMMUNITY},humoral:{practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
-  membrane:{practical:4},osmosis:{practical:3},mitindex:{practical:2}
+  membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/"},mitindex:{practical:2,simulation:"/alevel/root-tip-mitosis/"}
  }};
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function active(t){return TOPICS.indexOf(t)>-1;}
  function extras(t,id){return (EXTRAS[t]&&EXTRAS[t][id])||{};}
 
- /* One lesson row on a topic page. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge,questionsOnly} */
+ /* Small hint icons: they say a lesson has something more, which is reached from the lesson page. They are not links.
+    Placeholder drawings until the site's icon set is supplied. */
+ var ICONS={
+  challenge:["Challenge",'<path d="M3 20 9.5 8l3.5 6 2-3 6 9z"/><path d="M9.5 8V3l3 1.5-3 1.5"/>'],
+  practice:["Independent Practice",'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'],
+  practical:["Required practical",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'],
+  simulation:["Simulation",'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8l5 2.5-5 2.5zM8 21h8"/>']
+ };
+ function icon(kind,label){
+  var d=ICONS[kind];label=label||d[0];
+  return '<span class="lesson-icon" title="'+esc(label)+'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg><span class="sr-only">'+esc(label)+'</span></span>';
+ }
+ /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
+ var SPEC_BASE="https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/";
+ var SPEC_PAGES={1:"biological-molecules",2:"cells",3:"organisms-exchange-substances-with-their-environment",4:"genetic-information-variation-and-relationships-between-organisms",5:"energy-transfers-in-and-between-organisms-a-level-only",6:"organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",7:"genetics-populations-evolution-and-ecosystems-a-level-only",8:"the-control-of-gene-expression-a-level-only"};
+ function specLinks(spec){
+  return String(spec||"").split("·").map(function(part){
+   var m=/^\s*3\.([1-8])((?:\.\d+)+)\s*$/.exec(part);if(!m)return "";
+   var full="3."+m[1]+m[2];
+   /* The no-break space keeps the reference on the same line as the last word of the title. */
+   return '\u00a0<a class="lesson-row-spec" href="'+SPEC_BASE+SPEC_PAGES[m[1]]+'#:~:text='+full+'" target="_blank" rel="noopener" aria-label="AQA specification '+full+' (opens the AQA website in a new tab)">'+m[1]+m[2]+'</a>';
+  }).filter(Boolean).join("");
+ }
+
+ /* One lesson row on a topic page. The whole box opens the lesson; the specification reference and the Revise shortcut
+    sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
-  var x=extras(o.t,o.id),also=[];
-  if(o.challenge)also.push("Challenge");
-  if(x.practice)also.push("Independent Practice");
-  if(x.practical)also.push("required practical "+x.practical);
+  var x=extras(o.t,o.id),icons=[];
+  if(o.challenge)icons.push(icon("challenge"));
+  if(x.practice)icons.push(icon("practice"));
+  if(x.practical)icons.push(icon("practical","Required practical "+x.practical));
+  if(x.simulation)icons.push(icon("simulation"));
   var second=o.second||{href:o.revise,label:"Revise"};
+  var notes=[o.stretch?'<span class="badge">Stretch</span>':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
   return '<li class="concept lesson-row '+esc(o.cls||"ready")+'">'+
-   '<div class="chead"><h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3></div>'+
+   '<div class="chead"><h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3>'+specLinks(o.spec)+'</div>'+
    '<a class="lesson-row-revise" href="'+esc(second.href)+'">'+esc(second.label)+'<span class="sr-only">: '+esc(o.title)+'</span></a>'+
-   '<p class="lesson-row-meta">'+[o.stretch?'<span class="badge">Stretch</span>':'',o.spec?'<em>AQA spec '+esc(o.spec)+'</em>':'',o.questionsOnly?'Questions only':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ')+'</p>'+
-   (also.length?'<p class="lesson-row-also">Also: '+esc(also.join(", "))+'</p>':'')+
+   (icons.length||notes?'<p class="lesson-row-meta">'+(icons.length?'<span class="lesson-row-icons"><span class="sr-only">This lesson also has: </span>'+icons.join("")+'</span>':'')+(notes?'<span class="lesson-row-notes">'+notes+'</span>':'')+'</p>':'')+
    '</li>';
+ }
+
+ /* Topic page tidy: the count of concepts goes, and Skills practice joins the other whole-topic sections under the lessons. */
+ var MORE_NOTES={"Skills practice":"Maths skills for this topic, in levels","More revision":"Exam traps, unfamiliar contexts, passages and flashcards","Prerequisite questions":"Check the GCSE ideas this topic builds on","Exam Skills":"How to read questions and write answers that score"};
+ function arrangeTopic(main){
+  var m=/^#topic-([a-z0-9]+)$/.exec(location.hash);if(!m||!active(m[1])||main.querySelector(".topic-more"))return;
+  var first=main.querySelector("details.al-teaching");if(!first)return;
+  var line=main.querySelector("p.spec");if(line)line.textContent=line.textContent.replace(/\s*·\s*\d+ concepts?\s*$/,"");
+  var region=document.createElement("section");region.className="topic-more";region.setAttribute("aria-labelledby","topic-more-heading");
+  region.innerHTML='<h2 id="topic-more-heading">More for this topic</h2>';
+  first.parentNode.insertBefore(region,first);
+  var items=[main.querySelector("details.topic-skills")].concat([].slice.call(main.querySelectorAll("details.al-teaching"))).filter(function(d){return d&&d.parentNode===main;});
+  items.forEach(function(d){
+   var summary=d.querySelector("summary"),note=summary&&MORE_NOTES[summary.textContent.trim()];
+   if(note)summary.insertAdjacentHTML("beforeend",'<span class="topic-more-note">'+esc(note)+'</span>');
+   region.appendChild(d);
+  });
  }
 
  function lessonFromHash(){
@@ -56,6 +99,7 @@
   var links=[];
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link","Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">Required practical '+x.practical+'</a>');
+  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">Open simulation</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
@@ -74,7 +118,7 @@
  function watch(){
   var main=document.getElementById("main");if(!main)return;
   var queued=false;
-  function run(){queued=false;observer.disconnect();try{place(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
+  function run(){queued=false;observer.disconnect();try{arrangeTopic(main);place(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
   var observer=new MutationObserver(function(){if(!queued){queued=true;setTimeout(run,0);}});
   observer.observe(main,{childList:true,subtree:true});
   window.addEventListener("hashchange",function(){if(!queued){queued=true;setTimeout(run,0);}});
