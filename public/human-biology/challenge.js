@@ -281,9 +281,20 @@ function routeNav(unit,current,area,choices={}){
    const target=choices[mode]?.route||learningLocation(unit,mode,area);
    const reteach=choices[mode]?.reteach?(' data-reteach-to="'+esc(target)+'"'):"";
    const development=mode==="challenge"&&!filter(unit,area?area+"-challenge":"stretch").length;
-   return '<a href="#'+esc(target)+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
+   return '<a href="#'+esc(target)+'" data-route-icon="'+mode+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
     (development?'<small>In development</small>':"")+'</a>';
   }).join("")+'</nav>';
+}
+function topicActions(unit,area){
+ const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const revise=icon('<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>');
+ const star=icon('<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>');
+ const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
+ const development=!filter(unit,area+"-challenge").length;
+ return '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+
+  '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'">'+revise+'Revise the topic</a>'+
+  '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'">'+star+'Challenge the topic'+(development?'<small>In development</small>':'')+'</a>'+
+  '<a class="button secondary" href="#flashcards">'+cards+'Flashcards</a></nav>';
 }
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
@@ -311,8 +322,9 @@ function intro(unit,mode="learn",areaCode){
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
-  (area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
- if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note"><strong>Work down the list.</strong> Each lesson opens on Learn. The tabs above practise the whole topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
+  (area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
