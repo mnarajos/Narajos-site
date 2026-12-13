@@ -2334,10 +2334,10 @@
   const catalogue = [
     ["1. Interpret questions and command words", ["interpret"]],
     ["2. Construct precise linked biological explanations", ["precision", "points", "mechanisms", "pressures", "regulation"]],
-    ["3. Interpret unfamiliar passages, diagrams and data", ["causal", "evidence", "drawings"]],
+    ["3. Interpret unfamiliar passages, diagrams and data", ["causal", "drawings", "countercurrent", "calvin"]],
     ["4. Select and execute mathematical methods", ["osmosis", "dihybrid", "hardy"]],
     ["5. Explain practical decisions and evaluate methods", ["practical", "plan-investigation"]],
-    ["6. Evaluate evidence, uncertainty and conclusions", ["countercurrent", "calvin"]],
+    ["6. Evaluate evidence, uncertainty and conclusions", ["evidence"]],
     ["7. Make synoptic connections", ["extended"]],
     ["8. Plan and write essays", ["essaywriting"]],
   ];
