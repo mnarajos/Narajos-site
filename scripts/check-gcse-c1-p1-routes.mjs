@@ -24,7 +24,7 @@ try {
   await page.goto(base+`/gcse/#topic-${pair.topic}`);
   const card=page.locator('.concept').filter({has:page.getByRole('heading',{name:pair.title,exact:true})});
   assert.equal(await card.count(),1,`${pair.id}: topic card`);assert.match(await card.innerText(),pair.scope);
-  const learn=card.getByRole('link',{name:`Learn: ${pair.label}`,exact:true});
+  const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(pair.label).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
   const url=new URL(await learn.getAttribute('href'),base);
   assert.equal(url.searchParams.get('topic'),pair.learn);assert.equal(url.searchParams.get('from'),'gcse');assert.equal(url.searchParams.get('revise'),pair.id);assert.equal(url.searchParams.get('year'),null);
   assert.equal(await card.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`#lesson-${pair.topic}-${pair.id}`);

@@ -61,8 +61,8 @@ try {
    assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
    await page.goto(base+'/gcse/#topic-b3');
    if(set==='traps'){
-    await page.getByText('More revision',{exact:true}).press('Enter');
-    const extra=page.locator('.topic-more-practice[open]').filter({hasText:'More revision'});
+    await page.getByText('Exam technique and skills',{exact:true}).press('Enter');
+    const extra=page.locator('.topic-more-practice[open]').filter({hasText:'Exam technique and skills'});
     await extra.getByRole('link',{name:title,exact:true}).waitFor();
     assert.equal(await extra.getByRole('link',{name:title,exact:true}).getAttribute('href'),'#lesson-b3-traps');
     assert.equal(await page.locator('.stage a[href="#lesson-b3-traps"]').count(),0);
@@ -70,7 +70,7 @@ try {
    }
    const card=page.locator('.concept').filter({has:page.getByRole('heading',{name:title,exact:true})});
    assert.equal(await card.count(),1,`${set}: topic card`);
-   const learn=card.getByRole('link',{name:`Learn: ${lesson.title}`,exact:true});
+   const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(lesson.title).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
    const url=new URL(await learn.getAttribute('href'),base);
    assert.equal(url.searchParams.get('topic'),id);assert.equal(url.searchParams.get('year'),'10');assert.equal(url.searchParams.get('revise'),set);
    assert.equal(await card.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`#lesson-b3-${set}`);

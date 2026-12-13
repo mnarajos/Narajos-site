@@ -48,7 +48,7 @@ try {
   for (const pair of pairs) {
     const card=page.locator('.concept').filter({has:page.locator('h3', {hasText:pair.title})});
     assert.equal(await card.count(),1,`${pair.id}: topic card`);
-    const learn=card.getByRole('link',{name:`Learn: ${pair.learnTitle}`});
+    const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(pair.learnTitle).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
     const revise=card.getByRole('link',{name:`Revise: ${pair.title}`});
     assert.equal(await learn.getAttribute('href'),`/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
     assert.equal(await revise.getAttribute('href'),`#lesson-b1-${pair.id}`);
@@ -76,7 +76,7 @@ try {
   await page.goto(base+'/gcse/#lesson-b1-osmosis2');
   assert(await page.locator('#qf').isVisible(), 'Osmosis practical and data direct link still works');
   await page.goto(base+'/gcse/#topic-b1');
-  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('.b1-routes a[aria-label^="Learn"][href*="topic=osmosis&"]').count(),0,'Part 2 is not linked to introductory Learn');
+  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('a.hub-row-title[href*="topic=osmosis&"], a.hub-row-also[href*="topic=osmosis&"]').count(),0,'Part 2 is not linked to introductory Learn');
   // Each actual question offers its corresponding teaching and returns to it.
   for (const pair of pairs) {
     await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
@@ -189,7 +189,7 @@ try {
   await earlierFrame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
   await earlierFrame.getByRole('link',{name:'Osmosis and partially permeable membranes'}).press('Enter');
   await earlierFrame.getByRole('heading',{name:'Osmosis',exact:true}).waitFor();
-  await page.getByRole('heading',{name:'Learn: Osmosis',exact:true}).waitFor();
+  await page.getByRole('heading',{name:/(^|\. )Learn: Osmosis$/}).waitFor();
   assert.equal(await page.locator('#gcse-learn-dialog iframe').getAttribute('title'),'Learn: Osmosis');
   assert.equal(await earlierFrame.locator('form#qf').count(),0,'Earlier idea does not open GCSE inside GCSE');
   await earlierFrame.locator('a[href="/gcse/"]').first().evaluate(link => link.click());

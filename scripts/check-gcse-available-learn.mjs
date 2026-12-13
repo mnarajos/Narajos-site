@@ -13,11 +13,11 @@ try {
   await page.setViewportSize({width,height:900});
   for(const topic of ['c3','c4','c5','p3','p4','p5','p7','b2']) {
    await page.goto(base+'/gcse/#topic-'+topic);
-   const links=await page.locator('.b1-routes a[aria-label^="Learn:"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
+   const links=await page.locator('a.hub-row-title, a.hub-row-also').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
    assert(links.length,topic);
    for(const href of [...new Set(links)]) {
     await page.goto(base+'/gcse/#topic-'+topic);
-    await page.locator('.b1-routes a').evaluateAll((ns,href)=>ns.find(n=>n.getAttribute('href')===href).click(),href);
+    await page.locator('a.hub-row-title, a.hub-row-also').evaluateAll((ns,href)=>ns.find(n=>n.getAttribute('href')===href).click(),href);
     await page.waitForURL(base+(href.startsWith('/')?href:'/gcse/'+href));
     await page.locator('h1').waitFor();
     if(href.startsWith('/science-catch-up'))await page.locator('.school-lesson, .school-wrap, h1').first().waitFor();

@@ -22,7 +22,7 @@ try {
  for(const lesson of lessons) for(const [revision,title] of lesson.revisions){
   const card=page.locator('.concept').filter({has:page.locator('h3',{hasText:title})});
   assert.equal(await card.count(),1,`${revision}: GCSE topic card`);
-  const learn=card.getByRole('link',{name:`Learn: ${lesson.label||lesson.title}`,exact:true});
+  const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(lesson.label||lesson.title).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
   const href=await learn.getAttribute('href');const url=new URL(href,base);
   assert.equal(url.pathname,'/science-catch-up/lesson/');
   assert.equal(url.searchParams.get('topic'),lesson.id);assert.equal(url.searchParams.get('from'),'gcse');

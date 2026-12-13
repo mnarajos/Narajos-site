@@ -4737,7 +4737,7 @@ function teachingForQuestion(q,q0){
 function topicCard(id){
  var T=DATA[id];if(!T)return "";
  var n=availList(id).length;
- return '<li><a class="topic" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+ return '<li><a class="topic" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span></a></li>';
 }
 // Specific teaching and reasoning use the existing activity destinations.
 var GCSE_PRACTICAL_LEARNING = {
@@ -7003,7 +7003,8 @@ function showTopic(t,focus,route="learn"){
    }
    // A lesson with more than one Learn lesson: the box opens the first, and the others are named links inside it.
    var others=pairs.slice(1).map(function(pair){var label=pair.label||pair.title;return '<a class="hub-row-also" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+esc(label)+'</a>';});
-   var firstLabel=pairs.length>1?(pairs[0].label||pairs[0].title):'';
+   // Where the Learn lesson has its own title, the link's spoken name gives both: the lesson title shown, then the Learn lesson.
+   var firstLabel=pairs.length?(pairs[0].label||pairs[0].title):'';if(firstLabel===c.title)firstLabel='';
    h+='<li class="concept ready hub-row"><div class="chead"><h3><a class="hub-row-title" href="'+esc(learn)+'"'+(firstLabel?' aria-label="'+esc(c.title)+'. Learn: '+esc(firstLabel)+'"':'')+'>'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3></div>'+
     '<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
     (notes.length||others.length?'<p class="hub-row-notes">'+notes.map(function(n){return '<span>'+n+'</span>';}).join("")+(others.length?'<span class="hub-row-alsos">Also learn: '+others.join(" · ")+'</span>':'')+'</p>':'');
