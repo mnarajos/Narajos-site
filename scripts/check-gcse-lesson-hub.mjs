@@ -92,4 +92,12 @@ try{
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('GCSE lesson hub: lesson boxes, topic buttons, no tabs or concept counts, and earlier addresses passed at 320, 390 and 1280 px.');
-}finally{await browser.close();site.server.close();}
+}finally{// Phone tabs stay one line tall even when the site font is missing and a wider one is used.
+  {const phone=await browser.newPage({viewport:{width:390,height:844}});
+  await phone.goto(app+'#subtopic-b2-foodtests?route=learn');await phone.locator('nav.learning-routes a').first().waitFor();
+  await phone.addStyleTag({content:'*{font-family:"DejaVu Sans",Verdana,sans-serif!important}'});
+  const tabs=await phone.locator('nav.learning-routes a').evaluateAll(l=>l.map(a=>[a.getBoundingClientRect().height,getComputedStyle(a,'::before').display]));
+  assert(tabs.every(t=>t[0]<=56),'phone tabs grew taller: '+JSON.stringify(tabs));
+  assert.equal(tabs[0][1]!=='none'&&tabs[2][1]==='none',true,'Learn keeps its icon; the two-line Challenge tab has none on a phone');
+  await phone.close();}
+  await browser.close();site.server.close();}

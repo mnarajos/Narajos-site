@@ -43,5 +43,8 @@ a.hub-row-icon:hover,a.hub-row-icon:focus-visible{background:var(--acc-soft,#e1f
 .learning-routes a[data-route-icon="revise"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300a38a' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900'/%3E%3Cpath d='M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200'/%3E%3C/svg%3E")}
 .learning-routes a[data-route-icon="challenge"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8823f' stroke='%2325303b' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 3.6l2.500 5.200 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z'/%3E%3C/svg%3E")}
 @media (max-width:379px){.learning-routes a[data-route-icon]::before{display:none}}
+/* On a phone a tab with a second line ("In development") has no room for an icon beside its name:
+   with a wider fallback font the icon dropped onto its own line and made every tab taller. */
+@media (max-width:559px){.learning-routes a[data-route-icon]:has(small)::before{display:none}}
 @media (min-width:560px){.learning-routes a[data-route-icon]::before{width:20px;height:20px;vertical-align:-.25em;margin-right:.3rem}}
 .hub-row:not(:has(.hub-row-notes)) .chead{grid-row:1 / span 2}
