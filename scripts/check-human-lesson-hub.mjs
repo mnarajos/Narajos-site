@@ -17,7 +17,7 @@ try{
   assert.deepEqual(await page.getByRole('navigation',{name:'Practise the whole topic'}).locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),
    ['Revise the topic>#unit/f170/a1?route=revise','Challenge the topic>#unit/f170/a1?route=challenge','Flashcards>#flashcards']);
   // Lessons sit under headings that follow the specification's numbering.
-  assert.deepEqual(await page.locator('main h3.hub-group').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['SECTION 1.1','SECTION 1.2']);
+  assert.deepEqual(await page.locator('main h3.hub-group').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['1.1 KEY FEATURES OF THE CELL AND METHODS TO OBSERVE THEM','1.2 TISSUE STRUCTURE AND FUNCTION']);
   const data=await rows.evaluateAll(list=>list.map(li=>{
    const title=li.querySelector('.hub-row-title'),revise=li.querySelector('.hub-row-revise'),box=li.getBoundingClientRect();
    return {title:title.textContent.replace(/\s+/g,' ').trim(),href:title.getAttribute('href'),revise:revise?revise.getAttribute('href'):'',reviseName:revise?revise.textContent.trim():'',
@@ -60,6 +60,10 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   // A lesson with nothing extra has no "More:" line.
   await page.goto(app+'#catchup/f170/4.1.5');await tabs.waitFor();assert.equal(await page.locator('.hub-more').count(),0);
+  // A section that is a single lesson has no heading of its own.
+  await page.goto(app+'#unit/f170/a4');await rows.first().waitFor();
+  assert.deepEqual(await page.locator('main h3.hub-group').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['4.1 KEY FEATURES OF MICROBES']);
+  assert.equal(await page.locator('main ul.hub-rows').count(),2);
   // A topic in a unit without numbered lessons still uses lesson boxes.
   await page.goto(app+'#unit/f172/a1');await rows.first().waitFor();assert.equal(await page.locator('main nav[aria-label="Learning routes"]').count(),0);
   assert.deepEqual(errors,[]);await page.close();

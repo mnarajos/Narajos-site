@@ -616,6 +616,13 @@ function hubRowIcon(x,title,links){
  return links?'<a'+attrs+' href="'+esc(x.href)+'"'+(x.newTab?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(x.label+": "+title)+(x.newTab?" (opens in a new tab)":"")+'">'+hubIcon(x.kind)+'</a>':
   '<span'+attrs+'>'+hubIcon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
 }
+/* Section headings as printed in the OCR specification (Cambridge Advanced National in Human Biology, version 4, May 2025). */
+const SECTION_TITLES={
+ f170:{"1.1":"Key features of the cell and methods to observe them","1.2":"Tissue structure and function","2.1":"Human physiology","2.2":"Systems in the human body",
+  "3.1":"Key concepts of endocrinology","3.2":"Key concepts of neurobiology","3.3":"Key concepts of reproduction","4.1":"Key features of microbes","4.2":"Beneficial microbes"},
+ f171:{"1.1":"Definitions of health and disease","1.2":"The nature of physiological disorders/diseases","1.3":"The nature of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies",
+  "3.1":"The immune system","3.2":"Immune dysfunction and clinical immunology","4.1":"Diagnostic techniques","4.2":"Monitoring techniques"}
+};
 function areaRows(unit,a){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
@@ -629,17 +636,24 @@ function areaRows(unit,a){
    if(r.main)current=section;
    else{
     // An applied lesson whose specification section has no main lesson gets that section as an unlinked heading.
-    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
+    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;head='<p class="hub-subhead"><span class="num">'+esc(section)+'</span> <strong>'+esc(mainSpecTitle(unit,section))+'</strong></p>';}
     label="Applied:";
    }
    // Lessons sit under headings that follow the specification's own numbering (1.1, 1.2, …).
    const part=(/^\d+\.\d+/.exec(item.id)||[""])[0];
-   if(part&&part!==group){close();group=part;out+='<h3 class="hub-group" id="hub-group-'+esc(unit+"-"+part.replace(".","-"))+'">Section '+esc(part)+'</h3>';}
+   if(part&&part!==group){
+    close();group=part;
+    // A section that is one lesson (its number is the lesson's number) needs no heading: the box carries the title.
+    const name=SECTION_TITLES[unit]?.[part];
+    if(item.id!==part)out+='<h3 class="hub-group" id="hub-group-'+esc(unit+"-"+part.replace(".","-"))+'">'+esc(part)+(name?' '+esc(name):'')+'</h3>';
+   }
   }
+  // The unlinked heading for a group of applied lessons sits between lists, so it does not take a box's height.
+  if(head){close();out+=head;}
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
-  out+=head+'<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
+  out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
    (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
