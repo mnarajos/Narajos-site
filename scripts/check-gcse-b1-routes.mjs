@@ -48,7 +48,7 @@ try {
   for (const pair of pairs) {
     const card=page.locator('.concept').filter({has:page.locator('h3', {hasText:pair.title})});
     assert.equal(await card.count(),1,`${pair.id}: topic card`);
-    const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(pair.learnTitle).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
+    const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(pair.learnTitle).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
     const revise=card.getByRole('link',{name:`Revise: ${pair.title}`});
     assert.equal(await learn.getAttribute('href'),`/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
     assert.equal(await revise.getAttribute('href'),`#lesson-b1-${pair.id}`);

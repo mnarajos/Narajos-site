@@ -68,9 +68,9 @@ try {
     assert.equal(await page.locator('.stage a[href="#lesson-b3-traps"]').count(),0);
     continue;
    }
-   const card=page.locator('.concept').filter({has:page.getByRole('heading',{name:title,exact:true})});
+   const card=page.locator('.concept').filter({has:page.locator('h3 a.hub-row-title',{hasText:new RegExp('^'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')})});
    assert.equal(await card.count(),1,`${set}: topic card`);
-   const learn=card.getByRole('link',{name:new RegExp('(^|\\. )Learn: '+String(lesson.title).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
+   const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(lesson.title).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
    const url=new URL(await learn.getAttribute('href'),base);
    assert.equal(url.searchParams.get('topic'),id);assert.equal(url.searchParams.get('year'),'10');assert.equal(url.searchParams.get('revise'),set);
    assert.equal(await card.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`#lesson-b3-${set}`);
