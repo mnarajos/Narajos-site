@@ -87,7 +87,7 @@ The layout check verifies one visible topic entrance, no duplicate Exam techniqu
 The source inventory was reconciled against the integrated checkout: all 37 sets retain their source positions, formats, variant IDs and question counts. Comparing the full source question objects with the inventory's `2f054bae` base identifies only `a1/ctx1` position 11, `a1/pass1b` position 6 and `a2/ctx2` position 4 as changed. These are the three documented scientific refinements; subsequent main merges did not silently change another inventoried question.
 
 
-### Mixed revision and retained Exam technique, proposed in the next stacked PR
+### Mixed revision and retained Exam technique, proposed in stacked PR #655
 
 The `traps1`–`traps8` and `ctx1`–`ctx8` banks now have a Mixed revision home within topic content. Their question IDs, order, variants and old `#lesson-…` links remain intact. The source inventory continues to classify their question families individually; a mixed bank is not labelled as a coherent Challenge. Paper 3 presents this revision under Content knowledge. Exam technique remains visible only for retained response-construction resources: Topic 2 `osmchain`, Paper 1/2 wording sets and Topic 8's existing passages. Paper 1/2 pages with no such retained resource omit the empty disclosure. Topic 8 receives navigation only; its content adaptation remains paused.
 
