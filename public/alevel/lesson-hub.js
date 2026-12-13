@@ -32,20 +32,20 @@
  function active(t){return TOPICS.indexOf(t)>-1;}
  function extras(t,id){return (EXTRAS[t]&&EXTRAS[t][id])||{};}
 
- /* Small hint icons: they say a lesson has something more, which is reached from the lesson page. They are not links.
-    The line drawings are placeholders, used only where the teacher's icon set has no picture. */
+ /* Hint icons: one small set drawn to match (same size, same outline, one accent colour each), based on the teacher's
+    pictures of 13 December 2026. On a topic row they say a lesson has something more and are not links: hovering
+    names them, and a click on one opens the lesson like the rest of the box. The same icons label the links in
+    "More for this lesson", so their meaning is learned there. */
+ var ICON_ORDER=["challenge","practice","practical","simulation"];
  var ICONS={
-  challenge:["Challenge",'<path d="M3 20 9.5 8l3.5 6 2-3 6 9z"/><path d="M9.5 8V3l3 1.5-3 1.5"/>'],
-  practice:["Independent Practice",'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'],
-  practical:["Required practical",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'],
-  simulation:["Simulation",'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8l5 2.5-5 2.5zM8 21h8"/>']
+  challenge:["Challenge",'<path d="M12 2.8l2.75 5.75 6.25.85-4.55 4.4 1.1 6.25L12 17.1l-5.55 2.95 1.1-6.25L3 9.4l6.25-.85z" fill="#e8823f"/>'],
+  practice:["Independent Practice",'<path d="M3.5 21h9"/><path d="M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z" fill="#8a63d2"/><path d="M16.2 6.2l3 3"/>'],
+  practical:["Required practical",'<path d="M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z" fill="var(--icon-paper)"/><path d="M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z" fill="#2fa7a0" stroke="none"/>'],
+  simulation:["Simulation",'<rect x="2.5" y="3.5" width="19" height="17" rx="2.5" fill="var(--icon-paper)"/><path d="M6 9h12M6 15h12"/><circle cx="9.5" cy="9" r="2.4" fill="#3b82c4"/><circle cx="14.8" cy="15" r="2.4" fill="#3b82c4"/>']
  };
- /* The teacher's icons (13 December 2026), cut out and reduced to 96 px. Simulation has no icon in that set yet. */
- var PICTURES={challenge:true,practice:true,practical:true};
  function icon(kind,label){
   var d=ICONS[kind];label=label||d[0];
-  if(PICTURES[kind])return '<span class="lesson-icon" title="'+esc(label)+'"><img src="/alevel/icons/'+kind+'.png" width="24" height="24" alt="" loading="lazy"><span class="sr-only">'+esc(label)+'</span></span>';
-  return '<span class="lesson-icon" title="'+esc(label)+'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg><span class="sr-only">'+esc(label)+'</span></span>';
+  return '<span class="lesson-icon" data-icon="'+kind+'" title="'+esc(label)+'"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg><span class="sr-only">'+esc(label)+'</span></span>';
  }
  /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
  var SPEC_BASE="https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/";
@@ -62,17 +62,18 @@
  /* One lesson row on a topic page. The whole box opens the lesson; the specification reference and the Revise shortcut
     sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
-  var x=extras(o.t,o.id),icons=[];
-  if(o.challenge)icons.push(icon("challenge"));
-  if(x.practice)icons.push(icon("practice"));
-  if(x.practical)icons.push(icon("practical","Required practical "+x.practical));
-  if(x.simulation)icons.push(icon("simulation"));
+  var x=extras(o.t,o.id),has={challenge:o.challenge,practice:x.practice,practical:x.practical,simulation:x.simulation},any=false;
+  /* Every row keeps the same four icon places, so an icon is always found in the same position; a place is left blank when the lesson has nothing there. */
+  var icons=ICON_ORDER.map(function(kind){
+   if(!has[kind])return '<span class="lesson-icon-slot" aria-hidden="true"></span>';
+   any=true;return icon(kind,kind==="practical"?"Required practical "+x.practical:"");
+  });
   var second=o.second||{href:o.revise,label:"Revise"};
   var notes=[o.stretch?'<span class="badge">Stretch</span>':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
   return '<li class="concept lesson-row '+esc(o.cls||"ready")+'">'+
    '<div class="chead"><h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3>'+specLinks(o.spec)+'</div>'+
    '<a class="lesson-row-revise" href="'+esc(second.href)+'">'+esc(second.label)+'<span class="sr-only">: '+esc(o.title)+'</span></a>'+
-   (icons.length||notes?'<p class="lesson-row-meta">'+(icons.length?'<span class="lesson-row-icons"><span class="sr-only">This lesson also has: </span>'+icons.join("")+'</span>':'')+(notes?'<span class="lesson-row-notes">'+notes+'</span>':'')+'</p>':'')+
+   '<p class="lesson-row-meta"><span class="lesson-row-icons">'+(any?'<span class="sr-only">This lesson also has: </span>':'')+icons.join("")+'</span>'+(notes?'<span class="lesson-row-notes">'+notes+'</span>':'')+'</p>'+
    '</li>';
  }
 
@@ -121,6 +122,7 @@
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
   return null;
  }
+ function moreIcon(kind){return '<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[kind][1]+'</svg>';}
  function practiceLink(p,cls,label){
   return '<a class="'+cls+'" href="'+esc(p.href)+'">'+label+'<span class="sr-only">: '+esc(p.name)+'</span></a>';
  }
@@ -135,9 +137,9 @@
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
   if(!key)return;
   var links=[];
-  if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link","Independent Practice"));
-  if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">Required practical '+x.practical+'</a>');
-  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">Open simulation</a>');
+  if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
+  if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
+  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Open simulation</a>');
   if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">Maths skill: '+esc(x.skill.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
@@ -153,14 +155,27 @@
    if(pager)pager.insertAdjacentHTML("beforebegin",html);else main.insertAdjacentHTML("beforeend",html);
   }
  }
+ /* The Challenge tab of a pilot lesson carries the Challenge icon, so the icon on the topic page is explained where it leads. */
+ function markChallengeTab(main){
+  if(!/^#((catchup|lesson|challenge)-a2-|theory-a2-|immunity-)/.test(location.hash))return;
+  [].slice.call(main.querySelectorAll("nav.learning-routes a,.osm-routes a")).forEach(function(a){
+   if(a.querySelector(".lesson-more-icon")||!/^\s*Challenge\s*$/.test(a.textContent))return;
+   a.insertAdjacentHTML("afterbegin",moreIcon("challenge"));
+  });
+ }
  /* Pages and step-by-step lessons redraw themselves, so keep the extras in place after each redraw. */
  function watch(){
   var main=document.getElementById("main");if(!main)return;
   var queued=false;
-  function run(){queued=false;observer.disconnect();try{arrangeTopic(main);place(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
+  function run(){queued=false;observer.disconnect();try{arrangeTopic(main);place(main);markChallengeTab(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
   var observer=new MutationObserver(function(){if(!queued){queued=true;setTimeout(run,0);}});
   observer.observe(main,{childList:true,subtree:true});
   window.addEventListener("hashchange",function(){if(!queued){queued=true;setTimeout(run,0);}});
+  /* A click on a hint icon opens the lesson, like the rest of the box. */
+  main.addEventListener("click",function(e){
+   var hint=e.target.closest&&e.target.closest(".lesson-row-icons");if(!hint)return;
+   var title=hint.closest(".lesson-row").querySelector(".lesson-row-title");if(title)title.click();
+  });
   run();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch();

@@ -2,7 +2,12 @@
 .concept.lesson-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;row-gap:.1rem;align-items:center;padding:.5rem .75rem .55rem 1rem;cursor:pointer}
 .concept.lesson-row:hover{border-color:var(--acc)}
 .concept.lesson-row:has(.lesson-row-title:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
-.lesson-row .chead{grid-column:1;display:block;min-width:0;padding:.7rem 0}
+:root{--icon-paper:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.concept.lesson-row{align-items:start}
+/* Every box is the same height: room for the longest title at this width, then one row of icon places. */
+.lesson-row .chead{grid-column:1;display:block;min-width:0;padding:.45rem 0 .2rem;line-height:1.4;min-height:calc(3 * 1.4 * 1.06rem + .65rem)}
+@media (min-width:560px){.lesson-row .chead{min-height:calc(2 * 1.4 * 1.06rem + .65rem)}}
+@media (min-width:1000px){.lesson-row .chead{min-height:calc(1.4 * 1.06rem + .65rem)}}
 .lesson-row h3{display:inline;margin:0;font-size:1.06rem}
 .lesson-row-title{color:var(--ink);text-decoration:none}
 /* The whole box opens the lesson. */
@@ -11,12 +16,13 @@
 /* The specification reference is a link, kept deliberately quiet. */
 .lesson-row-spec{position:relative;z-index:1;display:inline;margin-left:.15rem;padding:.35rem .2rem;color:var(--muted);font-size:.9rem;font-weight:400;text-decoration:none;white-space:nowrap}
 .lesson-row-spec:hover,.lesson-row-spec:focus-visible{text-decoration:underline}
-.lesson-row-revise{position:relative;z-index:1;grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:4.75rem;padding:.3rem .8rem;border:1px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--acc);font-weight:700;text-decoration:none}
+.lesson-row-revise{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:4.75rem;padding:.3rem .8rem;border:1px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--acc);font-weight:700;text-decoration:none}
 .lesson-row-revise:hover,.lesson-row-revise:focus-visible{background:var(--acc-soft,var(--card));text-decoration:underline}
-.lesson-row-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;margin:0 0 .15rem;font-size:.9rem;color:var(--muted)}
-.lesson-row-icons{display:inline-flex;gap:.55rem}
-.lesson-icon{display:inline-flex;color:var(--muted)}
-.lesson-icon img{display:block;width:24px;height:24px}
+.lesson-row-meta{grid-column:1;min-height:28px;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:.2rem .8rem;margin:0 0 .15rem;font-size:.9rem;color:var(--muted)}
+.lesson-row-icons{position:relative;z-index:1;display:inline-grid;grid-template-columns:repeat(4,28px);align-items:center;cursor:pointer}
+.lesson-icon,.lesson-icon-slot{display:inline-flex;width:28px;height:24px;color:var(--ink)}
+.lesson-icon svg,.lesson-more-icon{display:block;width:24px;height:24px;flex:none}
+.lesson-more-icon{margin-right:.35rem;color:var(--ink)}
 .topic-more-sub{margin:.9rem 0 .4rem;font-size:1rem}
 .topic-more{margin-top:2.25rem}
 .topic-more>h2{margin:0 0 .5rem;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -30,3 +36,8 @@
 .lesson-next h2{margin:0 0 .35rem;font-size:1.15rem}
 .lesson-next p{margin:.35rem 0}
 .lesson-next-time{display:inline-block;margin-left:.5rem;color:var(--muted);font-size:.95rem}
+.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{display:inline-block;vertical-align:-.2em;width:16px;height:16px;margin-right:.2rem}
+/* On a narrow phone the tab has no room for the icon beside the word. */
+@media (max-width:420px){.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{display:none}}
+.lesson-row-icons{flex:none}
+.lesson-row-notes{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

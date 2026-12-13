@@ -85,8 +85,35 @@ try{
   assert.deepEqual(await more.locator('details.topic-skills h3').allTextContents(),['Maths skills','Exam skills']);
   assert.equal(await more.locator('details.topic-skills a[href="#practice-magu"]').count(),1);
   assert(await more.locator('details.topic-skills a[href^="#exam-"]').count()>=3,'exam skills sit with the maths skills');
-  // The supplied icons are pictures with no text of their own; the label is read out separately.
-  assert.equal(await page.locator('main li.lesson-row .lesson-icon img[alt=""]').evaluateAll(list=>list.filter(img=>img.complete&&img.naturalWidth===0).length),0,'icon pictures load');
+  // Every box is the same height, Revise sits in the middle of its side, and each kind of icon has its own fixed place.
+  const geometry=await rows.evaluateAll(items=>items.filter(li=>!li.closest('details:not([open])')).map(li=>{
+   const box=li.getBoundingClientRect(),revise=li.querySelector('.lesson-row-revise').getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
+   const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-box.left);});
+   return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
+    names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.title===el.querySelector('.sr-only').textContent&&el.querySelector('svg[aria-hidden="true"]'))};
+  }));
+  assert.equal(geometry.length,15);
+  // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
+  if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
+  assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
+  assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
+  assert(geometry.every(g=>g.places===4&&g.names),'each box has four icon places, and each icon names itself on hover');
+  for(const kind of ['challenge','practice','practical','simulation'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
+  assert.equal(new Set(Object.values(geometry.find(g=>Object.keys(g.icons).length===3).icons)).size,3);
+  // An icon can be hovered for its name, is not a link, and a click on it opens the lesson like the rest of the box.
+  const hint=page.locator('main li.lesson-row',{hasText:'Cell fractionation'}).locator('.lesson-icon[data-icon="challenge"]');
+  assert.equal(await hint.getAttribute('title'),'Challenge');
+  await hint.scrollIntoViewIfNeeded();await page.evaluate(()=>scrollBy(0,-150));
+  assert(await hint.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));}),'the icon itself receives the pointer');
+  await hint.click();
+  await page.waitForFunction(()=>location.hash==='#catchup-a2-fract');
+  // On the lesson page the same icons label where they lead.
+  await page.getByRole('navigation',{name:'More for this lesson'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('nav.learning-routes svg.lesson-more-icon'));
+  if(width>420)assert(await page.locator('nav.learning-routes svg.lesson-more-icon').isVisible(),'the Challenge tab shows its icon where there is room');
+  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).locator('svg.lesson-more-icon').count(),1);
+  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).locator('svg.lesson-more-icon').count(),1);
+  await page.goto(app+'#topic-a2');await rows.first().waitFor();
   // The whole box opens the lesson; Revise and the specification reference keep their own targets.
   const box=page.locator('main li.lesson-row').first();
   const size=await box.boundingBox();
