@@ -5157,13 +5157,14 @@ function showPractical(number,focus,pilot){
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
  var isPilot=number===2||number===3||number===7;
+ var rp2QuestionReturn=number===2&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-mitindex';
  var legacy=legacyPracticalRoute(location.hash.slice(1)), mode=legacy?legacy.mode:"learn";
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+((suspendedA1Lesson&&/^lesson-a[567]-/.test(suspendedA1Lesson.lesson))?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
    number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Root-tip squash and mitotic index</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
    '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
-  '<p class="lead">'+esc(number===2?'Understand mitotic index, prepare a root-tip squash and interpret cell counts.':RP_DETAILS[number-1][1])+'</p>'+(number===2?'<p><a class="btn" href="/alevel/root-tip-mitosis/" target="_blank" rel="noopener">Open simulation<span class="sr-only"> (opens in a new tab)</span></a> Prepare a virtual squash, identify stages and count cells.</p>':'')+
+  (rp2QuestionReturn?'<p><a href="#lesson-a2-mitindex">Return to your question</a></p>':'')+'<p class="lead">'+esc(number===2?'Understand mitotic index, prepare a root-tip squash and interpret cell counts.':RP_DETAILS[number-1][1])+'</p>'+(number===2?'<p><a class="btn" href="/alevel/root-tip-mitosis/" target="_blank" rel="noopener">Open simulation<span class="sr-only"> (opens in a new tab)</span></a> Prepare a virtual squash, identify stages and count cells.</p>':'')+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
@@ -8591,6 +8592,7 @@ function resumeNestedPractice(work){
 }
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
+ if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  var concept=lesson.t+"-"+lesson.c.id;
  if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
