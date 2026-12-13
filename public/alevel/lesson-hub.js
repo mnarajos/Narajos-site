@@ -14,6 +14,19 @@
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/"},mitindex:{practical:2,simulation:"/alevel/root-tip-mitosis/"}
  }};
+ /* Lessons are listed in specification order, grouped into parts of the topic. A lesson joins the first part whose
+    pattern matches its specification reference. */
+ var GROUPS={a2:[
+  {label:"2A Cells and cell division",match:/^3\.2\.[12](\.|$)/},
+  {label:"2B Transport across membranes",match:/^3\.2\.3(\.|$)/},
+  {label:"2C The immune system",match:/^3\.2\.4(\.|$)/}
+ ]};
+ function groups(t){return active(t)&&GROUPS[t]||null;}
+ function groupIndex(t,spec){
+  var list=GROUPS[t]||[];
+  for(var i=0;i<list.length;i++)if(list[i].match.test(String(spec||"")))return i;
+  return Math.max(0,list.length-1);
+ }
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function active(t){return TOPICS.indexOf(t)>-1;}
  function extras(t,id){return (EXTRAS[t]&&EXTRAS[t][id])||{};}
@@ -125,5 +138,5 @@
   run();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch();
- window.ALevelLessonHub={active:active,row:row,place:place,extras:extras};
+ window.ALevelLessonHub={active:active,row:row,place:place,extras:extras,groups:groups,groupIndex:groupIndex};
 })();

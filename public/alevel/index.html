@@ -7104,10 +7104,14 @@ function showTopic(t,focus){
  var headings=t==="a7"
   ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice and exam traps","Passage practice"]
   : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
+ /* Lesson hub pilot: lessons in specification order under headings for parts of the topic (public/alevel/lesson-hub.js). */
+ var hubGroups=window.ALevelLessonHub&&window.ALevelLessonHub.groups(t);
+ if(hubGroups)headings=[0,1,2,3].map(function(i){return hubGroups[i]?hubGroups[i].label:"";}).concat(["Exam Technique"]);
  var stages=[];
  AL.forEach(function(c){
   var group;
   if(t==="a7")group=c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
+  else if(hubGroups)group=examTechniqueSet(c)||(c.st||1)>4?4:window.ALevelLessonHub.groupIndex(t,c.spec);
   else group=examTechniqueSet(c)?4:(c.st||1)-1;
   (stages[group]=stages[group]||[]).push(c);
  });

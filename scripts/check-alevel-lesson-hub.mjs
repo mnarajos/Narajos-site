@@ -70,6 +70,10 @@ try{
   assert.equal(by('B lymphocytes and antibodies').also,'Challenge, Independent Practice');
   const questionSets=data.filter(row=>!/^Revise/.test(row.second));
   assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
+  // Lessons run in specification order under headings for parts of the topic.
+  assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELLS AND CELL DIVISION','2B TRANSPORT ACROSS MEMBRANES','2C THE IMMUNE SYSTEM']);
+  const order=data.filter(row=>row.spec).slice(0,15).map(row=>row.spec.text);
+  assert.deepEqual(order,['2.1.1','2.1.2','2.1.3','2.1.3','2.2','2.2','2.3','2.3','2.3','2.3','2.4','2.4','2.4','2.4','2.4']);
   // Topic header and the whole-topic sections under the lessons.
   assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
   const more=page.locator('main section.topic-more');
