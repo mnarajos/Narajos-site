@@ -98,7 +98,7 @@ try {
     await activate(other.locator('summary'));
     // Lesson hub pilot: on Topic 2 flashcards are two buttons under the topic title.
     assert(await main.locator('.topic-flash').getByRole('link',{name:'Flashcards',exact:true}).isVisible());
-    assert(await other.getByRole('heading',{name:/Exam traps/}).isVisible());
+    assert(await other.getByRole('heading',{name:/Common exam traps/}).isVisible());
     assert(await other.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
     assert(await other.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
     await activate(crumb());
