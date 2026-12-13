@@ -6798,9 +6798,16 @@ function showPaper(p,focus){
  h+='<nav class="study-shortcuts paper-shortcuts" aria-label="Paper study shortcuts">'+
   studyShortcut("#cards-"+p.id,"Flashcards","flashcards")+studyShortcut("#questions-"+p.id,"Questions","papers")+
   studyShortcut("#exam-"+p.id,"Exam Skills","exam")+'</nav>';
- h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+
-  (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
- h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
+ /* Paper 3 draws on every topic, so its page leads with what is particular to the paper (the essay and the
+    practicals); the Paper 1 and Paper 2 topics sit in a fold-out below. */
+ if(p.id==="p3"){
+  h+='<h2>Paper 3 skills</h2><ul class="topics"><li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li></ul>';
+  h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
+  h+='<details class="al-teaching paper-topics"><summary>Paper 1 and Paper 2 topics</summary><h2 class="sr-only">Topics</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul></details>';
+ }else{
+  h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul>';
+  h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
+ }
  render(h,focus);
 }
 function showPaperQuestions(p,focus,topicId){

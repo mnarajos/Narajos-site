@@ -29,6 +29,7 @@
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
+  heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
   muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE}
  },a7:{
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
@@ -54,10 +55,11 @@
   {label:"1B More biological molecules",match:/^3\.1\.[5-8](\.|\s|$)/}
  ],a3:[
   {label:"3A Exchange and transport systems",match:/^3\.3\.[1-3](\.|\s|$)/},
-  {label:"3B More exchange and transport",match:/^3\.3\.4(\.|\s|$)/}
+  {label:"3B More exchange and transport systems",match:/^3\.3\.4(\.|\s|$)/}
  ],a4:[
   {label:"4A DNA, RNA and protein synthesis",match:/^3\.4\.[12](\.|\s|$)/},
-  {label:"4B Diversity, classification and variation",match:/^3\.4\.[3-7](\.|\s|$)/}
+  {label:"4B Diversity and selection",match:/^3\.4\.[34](\.|\s|$)/},
+  {label:"4C Diversity and classification",match:/^3\.4\.[5-7](\.|\s|$)/}
  ],a5:[
   {label:"5A Photosynthesis and respiration",match:/^3\.5\.[12](\.|\s|$)/},
   {label:"5B Energy transfer and nutrient cycles",match:/^3\.5\.[34](\.|\s|$)/}
@@ -197,8 +199,13 @@
    cards.remove();
    if(holder&&!holder.querySelector("a"))holder.remove();
   }
-  /* The Paper 3 view of a topic keeps its own arrangement of application and skills. */
-  if(main.querySelector("details.topic-content"))return;
+  /* The Paper 3 view of a topic keeps its Challenge activities first and its lessons in a "Content knowledge"
+     fold-out, but like every topic page it has no Skills practice or Prerequisite questions list. */
+  if(main.querySelector("details.topic-content")){
+   [].slice.call(main.querySelectorAll("section.topic-skills,details.topic-skills")).forEach(function(el){el.remove();});
+   [].slice.call(main.querySelectorAll("details")).forEach(function(d){if(summaryText(d)==="Prerequisite questions"||summaryText(d)==="Exam Skills")d.remove();});
+   return;
+  }
   /* With lessons in specification order the separate prerequisite list is not shown. There is no Skills fold-out:
      each maths skill and each topic's own exam skill is reached from its lesson (calculator and clipboard icons), and
      the general exam skills are on the course's Exam Skills page. */
@@ -216,6 +223,8 @@
   }
  }
 
+ /* A practical's own simulation opens in the same tab; a model or an outside simulation opens in a new one, as before. */
+ function sameTab(href){return /^\/alevel\//.test(href)&&href!==MUSCLE;}
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
@@ -240,7 +249,7 @@
   var links=[];
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
-  if(x.simulation&&!x.inPage)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Simulation</a>');
+  if(x.simulation&&!x.inPage)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'"'+(sameTab(x.simulation)?'':' target="_blank" rel="noopener noreferrer"')+'>'+moreIcon("simulation")+'Simulation'+(sameTab(x.simulation)?'':'<span class="sr-only"> (opens in a new tab)</span>')+'</a>');
   /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
   if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer" title="Opens YouTube in a new tab">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
   x.skills.forEach(function(k){links.push('<a class="al-quiet-link" href="#practice-'+k.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(k.name)+'</a>');});
@@ -249,17 +258,30 @@
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   if(x.video&&x.video.id)main.querySelectorAll("ul.al-extra-links a.al-video").forEach(function(a){var li=a.closest("li"),ul=a.closest("ul");li.remove();if(!ul.children.length)ul.remove();});
-  var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
-  if(same.length)main.querySelectorAll(same.join(",")).forEach(function(a){
-   if(a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
-   var p=a.parentElement;
-   if(p&&p.tagName==="P"&&p.querySelectorAll("a").length===1&&p.textContent.trim().length<80)p.remove();
-  });
+  tidyDuplicates(main);
   if(lesson.bottom&&x.practice){
    var html='<section class="lesson-next" aria-labelledby="lesson-next-heading"><h2 id="lesson-next-heading">After this lesson</h2><p>Practise on your own, in your exercise book, without your notes.</p><p>'+practiceLink(x.practice,"btn primary","Next: Independent Practice")+(x.practice.time?' <span class="lesson-next-time">'+esc(x.practice.time)+'</span>':'')+'</p></section>';
    var pager=main.querySelector(".lesson-pager");
    if(pager)pager.insertAdjacentHTML("beforebegin",html);else main.insertAdjacentHTML("beforeend",html);
   }
+ }
+ /* The "More:" line is the one place for a lesson's Independent Practice, practical and simulation, so an older
+    one-line link to the same place elsewhere on the page is removed. Runs after each redraw, because some pages
+    add their content late. */
+ function tidyDuplicates(main){
+  var more=main.querySelector(".lesson-more");if(!more)return;
+  var hrefs=[].slice.call(more.querySelectorAll("a")).map(function(a){return a.getAttribute("href");}).filter(function(h){return /independent-practice|^#practical-|^#energy-practice|^\/alevel\/[a-z-]+\/|^\/teaching\/simulations\//.test(h);});
+  [].slice.call(main.querySelectorAll("p > a")).forEach(function(a){
+   if(hrefs.indexOf(a.getAttribute("href"))<0||a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
+   var p=a.parentElement;
+   if(p.className||p.textContent.trim().length>=140)return;
+   if(p.querySelectorAll("a").length===1){p.remove();return;}
+   /* One of several links on a line: take out this link and the dot beside it. */
+   var beside=a.previousSibling&&a.previousSibling.nodeType===3&&/^\s*·\s*$/.test(a.previousSibling.nodeValue)?a.previousSibling:
+    a.nextSibling&&a.nextSibling.nodeType===3&&/^\s*·\s*$/.test(a.nextSibling.nodeValue)?a.nextSibling:null;
+   if(beside)beside.remove();
+   a.remove();
+  });
  }
  /* The route tabs of a pilot lesson carry icons (Learn: brain; Revise: repeat arrows; Challenge: star), so the tabs
     and the icons on the topic page explain each other. */
@@ -277,7 +299,7 @@
  function watch(){
   var main=document.getElementById("main");if(!main)return;
   var queued=false;
-  function run(){queued=false;observer.disconnect();try{arrangeTopic(main);place(main);markChallengeTab(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
+  function run(){queued=false;observer.disconnect();try{arrangeTopic(main);place(main);tidyDuplicates(main);markChallengeTab(main);}finally{observer.observe(main,{childList:true,subtree:true});}}
   var observer=new MutationObserver(function(){if(!queued){queued=true;setTimeout(run,0);}});
   observer.observe(main,{childList:true,subtree:true});
   window.addEventListener("hashchange",function(){if(!queued){queued=true;setTimeout(run,0);}});
