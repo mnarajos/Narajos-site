@@ -34,7 +34,7 @@ await checkTopic({
     ['mrrc','#practice-mrr',/recapture|mark|population/i]
   ];
   for (const [id, href, question] of routes) {
-    const targeted = p.locator('#qf a[href="' + href + '"]');
+    const targeted = p.locator('#qf a:not([data-fallback])[href="' + href + '"]');
     await findQuestion(p,course + '#lesson-a7-' + id,targeted);
     assert.match(await p.locator('#qf legend').innerText(),question);
     const detours = [async () => {
@@ -61,7 +61,7 @@ await checkTopic({
   await p.locator('#idk').press('Enter');
   await p.locator('#fb').waitFor({state:'visible'});
   assert.match(await p.locator('#fb').innerText(), /1 A : 2 AB : 1 B/);
-  await p.locator('#qf a[href="#catchup-a7-codom"]').first().press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#catchup-a7-codom"]').first().press('Enter');
   await p.getByRole('heading', {name:'Codominance and multiple alleles',exact:true,level:1}).waitFor();
   await goBack();
   await bloodGroups.waitFor();
