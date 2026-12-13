@@ -94,12 +94,13 @@ try {
     await activate(cells);
     await heading('Topic 2: Cells');
     assert.equal(await crumb().getAttribute('href'),'#topics');
-    const other=main.locator('.topic-revision-options');
-    await activate(other.locator('summary'));
-    assert(await other.getByRole('heading',{name:'Flashcards'}).isVisible());
-    assert(await other.getByRole('heading',{name:/Exam traps/}).isVisible());
-    assert(await other.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
-    assert(await other.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
+    // Lesson hub: on Topic 2 flashcards are two buttons under the topic title.
+    assert(await main.locator('.topic-flash').getByRole('link',{name:'Flashcards',exact:true}).isVisible());
+    assert.equal(await main.locator('.topic-exam-technique a[href="#lesson-a2-osmchain"]').count(),1,'Topic 2 retains its answer-construction activity');
+    const content=main.locator('.stage').filter({has:page.locator('a[href="#lesson-a2-traps2"]')});
+    assert.equal(await content.getByRole('heading',{name:'Mixed revision'}).count(),1);
+    assert(await content.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
+    assert(await content.locator('a.lesson-row-title[href="#catchup-a2-traps2"]').isVisible());
     await activate(crumb());
     await heading('A-level Biology');
     await activate(shortcuts.getByRole('link',{name:'Flashcards',exact:true}));
@@ -137,7 +138,7 @@ try {
       const number=index+1;
       await activate(link(new RegExp('^Paper '+number+'\\b')));
       await heading('Paper '+number);
-      assert.deepEqual(await hashes(main.locator('.topics a[href^="#topic-a"]')),topics.map(t=>'#topic-a'+t));
+      assert.deepEqual(await hashes(main.locator('.topics a[href^="#topic-a"]')),topics.map(t=>'#topic-a'+t+'?paper=p'+number));
       assert.equal(await link('Exam Skills').getAttribute('href'),'#exam-p'+number);
       assert.equal(await link('Required practicals').getAttribute('href'),'#prac-p'+number);
       assert.equal(await link('Maths Skills').count(),0);

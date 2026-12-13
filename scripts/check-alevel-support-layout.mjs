@@ -20,7 +20,7 @@ try{
   await answer.check();
   await page.clock.fastForward(10000);
   await page.locator('#hint').press('Enter');
-  assert(await panel.locator('#hintbox').isVisible());
+  await panel.locator('#hintbox').waitFor({state:'visible'});
   assert.match(await panel.locator('#hintbox').innerText(),/cell that makes an antibody/);
   assert.doesNotMatch(await panel.locator('#hintbox').innerText(),/monoclonal|clone|___|Cover the options/);
   await page.clock.fastForward(10000);

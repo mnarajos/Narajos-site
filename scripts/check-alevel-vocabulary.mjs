@@ -61,7 +61,7 @@ async function checkOpenPanelAccessibility(page) {
 
 async function checkPreference(page) {
   await page.goto(course + "#lesson-a2-mitindex");
-  await page.getByRole("button", { name: "Start questions", exact: true }).waitFor();
+  await page.locator("#qf").waitFor();
   const main = page.locator("main");
   const annotations = main.locator("button.context-vocabulary-term");
   const selectiveCount = await annotations.count();

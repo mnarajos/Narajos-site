@@ -1,0 +1,58 @@
+/* Lesson hub pilot: one row per lesson on a topic page, and "More for this lesson" on a Learn page. */
+.concept.lesson-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;row-gap:.1rem;align-items:center;padding:.5rem .75rem .55rem 1rem;cursor:pointer}
+.concept.lesson-row:hover{border-color:var(--acc)}
+.concept.lesson-row:has(.lesson-row-title:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+:root{--icon-paper:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.concept.lesson-row{align-items:start}
+/* Every box is the same height: room for the longest title at this width, then one row of icon places. */
+/* Boxes in one list share the height of the tallest, whatever font has loaded and however a title wraps. */
+ul.concepts:has(> .lesson-row){display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.lesson-row .chead{grid-column:1;display:block;min-width:0;padding:.45rem 0 .2rem;line-height:1.4;min-height:calc(3 * 1.4 * 1.06rem + .65rem)}
+@media (min-width:560px){.lesson-row .chead{min-height:calc(2 * 1.4 * 1.06rem + .65rem)}}
+@media (min-width:1000px){.lesson-row .chead{min-height:calc(1.4 * 1.06rem + .65rem)}}
+.lesson-row h3{display:inline;margin:0;font-size:1.06rem}
+.lesson-row-title{color:var(--ink);text-decoration:none}
+/* The whole box opens the lesson. */
+.lesson-row-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.lesson-row-title:focus-visible{outline:none}
+/* The specification reference is a link, kept deliberately quiet. */
+.lesson-row-spec{position:relative;z-index:1;display:inline;margin-left:.15rem;padding:.35rem .2rem;color:var(--muted);font-size:.9rem;font-weight:400;text-decoration:none;white-space:nowrap}
+.lesson-row-spec:hover,.lesson-row-spec:focus-visible{text-decoration:underline}
+.lesson-row-revise{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:4.75rem;padding:.3rem .8rem;border:1px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--acc);font-weight:700;text-decoration:none}
+.lesson-row-revise:hover,.lesson-row-revise:focus-visible{background:var(--acc-soft,var(--card));text-decoration:underline}
+.lesson-row-meta{grid-column:1;min-height:28px;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:.2rem .8rem;margin:0 0 .15rem;font-size:.9rem;color:var(--muted)}
+.lesson-row-icons{position:relative;z-index:1;display:inline-grid;grid-auto-flow:column;grid-auto-columns:30px;align-items:center;cursor:pointer}
+.lesson-icon,.lesson-icon-slot{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;color:var(--ink);border-radius:.4rem}
+a.lesson-icon:hover,a.lesson-icon:focus-visible{background:var(--acc-soft,transparent);outline:2px solid var(--acc);outline-offset:0}
+/* The name appears at once on hover or keyboard focus. */
+.lesson-icon[data-tip]:hover::after,a.lesson-icon[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:5;left:0;top:calc(100% + 4px);padding:.2rem .5rem;border-radius:.35rem;background:var(--ink);color:var(--card);font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none}
+.lesson-icon svg,.lesson-more-icon{display:block;width:24px;height:24px;flex:none}
+.lesson-more-icon{margin-right:.35rem;color:var(--ink)}
+.lesson-more .lesson-more-icon{width:28px;height:28px;margin-right:.4rem}
+.topic-more-sub{margin:.9rem 0 .4rem;font-size:1rem}
+.topic-more{margin-top:2.25rem}
+.topic-more>h2{margin:0 0 .5rem;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.topic-more>details{margin:.6rem 0}
+.topic-more summary{font-weight:700}
+.topic-more-note{display:block;font-weight:400;font-size:.92rem;color:var(--muted)}
+.lesson-more{display:flex;align-items:flex-start;gap:0 .6rem;margin:.6rem 0 1rem}
+.lesson-more-label{display:inline-flex;align-items:center;min-height:44px;margin-top:3px}
+/* A middle dot sits before every link; the dot that would start a line is clipped, so no line begins or ends with one. */
+.lesson-more-clip{flex:1;min-width:0;overflow:hidden;padding:3px 3px 3px 0}
+.lesson-more-list{display:flex;flex-wrap:wrap;align-items:center;margin-left:-1.75rem}
+.lesson-more-item{display:inline-flex;align-items:center}
+.lesson-more-item::before{content:"\00b7";flex:none;width:2rem;text-align:center;color:var(--muted);font-weight:700}
+.lesson-more-label{font-weight:600;color:var(--muted)}
+.lesson-more a{display:inline-flex;align-items:center;min-height:44px}
+.lesson-next{margin:1.75rem 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lesson-next h2{margin:0 0 .35rem;font-size:1.15rem}
+.lesson-next p{margin:.35rem 0}
+.lesson-next-time{display:inline-block;margin-left:.5rem;color:var(--muted);font-size:.95rem}
+.route-has-icon::before{content:"";display:inline-block;width:16px;height:16px;margin-right:.25rem;vertical-align:-.15em;background:var(--route-icon) center/contain no-repeat}
+/* On a narrow phone the tab has no room for the icon beside the word. */
+@media (max-width:379px){.route-has-icon::before{display:none}}
+@media (min-width:560px){.route-has-icon::before{width:20px;height:20px;vertical-align:-.25em;margin-right:.3rem}}
+.lesson-row-icons{flex:none}
+.lesson-row-notes{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-flash{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.25rem}
+.topic-flash .btn{display:inline-flex;align-items:center;width:auto;min-height:44px;margin:0;padding:.35rem .9rem}

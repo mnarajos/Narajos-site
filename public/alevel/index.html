@@ -355,7 +355,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .aqarule{background:var(--warn-soft);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0}.aqarule p{margin:.2rem 0}.aqarule summary{cursor:pointer;font-weight:600;color:var(--acc)}
 .qcard{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:16px;background:#fff0dc;border:2px solid #d98a2b;border-bottom-width:4px;color:#5c3600;text-decoration:none;margin:0 0 .9rem;max-width:30rem}
 .qcard:hover{color:#5c3600;filter:brightness(1.02)}.qcard .qi{width:40px;height:40px;flex:none;border-radius:12px;background:#d98a2b;display:flex;align-items:center;justify-content:center}
-.qcard .qt{flex:1}.qcard b{display:block}.qcard small{font-size:.85rem}
+.qcard .qt{flex:1}/* Inside a teaching fold-out the general figure rule would stretch these two small icons across the card. */.al-teaching .qcard>svg{flex:none;display:inline-block;width:20px;height:20px;margin:0}.al-teaching .qcard .qi svg{display:inline-block;width:22px;height:22px;margin:0}.topic-revision-options section.stage+section.stage{margin-top:1.75rem}.qcard b{display:block}.qcard small{font-size:.85rem}
 .rows{list-style:none;padding:0;margin:.4rem 0 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .rows a{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;min-height:3.2rem;box-sizing:border-box;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
 .rows li:last-child a{border-bottom:0}.rows a:hover{background:var(--acc-soft)}.rows .rt{flex:1;font-weight:600}.rows .rs{display:block;font-weight:400;font-size:.86rem;color:var(--muted)}
@@ -625,6 +625,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script defer src="/assets/lesson-media.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
+<link rel="stylesheet" href="/alevel/lesson-hub.css">
 </head>
 <body class="course-alevel" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -687,6 +688,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/investigation-practice.js"></script>
 <script src="/alevel/required-practicals.js"></script>
 <script src="/alevel/learning-pilot.js"></script>
+<script src="/alevel/lesson-hub.js"></script>
 <script src="/alevel/gene-expression-learn/activity.js"></script>
 <script src="/alevel/gene-expression-challenge/activity.js"></script>
 <script src="/alevel/gene-expression-pilot.js"></script>
@@ -994,7 +996,7 @@ DATA.a1={
    {"t":"sort","tier":"F","alt":"a1-water-b1","q":"Sort each statement by the property of water that best explains it.","cats":["Cohesion","High specific heat capacity","Good solvent","Large latent heat of vaporisation"],"items":[["Water is pulled up the xylem as a continuous column",0],["A pond changes temperature only slowly",1],["Ions and glucose are transported dissolved in blood plasma",2],["Sweat evaporating from the skin cools the body",3],["Small insects can walk on the surface of a pond",0],["Metabolic reactions take place in the cytoplasm because substances dissolve in it",2]],"why":"Hydrogen bonds between water molecules give cohesion and surface tension. Water’s high specific heat capacity buffers changes in temperature. Its polarity makes it a good solvent. Its large latent heat of vaporisation means evaporation has a cooling effect."}
   ]},
 
- {id:"traps1",title:"Exam traps: Topic 1",spec:"3.1",needs:["enzfactors","replication"],key:["Examiners report the same mistakes in Topic 1 every year. Most are about <b>precision</b>: naming the right bond, the right molecule and the right mechanism.","<b>Bonds</b>: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand), hydrogen (between DNA strands, and in protein shape).","<b>Enzymes</b>: lower the activation energy by forming enzyme–substrate complexes. They are denatured, not killed, and they are not used up.","<b>Energy</b> is released or transferred – never ‘made’ or ‘produced’.","A <b>control</b> provides a comparison to help assess the effect of the factor being tested. A <b>control variable</b> is kept the same across conditions."],gate:"These traps come back in digestion (Topic 3), protein synthesis (Topic 4) and respiration (Topic 5).",st:5,
+ {id:"traps1",title:"Common exam traps in Topic 1",spec:"3.1",needs:["enzfactors","replication"],key:["Examiners report the same mistakes in Topic 1 every year. Most are about <b>precision</b>: naming the right bond, the right molecule and the right mechanism.","<b>Bonds</b>: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand), hydrogen (between DNA strands, and in protein shape).","<b>Enzymes</b>: lower the activation energy by forming enzyme–substrate complexes. They are denatured, not killed, and they are not used up.","<b>Energy</b> is released or transferred – never ‘made’ or ‘produced’.","A <b>control</b> provides a comparison to help assess the effect of the factor being tested. A <b>control variable</b> is kept the same across conditions."],gate:"These traps come back in digestion (Topic 3), protein synthesis (Topic 4) and respiration (Topic 5).",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"Which of these speeds up reactions in living cells?","opts":["Enzymes","Water","Lipids","Glucose"],"a":0,"why":"Enzymes are biological catalysts. This lesson checks the details that examiners say students often get wrong."},
    {"t":"match","tier":"F","q":"Match each bond to the molecules it joins.","pairs":[["Glycosidic bond","Two monosaccharides"],["Ester bond","Glycerol and a fatty acid"],["Peptide bond","Two amino acids"],["Phosphodiester bond","Two nucleotides in a strand"]],"why":"Naming the wrong bond is one of the most common ways to lose a mark in Topic 1."},
@@ -1026,7 +1028,7 @@ DATA.a1={
    {"t":"mcq","tier":"H","q":"An enzyme from a hot-spring bacterium was tested at three temperatures. Product made in 10 minutes: 30 °C, 4 mg; 60 °C, 9 mg; 90 °C, 15 mg. A student concludes that the optimum temperature is 90 °C. Which is the best evaluation?","opts":["Product rose at every step, so the optimum may be 90 °C or higher; above 90 °C was not tested","90 °C gave the most product of the three temperatures, so this proves that 90 °C is the optimum","The optimum must be 60 °C, because all enzymes are denatured at temperatures above 60 °C","No conclusion can be made, because only one enzyme from one species of bacterium was tested"],"a":0,"fb":[null,"Three temperatures cannot prove an optimum: the rate might still rise above 90 °C.","Enzymes from hot springs can work above 60 °C; the data show the rate still rising.","The claim is about this enzyme, so testing one enzyme is not the problem."],"why":"Separate what the data show (the rate rises up to 90 °C) from what they cannot show (whether it rises further). A better investigation would test more temperatures above 90 °C."},
    {"t":"num","tier":"H","q":"Catalase in potato tissue released 24 cm³ of oxygen in 2 minutes. With a heavy-metal inhibitor, it released 9 cm³ in 2 minutes. Calculate the percentage decrease in the rate.","a":62.5,"unit":"%","why":"Rate without inhibitor = 24 ÷ 2 = 12 cm³ min⁻¹. With inhibitor = 9 ÷ 2 = 4.5 cm³ min⁻¹. Decrease = (12 − 4.5) ÷ 12 × 100 = 62.5%.","alt":"c1cat"},
    {"t":"num","tier":"H","q":"Catalase in liver tissue released 30 cm³ of oxygen in 3 minutes. With a heavy-metal inhibitor, it released 12 cm³ in 3 minutes. Calculate the percentage decrease in the rate.","a":60,"unit":"%","why":"Rate without inhibitor = 30 ÷ 3 = 10 cm³ min⁻¹. With inhibitor = 12 ÷ 3 = 4 cm³ min⁻¹. Decrease = (10 − 4) ÷ 10 × 100 = 60%.","alt":"c1cat"},
-   {"t":"mcq","tier":"H","q":"In DNA, G–C base pairs are joined by three hydrogen bonds and A–T pairs by two. The DNA of the hot-spring bacterium is 70% G and C. Suggest why this helps it survive.","opts":["More hydrogen bonds hold the strands together, so the DNA is stable at high temperature","G and C bases absorb heat, so the DNA does not get as hot as the cell around it","More G and C means more phosphodiester bonds, so the backbone is harder to break","G–C pairs make the DNA single-stranded, so it does not need to be separated to copy it"],"a":0,"fb":[null,"Bases do not absorb heat to protect the DNA.","Every nucleotide is joined by a phosphodiester bond, whatever its base.","G–C pairs hold two strands together; the DNA is still double-stranded."],"why":"More energy is needed to break three hydrogen bonds than two, so DNA with many G–C pairs does not separate as easily at high temperature."},
+   {"t":"mcq","tier":"H","q":"For DNA molecules of similar length and conditions, a higher G–C proportion can raise the temperature needed to separate the strands. Suggest how this could help maintain DNA duplex stability in a hot-spring bacterium. Does it alone explain survival?","opts":["More G–C pairs can increase duplex melting temperature, but survival also depends on other adaptations","G and C bases absorb heat, so the DNA does not get as hot as the cell around it","More G and C means more phosphodiester bonds, so the backbone is harder to break","G–C pairs make the DNA single-stranded, so it does not need to be separated to copy it"],"a":0,"fb":[null,"Bases do not absorb heat to protect the DNA.","Every nucleotide is joined by a phosphodiester bond, whatever its base.","G–C pairs hold two strands together; the DNA is still double-stranded."],"why":"For comparable DNA under the same conditions, G–C-rich duplexes can have a higher melting temperature. Stacking, length and solution conditions also matter. This does not by itself explain heat tolerance of the whole organism."},
    {"t":"mcq","tier":"H","staticActions":true,"q":"Two kitchen-surface swabs give different ATP–luciferase readings. Why can the higher reading not by itself establish a higher bacterial count?","opts":["ATP can come from food as well as microbes, and swab recovery can differ","Bacteria do not contain ATP","Luciferase only reacts with glucose","ATP is found only in food residues"],"a":0,"fb":[null,"Bacteria contain ATP; consider the sources of ATP and how much the swab recovers.","ATP is used in the luciferase reaction; the reading is not a direct glucose measurement.","Microbes and food residues may both contain ATP."],"why":"The signal reflects ATP detected, not bacterial identity or count. Food residues and microbes can both contribute ATP, and different swab recovery can change the reading. Further microbiological testing could investigate bacteria."},
    {"t":"mcq","tier":"H","q":"Antifreeze proteins in some Arctic fish bind to ice crystals and stop them growing. The proteins bind only to ice. Which feature most likely explains this?","opts":["A region of the protein has a shape complementary to the surface of ice","The protein is made of amino acids that all have non-polar R groups","The protein has a primary structure that is the same as ice crystals","The protein is a polysaccharide, so it forms hydrogen bonds with water"],"a":0,"fb":[null,"Proteins have a mix of R groups; this would not make it bind only to ice.","Ice has no primary structure: primary structure is the sequence of amino acids.","It is a protein, not a polysaccharide."],"why":"Specific binding depends on shape: like an active site and its substrate, part of the protein has a shape complementary to the ice surface."},
    {"t":"short","tier":"H","q":"Pepsin is a protease that works in the stomach at pH 2. Explain why pepsin stops working when it passes into the small intestine, where the pH is 8.","marks":["The change in pH changes the charges on the R groups","Ionic and hydrogen bonds in the tertiary structure break","The active site changes shape","The substrate is no longer complementary, so fewer enzyme–substrate complexes form"]}
@@ -1055,7 +1057,7 @@ DATA.a1={
    {"t":"two","tier":"F","q":"Line 4: which level of protein structure are the β-pleated sheets?","opts":["Secondary structure","Tertiary structure","Primary structure"],"a":0,"q2":"Which is the best reason?","opts2":["Hydrogen bonds between nearby parts of the chain form sheets","Ionic bonds and disulfide bridges hold the final 3D shape","Peptide bonds join the amino acids in a particular order","The sheets form when two separate polypeptides join together"],"a2":0,"why":"Secondary structure: hydrogen bonds between nearby amino acids fold the chain into an α-helix or a β-pleated sheet."},
    {"t":"num","tier":"F","q":"Line 1: a spidroin has 3500 amino acids, and 30% of them are glycine. How many glycine molecules does it contain?","a":1050,"unit":"","why":"30 ÷ 100 × 3500 = 1050.","alt":"p1bgly"},
    {"t":"num","tier":"F","q":"A spidroin has 2800 amino acids, and 35% of them are alanine. How many alanine molecules does it contain?","a":980,"unit":"","why":"35 ÷ 100 × 2800 = 980.","alt":"p1bgly"},
-   {"t":"mcq","tier":"H","q":"Line 7: suggest how the fall in pH helps the chains to line up and form sheets.","opts":["It changes the charges on R groups, so new bonds form between chains","It hydrolyses peptide bonds, so shorter chains can line up more easily","It adds water to the chains, so hydrogen bonds form between them","It denatures the spidroins, so they break down into single amino acids"],"a":0,"fb":[null,"A fall in pH does not hydrolyse peptide bonds here; the chains stay long.","Line 7 says water is removed, not added.","The chains stay as polypeptides; they are not broken into amino acids."],"why":"pH changes the charge on R groups, which changes which ionic and hydrogen bonds can form – so the chains can pack together into sheets."},
+   {"t":"mcq","tier":"H","q":"Line 7: suggest how the fall in pH helps the chains to line up and form sheets.","opts":["Changing pH can change R-group charges and interactions as the chains align","It hydrolyses peptide bonds, so shorter chains can line up more easily","It adds water to the chains, so hydrogen bonds form between them","It denatures the spidroins, so they break down into single amino acids"],"a":0,"fb":[null,"A fall in pH does not hydrolyse peptide bonds here; the chains stay long.","Line 7 says water is removed, not added.","The chains stay as polypeptides; they are not broken into amino acids."],"why":"Changing pH can alter ionisation of some R groups and their interactions. Along with water removal and alignment, this can favour sheet formation; the passage alone does not isolate the pH effect."},
    {"t":"mcq","tier":"H","q":"Line 9: suggest why fibres made from shorter spidroins are weaker.","opts":["Shorter chains form fewer bonds and sheets linking them to other chains","Shorter chains contain no peptide bonds, so they break apart easily","Shorter chains are made of different amino acids from the spider’s","Bacteria cannot make proteins, so the fibres contain no protein at all"],"a":0,"fb":[null,"Every polypeptide has peptide bonds.","The passage says the genes are the spider’s genes, so the amino acids are the same.","Bacteria do make the proteins; they are just shorter."],"why":"Strength comes from hydrogen bonds in β-pleated sheets linking chains. Shorter chains have fewer repeats, so fewer sheets and fewer bonds hold the fibre together."},
    {"t":"mcq","tier":"H","q":"A website says that spider silk is stronger than steel. Use line 8 to evaluate this claim.","opts":["Line 8 says by mass: a silk thread as thick as a steel wire may not be stronger","The claim is correct, because line 8 says spider silk is stronger than steel","The claim is wrong, because proteins are always weaker than metals","The claim cannot be judged, because no numbers are given in the passage"],"a":0,"fb":[null,"Line 8 adds ‘by mass’, which the website leaves out.","Line 8 says the opposite for silk compared by mass.","The words ‘by mass’ are enough to evaluate the claim."],"why":"Read the exact words: ‘by mass’ and ‘the strongest spider silk’. The website drops both qualifications."},
    {"t":"short","tier":"H","q":"Use lines 2–5 and your own knowledge to explain how the structure of spidroins makes silk both strong and stretchy.","marks":["The primary structure has repeated sequences of amino acids","Alanine-rich regions fold into β-pleated sheets (secondary structure)","Many hydrogen bonds hold the sheets together, so the silk is strong","Glycine-rich regions do not form sheets, so they can stretch"]}
@@ -1346,7 +1348,7 @@ DATA.a2={
    {"t":"mcq","tier":"H","q":"In an indirect ELISA for patient antibodies, a negative control containing no matching patient antibody also changes colour. What is one possible explanation?","opts":["Unbound antibody with the enzyme attached was not washed away","The patient’s sample definitely contains the antibody being tested for","The substrate was added before the second antibody was added","The test is working correctly, as all the wells should change colour"],"a":0,"fb":[null,"The control contains no matching patient antibody; its colour does not establish what is in the patient sample.","Without the enzyme-linked antibody there would be no colour change at all.","A negative control should not change colour."],"why":"The enzyme converts substrate to a coloured product. Unwashed enzyme-linked antibody can cause a false positive even without matching patient antibody.","teaching":"#immunity-hiv?route=learn&task=learn-elisa","teachingLabel":"Reteach: indirect ELISA"}
   ]},
 
- {id:"traps2",title:"Exam traps: Topic 2",spec:"3.2",needs:["active","vaccines"],key:["Topic 2 marks are often lost by mixing up things that sound similar.","<b>Viruses</b> are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.","<b>DNA replicates in interphase</b>, which is part of the cell cycle but not part of mitosis. Mitosis separates sister chromatids, not homologous chromosomes.","<b>Facilitated diffusion is passive</b>. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different.","<b>Magnification</b> is how much bigger the image is. <b>Resolution</b> is how much detail can be seen.","<b>Antibodies bind</b> to antigens. They do not kill, engulf, or digest."],gate:"Transport across membranes returns in absorption (Topic 3), neurones and the kidney (Topic 6).",st:5,
+ {id:"traps2",title:"Common exam traps in Topic 2",spec:"3.2",needs:["active","vaccines"],key:["Topic 2 marks are often lost by mixing up things that sound similar.","<b>Viruses</b> are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.","<b>DNA replicates in interphase</b>, which is part of the cell cycle but not part of mitosis. Mitosis separates sister chromatids, not homologous chromosomes.","<b>Facilitated diffusion is passive</b>. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different.","<b>Magnification</b> is how much bigger the image is. <b>Resolution</b> is how much detail can be seen.","<b>Antibodies bind</b> to antigens. They do not kill, engulf, or digest."],gate:"Transport across membranes returns in absorption (Topic 3), neurones and the kidney (Topic 6).",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"Which of these is a living cell?","opts":["A bacterium","A virus","A protein","A DNA molecule"],"a":0,"why":"Bacteria are cells. Viruses are not cells – they are acellular – and this is one of the traps in this lesson."},
    {"t":"sort","tier":"F","q":"Sort each statement about viruses: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Viruses are acellular",0],["Viruses have ribosomes",1],["All viruses have a capsid",0],["Viruses divide by binary fission",1],["Viruses replicate inside host cells",0],["All viruses contain DNA",1]],"why":"Viruses have no organelles and cannot divide. They contain DNA or RNA, and are replicated by the host cell.","alt":"a2-traps2-1"},
@@ -1370,7 +1372,7 @@ DATA.a2={
    {"t":"mcq","tier":"F","warm":true,"prerequisiteOnly":true,"q":"From GCSE: which structure controls what enters and leaves a cell?","opts":["Cell-surface membrane","Cell wall","Nucleus","Cytoplasm"],"a":0,"why":"The cell-surface membrane is partially permeable and controls what enters and leaves."},
    {"t":"mcq","tier":"H","q":"Mature red blood cells have no nucleus and no mitochondria. Suggest one advantage of this.","opts":["More space for haemoglobin, and they do not use up the oxygen they carry","They can divide faster by mitosis, so more red blood cells are made","They respire aerobically faster, so they release more energy for the body","They can make proteins faster, so they repair damage to their membranes"],"a":0,"fb":[null,"With no nucleus, they cannot divide at all.","With no mitochondria, they cannot respire aerobically.","With no nucleus, they cannot make new mRNA for protein synthesis."],"why":"No nucleus leaves more room for haemoglobin; no mitochondria means no aerobic respiration, so none of the oxygen they carry is used by the cell itself."},
    {"t":"mcq","tier":"H","q":"Ouabain inhibits the sodium–potassium pump in cell-surface membranes. When it is added to cells lining the ileum, glucose absorption falls. Explain why.","opts":["The sodium gradient is not maintained, so the driving force for co-transport falls","Ouabain binds to glucose, so glucose cannot fit into the co-transporter protein","Glucose and sodium ions now compete for the same pump, so less glucose enters","The cells use all their ATP on the pump, so none is left to transport glucose"],"a":0,"fb":[null,"Ouabain acts on the pump, not on glucose.","The pump moves sodium and potassium ions; glucose enters through the co-transporter.","Ouabain stops the pump, so it uses less ATP, not more."],"why":"The pump keeps the sodium ion concentration inside the cell low. Without it, the sodium gradient progressively weakens, reducing sodium entry and glucose co-transport."},
-   {"t":"two","tier":"H","q":"Poison A stops respiration. Poison B binds to the binding site of the carrier protein that takes up one amino acid. Both stop that amino acid being taken up by active transport. Which poison also stops other active transport in the cell?","opts":["Poison A","Poison B","Both"],"a":0,"q2":"Which is the best reason?","opts2":["Without respiration no ATP is made, and all active transport needs ATP","Poison B blocks every carrier protein, so all transport stops","Both stop the amino acid entering, so both must stop all active transport","Poison A denatures every carrier protein in the cell-surface membrane"],"a2":0,"why":"Contrast the two: poison B blocks one specific carrier protein; poison A stops ATP being made, so every process that uses ATP for active transport stops."},
+   {"t":"two","tier":"H","q":"In this model, poison A inhibits ATP supply from respiration long enough for cellular ATP to become limiting. Poison B binds only to the carrier for one amino acid. Both reduce that amino acid’s uptake. Which poison is more likely to reduce other ATP-dependent transport?","opts":["Poison A","Poison B","Both"],"a":0,"q2":"Which is the best reason?","opts2":["If ATP supply falls enough, ATP-dependent transport will slow or stop","Poison B blocks every carrier protein, so all transport stops","Both stop the amino acid entering, so both must stop all active transport","Poison A denatures every carrier protein in the cell-surface membrane"],"a2":0,"why":"Poison B blocks the named carrier. Poison A stops respiration, so ATP resynthesis falls; if ATP becomes insufficient, other ATP-dependent transport slows or stops. Existing ATP may support transport for a time, and other ATP sources or conditions may affect the result."},
    {"t":"mcq","tier":"H","q":"A bacteriophage is a virus that infects bacteria. It can only infect bacteria that have a particular protein on their surface. Suggest why it cannot infect human cells.","opts":["Human cells lack a receptor complementary to the phage’s attachment protein","Human cells have a cell wall, which stops the virus from getting into them","Human cells are eukaryotic, so the phage’s DNA would be digested at once","Human cells are too large for the phage to inject its genetic material into"],"a":0,"fb":[null,"Human cells do not have cell walls.","The question gives the reason: the phage needs a particular surface protein.","Size is not the issue; binding to a specific protein is."],"why":"Viruses enter a cell when their attachment proteins bind to complementary receptor proteins. Without the right receptor, the phage cannot attach."},
    {"t":"mcq","tier":"H","q":"Ciclosporin is given after organ transplants. It stops T lymphocytes dividing. Suggest why this reduces rejection of the new organ.","opts":["Fewer T cells are cloned, so fewer respond to antigens on the donor organ","It destroys the antigens on the cells of the donor organ, so none are found","It makes the cells of the donor organ produce antibodies against T cells","It stops B cells making antigens, so there is no immune response at all"],"a":0,"fb":[null,"The drug acts on T cells; the donor’s antigens are still there.","Organ cells do not make antibodies; plasma cells do.","B cells make antibodies, not antigens."],"why":"Rejection involves clonal selection: T cells with complementary receptors divide by mitosis. Stopping division means fewer T cells to stimulate B cells and cytotoxic T cells."},
    {"t":"mcq","tier":"H","q":"A mouthwash killed 99% of bacteria growing on agar plates in a laboratory. The company claims it will prevent tooth decay. Which is the best evaluation?","opts":["Agar is not a mouth: a trial in people, with a control group, is needed","99% is nearly all of the bacteria, so this proves it will prevent decay","Repeating the test on more agar plates would prove that the claim is true","Bacteria cannot become resistant to mouthwash, so it will work for ever"],"a":0,"fb":[null,"Killing bacteria on agar does not show what happens in a mouth.","More plates make the agar result more certain, but it is still not a mouth.","There is no evidence about resistance in the claim or the data."],"why":"Separate what was shown (bacteria killed on agar) from what is claimed (less tooth decay in people). Testing the claim needs people, a control group and decay measured."},
@@ -1797,7 +1799,7 @@ DATA.a3={
    {"t":"order","tier":"H","q":"Put these in order to explain mass flow in the phloem.","items":["Sucrose is actively transported into the sieve tubes at the source","The water potential in the sieve tubes becomes more negative","Water enters the sieve tubes from the xylem by osmosis","Hydrostatic pressure rises at the source end","The solution moves towards the sink, down the pressure gradient","Sucrose is removed at the sink and used or stored"],"why":"Mass flow is the movement of the whole solution down a hydrostatic pressure gradient. Mass flow is not diffusion.","alt":"r7-a3-phloem","altv":1}
   ]},
 
- {id:"traps3",title:"Exam traps: Topic 3",spec:"3.3",needs:["absorption","vessels","xylem"],key:["For a Topic 3 explanation, connect the feature to its <b>effect</b>, such as a change in diffusion rate, pressure or water potential.","<b>Water</b> moves by osmosis, down a <b>water potential</b> gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.","<b>Bile salts emulsify</b>; lipase hydrolyses. <b>Villi</b> are folds of the wall; <b>microvilli</b> are folds of one cell’s membrane.","<b>Arteries do not pump</b>. Elastic tissue stretches and recoils. Muscles <b>contract</b>; they do not ‘expand’.","<b>Xylem</b>: water is pulled up by tension. <b>Phloem</b>: sugars move by mass flow down a pressure gradient, not by diffusion.","For a dissociation curve, <b>use the curve you are given</b>."],gate:"Pressure gradients, water potential and haemoglobin all return in Topic 6 (kidney, heart, and muscle).",st:5,
+ {id:"traps3",title:"Common exam traps in Topic 3",spec:"3.3",needs:["absorption","vessels","xylem"],key:["For a Topic 3 explanation, connect the feature to its <b>effect</b>, such as a change in diffusion rate, pressure or water potential.","<b>Water</b> moves by osmosis, down a <b>water potential</b> gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.","<b>Bile salts emulsify</b>; lipase hydrolyses. <b>Villi</b> are folds of the wall; <b>microvilli</b> are folds of one cell’s membrane.","<b>Arteries do not pump</b>. Elastic tissue stretches and recoils. Muscles <b>contract</b>; they do not ‘expand’.","<b>Xylem</b>: water is pulled up by tension. <b>Phloem</b>: sugars move by mass flow down a pressure gradient, not by diffusion.","For a dissociation curve, <b>use the curve you are given</b>."],gate:"Pressure gradients, water potential and haemoglobin all return in Topic 6 (kidney, heart, and muscle).",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"Which substance moves into or out of cells by osmosis?","opts":["Water","Glucose","Sodium ions","Oxygen"],"a":0,"why":"Only water moves by osmosis. Saying that ions or tissue fluid move by osmosis is a common exam mistake."},
    {"t":"sort","tier":"F","q":"Sort each statement: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Water moves by osmosis",0],["Tissue fluid moves by osmosis",1],["Water moves to a more negative water potential",0],["Water moves to a lower water concentration",1],["Mineral ions enter root hairs by osmosis",1],["Ions can be absorbed by active transport",0]],"why":"Use ‘water potential’, never ‘water concentration’. Osmosis is only ever the movement of water.","alt":"a3-traps3-1"},
@@ -2205,7 +2207,7 @@ DATA.a4={
    {"t":"short","tier":"F","alt":"a4-sampling-b1","q":"Describe how a student could take a random sample of leaves from a large area of plants.","marks":["Divide the area into a grid","Use a random number generator to choose coordinates","Take a leaf from the plant nearest each coordinate","Take a large number of samples","Calculate a mean from the samples"],"why":"Random sampling avoids the student choosing leaves that look typical or are easy to reach."}
   ]},
 
- {id:"traps4",title:"Exam traps: Topic 4",spec:"3.4",needs:["mutation","natsel","biodiv"],key:["Topic 4 marks are lost mainly through <b>imprecise terms</b> and <b>memorised answers</b> that ignore the example in the question.","<b>Allele</b>, not gene: selection changes allele frequencies. <b>Base</b> is not the same as nucleotide. A DNA <b>triplet</b> is transcribed into an mRNA <b>codon</b>.","<b>Mutations are random</b>. An antibiotic, pesticide or change in the environment does not cause them and organisms do not mutate because they need to.","Not every mutation changes the protein: the code is <b>degenerate</b>.","<b>Meiosis I</b> separates homologous chromosomes; <b>meiosis II</b> separates sister chromatids.","Living species share <b>common ancestors</b>; one living species did not evolve from another.","<b>Species richness</b> is the number of species. <b>Index of diversity</b> also uses the number of individuals of each."],gate:"Alleles, selection and populations are the foundation of Topic 7; mutation and gene expression lead into Topic 8.",st:5,
+ {id:"traps4",title:"Common exam traps in Topic 4",spec:"3.4",needs:["mutation","natsel","biodiv"],key:["Topic 4 marks are lost mainly through <b>imprecise terms</b> and <b>memorised answers</b> that ignore the example in the question.","<b>Allele</b>, not gene: selection changes allele frequencies. <b>Base</b> is not the same as nucleotide. A DNA <b>triplet</b> is transcribed into an mRNA <b>codon</b>.","<b>Mutations are random</b>. An antibiotic, pesticide or change in the environment does not cause them and organisms do not mutate because they need to.","Not every mutation changes the protein: the code is <b>degenerate</b>.","<b>Meiosis I</b> separates homologous chromosomes; <b>meiosis II</b> separates sister chromatids.","Living species share <b>common ancestors</b>; one living species did not evolve from another.","<b>Species richness</b> is the number of species. <b>Index of diversity</b> also uses the number of individuals of each."],gate:"Alleles, selection and populations are the foundation of Topic 7; mutation and gene expression lead into Topic 8.",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: different versions of the same gene are called…","opts":["alleles","chromosomes","gametes","nuclei"],"a":0,"why":"Alleles are different versions of a gene. Mixing up ‘gene’ and ‘allele’ is one of the most common mistakes at A-level."},
    {"t":"sort","tier":"F","q":"Sort each statement about natural selection: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Mutations happen at random",0],["The antibiotic causes bacteria to mutate",1],["The frequency of the allele increases",0],["The gene becomes more common",1],["Organisms adapt because they need to survive",1],["Resistant bacteria survive and reproduce",0]],"why":"The allele was already there by chance. The antibiotic is the selection pressure that makes it more common.","alt":"a4-traps4-1"},
@@ -2625,7 +2627,7 @@ DATA.a5={
    {"t":"flow","tier":"F","q":"Complete the flow diagram of eutrophication.","steps":["Fertiliser {nitrate} ions leach from fields into a lake","{Algae} grow rapidly, forming a bloom on the surface","Light cannot reach plants below the bloom, so they die","{Saprobionts} decompose the dead plants, using up oxygen in aerobic respiration","The oxygen concentration falls, so fish and other {aerobic} organisms die"],"extra":["nitrogen gas","Mycorrhizae","anaerobic"],"why":"The low oxygen concentration is caused mainly by the decomposers, not by the algae themselves."}
   ]},
 
- {id:"traps5",title:"Exam traps: Topic 5",spec:"3.5",needs:["calvin","oxphos","productivity"],key:["Topic 5 marks are lost by mixing up photosynthesis and respiration, and by not saying what each molecule does.","<b>NADP</b> is used in photosynthesis; <b>NAD</b> in respiration.","In the light-independent reaction, <b>GP is reduced</b> to triose phosphate: reduced NADP gives the hydrogen, ATP gives the energy. ATP also regenerates RuBP.","<b>Glycolysis</b> is in the cytoplasm. Link reaction and Krebs cycle: matrix. Oxidative phosphorylation: inner mitochondrial membrane.","Anaerobic respiration <b>regenerates NAD</b> so glycolysis can continue. That step makes no ATP.","Energy is <b>transferred</b> or released, never produced. ATP is produced.","<b>NPP = GPP − R</b>. Faeces are egested, not excreted."],gate:"ATP, proton gradients and coenzymes return in muscle contraction and the kidney in Topic 6.",st:5,
+ {id:"traps5",title:"Common exam traps in Topic 5",spec:"3.5",needs:["calvin","oxphos","productivity"],key:["Topic 5 marks are lost by mixing up photosynthesis and respiration, and by not saying what each molecule does.","<b>NADP</b> is used in photosynthesis; <b>NAD</b> in respiration.","In the light-independent reaction, <b>GP is reduced</b> to triose phosphate: reduced NADP gives the hydrogen, ATP gives the energy. ATP also regenerates RuBP.","<b>Glycolysis</b> is in the cytoplasm. Link reaction and Krebs cycle: matrix. Oxidative phosphorylation: inner mitochondrial membrane.","Anaerobic respiration <b>regenerates NAD</b> so glycolysis can continue. That step makes no ATP.","Energy is <b>transferred</b> or released, never produced. ATP is produced.","<b>NPP = GPP − R</b>. Faeces are egested, not excreted."],gate:"ATP, proton gradients and coenzymes return in muscle contraction and the kidney in Topic 6.",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"prerequisiteOnly":true,"q":"From GCSE: which process uses light to make glucose?","opts":["Photosynthesis","Respiration","Digestion","Transpiration"],"a":0,"why":"Photosynthesis makes glucose; respiration releases energy from glucose. Mixing up the two is the biggest trap in this topic."},
    {"t":"sort","tier":"F","q":"Sort each item: photosynthesis or respiration?","cats":["Photosynthesis","Respiration"],"items":[["Reduced NADP",0],["Reduced NAD",1],["Calvin cycle",0],["Krebs cycle",1],["Photolysis of water",0],["Pyruvate",1],["Rubisco",0]],"why":"NADP has a P – think P for photosynthesis. The Calvin cycle is the light-independent reaction; the Krebs cycle is in respiration.","alt":"a5-traps5-1"},
@@ -3091,7 +3093,7 @@ DATA.a6={
    {"t":"flow","tier":"H","q":"Complete the flow diagram to show how the body responds when the water potential of the blood falls.","steps":["The water potential of the blood becomes {more negative}","{Osmoreceptors} in the hypothalamus detect the change","The {posterior pituitary} releases more ADH into the blood","ADH causes more {aquaporins} to be inserted into membranes of collecting duct cells","More water is reabsorbed into the blood by {osmosis}","The water potential of the blood returns to normal: this is {negative feedback}"],"extra":["less negative","Chemoreceptors","anterior pituitary","active transport","positive feedback"],"why":"Each step causes the next. The response reverses the original change, which is what makes it negative feedback."}
   ]},
 
- {id:"traps6",title:"Exam traps: Topic 6",spec:"3.6",needs:["synapse","sliding","adh"],key:["Topic 6 is full of chains of events. Marks are lost by <b>leaving out a link</b>.","‘Sodium ion channels open’ is not enough: say that <b>sodium ions diffuse in</b> and the membrane is <b>depolarised</b>.","Action potentials are <b>all-or-nothing</b>. A stronger stimulus gives a higher frequency, not bigger impulses.","<b>Hormones are not enzymes</b>. Glucagon binds to receptors and activates enzymes.","Myosin heads bind to <b>binding sites</b> on actin, not active sites. Filaments slide; they do not shorten.","ADH is made in the hypothalamus but <b>released from the posterior pituitary</b>. Water leaves the collecting duct by osmosis.","The <b>SAN</b> starts the beat; the <b>AVN</b> delays it. Cones are sensitive to different <b>wavelengths</b>."],gate:"Receptors, second messengers and control return in Topic 8 (control of gene expression).",st:5,
+ {id:"traps6",title:"Common exam traps in Topic 6",spec:"3.6",needs:["synapse","sliding","adh"],key:["Topic 6 is full of chains of events. Marks are lost by <b>leaving out a link</b>.","‘Sodium ion channels open’ is not enough: say that <b>sodium ions diffuse in</b> and the membrane is <b>depolarised</b>.","Action potentials are <b>all-or-nothing</b>. A stronger stimulus gives a higher frequency, not bigger impulses.","<b>Hormones are not enzymes</b>. Glucagon binds to receptors and activates enzymes.","Myosin heads bind to <b>binding sites</b> on actin, not active sites. Filaments slide; they do not shorten.","ADH is made in the hypothalamus but <b>released from the posterior pituitary</b>. Water leaves the collecting duct by osmosis.","The <b>SAN</b> starts the beat; the <b>AVN</b> delays it. Cones are sensitive to different <b>wavelengths</b>."],gate:"Receptors, second messengers and control return in Topic 8 (control of gene expression).",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: which system uses electrical impulses to coordinate fast responses?","opts":["The nervous system","The digestive system","The skeletal system","The reproductive system"],"a":0,"why":"The nervous system uses impulses along neurones; the hormonal system uses chemicals in the blood."},
    {"t":"sort","tier":"F","q":"Sort each statement about nerve impulses: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["A stronger stimulus gives more frequent action potentials",0],["A stronger stimulus gives bigger action potentials",1],["Sodium ions diffuse into the axon in depolarisation",0],["Sodium ions are pumped into the axon in depolarisation",1],["Myelination makes conduction faster",0],["Action potentials get weaker along the axon",1]],"why":"Action potentials are all-or-nothing and do not fade. Sodium ions enter by diffusion through voltage-gated channels.","alt":"a6-traps6-1"},
@@ -3418,7 +3420,7 @@ DATA.a7={
    {"t":"two","tier":"H","q":"A question asks: “Farmers were paid to leave field margins uncut. Bird numbers rose by 5% in these fields and by 4% in the control fields. Evaluate the conclusion that the scheme works.” (3 marks) Which answer would score more marks?","cards":["The sample size might be too small and correlation does not mean causation. There could be other factors, and the long-term effects are not known.","The rise was one percentage point greater in the uncut fields. Without the variation among fields, we cannot judge whether this difference exceeds sampling variation."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":1,"q2":"What is the best reason?","opts2":["B compares the changes and identifies the missing evidence about variation","A lists four different limitations, so it has more marking points","A mentions correlation and causation, which always earns a mark","Both question the conclusion, so they would score the same"],"a2":0,"why":"Both groups increased. To judge the additional effect of leaving margins uncut, compare the changes across replicate fields and their variation.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."}
   ]},
 
- {id:"traps7",practiceLabel:"Mixed practice",title:"Exam traps: Topic 7",spec:"3.7",needs:["linkage","hardy","speciation","succession"],key:["<b>Linked genes</b> tend to be inherited together; crossing over can produce recombinant combinations. Their gamete frequencies need not match independent assortment, and phenotype ratios also depend on dominance and gene interaction.","For <b>X-linked</b> inheritance, write the allele with the X chromosome and state the sex of each offspring.","<b>Hardy–Weinberg</b>: q² is the frequency of the homozygous recessive genotype and 2pq is the frequency of heterozygotes. At equilibrium, use the recessive phenotype frequency for q² if all and only homozygous recessive individuals show it. Dominance alone does not make an allele more common.","<b>Mutations are random</b>. Selection changes <b>allele</b> frequencies. Speciation needs gene pools to change until the populations cannot interbreed to produce fertile offspring.","<b>Genetic drift</b> is chance, and matters most in small populations.","<b>Succession</b> is a change in a community over time – not selection or speciation.","Random sampling needs a <b>method</b>: coordinates from a random number generator."],gate:"The same precision about alleles and populations is needed in Topic 8.",st:5,
+ {id:"traps7",practiceLabel:"Mixed practice",title:"Common exam traps in Topic 7",spec:"3.7",needs:["linkage","hardy","speciation","succession"],key:["<b>Linked genes</b> tend to be inherited together; crossing over can produce recombinant combinations. Their gamete frequencies need not match independent assortment, and phenotype ratios also depend on dominance and gene interaction.","For <b>X-linked</b> inheritance, write the allele with the X chromosome and state the sex of each offspring.","<b>Hardy–Weinberg</b>: q² is the frequency of the homozygous recessive genotype and 2pq is the frequency of heterozygotes. At equilibrium, use the recessive phenotype frequency for q² if all and only homozygous recessive individuals show it. Dominance alone does not make an allele more common.","<b>Mutations are random</b>. Selection changes <b>allele</b> frequencies. Speciation needs gene pools to change until the populations cannot interbreed to produce fertile offspring.","<b>Genetic drift</b> is chance, and matters most in small populations.","<b>Succession</b> is a change in a community over time – not selection or speciation.","Random sampling needs a <b>method</b>: coordinates from a random number generator."],gate:"The same precision about alleles and populations is needed in Topic 8.",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: an organism with two recessive alleles for a characteristic is…","opts":["homozygous recessive","heterozygous","homozygous dominant","a carrier"],"a":0,"why":"Two identical alleles = homozygous; both recessive = homozygous recessive."},
    {"t":"sort","tier":"F","q":"Sort each statement about inheritance: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["X-linked alleles are written on the X chromosome",0],["X-linked alleles are written on the Y chromosome",1],["A father passes his X chromosome to his daughters",0],["A father passes X-linked alleles to his sons",1],["Linked genes are on the same chromosome",0],["All dihybrid crosses give 9 : 3 : 3 : 1",1]],"why":"Linked genes and epistasis both change the 9 : 3 : 3 : 1 ratio.","alt":"a7-traps7-1"},
@@ -3667,7 +3669,7 @@ DATA.a8={
    {"t":"cloze","tier":"F","alt":"a8-fingerprint-b1","q":"Complete the sentences about gel electrophoresis and genetic fingerprinting.","text":"DNA is {negatively} charged, so DNA fragments move towards the {positive} electrode in gel electrophoresis. Shorter fragments move {further} through the gel than longer fragments in the same time. The number of VNTR {repeats} varies between individuals, so their fragments have different lengths.","extra":["positively","negative","genes"],"why":"The phosphate groups make DNA negatively charged. Shorter fragments move further through the gel. Different numbers of repeats give fragments of different lengths, so the pattern of bands differs between individuals."}
   ]},
 
- {id:"traps8",practiceLabel:"Mixed practice",title:"Exam traps: Topic 8",spec:"3.8",needs:["cancer","invivo","probes"],key:["Keep four ideas apart: <b>mutation</b> (the base sequence changes); <b>epigenetic change</b> (expression changes, bases do not); <b>control of transcription</b> (transcription factors, methylation, acetylation); <b>control of translation</b> (RNA interference).","A mutation changes <b>bases</b>, not amino acids ‘in the gene’. A substitution does not cause a frame shift.","Methylation <b>up</b> → transcription down. Acetylation <b>down</b> → transcription down. Say what is prevented, not ‘switched off’.","Restriction endonucleases <b>cut</b>; ligase <b>joins</b>. A probe is <b>single-stranded</b> and labelled. Primers start PCR; marker genes identify transformed cells.","In electrophoresis, <b>shorter</b> fragments move further, towards the positive electrode."],gate:"Choosing the right technique for a task is a favourite Paper 2 and Paper 3 question.",st:5,
+ {id:"traps8",practiceLabel:"Mixed practice",title:"Common exam traps in Topic 8",spec:"3.8",needs:["cancer","invivo","probes"],key:["Keep four ideas apart: <b>mutation</b> (the base sequence changes); <b>epigenetic change</b> (expression changes, bases do not); <b>control of transcription</b> (transcription factors, methylation, acetylation); <b>control of translation</b> (RNA interference).","A mutation changes <b>bases</b>, not amino acids ‘in the gene’. A substitution does not cause a frame shift.","Methylation <b>up</b> → transcription down. Acetylation <b>down</b> → transcription down. Say what is prevented, not ‘switched off’.","Restriction endonucleases <b>cut</b>; ligase <b>joins</b>. A probe is <b>single-stranded</b> and labelled. Primers start PCR; marker genes identify transformed cells.","In electrophoresis, <b>shorter</b> fragments move further, towards the positive electrode."],gate:"Choosing the right technique for a task is a favourite Paper 2 and Paper 3 question.",st:5,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what is a mutation?","opts":["A change in the DNA base sequence","A change in diet","A type of cell division","A type of protein"],"a":0,"why":"Mutations change the base sequence; epigenetic changes do not."},
    {"t":"sort","tier":"F","q":"Sort each change.","cats":["Mutation","Epigenetic change","Control of translation"],"items":[["A base is substituted",0],["DNA methylation increases",1],["siRNA binds to mRNA",2],["Histone acetylation decreases",1],["Three bases are deleted",0]],"why":"Mutations change the base sequence; epigenetic changes affect transcription; RNAi affects translation."},
@@ -5000,10 +5002,10 @@ function showHint(silent){
  if(silent)return;if(more)hintWait();L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
-function topicCard(id){
+function topicCard(id,paper){
  var T=DATA[id];if(!T)return "";
  var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;
- return '<li><a class="topic tc-'+id+'" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+ return '<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
 }
 // One catalogue entry per practical; the same metadata drives every entry point.
 var RP_DETAILS=[
@@ -5039,7 +5041,7 @@ function showPaperOld(p,focus){
  if(soon.length)h+='<p class="note">Still to come on this paper: '+soon.map(function(t){var x=SCI[0].topics.filter(function(y){return y[0]===t;})[0];return x[1]+' '+esc(x[2]);}).join('; ')+'.</p>';
  if(p.skills3)h+='<section aria-labelledby="pp-3"><h2 id="pp-3">What Paper 3 tests</h2><ul class="topics">'+p.skills3.map(function(x){var T=DATA[x[0]];if(!T)return "";return '<li><a class="topic" href="#topic-'+x[0]+'"><span class="code">'+(x[0]==="p3w"?"25 marks":x[0]==="p3e"?"15 marks":"38 marks")+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+esc(x[1])+'</span></a></li>';}).join("")+'</ul></section>';
  if(p.skills3)h+='<section aria-labelledby="pp-b"><h2 id="pp-b">Brainstorm</h2><p class="lead">How many enzymes, proteins, hormones or ions from the whole course can you name against the clock? Useful for planning essays.</p><p><a class="btn primary" href="#brain">Start a brainstorm</a></p></section>';
- h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics on this paper</h2><ul class="topics">'+p.topics.map(topicCard).join("")+'</ul></section>';
+ h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics on this paper</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul></section>';
  var lc=p.link&&DATA[p.link[0]]&&DATA[p.link[0]].byId[p.link[1]];if(lc&&!avail(lc))lc=null;
  if(lc)h+='<section aria-labelledby="pp-l"><h2 id="pp-l">Linking ideas</h2><p class="lead">Exam questions often join ideas from different topics. These questions practise that.</p><p><a class="btn primary" href="#lesson-'+p.link[0]+'-'+p.link[1]+'">Start linking questions</a></p></section>';
  var wc=p.word&&DATA[p.word[0]]&&DATA[p.word[0]].byId[p.word[1]];if(wc&&!avail(wc))wc=null;
@@ -6796,7 +6798,7 @@ function showPaper(p,focus){
  h+='<nav class="study-shortcuts paper-shortcuts" aria-label="Paper study shortcuts">'+
   studyShortcut("#cards-"+p.id,"Flashcards","flashcards")+studyShortcut("#questions-"+p.id,"Questions","papers")+
   studyShortcut("#exam-"+p.id,"Exam Skills","exam")+'</nav>';
- h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+
+ h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+
   (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
  h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
  render(h,focus);
@@ -6805,7 +6807,7 @@ function showPaperQuestions(p,focus,topicId){
  L=null;
  if(topicId){
   var topic=DATA[topicId];
-  render('<p class="crumb"><a href="#questions-'+p.id+'">← '+esc(p.name)+' questions</a></p><h1>'+esc(topic.title)+' questions</h1><ul class="rows">'+availList(topicId).map(function(c){
+  render('<p class="crumb"><a href="#questions-'+p.id+'">← '+esc(p.name)+' questions</a></p><h1>'+esc(topic.title)+' questions</h1><ul class="rows">'+availList(topicId).filter(function(c){return !transferredPassageIds.has(c.id);}).map(function(c){
    return rowA("#lesson-"+topicId+"-"+c.id,c.title);
   }).join("")+'</ul>',focus);
   return;
@@ -6832,7 +6834,7 @@ function paperCrumb(p){return '<p class="crumb"><a href="#paper-'+p.id+'">← '+
 function showPTopics(p,focus){L=null;var soon=p.topics.filter(function(t){return !DATA[t];});
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' topics</h1>';
  if(soon.length)h+='<p class="note">Still to come: '+soon.join(", ")+'.</p>';
- h+='<ul class="topics">'+p.topics.map(topicCard).join("")+'</ul>';render(h,focus);}
+ h+='<ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul>';render(h,focus);}
 function showPPrac(p,focus){L=null;var rp=pRPs(p);
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' required practicals</h1><p class="lead">Choose a practical to explore its learning routes.'+(p.id==="p3"?' Paper 3 can ask about any of them, and about practicals you have not done.':'')+'</p>';
  h+='<p><a href="#lesson-p3s-stats">Statistical-testing practice</a>: select tests and interpret practical evidence.</p>';h+=rpGroups(rp);render(h,focus);}
@@ -6882,7 +6884,7 @@ function showHomeOld(focus){
   sci.topics.forEach(function(tp){
    var id=tp[0],code=tp[1],title=tp[2],T=DATA[id];if(!T){lis+='<li><span class="topic soon"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">Coming soon</span></span></li>';return;}
    var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;tot+=n;done+=m;
-   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
   });
   h+='<details class="sci" open><summary><span class="sname">'+sci.name+'</span><span class="sprog">'+sci.topics.length+' topics</span></summary><ul class="topics">'+lis+'</ul></details>';
  });
@@ -6923,6 +6925,38 @@ function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
 function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
 function topicLearnHref(t,c){return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
+/* Lesson hub (public/alevel/lesson-hub.js): what else a lesson has, from the same rules the older topic list used. */
+function hubIndependentPractice(t,c){
+ var base='/alevel/independent-practice/',cross={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
+ if(t==='a2'&&c.id==='active')return [base+'co-transport/','co-transport'];
+ var crossName={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
+ if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses — '+crossName[c.id]];
+ var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
+  [isTransectEvidenceConcept,base+'transect-evidence/','transect evidence'],[isAuxinEvidenceConcept,base+'auxin-evidence/','IAA evidence'],[isEnzymeEvidenceConcept,base+'enzyme-rate-evidence/','enzyme-rate evidence'],
+  [isHIVEvidenceConcept,base+'hiv-evidence/','HIV evidence'],[isDiversityEvidenceConcept,base+'diversity-evidence/','community-diversity evidence'],[isGlucoseEvidenceConcept,base+'glucose-evidence/','blood-glucose evidence'],
+  [isNeuralEvidenceConcept,base+'neural-evidence/','neural signalling'],[isReplicationEvidenceConcept,base+'replication-evidence/','replication evidence'],[isPopulationEvidenceConcept,base+'population-evidence/','population evidence'],
+  [isProductivityConcept,base+'productivity-evidence/','productivity and farming evidence'],[isProbeConcept,base+'probe-screening/','DNA probes and screening'],[isFingerprintConcept,base+'fingerprint-evidence/','genetic fingerprint evidence'],
+  [isImmunityConcept,base+'immunity-evidence/','specific immunity and evidence'],[isHaemoglobinConcept,base+'haemoglobin-evidence/','oxygen supply and exchange'],[isFractionationConcept,base+'fractionation-evidence/','cell fractionation evidence'],
+  [isADHEvidenceConcept,base+'adh-evidence/','ADH and water balance evidence'],[isPolymerConcept,base+'polymer-evidence/','carbohydrate structure and enzyme evidence']];
+ for(var i=0;i<list.length;i++)if(list[i][0](t,c))return [list[i][1],list[i][2]];
+ return null;
+}
+window.ALevelHubInfo=function(t,id){
+ var c=DATA[t]&&DATA[t].byId[id];if(!c)return null;
+ var practical=practicalFor(t,id),practice=hubIndependentPractice(t,c);
+ return {practical:practical?practical[0]:0,practice:practice?{href:practice[0],name:practice[1]}:null};
+};
+/* The lesson a Learn address belongs to, so its page can show the lesson's "More:" line. */
+window.ALevelHubLesson=function(hash){
+ var bare=hash.replace(/^#/,''),found=null;
+ ['a1','a2','a3','a4','a5','a6','a7','a8'].some(function(t){return DATA[t]&&DATA[t].concepts.some(function(c){
+  if(!subtopicHasLearn(t,c))return false;
+  var href=topicLearnHref(t,c).slice(1);
+  if(bare===href||(href.indexOf('?')>-1&&bare.indexOf(href)===0)){found={t:t,id:c.id,bottom:href==='catchup-'+t+'-'+c.id};return true;}
+  return false;
+ });});
+ return found;
+};
 function courseLearningRoutes(links,current,unavailable){
  return '<nav class="learning-routes osm-routes" aria-label="Learning routes">'+
   [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function(pair){
@@ -6952,8 +6986,34 @@ function topicChallengeHref(t,c){
 function examTechniqueSet(c){
  return /^(traps[1-8]|linkp[12]|wordp[1-3])$/.test(c.id);
 }
+/* Lesson hub: "Common exam traps" and "Unfamiliar contexts" are lessons like any other, with their key ideas as Learn and their questions as Revise. */
+function hubTrapsLesson(t,c){return !!(window.ALevelLessonHub&&window.ALevelLessonHub.active(t)&&c&&/^(traps|ctx)[1-8]$/.test(c.id)&&c.key&&c.key.length);}
+// These passages have one primary catalogue home beside the receiving lesson.
+// Keep their original lesson routes and question IDs for bookmarks and progress.
+var applicationChallengePassages={
+ 'a1-proteins':['pass1b','Spider silk'],
+ 'a1-enzymes':['pass1','Lactose intolerance'],
+ 'a2-active':['pass2','Cholera and oral rehydration'],
+ 'a3-phloem':['pass3b','Aphid sap evidence'],
+ 'a4-taxonomy':['pass4b','Red panda classification'],
+ 'a4-selection':['pass4','Beaks and drought'],
+ 'a5-chemios':['pass5','Bacterial membrane leak'],
+ 'a6-summation':['pass6b','Venus flytrap'],
+ 'a6-synapse':['pass6','Synaptic treatment'],
+ 'a7-conserve':['pass7','Red and grey squirrels']
+};
+var topicChallengePassages={
+ a2:[['pass2b','Phage therapy and infection']],
+ a4:[['linkp1','Paper 1 linking ideas']],
+ a3:[['pass3','Geese and oxygen transport']],
+ a5:[['pass5b','Carbon supply and productivity']],
+ a7:[['pass7b','Rabbits and myxomatosis']],
+ a8:[['linkp2','Paper 2 linking ideas']]
+};
+window.ALevelApplicationPassages=applicationChallengePassages; /* read by lesson-hub.js */
+var transferredPassageIds=new Set(Object.values(applicationChallengePassages).map(function(x){return x[0];}).concat(Object.values(topicChallengePassages).flat().map(function(x){return x[0];})));
 function subtopicHasRoutes(t,c){
- return /^a[1-8]$/.test(t)&&c&&!c.passage&&!c.practiceLabel&&!examTechniqueSet(c)&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c));
+ return /^a[1-8]$/.test(t)&&c&&!c.passage&&(!c.practiceLabel||hubTrapsLesson(t,c))&&(!examTechniqueSet(c)||hubTrapsLesson(t,c))&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c)||hubTrapsLesson(t,c));
 }
 function subtopicHasLearn(t,c){
  return topicLearnAvailable(t,c)||Boolean(subtopicHasRoutes(t,c)&&c.key?.length);
@@ -7086,47 +7146,69 @@ function showTopicDevelopment(t,c,mode,focus){
  render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · '+esc(DATA[t].code)+'</p>'+
   topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
-function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
-function showTopic(t,focus){
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
+function showTopic(t,focus,paper){
  L=null;var T=DATA[t];window._tc=t;
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
- var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
- var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
- if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView();document.getElementById(this.hash.slice(1)).focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
+ var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
+ var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
+ if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
- if(sks.length)h+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
+ var skillsHTML='';if(sks.length)skillsHTML+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
  var headings=t==="a7"
-  ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice and exam traps","Passage practice"]
-  : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
- var stages=[];
+  ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice","Passage practice","Mixed revision"]
+  : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique","Mixed revision"];
+ /* Lesson hub: lessons in specification order under headings for parts of the topic (public/alevel/lesson-hub.js). */
+ var hubGroups=window.ALevelLessonHub&&window.ALevelLessonHub.groups(t);
+ if(hubGroups)headings=headings.map(function(name,i){return i<=3?(hubGroups[i]?hubGroups[i].label:""):name==="Exam Technique"?"Exam technique":name;});
+ var stages=[],coreHTML="",examHTML="";
  AL.forEach(function(c){
   var group;
-  if(t==="a7")group=c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
-  else group=examTechniqueSet(c)?4:(c.st||1)-1;
+  if(t==="a7")group=/^(traps7|ctx7)$/.test(c.id)?6:c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
+  else group=/^(traps[1-8]|ctx[1-8])$/.test(c.id)?5:/^linkp[12]$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||c.practiceLabel)?4:(c.st||1)-1;
+  if(hubGroups&&group<=3&&!/^linkp[12]$/.test(c.id))group=window.ALevelLessonHub.groupIndex(t,c.spec);
   (stages[group]=stages[group]||[]).push(c);
  });
  stages.forEach(function(list,d){  if(!list)return;
-  if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
+  list=list.filter(function(c){return !transferredPassageIds.has(c.id)&&!/^wordp[1-3]$/.test(c.id);});
+  if(!list.length)return;
+  /* Lesson hub: within a section, activities with no Revise page (passages) come last. */
+  if(hubGroups)list=list.filter(function(c){return !c.passage;}).concat(list.filter(function(c){return c.passage;}));
+  var beforeStage=h;h='';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
-   var conceptHref=subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
-   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
+   var applicationSet=c.practiceLabel||c.passage||examTechniqueSet(c)||/^ctx[1-8]$/.test(c.id);
+   var conceptHref=!applicationSet&&subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
+   /* Lesson hub: the box opens the lesson and one Revise shortcut sits inside it (public/alevel/lesson-hub.js). */
+   if(hubGroups){
+    var hubLearn=subtopicHasLearn(t,c)?topicLearnHref(t,c):'';
+    var hubSet=!hubTrapsLesson(t,c)&&Boolean(c.practiceLabel||c.passage||examTechniqueSet(c)||!hubLearn);
+    h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,status:st,best:best,spec:c.spec,
+     href:hubSet?'#lesson-'+t+'-'+c.id:hubTrapsLesson(t,c)&&!topicLearnAvailable(t,c)?'#catchup-'+t+'-'+c.id:hubLearn,revise:c.passage?'':'#lesson-'+t+'-'+c.id,
+     second:hubSet&&!c.passage&&c.key&&c.key.length?{href:'#catchup-'+t+'-'+c.id,label:'Key ideas'}:null,
+     challenge:!hubSet&&topicChallengeAvailable(t,c)?topicChallengeHref(t,c):""});
+    return;
+   }
+   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"&&!(examTechniqueSet(c)||c.practiceLabel||c.passage||/^ctx[1-8]$/.test(c.id))?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
    if(best!=null)h+='<p class="spec">Recorded best '+best+'%</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
    if(/^\d/.test(c.spec))h+='<p class="specref"><em>AQA spec '+esc(c.spec)+'</em></p>';
-   if(c.practiceLabel||examTechniqueSet(c)){
+   if(applicationSet){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
    if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isHardyExplorerConcept(t,c)||isCrossChallengeConcept(t,c)||isReplicationEvidenceConcept(t,c)||isDiversityEvidenceConcept(t,c)||isGlucoseEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   var passage=applicationChallengePassages[t+'-'+c.id];
+   if(passage)h+='<a class="al-quiet-link" href="#lesson-'+t+'-'+passage[0]+'">Challenge activity: '+esc(passage[1])+'</a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
@@ -7160,10 +7242,26 @@ function showTopic(t,focus){
   });
   if(t==="p3w"&&d===2)h+='<li class="concept ready"><div class="chead"><h3>Brainstorm: a warm-up for planning</h3></div><p class="spec">Name as many enzymes, proteins, hormones or ions as you can against the clock, then use them to plan an essay.</p><a class="btn primary" href="#brain">Start<span class="sr-only">: Brainstorm</span></a></li>';
   h+='</ul></section>';
+  if(/^a[1-8]$/.test(t)&&(d===4||(t==='a7'&&d===5)))examHTML+=h;else coreHTML+=h;h=beforeStage;
  });
- if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
+ if(/^a[1-8]$/.test(t)){
+  var topicAlternatives=topicChallengePassages[t]||[];
+  if(topicAlternatives.length){
+   var topicChallengeHTML='<section class="stage topic-challenge-activities"><h2>Topic Challenge activities</h2><ul class="rows">'+topicAlternatives.map(function(entry){return rowA('#lesson-'+t+'-'+entry[0],entry[1]);}).join('')+'</ul></section>';
+   if(applicationFirst)examHTML=topicChallengeHTML+examHTML;
+   else coreHTML+=topicChallengeHTML;
+  }
+  if(applicationFirst){
+   var topicPassages=Object.entries(applicationChallengePassages).filter(function(entry){return entry[0].startsWith(t+'-');});
+   if(topicPassages.length)examHTML='<section class="stage topic-challenge-activities"><h2>Lesson Challenge activities</h2><ul class="rows">'+topicPassages.map(function(entry){return rowA('#lesson-'+t+'-'+entry[1][0],entry[1][1],T.byId[entry[0].slice(t.length+1)].title);}).join('')+'</ul></section>'+examHTML;
+  }
+  if(applicationFirst)h+=examHTML+skillsHTML.replace('<details class="modebar topic-skills"><summary>Skills practice</summary>','<section class="modebar topic-skills"><h2>Skills practice</h2>').replace('</details>','</section>')+'<details class="al-teaching topic-content"><summary>Content knowledge</summary>'+coreHTML+'</details>';
+  else h+=coreHTML+(examHTML?'<details class="al-teaching topic-exam-technique"><summary>Exam technique</summary>'+examHTML+'</details>':'');
+ }else h+=coreHTML+examHTML;
+ if(!applicationFirst)h+=skillsHTML;
+ if(CARDS[t])h+='<details class="al-teaching topic-revision-options"><summary>Flashcards</summary>';
  if(CARDS[t])h+='<section class="stage" aria-labelledby="stfc"><h2 id="stfc">Flashcards</h2><p class="lead">Key words from the whole topic: read the definition and type the word. Cards you miss or pass come back at the end, until you have them all.</p><p><a class="btn primary" href="#cards-'+t+'">Start flashcards ('+CARDS[t].length+')</a></p>'+qcardHTML('#quick-'+t,'10 key words from this topic, against the clock')+'</section>';
- if(stages[4]||CARDS[t])h+='</details>';
+ if(CARDS[t])h+='</details>';
  var prerequisites=AL.flatMap(function(c){return c.qs.filter(function(q){return q.prerequisiteOnly;}).map(function(q,i){return {c:c,q:q,index:i+1};});});
  if(prerequisites.length)h+='<details class="al-teaching"><summary>Prerequisite questions</summary><p>Optional GCSE recall. These checks do not change your recorded topic progress.</p><ul class="rows">'+prerequisites.map(function(item){return rowA("#lesson-"+t+"-"+item.c.id+"?task=prerequisite-"+item.index,item.q.q.replace(/^From GCSE:\s*/,""),item.c.title);}).join("")+'</ul></details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
@@ -8358,7 +8456,7 @@ function endTimed(){if(G.over)return;stopTimer();G.over=true;var lv=G.lv,t=G.top
 /* Going back: lessons and practice return to the last page with a choice of lessons on it. */
 var ORIGIN=null;
 function setOrigin(h){var m;
- if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])ORIGIN={h:h,t:m[1],label:"Back to "+DATA[m[1]].code};
+ if((m=/^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(h))&&DATA[m[1]])ORIGIN={h:h,t:m[1],label:"Back to "+DATA[m[1]].code};
  else if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)ORIGIN={h:h,label:"Back to "+pp.name};}
  else if((m=/^questions-p([123])(?:-(a[1-8]))?$/.exec(h)))ORIGIN={h:h,label:m[2]?"Back to "+DATA[m[2]].title+" questions":"Back to Paper "+m[1]+" questions"};
  else if(h==="practice")ORIGIN={h:h,label:"Back to Maths skills"};
@@ -8604,7 +8702,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if((isImmunityConcept(lesson.t,lesson.c)||lesson.t==='a2'&&lesson.c.id==='hiv'&&lesson.cur?.q?.teaching==='#'+hash)&&new RegExp('^immunity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
- if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
+ if(hash==="catchup-"+concept&&(subtopicHasLearn(lesson.t,lesson.c)||transferredPassageIds.has(lesson.c.id)))return true;
  if(!topicLearnAvailable(lesson.t,lesson.c))return false;
  if(lesson.t==="a2"&&lesson.c.id==="osmosis"&&/^theory-a2-osmosis(?:\?|$)/.test(hash))return true;
  if(isPlantConcept(lesson.t,lesson.c)&&/^plant-transport(?:\?|$)/.test(hash))return true;
@@ -8776,7 +8874,7 @@ function route(focus){
   }
   if(cc)return showCatchup(m[1],cc,m[3],focus,back);
  }
- if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
+ if((m=/^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus,m[2]);
  if((m=/^challenge-a4-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h))){var geneChallengeParams=new URLSearchParams(m[2]||'');geneChallengeParams.set('route','challenge');return showGeneExpression(m[1],geneChallengeParams,focus);}
  if((m=/^gene-expression-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h)))return showGeneExpression(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a1-(polysac|enzymes)(?:\?(.*))?$/.exec(h))){var polymerChallengeParams=new URLSearchParams(m[2]||'');polymerChallengeParams.set('route','challenge');return showPolymerEvidence(m[1],polymerChallengeParams,focus);}
