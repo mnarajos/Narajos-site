@@ -91,6 +91,10 @@ The source inventory was reconciled against the integrated checkout: all 37 sets
 
 The `traps1`–`traps8` and `ctx1`–`ctx8` banks now have a Mixed revision home within topic content. Their question IDs, order, variants and old `#lesson-…` links remain intact. The source inventory continues to classify their question families individually; a mixed bank is not labelled as a coherent Challenge. Paper 3 presents this revision under Content knowledge. Exam technique remains visible only for retained response-construction resources: Topic 2 `osmchain`, Paper 1/2 wording sets and Topic 8's existing passages. Paper 1/2 pages with no such retained resource omit the empty disclosure. Topic 8 receives navigation only; its content adaptation remains paused.
 
+### Exam wording primary home, follow-up PR #656
+
+`a4/wordp1`, `a8/wordp2` and `p3e/wordp3` now have their primary catalogue entrances under Exam Skills: precise explanations for Papers 1/2 and evidence/conclusions for Paper 3. The topic Exam technique copies are removed. Their original `#lesson-a4-wordp1`, `#lesson-a8-wordp2` and `#lesson-p3e-wordp3` URLs remain the maintained activities and old-link aliases; question IDs, progress and Paper overview shortcuts are unchanged. Paper 1/2 scopes show only their own wording activity and no essay entrance. Topic 8 receives navigation placement only, without content adaptation. Browser checks cover the new entrance, old route, paper scope and narrow/desktop layout.
+
 ## Evidence and completion boundary
 
 ### Commission implementation on `codex/alevel-commission-implementation`
