@@ -8,7 +8,7 @@ await checkTopic({
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],
     ['#practice-pct',/percentage change/i], ['#exam-regulation',/Regulate gene expression/i]]
 }, async (p,course) => {
-  const reteach = p.locator('#qf a[href="#catchup-a8-epigen"]');
+  const reteach = p.locator('#qf a:not([data-fallback])[href="#catchup-a8-epigen"]');
   const option = p.getByText('One with tumour suppressor genes silenced by methylation',{exact:true}).locator('..').locator('input');
   await findQuestion(p,course + '#lesson-a8-cancer',option);
   const back = () => p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -27,7 +27,7 @@ await checkTopic({
   });
   assert.match(await p.locator('#fb').innerText(),/correct/i);
 
-  const logs = p.locator('#qf a[href="#practice-logs"]');
+  const logs = p.locator('#qf a:not([data-fallback])[href="#practice-logs"]');
   await findQuestion(p,course + '#lesson-a8-ctx8',logs);
   const input = p.locator('#numin');
   await checkQuestionReturns(p,{
@@ -49,7 +49,7 @@ await checkTopic({
   await findQuestion(p,course + '#lesson-a8-stemcells',uncertain);
   await p.locator('#idk').press('Enter');
   await p.locator('#fb').waitFor({state:'visible'});
-  assert.equal(await p.locator('#qf a[href^="#catchup-"]').count(),0);
+  assert.equal(await p.locator('#qf a:not([data-fallback])[href^="#catchup-"]').count(),0);
   assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a8-stemcells');
 
   // The bee passage is a teaching model, not a claim that a real colony has

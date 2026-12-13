@@ -202,7 +202,7 @@ try {
       await p.locator('#act').press('Enter');
     }
     assert(found,'reached a mean + SD question');
-    assert.equal(await p.getByRole('link',{name:'Reteach',exact:true}).count(),0,'no unrelated calculation-specific teaching');
+    for(const h of await p.getByRole('link',{name:'Reteach',exact:true}).evaluateAll(a=>a.map(x=>x.getAttribute('href'))))assert.equal(h,'#catchup-a4-sampling','Reteach goes to the lesson Learn page, not unrelated calculation teaching');
     assert.equal(await p.getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a4-sampling','general sampling recap remains available');
     await p.close();
   }
@@ -231,7 +231,7 @@ try {
     assert.equal(await p.locator('#numin').inputValue(),'12','numeric draft restored');
     await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
     await seek(/mean \+ 1 SD/i);
-    assert.equal(await p.getByRole('link',{name:'Reteach',exact:true}).count(),0,'no unrelated mean + SD worked example');
+    for(const h of await p.getByRole('link',{name:'Reteach',exact:true}).evaluateAll(a=>a.map(x=>x.getAttribute('href'))))assert.equal(h,'#catchup-a4-sampling','Reteach goes to the lesson Learn page, not an unrelated worked example');
     assert.equal(await p.getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a4-sampling');
     await p.close();
   }

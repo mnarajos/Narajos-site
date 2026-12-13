@@ -178,8 +178,8 @@ try{
    for(let step=0;step<75;step++){
     if(await p.locator('#rtgo').count()){await p.locator('#rtgo').press('Enter');continue;}
     if(!await p.locator('#qf').count())break;
-    if(await p.locator(`#qf a[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
-    if(alternate&&await p.locator(`#qf a[href="${alternate}"]`).count())return alternate;
+    if(await p.locator(`#qf a:not([data-fallback])[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
+    if(alternate&&await p.locator(`#qf a:not([data-fallback])[href="${alternate}"]`).count())return alternate;
     await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
    }
    assert.fail(`${id}: ${href} question not reached`);
@@ -188,7 +188,7 @@ try{
   await seekTarget('respiro','#practice-respvol');
   const originalQuestion=await p.locator('#qf legend').innerText();
   await p.locator('#numin').fill('9.87');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.match(await p.locator('main').innerText(),/Volume = πr²l/,'matching capillary-volume worked example');
   await p.getByRole('button',{name:'Now try one'}).press('Enter');
@@ -207,7 +207,7 @@ try{
   await p.locator('#numin').waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),originalQuestion);
   assert.equal(await p.locator('#numin').inputValue(),'9.87','calculation detour restores original draft');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'reopening practice restores its question');
   assert(await firstOption.isChecked(),'reopening practice restores its response');
@@ -220,7 +220,7 @@ try{
   await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
   assert.equal(await p.locator('#numin').inputValue(),'9.87','other teaching preserves original draft');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice survives another teaching visit');
   assert(await firstOption.isChecked(),'practice response survives another teaching visit');
@@ -233,7 +233,7 @@ try{
   await p.waitForURL(/#topic-a5$/);
   await seekTarget('respiro','#practice-respvol');
   await p.locator('#numin').fill('1.23');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert(await p.getByRole('button',{name:'Now try one'}).isVisible(),'fresh lesson starts a new worked example');
   assert.equal(await p.locator('#qf').count(),0,'prior practice question is not restored into a new lesson');
@@ -245,7 +245,7 @@ try{
    const destination=await seekTarget('productivity',href,example==='eff'?'#catchup-a5-ctx5':null);
    const prompt=await p.locator('#qf legend').innerText();
    await p.locator('#numin').fill('42');
-   await p.locator(`#qf a[href="${destination}"]`).press('Enter');
+   await p.locator(`#qf a:not([data-fallback])[href="${destination}"]`).press('Enter');
    const returnName=destination.startsWith('#practice-')?'Return to your topic question':'Return to your question';
    await p.getByRole('link',{name:returnName,exact:true}).waitFor();
    assert.match(await p.locator('main').innerText(),expected,`${example}: matching teaching`);
@@ -262,7 +262,7 @@ try{
     ['farming','#catchup-a5-farming'],['nitrogen','#catchup-a5-nitrogen']
    ]){
     await seekTarget(id,href,null,true);
-    assert.match(await p.locator(`#qf a[href="${href}"]`).innerText(),/\(related\)/i,`${id}: partial support is labelled related`);
+    assert.match(await p.locator(`#qf a:not([data-fallback])[href="${href}"]`).innerText(),/\(related\)/i,`${id}: partial support is labelled related`);
    }
   }
   await p.close();

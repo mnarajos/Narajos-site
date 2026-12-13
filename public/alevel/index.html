@@ -6999,7 +6999,6 @@ function topicRouteNav(t,c,current){
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
- ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'') +
  (t==='a6'&&['muscle','sliding','sliding2'].includes(c.id)&&current==='revise'?'<p><a class="al-quiet-link" href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>':'');
 }
 function showTransectEvidence(params,focus){
@@ -7622,6 +7621,14 @@ function restoreTopicOneQuestion(){
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  return true;
 }
+/* Reteach: the question's own teaching link where it has one, otherwise the Learn page of the lesson it belongs to. The label is set here once. */
+var RETEACH_LABEL="Reteach";
+function reteachTarget(q){
+ if(!L||L.slop)return null;
+ if(q.teaching)return {href:q.teaching,label:q.teachingLabel||RETEACH_LABEL};
+ if(L.t&&L.c&&window.ALevelTakeHomeData&&window.ALevelTakeHomeData[L.t+"-"+L.c.id])return {href:"#catchup-"+L.t+"-"+L.c.id,label:RETEACH_LABEL,fallback:true};
+ return null;
+}
 function goBack(){if(!L)return;var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
  // The two added lessons return from quick reteach only to their own cached wrong answer.
  var cachedReteach=wasReteach&&topic6AnswerReturn(L)&&view&&view.phase==="fb"&&view.q0===L.queue[L.i]&&view.cur&&view.reteachQ===view.cur.q;
@@ -7713,7 +7720,7 @@ function showQ(){
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
   /* (GCSE physics equation sheet removed: Paper 3 ids also start with p) */
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div><div class="q-support"><button type="button" class="btn" id="hint">Hint</button>'+(!L.slop&&q.teaching?'<a class="btn q-reteach" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a>':'')+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';
+  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div><div class="q-support"><button type="button" class="btn" id="hint">Hint</button>'+(function(rt){return rt?'<a class="btn q-reteach"'+(rt.fallback?' data-fallback="1"':'')+' href="'+esc(rt.href)+'">'+esc(rt.label)+'</a>':'';})(reteachTarget(q))+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';
  render(h);wireTop();
  if(q.staticActions)$("#qf").classList.add("static-actions-question");
  questionWordHelp($("#qf"));
@@ -7927,7 +7934,7 @@ function check(){
   fb.innerHTML='<h2 tabindex="-1">Not quite.</h2>'+(whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'<p>Look again at the question, then try again.</p>')+(L.retried.has(q0)?'<p class="small">This question will come back at the end of the lesson.</p>':'');
   fb.hidden=false;$("#act").textContent="Try again";
   /* After a wrong answer Reteach joins the row, unless the question already has its own teaching link there. */
-  if(L.t&&L.c&&q.teaching==null&&!$(".q-reteach",f)){var ri=$("#idk");if(ri)ri.insertAdjacentHTML("beforebegin",'<a class="btn q-reteach" href="#catchup-'+L.t+'-'+L.c.id+'">Reteach</a>');}var rh=$("#hint");if(rh&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))rh.hidden=false;idkGate();
+  if(L.t&&L.c&&q.teaching==null&&!$(".q-reteach",f)){var ri=$("#idk");if(ri)ri.insertAdjacentHTML("beforebegin",'<a class="btn q-reteach" href="#catchup-'+L.t+'-'+L.c.id+'">'+RETEACH_LABEL+'</a>');}var rh=$("#hint");if(rh&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))rh.hidden=false;idkGate();
   var rold=$(".ltop .bar");if(rold)rold.outerHTML=bar(L.first.size,L.total,"Lesson progress");
   $("h2",fb).focus({preventScroll:true});
   var rtop=fb.getBoundingClientRect().top+window.scrollY-80,rend=document.documentElement.scrollHeight-window.innerHeight;
