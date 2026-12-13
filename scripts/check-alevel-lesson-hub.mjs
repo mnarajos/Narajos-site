@@ -166,9 +166,13 @@ try{
   assert.equal(await page.evaluate(()=>document.activeElement.className),'lesson-row-revise');
   await page.screenshot({path:`/tmp/alevel-lesson-hub-topic-${width}.png`});
 
-  // Topics outside the pilot keep their present cards.
-  await page.goto(app+'#topic-a6');await page.locator('main li.concept').first().waitFor();
-  assert.equal(await page.locator('main li.lesson-row').count(),0);assert(await page.locator('main li.concept .concept-links').count()>10);
+  // Every A-level topic uses the same rows.
+  for(const topic of ['a1','a3','a4','a5','a6','a7','a8']){
+   await page.goto(app+'#topic-'+topic);await page.locator('main li.lesson-row').first().waitFor();
+   assert.equal(await page.locator('main li.concept:not(.lesson-row)').count(),0,topic+': every lesson is a lesson row');
+   assert.equal(await page.locator('main details.topic-skills').count(),0,topic+': no Skills fold-out');
+   assert((await page.locator('main > section.stage > h2').first().innerText()).toUpperCase().startsWith(topic.slice(1)+'A '),topic+': lessons sit under headings for parts of the topic');
+  }
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
   await page.goto(app+'#catchup-a2-active');

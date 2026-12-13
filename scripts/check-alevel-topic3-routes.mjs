@@ -11,7 +11,7 @@ try {
   const page=await browser.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a3');
-  const rendered=await page.locator('.concept-links a[href^="#catchup-a3-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).sort());
+  const rendered=await page.locator('a.lesson-row-title[href^="#catchup-a3-"]').evaluateAll(links=>links.map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).filter(id=>!/^(traps|ctx)\d$/.test(id)).sort());
   assert.deepEqual(rendered,[...ids].sort(),'all Topic 3 mappings are covered');
   assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a3-ctx3"]').count()>0,'mixed context remains in topic revision');
   await page.goto(app+'#lesson-a3-ctx3');
@@ -24,8 +24,8 @@ try {
     assert.equal(await card.count(),1,`${id}: card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
-    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);
     await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
@@ -35,11 +35,9 @@ try {
     await page.goto(app+'#topic-a3');
   }
   for(const id of ['xylem','phloem']){
-    const card=page.locator('.concept').filter({has:page.locator(`.concept-links a[href="#lesson-a3-${id}"]`)});
+    const card=page.locator('.concept').filter({has:page.locator(`a.lesson-row-revise[href="#lesson-a3-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: card`);
     assert.equal(await card.locator(`h3 a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: title`);
-    assert.equal(await card.locator(`.concept-links a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator('a[href="#plant-transport?route=learn"]').count(),1,`${id}: shared pilot`);
     await page.goto(app+`#plant-transport?route=learn&task=learn-${id}`);
     await page.locator('#plant-transport-pilot #osm-task-heading').waitFor();
     await page.goto(app+`#catchup-a3-${id}`);
@@ -50,7 +48,7 @@ try {
   }
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a3-pass3"], .topic-exam-technique a[href="#lesson-a3-pass3b"]').count(),0,'passages have no duplicate Exam technique rows');
   assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a3-pass3"]').count(),1,'geese are a Topic Challenge activity');
-  assert.equal(await page.locator('.concept-links a[href="#lesson-a3-pass3b"]').count(),1,'aphid passage is a named phloem Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a3-pass3b"]').count(),1,'aphid passage is a named phloem Challenge activity');
   for(const [id,title] of [['pass3','geese'],['pass3b','aphid']]){
     await page.goto(app+'#lesson-a3-'+id);
     assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: old URL opens maintained content`);
@@ -129,7 +127,7 @@ try {
     const dissectionFeedback=await p.locator('#fb').innerText();
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
     await p.locator('#rp-activity').waitFor();
     const backToLearn=p.getByRole('link',{name:/Back to Learn/});
     assert(await backToLearn.isVisible(),'RP5 offers visible Back to Learn');

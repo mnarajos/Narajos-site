@@ -129,7 +129,7 @@ try {
     await page.waitForFunction(() => document.activeElement.textContent.startsWith("Enlarge"));
     await page.goto(course + "#lesson-a2-mitindex");
     await page.getByRole("button", { name: "Start questions" }).waitFor();
-    await page.getByRole("link", { name: "Explore the practical", exact: true }).click();
+    await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
     await page.waitForURL("**/#practical-2");
     assert.equal(await page.getByRole("dialog").count(), 0);
     await page.close();

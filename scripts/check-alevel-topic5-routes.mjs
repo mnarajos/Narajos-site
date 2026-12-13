@@ -10,15 +10,15 @@ const app=base+'/alevel/';
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(app+'#topic-a5');
- const rendered=await page.locator('.concept-links a').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href')).sort());
+ const rendered=await page.locator('a.lesson-row-title').evaluateAll(links=>links.map(a=>a.getAttribute('href')).filter(href=>!/^#(lesson-|catchup-a\d-(traps|ctx)\d$)/.test(href)).sort());
  assert.deepEqual(rendered,ids.map(learnHref).sort(),'all Topic 5 mappings are covered');
  for(const id of ids){
   const learn=learnHref(id),revise='#lesson-a5-'+id;
   const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
   assert.equal(await card.count(),1,`${id}: card`);
   const title=(await card.locator('h3 a').innerText()).trim();
-  assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-  assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+  assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+  assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
   await page.goto(app+learn);
   assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
   assert((await page.locator('main').innerText()).length>120,`${id}: teaching content`);
@@ -75,7 +75,7 @@ try{
 
   await student.goto(app+'#topic-a5');
   const card=student.locator('.concept').filter({has:student.locator('h3 a[href="#catchup-a5-chemios"]')});
-  await card.getByRole('link',{name:/^Learn/}).press('Enter');
+  await card.locator('a.lesson-row-title').press('Enter');
   const link=student.getByRole('link',{name:'Predict how a proton leak affects ATP production'});
   assert.equal(await link.getAttribute('href'),'#lesson-a5-chemios?task=proton-leak');
   await link.press('Enter');
@@ -141,7 +141,7 @@ try{
   const question=await p.locator('#qf legend').innerText(),checked=await p.locator('#fb').innerText();
   await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-  await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+  await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
   await p.locator('#chromatography-pilot').waitFor();
   const rp7Simulation=p.getByRole('link',{name:/Open simulation/});
   assert.equal(await rp7Simulation.getAttribute('target'),'_blank');
@@ -160,7 +160,7 @@ try{
   await oxygen.focus();await p.keyboard.press('Space');
   await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-  await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+  await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
   await p.locator('#rp-activity').waitFor();
   const rp9Simulation=p.getByRole('link',{name:'Open simulation',exact:true});
   assert.equal(await rp9Simulation.getAttribute('target'),'_blank');

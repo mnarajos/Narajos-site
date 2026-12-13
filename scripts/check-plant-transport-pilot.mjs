@@ -16,7 +16,8 @@ export async function checkPlantTransportPilot(browser, base) {
   try {
     await page.clock.install();
     await page.goto(app + "#topic-a3");
-    assert(await page.getByRole("link", { name: "Plant transport activities" }).count() >= 1);
+    // Lesson hub: the xylem and phloem boxes open the plant transport lessons.
+    assert.equal(await page.locator('a.lesson-row-title[href^="#plant-transport?route=learn"]').count(), 2);
     for (const [route, id, heading] of [
       ["learn", "learn-tissues", "Compare transport tissues"],
       ["revise", "revise-cohesion", "Retrieve a link in xylem transport"],
