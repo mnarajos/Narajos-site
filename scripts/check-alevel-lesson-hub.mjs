@@ -89,7 +89,7 @@ try{
   assert((await flash.locator('a').evaluateAll(list=>list.map(a=>a.getBoundingClientRect().height))).every(h=>h>=44&&h<=60),'flashcard buttons are compact');
   assert.equal(await page.locator('main a[href="#cards-a2"]').count(),1);
   // Lessons run in specification order under headings for parts of the topic.
-  assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELLS AND CELL DIVISION','2B TRANSPORT ACROSS MEMBRANES','2C THE IMMUNE SYSTEM','MIXED REVISION','TOPIC CHALLENGE ACTIVITIES']);
+  assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELL STRUCTURE AND DIVISION','2B CELL MEMBRANES','2C CELLS AND THE IMMUNE SYSTEM','MIXED REVISION','TOPIC CHALLENGE ACTIVITIES']);
   const order=data.filter(row=>row.spec).slice(0,15).map(row=>row.spec.text);
   assert.deepEqual(order,['2.1.1','2.1.2','2.1.3','2.1.3','2.2','2.2','2.3','2.3','2.3','2.3','2.4','2.4','2.4','2.4','2.4']);
   // Topic header and the whole-topic sections under the lessons.

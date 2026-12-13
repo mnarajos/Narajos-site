@@ -75,9 +75,9 @@
   {label:"8A Mutations and gene expression",match:/^3\.8\.[12](\.|\s|$)/},
   {label:"8B Genome projects and gene technologies",match:/^3\.8\.[34](\.|\s|$)/}
  ],a2:[
-  {label:"2A Cells and cell division",match:/^3\.2\.[12](\.|$)/},
-  {label:"2B Transport across membranes",match:/^3\.2\.3(\.|$)/},
-  {label:"2C The immune system",match:/^3\.2\.4(\.|$)/}
+  {label:"2A Cell structure and division",match:/^3\.2\.[12](\.|$)/},
+  {label:"2B Cell membranes",match:/^3\.2\.3(\.|$)/},
+  {label:"2C Cells and the immune system",match:/^3\.2\.4(\.|$)/}
  ]};
  function groups(t){return active(t)&&GROUPS[t]||null;}
  function groupIndex(t,spec){
