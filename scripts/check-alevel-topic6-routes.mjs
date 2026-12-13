@@ -55,7 +55,7 @@ try {
     await page.goto(topic);
   }
   for (const id of ['ctx6','traps6']) {
-    await page.locator('.topic-exam-technique > summary').press('Enter');
+    assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a6-' + id + '"]').count()>0);
     await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
     await page.goto(topic);
