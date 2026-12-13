@@ -458,7 +458,7 @@ try {
  // Each course entry point reaches the canonical practical page and its simulation route.
  await page.goto(base+'/alevel/#practicals');await page.locator('a[href="#practical-11"]').click();
  assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
- await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+ await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
  assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/teaching/simulations/');
  const glucoseCard=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:'Glucose calibration',exact:true})});
