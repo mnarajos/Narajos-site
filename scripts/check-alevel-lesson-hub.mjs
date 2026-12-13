@@ -70,6 +70,12 @@ try{
   assert.equal(by('B lymphocytes and antibodies').also,'Challenge, Independent Practice');
   const questionSets=data.filter(row=>!/^Revise/.test(row.second));
   assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&/^(Key ideas|Passage guidance)/.test(row.second)),'question sets open their questions and offer their guidance');
+  // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
+  const flash=page.locator('main section.topic-flash');
+  assert.deepEqual(await flash.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-a2','Two-minute round>#quick-a2']);
+  assert(await flash.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('main section.stage'))&Node.DOCUMENT_POSITION_FOLLOWING)),'flashcards come before the lessons');
+  assert((await flash.locator('a').evaluateAll(list=>list.map(a=>a.getBoundingClientRect().height))).every(h=>h>=44&&h<=60),'flashcard buttons are compact');
+  assert.equal(await page.locator('main a[href="#cards-a2"]').count(),1);
   // Lessons run in specification order under headings for parts of the topic.
   assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELLS AND CELL DIVISION','2B TRANSPORT ACROSS MEMBRANES','2C THE IMMUNE SYSTEM']);
   const order=data.filter(row=>row.spec).slice(0,15).map(row=>row.spec.text);

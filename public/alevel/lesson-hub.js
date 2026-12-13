@@ -80,13 +80,26 @@
  /* Topic page tidy. The count of concepts goes. With lessons in specification order the separate prerequisite list is
     not shown. What is left for the whole topic sits under the lessons in two fold-outs: More revision, and Skills
     (maths skills and exam skills together). Each maths skill is also linked from the lesson that uses it. */
- var MORE_NOTES={"Skills":"Maths skills and exam skills for this topic","More revision":"Exam traps, unfamiliar contexts, passages and flashcards"};
+ var MORE_NOTES={"Skills":"Maths skills and exam skills for this topic","More revision":"Exam traps, unfamiliar contexts and passages"};
+ var FLASH_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3.5" width="13" height="13" rx="2" fill="#f2c94c"/><rect x="3.5" y="7.5" width="13" height="13" rx="2" fill="var(--icon-paper)"/><path d="M7 12h6M7 15.5h3.5"/></svg>';
  function summaryText(d){var s=d.querySelector("summary");return s?s.firstChild.textContent.trim():"";}
  function arrangeTopic(main){
   var m=/^#topic-([a-z0-9]+)$/.exec(location.hash);if(!m||!active(m[1])||main.querySelector(".topic-more"))return;
   var folds=[].slice.call(main.querySelectorAll("details.al-teaching")).filter(function(d){return d.parentNode===main;});
   if(!folds.length)return;
   var line=main.querySelector("p.spec");if(line)line.textContent=line.textContent.replace(/\s*·\s*\d+ concepts?\s*$/,"");
+  /* Flashcards move from the bottom fold-out to two compact buttons under the topic title. */
+  var cards=main.querySelector('section[aria-labelledby="stfc"]'),start=cards&&cards.querySelector('a[href^="#cards-"]'),quick=cards&&cards.querySelector('a[href^="#quick-"]');
+  if(start&&line){
+   var count=(/\((\d+)\)/.exec(start.textContent)||[])[1];
+   line.insertAdjacentHTML("afterend",'<section class="topic-flash" aria-labelledby="stfc">'+
+    '<a class="btn" href="'+esc(start.getAttribute("href"))+'" title="Key words from the whole topic'+(count?" ("+count+" cards)":"")+'">'+FLASH_ICON+'Flashcards</a>'+
+    (quick?'<a class="btn" href="'+esc(quick.getAttribute("href"))+'" title="10 key words from this topic, against the clock">Two-minute round</a>':'')+'</section>');
+   /* The original heading moves with the buttons, so "Jump to… Flashcards" still lands here. */
+   var heading=cards.querySelector("#stfc");
+   if(heading){heading.classList.add("sr-only");heading.tabIndex=-1;main.querySelector(".topic-flash").prepend(heading);}
+   cards.remove();
+  }
   var region=document.createElement("section");region.className="topic-more";region.setAttribute("aria-labelledby","topic-more-heading");
   region.innerHTML='<h2 id="topic-more-heading">More for this topic</h2>';
   folds[0].parentNode.insertBefore(region,folds[0]);

@@ -41,3 +41,5 @@
 @media (max-width:420px){.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{display:none}}
 .lesson-row-icons{flex:none}
 .lesson-row-notes{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-flash{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.25rem}
+.topic-flash .btn{display:inline-flex;align-items:center;width:auto;min-height:44px;margin:0;padding:.35rem .9rem}
