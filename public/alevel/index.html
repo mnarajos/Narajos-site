@@ -5160,10 +5160,10 @@ function showPractical(number,focus,pilot){
  var legacy=legacyPracticalRoute(location.hash.slice(1)), mode=legacy?legacy.mode:"learn";
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+((suspendedA1Lesson&&/^lesson-a[567]-/.test(suspendedA1Lesson.lesson))?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your topic question</a></p>':'')+
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
-   number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
+   number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Root-tip squash and mitotic index</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
    '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
-  '<p class="lead">'+esc(RP_DETAILS[number-1][1])+'</p>'+
+  '<p class="lead">'+esc(number===2?'Understand mitotic index, prepare a root-tip squash and interpret cell counts.':RP_DETAILS[number-1][1])+'</p>'+(number===2?'<p><a class="btn" href="/alevel/root-tip-mitosis/" target="_blank" rel="noopener">Open simulation<span class="sr-only"> (opens in a new tab)</span></a> Prepare a virtual squash, identify stages and count cells.</p>':'')+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
@@ -6922,7 +6922,7 @@ function isHaemoglobinConcept(t,c){return t==='a3'&&!!c&&['haemo','bohr'].includ
 function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
 function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
-function topicLearnHref(t,c){return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
+function topicLearnHref(t,c){if(t==='a2'&&c.id==='mitindex')return '#practical-2?route=learn';return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
 function courseLearningRoutes(links,current,unavailable){
  return '<nav class="learning-routes osm-routes" aria-label="Learning routes">'+
   [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function(pair){
@@ -7113,6 +7113,9 @@ function showTopic(t,focus){
   if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
+   if(t==='a2'&&c.id==='mitindex'){
+    h+='<li class="concept ready"><div class="chead"><h3><a href="#practical-2?route=learn">Root-tip squash and mitotic index · RP2</a></h3></div><p>Understand the count, calculation and preparation method.</p><div class="concept-links"><a class="al-quiet-link" href="#practical-2?route=learn">Learn</a><a class="al-quiet-link" href="#practical-2?route=revise">Revise</a><a class="al-quiet-link" href="#practical-2?route=challenge">Challenge</a></div></li>';return;
+   }
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
@@ -7397,6 +7400,7 @@ function catchupChunks(notes,synapse,topic,concept){
 }
 function takeHomeBox(t,id){return window.ALevelTakeHome?window.ALevelTakeHome.box(t,id):'';}
 function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
+ if(t==="a2"&&c.id==="mitindex"&&!returnRoute&&!suspendedA1Lesson)return showPractical(2,focus,{route:"learn",task:step?"learn-count":null});
  L=null;
  // Numbered links from earlier sessions still resolve to this complete recap.
  var notes=Array.isArray(c.key)?c.key:[];
