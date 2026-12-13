@@ -34,6 +34,9 @@ try{
    // Icons keep one order, with Challenge last.
    const order=['simulation','skill','challenge'],kinds=row.icons.map(x=>x.split(':')[0]);assert.deepEqual(kinds,kinds.slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)),row.title+': icons keep one order');
   }
+  // Icons sit beside Revise on the right, in the middle of the box, with Revise last.
+  const placed=await rows.evaluateAll(list=>list.filter(li=>li.querySelector('.hub-row-icon')&&li.querySelector('.hub-row-revise')).map(li=>{const box=li.getBoundingClientRect(),icons=li.querySelector('.hub-row-icons').getBoundingClientRect(),revise=li.querySelector('.hub-row-revise').getBoundingClientRect(),title=li.querySelector('.hub-row-title').getBoundingClientRect();return icons.right<=revise.left+1&&icons.left>=title.left&&Math.abs((icons.top+icons.bottom)/2-(revise.top+revise.bottom)/2)<=3;}));
+  assert(placed.length>10&&placed.every(Boolean),'icons sit beside Revise');
   for(const list of new Set(data.map(row=>row.list))){
    const inList=data.filter(row=>row.list===list);
    assert.equal(new Set(inList.map(row=>row.height)).size,1,'boxes in one list share one height');
@@ -42,8 +45,8 @@ try{
   assert(data.find(row=>/Observing cells and organelles/.test(row.title)).icons.filter(x=>x.startsWith('skill:Maths skill: ')).length===2,'maths skills are shown on the lesson that uses them');
   assert.equal(await page.locator('main .hb-area-skills').count(),0,'no separate skills list on the topic page');
   // A click on the empty part of a box opens the lesson.
-  const meta=await rows.nth(1).locator('.hub-row-icons').boundingBox();
-  await page.mouse.click(meta.x+meta.width-4,meta.y+meta.height/2);
+  const meta=await rows.nth(1).boundingBox();
+  await page.mouse.click(meta.x+6,meta.y+meta.height-3);
   await page.waitForFunction(()=>location.hash==='#catchup/f170/1.1.1.surfaces');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   // Lesson page: tab icons and the "More:" line.
