@@ -48,6 +48,11 @@ try {
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
       await page.getByRole("link", { name: index === 2 ? "Osmosis theory" : index === 3 ? "Review membrane structure and permeability" : "Review key ideas", exact: true }).click();
+      if(index===1){
+        await page.locator('#mitosis-pilot').getByRole('heading',{name:'What does mitotic index measure?',exact:true}).waitFor();
+        assert.equal(await page.locator('h1').innerText(),'Root-tip squash and mitotic index');
+        await page.goto(course+'#practicals');continue;
+      }
       const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : "Explore the practical", exact: true });
       await returnLink.waitFor();
       const learnHash = index === 2 ? "#theory-a2-osmosis" : "#catchup-" + concept;

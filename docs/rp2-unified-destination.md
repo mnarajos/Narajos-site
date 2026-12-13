@@ -9,3 +9,11 @@ Legacy catchup-a2-mitindex teaching entry opens maintained practical Learn when 
 Scientific safeguards: index is a snapshot proportion, not a division rate. Interphase belongs in the denominator. A high index can reflect longer mitosis; interpreting cycle duration requires stated population/sampling assumptions. Existing photos lack a verified measurement scale; existing printed-size examples retain their specified magnifications.
 
 Remaining verification and release results belong in the PR. This is a local RP2 consolidation, not a change to all twelve practicals. It preserves hint-chat ownership and other active navigation work.
+
+## Review evidence and next practicals
+
+Retrieved AQA's current public practical handbook from https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF on13December2026. RP2, printed pages75–77, specifies stained meristem squashes, optical microscopy, identification and mitotic-index calculation; the example uses hydrochloric acid, rinsing, toluidine blue, maceration, gentle coverslip pressure and several fields. The online teaching remains conceptual and refers learners to the supervised method rather than claiming practical competence or prescribing a universal preparation recipe. Original preparation and conditional cell-cycle figures are reused in Learn.
+
+The new source-level and browser checks cover unified topic/legacy Learn and Revise mapping; original questions plus draft/feedback return; new denominator choice/error/correction/reload at320/1280; conditional estimate figures and all fixed/generated arithmetic; original pilot method/count/size/Challenge routes. Retired 'Explore the practical' intermediary and generic old mitindex step-page expectations are replaced by checks of the canonical practical. Current CI remains the release gate.
+
+User-authorised follow-up after RP2: inspect all12practicals for competing topic/practical destinations, preserve distinct substantive theory, consolidate unique method/calculation/evidence material, retain simulations/direct URLs and progress. Apply sequentially with a per-practical source/route inventory; do not assume every RP needs merging. Account for active hint/practical branches before edits. This follow-up is not implemented in#653.
