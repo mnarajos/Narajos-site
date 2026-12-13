@@ -7627,6 +7627,9 @@ function reteachTarget(q){
  if(!L||L.slop)return null;
  if(q.teaching)return {href:q.teaching,label:q.teachingLabel||RETEACH_LABEL};
  if(L.t&&L.c&&window.ALevelTakeHomeData&&window.ALevelTakeHomeData[L.t+"-"+L.c.id])return {href:"#catchup-"+L.t+"-"+L.c.id,label:RETEACH_LABEL,fallback:true};
+ // Paper 3 writing and investigation lessons have no Learn page; their teaching is the exam-skills page for that paper.
+ var PAPER3_TEACHING={p3w:"#exam-essaywriting",p3e:"#exam-investigations"};
+ if(L.t&&PAPER3_TEACHING[L.t])return {href:PAPER3_TEACHING[L.t],label:RETEACH_LABEL,fallback:true};
  return null;
 }
 function goBack(){if(!L)return;var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
