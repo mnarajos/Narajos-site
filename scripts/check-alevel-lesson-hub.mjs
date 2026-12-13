@@ -33,18 +33,18 @@ try{
   const rows=page.locator('main li.lesson-row');
   await rows.first().waitFor();
   const data=await rows.evaluateAll(items=>items.map(li=>{
-   const links=[...li.querySelectorAll('a:not(.lesson-row-spec)')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise'),spec=li.querySelector('.lesson-row-spec');
+   const links=[...li.querySelectorAll('a:not(.lesson-row-spec):not(.lesson-icon)')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise'),spec=li.querySelector('.lesson-row-spec');
    const visible=li.offsetParent!==null;
    return {links:links.length,title:title.textContent.trim(),titleHref:title.getAttribute('href'),second:second.textContent.replace(/\s+/g,' ').trim(),secondHref:second.getAttribute('href'),
     titleHeight:visible?li.getBoundingClientRect().height:48,secondHeight:visible?second.getBoundingClientRect().height:44,
-    also:[...li.querySelectorAll('.lesson-icon .sr-only')].map(x=>x.textContent).join(', '),iconLinks:li.querySelectorAll('.lesson-row-icons a,.lesson-row-icons button').length,
+    also:[...li.querySelectorAll('.lesson-icon .sr-only')].map(x=>x.textContent).join(', '),iconLinks:[...li.querySelectorAll('a.lesson-icon')].map(a=>a.dataset.icon+'>'+a.getAttribute('href')+'>'+a.getAttribute('aria-label')),plainIcons:li.querySelectorAll('span.lesson-icon').length,
     meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
     spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
   assert.equal(data.length,20,'Topic 2 lists its 20 lessons');
   for(const row of data){
    assert.equal(row.links,2,`${row.title}: a title and one shortcut`);
-   assert.equal(row.iconLinks,0,`${row.title}: hint icons are not links`);
+   assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
    assert.doesNotMatch(row.text,/AQA spec|Also:|Challenge|Independent Practice|Questions only/,`${row.title}: no extra words in the box`);
    assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
    assert(row.titleHeight>=48&&row.secondHeight>=44,`${row.title}: touch-sized targets`);
@@ -55,7 +55,10 @@ try{
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
   assert.equal(by('Eukaryotic cell structure').also,'');
-  assert.equal(by('Osmosis and water potential (RP3)').also,'Challenge, Required practical 3, Simulation');
+  assert.equal(by('Osmosis and water potential (RP3)').also,'Challenge, Required practical 3, Simulation, Maths skill: Percentage change in mass');
+  assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)','practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)']);
+  assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['#challenge-a2-hiv','/alevel/independent-practice/hiv-evidence/']);
+  assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units');
   assert.equal(by('Active transport and co-transport').also,'Independent Practice');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
   const spec=by('Eukaryotic cell structure').spec;
@@ -96,23 +99,29 @@ try{
    const box=li.getBoundingClientRect(),revise=li.querySelector('.lesson-row-revise').getBoundingClientRect(),title=li.querySelector('.lesson-row-title').getClientRects()[0];
    const icons={};li.querySelectorAll('.lesson-icon').forEach(el=>{icons[el.dataset.icon]=Math.round(el.getBoundingClientRect().left-box.left);});
    return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
-    names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.title===el.querySelector('.sr-only').textContent&&el.querySelector('svg[aria-hidden="true"]'))};
+    names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
   assert.equal(geometry.length,15);
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
   if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
-  assert(geometry.every(g=>g.places===4&&g.names),'each box has four icon places, and each icon names itself on hover');
-  for(const kind of ['challenge','practice','practical','simulation'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
-  assert.equal(new Set(Object.values(geometry.find(g=>Object.keys(g.icons).length===3).icons)).size,3);
-  // An icon can be hovered for its name, is not a link, and a click on it opens the lesson like the rest of the box.
+  assert(geometry.every(g=>g.places===5&&g.names),'each box has a place for each kind of icon the topic uses, and each icon carries its name');
+  for(const kind of ['challenge','practice','practical','simulation','skill'])assert.equal(new Set(geometry.map(g=>g.icons[kind]).filter(x=>x!==undefined)).size,1,`${kind} icons line up`);
+  assert.equal(new Set(Object.values(geometry.find(g=>Object.keys(g.icons).length===4).icons)).size,4);
+  // Hovering an icon shows its name at once (no browser tooltip delay), and with a mouse the icon is a shortcut.
   const hint=page.locator('main li.lesson-row',{hasText:'Cell fractionation'}).locator('.lesson-icon[data-icon="challenge"]');
-  assert.equal(await hint.getAttribute('title'),'Challenge');
   await hint.scrollIntoViewIfNeeded();await page.evaluate(()=>scrollBy(0,-150));
-  assert(await hint.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));}),'the icon itself receives the pointer');
+  await hint.hover();
+  assert.equal(await hint.evaluate(el=>getComputedStyle(el,'::after').content),'"Challenge"');
   await hint.click();
-  await page.waitForFunction(()=>location.hash==='#catchup-a2-fract');
+  await page.waitForFunction(()=>location.hash==='#challenge-a2-fract');
+  await page.goto(app+'#topic-a2');await rows.first().waitFor();
+  // A click on a blank icon place still opens the lesson.
+  const blank=page.locator('main li.lesson-row').first().locator('.lesson-icon-slot').first();
+  await blank.scrollIntoViewIfNeeded();await blank.click();
+  await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
+  await page.goto(app+'#catchup-a2-fract');
   // On the lesson page the same icons label where they lead.
   await page.getByRole('navigation',{name:'More for this lesson'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('nav.learning-routes svg.lesson-more-icon'));
@@ -196,6 +205,18 @@ try{
    assert.equal(await page.locator('#qf legend').innerText(),prompt);assert(await first.isChecked(),'the answer is restored');
   }
   assert.deepEqual(errors,[]);await page.close();
+ }
+ // On a touch screen the icons stay hints: none is a link, and a tap on one opens the lesson.
+ {
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const page=await context.newPage();
+  await page.goto(app+'#topic-a2');await page.locator('main li.lesson-row').first().waitFor();
+  assert.equal(await page.locator('main li.lesson-row a.lesson-icon').count(),0);
+  const touchHint=page.locator('main li.lesson-row',{hasText:'Cell fractionation'}).locator('span.lesson-icon[data-icon="practice"]');
+  assert.equal(await touchHint.count(),1);
+  await touchHint.scrollIntoViewIfNeeded();await touchHint.tap();
+  await page.waitForFunction(()=>location.hash==='#catchup-a2-fract');
+  await context.close();
  }
  console.log('A-level lesson hub pilot: Topic 2 rows, Revise shortcuts, More for this lesson, Independent Practice button, earlier addresses and question return passed at 320/390/1280px.');
 }finally{await browser.close();site.server.close();}

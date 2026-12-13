@@ -7129,7 +7129,7 @@ function showTopic(t,focus){
     h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,stretch:c.tier==="H",status:st,best:best,spec:c.spec,
      href:questionSet?'#lesson-'+t+'-'+c.id:conceptHref,revise:'#lesson-'+t+'-'+c.id,
      second:questionSet?{href:'#catchup-'+t+'-'+c.id,label:c.passage?'Passage guidance':'Key ideas'}:null,
-     challenge:!questionSet&&topicChallengeAvailable(t,c)});
+     challenge:!questionSet&&topicChallengeAvailable(t,c)?topicChallengeHref(t,c):""});
     return;
    }
    h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';

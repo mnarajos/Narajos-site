@@ -36,16 +36,31 @@
     pictures of 13 December 2026. On a topic row they say a lesson has something more and are not links: hovering
     names them, and a click on one opens the lesson like the rest of the box. The same icons label the links in
     "More for this lesson", so their meaning is learned there. */
- var ICON_ORDER=["challenge","practice","practical","simulation"];
+ var ICON_ORDER=["challenge","practice","practical","simulation","skill","video"];
+ /* A topic page keeps a place only for the kinds of icon that some lesson in that topic uses. */
+ function kindsFor(t){
+  var all=EXTRAS[t]||{};
+  return ICON_ORDER.filter(function(kind){
+   if(kind==="challenge")return true;
+   return Object.keys(all).some(function(id){return all[id][kind];});
+  });
+ }
+ /* With a mouse or trackpad an icon is also a shortcut to what it stands for. On touch screens it stays a hint. */
+ function finePointer(){return !!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);}
  var ICONS={
   challenge:["Challenge",'<path d="M12 2.8l2.75 5.75 6.25.85-4.55 4.4 1.1 6.25L12 17.1l-5.55 2.95 1.1-6.25L3 9.4l6.25-.85z" fill="#e8823f"/>'],
   practice:["Independent Practice",'<path d="M3.5 21h9"/><path d="M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z" fill="#8a63d2"/><path d="M16.2 6.2l3 3"/>'],
   practical:["Required practical",'<path d="M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z" fill="var(--icon-paper)"/><path d="M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z" fill="#2fa7a0" stroke="none"/>'],
+  skill:["Maths skill",'<rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="var(--icon-paper)"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="#57b86b"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.2"/>'],
+  video:["Video",'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="var(--icon-paper)"/><path d="M10 8.8l5.2 3.2-5.2 3.2z" fill="#d94f4f"/>'],
   simulation:["Simulation",'<rect x="2.5" y="3.5" width="19" height="17" rx="2.5" fill="var(--icon-paper)"/><path d="M6 9h12M6 15h12"/><circle cx="9.5" cy="9" r="2.4" fill="#3b82c4"/><circle cx="14.8" cy="15" r="2.4" fill="#3b82c4"/>']
  };
- function icon(kind,label){
-  var d=ICONS[kind];label=label||d[0];
-  return '<span class="lesson-icon" data-icon="'+kind+'" title="'+esc(label)+'"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg><span class="sr-only">'+esc(label)+'</span></span>';
+ function iconDrawing(kind){return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[kind][1]+'</svg>';}
+ function icon(kind,label,href,title){
+  label=label||ICONS[kind][0];
+  var inside=iconDrawing(kind)+'<span class="sr-only">'+esc(label)+'</span>';
+  if(href)return '<a class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'" href="'+esc(href)+'" aria-label="'+esc(label+": "+title)+'">'+inside+'</a>';
+  return '<span class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'">'+inside+'</span>';
  }
  /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
  var SPEC_BASE="https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/";
@@ -62,11 +77,14 @@
  /* One lesson row on a topic page. The whole box opens the lesson; the specification reference and the Revise shortcut
     sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
-  var x=extras(o.t,o.id),has={challenge:o.challenge,practice:x.practice,practical:x.practical,simulation:x.simulation},any=false;
-  /* Every row keeps the same four icon places, so an icon is always found in the same position; a place is left blank when the lesson has nothing there. */
-  var icons=ICON_ORDER.map(function(kind){
-   if(!has[kind])return '<span class="lesson-icon-slot" aria-hidden="true"></span>';
-   any=true;return icon(kind,kind==="practical"?"Required practical "+x.practical:"");
+  var x=extras(o.t,o.id),any=false,links=finePointer();
+  var where={challenge:o.challenge,practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation,skill:x.skill&&"#practice-"+x.skill.id,video:x.video};
+  /* Every row keeps the same icon places, so an icon is always found in the same position; a place is left blank when the lesson has nothing there. */
+  var icons=kindsFor(o.t).map(function(kind){
+   if(!where[kind])return '<span class="lesson-icon-slot" aria-hidden="true"></span>';
+   any=true;
+   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:"";
+   return icon(kind,label,links?where[kind]:"",o.title);
   });
   var second=o.second||{href:o.revise,label:"Revise"};
   var notes=[o.stretch?'<span class="badge">Stretch</span>':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
@@ -153,7 +171,7 @@
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
   if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Open simulation</a>');
-  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">Maths skill: '+esc(x.skill.name)+'</a>');
+  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'Maths skill: '+esc(x.skill.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
@@ -186,7 +204,7 @@
   window.addEventListener("hashchange",function(){if(!queued){queued=true;setTimeout(run,0);}});
   /* A click on a hint icon opens the lesson, like the rest of the box. */
   main.addEventListener("click",function(e){
-   var hint=e.target.closest&&e.target.closest(".lesson-row-icons");if(!hint)return;
+   var hint=e.target.closest&&e.target.closest(".lesson-row-icons");if(!hint||e.target.closest("a"))return;
    var title=hint.closest(".lesson-row").querySelector(".lesson-row-title");if(title)title.click();
   });
   run();
