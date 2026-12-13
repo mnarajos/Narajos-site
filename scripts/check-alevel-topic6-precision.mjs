@@ -55,6 +55,17 @@ const junctionSort=question(summation,'Sort each feature: neuromuscular junction
 assert.equal(junctionSort.why,'Both are cholinergic; the neuromuscular junction links a motor neurone to a muscle.');
 const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
 assert.match(muscleFigures,/In this model, chloride enters and potassium leaves.*depend on the ion gradients/is);
+const cardiacKey=source.slice(source.indexOf('{id:"heartrate"'),source.indexOf('\n  qs:[',source.indexOf('{id:"heartrate"')));
+assert.match(cardiacKey,/ventricles contract from the apex upwards/);
+assert.doesNotMatch(cardiacKey,/base \(apex\)/);
+const fibres=questions('fibres','homeo');
+const fibrePrompt='A question asks: “Compare structural adaptations of fast and slow skeletal muscle fibres for supplying ATP.” (2 marks) Which answer would score more marks?';
+const fibreComparison=question(fibres,fibrePrompt);
+assert.equal(fibres.length,10);assert.equal(fibres[8],fibreComparison);
+assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
+assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
+assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
+assert.doesNotMatch(fibreComparison.why,/5%|GCSE level/);
 
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
@@ -166,6 +177,28 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   try {
+   await page.goto(`${base}/alevel/#catchup-a6-heartrate`);
+   assert.match(await page.locator('main').innerText(),/ventricles contract from the apex upwards/);
+   assert.doesNotMatch(await page.locator('main').innerText(),/base \(apex\)/);
+   await seek(page,'fibres',fibrePrompt);
+   await select(page,fibreComparison.opts[1]);await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreComparison.opts2[1]);await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/B describes properties and uses/);
+   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),0);
+   await reflows(page);
+   await seek(page,'fibres',fibrePrompt);
+   const structural=await select(page,fibreComparison.opts[0]);await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreComparison.opts2[0]);await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),1);
+   await reflows(page);await detourAndReturn(page,structural,await page.locator('#fb').innerText());
+   await page.locator('#fb').scrollIntoViewIfNeeded();
+   const fibreFeedbackBox=await page.locator('#fb').boundingBox(),continueBox=await page.locator('#act').boundingBox();
+   assert(fibreFeedbackBox.y+fibreFeedbackBox.height<=continueBox.y+2,'reviewed fibre feedback can be read above Continue');
+   await page.screenshot({path:`/tmp/narajos-a6-fibre-comparison-${width}.png`});
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.
    await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
