@@ -7118,6 +7118,8 @@ function showTopic(t,focus){
   (stages[group]=stages[group]||[]).push(c);
  });
  stages.forEach(function(list,d){  if(!list)return;
+  /* Lesson hub: in Exam technique, activities with no Revise page (passages) come last. */
+  if(hubGroups&&d===4)list=list.filter(function(c){return !c.passage;}).concat(list.filter(function(c){return c.passage;}));
   if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
