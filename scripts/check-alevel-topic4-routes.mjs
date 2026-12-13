@@ -36,7 +36,11 @@ try {
   assert.equal(await page.locator('.concept-links a[href="#lesson-a4-pass4b"]').count(),1,'red panda is a named classification Challenge activity');
   await page.goto(app+'#lesson-a4-pass4b');
   assert.match(await page.locator('#psg summary').innerText(),/red panda/i,'old passage URL opens maintained content');
-  for(const id of ['traps4','linkp1','ctx4']){
+  await page.goto(app+'#topic-a4');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a4-linkp1"]').count(),1,'linking ideas has one Topic Challenge entrance');
+  await page.goto(app+'#lesson-a4-linkp1');
+  assert(await page.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
+  for(const id of ['traps4','ctx4']){
     await page.goto(app+'#topic-a4');
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a4-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: mixed practice remains directly accessible`);
