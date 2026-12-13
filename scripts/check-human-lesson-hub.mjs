@@ -15,7 +15,8 @@ try{
   // No topic-level tabs; whole-topic practice and flashcards are compact buttons under the title.
   assert.equal(await page.locator('main nav[aria-label="Learning routes"]').count(),0);
   assert.deepEqual(await page.getByRole('navigation',{name:'Practise the whole topic'}).locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),
-   ['Revise the topic>#unit/f170/a1?route=revise','Challenge the topic>#unit/f170/a1?route=challenge','Flashcards>#flashcards']);
+   ['Flashcards>#flashcards','Revise>#unit/f170/a1?route=revise','Challenge>#unit/f170/a1?route=challenge']);
+  assert.equal(new Set(await page.getByRole('navigation',{name:'Practise the whole topic'}).locator('a').evaluateAll(list=>list.map(a=>Math.round(a.getBoundingClientRect().top)))).size,1,'the three buttons sit on one line');
   // Lessons sit under headings that follow the specification's numbering.
   assert.deepEqual(await page.locator('main h3.hub-group').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['1.1 KEY FEATURES OF THE CELL AND METHODS TO OBSERVE THEM','1.2 TISSUE STRUCTURE AND FUNCTION']);
   const data=await rows.evaluateAll(list=>list.map(li=>{

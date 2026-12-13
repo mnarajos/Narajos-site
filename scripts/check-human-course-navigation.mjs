@@ -55,7 +55,7 @@ try {
     await heading.filter({ hasText: "Human cells and specialisation" }).waitFor();
     await main.locator('.crumb a[href="#unit/f170/a1"]').press("Enter");
     await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();
-    await topicActions.getByRole("link", { name: "Revise the topic", exact: true }).press("Enter");
+    await topicActions.getByRole("link", { name: "Revise the whole topic", exact: true }).press("Enter");
     await selected("Revise");
     await snapshot("revise");
     const question = main.locator(".k-question-paper");

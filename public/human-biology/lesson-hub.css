@@ -1,7 +1,10 @@
 /* Lesson hub (docs/learning-and-ui-standards.md): lesson boxes, icons, topic buttons and the "More:" line. */
 body.course-human-biology{--hub-paper:color-mix(in srgb,var(--ink,#1c2b39) 7%,#fff)}
-.hub-topic-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.hub-topic-actions .button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;font-size:.95rem}
+.hub-topic-actions{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 4px}
+.hub-topic-actions .button{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;font-size:.95rem;white-space:nowrap}
+/* On a phone the three share the width equally, with smaller icons, so they stay on one line. */
+@media (max-width:480px){.hub-topic-actions{gap:6px}.hub-topic-actions .button{flex:1 1 0;gap:5px;padding:8px 6px;font-size:.88rem}.hub-topic-actions .hub-icon-svg{width:18px;height:18px}}
+@media (max-width:350px){.hub-topic-actions .hub-icon-svg{display:none}}
 .hub-topic-actions small{display:block;font-size:.7rem;font-weight:600;color:var(--muted)}
 .hub-icon-svg{flex:none;width:24px;height:24px;color:var(--ink,#1c2b39)}
 .hub-group{margin:20px 0 6px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
