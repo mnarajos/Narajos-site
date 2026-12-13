@@ -97,8 +97,8 @@ try {
     assert.equal(await activeTier.innerText(), "Foundation");
     assert.equal(await higherMaterial.count(), 0);
     assert.equal(await page.getByRole("heading", {name: "Exam Technique", exact: true}).count(), 0);
-    await activate(main.getByText("Exam technique and skills", {exact: true}));
-    const extra = main.locator("details[open]").filter({hasText: "Exam technique and skills"});
+    await activate(main.getByText("Exam technique", {exact: true}));
+    const extra = main.locator("details[open]").filter({hasText: "Exam technique"});
     // Lesson hub: Flashcards and Mixed practice are buttons under the topic title.
     const topicActions = main.getByRole("navigation", {name: "Whole-topic revision"});
     await topicActions.getByRole("link", {name: "Flashcards", exact: true}).waitFor();
