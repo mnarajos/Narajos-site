@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','ctx2','osmchain'];
+const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','osmchain'];
 const immunityIds = new Set(['cellmed','humoral','vaccines']);
 const learnHref = id => immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
 const {server,base} = await servePublic();
@@ -16,9 +16,14 @@ try {
   await page.goto(app+'#topic-a2');
   const rendered = await page.locator('.concept-links a').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn') && a.getAttribute('href') !== '#theory-a2-osmosis').map(a => a.getAttribute('href')).sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
+  assert(await page.locator('.topic-exam-technique a[href="#lesson-a2-ctx2"]').count()>0,'mixed context questions remain in Exam technique');
+  await page.goto(app+'#lesson-a2-ctx2');
+  assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
+  await page.goto(app+'#topic-a2');
   for(const id of ids){
     const learn=learnHref(id), revise='#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor({state:'attached'});
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
