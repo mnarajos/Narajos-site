@@ -15,7 +15,9 @@ for(let i=1;i<=8;i++){
  assert(await p.locator('.stage').filter({has:p.getByRole('heading',{name:'Mixed revision'})}).count()>0);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 }
-await p.goto(base+'/alevel/#paper-p3');await p.locator('a[href="#topic-a2?paper=p3"]').click();
+// Paper 3 leads with the essay and the practicals; the Paper 1 and Paper 2 topics are in a fold-out.
+await p.goto(base+'/alevel/#paper-p3');assert(await p.getByRole('link',{name:/Essay skills/}).isVisible());assert.equal(await p.locator('details.paper-topics').evaluate(d=>d.open),false);
+await p.locator('details.paper-topics summary').press('Enter');await p.locator('a[href="#topic-a2?paper=p3"]').click();
 await p.locator('details.topic-content summary').press('Enter');await p.locator('details.topic-content a[href="#catchup-a2-prok"]').first().click();
 await p.locator('a[href="#topic-a2"]').first().click();await p.locator('details.topic-content').waitFor();
 await p.screenshot({path:`/tmp/alevel-paper3-topic-${width}.png`});

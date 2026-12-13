@@ -205,6 +205,8 @@ try{
   // A curated video shows the topic page's video icon and a short title; the older link with a name and arrow is gone.
   await page.goto(app+'#catchup-a2-active');const videoLink=page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Video: Co-transport/});await videoLink.waitFor();
   assert.equal(await videoLink.getAttribute('href'),'https://www.youtube.com/watch?v=zn9ypKnhQZA');assert.equal(await videoLink.locator('svg.lesson-more-icon').count(),1);
+  // Hovering over a link in the "More:" line names its icon, as on the topic page.
+  assert.equal(await videoLink.getAttribute('data-tip'),'Video');await videoLink.hover();assert.match(await videoLink.evaluate(el=>getComputedStyle(el,'::after').content),/Video/);
   assert.equal(await page.locator('main a.al-video').count(),0);assert.doesNotMatch(await page.locator('main').innerText(),/Miss Estruch/);
   assert.equal(await page.locator('main section.topic-flash').count(),0);
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');

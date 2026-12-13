@@ -40,9 +40,9 @@ try{
  const other=await browser.newPage({viewport:{width:390,height:850},reducedMotion:'reduce'});
  await other.goto(base+'/alevel/#topic-a1');await other.locator('main li.lesson-row').first().waitFor();
  assert.equal(await other.locator('details.topic-skills').count(),0,'Other topics follow the same rule');
- // The Paper 3 view of a topic keeps its skills section.
- await other.goto(base+'/alevel/#topic-a1?paper=p3');
- assert(await other.locator('.topic-skills a[href="#practice-dil"]').isVisible());
+ // The Paper 3 view of a topic follows the same rule.
+ await other.goto(base+'/alevel/#topic-a1?paper=p3');await other.locator('main details.topic-content').waitFor();
+ assert.equal(await other.locator('.topic-skills').count(),0);
  await other.goto(base+'/alevel/#catchup-a2-active');
  const cotransport=other.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/});
  assert.equal(await cotransport.getAttribute('href'),'/alevel/independent-practice/co-transport/');
