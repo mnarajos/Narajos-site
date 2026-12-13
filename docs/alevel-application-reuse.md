@@ -78,7 +78,7 @@ Decisions use the actual existing concept-route predicates and the tasks in the 
 | `p3e/wordp3` (16 entries) | practical/statistical interpretation | All source questions: terminology, complete causal statements, critique and written revision | Retain Exam technique/Exam Skills | Precision and evaluation benefit everyone. These teach response skills and should not fill a missing biological Challenge button. Preserve calculator/skills nesting and paper scope. |
 
 
-### Additional passage consolidation, proposed in the next stacked PR
+### Additional passage consolidation, proposed in stacked PR #654
 
 Nine more coherent passages now have one primary entrance: `a1/pass1` → `a1/enzymes`, `a3/pass3b` → `a3/phloem`, `a4/pass4` → `a4/selection`, `a5/pass5` → `a5/chemios`, and `a6/pass6` → `a6/synapse` as named lesson Challenge activities; `a2/pass2b`, `a3/pass3`, `a5/pass5b`, and `a7/pass7b` as Topic Challenge activities. The canonical URLs remain their original `#lesson-<topic>-<id>` routes. Those URLs are old-link aliases in place; the question objects, variant groups and progress keys are retained. Existing Challenge work is preserved.
 
