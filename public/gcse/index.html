@@ -473,6 +473,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script defer src="/assets/lesson-animation.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
+<link rel="stylesheet" href="/gcse/lesson-hub.css">
 </head>
 <body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -4759,11 +4760,17 @@ var GCSE_PRACTICAL_LEARNING = {
   21: {learn: ["infrared-evidence", 11]}
 };
 function reviseOnly(s){var r=String(s).split("; ").filter(function(x){return /^(Revise|this set)/.test(x);})[0];return r?r.replace(/^this set also/,"Revise also").replace(/([^.])$/,"$1."):s;}
+/* Lesson hub icons: the same drawings as A-level and Human Biology. */
+function hubIcon(kind){
+ var d={cards:'<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>',
+  revise:'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'}[kind];
+ return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+}
 function gcseRouteNav(path, current, available, reviseHref) {
   return '<nav class="learning-routes" aria-label="Learning routes">'+
     [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function([route,label]){
       var href=route==="revise"&&reviseHref?reviseHref:path+'?route='+route;
-      return '<a href="'+href+'"'+(route===current?' aria-current="page"':'')+'>'+label+
+      return '<a href="'+href+'" data-route-icon="'+route+'"'+(route===current?' aria-current="page"':'')+'>'+label+
         (available.includes(route)?'':'<small>In development</small>')+'</a>';
     }).join("")+'</nav>';
 }
@@ -6959,17 +6966,19 @@ function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+T.code+' '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
+ var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+T.code+' '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
  var path="#topic-"+t;
- h+=gcseRouteNav(path,route,["learn","revise"]);
+ /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
+    one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
+ if(route==="revise")route="learn";
+ if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'">'+hubIcon("revise")+'Mixed practice</a>':'')+'</nav>';
+ else h+=gcseRouteNav(path,route,["learn","revise"]);
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");
    if(pp?.ctx)h+='<p><a href="#lesson-'+pp.ctx.join("-")+'">Unfamiliar questions from '+esc(pp.name)+'</a></p>';
    return render(h,focus);
  }
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
- if(relatedPracticals.length)h+='<details class="topic-more-practice"><summary>Required practicals</summary><ul class="concepts">'+relatedPracticals.map(function(r){return rpItem(r);}).join("")+'</ul></details>';
- if(route==="revise")h+='<h2>Choose a question set</h2>';
  var concepts=availList(t),secondary=concepts.filter(examTechnique);
  var STN=["The Basics","Core Knowledge","Deeper Understanding","Application"],stages=[];
  concepts.filter(function(concept){return !examTechnique(concept);}).forEach(function(c){
@@ -6978,30 +6987,35 @@ function showTopic(t,focus,route="learn"){
  stages.forEach(function(list,d){if(!list)return;
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
-   var pairs=route==="learn"?gcseLearnPairs(t,c.id):[];
-   var inline=route==="learn"&&inlineGcseLearn(t,c);
-   var phys=true,physRevise=phys&&route==="learn"&&!pairs.length;
-   h+=(pairs.length||physRevise)?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3><span class="chev" aria-hidden="true">›</span></div>';
-   var ndp=phys?c.needs.filter(function(x){return avail(T.byId[x]);}):[];
-   h+='<p class="spec">'+qsFor(c).length+' questions'+(ndp.length?' · Builds on '+esc(names(t,ndp).join(", ")):'')+'</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
-   if(physRevise)h+='<div class="b1-routes">'+(inline?'<a class="btn" href="#subtopic-'+t+'-'+c.id+'?route=learn" aria-label="Learn: '+esc(c.title)+'">Learn</a>':'<a class="btn" href="/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse" aria-label="Learn: '+esc(c.title)+'">Learn</a>')+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
-   if(pairs.length){if(ADDITIONAL_GCSE_LEARN[t])h+='<p class="rel">Learn: '+esc(pairs.map(p=>p.title).join("; "))+'. Revise includes further questions on this lesson.</p>';if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
-    if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Revise also includes airways and carbon dioxide data.</p>';
-    if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Revise also includes further factors and rate calculations.</p>';
-    if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)h+='<p class="rel">'+esc(reviseOnly(pairs[0].scope))+'</p>';
-    if(t==="b3"&&B3_SCOPE[c.id])h+='<p class="rel">'+esc(reviseOnly(B3_SCOPE[c.id]))+'</p>';
-    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(pairs.length>1?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
-   var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
-   if(nd.length&&!phys)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
+   var pairs=gcseLearnPairs(t,c.id),inline=inlineGcseLearn(t,c);
+   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':'/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse';
+   var notes=[];
+   var ndp=c.needs.filter(function(x){return avail(T.byId[x]);});
+   if(ndp.length)notes.push('Builds on '+esc(names(t,ndp).join(", ")));
+   var lp=linkPaper(t,c.id);if(lp)notes.push(esc(linkNote(lp)));
+   if(pairs.length){
+    if(ADDITIONAL_GCSE_LEARN[t])notes.push('Learn: '+esc(pairs.map(p=>p.title).join("; "))+'. Revise includes further questions on this lesson.');
+    if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))notes.push('These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.');
+    if(t==="b2"&&c.id==="lungs")notes.push('Revise also includes airways and carbon dioxide data.');
+    if(t==="b2"&&c.id==="transpiration")notes.push('Revise also includes further factors and rate calculations.');
+    if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)notes.push(esc(reviseOnly(pairs[0].scope)));
+    if(t==="b3"&&B3_SCOPE[c.id])notes.push(esc(reviseOnly(B3_SCOPE[c.id])));
+   }
+   // A lesson with more than one Learn lesson: the box opens the first, and the others are named links inside it.
+   var others=pairs.slice(1).map(function(pair){var label=pair.label||pair.title;return '<a class="hub-row-also" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+esc(label)+'</a>';});
+   var firstLabel=pairs.length>1?(pairs[0].label||pairs[0].title):'';
+   h+='<li class="concept ready hub-row"><div class="chead"><h3><a class="hub-row-title" href="'+esc(learn)+'"'+(firstLabel?' aria-label="'+esc(c.title)+'. Learn: '+esc(firstLabel)+'"':'')+'>'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3></div>'+
+    '<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
+    (notes.length||others.length?'<p class="hub-row-notes">'+notes.map(function(n){return '<span>'+n+'</span>';}).join("")+(others.length?'<span class="hub-row-alsos">Also learn: '+others.join(" · ")+'</span>':'')+'</p>':'');
    h+='</li>';
   });
   h+='</ul></section>';
  });
 
- h+='<details class="topic-more-practice"><summary>More revision</summary>'+
+ h+='<section class="hub-topic-more" aria-labelledby="hub-more-h"><h2 id="hub-more-h">More for this topic</h2>';
+ if(relatedPracticals.length)h+='<details class="topic-more-practice"><summary>Required practicals</summary><ul class="concepts">'+relatedPracticals.map(function(r){return rpItem(r);}).join("")+'</ul></details>';
+ if(secondary.length||SKILLS.some(function(x){return x.t===t&&!(x.ht&&S.tier==="F");}))h+='<details class="topic-more-practice"><summary>Exam technique and skills</summary>'+
   '<ul class="gcse-teaching-links">'+
-  '<li><a href="#cards-'+t+'">Flashcards</a></li>'+
-  (pp?'<li><a href="#mix-'+pp.id+'-'+t+'">Mixed practice</a></li>':'')+
   secondary.map(function(c){
    return '<li><a href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</a></li>';
   }).join("")+'</ul>';
@@ -7009,10 +7023,16 @@ function showTopic(t,focus,route="learn"){
  if(sks.length)h+='<h3>Skills practice</h3><ul class="gcse-teaching-links">'+sks.map(function(x){
   return '<li><a href="#practice-'+x.id+'">'+esc(x.name)+(x.ht?htBadge():"")+'</a></li>';
  }).join("")+'</ul>';
- h+='</details>';
+ if(secondary.length||sks.length)h+='</details>';
+ h+='</section>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
 }
+
+document.addEventListener("click",function(e){
+ var row=e.target.closest&&e.target.closest(".hub-row");if(!row||e.target.closest("a,button"))return;
+ var title=row.querySelector(".hub-row-title");if(title)title.click();
+});
 
 /* ---------- Lesson ---------- */
 /* Lesson order: recall first, then applying and data, then exam-style answers; free text last */
