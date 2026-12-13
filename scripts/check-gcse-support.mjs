@@ -38,7 +38,7 @@ try {
   const hint = () => page.getByRole('button', {name:'Hint', exact:true});
   const help = () => page.getByRole('button', {name:'Show answer', exact:true});
   const checkChloroplastLookup = async allowed => {
-    await page.getByRole('button', {name:'Word help', exact:true}).press('Enter');
+    await page.getByRole('button', {name:'Glossary', exact:true}).press('Enter');
     const panel = page.locator('dialog.vocabulary-panel[open]');
     await panel.getByRole('searchbox', {name:'Find a science term'}).fill('chloroplast');
     assert.equal(await panel.getByRole('button', {name:'Chloroplast', exact:true}).count(), allowed ? 1 : 0, 'Answer-bearing word help follows assessment state');

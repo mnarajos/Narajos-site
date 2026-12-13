@@ -33,7 +33,7 @@ const errors = [];
 
 const trigger = (page, id) => page.locator(`main button.context-vocabulary-term[data-vocabulary-term="${id}"]`);
 const panel = page => page.locator("dialog.vocabulary-panel[open]");
-const wordHelp = page => page.getByRole("button", { name: "Word help", exact: true });
+const wordHelp = page => page.getByRole("button", { name: "Glossary", exact: true });
 const closeHelp = page => panel(page).getByRole("button", { name: "Close word help" });
 const moreHelp = page => panel(page).getByRole("checkbox", { name: "More word help" });
 const search = page => panel(page).getByRole("searchbox", { name: "Find a biology term" });
