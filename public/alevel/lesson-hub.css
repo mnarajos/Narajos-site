@@ -25,7 +25,8 @@ ul.concepts:has(> .lesson-row){display:grid;grid-template-columns:minmax(0,1fr);
 .lesson-icon,.lesson-icon-slot{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;color:var(--ink);border-radius:.4rem}
 a.lesson-icon:hover,a.lesson-icon:focus-visible{background:var(--acc-soft,transparent);outline:2px solid var(--acc);outline-offset:0}
 /* The name appears at once on hover or keyboard focus. */
-.lesson-icon[data-tip]:hover::after,a.lesson-icon[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:5;left:0;top:calc(100% + 4px);padding:.2rem .5rem;border-radius:.35rem;background:var(--ink);color:var(--card);font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none}
+.lesson-more a[data-tip]{position:relative}
+.lesson-more a[data-tip]:hover::after,.lesson-more a[data-tip]:focus-visible::after,.lesson-icon[data-tip]:hover::after,a.lesson-icon[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:5;left:0;top:calc(100% + 4px);padding:.2rem .5rem;border-radius:.35rem;background:var(--ink);color:var(--card);font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none}
 .lesson-icon svg,.lesson-more-icon{display:block;width:24px;height:24px;flex:none}
 .lesson-more-icon{margin-right:.35rem;color:var(--ink)}
 .lesson-more .lesson-more-icon{width:28px;height:28px;margin-right:.4rem}

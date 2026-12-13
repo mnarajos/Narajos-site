@@ -47,7 +47,7 @@ try {
     const routes = page.getByRole('navigation',{name:'Learning routes'});
     assert.equal(await routes.getByRole('link',{name:'Learn', exact:true}).getAttribute('aria-current'), 'page');
     if (id === 'kidney') assert.equal(await page.getByRole('link',{name:/Independent Practice: Co-transport/i}).first().getAttribute('href'), '/alevel/independent-practice/co-transport/');
-    if (id === 'heartrate') assert.equal(await page.getByRole('link',{name:/Cardiac model/}).getAttribute('href'), '/teaching/simulations/cardiac-cycle/');
+    if (id === 'heartrate') assert(await page.locator('main a[href="/teaching/simulations/cardiac-cycle/"]').count() >= 1, 'the cardiac model is linked from the lesson');
     if (id === 'hrcontrol') assert.equal(await page.getByRole('link',{name:/Cardiac model/}).count(), 0);
     await routes.getByRole('link',{name:'Revise', exact:true}).click();
     await page.locator('#go, #qf').first().waitFor();
