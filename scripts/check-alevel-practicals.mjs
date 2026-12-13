@@ -48,7 +48,8 @@ try {
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
       await page.getByRole("link", { name: index === 2 ? "Osmosis theory" : index === 3 ? "Review membrane structure and permeability" : "Review key ideas", exact: true }).click();
-      const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : "Explore the practical", exact: true });
+      // On Topic 2 Learn pages the practical link is in the "More for this lesson" line.
+      const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : /^(Explore the practical|Required practical \d+)$/ }).first();
       await returnLink.waitFor();
       const learnHash = index === 2 ? "#theory-a2-osmosis" : "#catchup-" + concept;
       assert.equal(new URL(page.url()).hash, learnHash);

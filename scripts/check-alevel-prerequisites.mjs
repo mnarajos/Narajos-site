@@ -16,6 +16,9 @@ try {
   for(let topic=1;topic<=8;topic++) {
    await page.goto(base+'/alevel/#topic-a'+topic);
    const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
+   // Lesson hub pilot (Topic 2): lessons run in specification order, so the separate prerequisite list is not shown.
+   // Its questions still open from their own addresses, tested below.
+   if(topic===2){await page.locator('main .topic-more').waitFor();assert.equal(await disclosure.count(),0);continue;}
    assert.equal(await disclosure.count(),1);
    const summary=disclosure.locator('summary'); await summary.focus(); await page.keyboard.press('Enter');
    assert.equal(await disclosure.getAttribute('open'),'');
@@ -38,15 +41,18 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    }
   }
-  assert.equal(total,44);
-  await page.goto(base+'/alevel/#topic-a2');
+  assert.equal(total,34);
+  // The Topic 2 pilot page, with its lesson rows, passes the same accessibility rules.
+  await page.goto(base+'/alevel/#topic-a2');await page.locator('main .topic-more').waitFor();
+  await page.addScriptTag({content:axe.source});
+  assert.deepEqual(await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id)),[]);
+  await page.goto(base+'/alevel/#topic-a3');
   const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
   await disclosure.locator('summary').focus();await page.keyboard.press('Enter');
   await page.addScriptTag({content:axe.source});
   const topicViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
   assert.deepEqual(topicViolations,[]);
-  const link=disclosure.locator('a[href="#lesson-a2-euk?task=prerequisite-1"]');
-  await link.focus(); await page.keyboard.press('Enter');
+  await page.goto(base+'/alevel/#lesson-a2-euk?task=prerequisite-1');
   await page.getByText('From GCSE: which part of a cell contains the genetic material?',{exact:true}).waitFor();
   await page.addScriptTag({content:axe.source});
   const questionViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
@@ -91,5 +97,5 @@ try {
   assert.match(await page.locator('#qf legend').innerText(),/inner mitochondrial membrane leaky to protons/i);
   assert.deepEqual(errors,[]);await page.close();
  }
- console.log('All 44 optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/375/1280 px.');
+ console.log('All 34 listed optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/375/1280 px.');
 } finally {await browser.close();server.close();}

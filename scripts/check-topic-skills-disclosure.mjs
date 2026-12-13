@@ -46,8 +46,8 @@ try{
  await otherSkills.locator('summary').press('Enter');
  assert(await otherSkills.getByRole('link').first().isVisible());
  await other.goto(base+'/alevel/#catchup-a2-active');
- const cotransport=other.getByRole('link',{name:'Independent Practice: Co-transport',exact:true}).first();
- assert.equal((await cotransport.innerText()).trim(),'Independent Practice');
+ // Lesson hub pilot: Independent Practice sits in the "More for this lesson" line under the route tabs.
+ const cotransport=other.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/});
  assert.equal(await cotransport.getAttribute('href'),'/alevel/independent-practice/co-transport/');
  await other.close();
  const enlarged=await browser.newPage({viewport:{width:640,height:850}});
