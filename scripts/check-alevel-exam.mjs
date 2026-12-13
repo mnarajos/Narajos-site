@@ -22,7 +22,7 @@ export async function checkExistingRoutes(browser, base) {
       assert(await page.locator("html").evaluate(el => el.classList.contains("big")));
       await route("exam");
       await main.getByRole("heading", { name: "Exam Skills", exact: true }).waitFor();
-      assert.equal(await main.locator(".al-catalogue-row").count(), 18);
+      assert.equal(await main.locator(".al-catalogue-row").count(), 21);
       assert.equal(await main.locator('.al-catalogue-row[href="#exam-essaywriting"]').count(),1,'global Exam Skills includes Paper 3 essay writing');
       await route("lesson-a1-monopoly");
       await main.locator(".ltop").waitFor();
