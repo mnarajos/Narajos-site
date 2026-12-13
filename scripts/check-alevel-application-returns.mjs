@@ -11,7 +11,7 @@ try{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   for(const [topic,id] of passages){
    await page.goto(base+`/alevel/#lesson-${topic}-${id}`);
-   await page.locator('#go').click();
+   await page.locator('#qf').waitFor();
    const choice=page.locator('#qf input[type="radio"]').first();
    await choice.check();const selected=await choice.inputValue();
    await page.locator('.q-reteach').click();

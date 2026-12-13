@@ -29,6 +29,7 @@ for(const [topic,passage] of [['a1','pass1'],['a1','pass1b'],['a2','pass2'],['a2
  await p.goto(base+`/alevel/#topic-${topic}?paper=p3`);
  assert.equal(await p.locator(`.topic-challenge-activities a[href="#lesson-${topic}-${passage}"]`).count(),1);
  await p.goto(base+`/alevel/#lesson-${topic}-${passage}`);
- assert(await p.getByText('Read the passage',{exact:false}).count()>0);
+ await p.locator('#qf').waitFor();
+ assert(await p.locator('#psg ol li').count()>0,'The passage remains available beside its questions');
 }
 await p.close();}console.log('All eight paper-scoped topic layouts, direct entry and Learn return passed at320/1280.');}finally{await browser.close();server.close();}
