@@ -66,7 +66,7 @@ try {
       assert.deepEqual(writtenChecks.map(x=>x.id),['learn-transfer','challenge-change','challenge-vaccines','challenge-signal']);
       assert(writtenChecks.every(x=>x.criteria.length<140 && x.model.length>x.criteria.length),'each written task has concise criteria and a fuller model');
       assert(await pilot.getByRole('img',{name:/antigen-presenting cell displays a foreign antigen/i}).isVisible(),'existing antigen-presentation figure reused');
-      const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>{const r=document.createRange();r.selectNodeContents(x);const b=x.getBoundingClientRect();return {text:x.textContent.trim(),width:b.width,height:b.height,lines:new Set([...r.getClientRects()].filter(q=>q.width>0).map(q=>Math.round(q.bottom/8))).size,clipped:x.scrollWidth>x.clientWidth+1};}));
+      const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>{const r=document.createRange();r.selectNodeContents(x);const b=x.getBoundingClientRect();return {text:x.textContent.trim(),width:b.width,height:b.height,lines:[...r.getClientRects()].filter(q=>q.width>0).reduce((o,q)=>q.top>=o.bottom-2?{n:o.n+1,bottom:q.bottom}:{n:o.n,bottom:Math.max(o.bottom,q.bottom)},{n:0,bottom:-1e9}).n,clipped:x.scrollWidth>x.clientWidth+1};}));
       assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);
       assert(routes.every(x=>x.lines===1&&x.height>=44&&!x.clipped),'route labels fit on one line');
       assert(Math.max(...routes.map(x=>x.width))-Math.min(...routes.map(x=>x.width))<2,'route choices are equal width');

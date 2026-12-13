@@ -76,6 +76,7 @@ try{
   // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
   const flash=page.locator('main section.topic-flash');
   assert.deepEqual(await flash.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+a.getAttribute('href'))),['Flashcards>#cards-a2','Two-minute round>#quick-a2']);
+  assert.equal(await flash.locator('a svg.lesson-more-icon').count(),2,'Flashcards and Two-minute round each carry an icon');
   assert(await flash.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('main section.stage'))&Node.DOCUMENT_POSITION_FOLLOWING)),'flashcards come before the lessons');
   assert((await flash.locator('a').evaluateAll(list=>list.map(a=>a.getBoundingClientRect().height))).every(h=>h>=44&&h<=60),'flashcard buttons are compact');
   assert.equal(await page.locator('main a[href="#cards-a2"]').count(),1);
@@ -157,7 +158,7 @@ try{
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
   assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');
-  assert.equal(await lessonMore.locator('a').count(),1);
+  assert.equal(await lessonMore.locator('a').count(),2);
   assert.equal(await lessonMore.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
   assert(await lessonMore.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
   assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').count(),3,'the three route tabs stay');
@@ -173,13 +174,18 @@ try{
   await page.goto(app+'#catchup-a2-membrane');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Required practical 4'}).getAttribute('href'),'#practical-4');
   assert.equal(await visibleCount(page,'main a[href="#practical-4"]'),1);assert.equal(await page.locator('.lesson-next').count(),0);
-  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Open simulation'}).getAttribute('href'),'/alevel/beetroot/');
+  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/beetroot/');
   // A maths skill is reached from the lesson that uses it.
   await page.goto(app+'#catchup-a2-micro');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
-  assert.equal(await stepMore.getByRole('link',{name:/^Video: the humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');
+  assert.equal(await stepMore.getByRole('link',{name:/^Video: Humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');
+  // A curated video shows the topic page's video icon and a short title; the older link with a name and arrow is gone.
+  await page.goto(app+'#catchup-a2-active');const videoLink=page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Video: Co-transport/});await videoLink.waitFor();
+  assert.equal(await videoLink.getAttribute('href'),'https://www.youtube.com/watch?v=zn9ypKnhQZA');assert.equal(await videoLink.locator('svg.lesson-more-icon').count(),1);
+  assert.equal(await page.locator('main a.al-video').count(),0);assert.doesNotMatch(await page.locator('main').innerText(),/Miss Estruch/);
+  assert.equal(await page.locator('main section.topic-flash').count(),0);
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');
   await page.waitForFunction(()=>document.querySelectorAll('main .lesson-more').length===1);
   assert.equal(await stepMore.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');

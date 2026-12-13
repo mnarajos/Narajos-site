@@ -9,9 +9,9 @@
  /* Independent Practice and required practical for each lesson, where one exists. */
  var EXTRAS={a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
-  active:{video:true,practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
-  phago:{video:true},
-  cellmed:{video:{id:"VtMguo7P_k0",name:"the cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"the humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
+  active:{video:{id:"zn9ypKnhQZA",name:"Co-transport"},practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
+  phago:{video:{id:"GTbqp5La8ls",name:"Phagocytosis"}},
+  cellmed:{video:{id:"VtMguo7P_k0",name:"Cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"Humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   micro:{skill:{id:"magu",name:"Magnification and units"}},
@@ -55,8 +55,8 @@
   practice:["Independent Practice",'<path d="M3.5 21h9"/><path d="M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z" fill="#8a63d2"/><path d="M16.2 6.2l3 3"/>'],
   practical:["Required practical",'<path d="M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z" fill="var(--icon-paper)"/><path d="M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z" fill="#2fa7a0" stroke="none"/>'],
   skill:["Maths skill",'<rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="var(--icon-paper)"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="#57b86b"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.2"/>'],
-  learn:["Learn",'<path d="M12 5.2C10.6 3.4 7.6 3.6 6.6 5.6 4.4 6 3.4 8.4 4.6 10.2c-1.4 1.6-.8 4.2 1.2 4.9.2 2.3 2.8 3.5 4.6 2.2.6-.4 1.2-.9 1.6-1.6z" fill="#f29bb0"/><path d="M12 5.2c1.4-1.8 4.4-1.6 5.4.4 2.2.4 3.2 2.8 2 4.6 1.4 1.6.8 4.2-1.2 4.9-.2 2.3-2.8 3.5-4.6 2.2-.6-.4-1.2-.9-1.6-1.6z" fill="#f29bb0"/><path d="M12 5.2v10.5"/>'],
-  revise:["Revise",'<path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9" stroke="#1f9d8f" stroke-width="2.2"/><path d="M17.9 3.6v3.7h-3.7M6.1 20.4v-3.7h3.7" stroke="#1f9d8f" stroke-width="2.2"/>'],
+  learn:["Learn",'<path d="M11.900 5.100C10.800 3.300 8 3.200 6.900 5c-2 .2-3.200 2.100-2.600 3.900-1.700 1.200-1.800 3.800-.1 5 -.3 2 1.300 3.700 3.200 3.500 1 1.700 3.500 1.800 4.500.2z" fill="#f08aa6"/><path d="M12.100 5.100C13.200 3.300 16 3.200 17.100 5c2 .2 3.200 2.100 2.600 3.900 1.700 1.200 1.800 3.800.1 5 .3 2-1.300 3.700-3.200 3.500-1 1.700-3.500 1.800-4.500.2z" fill="#f08aa6"/><path d="M12 5v12.700M6.800 8.300c1.300-.3 2.300.3 2.700 1.400M5.300 12.400c1.400.2 2.600-.3 3.300-1.300M8.600 15.400c.2-1 .900-1.700 1.900-1.900M17.200 8.300c-1.300-.3-2.300.3-2.700 1.400M18.700 12.400c-1.400.2-2.600-.3-3.300-1.300M15.400 15.400c-.2-1-.9-1.700-1.900-1.900" stroke-width="1.200"/><path d="M12 17.700v2.800" />'],
+  revise:["Revise",'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'],
   video:["Video",'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="var(--icon-paper)"/><path d="M10 8.8l5.2 3.2-5.2 3.2z" fill="#d94f4f"/>'],
   simulation:["Simulation",'<rect x="2.5" y="3.5" width="19" height="17" rx="2.5" fill="var(--icon-paper)"/><path d="M6 9h12M6 15h12"/><circle cx="9.5" cy="9" r="2.4" fill="#3b82c4"/><circle cx="14.8" cy="15" r="2.4" fill="#3b82c4"/>']
  };
@@ -105,6 +105,7 @@
     (maths skills and exam skills together). Each maths skill is also linked from the lesson that uses it. */
  var MORE_NOTES={"Skills":"Maths skills and exam skills for this topic","More revision":"Exam traps, unfamiliar contexts and passages"};
  var FLASH_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3.5" width="13" height="13" rx="2" fill="#f2c94c"/><rect x="3.5" y="7.5" width="13" height="13" rx="2" fill="var(--icon-paper)"/><path d="M7 12h6M7 15.5h3.5"/></svg>';
+ var QUICK_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v3.2c0 2 4 3.6 4 5.3s-4 3.3-4 5.3v3.2h8v-3.2c0-2-4-3.6-4-5.3s4-3.3 4-5.3V3.5z" fill="var(--icon-paper)"/><path d="M9.6 7.6h4.8c-.5 1.3-2.4 2.3-2.4 3.4 0-1.100-1.900-2.100-2.400-3.400z" fill="#e0a526" stroke="none"/><path d="M9.300 19.300c.3-1.500 1.700-2.300 2.700-3 1 .7 2.400 1.500 2.700 3z" fill="#e0a526" stroke="none"/></svg>';
  function summaryText(d){var s=d.querySelector("summary");return s?s.firstChild.textContent.trim():"";}
  function arrangeTopic(main){
   var m=/^#topic-([a-z0-9]+)$/.exec(location.hash);if(!m||!active(m[1])||main.querySelector(".topic-more"))return;
@@ -117,7 +118,7 @@
    var count=(/\((\d+)\)/.exec(start.textContent)||[])[1];
    line.insertAdjacentHTML("afterend",'<section class="topic-flash" aria-labelledby="stfc">'+
     '<a class="btn" href="'+esc(start.getAttribute("href"))+'" title="Key words from the whole topic'+(count?" ("+count+" cards)":"")+'">'+FLASH_ICON+'Flashcards</a>'+
-    (quick?'<a class="btn" href="'+esc(quick.getAttribute("href"))+'" title="10 key words from this topic, against the clock">Two-minute round</a>':'')+'</section>');
+    (quick?'<a class="btn" href="'+esc(quick.getAttribute("href"))+'" title="10 key words from this topic, against the clock">'+QUICK_ICON+'Two-minute round</a>':'')+'</section>');
    /* The original heading moves with the buttons, so "Jump to… Flashcards" still lands here. */
    var heading=cards.querySelector("#stfc");
    if(heading){heading.classList.add("sr-only");heading.tabIndex=-1;main.querySelector(".topic-flash").prepend(heading);}
@@ -167,7 +168,7 @@
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.model)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.simulation||x.video)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
@@ -175,13 +176,13 @@
   var links=[];
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
-  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Open simulation</a>');
-  /* These two step-by-step Learn pages do not show their video themselves, so it is linked here. */
-  if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'Video: '+esc(x.video.name)+' <span class="sr-only">(Miss Estruch, opens YouTube in a new tab)</span></a>');
-  if(x.model)links.push('<a class="al-quiet-link" href="'+esc(x.model.href)+'">'+moreIcon("simulation")+esc(x.model.link)+'</a>');
-  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'Maths skill: '+esc(x.skill.name)+'</a>');
+  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Simulation</a>');
+  /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
+  if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer" title="Opens YouTube in a new tab">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
+  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(x.skill.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
+  if(x.video&&x.video.id)main.querySelectorAll("ul.al-extra-links a.al-video").forEach(function(a){var li=a.closest("li"),ul=a.closest("ul");li.remove();if(!ul.children.length)ul.remove();});
   var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
   if(same.length)main.querySelectorAll(same.join(",")).forEach(function(a){
    if(a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
