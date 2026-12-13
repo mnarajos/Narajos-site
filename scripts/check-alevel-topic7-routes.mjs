@@ -4,13 +4,18 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 await checkTopic({
   topic:'a7',
   concepts:'genterms codom sexlink dihybrid linkage epistasis chisq genepool hweq hardy pedigree varsel speciation ecosys interact fieldwork mrrc succession conserve'.split(' '),
-  mixed:['traps7','ctx7'], passages:['pass7b'],
+  mixed:['traps7','ctx7'], passages:[],
   targets:[
     ['#exam-hardy',/Hardy/], ['#exam-dihybrid',/Derive gametes and crosses/i], ['#practice-hw',/Hardy/],
     ['#practice-gratio',/ratio|probabilit/i], ['#practice-mrr',/recapture/i],
     ['#practical-12',/fieldwork|sampling|investigation/i], ['#practical-12-simulation',/fieldwork|sampling|investigation/i]
   ]
 }, async (p, course, width) => {
+  await p.goto(course + '#topic-a7');
+  assert.equal(await p.locator('.topic-exam-technique a[href="#lesson-a7-pass7b"]').count(),0,'rabbits have no duplicate Exam technique row');
+  assert.equal(await p.locator('.topic-challenge-activities a[href="#lesson-a7-pass7b"]').count(),1,'rabbits are a Topic Challenge activity');
+  await p.goto(course+'#lesson-a7-pass7b');
+  assert.match(await p.locator('#psg summary').innerText(),/rabbits and myxomatosis/i,'old passage URL opens maintained content');
   await p.goto(course + '#topic-a7');
   assert.equal(await p.locator('.topic-exam-technique a[href="#lesson-a7-pass7"]').count(),0,'squirrels have no duplicate Exam technique row');
   assert.equal(await p.locator('.concept-links a[href="#lesson-a7-pass7"]').count(),1,'squirrels are a named conservation Challenge activity');

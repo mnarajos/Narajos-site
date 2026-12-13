@@ -54,12 +54,17 @@ try {
     assert.equal(new URL(page.url()).hash, revise);
     await page.goto(topic);
   }
-  for (const id of ['ctx6','traps6','pass6']) {
+  for (const id of ['ctx6','traps6']) {
     await page.locator('.topic-exam-technique > summary').press('Enter');
     await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
     await page.goto(topic);
   }
+  await page.goto(topic);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6"]').count(),0,'botulinum has no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6"]').count(),1,'botulinum is a named synapse Challenge activity');
+  await page.goto(course+'#lesson-a6-pass6');
+  assert.match(await page.locator('#psg summary').innerText(),/botulinum toxin/i,'old passage URL opens maintained content');
   await page.goto(topic);
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6b"]').count(),0,'flytrap has no duplicate Exam technique row');
   assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');

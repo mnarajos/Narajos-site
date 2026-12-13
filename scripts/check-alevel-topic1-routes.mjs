@@ -31,19 +31,11 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct question entry`);
     await page.goto(base+'/alevel/#topic-a1');
   }
-  for (const [id,title] of [['pass1','Lactose intolerance']]) {
-    const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a1-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage activity remains available`);
-    assert.equal(await card.locator(`.concept-links a[href="#catchup-a1-${id}"]`).count(),1,`${id}: existing reading guidance remains accessible`);
-    await page.goto(base+'/alevel/#catchup-a1-'+id);
-    assert.match(await page.locator('main').innerText(),/read the whole passage once/i,`${id}: reading guidance`);
-    assert.equal(await page.getByRole('link',{name:'Start questions'}).getAttribute('href'),`#lesson-a1-${id}`);
-    await page.goto(base+'/alevel/#lesson-a1-'+id);
-    assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: matching passage opens`);
-    await page.locator('#go').click();
-    assert(await page.locator('#qf').count(),`${id}: questions start`);
-    await page.goto(base+'/alevel/#topic-a1');
-  }
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a1-pass1"]').count(),0,'lactose has no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a1-pass1"]').count(),1,'lactose is a named enzyme Challenge activity');
+  await page.goto(base+'/alevel/#lesson-a1-pass1');
+  assert.match(await page.locator('#psg summary').innerText(),/lactose intolerance/i,'old lactose URL opens maintained content');
+  await page.goto(base+'/alevel/#topic-a1');
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a1-pass1b"]').count(),0,'spider silk is not listed twice');
   assert.equal(await page.locator('.concept-links a[href="#lesson-a1-pass1b"]').count(),1,'spider silk is a named proteins Challenge activity');
   await page.goto(base+'/alevel/#lesson-a1-pass1b');

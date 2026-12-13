@@ -19,7 +19,7 @@ await p.locator('details.topic-content summary').press('Enter');await p.locator(
 await p.locator('a[href="#topic-a2"]').first().click();await p.locator('details.topic-content').waitFor();
 await p.screenshot({path:`/tmp/alevel-paper3-topic-${width}.png`});
 await p.goto(base+'/alevel/#topics');await p.locator('a[href="#topic-a2"]').click();await p.locator('details.topic-content').waitFor({state:'detached'});assert.equal(await p.locator('details.topic-content').count(),0);
-for(const [topic,passage] of [['a1','pass1b'],['a2','pass2'],['a4','pass4b'],['a6','pass6b'],['a7','pass7']]){
+for(const [topic,passage] of [['a1','pass1'],['a1','pass1b'],['a2','pass2'],['a2','pass2b'],['a3','pass3'],['a3','pass3b'],['a4','pass4'],['a4','pass4b'],['a5','pass5'],['a5','pass5b'],['a6','pass6'],['a6','pass6b'],['a7','pass7'],['a7','pass7b']]){
  await p.goto(base+`/alevel/#topic-${topic}?paper=p${topic==='a1'||topic==='a2'||topic==='a4'?1:2}`);
  assert.equal(await p.locator(`.topic-exam-technique a[href="#lesson-${topic}-${passage}"]`).count(),0);
  assert.equal(await p.locator(`a[href="#lesson-${topic}-${passage}"]`).count(),1);

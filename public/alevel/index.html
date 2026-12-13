@@ -6956,12 +6956,23 @@ function examTechniqueSet(c){
 // Keep their original lesson routes and question IDs for bookmarks and progress.
 var applicationChallengePassages={
  'a1-proteins':['pass1b','Spider silk'],
+ 'a1-enzymes':['pass1','Lactose intolerance'],
  'a2-active':['pass2','Cholera and oral rehydration'],
+ 'a3-phloem':['pass3b','Aphid sap evidence'],
  'a4-taxonomy':['pass4b','Red panda classification'],
+ 'a4-selection':['pass4','Beaks and drought'],
+ 'a5-chemios':['pass5','Bacterial membrane leak'],
  'a6-summation':['pass6b','Venus flytrap'],
+ 'a6-synapse':['pass6','Synaptic treatment'],
  'a7-conserve':['pass7','Red and grey squirrels']
 };
-var transferredPassageIds=new Set(Object.values(applicationChallengePassages).map(function(x){return x[0];}));
+var topicChallengePassages={
+ a2:[['pass2b','Phage therapy and infection']],
+ a3:[['pass3','Geese and oxygen transport']],
+ a5:[['pass5b','Carbon supply and productivity']],
+ a7:[['pass7b','Rabbits and myxomatosis']]
+};
+var transferredPassageIds=new Set(Object.values(applicationChallengePassages).map(function(x){return x[0];}).concat(Object.values(topicChallengePassages).flat().map(function(x){return x[0];})));
 function subtopicHasRoutes(t,c){
  return /^a[1-8]$/.test(t)&&c&&!c.passage&&!c.practiceLabel&&!examTechniqueSet(c)&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c));
 }
@@ -7179,6 +7190,12 @@ function showTopic(t,focus,paper){
   if(/^a[1-8]$/.test(t)&&(d===4||d===5))examHTML+=h;else coreHTML+=h;h=beforeStage;
  });
  if(/^a[1-8]$/.test(t)){
+  var topicAlternatives=topicChallengePassages[t]||[];
+  if(topicAlternatives.length){
+   var topicChallengeHTML='<section class="stage topic-challenge-activities"><h2>Topic Challenge activities</h2><ul class="rows">'+topicAlternatives.map(function(entry){return rowA('#lesson-'+t+'-'+entry[0],entry[1]);}).join('')+'</ul></section>';
+   if(applicationFirst)examHTML=topicChallengeHTML+examHTML;
+   else coreHTML+=topicChallengeHTML;
+  }
   if(applicationFirst){
    var topicPassages=Object.entries(applicationChallengePassages).filter(function(entry){return entry[0].startsWith(t+'-');});
    if(topicPassages.length)examHTML='<section class="stage topic-challenge-activities"><h2>Lesson Challenge activities</h2><ul class="rows">'+topicPassages.map(function(entry){return rowA('#lesson-'+t+'-'+entry[1][0],entry[1][1],T.byId[entry[0].slice(t.length+1)].title);}).join('')+'</ul></section>'+examHTML;
