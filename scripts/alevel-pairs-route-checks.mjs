@@ -15,7 +15,7 @@ export async function checkTopic({topic, concepts, mixed, passages, targets, lea
     page.on('pageerror', error => errors.push(error.message));
     const revealCard = async card => {
       await card.waitFor({state:'attached'});
-      const group = page.locator('details.topic-revision-options').filter({has:card});
+      const group = page.locator('details.topic-revision-options, details.topic-exam-technique').filter({has:card});
       if (await group.count() && (await group.getAttribute('open')) === null) {
         await group.locator(':scope > summary').press('Enter');
       }

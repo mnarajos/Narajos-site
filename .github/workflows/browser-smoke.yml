@@ -30,6 +30,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check Human Biology skin contrast in dark and light
         run: node scripts/check-human-biology-skin.mjs
@@ -46,6 +48,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check A-level, GCSE and KS3 skin contrast in dark and light
         run: node scripts/check-course-skins.mjs
@@ -62,6 +66,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
@@ -90,6 +96,7 @@ jobs:
           node scripts/check-alevel-immunity-precision.mjs
           node scripts/check-alevel-support-layout.mjs
           node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-lesson-hub.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
@@ -193,7 +200,10 @@ jobs:
           node scripts/check-membrane-pilot.mjs
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
-        run: node scripts/check-alevel-course-navigation.mjs
+        run: |
+          node scripts/check-alevel-course-navigation.mjs
+          node scripts/check-alevel-paper-topic-layout.mjs
+          node scripts/check-alevel-application-returns.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs
@@ -365,6 +375,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
@@ -410,6 +422,8 @@ jobs:
       - name: Install browser and test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test RP11 glucose calibration simulation
         run: node scripts/check-rp11-simulation.mjs ${{ matrix.engine }}
@@ -437,6 +451,8 @@ jobs:
       - name: Install browser and audit runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Test A-level independent paper practice
         run: node scripts/check-alevel-paper-practice.mjs chromium
@@ -468,6 +484,8 @@ jobs:
       - name: Install the browser
         run: |
           npm install --no-save playwright@1.56.1
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public

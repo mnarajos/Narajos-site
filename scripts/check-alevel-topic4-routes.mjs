@@ -27,17 +27,20 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct question entry`);
     await page.goto(app+'#topic-a4');
   }
-  for(const id of ['pass4','pass4b']){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a4-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage`);
-    assert.equal(await card.locator(`a[href="#catchup-a4-${id}"]`).count(),1,`${id}: existing guidance`);
-    await page.goto(app+'#catchup-a4-'+id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
-    await page.goto(app+'#lesson-a4-'+id);
-    assert(await page.locator('#go, #qf').count(),`${id}: passage entry`);
-    await page.goto(app+'#topic-a4');
-  }
-  for(const id of ['traps4','linkp1','wordp1','ctx4']){
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a4-pass4"]').count(),0,'beaks have no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a4-pass4"]').count(),1,'beaks are a named selection Challenge activity');
+  await page.goto(app+'#lesson-a4-pass4');
+  assert.match(await page.locator('#psg summary').innerText(),/beaks and drought/i,'old passage URL opens maintained content');
+  await page.goto(app+'#topic-a4');
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a4-pass4b"]').count(),0,'red panda has no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a4-pass4b"]').count(),1,'red panda is a named classification Challenge activity');
+  await page.goto(app+'#lesson-a4-pass4b');
+  assert.match(await page.locator('#psg summary').innerText(),/red panda/i,'old passage URL opens maintained content');
+  await page.goto(app+'#topic-a4');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a4-linkp1"]').count(),1,'linking ideas has one Topic Challenge entrance');
+  await page.goto(app+'#lesson-a4-linkp1');
+  assert(await page.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
+  for(const id of ['traps4','ctx4']){
     await page.goto(app+'#topic-a4');
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a4-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: mixed practice remains directly accessible`);

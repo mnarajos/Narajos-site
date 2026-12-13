@@ -54,12 +54,22 @@ try {
     assert.equal(new URL(page.url()).hash, revise);
     await page.goto(topic);
   }
-  for (const id of ['ctx6','traps6','pass6','pass6b']) {
-    await page.locator('.topic-revision-options > summary').press('Enter');
+  for (const id of ['ctx6','traps6']) {
+    assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a6-' + id + '"]').count()>0);
     await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
     await page.goto(topic);
   }
+  await page.goto(topic);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6"]').count(),0,'botulinum has no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6"]').count(),1,'botulinum is a named synapse Challenge activity');
+  await page.goto(course+'#lesson-a6-pass6');
+  assert.match(await page.locator('#psg summary').innerText(),/botulinum toxin/i,'old passage URL opens maintained content');
+  await page.goto(topic);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6b"]').count(),0,'flytrap has no duplicate Exam technique row');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');
+  await page.goto(course+'#lesson-a6-pass6b');
+  assert.match(await page.locator('#psg summary').innerText(),/Venus flytrap/i,'old passage URL opens maintained content');
   for (const [hash, evidence] of [
     ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
     ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],
