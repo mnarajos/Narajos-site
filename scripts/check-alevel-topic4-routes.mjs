@@ -11,15 +11,15 @@ try {
   const page=await browser.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a4');
-  const rendered=await page.locator('.concept-links a[href^="#catchup-a4-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a4-'.length)).sort());
+  const rendered=await page.locator('a.lesson-row-title[href^="#catchup-a4-"]').evaluateAll(links=>links.map(a=>a.getAttribute('href').slice('#catchup-a4-'.length)).filter(id=>!/^(traps|ctx)\d$/.test(id)).sort());
   assert.deepEqual(rendered,[...ids].sort(),'all Topic 4 mappings are covered');
   for(const id of ids){
     const learn='#catchup-a4-'+id,revise='#lesson-a4-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
     assert.equal(await card.count(),1,`${id}: card`);
     const title=(await card.locator('h3 a').innerText()).trim();
-    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
     assert((await page.locator('main').innerText()).length>120,`${id}: teaching content`);
@@ -28,12 +28,12 @@ try {
     await page.goto(app+'#topic-a4');
   }
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a4-pass4"]').count(),0,'beaks have no duplicate Exam technique row');
-  assert.equal(await page.locator('.concept-links a[href="#lesson-a4-pass4"]').count(),1,'beaks are a named selection Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a4-pass4"]').count(),1,'beaks are a named selection Challenge activity');
   await page.goto(app+'#lesson-a4-pass4');
   assert.match(await page.locator('#psg summary').innerText(),/beaks and drought/i,'old passage URL opens maintained content');
   await page.goto(app+'#topic-a4');
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a4-pass4b"]').count(),0,'red panda has no duplicate Exam technique row');
-  assert.equal(await page.locator('.concept-links a[href="#lesson-a4-pass4b"]').count(),1,'red panda is a named classification Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a4-pass4b"]').count(),1,'red panda is a named classification Challenge activity');
   await page.goto(app+'#lesson-a4-pass4b');
   assert.match(await page.locator('#psg summary').innerText(),/red panda/i,'old passage URL opens maintained content');
   await page.goto(app+'#topic-a4');
@@ -42,7 +42,7 @@ try {
   assert(await page.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
   for(const id of ['traps4','ctx4']){
     await page.goto(app+'#topic-a4');
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a4-${id}"]`)});
+    const card=page.locator('.concept').filter({has:page.locator(`a.lesson-row-revise[href="#lesson-a4-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: mixed practice remains directly accessible`);
     assert.equal(await card.locator(`a[href="#catchup-a4-${id}"]`).count(),1,`${id}: existing recap remains available`);
     await page.goto(app+`#lesson-a4-${id}`);
@@ -102,7 +102,7 @@ try {
     const asepticQuestion=await p.locator('#qf legend').innerText();
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
     await p.locator('#rp-activity').waitFor();
     await p.goBack();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -181,7 +181,7 @@ try {
     await p.waitForURL('**/#catchup-a7-fieldwork');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     assert.match(await p.locator('main').innerText(),/3 \+ 5 \+ 4 \+ 4 \+ 5.*4\.2/s,'worked mean is available');
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
     await p.locator('#rp-activity').waitFor();
     await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();

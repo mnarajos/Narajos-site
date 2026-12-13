@@ -31,7 +31,7 @@ try {
   assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a8-fingerprint');
   assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),'#theory-a8-fingerprint?route=challenge');
   assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fingerprint-evidence/');
-  await card.getByRole('link',{name:/^Learn/}).press('Enter');
+  await card.locator('a.lesson-row-title').press('Enter');
   await pilot.getByRole('heading',{name:'From length to a gel band'}).waitFor();
   assert(await pilot.getByRole('img',{name:/wells near its negative electrode/i}).isVisible(),'reuse existing gel schematic');
   assert.equal(await page.getByRole('link',{name:'DNA probes and screening',exact:true}).getAttribute('href'),'/alevel/independent-practice/probe-screening/');

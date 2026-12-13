@@ -4,10 +4,40 @@
    Navigation only: no address, saved answer or lesson content changes. See docs/learning-and-ui-standards.md. */
 (function(){
  "use strict";
- var TOPICS=["a2"];
+ var TOPICS=["a1","a2","a3","a4","a5","a6","a7","a8"];
  var IMMUNITY={href:"/alevel/independent-practice/immunity-evidence/",name:"specific immunity and evidence"};
  /* Independent Practice and required practical for each lesson, where one exists. */
- var EXTRAS={a2:{
+ function sk(id,name){return {id:id,name:name};}
+ function ex(id,name){return {href:"#exam-"+id,name:name};}
+ var MUSCLE="/alevel/muscle-contraction/",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
+ /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
+    the lesson that uses it; curated videos get a short title; models count as simulations. */
+ var EXTRAS={a1:{
+  nucleic:{skill:sk("basefreq","Base frequencies in DNA")},tests:{skill:sk("dil","Dilution series")},
+  enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
+ },a3:{
+  sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
+  fish:{exam:ex("countercurrent","Countercurrent exchange")},heart:{exam:ex("pressures","Explain cardiac valve movements")}
+ },a4:{
+  meiosis:{skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
+  aseptic:{skills:[sk("zone","Area of a clear zone"),sk("logs","Logarithms")]},investdiv:{skill:sk("stats","Choosing and using a statistical test")},
+  sampling:{skill:sk("sdbar","Standard deviation bars")},translation:{video:true}
+ },a5:{
+  chromat:{skill:sk("rf","Rf values")},respiro:{skill:sk("respvol","Rate of respiration from a respirometer")},
+  productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{exam:ex("calvin","Follow the Calvin cycle")}
+ },a6:{
+  speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
+  /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
+  actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
+  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE}
+ },a7:{
+  genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
+  hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
+  dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
+  mrrc:{skill:sk("mrr","Mark–release–recapture")}
+ },a8:{
+  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")}
+ },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
   active:{video:{id:"zn9ypKnhQZA",name:"Co-transport"},practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
   phago:{video:{id:"GTbqp5La8ls",name:"Phagocytosis"}},
@@ -19,7 +49,30 @@
  }};
  /* Lessons are listed in specification order, grouped into parts of the topic. A lesson joins the first part whose
     pattern matches its specification reference. */
- var GROUPS={a2:[
+ var GROUPS={a1:[
+  {label:"1A Biological molecules",match:/^3\.1\.[1-4](\.|\s|$)/},
+  {label:"1B More biological molecules",match:/^3\.1\.[5-8](\.|\s|$)/}
+ ],a3:[
+  {label:"3A Exchange and transport systems",match:/^3\.3\.[1-3](\.|\s|$)/},
+  {label:"3B More exchange and transport",match:/^3\.3\.4(\.|\s|$)/}
+ ],a4:[
+  {label:"4A DNA, RNA and protein synthesis",match:/^3\.4\.[12](\.|\s|$)/},
+  {label:"4B Diversity, classification and variation",match:/^3\.4\.[3-7](\.|\s|$)/}
+ ],a5:[
+  {label:"5A Photosynthesis and respiration",match:/^3\.5\.[12](\.|\s|$)/},
+  {label:"5B Energy transfer and nutrient cycles",match:/^3\.5\.[34](\.|\s|$)/}
+ ],a6:[
+  {label:"6A Stimuli and responses",match:/^3\.6\.1(\.|\s|$)/},
+  {label:"6B Nervous coordination",match:/^3\.6\.[23](\.|\s|$)/},
+  {label:"6C Homeostasis",match:/^3\.6\.4(\.|\s|$)/}
+ ],a7:[
+  {label:"7A Genetics",match:/^3\.7\.1(\.|\s|$)/},
+  {label:"7B Populations and evolution",match:/^3\.7\.[23](\.|\s|$)/},
+  {label:"7C Populations in ecosystems",match:/^3\.7\.4(\.|\s|$)/}
+ ],a8:[
+  {label:"8A Mutations and gene expression",match:/^3\.8\.[12](\.|\s|$)/},
+  {label:"8B Genome projects and gene technologies",match:/^3\.8\.[34](\.|\s|$)/}
+ ],a2:[
   {label:"2A Cells and cell division",match:/^3\.2\.[12](\.|$)/},
   {label:"2B Transport across membranes",match:/^3\.2\.3(\.|$)/},
   {label:"2C The immune system",match:/^3\.2\.4(\.|$)/}
@@ -32,11 +85,20 @@
  }
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function active(t){return TOPICS.indexOf(t)>-1;}
- /* A lesson's extras, plus its Challenge activity (a consolidated application passage listed in index.html). */
+ var SIMULATIONS={1:"/alevel/enzyme-rate/",2:"/alevel/root-tip-mitosis/",3:"/alevel/water-potential/",4:"/alevel/beetroot/",6:"/alevel/antimicrobial-agar/",7:"/alevel/chromatography/",9:"/alevel/respiration/",10:"/alevel/choice-chamber/",11:"/alevel/glucose-calibration/",12:"/alevel/species-distribution/"};
+ /* A lesson's extras: the hand-written entry above, then what index.html knows (required practical and its simulation,
+    Independent Practice, and a consolidated application passage as a named Challenge activity). */
  function extras(t,id){
-  var x=(EXTRAS[t]&&EXTRAS[t][id])||{},p=(window.ALevelApplicationPassages||{})[t+"-"+id];
-  if(!p)return x;
-  var out={};Object.keys(x).forEach(function(k){out[k]=x[k];});out.activity={href:"#lesson-"+t+"-"+p[0],name:p[1]};return out;
+  var x=(EXTRAS[t]&&EXTRAS[t][id])||{},out={},info=window.ALevelHubInfo?window.ALevelHubInfo(t,id):null,p=(window.ALevelApplicationPassages||{})[t+"-"+id];
+  Object.keys(x).forEach(function(k){out[k]=x[k];});
+  if(info){
+   if(!out.practical&&info.practical)out.practical=info.practical;
+   if(!out.practice&&info.practice)out.practice=info.practice;
+  }
+  if(!out.simulation&&out.practical&&SIMULATIONS[out.practical])out.simulation=SIMULATIONS[out.practical];
+  if(p)out.activity={href:"#lesson-"+t+"-"+p[0],name:p[1]};
+  out.skills=out.skills||(out.skill?[out.skill]:[]);
+  return out;
  }
 
  /* Hint icons: one small set drawn to match (same size, same outline, one accent colour each), based on the teacher's
@@ -89,13 +151,16 @@
     sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
   var x=extras(o.t,o.id),any=false,links=finePointer();
-  var where={challenge:o.challenge||(x.activity&&x.activity.href),practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),skill:x.skill&&"#practice-"+x.skill.id,exam:x.exam&&x.exam.href,video:x.video&&o.href};
+  var where={challenge:o.challenge||(x.activity&&x.activity.href),practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),exam:x.exam&&x.exam.href,video:x.video&&o.href};
   /* Icons sit on an even grid under the title, pushed to the left with no blank places, always in the same order. */
-  var icons=kindsFor(o.t).map(function(kind){
-   if(!where[kind])return "";
+  var icons=[];
+  ICON_ORDER.forEach(function(kind){
+   if(kind==="skill"){x.skills.forEach(function(k){any=true;icons.push(icon("skill","Maths skill: "+k.name,links?"#practice-"+k.id:"",o.title));});return;}
+   if(!where[kind])return;
    any=true;
-   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:kind==="exam"?"Exam skill: "+x.exam.name:kind==="simulation"&&x.model?x.model.label:kind==="video"?"Video in this lesson":kind==="challenge"&&!o.challenge&&x.activity?"Challenge activity: "+x.activity.name:"";
-   return icon(kind,label,links?where[kind]:"",o.title);
+   var label=kind==="practical"?"Required practical "+x.practical:kind==="exam"?"Exam skill: "+x.exam.name:kind==="video"?"Video in this lesson":kind==="challenge"&&!o.challenge&&x.activity?"Challenge activity: "+x.activity.name:"";
+   icons.push(icon(kind,label,links?where[kind]:"",o.title));
+   if(kind==="challenge"&&o.challenge&&x.activity)icons.push(icon("challenge","Challenge activity: "+x.activity.name,links?x.activity.href:"",o.title));
   });
   var second=o.second||{href:o.revise,label:"Revise"};
   var notes=[o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ');
@@ -153,10 +218,10 @@
 
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
-  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)$/.exec(h)))return {t:m[1],id:m[2],bottom:true};
+  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
   if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis"};
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
-  return null;
+  return window.ALevelHubLesson?window.ALevelHubLesson(location.hash):null;
  }
  function moreIcon(kind){return '<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[kind][1]+'</svg>';}
  function practiceLink(p,cls,label){
@@ -165,9 +230,9 @@
  /* Adds the extras to a Topic 2 Learn page. Safe to call repeatedly: it only writes when something is missing or stale. */
  function place(main){
   if(!main)return;
-  var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
+  var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{skills:[]};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.exam||x.simulation||x.video||x.activity)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&nav&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
@@ -175,10 +240,10 @@
   var links=[];
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link",moreIcon("practice")+"Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
-  if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Simulation</a>');
+  if(x.simulation&&!x.inPage)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">'+moreIcon("simulation")+'Simulation</a>');
   /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
   if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer" title="Opens YouTube in a new tab">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
-  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(x.skill.name)+'</a>');
+  x.skills.forEach(function(k){links.push('<a class="al-quiet-link" href="#practice-'+k.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(k.name)+'</a>');});
   if(x.activity)links.push('<a class="al-quiet-link" href="'+esc(x.activity.href)+'">'+moreIcon("challenge")+'<span class="sr-only">Challenge activity: </span>'+esc(x.activity.name)+'</a>');
   if(x.exam)links.push('<a class="al-quiet-link" href="'+esc(x.exam.href)+'">'+moreIcon("exam")+'<span class="sr-only">Exam skill: </span>'+esc(x.exam.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
@@ -199,10 +264,9 @@
  /* The route tabs of a pilot lesson carry icons (Learn: brain; Revise: repeat arrows; Challenge: star), so the tabs
     and the icons on the topic page explain each other. */
  function markChallengeTab(main){
-  if(!/^#((catchup|lesson|challenge)-a2-|theory-a2-|immunity-)/.test(location.hash))return;
   [].slice.call(main.querySelectorAll("nav.learning-routes a,.osm-routes a")).forEach(function(a){
    if(a.classList.contains("route-has-icon"))return;
-   var m=/^\s*(Learn|Revise|Challenge)\s*$/.exec(a.textContent);if(!m)return;
+   var m=/^\s*(Learn|Revise|Challenge)\b/.exec(a.textContent);if(!m)return;
    /* Drawn as a background before the word, so the tab's text stays one plain run for layout and for the older checks. */
    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+getComputedStyle(a).color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[m[1].toLowerCase()][1]+'</svg>';
    a.style.setProperty("--route-icon",'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');

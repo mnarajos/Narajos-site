@@ -16,9 +16,10 @@ try {
   for(let topic=1;topic<=8;topic++) {
    await page.goto(base+'/alevel/#topic-a'+topic);
    const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
-   // Lesson hub pilot (Topic 2): lessons run in specification order, so the separate prerequisite list is not shown.
-   // Its questions still open from their own addresses, tested below.
-   if(topic===2){await page.locator('main .topic-more').waitFor();assert.equal(await disclosure.count(),0);continue;}
+   // Lesson hub: lessons run in specification order, so a topic page has no separate prerequisite list.
+   // The Paper 3 view of the topic keeps the list, and each question still opens from its own address.
+   await page.locator('main li.lesson-row').first().waitFor();assert.equal(await disclosure.count(),0,'no prerequisite list on topic '+topic);
+   await page.goto(base+'/alevel/#topic-a'+topic+'?paper=p3');await page.locator('main details.topic-content').waitFor();
    assert.equal(await disclosure.count(),1);
    const summary=disclosure.locator('summary'); await summary.focus(); await page.keyboard.press('Enter');
    assert.equal(await disclosure.getAttribute('open'),'');
@@ -41,12 +42,12 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    }
   }
-  assert.equal(total,34);
+  assert.equal(total,44);
   // The Topic 2 pilot page, with its lesson rows, passes the same accessibility rules.
-  await page.goto(base+'/alevel/#topic-a2');await page.locator('main .topic-more').waitFor();
+  await page.goto(base+'/alevel/#topic-a2');await page.locator('main li.lesson-row').first().waitFor();
   await page.addScriptTag({content:axe.source});
   assert.deepEqual(await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id)),[]);
-  await page.goto(base+'/alevel/#topic-a3');
+  await page.goto(base+'/alevel/#topic-a3?paper=p3');await page.locator('main details.topic-content').waitFor();
   const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
   await disclosure.locator('summary').focus();await page.keyboard.press('Enter');
   await page.addScriptTag({content:axe.source});
