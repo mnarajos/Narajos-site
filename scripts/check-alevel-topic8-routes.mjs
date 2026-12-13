@@ -4,7 +4,7 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 await checkTopic({
   topic:'a8', concepts:'mut8 stemcells transfac epigen rnai cancer genome fragments invivo probes fingerprint'.split(' '),
   learnOverrides:{probes:'#theory-a8-probes?route=learn',fingerprint:'#theory-a8-fingerprint?route=learn'},
-  mixed:['traps8','ctx8','linkp2','wordp2'],passages:['pass8','pass8b'],
+  mixed:['traps8','ctx8'],passages:['pass8','pass8b'],
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],
     ['#practice-pct',/percentage change/i], ['#exam-regulation',/Regulate gene expression/i]]
 }, async (p,course) => {
@@ -38,6 +38,10 @@ await checkTopic({
       await p.getByRole('link',{name:'Return to your topic question',exact:true}).click();
     }]
   });
+  await p.goto(course + '#topic-a8');
+  assert.equal(await p.locator('.topic-challenge-activities a[href="#lesson-a8-linkp2"]').count(),1,'linking ideas has one Topic Challenge entrance');
+  await p.goto(course + '#lesson-a8-linkp2');
+  assert(await p.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
   await p.goto(course + '#topic-a8');
   const model = p.getByRole('link',{name:'Molecular biology model',exact:true});
   assert.equal(await model.getAttribute('href'),'/teaching/simulations/molecular-biology/');

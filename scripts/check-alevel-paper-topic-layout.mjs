@@ -10,7 +10,7 @@ for(let i=1;i<=8;i++){
  assert.equal(await p.locator('details.topic-exam-technique').count(),0);
  await p.goto(base+`/alevel/#topic-a${i}?paper=p${i<5?1:2}`);
  await p.locator('details.topic-content').waitFor({state:'detached'});assert.equal(await p.locator('details.topic-content').count(),0);
- const extra=p.locator('details.topic-exam-technique');assert.equal(await extra.count(),[2,4,8].includes(i)?1:0);
+ const extra=p.locator('details.topic-exam-technique');assert.equal(await extra.count(),[2,8].includes(i)?1:0);
  if(await extra.count()){assert.equal(await extra.evaluate(e=>e.open),false);assert.equal(await extra.getByText('Stretch',{exact:true}).count(),0);}
  assert(await p.locator('.stage').filter({has:p.getByRole('heading',{name:'Mixed revision'})}).count()>0);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
