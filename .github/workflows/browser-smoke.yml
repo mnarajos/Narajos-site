@@ -196,6 +196,7 @@ jobs:
         run: |
           node scripts/check-alevel-course-navigation.mjs
           node scripts/check-alevel-paper-topic-layout.mjs
+          node scripts/check-alevel-application-returns.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs

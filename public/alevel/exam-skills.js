@@ -2332,12 +2332,14 @@
     }
   }
   const catalogue = [
-    ["Question interpretation and practical reasoning", ["interpret", "practical", "plan-investigation"]],
-    ["Extended answers", ["extended"]],
-    ["Drawing and observation", ["drawings"]],
-    ["Scientific precision and explanations", ["precision", "points", "mechanisms", "pressures", "regulation"]],
-    ["Unfamiliar contexts", ["causal"]],
-    ["Data, calculations and models", ["evidence", "osmosis", "countercurrent", "calvin", "dihybrid", "hardy"]],
+    ["1. Interpret questions and command words", ["interpret"]],
+    ["2. Construct precise linked biological explanations", ["precision", "points", "mechanisms", "pressures", "regulation"]],
+    ["3. Interpret unfamiliar passages, diagrams and data", ["causal", "drawings", "countercurrent", "calvin"]],
+    ["4. Select and execute mathematical methods", ["osmosis", "dihybrid", "hardy"]],
+    ["5. Explain practical decisions and evaluate methods", ["practical", "plan-investigation"]],
+    ["6. Evaluate evidence, uncertainty and conclusions", ["evidence"]],
+    ["7. Make synoptic connections", ["extended"]],
+    ["8. Plan and write essays", ["essaywriting"]],
   ];
   const skillDetails = {
     interpret: ["Understand the question", "Identify the target, select evidence and build a relevant answer.", "idea", "interpret question command words task target use data relevant answering suggest explain"],
@@ -2346,6 +2348,7 @@
     practical: ["Reason through practicals", "Explain how the method affects the result and the claim.", "guided", "practical reasoning method controls confounding accuracy repeatability colorimeter stain chromatography"],
     evidence: ["Interpret data", "Choose the method and decide what the evidence supports.", "calculator", "interpret data statistical significance p values graph rate percentage calibration uncertainty extrapolation"],
     extended: ["Develop extended answers", "Connect relevant mechanisms and develop the answer to a title.", "pen", "extended response synoptic essay title relevance application breadth"],
+    essaywriting: ["Essay skills", "Plan and write a Paper 3 synoptic essay.", "pen", "Paper 3 essay planning writing synoptic"],
     drawings: ["Biological drawings", "Compare real specimens with drawings, then try drawing on paper.", "diagram", "biological drawing scientific drawing tissue plan observation accept reject scale bar"],
     points: ["Independent marking points", "Recognise distinct criteria in an answer.", "review", "marking points mark schemes marking scheme group criteria"],
     mechanisms: ["Biological mechanisms", "Connect a biological change to its effect.", "pen", "scientific explanations diffusion distance mechanism active transport synapse"],
@@ -2378,7 +2381,7 @@
     if (state.phase === "model") return ["Resume", "Worked example"];
     if (state.phase === "practice" || ["responses", "outcomes", "drafts", "hints", "reviews"].some(field => Object.keys(state[field] || {}).length)) {
       const at = Math.max(0, state.queue?.indexOf(state.index) ?? state.index ?? 0);
-      return ["Resume", "Question " + (at + 1) + " of " + (state.queue?.length || families[id].tasks.length)];
+      return ["Resume", "Question " + (at + 1) + " of " + (state.queue?.length || families[id]?.tasks?.length || 1)];
     }
     return ["Start", ""];
   }
