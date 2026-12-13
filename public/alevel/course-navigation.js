@@ -4,7 +4,7 @@ window.ALevelCourseNavigation = {
   remember(page, from) {
     const scope = /^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(page);
     if (scope) {
-      if (scope[2]) from = 'paper-' + scope[2];
+      if (scope[2] && from !== 'ptopics-' + scope[2]) from = 'paper-' + scope[2];
       else if (/^(lesson|catchup|challenge|theory|practice|immunity|plant|nutrient|energy|polymer)/.test(from || '')) from = topicParents.get(scope[1]) || from;
       if (/^(paper|ptopics)-p[123]$/.test(from || '')) topicParents.set(scope[1], from);
       else if (!from || ['home','topics'].includes(from)) topicParents.delete(scope[1]);
@@ -28,13 +28,6 @@ window.ALevelCourseNavigation = {
     if (from === 'topics') return ['Topics', '#topics'];
     if (from === 'exam') return ['Exam Skills', '#exam'];
     if (from === 'topic-p3w') return ['Paper 3 essay', '#topic-p3w'];
-    const scope = /^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(page);
-    if (scope) {
-      if (scope[2]) from = 'paper-' + scope[2];
-      else if (/^(lesson|catchup|challenge|theory|practice|immunity|plant|nutrient|energy|polymer)/.test(from || '')) from = topicParents.get(scope[1]) || from;
-      if (/^(paper|ptopics)-p[123]$/.test(from || '')) topicParents.set(scope[1], from);
-      else if (!from || ['home','topics'].includes(from)) topicParents.delete(scope[1]);
-    }
     const paper = /^(paper|ptopics)-p([123])$/.exec(from);
     if (!paper) return null;
     return ['Paper ' + paper[2] + (paper[1] === 'ptopics' ? ' topics' : ''), '#' + from];
