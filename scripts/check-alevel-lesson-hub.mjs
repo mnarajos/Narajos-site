@@ -78,9 +78,15 @@ try{
   assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
   const more=page.locator('main section.topic-more');
   assert.equal(await more.count(),1);
-  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Skills practice','More revision','Prerequisite questions','Exam Skills']);
+  assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['More revision','Skills']);
   assert(await more.evaluate(el=>[...document.querySelectorAll('main section.stage')].filter(s=>!el.contains(s)).every(s=>s.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'the whole-topic sections come after every lesson');
-  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),4,'each section says what it is for');
+  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),2,'each section says what it is for');
+  assert.doesNotMatch(await page.locator('main').textContent(),/Prerequisite questions/,'the separate prerequisite list is not shown');
+  assert.deepEqual(await more.locator('details.topic-skills h3').allTextContents(),['Maths skills','Exam skills']);
+  assert.equal(await more.locator('details.topic-skills a[href="#practice-magu"]').count(),1);
+  assert(await more.locator('details.topic-skills a[href^="#exam-"]').count()>=3,'exam skills sit with the maths skills');
+  // The supplied icons are pictures with no text of their own; the label is read out separately.
+  assert.equal(await page.locator('main li.lesson-row .lesson-icon img[alt=""]').evaluateAll(list=>list.filter(img=>img.complete&&img.naturalWidth===0).length),0,'icon pictures load');
   // The whole box opens the lesson; Revise and the specification reference keep their own targets.
   const box=page.locator('main li.lesson-row').first();
   const size=await box.boundingBox();
@@ -123,6 +129,9 @@ try{
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Required practical 4'}).getAttribute('href'),'#practical-4');
   assert.equal(await visibleCount(page,'main a[href="#practical-4"]'),1);assert.equal(await page.locator('.lesson-next').count(),0);
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Open simulation'}).getAttribute('href'),'/alevel/beetroot/');
+  // A maths skill is reached from the lesson that uses it.
+  await page.goto(app+'#catchup-a2-micro');
+  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
   await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');

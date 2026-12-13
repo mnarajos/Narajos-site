@@ -12,7 +12,8 @@
   cellmed:{practice:IMMUNITY},humoral:{practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
-  membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/"},mitindex:{practical:2,simulation:"/alevel/root-tip-mitosis/"}
+  micro:{skill:{id:"magu",name:"Magnification and units"}},
+  membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
  }};
  /* Lessons are listed in specification order, grouped into parts of the topic. A lesson joins the first part whose
     pattern matches its specification reference. */
@@ -32,15 +33,18 @@
  function extras(t,id){return (EXTRAS[t]&&EXTRAS[t][id])||{};}
 
  /* Small hint icons: they say a lesson has something more, which is reached from the lesson page. They are not links.
-    Placeholder drawings until the site's icon set is supplied. */
+    The line drawings are placeholders, used only where the teacher's icon set has no picture. */
  var ICONS={
   challenge:["Challenge",'<path d="M3 20 9.5 8l3.5 6 2-3 6 9z"/><path d="M9.5 8V3l3 1.5-3 1.5"/>'],
   practice:["Independent Practice",'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'],
   practical:["Required practical",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'],
   simulation:["Simulation",'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8l5 2.5-5 2.5zM8 21h8"/>']
  };
+ /* The teacher's icons (13 December 2026), cut out and reduced to 96 px. Simulation has no icon in that set yet. */
+ var PICTURES={challenge:true,practice:true,practical:true};
  function icon(kind,label){
   var d=ICONS[kind];label=label||d[0];
+  if(PICTURES[kind])return '<span class="lesson-icon" title="'+esc(label)+'"><img src="/alevel/icons/'+kind+'.png" width="24" height="24" alt="" loading="lazy"><span class="sr-only">'+esc(label)+'</span></span>';
   return '<span class="lesson-icon" title="'+esc(label)+'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg><span class="sr-only">'+esc(label)+'</span></span>';
  }
  /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
@@ -72,20 +76,41 @@
    '</li>';
  }
 
- /* Topic page tidy: the count of concepts goes, and Skills practice joins the other whole-topic sections under the lessons. */
- var MORE_NOTES={"Skills practice":"Maths skills for this topic, in levels","More revision":"Exam traps, unfamiliar contexts, passages and flashcards","Prerequisite questions":"Check the GCSE ideas this topic builds on","Exam Skills":"How to read questions and write answers that score"};
+ /* Topic page tidy. The count of concepts goes. With lessons in specification order the separate prerequisite list is
+    not shown. What is left for the whole topic sits under the lessons in two fold-outs: More revision, and Skills
+    (maths skills and exam skills together). Each maths skill is also linked from the lesson that uses it. */
+ var MORE_NOTES={"Skills":"Maths skills and exam skills for this topic","More revision":"Exam traps, unfamiliar contexts, passages and flashcards"};
+ function summaryText(d){var s=d.querySelector("summary");return s?s.firstChild.textContent.trim():"";}
  function arrangeTopic(main){
   var m=/^#topic-([a-z0-9]+)$/.exec(location.hash);if(!m||!active(m[1])||main.querySelector(".topic-more"))return;
-  var first=main.querySelector("details.al-teaching");if(!first)return;
+  var folds=[].slice.call(main.querySelectorAll("details.al-teaching")).filter(function(d){return d.parentNode===main;});
+  if(!folds.length)return;
   var line=main.querySelector("p.spec");if(line)line.textContent=line.textContent.replace(/\s*·\s*\d+ concepts?\s*$/,"");
   var region=document.createElement("section");region.className="topic-more";region.setAttribute("aria-labelledby","topic-more-heading");
   region.innerHTML='<h2 id="topic-more-heading">More for this topic</h2>';
-  first.parentNode.insertBefore(region,first);
-  var items=[main.querySelector("details.topic-skills")].concat([].slice.call(main.querySelectorAll("details.al-teaching"))).filter(function(d){return d&&d.parentNode===main;});
-  items.forEach(function(d){
-   var summary=d.querySelector("summary"),note=summary&&MORE_NOTES[summary.textContent.trim()];
-   if(note)summary.insertAdjacentHTML("beforeend",'<span class="topic-more-note">'+esc(note)+'</span>');
-   region.appendChild(d);
+  folds[0].parentNode.insertBefore(region,folds[0]);
+  var skills=main.querySelector("details.topic-skills"),revision=null,exam=null;
+  folds.forEach(function(d){
+   var name=summaryText(d);
+   if(name==="Prerequisite questions")d.remove();
+   else if(name==="Exam Skills")exam=d;
+   else if(name==="More revision")revision=d;
+   else region.appendChild(d);
+  });
+  if(revision)region.insertBefore(revision,region.children[1]||null);
+  if(skills&&skills.parentNode===main){
+   var summary=skills.querySelector("summary");summary.textContent="Skills";
+   summary.insertAdjacentHTML("afterend",'<h3 class="topic-more-sub">Maths skills</h3>');
+   if(exam){
+    skills.insertAdjacentHTML("beforeend",'<h3 class="topic-more-sub">Exam skills</h3>');
+    [].slice.call(exam.children).forEach(function(el){if(el.tagName!=="SUMMARY")skills.appendChild(el);});
+    exam.remove();
+   }
+   region.appendChild(skills);
+  }else if(exam)region.appendChild(exam);
+  [].slice.call(region.querySelectorAll(":scope > details")).forEach(function(d){
+   var note=MORE_NOTES[summaryText(d)];
+   if(note)d.querySelector("summary").insertAdjacentHTML("beforeend",'<span class="topic-more-note">'+esc(note)+'</span>');
   });
  }
 
@@ -104,7 +129,7 @@
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&nav&&(x.practice||x.practical||x.skill)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
@@ -113,10 +138,11 @@
   if(x.practice)links.push(practiceLink(x.practice,"al-quiet-link","Independent Practice"));
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">Required practical '+x.practical+'</a>');
   if(x.simulation)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'">Open simulation</a>');
+  if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">Maths skill: '+esc(x.skill.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More for this lesson:</span> '+links.join(" ")+'</nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   var same=[];if(x.practice)same.push('a[href="'+x.practice.href+'"]');if(x.practical)same.push('a[href="#practical-'+x.practical+'"]');
-  main.querySelectorAll(same.join(",")).forEach(function(a){
+  if(same.length)main.querySelectorAll(same.join(",")).forEach(function(a){
    if(a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
    var p=a.parentElement;
    if(p&&p.tagName==="P"&&p.querySelectorAll("a").length===1&&p.textContent.trim().length<80)p.remove();

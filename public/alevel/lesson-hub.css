@@ -16,6 +16,8 @@
 .lesson-row-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;margin:0 0 .15rem;font-size:.9rem;color:var(--muted)}
 .lesson-row-icons{display:inline-flex;gap:.55rem}
 .lesson-icon{display:inline-flex;color:var(--muted)}
+.lesson-icon img{display:block;width:24px;height:24px}
+.topic-more-sub{margin:.9rem 0 .4rem;font-size:1rem}
 .topic-more{margin-top:2.25rem}
 .topic-more>h2{margin:0 0 .5rem;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .topic-more>details{margin:.6rem 0}
