@@ -48,10 +48,10 @@ a.lesson-icon:hover,a.lesson-icon:focus-visible{background:var(--acc-soft,transp
 .lesson-next h2{margin:0 0 .35rem;font-size:1.15rem}
 .lesson-next p{margin:.35rem 0}
 .lesson-next-time{display:inline-block;margin-left:.5rem;color:var(--muted);font-size:.95rem}
-.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{display:inline-block;vertical-align:-.2em;width:16px;height:16px;margin-right:.2rem}
+.route-has-icon::before{content:"";display:inline-block;width:16px;height:16px;margin-right:.25rem;vertical-align:-.15em;background:var(--route-icon) center/contain no-repeat}
 /* On a narrow phone the tab has no room for the icon beside the word. */
-@media (max-width:379px){.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{display:none}}
-@media (min-width:560px){.learning-routes .lesson-more-icon,.osm-routes .lesson-more-icon{width:24px;height:24px;vertical-align:text-bottom;margin-right:.35rem}}
+@media (max-width:379px){.route-has-icon::before{display:none}}
+@media (min-width:560px){.route-has-icon::before{width:20px;height:20px;vertical-align:-.25em;margin-right:.3rem}}
 .lesson-row-icons{flex:none}
 .lesson-row-notes{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topic-flash{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.25rem}
