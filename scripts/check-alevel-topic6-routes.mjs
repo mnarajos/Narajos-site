@@ -34,14 +34,14 @@ try {
   const page = await openPage(1280);
   const topic = course + '#topic-a6';
   await page.goto(topic);
-  const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
+  const learnCards = page.locator('a.lesson-row-title:not([href^="#lesson-"]):not([href*="-traps"]):not([href*="-ctx"])');
   assert.deepEqual(await learnCards.evaluateAll(links => links.map(a => a.hash.startsWith('#auxin-evidence') ? 'tropisms' : a.hash.slice('#catchup-a6-'.length)).sort()), [...ids].sort());
   for (const id of ids) {
     const recap = '#catchup-a6-' + id, learn = id === 'tropisms' ? '#auxin-evidence?route=learn' : recap, revise = '#lesson-a6-' + id;
     const card = page.locator('.concept').filter({has:page.locator('h3 a[href="' + learn + '"]')});
     const title = await card.locator('h3 a').innerText();
-    assert.equal(await card.locator('.concept-links').getByRole('link',{name:/^Revise/}).getAttribute('href'), revise);
-    await card.locator('.concept-links').getByRole('link',{name:/^Learn/}).click();
+    assert.equal(await card.locator('a.lesson-row-revise').getAttribute('href'), revise);
+    await card.locator('a.lesson-row-title').click();
     await page.getByRole('heading',{level:1, name:id === 'tropisms' ? 'IAA and growth' : title, exact:true}).waitFor();
     assert.equal(new URL(page.url()).hash, learn);
     const routes = page.getByRole('navigation',{name:'Learning routes'});
@@ -62,12 +62,12 @@ try {
   }
   await page.goto(topic);
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6"]').count(),0,'botulinum has no duplicate Exam technique row');
-  assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6"]').count(),1,'botulinum is a named synapse Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a6-pass6"]').count(),1,'botulinum is a named synapse Challenge activity');
   await page.goto(course+'#lesson-a6-pass6');
   assert.match(await page.locator('#psg summary').innerText(),/botulinum toxin/i,'old passage URL opens maintained content');
   await page.goto(topic);
   assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a6-pass6b"]').count(),0,'flytrap has no duplicate Exam technique row');
-  assert.equal(await page.locator('.concept-links a[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');
   await page.goto(course+'#lesson-a6-pass6b');
   assert.match(await page.locator('#psg summary').innerText(),/Venus flytrap/i,'old passage URL opens maintained content');
   for (const [hash, evidence] of [

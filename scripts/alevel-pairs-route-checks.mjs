@@ -22,18 +22,30 @@ export async function checkTopic({topic, concepts, mixed, passages, targets, lea
       await card.waitFor();
     };
     await page.goto(overview);
-    const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
+    const learnCards = page.locator('a.lesson-row-title:not([href^="#lesson-"]):not([href*="-traps"]):not([href*="-ctx"])');
     const hashes = await learnCards.evaluateAll(links => links.map(link => link.hash).sort());
     assert.deepEqual(hashes, concepts.map(id => learnOverrides[id] || '#catchup-' + topic + '-' + id).sort());
     for (const id of [...concepts, ...mixed, ...passages]) {
       const learn = learnOverrides[id] || '#catchup-' + topic + '-' + id, revise = '#lesson-' + topic + '-' + id;
-      const card = page.locator('.concept').filter({has:page.locator('.concept-links a[href="' + learn + '"]')});
+      // Lesson hub: a passage is one activity, so its box opens the questions and it has no Revise button.
+      if (passages.includes(id)) {
+        const passageCard = page.locator('.concept').filter({has:page.locator('a.lesson-row-title[href="' + revise + '"]')});
+        await revealCard(passageCard);
+        assert.equal(await passageCard.locator('a.lesson-row-revise').count(), 0);
+        await passageCard.locator('a.lesson-row-title').press('Enter');
+        await page.locator('#qf, #go').first().waitFor();
+        assert.equal(new URL(page.url()).hash, revise);
+        await page.goto(overview);
+        continue;
+      }
+      const card = page.locator('.concept').filter({has:page.locator('a.lesson-row-title[href="' + learn + '"]')});
       await revealCard(card);
       const title = await card.locator('h3 a').innerText();
-      const paired = concepts.includes(id);
-      const practice = card.locator('.concept-links a[href="' + revise + '"]');
+      // Lesson hub: common exam traps and unfamiliar contexts are lessons too, with Learn and Revise.
+      const paired = concepts.includes(id) || mixed.includes(id);
+      const practice = card.locator('a.lesson-row-revise[href="' + revise + '"]');
       assert.match(await practice.innerText(), paired ? /^Revise/ : passages.includes(id) ? /^Passage practice/ : /^Mixed practice/);
-      await card.locator('.concept-links a[href="' + learn + '"]').press('Enter');
+      await card.locator('a.lesson-row-title[href="' + learn + '"]').press('Enter');
       await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
       assert.equal(new URL(page.url()).hash, learn);
       if (paired) {
