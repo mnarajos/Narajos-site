@@ -43,8 +43,10 @@ try {
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a2-${id}"]`)});
     await page.goto(app+'#topic-a2');
     assert.equal(await card.count(),1,`${id}: direct passage activity`);
-    assert.equal(await card.locator(`a[href="#catchup-a2-${id}"]`).count(),1,`${id}: passage guidance`);
+    // Lesson hub pilot: no separate passage guidance. The earlier address opens the passage set, which starts with the guidance.
+    assert.equal(await card.locator(`a[href="#catchup-a2-${id}"]`).count(),0,`${id}: no passage guidance button`);
     await page.goto(app+'#catchup-a2-'+id);
+    await page.waitForFunction(id=>location.hash==='#lesson-a2-'+id,id);
     assert.match(await page.locator('main').innerText(),/passage/i);
   }
   assert.deepEqual(errors,[],'destinations should not throw');
