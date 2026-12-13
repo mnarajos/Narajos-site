@@ -79,6 +79,24 @@ Decisions use the actual existing concept-route predicates and the tasks in the 
 
 ## Evidence and completion boundary
 
+### Commission implementation on `codex/alevel-commission-implementation`
+
+The five priority passages now have one visible primary topic entrance, beside their receiving lesson's existing Challenge. Their original question objects, IDs, variant groups and progress keys are retained. The old `#lesson-…` URLs are the canonical activity URLs and remain direct aliases for old bookmarks; the redundant supplementary row is removed. Existing Challenge sequences are preserved, with a named passage alternative rather than a replacement:
+
+| Original set | Receiving lesson | Canonical activity URL | Content decision |
+| --- | --- | --- | --- |
+| `a1/pass1b` | `a1/proteins` | `#lesson-a1-pass1b` | Spider silk passage retained; pH explanation qualified. |
+| `a2/pass2` | `a2/active` | `#lesson-a2-pass2` | Cholera passage retained; no second bank. |
+| `a4/pass4b` | `a4/taxonomy` | `#lesson-a4-pass4b` | Red panda passage retained under phylogenetic classification. |
+| `a6/pass6b` | `a6/summation` | `#lesson-a6-pass6b` | Flytrap passage retained as functional analogy. |
+| `a7/pass7` | `a7/conserve` | `#lesson-a7-pass7` | Squirrel passage retained with illustrative capture data. |
+
+The mixed `a1/ctx1` DNA stability item now limits its claim to comparable DNA duplexes and states that G–C content alone does not explain organismal heat tolerance. The mixed `a2/ctx2` transport item now assumes ATP has become limiting rather than claiming that stopping respiration instantaneously eliminates all ATP. Question feedback was revised with each claim. These mixed sets remain mixed; no whole-set Challenge placement is asserted.
+
+The eight Exam Skills curriculum headings now map existing activities: (1) interpret, (2) precision/marking points/mechanisms, (3) causal reasoning/data/drawings, (4) method practice plus nested Maths skills, (5) practical reasoning/investigation planning, (6) evidence and models, (7) extended linked answers, (8) Paper 3 essay writing. The catalogue keeps the calculator shortcut. `wordp1`, `wordp2` and `wordp3` remain in Exam technique while ordinary `traps1`–`traps8` move to the topic content catalogue. Paper 3 keeps named passage entrances above Content knowledge. Topic 8 content adaptation is deferred under the pause.
+
+Verified locally with the paper topic layout and paper Exam Skills browser checks at 320 and 1280 px, including all five new topic entrances and direct old URLs. Individual response restoration, every scientific item, screen-reader use and production deployment remain unverified. PR and release status should be recorded after repository workflow completes.
+
 The accompanying [source question inventory](alevel-application-reuse-inventory.json) contains each inspected set, all source positions, identifying prompts, formats, variant groups and hashes of the inspected source items. Answers, feedback, hints and written criteria remain in the canonical source rather than being duplicated. This permits checking the mapping without relying on the catalogue title or legacy tier. No new question IDs, banks, assessment keys, route destinations or student progress were changed by the audit.
 
 All 37 sets now have a placement/reuse decision. The five priority connections require a later focused implementation: retain one canonical activity, provide a named alternative rather than replace existing Challenge, preserve the passage and its opening scaffolds, and verify return/progress on desktop and narrow widths. Mixed-context selections need their own coherent ordering before any subset route; raw source positions must never be used as durable shuffled-task IDs. The identified ctx2 ATP issue and ctx1 thermal-stability qualification remain unimplemented content fixes. Topic8 content remains paused.
