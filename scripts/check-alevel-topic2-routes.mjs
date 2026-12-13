@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','ctx2','osmchain'];
+const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','osmchain'];
 const immunityIds = new Set(['cellmed','humoral','vaccines']);
 const learnHref = id => immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
 const {server,base} = await servePublic();
@@ -15,11 +15,16 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a2');
   // Lesson hub: the row's title opens Learn and the shortcut beside it opens Revise. Common exam traps is also a lesson now; it is checked in check-alevel-lesson-hub.
-  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => (row.querySelector('.lesson-row-revise')?.textContent.trim()||'').startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && href !== '#catchup-a2-traps2' && !/^#lesson-a2-pass/.test(href)).sort());
+  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => (row.querySelector('.lesson-row-revise')?.textContent.trim()||'').startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis' && !/^#catchup-a2-(traps2|ctx2)$/.test(href) && !/^#lesson-a2-pass/.test(href)).sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
+  assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a2-ctx2"]').count()>0,'mixed context questions are in topic revision');
+  await page.goto(app+'#lesson-a2-ctx2');
+  assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
+  await page.goto(app+'#topic-a2');
   for(const id of ids){
     const learn=learnHref(id), revise='#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor({state:'attached'});
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
@@ -39,16 +44,21 @@ try {
   assert.equal(await osmosis.locator('a.lesson-row-revise[href="#lesson-a2-osmosis"]').count(),1);
   await page.goto(app+'#lesson-a2-osmosis');
   assert(await page.locator('#qf, #go').count(),'old direct osmosis questions remain available');
-  for(const [id,title] of [['pass2','Cholera'],['pass2b','']]){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a2-${id}"]`)});
-    await page.goto(app+'#topic-a2');
-    assert.equal(await card.count(),1,`${id}: direct passage activity`);
-    // Lesson hub pilot: no separate passage guidance. The earlier address opens the passage set, which starts with the guidance.
-    assert.equal(await card.locator(`a[href="#catchup-a2-${id}"]`).count(),0,`${id}: no passage guidance button`);
-    await page.goto(app+'#catchup-a2-'+id);
-    await page.waitForFunction(id=>location.hash==='#lesson-a2-'+id,id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
-  }
+  await page.goto(app+'#topic-a2');
+  await page.locator('h1').filter({hasText:'Topic 2'}).waitFor();
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a2-pass2b"]').count(),0,'phages have no duplicate Exam technique row');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a2-pass2b"]').count(),1,'phages are a Topic Challenge activity');
+  await page.goto(app+'#lesson-a2-pass2b');
+  assert.match(await page.locator('#psg summary').innerText(),/phage therapy/i,'old phage URL opens maintained content');
+  await page.goto(app+'#topic-a2');
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a2-pass2"]').count(),0,'cholera has no duplicate Exam technique row');
+  // Lesson hub: the Challenge activity is the star icon on the Active transport box.
+  assert.equal(await page.locator('li.lesson-row').filter({hasText:'Active transport and co-transport'}).locator('.lesson-icon[data-icon="challenge"]').getAttribute('data-tip'),'Challenge activity: Cholera and oral rehydration');
+  await page.goto(app+'#lesson-a2-pass2');
+  assert.match(await page.locator('#psg summary').innerText(),/cholera/i,'old passage URL opens maintained content');
+  // Lesson hub: the earlier passage guidance address opens the passage itself, which starts with the guidance.
+  await page.goto(app+'#catchup-a2-pass2');
+  await page.waitForFunction(()=>location.hash==='#lesson-a2-pass2');
   assert.deepEqual(errors,[],'destinations should not throw');
   await page.close();
 

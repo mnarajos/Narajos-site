@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','ctx3','bwater'];
+const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','bwater'];
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 const app=base+'/alevel/';
@@ -13,9 +13,14 @@ try {
   await page.goto(app+'#topic-a3');
   const rendered=await page.locator('.concept-links a[href^="#catchup-a3-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).sort());
   assert.deepEqual(rendered,[...ids].sort(),'all Topic 3 mappings are covered');
+  assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a3-ctx3"]').count()>0,'mixed context remains in topic revision');
+  await page.goto(app+'#lesson-a3-ctx3');
+  assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
+  await page.goto(app+'#topic-a3');
   for(const id of ids){
     const learn='#catchup-a3-'+id,revise='#lesson-a3-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor({state:'attached'});
     assert.equal(await card.count(),1,`${id}: card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
@@ -43,16 +48,14 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
     await page.goto(app+'#topic-a3');
   }
-  for(const id of ['pass3','pass3b']){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a3-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage`);
-    assert.equal(await card.locator(`a[href="#catchup-a3-${id}"]`).count(),1,`${id}: existing guidance`);
-    await page.goto(app+'#catchup-a3-'+id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a3-pass3"], .topic-exam-technique a[href="#lesson-a3-pass3b"]').count(),0,'passages have no duplicate Exam technique rows');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a3-pass3"]').count(),1,'geese are a Topic Challenge activity');
+  assert.equal(await page.locator('.concept-links a[href="#lesson-a3-pass3b"]').count(),1,'aphid passage is a named phloem Challenge activity');
+  for(const [id,title] of [['pass3','geese'],['pass3b','aphid']]){
     await page.goto(app+'#lesson-a3-'+id);
-    assert(await page.locator('#go, #qf').count(),`${id}: passage entry`);
-    await page.goto(app+'#topic-a3');
+    assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: old URL opens maintained content`);
   }
+  await page.goto(app+'#topic-a3');
   assert.deepEqual(errors,[]);
   await page.close();
 

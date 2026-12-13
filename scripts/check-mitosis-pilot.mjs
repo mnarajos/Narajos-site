@@ -15,7 +15,7 @@ export async function checkMitosisPilot(browser, base) {
     await go("practical-2");
     await pilot.getByRole("heading", { name: "Prepare cells to observe" }).waitFor();
     const practical = page.locator(".rp-full-practical");
-    const wordHelp = page.getByRole("button", { name: "Word help", exact: true });
+    const wordHelp = page.getByRole("button", { name: "Glossary", exact: true });
     assert.equal(await wordHelp.isVisible(), false, "the pilot uses contextual Hint vocabulary");
     await practical.locator(":scope > summary").press("Enter");
     assert(await wordHelp.isVisible(), "the full practical retains its existing glossary");

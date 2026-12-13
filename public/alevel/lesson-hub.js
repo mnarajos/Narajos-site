@@ -32,7 +32,12 @@
  }
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function active(t){return TOPICS.indexOf(t)>-1;}
- function extras(t,id){return (EXTRAS[t]&&EXTRAS[t][id])||{};}
+ /* A lesson's extras, plus its Challenge activity (a consolidated application passage listed in index.html). */
+ function extras(t,id){
+  var x=(EXTRAS[t]&&EXTRAS[t][id])||{},p=(window.ALevelApplicationPassages||{})[t+"-"+id];
+  if(!p)return x;
+  var out={};Object.keys(x).forEach(function(k){out[k]=x[k];});out.activity={href:"#lesson-"+t+"-"+p[0],name:p[1]};return out;
+ }
 
  /* Hint icons: one small set drawn to match (same size, same outline, one accent colour each), based on the teacher's
     pictures of 13 December 2026. On a topic row they say a lesson has something more and are not links: hovering
@@ -84,12 +89,12 @@
     sit above it as their own links. o: {t,id,title,href,revise,second,spec,status,best,stretch,challenge} */
  function row(o){
   var x=extras(o.t,o.id),any=false,links=finePointer();
-  var where={challenge:o.challenge,practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),skill:x.skill&&"#practice-"+x.skill.id,exam:x.exam&&x.exam.href,video:x.video&&o.href};
+  var where={challenge:o.challenge||(x.activity&&x.activity.href),practice:x.practice&&x.practice.href,practical:x.practical&&"#practical-"+x.practical,simulation:x.simulation||(x.model&&x.model.href),skill:x.skill&&"#practice-"+x.skill.id,exam:x.exam&&x.exam.href,video:x.video&&o.href};
   /* Icons sit on an even grid under the title, pushed to the left with no blank places, always in the same order. */
   var icons=kindsFor(o.t).map(function(kind){
    if(!where[kind])return "";
    any=true;
-   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:kind==="exam"?"Exam skill: "+x.exam.name:kind==="simulation"&&x.model?x.model.label:kind==="video"?"Video in this lesson":"";
+   var label=kind==="practical"?"Required practical "+x.practical:kind==="skill"?"Maths skill: "+x.skill.name:kind==="exam"?"Exam skill: "+x.exam.name:kind==="simulation"&&x.model?x.model.label:kind==="video"?"Video in this lesson":kind==="challenge"&&!o.challenge&&x.activity?"Challenge activity: "+x.activity.name:"";
    return icon(kind,label,links?where[kind]:"",o.title);
   });
   var second=o.second||{href:o.revise,label:"Revise"};
@@ -110,14 +115,14 @@
  var QUICK_ICON='<svg class="lesson-more-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v3.2c0 2 4 3.6 4 5.3s-4 3.3-4 5.3v3.2h8v-3.2c0-2-4-3.6-4-5.3s4-3.3 4-5.3V3.5z" fill="var(--icon-paper)"/><path d="M9.6 7.6h4.8c-.5 1.3-2.4 2.3-2.4 3.4 0-1.100-1.900-2.100-2.400-3.400z" fill="#e0a526" stroke="none"/><path d="M9.300 19.300c.3-1.500 1.700-2.300 2.700-3 1 .7 2.400 1.500 2.700 3z" fill="#e0a526" stroke="none"/></svg>';
  function summaryText(d){var s=d.querySelector("summary");return s?s.firstChild.textContent.trim():"";}
  function arrangeTopic(main){
-  var m=/^#topic-([a-z0-9]+)$/.exec(location.hash);if(!m||!active(m[1])||main.querySelector(".topic-more"))return;
-  var folds=[].slice.call(main.querySelectorAll("details.al-teaching")).filter(function(d){return d.parentNode===main;});
-  if(!folds.length)return;
-  var line=main.querySelector("p.spec");if(line)line.textContent=line.textContent.replace(/\s*·\s*\d+ concepts?\s*$/,"");
+  var m=/^#topic-([a-z0-9]+)(?:\?|$)/.exec(location.hash);if(!m||!active(m[1]))return;
+  var line=main.querySelector("p.spec");if(!line||line.dataset.hubArranged||!main.querySelector("li.lesson-row"))return;
+  line.dataset.hubArranged="1";
+  line.textContent=line.textContent.replace(/\s*·\s*\d+ concepts?\s*$/,"");
   /* Flashcards move from the bottom fold-out to two compact buttons under the topic title. */
   var cards=main.querySelector('section[aria-labelledby="stfc"]'),start=cards&&cards.querySelector('a[href^="#cards-"]'),quick=cards&&cards.querySelector('a[href^="#quick-"]');
-  if(start&&line){
-   var count=(/\((\d+)\)/.exec(start.textContent)||[])[1];
+  if(start){
+   var count=(/\((\d+)\)/.exec(start.textContent)||[])[1],holder=cards.closest("details");
    line.insertAdjacentHTML("afterend",'<section class="topic-flash" aria-labelledby="stfc">'+
     '<a class="btn" href="'+esc(start.getAttribute("href"))+'" title="Key words from the whole topic'+(count?" ("+count+" cards)":"")+'">'+FLASH_ICON+'Flashcards</a>'+
     (quick?'<a class="btn" href="'+esc(quick.getAttribute("href"))+'" title="10 key words from this topic, against the clock">'+QUICK_ICON+'Two-minute round</a>':'')+'</section>');
@@ -125,31 +130,25 @@
    var heading=cards.querySelector("#stfc");
    if(heading){heading.classList.add("sr-only");heading.tabIndex=-1;main.querySelector(".topic-flash").prepend(heading);}
    cards.remove();
+   if(holder&&!holder.querySelector("a"))holder.remove();
   }
-  var region=document.createElement("section");region.className="topic-more";region.setAttribute("aria-labelledby","topic-more-heading");
-  region.innerHTML='<h2 id="topic-more-heading">More for this topic</h2>';
-  folds[0].parentNode.insertBefore(region,folds[0]);
-  var skills=main.querySelector("details.topic-skills"),revision=null,exam=null;
-  folds.forEach(function(d){
+  /* The Paper 3 view of a topic keeps its own arrangement of application and skills. */
+  if(main.querySelector("details.topic-content"))return;
+  /* With lessons in specification order the separate prerequisite list is not shown. There is no Skills fold-out:
+     each maths skill and each topic's own exam skill is reached from its lesson (calculator and clipboard icons), and
+     the general exam skills are on the course's Exam Skills page. */
+  [].slice.call(main.querySelectorAll("details")).filter(function(d){return d.parentNode===main;}).forEach(function(d){
    var name=summaryText(d);
-   if(name==="Prerequisite questions")d.remove();
-   else if(name==="Exam Skills")exam=d;
-   else if(name==="More revision"){
-    revision=d;d.querySelector("summary").textContent="Exam technique";
-    /* The fold-out now carries the name, so the heading inside it is kept for "Jump to" and screen readers only. */
-    [].slice.call(d.querySelectorAll("h2")).forEach(function(h){if(/^exam technique$/i.test(h.textContent.trim()))h.classList.add("sr-only");});
-   }
-   else region.appendChild(d);
+   if(name==="Prerequisite questions"||name==="Exam Skills"||d.classList.contains("topic-skills"))d.remove();
   });
-  if(revision)region.insertBefore(revision,region.children[1]||null);
-  /* No Skills fold-out: each maths skill and each topic's own exam skill is reached from its lesson (calculator and
-     clipboard icons), and the general exam skills are on the course's Exam Skills page. */
-  if(skills&&skills.parentNode===main)skills.remove();
-  if(exam)exam.remove();
-  [].slice.call(region.querySelectorAll(":scope > details")).forEach(function(d){
-   var note=MORE_NOTES[summaryText(d)];
-   if(note)d.querySelector("summary").insertAdjacentHTML("beforeend",'<span class="topic-more-note">'+esc(note)+'</span>');
-  });
+  var technique=main.querySelector("details.topic-exam-technique");
+  if(technique&&technique.parentNode===main){
+   var region=document.createElement("section");region.className="topic-more";region.setAttribute("aria-labelledby","topic-more-heading");
+   region.innerHTML='<h2 id="topic-more-heading">More for this topic</h2>';
+   main.insertBefore(region,technique);region.appendChild(technique);
+   /* The fold-out carries the name, so the heading inside it is kept for "Jump to" and screen readers only. */
+   [].slice.call(technique.querySelectorAll("h2")).forEach(function(h){if(/^exam technique$/i.test(h.textContent.trim()))h.classList.add("sr-only");});
+  }
  }
 
  function lessonFromHash(){
@@ -168,7 +167,7 @@
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.exam||x.simulation||x.video)?lesson.t+"-"+lesson.id:"";
+  var key=lesson&&nav&&(x.practice||x.practical||x.skill||x.exam||x.simulation||x.video||x.activity)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
   if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
@@ -180,6 +179,7 @@
   /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
   if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer" title="Opens YouTube in a new tab">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
   if(x.skill)links.push('<a class="al-quiet-link" href="#practice-'+x.skill.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(x.skill.name)+'</a>');
+  if(x.activity)links.push('<a class="al-quiet-link" href="'+esc(x.activity.href)+'">'+moreIcon("challenge")+'<span class="sr-only">Challenge activity: </span>'+esc(x.activity.name)+'</a>');
   if(x.exam)links.push('<a class="al-quiet-link" href="'+esc(x.exam.href)+'">'+moreIcon("exam")+'<span class="sr-only">Exam skill: </span>'+esc(x.exam.name)+'</a>');
   nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */

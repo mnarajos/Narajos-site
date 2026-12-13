@@ -41,7 +41,7 @@ try{
     meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
     spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
-  assert.equal(data.length,20,'Topic 2 lists its 20 lessons');
+  assert.equal(data.length,18,'Topic 2 lists its 15 lessons, two mixed revision sets and one exam technique set');
   for(const row of data){
    assert.equal(row.links,/^Read the passage/.test(row.title)?1:2,`${row.title}: a title and one shortcut`);
    assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
@@ -61,7 +61,7 @@ try{
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
   assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units');
-  assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice');
+  assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice, Challenge activity: Cholera and oral rehydration');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
   const spec=by('Eukaryotic cell structure').spec;
   assert.equal(spec.text,'2.1.1');
@@ -76,7 +76,10 @@ try{
   const questionSets=data.filter(row=>row.second&&!/^Revise/.test(row.second));
   assert.equal(questionSets.length,0,'every row offers Revise; there is no separate Key ideas or Passage guidance button');
   // Common exam traps is a lesson like any other: the box opens its Learn page and Revise opens its questions.
-  assert.equal(by('Common exam traps in Topic 2').titleHref,'#catchup-a2-traps2');assert.equal(by('Read the passage: cholera and oral rehydration').titleHref,'#lesson-a2-pass2');
+  assert.equal(by('Common exam traps in Topic 2').titleHref,'#catchup-a2-traps2');
+  // The two passages are Challenge activities (teacher's other work): cholera on the Active transport box, phage therapy as a topic activity.
+  assert.match(by('Active transport and co-transport').also,/Challenge activity: Cholera and oral rehydration$/);
+  assert.equal(await page.locator('main .topic-challenge-activities a[href="#lesson-a2-pass2b"]').count(),1);
   assert.equal(await page.locator('main li.lesson-row .badge').count(),0,'no Stretch badge');
   // Flashcards sit under the topic title as two compact buttons, not in the fold-out at the bottom.
   const flash=page.locator('main section.topic-flash');
@@ -86,7 +89,7 @@ try{
   assert((await flash.locator('a').evaluateAll(list=>list.map(a=>a.getBoundingClientRect().height))).every(h=>h>=44&&h<=60),'flashcard buttons are compact');
   assert.equal(await page.locator('main a[href="#cards-a2"]').count(),1);
   // Lessons run in specification order under headings for parts of the topic.
-  assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELLS AND CELL DIVISION','2B TRANSPORT ACROSS MEMBRANES','2C THE IMMUNE SYSTEM']);
+  assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELLS AND CELL DIVISION','2B TRANSPORT ACROSS MEMBRANES','2C THE IMMUNE SYSTEM','MIXED REVISION','TOPIC CHALLENGE ACTIVITIES']);
   const order=data.filter(row=>row.spec).slice(0,15).map(row=>row.spec.text);
   assert.deepEqual(order,['2.1.1','2.1.2','2.1.3','2.1.3','2.2','2.2','2.3','2.3','2.3','2.3','2.4','2.4','2.4','2.4','2.4']);
   // Topic header and the whole-topic sections under the lessons.
@@ -95,7 +98,7 @@ try{
   assert.equal(await more.count(),1);
   assert.deepEqual(await more.locator(':scope > details > summary').evaluateAll(items=>items.map(el=>el.firstChild.textContent.trim())),['Exam technique']);
   assert(await more.evaluate(el=>[...document.querySelectorAll('main section.stage')].filter(s=>!el.contains(s)).every(s=>s.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'the whole-topic sections come after every lesson');
-  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),1,'the section says what it is for');
+  assert.equal(await more.locator(':scope > details > summary .topic-more-note').count(),0);
   assert.doesNotMatch(await page.locator('main').textContent(),/Prerequisite questions/,'the separate prerequisite list is not shown');
   // No Skills fold-out: maths skills and the topic's own exam skill are reached from their lessons, the general exam skills from the course's Exam Skills page.
   assert.equal(await page.locator('main details.topic-skills').count(),0);assert.equal(await page.locator('main a[href^="#exam-"]:not(.lesson-icon)').count(),0);
@@ -107,7 +110,7 @@ try{
    return {height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
-  assert.equal(geometry.length,15);
+  assert.equal(geometry.length,17);
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
   if(width>=360)assert.equal(new Set(geometry.map(g=>g.height)).size,1,'lesson boxes share one height');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
@@ -171,7 +174,8 @@ try{
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
   assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');
-  assert.equal(await lessonMore.locator('a').count(),2);
+  assert.equal(await lessonMore.locator('a').count(),3);
+  assert.equal(await lessonMore.getByRole('link',{name:'Challenge activity: Cholera and oral rehydration'}).getAttribute('href'),'#lesson-a2-pass2');
   assert.equal(await lessonMore.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
   assert(await lessonMore.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
   assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').count(),3,'the three route tabs stay');

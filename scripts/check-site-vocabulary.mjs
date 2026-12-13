@@ -43,7 +43,7 @@ const { server, base } = await servePublic();
 const errors = [];
 const term = (page, id) => page.locator('main button[data-vocabulary-term="' + id + '"]');
 const panel = page => page.locator("dialog.vocabulary-panel[open]");
-const toolbar = page => page.getByRole("button", { name: "Word help", exact: true });
+const toolbar = page => page.getByRole("button", { name: "Glossary", exact: true });
 const close = page => panel(page).getByRole("button", { name: "Close word help" });
 const search = page => panel(page).getByRole("searchbox", { name: "Find a science term" });
 const more = page => panel(page).getByRole("checkbox", { name: "More word help" });
@@ -219,7 +219,7 @@ async function checkCourseContexts(page) {
   assert.match(await lookup(page, "vaccination", "Vaccination"), /giving a vaccine/i);
   await close(page).click();
   // The guided Learn route retains the course vocabulary lookup; Revise uses
-  // contextual links in Hint instead of the separate Word help toolbar.
+  // contextual links in Hint instead of the separate Glossary toolbar.
   await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&route=learn");
   assert.match(await lookup(page, "aerobic respiration", "Aerobic respiration"), /use oxygen/i);
   await close(page).click();
@@ -379,7 +379,7 @@ async function checkAssessment(page) {
   await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&task=1");
   await page.evaluate(key => localStorage.removeItem(key), respirationKey);
   await page.reload();
-  assert.equal(await toolbar(page).isVisible(), false, "Respiration Revise has no separate Word help toolbar");
+  assert.equal(await toolbar(page).isVisible(), false, "Respiration Revise has no separate Glossary toolbar");
   let respirationCheck = page.locator(".school-check");
   await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
   assert.equal(await respirationCheck.locator('button.context-vocabulary-term').count(), 0,

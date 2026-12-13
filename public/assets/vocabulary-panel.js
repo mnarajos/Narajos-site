@@ -25,10 +25,11 @@
     const wide = window.matchMedia("(min-width: 64rem)");
     const layout = element("div", "vocabulary-layout");
     const toolbar = element("div", "vocabulary-toolbar");
-    const openButton = button("vocabulary-control vocabulary-open", "Word help");
+    const openButton = button("vocabulary-control vocabulary-open", "Glossary");
+    openButton.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle;margin-right:.4em"><path d="M12 5v15M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1z"/></svg>');
     const panel = element("dialog", "vocabulary-panel");
     const header = element("div", "vocabulary-panel-header");
-    const heading = element("h2", "", "Word help");
+    const heading = element("h2", "", "Glossary");
     const dismiss = button("vocabulary-control vocabulary-dismiss", "Close");
     const lookup = element("div", "vocabulary-lookup");
     const detail = element("div", "vocabulary-detail");
@@ -60,7 +61,7 @@
 
     const searchForm = element("form", "vocabulary-search-form");
     searchForm.setAttribute("role", "search");
-    searchForm.setAttribute("aria-label", "Word help");
+    searchForm.setAttribute("aria-label", "Glossary");
     const searchLabelElement = element("label", "", searchLabel);
     const search = element("input", "vocabulary-search");
     search.type = "search";
@@ -188,7 +189,7 @@
           return listItem;
         }));
       }
-      const status = !query ? (restrictedLookup ? "Word help is limited for this question." : "Search by term or synonym.")
+      const status = !query ? (restrictedLookup ? "Glossary is limited for this question." : "Search by term or synonym.")
         : !matches.length ? (restrictedLookup ? "No matching terms available for this question." : "No reviewed terms found.")
         : matches.length > shown.length ? "Showing " + shown.length + " matches. Keep typing to narrow your search."
         : matches.length + (matches.length === 1 ? " match." : " matches.");
@@ -204,7 +205,7 @@
     }
 
     function showLookup(target) {
-      setMode("lookup", "Word help");
+      setMode("lookup", "Glossary");
       updateResults();
       // Focus the heading on narrow screens so the keyboard opens only when requested.
       open(target, wide.matches ? search : heading);
