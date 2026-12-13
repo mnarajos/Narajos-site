@@ -97,9 +97,11 @@ try {
     const other=main.locator('.topic-revision-options');
     await activate(other.locator('summary'));
     assert(await other.getByRole('heading',{name:'Flashcards'}).isVisible());
-    assert(await other.getByRole('heading',{name:/Exam traps/}).isVisible());
-    assert(await other.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
-    assert(await other.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
+    const examTechnique=main.locator('.topic-exam-technique');
+    await activate(examTechnique.locator('summary'));
+    assert(await examTechnique.getByRole('heading',{name:/Exam traps/}).isVisible());
+    assert(await examTechnique.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
+    assert(await examTechnique.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
     await activate(crumb());
     await heading('A-level Biology');
     await activate(shortcuts.getByRole('link',{name:'Flashcards',exact:true}));
@@ -137,7 +139,7 @@ try {
       const number=index+1;
       await activate(link(new RegExp('^Paper '+number+'\\b')));
       await heading('Paper '+number);
-      assert.deepEqual(await hashes(main.locator('.topics a[href^="#topic-a"]')),topics.map(t=>'#topic-a'+t));
+      assert.deepEqual(await hashes(main.locator('.topics a[href^="#topic-a"]')),topics.map(t=>'#topic-a'+t+'?paper=p'+number));
       assert.equal(await link('Exam Skills').getAttribute('href'),'#exam-p'+number);
       assert.equal(await link('Required practicals').getAttribute('href'),'#prac-p'+number);
       assert.equal(await link('Maths Skills').count(),0);

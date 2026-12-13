@@ -193,7 +193,9 @@ jobs:
           node scripts/check-membrane-pilot.mjs
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
-        run: node scripts/check-alevel-course-navigation.mjs
+        run: |
+          node scripts/check-alevel-course-navigation.mjs
+          node scripts/check-alevel-paper-topic-layout.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs

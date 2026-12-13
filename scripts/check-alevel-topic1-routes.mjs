@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 // These are the reviewed Topic 1 mappings, not all available question sets.
-const ids = ['monopoly','sugars','polysac','tests','lipids','proteins','enzymes','enzfactors','enzfactors2','nucleic','replication','atp','water','ctx1'];
+const ids = ['monopoly','sugars','polysac','tests','lipids','proteins','enzymes','enzfactors','enzfactors2','nucleic','replication','atp','water'];
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
@@ -17,6 +17,7 @@ try {
   for (const id of ids) {
     const learn = '#catchup-a1-'+id, revise = '#lesson-a1-'+id;
     const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor();
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title = (await card.locator('h3 a').textContent()).trim();
@@ -45,6 +46,7 @@ try {
   }
   // Older numbered teaching anchors still open the underlying teaching.
   await page.goto(base+'/alevel/#catchup-a1-monopoly-1');
+  await page.locator('main h1').filter({hasText:/monomers/i}).waitFor();
   assert.match(await page.locator('main h1').first().innerText(),/monomers/i);
   assert.deepEqual(errors,[],'mapped destinations should not throw');
   await page.close();
