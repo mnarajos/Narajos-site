@@ -5178,6 +5178,7 @@ function showPractical(number,focus,pilot){
    (number===11?'<p class="small">Your answers stay in this tab when you review key ideas and return. Refreshing or going elsewhere can clear them.</p>':'')+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></section>'+
    "");
+ if(number===2)h+=takeHomeBox("a2","mitindex");
  render(h,focus);
  if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
  if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
