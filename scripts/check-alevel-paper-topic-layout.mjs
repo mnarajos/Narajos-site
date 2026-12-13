@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+const {server,base}=await servePublic();const browser=await chromium.launch();
+try{for(const width of [320,1280]){const p=await browser.newPage({viewport:{width,height:900}});
+for(let i=1;i<=8;i++){
+ await p.goto(base+`/alevel/#topic-a${i}?paper=p3`);await p.locator('h1').waitFor();
+ const core=p.locator('details.topic-content');assert.equal(await core.count(),1);assert.equal(await core.evaluate(e=>e.open),false);
+ assert(await p.locator('.stage').filter({has:p.locator('a[href*="-pass"]')}).count()>0);
+ assert.equal(await p.locator('details.topic-exam-technique').count(),0);
+ await p.goto(base+`/alevel/#topic-a${i}?paper=p${i<5?1:2}`);
+ await p.locator('details.topic-content').waitFor({state:'detached'});assert.equal(await p.locator('details.topic-content').count(),0);
+ const extra=p.locator('details.topic-exam-technique');assert.equal(await extra.count(),1);assert.equal(await extra.evaluate(e=>e.open),false);
+ assert.equal(await extra.getByText('Stretch',{exact:true}).count(),0);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+}
+await p.goto(base+'/alevel/#paper-p3');await p.locator('a[href="#topic-a2?paper=p3"]').click();
+await p.locator('details.topic-content summary').press('Enter');await p.locator('details.topic-content a[href="#catchup-a2-prok"]').first().click();
+await p.locator('a[href="#topic-a2"]').first().click();await p.locator('details.topic-content').waitFor();
+await p.screenshot({path:`/tmp/alevel-paper3-topic-${width}.png`});
+await p.goto(base+'/alevel/#topics');await p.locator('a[href="#topic-a2"]').click();await p.locator('details.topic-content').waitFor({state:'detached'});assert.equal(await p.locator('details.topic-content').count(),0);
+await p.close();}console.log('All eight paper-scoped topic layouts, direct entry and Learn return passed at320/1280.');}finally{await browser.close();server.close();}

@@ -5000,10 +5000,10 @@ function showHint(silent){
  if(silent)return;if(more)hintWait();L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
-function topicCard(id){
+function topicCard(id,paper){
  var T=DATA[id];if(!T)return "";
  var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;
- return '<li><a class="topic tc-'+id+'" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+ return '<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
 }
 // One catalogue entry per practical; the same metadata drives every entry point.
 var RP_DETAILS=[
@@ -5039,7 +5039,7 @@ function showPaperOld(p,focus){
  if(soon.length)h+='<p class="note">Still to come on this paper: '+soon.map(function(t){var x=SCI[0].topics.filter(function(y){return y[0]===t;})[0];return x[1]+' '+esc(x[2]);}).join('; ')+'.</p>';
  if(p.skills3)h+='<section aria-labelledby="pp-3"><h2 id="pp-3">What Paper 3 tests</h2><ul class="topics">'+p.skills3.map(function(x){var T=DATA[x[0]];if(!T)return "";return '<li><a class="topic" href="#topic-'+x[0]+'"><span class="code">'+(x[0]==="p3w"?"25 marks":x[0]==="p3e"?"15 marks":"38 marks")+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+esc(x[1])+'</span></a></li>';}).join("")+'</ul></section>';
  if(p.skills3)h+='<section aria-labelledby="pp-b"><h2 id="pp-b">Brainstorm</h2><p class="lead">How many enzymes, proteins, hormones or ions from the whole course can you name against the clock? Useful for planning essays.</p><p><a class="btn primary" href="#brain">Start a brainstorm</a></p></section>';
- h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics on this paper</h2><ul class="topics">'+p.topics.map(topicCard).join("")+'</ul></section>';
+ h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics on this paper</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul></section>';
  var lc=p.link&&DATA[p.link[0]]&&DATA[p.link[0]].byId[p.link[1]];if(lc&&!avail(lc))lc=null;
  if(lc)h+='<section aria-labelledby="pp-l"><h2 id="pp-l">Linking ideas</h2><p class="lead">Exam questions often join ideas from different topics. These questions practise that.</p><p><a class="btn primary" href="#lesson-'+p.link[0]+'-'+p.link[1]+'">Start linking questions</a></p></section>';
  var wc=p.word&&DATA[p.word[0]]&&DATA[p.word[0]].byId[p.word[1]];if(wc&&!avail(wc))wc=null;
@@ -6796,7 +6796,7 @@ function showPaper(p,focus){
  h+='<nav class="study-shortcuts paper-shortcuts" aria-label="Paper study shortcuts">'+
   studyShortcut("#cards-"+p.id,"Flashcards","flashcards")+studyShortcut("#questions-"+p.id,"Questions","papers")+
   studyShortcut("#exam-"+p.id,"Exam Skills","exam")+'</nav>';
- h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+
+ h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+
   (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
  h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
  render(h,focus);
@@ -6832,7 +6832,7 @@ function paperCrumb(p){return '<p class="crumb"><a href="#paper-'+p.id+'">← '+
 function showPTopics(p,focus){L=null;var soon=p.topics.filter(function(t){return !DATA[t];});
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' topics</h1>';
  if(soon.length)h+='<p class="note">Still to come: '+soon.join(", ")+'.</p>';
- h+='<ul class="topics">'+p.topics.map(topicCard).join("")+'</ul>';render(h,focus);}
+ h+='<ul class="topics">'+p.topics.map(function(t){return topicCard(t,p.id);}).join("")+'</ul>';render(h,focus);}
 function showPPrac(p,focus){L=null;var rp=pRPs(p);
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' required practicals</h1><p class="lead">Choose a practical to explore its learning routes.'+(p.id==="p3"?' Paper 3 can ask about any of them, and about practicals you have not done.':'')+'</p>';
  h+='<p><a href="#lesson-p3s-stats">Statistical-testing practice</a>: select tests and interpret practical evidence.</p>';h+=rpGroups(rp);render(h,focus);}
@@ -6882,7 +6882,7 @@ function showHomeOld(focus){
   sci.topics.forEach(function(tp){
    var id=tp[0],code=tp[1],title=tp[2],T=DATA[id];if(!T){lis+='<li><span class="topic soon"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">Coming soon</span></span></li>';return;}
    var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;tot+=n;done+=m;
-   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
   });
   h+='<details class="sci" open><summary><span class="sname">'+sci.name+'</span><span class="sprog">'+sci.topics.length+' topics</span></summary><ul class="topics">'+lis+'</ul></details>';
  });
@@ -7087,42 +7087,44 @@ function showTopicDevelopment(t,c,mode,focus){
   topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
 function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
-function showTopic(t,focus){
+function showTopic(t,focus,paper){
  L=null;var T=DATA[t];window._tc=t;
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
- var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
- var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
- if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView();document.getElementById(this.hash.slice(1)).focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
+ var parent=(paper?["Paper "+paper.slice(1),"#paper-"+paper]:window.ALevelCourseNavigation.parent())||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
+ var applicationFirst=/^a[1-8]$/.test(t)&&parent[1]==='#paper-p3';
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
+ if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName==="DETAILS")node.open=true;target.scrollIntoView();document.getElementById(this.hash.slice(1)).focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
- if(sks.length)h+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
+ var skillsHTML='';if(sks.length)skillsHTML+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
  var headings=t==="a7"
   ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice and exam traps","Passage practice"]
   : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
- var stages=[];
+ var stages=[],coreHTML="",examHTML="";
  AL.forEach(function(c){
   var group;
   if(t==="a7")group=c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
-  else group=examTechniqueSet(c)?4:(c.st||1)-1;
+  else group=(examTechniqueSet(c)||c.passage||/^ctx[1-8]$/.test(c.id)||c.practiceLabel)?4:(c.st||1)-1;
   (stages[group]=stages[group]||[]).push(c);
  });
  stages.forEach(function(list,d){  if(!list)return;
-  if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
+  var beforeStage=h;h='';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
-   var conceptHref=subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
-   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
+   var applicationSet=c.practiceLabel||c.passage||examTechniqueSet(c)||/^ctx[1-8]$/.test(c.id);
+   var conceptHref=!applicationSet&&subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
+   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"&&!(examTechniqueSet(c)||c.practiceLabel||c.passage||/^ctx[1-8]$/.test(c.id))?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
    if(best!=null)h+='<p class="spec">Recorded best '+best+'%</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
    if(/^\d/.test(c.spec))h+='<p class="specref"><em>AQA spec '+esc(c.spec)+'</em></p>';
-   if(c.practiceLabel||examTechniqueSet(c)){
+   if(applicationSet){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
@@ -7160,10 +7162,16 @@ function showTopic(t,focus){
   });
   if(t==="p3w"&&d===2)h+='<li class="concept ready"><div class="chead"><h3>Brainstorm: a warm-up for planning</h3></div><p class="spec">Name as many enzymes, proteins, hormones or ions as you can against the clock, then use them to plan an essay.</p><a class="btn primary" href="#brain">Start<span class="sr-only">: Brainstorm</span></a></li>';
   h+='</ul></section>';
+  if(/^a[1-8]$/.test(t)&&(d===4||d===5))examHTML+=h;else coreHTML+=h;h=beforeStage;
  });
- if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
+ if(/^a[1-8]$/.test(t)){
+  if(applicationFirst)h+=examHTML+skillsHTML.replace('<details class="modebar topic-skills"><summary>Skills practice</summary>','<section class="modebar topic-skills"><h2>Skills practice</h2>').replace('</details>','</section>')+'<details class="al-teaching topic-content"><summary>Content knowledge</summary>'+coreHTML+'</details>';
+  else h+=coreHTML+(examHTML?'<details class="al-teaching topic-exam-technique"><summary>Exam technique</summary>'+examHTML+'</details>':'');
+ }else h+=coreHTML+examHTML;
+ if(!applicationFirst)h+=skillsHTML;
+ if(CARDS[t])h+='<details class="al-teaching topic-revision-options"><summary>Flashcards</summary>';
  if(CARDS[t])h+='<section class="stage" aria-labelledby="stfc"><h2 id="stfc">Flashcards</h2><p class="lead">Key words from the whole topic: read the definition and type the word. Cards you miss or pass come back at the end, until you have them all.</p><p><a class="btn primary" href="#cards-'+t+'">Start flashcards ('+CARDS[t].length+')</a></p>'+qcardHTML('#quick-'+t,'10 key words from this topic, against the clock')+'</section>';
- if(stages[4]||CARDS[t])h+='</details>';
+ if(CARDS[t])h+='</details>';
  var prerequisites=AL.flatMap(function(c){return c.qs.filter(function(q){return q.prerequisiteOnly;}).map(function(q,i){return {c:c,q:q,index:i+1};});});
  if(prerequisites.length)h+='<details class="al-teaching"><summary>Prerequisite questions</summary><p>Optional GCSE recall. These checks do not change your recorded topic progress.</p><ul class="rows">'+prerequisites.map(function(item){return rowA("#lesson-"+t+"-"+item.c.id+"?task=prerequisite-"+item.index,item.q.q.replace(/^From GCSE:\s*/,""),item.c.title);}).join("")+'</ul></details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
@@ -8366,7 +8374,7 @@ function endTimed(){if(G.over)return;stopTimer();G.over=true;var lv=G.lv,t=G.top
 /* Going back: lessons and practice return to the last page with a choice of lessons on it. */
 var ORIGIN=null;
 function setOrigin(h){var m;
- if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])ORIGIN={h:h,t:m[1],label:"Back to "+DATA[m[1]].code};
+ if((m=/^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(h))&&DATA[m[1]])ORIGIN={h:h,t:m[1],label:"Back to "+DATA[m[1]].code};
  else if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)ORIGIN={h:h,label:"Back to "+pp.name};}
  else if((m=/^questions-p([123])(?:-(a[1-8]))?$/.exec(h)))ORIGIN={h:h,label:m[2]?"Back to "+DATA[m[2]].title+" questions":"Back to Paper "+m[1]+" questions"};
  else if(h==="practice")ORIGIN={h:h,label:"Back to Maths skills"};
@@ -8784,7 +8792,7 @@ function route(focus){
   }
   if(cc)return showCatchup(m[1],cc,m[3],focus,back);
  }
- if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
+ if((m=/^topic-([a-z0-9]+)(?:\?paper=(p[123]))?$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus,m[2]);
  if((m=/^challenge-a4-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h))){var geneChallengeParams=new URLSearchParams(m[2]||'');geneChallengeParams.set('route','challenge');return showGeneExpression(m[1],geneChallengeParams,focus);}
  if((m=/^gene-expression-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h)))return showGeneExpression(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a1-(polysac|enzymes)(?:\?(.*))?$/.exec(h))){var polymerChallengeParams=new URLSearchParams(m[2]||'');polymerChallengeParams.set('route','challenge');return showPolymerEvidence(m[1],polymerChallengeParams,focus);}
