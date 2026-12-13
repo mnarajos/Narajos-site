@@ -547,14 +547,17 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
- // Show answer needs one checked attempt as well as Hint, so make a wrong attempt first.
- for(let attempt=0;attempt<8;attempt++){
-  await desktop.locator('input[name="kchoice"]').last().check();
-  await desktop.getByRole("button",{name:"Check",exact:true}).click();
-  const again=desktop.getByRole("button",{name:"Try again",exact:true});
-  if(await again.count()){await again.click();break;}
-  await desktop.locator('[data-k-action="next"]').click();
- }
+ // Make a guaranteed wrong attempt: option order is shuffled, so the last option
+ // can be correct and repeated guesses can advance into a numeric-only level.
+ const unitsTask=await desktop.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));
+  const g=s.generated[s.index];return window.KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+ });
+ assert.equal(unitsTask.type,"single");
+ const wrongUnitsChoice=(unitsTask.correct+1)%unitsTask.options.length;
+ await desktop.locator('input[name="kchoice"][value="'+wrongUnitsChoice+'"]').check();
+ await desktop.getByRole("button",{name:"Check",exact:true}).click();
+ await desktop.getByRole("button",{name:"Try again",exact:true}).click();
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");
