@@ -140,11 +140,21 @@
     {type: "set", id: "q4", qs: [recallWhite, whiteLarge]},
     {type: "set", id: "oxygen", reteachInput: "red", heading: "Apply what you know about red cells", intro: "Answer each question in turn. Each one changes one feature of the cell and asks what follows.", qs: trace},
     {type: "input", heading: "Stem cells", paragraphs: [
-      "Adult stem cells stay in particular tissues, such as the bone marrow where blood cells are made. Most of the time they are quiescent, which means they rest and do not divide.",
+      "Adult stem cells occur in tissues including bone marrow, skin and the intestinal lining. They supply replacement cells: marrow stem cells supply blood cells, while skin and intestinal stem cells renew their linings. Some remain quiescent for long periods: alive but not actively dividing.",
       "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. The other can remain a stem cell, so the store is renewed.",
-      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form only the cell types of their own tissue."
+      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form a more restricted range of cell types associated with their tissue. Their main role is maintenance and repair, whereas embryonic stem cells contribute to development.",
+      "In vitro means outside the body. Under suitable culture conditions, human pluripotent stem cells can multiply for long periods while remaining undifferentiated. This expands the supply of stem cells. Changing signals in the culture can then induce differentiation into specialised cells; the outcome depends on the cells and conditions.",
+      "For example, researchers needing repeated supplies of a specialised cell can first expand the stem-cell population, then guide some cells to differentiate. Self-renewal maintains a source; differentiation produces cells with the required specialised features. These are different outcomes."
     ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
     {type: "set", id: "stem", qs: stem},
+    {type: "ask", id: "stem-culture-apply", heading: "Use the research plan", q: Object.assign(window.KeystoneHumanTeaching.choice(
+      "Researchers keep one pluripotent cell population undifferentiated and induce differentiation in a separate group. Which account explains both parts of the plan?", 2,
+      [["Both groups must stop dividing before either can supply cells for research.", "The undifferentiated population can multiply to maintain the source."],
+       ["Differentiation maintains the stem-cell source; self-renewal makes specialised cells.", "These roles are reversed. Self-renewal maintains stem cells; differentiation produces specialised features."],
+       ["Self-renewal maintains a continuing source; changed signals produce specialised cells in the separate group.", ""],
+       ["Pluripotency means every cell becomes the required type without changing the conditions.", "Pluripotency is a capacity. Suitable conditions and signals are needed to guide the outcome."]],
+      "Keeping a self-renewing population provides a continuing source. Changed signals can guide a separate group to specialise for current investigations.",
+      ["Separate maintaining a source from producing cells for a particular job."]), {id: "stem-culture-apply", reteach: "Return to the culture example and distinguish expansion from differentiation."})},
     {type: "set", id: "q7", heading: "Check the lesson", qs: recap},
     {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply}
   ];
@@ -153,4 +163,9 @@
   Object.defineProperty(lesson.apply, "afterDiagrams", {get: () => (lesson.comparisonDiagrams || []).filter(d => d.assessmentSensitive)});
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.1"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-stem-culture-source", "Apply: stem-cell supplies"]];
 })();

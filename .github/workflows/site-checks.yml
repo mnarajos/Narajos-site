@@ -7,6 +7,7 @@ on:
       - 'public/**'
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-alevel-topic1-key-terms.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
       - 'scripts/check-human-challenges.mjs'
@@ -26,6 +27,7 @@ on:
       - 'public/**'
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-alevel-topic1-key-terms.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
       - 'scripts/check-human-challenges.mjs'
@@ -54,6 +56,7 @@ jobs:
         run: |
           node scripts/check-site.mjs
           node scripts/check-flashcards.mjs
+          node scripts/check-alevel-topic1-key-terms.mjs
           node scripts/check-human-biology.mjs
           node scripts/check-human-key-terms.mjs
           node scripts/check-human-challenges.mjs
