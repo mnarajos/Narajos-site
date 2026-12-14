@@ -198,3 +198,7 @@ This inventory records lesson cards without a linked Learn route after connectin
 - `poles` — Poles of a magnet
 - `fields` — Magnetic fields
 - `electro` — Electromagnetism
+
+## Written text (14 Dec 2026)
+
+All 129 generic GCSE Learn pages now show written text in place of the unfinished-draft checklist (status "Learn · text only"). The text lives in `public/assets/gcse-learn-text-*.js`, keyed by the `topic` parameter, and was checked against the AQA Combined Science: Trilogy (8464) specification. Higher tier content is labelled in the text. Diagrams, worked-example questions and checks are still to be added.

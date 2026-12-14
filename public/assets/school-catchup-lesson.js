@@ -5,6 +5,7 @@ import { year9 } from "./school-catchup-year9.js";
 import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js";
 import { gcseCatchup } from "./gcse-catchup-data.js";
 import { schoolTakeHomeBox } from "./school-take-home.js";
+import { gcseLearnText } from "./gcse-learn-text.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
@@ -164,6 +165,21 @@ function mountGenericLearn() {
     P: "the relevant AQA GCSE Physics subject content, relationships and units"
   }[code[0]] || "the relevant GCSE Science specification";
   const card = document.createElement("section"); card.className = "practice-card";
+  const written = Object.hasOwn(gcseLearnText, id) ? gcseLearnText[id] : null;
+  if (written) {
+    // Written text for this lesson. Diagrams and checks are still to be added.
+    card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
+    card.firstChild.className = "route-status";
+    for (const [heading, paragraph] of written.parts) card.append(textElement("h2", heading), textElement("p", paragraph));
+    if (written.watch) card.append(textElement("h2", "Watch out"), textElement("p", written.watch));
+    const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
+    if (takeHome) card.append(takeHome);
+    const note = textElement("p", "Diagrams and questions for this lesson are still to be added. The matching Revise route has questions on this lesson.");
+    note.className = "support-note";
+    card.append(note);
+    host.append(card);
+    return true;
+  }
   card.innerHTML = '<p class="route-status">Learn · unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
   const takeHome = schoolTakeHomeBox("__generic__", [
     "This is an unfinished Learn draft for the GCSE specification area shown above.",
