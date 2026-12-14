@@ -630,7 +630,8 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level,"stretch");
+  const ordinaryFinals = ["p-cell-protein-route", "p-f171-monitoring-repeats"];
+  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level, ordinaryFinals.includes(point.id) ? "apply" : "stretch");
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }
