@@ -1291,6 +1291,14 @@
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        if (q.guidedFigure && window.ALevelGuidedFigures) {
+          const figure = node("div", null, "al-guided-visual");
+          figure.innerHTML = window.ALevelGuidedFigures.render(...q.guidedFigure) || "";
+          const svg = figure.querySelector("svg");
+          if (svg) { svg.style.maxWidth = "280px"; svg.style.margin = "auto"; }
+          figure.querySelectorAll("figcaption, h2, h3, h4, .al-figure-title").forEach(c => c.remove());
+          stimulus.append(figure);
+        }
         if (q.pedigreeFigure && window.ALevelPedigreeFigures) {
           const figure = node("div", null, "al-guided-visual");
           figure.innerHTML = window.ALevelPedigreeFigures.evidence();
