@@ -5008,7 +5008,7 @@ function showHint(silent){
 function topicCard(id,paper){
  var T=DATA[id];if(!T)return "";
  var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;
- return '<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+ return '<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span></a></li>';
 }
 // One catalogue entry per practical; the same metadata drives every entry point.
 var RP_DETAILS=[
@@ -6897,7 +6897,7 @@ function showHomeOld(focus){
   sci.topics.forEach(function(tp){
    var id=tp[0],code=tp[1],title=tp[2],T=DATA[id];if(!T){lis+='<li><span class="topic soon"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">Coming soon</span></span></li>';return;}
    var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;tot+=n;done+=m;
-   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+   lis+='<li><a class="topic tc-'+id+'" href="#topic-'+id+(typeof paper==='string'?'?paper='+paper:'')+'"><span class="code">'+code+'</span><span class="tname">'+esc(title)+'</span></a></li>';
   });
   h+='<details class="sci" open><summary><span class="sname">'+sci.name+'</span><span class="sprog">'+sci.topics.length+' topics</span></summary><ul class="topics">'+lis+'</ul></details>';
  });
@@ -7168,7 +7168,7 @@ function showTopic(t,focus,paper){
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
- var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
  if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
@@ -7300,7 +7300,7 @@ function showCatchupIndex(focus){
   topics.forEach(function(t){
    var T=DATA[t];if(!T)return;
    var count=T.concepts.filter(avail).length;
-   h+='<li><a class="topic" href="#catchup-'+t+'"><span class="code">'+esc(T.code)+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+count+' concepts</span></a></li>';
+   h+='<li><a class="topic" href="#catchup-'+t+'"><span class="code">'+esc(T.code)+'</span><span class="tname">'+esc(T.title)+'</span></a></li>';
   });
   h+='</ul></section>';
  });

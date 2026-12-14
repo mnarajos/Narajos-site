@@ -99,6 +99,7 @@ jobs:
           node scripts/check-alevel-revise-controls.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
@@ -287,6 +288,12 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE Learn text pages
+        run: node scripts/check-gcse-learn-text.mjs
+      - name: Test GCSE lesson Reteach
+        run: node scripts/check-gcse-lesson-reteach.mjs
+      - name: GCSE Learn questions
+        run: node scripts/check-gcse-learn-questions.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes

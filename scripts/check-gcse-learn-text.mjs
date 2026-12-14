@@ -1,0 +1,45 @@
+// Every unfinished GCSE Learn page (generic=1) shows written text, three take-home messages and no horizontal overflow.
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
+import { gcseLearnPhotos } from '../public/assets/gcse-learn-photos.js';
+
+const keys = Object.keys(gcseLearnText);
+assert.ok(keys.length >= 129, 'expected text for all 129 generic lessons, got ' + keys.length);
+for (const k of keys) {
+  const t = gcseLearnText[k];
+  assert.ok(t.idea && t.parts.length >= 2 && t.watch, k + ' needs idea, parts and watch');
+  assert.equal(t.take.length, 3, k + ' needs three take-home messages');
+}
+const {server,base} = await servePublic();
+let browser;
+try {
+  browser = await chromium.launch({headless:true,...(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {})});
+  const context = await browser.newContext({viewport:{width:320,height:700}});
+  await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  for (const k of keys) {
+    await page.goto(base + '/science-catch-up/lesson/?generic=1&topic=' + k + '&title=Test&code=4.1&year=10&from=gcse');
+    await page.getByRole('heading', {name:'Key idea'}).waitFor();
+    assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
+    assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
+    assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
+    const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k);
+    const figures = page.locator('figure.catchup-picture');
+    assert.equal(await figures.count(), wantsPhoto ? 1 : 0, k + ' photo count');
+    if (wantsPhoto) {
+      const credit = await figures.locator('figcaption small').innerText();
+      assert.match(credit, /Public domain|CC BY/, k + ' needs a licence credit');
+      await figures.scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
+      assert.ok(await figures.locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
+    }
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(over <= 0, k + ' overflows by ' + over);
+  }
+  assert.deepEqual(errors, []);
+  console.log('GCSE Learn text checks passed for ' + keys.length + ' lessons');
+} finally { await browser?.close(); server.close(); }
