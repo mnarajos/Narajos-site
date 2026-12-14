@@ -98,12 +98,7 @@ export async function checkHumanCatchup(browser, base) {
         const href = await morePractice.getAttribute("href");
         assert(href.includes("-transfer?from=catchup/" + key), key);
       }
-      if (key === "f170/1.2.3") {
-        for (const [route, label] of lesson.further) {
-          assert.equal(await page.getByRole("link", {name:label, exact:true}).getAttribute("href"), "#"+route, `${key}: retain the authored culture support destination`);
-        }
-      }
-      if (lesson.revision && !focused && !lesson.title && key !== "f170/1.2.3" && (key.startsWith("f170/") || key.startsWith("f171/"))) {
+      if (lesson.revision && !focused && !lesson.title && (key.startsWith("f170/") || key.startsWith("f171/"))) {
         const authoredPractice = {
           "f170/4.1.2": ["Practise fungal structure and nutrition", "p-micro-hypha"],
           "f170/4.1.5": ["Practise viral dependence on host cells", "p-micro-virus"],
@@ -1162,17 +1157,30 @@ export async function checkHumanCatchup(browser, base) {
     // Microscopy and fractionation: each figure sits in the teaching section it supports, and licensed micrographs keep their credit links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.2");
-    assert.deepEqual(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
+    const microscopyGroups = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
       section.querySelector("h2").textContent,
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src").split("/").pop())
-    ])), [
+    ]));
+    const requiredMicroscopyGroups = [
       ["Scale bars", ["f170-scale-bar-ratio.svg"]],
       ["Magnification and resolution", ["f170-magnification-resolution.svg"]],
       ["Preparing specimens for light microscopy", ["f170-wet-mount.svg", "f170-section-stain.svg"]],
       ["Light and electron micrographs", ["red-cell-section.svg", "hb-skeletal-striated.webp", "hb-blood-cells-sem.webp", "hb-lung-mitochondrion-tem.webp"]],
       ["Cell fractionation", ["f170-fractionation-prep.svg"]],
       ["Separating components by centrifugation", ["f170-fractionation-spins.svg"]]
-    ]);
+    ];
+    // Retain each baseline figure placement and its teaching order while allowing
+    // additional instrument teaching. All images, including additions, are checked below.
+    const microscopyHeadings = microscopyGroups.map(group => group[0]);
+    assert(microscopyHeadings.every(Boolean), "Microscopy teaching groups need headings");
+    assert.equal(new Set(microscopyHeadings).size, microscopyHeadings.length, "Microscopy headings must be unique");
+    let previousMicroscopyIndex = -1;
+    for (const requiredGroup of requiredMicroscopyGroups) {
+      const index = microscopyHeadings.indexOf(requiredGroup[0]);
+      assert(index > previousMicroscopyIndex, "Retain microscopy baseline teaching order: " + requiredGroup[0]);
+      assert.deepEqual(microscopyGroups[index], requiredGroup, "Retain microscopy figure placement: " + requiredGroup[0]);
+      previousMicroscopyIndex = index;
+    }
     const representationData = await page.evaluate(() => window.KeystoneHumanLessons["f170/1.1.2"].compare.rows);
     const representationTable = page.locator(".hb-seq-input").filter({ hasText: "What kind of representation am I reading?" });
     assert.deepEqual(await representationTable.locator("tbody tr").evaluateAll(rows => rows.map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))),

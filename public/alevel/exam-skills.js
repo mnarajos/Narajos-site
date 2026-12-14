@@ -510,6 +510,9 @@
           field.append(label);
         });
         form.append(field);
+      } else if (c.kind === "square") {
+        if (saved.revealed && !saved.correct) window.ALevelCross.fill(c, saved);
+        form.append(window.ALevelCross.square(c, saved, persist, done));
       } else {
         const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
         const input = node("input");
@@ -585,6 +588,21 @@
           saved.response = +picked.value;
           correct = saved.response === c.answer;
           feedback = c.options[saved.response][1];
+        } else if (c.kind === "square") {
+          const result = window.ALevelCross.mark(c, saved.cross || {});
+          if (result.empty) { announce("Fill every box before you check.", "improve"); return; }
+          saved.response = "square";
+          correct = result.correct;
+          saved.crossWrong = result.wrong;
+          if (!correct) {
+            const [i, j, g] = result.wrong[0].split("-").map(Number);
+            const name = token => window.ALevelCross.name(c, token);
+            feedback = c.mode
+              ? "Check the boxes marked ✗. For example, the box in row " + name(c.side[i]) + " and column " + name(c.top[j]) +
+                " takes one chromosome from the row and one from the column."
+              : "Check the boxes marked ✗. For example, the box in row " + c.side[i] + " and column " + c.top[j] +
+                " takes " + c.side[i][g] + " from the row and " + c.top[j][g] + " from the column, with the capital letter first.";
+          }
         } else {
           const raw = form.elements.number.value;
           const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
@@ -739,6 +757,19 @@
         });
         start.classList.add("primary");
         panel.append(heading, node("p", family.principle));
+        // A lesson can keep the practice links that sat in its old key idea.
+        if (family.links?.length) {
+          const links = node("p", null, "al-key-links");
+          family.links.forEach((link, i) => {
+            if (i) links.append(" · ");
+            const anchor = document.createElement("a");
+            anchor.href = link.href;
+            anchor.textContent = link.text;
+            if (link.newTab) { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; }
+            links.append(anchor);
+          });
+          panel.append(links);
+        }
         // Keep explanatory models beside the principle, before the worked steps.
         if (family.id === "regulation") {
           const access = workedStepVisual(family, 2);
@@ -843,6 +874,18 @@
         secondary.append(skip);
       }
       if (options.extra && state.phase !== "practice") secondary.append(options.extra);
+      // A step lesson can always be reopened from its questions, so the earlier steps
+      // (and the information in them) are never lost.
+      if (state.phase === "practice" && family.checks) {
+        const back = button("Back to the steps", () => {
+          state.phase = "model";
+          state.modelIndex = family.model.length - 1;
+          persist();
+          show(true);
+        });
+        back.classList.add("al-secondary");
+        secondary.prepend(back);
+      }
     }
     show();
   }
@@ -2289,20 +2332,26 @@
     }
   }
   const catalogue = [
-    ["Question interpretation and practical reasoning", ["interpret", "practical", "plan-investigation"]],
-    ["Extended answers", ["extended"]],
-    ["Drawing and observation", ["drawings"]],
-    ["Scientific precision and explanations", ["precision", "points", "mechanisms", "pressures", "regulation"]],
-    ["Unfamiliar contexts", ["causal"]],
-    ["Data, calculations and models", ["evidence", "osmosis", "countercurrent", "calvin", "dihybrid", "hardy"]],
+    ["1. Interpret questions and command words", ["interpret"]],
+    ["2. Construct precise linked biological explanations", ["precision", "points", "mechanisms", "pressures", "regulation", "wording-p1", "wording-p2"]],
+    ["3. Interpret unfamiliar passages, diagrams and data", ["causal", "drawings", "countercurrent", "calvin"]],
+    ["4. Select and execute mathematical methods", ["osmosis", "dihybrid", "hardy"]],
+    ["5. Explain practical decisions and evaluate methods", ["practical", "plan-investigation"]],
+    ["6. Evaluate evidence, uncertainty and conclusions", ["evidence", "wording-p3"]],
+    ["7. Make synoptic connections", ["extended"]],
+    ["8. Plan and write essays", ["essaywriting"]],
   ];
   const skillDetails = {
     interpret: ["Understand the question", "Identify the target, select evidence and build a relevant answer.", "idea", "interpret question command words task target use data relevant answering suggest explain"],
     "plan-investigation": ["Plan an investigation", "Build and revise a practical investigation, from supported planning to a fresh attempt.", "guided", "plan investigation experiment comparison control variables measurement allocation repetition method practical"],
     precision: ["Explain precisely", "Compare scientific statements and improve your own explanation.", "pen", "precise terminology scientific language osmosis chromatids homologous transcription translation"],
+    "wording-p1": ["Exam wording: Paper 1", "Choose biological terms that express the intended mechanism.", "pen", "Paper 1 exam wording precise terminology"],
+    "wording-p2": ["Exam wording: Paper 2", "Distinguish the molecules and processes in linked explanations.", "pen", "Paper 2 exam wording precise terminology"],
+    "wording-p3": ["Exam wording: data and methods", "State what measurements and evidence support.", "pen", "Paper 3 exam wording data methods evidence"],
     practical: ["Reason through practicals", "Explain how the method affects the result and the claim.", "guided", "practical reasoning method controls confounding accuracy repeatability colorimeter stain chromatography"],
     evidence: ["Interpret data", "Choose the method and decide what the evidence supports.", "calculator", "interpret data statistical significance p values graph rate percentage calibration uncertainty extrapolation"],
     extended: ["Develop extended answers", "Connect relevant mechanisms and develop the answer to a title.", "pen", "extended response synoptic essay title relevance application breadth"],
+    essaywriting: ["Essay skills", "Plan and write a Paper 3 synoptic essay.", "pen", "Paper 3 essay planning writing synoptic"],
     drawings: ["Biological drawings", "Compare real specimens with drawings, then try drawing on paper.", "diagram", "biological drawing scientific drawing tissue plan observation accept reject scale bar"],
     points: ["Independent marking points", "Recognise distinct criteria in an answer.", "review", "marking points mark schemes marking scheme group criteria"],
     mechanisms: ["Biological mechanisms", "Connect a biological change to its effect.", "pen", "scientific explanations diffusion distance mechanism active transport synapse"],
@@ -2335,10 +2384,17 @@
     if (state.phase === "model") return ["Resume", "Worked example"];
     if (state.phase === "practice" || ["responses", "outcomes", "drafts", "hints", "reviews"].some(field => Object.keys(state[field] || {}).length)) {
       const at = Math.max(0, state.queue?.indexOf(state.index) ?? state.index ?? 0);
-      return ["Resume", "Question " + (at + 1) + " of " + (state.queue?.length || families[id].tasks.length)];
+      return ["Resume", "Question " + (at + 1) + " of " + (state.queue?.length || families[id]?.tasks?.length || 1)];
     }
     return ["Start", ""];
   }
+
+  // These maintained wording lessons keep their original routes and progress keys.
+  const wordingLessons = {
+    "wording-p1": { paper: "p1", href: "#lesson-a4-wordp1" },
+    "wording-p2": { paper: "p2", href: "#lesson-a8-wordp2" },
+    "wording-p3": { paper: "p3", href: "#lesson-p3e-wordp3" },
+  };
 
   const paperActivities = {
     passages: ["p2"],
@@ -2358,6 +2414,7 @@
 
   function availableOnPaper(id, paper) {
     if (!paper) return true;
+    if (wordingLessons[id]) return wordingLessons[id].paper === paper;
     const papers = Object.hasOwn(paperActivities, id) ? paperActivities[id]
       : Object.hasOwn(families, id) ? families[id].papers : null;
     return !papers || papers.includes(paper);
@@ -2385,7 +2442,7 @@
         const [action, progress] = activityStatus(id, saved);
         const row = node("li");
         const entry = node("a", null, "al-catalogue-row");
-        entry.href = "#" + skillRoute(id, paper);
+        entry.href = wordingLessons[id]?.href || "#" + skillRoute(id, paper);
         const copy = node("span", null, "al-catalogue-copy");
         copy.append(node("strong", name), node("span", description));
         if (progress) copy.append(node("small", progress));
@@ -2409,7 +2466,7 @@
     return Object.entries(skillDetails).map(([id, [title, description, , keywords, equivalent]]) => {
       const [action] = activityStatus(id, saved);
       return { group: "exam", title, keywords, context: "Exam Skills · " + description,
-        equivalent, actions: [[action, "#exam-" + id]] };
+        equivalent, actions: [[wordingLessons[id] ? "Open" : action, wordingLessons[id]?.href || "#exam-" + id]] };
     });
   }
   const contextualLabels = {
@@ -2434,6 +2491,11 @@
     "a7-varsel": "Review natural selection",
     "a7-fieldwork": "Review quadrat sampling",
     "a7-mrrc": "Review mark–release–recapture",
+    "a4-biodiv": "Review the index of diversity",
+    "a5-productivity": "Review production and efficiency",
+    "a6-glucal": "Review dilutions and calibration",
+    "a6-muscle": "Review sarcomere structure and calculations",
+    "a6-taxes": "Review taxes, kineses and choice-chamber data",
     "a7-codom": "Review codominance",
     "a7-linkage": "Review linkage",
     "a7-speciation": "Review speciation",
@@ -2489,6 +2551,11 @@
     "a7-varsel": "a7selection",
     "a7-fieldwork": "a7fieldwork",
     "a7-mrrc": "a7recapture",
+    "a4-biodiv": "a4biodiv",
+    "a5-productivity": "a5prodeff",
+    "a6-glucal": "a6dilution",
+    "a6-muscle": "a6sarcomere",
+    "a6-taxes": "a6taxes",
     "a7-codom": "a7codom",
     "a7-linkage": "a7linkage",
     "a7-speciation": "a7speciation",

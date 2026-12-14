@@ -193,5 +193,8 @@ body.course-human-biology[data-skin-dark] :is(.dp-practice,.topic-diagram-activi
 body.course-human-biology[data-skin-dark] :is(main,form,details) img{background:#fff}
 /* The header stays solid navy with white text, as in light mode. */
 body.course-human-biology[data-skin-dark] header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
-
+/* Lesson hub */
+body.course-human-biology[data-skin-dark]{--hub-paper:color-mix(in srgb,#fff 14%,transparent)}
+body.course-human-biology[data-skin-dark] .hub-icon-svg{color:#e8edf2}
+body.course-human-biology[data-skin-dark] .hb-lesson-row.hub-row.is-next{background:#3e2b19}
 }
