@@ -1096,3 +1096,51 @@ diff checks pass. CI and production verification remain pending. No separate
 microscopy assignment is created: incremental value beyond RP2/drawing remains
 unverified. This closes one route gap, not the whole Topics 1–7 audit. Topic 8
 content remains paused.
+
+### Lipid digestion → absorption evidence · continuation package
+
+Source baseline `7214e132` plus the reviewed microscopy branch #675. The actual
+lipid, digestion and absorption Learn pages retain useful explanations and
+original figures. Existing Revise includes micelle delivery versus membrane
+crossing, triglyceride re-formation and chylomicron export; the co-transport
+assignment develops sodium-linked transport instead. Preserve all of these.
+The confirmed narrower gap is sustained interpretation across lipid hydrolysis,
+entry, intracellular processing and export. This is a P2 extension of Challenge
+and distinct Independent Practice, not missing whole-topic teaching.
+
+Added five tasks at `#challenge-a3-absorption`: `hydrolysis`, `calculate`, `locate`,
+`bypass`, `design` (one choice, one checked calculation, three written reviews).
+The separate `/alevel/independent-practice/lipid-evidence/` has eight numbered
+book-work questions using fresh droplet and pre-digested-label contexts, with
+individual criteria/models. Existing bank IDs/positions and figures are
+unchanged. Thirteen new questions do not mean thirteen new learning objectives:
+these deliberately revisit the five broad objectives of mechanism distinction,
+quantification, tracing stages, bypass inference and controlled investigation.
+The assignment duration is an estimate, not learner evidence. The broader Topic 1
+lipid-structure Challenge remains outside this narrower package.
+
+Scientific evidence: current AQA §3.3.3 explicitly requires lipase/bile salts and
+micelles; its investigation opportunities include pH and bile salts. Retrieved
+AS June 2022 Paper 1 Q01.1–01.2 internally to calibrate hydrolysis/absorption
+knowledge and concise mechanism descriptions, and AS June 2023 Paper 1
+Q03.2–03.3 for structure–function explanation. No examination figure, scenario,
+measurements or mark-scheme text is reused. New Challenge demand rises by
+connecting separately measured stages, interpreting a bypass and selecting
+additional discriminating measurements; intended demand is not empirical
+question difficulty.
+
+All measurements are simulated. Separately normalised columns cannot be
+subtracted as a mass balance. A cell-free enzyme assay is not tissue absorption;
+export at one time is not all absorption. Retained label does not uniquely locate
+an exocytosis defect. Means without variation do not establish significance.
+Whole micelles do not cross the membrane. Numerical answers independently
+checked: 92% reduction; fresh assignment 2.5-fold/150% increase and 75% reduction.
+
+Local checks passed for all five tasks and eight reviews at 320/1280 CSS pixels,
+wrong/correct/retry/reload, timed answer support, keyboard table scrolling,
+written self-review, scoped axe and checked/draft Revise returns. A return test
+initially sampled a pending hash transition; it now waits for the actual event.
+Narrow table layout was inspected; wider final visual review, final integration
+and CI are still required. The source-level link/site check passed before the
+final presentation refinements. #675 must integrate first; reconcile shared
+index/workflow/register edits rather than overwrite them. Topic 8 stays paused.
