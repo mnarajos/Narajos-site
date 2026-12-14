@@ -12,7 +12,7 @@ function check(entry, where) {
   assert.equal(wrong.length, 3, where + ': needs exactly 3 wrong options');
   const labels = [answer, ...wrong.map(w => w[0])];
   assert.equal(new Set(labels).size, 4, where + ': options must differ');
-  assert.ok(prompt.endsWith('?'), where + ': prompt is a question');
+  assert.ok(/\?( \([^)]*\))?$/.test(prompt), where + ': prompt is a question');
   assert.ok(!banned.test(prompt) && !negativeStem.test(prompt), where + ': no negative stems');
   labels.forEach(l => assert.ok(!/^(all|none) of/i.test(l), where + ': no all/none option'));
   for (const [label, feedback] of wrong) {
