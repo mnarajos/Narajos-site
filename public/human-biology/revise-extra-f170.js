@@ -113,6 +113,26 @@
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-microscope-final-magnification",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.2",
+  "catchup": "1.1.2",
+  "type": "number",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A student locates a specimen using a ×4 objective, then changes to a ×40 objective. The eyepiece stays at ×10. What is the final total lens magnification?",
+  "correct": 400,
+  "answerUnit": "times",
+  "tolerance": 1e-06,
+  "model": "×400",
+  "explain": "Use the final objective and the eyepiece: 40 × 10 = 400, so the final magnification is ×400. The earlier ×4 objective is no longer in use. Multiplying all three numbers would incorrectly include two objectives. Magnification is a ratio and has no length unit.",
+  "misconception": "Only the objective currently in use combines with the eyepiece; an earlier lens setting is not an extra magnifying lens in the final path.",
+  "hintCue": "Choose the two lenses in use for the final observation."
+});
+
   // 1.1.3 organelles and protein secretion
   Q("route-order", "1.1.3", "core", "Which sequence shows the route of a secreted protein?",
     ["Golgi → rough ER → vesicle → cell-surface membrane", "Rough ER → Golgi → vesicle → cell-surface membrane", "Vesicle → rough ER → Golgi → nucleus", "Nucleus → lysosome → Golgi → rough ER"], 1,
