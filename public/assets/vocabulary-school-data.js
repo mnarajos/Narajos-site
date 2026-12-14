@@ -2550,3 +2550,53 @@ window.SiteVocabularyData.push({
     for (const topic of topics) if (!entry.topics.includes(topic)) entry.topics.push(topic);
   }
 })();
+
+/* Third pass: the nine written GCSE Learn pages that still had fewer than three glossary links (14 Dec 2026).
+   Definitions are hand-written at about reading age 14 and have not been through dictionary approval. */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
+  const added = [
+    {id:"gcse-micrometre", term:"Micrometre", variants:["micrometres","µm"], subjects:["biology"], topics:["b1"], meaning:"A unit of length. One micrometre (µm) is one thousandth of a millimetre."},
+    {id:"gcse-order-of-magnitude", term:"Order of magnitude", variants:["orders of magnitude"], subjects:["biology"], topics:["b1"], meaning:"A way of comparing sizes using powers of ten. One order of magnitude means ten times bigger."},
+    {id:"gcse-standard-form", term:"Standard form", subjects:["biology"], topics:["b1"], meaning:"A way of writing a very large or very small number as a number between 1 and 10 multiplied by a power of ten."},
+    {id:"gcse-thyroxine", term:"Thyroxine", subjects:["biology"], topics:["b5"], meaning:"A hormone made by the thyroid gland. It increases the metabolic rate."},
+    {id:"gcse-adrenaline", term:"Adrenaline", subjects:["biology"], topics:["b5"], meaning:"A hormone made by the adrenal glands in times of fear or stress. It increases the heart rate."},
+    {id:"gcse-metabolic-rate", term:"Metabolic rate", subjects:["biology"], topics:["b5"], meaning:"The speed at which the chemical reactions in the body happen."},
+    {id:"gcse-thyroid-gland", term:"Thyroid gland", subjects:["biology"], topics:["b5"], meaning:"A gland in the neck that makes thyroxine."},
+    {id:"gcse-adrenal-gland", term:"Adrenal gland", variants:["adrenal glands"], subjects:["biology"], topics:["b5"], meaning:"A gland above each kidney that makes adrenaline."},
+    {id:"gcse-heart-rate", term:"Heart rate", subjects:["biology"], topics:["b5"], meaning:"The number of times the heart beats in one minute."},
+    {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The total of the readings divided by the number of readings."},
+    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The largest value minus the smallest value."},
+    {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"How far a result could be from the true value. Half the range is a simple estimate."},
+    {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a result is to the true value."},
+    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How close repeated results are to each other."},
+    {id:"gcse-ratio", term:"Ratio", variants:["ratios"], subjects:["chemistry"], topics:["c3"], meaning:"A comparison of two amounts, such as 2 : 1."},
+    {id:"gcse-hydrogen", term:"Hydrogen", subjects:["chemistry"], topics:["c8"], meaning:"A gas that burns with a squeaky pop. Its formula is H₂."},
+    {id:"gcse-oxygen", term:"Oxygen", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas that is needed for burning and respiration. About one-fifth of the air is oxygen. Its formula is O₂."},
+    {id:"gcse-carbon-dioxide", term:"Carbon dioxide", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas made by burning and respiration. It turns limewater cloudy. Its formula is CO₂."},
+    {id:"gcse-chlorine", term:"Chlorine", subjects:["chemistry"], topics:["c8"], meaning:"A poisonous green gas in Group 7. It bleaches damp litmus paper. Its formula is Cl₂."},
+    {id:"gcse-nitrogen", term:"Nitrogen", subjects:["chemistry"], topics:["c9"], meaning:"The most common gas in the air, about four-fifths of it. It is very unreactive. Its formula is N₂."},
+    {id:"gcse-glowing-splint", term:"Glowing splint", subjects:["chemistry"], topics:["c8"], meaning:"A wooden splint that is glowing but not burning with a flame. It relights in oxygen."},
+    {id:"gcse-lit-splint", term:"Lit splint", subjects:["chemistry"], topics:["c8"], meaning:"A wooden splint with a flame on it. It makes a squeaky pop in hydrogen."},
+    {id:"gcse-sewage", term:"Sewage", subjects:["chemistry"], topics:["c10"], meaning:"Waste water and human waste that are carried away from homes and industry in drains."},
+    {id:"gcse-sedimentation", term:"Sedimentation", subjects:["chemistry"], topics:["c10"], meaning:"Letting solids settle to the bottom of a liquid."},
+    {id:"gcse-effluent", term:"Effluent", subjects:["chemistry"], topics:["c10"], meaning:"The liquid that is left after the solids have settled out of sewage."},
+    {id:"gcse-sludge", term:"Sewage sludge", variants:["sludge"], subjects:["chemistry"], topics:["c10"], meaning:"The solid material that settles out of sewage."},
+    {id:"gcse-anaerobic", term:"Anaerobic", variants:["anaerobic digestion"], subjects:["chemistry"], topics:["c10"], meaning:"Happening without oxygen."},
+    {id:"gcse-aerobic", term:"Aerobic", subjects:["chemistry"], topics:["c10"], meaning:"Happening with oxygen."},
+    {id:"gcse-microbe", term:"Microbe", variants:["microbes"], subjects:["chemistry"], topics:["c10"], meaning:"A living thing too small to see without a microscope, such as a bacterium."},
+    {id:"gcse-ground-water", term:"Ground water", variants:["groundwater"], subjects:["chemistry"], topics:["c10"], meaning:"Water found underground in rocks."},
+    {id:"gcse-raw-material", term:"Raw material", variants:["raw materials"], subjects:["chemistry"], topics:["c10"], meaning:"A natural material that is used to make a product."},
+    {id:"gcse-resistive-force", term:"Resistive force", variants:["resistive forces"], subjects:["physics"], topics:["p5"], meaning:"A force that opposes motion, such as friction or air resistance."},
+    {id:"gcse-driving-force", term:"Driving force", subjects:["physics"], topics:["p5"], meaning:"A force that makes an object move forwards."},
+    {id:"gcse-unbalanced-forces", term:"Unbalanced forces", variants:["unbalanced"], subjects:["physics"], topics:["p5"], meaning:"Forces that do not cancel out, so there is a resultant force."}
+  ];
+  for (const word of added) {
+    entries.push({ courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased", sources: [refs[word.subjects[0]]], ...word });
+  }
+  const respiration = entries.find(item => item.id === "gcse-respiration");
+  if (!respiration.topics.includes("c9")) respiration.topics.push("c9");
+})();
