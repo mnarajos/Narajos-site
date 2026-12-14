@@ -6858,7 +6858,16 @@ function gcseLearnPairs(t,c){
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="c2"||t==="p2")return CP2_TEACHING[t].filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
-function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse';return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+// Reteach on every lesson question (14 December 2026). A question with its own reviewed teaching link opens that link.
+// Any other lesson question opens the lesson's Learn page: existing teaching, in-page teaching, or the written generic page.
+function lessonReteachPair(t,c){
+ var pairs=gcseLearnPairs(t,c.id);
+ if(pairs.length)return Object.assign({},pairs[0],{lessonLevel:true});
+ var inline=inlineGcseLearn(t,c,true);
+ if(inline)return Object.assign({},inline,{lessonLevel:true});
+ return {generic:true,id:t+"-"+c.id,title:c.title,code:DATA[t].code,lessonLevel:true};
+}
 function questionLearnPair(t,c,q,q0){var pairs=gcseLearnPairs(t,c);
  if (t === "b6") return reviewedQuestionPair(pairs, c, q0);
  if (t === "b5") {
@@ -7182,7 +7191,9 @@ function showQ(){
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
  var foodTeaching=foodLesson&&L.i===0?foodTestMethod()+'<h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
- var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
+ var ownPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
+ var standardLessonQ=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
+ var learnPair=ownPair||(standardLessonQ?lessonReteachPair(L.t,L.c):null);
  var standardLesson=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
  var context=!L.slop&&!L.rvMode&&L.c?'<p class="spec gcse-question-context">'+esc(DATA[L.t].title)+' · '+esc(L.c.title)+(L.c.tier==="HT"?htBadge():"")+
   (standardLesson?"":" · "+(/^ctxp/.test(L.c.id)?"Unfamiliar application":"Exam technique"))+' · '+(L.tier==="F"?"Foundation tier":"Higher tier")+'</p>':"";
@@ -7192,7 +7203,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -7205,7 +7216,7 @@ function showQ(){
  };
  current.vocabPolicy=vocabPolicy;
  window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
- var learnButton=$("#question-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
+ var learnButton=$("#question-learn")||$("#lesson-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
  var inlineLearn=standardLesson&&inlineGcseLearn(L.t,L.c,true);
  if(inlineLearn){
   var learnLink=$('.learning-routes a[href$="route=learn"]',main);

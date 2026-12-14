@@ -285,6 +285,8 @@ jobs:
         run: node scripts/check-gcse-support.mjs
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
+      - name: Test GCSE lesson Reteach
+        run: node scripts/check-gcse-lesson-reteach.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
