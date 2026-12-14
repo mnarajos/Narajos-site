@@ -323,9 +323,9 @@
   "sexl/0": {
    h: 262,
    title: "Sex chromosomes",
-   alt: "A female has two X chromosomes. A male has one X and a shorter Y chromosome. Genes on the X chromosome therefore have two alleles in females and one in males.",
+   alt: "In the usual XX/XY model shown, a female has two X chromosomes and a male has one X and a shorter Y. For an X-linked gene absent from the Y, females have two alleles and males have one.",
    caption: "",
-   art: `<text x="80" y="22" text-anchor="middle">Female</text><text x="220" y="22" text-anchor="middle">Male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="95" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="105" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="240" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="250" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle">Males have one X: one allele</text><text x="150" y="250" text-anchor="middle">of each X-linked gene</text>`
+   art: `<text x="80" y="22" text-anchor="middle">Female</text><text x="220" y="22" text-anchor="middle">Male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="95" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="105" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="240" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="250" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle">One X-linked allele in males</text><text x="150" y="250" text-anchor="middle">when the gene is absent from Y</text>`
   },
   "sexl/1": {
    h: 262,
@@ -338,7 +338,7 @@
    h: 262,
    title: "A sex-linked cross",
    alt: "A Punnett square for a carrier mother, XᴴXʰ, and an unaffected father, XᴴY. The four boxes are XᴴXᴴ daughter, XᴴY son, XᴴXʰ carrier daughter and XʰY affected son.",
-   caption: "Each box has a chance of ¼.",
+   caption: "Before the child’s sex is known: ¼ per box.",
    art: `<text x="116" y="24" text-anchor="middle" font-weight="700">Xᴴ</text><text x="206" y="24" text-anchor="middle" font-weight="700">Y</text><text x="40" y="74" text-anchor="middle" font-weight="700">Xᴴ</text><text x="40" y="154" text-anchor="middle" font-weight="700">Xʰ</text><rect x="70" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="70" text-anchor="middle" font-weight="700">XᴴXᴴ</text><text x="116" y="94" text-anchor="middle">daughter</text><rect x="162" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="208" y="70" text-anchor="middle" font-weight="700">XᴴY</text><text x="208" y="94" text-anchor="middle">son</text><rect x="70" y="116" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="150" text-anchor="middle" font-weight="700">XᴴXʰ</text><text x="116" y="174" text-anchor="middle">carrier</text><rect x="162" y="116" width="92" height="80" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><text x="208" y="150" text-anchor="middle" font-weight="700">XʰY</text><text x="208" y="174" text-anchor="middle">affected</text><text x="150" y="226" text-anchor="middle">Father's gametes along the top,</text><text x="150" y="250" text-anchor="middle">mother's down the side</text>`
   },
   "mono/0": {
