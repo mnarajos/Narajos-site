@@ -1,6 +1,16 @@
 # F170/F171 programme coordination register
 
-## Coordination checkpoint · 10 December 2026
+## Current coordination checkpoint · 14 December 2026
+
+Main checked at `7214e132`. Released and production-verified since the previous checkpoint: #621 upper-demand organelle/peak-flow items, #626 ordinary-application route allocation (`b22fb171`), and #237 microscopy (`6177d232`). Live cards: 144 F170 / 83 F171. The shared route change preserves both old Challenge drafts; microscopy adds five cards and one independent final-objective magnification question. #264/#257/#266 are closed as superseded, with branches retained.
+
+Next release: stem-cell #236 at `3d04478a`, reconciled with `6177d232`; intervening main changes only the A-level register. Local current-runtime checks pass, including 150/83 source/rendered counts, all 50 teaching sequences and 320/1280px diagram, guided-choice and written-response recovery. Hosted gates remain pending; do not infer a merge or production release from rehearsal results.
+
+Queue after stem: fungi #240 → cardiac #241 → epithelial #251 → cultures #262 → physiologist roles #267. All have initial scientific and targeted browser reviews. Local corrections clarify fungal cytoplasm/shape and disease-site guidance, record F170 evidence supporting the short named cardiac pathway, and improve the roles hint. The culture rehearsal omits its obsolete shared-test exemption and preserves both overlapping fungal/culture lesson objects; the complete unchanged Catch-up suite is still running. Publish each batch against actual main, then rerun hosted gates before integration. Combined prospective cards are 186/83, not production counts or independent objective totals.
+
+Remaining gaps are recorded in the existing unit ledgers: unfamiliar anatomical/microscopic representations, broader visual transfer, independent applications and deliberately calibrated upper-demand practice. Labelled teaching figures do not close independent recognition gaps. Full statement coverage is not yet claimed. Wider F171 expansion and full assistive-technology testing remain deferred. Detailed diagram work stays in the existing audit; this register does not duplicate it.
+
+## Historical coordination checkpoint · 10 December 2026
 
 Owner: coordinating chat. #368's F171 simulation link and #369's corrected feedback documentation are merged; Cloudflare reported successful builds for both. Combined Human Biology, question-bank and site checks passed, as did the full bacteria-simulation browser walkthrough for A-level and Human Biology using installed Chromium. Main contains 132 F170 and 68 F171 flashcards at this checkpoint; these are card counts, not distinct objectives.
 
@@ -26,13 +36,13 @@ The supplied F170 January and June 2026 papers and mark schemes and the correcte
 
 Both F170 papers use concise knowledge and linked explanatory responses alongside diagram interpretation and calculation; the F171 paper includes data interpretation and extended analysis/discussion. Retain precise, short F170 recall and explanations alongside visual and mathematical application. In F171 teach how to connect evidence, biological knowledge and a qualified judgement, then practise it independently. The mark schemes distinguish accepted alternatives from answers that do not earn credit; feedback should explain the scientific distinction without requiring verbatim wording. Continue to check figures visually, numerical methods and every item against the current specification: extracted text and tariff counts are not a complete paper analysis or evidence of measured question difficulty. Do not reproduce the papers' scenarios, images, datasets or mark-scheme language on the public site.
 
-## Ownership and current batches · 12 December 2026
+## Ownership and current batches · 14 December 2026
 
 | Owner | Current work | Progress and dependency |
 | --- | --- | --- |
-| F170 chat | Microscopy #237, then the other six teaching batches recorded in #602. | DNA #273 merged at `c413182e` after hosted checks and the 92-lesson summary check passed. Microscopy #237 is reconciled at `c14ec441` with 92 routes passing and a second coordinator-owned sequence-test repair; hosted checks remain. Stem-cell #236 has a clear rehearsal review; reconcile it with actual released main next, preserving DNA, microscopy and the full #602 ledger. |
+| F170 chat | Keep reviewed content heads stable; coordinator serialises #236, #240, #241, #251, #262 and #267. | DNA #273 and microscopy #237 are merged and production-verified. Stem-cell #236 is ready at `3d04478a`, awaiting hosted gates. Later drafts have local combined scientific/browser evidence but still need serial actual-main reconciliation and release checks. Preserve the full #602 ledger and prior additions. |
 | F171 chat | Bounded read-only assessment review; wider expansion paused. | Existing priority teaching and science-correction batches are merged. Wider F171 audit/content expansion remains paused as requested. Do not edit shared files. |
-| Coordinator | Shared engines, standards, inventories, review, integration and deployment. | Viral #293 merged at `70f40ce9` and production-verified. #607 evidence-feedback corrections are merged at `1eb3133a`; #610 science/source-independence corrections are merged; #608's extensible microscopy baseline check is merged; #613's bounded performance-navigation retry is merged. DNA #273 is merged at `c413182e`. #621 merged at `ae46556c` after all 11 hosted checks and its production build succeeded. #264/#257 are closed as superseded with branches retained. This small batch extracts the reviewed route changes from stale #266; do not merge that original broad branch. |
+| Coordinator | Shared engines, standards, inventories, review, integration and deployment. | Viral #293 merged at `70f40ce9` and production-verified. #607 evidence-feedback corrections are merged at `1eb3133a`; #610 science/source-independence corrections are merged; #608's extensible microscopy baseline check is merged; #613's bounded performance-navigation retry is merged. DNA #273 is merged at `c413182e`. #621 merged at `ae46556c` after all 11 hosted checks and its production build succeeded. #264/#257 are closed as superseded with branches retained. #626 merged at `b22fb171` and production checks passed; #266 is closed as superseded. #237 merged at `6177d232` and production checks passed. Integrate the remaining six bounded F170 batches serially. |
 
 Landed shared safeguards: #235 compares rendered card counts with source data; #247 preserves baseline lesson IDs; #322 preserves baseline question IDs while allowing growth; #254 includes ordinary application in unit Revise with isolated unit/legacy drafts; #269 fixes card reflow; #608 retains microscopy baseline placements while allowing additions.
 
