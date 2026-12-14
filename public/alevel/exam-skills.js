@@ -1160,10 +1160,12 @@
     }
 
     function renderReview(moveFocus, animate) {
-      const heading = node("h2", "Review your progress", "al-task-heading");
       const outcomes = family.tasks.map((_, i) => state.outcomes[i]);
-      block.append(heading);
-      if (!flow.paper) {
+      const needsRetry = state.queue.some(i => outcomes[i] !== "independent" &&
+        (outcomes[i] !== "self-reviewed" || Object.values(state.reviews[i]?.choices || {}).includes("revise")));
+      const quietFinish = Boolean(family.checks) && !flow.paper && !needsRetry;
+      if (!quietFinish) block.append(node("h2", "Review your progress", "al-task-heading"));
+      if (!flow.paper && !quietFinish) {
         if (state.queue.length > 1) {
           const completion = node("p");
           completion.innerHTML = KeystoneFeedback.markup("complete", { label: "Practice set complete", animate });

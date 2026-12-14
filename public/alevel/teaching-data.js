@@ -298,13 +298,13 @@ window.ALevelTeachingFamilies = {
       {
         kind: "choice",
         ...withStimulus(
-          "A test cross AaBb × aabb produces 82 AaBb, 78 aabb, 21 Aabb and 19 aaBb offspring. In the AaBb parent, A and B are on one chromosome and a and b are on the other.",
-          "Which interpretation best explains the results?",
+          "A test cross AaBb × aabb produces 82 AaBb, 78 aabb, 21 Aabb and 19 aaBb offspring. In the AaBb parent, one chromosome of the homologous pair carries alleles A and B, and the other chromosome carries alleles a and b.",
+          "Which conclusion is best supported by these results?",
         ),
         options: [
-          "The loci may be linked: non-recombinant offspring are more frequent than recombinant offspring",
-          "The loci must be unlinked because all four combinations occur",
-          "The loci are linked because recombination never occurs",
+          "The genes are linked: the two most common types of offspring come from non-recombinant gametes, and the other two types come from crossing over",
+          "The genes are not linked, because all four types of offspring are produced",
+          "The genes are linked, because crossing over does not happen",
         ],
         answer: 0,
         why: "The recessive parent supplies ab, so offspring reveal the other parent's gametes. AB and ab are non-recombinant gametes; Ab and aB are recombinant gametes and can arise through crossing over. The unequal counts support linkage, but a statistical test would assess the evidence against independent assortment.",
