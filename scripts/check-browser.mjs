@@ -90,7 +90,8 @@ try{
  const selectedYear=yearNavigation.locator('[aria-current="page"]');
  assert.equal(await selectedYear.textContent(),"Year 7");
  const selectedStyle=await selectedYear.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el,"::before").content]);
- assert.equal(selectedStyle[0],"rgb(23, 84, 102)");
+ // Year 7 takes the KS3 course accent (docs/course-skin-standard.md).
+ assert.equal(selectedStyle[0],"rgb(11, 122, 117)");
  assert.match(selectedStyle[1],/✓/);
  await selectedYear.press("Tab");
  await pilotPage.keyboard.press("Shift+Tab");
@@ -246,7 +247,8 @@ try{
   await catalogueWithoutGroupBy.goto(base+"/science-catch-up/?year="+year);
   const yearCurrent=catalogueWithoutGroupBy.locator(".school-years [aria-current=page]");
   assert.equal(await yearCurrent.textContent(),"Year "+year);
-  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 84, 102)");
+  // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
+  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
@@ -336,9 +338,7 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.locator("details.gcse-teaching > summary").click();
- await pilotPage.locator("details.gcse-teaching")
-  .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
+ await pilotPage.locator('li.hub-row[data-lesson="b3-vaccination"] a.hub-row-title').click();
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
@@ -547,6 +547,17 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
+ // Make a guaranteed wrong attempt: option order is shuffled, so the last option
+ // can be correct and repeated guesses can advance into a numeric-only level.
+ const unitsTask=await desktop.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));
+  const g=s.generated[s.index];return window.KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+ });
+ assert.equal(unitsTask.type,"single");
+ const wrongUnitsChoice=(unitsTask.correct+1)%unitsTask.options.length;
+ await desktop.locator('input[name="kchoice"][value="'+wrongUnitsChoice+'"]').check();
+ await desktop.getByRole("button",{name:"Check",exact:true}).click();
+ await desktop.getByRole("button",{name:"Try again",exact:true}).click();
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");
