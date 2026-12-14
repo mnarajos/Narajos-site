@@ -6966,9 +6966,13 @@ function inlineGcseLearn(topic,concept,inDialog=false){
   '<lesson-media resource="bile-route"></lesson-media></section>'};
  return null;
 }
+// Lessons that have a written Learn page (public/assets/gcse-learn-text.js). Their Learn tab is available and opens that page.
+// scripts/check-gcse-learn-questions.mjs checks that this list matches the written text.
+var GCSE_WRITTEN_LEARN=new Set(["b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b3-defence","b4-glucose","b4-metab","b5-feedback","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-resources","p4-atom","p4-model","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro"]);
+function gcseWrittenLearn(t,c){return GCSE_WRITTEN_LEARN.has(t+"-"+c);}
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;
- var available=(inlineGcseLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length)?["learn","revise"]:["revise"];
+ var available=(inlineGcseLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length||gcseWrittenLearn(topic,concept.id))?["learn","revise"]:["revise"];
  return gcseRouteNav(path,current,available,"#lesson-"+topic+"-"+concept.id);
 }
 function showGcseSubtopic(topic,concept,mode,focus){
@@ -6985,6 +6989,9 @@ function showGcseSubtopic(topic,concept,mode,focus){
    teaching.map(function(pair){
     return '<li><a href="'+esc(gcseLearnHref(pair,concept.id))+'">'+esc(pair.label||pair.title)+'</a></li>';
    }).join("")+'</ul></section>';
+ }else if(mode==="learn"&&gcseWrittenLearn(topic,concept.id)){
+  h+=gcseLearnAnimations(topic,concept.id)+
+   '<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links"><li><a href="'+esc(gcseLearnHref({generic:true,id:topic+"-"+concept.id,title:concept.title,code:DATA[topic].code},concept.id))+'">'+esc(concept.title)+'</a></li></ul></section>';
  }else{
   if(mode==="learn")h+=gcseLearnAnimations(topic,concept.id);
   h+=gcseDevelopment(concept.title,mode==="learn"?"Learn":"Challenge",revise);

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
@@ -34,6 +35,10 @@ for (const id of ids) {
 }
 console.log('Question rules passed for', ids.length, 'lessons');
 
+// The GCSE app lists the lessons that have a written Learn page, so their Learn tab is available.
+const listed = JSON.parse(/GCSE_WRITTEN_LEARN=new Set\((\[.*?\])\)/.exec(readFileSync('public/gcse/index.html', 'utf8'))[1]);
+assert.deepEqual([...listed].sort(), Object.keys(gcseLearnText).sort(), 'GCSE_WRITTEN_LEARN matches the written Learn text');
+
 const {server, base} = await servePublic();
 const browser = await chromium.launch({headless: true});
 try {
@@ -60,6 +65,16 @@ try {
         assert.ok((await card.locator('.ks3-feedback').innerText()).length > 5, 'correct feedback');
         assert.ok((await card.locator('a', {hasText: 'Reteach'}).getAttribute('href')).startsWith('#'), 'reteach anchor');
       }
+    }
+    for (const id of ['b1-pro', 'c6-rate', 'p5-newton3']) {
+      const [t, c] = [id.split('-')[0], id.slice(id.indexOf('-') + 1)];
+      await page.goto(`${base}/gcse/#subtopic-${t}-${c}?route=learn`);
+      await page.locator('nav.learning-routes').waitFor();
+      const learnTab = page.locator('nav.learning-routes a[data-route-icon="learn"]');
+      assert.ok(!(await learnTab.innerText()).includes('In development'), id + ': Learn tab is available');
+      const link = page.locator('.gcse-teaching-links a').first();
+      await link.waitFor();
+      assert.match(await link.getAttribute('href'), new RegExp('generic=1&topic=' + id), id + ': opens the written page');
     }
     assert.deepEqual(errors, [], 'page errors');
   }

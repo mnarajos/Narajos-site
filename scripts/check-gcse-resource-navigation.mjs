@@ -115,7 +115,7 @@ try {
     assert.equal(await activeTier.innerText(), "Foundation");
     assert.equal(await main.locator("#qf").count(), 0);
 
-    await page.goto(course + "#subtopic-b1-pro?route=learn");
+    await page.goto(course + "#subtopic-b1-pro?route=challenge");
     const routes = main.getByRole("navigation", {name: "Learning routes"});
     await main.getByRole("heading", {name: "Site in development", exact: true}).waitFor();
     assert.equal(await routes.locator("a").count(), 3);
