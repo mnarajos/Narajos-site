@@ -168,6 +168,8 @@ function mountGenericLearn() {
   const written = Object.hasOwn(gcseLearnText, id) ? gcseLearnText[id] : null;
   if (written) {
     // Written text for this lesson. Diagrams and checks are still to be added.
+    // The glossary reads the topic from the school code, such as B1 or P5.
+    const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
     card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
     for (const [heading, paragraph] of written.parts) card.append(textElement("h2", heading), textElement("p", paragraph));
