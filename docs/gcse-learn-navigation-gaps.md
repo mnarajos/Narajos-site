@@ -206,3 +206,7 @@ All 129 generic GCSE Learn pages now show written text in place of the unfinishe
 ## Glossary links (14 Dec 2026)
 
 Every written GCSE Learn page now has at least one glossary-linked key word (603 links across 129 pages, up from 288, with 21 pages at zero). 152 terms were added to `public/assets/vocabulary-school-data.js` from `public/dictionary/data.json`, reworded where the dictionary wording was too hard for about age 14. 23 existing entries were extended to the new lessons' topics, and ten terms that are not in the dictionary, or that have a different meaning in physics (limewater, litmus paper, noble gas, water vapour, fossil fuel, non-renewable, biofuel, geothermal energy, vector in physics, period of a wave) were written by hand. The hand-written and reworded definitions have not been through the dictionary's `approved.json` review. `check-gcse-learn-text.mjs` now fails if a written page has no glossary link.
+
+## Second pass (14 Dec 2026)
+
+A fossil ammonite photo was added to the B6 Fossils lesson, so six written lessons now carry a photo. A second glossary pass added 35 hand-written entries and extended 14 existing entries, taking glossary links across the 129 written pages from 607 to 727. Nine pages still have fewer than three links (b1-micro2, b5-feedback, c3-measure, c3-eqmoles, c8-gases, c9-today, c10-waste, c10-lca, p5-resultant), mostly because their key words are generic or not yet in the glossary. The new definitions have not been through dictionary approval.

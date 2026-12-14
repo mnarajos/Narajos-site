@@ -48,6 +48,8 @@ const photos = {
   "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
     "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."],
   // Added 14 December 2026 from Wikimedia Commons, Geograph and Wellcome Collection. A seventh item gives a source page that is not on Commons.
+  "ammonite": ["Dactylioceras commune Ammonite Fossil from Yorkshire England.jpg", "James St. John", "by/2.0", 635, 640,
+    "A fossil ammonite, a flat spiral shell with evenly spaced ribs, set in grey rock. The shell has a dull metallic sheen and a piece of the outer coil is broken away."],
   "diamond-graphite": ["Graphite-and-diamond-with-scale.jpg", "Robert M. Lavinsky", "by-sa/3.0", 720, 421,
     "A dark, shiny lump of graphite on the left and a small, clear, eight-faced diamond crystal on the right, with a 5 millimetre scale bar."],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,

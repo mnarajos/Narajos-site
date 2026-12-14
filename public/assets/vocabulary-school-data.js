@@ -2497,3 +2497,56 @@ window.SiteVocabularyData.push({
   const renewable = entries.find(entry => entry.id === "gcse-renewable-resource");
   if (!renewable.topics.includes("p1")) renewable.topics.push("p1");
 })();
+
+/* Second pass for GCSE Learn pages with few glossary links (14 Dec 2026).
+   Definitions are hand-written at about reading age 14 and have not been through dictionary approval. */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content", science: spec };
+  const added = [
+    {id:"gcse-amino-acid", term:"Amino acid", variants:["amino acids"], subjects:["biology"], topics:["b4"], meaning:"A small molecule that is a building block of proteins."},
+    {id:"gcse-cell-wall", term:"Cell wall", variants:["cell walls"], subjects:["biology"], topics:["b4"], meaning:"A strong outer layer that supports plant cells and many other cells."},
+    {id:"gcse-cellulose", term:"Cellulose", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of glucose that strengthens plant cell walls."},
+    {id:"gcse-protein", term:"Protein", variants:["proteins"], subjects:["biology"], topics:["b4"], meaning:"A large molecule made of amino acids. Proteins are used for growth and repair, and to make enzymes."},
+    {id:"gcse-starch", term:"Starch", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of many glucose molecules. Plants use it to store energy."},
+    {id:"gcse-organism", term:"Organism", variants:["organisms"], subjects:["biology"], topics:["b6","b7"], meaning:"A living thing."},
+    {id:"gcse-adaptation", term:"Adaptation", variants:["adaptations","adapted"], subjects:["biology"], topics:["b7"], meaning:"A feature that helps an organism to survive in its environment."},
+    {id:"gcse-habitat", term:"Habitat", variants:["habitats"], subjects:["biology"], topics:["b7"], meaning:"The place where an organism lives."},
+    {id:"gcse-proton", term:"Proton", variants:["protons"], subjects:["science"], topics:["c1","p4"], meaning:"A positive particle found in the nucleus of an atom."},
+    {id:"gcse-neutron", term:"Neutron", variants:["neutrons"], subjects:["science"], topics:["c1","p4"], meaning:"A particle in the nucleus of an atom that has no charge."},
+    {id:"gcse-solid", term:"Solid", variants:["solids"], subjects:["chemistry"], topics:["c2"], meaning:"A state of matter with a fixed shape and a fixed volume."},
+    {id:"gcse-liquid", term:"Liquid", variants:["liquids"], subjects:["chemistry"], topics:["c2"], meaning:"A state of matter with a fixed volume that flows to take the shape of its container."},
+    {id:"gcse-melting", term:"Melting", variants:["melts","melt"], subjects:["chemistry"], topics:["c2"], meaning:"A change of state from solid to liquid."},
+    {id:"gcse-freezing", term:"Freezing", variants:["freezes","freeze"], subjects:["chemistry"], topics:["c2"], meaning:"A change of state from liquid to solid."},
+    {id:"gcse-molecule", term:"Molecule", variants:["molecules"], subjects:["chemistry"], topics:["c2","c3","c4","c5"], meaning:"Two or more atoms joined together by covalent bonds."},
+    {id:"gcse-particle", term:"Particle", variants:["particles"], subjects:["chemistry"], topics:["c1","c2","c10"], meaning:"A very small piece of matter, such as an atom, a molecule or an ion."},
+    {id:"gcse-product", term:"Product", variants:["products"], subjects:["chemistry"], topics:["c3","c5","c7","c9","c10"], meaning:"A substance that is made in a chemical reaction."},
+    {id:"gcse-metal", term:"Metal", variants:["metals"], subjects:["chemistry"], topics:["c4","c10"], meaning:"An element that conducts electricity well and forms positive ions when it reacts."},
+    {id:"gcse-fuel", term:"Fuel", variants:["fuels"], subjects:["chemistry"], topics:["c7","c9"], meaning:"A substance that is burned to release useful energy."},
+    {id:"gcse-distillation", term:"Distillation", variants:["distil","distilling"], subjects:["chemistry"], topics:["c10"], meaning:"Separating a liquid from a mixture by evaporating it and then condensing the vapour."},
+    {id:"gcse-joule", term:"Joule", variants:["joules"], subjects:["physics"], topics:["p1"], meaning:"The unit of energy. Its symbol is J."},
+    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"Energy stored in the moving particles of an object. A hotter object stores more."},
+    {id:"gcse-air-resistance", term:"Air resistance", subjects:["physics"], topics:["p1","p5"], meaning:"The force of the air pushing against a moving object and slowing it down."},
+    {id:"gcse-newton", term:"Newton", variants:["newtons"], subjects:["physics"], topics:["p5"], meaning:"The unit of force. Its symbol is N."},
+    {id:"gcse-gravity", term:"Gravity", subjects:["physics"], topics:["p5"], meaning:"The force of attraction between objects that have mass."},
+    {id:"gcse-balanced-forces", term:"Balanced forces", subjects:["physics"], topics:["p5"], meaning:"Forces that cancel each other out, so the resultant force is zero."},
+    {id:"gcse-north-pole", term:"North pole", variants:["north poles"], subjects:["physics"], topics:["p7"], meaning:"The end of a magnet that points north when the magnet is free to swing."},
+    {id:"gcse-south-pole", term:"South pole", variants:["south poles"], subjects:["physics"], topics:["p7"], meaning:"The end of a magnet that points south when the magnet is free to swing."},
+    {id:"gcse-radiation", term:"Radiation", subjects:["physics"], topics:["p4","p6"], meaning:"Energy that travels away from a source as waves or particles."},
+    {id:"gcse-wave", term:"Wave", variants:["waves"], subjects:["physics"], topics:["p6"], match:{cue:"energy|vibrat|frequency|wavelength|transfer|sound|light"}, meaning:"A way of transferring energy without moving matter from place to place."},
+    {id:"gcse-sound", term:"Sound", subjects:["physics"], topics:["p6"], match:{cue:"wave|vibrat|ear|hear|air"}, meaning:"A vibration that travels as a longitudinal wave through a material."},
+    {id:"gcse-light", term:"Light", subjects:["physics"], topics:["p6"], match:{cue:"wave|spectrum|visible|eye|ray|colour"}, meaning:"An electromagnetic wave that we can see."},
+    {id:"gcse-vibration", term:"Vibration", variants:["vibrations","vibrate","vibrates"], subjects:["physics"], topics:["p6"], meaning:"A repeated back-and-forth movement."}
+  ];
+  for (const word of added) {
+    entries.push({ courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased", sources: [refs[word.subjects[0]]], ...word });
+  }
+  const extend = { "fossil": ["b7"], "mole": ["c3"], "reactant": ["c3", "c5", "c6"], "solute": ["c3"], "solvent": ["c3"], "acid": ["c4"], "solution": ["c4", "c6", "c8", "c10"], "atom": ["c4"], "oxidation": ["c4"], "compound": ["c10"], "boiling point": ["c7"], "energy store": ["p1"], "conservation of energy": ["p1"], "mass": ["p1", "p4"], "momentum": ["p5"] };
+  for (const [term, topics] of Object.entries(extend)) {
+    const entry = entries.find(item => item.courses.includes("gcse") && item.term.toLowerCase() === term);
+    if (!entry) throw new Error("No GCSE glossary entry for " + term);
+    for (const topic of topics) if (!entry.topics.includes(topic)) entry.topics.push(topic);
+  }
+})();
