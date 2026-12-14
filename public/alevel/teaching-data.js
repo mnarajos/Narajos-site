@@ -1299,7 +1299,7 @@ window.ALevelTeachingFamilies = {
           "Guided. In the supplied drawing framework, how many categories do “continuous lines, no sketching, no overlapping outlines, no hanging lines” address?",
         answer: 1,
         why: "All four concern line quality.",
-        hints: ["Group descriptions of the same drawing feature before counting.", "All four concern line quality."],
+        hints: ["Group descriptions of the same drawing feature before counting.", "Which drawing feature do these instructions concern?"],
         guided: true,
         unit: "categories",
       },
@@ -1312,7 +1312,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 4,
         why: "Line quality, shading, proportions, and scale are four separate categories in this framework.",
-        hints: ["Assign each statement to a drawing criterion before counting.", "Line quality, shading, proportions, and scale are four separate categories in this framework."],
+        hints: ["Assign each statement to a drawing criterion before counting.", "Does each statement address a new category or repeat an earlier one?"],
         unit: "categories",
       },
       {
@@ -1331,7 +1331,7 @@ window.ALevelTeachingFamilies = {
           ["Blood flow removes absorbed oxygen", 2],
         ],
         why: "Two surface-area statements repeat one criterion. Thin walls and maintenance of a gradient are distinct.",
-        hints: ["Ask whether a statement describes the outline, shading, scale or another feature.", "“More area” appears twice."],
+        hints: ["Which statements concern surface area, diffusion distance or a concentration gradient?", "“More area” appears twice."],
       },
       {
         catchup: "a1-enzfactors",
@@ -1347,7 +1347,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "The replacement adds the second criterion, active-site shape, instead of rephrasing collisions.",
-        hints: ["Look for a change to the active site rather than another way of describing collisions.", "The replacement adds the second criterion, active-site shape, instead of rephrasing collisions."],
+        hints: ["Which criterion has already been covered twice?", "Which option addresses the other criterion in the framework?"],
       },
       {
         catchup: "p3s-methods",
@@ -1363,7 +1363,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Controlling temperature, measuring a rate and repeating trials address three different requirements.",
-        hints: ["Check control, rate and repeats separately.", "Controlling temperature, measuring a rate and repeating trials address three different requirements."],
+        hints: ["Check control, rate and repeats separately.", "Does each response cover different requirements, or repeat the same one?"],
       },
       {
         catchup: "p3s-methods",
@@ -1379,7 +1379,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "The response that gives a trend, a numerical comparison and a limitation addresses three distinct criteria.",
-        hints: ["Find a trend, a quoted numerical comparison and a qualifier separately.", "The response that gives a trend, a numerical comparison and a limitation addresses three distinct criteria."],
+        hints: ["Find a trend, a quoted numerical comparison and a qualifier separately.", "Does each response address different criteria, or rephrase one idea?"],
       },
       {
         catchup: "p3s-methods",
@@ -1390,7 +1390,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 1,
         why: "These are numerical comparisons. The answer still lacks a trend across conditions and a limitation.",
-        hints: ["Decide whether the sentence describes a trend, gives a numerical comparison or identifies a limitation.", "These are numerical comparisons. The answer still lacks a trend across conditions and a limitation."],
+        hints: ["Decide whether the sentence describes a trend, gives a numerical comparison or identifies a limitation.", "Do the numbers address different criteria, or repeat the same kind of point?"],
         unit: "categories",
       },
       {
