@@ -1216,7 +1216,7 @@ try{
  await navPage.goto(base+"/alevel/");
  const advancedSearch=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await advancedSearch.fill("osmosis");
- const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#catchup-a2-osmosis"]');
+ const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#theory-a2-osmosis"]');
  await advancedOsmosis.click();
  await navPage.getByRole("heading",{name:/^Osmosis and water potential/,level:1}).waitFor();
  await navPage.goto(base+"/human-biology/");

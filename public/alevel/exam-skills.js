@@ -1164,7 +1164,8 @@
       const needsRetry = state.queue.some(i => outcomes[i] !== "independent" &&
         (outcomes[i] !== "self-reviewed" || Object.values(state.reviews[i]?.choices || {}).includes("revise")));
       const quietFinish = Boolean(family.checks) && !flow.paper && !needsRetry;
-      if (!quietFinish) block.append(node("h2", "Review your progress", "al-task-heading"));
+      const heading = node("h2", quietFinish ? "Lesson questions complete" : "Review your progress", "al-task-heading");
+      block.append(heading);
       if (!flow.paper && !quietFinish) {
         if (state.queue.length > 1) {
           const completion = node("p");
@@ -1611,7 +1612,8 @@
       /* In a step-by-step lesson the learner is already in the teaching, and "Back to the steps" is the one way back to
          it: no Reteach link to the same lesson, no link to the Revise questions (the Revise tab is above), and the
          worked example sits beside the question rather than inside a "Help" wrapper. */
-      const stepLesson = Boolean(family.checks);
+      // A step lesson already holds its own teaching, so a Reteach link back to this same page is circular.
+    const stepLesson = Boolean(family.checks) && Boolean(catchup) && location.hash.startsWith(catchup[1].split("?")[0]);
       if (catchup && !stepLesson) {
         if (topic7Learn) block.append(quietLink("Reteach", catchup[1]));
         else help.append(quietLink(...catchup));
