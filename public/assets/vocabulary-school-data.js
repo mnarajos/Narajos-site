@@ -2360,7 +2360,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-limit-of-proportionality","term":"Limit of proportionality","subjects":["physics"],"topics":["p5"],"meaning":"The point where a spring stops stretching in direct proportion to the force on it."},
     {"id":"gcse-coronary-heart-disease","term":"Coronary heart disease","variants":["coronary heart diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease where the coronary arteries become narrow, so less blood reaches the heart muscle."},
     {"id":"gcse-electronic-structure","term":"Electronic structure","subjects":["chemistry"],"topics":["c1"],"meaning":"The way the electrons in an atom are arranged in shells."},
-    {"id":"gcse-period","term":"Period","variants":["periods"],"subjects":["chemistry","physics"],"topics":["c1","p6"],"meaning":"A row of the periodic table.","match":{"cue":"group|element|table|row|column"}},
+    {"id":"gcse-period","term":"Period","variants":["periods"],"subjects":["chemistry"],"topics":["c1"],"meaning":"A row of the periodic table.","match":{"cue":"group|element|table|row|column"}},
     {"id":"gcse-weak-acid","term":"Weak acid","variants":["weak acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that only partly splits up (ionises) when it dissolves in water.","tiers":["FH"]},
     {"id":"gcse-longitudinal-wave","term":"Longitudinal wave","variants":["longitudinal waves"],"subjects":["physics"],"topics":["p6"],"meaning":"A wave where the vibrations are in the same direction as the wave travels."},
     {"id":"gcse-decomposer","term":"Decomposer","variants":["decomposers"],"subjects":["biology"],"topics":["b7"],"meaning":"A living thing, such as a fungus or bacterium, that breaks down dead material and returns nutrients to the soil."},
@@ -2394,7 +2394,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-group-0","term":"Group 0","subjects":["chemistry"],"topics":["c1"],"meaning":"The noble gases, which have full outer electron shells and are usually unreactive."},
     {"id":"gcse-newton-s-third-law","term":"Newton's third law","subjects":["physics"],"topics":["p5"],"meaning":"When two objects interact, they exert equal and opposite forces on each other."},
     {"id":"gcse-phagocytosis","term":"Phagocytosis","variants":["phagocytosises"],"subjects":["biology"],"topics":["b2","b3"],"meaning":"The process in which certain white blood cells engulf and digest particles or pathogens."},
-    {"id":"gcse-vector","term":"Vector","variants":["vectors"],"subjects":["biology","physics"],"topics":["b6","p5"],"meaning":"An organism that carries and transmits a pathogen between hosts.","match":{"cue":"disease|mosquito|pathogen|infect|carry|spread"}},
+    {"id":"gcse-vector","term":"Vector","variants":["vectors"],"subjects":["biology"],"topics":["b6"],"meaning":"An organism that carries and transmits a pathogen between hosts.","match":{"cue":"disease|mosquito|pathogen|infect|carry|spread"}},
     {"id":"gcse-light-intensity","term":"Light intensity","subjects":["biology"],"topics":["b7"],"meaning":"The amount of light energy reaching a surface per unit area per unit time."},
     {"id":"gcse-group-1","term":"Group 1","subjects":["chemistry"],"topics":["c1","c2"],"meaning":"The alkali metals, which typically form 1+ ions and become more reactive down the group."},
     {"id":"gcse-graphite","term":"Graphite","variants":["graphites"],"subjects":["chemistry"],"topics":["c1","c2"],"meaning":"A form of carbon made of sheets of atoms, with delocalised electrons and weak forces between sheets."},
@@ -2455,7 +2455,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-distance","term":"Distance","subjects":["physics"],"topics":["p1","p4","p5","p6"],"meaning":"How far an object travels along its route.","match":{"cue":"speed|time|travel|metre|journey|stopping|braking"}},
     {"id":"gcse-cell-division","term":"Cell division","subjects":["biology"],"topics":["b1","b6"],"meaning":"The process by which one cell produces new daughter cells."},
     {"id":"gcse-artery","term":"Artery","variants":["arteries"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood vessel that carries blood away from the heart."},
-    {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood vessel that carries blood towards the heart."},
+    {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A blood vessel that carries blood towards the heart."},
     {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell whose DNA is enclosed in a nucleus."}
   ];
   for (const word of added) {
@@ -2472,7 +2472,7 @@ window.SiteVocabularyData.push({
   }
 })();
 
-/* Hand-written definitions for words that are not in the science dictionary
+/* Hand-written definitions for words that are not in the science dictionary (and for physics senses of words the dictionary lists under biology or chemistry)
    (added 14 Dec 2026 for the written c8, c9 and p1 Learn pages). */
 (function () {
   "use strict";
@@ -2487,6 +2487,8 @@ window.SiteVocabularyData.push({
     {id:"gcse-fossil-fuel", term:"Fossil fuel", variants:["fossil fuels"], subjects:["physics"], topics:["p1"], meaning:"A fuel such as coal, oil or natural gas, made from the remains of living things over millions of years. It will run out."},
     {id:"gcse-non-renewable", term:"Non-renewable", variants:["non-renewable resource","non-renewable resources"], subjects:["physics"], topics:["p1"], meaning:"Describes an energy resource that will run out because we use it faster than it forms."},
     {id:"gcse-biofuel", term:"Biofuel", variants:["biofuels"], subjects:["physics"], topics:["p1"], meaning:"A fuel made from plant or animal waste, which can be grown again."},
+    {id:"gcse-vector-physics", term:"Vector (physics)", variants:["vector","vectors"], subjects:["physics"], topics:["p5"], match:{cue:"force|velocity|direction|scalar|displacement|magnitude|arrow|size"}, meaning:"A quantity that has both size and direction, such as force, velocity or displacement."},
+    {id:"gcse-period-wave", term:"Period (waves)", variants:["period"], subjects:["physics"], topics:["p6"], match:{cue:"wave|frequency|time|pass|hertz"}, meaning:"The time taken for one complete wave to pass a point."},
     {id:"gcse-geothermal", term:"Geothermal energy", variants:["geothermal"], subjects:["physics"], topics:["p1"], meaning:"Energy from the heat of hot rocks deep underground."}
   ];
   for (const word of added) {
