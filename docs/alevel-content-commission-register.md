@@ -1181,3 +1181,17 @@ Narrow table layout was inspected; wider final visual review, final integration
 and CI are still required. The source-level link/site check passed before the
 final presentation refinements. #675 must integrate first; reconcile shared
 index/workflow/register edits rather than overwrite them. Topic 8 stays paused.
+
+
+Release checkpoint: #658 merged as `08f723fc595a4e4ae3f22878ba41233f9e45dc34`.
+All final checks passed; Cloudflare production build
+`ceee5366-4926-415c-9726-dd0ce3229cd0` succeeded, followed by successful descendant
+`e6431912`. Live 320/1280 checks verified signed keyboard entry, wrong/correct
+feedback, retained retry response and reload restoration. The narrow render was
+inspected. Viewports were emulated and the execution proxy certificate bypass
+was used; a physical iPhone keyboard was not operated.
+
+Microscopy and lipid support-timing tests and question-restoration tests use
+separate page contexts, while retaining both draft and checked-feedback
+assertions. Normal-navigation microscopy detours were also checked in five fresh
+contexts. #675 and #678 still require their final CI and production release checks.
