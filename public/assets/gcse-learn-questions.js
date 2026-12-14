@@ -3,9 +3,13 @@
  * and apply (an apply-it question). A question is [prompt, answer, explanation, [wrong, why], [wrong, why], [wrong, why]].
  * Wrong options always have their own feedback. Options are shuffled by the page. */
 import { gcseLearnQuestionsB1 } from "./gcse-learn-questions-b1.js";
+import { gcseLearnQuestionsB2 } from "./gcse-learn-questions-b2.js";
+import { gcseLearnQuestionsB3 } from "./gcse-learn-questions-b3.js";
 
 export const gcseLearnQuestions = {
-  ...gcseLearnQuestionsB1
+  ...gcseLearnQuestionsB1,
+  ...gcseLearnQuestionsB2,
+  ...gcseLearnQuestionsB3
 };
 
 function toStep(entry, extra) {
