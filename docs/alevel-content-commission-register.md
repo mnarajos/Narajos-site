@@ -1085,7 +1085,7 @@ The current AQA Cells specification was retrieved on 13 December and checked for
 optical/TEM/SEM principles and limitations, measurement, magnification and
 resolution. The prior internal AS June 2023 Paper 1 Q04.1–04.2 calibration remains
 relevant; no paper context, image or values are reproduced. Arithmetic checked:
-50/20×18 = 45 µm; 20/25×56 = 44.8 µm; 225/100×20 = 45 µm, unchanged on
+50/20×18 = 45 µm; 20/25×56 = 44.8 µm; 225/100×12 = 27 µm, unchanged on
 uniform resizing. Resolution limits are supplied assumptions; morphology does not
 measure ATP-synthesis rate or prove population-wide effects.
 
