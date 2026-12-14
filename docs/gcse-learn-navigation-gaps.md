@@ -213,3 +213,7 @@ A fossil ammonite photo was added to the B6 Fossils lesson, so six written lesso
 ## Reteach on every Revise lesson question (14 Dec 2026)
 
 Every GCSE Revise lesson question now has a Reteach button. A question with its own reviewed teaching link keeps `#question-learn` and opens that link. Every other lesson question gets `#lesson-learn`, which opens the lesson's Learn page in the question dialog: its existing teaching, its in-page teaching (food tests, digestion), or the written generic page. Return to question closes the dialog and keeps the question and any answer. The lesson-level button has its own id so the route checks that assert "no misleading question-level link" still hold. The "Reteach: lesson key ideas" fold-out no longer appears where this button does. Skills practice, mixed practice and exam-technique lessons are unchanged. `scripts/check-gcse-lesson-reteach.mjs` covers 14 lessons at 320px.
+
+## Third glossary pass (14 Dec 2026)
+
+Thirty-three more hand-written glossary entries and one extension (respiration to topic C9) cover the nine written pages that had fewer than three links. Links across the 129 pages rise from 727 to 777. Eleven pages still have three links (b7-warming, c3-eqmoles, c4-oxides, c4-strong, c4-halfeq, c6-collision, c10-metals, c10-lca, p1-kegpe, p5-momentum, p6-infrared); none has fewer. The new definitions have not been through dictionary approval.
