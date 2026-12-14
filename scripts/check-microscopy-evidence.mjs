@@ -8,7 +8,7 @@ try{for(const width of [320,1280]){
 const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
 await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
 await page.clock.install();
-const go=async task=>{await page.goto(base+'/alevel/#challenge-a2-micro?task='+task);await page.locator('#osm-task-heading').waitFor();};
+const go=async task=>{const hash='#challenge-a2-micro?task='+task;if(page.url().startsWith(base+'/alevel/'))await page.evaluate(hash=>new Promise(resolve=>{if(location.hash===hash){resolve();return;}addEventListener('hashchange',()=>resolve(),{once:true});location.hash=hash;}),hash);else await page.goto(base+'/alevel/'+hash);await page.locator('#osm-task-heading').waitFor();};
 await go('calibrate');const host=page.locator('#microscopy-evidence');
 await page.clock.fastForward(10001);await host.getByRole('button',{name:'Hint',exact:true}).click();await page.clock.fastForward(10001);await host.getByRole('button',{name:/Show answer/}).click();assert.match(await host.innerText(),/50 ÷ 20/);await host.getByRole('textbox').fill('900');await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/calibration/);
 await host.getByRole('button',{name:'Try again'}).click();assert.equal(await host.getByRole('textbox').inputValue(),'900');await host.getByRole('textbox').fill('45');await host.getByRole('button',{name:'Check answer'}).click();assert.match(await host.locator('.osm-feedback').innerText(),/2.5 µm/);
