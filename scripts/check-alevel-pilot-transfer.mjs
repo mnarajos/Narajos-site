@@ -74,7 +74,11 @@ export async function checkPilotTransfer(browser, base) {
     assert.equal(await theory.getByRole("textbox").inputValue(), theoryExplanation, "targeted teaching should preserve a written revision response");
     await go("theory-a2-osmosis?route=challenge&task=challenge-total");
     await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
-    await theory.getByRole("textbox").fill("-650");
+    const signedPotential = theory.getByRole("textbox");
+    assert.equal(await signedPotential.getAttribute("inputmode"), "text", "Signed total potential must not request the iOS keypad without a minus key");
+    await signedPotential.focus();
+    await page.keyboard.type("-650");
+    assert.equal(await signedPotential.inputValue(), "-650");
     await theory.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await theory.locator(".osm-feedback").innerText(), /−900 \+ 250 = −650/i);
     await page.getByRole("link", { name: "Explore required practical 3", exact: true }).press("Enter");
