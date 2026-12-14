@@ -1266,6 +1266,7 @@ export async function checkHumanCatchup(browser, base) {
     // deliberately scrolled before the review alignment can run.
     for (const mode of ["focus", "scroll"]) {
       const guardPage = await browser.newPage({viewport: {width: 320, height: 800}});
+      await guardPage.emulateMedia({reducedMotion: "reduce"});
       await guardPage.addInitScript(() => {
         const held = new Promise(resolve => { window.__releaseReviewFonts = resolve; });
         Object.defineProperty(document.fonts, "ready", {get: () => held, configurable: true});
