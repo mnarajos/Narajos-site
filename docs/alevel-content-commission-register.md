@@ -1104,3 +1104,32 @@ correct two-part responses, Learn/Back restoration and narrow/desktop feedback;
 the required static validation sequence passed. This is local QA, not CI or
 production verification. Broader lipid/receptor extension remains provisional;
 the muscle model and direct URLs are retained unchanged.
+
+### Microscopy evidence sequence · 13 December 2026
+
+Baseline `d362f6b6`; AQA 7401/7402 §3.2.1.3. Preserve the seven-step
+microscopy Learn, existing Revise, biological drawing and RP2 practical/model.
+The confirmed gap was a coherent direct Challenge, rather than missing teaching
+or lack of every demanding measurement item. Added five original connected tasks
+at `#challenge-a2-micro`: `calibrate`, `objective`, `scale`, `resolution` and
+`evaluate`. They progress from selecting a calibration calculation to changed
+objective/representation, resolution reasoning and evaluating structural evidence.
+All data and the scale-bar schematic are original simulated examples. The scale
+bar and cell resize together; accessible descriptions state measured data, not
+answers. Written models use specific self-review criteria, not automatic marks.
+
+The current AQA Cells specification was retrieved on 13 December and checked for
+optical/TEM/SEM principles and limitations, measurement, magnification and
+resolution. The prior internal AS June 2023 Paper 1 Q04.1–04.2 calibration remains
+relevant; no paper context, image or values are reproduced. Arithmetic checked:
+50/20×18 = 45 µm; 20/25×56 = 44.8 µm; 225/100×12 = 27 µm, unchanged on
+uniform resizing. Resolution limits are supplied assumptions; morphology does not
+measure ATP-synthesis rate or prove population-wide effects.
+
+Local checks pass at 320/1280 CSS pixels for all five tasks, wrong/correct/retry,
+reload, written review, Hint/answer support, checked/draft Revise detours and
+scoped axe. Narrow scale-bar and desktop review renders were inspected; site and
+diff checks pass. CI and production verification remain pending. No separate
+microscopy assignment is created: incremental value beyond RP2/drawing remains
+unverified. This closes one route gap, not the whole Topics 1–7 audit. Topic 8
+content remains paused.
