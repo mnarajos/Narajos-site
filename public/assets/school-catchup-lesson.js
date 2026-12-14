@@ -6,6 +6,8 @@ import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js
 import { gcseCatchup } from "./gcse-catchup-data.js";
 import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseLearnText } from "./gcse-learn-text.js";
+import { gcseLearnPhotos } from "./gcse-learn-photos.js";
+import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
@@ -172,7 +174,11 @@ function mountGenericLearn() {
     const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
     card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
-    for (const [heading, paragraph] of written.parts) card.append(textElement("h2", heading), textElement("p", paragraph));
+    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
+    written.parts.forEach(([heading, paragraph], index) => {
+      card.append(textElement("h2", heading), textElement("p", paragraph));
+      if (picture && picture.after === index) { const figure = photo(picture.id, picture.title, picture.note); figure.style.marginBottom = "1.5rem"; card.append(figure); }
+    });
     if (written.watch) card.append(textElement("h2", "Watch out"), textElement("p", written.watch));
     const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
     if (takeHome) card.append(takeHome);

@@ -192,7 +192,7 @@ export const gcseLearnTextC1 = {
   idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
   parts: [
    ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard and has a very high melting point. It does not conduct electricity, because there are no free electrons."],
-   ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery."],
+   ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
    ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
    ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]
   ],

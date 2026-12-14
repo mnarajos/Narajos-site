@@ -4,7 +4,7 @@ export const gcseLearnTextB3 = {
   idea: "The body has barriers that keep pathogens out, and the immune system destroys the pathogens that get in.",
   parts: [
    ["Barriers", "The skin is a barrier that stops most pathogens entering. The nose has hairs and mucus that trap particles that contain pathogens. The trachea and bronchi have mucus and cilia (tiny hairs) that trap pathogens and move them away from the lungs. The stomach makes hydrochloric acid, which kills pathogens in food and drink."],
-   ["White blood cells", "If pathogens get into the body, white blood cells attack them in three ways. In phagocytosis, a white blood cell engulfs a pathogen and digests it. Other white blood cells make antibodies, which bind to the antigens on the pathogen so it can be destroyed. Some make antitoxins, which neutralise the toxins that pathogens release."],
+   ["White blood cells", "If pathogens get into the body, white blood cells attack them in three ways. In phagocytosis, a white blood cell engulfs a pathogen and digests it. Other white blood cells make antibodies, which bind to the antigens on the pathogen so it can be destroyed. Some make antitoxins, which neutralise the toxins that pathogens release. The photo below shows a white blood cell that has taken in another cell, which is how phagocytosis works."],
    ["Why the response is specific", "Each type of pathogen has its own antigens. Antibodies are specific, so an antibody fits only the antigens of one type of pathogen."]
   ],
   watch: "Do not write that white blood cells 'kill germs' only. Say whether the cells engulf pathogens, make antibodies or make antitoxins.",

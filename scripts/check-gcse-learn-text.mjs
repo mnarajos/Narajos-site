@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
+import { gcseLearnPhotos } from '../public/assets/gcse-learn-photos.js';
 
 const keys = Object.keys(gcseLearnText);
 assert.ok(keys.length >= 129, 'expected text for all 129 generic lessons, got ' + keys.length);
@@ -26,6 +27,14 @@ try {
     await page.getByText('Learn · text only').waitFor();
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
+    const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k);
+    const figures = page.locator('figure.catchup-picture');
+    assert.equal(await figures.count(), wantsPhoto ? 1 : 0, k + ' photo count');
+    if (wantsPhoto) {
+      const credit = await figures.locator('figcaption small').innerText();
+      assert.match(credit, /Public domain|CC BY/, k + ' needs a licence credit');
+      assert.ok(await figures.locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
+    }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(over <= 0, k + ' overflows by ' + over);
   }
