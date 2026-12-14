@@ -64,6 +64,26 @@ function routeLink(label, href) {
   return node;
 }
 
+/* Lesson hub: a GCSE Learn lesson shows its lesson's required practical and maths skills in a "More:" line under the
+   tabs. The lesson is the one whose box the student opened on the topic page (kept for the visit), or, for a starter
+   lesson, the lesson named in the address. */
+function gcseHubMore(routes) {
+  const hub = window.GcseLessonExtras;
+  if (!hub || params.get("from") !== "gcse") return;
+  for (const link of routes.querySelectorAll("a")) {
+    const label = link.firstChild?.textContent.trim().toLowerCase();
+    if (["learn", "revise", "challenge"].includes(label)) link.dataset.routeIcon = label;
+  }
+  let lesson = genericLearn ? id : "";
+  try {
+    const opened = JSON.parse(sessionStorage.getItem("gcse-hub-lesson") || "null");
+    if (opened && opened.href && new URL(opened.href, location.origin).searchParams.get("topic") === id) lesson = opened.lesson;
+  } catch (error) {}
+  if (!lesson || (params.get("route") && params.get("route") !== "learn")) return;
+  const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash));
+  if (html) routes.insertAdjacentHTML("afterend", html);
+}
+
 function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
@@ -88,6 +108,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
     routes.append(link);
   }
   heading.after(routes);
+  gcseHubMore(routes);
   if (mode === "learn") {
     if (pair?.scope) routes.after(textElement("p", pair.scope));
     return true;
@@ -136,6 +157,7 @@ function mountGenericLearn() {
   const learn = document.createElement("a"); learn.href = location.pathname + location.search; learn.textContent = "Learn"; learn.setAttribute("aria-current", "page");
   const revise = document.createElement("a"); revise.href = window.GcseTierJourney.courseHref("#lesson-" + id); revise.textContent = "Revise";
   routes.append(learn, revise); heading.after(routes);
+  gcseHubMore(routes);
   const specFocus = {
     B: "the relevant AQA GCSE Biology subject content and required vocabulary",
     C: "the relevant AQA GCSE Chemistry subject content, equations and practical contexts",

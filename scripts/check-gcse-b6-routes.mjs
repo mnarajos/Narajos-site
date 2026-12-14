@@ -47,7 +47,7 @@ try {
       if (set !== 'traps') {
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=${set}"]`).count(),1);
       } else {
-        const extra=page.locator('.topic-more-practice').filter({hasText:'More revision'});
+        const extra=page.locator('.topic-more-practice').filter({hasText:'Exam technique'});
         assert.equal(await extra.locator('a[href="#lesson-b6-traps"]').count(),1);
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=traps"]`).count(),0);
       }
@@ -74,7 +74,7 @@ try {
   // completion lead back into B6, even when the learner previously finished it.
   await page.evaluate(() => localStorage.setItem('narajos.catchup.v1.10.prevention-and-medicines', JSON.stringify({done:true,step:99})));
   await page.goto(base+'/gcse/#topic-b6');
-  await page.getByRole('link',{name:'Learn: Preventing transmission and testing medicines',exact:true}).tap();
+  await page.getByRole('link',{name:/(^|\. )Learn: Preventing transmission and testing medicines$/}).tap();
   await page.locator('.resource-breadcrumb a[href="/gcse/#topic-b6"]').waitFor();
   await page.locator('.school-completion').getByRole('link',{name:'Revise: Resistant bacteria',exact:true}).press('Enter');
   await page.waitForURL('**/gcse/#lesson-b6-resist');
