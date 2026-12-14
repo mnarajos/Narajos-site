@@ -2464,9 +2464,8 @@
   function searchActivities() {
     const saved = read();
     return Object.entries(skillDetails).map(([id, [title, description, , keywords, equivalent]]) => {
-      const [action] = activityStatus(id, saved);
       return { group: "exam", title, keywords, context: "Exam Skills · " + description,
-        equivalent, actions: [[wordingLessons[id] ? "Open" : action, wordingLessons[id]?.href || "#exam-" + id]] };
+        equivalent, actions: [["Practise", wordingLessons[id]?.href || "#exam-" + id]] };
     });
   }
   const contextualLabels = {

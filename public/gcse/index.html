@@ -6352,14 +6352,13 @@ function toolSubjects(tool){
 }
 function showHome(focus){
  L=null;
- var h='<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
+ var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
   h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
  h+='</nav>';
- if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  render(h,focus);
  mountStudyFinder();
 }
@@ -6396,12 +6395,12 @@ function mountStudyFinder(){
   c3:"moles mass concentration",c8:"chromatography separation",p2:"circuits current voltmeter resistance",p3:"density pressure particles"};
  const entries=()=>SCI.flatMap(sci=>sci.topics.flatMap(([id,code,title])=>{
   const paper=PAPERS.find(p=>p.topics.includes(id));
-  const actions=[["Learn and practise","#topic-"+id],["Flashcards","#cards-"+id]];
+  const actions=[["Browse topic","#topic-"+id],["Flashcards","#cards-"+id]];
   if(paper)actions.push(["Mixed questions","#mix-"+paper.id+"-"+id]);
   const context=code+" · "+(paper?paper.name:sci.name);
   return [{group:sci.name,title,context,keywords:topicKeywords[id]||"",actions},
    ...availList(id).map(concept=>({group:sci.name,title:concept.title,context:title,concept:true,
-    actions:[["Practise questions","#lesson-"+id+"-"+concept.id]]}))];
+    actions:[["Revise","#lesson-"+id+"-"+concept.id]]}))];
  }));
  finder.mount(main,{groups,entries});
 }

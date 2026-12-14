@@ -1200,13 +1200,13 @@ try{
  await navPage.getByRole("radio",{name:"Foundation only",exact:true}).check();
  const query=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await query.fill("osmosis");
- const exactOsmosis=navPage.getByRole("link",{name:"Practise questions: Osmosis (part 1)",exact:true});
+ const exactOsmosis=navPage.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true});
  await exactOsmosis.click();
  await navPage.waitForURL("**/#lesson-b1-osmosis");
  await navPage.locator(".ltop").waitFor();
  await navPage.goto(base+"/gcse/");
  await query.fill("amylase");
- const biologyResult=navPage.getByRole("link",{name:"Learn and practise: Organisation",exact:true});
+ const biologyResult=navPage.getByRole("link",{name:"Browse topic: Organisation",exact:true});
  await biologyResult.click();
  await navPage.getByRole("heading",{name:/Organisation/,level:1}).waitFor();
  await navPage.goto(base+"/gcse/");
@@ -1220,9 +1220,9 @@ try{
  await advancedOsmosis.click();
  await navPage.getByRole("heading",{name:/^Osmosis and water potential/,level:1}).waitFor();
  await navPage.goto(base+"/human-biology/");
- await navPage.getByLabel("Subject or unit").selectOption("f171");
  await navPage.getByRole("searchbox",{name:"Topic or keyword"}).fill("casts");
- const castQuestion=navPage.getByRole("link",{name:/Practise: Compare plaster/});
+ await navPage.locator('[data-finder-chips] [data-group="f171"]').click();
+ const castQuestion=navPage.getByRole("link",{name:/Challenge: Compare plaster/});
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
