@@ -1,0 +1,10 @@
+/* Dot and cross builder and periodic-table tile styles. Shared by /gcse/ and the Learn lesson pages. */
+.pt-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:8px;background:var(--card);line-height:1.15}
+.pt-tile .pt-sym{font-size:1.9rem;font-weight:800}.pt-tile .pt-ar,.pt-tile .pt-z{font-size:.95rem}.pt-tile .pt-name{font-size:.8rem;color:var(--muted)}
+.pt-tile.big{float:left;margin:0 .8rem .4rem 0}
+.dcsvg{display:block;width:100%;height:auto;max-height:190px}.dc-shell{fill:none;stroke:var(--muted);stroke-width:1.4}.dc-nuc{fill:var(--acc-soft);stroke:var(--ink);stroke-width:1.2}
+.dc-sym{font:800 13px system-ui,sans-serif;fill:var(--ink)}.dc-x{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.dc-o{fill:var(--ink)}.dc-br{fill:none;stroke:var(--ink);stroke-width:2}.dc-ch{font:800 14px system-ui,sans-serif;fill:var(--ink)}
+.dx-top{display:flex;gap:.8rem;align-items:center;margin:.3rem 0 .6rem}.dx-tiles{display:flex;flex-direction:column;gap:.4rem}.dx-top .pt-tile.big{float:none;margin:0;flex:none}.dx-pic{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center}.dx-pic .dcsvg{max-height:210px}
+.dx-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0;border:0;padding:0}.dx-l{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.dx-shell{display:flex;align-items:center;gap:.5rem;padding:.35rem .6rem;margin:.35rem 0;border:2px solid var(--line);border-radius:12px;background:var(--card)}.dx-shell span{flex:1}.dx-shell .btn{min-width:48px;padding:.3rem .6rem;font-size:1.2rem}
+.dx-chk{display:flex;align-items:center;gap:.5rem;font-weight:600;min-height:44px}.dx-chk input{width:22px;height:22px}.dx-ch{display:flex;flex-wrap:wrap;gap:.4rem}.dx-ans{max-width:220px}

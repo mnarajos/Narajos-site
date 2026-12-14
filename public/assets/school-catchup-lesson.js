@@ -222,7 +222,8 @@ const lessonActivities = {
   "inheritance-cross": "inheritance",
   "current-potential-difference": "iv-circuit",
   "b2-ptissues": "leaf",
-  "c1-mixtures": "distillation"
+  "c1-mixtures": "distillation",
+  "c1-shells": "dotx"
 };
 
 function mountLessonActivity() {
@@ -231,6 +232,7 @@ function mountLessonActivity() {
   if (!activity || (route && route !== "learn") || params.get("returnToQuestion") === "1") return;
   const host = document.querySelector("[data-catchup-lesson]");
   if (!host || !window.customElements) return;
+  if (activity === "dotx") { mountDotCross(host); return; }
   if (!document.querySelector('script[src="/assets/diagram-practice.js"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -249,6 +251,28 @@ function mountLessonActivity() {
   const end = host.querySelector(".school-completion");
   if (end) end.before(section); else host.append(section);
   if (location.hash === "#" + section.id) section.scrollIntoView({block: "start"});
+}
+
+/* The dot and cross builder is the course's own (shared in /gcse/dotx.js), with a small host for a lesson page. */
+function mountDotCross(host) {
+  const section = document.createElement("section");
+  section.className = "lesson-activity lesson-dotx";
+  section.id = "activity-dotx";
+  const end = host.querySelector(".school-completion");
+  if (end) end.before(section); else host.append(section);
+  const load = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src; script.onload = resolve; script.onerror = reject;
+    document.head.append(script);
+  });
+  for (const href of ["/gcse/dotx.css", "/assets/school-catchup-dotx.css"]) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = href; document.head.append(css);
+  }
+  load("/gcse/dotx.js").then(() => load("/assets/school-catchup-dotx.js")).then(() => {
+    window.GcseLessonDotX.mount(section);
+    if (location.hash === "#" + section.id) section.scrollIntoView({block: "start"});
+  }).catch(() => section.remove());
 }
 
 function loadLesson() {
