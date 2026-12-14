@@ -43,6 +43,6 @@ export function learnSteps(id, written, bank, makePhoto, photoAfter) {
       ...(makePhoto && photoAfter === index ? {after: () => { const figure = makePhoto(); figure.style.marginBottom = "1.5rem"; return figure; }} : {})
     }));
   });
-  steps.push(toStep(bank.apply, {label: "Try it yourself", hint: "Use the key idea at the top of the lesson. Rule out any answer that does not follow from it."}));
+  steps.push(toStep(bank.apply, {label: "Try it yourself", frame: true, hint: "Use the key idea at the top of the lesson. Rule out any answer that does not follow from it."}));
   return steps;
 }

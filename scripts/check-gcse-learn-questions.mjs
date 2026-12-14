@@ -56,6 +56,25 @@ try {
       assert.ok(await page.getByText('Watch out').count() === 1, id + ' watch out');
       assert.equal(await page.locator('.school-completion').count(), 1, id + ' completion');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ' overflow at ' + width);
+      const frame = page.locator('.school-question-frame');
+      assert.equal(await frame.count(), 1, id + ': the last two questions share one frame');
+      const pair = frame.locator('[data-catchup-check]');
+      assert.equal(await pair.count(), 2, id + ': frame holds two questions');
+      assert.equal(await pair.nth(0).isVisible(), true, id + ': first question of the frame is shown');
+      assert.equal(await pair.nth(1).isVisible(), false, id + ': second question waits');
+      assert.match(await pair.nth(0).locator('.ks3-question-label').innerText(), /^Question 1 of 2$/, id + ': frame count');
+      assert.match(await pair.nth(1).locator('.ks3-question-label').innerText(), /^Try it yourself 2 of 2$/, id + ': final task label');
+      if (id === ids[0]) {
+        const next = pair.nth(0).getByRole('button', {name: 'Continue'});
+        assert.equal(await next.isVisible(), false, 'Continue waits for a correct answer');
+        await pair.nth(0).locator('button[data-correct]').click(); await pair.nth(0).locator('.ks3-check-button').click();
+        await next.waitFor();
+        await next.click();
+        assert.equal(await pair.nth(1).isVisible(), true, 'Continue shows the next question');
+        assert.equal(await pair.nth(0).isVisible(), false, 'the answered question is hidden');
+        await pair.nth(1).getByRole('button', {name: 'Back'}).click();
+        assert.equal(await pair.nth(0).isVisible(), true, 'Back returns to the first question');
+      }
       if (id === ids[0]) {
         const card = first;
         const wrong = card.locator('button[data-feedback]:not([data-correct])').first();
