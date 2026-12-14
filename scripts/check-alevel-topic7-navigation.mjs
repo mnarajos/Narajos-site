@@ -26,7 +26,8 @@ try {
    assert.equal(await page.locator('input[name=tier]').count(),0);
    for(const name of ['Autosomal linkage','Epistasis']) assert(await page.getByRole('heading',{name:new RegExp(name)}).count());
   }
-  const nav=page.getByRole('navigation',{name:'Topic 7 specification sections'}); await nav.getByRole('link',{name:/3.7.4/}).press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'st3');
+  // Lesson hub: Topic 7 lessons sit under three headings for parts of the topic, which replace the older section links.
+  assert.deepEqual((await page.locator('main > section.stage > h2').allInnerTexts()).slice(0,3).map(x=>x.toUpperCase()),['7A GENETICS','7B POPULATIONS AND EVOLUTION','7C POPULATIONS IN ECOSYSTEMS']);
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
   const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene/); const radio=page.locator('#qf').getByText('gametes',{exact:true}).locator('..').locator('input'); await radio.check();
   for(const checked of [false,true]) {

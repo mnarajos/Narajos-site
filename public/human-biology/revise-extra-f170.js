@@ -99,6 +99,45 @@
     model: options[correct], explain, hintCue, misconception: misconception || explain, samAligned: false
   });
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-stem-culture-source",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.1",
+  "catchup": "1.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
+  "markPoints": [
+    "Stem cells can self-renew and expand under conditions that maintain them undifferentiated.",
+    "Changed signals can induce differentiation in the separate group, producing the specialised cells needed for study."
+  ],
+  "model": "The first population can keep multiplying as stem cells, preserving a source for later work. Changed signals can guide cells in the separate group to differentiate, providing the specialised cells for the current investigations.",
+  "explain": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "markNotes": [
+    {
+      "accept": [
+        "Stem cells make more stem cells, preserving a supply."
+      ],
+      "notEnough": [
+        "They grow, without saying the source remains stem cells."
+      ]
+    },
+    {
+      "accept": [
+        "Signals guide specialisation into the needed type."
+      ],
+      "notEnough": [
+        "They change, without linking this to the specialised cell type."
+      ]
+    }
+  ],
+  "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
@@ -112,6 +151,26 @@
     ["It can make new proteins throughout its life", "It cannot divide to make new red blood cells", "It carries less oxygen than a cell with a nucleus", "It can differentiate into a white blood cell"], 1,
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-microscope-final-magnification",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.2",
+  "catchup": "1.1.2",
+  "type": "number",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A student locates a specimen using a ×4 objective, then changes to a ×40 objective. The eyepiece stays at ×10. What is the final total lens magnification?",
+  "correct": 400,
+  "answerUnit": "times",
+  "tolerance": 1e-06,
+  "model": "×400",
+  "explain": "Use the final objective and the eyepiece: 40 × 10 = 400, so the final magnification is ×400. The earlier ×4 objective is no longer in use. Multiplying all three numbers would incorrectly include two objectives. Magnification is a ratio and has no length unit.",
+  "misconception": "Only the objective currently in use combines with the eyepiece; an earlier lens setting is not an extra magnifying lens in the final path.",
+  "hintCue": "Choose the two lenses in use for the final observation."
+});
 
   // 1.1.3 organelles and protein secretion
   Q("route-order", "1.1.3", "core", "Which sequence shows the route of a secreted protein?",
@@ -144,6 +203,93 @@
     ["Exocytosis", "Endocytosis", "Facilitated diffusion", "Osmosis"], 1,
     "Taking material into a cell inside a vesicle formed from the membrane is endocytosis. Exocytosis releases material by vesicles fusing with the membrane.",
     "Is the material entering or leaving the cell?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-dna-copy-transfer",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A DNA molecule is copied before a body cell divides. Explain how the original strands help preserve the base sequence in the resulting molecules.",
+  "markPoints": [
+    "The original strands separate and each acts as a template for a new strand.",
+    "Complementary pairing, A with T and C with G, determines the bases added to each new strand.",
+    "Each resulting molecule has an original strand and a new complementary strand, preserving the information for daughter cells."
+  ],
+  "model": "Each original strand guides a new partner. A pairs with T and C with G, so the existing order determines the new bases. Each resulting molecule contains an original strand and a complementary new strand, allowing the information to pass to daughter cells.",
+  "explain": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "markNotes": [
+    {
+      "accept": [
+        "Each separated existing strand is a template."
+      ],
+      "notEnough": [
+        "DNA doubles, without explaining the template."
+      ]
+    },
+    {
+      "accept": [
+        "A–T and C–G select the partners at corresponding positions."
+      ],
+      "notEnough": [
+        "Any bases join at random."
+      ]
+    },
+    {
+      "accept": [
+        "One existing and one new complementary strand form each molecule."
+      ],
+      "notEnough": [
+        "Both original strands are discarded."
+      ]
+    }
+  ],
+  "misconception": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-genome-reference-use",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "markPoints": [
+    "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
+    "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
+  ],
+  "model": "The reference provides a comparison that can help researchers investigate a gene associated with the condition. Finding a sequence difference is not a test showing that a treatment works; suitability needs further evidence and people differ.",
+  "explain": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "markNotes": [
+    {
+      "accept": [
+        "Comparison with a reference supports investigation of relevant sequences or genes."
+      ],
+      "notEnough": [
+        "It helps research, without describing any use."
+      ]
+    },
+    {
+      "accept": [
+        "An association or comparison is not evidence that a treatment works."
+      ],
+      "notEnough": [
+        "Everyone has the same DNA, so the treatment must work."
+      ]
+    }
+  ],
+  "misconception": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 1.1.5 cell division
   Q("div-meiosis-count", "1.1.5", "core", "A human cell with 46 chromosomes divides by meiosis. How many chromosomes are in each cell produced?",
@@ -283,7 +429,7 @@
     }
   ],
   "misconception": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
-  "hintCue": "Link each biological feature or process to its consequence in this case."
+  "hintCue": "Consider how each setting could use the result, then what else would be needed to choose a suitable plan."
 });
 
   // 2.1.1 anatomy and physiology

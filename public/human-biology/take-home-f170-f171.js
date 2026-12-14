@@ -4,6 +4,11 @@
   "use strict";
   const L = window.KeystoneHumanLessons || {};
   const TH = {
+  "f170/1.1.5.dna": [
+    "DNA nucleotides contain deoxyribose, phosphate and a base; complementary pairs are A–T and C–G.",
+    "Each copied DNA molecule contains one original strand and one new complementary strand.",
+    "A gene is part of a genome. A reference genome supports comparisons, but a sequence difference alone does not prove that a treatment will work."
+  ],
   "f170/1.2.1": [
     "Cells make tissues, tissues make organs, and organs work together in organ systems.",
     "To explain damage, start with the job of the affected tissue, for example epithelium lining a surface or muscle contracting.",

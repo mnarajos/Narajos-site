@@ -616,3 +616,6 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 
 /* Reteach sits in the action row as a button, in the same place on every question. */
 .k-foot-actions .k-reteach-button{font-size:inherit}
+
+/* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
+body.course-human-biology{line-height:1.55}

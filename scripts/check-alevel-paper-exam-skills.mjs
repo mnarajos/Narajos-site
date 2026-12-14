@@ -31,6 +31,13 @@ try {
       assert.equal(await breadcrumb().getAttribute("href"), "#paper-" + scope);
       assert.equal(await link(/Essay skills|Develop extended answers/).count(), 0);
       assert.equal(await main.locator('a[href="#exam"]').count(), 0);
+      const wording = link(new RegExp("^Exam wording: Paper " + number));
+      assert.equal(await wording.getAttribute("href"), number === 1 ? "#lesson-a4-wordp1" : "#lesson-a8-wordp2");
+      assert.equal(await link(new RegExp("^Exam wording: Paper " + (3 - number))).count(), 0);
+      await activate(wording);
+      await page.locator("#qf, #go").first().waitFor();
+      await go("exam-" + scope);
+      await heading(title);
       const maths = link("Maths skills");
       assert.equal(await maths.getAttribute("href"), "#pskills-" + scope);
       assert.equal(await maths.locator('.al-icon[aria-hidden="true"] svg').count(), 1);
@@ -66,6 +73,8 @@ try {
 
     await go("exam-p3");
     await heading("Paper 3 Exam Skills");
+    assert.equal(await link(/^Exam wording: data and methods/).getAttribute("href"), "#lesson-p3e-wordp3");
+    assert.equal(await link(/^Exam wording: Paper/).count(), 0);
     await activate(link("Essay skills"));
     await heading(/essay/i);
     assert.equal(await breadcrumb().getAttribute("href"), "#exam-p3");
