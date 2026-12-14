@@ -198,3 +198,32 @@ This inventory records lesson cards without a linked Learn route after connectin
 - `poles` — Poles of a magnet
 - `fields` — Magnetic fields
 - `electro` — Electromagnetism
+
+## Written text (14 Dec 2026)
+
+All 129 generic GCSE Learn pages now show written text in place of the unfinished-draft checklist (status "Learn · text only"). The text lives in `public/assets/gcse-learn-text-*.js`, keyed by the `topic` parameter, and was checked against the AQA Combined Science: Trilogy (8464) specification. Higher tier content is labelled in the text. Diagrams, worked-example questions and checks are still to be added.
+
+## Glossary links (14 Dec 2026)
+
+Every written GCSE Learn page now has at least one glossary-linked key word (603 links across 129 pages, up from 288, with 21 pages at zero). 152 terms were added to `public/assets/vocabulary-school-data.js` from `public/dictionary/data.json`, reworded where the dictionary wording was too hard for about age 14. 23 existing entries were extended to the new lessons' topics, and ten terms that are not in the dictionary, or that have a different meaning in physics (limewater, litmus paper, noble gas, water vapour, fossil fuel, non-renewable, biofuel, geothermal energy, vector in physics, period of a wave) were written by hand. The hand-written and reworded definitions have not been through the dictionary's `approved.json` review. `check-gcse-learn-text.mjs` now fails if a written page has no glossary link.
+
+## Second pass (14 Dec 2026)
+
+A fossil ammonite photo was added to the B6 Fossils lesson, so six written lessons now carry a photo. A second glossary pass added 35 hand-written entries and extended 14 existing entries, taking glossary links across the 129 written pages from 607 to 727. Nine pages still have fewer than three links (b1-micro2, b5-feedback, c3-measure, c3-eqmoles, c8-gases, c9-today, c10-waste, c10-lca, p5-resultant), mostly because their key words are generic or not yet in the glossary. The new definitions have not been through dictionary approval.
+## Reteach on every Revise lesson question (14 Dec 2026)
+
+Every GCSE Revise lesson question now has a Reteach button. A question with its own reviewed teaching link keeps `#question-learn` and opens that link. Every other lesson question gets `#lesson-learn`, which opens the lesson's Learn page in the question dialog: its existing teaching, its in-page teaching (food tests, digestion), or the written generic page. Return to question closes the dialog and keeps the question and any answer. The lesson-level button has its own id so the route checks that assert "no misleading question-level link" still hold. The "Reteach: lesson key ideas" fold-out no longer appears where this button does. Skills practice, mixed practice and exam-technique lessons are unchanged. `scripts/check-gcse-lesson-reteach.mjs` covers 14 lessons at 320px.
+
+## Third glossary pass (14 Dec 2026)
+
+Thirty-three more hand-written glossary entries and one extension (respiration to topic C9) cover the nine written pages that had fewer than three links. Links across the 129 pages rise from 727 to 777. Eleven pages still have three links (b7-warming, c3-eqmoles, c4-oxides, c4-strong, c4-halfeq, c6-collision, c10-metals, c10-lca, p1-kegpe, p5-momentum, p6-infrared); none has fewer. The new definitions have not been through dictionary approval.
+
+## Questions on written Learn pages (14 Dec 2026)
+
+A written Learn page that has an entry in `public/assets/gcse-learn-questions*.js` now uses the standard inline Learn layout: a "Check of earlier learning" question first, one question straight after each teaching section, and a final "Try it yourself" question, each with Check, Hint, Show answer and Reteach. Pages with no entry stay text only. Each entry is `{prior, parts, apply}`; `parts` has one question per text part, and a question is `[prompt, answer, explanation, [wrong, why] x3]`. `scripts/check-gcse-learn-questions.mjs` enforces the question-writing rules (four options, feedback on every wrong option, no negative stems, correct answer not the longest) and checks every page in the browser at 320 and 1100 px.
+
+All 129 written Learn pages now have questions: B1 to B7, C1 to C10, P1, P4, P5, P6 and P7.
+
+The last teaching question and the Try it yourself question have no teaching between them, so they share one frame that shows one question at a time ("Question 1 of 2", then "Try it yourself 2 of 2"), with Continue after a correct answer and Back. Any inline step with `frame: true` joins the question before it in this way.
+
+The GCSE app lists these lessons in `GCSE_WRITTEN_LEARN` (public/gcse/index.html), so their Learn tab is available and opens the written page instead of showing "In development". Challenge stays "In development". `scripts/check-gcse-learn-questions.mjs` checks that the list matches the written text.

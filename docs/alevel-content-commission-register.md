@@ -6,6 +6,43 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Reconciliation · 13 December 2026
+
+Source baseline `d362f6b6`. This is a bounded continuation of the existing
+objective register, not a completed statement-level or visual audit.
+
+- Fractionation #283, ADH #286 and RP5 #295 remain delivered; the earlier
+  local/pending labels below are historical. Their existing teaching, progressive
+  Challenge and separate assignments should be retained.
+- Biodiversity #615, microscopy preservation #608, Topic 6 precision #620,
+  Glossary #651, direct Revise #652 and unified RP2 #653 are merged.
+  RP2's canonical destination is `#practical-2`; the legacy teaching URL and
+  original question bank remain usable. The simulation remains a distinct tool.
+- Rechecked the actual `#challenge-a2-micro`, `#challenge-a3-absorption`,
+  `#challenge-a6-pacinian` and `#challenge-a6-heartrate` entrances in Chromium
+  at 320 and 1280 CSS pixels: all four still display their honest development
+  state. This confirms missing direct route provision, not absence of demanding
+  questions elsewhere. Existing microscope/RP2, co-transport, neural and cardiac
+  activities must be mapped before choosing new content.
+- The next content decision remains one coherent microscopy evidence sequence
+  (calibration, resolution and limits of inference), then lipid absorption or
+  receptor/autonomic evidence according to inspected overlap. Candidate priorities
+  from the 12 December review remain provisional; no additional question bank has
+  been justified merely by these four entrances.
+- Mobile signed water-potential entry is tracked in #658. Its authored fix uses
+  the existing signed-input renderer. The first CI failure was the cross-course
+  job's 35-minute timeout; the next was an external-resource load timeout inside
+  the browser-zoom test. The PR now allows the complete suite 45 minutes and
+  isolates zoom checks from remote requests; release requires the final checks.
+  Local signed-input regression passed. Local full zoom verification could not
+  initialise its extension service worker; CI remains required for that check.
+
+Remaining completion work: finish the objective-level coverage decisions rather
+than count links; assess representative existing independent applications;
+implement only confirmed coherent gaps; verify releases and reconcile their
+results here. Manual screen-reader, physical-phone and learner-duration evidence
+remain unavailable. Topic 8 authored content remains paused.
+
 ## Current Topics 1–7 checkpoint · 12 December 2026
 
 Reconciled against main through #606 and #478; see the release evidence below. This section
