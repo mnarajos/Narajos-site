@@ -3,9 +3,29 @@
  * and apply (an apply-it question). A question is [prompt, answer, explanation, [wrong, why], [wrong, why], [wrong, why]].
  * Wrong options always have their own feedback. Options are shuffled by the page. */
 import { gcseLearnQuestionsB1 } from "./gcse-learn-questions-b1.js";
+import { gcseLearnQuestionsB2 } from "./gcse-learn-questions-b2.js";
+import { gcseLearnQuestionsB3 } from "./gcse-learn-questions-b3.js";
+import { gcseLearnQuestionsB7 } from "./gcse-learn-questions-b7.js";
+import { gcseLearnQuestionsC1 } from "./gcse-learn-questions-c1.js";
+import { gcseLearnQuestionsC3 } from "./gcse-learn-questions-c3.js";
+import { gcseLearnQuestionsC6 } from "./gcse-learn-questions-c6.js";
+import { gcseLearnQuestionsC9 } from "./gcse-learn-questions-c9.js";
+import { gcseLearnQuestionsP1 } from "./gcse-learn-questions-p1.js";
+import { gcseLearnQuestionsP5 } from "./gcse-learn-questions-p5.js";
+import { gcseLearnQuestionsP6 } from "./gcse-learn-questions-p6.js";
 
 export const gcseLearnQuestions = {
-  ...gcseLearnQuestionsB1
+  ...gcseLearnQuestionsB1,
+  ...gcseLearnQuestionsB2,
+  ...gcseLearnQuestionsB3,
+  ...gcseLearnQuestionsB7,
+  ...gcseLearnQuestionsC1,
+  ...gcseLearnQuestionsC3,
+  ...gcseLearnQuestionsC6,
+  ...gcseLearnQuestionsC9,
+  ...gcseLearnQuestionsP1,
+  ...gcseLearnQuestionsP5,
+  ...gcseLearnQuestionsP6
 };
 
 function toStep(entry, extra) {
