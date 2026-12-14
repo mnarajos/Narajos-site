@@ -27,6 +27,7 @@ try {
     await page.getByText('Learn · text only').waitFor();
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
+    assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
     const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k);
     const figures = page.locator('figure.catchup-picture');
     assert.equal(await figures.count(), wantsPhoto ? 1 : 0, k + ' photo count');

@@ -202,3 +202,7 @@ This inventory records lesson cards without a linked Learn route after connectin
 ## Written text (14 Dec 2026)
 
 All 129 generic GCSE Learn pages now show written text in place of the unfinished-draft checklist (status "Learn · text only"). The text lives in `public/assets/gcse-learn-text-*.js`, keyed by the `topic` parameter, and was checked against the AQA Combined Science: Trilogy (8464) specification. Higher tier content is labelled in the text. Diagrams, worked-example questions and checks are still to be added.
+
+## Glossary links (14 Dec 2026)
+
+Every written GCSE Learn page now has at least one glossary-linked key word (603 links across 129 pages, up from 288, with 21 pages at zero). 152 terms were added to `public/assets/vocabulary-school-data.js` from `public/dictionary/data.json`, reworded where the dictionary wording was too hard for about age 14. 23 existing entries were extended to the new lessons' topics, and eight terms that are not in the dictionary (limewater, litmus paper, noble gas, water vapour, fossil fuel, non-renewable, biofuel, geothermal energy) were written by hand. The hand-written and reworded definitions have not been through the dictionary's `approved.json` review. `check-gcse-learn-text.mjs` now fails if a written page has no glossary link.
