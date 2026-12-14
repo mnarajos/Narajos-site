@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
+import { gcseLearnQuestions } from '../public/assets/gcse-learn-questions.js';
+
+// Static rules from the question-writing standards.
+const banned = /\b(all of the above|none of the above|none of them|true or false)\b/i;
+const negativeStem = /\b(NOT|EXCEPT)\b|\bWhich [^.?]*\b(is|are|does|do) not\b[^.?]*\?$/;
+function check(entry, where) {
+  const [prompt, answer, why, ...wrong] = entry;
+  assert.equal(wrong.length, 3, where + ': needs exactly 3 wrong options');
+  const labels = [answer, ...wrong.map(w => w[0])];
+  assert.equal(new Set(labels).size, 4, where + ': options must differ');
+  assert.ok(prompt.endsWith('?'), where + ': prompt is a question');
+  assert.ok(!banned.test(prompt) && !negativeStem.test(prompt), where + ': no negative stems');
+  labels.forEach(l => assert.ok(!/^(all|none) of/i.test(l), where + ': no all/none option'));
+  for (const [label, feedback] of wrong) {
+    assert.ok(feedback && feedback.length > 15, where + ': wrong option needs feedback: ' + label);
+    assert.ok(!/^incorrect/i.test(feedback), where + ': feedback should not start with Incorrect');
+  }
+  assert.ok(why.length > 15, where + ': needs an explanation');
+  const longest = Math.max(...wrong.map(w => w[0].length));
+  assert.ok(answer.length <= longest + 8, where + ': correct answer must not stand out as the longest (' + answer.length + ' vs ' + longest + ')');
+}
+const ids = Object.keys(gcseLearnQuestions);
+for (const id of ids) {
+  assert.ok(gcseLearnText[id], id + ': no lesson text');
+  const bank = gcseLearnQuestions[id];
+  assert.equal(bank.parts.length, gcseLearnText[id].parts.length, id + ': one question per teaching part');
+  check(bank.prior, id + ' prior');
+  bank.parts.forEach((q, i) => check(q, id + ' part ' + i));
+  check(bank.apply, id + ' apply');
+}
+console.log('Question rules passed for', ids.length, 'lessons');
+
+const {server, base} = await servePublic();
+const browser = await chromium.launch({headless: true});
+try {
+  for (const width of [320, 1100]) {
+    const page = await (await browser.newContext({viewport: {width, height: 900}})).newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    for (const id of ids) {
+      const n = gcseLearnText[id].parts.length + 2;
+      await page.goto(`${base}/science-catch-up/lesson/?generic=1&topic=${id}&title=T&code=B1&year=10&from=gcse`);
+      await page.getByRole('heading', {name: 'Key idea'}).waitFor();
+      assert.equal(await page.locator('[data-catchup-check]').count(), n, id + ': question count');
+      assert.equal(await page.locator('.school-step-notes').count(), n - 2, id + ': teaching sections');
+      const first = page.locator('[data-catchup-check]').first();
+      assert.ok((await first.locator('.ks3-question-label').innerText()).startsWith('Check of earlier'), id + ' prior label');
+      assert.ok(await page.getByText('Watch out').count() === 1, id + ' watch out');
+      assert.equal(await page.locator('.school-completion').count(), 1, id + ' completion');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ' overflow at ' + width);
+      if (id === ids[0]) {
+        const card = first;
+        const wrong = card.locator('button[data-feedback]:not([data-correct])').first();
+        await wrong.click(); await card.locator('.ks3-check-button').click();
+        assert.match(await card.locator('.ks3-feedback').innerText(), /Not quite/, 'wrong answer feedback');
+        await card.locator('button[data-correct]').click(); await card.locator('.ks3-check-button').click();
+        assert.ok((await card.locator('.ks3-feedback').innerText()).length > 5, 'correct feedback');
+        assert.ok((await card.locator('a', {hasText: 'Reteach'}).getAttribute('href')).startsWith('#'), 'reteach anchor');
+      }
+    }
+    assert.deepEqual(errors, [], 'page errors');
+  }
+  console.log('Question pages passed');
+} finally { await browser.close(); server.close(); }

@@ -24,7 +24,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   for (const k of keys) {
     await page.goto(base + '/science-catch-up/lesson/?generic=1&topic=' + k + '&title=Test&code=4.1&year=10&from=gcse');
-    await page.getByText('Learn · text only').waitFor();
+    await page.getByRole('heading', {name:'Key idea'}).waitFor();
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
     assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
@@ -34,6 +34,7 @@ try {
     if (wantsPhoto) {
       const credit = await figures.locator('figcaption small').innerText();
       assert.match(credit, /Public domain|CC BY/, k + ' needs a licence credit');
+      await figures.scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
       assert.ok(await figures.locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
     }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

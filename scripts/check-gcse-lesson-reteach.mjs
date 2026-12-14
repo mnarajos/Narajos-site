@@ -40,7 +40,7 @@ try {
       assert.match(src, /returnToQuestion=1/, id + ' marks the return to the question');
       if (!own && /generic=1/.test(src)) {
         const inner = page.frameLocator('#gcse-learn-dialog iframe');
-        await inner.getByText('Learn · text only').waitFor();
+        await inner.locator('h2', {hasText: 'Key idea'}).waitFor();
         assert.equal(await inner.locator('h2', {hasText: 'Key idea'}).count(), 1, id + ' generic Learn page shows its written text');
       }
     }

@@ -7,6 +7,7 @@ import { gcseCatchup } from "./gcse-catchup-data.js";
 import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseLearnText } from "./gcse-learn-text.js";
 import { gcseLearnPhotos } from "./gcse-learn-photos.js";
+import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
@@ -172,9 +173,25 @@ function mountGenericLearn() {
     // Written text for this lesson. Diagrams and checks are still to be added.
     // The glossary reads the topic from the school code, such as B1 or P5.
     const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
+    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
+    const bank = Object.hasOwn(gcseLearnQuestions, id) ? gcseLearnQuestions[id] : null;
+    if (bank) {
+      // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
+      const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
+      const status = textElement("p", "Learn"); status.className = "route-status";
+      const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
+      model.append(status, textElement("h2", "Key idea"), idea);
+      const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
+      host.append(model);
+      mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
+      const end = model.querySelector(".school-completion");
+      if (written.watch) end.before(textElement("h2", "Watch out"), textElement("p", written.watch));
+      const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
+      if (takeHome) end.before(takeHome);
+      return true;
+    }
     card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
-    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
     written.parts.forEach(([heading, paragraph], index) => {
       card.append(textElement("h2", heading), textElement("p", paragraph));
       if (picture && picture.after === index) { const figure = photo(picture.id, picture.title, picture.note); figure.style.marginBottom = "1.5rem"; card.append(figure); }

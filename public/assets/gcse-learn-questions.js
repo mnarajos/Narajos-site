@@ -1,0 +1,28 @@
+/* Questions for the written GCSE Learn lessons (gcse-learn-text.js).
+ * Each lesson has: prior (a check of earlier learning), one question per teaching part (same order as the text parts)
+ * and apply (an apply-it question). A question is [prompt, answer, explanation, [wrong, why], [wrong, why], [wrong, why]].
+ * Wrong options always have their own feedback. Options are shuffled by the page. */
+import { gcseLearnQuestionsB1 } from "./gcse-learn-questions-b1.js";
+
+export const gcseLearnQuestions = {
+  ...gcseLearnQuestionsB1
+};
+
+function toStep(entry, extra) {
+  const [prompt, answer, reasoning, ...wrong] = entry;
+  return {prompt, answer, reasoning, options: wrong.map(([label, feedback]) => ({label, feedback})), ...extra};
+}
+
+export function learnSteps(id, written, bank, makePhoto, photoAfter) {
+  if (bank.parts.length !== written.parts.length) throw new Error("Question parts do not match the lesson text: " + id);
+  const steps = [toStep(bank.prior, {label: "Check of earlier learning", hint: "Think about what you learned earlier in GCSE science or at Key Stage 3. Rule out any answer you know does not fit."})];
+  written.parts.forEach(([heading, paragraph], index) => {
+    steps.push(toStep(bank.parts[index], {
+      teach: [heading, paragraph],
+      hint: "Read “" + heading + "” above again. Rule out any answer that does not match what it says.",
+      ...(makePhoto && photoAfter === index ? {after: () => { const figure = makePhoto(); figure.style.marginBottom = "1.5rem"; return figure; }} : {})
+    }));
+  });
+  steps.push(toStep(bank.apply, {label: "Try it yourself", hint: "Use the key idea at the top of the lesson. Rule out any answer that does not follow from it."}));
+  return steps;
+}

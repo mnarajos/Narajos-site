@@ -217,3 +217,9 @@ Every GCSE Revise lesson question now has a Reteach button. A question with its 
 ## Third glossary pass (14 Dec 2026)
 
 Thirty-three more hand-written glossary entries and one extension (respiration to topic C9) cover the nine written pages that had fewer than three links. Links across the 129 pages rise from 727 to 777. Eleven pages still have three links (b7-warming, c3-eqmoles, c4-oxides, c4-strong, c4-halfeq, c6-collision, c10-metals, c10-lca, p1-kegpe, p5-momentum, p6-infrared); none has fewer. The new definitions have not been through dictionary approval.
+
+## Questions on written Learn pages (14 Dec 2026)
+
+A written Learn page that has an entry in `public/assets/gcse-learn-questions*.js` now uses the standard inline Learn layout: a "Check of earlier learning" question first, one question straight after each teaching section, and a final "Try it yourself" question, each with Check, Hint, Show answer and Reteach. Pages with no entry stay text only. Each entry is `{prior, parts, apply}`; `parts` has one question per text part, and a question is `[prompt, answer, explanation, [wrong, why] x3]`. `scripts/check-gcse-learn-questions.mjs` enforces the question-writing rules (four options, feedback on every wrong option, no negative stems, correct answer not the longest) and checks every page in the browser at 320 and 1100 px.
+
+Done: B1 (10 lessons, 58 questions). Still to do: every other topic.
