@@ -338,9 +338,7 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.locator("details.gcse-teaching > summary").click();
- await pilotPage.locator("details.gcse-teaching")
-  .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
+ await pilotPage.locator('li.hub-row[data-lesson="b3-vaccination"] a.hub-row-title').click();
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
@@ -549,14 +547,17 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
- // Show answer needs one checked attempt as well as Hint, so make a wrong attempt first.
- for(let attempt=0;attempt<8;attempt++){
-  await desktop.locator('input[name="kchoice"]').last().check();
-  await desktop.getByRole("button",{name:"Check",exact:true}).click();
-  const again=desktop.getByRole("button",{name:"Try again",exact:true});
-  if(await again.count()){await again.click();break;}
-  await desktop.locator('[data-k-action="next"]').click();
- }
+ // Make a guaranteed wrong attempt: option order is shuffled, so the last option
+ // can be correct and repeated guesses can advance into a numeric-only level.
+ const unitsTask=await desktop.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));
+  const g=s.generated[s.index];return window.KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+ });
+ assert.equal(unitsTask.type,"single");
+ const wrongUnitsChoice=(unitsTask.correct+1)%unitsTask.options.length;
+ await desktop.locator('input[name="kchoice"][value="'+wrongUnitsChoice+'"]').check();
+ await desktop.getByRole("button",{name:"Check",exact:true}).click();
+ await desktop.getByRole("button",{name:"Try again",exact:true}).click();
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");

@@ -231,7 +231,7 @@ try {
     try {
       await page.goto(`${root}#revise/f170/1.2.1`);
       await page.locator(".k-question-view").waitFor();
-      await page.getByRole("button", { name: "Word help", exact: true }).click();
+      await page.getByRole("button", { name: "Glossary", exact: true }).click();
       const dialog = page.locator("dialog.vocabulary-panel[open]");
       await dialog.getByRole("searchbox", { name: "Find a science term" }).fill("tissue");
       assert.equal(await dialog.getByRole("button", { name: "Tissue", exact: true }).count(), 0, "assessment glossary must not expose the current answer");

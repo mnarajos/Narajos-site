@@ -35,3 +35,22 @@ Rejected: `Industrial lifting magnet.jpg` (tagged public domain in the US only; 
 Also placed, with no credit: the owner's handwashing photo (`clinical-photos/handwashing-scrub.webp`) in GCSE B3, Preventing transmission, step "Match the prevention to transmission". That step's teaching text gains one sentence: "Washing hands with soap removes many pathogens picked up from surfaces, raw food and other people."
 
 Third-pass rejections: `Bunsen Burner Heating Beaker with Thermometer.jpg` (a drawing), `Nail Electromagnet.JPG` (unclear), `LED in parallel to LED 1000.JPG` (too cluttered to read the circuit). No usable photo found for crude oil fractions (only diagrams) or the P3 ice-melting practical.
+
+## Photos added 14 December 2026 (written GCSE Learn pages)
+
+Registered in `public/assets/catchup-photos.js` and placed by `public/assets/gcse-learn-photos.js`. Each is resized and converted to WebP with no crop or annotation. Licences were read from the source file pages on 14 December 2026. Each lesson's text refers to its photo, and the caption claims only what the photo shows.
+
+| Local file | Source page | Creator | Licence | Used in |
+| --- | --- | --- | --- | --- |
+| `diamond-graphite.webp` (720 x 421) | [Graphite-and-diamond-with-scale.jpg](https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg) | Robert M. Lavinsky | CC BY-SA 3.0 | GCSE C2, Giant covalent structures, after Graphite |
+| `e-coli-sem.webp` (720 x 605) | [E. coli Bacteria (7316101966).jpg](https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg) | NIAID | Public domain | GCSE B1, Eukaryotes, prokaryotes and cell size, after Prokaryotic cells |
+| `activated-sludge-tank.webp` (494 x 640) | [Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg](https://commons.wikimedia.org/wiki/File:Beckton_STP,_Activated_Sludge_Tank_-_geograph.org.uk_-_1481906.jpg) | John Rostron | CC BY-SA 2.0 | GCSE C10, Waste water treatment, after Stages of sewage treatment |
+| `offshore-wind-farm.webp` (640 x 480) | [Wind Turbines at Rhyl Flats, Geograph 4443736](https://www.geograph.org.uk/photo/4443736) | David Dixon | CC BY-SA 2.0 | GCSE P1, Energy resources, after Renewable |
+| `ammonite.webp` (635 x 640) | [Dactylioceras commune Ammonite Fossil from Yorkshire England.jpg](https://commons.wikimedia.org/wiki/File:Dactylioceras_commune_Ammonite_Fossil_from_Yorkshire_England.jpg) | James St. John | CC BY 2.0 | GCSE B6, Fossils, after How fossils form |
+| `phagocytosis-tem.webp` (640 x 589) | [TEM of cell performing phagocytosis, Wellcome Collection](https://wellcomecollection.org/works/tkvkaupc) | Dr Jeremy Skepper | CC BY 4.0 | GCSE B3, Human defence systems, after White blood cells |
+| `mitosis-three-stages.webp` (640 x 212) | [Human chromosomes at three stages of mitosis, Wellcome Collection](https://wellcomecollection.org/works/vg5fkerk) | Laura Trinkle-Mulcahy | CC BY 4.0 | GCSE B1, Chromosomes and mitosis, after The cell cycle |
+| `rondonia-deforestation.webp` (640 x 640) | [STS046-103-053, NASA Image and Video Library](https://images.nasa.gov/details/sts046-103-053) | NASA | Public domain | GCSE B7, Land use and deforestation, after Deforestation |
+
+Limits: the diamond is a single octahedral crystal, not a cut stone. The micrograph shows one cell taking in another, so the caption says "another cell" and does not name a pathogen. The wind farm photo shows turbines, not the electricity they make.
+
+Sources tried: Wikimedia Commons, Geograph and Wellcome Collection. Rejected: "Magnetic field of bar magnets repelling.png" (public domain in the United States only, may not be free in the UK); Wellcome images licensed CC BY-NC (not used, because the site is public). The ammonite was added later on 14 December 2026 after Wikimedia stopped rate-limiting the download. The caption does not name the mineral that preserves the shell, because the file page text was not checked for it.

@@ -110,6 +110,7 @@ try {
    await field.fill('my practice draft');
    await activity.locator('#task-menu').evaluate(el=>el.closest('details').open=true);
    await activity.locator('#task-menu a[href="#mono"]').click();
+   await activity.getByRole('heading',{name:'Build a cross from evidence',exact:true}).waitFor();
    assert.equal(new URL(activity.url()).searchParams.get('return'),concept,concept+': source survives step navigation');
    await activity.getByRole('link',{name:/Return to .* Learn/}).focus();
    await Promise.all([activity.waitForEvent('close'),activity.keyboard.press('Enter').catch(error=>{if(!activity.isClosed())throw error;})]);
