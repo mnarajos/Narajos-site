@@ -5,9 +5,11 @@ import { servePublic } from './browser-test-site.mjs';
 const {server,base}=await servePublic();
 const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 try {
- for(const colorScheme of ['light','dark']) for(const width of [320,390,768,1280]) for(const route of ['catchup-a7-sexlink','exam-a7pedigree']) for(const target of [1,5,6]) {
+ for(const colorScheme of ['light','dark']) for(const width of [320,390,768,1280]) for(const route of ['catchup-a7-sexlink','exam-a7pedigree']) for(const scenario of ['chromosomes','joint','conditional']) {
   const page=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});
   await page.goto(base+'/alevel/#'+route);
+  const target=scenario==='chromosomes'?1:await page.evaluate(kind=>window.ALevelTeachingFamilies.a7pedigree.stepHeadings.indexOf(kind==='joint'?'Put it together':'Try another'),scenario);
+  assert.ok(target>0,'the requested teaching/assessment context exists');
   await page.getByRole('button',{name:'Start step by step',exact:true}).press('Enter');
   for(let i=0;i<target;i++)await page.getByRole('button',{name:'Next step',exact:true}).press('Enter');
   const svg=page.locator('.al-model-visual svg');
@@ -15,7 +17,7 @@ try {
   if(target===1){assert.match(await svg.getAttribute('aria-label'),/usual XX\/XY model.*absent from the Y/);assert.equal(await svg.getByText('when the gene is absent from Y',{exact:true}).count(),1);}
   else {assert.match(await page.locator('.al-model-visual figcaption').innerText(),/Before the child’s sex is known: ¼ per box/);assert.match(await svg.getAttribute('aria-label'),/carrier mother.*unaffected father/);}
   assert.ok(await svg.evaluate(s=>[...s.querySelectorAll('text')].every(t=>{const r=t.getBoundingClientRect(),b=s.getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1;})));
-  const wrong=target===1?'Two':target===5?'0.5':'0.25';const right=target===1?'One':target===5?'0.25':'0.5';
+  const wrong=target===1?'Two':scenario==='joint'?'0.5':'0.25';const right=target===1?'One':scenario==='joint'?'0.25':'0.5';
   const card=page.locator('.al-step-check');
   if(target===1){await card.getByRole('radio',{name:wrong,exact:true}).focus();await page.keyboard.press('Space');}else await card.getByRole('textbox').fill(wrong);
   await card.getByRole('button',{name:'Check',exact:true}).press('Enter');
