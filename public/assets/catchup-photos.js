@@ -46,7 +46,22 @@ const photos = {
   "handwashing-scrub": ["", "", "own", 640, 640,
     "Three people in surgical scrubs, caps and masks wash their hands and forearms with soap under running taps at a long sink."],
   "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
-    "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."]
+    "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."],
+  // Added 14 December 2026 from Wikimedia Commons, Geograph and Wellcome Collection. A seventh item gives a source page that is not on Commons.
+  "ammonite": ["Dactylioceras commune Ammonite Fossil from Yorkshire England.jpg", "James St. John", "by/2.0", 635, 640,
+    "A fossil ammonite, a flat spiral shell with evenly spaced ribs, set in grey rock. The shell has a dull metallic sheen and a piece of the outer coil is broken away."],
+  "diamond-graphite": ["Graphite-and-diamond-with-scale.jpg", "Robert M. Lavinsky", "by-sa/3.0", 720, 421,
+    "A dark, shiny lump of graphite on the left and a small, clear, eight-faced diamond crystal on the right, with a 5 millimetre scale bar."],
+  "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
+    "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
+  "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
+    "A large open concrete tank of brown water churned into white foam at the surface at a sewage works, with pylons and buildings behind."],
+  "offshore-wind-farm": ["Wind Turbines at Rhyl Flats", "David Dixon", "by-sa/2.0", 640, 480,
+    "Several white wind turbines standing in the sea under a hazy blue sky, with more turbines faint in the distance.",
+    {url: "https://www.geograph.org.uk/photo/4443736", label: "Wind Turbines at Rhyl Flats"}],
+  "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,
+    "A black and white electron micrograph of a large white blood cell. A round, dark cell sits inside a pocket at the lower right of its cytoplasm, where it is being digested.",
+    {url: "https://wellcomecollection.org/works/tkvkaupc", label: "TEM of cell performing phagocytosis, Wellcome Collection"}]
 };
 
 function link(text, href) {
@@ -56,7 +71,7 @@ function link(text, href) {
 }
 
 export function photo(id, title, note, tile = false) {
-  const [source, author, licence, width, height, alt] = photos[id];
+  const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
   image.src = (licence === "own" ? "/assets/clinical-photos/" : "/assets/catchup-photos/") + id + ".webp";
@@ -72,7 +87,7 @@ export function photo(id, title, note, tile = false) {
   }
   const credit = node("small");
   const assetTitle = source.replace(/\.[^.]+$/, "");
-  credit.append(link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
+  credit.append(origin ? link(origin.label, origin.url) : link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
     " · " + author + " · ",
     licence === "pd" ? "Public domain" :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),

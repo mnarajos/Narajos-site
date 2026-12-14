@@ -302,8 +302,8 @@ export const schoolTakeHome = {
  ]
 };
 
-export function schoolTakeHomeBox(id) {
-  const items = schoolTakeHome[id];
+export function schoolTakeHomeBox(id, fallbackItems = null) {
+  const items = schoolTakeHome[id] || fallbackItems;
   if (!items || !items.length) return null;
   const box = document.createElement("section");
   box.className = "school-take-home";

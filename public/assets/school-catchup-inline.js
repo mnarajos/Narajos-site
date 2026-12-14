@@ -43,7 +43,7 @@ const wrongFallback = "Look again at the teaching above and try again. Hint can 
 function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
   const card = element("article", "", "practice-card");
   card.dataset.catchupCheck = "";
-  card.append(element("p", label, "ks3-question-label"));
+  card.append(element("p", step.label || label, "ks3-question-label"));
   const heading = element("h3", step.prompt);
   heading.id = "catchup-q" + number;
   card.setAttribute("aria-labelledby", heading.id);
@@ -131,12 +131,13 @@ export function mountInlineJourney(host, model, lesson) {
       teaching.append(title);
       if (step.visual) teaching.append(step.visual());
       teaching.append(element("p", step.teach[1]));
+      if (step.after) teaching.append(step.after());
       add(teaching);
     }
     if (step.worked) add(workedExample(step.worked));
     if (step.guide) add(labelled("Do this first", step.guide, "school-guided-prompt"));
     const hintText = hints.steps?.[index] || step.clue || step.hint;
-    const card = questionCard(step, hintText, index + 1, `Question ${index + 1} of ${steps.length}`, id, lastTeachId);
+    const card = questionCard(step, hintText, index + 1, "Question", id, lastTeachId);
     cards.push(card);
     add(card);
   });

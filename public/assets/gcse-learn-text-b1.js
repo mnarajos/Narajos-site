@@ -1,0 +1,147 @@
+// Learn text for unfinished GCSE Biology lessons, B1 Cell biology. Text only: diagrams and questions are added later.
+// Each lesson: idea (one sentence), parts ([heading, paragraph]), watch (a common error) and take (three take home messages).
+export const gcseLearnTextB1 = {
+ "b1-pro": {
+  idea: "Eukaryotic cells have their genetic material inside a nucleus. Prokaryotic cells do not, and they are much smaller.",
+  parts: [
+   ["Eukaryotic cells", "Animal and plant cells are eukaryotic cells. Each has a nucleus that contains the genetic material. Each also has cytoplasm, a cell membrane and mitochondria. Plant cells also have a cell wall, a permanent vacuole and chloroplasts."],
+   ["Prokaryotic cells", "Bacteria are prokaryotic cells. Their genetic material is one loop of DNA that lies free in the cytoplasm, because there is no nucleus. They may also have small rings of DNA called plasmids. They have a cell wall and a cell membrane. The photo below shows E. coli, a bacterium, as tiny rods."],
+   ["Comparing size", "Prokaryotic cells are much smaller than eukaryotic cells. A bacterium is about 1 micrometre (µm) long. A micrometre is one millionth of a metre, which is 1 × 10⁻⁶ m. Most eukaryotic cells are between 10 and 100 µm across."],
+   ["Units you need", "Milli means one thousandth. Micro means one millionth. Nano means one thousand millionth. Standard form, such as 1 × 10⁻⁶ m, keeps very small numbers short and easy to compare."]
+  ],
+  watch: "A bacterial cell does contain DNA. It is not inside a nucleus. Write that the DNA is free in the cytoplasm.",
+  take: [
+   "Eukaryotic cells (animal and plant) have a nucleus. Prokaryotic cells (bacteria) have no nucleus, and their DNA is a single loop in the cytoplasm.",
+   "Prokaryotic cells are much smaller than eukaryotic cells: about 1 µm compared with about 10 to 100 µm.",
+   "1 µm = 1 × 10⁻⁶ m, and 1 nm = 1 × 10⁻⁹ m, so one micrometre is one thousand nanometres."
+  ]
+ },
+ "b1-micro": {
+  idea: "A microscope makes a small object look bigger, so you can see structures that your eyes cannot see alone.",
+  parts: [
+   ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail."],
+   ["Magnification and resolution", "Magnification is how many times bigger the image is than the real object. Resolution (resolving power) is the smallest distance between two points that you can still see as two separate points. A higher resolution gives a sharper, more detailed image."],
+   ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."]
+  ],
+  watch: "Magnification and resolution are different. An image can be made bigger without showing more detail.",
+  take: [
+   "A light microscope shows cells and larger structures. An electron microscope has a higher magnification and a higher resolving power, so it shows smaller structures such as ribosomes and the inside of mitochondria.",
+   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart.",
+   "Electron microscopes helped scientists to understand cell structures in much more detail."
+  ]
+ },
+ "b1-micro2": {
+  idea: "You can work out the real size of a cell from its image by using the magnification equation.",
+  parts: [
+   ["The equation", "magnification = size of image ÷ size of real object. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
+   ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = image size ÷ magnification = 30 000 ÷ 600 = 50 µm."],
+   ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
+  ],
+  watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
+  take: [
+   "magnification = size of image ÷ size of real object, and you can rearrange it to find either of the other two quantities.",
+   "Convert the units first: 1 mm = 1000 µm.",
+   "Use standard form to compare very small sizes by their powers of ten."
+  ]
+ },
+ "b1-spec": {
+  idea: "Specialised cells have a structure that suits their job, so each type of cell does its job well.",
+  parts: [
+   ["Structure matches function", "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."],
+   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction."],
+   ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells."]
+  ],
+  watch: "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
+  take: [
+   "A specialised cell has a structure that suits its function, so it does its job well.",
+   "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain fibres that contract.",
+   "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
+  ]
+ },
+ "b1-diff": {
+  idea: "Differentiation is the process by which a cell changes to become specialised for its job.",
+  parts: [
+   ["What happens", "As an organism develops, cells differentiate. The cell gains the sub-cellular structures it needs for its job, such as the contractile fibres in a muscle cell. This changes the cell so that it is adapted to its function."],
+   ["Animals and plants differ", "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell."],
+   ["Why it matters", "Differentiation makes tissues and organs possible. Cells of the same type group together as a tissue, and tissues work together as an organ."]
+  ],
+  watch: "Specialised cells in most animals usually cannot change into another type. Plant cells can keep differentiating through life.",
+  take: [
+   "Differentiation is the process by which a cell becomes specialised for a particular job.",
+   "Most animal cells differentiate early in life. Many plant cells can differentiate throughout life.",
+   "In mature animals, cell division is mainly for repair and replacement."
+  ]
+ },
+ "b1-chrom": {
+  idea: "Chromosomes carry genes in the nucleus, and a body cell divides by mitosis to make two identical cells.",
+  parts: [
+   ["Chromosomes", "The nucleus of a human body cell contains 23 pairs of chromosomes, which is 46 in total. A chromosome is a long molecule of DNA that carries many genes. A gene is a section of DNA that codes for a particular protein."],
+   ["The cell cycle", "Cells divide in a series of stages called the cell cycle. First, the cell grows and increases the number of sub-cellular structures such as ribosomes and mitochondria. The DNA replicates to form two copies of each chromosome. In mitosis, one set of chromosomes is pulled to each end of the cell, and the nucleus divides. Last, the cytoplasm and cell membranes divide to form two identical daughter cells."],
+   ["Why mitosis is needed", "Mitosis makes new cells for growth and development. It also repairs damaged tissue. Because the daughter cells have identical sets of chromosomes, they are genetically identical to the parent cell."]
+  ],
+  watch: "Mitosis gives two identical cells, each with the same number of chromosomes as the parent cell. Do not say that it halves the number.",
+  take: [
+   "A human body cell has 23 pairs of chromosomes. Each chromosome is a long DNA molecule that carries many genes.",
+   "In the cell cycle, the cell grows, the DNA replicates, then mitosis divides the nucleus and the cytoplasm divides to make two identical cells.",
+   "Mitosis is needed for growth, development and repair."
+  ]
+ },
+ "b1-stem": {
+  idea: "Stem cells are undifferentiated cells that can divide and then differentiate into specialised cells.",
+  parts: [
+   ["What a stem cell is", "A stem cell is an undifferentiated cell. It can divide to make more cells of the same kind. It can also differentiate to form different types of cell, depending on the instructions that it receives."],
+   ["Where they come from", "Embryonic stem cells come from human embryos at an early stage of development. They can differentiate into most types of human cell. Adult stem cells are found in tissues such as bone marrow, and they can form only some types of cell, such as blood cells. In plants, meristem tissue in the shoot and root tips makes stem cells. These can differentiate into any type of plant cell throughout the life of the plant."],
+   ["Uses and issues", "Stem cells from a person's bone marrow can be transplanted to replace faulty blood cells. Embryonic stem cells may be used to grow replacement tissue for diseases such as diabetes and paralysis. Therapeutic cloning makes an embryo with the same genes as the patient, so the stem cells would not be rejected by the patient's body. There are risks, such as a stem cell transfer that passes on a virus. Some people object to the use of embryos for research, while others say that the cells could cure many patients. Plant stem cells are used to make clones of rare plants and of crop plants with desired features, such as disease resistance."]
+  ],
+  watch: "Give a reason for both views in an exam answer: the possible benefit to patients, and the ethical objection to using embryos.",
+  take: [
+   "Stem cells are undifferentiated cells that can divide and then differentiate into specialised cells.",
+   "Embryonic stem cells can become most types of cell. Adult stem cells, such as those in bone marrow, can become only some types. Meristem cells can become any plant cell.",
+   "Stem cells could replace damaged tissue, but there are risks and ethical objections."
+  ]
+ },
+ "b1-diffusion": {
+  idea: "Diffusion is the spreading out of particles from a region of higher concentration to a region of lower concentration.",
+  parts: [
+   ["What diffusion is", "Particles in a gas or in a solution move randomly. They spread out until they are evenly mixed. The net movement is from where there are more particles to where there are fewer, which is down the concentration gradient. Diffusion needs no energy from the cell."],
+   ["Diffusion in living things", "Dissolved substances such as oxygen and carbon dioxide move into and out of cells by diffusion. Urea, a waste substance, diffuses from cells into the blood plasma, and the kidneys remove it from the blood in urine."],
+   ["What changes the rate", "The rate of diffusion is faster when the concentration gradient is steeper. It is faster when the temperature is higher, because the particles have more kinetic energy. It is faster when the surface area of the membrane is larger."]
+  ],
+  watch: "Particles move in both directions. Diffusion is the net movement from high to low concentration.",
+  take: [
+   "Diffusion is the net movement of particles from a region of higher concentration to a region of lower concentration.",
+   "Oxygen, carbon dioxide and urea move across cell membranes by diffusion.",
+   "The rate of diffusion increases with a steeper concentration gradient, a higher temperature and a larger surface area."
+  ]
+ },
+ "b1-sav": {
+  idea: "Larger organisms need exchange surfaces and transport systems, because their surface area to volume ratio is small.",
+  parts: [
+   ["Calculating the ratio", "Surface area to volume ratio = surface area ÷ volume. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller."],
+   ["Why it matters", "A single-celled organism has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
+   ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
+  ],
+  watch: "A bigger object has a bigger surface area, but its volume grows faster, so the ratio falls.",
+  take: [
+   "Surface area to volume ratio = surface area ÷ volume, and the ratio gets smaller as an organism gets larger.",
+   "A small organism can exchange substances across its surface. A large organism cannot, so it needs exchange surfaces and a transport system.",
+   "A larger exchange surface area makes diffusion faster."
+  ]
+ },
+ "b1-osmosis2": {
+  idea: "You can find the concentration inside plant tissue by measuring the percentage change in mass in solutions of different concentrations.",
+  parts: [
+   ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again."],
+   ["The calculation", "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
+   ["Reading the graph", "Plot the percentage change against the concentration of the solution. The line crosses zero where there is no change in mass. At that concentration, the solution has the same concentration as the inside of the potato cells, so there is no net movement of water."],
+   ["Keeping it fair", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]
+  ],
+  watch: "Use the percentage change, not the plain change in mass, because the pieces may not start with exactly the same mass.",
+  take: [
+   "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100.",
+   "Where the graph crosses zero, the solution and the plant cells have the same concentration, so there is no net movement of water.",
+   "Keep the size of the pieces, the volume of solution, the time and the temperature the same."
+  ]
+ }
+};
