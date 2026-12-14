@@ -852,7 +852,7 @@
           extra: options.extra,
           moved: () => { review.open = false; },
         });
-        review.append(node("summary", "Review the worked example"));
+        review.append(node("summary", family.checks ? "Show an example" : "Review the worked example"));
         review.ontoggle = () => {
           if (!review.open) return;
           if (!review.querySelector(".al-model")) {
@@ -1598,10 +1598,16 @@
         }
       }
       const catchup = flow.context ? flow.context(q) : (family.catchup ? ["Revisit catch-up teaching", "#catchup-" + family.catchup] : null);
-      if (catchup && topic7Learn) block.append(quietLink("Reteach", catchup[1]));
-      else if (catchup) help.append(quietLink(...catchup));
-      if (flow.review) help.append(flow.review);
-      if (flow.extra && (!flow.interpretation || q.guided)) help.append(flow.extra);
+      /* In a step-by-step lesson the learner is already in the teaching, and "Back to the steps" is the one way back to
+         it: no Reteach link to the same lesson, no link to the Revise questions (the Revise tab is above), and the
+         worked example sits beside the question rather than inside a "Help" wrapper. */
+      const stepLesson = Boolean(family.checks);
+      if (catchup && !stepLesson) {
+        if (topic7Learn) block.append(quietLink("Reteach", catchup[1]));
+        else help.append(quietLink(...catchup));
+      }
+      if (flow.review) (stepLesson ? block : help).append(flow.review);
+      if (flow.extra && !stepLesson && (!flow.interpretation || q.guided)) help.append(flow.extra);
       if (help.children.length > 1) block.append(help);
       window.ALevelVocabulary?.setAssessment(block, {
         completed: accepted || revealed || Boolean(review.open),

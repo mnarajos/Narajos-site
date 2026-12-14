@@ -289,7 +289,7 @@ window.ALevelTeachingFamilies = {
       {
         kind: "number",
         prompt:
-          "In an unlinked AaBb × aabb test cross, what proportion is expected to be aabb? Give your answer as a decimal.",
+          "Genes A and B are on different chromosomes. In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb? Give your answer as a decimal.",
         answer: 0.25,
         why: "ab from AaBb has probability ¼. The other parent always supplies ab.",
         hints: ["Which gamete must each parent contribute for the offspring to be aabb?", "The aabb parent has one possible gamete. Consider the AaBb parent next."],
