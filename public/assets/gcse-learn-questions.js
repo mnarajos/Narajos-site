@@ -5,11 +5,13 @@
 import { gcseLearnQuestionsB1 } from "./gcse-learn-questions-b1.js";
 import { gcseLearnQuestionsB2 } from "./gcse-learn-questions-b2.js";
 import { gcseLearnQuestionsB3 } from "./gcse-learn-questions-b3.js";
+import { gcseLearnQuestionsB7 } from "./gcse-learn-questions-b7.js";
 
 export const gcseLearnQuestions = {
   ...gcseLearnQuestionsB1,
   ...gcseLearnQuestionsB2,
-  ...gcseLearnQuestionsB3
+  ...gcseLearnQuestionsB3,
+  ...gcseLearnQuestionsB7
 };
 
 function toStep(entry, extra) {
