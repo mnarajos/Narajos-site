@@ -78,7 +78,7 @@ export const gcseLearnTextP1 = {
   idea: "Energy resources are renewable or non-renewable. Each has advantages and disadvantages, such as cost, reliability and effects on the environment.",
   parts: [
    ["Non-renewable", "Fossil fuels (coal, oil and gas) and nuclear fuel will run out. Burning fossil fuels releases carbon dioxide, and coal and oil also release sulfur dioxide. Nuclear power does not release carbon dioxide, but it makes radioactive waste."],
-   ["Renewable", "Renewable resources will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity."],
+   ["Renewable", "Renewable resources will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity. The photo below shows a wind farm at sea."],
    ["Reliability", "Some renewable resources depend on the weather or the time of day. Wind turbines work only when there is wind, and solar cells work only in daylight. Tides are predictable, so they are reliable."],
    ["Comparing", "When comparing, think about reliability, cost and how much pollution is caused. Also think about the effect on wildlife and the landscape, and how quickly the power can be turned on and off."]
   ],

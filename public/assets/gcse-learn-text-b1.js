@@ -5,7 +5,7 @@ export const gcseLearnTextB1 = {
   idea: "Eukaryotic cells have their genetic material inside a nucleus. Prokaryotic cells do not, and they are much smaller.",
   parts: [
    ["Eukaryotic cells", "Animal and plant cells are eukaryotic cells. Each has a nucleus that contains the genetic material. Each also has cytoplasm, a cell membrane and mitochondria. Plant cells also have a cell wall, a permanent vacuole and chloroplasts."],
-   ["Prokaryotic cells", "Bacteria are prokaryotic cells. Their genetic material is one loop of DNA that lies free in the cytoplasm, because there is no nucleus. They may also have small rings of DNA called plasmids. They have a cell wall and a cell membrane."],
+   ["Prokaryotic cells", "Bacteria are prokaryotic cells. Their genetic material is one loop of DNA that lies free in the cytoplasm, because there is no nucleus. They may also have small rings of DNA called plasmids. They have a cell wall and a cell membrane. The photo below shows E. coli, a bacterium, as tiny rods."],
    ["Comparing size", "Prokaryotic cells are much smaller than eukaryotic cells. A bacterium is about 1 micrometre (µm) long. A micrometre is one millionth of a metre, which is 1 × 10⁻⁶ m. Most eukaryotic cells are between 10 and 100 µm across."],
    ["Units you need", "Milli means one thousandth. Micro means one millionth. Nano means one thousand millionth. Standard form, such as 1 × 10⁻⁶ m, keeps very small numbers short and easy to compare."]
   ],

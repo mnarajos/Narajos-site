@@ -107,7 +107,7 @@ export const gcseLearnTextC9 = {
   idea: "Waste water from homes, farms and industry must be treated before it is released into the environment. Sewage treatment removes solids, organic matter and harmful microbes.",
   parts: [
    ["Why we treat waste water", "Towns and industries produce large amounts of waste water. Sewage and farm waste water must have organic matter and harmful microbes removed. Industrial waste water may also need harmful chemicals removed."],
-   ["Stages of sewage treatment", "First, screening and grit removal take out large objects and grit. Next, sedimentation lets solids settle to make sewage sludge, and leaves a liquid called effluent. The sludge is broken down by anaerobic digestion, which happens without oxygen. The effluent is treated by aerobic biological treatment, where microbes use oxygen to break down the organic matter."],
+   ["Stages of sewage treatment", "First, screening and grit removal take out large objects and grit. Next, sedimentation lets solids settle to make sewage sludge, and leaves a liquid called effluent. The sludge is broken down by anaerobic digestion, which happens without oxygen. The effluent is treated by aerobic biological treatment, where microbes use oxygen to break down the organic matter. The photo below shows a tank where air is mixed into the effluent."],
    ["Comparing sources", "It is easiest to make potable water from fresh ground water. It takes more steps to treat waste water. It needs the most energy to get potable water from salty water."]
   ],
   watch: "Know the order of the stages: screening and grit removal, sedimentation, then digestion of the sludge and aerobic treatment of the effluent.",
