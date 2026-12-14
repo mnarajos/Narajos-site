@@ -99,6 +99,45 @@
     model: options[correct], explain, hintCue, misconception: misconception || explain, samAligned: false
   });
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-stem-culture-source",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.1",
+  "catchup": "1.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
+  "markPoints": [
+    "Stem cells can self-renew and expand under conditions that maintain them undifferentiated.",
+    "Changed signals can induce differentiation in the separate group, producing the specialised cells needed for study."
+  ],
+  "model": "The first population can keep multiplying as stem cells, preserving a source for later work. Changed signals can guide cells in the separate group to differentiate, providing the specialised cells for the current investigations.",
+  "explain": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "markNotes": [
+    {
+      "accept": [
+        "Stem cells make more stem cells, preserving a supply."
+      ],
+      "notEnough": [
+        "They grow, without saying the source remains stem cells."
+      ]
+    },
+    {
+      "accept": [
+        "Signals guide specialisation into the needed type."
+      ],
+      "notEnough": [
+        "They change, without linking this to the specialised cell type."
+      ]
+    }
+  ],
+  "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
