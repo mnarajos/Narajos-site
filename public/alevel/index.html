@@ -5664,7 +5664,7 @@ GEN.units=function(h){
  var q=h?c[5][0]+v+" "+c[0]+c[5][1]+". What is this in "+c[1]+"?":"Convert "+v+" "+c[0]+" to "+c[1]+".";
  var why=c[4]+". "+(big?c[1]+" is the smaller unit, so the number gets bigger: multiply by "+fs+". "+v+" × "+fs+" = "+a+" "+c[1]+".":c[1]+" is the bigger unit, so the number gets smaller: divide by "+fs+". "+v+" ÷ "+fs+" = "+a+" "+c[1]+".");
  var g=f>=1e4?f/10:100;
- return numQ(q,a,c[1],why,{slip:[big?r6(v/f):r6(v*f),big?r6(v*g):r6(v/g)]});
+ return numQ(q,a,c[1],why,{slip:[big?r6(v/f):r6(v*f),big?r6(v*g):r6(v/g)],hintPrompt:"Compare the starting and target units. Will the same quantity need a larger or smaller number in the target unit?",methodHint:v===1?"Use the relationship between the named units to write an equivalent quantity. Check the direction against the relative size of the units.":c[4]+". Choose which way to apply this relationship to the starting value; for a multi-step conversion, follow both links.",nomnem:true});
 };
 GEN.amag=function(h){
  var M=pick([1000,2000,5000,10000,20000]),r=pick([0.5,1,2,5]),imm=r*M/1000,w=h?ri(2,3):ri(0,1);
