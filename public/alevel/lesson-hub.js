@@ -273,10 +273,22 @@
     add their content late. */
  function tidyDuplicates(main){
   var more=main.querySelector(".lesson-more");if(!more)return;
-  var hrefs=[].slice.call(more.querySelectorAll("a")).map(function(a){return a.getAttribute("href");}).filter(function(h){return /independent-practice|^#practical-|^#energy-practice|^\/alevel\/[a-z-]+\/|^\/teaching\/simulations\//.test(h);});
+  /* A link may carry a query such as ?return=dihybrid, which lets the practice page link back to this lesson. Compare
+     links without it, and give the kept link that query so the way back is not lost. */
+  function bare(h){return String(h||"").replace(/\?return=[^#&]*/,"");}
+  /* The "Next: Independent Practice" button is added a little later, so give it the same way back as the More line. */
+  [].slice.call(main.querySelectorAll(".lesson-next a")).forEach(function(k){
+   [].slice.call(more.querySelectorAll("a")).forEach(function(m){
+    var h=m.getAttribute("href");
+    if(/[?]return=/.test(h)&&bare(h)===bare(k.getAttribute("href")))k.setAttribute("href",h);
+   });
+  });
+  var hrefs=[].slice.call(more.querySelectorAll("a")).map(function(a){return bare(a.getAttribute("href"));}).filter(function(h){return /independent-practice|^#practical-|^#energy-practice|^\/alevel\/[a-z-]+\/|^\/teaching\/simulations\//.test(h);});
   [].slice.call(main.querySelectorAll("p > a")).forEach(function(a){
-   if(hrefs.indexOf(a.getAttribute("href"))<0||a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
+   if(hrefs.indexOf(bare(a.getAttribute("href")))<0||a.closest(".lesson-more,.lesson-next,.learning-routes,.lesson-pager"))return;
    var p=a.parentElement;
+   var full=a.getAttribute("href");
+   if(/[?]return=/.test(full))[].slice.call(main.querySelectorAll(".lesson-more a,.lesson-next a")).forEach(function(k){if(bare(k.getAttribute("href"))===bare(full))k.setAttribute("href",full);});
    if(p.className||p.textContent.trim().length>=140)return;
    if(p.querySelectorAll("a").length===1){p.remove();return;}
    /* One of several links on a line: take out this link and the dot beside it. */
