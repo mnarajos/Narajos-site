@@ -8,6 +8,7 @@ import { gcseLearnQuestionsB3 } from "./gcse-learn-questions-b3.js";
 import { gcseLearnQuestionsB7 } from "./gcse-learn-questions-b7.js";
 import { gcseLearnQuestionsC1 } from "./gcse-learn-questions-c1.js";
 import { gcseLearnQuestionsC3 } from "./gcse-learn-questions-c3.js";
+import { gcseLearnQuestionsC6 } from "./gcse-learn-questions-c6.js";
 
 export const gcseLearnQuestions = {
   ...gcseLearnQuestionsB1,
@@ -15,7 +16,8 @@ export const gcseLearnQuestions = {
   ...gcseLearnQuestionsB3,
   ...gcseLearnQuestionsB7,
   ...gcseLearnQuestionsC1,
-  ...gcseLearnQuestionsC3
+  ...gcseLearnQuestionsC3,
+  ...gcseLearnQuestionsC6
 };
 
 function toStep(entry, extra) {
