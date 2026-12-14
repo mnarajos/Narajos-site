@@ -810,7 +810,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-linkage": [
 "Linked genes are on the same chromosome, so their alleles are usually inherited together.",
 "Crossing over between them makes a few recombinant gametes.",
-"Exam-ready: the offspring ratio from linked genes differs from the 9 : 3 : 3 : 1 expected for independent assortment, with fewer recombinants than parental types."
+"Exam-ready: the offspring ratio from linked genes differs from the 9 : 3 : 3 : 1 expected for independent assortment, with fewer recombinant than non-recombinant offspring."
 ],
 "a7-mrrc": [
 "Mark–release–recapture estimates the size of a population of moving animals: capture and mark a sample, release it, then capture a second sample and find the fraction that is marked.",
