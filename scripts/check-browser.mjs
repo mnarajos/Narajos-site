@@ -1994,7 +1994,7 @@ try{
  await screen(navPage,"diagram-practice-mobile");
 
  await desktop.goto(base+"/diagram-practice/#iv-circuit");
- await desktop.waitForURL(/\/gcse\/\?activity=iv-circuit#topic-p2/);
+ await desktop.waitForURL(/\/science-catch-up\/lesson\/\?topic=current-potential-difference&from=gcse#activity-iv-circuit/);
  const circuit=desktop.locator('diagram-practice[topic="iv-circuit"] .dp-question').first();
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
@@ -2011,7 +2011,7 @@ try{
 
  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await touch.goto(base+"/diagram-practice/#electrolysis");
- await touch.waitForURL(/\/gcse\/\?activity=electrolysis#topic-c4/);
+ await touch.waitForURL(/\/science-catch-up\/lesson\/\?topic=salt-electrolysis&from=gcse#activity-electrolysis/);
  const touchLabels=touch.locator('diagram-practice[topic="electrolysis"] .dp-question').first();
  await touchLabels.locator("summary").tap();
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
@@ -2041,8 +2041,8 @@ try{
  await breath.getByRole("button",{name:"Breathing in",exact:true}).click();
  assert.equal(await breath.getByRole("button",{name:"Breathing in",exact:true}).getAttribute("aria-pressed"),"true");
 
- await navPage.goto(base+"/gcse/#topic-b6");
- await navPage.getByText("Inheritance grids · Diagram and questions",{exact:true}).click();
+ await navPage.goto(base+"/science-catch-up/lesson/?topic=inheritance-cross&from=gcse");
+ await navPage.locator('diagram-practice[topic="inheritance"]').waitFor();
  const grid=navPage.locator('diagram-practice[topic="inheritance"]');
  await grid.getByText("Match each description to its homozygous outcome.",{exact:true}).click();
  const gridQuestion=grid.locator(".dp-question[open]");
