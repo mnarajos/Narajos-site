@@ -617,12 +617,13 @@
         focus(checkHost.querySelector('[role="status"]'));
       };
       box.append(prompt, form);
-      // A posed question can carry its worked example. It stays closed for
-      // learners who can already solve it, and opens after an incorrect
-      // attempt or Show answer, using the site's "Show an example" control.
+      // A posed question can carry its own working. It is the answer to this very
+      // question, so it stays closed until the learner has tried, and opens after an
+      // incorrect attempt or Show answer. It is called "Show the working" because it
+      // is not an example of a different question (that is the stepped model).
       if (c.worked?.length) {
         const example = node("details", null, "al-step-worked");
-        example.append(node("summary", "Show an example"));
+        example.append(node("summary", "Show the working"));
         const list = node("ol", null, "al-model-steps");
         c.worked.forEach(line => list.append(node("li", line)));
         example.append(list);
@@ -869,7 +870,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : "Go straight to questions", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : "Skip the worked example", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
