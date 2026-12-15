@@ -1,4 +1,4 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion } from "./ks3-lessons.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers } from "./ks3-lessons.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -579,6 +579,16 @@ function renderLesson(lesson, year, index) {
     element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension) : null;
   if (extensionPanel && !additionalPractice.length) checks.append(extensionPanel);
   checks.append(transfer);
+  // Close the lesson by returning to its Big Picture Question (the opening heading).
+  if (Object.hasOwn(bigPictureAnswers, lesson.id)) {
+    const closing = element("article", "", "practice-card");
+    closing.dataset.ks3BigQuestion = "";
+    const asked = element("p");
+    asked.append(element("strong", lesson.title));
+    closing.append(element("h3", "Back to the big question"), asked,
+      disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
+    checks.append(closing);
+  }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
   if (practicePanel) checks.append(practicePanel);
   if (extensionPanel && additionalPractice.length) checks.append(extensionPanel);

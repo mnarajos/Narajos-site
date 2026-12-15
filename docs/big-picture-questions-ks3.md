@@ -2,6 +2,32 @@
 
 Draft for the teacher's choice, 15 December 2026. Tested against the [Big Picture Question standard](big-picture-question-standard.md). Nothing in the lessons has been changed yet. Every candidate is one interrogative sentence. For each lesson that fails, three candidates are listed with what each would need the lesson to resolve; the first is the recommendation.
 
+## Decisions (teacher, 15 December 2026)
+
+Built into the lessons in this pull request, each with a closing step "Back to the big question" and a draft model answer for review:
+
+| Lesson | Chosen question | Change to the lesson |
+| --- | --- | --- |
+| Science Skills | What's the best way to set up a science experiment? | None |
+| Atoms, Elements, and Compounds | Why can water be pure, but air is always a mixture? | One added line: in science, pure means one substance only |
+| Human and Plant Reproduction | How do plants make seeds? | None (the lesson is nearly all plants) |
+| Acids and Alkalis | How does toothpaste protect your teeth from acid? | One added line: toothpaste is a weak alkali |
+| Health and Lifestyle | How does the protein in your lunch end up building the muscles in your body? | None |
+| The Periodic Table | How can we predict how elements will react? | None |
+| Energy (work done) | How can a push transfer energy? | None |
+| Photosynthesis | Where does a plant get its food if it never eats? | None |
+| Electricity and Electromagnetism | How do electrical currents flow? | None |
+| Metals and their Reactions | Do all metals react the same way? | None |
+
+Chosen but not yet built, because the lesson must change first:
+
+- **Forces:** "If gravity is pulling you down, why aren't you moving downwards?", with the mid-lesson question "Can something be moving even when all the forces on it are balanced?". Needs the new sitting-still step and diagram drafted below.
+- **Types of Reaction:** "When steel rusts, does it get heavier or lighter?". Needs a new step: rusting steel gains mass because oxygen from the air joins it, the mirror image of the fizzing reaction that seems to lose mass.
+
+The ten questions that already passed keep their wording and gain the same closing step.
+
+The candidate lists below are kept as the record of what was considered.
+
 ## Questions that pass as they are (11)
 
 | Lesson | Question |

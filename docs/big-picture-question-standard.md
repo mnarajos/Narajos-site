@@ -23,6 +23,7 @@ Every Big Picture Question must pass all seven.
 - **At most one Big Picture Question per lesson.** A lesson that is mainly practice or consolidation may have none; do not manufacture a mystery.
 - **One interrogative sentence.** No scene-setting statement before the question; if the question needs a set-up, fold it into the sentence or choose another question.
 - **Short.** A student can hold the whole question in mind at once.
+- **No visual scaffold.** The question must make sense with nothing but its words: no diagram, model or set-up has to be shown or imagined in detail for it to be understood.
 - **Concrete.** It refers to something that can be seen, felt or pictured.
 - **The lesson returns to it.** The last step asks the student to answer the opening question with what they now know. A hook that is never closed leaves the lesson's purpose unresolved.
 - **A second, harder question may come mid-lesson** to extend the idea or challenge over-generalising. It may use terms the lesson has taught by then.

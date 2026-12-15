@@ -101,7 +101,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"What’s the best way to set up a science experiment?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
