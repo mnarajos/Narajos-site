@@ -6896,9 +6896,6 @@ function showTopic(t,focus,route="learn"){
    var notes=[];
    var lp=linkPaper(t,c.id);if(lp)notes.push(esc(linkNote(lp)));
    if(pairs.length){
-    if(ADDITIONAL_GCSE_LEARN[t])notes.push('Learn: '+esc(pairs.map(p=>p.title).join("; "))+'. Revise includes further questions on this lesson.');
-    if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)notes.push(esc(reviseOnly(pairs[0].scope)));
-    if(t==="b3"&&B3_SCOPE[c.id])notes.push(esc(reviseOnly(B3_SCOPE[c.id])));
    }
    // A lesson with more than one Learn lesson: the box opens the first, and the others are named links inside it.
    var others=pairs.slice(1).map(function(pair){var label=pair.label||pair.title;return '<a class="hub-row-also" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+esc(label)+'</a>';});
