@@ -17,6 +17,8 @@ export const gcseLearnPhotos = {
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
   "b7-land": {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
     note: "Rondônia in western Brazil in 1992. The dark areas are forest. The brown patches are cleared land, many of them in blocks beside roads and around the town."},
+  "b2-blood": {after: 1, id: "red-blood-cells-sem", title: "Red blood cells under an electron microscope",
+    note: "Red blood cells seen with a scanning electron microscope. The colours are added by computer. Each cell is a biconcave disc, thinner in the middle than at the edge."},
   "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
     note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
 };

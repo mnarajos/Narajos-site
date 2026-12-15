@@ -68,6 +68,9 @@ const photos = {
   "iron-filings-magnet": ["Bar magnet with iron filings", "MikeRun and Vera Wurmsdobler", "by-sa/4.0", 640, 352,
     "A bar magnet with a green south end and a red north end, labelled S and N, lying in a grey background of fine iron filings that curve from one end round to the other and crowd close together near the ends.",
     {url: "https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg", label: "Bar-magnet-iron-filings max.jpg, Wikimedia Commons"}],
+  "red-blood-cells-sem": ["SEM of red blood corpuscles", "David Gregory and Debbie Marshall", "by/4.0", 640, 440,
+    "Many round red blood cells seen from above on a dark red background. Each cell is a flattened disc with a dip in the middle, and some lie on their sides or overlap in small stacks.",
+    {url: "https://wellcomecollection.org/works/tray5aca", label: "SEM of red blood corpuscles, Wellcome Collection"}],
   "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,
     "A black and white electron micrograph of a large white blood cell. A round, dark cell sits inside a pocket at the lower right of its cytoplasm, where it is being digested.",
     {url: "https://wellcomecollection.org/works/tkvkaupc", label: "TEM of cell performing phagocytosis, Wellcome Collection"}]

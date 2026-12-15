@@ -46,7 +46,7 @@ export const gcseLearnTextB2 = {
   idea: "Blood is a tissue with four parts: plasma, red blood cells, white blood cells and platelets.",
   parts: [
    ["Plasma", "Plasma is the liquid part of the blood. It carries carbon dioxide from the organs to the lungs. It carries soluble food molecules from the small intestine to the other organs. It also carries urea from the liver to the kidneys. It also carries hormones."],
-   ["Red blood cells", "Red blood cells carry oxygen from the lungs to the body. They contain haemoglobin, which binds to oxygen to form oxyhaemoglobin. They have no nucleus, so there is more room for haemoglobin. They are a biconcave disc shape, which gives a large surface area for absorbing oxygen."],
+   ["Red blood cells", "Red blood cells carry oxygen from the lungs to the body. They contain haemoglobin, which binds to oxygen to form oxyhaemoglobin. They have no nucleus, so there is more room for haemoglobin. They are a biconcave disc shape, which gives a large surface area for absorbing oxygen. The photo below shows red blood cells as seen with a scanning electron microscope."],
    ["White blood cells and platelets", "White blood cells defend the body against pathogens. Some engulf pathogens (phagocytosis). Others make antibodies or antitoxins. Platelets are small fragments of cells. They help the blood to clot at a wound, which stops blood loss and keeps pathogens out."]
   ],
   watch: "Red blood cells have no nucleus. White blood cells do have one.",
