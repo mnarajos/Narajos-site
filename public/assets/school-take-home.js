@@ -287,8 +287,8 @@ export const schoolTakeHome = {
  ],
  "enzymes": [
   "An enzyme is a biological catalyst.",
-  "Gentle warming makes enzyme and substrate particles move faster, so successful collisions happen more often.",
-  "At high temperatures the active site changes shape, so fewer substrates bind and the reaction slows."
+  "Increasing the temperature gives particles more kinetic energy, so there are more successful collisions and the rate increases up to the optimum.",
+  "Above the optimum the enzyme is denatured: the active site changes shape, so the substrate no longer fits and the rate falls."
  ],
  "ionic-conduction": [
   "An ionic compound contains oppositely charged ions.",

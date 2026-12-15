@@ -242,7 +242,7 @@ function gasExchange() {
 }
 
 // Three states of one enzyme model. The streamlined Enzymes lesson shows them in
-// the section that teaches each one: Cool and Warm gently together, then Heat strongly.
+// the section that teaches each one: Cool and Higher temperature together, then Above the optimum.
 function enzymeExample(changed, warm) {
   const solid = changed ? "M46 76H137l23 26 25-26h89v54q0 26-26 26H72q-26 0-26-26Z" :
     "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
@@ -256,14 +256,14 @@ function enzymeExample(changed, warm) {
     ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`);
 }
 const enzymeStages = {
-  cool: ["Cool", () => picture("The substrate fits", enzymeExample(false,false),"At a cool temperature there are fewer successful collisions each second.")],
-  warm: ["Warm gently", () => picture("Same shape, more successful collisions", enzymeExample(false,true),"The particles move faster, so the reaction can speed up.")],
-  heat: ["Heat strongly", () => picture("The active site changes shape", enzymeExample(true,false),"Fewer substrates can bind. This is denaturation.")]
+  cool: ["Cool", () => picture("The substrate fits", enzymeExample(false,false),"At a lower temperature there are fewer successful collisions each second.")],
+  warm: ["Higher temperature", () => picture("Same shape, more successful collisions", enzymeExample(false,true),"More kinetic energy, so more successful collisions and a faster rate.")],
+  heat: ["Above the optimum", () => picture("The active site changes shape", enzymeExample(true,false),"The enzyme is denatured and the substrate no longer fits.")]
 };
 function enzymes() {
   return steps("How temperature changes enzyme activity", Object.values(enzymeStages));
 }
-export const enzymeWarming = () => steps("A cool enzyme and a gently warmed enzyme", [enzymeStages.cool, enzymeStages.warm]);
+export const enzymeWarming = () => steps("An enzyme at a lower and a higher temperature, both below the optimum", [enzymeStages.cool, enzymeStages.warm]);
 export const enzymeHeated = () => enzymeStages.heat[1]();
 
 // Rate of reaction against temperature for an enzyme with an optimum of 40 °C.

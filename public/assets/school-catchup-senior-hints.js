@@ -52,10 +52,10 @@ export const seniorHints = {
   ], retry: "A thicker layer is a longer distance. What does that do to how fast oxygen diffuses across?"},
   enzymes: {steps: [
     "A substrate fits the part of the enzyme that is shaped to hold it. What is that part called?",
-    "The active site is unchanged. Think about what gentle warming does to how fast the particles move.",
-    "Heat can change the shape of the active site. Can the substrate still fit once the shape has changed?",
+    "The active site is unchanged. Think about what a higher temperature does to the kinetic energy of the particles.",
+    "A temperature above the optimum can change the shape of the active site. Can the substrate still fit once the shape has changed?",
     "Find the highest point of the curve, then read straight down to the temperature axis.",
-    "Heat can change the shape of the active site. Does cooling put the original shape back?",
+    "A temperature above the optimum can change the shape of the active site. Does cooling put the original shape back?",
     "Think about whether the substrate can still fit once the active site has a different shape."
   ]},
   "ionic-conduction": {steps: [
