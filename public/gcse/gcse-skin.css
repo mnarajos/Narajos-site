@@ -6,8 +6,7 @@ body.course-gcse header.top{background:var(--skin-header-bg);border-bottom:0;box
 
 /* Corners: 8px panels, 6px options and controls. Pills and circles keep their shape. */
 body.course-gcse :is(.btn,.qback,.lookagain,.snd,select,input[type=text],textarea,.settings select,.actions .help-hint){border-radius:var(--skin-radius-control)}
-/* The GCSE app uses Source Sans 3 throughout. GCSE Learn lessons share their stylesheets with KS3 and stay in Poppins until that batch. */
-body.course-gcse{--narajos-control-radius:var(--skin-radius-control);--skin-heading-font:"Source Sans 3",Poppins,system-ui,sans-serif}
+body.course-gcse{--narajos-control-radius:var(--skin-radius-control)}
 body.course-gcse :is(.resbtn,.gear>summary,.settings>summary){border-radius:var(--skin-radius-control)}
 body.course-gcse .hsci{border-radius:var(--skin-radius-panel)}
 /* The 17px base must not make the phone tabs taller: keep their text and padding at the sizes they had at 16px. */
