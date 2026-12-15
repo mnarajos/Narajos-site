@@ -17,6 +17,8 @@ html body[data-skin-learn] main :is(h1,h2){font-family:var(--skin-heading-font);
 html:has(> body[data-skin-learn]:not(.course-alevel)){font-size:106.25%}
 html body[data-skin-learn]:not(.course-alevel){--refine-font:"Source Sans 3",Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--refine-font);font-size:1rem}
 html body[data-skin-learn]:not(.course-alevel) :is(.site-nav summary,.site-nav > a,.site-dropdown a,.btn,button,input,select,textarea){font-family:var(--refine-font)}
+/* Likewise the small food photos on narrow screens keep their 96px size. */
+@media (max-width:40rem){html body[data-skin-learn]:not(.course-alevel) .ks3-food-comparison .catchup-picture img.catchup-photo{width:5.647rem;height:5.647rem}}
 /* The larger base must not make the phone tabs taller: keep their text and padding at the sizes they had at 16px. */
 @media (max-width:30rem){html body[data-skin-learn]:not(.course-alevel) main :is(.learning-routes,nav.school-journey-actions) > :is(a,[aria-current]){padding-inline:.35rem;font-size:.8235rem}html body[data-skin-learn]:not(.course-alevel) main .learning-routes > a > small{font-size:.7059rem}}
 
