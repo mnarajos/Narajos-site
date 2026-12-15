@@ -92,6 +92,8 @@ jobs:
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
+      - name: Retain drafts before and after teaching hints
+        run: node scripts/check-alevel-teaching-hint-retention.mjs
       - name: Test A-level immunity accuracy and returns
         run: |
           node scripts/check-alevel-immunity-precision.mjs

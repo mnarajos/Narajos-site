@@ -35,7 +35,7 @@ window.ALevelTeachingFamilies = {
       "Osmosis is the net movement of water from a higher to a lower water potential, across a partially permeable membrane. Water molecules still cross both ways; the net flow is one way.",
       "In a solution with a higher water potential, an animal cell takes in water and may burst. In a lower one, it loses water and shrinks. Plant cells do not burst: the cell wall stops them.",
       "Put equal-sized pieces of tissue in a range of solutions. Record the percentage change in mass. Plot it against the water potential of each solution, and draw a line of best fit.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "Use the same idea without the graph.",
     ],
     checks: [
@@ -263,7 +263,7 @@ window.ALevelTeachingFamilies = {
       "Group the 16 boxes by phenotype. With complete dominance: 9 round yellow, 3 round green, 3 wrinkled yellow and 1 wrinkled green.",
       "Crossing RrYy with rryy is a test cross. rryy makes only ry gametes, so each offspring shows which gamete came from the other parent: 1 : 1 : 1 : 1.",
       "Real counts rarely match a ratio exactly, because fertilisation is random. A big difference can mean the genes are linked or that one gene affects the other. The next lessons cover both.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -348,7 +348,7 @@ window.ALevelTeachingFamilies = {
       "An allele frequency is the share of the copies that are that allele: copies of the allele ÷ all copies of the gene. Write it as a decimal.",
       "Every copy of this gene is either A or a, so the two allele frequencies always add up to 1.",
       "The Hardy–Weinberg principle predicts that allele frequencies stay the same from one generation to the next. This holds only if there is no mutation, no selection and no migration, mating is random and the population is large.",
-      "Now count alleles in a real sample. Try it first. If you get stuck, open Show an example.",
+      "Now count alleles in a real sample. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -497,7 +497,7 @@ window.ALevelTeachingFamilies = {
       "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
       "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
       "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives 3D images of surfaces. Both need a vacuum, so the specimens are dead.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -546,7 +546,7 @@ window.ALevelTeachingFamilies = {
       "HIV destroys helper T cells. With too few helper T cells, B cells and cytotoxic T cells are not stimulated. The person then catches other infections, which is AIDS.",
       "Monoclonal antibodies come from one clone of plasma cells, so they are identical and bind only one antigen. They are used in pregnancy tests, to target drugs to cancer cells, and in ELISA tests.",
       "An indirect ELISA tests for an antibody, for example against HIV. HIV antigen is fixed in a well, the patient's serum is added and washed off, then an enzyme-linked second antibody is added and washed off. A substrate is added: a colour change means the patient's antibody is present.",
-      "Now use the ELISA steps on a result. Try it first. If you get stuck, open Show an example.",
+      "Now use the ELISA steps on a result. Try it first. If you get stuck, open Show the working.",
       "Use the same reasoning on a different result.",
     ],
     checks: [
@@ -734,7 +734,7 @@ window.ALevelTeachingFamilies = {
       "Then use p + q = 1 to find p.",
       "Now put p and q into the term you need. Carriers are heterozygous (Aa), so their frequency is 2pq.",
       "If the question asks how many individuals, multiply the frequency by the population size.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
       "Real surveys only sample part of a population, so q is an estimate. Take several samples of each size from the same population, then show the true q and compare. Notice how much the estimates vary for each sample size.",
       "The calculation only works if the population is in Hardy–Weinberg equilibrium: a large population, random mating, and no selection, mutation or migration. It also assumes that only aa individuals show the recessive phenotype."
@@ -1864,7 +1864,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "",
       "Squares are males, circles are females. Shaded symbols are affected. A horizontal line joins parents; a vertical line leads to their children.",
       "If two unaffected parents have an affected child, the condition must be recessive: both parents are carriers (Aa).",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, a different question.",
     ],
     checks: [
@@ -1904,7 +1904,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A male with one Xʰ is affected, because there is no second X to mask it. A female needs two Xʰ alleles to be affected.",
       "A father passes his Y to his sons and his X to his daughters. Sons get their X from their mother.",
       "Build a Punnett square for an X-linked cross. The mother's eggs go along the top and the father's sperm go down the side. Each box takes one chromosome from its column and one from its row. A box with a Y is a son.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "Now the child is known to be a son.",
     ],
     checks: [
@@ -1975,7 +1975,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "To avoid bias, place quadrats at random coordinates in the habitat, for example from a random number generator on a grid.",
       "Where conditions change across a habitat, such as from a path into a wood, place quadrats at regular intervals along a line: a transect.",
       "Find the mean number per quadrat, divide by the quadrat area to get the density (per m²), then multiply by the area of the habitat.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -2011,7 +2011,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Quadrats suit plants and slow animals. For animals that move, catch a sample, mark them, release them, and catch a second sample later.",
       "Once marked animals mix back in, the fraction marked in the second sample should match the fraction marked in the whole population.",
       "Population = (number marked first × number caught second) ÷ number marked in second sample.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -2050,7 +2050,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "With codominance, both alleles in a heterozygote are expressed. In some cattle, CᴿCᴿ is red, CᵂCᵂ is white, and CᴿCᵂ is roan: red and white hairs together.",
       "Some genes have more than two alleles in the population. The ABO blood-group gene has three: Iᴬ, Iᴮ and Iᴼ. Each person still has only two.",
       "Iᴬ and Iᴮ are codominant. Iᴼ is recessive to both. So IᴬIᴼ is group A, IᴬIᴮ is group AB and only IᴼIᴼ is group O.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with a different cross.",
     ],
     checks: [
@@ -2095,7 +2095,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A test cross crosses the AaBb parent with an aabb parent. The aabb parent only makes ab gametes, so each offspring's genotype shows which gamete came from the AaBb parent: AB gives AaBb, ab gives aabb, Ab gives Aabb and aB gives aaBb. Here there were 100 offspring: 42 AaBb, 40 aabb, 9 Aabb and 9 aaBb.",
       "If the genes were on different chromosomes, the test cross would give about 25 of each genotype. Here the non-recombinant offspring (AaBb and aabb) are far more common than the recombinant offspring (Aabb and aaBb).",
       "Percentage of recombinant offspring = (number of recombinant offspring ÷ total number of offspring) × 100. In the first test cross, 18 of the 100 offspring were recombinant, so 18%. The total is not always 100, so add up all four classes.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -2214,7 +2214,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Count the boxes. Tt × Tt gives TT, Tt, Tt and tt, so the genotype ratio is 1 TT : 2 Tt : 1 tt. The four boxes are equally likely, so each is ¼ of the offspring. A genotype that fills two boxes has probability ½.",
       "T is dominant, so TT and Tt are both tall. Only tt is dwarf. Three of the four boxes are tall and one is dwarf: a phenotype ratio of 3 tall : 1 dwarf. The probability of tall is ¾ and the probability of dwarf is ¼.",
       "Multiply the fraction by the number of offspring: expected number = fraction × total. Real counts vary from the expected number because fertilisation is random, so expected numbers are predictions, not guarantees.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -2260,7 +2260,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "EeBb × EeBb gives the usual four classes out of 16: 9 E_B_, 3 E_bb, 3 eeB_ and 1 eebb. The _ means either allele.",
       "Both ee classes are white, whatever gene B is, so they join together: 3 + 1 = 4. The ratio becomes 9 black : 3 brown : 4 white.",
       "Sometimes a dominant allele masks the other gene. If any W makes a squash white, W_Y_ and W_yy are both white: 9 + 3 = 12. The ratio becomes 12 white : 3 yellow : 1 green.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
@@ -2306,7 +2306,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "For each class, work out (O − E)² ÷ E, where O is observed and E is expected. Then add the values for all the classes.",
       "Degrees of freedom = the number of classes − 1. You need it to find the critical value in a table.",
       "Look up the critical value at p = 0.05. If χ² is smaller, the difference is not statistically significant: it is consistent with chance, so do not reject the null hypothesis. If χ² is larger, reject it at this threshold.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "Now use the critical value to reach a conclusion.",
       "The same method, with different numbers.",
     ],
@@ -2534,7 +2534,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Put the tip in hydrochloric acid to separate the cells. Rinse, stain (for example with toluidine blue) so chromosomes show, then press the coverslip straight down to make one layer of cells.",
       "Mitotic index = number of cells in mitosis ÷ total number of cells counted.",
       "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers. Use the same assumptions.",
     ],
     checks: [
@@ -2736,7 +2736,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Add the n(n − 1) values for all the species. That total is Σn(n − 1).",
       "Divide the top by the bottom: d = N(N − 1) ÷ Σn(n − 1). Work out the top and the bottom first, then divide once.",
       "A higher index of diversity means a more diverse community, with individuals spread more evenly across species. A low index means one or two species dominate.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers."
     ],
     "checks": [
@@ -2997,7 +2997,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Divide the lower trophic level's figure into the higher one's, then multiply by 100. Use the same units for both figures.",
       "Efficiency is low because not all of the biomass is eaten, not all of what is eaten is absorbed (some is lost in faeces and urine), and some of the energy absorbed is lost in respiration, mostly as heat.",
       "Productivity figures are rates. kJ m⁻² year⁻¹ means kilojoules of energy stored in biomass for each square metre of ground in one year.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers."
     ],
     "checks": [
@@ -3271,7 +3271,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "In a dilution series each solution is made from the one before. In a twofold series each solution is half the concentration of the one before it: 8, 4, 2, 1 and so on.",
       "In the glucose practical you treat each standard with Benedict's reagent and measure absorbance in a colorimeter. More glucose leaves a paler solution, so the absorbance falls as the concentration rises. Read the unknown's concentration from the standards.",
       "If you diluted the unknown sample before testing it, the concentration you read off is for the diluted sample. Multiply it by the dilution factor to get the concentration of the original sample.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers."
     ],
     "checks": [
@@ -3495,7 +3495,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "To find how much a sarcomere shortens, subtract: shortening = relaxed length − contracted length. Use the same units for both lengths.",
       "Percentage change = change ÷ original value × 100. The original value is the relaxed length, so percentage shortening = shortening ÷ relaxed length × 100. The table shows the lengths used in this lesson.",
       "An electron micrograph shows a sarcomere larger than it really is. Actual length = image length ÷ magnification. Convert the image length to the unit you want first: 1 mm = 1000 µm.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers."
     ],
     "checks": [
@@ -3761,7 +3761,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "If the animals had no preference for either side, you would expect about half on each side by chance: 50%. Results that are very different from 50%, and that are repeated, suggest the animals do respond to the difference between the two sides.",
       "One trial can be affected by chance, so repeat it and calculate a mean. Mean = total of the repeats ÷ number of repeats. Use the same total number of animals in each repeat so you can compare them. The table shows three repeats.",
       "The counts show where the animals ended up. They do not show how they got there. To decide between a taxis and a kinesis you need extra observations, such as the speed of movement or the number of turns on each side.",
-      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers."
     ],
     "checks": [
