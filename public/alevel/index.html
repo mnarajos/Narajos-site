@@ -4948,7 +4948,9 @@ function hintRungs(q){
  var q0=L.cur.q0,r=[];
  function ruleOut(scope,a){
   var all=$$(".opt",scope),ls=all.filter(function(l){var i=+l.dataset.i;return (Array.isArray(a)?a.indexOf(i)<0:i!==a)&&!$("input",l).checked&&!l.classList.contains("out");});
-  if(!ls.length||all.length<4)return false;
+  // Leave more than one possible answer set, including for multi-select questions.
+  var remaining=all.filter(function(l){return !l.classList.contains("out");}).length;
+  if(!ls.length||all.length<4||remaining<=(Array.isArray(a)?a.length:1)+1)return false;
   var l=pick(ls);l.classList.add("out");$("input",l).disabled=true;$(".mark",l).textContent="Ruled out";return true;
  }
  var pr=hintPrompt(q);if(pr)r.push(function(){return pr;});
