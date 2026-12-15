@@ -1195,3 +1195,24 @@ Microscopy and lipid support-timing tests and question-restoration tests use
 separate page contexts, while retaining both draft and checked-feedback
 assertions. Normal-navigation microscopy detours were also checked in five fresh
 contexts. #675 and #678 still require their final CI and production release checks.
+
+### Existing muscle Challenge access · 14 December 2026
+
+Scope: AQA §3.6.3; preserve the six existing model tasks (`h1`–`h6`), their
+answers, stored observations and controls. No new content bank or assignment.
+The muscle, sliding-filament part 1 and part 2 Challenge entrances now select the
+existing model's Challenge using `?route=challenge`; legacy Challenge hashes reach
+that destination. Explicit routes override a different saved area while retaining
+responses and results, and deliberate route changes update the shareable URL.
+Focus moves to the actual Challenge heading on direct entry.
+
+The first same-tab prototype exposed an existing limitation: leaving the theory
+app does not preserve an unsubmitted response through its paused-lesson save.
+This change therefore retains the model's established new-tab convention for
+Challenge entrances, including the lesson-hub icon and learning-route control.
+The accessible label states that a new tab opens. The original theory question
+remains available in its tab, including its draft or checked feedback; no new
+cross-page storage mechanism is introduced. Direct model entry retains its Topic 6
+return. This is access to existing application, not evidence that the muscle
+Independent Practice requirement is complete. The larger same-tab save limitation
+remains separate work and must not be disguised as a solved return journey.

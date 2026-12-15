@@ -205,5 +205,61 @@ try {
  await saved.close();
  const blocked=await browser.newPage();await blocked.addInitScript(()=>{Storage.prototype.setItem=function(){throw Error('blocked');};});
  await blocked.goto(base+'/alevel/muscle-contraction/');assert(await blocked.locator('#save-warning').isVisible());await blocked.close();
+ // Explicit route URLs override the saved area without clearing answers/runs.
+ for(const width of [320,1280]){
+  const direct=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  await direct.goto(base+'/alevel/muscle-contraction/');
+  await direct.evaluate(()=>{const state=window.__mc.st();state.area='learn';state.sec=0;state.txt.h6='Keep this explanation';});
+  await direct.goto(base+'/alevel/muscle-contraction/?route=challenge');
+  await direct.getByRole('heading',{name:'Challenge: unfamiliar situations',exact:true}).waitFor();
+  assert.equal(await direct.locator('#nav [aria-current="page"]').innerText(),'Challenge');
+  assert.equal(await direct.evaluate(()=>document.activeElement.tagName),'H2');
+  assert(await direct.locator('#tasks h2').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));
+  const task=direct.locator('#task-h1');
+  await task.getByRole('radio',{name:/Without ATP, all the heads detach/}).check();
+  await task.getByRole('button',{name:'Check',exact:true}).click();
+  assert(await task.locator('.fb.bad').isVisible());
+  await task.getByRole('button',{name:'Try this one again'}).click();
+  await task.getByRole('radio',{name:/Ca²⁺ exposes binding sites/}).check();
+  await task.getByRole('button',{name:'Check',exact:true}).click();
+  assert(await task.locator('.fb.good').isVisible());
+  await direct.reload();assert(await direct.locator('#task-h1 .fb.good').isVisible());
+  assert.equal(await direct.evaluate(()=>window.__mc.st().txt.h6),'Keep this explanation');
+  assert(await direct.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await direct.screenshot({path:`/tmp/muscle-direct-${width}.png`,fullPage:true});
+  for(const concept of ['muscle','sliding','sliding2']){
+   await direct.goto(base+'/alevel/#lesson-a6-'+concept);await direct.locator('#qf').waitFor();
+   // Muscle structure begins with diagram labelling; the two sliding lessons use MCQs.
+   let chosen=null;
+   if(concept!=='muscle'){
+    const radios=direct.locator('#qf input[type="radio"]'),groups=new Set();
+    for(const radio of await radios.all()){const group=await radio.getAttribute('name');if(!groups.has(group)){await radio.check();groups.add(group);}}
+    chosen=await direct.locator('#qf input:checked').evaluateAll(inputs=>inputs.map(input=>input.value));
+   }
+   const link=direct.locator('main a[href*="/muscle-contraction/?route=challenge"]').first();
+   assert.equal(await link.getAttribute('target'),'_blank');
+   const popupPromise=direct.waitForEvent('popup');await link.click();const popup=await popupPromise;
+   await popup.locator('#nav [aria-current="page"]').waitFor();
+   assert.equal(await popup.locator('#nav [aria-current="page"]').innerText(),'Challenge');
+   await popup.close();
+   await direct.locator('#qf').waitFor();if(chosen!==null)assert.deepEqual(await direct.locator('#qf input:checked').evaluateAll(inputs=>inputs.map(input=>input.value)),chosen);
+   if(concept!=='muscle'){
+    await direct.locator('#act').click();await direct.locator('#fb').waitFor();
+    const feedback=await direct.locator('#fb').innerText();
+    const reviewedPopupPromise=direct.waitForEvent('popup');await link.click();const reviewedPopup=await reviewedPopupPromise;
+    await reviewedPopup.locator('#tasks h2').waitFor();await reviewedPopup.close();
+    assert.equal(await direct.locator('#fb').innerText(),feedback);
+    assert.deepEqual(await direct.locator('#qf input:checked').evaluateAll(inputs=>inputs.map(input=>input.value)),chosen);
+   }
+   await direct.goto(base+'/alevel/#challenge-a6-'+concept);
+   await direct.waitForURL('**/muscle-contraction/?route=challenge');
+  }
+  await direct.locator('#nav [data-area=revise]').click();
+  await direct.reload();
+  assert.equal(await direct.locator('#nav [aria-current=page]').innerText(),'Revise');
+  await direct.goto(base+'/alevel/muscle-contraction/?route=invalid&from=https://example.com');
+  assert.equal(await direct.locator('#topic-return').getAttribute('href'),'/alevel/#topic-a6');
+  await direct.close();
+ }
  console.log('Muscle topic links, step model, saved observations, questions, live stimulation, mobile, accessibility and storage warning passed.');
 } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
