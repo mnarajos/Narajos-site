@@ -25,7 +25,20 @@ Changes are piloted page by page. A page opts in with `class="refine-v2"` on `<b
 
 Checked: `node scripts/check-site.mjs` passes. In Chromium at 320, 390, 768 and 1280px: each course link has its exact accessible name and destination, no drawing overlaps card text, no horizontal overflow, and none with WCAG text spacing applied. White text on the four card colours measures 5.65:1 or better.
 
+## Batch 2: GCSE app (15 December 2026)
+
+The teacher chose to keep the lesson boxes of the lesson hub standard and refine them, not to turn them into ruled rows.
+
+- Source Sans 3 across the GCSE app at a 17px base. The larger-text setting keeps its ratio.
+- GCSE skin corners: panels 8px, options and controls 6px (were 14px and 12px). This applies to GCSE Learn lessons too, through the shared skin values. The Periodic table button, the settings button and the subject cards now take the skin's corners.
+- Section headings on topic pages are sentence case in ink, not small capitals in grey.
+- Page titles use the skin's heading font at weight 700 (was Poppins at 750 to 800).
+- Not changed: the lesson boxes, their Revise buttons and icons, every route, the subject colours, the Check bar, feedback colours, flashcards and the Dictionary (which take no course skin), and the shared narajos home and dictionary buttons in the header.
+- GCSE Learn lessons keep Poppins for now, because their stylesheets are shared with KS3.
+
+Checked in Chromium: light and dark; no horizontal overflow at 320px on the course home, a subject page, three topic pages, a question and flashcards, with the larger-text setting on. Before and after: `refine-v2-gcse-topic-390.webp`, `refine-v2-gcse-question-home-390.webp`.
+
 ## Open
 
-- GCSE topic lists: a ruled-row version was mocked up, but the lesson hub standard of 13 December 2026 says each lesson is one box. Waiting for the teacher's decision.
+- Typeface on GCSE Learn lessons, KS3, A-level and Human Biology.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
