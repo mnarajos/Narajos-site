@@ -118,6 +118,15 @@
       { type: "ask", id: "route", q: route },
       { type: "set", id: "delivery", heading: "Trace the delivery of oxygen", reteachInput: "transfers", qs: set2 },
       { type: "set", id: "recap", heading: "Check the lesson", qs: recap },
+      { type: "input", key: "coordination", heading: "What coordinates the heartbeat?", explain: [2, 3], table: true },
+      { type: "ask", id: "coordination-delay", q: choice("coordination-delay", "Link", "A normal electrical signal reaches the AV node. Why is a brief delay there useful?", 1,
+        [["It makes the ventricles contract before the atria.", "The normal sequence is atrial contraction followed by ventricular contraction."],
+         ["It allows atrial contraction to help fill the ventricles before they contract.", ""],
+         ["It opens the atrioventricular valves electrically.", "Valves respond to pressure differences; the node conducts an electrical signal."],
+         ["It prevents the ventricles from receiving an electrical signal at all.", "A delay is not a permanent block. The signal normally continues to the ventricles."]],
+        "The brief delay helps atrial contraction precede ventricular contraction, supporting ventricular filling. Electrical conduction coordinates the muscle; valves control blood flow in response to pressure differences.",
+        ["What must happen before the ventricles contract?"], "Return to the AV-node step in the electrical sequence.") },
+      { type: "input", key: "rate-control", heading: "How is the rate adjusted?", explain: [4], paragraphs: lesson.afterComparison.lines },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
   })();
@@ -489,4 +498,9 @@
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
   })();
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/2.1.2"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-cardiac-delay-timing", "Apply: heartbeat timing"]];
 })();
