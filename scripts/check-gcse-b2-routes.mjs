@@ -6,7 +6,7 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const lessons = [
  {id:'gas-exchange',title:'Gas exchange',label:'Oxygen diffusion and exchange surfaces',year:9,revisions:[['lungs','Oxygen and the alveoli']]},
- {id:'plant-transport',title:'Two transport systems in plants',label:'Xylem and phloem pathways and selected rate factors',year:10,revisions:[['transpiration','Transpiration and translocation']]},
+ {id:'plant-transport',title:'Two transport systems in plants',label:'Xylem and phloem pathways',year:10,revisions:[["transpiration","Xylem, phloem and translocation"]]},
  {id:'enzymes',title:'Enzymes and temperature',label:'Active-site shape and denaturation',year:9,revisions:[['enzymes','Enzymes and temperature']]},
  {id:'amylase-endpoint',title:'Measuring amylase activity at different pH values',label:'Amylase pH practical and data',year:10,revisions:[['enzymes2','Amylase pH practical and data']]}
 ];
@@ -88,7 +88,7 @@ try {
  // Each linked set can return directly from a completed embedded lesson.
  const embedded=[
   ['lungs','Which gas diffuses from the alveoli into the blood for use in respiration?','Oxygen diffusion and exchange surfaces','gas-exchange',9],
-  ['transpiration','In simple words, what is translocation?','Xylem and phloem pathways and selected rate factors','plant-transport',10],
+  ['transpiration','In simple words, what is translocation?','Xylem and phloem pathways','plant-transport',10],
   ['enzymes','Why does each enzyme work on only one type of substrate?','Active-site shape and denaturation','enzymes',9],
   ['enzymes2','In the amylase practical, why is a water bath used?','Amylase pH practical and data','amylase-endpoint',10],
   ['enzymes','Explain why an enzyme stops working at a very high temperature.','Active-site shape and denaturation','enzymes',9],
@@ -117,7 +117,7 @@ try {
  assert.equal(await page.locator('#question-learn').count(),0,'Anomalies and deciding whether to omit a repeat are not taught by the amylase endpoint lesson');
  await loadQuestion('lungs2','Put these in the order that air passes through them when you breathe in.');
  assert.equal(await page.locator('#question-learn').count(),0,'Airway sequencing is not misrepresented by the partial gas-exchange lesson');
- await loadQuestion('transpiration','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
+ await loadQuestion('transpiration2','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
  assert.equal(await page.locator('#question-learn').count(),0,'Rate calculation is not misrepresented by the partial plant-transport lesson');
  // A checked lungs response survives Learn and its KS3 prerequisite, on a phone using the keyboard.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));

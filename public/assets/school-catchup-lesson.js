@@ -37,7 +37,7 @@ const gcsePairs = {
   osmosis: {topic: "b1", revisions: [["osmosis", "Osmosis (part 1)"]]},
   "active-transport": {topic: "b1", revisions: [["active", "Active transport"]]},
   "gas-exchange": {topic: "b2", revisions: [["lungs", "Oxygen and the alveoli"]]},
-  "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
+  "plant-transport": {topic: "b2", revisions: [["transpiration", "Xylem, phloem and translocation"]]},
   enzymes: {topic: "b2", revisions: [["enzymes", "Enzymes and temperature"]]},
   "amylase-endpoint": {topic: "b2", revisions: [["enzymes2", "Amylase pH practical and data"]]},
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
