@@ -1376,10 +1376,78 @@ window.KeystoneHumanData={
               "id": "4.1.2-04",
               "q": "Medical term for athlete's foot",
               "a": "Tinea pedis",
-              "aliases": [
-                "Athlete's foot"
-              ],
-              "explain": ""
+              "aliases": [],
+              "explain": "Tinea pedis names the infection; tinea is not the name of the fungal genus."
+            },
+            {
+              "id": "4.1.2-05",
+              "q": "Give one role of fungal cytoplasm and explain how cell contents help maintain shape.",
+              "a": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape.",
+              "aliases": [],
+              "explain": "Reactions and support are distinct roles. Cell contents act together with the wall; cytoplasm alone does not determine shape."
+            },
+            {
+              "id": "4.1.2-06",
+              "q": "Give two functions of the chitin-containing fungal cell wall.",
+              "a": "It helps support the cell's shape and protects it.",
+              "aliases": [],
+              "explain": "The wall contains chitin as well as other components; it is outside the cell membrane."
+            },
+            {
+              "id": "4.1.2-07",
+              "q": "What is a fungal septum, and what can pass through its pore?",
+              "a": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore.",
+              "aliases": [],
+              "explain": "Septa and their pores vary between fungi; a septum is not an entire hyphal branch."
+            },
+            {
+              "id": "4.1.2-08",
+              "q": "How can closing a septal pore help when a hyphal compartment is damaged?",
+              "a": "It can help isolate the damaged compartment from its neighbours.",
+              "aliases": [],
+              "explain": "This can limit spread of damage, while also limiting movement through that pore."
+            },
+            {
+              "id": "4.1.2-09",
+              "q": "What are two roles of fungal spores?",
+              "a": "Reproduction and dispersal",
+              "aliases": ["Dispersal and reproduction", "Reproduction and spread"],
+              "explain": "Spores can help a fungus reproduce and spread; detailed spore formation is not required here."
+            },
+            {
+              "id": "4.1.2-10",
+              "q": "What term describes obtaining nutrients from non-living organic material?",
+              "a": "Saprotrophic nutrition",
+              "aliases": ["Saprotrophic", "Saprophytic", "Saprotroph", "Saprophyte"],
+              "explain": "A saprotroph digests non-living organic material externally and absorbs soluble products."
+            },
+            {
+              "id": "4.1.2-11",
+              "q": "How do ectoparasitic and endoparasitic lifestyles differ?",
+              "a": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host.",
+              "aliases": [],
+              "explain": "Both obtain resources from a living host; the terms distinguish position."
+            },
+            {
+              "id": "4.1.2-12",
+              "q": "Which fungal genus can cause aspergillosis?",
+              "a": "Aspergillus",
+              "aliases": ["Aspergillus species", "Aspergillus sp"],
+              "explain": "Aspergillosis can affect the lungs; effects vary with the individual and form of disease."
+            },
+            {
+              "id": "4.1.2-13",
+              "q": "Which fungal genus can cause vaginal candidiasis?",
+              "a": "Candida",
+              "aliases": ["Candida species", "Candida sp"],
+              "explain": "Candida-associated infection can affect other sites too."
+            },
+            {
+              "id": "4.1.2-14",
+              "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
+              "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
+              "aliases": [],
+              "explain": "Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
             }
           ],
           "scenario": {
