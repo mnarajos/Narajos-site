@@ -278,7 +278,7 @@ async function checkAssessment(page) {
   assert.doesNotMatch(await page.locator("#fb").innerText(), /quick check is next/i, "Dismissing the gate does not report assistance");
 
   await page.goto(course + "#exam-evidence");
-  await page.getByRole("button", { name: "Go straight to questions", exact: true }).click();
+  await page.getByRole("button", { name: "Skip the worked example", exact: true }).click();
   const answer = page.getByRole("textbox", { name: "Your answer (%)", exact: true });
   await answer.fill("2");
   await wordHelp(page).click();

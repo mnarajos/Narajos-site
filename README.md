@@ -33,7 +33,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/assets/spaced-review.css` — shared flashcard styling
 - `public/privacy/index.html` — privacy information
 
-The website does not require accounts or have donation or payment features. Fonts are loaded from Google Fonts, with local system-font fallbacks. Flashcard progress is recorded only in browser localStorage, separately for Trilogy, A-level Biology and Human Biology. A correct response is first due the following day, then at progressively longer intervals; incorrect cards return within the active session. Self-assessment remains available because valid biological/scientific answers cannot always be graded by exact text matching.
+The website does not require accounts or have donation or payment features. Fonts are loaded from Google Fonts, with local system-font fallbacks. Pages piloting the refined visual direction (see `docs/visual-refinement/refine-v2-pilot.md`) use Source Sans 3 served from `public/assets/fonts/`. Flashcard progress is recorded only in browser localStorage, separately for Trilogy, A-level Biology and Human Biology. A correct response is first due the following day, then at progressively longer intervals; incorrect cards return within the active session. Self-assessment remains available because valid biological/scientific answers cannot always be graded by exact text matching.
 
 ## Publishing
 

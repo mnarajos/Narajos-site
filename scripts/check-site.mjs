@@ -196,7 +196,10 @@ requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Foote
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
 for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
- requireTrue(home.includes(`href="${route}">${label}</a>`),`Homepage course entrance missing: ${label}`);
+ // The card holds a decorative drawing, the exam-board line, the subject name and an arrow; its text must still read as the course label.
+ const card=home.match(new RegExp(`<a class="home-course[^"]*" href="${route}">([^]*?)</a>`));
+ const cardText=card?card[1].replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim():"";
+ requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
 requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
