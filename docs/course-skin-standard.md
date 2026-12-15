@@ -33,7 +33,7 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 - **Hint** becomes available 10 seconds after a question appears. While it waits it is greyed out; no timer, countdown or progress bar is shown.
 - After a correct answer where questions come one at a time: **Continue** or **Next question** (filled), then **Reteach**. On a one-page Learn lesson the buttons disappear after a correct answer, because the lesson carries on below.
 - **Show answer** must not become a crutch. It appears 10 seconds after **Hint** is opened, with no countdown. On a Revise or Challenge multiple-choice question it also needs two wrong attempts; on other question types a checked attempt already shows the answer. A question whose answer was shown comes back later in the set. A Learn question with no hint offers it after a wrong answer.
-- One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone.
+- One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone. One exception, asked for by the teacher on 15 December 2026: the GCSE periodic table button on a question is a small icon button (a stylised periodic table) so that it does not compete with the question; it is named "Periodic table" for screen readers and on hover.
 - The wrong-answer heading is "Not quite." in every route.
 - Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
 - "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.

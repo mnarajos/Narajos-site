@@ -32,6 +32,7 @@ The teacher chose to keep the lesson boxes of the lesson hub standard and refine
 - Source Sans 3 across the GCSE app at a 17px base. The larger-text setting keeps its ratio.
 - GCSE skin corners: panels 8px, options and controls 6px (were 14px and 12px). This applies to GCSE Learn lessons too, through the shared skin values. The Periodic table button, the settings button and the subject cards now take the skin's corners.
 - Section headings on topic pages are sentence case in ink, not small capitals in grey.
+- The periodic table button on a question is a 44px icon button showing a stylised periodic table, with no visible word, at the teacher's request. The Equations button keeps its word and loses its heavy lower border.
 - Page titles use the skin's heading font at weight 700 (was Poppins at 750 to 800).
 - Not changed: the lesson boxes, their Revise buttons and icons, every route, the subject colours, the Check bar, feedback colours, flashcards and the Dictionary (which take no course skin), and the shared narajos home and dictionary buttons in the header.
 - GCSE Learn lessons keep Poppins for now, because their stylesheets are shared with KS3.
