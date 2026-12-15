@@ -100,6 +100,19 @@ Where a question needs contextual glossary support, Hint reveals links on releva
 
 Label what each piece of Learn text asks the pupil to do. Instructions start **Start here:** and contain no questions. Predictions start **Predict:** and say which control checks them. Recall prompts start **Think back:**. Guided steps before a question start **Do this first:**. The final independent task is headed **Try it yourself**, with **Check** and **Show model answer**. Every checked question carries a visible "Question" label. The count ("Question n of m") is added only inside a frame that steps through several questions one at a time; it never appears on questions spread down a page. A check inside an optional section is labelled "Extra question". Use text labels for these, with colour only as support. See the [instructional language standard](instructional-language-standard.md).
 
+### The Learn lesson page for Years 9 to 11 (standard from 15 December 2026)
+
+The GCSE Enzymes and temperature lesson is the model. It was approved by the teacher on 15 December 2026 as good enough to be the standard, with more edits expected later. A new or reworked Learn lesson follows it. Use the `streamlined` and `sectioned` flags in `school-catchup-year9.js`.
+
+- **Opening.** The title, then the lesson question. No "Start here" line, no Take home box above the questions, no opening animation or picture, no table, and no key idea paragraph. (Older lessons keep "Start here" until they are reworked.)
+- **Sections.** One idea per section. Each has a short heading, about 50 words of plain prose, then its picture or animation, then its own question. The written explanation comes before the picture or animation. Use `teach(title, words, question)` with `after` for the picture.
+- **Questions.** One per section, and each adds something the one before did not. A second question in a section is a follow-up in the same frame, shown one at a time (`frame: true`).
+- **Wording.** Use the wording of AQA's specification, mark schemes and examiners' reports. Do not use informal scaffolds a student might repeat in an exam. Say "complementary shape", "denatured", "optimum", "kinetic energy" and "successful collisions"; do not say "gentle warming" or "killed".
+- **No disclosures for teaching.** Nothing a catching-up learner needs sits in a closed disclosure. The worked example is open, just before the final question. The only closed controls are Hint, Show the working or model answer, and the term definitions.
+- **Pictures.** A labelled picture beats an animation that has no labels. An animation follows the explanation and does not carry teaching by itself. Do not use a scene with buttons that looks interactive but does not show the change it names. Draw to the diagram standard: labels at least 18 SVG units and black, leader lines ending on the part.
+- **End.** The open worked example, the final question, the written practice, then the Take home messages once, then "What next?".
+- **Checks.** A lesson using this layout has no "Start here" line, and `scripts/check-senior-language.mjs` reads the flag.
+
 ### Sequenced activities and video
 
 Longer Learn and Challenge activities may use multiple screens to keep each stage manageable, especially on mobile. Give each stage a purposeful teaching or thinking task; do not add compulsory stages for their own sake. Make stages directly linkable with course and topic context. Back and next navigation preserve drafts and relevant context; optional immediate support remains available as described above. If progress is shown, describe steps visited or completed as such, not as mastery.

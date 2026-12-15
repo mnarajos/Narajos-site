@@ -263,7 +263,6 @@ const enzymeStages = {
 function enzymes() {
   return steps("How temperature changes enzyme activity", Object.values(enzymeStages));
 }
-export const enzymeWarming = () => steps("An enzyme at a lower and a higher temperature, both below the optimum", [enzymeStages.cool, enzymeStages.warm]);
 export const enzymeHeated = () => enzymeStages.heat[1]();
 
 // The four stages of the lock and key model, with the part names written on
