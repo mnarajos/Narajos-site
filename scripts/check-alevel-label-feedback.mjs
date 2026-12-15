@@ -9,6 +9,7 @@ const browser = await chromium.launch(!existsSync(chromium.executablePath()) && 
 try {
   for (const width of [320, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    await page.clock.install();
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
       const html = (await response.text()).replace('if(window.name==="kstest")window.__k=',
@@ -22,7 +23,9 @@ try {
         const question = await page.evaluate(([c, f]) => window.__showLabel(c, f), [concept, figure]);
         assert.equal(await page.locator('#tapres').isVisible(), false);
         if (scenario === 'reveal') {
-          await page.locator('#qhelp summary').click();
+          await page.clock.fastForward(10001);
+          await page.getByRole('button', { name: 'Hint', exact: true }).press('Enter');
+          await page.clock.fastForward(10001);
           await page.getByRole('button', { name: 'Show answer', exact: true }).click();
           const list = page.locator('#fb ol');
           assert.equal(await list.isVisible(), true);
