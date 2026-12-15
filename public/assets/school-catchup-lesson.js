@@ -358,6 +358,9 @@ function loadLesson() {
   // picture, then the key idea once. It has no "Start here" line and no Take
   // home box above the questions; the Take home messages come after them.
   const streamlined = Boolean(lesson.streamlined);
+  // A sectioned lesson shows only its title here: every picture and the few
+  // words that go with it sit in the section that teaches them.
+  const sectioned = Boolean(lesson.sectioned);
   if (streamlined) model.append(title);
   else {
     model.append(title, notice);
@@ -366,7 +369,7 @@ function loadLesson() {
     if (!senior) model.append(idea);
   }
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
-  model.append(...openingAnimations(id));
+  if (!sectioned) model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (!senior && id === "periodic-table") {
     // The full table is useful reference, but the opening task concerns the
@@ -381,9 +384,9 @@ function loadLesson() {
       visual.firstElementChild.append(reference);
     }
   }
-  if (visual) model.append(visual);
-  if (streamlined && !senior) model.append(idea);
-  if (!senior && lesson.visual) {
+  if (visual && !sectioned) model.append(visual);
+  if (streamlined && !senior && !sectioned) model.append(idea);
+  if (!senior && lesson.visual && !sectioned) {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
     box.className = "writing-data";

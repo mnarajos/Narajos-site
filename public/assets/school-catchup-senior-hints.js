@@ -53,8 +53,11 @@ export const seniorHints = {
   enzymes: {steps: [
     "A substrate fits the part of the enzyme that is shaped to hold it. What is that part called?",
     "The active site is unchanged. Think about what gentle warming does to how fast the particles move.",
-    "Heat can change the shape of the active site. Does cooling put the original shape back?"
-  ], retry: "Think about whether the substrate can still fit once the active site has a different shape."},
+    "Heat can change the shape of the active site. Can the substrate still fit once the shape has changed?",
+    "Find the highest point of the curve, then read straight down to the temperature axis.",
+    "Heat can change the shape of the active site. Does cooling put the original shape back?",
+    "Think about whether the substrate can still fit once the active site has a different shape."
+  ]},
   "ionic-conduction": {steps: [
     "A current is a flow of charge. Which particles in molten sodium chloride carry charge?",
     "Compare the ions in the solid and the molten salt. What can the ions do in each state?",

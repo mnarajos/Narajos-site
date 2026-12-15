@@ -1,6 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
+import { enzymeHeated, enzymeRateGraph, enzymeWarming } from "./school-catchup-visuals.js";
 
 const q = question;
 const guided = (hint, task) => ({...task, hint});
@@ -161,12 +162,37 @@ export const year9 = {
       ["At a suitable temperature", "Shape is complementary to the substrate", "Substrates can bind and react"],
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],
     [
-      q("Where does a substrate normally bind?", "At the enzyme’s active site", "The substrate can bind where the shapes are complementary.", "At every part of the enzyme", "On a cell wall instead"),
-      guided("Compare the active site after gentle warming and after strong heating.",
+      teach("What an enzyme does",
+        "An enzyme is a biological catalyst: it speeds up a reaction and is not used up. The substrate fits into one region of the enzyme, the active site, because their shapes are complementary.",
+        q("Where does a substrate normally bind?", "At the enzyme’s active site", "The substrate can bind where the shapes are complementary.", "At every part of the enzyme", "On a cell wall instead")),
+      {...teach("Why gentle warming speeds it up",
+        "Warming makes enzyme and substrate particles move faster. They collide more often and with more energy, so more collisions are successful. The substrate still fits the active site, so the rate of reaction rises.",
+        q("An enzyme is gently warmed. The substrate still fits its active site. Why can the reaction speed up?", "Successful collisions happen more often.",
+          "The particles move faster on average. The shape still allows enzyme–substrate complexes to form.",
+          ["The enzyme has denatured.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
+          ["Warming gives each enzyme more active sites.", "Gentle warming changes the frequency of successful collisions. It does not add active sites."])),
+        visual: enzymeWarming},
+      {...teach("Why strong heating stops it",
+        "At a high temperature the enzyme is denatured: its active site changes shape. The substrate no longer fits, so fewer enzyme–substrate complexes form and the reaction slows or stops.",
         q("Why can strong heating lower the enzyme’s activity?", "The active site changes shape and fewer substrates bind.", "This change is called denaturation.", "The enzyme is used up as a reactant.", "The heat creates more substrate.")),
-      q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme.")
-    ],
-    q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate stops being a molecule.")),
+        visual: enzymeHeated},
+      {...teach("Reading the graph",
+        "The rate of reaction rises with temperature up to the optimum temperature, where the rate is highest. Above the optimum the rate falls steeply, because the enzyme is being denatured.",
+        q("At which temperature is the rate of reaction highest on this graph?", "40 °C", "The curve reaches its peak at 40 °C. This is the optimum temperature.",
+          ["20 °C", "The rate is still rising at 20 °C. The peak is further right."],
+          ["60 °C", "At 60 °C the rate has fallen to about zero because the enzyme is denatured."])),
+        visual: enzymeRateGraph},
+      teach("Denaturing cannot be undone",
+        "Once the active site has changed shape, cooling does not usually bring the original shape back. The substrate still cannot bind, so the enzyme stays inactive.",
+        q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme.")),
+      {...teach("Put it together",
+        "Warming changes how often particles collide. Heat and pH can change the shape of the active site. Use that difference to decide what has changed.",
+        q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate changes into an enzyme."),),
+        worked: {title: "Separate collision effects from shape changes", lines: [
+          "When cool, enzyme and substrate particles move more slowly and collide successfully less often.",
+          "Gentle warming can increase successful collisions while the same substrate still fits.",
+          "Strong heating can denature the enzyme. The active site changes, so fewer enzyme–substrate complexes form."]}}
+    ]),
 
   "ionic-conduction": lesson("C2", "Ionic compounds and conductivity",
     "What changes about a salt when it melts and starts to conduct electricity?",
@@ -200,11 +226,10 @@ export const year9 = {
     q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
 };
 
-// Enzymes is the sample for the streamlined lesson layout: the three questions
-// share one frame that shows one question at a time.
+// Enzymes is the sample for the sectioned lesson layout: six short sections,
+// each with its picture, its few words and its own question.
 year9.enzymes.streamlined = true;
-year9.enzymes.steps[1].frame = true;
-year9.enzymes.steps[2].frame = true;
+year9.enzymes.sectioned = true;
 
 applyYear9Scaffolds(year9);
 applyNotices(year9);
