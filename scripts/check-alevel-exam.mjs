@@ -22,7 +22,8 @@ export async function checkExistingRoutes(browser, base) {
       assert(await page.locator("html").evaluate(el => el.classList.contains("big")));
       await route("exam");
       await main.getByRole("heading", { name: "Exam Skills", exact: true }).waitFor();
-      assert.equal(await main.locator(".al-catalogue-row").count(), 17);
+      assert.equal(await main.locator(".al-catalogue-row").count(), 21);
+      assert.equal(await main.locator('.al-catalogue-row[href="#exam-essaywriting"]').count(),1,'global Exam Skills includes Paper 3 essay writing');
       await route("lesson-a1-monopoly");
       await main.locator(".ltop").waitFor();
       const size = await main.getByRole("progressbar", { name: "Lesson progress" }).getAttribute("aria-valuemax");
@@ -163,8 +164,12 @@ export async function checkALevelExam(browser, base) {
         }
         if (family.id === "dihybrid" && i === 1)
           assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
-        if (family.id === "dihybrid" && i === 4)
-          assert.equal(await art.getByText("RRYY", { exact: true }).count(), 1);
+        // The full 16-box square is no longer drawn for the learner: this step has no figure and the check is the build-it square.
+        if (family.id === "dihybrid" && i === 4) {
+          assert.equal(await art.locator("figure").count(), 0);
+          assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
+          assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);
+        }
         if (family.id === "dihybrid" && i === 6) {
           const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
           assert(await testCross.isVisible());
@@ -395,10 +400,9 @@ export async function checkALevelExam(browser, base) {
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
     await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
-    assert.match(await page.locator(".al-practice").innerText(), /In an unlinked AaBb × aabb test cross, what fraction is expected to be aabb/);
+    assert.match(await page.locator(".al-practice").innerText(), /In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
-    await page.locator(".al-practice-help > summary").click();
-    await page.getByText("Review the worked example", { exact: true }).press("Enter");
+    await page.getByText("Show an example", { exact: true }).press("Enter");
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
@@ -449,13 +453,13 @@ export async function checkALevelExam(browser, base) {
       ["scientific drawing", "exam-drawings"], ["mark schemes", "exam-points"], ["cardiac pressure", "catchup-a3-heart"],
       ["heart valves", "catchup-a3-heart"], ["disinhibition", "exam-causal"], ["enzyme inhibition", "exam-causal"],
       ["unfamiliar context", "exam-causal"], ["causal reasoning", "exam-causal"], ["dihybrid cross", "catchup-a7-dihybrid"],
-      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "catchup-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
+      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "theory-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
     ]) {
       await finder.getByRole("searchbox").fill(query);
       assert.equal(await finder.locator('a[href="#' + route + '"]').count(), 1, query);
     }
     await finder.getByRole("searchbox").fill("dihybrid cross");
-    assert(await finder.getByRole("link", { name: /Resume: Dihybrid/ }).isVisible());
+    assert(await finder.getByRole("link", { name: /^Practise/ }).first().isVisible());
     // Every original drawing appears in the rotating short sets and accepts its authored category combination.
     const seen = new Set();
     for (let round = 0; round < bank.length; round++) {
@@ -663,14 +667,12 @@ export async function checkALevelExam(browser, base) {
     await page.goto(base + "/alevel/#lesson-a2-mitosis");
     const originalQuestion = page.locator("#qf fieldset.q > legend").first();
     const originalPrompt = await originalQuestion.innerText();
-    assert.equal(await page.locator("#qhelp").getAttribute("open"), null);
-    await page.locator("#qhelp > summary").press("Enter");
     assert(await page.locator("#hint").isDisabled());
     await page.clock.fastForward(10000);
     await page.locator("#hint").click();
     assert(await page.locator("#hintbox").isVisible());
     await page.getByRole("button", { name: "Show answer", exact: true }).click();
-    assert(await page.locator("#qhelp").isHidden());
+    assert(await page.locator("#hint").isHidden());
     await page.clock.resume();
     const offer = page.locator("#qf #fb button.al-question-skill");
     await offer.press("Enter");

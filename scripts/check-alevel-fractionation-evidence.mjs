@@ -30,12 +30,14 @@ try{
   try{
    await page.goto(app+'#topic-a2');
    const card=page.locator('.concept').filter({has:page.locator('h3 a[href="#catchup-a2-fract"]')});
-   assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),'#challenge-a2-fract');
-   assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fractionation-evidence/');
+   // Lesson hub: the row names what else the lesson has; the links are on the lesson page.
+   assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a2-fract');
+   {const hints=await card.locator('.lesson-icon .sr-only').allTextContents();assert(hints.includes('Independent Practice')&&hints.at(-1)==='Challenge');}
    await page.goto(app+'#catchup-a2-fract');
+   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fractionation-evidence/');
    assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).getAttribute('href'),'#challenge-a2-fract');
    assert(!/in development/i.test(await page.getByRole('navigation',{name:'Learning routes'}).innerText()));
-   assert(await page.getByRole('link',{name:/Independent Practice/}).isVisible());
+   assert(await page.getByRole('link',{name:/Independent Practice/}).first().isVisible());
    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
    await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
    assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Challenge');
@@ -62,7 +64,9 @@ try{
    await verifyTableFits(page,'#fractionation-pilot .fraction-table-scroll',`Challenge ${width}`);
    await audit(page,'#fractionation-pilot',`Challenge table ${width}`);
    await pilot.getByRole('radio',{name:'Pellet B'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/A is 12.*B is 8/is);
+   const enrichmentRetry=await pilot.locator('.osm-feedback').innerText();
+   assert.match(enrichmentRetry,/Which value in the mitochondrial-marker row is greater/i);
+   assert.doesNotMatch(enrichmentRetry,/A is 12|B is 8|Pellet A/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.getByRole('radio',{name:'Pellet A'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/12 U mg⁻¹.*8 U mg⁻¹.*does not establish purity/is);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
@@ -70,7 +74,10 @@ try{
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-viewport-${width}.png`});
    await pilot.getByRole('link',{name:/Continue: Calculate recovered activity/}).press('Enter');
    await pilot.getByRole('heading',{name:'Calculate recovered activity'}).waitFor();
-   await pilot.locator('#osmosis-answer').fill('8');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/8 U mg⁻¹.*8 mg/is);
+   await pilot.locator('#osmosis-answer').fill('8');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+   const recoveryRetry=await pilot.locator('.osm-feedback').innerText();
+   assert.match(recoveryRetry,/activity per mg of protein relate to the total protein/i);
+   assert.doesNotMatch(recoveryRetry,/8 U mg⁻¹|8 mg|64 U/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('64');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/64 U.*48 U/is);
    await pilot.getByRole('link',{name:/Back: Compare enrichment/}).press('Enter');
    await pilot.getByRole('heading',{name:'Compare enrichment'}).waitFor();
@@ -173,7 +180,16 @@ try{
      const reason=page.locator('#qf input[name="b"][value="0"]');await reason.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
     }
     const feedback=await page.locator('#fb').innerText();
-    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);assert.match(feedback,/swell and may burst/i);
+    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);
+    if(correct||hash==='fract')assert.match(feedback,/swell and may burst/i);
+    else{
+     // A wrong multiple-choice answer conceals the correct option; the explanation follows a corrected attempt.
+     assert.doesNotMatch(feedback,/swell and may burst/i);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+     await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+     assert(await first.isChecked(),'Try again keeps the earlier choice');
+     const second=page.locator('#qf input[name="a"][value="0"]');await second.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
+     assert.match(await page.locator('#fb').innerText(),/swell and may burst/i);
+    }
     if(correct){
      const last=page.locator('#qf label.opt:visible').last();await last.scrollIntoViewIfNeeded();
      assert(await last.evaluate(el=>{const r=el.getBoundingClientRect(),y=Math.max(0,Math.min(innerHeight-1,r.top+r.height/2));return el.contains(document.elementFromPoint(r.left+r.width/2,y));}),`${hash}: checked choice is not covered`);

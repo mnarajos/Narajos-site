@@ -338,9 +338,7 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.locator("details.gcse-teaching > summary").click();
- await pilotPage.locator("details.gcse-teaching")
-  .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
+ await pilotPage.locator('li.hub-row[data-lesson="b3-vaccination"] a.hub-row-title').click();
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
@@ -549,14 +547,17 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
- // Show answer needs one checked attempt as well as Hint, so make a wrong attempt first.
- for(let attempt=0;attempt<8;attempt++){
-  await desktop.locator('input[name="kchoice"]').last().check();
-  await desktop.getByRole("button",{name:"Check",exact:true}).click();
-  const again=desktop.getByRole("button",{name:"Try again",exact:true});
-  if(await again.count()){await again.click();break;}
-  await desktop.locator('[data-k-action="next"]').click();
- }
+ // Make a guaranteed wrong attempt: option order is shuffled, so the last option
+ // can be correct and repeated guesses can advance into a numeric-only level.
+ const unitsTask=await desktop.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));
+  const g=s.generated[s.index];return window.KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+ });
+ assert.equal(unitsTask.type,"single");
+ const wrongUnitsChoice=(unitsTask.correct+1)%unitsTask.options.length;
+ await desktop.locator('input[name="kchoice"][value="'+wrongUnitsChoice+'"]').check();
+ await desktop.getByRole("button",{name:"Check",exact:true}).click();
+ await desktop.getByRole("button",{name:"Try again",exact:true}).click();
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");
@@ -1199,13 +1200,13 @@ try{
  await navPage.getByRole("radio",{name:"Foundation only",exact:true}).check();
  const query=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await query.fill("osmosis");
- const exactOsmosis=navPage.getByRole("link",{name:"Practise questions: Osmosis (part 1)",exact:true});
+ const exactOsmosis=navPage.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true});
  await exactOsmosis.click();
  await navPage.waitForURL("**/#lesson-b1-osmosis");
  await navPage.locator(".ltop").waitFor();
  await navPage.goto(base+"/gcse/");
  await query.fill("amylase");
- const biologyResult=navPage.getByRole("link",{name:"Learn and practise: Organisation",exact:true});
+ const biologyResult=navPage.getByRole("link",{name:"Browse topic: Organisation",exact:true});
  await biologyResult.click();
  await navPage.getByRole("heading",{name:/Organisation/,level:1}).waitFor();
  await navPage.goto(base+"/gcse/");
@@ -1215,13 +1216,13 @@ try{
  await navPage.goto(base+"/alevel/");
  const advancedSearch=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await advancedSearch.fill("osmosis");
- const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#catchup-a2-osmosis"]');
+ const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#theory-a2-osmosis"]');
  await advancedOsmosis.click();
  await navPage.getByRole("heading",{name:/^Osmosis and water potential/,level:1}).waitFor();
  await navPage.goto(base+"/human-biology/");
- await navPage.getByLabel("Subject or unit").selectOption("f171");
  await navPage.getByRole("searchbox",{name:"Topic or keyword"}).fill("casts");
- const castQuestion=navPage.getByRole("link",{name:/Practise: Compare plaster/});
+ await navPage.locator('[data-finder-chips] [data-group="f171"]').click();
+ const castQuestion=navPage.getByRole("link",{name:/Challenge: Compare plaster/});
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
@@ -1993,7 +1994,7 @@ try{
  await screen(navPage,"diagram-practice-mobile");
 
  await desktop.goto(base+"/diagram-practice/#iv-circuit");
- await desktop.waitForURL(/\/gcse\/\?activity=iv-circuit#topic-p2/);
+ await desktop.waitForURL(/\/science-catch-up\/lesson\/\?topic=current-potential-difference&from=gcse#activity-iv-circuit/);
  const circuit=desktop.locator('diagram-practice[topic="iv-circuit"] .dp-question').first();
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
@@ -2010,7 +2011,7 @@ try{
 
  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await touch.goto(base+"/diagram-practice/#electrolysis");
- await touch.waitForURL(/\/gcse\/\?activity=electrolysis#topic-c4/);
+ await touch.waitForURL(/\/science-catch-up\/lesson\/\?topic=salt-electrolysis&from=gcse#activity-electrolysis/);
  const touchLabels=touch.locator('diagram-practice[topic="electrolysis"] .dp-question').first();
  await touchLabels.locator("summary").tap();
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
@@ -2040,8 +2041,8 @@ try{
  await breath.getByRole("button",{name:"Breathing in",exact:true}).click();
  assert.equal(await breath.getByRole("button",{name:"Breathing in",exact:true}).getAttribute("aria-pressed"),"true");
 
- await navPage.goto(base+"/gcse/#topic-b6");
- await navPage.getByText("Inheritance grids · Diagram and questions",{exact:true}).click();
+ await navPage.goto(base+"/science-catch-up/lesson/?topic=inheritance-cross&from=gcse");
+ await navPage.locator('diagram-practice[topic="inheritance"]').waitFor();
  const grid=navPage.locator('diagram-practice[topic="inheritance"]');
  await grid.getByText("Match each description to its homozygous outcome.",{exact:true}).click();
  const gridQuestion=grid.locator(".dp-question[open]");

@@ -282,7 +282,9 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .question-help{margin-top:.25rem}.question-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
 .question-help summary::before{content:"▸";margin-right:.45rem}.question-help[open] summary::before{content:"▾"}
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.actions .help-hint:disabled{opacity:.65;cursor:default}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
+.actions .help-hint:disabled{opacity:.65;cursor:default}
+/* One tidy row: Check (or Try again) full width, then Hint, Reteach and Show answer side by side. */
+.actions:has(#hint){display:flex;flex-wrap:wrap;gap:.5rem}.actions:has(#hint)>#act,.actions:has(#hint)>#continue-help{flex:1 1 100%}.actions:has(#hint)>.help-hint{flex:1 1 0;min-width:6.5rem;padding-inline:.5rem;text-align:center}.actions:has(#hint)>[hidden]{display:none}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
 
 .dcopts .dcsvg,.gopts .gsk{max-height:min(190px,24vh);width:auto;max-width:100%;margin:0 auto}
 .gopts.dcopts.wide .dcsvg{max-height:min(130px,15vh)}
@@ -359,7 +361,7 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 .snd{color:var(--muted);border-radius:12px}.snd svg{display:block}
 .hintic{border-width:1px}
 .opt{border-width:1px;border-radius:.55rem}
-.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .btn.primary.big{min-height:56px;font-size:1.1rem;letter-spacing:.02em}
 .fb{border-radius:18px}
 .ptile,.tile,.chip{border-width:1px}
@@ -382,15 +384,11 @@ dialog.resdlg>table,dialog.resdlg>p,dialog.resdlg>.pt-wrap,dialog.resdlg>#pt-zoo
 table.pt{border-collapse:separate;border-spacing:2px;font-size:.7rem}table.pt th{font-weight:700;color:var(--muted);text-align:center;padding:0 2px}
 .pt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:52px;padding:1px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;line-height:1.05}
 .pt-cell.tm{background:var(--card)}.pt-cell .pt-sym{font-size:1rem;font-weight:800}.pt-cell .pt-ar,.pt-cell .pt-z{font-size:.62rem;color:var(--muted)}
-.pt-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:8px;background:var(--card);line-height:1.15}
-.pt-tile .pt-sym{font-size:1.9rem;font-weight:800}.pt-tile .pt-ar,.pt-tile .pt-z{font-size:.95rem}.pt-tile .pt-name{font-size:.8rem;color:var(--muted)}
-.pt-tile.big{float:left;margin:0 .8rem .4rem 0}#pt-zoom::after{content:"";display:block;clear:both}
+#pt-zoom::after{content:"";display:block;clear:both}
 table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;font-weight:600;padding:.35rem .8rem .35rem 0;border-bottom:1px solid var(--line);font-size:.92rem}table.eqs-t td{padding:.35rem 0;border-bottom:1px solid var(--line)}
 
 /* dot and cross diagrams */
 .cssym{display:block;width:min(260px,75%);height:auto;margin:.4rem auto;color:var(--ink)}
-.dcsvg{display:block;width:100%;height:auto;max-height:190px}.dc-shell{fill:none;stroke:var(--muted);stroke-width:1.4}.dc-nuc{fill:var(--acc-soft);stroke:var(--ink);stroke-width:1.2}
-.dc-sym{font:800 13px system-ui,sans-serif;fill:var(--ink)}.dc-x{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.dc-o{fill:var(--ink)}.dc-br{fill:none;stroke:var(--ink);stroke-width:2}.dc-ch{font:800 14px system-ui,sans-serif;fill:var(--ink)}
 .dcopts .opt{min-height:120px;justify-content:center}.dcopts.wide{grid-template-columns:1fr}.dcopts.wide .dcsvg{max-height:130px}
 
 /* dot and cross builder */
@@ -408,10 +406,6 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 .dgap.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.dgap.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
 .dgap:disabled,.wchip:disabled{cursor:default;opacity:1}
 .memaid{border-left:4px solid #c9a227;background:color-mix(in srgb,#c9a227 10%,var(--card));border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}.memaid .rt-h{margin:0 0 .2rem;font-weight:700}.memaid p{margin:.2rem 0}
-.dx-top{display:flex;gap:.8rem;align-items:center;margin:.3rem 0 .6rem}.dx-tiles{display:flex;flex-direction:column;gap:.4rem}.dx-top .pt-tile.big{float:none;margin:0;flex:none}.dx-pic{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center}.dx-pic .dcsvg{max-height:210px}
-.dx-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0;border:0;padding:0}.dx-l{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
-.dx-shell{display:flex;align-items:center;gap:.5rem;padding:.35rem .6rem;margin:.35rem 0;border:2px solid var(--line);border-radius:12px;background:var(--card)}.dx-shell span{flex:1}.dx-shell .btn{min-width:48px;padding:.3rem .6rem;font-size:1.2rem}
-.dx-chk{display:flex;align-items:center;gap:.5rem;font-weight:600;min-height:44px}.dx-chk input{width:22px;height:22px}.dx-ch{display:flex;flex-wrap:wrap;gap:.4rem}.dx-ans{max-width:220px}
 
 /* skills page sections */
 .skgroup{margin:.4rem 0 1rem}.skgroup h3{font-size:1rem;margin:.2rem 0 .45rem;color:var(--muted)}.sksec{background:var(--card);border-radius:18px;padding:.6rem 1rem .2rem;margin:.8rem 0}
@@ -465,6 +459,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/gcse-course-href.js"></script>
 <script src="/assets/topic-finder.js"></script>
 <link rel="stylesheet" href="/assets/learning-publication.css">
+<link rel="stylesheet" href="/assets/cross-builder.css">
 <link rel="stylesheet" href="/gcse/course-navigation.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
@@ -472,6 +467,10 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script defer src="/assets/lesson-animation.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
+<link rel="stylesheet" href="/gcse/lesson-hub.css">
+<link rel="stylesheet" href="/gcse/dotx.css">
+<script src="/gcse/dotx.js"></script>
+<script src="/gcse/lesson-extras.js"></script>
 </head>
 <body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -514,6 +513,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/vocabulary-courses.js"></script>
 <script src="/assets/science-answer.js"></script>
 <script src="/assets/learning-feedback.js"></script>
+<script src="/alevel/cross-builder.js"></script>
 <script src="/assets/spaced-review.js"></script>
 <script src="/gcse/cards-biology.js"></script>
 <script src="/gcse/cards-chemistry.js"></script>
@@ -862,7 +862,7 @@ DATA.c1={
    {"t":"mcq","tier":"H","q":"Ordering elements by atomic weight sometimes put them in the wrong group. What later explained this?","opts":["The discovery of isotopes","The discovery of the electron","The plum pudding model","The discovery of the noble gases"],"a":0,"fb":[null,"Electrons explain bonding, not why atomic weights were out of order.","This model is about the structure of the atom, not the order of elements.","Discovering new elements does not explain the order of existing ones."],"why":"Isotopes mean an element’s relative atomic mass can be higher than the next element’s, even though it has fewer protons."}
   ]},
 
- {id:"metals",st:1,title:"Metals and non-metals",spec:"5.1.2.3",needs:["ptable"],key:["Most elements are <b>metals</b>. Metals are on the <b>left</b> and towards the <b>bottom</b> of the periodic table. Non-metals are on the right and towards the top.","Elements that react to form <b>positive ions</b> are metals. Elements that do not form positive ions are non-metals.","Metal atoms lose their outer electrons to form positive ions."],gate:"Metal or non-metal decides what type of bonding happens in topic 5.2.",
+ {id:"metals",st:1,title:"Metals and non-metals",spec:"5.1.2.3",needs:["ptable"],key:["Most elements are <b>metals</b>. Metals are on the <b>left</b> and towards the <b>bottom</b> of the periodic table. Non-metals are on the right and towards the top.","Elements that react to form <b>positive ions</b> are metals. Elements that do not form positive ions are non-metals.","Metal atoms lose their outer electrons to form positive ions."],gate:"Metal or non-metal decides what type of bonding happens in Topic C2.",
   qs:[
    {"t":"mcq","tier":"F","q":"Where are metals found in the periodic table?","opts":["On the left and towards the bottom","On the right and towards the top","In Groups 1 and 2","Across the middle rows of the table"],"a":0,"fb":[null,"That is where the non-metals are.","Most metals are outside Groups 1 and 2 – for example iron and copper.","Metals fill the left and bottom of the table, not a few middle rows."],"why":"Most elements are metals, and they fill the left and bottom of the table."},
    {"t":"mcq","tier":"F","q":"What type of ion do metals form?","opts":["Positive ions","Negative ions","Both positive and negative ions","Shared pairs of electrons"],"a":0,"fb":[null,"Non-metals can form negative ions; metals form positive ions.","Metals lose electrons, so they form only positive ions.","Shared pairs are covalent bonds, formed between non-metals."],"why":"Elements that react to form positive ions are metals."},
@@ -884,7 +884,7 @@ DATA.c1={
    {"t":"mcq","tier":"H","q":"Which statement describes the trend in boiling points down Group 0?","opts":["Boiling point increases as relative atomic mass increases","Boiling point decreases as relative atomic mass increases","Boiling point increases as reactivity increases","Boiling point stays about the same all the way down the group"],"a":0,"fb":[null,"Boiling points go up, not down.","Noble gases are all unreactive, so reactivity doesn’t explain the trend.","Boiling points change a lot, from helium to radon."],"why":"Heavier noble gases have higher boiling points."}
   ]},
 
- {id:"g1",st:2,title:"Group 1: the alkali metals",spec:"5.1.2.5",needs:["ptable"],key:["Group 1 metals are the <b>alkali metals</b>. They have <b>one electron</b> in their outer shell.","With <b>water</b>: metal + water → metal <b>hydroxide</b> + <b>hydrogen</b>. With <b>oxygen</b>: a metal oxide. With <b>chlorine</b>: a metal chloride.","<b>Reactivity increases</b> going down the group: lithium < sodium < potassium. The outer electron is further from the nucleus, so it is lost more easily."],gate:"Explaining reactivity by distance of the outer electron from the nucleus comes up again in Group 7 and in topic 5.4.",
+ {id:"g1",st:2,title:"Group 1: the alkali metals",spec:"5.1.2.5",needs:["ptable"],key:["Group 1 metals are the <b>alkali metals</b>. They have <b>one electron</b> in their outer shell.","With <b>water</b>: metal + water → metal <b>hydroxide</b> + <b>hydrogen</b>. With <b>oxygen</b>: a metal oxide. With <b>chlorine</b>: a metal chloride.","<b>Reactivity increases</b> going down the group: lithium < sodium < potassium. The outer electron is further from the nucleus, so it is lost more easily."],gate:"Explaining reactivity by distance of the outer electron from the nucleus comes up again in Group 7 and in Topic C4.",
   qs:[
    {"t":"mcq","tier":"F","q":"What are the products when sodium reacts with water?","opts":["Sodium hydroxide and hydrogen","Sodium oxide and hydrogen","Sodium hydroxide and oxygen","Sodium chloride and water"],"a":0,"fb":[null,"Sodium oxide forms when sodium reacts with oxygen.","The gas made is hydrogen, not oxygen.","Sodium chloride forms when sodium reacts with chlorine."],"why":"Alkali metal + water → metal hydroxide + hydrogen."},
    {"t":"mcq","tier":"F","fixed":true,"q":"Which of these Group 1 metals reacts most vigorously with water?","opts":["Lithium","Sodium","Potassium","Sodium and potassium equally"],"a":2,"fb":["Lithium is the least reactive of these – it is highest in the group.","Sodium is more reactive than lithium but less than potassium.",null,"Potassium is below sodium, so it is more reactive."],"why":"Reactivity increases down the group, and potassium is lowest of the three."},
@@ -899,7 +899,7 @@ DATA.c1={
    {"t":"short","tier":"H","q":"Explain why the Group 1 metals become more reactive going down the group.","marks":["They all have one electron in the outer shell, which is lost when they react","Going down the group, the atoms have more shells (are larger)","The outer electron is further from the nucleus","There is more shielding from the inner shells of electrons","So the attraction between the nucleus and the outer electron is weaker","So the outer electron is lost more easily"]}
   ]},
 
- {id:"g7",st:2,title:"Group 7: the halogens",spec:"5.1.2.6",needs:["ptable"],key:["Group 7 elements are the <b>halogens</b>. They have <b>seven electrons</b> in their outer shell. They are non-metals and exist as molecules made of <b>pairs of atoms</b>, such as Cl_2.","Going down the group, relative molecular mass, melting point and boiling point <b>increase</b>.","<b>Reactivity decreases</b> going down the group, because the outer shell is further from the nucleus, so it is harder to gain an electron.","A more reactive halogen <b>displaces</b> a less reactive halogen from an aqueous solution of its salt.","HT only: for example, Cl_2 + 2Br^- → 2Cl^- + Br_2."],gate:"Displacement uses the reactivity trend to predict reactions – the same reasoning returns in topic 5.4.",
+ {id:"g7",st:2,title:"Group 7: the halogens",spec:"5.1.2.6",needs:["ptable"],key:["Group 7 elements are the <b>halogens</b>. They have <b>seven electrons</b> in their outer shell. They are non-metals and exist as molecules made of <b>pairs of atoms</b>, such as Cl_2.","Going down the group, relative molecular mass, melting point and boiling point <b>increase</b>.","<b>Reactivity decreases</b> going down the group, because the outer shell is further from the nucleus, so it is harder to gain an electron.","A more reactive halogen <b>displaces</b> a less reactive halogen from an aqueous solution of its salt.","HT only: for example, Cl_2 + 2Br^- → 2Cl^- + Br_2."],gate:"Displacement uses the reactivity trend to predict reactions – the same reasoning returns in Topic C4.",
   qs:[
    {"t":"mcq","tier":"F","q":"How do halogens exist as elements?","opts":["As molecules made of pairs of atoms","As separate atoms that are not bonded","As positively charged ions in a lattice","As giant covalent structures"],"a":0,"fb":[null,"Single atoms is how noble gases exist.","Halogens are non-metals and form negative ions, not positive ones.","Halogens form small molecules, not giant structures."],"why":"Halogens form diatomic molecules, such as F_2, Cl_2, Br_2 and I_2."},
    {"t":"mcq","tier":"F","fixed":true,"q":"Which halogen is the most reactive?","opts":["Fluorine","Chlorine","Bromine","Iodine"],"a":0,"fb":[null,"Chlorine is below fluorine, so it is less reactive.","Bromine is lower in the group, so it is less reactive.","Iodine is the least reactive of these."],"why":"Reactivity decreases down Group 7, so fluorine, at the top, is the most reactive."},
@@ -1004,7 +1004,7 @@ DATA.p1={
   qs:[
     {"t":"mcq","tier":"F","q":"Required practical: the student’s value for the specific heat capacity of aluminium is always higher than the true value, because energy is transferred to the surroundings. This is…","opts":["A systematic error","A random error","A zero error","An anomalous result"],"a":0,"fb":[null,"A random error would give values both above and below the true value.","A zero error is a reading when the true value is zero.","Every value is too high, not just one."],"why":"Every value is shifted the same way: a systematic error. Insulating the block reduces it.","mt":[null,"Mixed up","Mixed up","Mixed up"]},
     {"t":"two","tier":"F","q":"Required practical: the joulemeter shows 50 J before the power supply is switched on. What type of error is this?","opts":["Zero error","Random error","An anomalous result"],"a":0,"q2":"What should the student do?","opts2":["Reset the joulemeter to zero before starting","Take more readings and calculate a mean","Use a joulemeter that has a lower resolution","Leave out the largest of the readings at the end"],"a2":0,"why":"A reading when the true value is zero is a zero error. Reset the meter, or take 50 J away from the reading.","mt":[null,"Mixed up","Mixed up"],"mt2":[null,"Wrong idea","Wrong idea","Wrong idea"]},
-   {"t":"mcq","tier":"F","q":"What is specific heat capacity?","opts":["The energy needed to raise the temperature of 1 kg by 1 °C","The energy needed to melt 1 kg of the substance completely","The energy needed to raise the temperature of 1 g by 100 °C","The total energy stored in 1 kg of the substance"],"a":0,"fb":[null,"That is specific latent heat (topic 6.3).","Specific heat capacity is per kilogram, per degree.","Specific heat capacity is about a temperature change, not the total energy stored."],"why":"Specific heat capacity is per kg, per °C."},
+   {"t":"mcq","tier":"F","q":"What is specific heat capacity?","opts":["The energy needed to raise the temperature of 1 kg by 1 °C","The energy needed to melt 1 kg of the substance completely","The energy needed to raise the temperature of 1 g by 100 °C","The total energy stored in 1 kg of the substance"],"a":0,"fb":[null,"That is specific latent heat (Topic P3).","Specific heat capacity is per kilogram, per degree.","Specific heat capacity is about a temperature change, not the total energy stored."],"why":"Specific heat capacity is per kg, per °C."},
    {"t":"num","tier":"F","q":"2 kg of water is heated by 10 °C. The specific heat capacity of water is 4200 J/kg °C. Calculate the energy transferred.","a":84000,"unit":"J","why":"2 × 4200 × 10 = 84 000 J.","alt":"shcwater"},
    {"t":"num","tier":"F","fig":"shcGraph","q":"The graph shows the temperature of a metal block as it is heated. What was the temperature rise in the first 400 s?","a":20,"unit":"°C","why":"It starts at 20 °C and reaches 40 °C at 400 s: 40 − 20 = 20 °C."},
    {"t":"mcq","tier":"F","q":"In the practical, why is the metal block wrapped in insulation?","opts":["To reduce energy lost to the surroundings","To make the block heat up more slowly","To stop the thermometer breaking","To increase the block’s specific heat capacity"],"a":0,"fb":[null,"Insulation helps the block heat up faster, as less energy escapes.","Insulation is not there to protect the thermometer.","Specific heat capacity is a property of the material – insulation can’t change it."],"why":"Less energy lost means the energy supplied is closer to the energy the block actually gains."},
@@ -1181,7 +1181,7 @@ DATA.c2={
    {"t":"sort","tier":"F","q":"Sort each property: metals only, ionic compounds only, or both?","venn":["Metallic","Ionic"],"items":[["High melting point",1],["Giant structure",1],["Conducts when molten",1],["Conducts when solid",0],["Delocalised electrons",0],["Conducts when dissolved in water",2],["Oppositely charged ions",2]],"why":"Both are giant structures with strong bonding, so both have high melting points and conduct when molten. Only metals conduct when solid, because of their delocalised electrons. Ionic compounds are made of oppositely charged ions, which can move only when melted or dissolved."}
   ]},
 
- {id:"ioniccmp",st:3,title:"Properties of ionic compounds",spec:"5.2.1.3 · 5.2.2.3",needs:["ionic"],key:["An ionic compound is a <b>giant structure of ions</b> (a lattice), held together by <b>strong electrostatic forces</b> between oppositely charged ions, acting in all directions.","<b>High melting and boiling points</b>: large amounts of energy are needed to break the many strong bonds.","They <b>conduct electricity when melted or dissolved</b> in water, because the ions are free to move and carry charge. As solids, the ions are fixed, so they don’t conduct.","Work out the formula from the charges: Mg^2+ and Cl^- give MgCl_2."],gate:"Ions being free to move when molten or dissolved is the basis of electrolysis in topic 5.4.",
+ {id:"ioniccmp",st:3,title:"Properties of ionic compounds",spec:"5.2.1.3 · 5.2.2.3",needs:["ionic"],key:["An ionic compound is a <b>giant structure of ions</b> (a lattice), held together by <b>strong electrostatic forces</b> between oppositely charged ions, acting in all directions.","<b>High melting and boiling points</b>: large amounts of energy are needed to break the many strong bonds.","They <b>conduct electricity when melted or dissolved</b> in water, because the ions are free to move and carry charge. As solids, the ions are fixed, so they don’t conduct.","Work out the formula from the charges: Mg^2+ and Cl^- give MgCl_2."],gate:"Ions being free to move when molten or dissolved is the basis of electrolysis in Topic C4.",
   qs:[
    {"t":"mcq","tier":"F","q":"In simple words, why does sodium chloride have a high melting point?","opts":["Lots of energy is needed to overcome strong forces between ions","Its molecules are very large, so they are very hard to separate","Weak forces between its molecules must be overcome","Its delocalised electrons hold the atoms very tightly together"],"a":0,"fb":[null,"Sodium chloride is not made of molecules – it is a giant lattice of ions.","Weak intermolecular forces would mean a low melting point.","Delocalised electrons are found in metals."],"why":"In simple words: lots of energy is needed to overcome strong forces between ions. The next question asks for the exam wording."},
    {"t":"mcq","tier":"F","q":"Now in exam wording. Why does sodium chloride have a high melting point?","opts":["Large amounts of energy are needed to break the many strong bonds","Its molecules are very large, so they are very hard to separate","Weak forces between its molecules must be overcome","Its delocalised electrons hold the atoms very tightly together"],"a":0,"fb":[null,"Sodium chloride is not made of molecules – it is a giant lattice of ions.","Weak intermolecular forces would mean a low melting point.","Delocalised electrons are found in metals."],"why":"Simple wording: ‘Lots of energy is needed to overcome strong forces between ions’. Exam wording: ‘Large amounts of energy are needed to break the many strong bonds’. Strong electrostatic forces act in all directions throughout the giant lattice."},
@@ -2212,7 +2212,9 @@ DATA.b6={
    {"t":"mcq","tier":"H","q":"Why do genetic crosses give a probability, not a certain result?","opts":["Which gametes fuse at fertilisation is random","The alleles change during fertilisation","Dominant alleles are passed on more often","The environment decides which alleles are inherited"],"a":0,"fb":[null,"Alleles do not change at fertilisation.","Each allele has an equal chance of being passed on.","The environment does not choose alleles."],"why":"Each fertilisation is an independent, random event."},
    {"t":"mcq","tier":"F","q":"In a model of mouse fur colour, one gene has alleles B and b. Which statement about these alleles is correct?","opts":["B and b are different forms of the same gene","Each allele is a separate chromosome in the nucleus","The fur-colour gene is made up of several chromosomes","A mouse inherits only one copy of this gene in total"],"a":0,"fb":[null,"A chromosome carries many genes. B and b are versions of one gene.","This gene is a section of DNA on a chromosome.","In this model, a mouse inherits one copy from each parent."],"mt":[null,"Mixed up","Mixed up","Wrong idea"],"why":"In this model, B and b are alternative forms of the same gene. A mouse inherits one allele from each parent.","seq":"gen"},
    {"t":"mcq","tier":"HT","q":"In a mouse-fur model, black fur (B) is dominant to white fur (b). Two Bb mice are crossed. What is the probability that an offspring has white fur?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":0,"fb":[null,"Two of the four boxes are Bb. These mice have black fur.","Three of the four boxes give black fur. The question asks about white fur.","Only the bb box gives white fur."],"mt":[null,"Off the question","Off the question","Wrong idea"],"why":"The equally likely outcomes are BB, Bb, Bb and bb. Only bb gives white fur, so the probability for each offspring is 1/4 = 0.25 = 25%.","fixed":true,"seq":"gen"},
-   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"}
+   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"},
+   {"t":"square","tier":"F","q":"Two heterozygous mice (Bb × Bb) are crossed. B is the dominant allele for black fur. b is the recessive allele for white fur. Two boxes of the Punnett square are already filled in. Complete the other two boxes.","genes":["Bb"],"top":["B","b"],"side":["B","b"],"given":[[0,0],[1,1]],"caption":"Cross between two heterozygous mice (Bb × Bb). The gametes are along the top and down the side.","why":"Each box takes one allele from the gamete at the top and one from the gamete at the side. The two empty boxes are Bb and Bb."},
+   {"t":"square","tier":"HT","q":"A heterozygous black mouse (Bb) is crossed with a white mouse (bb). The Punnett square shows the gametes from each parent. Complete all four boxes.","genes":["Bb"],"top":["B","b"],"side":["b","b"],"caption":"Cross between a heterozygous black mouse (Bb) and a white mouse (bb).","why":"Every box takes one allele from the top and one from the side. The bb parent only makes b gametes, so the boxes are Bb, bb, Bb and bb."}
   ]},
 
  {id:"disorders",st:3,title:"Inherited disorders and sex determination",spec:"4.6.1.5 · 4.6.1.6",needs:["alleles"],key:["Some disorders are inherited. <b>Polydactyly</b> (extra fingers or toes) is caused by a <b>dominant</b> allele. <b>Cystic fibrosis</b> (a disorder of cell membranes) is caused by a <b>recessive</b> allele.","A person with one recessive cystic fibrosis allele is a <b>carrier</b>: they do not have the disorder but can pass the allele on.","<b>Embryo screening</b> can test embryos for the alleles that cause disorders. This raises economic, social, and ethical issues.","Human body cells have <b>23 pairs</b> of chromosomes. 22 pairs control characteristics only; one pair carries the genes that determine <b>sex</b>. Females have <b>XX</b>; males have <b>XY</b>."],gate:"Applies genetic crosses to real medical decisions.",
@@ -2224,7 +2226,9 @@ DATA.b6={
    {"t":"num","tier":"F","q":"What is the percentage probability that a baby will be female?","a":50,"unit":"%","why":"Half of sperm carry X and half carry Y. All eggs carry X. So half of babies are XX."},
    {"t":"cloze","tier":"F","q":"Complete the sentences about inheritance.","text":"Polydactyly is caused by a/an {dominant} allele. Cystic fibrosis is caused by a/an {recessive} allele. Human body cells have {23} pairs of chromosomes.","extra":["46","mutated"],"why":"Polydactyly – dominant. Cystic fibrosis – recessive."},
    {"t":"num","tier":"F","q":"Look at the Punnett square. What is the probability that a child is male? Give your answer as a percentage.","a":50,"unit":"%","why":"Two of the four boxes are XY (male), so the probability is 2 in 4, or 50%.","fig":"sexPunnett"},
-   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]}
+   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]},
+   {"t":"square","tier":"HT","q":"Cystic fibrosis is caused by a recessive allele (f). Two carriers (Ff × Ff) have children. Complete the Punnett square for their offspring.","genes":["Ff"],"top":["F","f"],"side":["F","f"],"caption":"Cross between two carriers of cystic fibrosis (Ff × Ff).","why":"Each box takes one allele from the top and one from the side: FF, Ff, Ff and ff. Only ff has cystic fibrosis."},
+   {"t":"square","tier":"F","q":"Look at the sex chromosomes. All eggs carry an X chromosome. Sperm carry either an X or a Y. Two boxes are already filled in. Complete the other two boxes to show the sex chromosomes of the children.","mode":"sexdet","genes":["XY"],"top":["X","X"],"side":["X","Y"],"given":[[0,0],[1,1]],"caption":"Sex chromosomes of the children of one mother (XX) and one father (XY).","why":"Each box takes one chromosome from the egg (top) and one from the sperm (side). A box with two X chromosomes is a girl (XX). A box with an X and a Y is a boy (XY)."}
   ]},
 
  {id:"variation",st:2,title:"Variation and mutation",spec:"4.6.2.1",needs:["dna"],key:["Differences in the characteristics of individuals in a population are called <b>variation</b>. It may be due to: the <b>genes</b> they inherited (genetic causes); the conditions in which they developed (<b>environmental</b> causes); or a <b>combination</b> of both.","There is usually extensive genetic variation within a population of a species.","All variants arise from <b>mutations</b> – changes to DNA. Mutations occur continuously. Most have <b>no effect</b> on the phenotype; some influence it; very few determine it.","Very rarely, a mutation leads to a new phenotype. If it suits an environmental change, it can lead to a relatively rapid change in the species."],gate:"Without variation there is nothing for natural selection to select.",
@@ -2532,7 +2536,7 @@ DATA.c5={
    {"t":"two","tier":"F","fig":"cupCalOpen","q":"Required practical: results vary a lot because the polystyrene cup has no lid. What should the student do?","opts":["Add a lid to the cup","Use a glass beaker","Use more concentrated acid"],"a":0,"q2":"Which is the best reason?","opts2":["Less energy is lost to the surroundings","A lid makes the reaction release more energy","Glass conducts heat into the solution faster","A lid stops the acid from reacting too fast"],"a2":0,"why":"A lid reduces energy transfer to the surroundings, so the temperature change measured is closer to the true value.","mt":[null,"Method flaw","Off the question"],"mt2":[null,"Wrong idea","Wrong idea","Wrong idea"]}
   ]},
 
- {id:"profiles",st:2,title:"Reaction profiles and activation energy",spec:"5.5.1.2",needs:["exoendo"],key:["Chemical reactions can occur only when reacting particles <b>collide</b> with each other with <b>sufficient energy</b>. The minimum amount of energy particles must have to react is the <b>activation energy</b>.","A <b>reaction profile</b> shows the relative energies of reactants and products, the activation energy and the overall energy change.","<b>Exothermic</b>: the products are at a <b>lower</b> energy level than the reactants. <b>Endothermic</b>: the products are at a <b>higher</b> energy level than the reactants.","The activation energy is the height of the ‘hump’ above the reactants."],gate:"Activation energy explains rates of reaction and catalysts in topic 5.6.",
+ {id:"profiles",st:2,title:"Reaction profiles and activation energy",spec:"5.5.1.2",needs:["exoendo"],key:["Chemical reactions can occur only when reacting particles <b>collide</b> with each other with <b>sufficient energy</b>. The minimum amount of energy particles must have to react is the <b>activation energy</b>.","A <b>reaction profile</b> shows the relative energies of reactants and products, the activation energy and the overall energy change.","<b>Exothermic</b>: the products are at a <b>lower</b> energy level than the reactants. <b>Endothermic</b>: the products are at a <b>higher</b> energy level than the reactants.","The activation energy is the height of the ‘hump’ above the reactants."],gate:"Activation energy explains rates of reaction and catalysts in Topic C6.",
   qs:[
    {"t":"mcq","tier":"F","q":"What is activation energy?","opts":["The minimum energy particles need to react","The energy given out by a reaction to the surroundings","The total energy of the products formed","The energy stored in the reactants"],"a":0,"fb":[null,"That is the overall energy change of an exothermic reaction.","That is an energy level, not the activation energy.","That is an energy level, not the activation energy."],"why":"Particles must collide with at least this much energy."},
    {"t":"two","tier":"F","q":"Look at the reaction profile. What type of reaction does it show?","opts":["Exothermic","Endothermic","It is impossible to tell"],"a":0,"opts2":["The products have less energy than the reactants","The products have more energy than the reactants","The curve rises before it falls back down","The reaction has an activation energy"],"a2":0,"why":"Energy has been transferred to the surroundings, so the products end at a lower level.","fig":"profileExo"},
@@ -4332,16 +4336,7 @@ var EQS=[
 /* ---------- Resources: AQA-style periodic table and physics equation sheet (15 November) ----------
    Shown by a "Resources" button on questions that need them, as in the exam:
    chemistry papers include the periodic table; physics papers include the full equation sheet. */
-var PT=[[1,"H","Hydrogen","1",1,1],[2,"He","Helium","4",1,18],
-[3,"Li","Lithium","7",2,1],[4,"Be","Beryllium","9",2,2],[5,"B","Boron","11",2,13],[6,"C","Carbon","12",2,14],[7,"N","Nitrogen","14",2,15],[8,"O","Oxygen","16",2,16],[9,"F","Fluorine","19",2,17],[10,"Ne","Neon","20",2,18],
-[11,"Na","Sodium","23",3,1],[12,"Mg","Magnesium","24",3,2],[13,"Al","Aluminium","27",3,13],[14,"Si","Silicon","28",3,14],[15,"P","Phosphorus","31",3,15],[16,"S","Sulfur","32",3,16],[17,"Cl","Chlorine","35.5",3,17],[18,"Ar","Argon","40",3,18],
-[19,"K","Potassium","39",4,1],[20,"Ca","Calcium","40",4,2],[21,"Sc","Scandium","45",4,3],[22,"Ti","Titanium","48",4,4],[23,"V","Vanadium","51",4,5],[24,"Cr","Chromium","52",4,6],[25,"Mn","Manganese","55",4,7],[26,"Fe","Iron","56",4,8],[27,"Co","Cobalt","59",4,9],[28,"Ni","Nickel","59",4,10],[29,"Cu","Copper","63.5",4,11],[30,"Zn","Zinc","65",4,12],[31,"Ga","Gallium","70",4,13],[32,"Ge","Germanium","73",4,14],[33,"As","Arsenic","75",4,15],[34,"Se","Selenium","79",4,16],[35,"Br","Bromine","80",4,17],[36,"Kr","Krypton","84",4,18],
-[37,"Rb","Rubidium","85",5,1],[38,"Sr","Strontium","88",5,2],[39,"Y","Yttrium","89",5,3],[40,"Zr","Zirconium","91",5,4],[41,"Nb","Niobium","93",5,5],[42,"Mo","Molybdenum","96",5,6],[43,"Tc","Technetium","[98]",5,7],[44,"Ru","Ruthenium","101",5,8],[45,"Rh","Rhodium","103",5,9],[46,"Pd","Palladium","106",5,10],[47,"Ag","Silver","108",5,11],[48,"Cd","Cadmium","112",5,12],[49,"In","Indium","115",5,13],[50,"Sn","Tin","119",5,14],[51,"Sb","Antimony","122",5,15],[52,"Te","Tellurium","128",5,16],[53,"I","Iodine","127",5,17],[54,"Xe","Xenon","131",5,18],
-[55,"Cs","Caesium","133",6,1],[56,"Ba","Barium","137",6,2],[57,"La","Lanthanum","139",6,3],[72,"Hf","Hafnium","178",6,4],[73,"Ta","Tantalum","181",6,5],[74,"W","Tungsten","184",6,6],[75,"Re","Rhenium","186",6,7],[76,"Os","Osmium","190",6,8],[77,"Ir","Iridium","192",6,9],[78,"Pt","Platinum","195",6,10],[79,"Au","Gold","197",6,11],[80,"Hg","Mercury","201",6,12],[81,"Tl","Thallium","204",6,13],[82,"Pb","Lead","207",6,14],[83,"Bi","Bismuth","209",6,15],[84,"Po","Polonium","[209]",6,16],[85,"At","Astatine","[210]",6,17],[86,"Rn","Radon","[222]",6,18],
-[87,"Fr","Francium","[223]",7,1],[88,"Ra","Radium","[226]",7,2],[89,"Ac","Actinium","[227]",7,3],[104,"Rf","Rutherfordium","[261]",7,4],[105,"Db","Dubnium","[262]",7,5],[106,"Sg","Seaborgium","[266]",7,6],[107,"Bh","Bohrium","[264]",7,7],[108,"Hs","Hassium","[277]",7,8],[109,"Mt","Meitnerium","[268]",7,9],[110,"Ds","Darmstadtium","[271]",7,10],[111,"Rg","Roentgenium","[272]",7,11]];
-var PTZ={},PTS={};PT.forEach(function(e){PTZ[e[0]]=e;PTS[e[1]]=e;});
-function ptGroup(e){var c=e[5];return c<=2?c:c>=13?(c===18?0:c-10):null;}
-function ptTile(e,big){return '<div class="pt-tile'+(big?' big':'')+'"><span class="pt-ar">'+e[3]+'</span><span class="pt-sym">'+e[1]+'</span>'+(big?'<span class="pt-name">'+e[2]+'</span>':'')+'<span class="pt-z">'+e[0]+'</span></div>';}
+/* The periodic table data (PT, PTZ, PTS, ptGroup, ptTile) is in /gcse/dotx.js. */
 function ptTable(){var g='<div class="pt-wrap" role="region" tabindex="0" aria-label="Periodic table (scroll sideways)"><table class="pt"><thead><tr><th></th>';
  var heads={1:"1",2:"2",13:"3",14:"4",15:"5",16:"6",17:"7",18:"0"};
  for(var c=1;c<=18;c++)g+='<th scope="col">'+(heads[c]||"")+'</th>';g+='</tr></thead><tbody>';
@@ -4369,21 +4364,6 @@ function resBtn(q){var k=resKind(q);return k?'<button type="button" class="resbt
    Ionic spec:    {k:"ionic",parts:[atom spec, atom spec, ...]}
    Covalent spec: {k:"cov",at:[{s:"O",x:0,y:0,m:"x"},{s:"H",x:-1,y:0,m:"o"}],b:[[0,1,1]],nolp:0,one:0}
    Covalent diagrams show outer shells only, as in GCSE answers. */
-var VAL={H:1,C:4,N:5,O:6,F:7,Cl:7,Br:7,I:7,S:6};
-function dcMark(m,x,y,s){s=s||1;return m==="x"?'<path class="dc-x" d="M'+(x-3.3*s)+' '+(y-3.3*s)+'l'+(6.6*s)+' '+(6.6*s)+'M'+(x+3.3*s)+' '+(y-3.3*s)+'l'+(-6.6*s)+' '+(6.6*s)+'"/>':'<circle class="dc-o" cx="'+x+'" cy="'+y+'" r="'+(3*s)+'"/>';}
-/* 15 November (v1.1): no ring at the centre (it could be mistaken for an electron or a shell; AQA accepts circles for electrons).
-   The element symbol is shown plain in the centre, as in AQA's own model diagrams. */
-function dcAtomG(sp,cx,cy,withSym){var g='',b=withSym?22:15,R=function(k){return b+15*k;};
- sp.sh.forEach(function(st,k){var r=R(k);g+='<circle class="dc-shell" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
-  var n=st.length,CP=[-90,0,90,180];
-  st.split("").forEach(function(m,i){var pnt=i%4,ang=CP[pnt],paired=n>pnt+4;
-   if(k===0&&n===2)ang=i===0?-90:90;else if(paired)ang+=i>=4?14:-14;
-   var a=ang*Math.PI/180;g+=dcMark(m,cx+r*Math.cos(a),cy+r*Math.sin(a));});});
- if(withSym)g+='<text class="dc-sym" x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle">'+esc(sp.sym)+'</text>';
- var rr=R(Math.max(0,sp.sh.length-1))+9;
- if(sp.br){g+='<path class="dc-br" d="M'+(cx-rr+8)+' '+(cy-rr)+'h-8v'+(2*rr)+'h8M'+(cx+rr-8)+' '+(cy-rr)+'h8v'+(2*rr)+'h-8"/>';
-  if(sp.ch)g+='<text class="dc-ch" x="'+(cx+rr+4)+'" y="'+(cy-rr+10)+'">'+esc(sp.ch)+'</text>';}
- return {g:g,w:2*rr+(sp.br&&sp.ch?26:4)};}
 /* Models of the atom (v1.1, 18 November): simple diagrams for "which diagram shows…" and ordering questions. */
 var AMOD={sphere:"A plain solid ball with nothing inside it",plum:"A ball of positive charge with negative electrons spread through it",nuclear:"A tiny positive centre with electrons around it, and mostly empty space",bohr:"A tiny centre with electrons on circles at fixed distances from it"};
 function amodG(n,cx,cy){var g="",r=46;
@@ -4396,38 +4376,7 @@ function amodG(n,cx,cy){var g="",r=46;
   [[0,-22],[0,22],[42,0],[-42,0],[0,-42],[0,42]].forEach(function(d){var x=cx+d[0],y=cy+d[1];g+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">−</text>';});}
  return g;}
 FIGS.modelOrder=function(){var ord=[["A","nuclear"],["B","sphere"],["C","plum"]];return '<svg viewBox="0 0 360 140" class="fig" role="img" aria-label="Three diagrams of the atom. A: '+AMOD.nuclear+'. B: '+AMOD.sphere+'. C: '+AMOD.plum+'.">'+ord.map(function(o,i){var cx=60+i*120;return amodG(o[1],cx,62)+'<text x="'+cx+'" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">'+o[0]+'</text>';}).join("")+'</svg>';};
-function dcSVG(sp,description){
- if(sp.k==="tgt")return tgtSVG(sp.n);
- if(sp.k==="amod")return '<svg class="dcsvg" viewBox="0 0 120 120" role="img" aria-label="'+esc(amodChoiceText(sp.n))+'">'+amodG(sp.n,60,60)+'</svg>';
- if(sp.k==="sym")return csSVG(sp.n);
- if(sp.k==="atom"){var a=dcAtomG(sp,0,0,1),h=a.w;return '<svg class="dcsvg" viewBox="'+(-h/2)+' '+(-h/2)+' '+(h+14)+' '+h+'" role="img" aria-label="'+esc(description||dcText(sp))+'">'+a.g+'</svg>';}
- if(sp.k==="ionic"){var x=0,g='',H=0;sp.parts.forEach(function(p,i){var t=dcAtomG(p,0,0,1);H=Math.max(H,t.w);});
-  sp.parts.forEach(function(p,i){var t=dcAtomG(p,x+H/2,0,1);g+=t.g;x+=t.w+10;});
-  return '<svg class="dcsvg" viewBox="0 '+(-H/2-4)+' '+x+' '+(H+8)+'" role="img" aria-label="'+esc(description||dcText(sp))+'">'+g+'</svg>';}
- // covalent
- var U=50,r=33,g='',xs=sp.at.map(function(a){return a.x*U;}),ys=sp.at.map(function(a){return a.y*U;});
- sp.at.forEach(function(a,i){g+='<circle class="dc-shell" cx="'+xs[i]+'" cy="'+ys[i]+'" r="'+r+'"/>';});
- var used=sp.at.map(function(){return [];}),nb=sp.at.map(function(){return 0;});
- sp.b.forEach(function(b){var i=b[0],j=b[1],o=b[2],mx=(xs[i]+xs[j])/2,my=(ys[i]+ys[j])/2,dx=xs[j]-xs[i],dy=ys[j]-ys[i],L0=Math.sqrt(dx*dx+dy*dy),px=-dy/L0,py=dx/L0;
-  used[i].push(Math.atan2(dy,dx));used[j].push(Math.atan2(-dy,-dx));nb[i]+=o;nb[j]+=o;
-  var k=0,n=sp.one?o:2*o;for(var e=0;e<n;e++){var off=(e-(n-1)/2)*7.5,m=e%2?sp.at[j].m:sp.at[i].m;g+=dcMark(m,mx+px*off,my+py*off,0.9);}});
- sp.at.forEach(function(a,i){var lp=sp.lp&&sp.lp[i]!=null?sp.lp[i]:Math.max(0,(VAL[a.s]-nb[i])/2);if(sp.nolp&&i===0)lp=0;
-  var dirs=[-Math.PI/2,0,Math.PI/2,Math.PI].filter(function(d){return used[i].every(function(u){var df=Math.abs(Math.atan2(Math.sin(d-u),Math.cos(d-u)));return df>0.8;});});
-  dirs.sort(function(p,q){var f=function(d){return Math.min.apply(null,used[i].map(function(u){return Math.abs(Math.atan2(Math.sin(d-u),Math.cos(d-u)));}).concat([9]));};return f(q)-f(p);});
-  var loneDirs=lp===2&&dirs.length===1?[dirs[0]-0.48,dirs[0]+0.48]:dirs;
-  for(var k=0;k<lp&&k<loneDirs.length;k++){var d=loneDirs[k],spread=loneDirs===dirs?0.2:0.14;[-spread,spread].forEach(function(o){g+=dcMark(a.m,xs[i]+r*Math.cos(d+o),ys[i]+r*Math.sin(d+o),0.9);});}
-  g+='<text class="dc-sym" x="'+xs[i]+'" y="'+(ys[i]+5)+'" text-anchor="middle">'+esc(a.s)+'</text>';});
- var x0=Math.min.apply(null,xs)-r-8,x1=Math.max.apply(null,xs)+r+8,y0=Math.min.apply(null,ys)-r-8,y1=Math.max.apply(null,ys)+r+8;
- return '<svg class="dcsvg" viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" role="img" aria-label="'+esc(description||dcText(sp))+'">'+g+'</svg>';}
 function amodChoiceText(n){return n==="nuclear"?"A small dark centre with four minus-marked circles around it inside a dashed outline":AMOD[n];}
-function dcText(sp){if(sp.k==="tgt")return "Target: "+WSTGT_D[sp.n];if(sp.k==="amod")return "Diagram: "+amodChoiceText(sp.n);if(sp.k==="sym")return "Circuit symbol: "+CS[sp.n][1];if(sp.k==="atom")return (sp.br?"Ion ":"Atom ")+sp.sym+", electrons "+sp.sh.map(function(s){return s.length;}).join(",")+(sp.br?", in brackets, charge "+(sp.ch||"none"):"");
- if(sp.k==="ionic")return sp.parts.map(dcText).join(" and ");return "Covalent molecule: "+sp.at.map(function(a){return a.s;}).join(", ")+"; bonds "+sp.b.map(function(b){return b[2];}).join(",")+(sp.nolp?"; no lone pairs on "+sp.at[0].s:"")+(sp.one?"; one electron in each bond":"");}
-function dcChoiceText(sp){
- if(sp.k==="ionic")return sp.parts.map(dcChoiceText).join(" and ");
- if(sp.k!=="atom")return dcText(sp);
- return dcText(sp)+"; "+sp.sh.map(function(shell,i){var dots=(shell.match(/o/g)||[]).length,crosses=shell.length-dots;return "shown shell "+(i+1)+": "+crosses+(crosses===1?" cross":" crosses")+" and "+dots+(dots===1?" dot":" dots");}).join("; ");
-}
-function dcChoiceHasDots(sp){return sp.k==="atom"?sp.sh.some(function(shell){return shell.indexOf("o")!==-1;}):sp.k==="ionic"&&sp.parts.some(dcChoiceHasDots);}
 function dcOptSvg(q,i){var isCov=q.dc[i].k==="cov",description=isCov?q.opts[i]:q.dc.some(dcChoiceHasDots)?dcChoiceText(q.dc[i]):dcText(q.dc[i]),svg=dcSVG(q.dc[i],description);if(["cov","amod","atom","ionic","tgt","sym"].indexOf(q.dc[i].k)!==-1)svg=svg.replace("<svg ",'<svg aria-hidden="true" ');return svg+'<span class="sr-only">'+esc(description)+'</span>';}
 
 function eqSheet(){return '<div class="fig eqs"><details><summary>Physics equations</summary><div class="question-table-scroll" role="region" tabindex="0" aria-label="Physics equations"><table><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></div></details></div>';}
@@ -4481,6 +4430,7 @@ function qText(q){return [q.q,q.why,q.opts&&q.opts[q.a],q.opts2&&q.opts2[q.a2],q
 function bestKey(q){var ks=L.c&&L.c.key;if(!ks||!ks.length)return -1;var qs=stemSet(qText(q)),bi=0,bs=-1;
  ks.forEach(function(k,i){var sc=overlap(stemSet(k),qs);if(sc>bs){bs=sc;bi=i;}});return bi;}
 function dkAnswer(q){var A=function(t){return '<p><strong>Answer:</strong> '+t+'</p>';};
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="two")return A(fmt(q.opts[q.a]))+'<p><strong>Reason:</strong> '+fmt(q.opts2[q.a2])+'</p>';
  if(q.t==="match")return '<p><strong>Answer:</strong></p><ul>'+q.pairs.map(function(p){return '<li>'+fmt(p[0])+' – '+fmt(p[1])+'</li>';}).join("")+'</ul>';
  if(q.t==="cloze")return A('the missing words, in order: '+L.cur.gaps.map(function(w,g){return fmt(caseAt(w,(L.cur.gstart||[])[g]));}).join(", "));
@@ -4583,16 +4533,18 @@ function recordQuickCheck(independent){L.qcN=(L.qcN||0)+1;if(independent)L.qcOk=
 /* Each part starts with an immediate hint. Help is unlocked only after the hint is opened. */
 var HINT_FIRST=10,HINT_NEXT=10;
 function legacyHintWait(sec){var b=$("#hint");if(!b)return;clearTimeout(window.__hintT);var cur=L&&L.cur;
- b.hidden=false;b.disabled=true;b.textContent="Hint available shortly";b.classList.add("wait");b.style.setProperty("--wait",sec+"s");b.title="A hint will be ready in "+sec+" seconds";
- b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");
- window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");b.title=b.getAttribute("aria-label")||"Hint";},sec*1000);}
+ /* The wait is silent: the button is greyed out, with no timer, countdown or fill (decided 12 December 2026). */
+ b.hidden=false;b.disabled=true;b.textContent="Hint";b.classList.add("wait");b.classList.remove("ring");b.removeAttribute("title");
+ window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");},sec*1000);}
 
 function hintWait(sec){
  if(!L.cur.supportStandard)return legacyHintWait(sec);
  clearTimeout(window.__hintT);
  var hint=$("#hint"),help=$("#help-answer"),box=$("#hintbox"),answer=$("#helpbox");
- if(hint){hint.hidden=false;hint.disabled=false;}
- if(help)help.hidden=true;
+ var cur=L.cur;
+ if(hint){hint.hidden=false;hint.disabled=true;
+  window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&hint.isConnected)hint.disabled=false;},sec*1000);}
+ if(help)help.hidden=!window.__ksNoSupportWait;
  if(box)box.hidden=true;
  if(answer)answer.hidden=true;
 }
@@ -4646,6 +4598,7 @@ function legacyShowHint(){
   parts.push("There are "+q.marks.length+" marks, so make "+q.marks.length+" separate points.");
   if(kws.length)parts.push("Try to use these key words: "+shuffle(kws).slice(0,8).sort().join(", ")+".");}
  else if(q.t==="tap"&&q.mode!=="spot"){var fr=L.cur.place.map(function(l,k){return l===k?-1:k;}).filter(function(k){return k>=0;});if(fr.length){var hk=fr[0];parts.push("Position "+(hk+1)+" is the "+q.labels[hk]+".");}}
+ else if(q.t==="square")parts.push("Do one box at a time. Take one allele from the gamete at the top of its column and one from the gamete at the side of its row. Write the capital letter first.");
  else if(q.t==="build")parts.push("Your answer uses "+q.tiles.length+" tiles. It starts with “"+q.tiles[0]+"”.");
  else if(q.t==="balance")parts.push("Count the atoms of each element on both sides. Change one number at a time.");
  else if(q.t==="ions")parts.push("The total positive charge must equal the total negative charge.");
@@ -4659,7 +4612,22 @@ function legacyShowHint(){
  var kr=L.cur.kgReveal&&L.cur.kgReveal.step===(L.cur.step||0);box.innerHTML=h;box.hidden=false;if(kr){$("#hint").setAttribute("aria-label","Next hint: the key idea in full");hintWait(HINT_NEXT);}else $("#hint").hidden=true;L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
+/* Every multiple-choice question in a Revise lesson uses the agreed pattern (decided 12 December 2026): a wrong answer keeps
+   the correct option hidden and offers Try again, and the question returns at the end. A question without its own reviewed
+   hint (specificHint) uses the general hints it already had. */
+var GENERAL_MCQ_HINT="Before you look at the options, say the answer to yourself in your own words. Then find the option that matches it.";
 function standardHint(q){
+ var own=specificHint(q);if(own)return own;
+ return L&&L.c&&q.t==="mcq"?(q.hint||GENERAL_MCQ_HINT):"";
+}
+function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:GENERAL_MCQ_HINT];if(q.hint)parts.push(q.hint);return parts;}
+/* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs two wrong attempts. */
+function offerAnswer(cur){
+ if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!((cur.wrongs||0)>=2)))return;
+ clearTimeout(window.__hintT);
+ window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&!cur.answerRevealed&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},window.__ksNoSupportWait?0:Math.max(0,10000-(Date.now()-cur.hintAt)));
+}
+function specificHint(q){
  if(!L||!L.c)return "";
  if(L.t==="b1"&&L.c.id==="cells"&&q.t==="mcq"&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?")return "What do chloroplasts do, and what conditions does that process need?";
  if(L.t==="b1"&&L.c.id==="osmosis"&&q.t==="tap"&&q.mode==="spot"&&q.fig==="osmoAnom"&&q.q==="A student plotted her osmosis results. Tap the anomalous result.")return q.hint;
@@ -4670,10 +4638,11 @@ function standardHint(q){
 function showHint(){
  if(!L.cur.supportStandard)return legacyShowHint();
  var box=$("#hintbox"),cur=L.cur;
- box.innerHTML='<p><strong>Hint</strong></p><p>'+fmt(standardHint(cur.q))+'</p>';box.hidden=false;
+ var own=specificHint(cur.q),parts=own?[own]:generalHintParts(cur.q);
+ box.innerHTML='<p><strong>Hint</strong></p>'+parts.map(function(p){return p.split("¶").map(function(x){return '<p>'+fmt(x)+'</p>';}).join("");}).join("");box.hidden=false;
  cur.hinted=true;L.hints=(L.hints||0)+1;$("#hint").hidden=true;
- clearTimeout(window.__hintT);
- window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},10000);
+ if(!cur.hintAt)cur.hintAt=Date.now();
+ offerAnswer(cur);
  box.focus({preventScroll:true});
 }
 
@@ -4692,16 +4661,32 @@ function showAnswerHelp(){
  var retry=$("#retry-current");if(retry)retry.hidden=true;
  $("#continue-help").hidden=false;box.focus({preventScroll:true});
 }
+/* Show answer on a multiple-choice question is a checked reveal: the answer and explanation appear in the feedback box,
+   the reveal is recorded, and the question comes back later in the lesson. */
+function showAnswerChecked(){
+ var cur=L.cur,f=$("#qf");if(!(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect)))return;
+ L.phase="q";cur.lastIncorrect=false;cur.tryAgain=null;cur.hinted=true;cur.answerRevealed=true;
+ var b=$("#help-answer");if(b)b.hidden=true;var h=$("#hint");if(h)h.hidden=true;
+ dontKnow();
+ var right=$('.opt[data-i="'+cur.q.a+'"]',f);if(right){right.classList.add("right");var mk=$(".mark",right);if(mk)mk.textContent="✓ Correct answer";}
+}
 function teachingForQuestion(q,q0){
  if(!isSk()&&L.c&&L.c.key&&L.c.key.length)return '<details class="question-help"><summary>Reteach: lesson key ideas</summary><ul>'+L.c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul></details>';
  var method=isSk()?SKH[L.slop.id]:(q0.t==="gen"?SKH[q0.g]:"");
  return method?'<details class="question-help"><summary>Reteach: review the method</summary><p>'+fmt(method)+'</p></details>':'';
 }
 
+/* Naming (teacher's decision, 13 December 2026): a topic is "Topic B1", never "4.1" and never "B1" on its own; a
+   specification point is written from the topic, so AQA's 4.1.3 is "B1.3" and 4.1.3.2 is "B1.3.2". */
+function gcseTopicName(id){return 'Topic '+id.charAt(0).toUpperCase()+id.slice(1);}
+function gcseSpec(spec){
+ return String(spec||"").replace(/(^|[^0-9.])([456])\.(\d+)((?:\.\d+)*)/g,function(all,before,subject,topic,rest){
+  return before+(rest?'':'Topic ')+({4:'B',5:'C',6:'P'})[subject]+topic+rest;});
+}
 function topicCard(id){
  var T=DATA[id];if(!T)return "";
  var n=availList(id).length;
- return '<li><a class="topic" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
+ return '<li><a class="topic" href="#topic-'+id+'"><span class="code">'+gcseTopicName(id)+'</span><span class="tname">'+esc(T.title)+'</span></a></li>';
 }
 // Specific teaching and reasoning use the existing activity destinations.
 var GCSE_PRACTICAL_LEARNING = {
@@ -4724,11 +4709,28 @@ var GCSE_PRACTICAL_LEARNING = {
   21: {learn: ["infrared-evidence", 11]}
 };
 function reviseOnly(s){var r=String(s).split("; ").filter(function(x){return /^(Revise|this set)/.test(x);})[0];return r?r.replace(/^this set also/,"Revise also").replace(/([^.])$/,"$1."):s;}
+/* Lesson hub icons: the same drawings as A-level and Human Biology. */
+function hubIcon(kind){
+ var d={cards:'<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>',
+  revise:'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'}[kind];
+ return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+}
+/* A lesson box's icons: required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
+function hubRowIcons(t,c,shown){
+ var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
+ var list=window.GcseLessonExtras.extras(t+"-"+c.id).filter(function(x){
+  if(x.kind==="skill"||x.kind==="practice"){var k=SKILLS.filter(function(y){return y.id===x.id;})[0];if(!k||(k.ht&&S.tier==="F"))return false;}
+  shown[x.kind+"-"+x.id]=true;return true;});
+ return '<p class="hub-row-icons">'+list.map(function(x){
+  var attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
+  return links?'<a'+attrs+' href="'+x.hash+'" aria-label="'+esc(x.label+": "+c.title)+'">'+window.GcseLessonExtras.icon(x.kind)+'</a>':'<span'+attrs+'>'+window.GcseLessonExtras.icon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
+ }).join("")+'</p>';
+}
 function gcseRouteNav(path, current, available, reviseHref) {
   return '<nav class="learning-routes" aria-label="Learning routes">'+
     [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function([route,label]){
       var href=route==="revise"&&reviseHref?reviseHref:path+'?route='+route;
-      return '<a href="'+href+'"'+(route===current?' aria-current="page"':'')+'>'+label+
+      return '<a href="'+href+'" data-route-icon="'+route+'"'+(route===current?' aria-current="page"':'')+'>'+label+
         (available.includes(route)?'':'<small>In development</small>')+'</a>';
     }).join("")+'</nav>';
 }
@@ -5552,93 +5554,8 @@ function nums(t){return (String(t).replace(/(\d)[ \u2009\u202f,](?=\d{3}\b)/g,"$
 function easyScore(g){if(g.t!=="num")return 0;var p=0;nums(g.q).forEach(function(n){p+=Math.max(0,sfig(n)-2);});p+=3*Math.max(0,sfig(g.a)-2);return p;}
 function genQ(q0){var best=null,bs=1e9;for(var i=0;i<400;i++){var g=GEN[q0.g](!!q0.h),sc=easyScore(g);if(sc<bs){best=g;bs=sc;}if(sc===0)break;}best.tier=q0.tier;return best;}
 function startSlop(sk,lv0){pushGuard();L={lv:lv0||0,lvMax:lv0||0,slop:sk,t:sk.t,queue:[],total:0,i:-1,first:new Map(),retried:new Set(),phase:"q",n:0,right:0,tier:S.tier};nextSlop();}
-/* ---------- Skills practice: build a dot and cross diagram (15 November) ----------
-   The pupil is given the periodic table entry. They add shells (inner first), add dots or crosses
-   to each shell, choose whether to add square brackets, and choose the charge. Then Check. */
-function shellFill(n){var out=[],cap=[2,8,8,2];for(var k=0;n>0;k++){var c=Math.min(n,cap[k]||8);out.push(c);n-=c;}return out;}
-var DX_NAMES={9:"fluoride",17:"chloride",8:"oxide",16:"sulfide"};
-var DX_CH={"1":"+","2":"2+","-1":"−","-2":"2−"};
-function dxTarget(q){var e=PTZ[q.z],n=q.z-(q.ion||0);return {e:e,counts:shellFill(n),ch:q.ion?DX_CH[String(q.ion)]:""};}
-function dxQ(z,ion){var e=PTZ[z],nm=e[2].toLowerCase(),sym=e[1];
- var what=!ion?"an atom of "+nm:ion>0?"a"+(/^[aeiou]/.test(nm)?"n ":" ")+nm+" ion, "+sym+(ion===1?"⁺":"²⁺"):"a"+(/^[aeiou]/.test(DX_NAMES[z])?"n ":" ")+DX_NAMES[z]+" ion, "+sym+(ion===-1?"⁻":"²⁻");
- var t=shellFill(z-(ion||0));
- return {t:"dotx",z:z,ion:ion||0,q:"Draw "+what+".",res:"pt",
-  why:(ion?(ion>0?e[2]+" ("+shellFill(z).join(",")+") loses "+ion+" outer electron"+(ion>1?"s":"")+". ":e[2]+" ("+shellFill(z).join(",")+") gains "+(-ion)+" electron"+(ion<-1?"s":"")+" to fill its outer shell. "):"")+"Electrons: "+t.join(",")+"."+(ion?" An ion is drawn in square brackets with its charge ("+DX_CH[String(ion)]+")."+(ion<0?" The gained electron"+(ion<-1?"s are":" is")+" shown with the other symbol.":""):"")};}
-function dxHTML(q){var T=dxTarget(q),P=q.parts||[[q.z,q.ion]],out=q.mode==="outer";
- return '<div class="dx'+(P.length>1?' dx-two':'')+'"><div class="dx-top"><div class="dx-tiles">'+P.map(function(p){return ptTile(PTZ[p[0]],true);}).join("")+'</div><div id="dxpic" class="dx-pic" aria-live="polite"></div></div>'+
- (P.length>1?'<fieldset class="dx-row"><legend class="dx-l">You are building</legend><div class="dx-ch">'+P.map(function(p,i){return '<label class="schip"><input type="radio" name="dxpart" value="'+i+'"'+(i?'':' checked')+'><span>'+esc(capF(dxIonName(p[0],p[1])))+'</span></label>';}).join("")+'</div></fieldset>':'')+
- '<div class="dx-row"><button type="button" class="btn" data-dx="addsh">＋ Add '+(out?'outer shell':'shell')+'</button><button type="button" class="btn" data-dx="remsh">－ Remove shell</button></div>'+
- '<fieldset class="dx-row"><legend class="dx-l">Add electrons as</legend><div class="dx-ch"><label class="schip"><input type="radio" name="dxm" value="x" checked><span>× Cross</span></label><label class="schip"><input type="radio" name="dxm" value="o"><span>• Dot</span></label></div></fieldset>'+
- '<div id="dxshells"></div>'+
- '<div class="dx-row"><label class="dx-chk"><input type="checkbox" id="dxbr"> Square brackets [ ]</label></div>'+
- '<fieldset class="dx-row"><legend class="dx-l">Charge</legend><div class="dx-ch">'+["none","+","2+","−","2−"].map(function(c){return '<label class="schip"><input type="radio" name="dxch" value="'+(c==="none"?"":c)+'"'+(c==="none"?" checked":"")+'><span>'+(c==="none"?"No charge":c)+'</span></label>';}).join("")+'</div></fieldset></div>';}
-function dxDraw(){var st=L.cur.dx,q=L.cur.q,e=PTZ[q.z],out=q.mode==="outer";
- if(q.parts&&q.parts.length>1)$("#dxpic").innerHTML=dcSVG({k:"ionic",parts:L.cur.dxs.map(function(x,i){return {k:"atom",sym:PTZ[q.parts[i][0]][1],sh:x.sh,br:x.br?1:0,ch:x.ch};})});
- else $("#dxpic").innerHTML=st.sh.length||(out&&(st.br||st.ch))?dcSVG({k:"atom",sym:e[1],sh:st.sh,br:st.br?1:0,ch:st.ch}):'<p class="small">'+(out?'Add the outer shell, or the brackets, and charge.':'Start by adding the first shell.')+'</p>';
- $("#dxshells").innerHTML=st.sh.map(function(s,k){return '<div class="dx-shell"><span>'+(out?'Outer shell':'Shell '+(k+1))+': <strong>'+s.length+'</strong> '+(s.length?'('+s.replace(/x/g,"×").replace(/o/g,"•")+')':'')+'</span><button type="button" class="btn" data-dx="rem" data-k="'+k+'" aria-label="Remove an electron from shell '+(k+1)+'">－</button><button type="button" class="btn primary" data-dx="add" data-k="'+k+'" aria-label="Add an electron to shell '+(k+1)+'">＋</button></div>';}).join("");}
-function wireDx(q){var f=$("#qf");L.cur.dxs=(q.parts||[0]).map(function(){return {sh:[],br:false,ch:""};});L.cur.dxi=0;L.cur.dx=L.cur.dxs[0];dxDraw();
- f.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dx]"):null;if(!b||L.phase!=="q")return;var st=L.cur.dx,a=b.dataset.dx,k=+b.dataset.k;
-  var m=(f.querySelector('input[name="dxm"]:checked')||{}).value||"x";
-  if(a==="addsh"){if(q.mode==="outer"&&st.sh.length>=1)$("#msg").textContent="Bonding diagrams show only the outer shell.";else if(st.sh.length<4)st.sh.push("");}
-  else if(a==="remsh"){st.sh.pop();}
-  else if(a==="add"){if(st.sh[k].length<8)st.sh[k]+=m;else $("#msg").textContent="A shell can hold at most 8 electrons here.";}
-  else if(a==="rem"){st.sh[k]=st.sh[k].slice(0,-1);}
-  dxDraw();});
- f.addEventListener("change",function(e){var st=L.cur.dx;if(e.target.id==="dxbr")st.br=e.target.checked;if(e.target.name==="dxch")st.ch=e.target.value;
-  if(e.target.name==="dxpart"){L.cur.dxi=+e.target.value;st=L.cur.dx=L.cur.dxs[L.cur.dxi];$("#dxbr").checked=st.br;$$('input[name="dxch"]',f).forEach(function(r){r.checked=r.value===st.ch;});$("#msg").textContent="";}
-  dxDraw();});}
-function dxIonName(z,ion){return (ion<0?DX_NAMES[z]:PTZ[z][2].toLowerCase())+" ion";}
-/* Bonding levels (v1.1, 15 November): outer shell only, as AQA's bonding diagrams and mark schemes do.
-   A positive ion may be drawn with no outer electrons (as in AQA's own sodium chloride example) or with the full shell underneath. */
-function dxCheckOuter(q,f){var probs=[],tips=[],P=q.parts,multi=P.length>1;
- if(L.cur.dxs.every(function(st){return !st.sh.join("").length&&!st.ch&&!st.br;})){$("#msg").textContent="Add the outer shell and electrons, or the brackets and charge, first.";return null;}
- $("#msg").textContent="";
- P.forEach(function(p,i){var z=p[0],ion=p[1],st=L.cur.dxs[i],nm=dxIonName(z,ion),pre=multi?capF(nm)+": ":"",o=st.sh.join(""),n=o.length,own=shellFill(z).slice(-1)[0],ch=DX_CH[String(ion)];
-  if(ion>0){if(n!==0&&n!==shellFill(z-ion).slice(-1)[0])probs.push(pre+"Recheck the electrons left after the atom forms this ion.");}
-  else if(n!==8)probs.push(pre+"Recheck the outer-shell electrons after the atom forms this ion.");
-  else{var xs=(o.match(/x/g)||[]).length,g=-ion;if(xs!==g&&8-xs!==g)tips.push(pre+"Show the "+(g>1?g+" gained electrons":"gained electron")+" with the other symbol, so it is clear where "+(g>1?"they":"it")+" came from.");}
-  if(st.ch!==ch)probs.push(pre+"Recheck the charge at the top right.");
-  if(!st.br)tips.push(pre+"Draw the ion inside square brackets, with the charge at the top right. This is how AQA draws ions.");});
- $$("button,input",f).forEach(function(x){if(x.id!=="act")x.disabled=true;});
- var ok=!probs.length;
- return {ok:ok,head:ok?"":"✗ Not quite",note:ok?(tips.length?"✓ The electrons are right. Tip: "+tips.join(" "):""):probs.concat(tips).join(" ")};}
-function dxOuterAns(q){return q.parts.map(function(p){var ion=p[1];return {k:"atom",sym:PTZ[p[0]][1],sh:ion>0?[]:["x".repeat(8+ion)+"o".repeat(-ion)],br:1,ch:DX_CH[String(ion)]};});}
-function dxQOuter(parts,nameF){var P=parts.map(function(p){var e=PTZ[p[0]];return {nm:dxIonName(p[0],p[1]),f:e[1]+(p[1]===1?"⁺":p[1]===2?"²⁺":p[1]===-1?"⁻":"²⁻"),own:shellFill(p[0]).slice(-1)[0],full:shellFill(p[0]-p[1]).slice(-1)[0],ion:p[1],el:e[2]};});
- var q={t:"dotx",mode:"outer",parts:parts,z:parts[0][0],ion:parts[0][1],res:"pt"};
- if(parts.length===1){q.q="Draw "+art(P[0].nm).replace(/^A/,"a")+", "+P[0].f+". Show only the outer shell, as in a bonding diagram.";}
- else q.q="Draw "+nameF+", showing only the outer shells. Build each ion in turn: tap its name to switch.";
- q.why=P.map(function(x){return x.ion>0?x.el+" loses its "+(x.own===1?"outer electron":x.own+" outer electrons")+": "+x.f+" is drawn with no outer electrons (or with the full shell of "+x.full+" underneath)."
-   :x.el+" gains "+(-x.ion)+" electron"+(x.ion<-1?"s":"")+": "+x.f+" has 8 outer electrons, "+(8+x.ion)+" of its own and "+(-x.ion)+" gained (shown with the other symbol).";}).join(" ")+" Each ion goes in square brackets with its charge.";
- return q;}
-function dxCheck(q,f){if(q.mode==="outer")return dxCheckOuter(q,f);var st=L.cur.dx,T=dxTarget(q),probs=[],tips=[];/* probs = chemistry errors (marked wrong); tips = drawing conventions (still marked right) */
- if(!st.sh.length||st.sh.every(function(s){return !s.length;})){$("#msg").textContent="Add a shell and some electrons first.";return null;}
- $("#msg").textContent="";
- var sh=st.sh.slice();while(sh.length>T.counts.length&&q.ion>0&&!sh[sh.length-1].length)sh.pop();
- var counts=sh.map(function(s){return s.length;}),tot=counts.reduce(function(a,b){return a+b;},0),want=T.counts.reduce(function(a,b){return a+b;},0);
- if(tot!==want)probs.push("Recheck the total number of electrons for this "+(q.ion?"ion":"atom")+".");
- else if(counts.join()!==T.counts.join())probs.push("Recheck how the electrons are distributed between the shells.");
- var all=sh.join(""),xs=(all.match(/x/g)||[]).length,os=(all.match(/o/g)||[]).length;
- if(q.ion<0&&tot===want){var outer=sh[sh.length-1],gain=-q.ion,ox=(outer.match(/x/g)||[]).length,oo=(outer.match(/o/g)||[]).length,minor=Math.min(xs,os);
-  if(!(minor===gain&&(ox===gain&&xs===gain||oo===gain&&os===gain)))tips.push("Show the "+(gain>1?gain+" gained electrons":"gained electron")+" with the other symbol – for example, a dot when all the others are crosses. AQA accepts either, but it shows clearly where "+(gain>1?"they":"it")+" came from.");}
- else if(q.ion>=0&&xs&&os)tips.push("Use one symbol for "+(q.ion?"the ion’s":"an atom’s")+" own electrons. AQA accepts a mixture, but one symbol is clearer.");
- if(q.ion&&!st.br)tips.push("Draw an ion inside square brackets, with the charge at the top right. This is how AQA draws ions, so it is the safe way.");
- if(!q.ion&&st.br)tips.push("An atom has no overall charge, so it does not need square brackets.");
- if(q.ion&&st.ch!==T.ch)probs.push("Recheck the charge at the top right.");
- if(!q.ion&&st.ch)probs.push("An atom has no charge: protons and electrons are equal.");
- $$("button,input",f).forEach(function(x){if(x.id!=="act")x.disabled=true;});
- var ok=!probs.length;
- return {ok:ok,head:ok?"":"✗ Not quite",note:ok?(tips.length?"✓ The electrons are right. Tip: "+tips.join(" "):""):probs.concat(tips).join(" ")};}
-function dxFeedbackText(sp){if(sp.k==="ionic")return sp.parts.map(dxFeedbackText).join(" and ");if(!sp.sh.length)return (sp.br?"Ion ":"Atom ")+sp.sym+", no electron shells shown"+(sp.br?", in brackets, charge "+(sp.ch||"none"):"");return dcChoiceText(sp);}
-function dxFeedbackSVG(sp){return dcSVG(sp,dxFeedbackText(sp));}
-function dxAnswer(q){if(q.mode==="outer"){var A=dxOuterAns(q);return '<p><strong>Answer:</strong> '+q.parts.map(function(p){return capF(dxIonName(p[0],p[1]))+(p[1]>0?': no outer electrons (or the full shell of '+shellFill(p[0]-p[1]).slice(-1)[0]+')':': 8 outer electrons, '+(-p[1])+' gained')+', in square brackets, charge '+DX_CH[String(p[1])];}).join('; ')+'.</p><div class="dx-ans">'+dxFeedbackSVG(A.length>1?{k:"ionic",parts:A}:{k:"atom",sym:A[0].sym,sh:A[0].sh,br:1,ch:A[0].ch})+'</div>';}
- var T=dxTarget(q),e=T.e,sh=T.counts.map(function(n){return "x".repeat(n);});
- if(q.ion<0){var g=-q.ion,l=sh.length-1;sh[l]="x".repeat(T.counts[l]-g)+"o".repeat(g);}
- return '<p><strong>Answer:</strong> '+T.counts.join(",")+(q.ion?", in square brackets with a charge of "+T.ch:"")+'.</p><div class="dx-ans">'+dxFeedbackSVG({k:"atom",sym:e[1],sh:sh,br:q.ion?1:0,ch:T.ch})+'</div>';}
-LEVELS.dotx=[
- {name:"Atoms 1 to 10",gen:function(){var q=dxQ(pick([1,2,3,4,5,6,7,8,9,10]),0);q.hint="The atomic number is the number of electrons in the atom. Up to 2 go in the first shell, then up to 8.";return q;}},
- {name:"Atoms 11 to 20",gen:function(){var q=dxQ(pick([11,12,13,14,15,16,17,18,19,20]),0);q.hint="Fill the shells 2, then 8, then 8, then the rest.";return q;}},
- {name:"Positive ions",gen:function(){var p=pick([[3,1],[11,1],[19,1],[4,2],[12,2],[20,2]]);var q=dxQ(p[0],p[1]);q.hint="Metals lose their outer electrons. Group 1 loses 1 (charge +); Group 2 loses 2 (charge 2+).";return q;}},
- {name:"Negative ions",gen:function(){var p=pick([[9,-1],[17,-1],[8,-2],[16,-2]]);var q=dxQ(p[0],p[1]);q.hint="Non-metals gain electrons to fill the outer shell. Group 7 gains 1 (charge −); Group 6 gains 2 (charge 2−). Show the gained electrons with the other symbol.";return q;}}];
+/* The dot and cross builder (questions, drawing, checking and answers) is in /gcse/dotx.js, shared with the Learn lessons. */
+LEVELS.dotx=DOTX_LEVELS;
 /* Bonding diagrams (v1.1): its own ⭐ challenge skill after Build a dot and cross diagram. */
 LEVELS.bond=[
  {name:"One ion, outer shell only",gen:function(){var p=pick([[3,1],[11,1],[19,1],[12,2],[20,2],[9,-1],[17,-1],[8,-2],[16,-2]]);var q=dxQOuter([p]);q.hint="Bonding diagrams show only the outer shell. A metal ion has lost its outer electrons, so its outer shell is empty. A non-metal ion has a full outer shell of 8. Brackets and charge.";return q;}},
@@ -6045,12 +5962,29 @@ function pairLines(f){var P=f&&$(".pairs",f);if(!P)return;var sv=$(".plines",P);
   if(a.dataset.i===b.dataset.i){[a,b].forEach(function(x){x.classList.add("done");x.disabled=true;});L.cur.done++;pairLines(f);
    if(L.cur.done===q.pairs.length)setTimeout(function(){var c=$("#act");if(c&&c.textContent==="Check")c.click();},250);}
   else{L.cur.miss++;[a,b].forEach(function(x){x.classList.add("bad");setTimeout(function(){x.classList.remove("bad");},450);});}});}
+// Build-it Punnett square (question type "square"): shares the tap-to-fill builder with the A-level lessons.
+function sqCfg(q){return {genes:q.genes,mode:q.mode,allele:q.allele,top:q.top,side:q.side,given:q.given||[],caption:q.caption||""};}
+function sqHTML(q){L.cur.sq={cross:{}};return '<p class="hint">'+(q.mode==="sexdet"?'Press a box to choose its sex chromosomes. Press again to change it.':'Press a box to choose its genotype. Press again to change it. Write the capital letter first.')+'</p><div id="sqhost"></div>';}
+function wireSquare(q){var h=$("#sqhost");if(h&&window.ALevelCross)h.appendChild(ALevelCross.square(sqCfg(q),L.cur.sq,function(){var m=$("#msg");if(m)m.textContent="";},false));}
+function sqCheck(q){
+ var cfg=sqCfg(q),m=ALevelCross.mark(cfg,L.cur.sq.cross);
+ if(m.empty){$("#msg").textContent="Fill every empty box first.";return null;}
+ $("#msg").textContent="";L.cur.sq.crossWrong=m.wrong;
+ var h=$("#sqhost");h.innerHTML="";h.appendChild(ALevelCross.square(cfg,L.cur.sq,null,true));
+ if(m.correct)return {ok:true,head:""};
+ var seen={};m.wrong.forEach(function(k){seen[k.split("-").slice(0,2).join("-")]=1;});
+ var n=Object.keys(seen).length,p=m.wrong[0].split("-");
+ if(q.mode)return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+ALevelCross.name(cfg,q.side[+p[0]])+" and the column for "+ALevelCross.name(cfg,q.top[+p[1]])+", take one sex chromosome from the row and one from the column."};
+ return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+q.side[+p[0]]+" and the column for "+q.top[+p[1]]+", take one allele from the row and one from the column. Write the capital letter first."};
+}
+function sqAnswer(q){return '<p><strong>The completed Punnett square:</strong></p>'+ALevelCross.table(sqCfg(q));}
 function gPath(pts){return pts.map(function(p,i){return (i?"L":"M")+(16+p[0]*9.6).toFixed(1)+" "+(74-p[1]*6.6).toFixed(1);}).join(" ");}
 function gSvg(q,i){var g=q.graphs[i],ln=(g[0]&&typeof g[0][0]==="object")?g:[g];
  return '<svg class="gsk" viewBox="0 0 120 90" aria-hidden="true"><path class="ax" d="'+(q.axc?'M16 39 H116 M66 4 V74':'M16 4 V74 H116')+'"/>'+ln.map(function(l){return '<path class="ln" d="'+gPath(l)+'"/>';}).join("")+
   '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="12" y="40" text-anchor="middle" transform="rotate(-90 12 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
 function renderExtra(q){
  if(q.t==="tick")return tickHTML(q);
+ if(q.t==="square")return sqHTML(q);
  if(q.t==="dotx")return dxHTML(q);
  if(q.t==="match"&&q.tp)return pairsHTML(q);
  if(q.t==="balance"){var k=0;
@@ -6098,6 +6032,7 @@ function markOpts(box,name,a){
  return v===a;
 }
 function checkExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return dxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
@@ -6237,6 +6172,8 @@ function sndTxt(on){return '<svg viewBox="0 0 24 24" width="20" height="20" aria
 
 var main=$("#main");
 var L=null;
+/* The shared builder (/gcse/dotx.js) reads the practice state and a few private drawings through DXH. */
+DXH.L=function(){return L;};DXH.tgtSVG=function(n){return tgtSVG(n);};DXH.csSVG=function(n){return csSVG(n);};DXH.amodG=function(n,x,y){return amodG(n,x,y);};DXH.amodChoiceText=function(n){return amodChoiceText(n);};DXH.WSTGT_D=function(){return WSTGT_D;};DXH.CS=function(){return CS;};
 function render(h,focus){
  window.SiteVocabulary?.setPage({topic:L&&L.t, tier:L&&L.tier||S.tier});
  document.body.classList.toggle("inl",!!L);main.innerHTML=h;pfade();window.scrollTo(0,0);
@@ -6273,14 +6210,13 @@ function toolSubjects(tool){
 }
 function showHome(focus){
  L=null;
- var h='<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
+ var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
   h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
  h+='</nav>';
- if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  render(h,focus);
  mountStudyFinder();
 }
@@ -6317,12 +6253,12 @@ function mountStudyFinder(){
   c3:"moles mass concentration",c8:"chromatography separation",p2:"circuits current voltmeter resistance",p3:"density pressure particles"};
  const entries=()=>SCI.flatMap(sci=>sci.topics.flatMap(([id,code,title])=>{
   const paper=PAPERS.find(p=>p.topics.includes(id));
-  const actions=[["Learn and practise","#topic-"+id],["Flashcards","#cards-"+id]];
+  const actions=[["Browse topic","#topic-"+id],["Flashcards","#cards-"+id]];
   if(paper)actions.push(["Mixed questions","#mix-"+paper.id+"-"+id]);
   const context=code+" · "+(paper?paper.name:sci.name);
   return [{group:sci.name,title,context,keywords:topicKeywords[id]||"",actions},
    ...availList(id).map(concept=>({group:sci.name,title:concept.title,context:title,concept:true,
-    actions:[["Practise questions","#lesson-"+id+"-"+concept.id]]}))];
+    actions:[["Revise","#lesson-"+id+"-"+concept.id]]}))];
  }));
  finder.mount(main,{groups,entries});
 }
@@ -6733,11 +6669,62 @@ var B2_REVIEWED_STEMS={
  lungs:["Which gas diffuses from the alveoli into the blood for use in respiration?","Which three features make the alveoli efficient at gas exchange?","Why are the walls of the alveoli very thin?","Explain how the alveoli are adapted for gas exchange."],
  transpiration:["In simple words, what is translocation?","Now in exam wording. What is translocation?","What is transpiration?","Complete the sentences about transport in plants.","A plant is moved from still air into moving air. What happens to its rate of transpiration?","Why does transpiration slow down when the air is very humid?"]
 };
+// Reuse available teaching at lesson level as well as in the topic directory.
+// These links describe teaching scope, not reviewed question-level reteach matches.
+var ADDITIONAL_GCSE_LEARN={
+ "c3": {
+  "conserve":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}],
+  "mr":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}],
+  "gasmass":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}]
+ },
+ "c4": {
+  "series":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "neutral":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "solsalt":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "electro":[{"id":"salt-electrolysis","title":"Electrolysis of molten salt and salt solution","year":10,"route":"learn"}],
+  "aqueous":[{"id":"salt-electrolysis","title":"Electrolysis of molten salt and salt solution","year":10,"route":"learn"}]
+ },
+ "c5": {
+  "exoendo":[{"id":"reaction-profiles","title":"Exothermic and endothermic reaction profiles","year":10,"route":"learn"}],
+  "profiles":[{"id":"reaction-profiles","title":"Exothermic and endothermic reaction profiles","year":10,"route":"learn"}]
+ },
+ "p3": {
+  "states":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "internal":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "latent":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "density":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}],
+  "gas":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}]
+ },
+ "p4": {
+  "halflife":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}],
+  "contam":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}],
+  "decay":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}],
+  "equations":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}]
+ },
+ "p5": {
+  "dtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}],
+  "vtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}]
+ },
+ "p7": {
+  "motor":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}],
+  "motors":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}]
+ }
+};
 function gcseLearnPairs(t,c){
+ if(ADDITIONAL_GCSE_LEARN[t])return ADDITIONAL_GCSE_LEARN[t][c]||[];
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="c2"||t==="p2")return CP2_TEACHING[t].filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
-function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse';return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+// Reteach on every lesson question (14 December 2026). A question with its own reviewed teaching link opens that link.
+// Any other lesson question opens the lesson's Learn page: existing teaching, in-page teaching, or the written generic page.
+function lessonReteachPair(t,c){
+ var pairs=gcseLearnPairs(t,c.id);
+ if(pairs.length)return Object.assign({},pairs[0],{lessonLevel:true});
+ var inline=inlineGcseLearn(t,c,true);
+ if(inline)return Object.assign({},inline,{lessonLevel:true});
+ return {generic:true,id:t+"-"+c.id,title:c.title,code:DATA[t].code,lessonLevel:true};
+}
 function questionLearnPair(t,c,q,q0){var pairs=gcseLearnPairs(t,c);
  if (t === "b6") return reviewedQuestionPair(pairs, c, q0);
  if (t === "b5") {
@@ -6836,16 +6823,21 @@ function inlineGcseLearn(topic,concept,inDialog=false){
   '<lesson-media resource="bile-route"></lesson-media></section>'};
  return null;
 }
+// Lessons that have a written Learn page (public/assets/gcse-learn-text.js). Their Learn tab is available and opens that page.
+// scripts/check-gcse-learn-questions.mjs checks that this list matches the written text.
+var GCSE_WRITTEN_LEARN=new Set(["b1-pro","b1-micro","b1-micro2","b1-spec","b1-diff","b1-chrom","b1-stem","b1-diffusion","b1-sav","b1-osmosis2","b2-levels","b2-heart","b2-vessels","b2-blood","b2-chd","b2-health","b2-cancer","b2-ptissues","b3-defence","b4-glucose","b4-metab","b5-feedback","b6-repro","b6-meiosis","b6-dna","b6-variation","b6-geneng","b6-fossils","b6-classify","b7-communities","b7-factors","b7-adapt","b7-chains","b7-chains2","b7-cycles","b7-biodiv","b7-land","b7-warming","b7-maintain","c1-atoms","c1-mixtures","c1-model","c1-shells","c1-metals","c1-g0","c1-g1","c1-g7","c2-bonds","c2-states","c2-ionic","c2-covalent2","c2-metallic","c2-giantcov","c2-polymers","c3-measure","c3-moles","c3-eqmoles","c3-limiting","c3-conc","c4-oxides","c4-extraction","c4-redoxe","c4-acidmetal","c4-ph","c4-strong","c4-alu","c4-halfeq","c5-exoendo2","c5-bonds","c6-rate","c6-factors","c6-collision","c6-catalysts","c6-reversible","c6-lechat","c7-crude","c7-fractional","c7-props","c7-cracking","c8-pure","c8-chroma","c8-gases","c9-today","c9-early","c9-greenhouse","c9-footprint","c9-pollute","c10-resources","c10-potable","c10-waste","c10-metals","c10-lca","c10-recycle","p1-ke","p1-gpe","p1-epe","p1-kegpe","p1-shc","p1-resources","p4-atom","p4-model","p5-vectors","p5-weight","p5-resultant","p5-freebody","p5-work","p5-springs","p5-speed","p5-accel","p5-terminal","p5-newton1","p5-newton","p5-accelrp","p5-newton3","p5-stopping","p5-braking","p5-momentum","p6-types","p6-props","p6-wavespeed","p6-waverp","p6-em","p6-infrared","p6-emprops","p6-hazards","p6-uses","p7-poles","p7-fields","p7-electro"]);
+function gcseWrittenLearn(t,c){return GCSE_WRITTEN_LEARN.has(t+"-"+c);}
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;
- var available=(inlineGcseLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length)?["learn","revise"]:["revise"];
+ var available=(inlineGcseLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length||gcseWrittenLearn(topic,concept.id))?["learn","revise"]:["revise"];
  return gcseRouteNav(path,current,available,"#lesson-"+topic+"-"+concept.id);
 }
 function showGcseSubtopic(topic,concept,mode,focus){
  L=null;
  var teaching=gcseLearnPairs(topic,concept.id),revise="#lesson-"+topic+"-"+concept.id;
  var h='<p class="crumb"><a href="#topic-'+topic+'">← '+esc(DATA[topic].title)+'</a></p>'+
-  '<h1>'+esc(concept.title)+(concept.tier==="HT"?htBadge():"")+'</h1>'+subtopicRoutes(topic,concept,mode);
+  '<h1>'+esc(concept.title)+(concept.tier==="HT"?htBadge():"")+'</h1>'+subtopicRoutes(topic,concept,mode)+
+  (mode==="learn"?window.GcseLessonExtras.moreLine(topic+"-"+concept.id,function(hash){return hash;}):"");
  var inline=inlineGcseLearn(topic,concept);
  if(mode==="learn"&&inline){
   h+=inline.inline();
@@ -6854,6 +6846,9 @@ function showGcseSubtopic(topic,concept,mode,focus){
    teaching.map(function(pair){
     return '<li><a href="'+esc(gcseLearnHref(pair,concept.id))+'">'+esc(pair.label||pair.title)+'</a></li>';
    }).join("")+'</ul></section>';
+ }else if(mode==="learn"&&gcseWrittenLearn(topic,concept.id)){
+  h+=gcseLearnAnimations(topic,concept.id)+
+   '<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links"><li><a href="'+esc(gcseLearnHref({generic:true,id:topic+"-"+concept.id,title:concept.title,code:DATA[topic].code},concept.id))+'">'+esc(concept.title)+'</a></li></ul></section>';
  }else{
   if(mode==="learn")h+=gcseLearnAnimations(topic,concept.id);
   h+=gcseDevelopment(concept.title,mode==="learn"?"Learn":"Challenge",revise);
@@ -6864,78 +6859,82 @@ function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+T.code+' '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
+ var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
  var path="#topic-"+t;
- h+=gcseRouteNav(path,route,["learn","revise"]);
+ /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
+    one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
+ if(route==="revise")route="learn";
+ if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'" aria-label="Revise the whole topic">'+hubIcon("revise")+'Revise</a>':'')+'</nav>';
+ else h+=gcseRouteNav(path,route,["learn","revise"]);
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");
    if(pp?.ctx)h+='<p><a href="#lesson-'+pp.ctx.join("-")+'">Unfamiliar questions from '+esc(pp.name)+'</a></p>';
    return render(h,focus);
  }
- if(route==="learn")h+=(true?'<details class="gcse-teaching topic-more-practice"><summary id="gcse-teaching-heading">Teaching and worked examples</summary><ul class="gcse-teaching-links" data-topic-teaching></ul></details>':'<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links" data-topic-teaching></ul></section>');
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
- if(relatedPracticals.length)h+='<details class="topic-more-practice"><summary>Required practicals</summary><ul class="concepts">'+relatedPracticals.map(function(r){return rpItem(r);}).join("")+'</ul></details>';
- if(route==="revise")h+='<h2>Choose a question set</h2>';
  var concepts=availList(t),secondary=concepts.filter(examTechnique);
- var STN=["The Basics","Core Knowledge","Deeper Understanding","Application"],stages=[];
- concepts.filter(function(concept){return !examTechnique(concept);}).forEach(function(c){
-  var k=(c.st||1)-1;(stages[k]=stages[k]||[]).push(c);
+ /* Lessons run in specification order under the specification's own section headings (4.1.1 Cell structure, …). */
+ var HUB=window.GcseLessonExtras,specKey=function(c){return (/^\d+\.\d+\.\d+(?:\.\d+)?/.exec(c.spec||"")||["99.99.99"])[0].split(".").map(Number);};
+ var ordered=concepts.filter(function(concept){return !examTechnique(concept);}).map(function(c,i){return {c:c,i:i,k:specKey(c)};}).sort(function(a,b){
+  for(var n=0;n<4;n++){var d=(a.k[n]||0)-(b.k[n]||0);if(d)return d;}return a.i-b.i;});
+ var stages=[],STN=[],shown={};
+ ordered.forEach(function(o){
+  var section=o.k.slice(0,3).join("."),name=HUB.sections[section],label=name?gcseSpec(section)+" "+name:"Other lessons";
+  if(STN[STN.length-1]!==label){STN.push(label);stages.push([]);}
+  stages[stages.length-1].push(o.c);
  });
  stages.forEach(function(list,d){if(!list)return;
-  h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
+  h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+esc(STN[d])+'</h2><ul class="concepts">';
   list.forEach(function(c){
-   var pairs=route==="learn"?gcseLearnPairs(t,c.id):[];
-   var phys=true,physRevise=phys&&route==="learn"&&!pairs.length;
-   h+=(pairs.length||physRevise)?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3><span class="chev" aria-hidden="true">›</span></div>';
-   var ndp=phys?c.needs.filter(function(x){return avail(T.byId[x]);}):[];
-   h+='<p class="spec">'+qsFor(c).length+' questions'+(ndp.length?' · Builds on '+esc(names(t,ndp).join(", ")):'')+'</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
-   if(physRevise)h+='<div class="b1-routes"><a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
-   if(pairs.length){if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
-    if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Revise also includes airways and carbon dioxide data.</p>';
-    if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Revise also includes further factors and rate calculations.</p>';
-    if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)h+='<p class="rel">'+esc(reviseOnly(pairs[0].scope))+'</p>';
-    if(t==="b3"&&B3_SCOPE[c.id])h+='<p class="rel">'+esc(reviseOnly(B3_SCOPE[c.id]))+'</p>';
-    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(pairs.length>1?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
-   var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
-   if(nd.length&&!phys)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
+   var pairs=gcseLearnPairs(t,c.id),inline=inlineGcseLearn(t,c);
+   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':'/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse';
+   var notes=[];
+   var lp=linkPaper(t,c.id);if(lp)notes.push(esc(linkNote(lp)));
+   if(pairs.length){
+    if(ADDITIONAL_GCSE_LEARN[t])notes.push('Learn: '+esc(pairs.map(p=>p.title).join("; "))+'. Revise includes further questions on this lesson.');
+    if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))notes.push('These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.');
+    if(t==="b2"&&c.id==="lungs")notes.push('Revise also includes airways and carbon dioxide data.');
+    if(t==="b2"&&c.id==="transpiration")notes.push('Revise also includes further factors and rate calculations.');
+    if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)notes.push(esc(reviseOnly(pairs[0].scope)));
+    if(t==="b3"&&B3_SCOPE[c.id])notes.push(esc(reviseOnly(B3_SCOPE[c.id])));
+   }
+   // A lesson with more than one Learn lesson: the box opens the first, and the others are named links inside it.
+   var others=pairs.slice(1).map(function(pair){var label=pair.label||pair.title;return '<a class="hub-row-also" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+esc(label)+'</a>';});
+   // Where the Learn lesson has its own title, the link's spoken name gives both: the lesson title shown, then the Learn lesson.
+   var firstLabel=pairs.length?(pairs[0].label||pairs[0].title):'';if(firstLabel===c.title)firstLabel='';
+   h+='<li class="concept ready hub-row" data-lesson="'+t+'-'+c.id+'"><div class="chead"><h3><a class="hub-row-title" href="'+esc(learn)+'"'+(firstLabel?' aria-label="'+esc(c.title)+'. Learn: '+esc(firstLabel)+'"':'')+'>'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3></div>'+
+    hubRowIcons(t,c,shown)+'<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
+    (notes.length||others.length?'<p class="hub-row-notes">'+notes.map(function(n){return '<span>'+n+'</span>';}).join("")+(others.length?'<span class="hub-row-alsos">Also learn: '+others.join(" · ")+'</span>':'')+'</p>':'');
    h+='</li>';
   });
   h+='</ul></section>';
  });
 
- h+='<details class="topic-more-practice"><summary>More revision</summary>'+
-  '<ul class="gcse-teaching-links">'+
-  '<li><a href="#cards-'+t+'">Flashcards</a></li>'+
-  (pp?'<li><a href="#mix-'+pp.id+'-'+t+'">Mixed practice</a></li>':'')+
-  secondary.map(function(c){
+ /* Below the lessons: exam technique, plus any practical or skill that is not on a lesson's box. */
+ var looseRps=relatedPracticals.filter(function(r){return !shown["practical-"+r[0]];});
+ var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F")&&!shown["skill-"+x.id]&&!shown["practice-"+x.id];});
+ if(secondary.length||sks.length||looseRps.length){
+  h+='<section class="hub-topic-more" aria-labelledby="hub-more-h"><h2 id="hub-more-h">More for this topic</h2><details class="topic-more-practice"><summary>Exam technique</summary>';
+  if(secondary.length)h+='<ul class="gcse-teaching-links">'+secondary.map(function(c){
    return '<li><a href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</a></li>';
   }).join("")+'</ul>';
- var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F");});
- if(sks.length)h+='<h3>Skills practice</h3><ul class="gcse-teaching-links">'+sks.map(function(x){
-  return '<li><a href="#practice-'+x.id+'">'+esc(x.name)+(x.ht?htBadge():"")+'</a></li>';
- }).join("")+'</ul>';
- h+='</details>';
+  if(looseRps.length)h+='<h3>Required practicals</h3><ul class="concepts">'+looseRps.map(function(r){return rpItem(r);}).join("")+'</ul>';
+  if(sks.length)h+='<h3>Skills practice</h3><ul class="gcse-teaching-links">'+sks.map(function(x){
+   return '<li><a href="#practice-'+x.id+'">'+esc(x.name)+(x.ht?htBadge():"")+'</a></li>';
+  }).join("")+'</ul>';
+  h+='</details></section>';
+ }
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
- if(route==="learn"){
-   var list=main.querySelector("[data-topic-teaching]");
-   import("/gcse/learning-directory.js").then(function({lessonsForTopic}){
-     if(!list.isConnected)return;
-     var lessons=lessonsForTopic(t.toUpperCase(),S.tier==="F");
-     if(!lessons.length){
-       list.parentElement.innerHTML=gcseDevelopment(T.title,"Learn",path+"?route=revise");
-       return;
-     }
-     list.innerHTML=(t==="b2"?'<li><a href="#subtopic-b2-digestion?route=learn">Digestive enzymes and bile</a></li><li><a href="#subtopic-b2-foodtests?route=learn">Food tests</a></li>':"")+lessons.map(function([id,title,year]){
-       var higher=/ · Higher Tier$/i.test(title);
-       return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+
-        esc(title.replace(/ · Higher Tier$/i,""))+(higher?htBadge():"")+'</a></li>';
-     }).join("");
-   }).catch(function(){
-     if(list.isConnected)list.parentElement.innerHTML='<p><a href="/science-catch-up/?topic='+t+'">Browse teaching</a></p>';
-   });
- }
 }
+
+document.addEventListener("click",function(e){
+ var row=e.target.closest&&e.target.closest(".hub-row");
+ var opened=row&&e.target.closest("a.hub-row-title,a.hub-row-also");
+ if(opened&&row.dataset.lesson){try{sessionStorage.setItem("gcse-hub-lesson",JSON.stringify({lesson:row.dataset.lesson,href:opened.getAttribute("href")}));}catch(error){}}
+ if(!row||e.target.closest("a,button"))return;
+ var title=row.querySelector(".hub-row-title");if(title)title.click();
+});
 
 /* ---------- Lesson ---------- */
 /* Lesson order: recall first, then applying and data, then exam-style answers; free text last */
@@ -6988,7 +6987,7 @@ function wireTop(){$$(".finpr").forEach(function(a){a.onclick=function(e){if(L&&
 
 function showIntro(){
  var c=L.c;
- var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">Spec '+esc(c.spec)+' · '+L.total+' questions</p>'+
+ var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">Spec '+esc(gcseSpec(c.spec))+' · '+L.total+' questions</p>'+
  '<section class="key" aria-labelledby="kh"><h2 id="kh">Key idea</h2><ul>'+c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul>'+
  (c.gate?'<p class="gate"><strong>Why it matters:</strong> '+fmt(c.gate)+'</p>':'')+'</section>'+
  '<div class="actions"><button type="button" class="btn primary big" id="go">Start questions</button></div>';
@@ -7056,7 +7055,9 @@ function showQ(){
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
  var foodTeaching=foodLesson&&L.i===0?foodTestMethod()+'<h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
- var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
+ var ownPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
+ var standardLessonQ=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
+ var learnPair=ownPair||(standardLessonQ?lessonReteachPair(L.t,L.c):null);
  var standardLesson=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
  var context=!L.slop&&!L.rvMode&&L.c?'<p class="spec gcse-question-context">'+esc(DATA[L.t].title)+' · '+esc(L.c.title)+(L.c.tier==="HT"?htBadge():"")+
   (standardLesson?"":" · "+(/^ctxp/.test(L.c.id)?"Unfamiliar application":"Exam technique"))+' · '+(L.tier==="F"?"Foundation tier":"Higher tier")+'</p>':"";
@@ -7066,7 +7067,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>'+(learnPair?'<button type="button" class="help-hint" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button>':''):'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair&&!L.cur.supportStandard?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -7079,7 +7080,7 @@ function showQ(){
  };
  current.vocabPolicy=vocabPolicy;
  window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
- var learnButton=$("#question-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
+ var learnButton=$("#question-learn")||$("#lesson-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
  var inlineLearn=standardLesson&&inlineGcseLearn(L.t,L.c,true);
  if(inlineLearn){
   var learnLink=$('.learning-routes a[href$="route=learn"]',main);
@@ -7097,14 +7098,14 @@ function showQ(){
  }
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
- var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
- $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=showAnswerHelp;$("#continue-help").onclick=function(){
+ var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
+ $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=function(){if(current.q.t==="mcq"&&!L.rvMode)showAnswerChecked();else showAnswerHelp();};$("#continue-help").onclick=function(){
   if(!L.rvMode){
    if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
   }
   next();
  };}hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
- $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else next();};
+ $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else if(L.phase==="fb"&&current.lastIncorrect&&current.tryAgain&&current.q.t==="mcq"&&!current.answerRevealed&&!L.rvMode)current.tryAgain();else next();};
 }
 
 function drawOrder(done){
@@ -7130,6 +7131,7 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 function answerHTML(q){
  if(q.t==="pick")return "";
  if(q.t==="tap")return q.mode==="spot"?'<p><strong>The correct answer</strong> is shown in green on the diagram.</p>':"";
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="build")return '<p><strong>Answer:</strong> '+q.tiles.map(fmt).join(" ")+'</p>';
  if(q.t==="sort")return '<p><strong>Answer:</strong> '+q.cats.map(function(c,j){return fmt(c)+': '+q.items.filter(function(it){return it[1]===j;}).map(function(it){return fmt(it[0]);}).join(", ");}).join("; ")+'</p>';
  if(q.t==="mcq"&&q.dc)return '<p><strong>Answer:</strong> the diagram marked in green above ('+fmt(q.opts[q.a])+').</p>';
@@ -7188,6 +7190,7 @@ function legacyMarkOpts(box,name,a){
  return v===a;
 }
 function legacyCheckExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return legacyDxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
@@ -7449,7 +7452,8 @@ function check(){
   var retryNotes={mcq:"Reconsider your selected option against the question.",multi:"Review the selected statements and the number requested.",num:"Recheck the quantities, calculation and units.",order:"Recheck the positions marked above.",match:"Recheck the pairs marked above.",cloze:"Recheck the gaps marked above.",balance:"Count each element on both sides again.",ions:"Recheck the total positive and negative charges.",estruct:"Recheck the electron count and shell order.",build:"Recheck the tiles and their order.",tap:"Recheck your selection against the diagram."};
   note=retryNotes[q.t]||"Review your answer and the question before trying again.";
  }
- if(!ok&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?"&&whyNot)note=whyNot;
+ /* Every multiple-choice question shows its note about the chosen option; the correct option stays hidden. */
+ if(!ok&&q.t==="mcq"&&whyNot)note=whyNot;
  if(!ok&&q.t==="tap"&&(q.fig==="osmoAnom"||q.fig==="springAnom"))note="That point lies on the line of best fit. Look for a point that does not follow the pattern.";
  if(!ok&&q.t==="num"&&q.fig==="osmoAnom")note="No change in mass corresponds to 0% on the vertical axis. Find where the line crosses it and read the concentration on the horizontal axis.";
  $("#msg").textContent="";if(ok||L.dk){$("#hint").hidden=true;$("#help-answer").hidden=true;}else{$("#hint").disabled=false;$("#help-answer").disabled=false;}var dkb=$("#dk");if(dkb)dkb.hidden=true;
@@ -7480,13 +7484,13 @@ function check(){
  if((!ok||helped)&&!isQC){if(L.slop)L.qcNext=true;else if(!L.qc)scheduleQC(q0);}
  if(L.slop&&!L.cur.accounted){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
  L.cur.accounted=true;
- L.cur.lastIncorrect=!ok&&!L.dk;L.phase="fb";
+ L.cur.lastIncorrect=!ok&&!L.dk;if(!ok&&!L.dk)L.cur.wrongs=(L.cur.wrongs||0)+1;L.cur.attempted=true;L.cur.tryAgain=null;L.phase="fb";
  window.SiteVocabulary?.setAssessment(f,L.cur.lastIncorrect?L.cur.vocabPolicy:{completed:true});
  if(!L.rvMode&&!L.cur.pastRecorded){(L.past=L.past||[]).push({q:q,q0:q0});L.cur.pastRecorded=true;}
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
  var explanation=q.why&&(L.dk||(ok&&!q.answerInWhy))?'<p>'+fmt(q.why)+'</p>':'';
  fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+
-  (L.dk?dkAnswer(q):'')+explanation+
+  (L.dk&&!(q.t==="mcq"&&L.cur.answerRevealed)?dkAnswer(q):'')+explanation+
   (!ok&&L.mtype?'<p><span class="mtype">'+esc(L.mtype)+'</span></p>':'')+
   (note?'<p>'+fmt(note)+'</p>':'')+
   (L.dk?reteachHTML(q0.t==="gen"?q:q0,Boolean(explanation)):'')+
@@ -7494,17 +7498,21 @@ function check(){
   (requeue&&!L.dk?'<p class="small">This question will come back at the end of the lesson.</p>':'');
  fb.hidden=false;
  if(!ok&&!L.dk&&q.t!=="two"&&q.t!=="pick"&&!(q.t==="match"&&q.tp)){
-  fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
-  $("#retry-current").onclick=function(){
+  /* Multiple choice: Try again is the one filled action, the choice is kept and each option already tried stays marked. */
+  var mcqRetry=q.t==="mcq"&&!L.rvMode;
+  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
+  L.cur.tryAgain=function(){
    enabledBefore.forEach(function(el){if(el.isConnected)el.disabled=false;});
-   $$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
-   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});
+   if(mcqRetry)$$(".opt.wrong .mark",f).forEach(function(el){el.textContent="✗ Not this one";});
+   else{$$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
+   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});}
    if(q.t==="order")drawOrder(false);
    if(q.t==="tap"){var tr=$("#tapres");if(tr)tr.hidden=true;}
    fb.hidden=true;L.cur.lastIncorrect=false;L.phase="q";$("#act").textContent="Check";
    var target=$("input:not([disabled]),select:not([disabled]),textarea:not([disabled]),.mv:not([disabled]),.tgt:not([disabled]),.tile:not([disabled])",f);
    if(target)target.focus();
   };
+  if(!mcqRetry)$("#retry-current").onclick=L.cur.tryAgain;
  }
  var old=$(".ltop .bar");if(old)old.outerHTML=bar(L.first.size,L.total,"Lesson progress");
  if(L.slop&&!L.rvMode&&!$("#act").nextElementSibling.classList.contains("finpr"))$("#act").insertAdjacentHTML("afterend",'<button type="button" class="btn big finpr fin2">Finish practice</button>'),$(".fin2").onclick=finishSlop;
@@ -7512,6 +7520,7 @@ function check(){
  $("#act").textContent=L.slop?(L.slop.mix&&L.n>=L.mixN?"See results":L.mastered?"Keep going":"Next question"):
   L.qc&&L.queue[L.i+1]===L.qc?"Try a quick check":L.i+1<L.queue.length?"Continue":"See results";
  if(L.rvMode)$("#act").textContent=rvAtEnd()?"Back to where I was":"Next";
+ if(L.cur.tryAgain&&q.t==="mcq"&&!L.rvMode){$("#act").textContent="Try again";offerAnswer(L.cur);}
  var fbt=$("#fast");if(fbt)fbt.onclick=fastFinish;var bbt=$("#back");if(bbt)bbt.onclick=backFinish;
  $("h2",fb).focus({preventScroll:true});
  var top=fb.getBoundingClientRect().top+window.scrollY-80;
@@ -7689,7 +7698,7 @@ function finishSlop(){
    Linked sequences, free-text answers, and simple/exam wording pairs are left out. Nothing is saved. */
 function showMix(p,pre,focus){L=null;
  var h='<p class="crumb"><a href="#paper-'+p.id+'">← '+esc(p.name)+'</a></p><h1>Mixed practice</h1><p class="lead">'+esc(p.name)+'. Choose the topics, how many questions, and where to start. Questions get harder as you get them right, and easier if you get stuck. Nothing is saved.</p>'+
-  '<form id="mixf" class="mixf" novalidate><fieldset><legend>Topics to include</legend>'+p.topics.map(function(t){var T=DATA[t];return '<label class="mixt"><input type="checkbox" name="mt" value="'+t+'"'+(!pre||pre===t?' checked':'')+'> <span>'+T.code+' '+esc(T.title)+'</span></label>';}).join("")+'</fieldset>'+
+  '<form id="mixf" class="mixf" novalidate><fieldset><legend>Topics to include</legend>'+p.topics.map(function(t){var T=DATA[t];return '<label class="mixt"><input type="checkbox" name="mt" value="'+t+'"'+(!pre||pre===t?' checked':'')+'> <span>'+gcseTopicName(t)+': '+esc(T.title)+'</span></label>';}).join("")+'</fieldset>'+
   '<fieldset><legend>How many questions?</legend><div class="dx-ch">'+[10,20,30].map(function(n,i){return '<label class="schip"><input type="radio" name="mn" value="'+n+'"'+(i?'':' checked')+'><span>'+n+'</span></label>';}).join("")+'</div></fieldset>'+
   '<fieldset><legend>Where to start</legend><div class="dx-ch">'+["Easy","Medium","Hard"].map(function(x,i){return '<label class="schip"><input type="radio" name="ms" value="'+i+'"'+(i?'':' checked')+'><span>'+x+'</span></label>';}).join("")+'</div></fieldset>'+
   '<p id="mixmsg" class="msg" role="alert"></p><button class="btn primary big" type="submit">Start</button></form>';
@@ -7721,7 +7730,7 @@ function mixPick(b){var M=L.mix,done=L.done||new Set(),fresh=function(x){return 
 function startMix(cfg,lv0){var p=cfg.p,all=mixPool(cfg.topics,cfg.topics.length===p.topics.length).sort(function(a,b){return a.r-b.r;}),
   hard=all.filter(function(x){return x.hard;}),rest=all.filter(function(x){return !x.hard;}),k=Math.ceil(rest.length/2);
  if(hard.length<4){hard=all.slice(Math.floor(all.length*2/3));rest=all.slice(0,Math.floor(all.length*2/3));k=Math.ceil(rest.length/2);}
- var names=cfg.topics.map(function(t){return DATA[t].code;}),sk={id:"mix",mix:1,cfg:cfg,t:cfg.topics[0],name:"Mixed practice: "+p.name+(cfg.topics.length<p.topics.length?" ("+names.join(", ")+")":"")};
+ var names=cfg.topics.map(function(t){return gcseTopicName(t);}),sk={id:"mix",mix:1,cfg:cfg,t:cfg.topics[0],name:"Mixed practice: "+p.name+(cfg.topics.length<p.topics.length?" ("+names.join(", ")+")":"")};
  LEVELS.mix=[{name:"Easy",need:2,gen:function(){return mixPick(0);}},{name:"Medium",need:2,gen:function(){return mixPick(1);}},{name:"Hard",gen:function(){return mixPick(2);}}];
  L={lv:lv0||0,lvMax:lv0||0,slop:sk,t:cfg.topics[0],queue:[],total:0,i:-1,first:new Map(),retried:new Set(),phase:"q",n:0,right:0,tier:S.tier,mixN:cfg.n,
     mix:{all:all,bands:[rest.slice(0,k),rest.slice(k),hard]}};
@@ -7733,7 +7742,7 @@ var BACK="";
 /* "Linking ideas" lessons: one per exam paper, joining topics from that same paper only */
 function linkPaper(t,cid){return PAPERS.filter(function(p){return p.link[0]===t&&p.link[1]===cid;})[0];}
 function linkNote(p){var a=DATA[p.topics[0]],b=DATA[p.topics[p.topics.length-1]];
- return 'Exam questions often join ideas from different topics on the same paper. These questions mix topics '+a.code+'–'+b.code+', which are all on '+p.name+'. They never use topics from the other paper.';}
+ return 'Exam questions often join ideas from different topics on the same paper. These questions mix '+gcseTopicName(p.topics[0])+' to '+gcseTopicName(p.topics[p.topics.length-1])+', which are all on '+p.name+'. They never use topics from the other paper.';}
 var APP_VERSION="1.1";
 document.addEventListener("click",function(e){var g=document.getElementById("gear");if(g&&g.open&&!g.contains(e.target))g.open=false;});
 document.addEventListener("keydown",function(e){var g=document.getElementById("gear");if(e.key==="Escape"&&g&&g.open){g.open=false;var sm=g.querySelector("summary");if(sm)sm.focus();}});

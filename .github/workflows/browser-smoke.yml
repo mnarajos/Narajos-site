@@ -30,6 +30,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check Human Biology skin contrast in dark and light
         run: node scripts/check-human-biology-skin.mjs
@@ -46,6 +48,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check A-level, GCSE and KS3 skin contrast in dark and light
         run: node scripts/check-course-skins.mjs
@@ -53,7 +57,8 @@ jobs:
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
-    timeout-minutes: 35
+    # The complete cross-course suite exceeds 35 minutes on hosted runners.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,6 +67,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
@@ -76,7 +83,9 @@ jobs:
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Check A-level Topic 1 scientific precision
-        run: node scripts/check-alevel-topic1-precision.mjs
+        run: |
+          node scripts/check-alevel-topic1-precision.mjs
+          node scripts/check-alevel-biochemical-inference.mjs
       - name: Check A-level ATP assay and synthase precision
         run: node scripts/check-alevel-atp-precision.mjs
       - name: Test A-level polymer and enzyme evidence
@@ -87,12 +96,22 @@ jobs:
         run: |
           node scripts/check-alevel-immunity-precision.mjs
           node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-lesson-hub.mjs
+          node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-lesson-activities.mjs
+          node scripts/check-gcse-lesson-dotx.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
+      - name: Test microscopy evidence
+        run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
@@ -105,6 +124,8 @@ jobs:
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test community diversity evidence
+        run: node scripts/check-alevel-diversity-evidence.mjs
       - name: Test Topic 4 strand-to-protein learning and evidence
         run: |
           node scripts/check-gene-expression-learn.mjs
@@ -188,7 +209,10 @@ jobs:
           node scripts/check-membrane-pilot.mjs
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
-        run: node scripts/check-alevel-course-navigation.mjs
+        run: |
+          node scripts/check-alevel-course-navigation.mjs
+          node scripts/check-alevel-paper-topic-layout.mjs
+          node scripts/check-alevel-application-returns.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs
@@ -221,6 +245,9 @@ jobs:
           node scripts/check-take-home.mjs
           node scripts/check-alevel-take-home.mjs
           node scripts/check-school-take-home.mjs
+          node scripts/check-activity-resume.mjs
+          node scripts/check-alevel-reteach.mjs
+          node scripts/check-alevel-direct-revise.mjs
           node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
@@ -263,6 +290,12 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE Learn text pages
+        run: node scripts/check-gcse-learn-text.mjs
+      - name: Test GCSE lesson Reteach
+        run: node scripts/check-gcse-lesson-reteach.mjs
+      - name: GCSE Learn questions
+        run: node scripts/check-gcse-learn-questions.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
@@ -358,6 +391,8 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
@@ -403,6 +438,8 @@ jobs:
       - name: Install browser and test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test RP11 glucose calibration simulation
         run: node scripts/check-rp11-simulation.mjs ${{ matrix.engine }}
@@ -430,6 +467,8 @@ jobs:
       - name: Install browser and audit runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Test A-level independent paper practice
         run: node scripts/check-alevel-paper-practice.mjs chromium
@@ -461,6 +500,8 @@ jobs:
       - name: Install the browser
         run: |
           npm install --no-save playwright@1.56.1
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public

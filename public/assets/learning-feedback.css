@@ -172,3 +172,13 @@ body.course-human-biology .learning-celebration__pulse { display: block; stroke:
 }
 @keyframes learning-celebration-fall { from { translate: 0 -4.5rem; rotate: 0deg; opacity: 0; } 30% { opacity: 1; } }
 @keyframes learning-celebration-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Keep the praise tick the size of a word wherever it appears. Page rules that make every figure SVG fill the width
+   (for example in A-level lessons) must not enlarge it. */
+.learning-feedback .learning-feedback__icon {
+  display: inline-block;
+  width: 1.9rem;
+  height: 1.55rem;
+  max-width: none;
+  margin: 0 .22rem 0 0;
+}

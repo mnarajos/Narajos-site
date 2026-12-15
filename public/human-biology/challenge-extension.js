@@ -1551,6 +1551,153 @@ additions.push({
  misconception:"A result after several steps does not on its own identify which earlier step differed.",
  hintCue:"Which step has actually been measured? What could be observed before genetic material enters?"
 });
+additions.push({
+  "id": "f170-organelle-export-evidence",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.3",
+  "catchup": "1.1.3",
+  "type": "written",
+  "level": "stretch",
+  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+  "markPoints": [
+    "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
+    "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
+    "The observations do not directly measure the individual transport steps. Another problem affecting Golgi processing or export could also contribute; further evidence would be needed."
+  ],
+  "model": "The protein is still made at the same rate, so the evidence does not support stopped ribosomes. A later step could be affected: for example, fewer transport vesicles could leave the Golgi, allowing protein to accumulate there while less reaches the surface for release. The measurements do not show each step or identify the cause, so a different problem in Golgi processing or export is also possible. Other biologically sound explanations consistent with the observations may be valid.",
+  "explain": "Use all the observations: synthesis is unchanged, more protein is found in the Golgi, and less is released. A plausible mechanism is not a proven cause.",
+  "misconception": "A failure to release a protein does not necessarily mean that its synthesis stopped.",
+  "hintCue": "Which observation concerns production, and which concerns what happens afterwards?",
+  "samAligned": false,
+  "markNotes": [
+    {
+      "accept": [
+        "Unchanged synthesis of this protein contradicts stopped synthesis as the explanation."
+      ],
+      "notEnough": [
+        "Ribosomes stopped making the protein."
+      ]
+    },
+    {
+      "accept": [
+        "A plausible processing or export defect after synthesis explains the changed distribution and lower release.",
+        "Another biologically sound mechanism consistent with all the observations."
+      ],
+      "notEnough": [
+        "The Golgi is faulty, without explaining the observed change."
+      ]
+    },
+    {
+      "accept": [
+        "The measurements do not directly observe each step; several mechanisms remain possible."
+      ],
+      "notEnough": [
+        "The observations prove vesicles cannot leave the Golgi."
+      ]
+    }
+  ]
+});
+additions.push({
+  "id": "case-f171-peak-flow-pattern",
+  "unit": "f171",
+  "area": 4,
+  "section": "4.2.2",
+  "type": "written",
+  "level": "stretch",
+  "marks": 6,
+  "caseTitle": "What do the readings show?",
+  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+  "evidenceTable": {
+    "caption": "Fictional peak-flow record",
+    "columns": [
+      "Day",
+      "Peak flow (L/min)",
+      "Note"
+    ],
+    "rows": [
+      [
+        "1",
+        "260",
+        "One attempt"
+      ],
+      [
+        "2",
+        "320",
+        "One attempt; did not breathe in fully first"
+      ],
+      [
+        "3",
+        "300",
+        "One attempt"
+      ]
+    ]
+  },
+  "markPoints": [
+    "The recorded peak flow is higher on day 3 than day 1, but it falls from day 2 to day 3; the three values do not show a steady rise.",
+    "The incomplete inhalation on day 2 and single attempts limit comparability; a technique effect cannot be quantified from these data.",
+    "The report of easier breathing is relevant but subjective; morning peak flow does not describe every point in the day.",
+    "An inhaler may improve airflow by reducing airway narrowing, but no comparison without the inhaler and no control of other influences is provided, so these observations alone do not establish cause.",
+    "At each measurement, use agreed, consistent technique: take three attempts and record the highest valid peak-flow reading.",
+    "Record inhaler timing alongside further readings and symptoms, so the clinician can compare measurements made under similar conditions."
+  ],
+  "markNotes": [
+    {
+      "accept": [
+        "Day 3 is 40 L/min higher than day 1, but lower than day 2"
+      ],
+      "notEnough": [
+        "Peak flow rises every day"
+      ]
+    },
+    {
+      "accept": [
+        "Only one attempt was made and day 2 used different technique, so readings may not be comparable"
+      ],
+      "notEnough": [
+        "Day 2 must be wrong"
+      ]
+    },
+    {
+      "accept": [
+        "Easier breathing is reported, but one morning reading cannot establish airflow throughout the day"
+      ],
+      "notEnough": [
+        "They felt better, so all readings are normal"
+      ]
+    },
+    {
+      "accept": [
+        "The inhaler might reduce airway narrowing, but other influences and unknown timing prevent a causal conclusion"
+      ],
+      "notEnough": [
+        "A later higher reading proves the inhaler worked"
+      ]
+    },
+    {
+      "accept": [
+        "Use consistent technique and record the highest of three valid attempts"
+      ],
+      "notEnough": [
+        "Take an average without considering technique"
+      ]
+    },
+    {
+      "accept": [
+        "Record inhaler timing with further readings and symptoms for comparison by the clinician"
+      ],
+      "notEnough": [
+        "Collect more numbers without making the conditions comparable"
+      ]
+    }
+  ],
+  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable. The inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it. Using the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
+  "explain": "Separate observations and reported symptoms from a causal explanation. Consider the timing, technique and what the measurements do not cover before suggesting comparable follow-up.",
+  "misconception": "A higher reading after a treatment does not by itself show that the treatment caused the difference or that function stayed improved all day.",
+  "hintCue": "What changed in the readings and how comparable are the attempts?",
+  "levelsNote": "These points illustrate possible lines of reasoning, rather than one required sentence per mark. Connect observations to their implications, qualify the causal claim and justify improved evidence. Other sound, well-linked analyses may be valid.",
+  "samAligned": false
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();

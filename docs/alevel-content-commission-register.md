@@ -6,9 +6,46 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
-## Current Topics 1–7 checkpoint · 10 December 2026
+## Reconciliation · 13 December 2026
 
-Reconciled against main and successful production build `57ada6a3`. This section
+Source baseline `d362f6b6`. This is a bounded continuation of the existing
+objective register, not a completed statement-level or visual audit.
+
+- Fractionation #283, ADH #286 and RP5 #295 remain delivered; the earlier
+  local/pending labels below are historical. Their existing teaching, progressive
+  Challenge and separate assignments should be retained.
+- Biodiversity #615, microscopy preservation #608, Topic 6 precision #620,
+  Glossary #651, direct Revise #652 and unified RP2 #653 are merged.
+  RP2's canonical destination is `#practical-2`; the legacy teaching URL and
+  original question bank remain usable. The simulation remains a distinct tool.
+- Rechecked the actual `#challenge-a2-micro`, `#challenge-a3-absorption`,
+  `#challenge-a6-pacinian` and `#challenge-a6-heartrate` entrances in Chromium
+  at 320 and 1280 CSS pixels: all four still display their honest development
+  state. This confirms missing direct route provision, not absence of demanding
+  questions elsewhere. Existing microscope/RP2, co-transport, neural and cardiac
+  activities must be mapped before choosing new content.
+- The next content decision remains one coherent microscopy evidence sequence
+  (calibration, resolution and limits of inference), then lipid absorption or
+  receptor/autonomic evidence according to inspected overlap. Candidate priorities
+  from the 12 December review remain provisional; no additional question bank has
+  been justified merely by these four entrances.
+- Mobile signed water-potential entry is tracked in #658. Its authored fix uses
+  the existing signed-input renderer. The first CI failure was the cross-course
+  job's 35-minute timeout; the next was an external-resource load timeout inside
+  the browser-zoom test. The PR now allows the complete suite 45 minutes and
+  isolates zoom checks from remote requests; release requires the final checks.
+  Local signed-input regression passed. Local full zoom verification could not
+  initialise its extension service worker; CI remains required for that check.
+
+Remaining completion work: finish the objective-level coverage decisions rather
+than count links; assess representative existing independent applications;
+implement only confirmed coherent gaps; verify releases and reconcile their
+results here. Manual screen-reader, physical-phone and learner-duration evidence
+remain unavailable. Topic 8 authored content remains paused.
+
+## Current Topics 1–7 checkpoint · 12 December 2026
+
+Reconciled against main through #606 and #478; see the release evidence below. This section
 supersedes older **integration** labels such as “local” and “awaiting integration”
 below; the historical scientific and verification limitations still apply. Topic 8
 content is paused and is not part of this completion work.
@@ -18,7 +55,7 @@ content is paused and is not part of this completion work.
 | Delivered: fractionation, 3.2.1 | #283 is in production. Existing Learn and marker/recovery work, progressive `#challenge-a2-fract` and the distinct `/alevel/independent-practice/fractionation-evidence/` are maintained. Live 320/1280 CSS-pixel checks opened Challenge Hint/Help and the assignment's first review. | Preserve; no duplicate fractionation package. Full screen-reader and learner timing evidence remain unavailable. |
 | Delivered: ADH, 3.6.4.3 | #286 is in production. Existing Learn, five-task `#challenge-a6-adh` and ten-question `/alevel/independent-practice/adh-evidence/` are maintained. Live 320/1280 checks opened Hint/Help and the first independent review. | Preserve; distinguish the medullary gradient from duct response. The shared MCQ-variant regression repair is already on main as `f936d71b`; its full focused check passed again on 12 December. The redundant #475 was closed without adding a duplicate change. |
 | Delivered: RP5, 3.3.4.1 | #295 is in production. The maintained practical retains the lamb-heart teaching, porcine Challenge and `/alevel/independent-practice/heart-dissection-evidence/`. Its independent first review was exercised live at 320/1280; the credited Challenge entrance also rendered. | Retain the existing source attribution and limits. Online observation does not demonstrate practical competence. Live 320/1280 checks also exercised incorrect/correct feedback and a Learn → Challenge return restoring the checked selection and feedback. |
-| **P2: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. The direct `#challenge-a6-glucose` was confirmed live as a development state at 320/1280; no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Develop a coherent Challenge sequence and separately assignable comparison, reusing current teaching and RP11. Use the supplied commission's control 5→8→5 versus X 5→12→10 example with stated time points and insulin sampling, then fresh independent contexts. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
+| **Delivered: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. Before #606, the direct `#challenge-a6-glucose` was a development state at 320/1280 and no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Delivered in #606: four linked Challenge tasks and a distinct nine-question comparison assignment reuse teaching and RP11. Final-head CI and live 320/1280 checks passed. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
 | Refine: insulin transport wording, 3.6.4.2 | Current teaching already distinguishes AQA's channel wording from GLUT4 carrier proteins. A remaining sorting item and a diabetes distractor still used “glucose channels”. | Corrected those items to carrier proteins, retaining their positions and answers; Topic 6 precision browser checks and site validation passed. This is a precision correction, not evidence that the glucose topic lacks teaching. |
 | Investigation required: remaining assignment suitability | Existing genetic-crosses, co-transport, plant-transport, RP2, RP7–RP12 and evidence assignments cover substantial overlapping objectives. The later checkpoint below identifies microscope transfer, lipid absorption, biodiversity, muscle and receptor/cardiac applications requiring narrower adequacy decisions. | Inspect representative actual tasks before ranking; no new whole-topic bank is authorised merely by a missing direct Challenge link. |
 
@@ -32,8 +69,8 @@ co-transport remains distinct. Existing assessment vocabulary restrictions apply
 
 ### Blood-glucose evidence · 12 December 2026
 
-**P2 addressed locally, integration pending.** AQA 7402 §3.6.4.2 and RP11.
-Current main `abf885e9` retains the developed glucose, second-messenger and diabetes
+**P2 delivered in [#606](https://github.com/mnarajos/Narajos-site/pull/606).** AQA 7402 §3.6.4.2 and RP11.
+The inspected baseline `abf885e9` retained the developed glucose, second-messenger and diabetes
 Learn/Revise, meal figures, RP11 calibration and their question identifiers. Open
 #500 and #544 revise existing hints; this package does not edit those questions,
 practical simulators or shared support components. #599 changes shared components
@@ -88,11 +125,83 @@ learner timing and learning-outcome evidence remain unavailable. The remaining
 assignment-suitability investigations above are still open; this package is not
 completion of the whole Topics 1–7 audit.
 
+Glucose release: all final-head checks passed on `fd79de32`; merged as
+`88695ae38fa2e1a9f9880d4a6b2a4ff9f836d5b3`. Cloudflare successfully deployed
+that commit and descendant `d3a5438d`. The live four-task Challenge, nine
+independent reviews, wrong/correct/retry, Hint/answer timing, reload, unavailable
+storage, checked/unchecked Revise returns and scoped axe passed at 320/1280px.
+The glucose-carrier panel also passed keyboard, focus-return and reflow checks;
+its rendered narrow panel and desktop Challenge were inspected with the newer
+shared styles. Browser verification used the execution proxy certificate bypass,
+not a physical phone. The next biodiversity package aligns the new sequences'
+visible Question labels with the latest shared standard.
+
+Shared support release: [#478](https://github.com/mnarajos/Narajos-site/pull/478)
+passed all final-head checks on `047b720a` and merged as
+`f4674904d7e4564abcf7a718a4dfc11ae1c186d3`. Its production build succeeded.
+Live 320/1280 checks verified the Leave lesson control, the grouped support
+panel, the question-specific antibody hint, retained selection and checked
+feedback. The newer six-label antibody diagram was retained when reconciling
+the branch. Current shared styles and #604's cross builder are preserved.
+The production browser checks used the same execution-proxy certificate bypass.
+
 These live checks are representative release checks, not a statement-level audit
 of the whole course. Browser automation used a 320 px viewport rather than a
 physical phone, and bypassed the execution proxy's certificate error. No lasting
 learning gain or verified assignment duration is claimed. The objective-level
 provision audit remains open; do not mark the programme complete from this table.
+
+## Community-diversity evidence · 12 December 2026
+
+**P2 addressed locally; CI and release pending.** AQA 7401/7402 §3.4.6.
+Source and rendered review on `abf885e9` found useful richness/evenness teaching,
+fixed/generated calculations in `biodiv` and `ctx4`, and a complete worked →
+independent calculation at `#practice-indiv`. These remain. Existing transect,
+population and productivity assignments assess different objectives; none of
+those inspected assignments sustains a multi-species community comparison.
+The new work joins the calculation to sampling limits and conservation decisions,
+rather than building another index calculator or replacing RP12.
+
+`#challenge-a4-biodiv` has four progressive tasks, directly linkable with
+`?task=diversity-read`, `diversity-calculate`, `diversity-sample` or
+`diversity-decision`. A separate nine-question assignment at
+`/alevel/independent-practice/diversity-evidence/` changes the representation to
+seed-bank germination and a crop/flower-margin trial. Its book-work review gives
+criteria and models without marking writing. The estimated 25–45 minutes has
+not been measured with learners. Learn links the maintained worked calculation
+in a labelled new tab, preserving the current task. One duplicate Learn figure
+is removed; its original remains. An unsupported numerical examination-performance
+claim in the `stock` evaluation prompt is replaced by a reasoning cue. The new
+glucose and diversity sequences also receive explicit Question labels.
+
+Authority/calibration: [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms),
+[June 2023 AS Paper 1 Q7.1–7.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-QP-JUN23.PDF)
+and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-MS-JUN23.PDF)
+were checked. Their soil/DNA context and data are not reused. The reported index
+is not identified as the specified reciprocal index; its scale is not transplanted.
+SD-bar overlap is not taught as a general statistical test.
+
+Scientific checks retain d = N(N − 1) / Σn(n − 1) and distinguish observed
+richness, abundance, detection limits and independent management replicates.
+All new counts/results are simulated. Challenge indices are 552/140 = 3.94 and
+552/312 = 1.77; independent indices are 1560/600 = 2.60 and 1560/560 = 2.79.
+Yield declines are 8% and 2.5%; visits rise 75% and seed formation rises four
+percentage points. A sample does not establish whole-community diversity or a
+management mechanism. Means do not establish significance; yield is not profit.
+
+Local checks passed: four tasks, nine reviews, independent recalculation,
+Hint/answer timing, wrong/correct/retry, checked/unchecked Revise returns, Learn
+returns, reload, unavailable storage, the worked-calculation new tab, keyboard
+scrolling, scoped axe and reflow at 320/1280px, plus 150% base-text tables at 320px.
+All 17 existing Topic 4 mappings and RP6 journeys passed. The initial CI
+validation exposed a stale figure contract requiring the removed duplicate at
+`biodiv/1`; it now requires the maintained `biodiv/0` image and an empty second
+placement. All eleven scripts in the complete validation step passed locally
+(the co-transport check used local-server permission). Combined glucose,
+support-layout, diversity, site and diff checks passed; rendered desktop/narrow
+pages were inspected. The branch includes #606 and #478 and has been reconciled
+against current main. Topic 8 remains untouched. CI, production, physical-device,
+manual screen-reader, learner-duration and outcome evidence remain outstanding.
 
 ## Rules and evidence
 
@@ -205,7 +314,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
 | **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The deployed package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
-| Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
+| Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. The 12 December review confirms existing mixture/hydrolysis and lactose-control reasoning; retain these rather than creating another question bank. Correct the negative-result, quantitative-estimate and clinical-control overclaims as recorded below. A longer multi-assay book-work assignment remains unverified. | Correct targeted inference; no additional P2 established by this review; wider assignment U |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
 | Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
 | Enzyme rates and inhibition · 3.1.4.2 / RP1 | L/R `enzymes`, `enzfactors`, `enzfactors2`, `#exam-causal`, RP1 and the enzyme model. `ctx1`, the lactose passage and `#exam-investigations` provide demanding applications. The RP1 practice hash opens an in-page application and `/teaching/enzyme-investigations/alevel/` offers a saturation model; neither is established as the longer book-work assignment. Check progressive inhibitor-data evidence and assignment scope before adding work. | P2? |
@@ -907,3 +1016,182 @@ The RP2 simulation's Apply section contains eight tasks on cell stages, indices,
 Population, transect, auxin and neural evidence assignments from #305, #312, #311 and #310 are merged; the older objective rows describing those packages as missing or pending are historical. Muscle contraction already includes six Challenge tasks; a separately assignable muscle activity and its duration remain unverified. RP12 Apply includes interpretation and a written evaluation, but its timing and suitability as a longer book-work assignment are unverified.
 
 A targeted precision correction specifies complete receptor blockade for the muscle question's stated outcome; qualifies the RP12 transect P-value interpretation by its assumptions and possible spatial dependence; and identifies glycerol and three fatty acids as a triglyceride rather than a description of all lipids. These corrections do not establish complete specification coverage. Existing simulation and site tests were run; consult the integration PR for final checks and deployment. Multi-species biodiversity evidence, lipid transfer, and the remaining direct Challenge development states need further investigation against existing resources before deciding whether new content is justified.
+
+
+### Biochemical-test and lactose inference precision · 12 December 2026
+
+AQA 7401/7402 §§3.1.2–3.1.4.1; source baseline `f4674904`. The existing 15
+biochemical-test questions, 12 lactose-passage questions, mixed contexts, visuals
+and RP11 already provide useful method and application work. Preserve them.
+This review does not justify another broad test bank.
+
+**Correct:** the negative-test question now specifies glucose/sucrose, detectable
+concentrations and valid tests; its two keyed indices remain 0/0. Learn and
+feedback distinguish non-detection from proof of absence. The clinical-control
+question retains its keyed glucose comparison, but a normal response supports
+rather than uniquely proves the hydrolysis explanation or a diagnosis. Its new
+hints separate hydrolysis, absorption and the glucose response. The calibration
+explanation now requires a matched method and validated range and describes a
+numerical estimate with uncertainty. The unsupported “every paper” frequency
+claim is removed. Existing question positions, figures, calculation variants,
+practical links, support behaviour and progress handling remain.
+
+Checked sources: [AQA biological molecules](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules)
+requires interpretation of reducing/non-reducing sugar, starch, biuret and
+emulsion tests. [MedlinePlus lactose-tolerance tests](https://medlineplus.gov/lab-tests/lactose-tolerance-tests/)
+describes possible test outcomes and limitations; the site does not turn this
+teaching comparison into clinical diagnosis. No external question/data is copied.
+
+Focused Chromium checks passed at 320/1280px for preserved counts/keys, both
+stages, wrong/correct feedback, authored hints, keyboard selection, checked
+Learn returns, feedback restoration, scoped axe and reflow. Rendered narrow
+feedback was inspected. Broader Topic 1 precision and site validation are
+recorded with the package PR. This is a bounded scientific correction, not a
+completed audit of every qualitative-test task, validated classroom timing or
+learning-outcome evidence. #615 owns the separate biodiversity route work;
+reconcile the register after integration. Topic 8 remains paused.
+
+### Microscopy provision checkpoint · 12 December 2026
+
+On main `1eb3133b` plus the pending #615/#618 integration, preserve the existing
+seven-step `a2micro` Learn sequence. Its 320px journey was completed through
+units, rearrangement, wavelength, TEM/SEM and two calculations with different
+unknowns; the entry was also inspected at 1280px. RP2 already supplies calibration
+at two objectives, measurement and Apply `a6` (12.5 µm). Biological drawings
+already progresses from a licensed observation and worked drawing to paper work
+and scale-bar transfer; `#practice-magu` supplies worked-to-independent arithmetic.
+These are existing provision, not missing teaching to replace.
+
+The direct `#challenge-a2-micro` still displays a development state at both widths.
+This confirms an entrance limitation, not absence of all demanding microscopy
+work. A separate microscopy assignment was not found in the inspected IP index;
+whether one adds value beyond RP2/drawing work remains **Investigate**, not a
+confirmed instruction to create another calculator or bank. Judge an integrated
+calibration/resolution/evidence sequence against those activities before ranking.
+AS June 2023 Paper 1 Q04.1–04.2 was checked internally for measurement under an
+explicit shape assumption and linking visible detail to resolution; its context,
+image and measurements are not reused. Learner duration and manual screen-reader
+quality remain unverified. This checkpoint does not complete the wider audit.
+
+### Remaining-provision review · 12 December 2026
+
+Baseline: main `1eb3133b`, with the reviewed #615/#618 integration. These are
+bounded decisions, not completion of every Topic 1–7 objective.
+
+| Objective / classification | Evidence retained and remaining work |
+| --- | --- |
+| Lipid structure → digestion → absorption, §§3.1.3/3.3.3 · **P2 candidate: Extend application; Refine Learn** | Lipid Learn has ester/saturation/bilayer/oxidation representations and 17 source questions; digestion/absorption already teach bile, lipase, micelles, ER/Golgi and lacteals. The co-transport assignment develops glucose transport, not lipid passage. Direct lipid/absorption Challenge routes remain development pages. Assess one integrated fresh-evidence assignment and guided perturbation sequence rather than another structure-recognition bank. Reuse the diagrams and coordinate with pending #565 before editing micelles. Assessment calibration and wider assignment suitability still need checking. |
+| Receptor and autonomic evidence, §§3.6.1.2–3.6.1.3 · **P2 candidate: Extend independent application** | Pacinian and heart-rate Learn explicitly teach causal chains with diagrams. Existing Revise, the flytrap passage and caffeine evaluation are useful; the neural evidence assignment concerns synapses, not mechanical transduction or autonomic regulation. Direct Pacinian and heart-rate Challenge remain development pages. The cardiac model supports electrical conduction and does not replace autonomic teaching. Scope sustained intervention/evidence work after assessment calibration; keep myogenic initiation distinct from rate modulation and Pacinian structure distinct from arterial receptor anatomy. |
+| Muscle, §3.6.3 · **Preserve; Refine access** | The maintained model already has Learn, Revise and six Challenge tasks, including enzyme/receptor perturbations, band calculations and an extended explanation. Do not duplicate these because the theory Challenge entrance is a development page. Investigate stable direct entry/return into the existing model's Challenge before adding tasks; separate book-work assignment value and duration remain unverified. |
+| Local precision · **Corrected locally; release pending** | `heartrate.key[3]` now uses apex wording consistently. The `fibres` source Q9 stem now asks for structural adaptations for ATP supply, matching the keyed comparison rather than implying all general comparisons need structural detail. Its unsupported “Only 5%” figure is removed; feedback and hint explain the relevant criterion. Positions and keyed indices 0/0 are retained. These changes are separate from #615/#618. |
+
+Verification: the named Learn and development entrances were rendered at 320 and
+1280px without page overflow; the complete seven-step microscopy journey was
+followed. Source review included the muscle Challenge and relevant mixed,
+passage, neural and co-transport work. This does not claim all answers,
+assistive-technology states or model controls were exercised. The current AQA
+7402 response specification was fetched on 12 December: it requires receptor
+generator potentials, myogenic/autonomic control and muscle mechanisms; troponin
+is explicitly not required. Preserve that scope. Pending hint/diagram work must
+be reconciled before implementation. Topic 8 remains paused.
+
+Precision source: [OpenStax cardiac electrical activity](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity)
+distinguishes apex from base and describes contraction beginning at the apex.
+AQA §3.6.3 requires slow/fast fibre structure and properties; the new prompt makes
+the authored comparison criterion explicit rather than assuming a public mark
+scheme. The existing Topic 6 precision regression now exercises incorrect and
+correct two-part responses, Learn/Back restoration and narrow/desktop feedback;
+the required static validation sequence passed. This is local QA, not CI or
+production verification. Broader lipid/receptor extension remains provisional;
+the muscle model and direct URLs are retained unchanged.
+
+### Microscopy evidence sequence · 13 December 2026
+
+Baseline `d362f6b6`; AQA 7401/7402 §3.2.1.3. Preserve the seven-step
+microscopy Learn, existing Revise, biological drawing and RP2 practical/model.
+The confirmed gap was a coherent direct Challenge, rather than missing teaching
+or lack of every demanding measurement item. Added five original connected tasks
+at `#challenge-a2-micro`: `calibrate`, `objective`, `scale`, `resolution` and
+`evaluate`. They progress from selecting a calibration calculation to changed
+objective/representation, resolution reasoning and evaluating structural evidence.
+All data and the scale-bar schematic are original simulated examples. The scale
+bar and cell resize together; accessible descriptions state measured data, not
+answers. Written models use specific self-review criteria, not automatic marks.
+
+The current AQA Cells specification was retrieved on 13 December and checked for
+optical/TEM/SEM principles and limitations, measurement, magnification and
+resolution. The prior internal AS June 2023 Paper 1 Q04.1–04.2 calibration remains
+relevant; no paper context, image or values are reproduced. Arithmetic checked:
+50/20×18 = 45 µm; 20/25×56 = 44.8 µm; 225/100×12 = 27 µm, unchanged on
+uniform resizing. Resolution limits are supplied assumptions; morphology does not
+measure ATP-synthesis rate or prove population-wide effects.
+
+Local checks pass at 320/1280 CSS pixels for all five tasks, wrong/correct/retry,
+reload, written review, Hint/answer support, checked/draft Revise detours and
+scoped axe. Narrow scale-bar and desktop review renders were inspected; site and
+diff checks pass. CI and production verification remain pending. No separate
+microscopy assignment is created: incremental value beyond RP2/drawing remains
+unverified. This closes one route gap, not the whole Topics 1–7 audit. Topic 8
+content remains paused.
+
+### Lipid digestion → absorption evidence · continuation package
+
+Source baseline `7214e132` plus the reviewed microscopy branch #675. The actual
+lipid, digestion and absorption Learn pages retain useful explanations and
+original figures. Existing Revise includes micelle delivery versus membrane
+crossing, triglyceride re-formation and chylomicron export; the co-transport
+assignment develops sodium-linked transport instead. Preserve all of these.
+The confirmed narrower gap is sustained interpretation across lipid hydrolysis,
+entry, intracellular processing and export. This is a P2 extension of Challenge
+and distinct Independent Practice, not missing whole-topic teaching.
+
+Added five tasks at `#challenge-a3-absorption`: `hydrolysis`, `calculate`, `locate`,
+`bypass`, `design` (one choice, one checked calculation, three written reviews).
+The separate `/alevel/independent-practice/lipid-evidence/` has eight numbered
+book-work questions using fresh droplet and pre-digested-label contexts, with
+individual criteria/models. Existing bank IDs/positions and figures are
+unchanged. Thirteen new questions do not mean thirteen new learning objectives:
+these deliberately revisit the five broad objectives of mechanism distinction,
+quantification, tracing stages, bypass inference and controlled investigation.
+The assignment duration is an estimate, not learner evidence. The broader Topic 1
+lipid-structure Challenge remains outside this narrower package.
+
+Scientific evidence: current AQA §3.3.3 explicitly requires lipase/bile salts and
+micelles; its investigation opportunities include pH and bile salts. Retrieved
+AS June 2022 Paper 1 Q01.1–01.2 internally to calibrate hydrolysis/absorption
+knowledge and concise mechanism descriptions, and AS June 2023 Paper 1
+Q03.2–03.3 for structure–function explanation. No examination figure, scenario,
+measurements or mark-scheme text is reused. New Challenge demand rises by
+connecting separately measured stages, interpreting a bypass and selecting
+additional discriminating measurements; intended demand is not empirical
+question difficulty.
+
+All measurements are simulated. Separately normalised columns cannot be
+subtracted as a mass balance. A cell-free enzyme assay is not tissue absorption;
+export at one time is not all absorption. Retained label does not uniquely locate
+an exocytosis defect. Means without variation do not establish significance.
+Whole micelles do not cross the membrane. Numerical answers independently
+checked: 92% reduction; fresh assignment 2.5-fold/150% increase and 75% reduction.
+
+Local checks passed for all five tasks and eight reviews at 320/1280 CSS pixels,
+wrong/correct/retry/reload, timed answer support, keyboard table scrolling,
+written self-review, scoped axe and checked/draft Revise returns. A return test
+initially sampled a pending hash transition; it now waits for the actual event.
+Narrow table layout was inspected; wider final visual review, final integration
+and CI are still required. The source-level link/site check passed before the
+final presentation refinements. #675 must integrate first; reconcile shared
+index/workflow/register edits rather than overwrite them. Topic 8 stays paused.
+
+
+Release checkpoint: #658 merged as `08f723fc595a4e4ae3f22878ba41233f9e45dc34`.
+All final checks passed; Cloudflare production build
+`ceee5366-4926-415c-9726-dd0ce3229cd0` succeeded, followed by successful descendant
+`e6431912`. Live 320/1280 checks verified signed keyboard entry, wrong/correct
+feedback, retained retry response and reload restoration. The narrow render was
+inspected. Viewports were emulated and the execution proxy certificate bypass
+was used; a physical iPhone keyboard was not operated.
+
+Microscopy and lipid support-timing tests and question-restoration tests use
+separate page contexts, while retaining both draft and checked-feedback
+assertions. Normal-navigation microscopy detours were also checked in five fresh
+contexts. #675 and #678 still require their final CI and production release checks.

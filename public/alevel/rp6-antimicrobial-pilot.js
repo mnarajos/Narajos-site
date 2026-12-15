@@ -43,7 +43,7 @@
       route: "learn", title: "Revisit inhibition zones", intro: teaching,
       prompt: "What does a clear zone directly show?", kind: "choice",
       choices: [["visible", "No visible microbial growth in that area under these conditions"], ["dead", "Every microorganism in the zone was killed"], ["patient", "The best treatment for any patient"]], answer: "visible",
-      hints: ["Distinguish an observation on a plate from a claim about survival or treatment in a patient."],
+      hints: ["What can you actually see on the plate, and what does that tell you about growth?"],
       correct: "The zone shows no visible growth under the test conditions. It does not by itself establish killing or clinical effectiveness.",
       retry: "The plate shows the visible pattern of growth. It does not directly measure survival or response in a patient.",
       model: "A clear zone indicates no visible growth in that area under the stated test conditions. The observation alone does not establish whether all cells were killed or predict clinical effectiveness.", next: null
