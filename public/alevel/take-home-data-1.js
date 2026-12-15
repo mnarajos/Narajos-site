@@ -759,7 +759,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-ctx7": [
 "Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
 "At a two-allele locus in Hardy–Weinberg equilibrium, the expected genotype frequencies are p², 2pq and q²; use the phenotype frequency as q² only if it identifies the aa individuals.",
-"Linked loci tend to be inherited together, and crossing over between them can generate recombinants. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually produce separate species.",
+"Linked genes tend to be inherited together, and crossing over between them can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually produce separate species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
@@ -810,7 +810,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-linkage": [
 "Linked genes are on the same chromosome, so their alleles are usually inherited together.",
 "Crossing over between them makes a few recombinant gametes.",
-"The offspring ratio from linked genes differs from the 9 : 3 : 3 : 1 expected for independent assortment, with fewer recombinant than non-recombinant offspring."
+"Linked genes give offspring ratios that differ from those expected for independent assortment, with fewer recombinant than non-recombinant offspring."
 ],
 "a7-mrrc": [
 "Mark–release–recapture estimates the size of a population of moving animals: capture and mark a sample, release it, then capture a second sample and find the fraction that is marked.",
