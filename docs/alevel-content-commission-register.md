@@ -1133,3 +1133,121 @@ diff checks pass. CI and production verification remain pending. No separate
 microscopy assignment is created: incremental value beyond RP2/drawing remains
 unverified. This closes one route gap, not the whole Topics 1–7 audit. Topic 8
 content remains paused.
+
+### Lipid digestion → absorption evidence · continuation package
+
+Source baseline `7214e132` plus the reviewed microscopy branch #675. The actual
+lipid, digestion and absorption Learn pages retain useful explanations and
+original figures. Existing Revise includes micelle delivery versus membrane
+crossing, triglyceride re-formation and chylomicron export; the co-transport
+assignment develops sodium-linked transport instead. Preserve all of these.
+The confirmed narrower gap is sustained interpretation across lipid hydrolysis,
+entry, intracellular processing and export. This is a P2 extension of Challenge
+and distinct Independent Practice, not missing whole-topic teaching.
+
+Added five tasks at `#challenge-a3-absorption`: `hydrolysis`, `calculate`, `locate`,
+`bypass`, `design` (one choice, one checked calculation, three written reviews).
+The separate `/alevel/independent-practice/lipid-evidence/` has eight numbered
+book-work questions using fresh droplet and pre-digested-label contexts, with
+individual criteria/models. Existing bank IDs/positions and figures are
+unchanged. Thirteen new questions do not mean thirteen new learning objectives:
+these deliberately revisit the five broad objectives of mechanism distinction,
+quantification, tracing stages, bypass inference and controlled investigation.
+The assignment duration is an estimate, not learner evidence. The broader Topic 1
+lipid-structure Challenge remains outside this narrower package.
+
+Scientific evidence: current AQA §3.3.3 explicitly requires lipase/bile salts and
+micelles; its investigation opportunities include pH and bile salts. Retrieved
+AS June 2022 Paper 1 Q01.1–01.2 internally to calibrate hydrolysis/absorption
+knowledge and concise mechanism descriptions, and AS June 2023 Paper 1
+Q03.2–03.3 for structure–function explanation. No examination figure, scenario,
+measurements or mark-scheme text is reused. New Challenge demand rises by
+connecting separately measured stages, interpreting a bypass and selecting
+additional discriminating measurements; intended demand is not empirical
+question difficulty.
+
+All measurements are simulated. Separately normalised columns cannot be
+subtracted as a mass balance. A cell-free enzyme assay is not tissue absorption;
+export at one time is not all absorption. Retained label does not uniquely locate
+an exocytosis defect. Means without variation do not establish significance.
+Whole micelles do not cross the membrane. Numerical answers independently
+checked: 92% reduction; fresh assignment 2.5-fold/150% increase and 75% reduction.
+
+Local checks passed for all five tasks and eight reviews at 320/1280 CSS pixels,
+wrong/correct/retry/reload, timed answer support, keyboard table scrolling,
+written self-review, scoped axe and checked/draft Revise returns. A return test
+initially sampled a pending hash transition; it now waits for the actual event.
+Narrow table layout was inspected; wider final visual review, final integration
+and CI are still required. The source-level link/site check passed before the
+final presentation refinements. #675 must integrate first; reconcile shared
+index/workflow/register edits rather than overwrite them. Topic 8 stays paused.
+
+
+Release checkpoint: #658 merged as `08f723fc595a4e4ae3f22878ba41233f9e45dc34`.
+All final checks passed; Cloudflare production build
+`ceee5366-4926-415c-9726-dd0ce3229cd0` succeeded, followed by successful descendant
+`e6431912`. Live 320/1280 checks verified signed keyboard entry, wrong/correct
+feedback, retained retry response and reload restoration. The narrow render was
+inspected. Viewports were emulated and the execution proxy certificate bypass
+was used; a physical iPhone keyboard was not operated.
+
+Microscopy and lipid support-timing tests and question-restoration tests use
+separate page contexts, while retaining both draft and checked-feedback
+assertions. Normal-navigation microscopy detours were also checked in five fresh
+contexts. #675 and #678 still require their final CI and production release checks.
+
+### Resumed Topics 1–7 programme · 14 December 2026
+
+User resumed implementation after the release pause. Topic 8 authored content
+remains paused. This checkpoint supersedes pending-release statements above;
+it does not certify complete statement-level coverage.
+
+- Microscopy Challenge #675 merged as `d2cff1e80345fbed8e13d8fd2c921d991852d5e6`.
+  All final-head checks passed and Cloudflare deployed that commit successfully.
+  Live five-task checks at 320/1280 CSS pixels verified calculation, incorrect and
+  correct feedback, retry, reload, written review, scale-bar rendering, scoped axe,
+  and draft/checked question returns. Actual narrow and desktop renders inspected.
+- Lipid absorption #678 merged as `073cfc3375c6a65e0bb0d0555ba4ea1311c223a8`
+  after all final-head CI passed and a clean merge with current main. Adds five
+  connected Challenge tasks and eight independently assignable book-work questions;
+  preserves existing teaching and ordinary revision. Live five-task Challenge and
+  eight-question book-work checks passed at 320/1280 CSS pixels, including support,
+  retry/reload, keyboard table scrolling, scoped axe and checked/draft returns.
+  Narrow data and desktop assignment renders inspected. Cloudflare deployed descendant
+  `8ff33f257c71fadaf5de25419b6c1cf6b9dd5ab4` successfully. This fills absorption
+  evidence gaps, not every lipid objective.
+- Live browser checks use viewport emulation, not physical phones, and bypass the
+  execution environment's proxy certificate error. No learner-effectiveness claim.
+
+Next bounded decisions, in order:
+
+1. **Refine access: muscle, §3.6.3.** Existing model contains six Challenge tasks.
+   Its current source restores a saved area but has no explicit URL route parser.
+   Verify direct Challenge entry and meaningful return before authoring content;
+   preserve saved responses, observations and all existing model controls.
+2. **Refine practical access/consolidation.** RP2 is unified. Preserve broader
+   enzyme, osmosis, membrane and behaviour theory (RP1/3/4/10). Compare unique
+   method teaching and banks for RP5/6/7/8/9/11 before aliasing them. RP12 requires
+   comparison of sampling theory and both ecological models. Generic Open questions
+   intermediaries remain in practicalReviseIntro; direct entry must retain the
+   originating practical/paper/topic and current question, rather than unconditionally
+   returning every theory question to its practical. Pilot questions remain intact.
+3. **Investigate/extend receptor and autonomic application, §§3.6.1.2–3.6.1.3.**
+   Preserve nine Pacinian prompts, eleven conducting-tissue prompts and twelve
+   heart-rate-control prompts. Neural evidence already has five Challenge and seven
+   assignment questions: do not duplicate threshold/summation. Assess controlled
+   perturbation/evidence tasks for mechanical transduction and autonomic regulation.
+   Keep myogenic initiation distinct from rate modulation and Pacinian anatomy
+   distinct from arterial pressure/pH receptors. Internal demand calibration:
+   AQA June 2023 7402/2 Q10.5 and Q06.4; use neither their contexts nor wording.
+4. **Investigate/refine flytrap passage before reuse.** pass6b attributes rapid
+   closure to water movement. Forterre et al., Nature 433 (2005),
+   DOI 10.1038/nature03185, public abstract identifies triggered snap-buckling.
+   Water/turgor may actuate movement; distinguish actuation from rapid mechanical
+   release. Preserve existing speed calculations; qualify membrane/gradient
+   assumptions in the osmosis question. Only the abstract has been reviewed.
+
+Complete the remaining objective-level audit alongside these bounded decisions;
+working links or question counts alone cannot establish adequate Learn, Challenge
+or Independent Practice. Manual screen-reader and physical-device checks, measured
+assignment duration and student learning evidence remain unavailable.

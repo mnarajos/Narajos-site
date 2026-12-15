@@ -57,6 +57,7 @@
     const k = kit.begin("f170/1.2.2");
     if (!k) return;
     const { lesson, mc, fig } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-epithelial-repair-support", "Apply: epithelial repair"]];
     lesson.apply.reteach = "State the function of each lining. Then link one structural feature to that function.";
 
     const pre = mc("pre", "", "Which process moves oxygen from the air in the alveoli into the blood?", 1,
@@ -165,6 +166,12 @@
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "epithelia", review: [1], heading: "Epithelial tissue", paragraphs: [lesson.explain[0]], figures: FIGS["f170/1.2.2/0"] },
+      { type: "input", key: "basement", heading: "What supports the epithelial sheet?", paragraphs: [
+        "Basal epithelial cells attach to a thin, non-cellular basement membrane between the epithelium and connective tissue. It helps anchor and support the sheet. In a many-layered epithelium, only the basal cells contact it directly.",
+        "After a superficial injury leaves viable cells and the basement membrane, surviving cells can spread and divide to replace lost cells. The membrane supports attachment; it does not divide to produce cells. Repair also depends on viable cells and the extent of damage, so an intact membrane does not guarantee complete repair. A simple cuboidal epithelium has one layer of cells approximately as tall as they are wide in section. Examples in kidney tubules absorb and secrete substances."
+      ], figures: [{src: "/human-biology/f170-epithelial-support.svg", width: 280, height: 235, compact: true,
+        alt: "Section through epithelial cells with an exposed surface above, a thin basement membrane beneath their basal surfaces and connective tissue below.",
+        caption: "Locate the support beneath the cells. Layer thicknesses are schematic; the basement membrane is non-cellular."}] },
       { type: "ask", id: "squamous", q: squamous },
       { type: "set", id: "epithelia", heading: "Match structure to function", reteachInput: "epithelia", qs: set1 },
       { type: "input", key: "muscle", review: [2], heading: "Muscle tissue", paragraphs: [lesson.explain[1]], figures: FIGS["f170/1.2.2/1"] },
@@ -303,6 +310,7 @@
     const k = kit.begin("f170/2.1.1");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-physiologist-setting-purpose", "Apply: physiologist roles"]];
     lesson.apply.reteach = "Compare the conditions of the two readings. Then say what must be kept the same for a fair comparison.";
 
     const pre = mc("pre", "", "What does a person's pulse rate measure?", 0,
@@ -382,6 +390,10 @@
       { type: "input", key: "anatomy", review: [1], heading: "Structure and function", paragraphs: [lesson.explain[0]], figures: FIGS["f170/2.1.1/0"] },
       { type: "ask", id: "split", q: split },
       { type: "set", id: "function", heading: "Anatomy or physiology?", reteachInput: "anatomy", qs: set1 },
+      { type: "input", key: "roles", heading: "How does the purpose change with the setting?", paragraphs: [
+        "In health and social care, a physiologist might measure lung function or record the heart's electrical activity and share the findings with the care team to support assessment or monitor change. The role depends on the service and the practitioner's training; one measurement does not establish every possible cause.",
+        "In a general wellbeing clinic, an exercise physiologist might assess responses to activity and use the person's circumstances to help plan suitable physical activity. In sport, a physiologist might monitor an athlete's responses to training and discuss adjustments with the athlete and coach. The same measurement can serve different purposes, and the settings can overlap."
+      ]},
       { type: "input", key: "context", review: [2], heading: "Measurements and context", paragraphs: [lesson.explain[1], lesson.explain[2]], figures: FIGS["f170/2.1.1/1"] },
       { type: "set", id: "context", heading: "Compare readings fairly", reteachInput: "context", qs: set2 },
       { type: "ask", id: "recap", heading: "Check the lesson", q: recap },
