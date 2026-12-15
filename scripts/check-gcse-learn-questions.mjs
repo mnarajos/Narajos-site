@@ -77,6 +77,10 @@ try {
       }
       if (id === ids[0]) {
         const card = first;
+        // Years 10 and 11 read first: the opening check waits behind a button.
+        assert.equal(await card.isVisible(), false, 'the opening check waits behind a button');
+        await page.getByRole('button', {name: 'Start the check'}).click();
+        assert.equal(await card.isVisible(), true, 'Start the check opens it');
         const wrong = card.locator('button[data-feedback]:not([data-correct])').first();
         await wrong.click(); await card.locator('.ks3-check-button').click();
         assert.match(await card.locator('.ks3-feedback').innerText(), /Not quite/, 'wrong answer feedback');

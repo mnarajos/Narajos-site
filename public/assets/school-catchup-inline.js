@@ -112,6 +112,9 @@ export function mountInlineJourney(host, model, lesson) {
   if (!host || !model || !lesson?.steps?.length || host.dataset.journeyMounted) return;
   host.dataset.journeyMounted = "true";
   const {id, year, steps, retry, code} = lesson;
+  // Phase: Years 10 and 11 read first and answer second. Younger pupils keep every question open beside its teaching.
+  const readingFirst = Number(year) >= 10;
+  if (readingFirst) host.classList.add("school-reading-first");
   const progressKey = year + "." + id;
   const state = readCatchup(progressKey);
   const hints = seniorHints[id] || {};
@@ -197,6 +200,32 @@ export function mountInlineJourney(host, model, lesson) {
       persist();
     });
   }
+
+  // Reading comes first. A question that follows a passage (or the opening check of earlier learning) waits behind one button,
+  // so the page reads as text first. A step with a figure, a worked example or a guide keeps its question open: the learner is
+  // studying the picture or the method, and the question often refers to it. Answered questions stay open.
+  steps.forEach((step, index) => {
+    const card = cards[index];
+    if (!readingFirst) return;
+    const wantsReading = step.teach || step.label === "Check of earlier learning";
+    const keepsOpen = step.visual || step.after || step.worked || step.guide || step.image || step.reference || step.frame;
+    if (!card || !wantsReading || keepsOpen || card.dataset.solved === "true" || card.parentElement.classList.contains("school-question-frame")) return;
+    if (saved[card.querySelector("h3").id]?.answer) return;
+    const row = element("p", "", "school-open-question");
+    const open = element("button", step.label === "Check of earlier learning" ? "Start the check" : "Answer this question", "school-primary");
+    open.type = "button";
+    open.addEventListener("click", () => {
+      card.hidden = false;
+      row.remove();
+      const heading = card.querySelector("h3");
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+      card.scrollIntoView({block: "nearest"});
+    });
+    row.append(open);
+    card.hidden = true;
+    card.before(row);
+  });
 
   for (const frame of document.querySelectorAll(".school-question-frame")) {
     const group = [...frame.children].filter(child => child.matches("[data-catchup-check]"));

@@ -61,6 +61,12 @@
 .school-current-stage h3 { margin: .55rem 0 .3rem; }
 .school-step-notes { padding: .55rem .7rem; margin: .35rem 0 .65rem; border-inline-start: 3px solid #41857d; background: #fff; }
 .school-step-notes h4 { margin: 0 0 .25rem; }
+/* Reading is an activity: in Years 10 and 11 the teaching has the same card weight as a question, with a small label. */
+.school-reading-first .school-step-notes { padding: .8rem 1rem; border: 1px solid #b2c7c2; border-inline-start: 4px solid #41857d; border-radius: .6rem; background: #f4f9f7; color: #24323e; font-size: 1rem; line-height: 1.6; }
+.school-reading-first .school-step-notes :is(h3, h4)::before { content: "Read"; display: block; margin-bottom: .15rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #2d6a63; }
+.school-step-notes :is(figure, .catchup-picture, svg) { max-width: 100%; margin-block: .4rem .6rem; }
+.school-open-question { margin: .5rem 0 1rem; }
+.school-open-question .school-primary { min-height: 48px; }
 .school-evidence-panel[hidden] { display: none; }
 .school-evidence-panel :is(.ks3-lesson, [data-catchup-first-evidence]) { scroll-margin-top: 5rem; }
 .school-lesson-extras { border-top: 1px solid #c9dada; margin-top: 1rem; }
