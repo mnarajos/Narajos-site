@@ -99,6 +99,45 @@
     model: options[correct], explain, hintCue, misconception: misconception || explain, samAligned: false
   });
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-stem-culture-source",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.1",
+  "catchup": "1.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
+  "markPoints": [
+    "Stem cells can self-renew and expand under conditions that maintain them undifferentiated.",
+    "Changed signals can induce differentiation in the separate group, producing the specialised cells needed for study."
+  ],
+  "model": "The first population can keep multiplying as stem cells, preserving a source for later work. Changed signals can guide cells in the separate group to differentiate, providing the specialised cells for the current investigations.",
+  "explain": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "markNotes": [
+    {
+      "accept": [
+        "Stem cells make more stem cells, preserving a supply."
+      ],
+      "notEnough": [
+        "They grow, without saying the source remains stem cells."
+      ]
+    },
+    {
+      "accept": [
+        "Signals guide specialisation into the needed type."
+      ],
+      "notEnough": [
+        "They change, without linking this to the specialised cell type."
+      ]
+    }
+  ],
+  "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
@@ -112,6 +151,26 @@
     ["It can make new proteins throughout its life", "It cannot divide to make new red blood cells", "It carries less oxygen than a cell with a nucleus", "It can differentiate into a white blood cell"], 1,
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-microscope-final-magnification",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.2",
+  "catchup": "1.1.2",
+  "type": "number",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A student locates a specimen using a ×4 objective, then changes to a ×40 objective. The eyepiece stays at ×10. What is the final total lens magnification?",
+  "correct": 400,
+  "answerUnit": "times",
+  "tolerance": 1e-06,
+  "model": "×400",
+  "explain": "Use the final objective and the eyepiece: 40 × 10 = 400, so the final magnification is ×400. The earlier ×4 objective is no longer in use. Multiplying all three numbers would incorrectly include two objectives. Magnification is a ratio and has no length unit.",
+  "misconception": "Only the objective currently in use combines with the eyepiece; an earlier lens setting is not an extra magnifying lens in the final path.",
+  "hintCue": "Choose the two lenses in use for the final observation."
+});
 
   // 1.1.3 organelles and protein secretion
   Q("route-order", "1.1.3", "core", "Which sequence shows the route of a secreted protein?",
@@ -144,6 +203,93 @@
     ["Exocytosis", "Endocytosis", "Facilitated diffusion", "Osmosis"], 1,
     "Taking material into a cell inside a vesicle formed from the membrane is endocytosis. Exocytosis releases material by vesicles fusing with the membrane.",
     "Is the material entering or leaving the cell?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-dna-copy-transfer",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A DNA molecule is copied before a body cell divides. Explain how the original strands help preserve the base sequence in the resulting molecules.",
+  "markPoints": [
+    "The original strands separate and each acts as a template for a new strand.",
+    "Complementary pairing, A with T and C with G, determines the bases added to each new strand.",
+    "Each resulting molecule has an original strand and a new complementary strand, preserving the information for daughter cells."
+  ],
+  "model": "Each original strand guides a new partner. A pairs with T and C with G, so the existing order determines the new bases. Each resulting molecule contains an original strand and a complementary new strand, allowing the information to pass to daughter cells.",
+  "explain": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "markNotes": [
+    {
+      "accept": [
+        "Each separated existing strand is a template."
+      ],
+      "notEnough": [
+        "DNA doubles, without explaining the template."
+      ]
+    },
+    {
+      "accept": [
+        "A–T and C–G select the partners at corresponding positions."
+      ],
+      "notEnough": [
+        "Any bases join at random."
+      ]
+    },
+    {
+      "accept": [
+        "One existing and one new complementary strand form each molecule."
+      ],
+      "notEnough": [
+        "Both original strands are discarded."
+      ]
+    }
+  ],
+  "misconception": "An equivalent account of templating and complementary pairing is valid. No enzyme names, direction labels or detailed replication chemistry are needed. Repeating the original strand beside itself is not complementary copying.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-genome-reference-use",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.5",
+  "catchup": "1.1.5.dna",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "markPoints": [
+    "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
+    "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
+  ],
+  "model": "The reference provides a comparison that can help researchers investigate a gene associated with the condition. Finding a sequence difference is not a test showing that a treatment works; suitability needs further evidence and people differ.",
+  "explain": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "markNotes": [
+    {
+      "accept": [
+        "Comparison with a reference supports investigation of relevant sequences or genes."
+      ],
+      "notEnough": [
+        "It helps research, without describing any use."
+      ]
+    },
+    {
+      "accept": [
+        "An association or comparison is not evidence that a treatment works."
+      ],
+      "notEnough": [
+        "Everyone has the same DNA, so the treatment must work."
+      ]
+    }
+  ],
+  "misconception": "Accept other relevant reference-sequence uses and scientifically sound limitations. A reference genome is not identical to every person's genome, and genetic information alone does not determine every health outcome.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 1.1.5 cell division
   Q("div-meiosis-count", "1.1.5", "core", "A human cell with 46 chromosomes divides by meiosis. How many chromosomes are in each cell produced?",
@@ -193,6 +339,45 @@
     "Blood is made of several kinds of cell in plasma that work together for transport and defence, so it is a tissue.",
     "What are the components of blood?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-epithelial-repair-support",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.2.2",
+  "catchup": "1.2.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "After a shallow injury to an epithelial lining, viable epithelial cells remain beside the gap and the basement membrane is intact. Explain how these features can help the lining to be restored.",
+  "markPoints": [
+    "Surviving epithelial cells can spread and divide to replace lost cells.",
+    "The basement membrane supports attachment and organisation of the replacement epithelial sheet."
+  ],
+  "model": "The surviving cells can spread into the gap and divide to supply replacement cells. The intact basement membrane provides support for attachment, helping rebuild a continuous epithelial sheet.",
+  "explain": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "markNotes": [
+    {
+      "accept": [
+        "Remaining cells spread or migrate and divide to replace lost cells."
+      ],
+      "notEnough": [
+        "The cells heal, without describing replacement."
+      ]
+    },
+    {
+      "accept": [
+        "The basement membrane anchors or supports the new sheet."
+      ],
+      "notEnough": [
+        "The basement membrane divides to make epithelial cells."
+      ]
+    }
+  ],
+  "misconception": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.2.2 tissue structure and function
   Q("ep-ciliated-damage", "1.2.2", "apply", "Smoking damages the cilia in the trachea. Which consequence is most likely?",
     ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Goblet cells stop making mucus in the trachea"], 0,
@@ -238,6 +423,54 @@
     "What does the organoid lack?");
 
   // ---------------------------------------------------------------- Area 2
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-physiologist-setting-purpose",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.1",
+  "catchup": "2.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "markPoints": [
+    "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
+    "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
+    "Individual circumstances, goals and other relevant findings are needed; the same measurement can serve overlapping purposes."
+  ],
+  "model": "The clinic could use the response to help plan suitable activity for the person. The sports team could use it to review training and discuss adjustments. Health, goals and other findings differ between people, so one response cannot determine a universal plan.",
+  "explain": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "markNotes": [
+    {
+      "accept": [
+        "Suitable activity or health support matched to the person."
+      ],
+      "notEnough": [
+        "They measure pulse, without saying how it is used."
+      ]
+    },
+    {
+      "accept": [
+        "Review of training or performance with athlete and coach."
+      ],
+      "notEnough": [
+        "Sport makes heart rate better, without a role for the measurements."
+      ]
+    },
+    {
+      "accept": [
+        "Different needs, conditions or goals require individual interpretation."
+      ],
+      "notEnough": [
+        "A single result proves everyone needs the same programme."
+      ]
+    }
+  ],
+  "misconception": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "hintCue": "Consider how each setting could use the result, then what else would be needed to choose a suitable plan."
+});
+
   // 2.1.1 anatomy and physiology
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
@@ -263,6 +496,45 @@
   Q("ap-both", "2.1.1", "apply", "A scan shows a narrowed artery and a test shows reduced blood flow through it. Why are both useful?",
     ["The scan shows structure and the test shows the effect on function", "Both show exactly the same information", "Only the scan is needed to diagnose a problem", "Only the flow test shows where the artery is"], 0,
     "Anatomy and physiology together show what is changed and what effect it has.", "What does each test add?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-cardiac-delay-timing",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.2",
+  "catchup": "2.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Electrical activity starts normally in the SA node and reaches the AV node. The signal still passes through the AV node, but with a longer delay. Other conduction intervals are unchanged. Explain the expected change in the timing of ventricular contraction, and why this does not show that a heart valve has failed.",
+  "markPoints": [
+    "Ventricular contraction follows atrial activation after a longer interval because the AV-node delay has increased.",
+    "The observation concerns electrical conduction; valves control blood flow in response to pressure differences, so changed timing alone does not establish valve failure."
+  ],
+  "model": "With the other intervals unchanged, the ventricles contract later relative to atrial activation. The AV node carries an electrical signal. A heart valve opens or closes with pressure differences, so evidence about the node delay does not by itself show a faulty valve.",
+  "explain": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "markNotes": [
+    {
+      "accept": [
+        "A longer atrial-to-ventricular interval under the stated conditions."
+      ],
+      "notEnough": [
+        "The heart changes, without specifying the relative timing."
+      ]
+    },
+    {
+      "accept": [
+        "Electrical conduction and pressure-driven valve function are different, so more evidence is needed for valve failure."
+      ],
+      "notEnough": [
+        "The valve delays the electrical signal."
+      ]
+    }
+  ],
+  "misconception": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
@@ -563,6 +835,45 @@
   Q("bc-gram-use", "4.1.1", "apply", "Why is Gram staining useful before choosing an antibiotic?",
     ["Gram-positive and Gram-negative bacteria differ in which antibiotics work well", "Gram staining kills the bacteria so the patient needs no antibiotic", "It identifies the exact species and strain in every case", "It measures the number of bacteria in the sample, so the dose can be chosen"], 0,
     "Wall structure affects which antibiotics can act, so the Gram result helps guide early treatment.", "Why might wall structure matter for a drug?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-fungal-pore-consequences",
+  "unit": "f170",
+  "area": 4,
+  "section": "4.1.2",
+  "catchup": "4.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Three hyphal compartments, A–B–C, lie in a row. B is damaged. The pore between B and C closes, but the pore between A and B stays open. Explain how this affects movement of material and isolation of the damage.",
+  "markPoints": [
+    "Closing the B–C pore restricts movement of molecules and ions through it and can help isolate C from the damaged compartment.",
+    "A remains connected to B through the open pore, so the same isolation is not provided on that side."
+  ],
+  "model": "The closed B–C pore restricts exchange and can help protect C from material in damaged B. The open A–B pore still allows movement between A and B, so B has not been isolated from A.",
+  "explain": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "markNotes": [
+    {
+      "accept": [
+        "C has a closed connection to B; exchange through it is restricted."
+      ],
+      "notEnough": [
+        "C is protected, without linking protection to the closed connection."
+      ]
+    },
+    {
+      "accept": [
+        "A is still linked to B, so damage has not been isolated on that side."
+      ],
+      "notEnough": [
+        "All compartments are isolated, despite the open A–B pore."
+      ]
+    }
+  ],
+  "misconception": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 4.1.2 fungi
   Q("fg-yeast", "4.1.2", "core", "Yeast is a fungus. How does its body form differ from most moulds?",

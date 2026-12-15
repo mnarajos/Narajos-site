@@ -3,9 +3,10 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-// Independent one-based audit positions, including Q13 added after the initial alleles array.
+// Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
+// (the two build-it squares are Q13 and Q14, so it is Q15).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,13], disorders:[1,2], traps:[2,3,12]}},
+  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,15], disorders:[1,2], traps:[2,3,12]}},
   'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], breeding:[5,7,9], traps:[5,6,11], resist:[12,13]}},
   'prevention-and-medicines': {year:10, sets:{resist:[5,10]}}
 };
@@ -46,7 +47,7 @@ try {
       if (set !== 'traps') {
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=${set}"]`).count(),1);
       } else {
-        const extra=page.locator('.topic-more-practice').filter({hasText:'More revision'});
+        const extra=page.locator('.topic-more-practice').filter({hasText:'Exam technique'});
         assert.equal(await extra.locator('a[href="#lesson-b6-traps"]').count(),1);
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=traps"]`).count(),0);
       }
@@ -73,7 +74,7 @@ try {
   // completion lead back into B6, even when the learner previously finished it.
   await page.evaluate(() => localStorage.setItem('narajos.catchup.v1.10.prevention-and-medicines', JSON.stringify({done:true,step:99})));
   await page.goto(base+'/gcse/#topic-b6');
-  await page.getByRole('link',{name:'Learn: Preventing transmission and testing medicines',exact:true}).tap();
+  await page.getByRole('link',{name:/(^|\. )Learn: Preventing transmission and testing medicines$/}).tap();
   await page.locator('.resource-breadcrumb a[href="/gcse/#topic-b6"]').waitFor();
   await page.locator('.school-completion').getByRole('link',{name:'Revise: Resistant bacteria',exact:true}).press('Enter');
   await page.waitForURL('**/gcse/#lesson-b6-resist');
@@ -104,7 +105,7 @@ try {
     else assert(await feedback.isHidden());
     assert(await learn.evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
   }
-  await reach('alleles',13);
+  await reach('alleles',15);
   assert.match(await legend.innerText(),/Select every offspring box that shows a mouse with black fur/);
   await learn.tap();
   await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
