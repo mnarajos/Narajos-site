@@ -69,7 +69,7 @@
   }
 
   const icon = name => window.KeystoneHumanChallenge?.icon(name) || "";
-  const paragraphs = lines => (lines || []).map(line => '<p>' + escape(line) + '</p>').join("");
+  const paragraphs = lines => (lines || []).flatMap(line => (window.KeystoneSplitParagraph ? window.KeystoneSplitParagraph(line) : [line])).map(line => '<p>' + escape(line) + '</p>').join("");
   const list = lines => '<ul>' + lines.map(line => '<li>' + escape(line) + '</li>').join("") + '</ul>';
 
   function table(data, markCells) {
@@ -234,7 +234,7 @@
       (lesson.revision || context.booklet ? '<div class="actions" data-hb-after-model' + (lesson.model.length > 1 ? ' hidden' : '') + '>' +
         openStageButton("guided", "Try with support", "primary") + '</div>' : '') +
       (context.booklet ? (commonSupport ? '<div class="actions"><button type="button" class="button quiet" data-hb-return-stage hidden>Return to question</button>' + openStageButton("independent", "Go to your turn", "quiet") + '</div></section>' : '<div class="hb-skip">' + openStageButton("independent", "Skip to independent practice", "quiet") + '</div></section>') : '</details>') : "";
-    return '<div class="hb-teaching' + (lesson.revision ? ' hb-teaching-sequence' : '') + (context.booklet ? ' hb-teaching-booklet' : '') + '"' + (commonSupport ? ' data-common-support' : '') + '>' + (commonSupport ? '<p class="hb-route-current"><span aria-current="page">Learn</span></p><p class="hb-storage" role="status"></p>' : '') + '<p class="lead hb-objective">' + escape(lesson.goal) + '</p>' + activate +
+    return '<div class="hb-teaching' + (lesson.revision ? ' hb-teaching-sequence' : '') + (context.booklet ? ' hb-teaching-booklet' : '') + '"' + (commonSupport ? ' data-common-support' : '') + '>' + (commonSupport ? '<p class="hb-route-current"><span aria-current="page">Learn</span></p><p class="hb-storage" role="status"></p>' : '') + '<p class="lead hb-objective">' + escape(lesson.goal) + '</p>' + (window.KeystoneTakeHome ? window.KeystoneTakeHome(lesson, escape) : '') + activate +
       explanation + model + (context.booklet ? '' : context.method) + task("guided", "With support", lesson.guided, false, context.booklet, "", commonSupport) +
       (context.booklet ? '' : writingExample(lesson.writing)) +
       task("independent", "Your turn", lesson.apply, lesson.revision, context.booklet, context.booklet ? writingExample(lesson.writing) : '', commonSupport) +
