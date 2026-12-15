@@ -3,13 +3,20 @@
 
   // RP2 reuses the root-tip photograph and counting convention from the existing
   // practical. The counts in other questions are illustrative, not measured data.
-  const teaching = `<p>A root-tip meristem contains cells that divide. Softening the tissue helps separate the cells, and a stain makes chromosomes easier to see. Pressing the coverslip straight down spreads cells into a thin layer so that neighbouring cells can be distinguished.</p><p>Locate the root-tip region at low power first; centre and focus it before changing to a higher-power objective. Use fine focus at high power. The online activity supports understanding of the practical; it does not demonstrate hands-on competence.</p>`;
+  const teaching = `<p>A root-tip meristem contains cells that divide. Hydrochloric acid softens the tissue and helps separate the cells, and a suitable stain makes chromosomes easier to see. Follow the supervised method for acid concentration, time and temperature, and handle the blade and coverslip safely. Pressing the coverslip straight down spreads cells into a thin layer so that neighbouring cells can be distinguished.</p><p>Locate the root-tip region at low power first; centre and focus it before changing to a higher-power objective. Use fine focus at high power. The online activity supports understanding of the practical; it does not demonstrate hands-on competence.</p>`;
   const counting = `<p>The mitotic index is the number of cells in mitosis divided by the total number of clearly classifiable cells counted, including those in interphase. It is a proportion; multiply by 100 to express it as a percentage.</p><p>Use the centre of a nucleus, or the midpoint between two chromosome groups in one cell, to decide whether it is in the frame. Include centres on the top and left edges; exclude those on the bottom and right. At corners, include only the top-left corner. Record unclear cells separately and exclude them from both numerator and denominator. Sample several fields from the same root-tip region using positions chosen without selecting for visible dividing cells.</p>`;
   const sizeTeaching = `<p>Actual size = image size ÷ magnification. If the image is measured in millimetres, multiply the answer by 1,000 to convert it to micrometres (µm).</p><p>For example, an image that measures 12.0 mm at ×300 represents an actual length of 12.0 ÷ 300 = 0.040 mm = 40 µm. A stated magnification applies to that particular physical image size; resizing a picture changes its effective magnification. The root-tip photographs in this practical have no verified scale for measuring actual cell size.</p>`;
   const fieldA = `<figure class="osm-figure"><img src="/assets/required-practicals/rp2-onion-field-a.webp" width="515" height="221" alt="Onion root-tip micrograph: a cell with condensed chromosomes lies to the left of two diffuse nuclei. A partial nucleus at the far left has its centre outside the frame."><figcaption>Field A: onion root-tip micrograph. <a href="https://www.cellimagelibrary.org/images/CIL_43552">Shoba Shanti · CIL:43552</a>, public domain; cropped and converted to WebP.</figcaption></figure>`;
   const tasks = {
+    "learn-index": {
+      route:"learn",title:"What does mitotic index measure?",
+      intro:`<p>The mitotic index is a snapshot: cells in mitosis divided by all cells counted, including interphase. It is not the rate at which individual cells divide.</p><p><strong>Worked example:</strong> Of 100 clearly classified cells, 20 are in mitosis and 80 in interphase. The mitotic index is 20 ÷ 100 = 0.20, or 20%.</p><p>A larger index can reflect more cells entering mitosis or cells spending longer there. Comparing growth needs further evidence. Estimating time from the fraction also requires representative sampling and assumptions about cycling cells and their distribution through the cycle. For this teaching model, assume a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions.</p>` + window.ALevelCatchupFigures.render("a2","mitindex",2),
+      prompt:"Which denominator should be used when 15 cells are in mitosis and 45 are in interphase?",kind:"choice",
+      choices:[["all","60 cells"],["interphase","45 cells"],["mitosis","15 cells"]],answer:"all",
+      hints:["The denominator represents every clearly classified cell counted."],correct:"Use all 60 cells. The mitotic index is 15 ÷ 60 = 0.25.",retry:"Count both interphase and mitotic cells in the total.",model:"15 + 45 = 60; 15 ÷ 60 = 0.25.",next:"learn-squash"
+    },
     "learn-squash": {
-      route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more reliable.</p></div>${fieldA}</div>`,
+      route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}${window.ALevelCatchupFigures.render("a2","mitindex",1)}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more reliable.</p></div>${fieldA}</div>`,
       prompt: "Why is the stained root-tip tissue gently squashed under a coverslip?", kind: "choice",
       choices: [["spread", "To spread cells into a thinner layer so they can be distinguished"], ["divide", "To make the cells divide more quickly"], ["stain", "To make the chromosomes absorb the stain after observation"]], answer: "spread",
       hints: ["Think about what happens when cells in the meristem overlap in the microscope image."],
@@ -27,7 +34,7 @@
     "learn-size": {
       route: "learn", title: "Estimate actual cell size", intro: `<p class="osm-eyebrow">Worked example</p>${sizeTeaching}<p>On a printed micrograph, an image of a root-tip cell is 18.0 mm long. The magnification is ×300 at this exact printed size.</p>`,
       prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 60, tolerance: 0.01,
-      hints: ["Divide the image length by the stated magnification, then convert millimetres to micrometres."],
+      hints: ["If the image length is in millimetres, what unit will the calculated size be in, and what unit does the answer require?"],
       correct: "Correct. 18.0 ÷ 300 = 0.060 mm; 0.060 × 1,000 = 60 µm.",
       retry: "Divide image size by magnification first. One millimetre is 1,000 micrometres.",
       model: "18.0 mm ÷ 300 = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
@@ -53,7 +60,7 @@
       prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.2, tolerance: 0.000001,
       hints: ["Use all 70 clearly classified cells as the denominator."],
       correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
-      retry: "Divide the 14 cells in mitosis by the 70 classified cells and enter a decimal proportion.",
+      retry: "Which cells belong in the numerator, and which counted cells belong in the denominator? Enter a decimal proportion.",
       model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
     },
     "revise-size": {
@@ -68,7 +75,7 @@
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
       prompt: "Which sampling decision best reduces bias towards dividing cells?", kind: "choice",
       choices: [["positions", "Choose field positions across the meristem before looking for dividing cells"], ["clusters", "Choose only fields with many clear chromosome clusters"], ["first", "Count one field chosen because it gives the highest index"]], answer: "positions",
-      hints: ["Would choosing fields because of the dividing cells already visible affect the sample?"],
+      hints: ["How can the way fields are chosen affect whether the sample reflects the meristem?"],
       correct: "Correct. Choosing positions without selecting for visible dividing cells reduces selection bias. Use the same region and consistent counting rules.",
       retry: "Consider whether selecting fields because they contain many dividing cells makes them representative of the meristem. Try again.",
       model: "Choose field positions across the same meristem region without selecting for visible dividing cells. This reduces selection bias; it does not guarantee a representative sample.", next: "challenge-evaluate"
@@ -81,13 +88,13 @@
       model: "A: 12 ÷ 60 = 0.20. B: 15 ÷ 100 = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
     }
   };
-  const previousTask = { "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };
+  const previousTask = { "learn-squash":"learn-index", "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };
   const hintTerms = { "learn-squash": ["meristem", "meristem"] };
   const wordHelpTargets = {
     "learn-count": ["mitotic-index"], "learn-apply": ["mitotic-index"], "revise-index": ["mitotic-index"], "revise-apply": ["mitotic-index"]
   };
   const routeInfo = {
-    learn: { title: "Learn", description: "Understand the root-tip squash and mitotic index.", first: "learn-squash" },
+    learn: { title: "Learn", description: "Understand the root-tip squash and mitotic index.", first: "learn-index" },
     revise: { title: "Revise", description: "Retrieve and apply the mitotic-index calculation.", first: "revise-index" },
     challenge: { title: "Challenge", description: "Apply sampling and evaluation to practical evidence.", first: "challenge-sample" }
   };

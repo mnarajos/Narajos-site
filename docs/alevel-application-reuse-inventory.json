@@ -1,0 +1,3337 @@
+{
+  "baseCommit": "2f054bae32e024e6673f783dfd39af1e533cfb3d",
+  "sets": [
+    {
+      "topic": "a1",
+      "id": "traps1",
+      "title": "Exam traps: Topic 1",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "Which of these speeds up reactions in living cells?",
+          "variant": null,
+          "sourceHash": "9391054961750d45f07fc7c1840ef3835b8708d91947875f650a81da5ea73b05"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "match",
+          "prompt": "Match each bond to the molecules it joins.",
+          "variant": null,
+          "sourceHash": "a370d3be46b40f2a9811042b9504bddfd8fcd7759586ddd7e6c339ad021aeb16"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "sort",
+          "prompt": "Sort each statement about enzymes: correct, or a common mistake?",
+          "variant": "a1-traps1-2",
+          "sourceHash": "8860e66ec9c42091dc7b9e35a22d5d51dcb530f7169f49a0315a3b3362f1e2fc"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "sort",
+          "prompt": "Sort each statement about energy and ATP: correct, or a common mistake?",
+          "variant": "a1-traps1-3",
+          "sourceHash": "190764c891c0c2f36f760514eea0a5472aba2b96cd1b282b75c353352a0c30f3"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Which statement about quaternary structure is correct?",
+          "variant": null,
+          "sourceHash": "91c9eb03e4c2235e934a42539d1cfbb3684d28b06dd2c3fa762f72e7c99f9481"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "cloze",
+          "prompt": "Complete the sentences about DNA replication.",
+          "variant": null,
+          "sourceHash": "b40dc05a18dead063b9c44321fa9adfc5b4aa5a967fe6765393079cc8fae7d93"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "order",
+          "prompt": "Put the steps of the test for a non-reducing sugar in order, starting with a negative Benedict’s test.",
+          "variant": null,
+          "sourceHash": "29d6245810a8ddfff4dfc0aeec18e5344adbef7bade45b0e74268fa77053bd7e"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A student tests whether an enzyme in apple juice causes it to turn brown. Which is the best control?",
+          "variant": null,
+          "sourceHash": "3d69211bfb546a2dea6163b570006a7a979e685bc8f153bdd7f5c06402851cd6"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "two",
+          "prompt": "A competitive inhibitor is added to an enzyme. The substrate concentration is then increased to a very high level. What happens to the rate of reaction?",
+          "variant": null,
+          "sourceHash": "9d413bba245d491e7509fe6ab4d57d813ab0eaee39b03988f9f43f99886da061"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "f4190793e615b186faa2e0585b66235d1f8113a9e7382cb1a994dfa852bda064"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about enzymes and inhibitors: correct, or a common mistake?",
+          "variant": "a1-traps1-2",
+          "sourceHash": "1a84a4355c125846d93332f0fddb76fadfe5675206fa8bf6c46483a61f5f00a4"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about ATP: correct, or a common mistake?",
+          "variant": "a1-traps1-3",
+          "sourceHash": "d483e8adac191ef32b2eb1253dae5973b1cc4cbc245c916fcff7dcaf285cee13"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "match",
+          "prompt": "Match each bond to the two things it joins.",
+          "variant": null,
+          "sourceHash": "65a35bcd6792bdc943b0b702ba8b70e3a04df16ebda0773cb789473b6c370b63"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "An enzyme-controlled reaction is slower at 20 °C than at 37 °C. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "80294dade5c1aa39551ad437fb51fce31ddaf2fc6e5f94460a9e6c80ad9be4e2"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "Heating DNA to 95 °C separates the two strands, but each strand stays in one piece. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "66a141fadb05e99f289df7b55bd97201245092b788d2306280e24be0e1c96f63"
+        },
+        {
+          "sourcePosition": 16,
+          "format": "two",
+          "prompt": "Adding more substrate removes the effect of an inhibitor. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "66e479e99bd7d3bf40a7b1eb6a1e4731872694280eb0693f5e23bf231adf373d"
+        }
+      ]
+    },
+    {
+      "topic": "a1",
+      "id": "ctx1",
+      "title": "Unfamiliar contexts: biological molecules",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which type of molecule are enzymes?",
+          "variant": null,
+          "sourceHash": "752431c51a83d1c4bc9087a1d6014ecef654fe32bc5579f052f1f2f39622633f"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "A bacterium lives in hot springs at 80 °C. Its enzymes contain more disulfide bridges than the same enzymes in human cells. Suggest why this helps the bacterium.",
+          "variant": null,
+          "sourceHash": "bb49c49f942a829da5cd2349ce3a16636f0e96af66d4c9096dc160c3cfc98dab"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Golden syrup is made by hydrolysing sucrose with the enzyme invertase. A sucrose solution stays blue in Benedict’s test, but the syrup gives a brick-red precipitate. Explain why.",
+          "variant": null,
+          "sourceHash": "31887318a1112f1d54a87715838ffe44ff0b4e8288cc2455b6625f36e0e5ab36"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Chitin forms the exoskeleton of insects. It is a polysaccharide of a modified β-glucose, with every other monomer upside down, as in cellulose. Which property would you expect chitin to have?",
+          "variant": null,
+          "sourceHash": "fe2b3a5a4ea5b0c5de64b8b992c5ba19b41c5a71ca2fcda01fe9c2ac61326bfe"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "In sickle cell haemoglobin, one amino acid is changed: glutamic acid, which has a charged R group, is replaced by valine, which has a non-polar R group. Suggest why the haemoglobin molecules stick together.",
+          "variant": null,
+          "sourceHash": "52cb5b413437ed314562e372bae9790314f280b1d0676a3f05cca207972afd3f"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "two",
+          "prompt": "Methanol poisoning can be treated by giving ethanol. Both are substrates of the same liver enzyme, which converts methanol into a toxic product. What does the ethanol do?",
+          "variant": null,
+          "sourceHash": "b18469f70075b718b79ad6d8f0940c2bbac8714c0a35f849d694b5e1adccfde1"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "two",
+          "prompt": "Drug X and drug Y both slow down the same enzyme. Adding more substrate restores the rate with drug X, but not with drug Y. Which drug’s result is most consistent with competitive inhibition?",
+          "variant": null,
+          "sourceHash": "ba614eb498ff605df11e36db255f61f667dcaa9ee734a8ab9210c64794ea37c5"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "An enzyme from a hot-spring bacterium was tested at three temperatures. Product made in 10 minutes: 30 °C, 4 mg; 60 °C, 9 mg; 90 °C, 15 mg. A student concludes that the optimum temperature is 90 °C. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "e1fc34d4393de122c3c548b798c457f50c9e38da9c3829871141f53375dfd0fe"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "num",
+          "prompt": "Catalase in potato tissue released 24 cm³ of oxygen in 2 minutes. With a heavy-metal inhibitor, it released 9 cm³ in 2 minutes. Calculate the percentage decrease in the rate.",
+          "variant": "c1cat",
+          "sourceHash": "12fe97759ff1409052927849481230cb7c82341b0da4f47f773d5a2ceddb8eb0"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "num",
+          "prompt": "Catalase in liver tissue released 30 cm³ of oxygen in 3 minutes. With a heavy-metal inhibitor, it released 12 cm³ in 3 minutes. Calculate the percentage decrease in the rate.",
+          "variant": "c1cat",
+          "sourceHash": "06d7c471ff98e23081c93096902f348258652e79ae786ca4005bfba58e3af6c4"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "In DNA, G–C base pairs are joined by three hydrogen bonds and A–T pairs by two. The DNA of the hot-spring bacterium is 70% G and C. Suggest why this helps it survive.",
+          "variant": null,
+          "sourceHash": "04a728cd4a2b4e757b760a019a2998d25901cfe82766d03e3b01e1155fda919d"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "mcq",
+          "prompt": "Two kitchen-surface swabs give different ATP–luciferase readings. Why can the higher reading not by itself establish a higher bacterial count?",
+          "variant": null,
+          "sourceHash": "c47ee0ab002d70b27a79eea752cca2fa57adb9ab7b53b8c6186ecf36ea26c608"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "mcq",
+          "prompt": "Antifreeze proteins in some Arctic fish bind to ice crystals and stop them growing. The proteins bind only to ice. Which feature most likely explains this?",
+          "variant": null,
+          "sourceHash": "0e448568e9c39ed8983eb2f86d06fbedd538fc81bb7b45fff3223f73b04fc02e"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "short",
+          "prompt": "Pepsin is a protease that works in the stomach at pH 2. Explain why pepsin stops working when it passes into the small intestine, where the pH is 8.",
+          "variant": null,
+          "sourceHash": "c4a019d7d5c9e5ea4b360d538c4663f8e91a9c58c43f765dc0d4c8959feb17e1"
+        }
+      ]
+    },
+    {
+      "topic": "a1",
+      "id": "pass1",
+      "title": "Read the passage: lactose intolerance",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what type of molecule is lactase?",
+          "variant": null,
+          "sourceHash": "7b7d6e063e36a211b20ba666cc25daa84ceb6ac5a386490495c23f16a1b18742"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 1–2: which bond does lactase hydrolyse?",
+          "variant": null,
+          "sourceHash": "c0af13fed63e76acd5611c5fbaca1f33df2889a5cca67deb1415282ba039fa69"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Lines 3–4: which statement does the passage support?",
+          "variant": null,
+          "sourceHash": "304c98e33f7462d49e30aaee3aee994bdbc091f7cf1da5327ddbeabf8e9942ec"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Line 12: a person’s blood glucose rises very little after a lactose drink. A doctor says this suggests lactose intolerance. Which extra result would make this conclusion more secure?",
+          "variant": null,
+          "sourceHash": "e752dd78d47e684822d54f32e94901d341cb386fddcfe4991bb9d6cf3f28f2d0"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Lines 6–7: what does ‘respiratory substrate’ mean here?",
+          "variant": null,
+          "sourceHash": "92a0fb09967c1bdfb78b2b3919bc8d81816cf51b07e6fd85e74ce64d0b48771a"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "two",
+          "prompt": "Lines 1–2: lactase hydrolyses lactose, but not sucrose. Why?",
+          "variant": null,
+          "sourceHash": "b35b7ccefa1e9e4ce668e988ece1165b5943e5b9b76b6a149a6dfa7c80679e01"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "A glass holds 250 cm³ of milk. Milk contains 4.8 g of lactose per 100 cm³. Calculate the mass of lactose in the glass.",
+          "variant": "p1mass",
+          "sourceHash": "3a7e01b9232e00bb96446703e1024a11db37edc241058319d139e2f5c302508c"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "A carton holds 200 cm³ of milk. Milk contains 4.7 g of lactose per 100 cm³. Calculate the mass of lactose in the carton.",
+          "variant": "p1mass",
+          "sourceHash": "89a16b98f4b6763017a39410c7a21c8febc9e24b3f32d55adf58315f64506479"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Lines 10–11: give one advantage of immobilising the lactase.",
+          "variant": null,
+          "sourceHash": "6151e140b465fd447a469778d413f276a867703e789efcb328219591a6eb1944"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Lines 10–11: lactose-free milk still gives a brick-red precipitate in Benedict’s test. Explain why.",
+          "variant": null,
+          "sourceHash": "e497ea6d9a08493134f0b0764e616b7bf9b04c4694ff396bc085516f5611ac1e"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "two",
+          "prompt": "Line 12: a person with lactose intolerance drinks a lactose solution. What happens to their blood glucose concentration?",
+          "variant": null,
+          "sourceHash": "26145d9804684b2333a04d73b5b536cdfab53b08fc70030c53b8c91a02b86f87"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "short",
+          "prompt": "Use information from lines 5–9 and your own knowledge to explain why a person who makes little lactase gets bloating after drinking milk.",
+          "variant": null,
+          "sourceHash": "f1786ce2692d188576299bf9891f2de8027cbc4d74fcf1886689aacb2ea01106"
+        }
+      ]
+    },
+    {
+      "topic": "a1",
+      "id": "pass1b",
+      "title": "Read the passage 2: spider silk",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: proteins are made from which smaller molecules?",
+          "variant": null,
+          "sourceHash": "29a6382a86d15507e2daf620159f1b12165653263d4fffe2f8f2693a53af1dd9"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 2: what is meant by the primary structure of a spidroin?",
+          "variant": null,
+          "sourceHash": "ff8411da70dd53882a1a68d0795c33dac5842baf3a3fe17a99e650213b2e733d"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Line 4: which level of protein structure are the β-pleated sheets?",
+          "variant": null,
+          "sourceHash": "c2c95d94137746cb15bd764058ad4b775e0275ad5861945bb98d0fc0f96206ca"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 1: a spidroin has 3500 amino acids, and 30% of them are glycine. How many glycine molecules does it contain?",
+          "variant": "p1bgly",
+          "sourceHash": "3184bb3413c8fd587f2f7b8653a6e1fb550dc461ceb93d6fce9c12eb73fc4fcb"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "A spidroin has 2800 amino acids, and 35% of them are alanine. How many alanine molecules does it contain?",
+          "variant": "p1bgly",
+          "sourceHash": "8642c6a03344e11b0651070a15310ece19452af42a8a2463d856213c398ba23c"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Line 7: suggest how the fall in pH helps the chains to line up and form sheets.",
+          "variant": null,
+          "sourceHash": "8e64b4c80e22a10ea7912dcec8a47ac65b55b4b7329e2dfec2a049620cdadafd"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 9: suggest why fibres made from shorter spidroins are weaker.",
+          "variant": null,
+          "sourceHash": "7e7bfee07dc8596717a5ae92f101c7b49c8f7f98e1a1deceb9b0e0cfb6141e0f"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A website says that spider silk is stronger than steel. Use line 8 to evaluate this claim.",
+          "variant": null,
+          "sourceHash": "b6552983140c7a6afed9c325a4ef1f5220e782580c09d417b1161a521704847c"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use lines 2–5 and your own knowledge to explain how the structure of spidroins makes silk both strong and stretchy.",
+          "variant": null,
+          "sourceHash": "4f05e13f2bb9e9c3167e91ca01a540f36d5680b08eb49a4bd2dc6d7ccbefa79d"
+        }
+      ]
+    },
+    {
+      "topic": "a2",
+      "id": "traps2",
+      "title": "Exam traps: Topic 2",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "Which of these is a living cell?",
+          "variant": null,
+          "sourceHash": "982c5e58b01a0532a00856575903d1497ce093187dac9a3bb2a668322450eb79"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each statement about viruses: correct, or a common mistake?",
+          "variant": "a2-traps2-1",
+          "sourceHash": "32a3d8a858098715c8a3179a9806b426a4d9eaf972700b938d9c07c0a5cd5edf"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "sort",
+          "prompt": "Sort each statement about the cell cycle: correct, or a common mistake?",
+          "variant": "a2-traps2-2",
+          "sourceHash": "7a2a310c178fc4145043428587e8dc5203c0fdfea61ec13c900c29652869650d"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "sort",
+          "prompt": "Sort each type of transport: does it need ATP?",
+          "variant": null,
+          "sourceHash": "f5e37bf04b2bcb3283ef494b457ae460de5633c75edf70a005f0ad337b59ca73"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "What is the difference between magnification and resolution?",
+          "variant": null,
+          "sourceHash": "7f23898d25477cce2f17b292b2a82c3c69e1392fb12212665b02759e243a0362"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "pairs",
+          "prompt": "Match each cell or molecule to what it does.",
+          "variant": null,
+          "sourceHash": "17c57c675583860b879c0515b40445480611d76c2fabd3d01a20ba182109d317"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "cloze",
+          "prompt": "Complete the sentences about the cell-surface membrane.",
+          "variant": null,
+          "sourceHash": "538ebb02dad537de137b63848ffd8e880f6f458c500733d557f27d1283cb7455"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A pupil has measles and asks for antibiotics. Why are antibiotics unable to help?",
+          "variant": null,
+          "sourceHash": "5d87df2d9f57b716b0727b7f00bef454eaeada9960fab1f383f95cb130579b24"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "two",
+          "prompt": "A cell is treated with a poison that stops ATP being made. Which process stops first?",
+          "variant": null,
+          "sourceHash": "5da04f3745a4e2bce496122ad451d983db7f6c1b6352d24ac2dbe0b28838e3e9"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Describe the structure of a virus.” (2 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "bb0b7b1f43b0502a9fe8ceaa7057bc6928fa92a6aa755bc128df17641268e8a2"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about viruses: correct, or a common mistake?",
+          "variant": "a2-traps2-1",
+          "sourceHash": "2db5740c4752d6425eb3d3489df055448db54455692ecd04224ef67621998e36"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about mitosis: correct, or a common mistake?",
+          "variant": "a2-traps2-2",
+          "sourceHash": "fb4adf81f1f52fa9b79a64fa61d6e0b0cf0b7c811d82e7cefa59faad965772ba"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "The number of virus particles increases inside an infected host cell. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "0d4000cd4d845ac65b011778eb44c797e17b9021326fe0f74bbd6f4985b8fd44"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "A student says a newly discovered bacterium must contain plasmids. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "73009150433345a7bf3ba02cc455b96c9210296b1442d181be0fc58f416f78e4"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "Which explanation describes how immune memory can give a faster response to a second exposure to the same antigen?",
+          "variant": null,
+          "sourceHash": "d24687d05e4693ff07aa1b36cb89b4c6d23d498740b8fe8a3dd0d5c8ed987e49"
+        }
+      ]
+    },
+    {
+      "topic": "a2",
+      "id": "ctx2",
+      "title": "Unfamiliar contexts: cells",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which structure controls what enters and leaves a cell?",
+          "variant": null,
+          "sourceHash": "5cef1bad756575a82d4fcb6745213d222e35e975f24a3118bd41f7c2675f0c23"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Mature red blood cells have no nucleus and no mitochondria. Suggest one advantage of this.",
+          "variant": null,
+          "sourceHash": "120ceb4188a7db21188f0b33ece6c7d31441f7e350ad3b98013581a601f70e57"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Ouabain inhibits the sodium–potassium pump in cell-surface membranes. When it is added to cells lining the ileum, glucose absorption falls. Explain why.",
+          "variant": null,
+          "sourceHash": "b2ac78460157cbd179846d6715ad17cd59ff011afe44ea42817a5cd32000e850"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Poison A stops respiration. Poison B binds to the binding site of the carrier protein that takes up one amino acid. Both stop that amino acid being taken up by active transport. Which poison also stops other active transport in the cell?",
+          "variant": null,
+          "sourceHash": "d493e09828924721db972e74c67852fc52ac11ab11e6d487686a5594733ae240"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "A bacteriophage is a virus that infects bacteria. It can only infect bacteria that have a particular protein on their surface. Suggest why it cannot infect human cells.",
+          "variant": null,
+          "sourceHash": "fb42abfa606a94aa985914c7a001fe70507f80aae4902bda60080a3709531bd5"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Ciclosporin is given after organ transplants. It stops T lymphocytes dividing. Suggest why this reduces rejection of the new organ.",
+          "variant": null,
+          "sourceHash": "7a753a9b8b934025658a11ebed7e4e1b7ca7aaa597868a77f20ea2a7403f4512"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "A mouthwash killed 99% of bacteria growing on agar plates in a laboratory. The company claims it will prevent tooth decay. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "4caacc9bb775ba61264e2501783d53f8ddeaeb94d5ec592c8dd73b055d248c34"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "An electron micrograph shows a mitochondrion. Its image is 18 mm long and the real mitochondrion is 3 µm long. Calculate the magnification.",
+          "variant": "c2mag",
+          "sourceHash": "43b92b7466e87505542b470683dd9762d11043e5fa8ceb7818a7cf39fed2cf6a"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "num",
+          "prompt": "An electron micrograph shows a mitochondrion. Its image is 24 mm long and the real mitochondrion is 2 µm long. Calculate the magnification.",
+          "variant": "c2mag",
+          "sourceHash": "b50a29e36708f3717342f0812ee93b5761751d273bf78c9f73b118fd82e1bc19"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 1 passage, people who make little lactase cannot hydrolyse lactose, so their blood glucose rises very little after a lactose drink. Some people make very little sucrase. Which drink would raise their blood glucose normally?",
+          "variant": null,
+          "sourceHash": "3d331ec4311d75cbbe4869304bff7850f37429ef674d11e40dcaa1274bde0ad3"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "A student homogenised liver cells in a solution with a less negative water potential than the mitochondria. Suggest what happened to the mitochondria.",
+          "variant": null,
+          "sourceHash": "7c4d62a09224142043c84717f12d64538906a4a609b2b8136a1831b2af2267d5"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "short",
+          "prompt": "A drug blocks the receptor on helper T cells that HIV binds to. Explain how this could slow the progress of an HIV infection.",
+          "variant": null,
+          "sourceHash": "23412e654a779bc6dc6e5a6d2bed7ecabf7d0d647a5fe9b2bebc77a1bdfea16d"
+        }
+      ]
+    },
+    {
+      "topic": "a2",
+      "id": "pass2",
+      "title": "Read the passage: cholera and oral rehydration",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which process moves water across a partially permeable membrane?",
+          "variant": null,
+          "sourceHash": "74ba390ddbd9daf56678beb4a3b7a5c8d553b86cddd23ca331df93d2c9ec934b"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 2–4: in which direction does water move in a person with cholera?",
+          "variant": null,
+          "sourceHash": "4aa41fa2361b465577ab8e474ad0da59cc35caa8cb7cc63aabbbaa0809bb550f"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Line 7: what does ‘actively transported’ tell you about how sodium ions move into the blood?",
+          "variant": null,
+          "sourceHash": "0a2e1bc842a5f86815d963585461c9aab8c05ab3a669513cd6ee64af34793ee9"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Lines 7–9: what happens to glucose uptake by the cells if the sodium–potassium pumps stop working?",
+          "variant": null,
+          "sourceHash": "d48b6341e1bfb3a6eff90b6fc6c8878476d17aa6e3f5717dfea32d9a54714398"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "One dm³ of a rehydration solution contains 13.5 g of glucose. Calculate the mass of glucose in a 250 cm³ cup. Give your answer to 2 decimal places.",
+          "variant": "p2mass",
+          "sourceHash": "f19fa42cd407f5672e8f0ea8bb445d8193101828e9a953fc5733f88b1526f516"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "One dm³ of a rehydration solution contains 2.6 g of sodium chloride. Calculate the mass of sodium chloride in a 300 cm³ cup.",
+          "variant": "p2mass",
+          "sourceHash": "b1a26b66c9a85fc263557a5155d80e3bab08896e70abbfb83fe1c9504231a455"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 11: suggest why a very concentrated glucose drink can make diarrhoea worse.",
+          "variant": null,
+          "sourceHash": "e8fa05b35993eafeafc9608eed7f600da28d5347caccb4a42246b8d08718967b"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Lines 6–10: why does drinking water alone rehydrate a person with cholera less well than the solution?",
+          "variant": null,
+          "sourceHash": "649fdd67f6bd18dcac31fafb22361499b5939a8df839abd9606e0f0b65eebc41"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "A sports drink contains glucose and sodium, but five times as much glucose as the rehydration solution. A website says it would work just as well for cholera. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "e4bb279197570f6d3f06cacef6a0d35c4534ef57a00706cc1cad0c8d3aee200a"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "short",
+          "prompt": "Use information from the passage and your own knowledge to explain how oral rehydration solution helps a person with cholera.",
+          "variant": null,
+          "sourceHash": "e55aa3e6c4bc537ca49f8781a1d59479d4bc1eebf23f6eb224b8ee444e4ace64"
+        }
+      ]
+    },
+    {
+      "topic": "a2",
+      "id": "pass2b",
+      "title": "Read the passage 2: phage therapy",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what type of pathogen is a phage?",
+          "variant": null,
+          "sourceHash": "3bf3adeefb69ef76360d03812e499fe731e25766c043da16fd7d8fc46eeb25c3"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 2 and 5: why does a phage need a host cell to make new phages?",
+          "variant": null,
+          "sourceHash": "6d23a73c329d3f2ba4d5d22aa6ded11757388c8048d749e6464fbd6577b0737a"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Lines 3–4: how can receptor binding help explain the limited host range of this phage?",
+          "variant": null,
+          "sourceHash": "81f156c0f85d1f6189248f2cf0edde1ae06dae764cc3f21cc7b595f732bb485d"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 6: one phage infects a bacterium. Every new phage then infects a new bacterium. How many phages are there after two rounds of infection?",
+          "variant": "p2bphage",
+          "sourceHash": "d8ccb8095c62b15d82848105c9078911dc24f43e83916c9fe1555e70d7907b3f"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "A different phage releases 50 new phages from each bacterium. Starting with one phage, and assuming every new phage infects a new bacterium, how many phages are there after two rounds?",
+          "variant": "p2bphage",
+          "sourceHash": "364b294b39efd71495d3a6935564fca2fac48518ecbe4cab1707b182a2786611"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "Line 9: calculate the percentage decrease in the number of bacteria per cm². Give your answer to 1 decimal place.",
+          "variant": "p2bpct",
+          "sourceHash": "bba452572f685890522d181a99aaf5b1d8fc3701eb656091e54dd4e3f08eeebe"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "In another patient, the number of bacteria fell from 2 × 10⁶ to 1 × 10⁵ per cm². Calculate the percentage decrease.",
+          "variant": "p2bpct",
+          "sourceHash": "eff7e46631c749583deb31d53c55324ff4930f4af7af1af3cf599384232d7739"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Line 8: suggest why a second course of the same phage, given months later, may work less well.",
+          "variant": null,
+          "sourceHash": "2580026a2e16438435ab66f5113dc2ca43dad331fab1a017aca40b0f1f90a32f"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "A clinic says the data in line 9 prove that phage therapy cured the infection. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "10cadab7f85ac8adc6bde079d267c9fa3cb8cdcf4e0d86122f4665dd227bf595"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to suggest one advantage and one disadvantage of phages compared with antibiotics for treating infections.",
+          "variant": null,
+          "sourceHash": "8f70ff40444770777d34c01b798bf089ba2bf1f962385a8ef08217fda9051e21"
+        }
+      ]
+    },
+    {
+      "topic": "a3",
+      "id": "traps3",
+      "title": "Exam traps: Topic 3",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "Which substance moves into or out of cells by osmosis?",
+          "variant": null,
+          "sourceHash": "10fdb198bdf3f4409c2ad235e3654a51a863067d5259411bab33f32134796bcd"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each statement: correct, or a common mistake?",
+          "variant": "a3-traps3-1",
+          "sourceHash": "e829425ee7d567cd62b6dfd9e4659d0d0091472091eb71374099ecf945a8e565"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "pairs",
+          "prompt": "Match each structure to the correct description.",
+          "variant": null,
+          "sourceHash": "0627890dc24bc3fd5d171eaefb405c724a0b3e62096e50f5eff4e7b3ff61d45c"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "sort",
+          "prompt": "Sort each statement about blood vessels and breathing: correct, or a common mistake?",
+          "variant": "a3-traps3-3",
+          "sourceHash": "27c4249f25298005a9cea384f7418dc2d259dbcdf56a60fd3656131f76e228b9"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "sort",
+          "prompt": "Sort each statement: xylem or phloem?",
+          "variant": null,
+          "sourceHash": "261160ea59cf81060181ae0e97cf16f1c322e756faf668348e4f7b045589162e"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Which answer explains most precisely why a thin exchange surface is an advantage?",
+          "variant": null,
+          "sourceHash": "0eaff0ab527a911ca59296a0cfc605383a84598fe4b66595c9f65f22be1786c6"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "cloze",
+          "prompt": "Complete the sentences for a simplified capillary model.",
+          "variant": null,
+          "sourceHash": "3bfe64c9012d423c2fd3d3e88572a63984ab0c555238072866f85990a0a450d9"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "two",
+          "prompt": "A mutation gives a person haemoglobin with a lower affinity for oxygen. What is the saturation of this haemoglobin with oxygen in the lungs, where the partial pressure of oxygen is high?",
+          "variant": null,
+          "sourceHash": "65e655f39df575092a7a275f88f45dd53a143aa9be8a45ca8da2a3f6f18ee0e2"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "order",
+          "prompt": "Put these in order to explain how water moves up a tree.",
+          "variant": null,
+          "sourceHash": "0b2a4807553258b67f364c3e95b8ba5f17f1a6c7f102b9125e6e8f7f5a9fa4e3"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Describe the role of bile salts in the digestion of lipids.” (2 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "5d9b8d3caf3e33343e9f588b4dd8a6eb93574c3fade280255efa4a3c0a4dd3ef"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about exchange and tissue fluid: correct, or a common mistake?",
+          "variant": "a3-traps3-1",
+          "sourceHash": "7afca70e38216726eb2c95ceb4018697917430019972e86b330ec035eed71aba"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about breathing and blood vessels: correct, or a common mistake?",
+          "variant": "a3-traps3-3",
+          "sourceHash": "d3937a088ca7a8349895fc41fd753f1b0f81ebac1dcb94afcfe12e51ebef031a"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "Bile salts increase the rate of lipid digestion in the small intestine. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "350703d162ae02cc18a148fe25546b174f2a95013128f9c3def7033531197eb3"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "Micelles help monoglycerides and fatty acids reach the epithelial cells of the ileum. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "976c24b6baae05e0e7ac101528c3da9faec4639dd3bd7b90da6402df685eba5f"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "Llamas live at high altitude. Their haemoglobin has a higher affinity for oxygen than human haemoglobin. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "5b79a785571cc57178738407f5076727d9b09f0e027ea9b9fcf2c393c8860b2a"
+        }
+      ]
+    },
+    {
+      "topic": "a3",
+      "id": "ctx3",
+      "title": "Unfamiliar contexts: exchange and transport",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: in which organ does gas exchange happen in humans?",
+          "variant": null,
+          "sourceHash": "fedc64fea2ba5017fa661604705cb8309c0e819bb3eb9eeb556fd5c925378897"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Carbon monoxide binds to haemoglobin more strongly than oxygen does. Suggest why breathing it in is dangerous.",
+          "variant": null,
+          "sourceHash": "3da3ecf2b3bd2234f45da01095c9cf4514a3024de3ea5311254e7120216d3bba"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Seals dive for long periods. Their muscles contain a lot of myoglobin, which has a higher affinity for oxygen than haemoglobin. Suggest the advantage.",
+          "variant": null,
+          "sourceHash": "c8a6f89eaea8479f2cad7a3536cfba97cb3ad0bfa5314ae60da8e86d9b37eeff"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "In two otherwise comparable gill models, water has a higher oxygen partial pressure than adjacent blood throughout model A. In model B the partial pressures become equal part-way along. Which model allows net oxygen diffusion into blood over more of the lamella?",
+          "variant": null,
+          "sourceHash": "e7e047b897ee82b85da506fc44d837846a9567aeca6fb96661efc92dbcae325a"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Wind increases the rate of transpiration from a leaf. Explain why.",
+          "variant": null,
+          "sourceHash": "cec70ae83ddef4968de2676b51e03d23d1cffb8b9b02482d93313eaa9750e045"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "A person with severe malnutrition has a low plasma protein concentration and swelling. The simplified capillary model predicts less water will re-enter the capillary. Which change explains that prediction?",
+          "variant": null,
+          "sourceHash": "1c7d0d39a12d37f41610a5950ebb3d795d2511f4406bdddbecc46b0c47381d16"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "A newspaper reports a study of 2000 people: those who ate more oily fish had fewer heart attacks. Its headline says ‘Oily fish prevents heart attacks’. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "994211dec45087de034057440d56ba0a6bb67b5b1dec1adfcc719aca56b5dca6"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "During exercise, an athlete’s stroke volume is 150 cm³ and heart rate is 160 beats min⁻¹. Calculate the cardiac output in dm³ min⁻¹.",
+          "variant": "c3co",
+          "sourceHash": "83c9fe0ca750e94c8d22751effb37d507655a23ae8b77320c8e7df50c1eece2e"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "num",
+          "prompt": "During exercise, an athlete’s stroke volume is 120 cm³ and heart rate is 170 beats min⁻¹. Calculate the cardiac output in dm³ min⁻¹.",
+          "variant": "c3co",
+          "sourceHash": "ed549aab3a6fbc6bd9c6959749fc421cc3197dd6d08f382d9d1dd0341b9d173a"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 2 passage, sodium ions and glucose are co-transported into ileum cells, making the water potential inside more negative, so water follows by osmosis. At a source, sucrose is actively loaded into phloem sieve tubes. Why does water then enter the sieve tubes?",
+          "variant": null,
+          "sourceHash": "7ddd2f9d044fa71a4985182d64597740b829168cb9348375ad0c090298252224"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "Shrews are very small mammals that must eat almost all the time. Explain why, using surface area to volume ratio.",
+          "variant": null,
+          "sourceHash": "3d386779561f266edabcfb764ffaa9b7232fe2fe162b07f2835d13477151204c"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "short",
+          "prompt": "Llamas live at high altitude, where the partial pressure of oxygen is low. Their oxyhaemoglobin dissociation curve is to the left of a horse’s. Explain the advantage to the llama.",
+          "variant": null,
+          "sourceHash": "dc84200707c92307cdfac463c386e28a4d4edc05343e14b1f9b8ebbaeef6c89d"
+        }
+      ]
+    },
+    {
+      "topic": "a3",
+      "id": "pass3",
+      "title": "Read the passage: geese over the Himalayas",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which cells in the blood carry oxygen?",
+          "variant": null,
+          "sourceHash": "756debbb871dd230a7144918e53b08281ce74d02678a62345201dc7dd6a8caa8"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 1–2: which statement does the passage support?",
+          "variant": null,
+          "sourceHash": "b658e1c163fde461a3dfe372995f18473a53f408c170b9bd415d1014510dd0f3"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Line 4: compared with geese living at sea level, where is the oxyhaemoglobin dissociation curve of bar-headed geese?",
+          "variant": null,
+          "sourceHash": "66733d85e2df25d2c93d60a122d0c27f8546fc5ff3f7e43919378e9d42e1511b"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Line 5: how can a single amino acid change alter the affinity of haemoglobin for oxygen?",
+          "variant": null,
+          "sourceHash": "f1632fa2bbb0f1310dedd2ee720aaff77f373680d3bd6b6b3f30cffd882b247b"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Lines 8–10: calculate the pulmonary ventilation rate after the change, in cm³ per minute.",
+          "variant": "p3pv",
+          "sourceHash": "cddb656ebd80fed4abb3c84a3ace51c2e077148c64538a6e3c570de272db0013"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "Another goose had a tidal volume of 65 cm³ and a ventilation rate of 22 breaths per minute. Calculate its pulmonary ventilation rate, in cm³ per minute.",
+          "variant": "p3pv",
+          "sourceHash": "5670da9d301acce02892a5d979624482f969f812a07b0f2752e3e021e97afc12"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "Lines 8–10: calculate the percentage increase in pulmonary ventilation rate. Give your answer to 1 decimal place.",
+          "variant": "p3pct",
+          "sourceHash": "bd3301875ce0d95c4c0a7b286ad3c08fbaf8c7130a8afe3ccb2d7e7d545effc8"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "In another goose, tidal volume rose from 50 cm³ to 75 cm³ and ventilation rate from 12 to 18 breaths per minute. Calculate the percentage increase in pulmonary ventilation rate.",
+          "variant": "p3pct",
+          "sourceHash": "3f96f87aaa785418891d5367b21f26f363daa7bd4517f9128bc02ea28aace4e0"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Lines 6–7: suggest how more capillaries help the flight muscles.",
+          "variant": null,
+          "sourceHash": "0900ce2f839c1fb62bf372f165f3edef51152b2ba9414b818420d04a1466ca60"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "A student says the passage shows that haemoglobin is the only reason bar-headed geese can fly so high. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "37c00c893d565cc3b2e64e51743933689390e32f32d6d02c2dc430820322f24f"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "Use information from the passage and your own knowledge to explain why haemoglobin with a higher affinity for oxygen helps the geese fly at 7000 m.",
+          "variant": null,
+          "sourceHash": "c507ad07aed8d9b4980d74de9ab238655cab62dc673cb3938244c8068eca4fe7"
+        }
+      ]
+    },
+    {
+      "topic": "a3",
+      "id": "pass3b",
+      "title": "Read the passage 2: aphids and phloem",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which plant tissue transports sugars?",
+          "variant": null,
+          "sourceHash": "5a4c2f5633a506305e3de02f08c880751c215cc831b1883d37ec603f1a79a3ca"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 3: what does ‘without the aphid having to suck’ suggest about the sap in a sieve tube?",
+          "variant": null,
+          "sourceHash": "480b1161b2e0bbfc1ffc7ed4c85d7bcede73ab18bd9f9c5afe649b95d25451d4"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "num",
+          "prompt": "Lines 6–7: calculate the percentage decrease in sucrose concentration from near the leaves to near the roots. Give your answer to 1 decimal place.",
+          "variant": "p3bpct",
+          "sourceHash": "789f22d3ad11c55b0ee37eef9eec72a6d84940aa10e5d966c2d077a09bf92de1"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "On another tree, sap near the leaves contained 0.5 mol dm⁻³ sucrose and sap near the roots 0.35 mol dm⁻³. Calculate the percentage decrease.",
+          "variant": "p3bpct",
+          "sourceHash": "93941ed86950e65c14e6471fa59a23607bf3c2aa4b002c67a7c399cbba046cf6"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "two",
+          "prompt": "Lines 6–7: do these results support the mass flow hypothesis?",
+          "variant": null,
+          "sourceHash": "19973e74b0c6e346dbb0f3f8afa6c178159c30efb803c361b9db43fa1e201b3c"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Line 8: suggest why the sap contained less sucrose when the leaves were kept in the dark.",
+          "variant": null,
+          "sourceHash": "77d5e869a4ec796ad2a87e864a8b9e5530698c9b5d2b255c65b03f89443ffa45"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 8: suggest why the sap also flowed out more slowly.",
+          "variant": null,
+          "sourceHash": "42a56a8fefe4347fb84db7688b655828ad15dc6e13ee9af48cbc3783061afa1a"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "Line 6: how much sap flows out of one cut stylet near the leaves in 6 hours?",
+          "variant": "p3bvol",
+          "sourceHash": "929f09b26e3aff7bd928a68c883af88a14222f881afa8dd9a206b008fc6453ff"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "num",
+          "prompt": "Sap flows out of a cut stylet at 0.8 mm³ per hour. How much flows out in 5 hours?",
+          "variant": "p3bvol",
+          "sourceHash": "ba25c67421936bc4529458f4af10e6834431b3e4cb80902d7210dc8fa96cd577"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "A student concludes from line 3 that sap in the phloem is moved by transpiration. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "ae3ef8d4425b15b1c364ee6e350569197246e9fb5e4e87c51a288705703ac1c2"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to explain how sucrose moves from the leaves to the roots of the willow.",
+          "variant": null,
+          "sourceHash": "76c512338eb3bc2d195286ab9c78d1214420154d80aca8951d129fc1a63780cb"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "traps4",
+      "title": "Exam traps: Topic 4",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: different versions of the same gene are called…",
+          "variant": null,
+          "sourceHash": "beb0923696d46d6ed7e06e9f07785d9196276a63f71d0928c74bcb199af3100a"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each statement about natural selection: correct, or a common mistake?",
+          "variant": "a4-traps4-1",
+          "sourceHash": "4ef02649ef33c86250747459170d0418ed04e5dbdb1dc5490bf3af3fcf113bf4"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "sort",
+          "prompt": "Sort each statement about DNA and RNA: correct, or a common mistake?",
+          "variant": "a4-traps4-2",
+          "sourceHash": "906d5aabd8e09f42243185d3285c527cbc9fc0f515987f472145df11c143e43e"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "match",
+          "prompt": "Match each division to what it separates.",
+          "variant": null,
+          "sourceHash": "846fbf97b43c5c6353f5f8983876d36cfbacdff12ba82e378c8a1290be646343"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Which statement about species richness and index of diversity is correct?",
+          "variant": null,
+          "sourceHash": "b4a6051d10db82fbef096aa412065dce406004a87c3fe956c291278b8856988d"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "build",
+          "prompt": "A DNA template strand has the triplet T A C. Build the mRNA codon transcribed from it.",
+          "variant": null,
+          "sourceHash": "b52e5f010628869b7800a0bd85455a4a662ddca2e855dd25c1edf80237ab762d"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "cloze",
+          "prompt": "Complete the sentences about mutation.",
+          "variant": null,
+          "sourceHash": "e14e1f741638c80da4a16b61cda2686146783a97f64c1b1db4cf5a5324166ed1"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A phylogenetic tree shows that species X and species Y share a recent common ancestor. A student says: ‘X evolved from Y.’ Why is this wrong?",
+          "variant": null,
+          "sourceHash": "1adcb3ca4741679a88c45f4a8dbacb20aeb634b9c7bc6d984ff6dbfbf2d19efa"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "two",
+          "prompt": "An island population of lizards is hit by a new disease. After many generations, most lizards carry an allele that gives resistance. When did the mutation that produced this allele most likely happen?",
+          "variant": null,
+          "sourceHash": "6c2f879ad6c1138826cbc40edfeb7add4e01f6667c5242a1f8e5610a7fb6f4cc"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Explain how a population of bacteria became resistant to an antibiotic.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "36ca86e1ada6b4ad0bdad77be6d29d97f9e741f49b3d1c7735a314b7dc1c6e00"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about selection: correct, or a common mistake?",
+          "variant": "a4-traps4-1",
+          "sourceHash": "54d45771a0134493ebf927bd50641a103c142082292cf86845661c4535272637"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about genes and protein synthesis: correct, or a common mistake?",
+          "variant": "a4-traps4-2",
+          "sourceHash": "7ac99a9841c6e76dfdbf48fceb5ced3df3951c2855a838e05da110d7ceaf62bc"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "A population of bacteria now contains an allele for antibiotic resistance. How did the resistance allele first arise? Which explanation fits?",
+          "variant": null,
+          "sourceHash": "2196e7a47a74e04a10f82d768abf10f1de0971c3bb27a6167008935e68e56ecb"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "The frequency of an antibiotic-resistance allele rose in a population of bacteria. Why did its frequency increase? Which explanation fits?",
+          "variant": null,
+          "sourceHash": "6867398f3f53939151cfcf0505f4681e46fc821c74657e114a95b675e639da83"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "A cell divides into two cells with the same number of chromosomes and identical genetic information. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "af54036097be581d0aff4b601169023a7915eb55b1fde7967afac36252348276"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "linkp1",
+      "title": "Linking ideas across Paper 1",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: antibiotics are used to treat diseases caused by…",
+          "variant": null,
+          "sourceHash": "d25107bd3fdb22fae637c03f49ea02f04cfc1ee1ed0b5de058e327f5faaa7608"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each bond change: is the bond formed or broken?",
+          "variant": null,
+          "sourceHash": "a9fb6cab4182e5c19220d87523b602486d2711f903e7a70c16d2119cb4a23e16"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "order",
+          "prompt": "Put these in order to explain how antibiotic resistance spreads.",
+          "variant": null,
+          "sourceHash": "df3406f1f7e3d5902788684b3135db39cd9677b2e3b593b84293fc755c5b2e49"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "A substitution in the haemoglobin gene changes one amino acid. Haemoglobin then carries less oxygen. Which is the best explanation?",
+          "variant": null,
+          "sourceHash": "e67139616fcf9276e7fbf9cf96cb6e5f5285c6c26bb9aedab77b7ba781d8bc64"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Why does the antigen on a virus sometimes change shape?",
+          "variant": null,
+          "sourceHash": "9dc166f53b7451676ab30ca4278f5fd828be70cfd98ccd296e2aa72047ea0298"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "multi",
+          "prompt": "Which three processes in Paper 1 topics use ATP?",
+          "variant": null,
+          "sourceHash": "6e33ef297560ea8bd7fd0eeb9031f604201a101797b2df649711359e14ee6ffe"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Foetal haemoglobin has a different amino acid sequence from adult haemoglobin. What is the reason for this?",
+          "variant": null,
+          "sourceHash": "dd4f68abb8cac11df1c8e2c6ae012f95cfcd38f792b6b965264751536e5c87c3"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "two",
+          "prompt": "A question asks: “Suggest how a mutation could cause a person to absorb less glucose from the ileum.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "404e7b9eb673dd7aa3c0b16a6a642243464bb313402d9ed58e5a6885d2c30574"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "cloze",
+          "prompt": "Explain how a single-base deletion in an enzyme’s coding sequence could stop the enzyme working.",
+          "variant": null,
+          "sourceHash": "a166a146b616000c469241603777cd8ac07f641847c4e71e3a3f2ef4de456da2"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "short",
+          "prompt": "Explain how antibiotic resistance can become common in a population of bacteria, and why this is a problem for treating disease.",
+          "variant": null,
+          "sourceHash": "b75e78306e4ec049b520c962e070ff5c225eaa2b6703aa3486de3ed62aa383fb"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "wordp1",
+      "title": "Exam wording: Paper 1",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what does the magnification of a microscope tell you?",
+          "variant": null,
+          "sourceHash": "5323059de302a1239ab214e1e162bc70ef8622ca8547878ab6ccbde4a4ebbc62"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each word: enzyme or sugar?",
+          "variant": null,
+          "sourceHash": "838d1f146acd486cef5e127fba1b4e3f4f6a0c68d6d0b18ccd4a627488051acc"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Which sentence about ATP earns the mark?",
+          "variant": null,
+          "sourceHash": "f9453d974b91664a019df4df20fc8442a8e2b6aff95482b297295aef2912da19"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "A pesticide is used on a population of insects for many years. Which wording describes the change correctly?",
+          "variant": null,
+          "sourceHash": "46c4eac5dac5ead38c985cbf5b0bff23876712e8ac930fe09f10e9d81a9b3e8d"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Which sentence describes an antibody correctly?",
+          "variant": null,
+          "sourceHash": "600e2912c283e783d20cc7fbdf23ede9e8266b6412e8734d8abbae42fb66b0b4"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "pick",
+          "prompt": "A student wrote this about carbohydrates. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "30a4c5c72916f6e5860f14cf6904ebb91ac6c4a4a4b58869a1c6c4e02ab624ee"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "sort",
+          "prompt": "Sort each sentence: precise, or vague or wrong?",
+          "variant": null,
+          "sourceHash": "104ec3c71b23abfb7ed98fda5fbb1a9594df07c4ab4bc9b2d6d7cee3bb4c5566"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "pairs",
+          "prompt": "Match each everyday phrase to the precise version that a mark scheme credits.",
+          "variant": null,
+          "sourceHash": "fc6c0861d2b95bbbe68896751e32939906f15db7ee9250ea9681ba0278d5dfb2"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "An optical microscope is used to look at a mitochondrion. Which wording explains why the microscope is unable to show its internal membranes?",
+          "variant": null,
+          "sourceHash": "b006ea21550e9a673acfed573d10557855dcb2490b64820a6b0bcde266b57b82"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "A student writes: “The optical microscope has a larger resolution.” What is the problem with this wording?",
+          "variant": null,
+          "sourceHash": "43c95806b858cb2ba1b60ca44cef1b3c7065a389f9533d3883755ff16ed9d8f1"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "A deletion occurs in a gene. Which wording earns the mark?",
+          "variant": null,
+          "sourceHash": "3c4aa5ce747fc1c95397d448e4c0f458ed9cb22b4a8c5acb0506632ecb478cef"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "pick",
+          "prompt": "A student wrote this about haemoglobin. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "eac1cc874982c1da1fceba760bf4b26b5641616da64ad757779fe747e6706a0b"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "A question asks: “Explain why the rate of an enzyme-controlled reaction falls at a high temperature.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "041a804f79a21e5ead1c5fffe79efd4cfcf492b58e5db8ca3be903d2eb3d8a9e"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "short",
+          "prompt": "Rewrite this sentence so it would earn the marks: “Amylase breaks down starch into maltase, which makes energy when it is respired.”",
+          "variant": null,
+          "sourceHash": "3563f31408d904e1cd839b845048e2754c4cf5d1c58f03c64ad3da77a2cf1168"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "ctx4",
+      "title": "Unfamiliar contexts: genetic information and variation",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a mutation?",
+          "variant": null,
+          "sourceHash": "917e29887278bf8f0fb6e0e53d0fdffbaed95464bc733d7a73bc62fc8aa6a763"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "An antibiotic binds to bacterial ribosomes and stops tRNA molecules binding to them. Explain why the bacteria stop growing.",
+          "variant": null,
+          "sourceHash": "4f6e7048f41e5d7392c781daa6b2bc1e4a4fb9179dc6f55ea28916e2920338ab"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "A mutation changes a codon from UAU (tyrosine) to UAA (a stop codon). Suggest the effect on the protein.",
+          "variant": null,
+          "sourceHash": "6fb503de487eedc4c703a1c400b32149480cfa56e8032ae58cec3e57b0a6b002"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Mutation X substitutes one base. Mutation Y deletes one base. Both are near the start of the same coding sequence. Which is more likely to change many amino acids?",
+          "variant": null,
+          "sourceHash": "ec021e0fd9480759ac795b135f21438bded8c9e15a78e1b82bf263cb0cf7a2a0"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Some plants have three sets of chromosomes (triploid). They are usually sterile. Suggest why.",
+          "variant": null,
+          "sourceHash": "39f62362cc9cc8f13ee578d61872da56d2b3e37b127b7b666c66732b0dcbefa7"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Two species of tortoise share 98% of the base sequence of one gene. A student concludes that they are more closely related than any other pair of tortoise species. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "4ef55f6e85d23d2f92282f21f61f37c266de86dfa98516782d5d8c6a9b0b1093"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "A pond contains three species of snail: 10 of species A, 5 of species B and 5 of species C. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 2 decimal places.",
+          "variant": "c4d",
+          "sourceHash": "03407c316c7433eea8b578723789df47c53323b96d459fdbfb3d11ebfca7d777"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "A pond contains four species of snail: 8, 6, 4 and 2 of each. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1).",
+          "variant": "c4d",
+          "sourceHash": "60c2c5d051e36ecb1eabef912a6dc2f872a22f3b802911a5e130da86409af44b"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 3 passage, bar-headed geese have haemoglobin with a higher affinity for oxygen, an advantage at high altitude. Most deer mice living high in the mountains have an allele for higher-affinity haemoglobin. Explain this using natural selection.",
+          "variant": null,
+          "sourceHash": "f4b8fab438006d4cf73ba3e63e15ab5205e5563bd1299f6f1ccad93956b2b6c6"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Two populations of fireflies flash in different patterns. Females respond only to the pattern of males from their own population. Suggest how this keeps them as separate species.",
+          "variant": null,
+          "sourceHash": "227453fe27ce1967bbae07aa7643081ffac36cb64c719bfdcaf2c4df1702ab89"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "A new species of frog is discovered. Suggest how scientists could use DNA to find which known frog species it is most closely related to.",
+          "variant": null,
+          "sourceHash": "745462c2bb1f7a0dfb8897943794f416a40b4e51442a8338448de0993b6358ae"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "pass4",
+      "title": "Read the passage: beaks and drought",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is the process in which better-adapted organisms survive and reproduce more?",
+          "variant": null,
+          "sourceHash": "378e5a475498c2c819175fe78400798b391cc2813a0465e5daee0bede23d5186"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 3: what does ‘largely controlled by genes’ suggest about beak depth?",
+          "variant": null,
+          "sourceHash": "c8d7c5bc7f53271ce0fb14fb7eab6e0097d139695ba449363dfcceebb5f67054"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Lines 4–6: which type of selection happened during the drought?",
+          "variant": null,
+          "sourceHash": "c449f1425c551a20477b64894a686ff7c5ec77e384a3f013156c15d6576d5844"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 6: calculate the percentage increase in mean beak depth. Give your answer to 1 decimal place.",
+          "variant": "p4pct",
+          "sourceHash": "eb45720a8560a5b0e83e8bc33fd34ba068b9905b01d9a105dd7418e4fa5f2b63"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "In a later drought, mean beak depth rose from 9.6 mm to 10.2 mm. Calculate the percentage increase. Give your answer to 1 decimal place.",
+          "variant": "p4pct",
+          "sourceHash": "ff0516ce5148ed2a93d7f667e37268f7ff8208575be7335621efb7e014dfdd64"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Line 7: the offspring’s mean beak depth (9.7 mm) is less than the survivors’ (9.9 mm) but more than before the drought (9.4 mm). What does this suggest?",
+          "variant": null,
+          "sourceHash": "84aee491eee1c2d6d75f7999bf4484ca00335d0352b9148ec674ad408d7ecffd"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 9: what does this show?",
+          "variant": null,
+          "sourceHash": "967a552b0c0ee3049157077d2548f1e7f51a10ddeb0300d0dedc5f11afb7fd7a"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A student concludes from the passage that the drought caused mutations for deeper beaks. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "81359636830a31e151bd35644447e3202bd74a09bc45be7a9cc4ce18c1697b5e"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Line 8: why does measuring every finch make the conclusion more secure than measuring a sample?",
+          "variant": null,
+          "sourceHash": "066e0eb3a14158d2d525f0d50a0cd8b3c3a927da509e3afe6bd7901306982edc"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "short",
+          "prompt": "Use information from lines 2–7 and your own knowledge to explain how the drought led to a change in mean beak depth in the finch population.",
+          "variant": null,
+          "sourceHash": "4cbea5bfe075159ee0c9ad9fb19f4e83912f2c817e71b6a2f2e5a904a378bfc5"
+        }
+      ]
+    },
+    {
+      "topic": "a4",
+      "id": "pass4b",
+      "title": "Read the passage 2: where does the red panda belong?",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is the two-part scientific name of a species called?",
+          "variant": null,
+          "sourceHash": "2b7a8715e9525ae1268bb9eee6f4762446c244b869905f34986364e05ccf4674"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 1: what is the genus of the red panda?",
+          "variant": null,
+          "sourceHash": "522ac394e426ac0d80911e66056d03d40acf437ee462e8a77f696ec9538d0e44"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "num",
+          "prompt": "Line 5: calculate the percentage of bases that differ between the red panda and the giant panda. Give your answer to 1 decimal place.",
+          "variant": "p4bpct",
+          "sourceHash": "aa3b198f42488d9015e4b56391182fa8a4d018790ba4e962c054aaad51b9fbed"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 5: calculate the percentage of bases that differ between the red panda and the raccoon. Give your answer to 1 decimal place.",
+          "variant": "p4bpct",
+          "sourceHash": "6a0c828413e0f84c2578e22f3366b56126a3f7b97a2fc4dd3e317fdeeb954b50"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Lines 5–6: explain how the data support the scientists’ conclusion.",
+          "variant": null,
+          "sourceHash": "c14216fa4e3730b3eb5a7ec7a58c54c0d6fc11f6727da48758f189748be76659"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "two",
+          "prompt": "Line 7: is the shared ‘thumb’ good evidence that the two pandas are closely related?",
+          "variant": null,
+          "sourceHash": "712ed69c856a81cb7d594a2490613fa4fcd29d50c74efd7ba482e360a3ae463b"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "A student says one gene is enough to settle the question. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "187df3d3bf7c6fcd325e72aae28c8dff9327347c16a914ebda140f58318d8035"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Line 8: suggest why small populations separated by farmland are a problem for red pandas.",
+          "variant": null,
+          "sourceHash": "a6b8760b10e99540896cf35a32d86acb9b3286110966939ba82e86f360828530"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Suggest how scientists could compare a protein to check whether the red panda is more closely related to raccoons than to the giant panda.",
+          "variant": null,
+          "sourceHash": "caef0e91fa2849ad1566a6a1476929949a1133cd5225428198808b4cca0b5262"
+        }
+      ]
+    },
+    {
+      "topic": "a5",
+      "id": "traps5",
+      "title": "Exam traps: Topic 5",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which process uses light to make glucose?",
+          "variant": null,
+          "sourceHash": "677d88fceeaa6b71547e6f335a7b4577a1f6a4bfdca067e2eb36bab49a6c386f"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each item: photosynthesis or respiration?",
+          "variant": "a5-traps5-1",
+          "sourceHash": "109b5e454020d7c090668b44dabc9be3e8c4422e11a25c342bbbd82a6e2e4274"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "match",
+          "prompt": "Match each stage to where it happens.",
+          "variant": null,
+          "sourceHash": "4df53c2a107b4e5a7b130e689babeca5098dc2bc2da999dfad0ab4993477be5b"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "sort",
+          "prompt": "Sort each statement about energy: correct, or a common mistake?",
+          "variant": "a5-traps5-3",
+          "sourceHash": "190e661e76b83b51e6dd8668fded6b0d7fcb3cf4afde02660889feba110b3f7d"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "cloze",
+          "prompt": "Complete the sentences about the light-independent reaction.",
+          "variant": null,
+          "sourceHash": "46165e75d2bd73a93ab01ad71eb7feddca9150ba12172b48b8e4b27fee8dea9c"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "pairs",
+          "prompt": "Match each molecule to its role.",
+          "variant": null,
+          "sourceHash": "8b0b85441a125622c83ca0a9c287e5f6eb9a45386984ab4739da854c7776ee76"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "build",
+          "prompt": "Build the equation for net primary production.",
+          "variant": null,
+          "sourceHash": "79bb8db8589a2390ca44170a20c82569beb8593117c3f78db22a8e0120a4b47a"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A muscle cell runs out of oxygen. Why does converting pyruvate to lactate help it?",
+          "variant": null,
+          "sourceHash": "6c7e3f88538371ff38fff6dd76ae214394b1d54564eae7783140b343a057245a"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "two",
+          "prompt": "Light intensity falls suddenly. What happens to the concentration of GP in a chloroplast?",
+          "variant": null,
+          "sourceHash": "c15598c46c704b9b8403b68859a09c19cc46f3abb32da1b778e1e288c827fad0"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Explain why only about 10% of the energy in grass is transferred to the cows that eat it.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "964bb62a7980ab5512052d004a8d84e504d8299d005b187d1f2755f9e8146418"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each item: photosynthesis or respiration?",
+          "variant": "a5-traps5-1",
+          "sourceHash": "4e81daa8a5dda09de9dad47677b707ec3d325856e7f5eccd63a916238f8fba32"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about energy in ecosystems: correct, or a common mistake?",
+          "variant": "a5-traps5-3",
+          "sourceHash": "a7073f9e119582904ffca22ea46416a2b1e1c7aa941bd47f053a3b93947083df"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "tick",
+          "prompt": "Tick the cycle (or cycles) each statement describes.",
+          "variant": null,
+          "sourceHash": "3f9bdb179152e799188890c029f6b9c7a2f8a21e6179694d7a1fc936ee68c422"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "In the dark, the concentration of GP in a chloroplast rises. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "652a595cb673162bce788684eab4f18e1e1077b2253c81dacc0fd4fc7df1021f"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "During exercise, muscle cells respire faster. Which description is credited? Which explanation fits?",
+          "variant": null,
+          "sourceHash": "81122f583147ef9d1109abf950a9d2c6fc0529e4a75d6d847f7323539fba20c5"
+        },
+        {
+          "sourcePosition": 16,
+          "format": "two",
+          "prompt": "Cyanide stops the electron transfer chain. The Krebs cycle also stops. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "42d90d65b039a58e3083cb87abddce9c0f9963a798122364b5a42d8fd16578b8"
+        }
+      ]
+    },
+    {
+      "topic": "a5",
+      "id": "ctx5",
+      "title": "Unfamiliar contexts: energy transfers",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which gas is produced by photosynthesis?",
+          "variant": null,
+          "sourceHash": "02f09ffdd8cd8dcb235e51ffc7bece01d856f733939f801cc5dc230123b71cfb"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "two",
+          "prompt": "A herbicide blocks the electron transfer chain in thylakoid membranes. What happens to the amount of GP in the chloroplast?",
+          "variant": null,
+          "sourceHash": "caf8d137d7dc18c2c28c2eb386008d383fdc5441634b4f530ff26e3fb576f972"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Cyanide inhibits the final enzyme of the electron transfer chain in mitochondria. Suggest why the concentration of lactate in the blood rises.",
+          "variant": null,
+          "sourceHash": "a5528c752c04e46ca576da19dfbfcf773e3eeb3612a1434abd6de0ad91c56726"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Substance A stops protons passing through ATP synthase. Substance B makes the inner mitochondrial membrane leaky to protons. Both reduce ATP production. Which one leaves a steeper proton gradient?",
+          "variant": null,
+          "sourceHash": "c2590e3742f84a6ce4365e044ac19eda38541529d15c90c6d9fc83594438b618"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "A greenhouse grower adds carbon dioxide only when the light is bright. Explain why.",
+          "variant": null,
+          "sourceHash": "ef5035452f727be5513c8929894789241d59c685ecd6097c02aa3736de3c8f08"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "A student counted oxygen bubbles from pondweed at 10 °C, 20 °C and 30 °C. Most bubbles came off at 30 °C, so the student concludes that the optimum temperature for photosynthesis is 30 °C. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "52da9c62795ed4f0da56aee2bffdd5b20038581d1b7d97425fec55da0c6695ce"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "Producers in a field fix 21 000 kJ m⁻² year⁻¹ in their biomass. The primary consumers gain 1500 kJ m⁻² year⁻¹. Calculate the efficiency of energy transfer. Give your answer to 1 decimal place.",
+          "variant": "c5eff",
+          "sourceHash": "946779f4a1ff861a4db202120916a0f56c2d5d5deefc863dea29331437c11851"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "Producers in a field fix 24 000 kJ m⁻² year⁻¹ in their biomass. The primary consumers gain 1800 kJ m⁻² year⁻¹. Calculate the efficiency of energy transfer.",
+          "variant": "c5eff",
+          "sourceHash": "d4ebb1c8fdc2a3ca9a3d2898b994a784ba0a24a3db1537edb88b96ce60b8aa65"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 4 passage, a drought left only large seeds, and finches with deeper beaks survived and bred. A field has been sprayed with the same herbicide for many years, and the weeds are now mostly resistant. Which explanation uses the same idea?",
+          "variant": null,
+          "sourceHash": "59e9b08a005002320fff7612939fd422cbdb66a145324b46960f23cc8d44cf72"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Plants grown under a green filter grow much more slowly than plants under a clear one. Explain why.",
+          "variant": null,
+          "sourceHash": "19fe47d8996764044ac5458b57aee9162ad5e85f7362df65d038d12044fc6855"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "Some bacteria near deep-sea vents make ATP using energy from chemicals, not light. They still have ATP synthase in their cell-surface membrane. Suggest how they make ATP.",
+          "variant": null,
+          "sourceHash": "13896cc0a42dbfa838d04f8a7c953faa60e916234b77e5d8d59d59bc291bf822"
+        }
+      ]
+    },
+    {
+      "topic": "a5",
+      "id": "pass5",
+      "title": "Read the passage: less ATP, more oxygen",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which gas is used in aerobic respiration?",
+          "variant": null,
+          "sourceHash": "a2435f00cf0c85ce2c6a1cca1bb7492fec1b78454c14a80012d93c601133ee0f"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 7–8: which conclusion do the data support?",
+          "variant": null,
+          "sourceHash": "254360b80433b3780591759bd3343f97322e589acdeb7f2183c37cb6bf5da552"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "num",
+          "prompt": "Lines 7–8: calculate the ATP made per unit of oxygen taken up, with compound P.",
+          "variant": "p5ratio",
+          "sourceHash": "c474b409407d56b911d5b193bd6a814573797319990a9dbb1debeeffdb4c8d1e"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "In a repeat, cultures with compound P took up oxygen at 10 units per minute and made ATP at 16 units per minute. Calculate the ATP made per unit of oxygen taken up.",
+          "variant": "p5ratio",
+          "sourceHash": "b0543b474e8d0049dcdb470ccaea25dfbcdf71e36e82964e8c046efa88e7317e"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Lines 7–8: calculate the percentage decrease in the rate of ATP synthesis. Give your answer to 1 decimal place.",
+          "variant": "p5pct",
+          "sourceHash": "9698d00eb088dd6b918fcbc0607298d887188574c8c64d6b58383e3b4c1df48e"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "In a repeat, ATP synthesis fell from 30 to 12 units per minute with compound P. Calculate the percentage decrease.",
+          "variant": "p5pct",
+          "sourceHash": "0af2290d82a5a3a0025291cc42cf2f21ae0438773a3ea7d931cc97cc2f702a68"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "two",
+          "prompt": "Lines 2–4: what happens to the proton gradient across the membrane when compound P is added?",
+          "variant": null,
+          "sourceHash": "357d5845b1e9b1aa4273bcc772f02883115888d374ce65ace941bb24da98c859"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Use lines 3–4 and your own knowledge: explain why ATP synthesis decreases.",
+          "variant": null,
+          "sourceHash": "4b317e694e073f4b334883204d45c4c26ddb95aaa744481a5407698c062a1942"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "A researcher concludes that compound P directly inhibits ATP synthase. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "f35726d6d188283e16e4327a348ea47cd758b54ddce9aa66e7eb982fa12dee04"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Line 9: why does this limit the conclusions?",
+          "variant": null,
+          "sourceHash": "fd78bc0252591b573b9b08f38c1f53985980cce3dca6f300d9874af8a3794447"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to explain why compound P could kill the bacteria.",
+          "variant": null,
+          "sourceHash": "a259ade075669f5ad6d94c53c3c46238a8a9f3fee6aafc134638c125ec7ce539"
+        }
+      ]
+    },
+    {
+      "topic": "a5",
+      "id": "pass5b",
+      "title": "Read the passage 2: coral bleaching",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: algae make their own food. What is the name for an organism that does this?",
+          "variant": null,
+          "sourceHash": "7fbf6934d6e7da06e21d2b714d715962db23e90ced17061feb64958f27980c39"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 3: how does the carbon dioxide from the coral help the algae?",
+          "variant": null,
+          "sourceHash": "c27d3b521d7d7541ca073214840e7f5a9d4a1ba38fb88c4d0ff1b2d2767296ab"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Line 4: damage to thylakoid membranes slows the light-dependent reaction. What happens to the rate of the light-independent reaction?",
+          "variant": null,
+          "sourceHash": "c20a4cf46437dc96e43a71d246a14ef756efaeeb9196d526490b2a3a4a37d85f"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 7: calculate the percentage decrease in coral cover. Give your answer to 1 decimal place.",
+          "variant": "p5bpct",
+          "sourceHash": "71f900b6fa2de7c7d39bdd18990bfaf4c4a35955b034748eb1e1ecb735f3f1d3"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "On another reef, coral cover fell from 36% to 15%. Calculate the percentage decrease. Give your answer to 1 decimal place.",
+          "variant": "p5bpct",
+          "sourceHash": "5e5346de40f75fa8517b5c578e64e68384229dfcf40053e91206f8b2b7fd8e7b"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Line 6: suggest why bleached corals can survive for only a few weeks.",
+          "variant": null,
+          "sourceHash": "1ca575bea4ac41d316177c27f79863fd734f13bb104111329b516a0c64be662f"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 8: suggest why fish that feed on coral fell in number.",
+          "variant": null,
+          "sourceHash": "666fe28f7cfa8fe03143a6384c4a636882523a2452bb556aada7b0e20c2381c9"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A report says that rising sea temperature is the only cause of coral loss on this reef. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "8c3fcd4013fec042fcdeb28a705a83540de579dbaafd46f23ed513613a9ecc9c"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to explain why bleaching reduces the growth of corals.",
+          "variant": null,
+          "sourceHash": "f9dc51ee953670b68f8fb1c884988d105fdca2e7f04df342e26ecd365798f73d"
+        }
+      ]
+    },
+    {
+      "topic": "a6",
+      "id": "traps6",
+      "title": "Exam traps: Topic 6",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which system uses electrical impulses to coordinate fast responses?",
+          "variant": null,
+          "sourceHash": "0e109546bbf0405d124e7e0c826884763d547624f175b0bcaff3427d4d7ef52b"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each statement about nerve impulses: correct, or a common mistake?",
+          "variant": "a6-traps6-1",
+          "sourceHash": "3ebac1e60bd88b26d033ceb714243154a853e8835d9f27397d09167f674b68b4"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "pairs",
+          "prompt": "Match each look-alike term to its meaning.",
+          "variant": null,
+          "sourceHash": "d4b41ed6ec0680d662cef25b6c3d2d6c627e85d8f22d785895136ba1c8920866"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "match",
+          "prompt": "Match each structure to its role.",
+          "variant": null,
+          "sourceHash": "c2ba1cb9f3f64ec6e2adb23ddc598a9c4fcd86a1719af8775e5976d38e692931"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "sort",
+          "prompt": "Sort each statement about muscle: correct, or a common mistake?",
+          "variant": "a6-traps6-4",
+          "sourceHash": "32886e5548948db42f8a2f835904d446e5b00c50a6918975990994424069d6de"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "cloze",
+          "prompt": "Complete the sentences about ADH.",
+          "variant": null,
+          "sourceHash": "fde91fc996616899ccec50fd135f9b10c0d9ccf4769a642e095d5bbd61fb07af"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "order",
+          "prompt": "Put these in order for a cholinergic synapse.",
+          "variant": null,
+          "sourceHash": "375ff0cd01259cbd80d1822bcd77fd924c261eeb917dcc63620f059f2e584d2d"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A drug blocks the receptors for acetylcholine at the neuromuscular junction. What is the effect on the muscle?",
+          "variant": null,
+          "sourceHash": "9fb434b8e386ffb34ec10f15a0e5c39b910d7c5bfb5ea5dc686e50629c4d8fc6"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "two",
+          "prompt": "A person’s blood glucose concentration is low. Their liver cells are unable to make cyclic AMP. Can glucagon raise their blood glucose concentration?",
+          "variant": null,
+          "sourceHash": "c28f51c35b83b14fecbbe21f56cf28ddac8001014515133b3c5e507acf66fd87"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Explain how an action potential in a motor neurone leads to depolarisation of a muscle fibre.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "3f81170d1c333ce003f593a7882e28f794aacfbfa9138fada5d7aed3217857b6"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about action potentials: correct, or a common mistake?",
+          "variant": "a6-traps6-1",
+          "sourceHash": "3f9e2fd12d12db550ef2578ce8b5ea20e4e40b0039e68747622ae1c3ea5024d4"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about contraction: correct, or a common mistake?",
+          "variant": "a6-traps6-4",
+          "sourceHash": "f05018263b2abfe82afacd912262815eaaa6a37da5874014614e8bda3a467795"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "sort",
+          "prompt": "Sort each: an enzyme’s active site, or another kind of binding site?",
+          "variant": null,
+          "sourceHash": "da7f932b2a33532d951139d85c9615c0fe7da6094dc6ce895ddf8d55c065637e"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "ADH makes the cells of the collecting duct more permeable to water. How does ADH act on these cells? Which explanation fits?",
+          "variant": null,
+          "sourceHash": "f054512ff1719949bc26a50bfc50cba6fd851b5c2ba92f6ebe7923857e2aab60"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "During exercise, the heart rate increases. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "aa11d18e03fd20d4f1a1887061ae906ed3b1e974f5e196e85ace81a85bee2b72"
+        },
+        {
+          "sourcePosition": 16,
+          "format": "two",
+          "prompt": "Glucagon raises blood glucose concentration. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "698b7ae1b9eb7a95b944c43ab905a4d7f31260abcd24839db843d1943ebacdd2"
+        }
+      ]
+    },
+    {
+      "topic": "a6",
+      "id": "ctx6",
+      "title": "Unfamiliar contexts: responding to change",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which organ releases insulin?",
+          "variant": null,
+          "sourceHash": "0b82e6c792666dea5263fefcba5a5163ed77dd77404723ae302e707243e4b110"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lidocaine blocks voltage-gated sodium ion channels in sensory neurones. Explain why it stops pain being felt.",
+          "variant": null,
+          "sourceHash": "ed4a3d1489b347e352583ea1df0adc229a5f732d4e8df70ca5a407796e48a285"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "An insecticide inhibits acetylcholinesterase at a neuromuscular junction. After acetylcholine is released, how can this prolong stimulation of the muscle fibre?",
+          "variant": null,
+          "sourceHash": "0ec1d4e5c388976b8b197bfb00b94481b141e0cc360a2b3e5fe67890802d453e"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Drug P blocks acetylcholine receptors on a postsynaptic membrane. Drug Q has a similar shape to acetylcholine and binds to the same receptors, opening them. Which drug makes the postsynaptic neurone more likely to fire?",
+          "variant": null,
+          "sourceHash": "7a8751d2b7a81ba204c7099b8cc552d0ae0f69aa897cafe74d1f8e3813cd1495"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "In type II diabetes, cells respond less to insulin. Suggest why blood glucose stays high after a meal.",
+          "variant": null,
+          "sourceHash": "14f269d0cb1f728cb597caeadda40faf56ab87cb8f0e7592672ca8b5392feec0"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "A student’s heart rate rose from 70 to 95 beats per minute after an energy drink. The student concludes that caffeine increases heart rate. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "dce8af5a4893f24f84886b8eb1b7b37db2a4e2440cf6d3e51ce8e3e9d5482d8f"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "An impulse travels 0.9 m along a neurone in 6 ms. Calculate the speed of conduction in m s⁻¹.",
+          "variant": "c6sp",
+          "sourceHash": "037053578bb278a698e0a26235010544d5f025376b8b2c0bdeace05f93ba1f0d"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "An impulse travels 1.2 m along a neurone in 15 ms. Calculate the speed of conduction in m s⁻¹.",
+          "variant": "c6sp",
+          "sourceHash": "ab12857e21491051859104db985ff4cdbab561fc14b75ad8a886b87929b4f0af"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 5 passage, compound P made a bacterial membrane leaky to protons, so less ATP was made. A herbicide makes thylakoid membranes leaky to protons. Predict the effect on the light-independent reaction.",
+          "variant": null,
+          "sourceHash": "b79f46cfa1ed588896a9c689a18f2c9a65b0ab6a07f0062c8a42c0a3ed0bc3ab"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Owls hunt at night. Their retinas contain mostly rods. Suggest why this helps.",
+          "variant": null,
+          "sourceHash": "f5dd60369d916ebff980adef0c684d5b74300cf9d55c08e2895a28f0c374cc5e"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "Kangaroo rats live in deserts and have very long loops of Henle. Suggest the advantage.",
+          "variant": null,
+          "sourceHash": "ada3b4c0738c93dc76e3918c5924204e60983a33ac3523e920db5d1f41a09d22"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "short",
+          "prompt": "In a simplified model, a fasting person releases no glucagon. Assume other influences on blood glucose are unchanged compared with the usual response. Suggest how their blood glucose could differ and explain why.",
+          "variant": null,
+          "sourceHash": "d2ec4120ea6267e841def09d1bdaae39a2f43f1c2ab2d88082ffc70924fbd50a"
+        }
+      ]
+    },
+    {
+      "topic": "a6",
+      "id": "pass6",
+      "title": "Read the passage: botulinum toxin",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is the junction between two neurones called?",
+          "variant": null,
+          "sourceHash": "968bb04119fc15dfe8d8d0a7604aba65aa6d46414b4dd1eed2d34b28c2a84f97"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 2–4: what does the toxin stop?",
+          "variant": null,
+          "sourceHash": "bc8e8463144e9e364a0d1670a4fc48e4125e3da69053b698d9105ae6fb63bc7b"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Lines 2–4 and 9–10: a drug inhibits acetylcholinesterase, so more acetylcholine stays in the synaptic cleft. Which poison’s effect could this drug partly overcome?",
+          "variant": null,
+          "sourceHash": "45c96bb9dfd2a22a2c466704b6ac7beb7d31af4dbb370653b27d63071b2b5f7e"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Line 5: suggest why the toxin can kill.",
+          "variant": null,
+          "sourceHash": "69b240554933b0d384d49ec99e7998fa1d771e42f964f5bca2c7d68ace18823f"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Lines 11–12: calculate the percentage of patients whose pain was less severe. Give your answer to 1 decimal place.",
+          "variant": "p6pct",
+          "sourceHash": "ca77c2261ea58a28471bf1356fa904ed138589be28227752ae6d3b781c013825"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "In a second hypothetical trial, 36 of 48 patients said their pain was less severe. Calculate the percentage.",
+          "variant": "p6pct",
+          "sourceHash": "6760d885f4eee3dd3748110631a37660ad181699c993ebc13bdbdb300c1169bb"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Lines 7–8: why does the effect wear off, even though the toxin destroyed proteins in the original nerve endings?",
+          "variant": null,
+          "sourceHash": "8a59183eec4a3ba63945405191c624fb9d1f0e0b4a8a606f31036f00cb443d8d"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "The company says the trial in lines 11–12 proves that the toxin relieves neck pain. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "793b251b453345d0cf1843df8ee445c17a42912175c6e919d88cf0f86668aebe"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use lines 2–4 and your own knowledge to explain why a muscle fibre does not contract after the toxin has acted.",
+          "variant": null,
+          "sourceHash": "369e412990ea68e2ac55c237a1f5316d59394340029ef2a6ae723cc616cdf688"
+        }
+      ]
+    },
+    {
+      "topic": "a6",
+      "id": "pass6b",
+      "title": "Read the passage 2: the Venus flytrap",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: a change in the environment that an organism detects is called a…",
+          "variant": null,
+          "sourceHash": "24ece05b66e95bd0d0e3f6b1e5e91a170bf0433d15454d73c24db8a21e2f4084"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 2: which structure acts as the receptor?",
+          "variant": null,
+          "sourceHash": "0fc05e2ede1be1034289faa11db38587bf4e280d0bcb2c7189b5346b7edbd419"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Lines 3–4: which idea from synapses is most like the need for two action potentials within 30 seconds?",
+          "variant": null,
+          "sourceHash": "7c08311377ad95f16b3fd008fa0b3de8f6d1f42cc673896e8100a37b59b05f43"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Line 5: suggest the advantage of needing two touches.",
+          "variant": null,
+          "sourceHash": "c7b50095fc7fe4ab5113e9e6816e45f630b0da508a5c754bf5d25e7fea9c2ed2"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Line 7: the edge of a lobe moves 12 mm as the trap closes in 0.1 s. Calculate its mean speed in mm s⁻¹.",
+          "variant": "p6bsp",
+          "sourceHash": "b3ad3c7b72a562620a9ac8bb0b4d67646535ffcc0f21c412009fadcf31c5aab0"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "The edge of a smaller lobe moves 9 mm in 0.12 s. Calculate its mean speed in mm s⁻¹.",
+          "variant": "p6bsp",
+          "sourceHash": "1b4221195d68c1613bba8e7e4542f1113a35ef576c567550878d8406fe56b947"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 7: by which process does water move between the cells?",
+          "variant": null,
+          "sourceHash": "bc8b408e4fc3642b8f666252987a3c821a7fa49118d1e801e5367a4f53e032dc"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A student says the passage shows that the Venus flytrap has a nervous system. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "41da063deb6a8255b2aec705456edb2ea7b34a500a58d98a4ea39a287c0f1f30"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use lines 2–6 and your own knowledge to compare how the flytrap decides to close with how a postsynaptic neurone decides to fire.",
+          "variant": null,
+          "sourceHash": "5e4ec2fadfeadb34d399448195e21f64fabba0e7e7ecadb6a40a1c25c4d28eaf"
+        }
+      ]
+    },
+    {
+      "topic": "a7",
+      "id": "traps7",
+      "title": "Exam traps: Topic 7",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: an organism with two recessive alleles for a characteristic is…",
+          "variant": null,
+          "sourceHash": "fe45943b13ee0bd8d86b6b990e306566fa9ed35f1414abeca0248e510c25d678"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each statement about inheritance: correct, or a common mistake?",
+          "variant": "a7-traps7-1",
+          "sourceHash": "e553043f218599e95339a65e36a2b4a8ca637f7034368704b3fdfa41c2ef6688"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "match",
+          "prompt": "Match each Hardy–Weinberg term to what it stands for.",
+          "variant": null,
+          "sourceHash": "9bce0a63afb307492e09900ec9dc598674f4ac4d6e9a54b9a4f315e36d2065ad"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "sort",
+          "prompt": "Sort each statement about evolution: correct, or a common mistake?",
+          "variant": "a7-traps7-3",
+          "sourceHash": "c380a32144a9aad0230a1776a1d469232c58f587f0445a2cbda091860a833d14"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "pairs",
+          "prompt": "Match each term to its meaning.",
+          "variant": null,
+          "sourceHash": "6ec162dfcbb119a8b73faedd4cb0f74bb14a0c8b58c5a495a1aa8a3445474167"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Which is a valid method for placing quadrats at random?",
+          "variant": null,
+          "sourceHash": "33750185b6d536ff84b48ec9a4502e758117c2aacffce05c69e1e89852a5900d"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "cloze",
+          "prompt": "Complete the sentences about mark–release–recapture.",
+          "variant": null,
+          "sourceHash": "7ece7ec1e5da2c0bb3a339b8f32266da21310ebe771eb26cad5eba197bf0960a"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "two",
+          "prompt": "A population is at Hardy–Weinberg equilibrium for a gene with two alleles. The homozygous recessive phenotype occurs in 16% of individuals. What is the frequency of heterozygotes?",
+          "variant": null,
+          "sourceHash": "8403242f3d746b6a692ee4e8323a2c1be8db704fb53a4bf239e19338a69d8a17"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "A test cross AaBb × aabb gives 45% AaBb, 45% aabb, 5% Aabb and 5% aaBb. What explains the two small classes?",
+          "variant": null,
+          "sourceHash": "7f9bd86f8db88fd777188b8833cbb69d80195ace574bc685a185dfaba73baa96"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A question asks: “Two populations of fish in one lake have become separate species. Suggest how.” (4 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "55d4549f590eca701adf5cc250189be50cdd83dc314b12e15cf6aa4437d24a62"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "sort",
+          "prompt": "Sort each statement about genetics: correct, or a common mistake?",
+          "variant": "a7-traps7-1",
+          "sourceHash": "aebc23e409d3fdbc871791ebf1ef4a785bb1a1d49f6f5383076b93607065f817"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "sort",
+          "prompt": "Sort each statement about speciation and selection: correct, or a common mistake?",
+          "variant": "a7-traps7-3",
+          "sourceHash": "192e85574e42cf1261b7e6dc25cb49b90e06994b4fb54ffb26b518d926b284c3"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "sort",
+          "prompt": "Sort each assumption: Hardy–Weinberg principle, mark–release–recapture, or both?",
+          "variant": null,
+          "sourceHash": "f1cfed8b8ad6d338798e67bfced95422f006acfa113d36b57957b44aa74b063c"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "match",
+          "prompt": "Match each set of offspring results to the inheritance pattern it suggests.",
+          "variant": null,
+          "sourceHash": "028216f8cbb2be56541da1b3b8b648258e1e452ad677b29b3e9501a4d91614b0"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "two",
+          "prompt": "In a large population, dark-furred animals left more surviving offspring on average than pale animals. The allele for dark fur rose in frequency from 0.3 to 0.6 over 20 generations. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "fc7e16d2486b01edd5b18418aeec60fab1cbe38afa4892f169633e930eed15ed"
+        },
+        {
+          "sourcePosition": 16,
+          "format": "two",
+          "prompt": "On a small island, an allele was lost from a population of 20 birds, although it gave no disadvantage. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "b600c412824a6fa5cf18540ca9596f0e18460c0c49d633ef51dd5a1a0e36d775"
+        },
+        {
+          "sourcePosition": 17,
+          "format": "two",
+          "prompt": "Two populations of lemurs on separate islands became different species. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "2d26cbe98f2c67f335842a9331d2be5d75012aa4e6b4666ec0e162b6bbe83e2b"
+        },
+        {
+          "sourcePosition": 18,
+          "format": "two",
+          "prompt": "A test cross (AaBb × aabb) gives 48% : 47% : 3% : 2%. The two large classes have the same combinations as the parents. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "c786f8c51878b344ac7e628667e40104b75de8f0b0acebf481636ad82af1a2af"
+        },
+        {
+          "sourcePosition": 19,
+          "format": "two",
+          "prompt": "Two heterozygous mice (Yy × Yy) were crossed many times. Of 300 pups born, 201 were yellow and 99 were grey. Which hypothesis predicts proportions closest to these observations?",
+          "variant": null,
+          "sourceHash": "bd255716dcfd739d28e819c82d545a5b8b1fe419f33a1b8f531159e7029ab96a"
+        }
+      ]
+    },
+    {
+      "topic": "a7",
+      "id": "ctx7",
+      "title": "Unfamiliar contexts: genetics, populations, and ecosystems",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is an allele?",
+          "variant": null,
+          "sourceHash": "da8e667603cc2a265b0b68e30a0de5a66ccf260188db0ec4ac58d792c573ea3c"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "In snapdragons, red-flowered plants crossed with white-flowered plants give all pink offspring. What ratio of offspring do you expect from pink × pink?",
+          "variant": null,
+          "sourceHash": "8670fd898b2eda7c21176f3878482763badeb95ca7bba606ce4cc66a19596615"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "num",
+          "prompt": "Use a two-allele model for cystic fibrosis in a population at Hardy–Weinberg equilibrium. The 1 in 2500 affected newborns are the aa homozygotes. Use the Hardy–Weinberg equation to calculate the percentage of carriers. Give your answer to 2 decimal places.",
+          "variant": "c7hw",
+          "sourceHash": "f8700775aa3ad32937b87c252babf71311e3a304427112cc32b1f2084a08b860"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "At a two-allele locus in Hardy–Weinberg equilibrium, the 1 in 3600 affected newborns are the aa homozygotes. Use the Hardy–Weinberg equation to calculate the percentage of carriers. Give your answer to 2 decimal places.",
+          "variant": "c7hw",
+          "sourceHash": "779778912f882b311d3dcde9cb4d978e2e5f7f403b5b4ce3177344548ca4167d"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "two",
+          "prompt": "Genes A and B are on the same chromosome, close together. Gene C is on a different chromosome. In dihybrid crosses, which pair gives many more offspring with the parents’ combinations than expected?",
+          "variant": null,
+          "sourceHash": "26452ef9c76ca0b9169c9a65d30f7bb6526d3e6d3f603f5587f402752734be5e"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "In mice, allele C is needed to make any pigment. Mice that are cc are albino, whatever alleles they have for a second gene that controls the colour of the pigment. What is this an example of?",
+          "variant": null,
+          "sourceHash": "ae9ba1b995312a9264c7c4f9a6b312a1775e80b788095079435aa4bcf57153ba"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "A student put 5 quadrats near a footpath and concludes that daisies are the most common plant in the whole field. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "448d70d90a0f1462b215fa326e57946e835e4b3a838486d311cd334186a256d5"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Some apple maggot flies lay eggs on apples; others lay them on hawthorn fruits, which ripen at a different time. Flies mate on the fruit where they hatched. Suggest how this could lead to new species.",
+          "variant": null,
+          "sourceHash": "97bf1cbcf6f6ded5e7991c45b21b480c92a508a2eaee2d2d1d0e27c355e50850"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 6 passage, botulinum toxin stopped acetylcholine being released, so muscles could not contract. Some snake venoms block acetylcholine receptors on skeletal muscle. Suggest why a bitten animal may stop breathing.",
+          "variant": null,
+          "sourceHash": "37e6d857d52a4ff6760267862b9103e782ca2bb9d249e2239edeba6e00d0e9c2"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "A fox population on an island fell to a few individuals and then recovered. It now has very low genetic diversity. Suggest why this is a problem.",
+          "variant": null,
+          "sourceHash": "a427e467b2c6bb23533bb686ebb08c48abe3f0efa36a3b56fa28907c2907919f"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "short",
+          "prompt": "After many years of growth, a population of grey seals on an island stopped increasing. Suggest and explain why.",
+          "variant": null,
+          "sourceHash": "15f066132db5264db42a3a4a25a4b37837608490a4b7300c310420966f6303a1"
+        }
+      ]
+    },
+    {
+      "topic": "a7",
+      "id": "pass7",
+      "title": "Read the passage: red and grey squirrels",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a population?",
+          "variant": null,
+          "sourceHash": "36a789e09de436ff5f0de3748e953c3b5a8907bee315cadbbb41de71a82f18fe"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 3: which type of competition is described?",
+          "variant": null,
+          "sourceHash": "10a96ff47c2bb336e2282f9af473d74a15e0b324848e84ac211ab7b4f090d2d4"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "num",
+          "prompt": "Lines 7–8: estimate the number of red squirrels in the forest.",
+          "variant": "p7mrr",
+          "sourceHash": "5ee023e160c4f0258737c9e74744fe4c729dbf43803bdfb5e63c2c4273aba569"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "In another forest, 30 red squirrels were marked and released. Later, 45 were caught, of which 9 were marked. Estimate the population.",
+          "variant": "p7mrr",
+          "sourceHash": "0251f5dc2db4d047896dceb4e532b0d6862f1c5c8490c9829244af0ff740bcae"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "Lines 7–8: which assumption must be true for this estimate to be valid?",
+          "variant": null,
+          "sourceHash": "4e7a2f01cee72654ecf25dd0f58fb76aab914166f2b32a81ed1a3f84e86419fb"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Lines 4 and 6: what do these suggest about the niches of the two species?",
+          "variant": null,
+          "sourceHash": "ebdadcc175457b99b2f4420e11cb8473efb0c638ea5b6f6ceab9c75df3398acd"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Which evidence in the passage suggests that disease, as well as competition, explains the fall in red squirrels?",
+          "variant": null,
+          "sourceHash": "0c8c67318f49ae88a42f556d76747a555f46c09bb302340f15a95381bab98d95"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "Line 10: a website claims this shows that pine martens prefer to eat grey squirrels. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "1f7b6fb62fe2f446976287348675649269d5e03ad7cf49eeab7deda3fb735faa"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to suggest how conservation could help red squirrels survive in Britain.",
+          "variant": null,
+          "sourceHash": "fd035751fcbdcd547226698f05cb41d2349b0b39c179371d63a08be43b610216"
+        }
+      ]
+    },
+    {
+      "topic": "a7",
+      "id": "pass7b",
+      "title": "Read the passage 2: rabbits and myxomatosis",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what type of pathogen is the myxoma virus?",
+          "variant": null,
+          "sourceHash": "37d21718e23cf3c1cd34c9ed449309105db3e52a72511f08694ce4fe85368193"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 4: what is an allele?",
+          "variant": null,
+          "sourceHash": "9f537cbab069f6e6af309b50438fdbc3e81d8ea7726304f2b7def4a18f0a9c8b"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Lines 3–4: which type of selection acted on the rabbits?",
+          "variant": null,
+          "sourceHash": "9be104220b3bb93eaf2134dcef2bf60e4b100012d9f2bf3314681399a66e6d43"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "num",
+          "prompt": "Line 7 gives a resistant phenotype frequency of 0.30 in 1965. For comparison, model a two-allele population at Hardy–Weinberg equilibrium with the same proportion resistant. All and only rr rabbits are resistant in this model. Estimate the frequency of r to 2 decimal places.",
+          "variant": "p7bhw",
+          "sourceHash": "bfd9dadfbf7e3cd7021f1f6f04fdc4bf07d14ad024f7a1e30401ee6db508c1cd"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "In a separate model population at Hardy–Weinberg equilibrium, resistance is controlled by two alleles. The 16 resistant rabbits in every 100 are the rr homozygotes. Calculate the frequency of r.",
+          "variant": "p7bhw",
+          "sourceHash": "cf99cfa320832a80e20897620c6fb5f0557bab1611b4e84a7da26aaab9051dc1"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Lines 5–6: explain why slower-killing strains of the virus became more common.",
+          "variant": null,
+          "sourceHash": "221fc566e95a5e64bae7520510b1af29b3906f556af6c1438b23309f58a768a3"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Lines 8–9: explain why short grassland changed when rabbit grazing fell.",
+          "variant": null,
+          "sourceHash": "68a77473d2d2f530a86c3b8707533aafac7c554b6d09c264430413b5cf0ae6d0"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A website says the rabbits became resistant because they were exposed to the virus. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "55b9046baffff2b41f67b78abfc189df8e985e081f0450740d2706ef9480f32e"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use the passage and your own knowledge to explain how the proportion of resistant rabbits increased between 1953 and 1965.",
+          "variant": null,
+          "sourceHash": "ee111970f92c37b59e9557be6b42e6cc4ac210285af014eb83e9d4f893181cdf"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "traps8",
+      "title": "Exam traps: Topic 8",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a mutation?",
+          "variant": null,
+          "sourceHash": "03e53847977e369384467fefe6a91b328042e94d98c640baf3a96f48a387bcd2"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each change.",
+          "variant": null,
+          "sourceHash": "1f518f5eded762fbf72a8119dc6ef4fe70bbeab8837772042d77fc38262d0bc2"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "sort",
+          "prompt": "Sort each statement: correct, or a common mistake?",
+          "variant": "a8-traps8-2",
+          "sourceHash": "03db992e196d7ff7963aa7cc33335ac458bbc70819253e4bb36e2feca07f1f37"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "pairs",
+          "prompt": "Match each task to the technique to use.",
+          "variant": null,
+          "sourceHash": "95e19b54c41794d09925e8640ab2c6307bba00ba322ea45901fbe569cfda679f"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "cloze",
+          "prompt": "Complete the sentences about gene expression.",
+          "variant": null,
+          "sourceHash": "487b54092fd468aa12d1823f0a2410dd3352cbc11bf4c8f98d259b42ff811598"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Which statement about oncogenes is correct?",
+          "variant": null,
+          "sourceHash": "4c75d9deeed133954a71a9c65f08b47b3c576045cfa9599721000b94acaa6848"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "two",
+          "prompt": "A patient’s tumour cells have high methylation of a tumour suppressor gene. Would a drug that adds acetyl groups to histones be likely to help?",
+          "variant": null,
+          "sourceHash": "a96247efa4ca87ebf922f4ed4c0df263905b0f050e7d9d4455d6bfae1d8d6501"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "two",
+          "prompt": "A question asks: “Describe what a DNA probe is.” (2 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "89f9efb26b186e29e6f972b427a69220add46a3d0790e62eae40321eb852473d"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "sort",
+          "prompt": "Sort each statement about gene technology: correct, or a common mistake?",
+          "variant": "a8-traps8-2",
+          "sourceHash": "ca126331f8bd986d90b0c10dd57f8b839854f4c6bb9748094292bbb4957d2688"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "match",
+          "prompt": "Match each tool or technique to its job.",
+          "variant": null,
+          "sourceHash": "fd81eaf5c350c347364384feea835c04e3cdca734024dadaf9932e07eb7f43db"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "two",
+          "prompt": "In a genetic fingerprint, person B’s band for a VNTR has travelled further than person A’s band. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "33da15b9361f15bf06dafce3280422b8981cf9480cabeacec08d316ea60ad44d"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "two",
+          "prompt": "A scientist wants to find whether a patient has a particular mutated allele. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "bf7e046a59d7103e6e47dca9d8c95f21cdf3284dc44e6591d90990314feca419"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "Increased methylation of a tumour suppressor gene can lead to a tumour. Which explanation fits?",
+          "variant": null,
+          "sourceHash": "85b5f1ce1bfe8209aa7e17f2e76a8e5581f917ac400d81082feda0d95e9b2a81"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "linkp2",
+      "title": "Linking ideas across Paper 2",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which process releases energy from glucose in every living cell?",
+          "variant": null,
+          "sourceHash": "9c0254bf4fb46bf75bc009b8708d76732028b90c955941aca87a7a88c17f8de4"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "sort",
+          "prompt": "Sort each process: does it depend on a proton gradient or a sodium ion gradient?",
+          "variant": null,
+          "sourceHash": "5eb72ad6d8ca19045b69d4b815ef050cee120ee4a744eceaf2efe76b8d54e5c9"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "match",
+          "prompt": "Match each signalling molecule to where it binds.",
+          "variant": null,
+          "sourceHash": "19eae90f961aa1965deb0e31263b012fe972682f592abe9777e56ebf6a44c3b8"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Cyanide inhibits the electron transfer chain. Why does it quickly stop muscle contraction?",
+          "variant": null,
+          "sourceHash": "0a114041ddc05a057f490cf7aa5c39cc1e44b847ad3524e8a6401a35d86594fc"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "A mutation in a gene for a transcription factor stops it binding to DNA. The transcription factor normally activates a gene for an enzyme of glycolysis. What is the effect?",
+          "variant": null,
+          "sourceHash": "6065d7ea11ef047ae5db110f98d9f5b06c91032f2a26e43a352f943cabe4f556"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "order",
+          "prompt": "Put these in order to explain how antibiotic resistance becomes more common.",
+          "variant": null,
+          "sourceHash": "d9337f44131466cc9572b47af85b2a487fae9adc7571f06dd0a6bc92100f9cbf"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "two",
+          "prompt": "A question asks: “Explain how a mutation in the gene for an insulin receptor could cause high blood glucose.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "54d23f1b44e4218e2c79afa19711072385ccaa36946209ade556e90d9753d778"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "wordp2",
+      "title": "Exam wording: Paper 2",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a chemical messenger carried in the blood called?",
+          "variant": null,
+          "sourceHash": "447b5be6f104fe5291157a7b14d096f7b6ebf14cad6868a067f56c67968b02f6"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Which sentence describes the action of glucagon correctly?",
+          "variant": null,
+          "sourceHash": "a91e78438da2517f505519fd1281490ace78bd102469bb1e6fcf652af0979d57"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "A stimulus causes sodium ion channels in a neurone to open. What should come next in a full answer?",
+          "variant": null,
+          "sourceHash": "978776a820ebbefcacdf675217a3fb9f25693dafd038403358a4e609e260b610"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Which wording describes energy in a food chain correctly?",
+          "variant": null,
+          "sourceHash": "9ae6a982ba53cea45ca297954958e404f5b27ae2013bde2e7bc2877c8cb1975f"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "pick",
+          "prompt": "A student wrote this about ADH. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "84cb9f907b99a9c7f2d685b78e3e0c199f69a8a9a92dd8404436ca8eb94b26c2"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "pick",
+          "prompt": "A student wrote this about genetic drift. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "ebe41233b4c7c7054e0d2ac75171bf9c16499ab2da3e72abc662743fcc6b7356"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "sort",
+          "prompt": "Sort each sentence: precise, or vague or wrong?",
+          "variant": null,
+          "sourceHash": "32c604674be3e4d93953b3a77b11b29ba820220d937c54bfcdaa13c0d32ad44a"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "sort",
+          "prompt": "Sort each phrase: photosynthesis or respiration?",
+          "variant": null,
+          "sourceHash": "0aeda09d6fc24bc193cfb41bfa500fa3283bccae00fb6673b2ca71b537360bb2"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Which sentence about ATP in muscle contraction is precise?",
+          "variant": null,
+          "sourceHash": "31265546ad65bbb18fadaf07a8fa10507cebbe4946386ffb860ec40a3f1104c3"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A stronger stimulus is applied to a Pacinian corpuscle. How do the action potentials change?",
+          "variant": null,
+          "sourceHash": "be3a0bc8d68136ea1e2429ea0c741bad4318c2aa191d0c4709aaad4152395c8f"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "pick",
+          "prompt": "A student wrote this about oestrogen. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "33f1652d4e72efdc2b30489e6bb40d636a3e8179bf9ace55801b0afbc1b885d6"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "mcq",
+          "prompt": "Which wording describes the effect of increased methylation of a gene?",
+          "variant": null,
+          "sourceHash": "dbde5683d31e2e2ef866b22ea4e425ff6ca21fa71e0fad3ada1585f1e444f9a2"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "two",
+          "prompt": "A question asks: “Explain how a nerve impulse passes across a cholinergic synapse.” (4 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "4279b700c70982d0fc3032a62044c6d490c9ef180a3091178d20c4351269224e"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "short",
+          "prompt": "Rewrite this sentence so it would earn the marks: “Glucagon goes to the liver and turns glycogen into glucose.”",
+          "variant": null,
+          "sourceHash": "7a4548c062c786dc403d332b203bb47dbdfd2e497fce889912e3ec017cdc3361"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "ctx8",
+      "title": "Unfamiliar contexts: control of gene expression",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a stem cell?",
+          "variant": null,
+          "sourceHash": "5265d22e00b53c19c02f0fa0a0efcc55687d0aeb8f1c01c74f5eba7ff073ade8"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "A drug inhibits the enzyme that adds methyl groups to DNA. Suggest how it could treat a cancer in which tumour suppressor genes have been switched off.",
+          "variant": null,
+          "sourceHash": "5724643b57760f91d7d1ad8af16aa07895ac0ca825451a5bfdb065a6d3d5dba5"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "A small RNA is designed to be complementary to the mRNA from a faulty gene. Suggest how it reduces the amount of faulty protein.",
+          "variant": null,
+          "sourceHash": "8c379859c575ee1019ed2fb63c1a51923de866f0f9925c97a2270cee5e6dcb40"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Patient A has two recessive faulty alleles of a gene. Patient B has one dominant faulty allele. Gene therapy adds a working copy of the gene. Which patient is it more likely to help?",
+          "variant": null,
+          "sourceHash": "61655b094e0ae0f995be8d9560c42d289769990b9dbbd6a95f0549d2a0d20863"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "mcq",
+          "prompt": "In standard PCR using two primers, why are both needed?",
+          "variant": null,
+          "sourceHash": "330b07ae6fa5502244178d3dfc0f46534107890ca0116303a6606b6d5a5870dc"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "A company sells a genetic test that looks at three genes linked to heart disease. It says the test tells you your future. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "7391c398b5ce416ab39e23bf757121a6e4885bc97372a0eca54b9c24b5ae179c"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "num",
+          "prompt": "A crime-scene sample contains 5 copies of a DNA fragment. Assume the number of copies doubles in each PCR cycle. How many copies are there after 10 cycles?",
+          "variant": "c8pcr",
+          "sourceHash": "47c13778d3c1e19228dacc3b5a4949b8d6bb5c1793209226ebce6251a880d6f5"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "num",
+          "prompt": "A sample contains 3 copies of a DNA fragment. Assume the number of copies doubles in each PCR cycle. How many copies are there after 12 cycles?",
+          "variant": "c8pcr",
+          "sourceHash": "cfb7ce1927752c7e4a2e91d5242280bdaaaba19554a9cd3cb91b296253a6ccb7"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Human insulin made by genetically modified bacteria is coded for by cDNA, made from mRNA. Suggest why cDNA is used rather than the human gene itself.",
+          "variant": null,
+          "sourceHash": "e8ed57b08b3d86197afc56846005f9d790faa75bd60fe04b8054c8c59d3ca0d4"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "mcq",
+          "prompt": "Same idea, new context: in the Topic 7 passage, grey squirrels compete with red squirrels and carry a virus that kills reds but not greys. An introduced crayfish competes with a native crayfish for food and shelter, and carries a disease that kills only the native species. Predict and explain the effect.",
+          "variant": null,
+          "sourceHash": "b30a46e940b869ae5ce90f996307ce95194e7f313fb72562bba1cc1899237c71"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "Some stem cells for treatment are made by reprogramming a patient’s own body cells (induced pluripotent stem cells). Suggest one advantage over stem cells from embryos.",
+          "variant": "a8-ctx8-b1",
+          "sourceHash": "4d5d48d9ecc58f258edf918d350594e6decbcf317543cafba0ca83f0227e74ae"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "short",
+          "prompt": "A mutation in a tumour suppressor gene stops it being transcribed. Explain how this could lead to a tumour.",
+          "variant": null,
+          "sourceHash": "c0fd28d270a1ab6574bb586300203c47ae1ebef181a21f907aa6c7d1a14131e1"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "short",
+          "prompt": "Some stem cells for treatment are made by reprogramming a patient’s own body cells (induced pluripotent stem cells). Explain why these cells are less likely to be rejected than stem cells from a donor.",
+          "variant": "a8-ctx8-b1",
+          "sourceHash": "4962fa73a4239b159edea3e5e00dd4634cdc23dd425ae7ca6aea8b34a04d239e"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "pass8",
+      "title": "Read the passage: oestrogen and breast cancer",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: which hormone, made in the ovaries, is the main female reproductive hormone?",
+          "variant": null,
+          "sourceHash": "d9cb21f962ce1a3a6228004617569ca480e7b660489df97ca03ea518f27ff5d4"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Line 1: what does ‘oestrogen receptor-positive’ mean here?",
+          "variant": null,
+          "sourceHash": "5334b84ccad506a088a0b78d43d6f1aff55ba9be8f425a69e56610f22dda1151"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "mcq",
+          "prompt": "Lines 2–3: why can oestrogen diffuse into cells?",
+          "variant": null,
+          "sourceHash": "59a7c6c8c2b4b133859d6f0db343147d268f6bf8043dd9e98eb4903a18367fdc"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Lines 5–6: how does tamoxifen act?",
+          "variant": null,
+          "sourceHash": "03f5ba8cedfaac817b478a86fd5d2a074b0cb2f5faef2aec15812603124eba7e"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Lines 8–9: calculate the percentage decrease in the number of women whose cancer returned, when tamoxifen was taken. Give your answer to 1 decimal place.",
+          "variant": "p8pct",
+          "sourceHash": "0c89ff232a0ce388388a7488fd9a0e9176df2ce6157d50031b7468344f39745e"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "In another study, cancer returned in 28% of women who took a placebo and 18% of women who took tamoxifen. Calculate the percentage decrease. Give your answer to 1 decimal place.",
+          "variant": "p8pct",
+          "sourceHash": "ecf565100daf531f639c2e19f38459d0b53e82482dd160d1a418d80c840242d3"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Line 10: suggest why tamoxifen works only on receptor-positive tumours.",
+          "variant": null,
+          "sourceHash": "22162adc47880d2b73d4e1e220c381ff324ade29c02915b66ae91b711f94c94e"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A newspaper says: ‘Tamoxifen stops breast cancer coming back.’ Use lines 8–9 to evaluate this.",
+          "variant": null,
+          "sourceHash": "f59b7421f86619b14c4434471355bba87578145f1e71dcc266c6e806e07c9a34"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "Line 7: suggest why tamoxifen is taken for years rather than days.",
+          "variant": null,
+          "sourceHash": "e4ec97b675314d65c723feb69ff5b7196e167deed0b6e428232a19994e65df65"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "short",
+          "prompt": "Use lines 2–6 and your own knowledge to explain how tamoxifen slows the growth of a receptor-positive tumour.",
+          "variant": null,
+          "sourceHash": "b898b9e98d090bb4d8d04cce78ed81429f32407dcf84e509afa8517ef29a008f"
+        }
+      ]
+    },
+    {
+      "topic": "a8",
+      "id": "pass8b",
+      "title": "Read the passage 2: queen bees and royal jelly",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: what is a genome?",
+          "variant": null,
+          "sourceHash": "8ca753e7da0e848d4e607af5911776fcb95ef877c30bf4e758b6d8ea5ada31c3"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "Lines 1–2: queens and workers share many genes. What can contribute to their different development?",
+          "variant": null,
+          "sourceHash": "3503343fd22475f0d226035395e798da03f01b94afc89fda9d4f7a286e51386b"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "two",
+          "prompt": "Line 4: in this model, what is the effect of methylating the promoter of one of the selected genes?",
+          "variant": null,
+          "sourceHash": "5ce0b5474012820245f2006356ddde2f25def212a3faff1c00954e06e4c63b44"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "mcq",
+          "prompt": "Line 6: how does RNA interference reduce the amount of the enzyme made?",
+          "variant": null,
+          "sourceHash": "79513d80c2f34925cc185d043b7f843cf4d688064b1002ec55271d8a6ea6bafa"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "num",
+          "prompt": "Line 7: calculate the percentage of treated larvae that developed queen-like features.",
+          "variant": "p8bpct",
+          "sourceHash": "d57e48eddaba63c1249d05e466e2f771f05126d47606e4562051c952b2a00691"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "num",
+          "prompt": "In a simulated repeat, 63 of 90 treated larvae developed queen-like features. Calculate the percentage.",
+          "variant": "p8bpct",
+          "sourceHash": "b371a5899c88ecacb8d1cbb20142b72613117db7ad67145943ad2cbf57e36f72"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "mcq",
+          "prompt": "Lines 4–8: in this model, how could royal jelly contribute to queen-like development?",
+          "variant": null,
+          "sourceHash": "10e5c65197f6e1ffd4e6ed9e079992af09f6efaad13fcd13e8c95f643c39d0c1"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A student concludes that royal jelly makes queens only by stopping DNA methylation. Which is the best evaluation?",
+          "variant": null,
+          "sourceHash": "317a390fee046d393cbe07a676eab3af9a5ba95ec72b91560e4b3fb0de54ce7d"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "short",
+          "prompt": "Use the model to explain how diet could contribute to queen-like and worker-like development.",
+          "variant": null,
+          "sourceHash": "b7a6c6d1fe34c2b1f28947d43dd2a3eabdb78a2421dbc12f48c8a7a8deacd7fb"
+        }
+      ]
+    },
+    {
+      "topic": "p3e",
+      "id": "wordp3",
+      "title": "Exam wording: data and methods",
+      "questions": [
+        {
+          "sourcePosition": 1,
+          "format": "mcq",
+          "prompt": "From GCSE: a student repeats an investigation with the same method and gets similar results. The results are…",
+          "variant": null,
+          "sourceHash": "10934d4dddd491b045073769c131ccb86ab38511a8613165148bcc8f2a6d04c1"
+        },
+        {
+          "sourcePosition": 2,
+          "format": "mcq",
+          "prompt": "A student uses a t-test to compare mean plant heights with and without fertiliser. The significance threshold is 5% and P = 0.03. Which conclusion is supported?",
+          "variant": null,
+          "sourceHash": "155da2574d3fb66ed09578682440e77f04d94469ece1986b65092f5febb4ea49"
+        },
+        {
+          "sourcePosition": 3,
+          "format": "pairs",
+          "prompt": "Match each word to its meaning.",
+          "variant": null,
+          "sourceHash": "03ab50e2ed3655a569c5b77f48923bff11a4c47b00ab4fd3cff2fd9b5518a72e"
+        },
+        {
+          "sourcePosition": 4,
+          "format": "two",
+          "prompt": "Repeated readings are 4.1, 4.2 and 4.1 cm³. The true value is 5.0 cm³. How would you describe the readings?",
+          "variant": null,
+          "sourceHash": "c6e93587e7b257b7b677eae06c17aac1ea2ec2b5dbae5a1f3a331fc9eb201851"
+        },
+        {
+          "sourcePosition": 5,
+          "format": "pick",
+          "prompt": "A student wrote this about some data. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "d0516e3d0100db1bbed6bb712c8b16bf7e0a8a4066be5d46c8918299283f6519"
+        },
+        {
+          "sourcePosition": 6,
+          "format": "mcq",
+          "prompt": "Which conclusion is worded correctly?",
+          "variant": "p3e-wordp3-b1",
+          "sourceHash": "5cbde4ac393a49af883f090a879298fc15802e5715c766bee90ff084e6d2d94b"
+        },
+        {
+          "sourcePosition": 7,
+          "format": "sort",
+          "prompt": "Sort each phrase from a method: precise, or vague?",
+          "variant": null,
+          "sourceHash": "76a8c248010009ffc60d735b60cd8b36618ce8048c954d1ec03ad318d5ec4e1d"
+        },
+        {
+          "sourcePosition": 8,
+          "format": "mcq",
+          "prompt": "A question asks: “Describe how the rate of reaction changes between 10 °C and 40 °C.” Which answer earns the marks?",
+          "variant": null,
+          "sourceHash": "ed2107bde3b6a5a4092b0fb62b2a80d9f4876c857af9a33bd39807b65e8675e2"
+        },
+        {
+          "sourcePosition": 9,
+          "format": "mcq",
+          "prompt": "A test comparing two means gives P < 0.05 and the significance threshold was set at 5%. Which conclusion is justified?",
+          "variant": null,
+          "sourceHash": "cf9706ae6e668f0ac115314da1f2f0be2a62dad7d124e5730490123b2937fe9d"
+        },
+        {
+          "sourcePosition": 10,
+          "format": "two",
+          "prompt": "A student used the same method and equipment for three repeats and obtained similar results. They call the results ‘reliable’. Which term describes this agreement more precisely?",
+          "variant": null,
+          "sourceHash": "08bac437f9d35941e0e5d35ceef8491f42e891b87c5a2e4192fbd1fdfe011375"
+        },
+        {
+          "sourcePosition": 11,
+          "format": "mcq",
+          "prompt": "A student sets up two otherwise identical reaction mixtures. One receives active enzyme solution. The other receives the same volume of enzyme solution after it has been boiled and cooled. Why include the mixture with boiled enzyme?",
+          "variant": null,
+          "sourceHash": "7bb2db426d9a2568236df6f58484465469c185b38e9bfbe0a6c5383d25b92def"
+        },
+        {
+          "sourcePosition": 12,
+          "format": "pick",
+          "prompt": "A student wrote this about standard deviation. Tap the word that is wrong.",
+          "variant": null,
+          "sourceHash": "9dc5e19cf4fd044a7b73750686795464bb72eb409547a64c853a2a1abaa65f3d"
+        },
+        {
+          "sourcePosition": 13,
+          "format": "mcq",
+          "prompt": "Oxygen production by pondweed was measured by counting bubbles. Which evaluation earns the mark?",
+          "variant": null,
+          "sourceHash": "e85a296a7ce83b54a35bac708545b972028572e88288e0c6e79b7d8d54109459"
+        },
+        {
+          "sourcePosition": 14,
+          "format": "two",
+          "prompt": "A question asks: “Evaluate the conclusion that caffeine increases heart rate.” (3 marks) Which answer would score more marks?",
+          "variant": null,
+          "sourceHash": "2e9f2e9c1cbf0588ab27b4f289b1dbeaacfb1e6e43c853ef379bb4d36401d428"
+        },
+        {
+          "sourcePosition": 15,
+          "format": "short",
+          "prompt": "Rewrite this evaluation using precise words: “The results are reliable and prove that light causes faster growth.”",
+          "variant": null,
+          "sourceHash": "6799f20e89eacd11469ebdcefd713fe9f5dd0c70c78dc43683fac2157304bb0f"
+        },
+        {
+          "sourcePosition": 16,
+          "format": "multi",
+          "prompt": "Which two statements use precise scientific wording?",
+          "variant": "p3e-wordp3-b1",
+          "sourceHash": "69031721b41c0c83a128de6af4905617a725d5b0cb617f27f73e4eb69aa3c80a"
+        }
+      ]
+    }
+  ]
+}

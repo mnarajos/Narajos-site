@@ -13,7 +13,8 @@ try {
  for(const concept of ['muscle','sliding','sliding2']) {
   for(const route of ['catchup','lesson']) {
    await page.goto(`${base}/alevel/#${route}-a6-${concept}`);
-   const link=page.getByRole('link',{name:/Open muscle contraction model/});await link.waitFor();
+   // On the Learn page the model is the "Simulation" link in the "More:" line.
+   const link=page.locator('main a[href="/alevel/muscle-contraction/"]').first();await link.waitFor();
    assert.equal(await link.getAttribute('href'),'/alevel/muscle-contraction/');
    assert.equal(await link.getAttribute('target'),'_blank');
   }

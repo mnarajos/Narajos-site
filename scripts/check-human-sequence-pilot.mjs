@@ -15,7 +15,8 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
     const headings = await page.locator(".hb-sequence h2").allInnerTexts();
-    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
+    assert.equal(headings[0], "Take home messages", "take home messages come first");
+    assert.deepEqual(headings.slice(1, 4), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
     for (const name of ["Check", "Hint"]) assert.equal(await first.getByRole("button", { name, exact: true }).count(), 1, name);
@@ -273,7 +274,7 @@ export async function checkHumanSequenceBatchTwo(browser, base) {
   const expected = {
     "f170/1.1.2": {
       headings: ["Scale bars", "Magnification and resolution", "Preparing specimens for light microscopy", "Light and electron micrographs", "Cell fractionation", "Separating components by centrifugation"],
-      sets: [3, 3, 3, 2, 3, 2], images: 10
+      sets: [3, 3, 3, 2, 3, 2], images: 10, allowAdditionalTeaching: true
     },
     "f170/1.1.5": {
       headings: ["Interphase and chromosomes", "Mitosis", "Cytokinesis, and cells that cannot divide"],
@@ -290,9 +291,28 @@ export async function checkHumanSequenceBatchTwo(browser, base) {
       await page.reload();
       await page.locator(".hb-sequence").waitFor();
       assert.equal(await page.locator("[data-hb-stage], details.hb-prerequisite:not(:has(a))").count(), 0, `${key}: no staged layout`);
-      assert.deepEqual(await page.locator(".hb-seq-input h2").allInnerTexts(), shape.headings, `${key}: teaching headings`);
+      const headings = await page.locator(".hb-seq-input h2").allInnerTexts();
+      if (shape.allowAdditionalTeaching) {
+        // Keep the microscopy baseline in order; new instrument teaching is valid.
+        // checkHumanCatchup also verifies every baseline image's exact placement.
+        assert(headings.every(heading => heading.trim()), `${key}: non-empty teaching headings`);
+        assert.equal(new Set(headings).size, headings.length, `${key}: unique teaching headings`);
+        let previous = -1;
+        for (const heading of shape.headings) {
+          const index = headings.indexOf(heading);
+          assert(index > previous, `${key}: retain teaching order for ${heading}`);
+          previous = index;
+        }
+      } else assert.deepEqual(headings, shape.headings, `${key}: teaching headings`);
       assert.deepEqual(await page.locator("[data-hb-seq-set]").evaluateAll(sets => sets.map(set => set.querySelectorAll("[data-hb-seq-card]").length)), shape.sets, `${key}: questions per frame`);
-      assert.equal(await page.locator(".hb-sequence img").count(), shape.images, `${key}: teaching figures are kept`);
+      const images = page.locator(".hb-sequence img");
+      if (shape.allowAdditionalTeaching) {
+        assert(await images.count() >= shape.images, `${key}: baseline figure count is retained`);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.trim().length > 20; }), `${key}: every figure loads with a description`);
+        }
+      } else assert.equal(await images.count(), shape.images, `${key}: teaching figures are kept`);
       assert.equal(await page.locator("[data-hb-seq-card]:not([hidden])").count() > 0, true);
     }
     assert.deepEqual(errors, []);

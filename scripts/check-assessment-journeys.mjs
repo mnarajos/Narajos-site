@@ -25,8 +25,7 @@ export async function checkAssessmentJourneys(browser,base) {
     await food.goto(base+"/gcse/#topic-b2",{waitUntil:"domcontentloaded"});
     const teaching=food.getByRole("heading",{name:"Learn the method",exact:true});
     const routes=food.getByRole("navigation",{name:"Learning routes"});
-    await food.locator("details.gcse-teaching > summary").click();
-    await food.locator("details.gcse-teaching").getByRole("link",{name:"Food tests",exact:true}).press("Enter");
+    await food.locator('li.hub-row[data-lesson="b2-foodtests"] a.hub-row-title').press("Enter");
     await teaching.waitFor();
     assert.equal(await routes.getByRole("link",{name:"Learn",exact:true}).getAttribute("aria-current"),"page");
     await routes.getByRole("link",{name:"Revise",exact:true}).press("Enter");
@@ -155,7 +154,6 @@ export async function checkAssessmentJourneys(browser,base) {
     assert.equal(await feedback.locator("[data-feedback-animate]").count(),0);
 
     await openElement("hint");
-    await gcse.locator("#question-help summary").press("Enter");
     await gcse.locator("#hint").click();
     assert(await gcse.locator("#hintbox").isVisible());
     await answer(element);
@@ -175,8 +173,8 @@ export async function checkAssessmentJourneys(browser,base) {
     assert(retry>0,"The missed question must be scheduled again");
     await gcse.evaluate(index=>window.__k.jump(index),retry);
     await answer(element);
-    await expectCorrect("corrected");
-    assert.equal(await title.innerText(),"You corrected your mistake!");
+    // The returned question gets the same unqualified praise; the first attempt stays recorded as a correction.
+    await expectCorrect();
     assert.equal((await evidence()).corrected,1);
     assert.equal((await evidence()).independent,0);
 
@@ -207,8 +205,9 @@ export async function checkAssessmentJourneys(browser,base) {
       }]
     ]){
       await gcse.goto(base+route,{waitUntil:"domcontentloaded"});
-      await gcse.locator("#question-help summary").press("Enter");
-      await gcse.locator("#dk").press("Enter");
+      // Multiple choice has Show answer in the button row; other question types keep the fold-out.
+      if(await gcse.locator("#question-help").count()){await gcse.locator("#question-help summary").press("Enter");await gcse.locator("#dk").press("Enter");}
+      else await gcse.locator("#help-answer").press("Enter");
       assert.equal(await title.innerText(),"Explanation");
       assert(await title.evaluate(el=>document.activeElement===el));
       assert.doesNotMatch(await feedback.innerText(),/No worries|No problem|Reteach:/i);
@@ -236,7 +235,7 @@ export async function checkAssessmentJourneys(browser,base) {
     assert.match(await page.locator("#fb").innerText(),/Correct!/);
 
     await open("/alevel/#lesson-p3w-epara");
-    await page.locator("#go").click();
+    await page.locator("#qf").waitFor();
     let selfReviews=0, reveals=0;
     for(let i=0;i<60 && await page.locator("#qf,#rtgo").count();i++){
       if(await page.locator("#rtgo").isVisible()){await page.locator("#rtgo").click();continue;}
@@ -253,7 +252,7 @@ export async function checkAssessmentJourneys(browser,base) {
         if(selfReviews===0){
           const prompt=await page.locator("legend").last().innerText();
           await reload();
-          await page.locator("#go").click();
+          await page.locator("#qf").waitFor();
           for(let step=0;step<12 && !await page.locator("#sa").count();step++){
             if(await page.locator("#rtgo").isVisible())await page.locator("#rtgo").click();
             else if(await page.locator("#fb").isVisible())await check.click();
