@@ -17,3 +17,27 @@ Retrieved AQA's current public practical handbook from https://filestore.aqa.org
 The new source-level and browser checks cover unified topic/legacy Learn and Revise mapping; original questions plus draft/feedback return; new denominator choice/error/correction/reload at320/1280; conditional estimate figures and all fixed/generated arithmetic; original pilot method/count/size/Challenge routes. Retired 'Explore the practical' intermediary and generic old mitindex step-page expectations are replaced by checks of the canonical practical. Current CI remains the release gate.
 
 User-authorised follow-up after RP2: inspect all12practicals for competing topic/practical destinations, preserve distinct substantive theory, consolidate unique method/calculation/evidence material, retain simulations/direct URLs and progress. Apply sequentially with a per-practical source/route inventory; do not assume every RP needs merging. Account for active hint/practical branches before edits. This follow-up is not implemented in#653.
+
+### RP5/RP6/RP11 preservation review · 15 December 2026
+
+Rendered the existing topic Learn and practical Learn entrances on main
+`d935d26b` at 1280 px. This is a destination comparison, not a complete review
+of their optional investigations or all twelve practicals.
+
+| Destination | Unique material to retain in its maintained Learn experience |
+| --- | --- |
+| RP5 | Topic teaching: safe cutting setup, ethics and scientific-drawing conventions/figure. Practical: labelled real heart photograph, chamber-first worked interpretation, wall/cord comparison and drawing transfer. Retain the distinct heart-evidence assignment and drawing resource. |
+| RP6 | Topic teaching: aseptic-transfer photograph, lid-opening, sterilisation/transfer, control/zone schematic and taped-plate/incubation diagrams. Practical: real inhibition plate, calibrated diameter ruler and interpretation that distinguishes diffusion/concentration from susceptibility. Retain the full simulation and antimicrobial evidence assignment. |
+| RP11 | Topic Learn opens a separate guided dilution sequence; inspect every stage before moving it. Practical: stock/standard calculation, quantitative Benedict's preparation, explicit supernatant/680 nm/distilled-water blank, falling calibration, interpolation and dilution correction. Retain both full-simulation methods and their different absorbance relationships. |
+
+All three practical Revise entrances still use the shared generic Open questions
+intermediary. Consolidation must preserve the existing question banks, IDs and
+origin/return behaviour; it must not discard the unique topic teaching listed
+above. No aliases or routes are changed by this review.
+
+One confirmed RP6 summary inconsistency is corrected: a larger inhibition zone
+shows inhibition farther from the disc under the tested conditions; concentration
+and diffusion also affect size. This aligns the take-home message with the
+existing qualified teaching and practical feedback. The four-message summary and
+reflow were checked in rendered 320/1280 views; site/diff checks passed. No question,
+answer, diagram, model or saved-progress identifier changes.
