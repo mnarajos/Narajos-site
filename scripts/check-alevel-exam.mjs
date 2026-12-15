@@ -453,7 +453,7 @@ export async function checkALevelExam(browser, base) {
       ["scientific drawing", "exam-drawings"], ["mark schemes", "exam-points"], ["cardiac pressure", "catchup-a3-heart"],
       ["heart valves", "catchup-a3-heart"], ["disinhibition", "exam-causal"], ["enzyme inhibition", "exam-causal"],
       ["unfamiliar context", "exam-causal"], ["causal reasoning", "exam-causal"], ["dihybrid cross", "catchup-a7-dihybrid"],
-      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "catchup-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
+      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "theory-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
     ]) {
       await finder.getByRole("searchbox").fill(query);
       assert.equal(await finder.locator('a[href="#' + route + '"]').count(), 1, query);
