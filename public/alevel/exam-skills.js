@@ -539,6 +539,8 @@
         const message = node("span");
         message.innerHTML = KeystoneFeedback.markup("correct", { key: family.id + "-step-" + i, animate: false });
         message.append(" " + c.why);
+        // On the one-page lesson, tell the learner that the next section has appeared below.
+        if (family.scroll && i < family.model.length - 1) message.append(" The next section is below.");
         status.dataset.kind = "correct";
         status.append(message);
       } else if (saved.revealed) announce("Answer: " + c.why, "explained");
