@@ -56,6 +56,7 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 #p-task .wsvg{max-width:30rem;margin-left:auto;margin-right:auto}#p-task #wrack,#p-task #wwsvg,#p-task #wkg{max-width:34rem}
 @media(max-width:560px){#wrack .rnum{font-size:17px}}
 /*@@ human */
+.res-paper svg{background:#fff;border-radius:8px}
 .bars{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.3rem 0;font-size:.92rem}.bar{display:flex;width:10rem;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bs{background:#79b35a}.br{background:#8e5cc4}
 .dgm{width:100%;height:auto}.dbg{fill:#fbfaf6}.dsep{stroke:#ddd6c4}.dl{fill:#1f2933}.dgm .ldr{color:#1f2933}
 .strip.k4{grid-template-columns:repeat(2,minmax(0,1fr))}

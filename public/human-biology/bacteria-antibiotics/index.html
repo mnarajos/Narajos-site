@@ -303,6 +303,7 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 #p-task .obs svg{width:22px;height:22px;display:inline-block;margin:0;max-width:none}#p-task .wsvg{max-width:none}
 #p-task .wsvg{max-width:30rem;margin-left:auto;margin-right:auto}#p-task #wrack,#p-task #wwsvg,#p-task #wkg{max-width:34rem}
 @media(max-width:560px){#wrack .rnum{font-size:17px}}
+.res-paper svg{background:#fff;border-radius:8px}
 .bars{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.3rem 0;font-size:.92rem}.bar{display:flex;width:10rem;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bs{background:#79b35a}.br{background:#8e5cc4}
 .dgm{width:100%;height:auto}.dbg{fill:#fbfaf6}.dsep{stroke:#ddd6c4}.dl{fill:#1f2933}.dgm .ldr{color:#1f2933}
 .strip.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1238,7 +1239,7 @@ function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg vi
 function diagHTML(k){
  if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:18}];
   const cols=[[-21,13],[-4,27],[-18,27]];
-  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+  return`<div class="fig app res-paper"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
  if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:23},{L:"S",x:18,y:-16,d:21},{L:"T",x:18,y:18,d:29},{L:"C",x:-18,y:18,d:20}];
   return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{outline:true,aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
  if(k==="micro")return microHTML();if(k==="shapes")return shapesHTML();if(k==="streak")return streakHTML();if(k==="koch")return kochHTML();if(k==="milk")return milkHTML();
