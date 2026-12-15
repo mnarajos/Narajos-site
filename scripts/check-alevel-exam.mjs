@@ -400,7 +400,7 @@ export async function checkALevelExam(browser, base) {
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
     await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
-    assert.match(await page.locator(".al-practice").innerText(), /In an unlinked AaBb × aabb test cross, what fraction is expected to be aabb/);
+    assert.match(await page.locator(".al-practice").innerText(), /In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
     await page.locator(".al-practice-help > summary").click();
     await page.getByText("Review the worked example", { exact: true }).press("Enter");

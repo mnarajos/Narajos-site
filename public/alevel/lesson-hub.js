@@ -289,6 +289,13 @@
    var p=a.parentElement;
    var full=a.getAttribute("href");
    if(/[?]return=/.test(full))[].slice.call(main.querySelectorAll(".lesson-more a,.lesson-next a")).forEach(function(k){if(bare(k.getAttribute("href"))===bare(full))k.setAttribute("href",full);});
+   /* The removed link opened the practice in a new tab and named the set; the More-line link takes over both. */
+   var fullName=(a.getAttribute("aria-label")||a.textContent).replace(/\s+/g," ").trim();
+   [].slice.call(main.querySelectorAll(".lesson-more a")).forEach(function(k){
+    if(bare(k.getAttribute("href"))!==bare(full)||!/^Independent Practice\b/.test(k.textContent.trim())||fullName.indexOf("Independent Practice")!==0)return;
+    k.setAttribute("aria-label",fullName);
+    if(a.getAttribute("target")){k.setAttribute("target",a.getAttribute("target"));k.setAttribute("rel",a.getAttribute("rel")||"noopener");}
+   });
    if(p.className||p.textContent.trim().length>=140)return;
    if(p.querySelectorAll("a").length===1){p.remove();return;}
    /* One of several links on a line: take out this link and the dot beside it. */
