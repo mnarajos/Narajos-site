@@ -5940,3 +5940,41 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - Current-main rehearsal merged cleanly on `cefec2d8`, preserving #708 hint concealment and current course/home changes; only expected product change and retained58-line label-list regression differ. Confirmed local regression source identical to #525 head `74b3a404`. All18 energy-diagram correct/wrong/reveal cases passed at320/1280 with current Hint/Show answer timing. Nine current cell/prokaryote/HIV keyboard correct states passed at320/768/1280 with complete numbered lists; inspected phone eukaryote/prokaryote and an actual phone list viewport (all six entries readable, separate from sticky Continue). A full-page screenshot's sticky-bar position alone was not treated as permanent clipping.
 - Site88pages/615links and diff checks passed; both hosted gates success on unchanged head, no review submissions/threads. Guarded squash merge `c720e74891118ac118894b9e5f8e44d7f83ac85f`; production verification pending. Existing tests retained, only their prior timing/navigation adaptation included.
 - These selected fixtures use real DATA questions through the existing test seam, not a complete normal catalogue journey or exhaustive shared-label coverage. Native zoom, CVD, manual screen reader and unreviewed label contexts remain open. Only the text alternative/feedback barrier is reduced; scientific-image readability still needs selective layout work.
+
+
+#### PR #525 production verification completed
+
+- **Updated and verified (production, list-only mitigation).** Build `fc025dfa-340c-4ed6-9613-ffe8fd0a13f8` succeeded for merge `c720e74891118ac118894b9e5f8e44d7f83ac85f`; deployment `d4c5538f-1169-4a3e-9b0c-11f1f700ece5` serves version `ec6fc6b5-bb4b-42c3-90f3-85d2d38a783a` at100%, mapping confirmed.
+- Public A-level HTML byte-matches the reviewed combined source. Repeated all18 energy-figure correct/wrong/reveal cases on production and nine cell/prokaryote/HIV keyboard checked states at320/768/1280; complete lists and original correct feedback passed. Inspected live phone prokaryote/HIV with diagram, list and scientific feedback. Source unchanged before checking/revealing. Overlay geometry remains **P1 Deferred**; do not mark full diagram readability resolved.
+
+#### Shared-list consumer inventory (bounded discovery)
+
+Runtime extraction through existing kstest seam found **23 authored non-spot tap questions with23 figure references** in current loaded DATA, grouped below by source reference. All draw through `FIGS` and the label renderer in `public/alevel/index.html`; their purpose is assessed structure identification. This is shared-component scope, not23 newly reviewed diagrams or a site-wide total: helper reuse and generated/random variants remain separate discovery work. Preserve existing scientific audit statuses for these figures; the right column reports only new #525 verification.
+
+| Figure reference | Revise topic/concept context | This delivery |
+| --- | --- | --- |
+| `triglyc` | `a1/lipids` | Additional shared-list consumer; no new rendered review in this delivery |
+| `aminoAcid` | `a1/proteins` | Additional shared-list consumer; no new rendered review in this delivery |
+| `nucleotide` | `a1/nucleic` | Additional shared-list consumer; no new rendered review in this delivery |
+| `atpFig` | `a1/atp` | Additional shared-list consumer; no new rendered review in this delivery |
+| `eukCell` | `a2/euk` | Current #525 checked-state coverage |
+| `prokA` | `a2/prok` | Current #525 checked-state coverage |
+| `fluidMosaic` | `a2/membrane` | Additional shared-list consumer; no new rendered review in this delivery |
+| `antibodyFig` | `a2/humoral` | Additional shared-list consumer; no new rendered review in this delivery |
+| `hivFig` | `a2/hiv` | Current #525 checked-state coverage |
+| `leafFig` | `a3/leafgas` | Additional shared-list consumer; no new rendered review in this delivery |
+| `lungsFig` | `a3/lungs` | Additional shared-list consumer; no new rendered review in this delivery |
+| `heartA` | `a3/circulation` | Additional shared-list consumer; no new rendered review in this delivery |
+| `crossOver` | `a4/meiosisvar` | Additional shared-list consumer; no new rendered review in this delivery |
+| `chloroFig` | `a5/lightdep` | Current #525 checked-state coverage |
+| `calvinFig` | `a5/calvin` | Additional shared-list consumer; no new rendered review in this delivery |
+| `krebsFig` | `a5/krebs` | Current #525 checked-state coverage |
+| `mitoFig` | `a5/oxphos` | Current #525 checked-state coverage |
+| `heartConduct` | `a6/heartrate` | Additional shared-list consumer; no new rendered review in this delivery |
+| `neuroneFig` | `a6/resting` | Additional shared-list consumer; no new rendered review in this delivery |
+| `neuroneS` | `a6/resting` | Additional shared-list consumer; no new rendered review in this delivery |
+| `synapseFig` | `a6/synapse` | Additional shared-list consumer; no new rendered review in this delivery |
+| `sarcomereFig` | `a6/muscle` | Additional shared-list consumer; no new rendered review in this delivery |
+| `nephronFig` | `a6/kidney` | Additional shared-list consumer; no new rendered review in this delivery |
+
+The extractor initially attempted DATA outside its closure; corrected the scratch test seam, with no product change. The resulting table is actual loaded question data, not filename matches.
