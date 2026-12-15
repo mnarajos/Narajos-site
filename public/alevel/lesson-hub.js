@@ -292,7 +292,7 @@
    /* The removed link opened the practice in a new tab and named the set; the More-line link takes over both. */
    var fullName=(a.getAttribute("aria-label")||a.textContent).replace(/\s+/g," ").trim();
    [].slice.call(main.querySelectorAll(".lesson-more a")).forEach(function(k){
-    if(bare(k.getAttribute("href"))!==bare(full)||!/^Independent Practice\b/.test(k.textContent.trim())||fullName.indexOf("Independent Practice")!==0)return;
+    if(!a.getAttribute("target")||bare(k.getAttribute("href"))!==bare(full)||!/^Independent Practice\b/.test(k.textContent.trim())||fullName.indexOf("Independent Practice")!==0)return;
     k.setAttribute("aria-label",fullName);
     if(a.getAttribute("target")){k.setAttribute("target",a.getAttribute("target"));k.setAttribute("rel",a.getAttribute("rel")||"noopener");}
    });

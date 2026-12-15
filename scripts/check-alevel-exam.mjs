@@ -402,8 +402,7 @@ export async function checkALevelExam(browser, base) {
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
     assert.match(await page.locator(".al-practice").innerText(), /In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
-    await page.locator(".al-practice-help > summary").click();
-    await page.getByText("Review the worked example", { exact: true }).press("Enter");
+    await page.getByText("Show an example", { exact: true }).press("Enter");
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
