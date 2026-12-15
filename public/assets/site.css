@@ -287,7 +287,7 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 .refine-v2 .home-simple h1{font-size:clamp(30px,3.4vw,38px);font-weight:700;margin-bottom:8px}
 .refine-v2 .home-simple .lead{font-size:18px;line-height:1.5;margin-bottom:34px}
 .refine-v2 .home-simple h2{font-size:22px;font-weight:600}
-.refine-v2 .home-option h2{font-size:20px;margin-bottom:8px}
+.refine-v2 .home-option h2{font-size:20px;margin-bottom:4px}
 .refine-v2 .home-option>p:not(.home-overline){font-size:17px;max-width:none;margin-bottom:8px}
 .refine-v2 .home-icon{width:auto;height:auto;border-radius:0;background:none;margin-bottom:10px;place-items:start}
 .refine-v2 .home-links a{font-size:17px;font-weight:600;justify-content:flex-start;min-height:44px;text-decoration:underline;text-underline-offset:3px}

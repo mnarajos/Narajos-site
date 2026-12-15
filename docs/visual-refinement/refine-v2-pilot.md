@@ -21,6 +21,7 @@ Changes are piloted page by page. A page opts in with `class="refine-v2"` on `<b
 - The drawings (conical flask, electron-shell diagram of carbon, double helix, pulse trace) are decoration, hidden from screen readers, and are dropped at widths where they would crowd the name. They are provisional and can be redrawn.
 - Heading reduced from up to 55px at weight 780 to at most 38px at weight 700. Tool links are underlined text links. The coloured tiles behind the two tool icons and the arrow chips are gone; the icons stay.
 - The support callout keeps its approved heading and wording.
+- Removed at the teacher's request (15 December 2026): the "Science Dictionary and personal flashcards" link under the course cards, because a visitor has not chosen a course yet (the Dictionary stays in the Learning Tools menu and inside each course); and the one-line descriptions under "Models and simulations" and "Teaching tools", which added words without information.
 
 Checked: `node scripts/check-site.mjs` passes. In Chromium at 320, 390, 768 and 1280px: each course link has its exact accessible name and destination, no drawing overlaps card text, no horizontal overflow, and none with WCAG text spacing applied. White text on the four card colours measures 5.65:1 or better.
 
