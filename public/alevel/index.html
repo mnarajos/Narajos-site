@@ -4953,7 +4953,7 @@ function hintRungs(q){
  }
  var pr=hintPrompt(q);if(pr)r.push(function(){return pr;});
  var mc=mnemQ(q);if(mnemSafe(mc,q))r.push(function(){return "Memory cue: "+mc.m.replace(/<[^>]+>/g,"");});
- var sh=L.slop?SKH[L.slop.id]:(q0&&q0.t==="gen"?SKH[q0.g]:"");
+ var sh=q.methodHint||(L.slop?SKH[L.slop.id]:(q0&&q0.t==="gen"?SKH[q0.g]:""));
  var cueOK=/^(mcq|multi|cloze|sort|pairs|match|tick)$/.test(q.t)||(q.t==="two"&&!q.cards)||(q.t==="pick"&&!q.err);
  if(sh)r.push(function(){return "Method: "+sh;});
  else if(cueOK&&!q.hintPrompt){var cue=keyCue(q);if(cue)r.push(function(){return "Clue: "+cue;});}
@@ -5667,7 +5667,7 @@ GEN.units=function(h){
  var q=h?c[5][0]+v+" "+c[0]+c[5][1]+". What is this in "+c[1]+"?":"Convert "+v+" "+c[0]+" to "+c[1]+".";
  var why=c[4]+". "+(big?c[1]+" is the smaller unit, so the number gets bigger: multiply by "+fs+". "+v+" × "+fs+" = "+a+" "+c[1]+".":c[1]+" is the bigger unit, so the number gets smaller: divide by "+fs+". "+v+" ÷ "+fs+" = "+a+" "+c[1]+".");
  var g=f>=1e4?f/10:100;
- return numQ(q,a,c[1],why,{slip:[big?r6(v/f):r6(v*f),big?r6(v*g):r6(v/g)]});
+ return numQ(q,a,c[1],why,{slip:[big?r6(v/f):r6(v*f),big?r6(v*g):r6(v/g)],hintPrompt:"Compare the starting and target units. Will the same quantity need a larger or smaller number in the target unit?",methodHint:v===1?"Use the relationship between the named units to write an equivalent quantity. Check the direction against the relative size of the units.":c[4]+". Choose which way to apply this relationship to the starting value; for a multi-step conversion, follow both links.",nomnem:true});
 };
 GEN.amag=function(h){
  var M=pick([1000,2000,5000,10000,20000]),r=pick([0.5,1,2,5]),imm=r*M/1000,w=h?ri(2,3):ri(0,1);
@@ -5679,7 +5679,7 @@ GEN.amag=function(h){
 GEN.mitidx=function(h){
  var N=pick([50,80,100,120,150,200,250,300,400]),fr=pick([0.1,0.12,0.15,0.2,0.25,0.3]),n=Math.round(N*fr);fr=Math.round(n/N*1000)/1000;
  if(!h)return numQ("In a root tip squash, "+n+" of the "+N+" cells counted were in a stage of mitosis. Calculate the mitotic index.",fr,"","Mitotic index = cells in mitosis ÷ total cells = "+n+" ÷ "+N+" = "+fr+".");
- var c=pick([12,16,20,24]);return numQ("In a representative sample of cycling root-tip cells, the mitotic index is "+fr+". Assume similar "+c+"-hour cycle lengths and approximately uniformly distributed positions within the cycle. Estimate how many minutes the cells spend in mitosis.",Math.round(fr*c*60),"minutes","Under these assumptions, the fraction in mitosis estimates the fraction of the cycle spent there: "+fr+" × "+c+" × 60 ≈ "+Math.round(fr*c*60)+" minutes.",{tol:1});
+ var c=pick([12,16,20,24]);return numQ("In a representative sample of cycling root-tip cells, the mitotic index is "+fr+". Assume similar "+c+"-hour cycle lengths and approximately uniformly distributed positions within the cycle. Estimate how many minutes the cells spend in mitosis.",Math.round(fr*c*60),"minutes","Under these assumptions, the fraction in mitosis estimates the fraction of the cycle spent there: "+fr+" × "+c+" × 60 ≈ "+Math.round(fr*c*60)+" minutes.",{"tol":1,"hintPrompt":"Under the stated assumptions, the fraction of cells in mitosis estimates the fraction of the cycle spent there. How does that fraction combine with the cycle length?","methodHint":"The cycle length is in hours, but the requested time is in minutes. How will you convert the unit?","nomnem":true});
 };
 GEN.savc=function(h){
  var a=pick([1,2,3,4,5]),b=pick([2,3,4,5,6]),c=pick([1,2,3,4,5,6,8,10]),sa=2*(a*b+b*c+a*c),v=a*b*c,st="A cuboid-shaped organism is "+a+" mm × "+b+" mm × "+c+" mm. ";
