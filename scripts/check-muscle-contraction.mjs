@@ -233,7 +233,7 @@ try {
    let chosen=null;
    if(concept!=='muscle'){
     const radios=direct.locator('#qf input[type="radio"]'),groups=new Set();
-    for(const radio of await radios.all()){const group=await radio.getAttribute('name');if(!groups.has(group)){await radio.check();groups.add(group);}}
+    for(const radio of await radios.all()){const group=await radio.getAttribute('name');if(!groups.has(group)){await radio.press("Space");groups.add(group);}}
     chosen=await direct.locator('#qf input:checked').evaluateAll(inputs=>inputs.map(input=>input.value));
    }
    const link=direct.locator('main a[href*="/muscle-contraction/?route=challenge"]').first();
@@ -244,7 +244,8 @@ try {
    await popup.close();
    await direct.locator('#qf').waitFor();if(chosen!==null)assert.deepEqual(await direct.locator('#qf input:checked').evaluateAll(inputs=>inputs.map(input=>input.value)),chosen);
    if(concept!=='muscle'){
-    await direct.locator('#act').click();await direct.locator('#fb').waitFor();
+    await direct.locator('#act').click();
+    await direct.locator('#fb').waitFor();
     const feedback=await direct.locator('#fb').innerText();
     const reviewedPopupPromise=direct.waitForEvent('popup');await link.click();const reviewedPopup=await reviewedPopupPromise;
     await reviewedPopup.locator('#tasks h2').waitFor();await reviewedPopup.close();
