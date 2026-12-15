@@ -42,7 +42,10 @@ export function appendTransfer(host, id, state, save, evidence) {
   }
   if (id === "quadrat-evidence" || id === "cell-structures") {
     const figure = evidence?.();
-    if (figure) form.append(figure);
+    if (figure) {
+      if (id === "cell-structures") figure.style.marginInline = "0";
+      form.append(figure);
+    }
   }
   if (id === "motion-graphs") {
     const axes = line(48,24,48,132)+line(48,132,260,132);

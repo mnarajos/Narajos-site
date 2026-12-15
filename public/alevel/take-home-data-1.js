@@ -333,7 +333,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
 "Paper discs soaked in antimicrobials are placed on a bacterial lawn; a control disc has the solvent but no antimicrobial. The clear zone of inhibition shows no growth; for a circular zone, area = πr².",
 "Plates are taped (not fully sealed) and incubated at about 25 °C to reduce the growth of human pathogens.",
-"Compare each zone of inhibition with the control; a larger zone shows the substance inhibits growth more."
+"Compare each zone with the control. A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion also affect its size."
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
