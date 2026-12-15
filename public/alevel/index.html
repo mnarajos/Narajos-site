@@ -7165,7 +7165,7 @@ function showTopic(t,focus,paper){
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=(window.ALevelCourseNavigation.parent()||(paper?["Paper "+paper.slice(1),"#paper-"+paper]:null))||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var applicationFirst=/^a[1-8]$/.test(t)&&(paper==='p3'||parent[1]==='#paper-p3'||parent[1]==='#ptopics-p3');
- var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(applicationFirst?'Paper 3 · application and skills':T.paper)+'</p>';
  if(t==='a7'&&!(window.ALevelLessonHub&&window.ALevelLessonHub.groups(t)))h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();var target=document.getElementById(this.hash.slice(1));for(var node=target.parentElement;node;node=node.parentElement)if(node.tagName===\'DETAILS\')node.open=true;target.scrollIntoView();target.focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
   if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
@@ -7283,6 +7283,7 @@ function showTopic(t,focus,paper){
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
  if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
+ mountStudyFinder();
  window.ALevelTopicNavigation.mount(main);
 }
 
