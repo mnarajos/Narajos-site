@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="235" viewBox="0 0 280 235" role="img" aria-labelledby="title desc">
+  <title id="title">A lining in section</title>
+  <desc id="desc">Epithelial cells form a sheet on a thin basement membrane, with connective tissue underneath. The cells' exposed surface faces a space above.</desc>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #1d3440; }
+    .title { font-size: 16px; font-weight: 700; }
+    .leader { fill: none; stroke: #263e47; stroke-width: 1.5; }
+  </style>
+  <text x="10" y="20" class="title">A lining in section</text>
+  <text x="10" y="40">Exposed surface</text>
+  <path d="M10 49h152v68H10z" fill="#e2f1ee" stroke="#326d64" stroke-width="2"/>
+  <path d="M48 49v68M86 49v68M124 49v68" stroke="#326d64" stroke-width="2"/>
+  <g fill="#fff" stroke="#326d64" stroke-width="1.5">
+    <ellipse cx="29" cy="84" rx="7" ry="10"/><ellipse cx="67" cy="84" rx="7" ry="10"/>
+    <ellipse cx="105" cy="84" rx="7" ry="10"/><ellipse cx="143" cy="84" rx="7" ry="10"/>
+  </g>
+  <path d="M10 117h152v8H10z" fill="#835a84" stroke="#543857" stroke-width="1.5"/>
+  <path d="M10 125h152v80H10z" fill="#fbf1e9" stroke="#986e51" stroke-width="1.5"/>
+  <g fill="none" stroke="#a77b5f" stroke-width="1.5">
+    <path d="M18 146c20-16 36 13 58-2s38 10 76-5M19 179c26 11 42-14 62 1s45-6 72 7M22 198c23-13 38 2 61-6s41 6 62-4"/>
+    <ellipse cx="53" cy="165" rx="12" ry="4" transform="rotate(-20 53 165)"/>
+    <ellipse cx="122" cy="163" rx="12" ry="4" transform="rotate(18 122 163)"/>
+  </g>
+  <path class="leader" d="M162 78h12M162 121h12M162 174h12"/>
+  <text x="178" y="73">Epithelial</text><text x="178" y="91">cells</text>
+  <text x="178" y="112">Basement</text><text x="178" y="130">membrane</text>
+  <text x="178" y="169">Connective</text><text x="178" y="187">tissue</text>
+</svg>
