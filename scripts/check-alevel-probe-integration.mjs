@@ -28,7 +28,7 @@ try {
       assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a8-probes');
       assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),'#theory-a8-probes?route=challenge');
       assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/probe-screening/');
-      await card.getByRole('link',{name:/^Learn/}).press('Enter');
+      await card.locator('a.lesson-row-title').press('Enter');
       await pilot.getByRole('heading',{name:'How does a probe find DNA?'}).waitFor();
       assert(await pilot.getByRole('img',{name:/labelled single-stranded DNA probe binds/i}).isVisible(),'existing teaching figure is reused');
       assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');

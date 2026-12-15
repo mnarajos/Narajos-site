@@ -96,10 +96,9 @@ function unitLinks(units){
 function showHome(section){
  const units=window.KeystoneHumanCatchup?.unitList||[
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
- var h='<div class="k-wrap hb-overview"><section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section>';
+ var h='<div class="k-wrap hb-overview">'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section>';
  h+='<p><a href="/dictionary/?course=aaq">Science Dictionary</a></p>'+continueLearning()+unitLinks(units);
  h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
- if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  h+='<p class="k-privacy-small">Your progress stays in this browser. <button class="k-local-reset" id="clear-human-bio" type="button">Clear progress on this device</button></p></div>';
  render(h);
  mountStudyFinder();
@@ -117,11 +116,11 @@ function mountStudyFinder(){
   const lesson=lessonsByRoute.get("#"+route);
   if(lesson?.actions.some(([,href])=>href.split("?")[0].endsWith("/"+point.id)))lesson.keywords+=" "+point.statement;
   else entries.push({group:point.unit,title:point.statement,context:point.unit.toUpperCase()+" · Build Understanding",
-   concept:true,actions:[["Practise","#challenge/"+point.unit+"/"+point.id]]});
+   concept:true,actions:[["Challenge","#challenge/"+point.unit+"/"+point.id]]});
  }
  for(const skill of window.KeystoneHumanSkills?.definitions||[]){
   entries.push({group:skill.unit,title:skill.name,context:skill.unit.toUpperCase()+" · Skills Practice",
-   concept:true,keywords:skill.description,actions:[["Practise skill","#skills/"+skill.unit+"/"+skill.id]]});
+   concept:true,keywords:skill.description,actions:[["Practise","#skills/"+skill.unit+"/"+skill.id]]});
  }
  finder.mount(main,{groups,entries});
 }

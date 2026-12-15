@@ -7,16 +7,12 @@
    compact: true,
    alt: "Cross-section of a membrane: two layers of phospholipids have water-facing heads and inward-facing tails. A protein spans the bilayer. Cholesterol sits between phospholipid tails. A carbohydrate chain on the outside is attached to a membrane protein.",
    caption: "Locate the water-facing heads and inward-facing tails. The protein and cholesterol are embedded in the bilayer; the carbohydrate chain projects outside. Shapes and spacing are simplified.",
-   art: `<text x="130" y="18" text-anchor="middle">Outside cell</text>
+   art: `<g transform="translate(0 22)">
     <g fill="#a8d8d1" stroke="#296b65" stroke-width="2">${[30,55,80,105,130,155,180,205,230].map(x=>`<circle cx="${x}" cy="72" r="8"/><circle cx="${x}" cy="152" r="8"/>`).join("")}</g>
     <g stroke="#47747a" stroke-width="2">${[30,55,80,105,130,155,180,205,230].map(x=>`<path d="M${x-3} 80v27m6-27v27m-6 37v-27m6 27v-27"/>`).join("")}</g>
     <path d="M94 64 Q81 91 92 111 Q81 131 94 160 L122 160 Q135 131 123 111 Q133 91 122 64Z" fill="#b9c9ee" stroke="#516eaa" stroke-width="2"/>
     <path d="M108 64V53l-9-8 9-8 9 8 9-8" fill="none" stroke="#995b86" stroke-width="3"/>
-    <path d="M163 91l7 7-6 9 6 9-7 8" fill="none" stroke="#bc7729" stroke-width="4"/>
-    <g fill="#fff" stroke="#344958" stroke-width="1.5"><circle cx="36" cy="109" r="10"/><circle cx="108" cy="120" r="10"/><circle cx="174" cy="116" r="10"/><circle cx="132" cy="44" r="10"/></g>
-    <g text-anchor="middle" font-weight="700" font-size="13"><text x="36" y="114">1</text><text x="108" y="125">2</text><text x="174" y="121">3</text><text x="132" y="49">4</text></g>
-    <text x="130" y="182" text-anchor="middle">Cytoplasm</text>
-    <text x="12" y="210">1  Phospholipid</text><text x="12" y="233">2  Membrane protein</text><text x="12" y="256">3  Cholesterol</text><text x="12" y="279">4  Carbohydrate chain</text>`
+    <path d="M163 91l7 7-6 9 6 9-7 8" fill="none" stroke="#bc7729" stroke-width="4"/></g><path d="M30 182L30 210M108 184L118 234M172 140L220 210M118 60L160 34" stroke="#344958" stroke-width="1.5" fill="none"/><text x="4" y="18" text-anchor="start">Outside cell</text><text x="256" y="20" text-anchor="end">carbohydrate</text><text x="256" y="38" text-anchor="end">chain</text><text x="4" y="226" text-anchor="start">phospholipid</text><text x="130" y="250" text-anchor="middle">membrane protein</text><text x="256" y="226" text-anchor="end">cholesterol</text><text x="130" y="284" text-anchor="middle">Cytoplasm</text>`
   },
   "a1/enzymes/1": {
    title: "Induced fit at the active site",
