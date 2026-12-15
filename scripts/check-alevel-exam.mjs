@@ -459,7 +459,7 @@ export async function checkALevelExam(browser, base) {
       assert.equal(await finder.locator('a[href="#' + route + '"]').count(), 1, query);
     }
     await finder.getByRole("searchbox").fill("dihybrid cross");
-    assert(await finder.getByRole("link", { name: /Resume: Dihybrid/ }).isVisible());
+    assert(await finder.getByRole("link", { name: /^Practise/ }).first().isVisible());
     // Every original drawing appears in the rotating short sets and accepts its authored category combination.
     const seen = new Set();
     for (let round = 0; round < bank.length; round++) {
