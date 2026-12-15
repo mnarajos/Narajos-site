@@ -61,10 +61,24 @@
 .school-current-stage h3 { margin: .55rem 0 .3rem; }
 .school-step-notes { padding: .55rem .7rem; margin: .35rem 0 .65rem; border-inline-start: 3px solid #41857d; background: #fff; }
 .school-step-notes h4 { margin: 0 0 .25rem; }
-/* Reading is an activity: in Years 10 and 11 the teaching has the same card weight as a question, with a small label. */
-.school-reading-first .school-step-notes { padding: .8rem 1rem; border: 1px solid #b2c7c2; border-inline-start: 4px solid #41857d; border-radius: .6rem; background: #f4f9f7; color: #24323e; font-size: 1rem; line-height: 1.6; }
-.school-reading-first .school-step-notes :is(h3, h4)::before { content: "Read"; display: block; margin-bottom: .15rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #2d6a63; }
-.school-step-notes :is(figure, .catchup-picture, svg) { max-width: 100%; margin-block: .4rem .6rem; }
+/* Reading is an activity: in Years 10 and 11 the teaching has the same card weight as a question, with a small label.
+   Colours come from the site's theme variables so that dark mode keeps its contrast. */
+.school-reading-first .school-step-notes { padding: .8rem 1rem; border: 1px solid var(--line, #b2c7c2); border-inline-start: 4px solid var(--skin-accent, #41857d); border-radius: .6rem; background: var(--surface, #f4f9f7); color: var(--ink, #24323e); font-size: 1rem; line-height: 1.65; }
+.school-reading-first .school-step-notes :is(h3, h4, p) { color: inherit; }
+.school-reading-first .school-step-notes h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.school-reading-first .school-step-notes h3::before { content: "Read"; display: block; margin-bottom: .1rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #586677); }
+.school-reading-first .school-step-notes p { margin: 0 0 .85rem; }
+.school-reading-first .school-step-notes > :last-child { margin-bottom: 0; }
+/* Equations and calculation lines stand on their own lines, never inside a sentence. */
+.school-equation { display: block; margin: .2rem 0 .9rem !important; padding: .55rem .8rem; border-radius: .45rem; background: color-mix(in srgb, currentColor 7%, transparent); font-weight: 600; overflow-x: auto; }
+.school-equation span { display: block; padding-block: .1rem; }
+/* The question stem is no louder than the reading beside it. */
+.school-reading-first [data-catchup-check] h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.school-prior-check { margin: .6rem 0 1rem; border: 1px solid var(--line, #d4dcd8); border-radius: .6rem; background: var(--surface, #fff); }
+.school-prior-check > summary { padding: .7rem 1rem; min-height: 44px; font-weight: 700; cursor: pointer; }
+.school-prior-check[open] > summary { border-bottom: 1px solid var(--line, #d4dcd8); }
+.school-prior-check > [data-catchup-check] { margin: .5rem; }
+.tier-badge { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-inline-start: .25rem; border: 2px solid currentColor; border-radius: 50%; font-size: .8rem; font-weight: 700; line-height: 1; vertical-align: middle; }
 .school-open-question { margin: .5rem 0 1rem; }
 .school-open-question .school-primary { min-height: 48px; }
 .school-evidence-panel[hidden] { display: none; }

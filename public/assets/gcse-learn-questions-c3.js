@@ -385,10 +385,10 @@ export const gcseLearnQuestionsC3 = {
    ["It is endothermic, because energy went to the surroundings", "An endothermic reaction takes energy in."]]
  },
  "c5-bonds": {
-  prior: ["Which unit is used for bond energy?", "kJ/mol", "Bond energies are given in kilojoules per mole.",
-   ["g/mol", "That is a unit of molar mass."],
-   ["mol/dm³", "That is a unit of concentration."],
-   ["N/m", "That is a unit of spring constant."]],
+  prior: ["A reaction releases energy to the surroundings, so the temperature rises. What type of reaction is it?", "Exothermic", "An exothermic reaction transfers energy to the surroundings, so the temperature rises.",
+   ["Endothermic", "An endothermic reaction takes energy in, so the temperature falls."],
+   ["Neutralisation", "Neutralisation describes what is made, not the energy transfer."],
+   ["Decomposition", "Decomposition describes the reactant breaking down, not the energy transfer."]],
   parts: [
    ["What is true about breaking the bonds in the reactants?", "It is endothermic, because energy must be supplied", "Breaking bonds takes in energy, so it is endothermic.",
     ["It is exothermic, because energy is released", "Making bonds releases energy. Breaking them takes it in."],

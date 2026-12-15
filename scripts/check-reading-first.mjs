@@ -10,18 +10,21 @@ try{
   await page.goto(url);await page.locator('.school-step-notes').first().waitFor();
   const cards=page.locator('[data-catchup-check]');
   const buttons=await page.locator('.school-open-question button').allInnerTexts();
-  assert(buttons.length>=3,'questions wait behind buttons at '+width);
-  assert.equal(buttons[0],'Start the check');
-  assert(buttons.slice(1).every(t=>t==='Answer this question'));
+  assert(buttons.length>=2,'questions wait behind buttons at '+width);
+  assert(buttons.every(t=>t==='Answer this question'));
+  assert.equal(await page.locator('details.school-prior-check > summary').innerText(),'Prior learning check');
   assert.equal(await cards.first().isVisible(),false);
+  assert.equal(await page.locator('.tier-badge').getAttribute('aria-label'),'Higher tier content');
+  assert(!(await page.locator('body').innerText()).includes('This is Higher tier content'),'the tier sentence is gone from the text');
+  assert(await page.locator('.school-equation').count()>=2,'calculations stand on their own lines');
+  assert(await page.evaluate(()=>[...document.querySelectorAll('.school-step-notes')].every(n=>n.querySelectorAll('p').length>=1)));
   assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.school-step-notes h3'),'::before').content),'"Read"');
   assert(await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.school-step-notes p')).fontSize)>=16),'teaching is 16 px or more');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no sideways scroll at '+width);
   // Opening: focus moves to the question, the button goes, and the question works as before.
-  await page.getByRole('button',{name:'Start the check'}).click();
+  await page.locator('details.school-prior-check > summary').click();
   assert.equal(await cards.first().isVisible(),true);
-  assert.equal(await page.locator('.school-open-question button',{hasText:'Start the check'}).count(),0);
-  await cards.first().locator('button[data-correct]').click();await cards.first().locator('.ks3-check-button').click();
+    await cards.first().locator('button[data-correct]').click();await cards.first().locator('.ks3-check-button').click();
   assert((await cards.first().locator('.ks3-feedback').innerText()).length>5);
   // An answered question stays open after a reload in the same tab.
   await page.reload();await page.locator('.school-step-notes').first().waitFor();

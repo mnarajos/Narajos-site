@@ -35,7 +35,7 @@ function toStep(entry, extra) {
 
 export function learnSteps(id, written, bank, makePhoto, photoAfter) {
   if (bank.parts.length !== written.parts.length) throw new Error("Question parts do not match the lesson text: " + id);
-  const steps = [toStep(bank.prior, {label: "Check of earlier learning", hint: "Think about what you learned earlier in GCSE science or at Key Stage 3. Rule out any answer you know does not fit."})];
+  const steps = [toStep(bank.prior, {label: "Prior learning check", hint: "Think about what you learned earlier in GCSE science or at Key Stage 3. Rule out any answer you know does not fit."})];
   written.parts.forEach(([heading, paragraph], index) => {
     steps.push(toStep(bank.parts[index], {
       teach: [heading, paragraph],

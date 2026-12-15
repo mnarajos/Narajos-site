@@ -52,7 +52,7 @@ try {
       assert.equal(await page.locator('[data-catchup-check]').count(), n, id + ': question count');
       assert.equal(await page.locator('.school-step-notes').count(), n - 2, id + ': teaching sections');
       const first = page.locator('[data-catchup-check]').first();
-      assert.ok((await first.locator('.ks3-question-label').innerText()).startsWith('Check of earlier'), id + ' prior label');
+      assert.ok((await first.locator('.ks3-question-label').textContent()).startsWith('Prior learning check'), id + ' prior label');
       assert.ok(await page.getByText('Watch out').count() === 1, id + ' watch out');
       assert.equal(await page.locator('.school-completion').count(), 1, id + ' completion');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ' overflow at ' + width);
@@ -79,8 +79,8 @@ try {
         const card = first;
         // Years 10 and 11 read first: the opening check waits behind a button.
         assert.equal(await card.isVisible(), false, 'the opening check waits behind a button');
-        await page.getByRole('button', {name: 'Start the check'}).click();
-        assert.equal(await card.isVisible(), true, 'Start the check opens it');
+        await page.locator('details.school-prior-check > summary').click();
+        assert.equal(await card.isVisible(), true, 'the Prior learning check disclosure opens it');
         const wrong = card.locator('button[data-feedback]:not([data-correct])').first();
         await wrong.click(); await card.locator('.ks3-check-button').click();
         assert.match(await card.locator('.ks3-feedback').innerText(), /Not quite/, 'wrong answer feedback');

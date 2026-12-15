@@ -178,7 +178,19 @@ function mountGenericLearn() {
     if (bank) {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
+      // The tier is shown once, as a circled H at the top, instead of a sentence repeated in the text.
+      const higherSentence = /\s*This is Higher tier content\.\s*/;
+      const isHigher = higherSentence.test(written.idea) || written.parts.some(part => higherSentence.test(part[1]));
+      if (isHigher) {
+        written.idea = written.idea.replace(higherSentence, " ").trim();
+        written.parts = written.parts.map(part => [part[0], part[1].replace(higherSentence, " ").trim()]);
+      }
       const status = textElement("p", "Learn"); status.className = "route-status";
+      if (isHigher) {
+        const badge = textElement("span", "H"); badge.className = "tier-badge";
+        badge.setAttribute("role", "img"); badge.setAttribute("aria-label", "Higher tier content"); badge.title = "Higher tier content";
+        status.append(" ", badge);
+      }
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
       model.append(status, textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);

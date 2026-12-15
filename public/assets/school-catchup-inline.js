@@ -15,6 +15,19 @@ function element(tag, text, className) {
   return node;
 }
 
+// Teaching text may hold several paragraphs (separated by a blank line). A line that starts "EQ: " is an equation or
+// calculation line and is laid out on its own, so a minus sign is never mistaken for a dash in a sentence.
+function appendRich(parent, text) {
+  String(text).split(/\n\n+/).forEach(chunk => {
+    const lines = chunk.split("\n");
+    if (lines.every(line => line.startsWith("EQ: "))) {
+      const block = element("p", "", "school-equation");
+      lines.forEach(line => block.append(element("span", line.slice(4))));
+      parent.append(block);
+    } else parent.append(element("p", chunk));
+  });
+}
+
 function labelled(label, text, className) {
   const node = element("p", "", className);
   node.append(element("strong", label + ": "), text);
@@ -133,7 +146,7 @@ export function mountInlineJourney(host, model, lesson) {
       lastTeachId = title.id;
       teaching.append(title);
       if (step.visual) teaching.append(step.visual());
-      teaching.append(element("p", step.teach[1]));
+      appendRich(teaching, step.teach[1]);
       if (step.after) teaching.append(step.after());
       add(teaching);
     }
@@ -207,12 +220,23 @@ export function mountInlineJourney(host, model, lesson) {
   steps.forEach((step, index) => {
     const card = cards[index];
     if (!readingFirst) return;
-    const wantsReading = step.teach || step.label === "Check of earlier learning";
+    const wantsReading = step.teach || step.label === "Prior learning check";
     const keepsOpen = step.visual || step.after || step.worked || step.guide || step.image || step.reference || step.frame;
-    if (!card || !wantsReading || keepsOpen || card.dataset.solved === "true" || card.parentElement.classList.contains("school-question-frame")) return;
-    if (saved[card.querySelector("h3").id]?.answer) return;
+    if (!card || !wantsReading || card.parentElement.classList.contains("school-question-frame")) return;
+    const answered = card.dataset.solved === "true" || Boolean(saved[card.querySelector("h3").id]?.answer);
+    if (step.label === "Prior learning check") {
+      // A disclosure, closed until the learner chooses to start; open again if it was already answered.
+      const prior = element("details", "", "school-prior-check");
+      prior.open = answered;
+      prior.append(element("summary", "Prior learning check"));
+      card.before(prior);
+      prior.append(card);
+      card.querySelector(".ks3-question-label").classList.add("school-visually-hidden");
+      return;
+    }
+    if (keepsOpen || answered) return;
     const row = element("p", "", "school-open-question");
-    const open = element("button", step.label === "Check of earlier learning" ? "Start the check" : "Answer this question", "school-primary");
+    const open = element("button", "Answer this question", "school-primary");
     open.type = "button";
     open.addEventListener("click", () => {
       card.hidden = false;

@@ -18,9 +18,9 @@ export const gcseLearnTextC5 = {
  "c5-bonds": {
   idea: "Breaking bonds takes in energy and making bonds releases energy. The difference decides whether a reaction is exothermic or endothermic. This is Higher tier content.",
   parts: [
-   ["Two steps", "During a reaction, the bonds in the reactants are broken. This is endothermic, because energy must be supplied. New bonds then form in the products. This is exothermic, because energy is released."],
-   ["The calculation", "Overall energy change = energy needed to break the bonds in the reactants − energy released making the bonds in the products. If more energy is released than is taken in, the reaction is exothermic and the overall energy change is negative. If more is taken in, it is endothermic and the overall energy change is positive."],
-   ["Worked example", "H₂ + Cl₂ → 2HCl. The bond energies are H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Energy to break bonds = 436 + 243 = 679 kJ/mol. Energy released making bonds = 2 × 432 = 864 kJ/mol. Overall change = 679 − 864 = −185 kJ/mol. The reaction is exothermic."]
+   ["Two steps", "During a reaction, the bonds in the reactants are broken. This is endothermic, because energy must be supplied.\n\nNew bonds then form in the products. This is exothermic, because energy is released."],
+   ["The calculation", "To find the overall energy change, compare the two steps:\n\nEQ: overall energy change = energy to break bonds − energy released making bonds\n\nIf more energy is released than is taken in, the reaction is exothermic and the overall energy change is negative.\n\nIf more is taken in, it is endothermic and the overall energy change is positive."],
+   ["Worked example", "The reaction is H₂ + Cl₂ → 2HCl. The bond energies are H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol.\n\nEQ: energy to break bonds = 436 + 243 = 679 kJ/mol\nEQ: energy released making bonds = 2 × 432 = 864 kJ/mol\nEQ: overall change = 679 − 864 = −185 kJ/mol\n\nThe overall change is negative, so the reaction is exothermic."]
   ],
   watch: "Count every bond. Two HCl molecules have two H–Cl bonds.",
   take: [
