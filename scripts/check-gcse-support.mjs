@@ -165,10 +165,15 @@ try {
   await page.locator('input[name=a][value="2"]').press('Space');
   await page.locator('#act').press('Enter');
   // Show answer on multiple choice is a recorded reveal: the answer and explanation appear, and the question returns.
+  // It needs two wrong attempts, then Hint and ten seconds.
   await hint().press('Enter');
-  await page.clock.fastForward(9999);
-  assert(!(await help().isVisible()), 'Show answer waits ten seconds after Hint');
+  await page.clock.fastForward(20000);
+  assert(!(await help().isVisible()), 'Show answer needs two wrong attempts, not one');
+  await page.locator('#act').press('Enter');
+  await page.locator('input[name=a][value="1"]').press('Space');
+  await page.locator('#act').press('Enter');
   await page.clock.fastForward(1);
+  assert(await help().isVisible(), 'Show answer appears after two wrong attempts');
   await help().tap();
   assert.match(await page.locator('#fb').innerText(), /^Explanation/);
   assert.match(await page.locator('.opt.right').innerText(), /Correct answer/, 'Show answer gives the answer');
@@ -199,7 +204,7 @@ try {
   assert(generalHint.replace(/^Hint\s*/, '').trim().length > 20, 'A general hint is shown');
   assert(!generalHint.includes(osmosisAnswer), 'The general hint does not state the answer');
   await page.clock.fastForward(20000);
-  assert(!(await help().isVisible()), 'Show answer on multiple choice also needs one checked attempt');
+  assert(!(await help().isVisible()), 'Show answer on multiple choice also needs two wrong attempts');
   await page.locator('input[name=a][value="3"]').press('Space');
   await page.locator('#act').press('Enter');
   const wrongFeedback = await page.locator('#fb').innerText();
@@ -210,7 +215,7 @@ try {
   assert.equal(await page.locator('.opt.right').count(), 0, 'The correct option stays hidden');
   assert.equal((await page.locator('#act').innerText()).trim(), 'Try again');
   await page.clock.fastForward(1);
-  assert(await help().isVisible(), 'Show answer follows Hint, the wait and a checked attempt');
+  assert(!(await help().isVisible()), 'One wrong attempt is not enough for Show answer');
   await page.locator('#act').press('Enter');
   assert(await page.locator('input[name=a][value="3"]').isChecked() && await page.locator('input[name=a][value="3"]').isEnabled());
   await page.locator('input[name=a][value="0"]').press('Space');

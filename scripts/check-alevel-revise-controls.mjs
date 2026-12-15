@@ -47,7 +47,7 @@ try{
    await page.locator('#hint').press('Enter');
    assert(await page.locator('#hintbox').isVisible());assert.equal((await page.locator('#hint').innerText().catch(()=>'Hint')).trim(),'Hint','Hint keeps its name');
    await page.clock.fastForward(11000);
-   assert(await page.locator('#idk').isHidden(),'Show answer on a multiple-choice question also needs one checked attempt');
+   assert(await page.locator('#idk').isHidden(),'Show answer on a multiple-choice question also needs two wrong attempts');
    const wrong=await choose(page,'Cell membrane');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    const feedback=await page.locator('#fb').innerText();
@@ -58,7 +58,7 @@ try{
    assert(await page.locator('#qf .q-support a.q-reteach').isVisible(),'Reteach is offered after a wrong answer');
    assert.equal(await page.locator('#fb a').count(),0,'Reteach is not duplicated in the feedback');
    await page.clock.fastForward(50);
-   assert(await page.locator('#idk').isVisible(),'Show answer follows Hint, the wait and a checked attempt');
+   assert(await page.locator('#idk').isHidden(),'One wrong attempt is not enough for Show answer');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'controls fit the page');
    const support=await page.locator('#qf .q-support .btn:visible').evaluateAll(bs=>bs.map(b=>b.getBoundingClientRect().toJSON()));
    assert(support.every(b=>Math.abs(b.y-support[0].y)<2&&b.height>=44),'Hint, Reteach and Show answer share one row of touch-sized buttons');
@@ -71,6 +71,7 @@ try{
    await choose(page,'Cell wall').catch(async()=>{await wrong.focus();});
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    assert.match(await page.locator('#fb').innerText(),/^Not quite\./);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+   await page.clock.fastForward(50);assert(await page.locator('#idk').isVisible(),'Show answer follows two wrong attempts, Hint and the wait');
    await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
    const right=await choose(page,'Nucleus');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
@@ -87,8 +88,10 @@ try{
    const {page,errors}=await open(width,mcq);
    await choose(page,'Cell membrane');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    await page.clock.fastForward(30000);
-   assert(await page.locator('#idk').isHidden(),'an attempt alone does not offer Show answer');
+   assert(await page.locator('#idk').isHidden(),'two wrong attempts alone do not offer Show answer');
    await page.locator('#hint').press('Enter');
    assert(await page.locator('#fb').isHidden()&&await page.locator('#hintbox').isVisible(),'Hint returns to the question with the hint open');
    await page.clock.fastForward(9000);assert(await page.locator('#idk').isHidden(),'Show answer still waits 9 seconds after Hint');

@@ -60,7 +60,8 @@ try{
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
-  assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units');
+  assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units, Challenge');
+  assert.equal(by('Microscopes and magnification').iconLinks.filter(x=>x.startsWith('challenge>')).length,1);
   assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice, Challenge activity: Cholera and oral rehydration');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
   const spec=by('Eukaryotic cell structure').spec;

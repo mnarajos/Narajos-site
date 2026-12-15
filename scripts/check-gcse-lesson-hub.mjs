@@ -17,7 +17,7 @@ const app=site.base+'/gcse/';
  for(const [,n,name,t,c] of rps)assert((practicals[t+'-'+c]||[]).some(p=>p[0]===Number(n)&&p[1]===name),'required practical '+n+' is on its lesson');
  assert.equal(Object.values(practicals).flat().length,21);
  const names=Object.fromEntries([...source.slice(source.indexOf('var SKILLS=[')).matchAll(/\{id:"([a-z0-9]+)",sci:"\w+",t:"([a-z0-9]*)",(?:all:1,)?(?:ht:(?:true|1),)?name:"([^"]+)"/g)].map(m=>[m[1],[m[2],m[3]]]));
- for(const [key,list] of Object.entries(skills))for(const [id,name] of list){assert(names[id],'skill '+id+' exists');assert.equal(names[id][1],name);assert.equal(names[id][0],key.split('-')[0],'skill '+id+' sits in its own topic');}
+ for(const [key,list] of Object.entries(skills))for(const [id,name] of list){assert(names[id],'skill '+id+' exists');assert.equal(names[id][1],name);if(['eqpick','prefix','units'].includes(id))assert(key.startsWith('p'),'physics-wide skill '+id+' sits only in physics lessons');else assert.equal(names[id][0],key.split('-')[0],'skill '+id+' sits in its own topic');}
 }
 const browser=await chromium.launch();
 try{
@@ -59,8 +59,8 @@ try{
   assert.deepEqual(data.map(row=>row.title),['Circuits, charge, and current','Potential difference and resistance','Resistors and I–V characteristics','Series and parallel circuits','Mains electricity','Power and energy transfer','The National Grid']);
   assert.doesNotMatch(await page.locator('main').innerText(),/Builds on/);
   // Required practicals and maths skills are icons on the lesson that uses them, practicals first.
-  assert.deepEqual(data[1].icons,['Required practical 15: Resistance of a wire','Maths skill: Potential difference, current, and resistance']);
-  assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Maths skill: Circuit symbols']);
+  assert.deepEqual(data[1].icons,['Required practical 15: Resistance of a wire','Maths skill: Potential difference, current, and resistance','Skill practice: Choose the equation']);
+  assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Maths skill: Unit prefixes','Skill practice: Circuit symbols']);
   // Below the lessons: exam technique only. Nothing matched to a lesson is repeated there.
   assert.deepEqual(await page.locator('main .hub-topic-more > details > summary').allInnerTexts(),['Exam technique']);
   assert.equal(await page.locator('main .hub-topic-more a[href^="#practice-"], main .hub-topic-more a[href^="#practical-"]').count(),0);
@@ -72,6 +72,11 @@ try{
   await page.goto(app+'#topic-p2');await rows.first().waitFor();
   await rows.first().locator('.hub-row-revise').press('Enter');await page.locator('#qf').waitFor();
   // A Learn lesson opened from a box shows the lesson's practical and skills in a "More:" line under the tabs.
+  // Drawing and recall skills get the pencil, not the calculator; Electronic structure carries two of them.
+  await page.goto(app+'#topic-c1');await rows.first().waitFor();
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-shells"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip+'|'+i.dataset.icon)),['Skill practice: Electronic structure|practice','Skill practice: Build a dot and cross diagram|practice']);
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-isotopes"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.icon)),['skill'],'a calculation keeps the calculator');
+  assert(!/Build a dot and cross/.test(await page.locator('.hub-topic-more').innerText()),'Build a dot and cross diagram is no longer loose in Exam technique');
   await page.goto(app+'#topic-b1');await rows.first().waitFor();
   const micro=rows.filter({hasText:'Microscopy and magnification (part 1)'});
   assert.deepEqual(await micro.locator('.hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip)),['Required practical 1: Microscopy','Maths skill: Magnification']);
@@ -83,9 +88,9 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await more.getByRole('link',{name:'Required practical 1',exact:true}).press('Enter');
   await page.waitForFunction(()=>location.pathname==='/gcse/'&&location.hash.startsWith('#practical-1'));
-  // An unmatched skill stays under Exam technique (Choose the equation, in Energy).
+  // Choose the equation now sits in its lessons, so it is no longer loose under Exam technique.
   await page.goto(app+'#topic-p1');await rows.first().waitFor();
-  assert.equal(await page.locator('main .hub-topic-more a[href="#practice-eqpick"]').count(),1);
+  assert.equal(await page.locator('main .hub-topic-more a[href="#practice-eqpick"]').count(),0);
   // The earlier Revise address of a topic shows the same page; the Challenge address still opens.
   await page.goto(app+'#topic-p2?route=revise');await rows.first().waitFor();assert.equal(await rows.count(),7);
   await page.goto(app+'#topic-p2?route=challenge');await page.getByRole('heading',{name:'Site in development',exact:true}).waitFor();

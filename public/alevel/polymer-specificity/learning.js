@@ -19,7 +19,7 @@
       intro:`<p>Start with the information supplied, even when a carbohydrate is unfamiliar. Polymer P is a hypothetical chain containing many fructose units. Sucrose contains one glucose and one fructose.</p>${structures}<p><strong>Worked comparison:</strong> P has many fructose units joined by glycosidic bonds, so it is a polysaccharide. Sucrose has two monosaccharides and one glycosidic bond, so it is a disaccharide. P is not assumed to contain glucose.</p>`,
       prompt:'Which statement describes the repeating units in P?',kind:'choice',
       choices:[['fructose','Fructose units'],['glucose','Glucose units'],['both','Alternating glucose and fructose units']],answer:'fructose',
-      hints:['Use the labels on P, not the units in sucrose.'],
+      hints:['How does the diagram distinguish the individual units from the bonds joining them?'],
       correct:'The supplied structure identifies fructose as the repeated monosaccharide in P.',retry:'Read the labels in the P chain; sucrose is the separate two-unit molecule.',model:'P is made of repeated fructose units.',next:'learn-specificity'
     },
     'learn-specificity': {
@@ -27,7 +27,7 @@
       intro:`<p>Suppose a purified enzyme K releases fructose from P. In a separate starch test, samples taken after 5 minutes from a K–starch tube and a matched no-enzyme tube both give blue-black iodine results. The iodine test still detects starch and could miss partial breakdown. Starch contains α-glucose units, whereas P contains fructose units with the linkages shown.</p>${structures}<p><strong>Worked explanation:</strong> K’s tertiary structure gives its active site a shape and chemical properties that can bind a region of P. An enzyme–substrate complex can form, and induced fit helps catalyse hydrolysis. The local arrangement in starch may not bind or be positioned for catalysis as effectively. This is a possible molecular explanation, not proof of the exact binding mechanism.</p>`,
       prompt:'Which explanation most directly links an enzyme to substrate specificity?',kind:'choice',
       choices:[['site','The active site can be complementary to a region of P'],['all','Every carbohydrate has the same arrangement because it contains sugar'],['consumed','K must be consumed when it breaks a glycosidic bond']],answer:'site',
-      hints:['Name the part of the enzyme that binds the substrate.'],
+      hints:['How might the shape and chemical properties of a binding region affect whether P can bind?'],
       correct:'The active site’s shape and chemical properties can be complementary to a substrate region, allowing an enzyme–substrate complex to form.',retry:'Compare the active site with a substrate region; enzymes are catalysts and are not consumed by the reaction.',model:'The active site can be complementary to a region of P, allowing an enzyme–substrate complex to form.',next:'learn-linkages'
     },
     'learn-linkages': {
@@ -58,7 +58,7 @@
       route:'challenge',title:'Compare the assay results',
       intro:`<p>P and Q are hypothetical fructose polymers with β(2→1) and β(2→6) links respectively; K is a purified enzyme. For each substrate, a simulated assay uses the same volume, fructose-unit concentration, enzyme K amount, pH and temperature. The no-enzyme tubes are otherwise matched. At time zero, adding K does not change the initial fructose amount. The amounts are fructose detected at 5 minutes, including background. One measurement is shown per condition.</p>${table}`,
       prompt:'Subtract the matching no-enzyme result for each substrate. Calculate the net amount per minute over the 5-minute interval, and compare the results.',kind:'written',
-      hints:['Subtract the background in each row, then divide by five. This is an average over the interval.'],
+      hints:['Why subtract the no-enzyme amount, and what does an average per minute describe?'],
       criteria:'Calculate both background-corrected amounts and interval averages; compare them with units.',
       model:'P: 18 − 1 = 17 µmol, or 17 ÷ 5 = 3.4 µmol min⁻¹. Q: 2 − 1 = 1 µmol, or 1 ÷ 5 = 0.2 µmol min⁻¹. Under these assay conditions the corrected interval average is higher for P. These are interval averages, not necessarily initial rates.',next:'challenge-limits'
     },

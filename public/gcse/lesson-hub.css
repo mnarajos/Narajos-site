@@ -46,5 +46,5 @@ a.hub-row-icon:hover,a.hub-row-icon:focus-visible{background:var(--acc-soft,#e1f
 /* On a phone a tab with a second line ("In development") has no room for an icon beside its name:
    with a wider fallback font the icon dropped onto its own line and made every tab taller. */
 @media (max-width:559px){.learning-routes a[data-route-icon]:has(small)::before{display:none}}
-@media (min-width:560px){.learning-routes a[data-route-icon]::before{width:20px;height:20px;vertical-align:-.25em;margin-right:.3rem}}
+@media (min-width:560px){.learning-routes a[data-route-icon]::before{width:24px;height:24px;vertical-align:-.35em;margin-right:.35rem}}
 .hub-row:not(:has(.hub-row-notes)) .chead{grid-row:1 / span 2}

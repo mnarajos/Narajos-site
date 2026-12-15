@@ -68,8 +68,8 @@ try {
   }
   await page.close();
   const inheritance = await browser.newPage({viewport:{width:390,height:850}});
-  await inheritance.goto(base + '/gcse/#topic-b6');
-  await inheritance.getByText('Inheritance grids · Diagram and questions',{exact:true}).click();
+  await inheritance.goto(base + '/science-catch-up/lesson/?topic=inheritance-cross&from=gcse');
+  await inheritance.locator('diagram-practice[topic="inheritance"]').waitFor();
   const grid = inheritance.locator('diagram-practice[topic="inheritance"]');
   await grid.getByText('Match each description to its homozygous outcome.',{exact:true}).click();
   const match = grid.locator('.dp-question[open]');

@@ -152,6 +152,46 @@ window.KeystoneHumanLessons = {
         [["Protein production or entry into the RER.", ""], ["Fusion of Golgi-derived vesicles at the surface.", "A late fault cannot explain a missing protein at the start."], ["Secretion into the space outside the cell.", "Use the first missing compartment."]],
         "Check production or the earliest delivery step before investigating later transport.")
     },
+    "f170/4.1.2": {
+      revision: 1,
+      goal: "Relate fungal structures and feeding to their functions and distinguish fungal lifestyles.",
+      activate: ["What is a fungus?", "Fungi are eukaryotes. Moulds are filamentous fungi; yeasts are commonly single-celled."],
+      explain: [
+        "A hypha is a fungal filament. Hyphae extend and branch through a substrate, the material from which the fungus obtains resources. A network of branching hyphae is a mycelium. The fungal cell wall contains chitin and helps support and protect the cell. Cytoplasm is the material inside the cell where many reactions occur; cell contents and the wall contribute to shape.",
+        "In many fungi, cross-walls called septa divide a hypha into compartments. A septum may have a pore through which substances, including molecules and ions, can move. In some fungi a pore can be closed when a compartment is damaged, helping to isolate it. Not all fungi have the same septa or hyphal organisation. Spores can reproduce and disperse the fungus; the detailed process of spore formation is not needed here.",
+        "A hypha releases hydrolytic enzymes outside the fungus. These break large food molecules into smaller soluble molecules, which the fungus can absorb. Branching hyphae increase contact with the substrate, helping the fungus access more material. Digestion occurs outside the hypha; absorption takes the products in.",
+        "A saprotroph obtains nutrients from non-living organic material. A parasite obtains resources from a living host and can harm it. An ectoparasite lives on the outside of its host; an endoparasite lives inside it. The terms describe a relationship or location, rather than a promise that every encounter causes disease.",
+        "Aspergillosis, caused by Aspergillus species, can affect the lungs and cause coughing or breathing difficulties; its effects vary. Candida can be present without disease, but overgrowth can contribute to vaginal candidiasis, which can involve itching and discharge. Athlete's foot is tinea pedis, an infection of foot skin that can cause itching and scaling. Dermatophyte fungi such as Trichophyton commonly cause it. Tinea names the infection, not a fungal genus. These features alone do not diagnose a disease in an individual."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-fungal-hyphae.svg",width:280,height:390,compact:true,alt:"A schematic branching mycelium extends through a substrate. An enlarged hypha shows its chitin-containing wall and cross-walls, or septa, found in some fungi.",caption:"Follow one hypha into the branching network. This simplified enlargement does not show septal pores and is not to scale."}],
+        2: [{src:"/human-biology/f170-fungal-digestion.svg",width:280,height:425,compact:true,alt:"A schematic hypha releases enzymes outside itself. Large food molecules are broken into smaller soluble products, which are absorbed.",caption:"Trace enzyme release, breakdown outside the hypha and absorption. The drawing is a model, not a procedure."}],
+        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:465,compact:true,alt:"Selected fungal disease examples show lungs for aspergillosis, mouth for Candida-associated thrush and foot skin for tinea pedis.",caption:"Candida can affect other sites too, including the vagina. These are examples, not diagnostic signs or the only sites affected."}]
+      },
+      compare:{caption:"Where does the fungus obtain resources?",head:["Lifestyle","Source or position"],rows:[
+        ["Saprotrophic","Nutrients from non-living organic material"],
+        ["Ectoparasitic","Resources from a living host while on its surface"],
+        ["Endoparasitic","Resources from a living host while inside it"]
+      ]},
+      modelTitle:"Follow a hypha through feeding",
+      nodes:["Reach material", "Digest outside", "Absorb products"],
+      model:[
+        "A network of hyphae spreads through a food source, increasing the area in contact with it.",
+        "The hyphae release hydrolytic enzymes into that material. Large molecules are broken down outside the fungus into smaller soluble products.",
+        "The smaller products can be absorbed into the hyphae. Branching increases access; the enzymes do the external breakdown."
+      ],
+      guided: choice("A student describes a septum as a branch of the mycelium. Which correction is accurate?",1,
+        [["A septum is a whole fungal network.","The network of hyphae is the mycelium."],["A septum is a cross-wall within some hyphae; its pore can allow substances to pass.",""],["A septum is an enzyme released to digest the substrate.","Enzymes act on food; a septum is a structural cross-wall."]],
+        "Distinguish the cross-wall inside a filament from the branching network of filaments."),
+      apply: written("In a filamentous fungus, a pore in a septum closes after the compartment on one side is damaged. Explain one possible benefit of closing the pore and one effect on transport between the compartments.",
+        ["Closing the pore can help isolate the damaged compartment and limit the spread of damage.","Movement of substances such as molecules or ions through that pore is reduced or prevented."],
+        "Closing the pore can limit movement between the affected and neighbouring compartments, helping to isolate damage. It also prevents substances using that pore to pass between them. The outcome depends on the fungus and the damage; other routes or compartments may still function.",
+        ["Think separately about isolation and the movement that an open pore permits."]),
+      followup: choice("Three hyphal compartments lie in a line: A–B–C. The pore between A and B is closed, while the pore between B and C is open. Which movement is still possible through one of these pores?",1,
+        [["From A to B through their closed pore.","A closed pore blocks passage through that connection."],["Between B and C through their open pore.",""],["From A to C through both pores without passing B.","The compartments are in a line, and the A–B pore is closed."]],
+        "The open pore connects B and C. Closing the A–B pore does not mean that every other pore has closed."),
+      further:[["challenge/f170/p-micro-hypha","Practise fungal structure and nutrition"]]
+    },
     "f170/1.2.3": {
       revision: 1,
       goal: "Explain how human cells are cultured and evaluate what different models can show.",
@@ -372,9 +412,24 @@ window.KeystoneHumanLessons = {
     "f170/2.1.2": {
       revision: 1,
       explanationTargets: ["septum"],
-      goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
+      goal: "Use chamber pressure to explain blood flow, trace oxygen delivery and explain how a heartbeat is coordinated.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: [
+        "The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.",
+        "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood.",
+        "The heart has specialised cells that normally generate and conduct their own electrical signals. The sinoatrial (SA) node in the right atrium normally starts each heartbeat. The signal spreads through the atria, causing them to contract and help fill the ventricles.",
+        "The signal reaches the atrioventricular (AV) node near the junction of the atria and ventricles, where it is briefly delayed. It then travels through the bundle of His and Purkinje fibres to the ventricular muscle, which contracts. The delay helps atrial contraction occur before ventricular contraction. The conduction pathway carries an electrical signal; valves respond to pressure differences and control blood flow.",
+        "The autonomic nervous system adjusts the heart's rate. Sympathetic activity tends to increase the rate; parasympathetic activity tends to decrease it. These nerves change the rate of the heart's own pacemaker rather than supplying every initiating signal."
+      ],
+      compare: {caption: "Follow the electrical signal in a normal heartbeat", head: ["Where", "What happens"], rows: [
+        ["SA node", "Normally starts the electrical signal."],
+        ["Atria", "The signal spreads and the atria contract."],
+        ["AV node", "Conduction is briefly delayed before reaching the ventricles."],
+        ["Bundle of His and Purkinje fibres", "The signal reaches ventricular muscle, which contracts."]
+      ]},
+      afterComparison: {heading: "What if the signal is delayed?", lines: [
+        "Suppose the signal still passes through the AV node but takes longer there. If the other intervals stay the same, ventricular contraction follows atrial contraction after a longer interval. The change is in electrical timing, not necessarily in the direction of blood flow."
+      ]},
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
@@ -949,3 +1004,4 @@ window.KeystoneHumanLessons = {
   lesson.explainDiagrams = {0:[reflex], 1:[myelin]};
   lesson.modelDiagrams = {0:reflex, 1:reflex, 2:reflex};
 })();
+

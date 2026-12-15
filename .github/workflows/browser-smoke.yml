@@ -100,12 +100,18 @@ jobs:
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-lesson-activities.mjs
+          node scripts/check-gcse-lesson-dotx.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
+      - name: Test microscopy evidence
+        run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions

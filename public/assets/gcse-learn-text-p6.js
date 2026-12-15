@@ -152,7 +152,7 @@ export const gcseLearnTextP6 = {
  "p7-fields": {
   idea: "A magnetic field is the region around a magnet where another magnet or a magnetic material feels a force. The field is strongest at the poles.",
   parts: [
-   ["Field lines", "Magnetic field lines go from the north pole to the south pole. The field is strongest where the lines are closest together, at the poles. The direction of the field at a point is the direction of the force on a north pole placed there."],
+   ["Field lines", "Magnetic field lines go from the north pole to the south pole. The field is strongest where the lines are closest together, at the poles. The direction of the field at a point is the direction of the force on a north pole placed there. The photo below shows iron filings lining up along the field lines of a bar magnet."],
    ["Plotting a field", "You can use a plotting compass to find the field direction. Place the compass near the magnet and mark the direction of the needle. Move the compass and repeat to draw the field line."],
    ["The Earth's field", "A compass points north because the Earth has a magnetic field. The core of the Earth is magnetic, and the compass needle lines up with the Earth's field."]
   ],
