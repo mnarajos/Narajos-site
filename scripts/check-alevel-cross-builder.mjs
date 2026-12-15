@@ -62,11 +62,19 @@ try {
     assert.equal(await picks.count(), 8, 'four boxes, two genes each');
     assert.equal(await box.locator('.gen-given').count(), 24, 'twelve boxes are given');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `dihybrid reflow at ${width}px`);
+    // Error markers must not widen the two-gene square or hide its last column.
+    for (let k = 0; k < 8; k++) await picks.nth(k).press('Enter');
+    await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+    assert.match(await box.locator('[role=status]').innerText(), /marked ✗/);
+    assert.ok(await box.locator('.gen-wrong').count() > 0);
+    await picks.first().focus();
+    assert.ok(await box.locator('.gen-builder').evaluate(el => el.scrollWidth <= el.clientWidth + 1), `the wrong square fits its panel at ${width}px`);
+    assert.ok(await picks.evaluateAll(els => els.every(el => el.getBoundingClientRect().height >= 44)), 'two-gene controls retain their height');
     const want = ['RR', 'yy', 'Rr', 'Yy', 'Rr', 'Yy', 'rr', 'YY'];
     for (let k = 0; k < 8; k++) {
       while (((await picks.nth(k).innerText()).replace(/\s*✗/, '').trim()) !== want[k]) await picks.nth(k).click();
     }
-    await box.getByRole('button', { name: 'Check', exact: true }).click();
+    await box.getByRole('button', { name: /^(Check|Try again)$/ }).click();
     assert.match(await box.locator('[role=status]').innerText(), /RRyy, RrYy, RrYy and rrYY/);
     const widest = await box.locator('.gen-builder').evaluate(el => el.scrollWidth <= el.clientWidth + 1);
     assert.ok(widest, `the square fits its panel at ${width}px`);
