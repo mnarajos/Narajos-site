@@ -12,24 +12,40 @@
     const panel = container.querySelector("[data-topic-finder]");
     if (!panel) return;
     const search = panel.querySelector("input");
-    const filter = panel.querySelector("select");
+    const chips = panel.querySelector("[data-finder-chips]");
+    const filter = {value: ""};
     const feedback = panel.querySelector("[role=status]");
     const results = panel.querySelector("ul");
-    for (const group of options.groups) {
-      const option = element("option", group.label);
-      option.value = group.id;
-      filter.append(option);
+    // Paper, unit or year chips appear only once something has been typed.
+    const chipButtons = [];
+    function addChip(id, label) {
+      const button = element("button", label, "study-finder-chip");
+      button.type = "button";
+      button.dataset.group = id;
+      button.setAttribute("aria-pressed", id === "" ? "true" : "false");
+      button.addEventListener("click", () => {
+        filter.value = id;
+        for (const other of chipButtons) other.setAttribute("aria-pressed", String(other === button));
+        update();
+      });
+      chipButtons.push(button);
+      chips.append(button);
     }
-    // Name the filter after what it filters by. School-year pages list years.
-    if (options.groups.length && options.groups.every(group => /^Year \d+$/.test(group.label))) {
-      filter.parentElement.firstChild.textContent = "Year";
+    if (options.groups.length > 1) {
+      addChip("", "All");
+      for (const group of options.groups) addChip(group.id, group.label);
     }
 
     function update() {
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const group = filter.value;
       results.replaceChildren();
-      if (!terms.length && !group) {
+      chips.hidden = !terms.length || !chipButtons.length;
+      if (!terms.length) {
+        if (filter.value) {
+          filter.value = "";
+          for (const button of chipButtons) button.setAttribute("aria-pressed", String(button.dataset.group === ""));
+        }
         feedback.textContent = "";
         return;
       }
@@ -68,14 +84,15 @@
     }
 
     search.addEventListener("input", update);
-    filter.addEventListener("change", update);
     panel.addEventListener("study-tier-change", update);
   }
 
+  // The search sits at the top of a course's home page, directly under the site header.
   const markup = '<section class="study-finder" data-topic-finder aria-labelledby="study-find-heading">' +
-    '<h2 id="study-find-heading">Find a topic</h2>' +
-    '<div class="study-finder-fields"><label>Topic or keyword<input type="search" placeholder="Try enzymes or cells"></label>' +
-    '<label>Subject or unit<select><option value="">All</option></select></label></div>' +
+    '<h2 id="study-find-heading" class="study-finder-heading">Find a topic</h2>' +
+    '<label class="study-finder-search"><span class="study-finder-label">Topic or keyword</span>' +
+    '<input type="search" placeholder="Search topics, e.g. enzymes or cells" autocomplete="off"></label>' +
+    '<div class="study-finder-chips" data-finder-chips role="group" aria-label="Show results from" hidden></div>' +
     '<p role="status"></p><ul aria-label="Topic results"></ul>' + '</section>';
   // Catch-up link on a GCSE topic page. Diagram practice now sits inside its Learn lesson, not on the topic page.
   function topicPractice(topicId, includeCatchup = true) {

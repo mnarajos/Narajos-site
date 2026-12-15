@@ -1,6 +1,5 @@
 .study-finder{margin:1rem 0;padding:clamp(.85rem,2.5vw,1.35rem);border:1px solid #d4dcd8;border-radius:14px;background:var(--paper,#fff)}
 .study-finder h2{margin:0 0 .7rem;font-size:1.25rem}
-.study-finder-fields{display:grid;grid-template-columns:2fr 1fr;gap:.75rem}
 .study-finder label,.study-route-links label{display:grid;gap:.3rem;font-weight:600}
 .study-finder input,.study-finder select,.study-route-links select{width:100%;min-height:44px;min-width:0;border:1px solid #879993;border-radius:8px;padding:.5rem;font:inherit;color:#24313b;background:#fff}
 .study-finder [role=status]{margin:.65rem 0;font-size:.9rem}
@@ -14,7 +13,6 @@
 .study-finder a:focus-visible,.study-finder :is(input,select):focus-visible,.study-route-links select:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .study-route-links{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;margin:.35rem 0}
 .study-route-links select{width:auto;max-width:100%}
-@media(max-width:560px){.study-finder-fields{grid-template-columns:1fr}}
 
 .study-finder-actions a:not(:first-child){font-weight:500}
 
@@ -22,3 +20,14 @@
 
 .course-home-links{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.35rem 0}
 .course-home-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+
+/* Search at the top of the home page: one slim field, with the heading and label kept for screen readers. */
+.study-finder{margin:.6rem 0 1rem}
+.study-finder-heading,.study-finder-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.study-finder-search{display:block;max-width:40rem}
+.study-finder-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}
+.study-finder-chips[hidden]{display:none}
+.study-finder-chip{min-height:44px;padding:.35rem .9rem;border:1px solid #879993;border-radius:999px;background:var(--course-surface,var(--paper,#fff));color:var(--ink,#24313b);font:inherit;font-weight:600;cursor:pointer}
+.study-finder-chip[aria-pressed=true]{background:#e3eeeb;border-color:#2c6b5f;box-shadow:inset 0 0 0 1px #2c6b5f}
+.study-finder-chip:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+#main .study-finder{margin-block:.6rem 1rem;padding:0;border:0}

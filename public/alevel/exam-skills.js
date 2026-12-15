@@ -852,7 +852,7 @@
           extra: options.extra,
           moved: () => { review.open = false; },
         });
-        review.append(node("summary", "Review the worked example"));
+        review.append(node("summary", family.checks ? "Show an example" : "Review the worked example"));
         review.ontoggle = () => {
           if (!review.open) return;
           if (!review.querySelector(".al-model")) {
@@ -1160,10 +1160,13 @@
     }
 
     function renderReview(moveFocus, animate) {
-      const heading = node("h2", "Review your progress", "al-task-heading");
       const outcomes = family.tasks.map((_, i) => state.outcomes[i]);
+      const needsRetry = state.queue.some(i => outcomes[i] !== "independent" &&
+        (outcomes[i] !== "self-reviewed" || Object.values(state.reviews[i]?.choices || {}).includes("revise")));
+      const quietFinish = Boolean(family.checks) && !flow.paper && !needsRetry;
+      const heading = node("h2", quietFinish ? "Lesson questions complete" : "Review your progress", "al-task-heading");
       block.append(heading);
-      if (!flow.paper) {
+      if (!flow.paper && !quietFinish) {
         if (state.queue.length > 1) {
           const completion = node("p");
           completion.innerHTML = KeystoneFeedback.markup("complete", { label: "Practice set complete", animate });
@@ -1289,6 +1292,14 @@
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        if (q.guidedFigure && window.ALevelGuidedFigures) {
+          const figure = node("div", null, "al-guided-visual");
+          figure.innerHTML = window.ALevelGuidedFigures.render(...q.guidedFigure) || "";
+          const svg = figure.querySelector("svg");
+          if (svg) { svg.style.maxWidth = "280px"; svg.style.margin = "auto"; }
+          figure.querySelectorAll("figcaption, h2, h3, h4, .al-figure-title").forEach(c => c.remove());
+          stimulus.append(figure);
+        }
         if (q.pedigreeFigure && window.ALevelPedigreeFigures) {
           const figure = node("div", null, "al-guided-visual");
           figure.innerHTML = window.ALevelPedigreeFigures.evidence();
@@ -1598,10 +1609,17 @@
         }
       }
       const catchup = flow.context ? flow.context(q) : (family.catchup ? ["Revisit catch-up teaching", "#catchup-" + family.catchup] : null);
-      if (catchup && topic7Learn) block.append(quietLink("Reteach", catchup[1]));
-      else if (catchup) help.append(quietLink(...catchup));
-      if (flow.review) help.append(flow.review);
-      if (flow.extra && (!flow.interpretation || q.guided)) help.append(flow.extra);
+      /* In a step-by-step lesson the learner is already in the teaching, and "Back to the steps" is the one way back to
+         it: no Reteach link to the same lesson, no link to the Revise questions (the Revise tab is above), and the
+         worked example sits beside the question rather than inside a "Help" wrapper. */
+      // A step lesson already holds its own teaching, so a Reteach link back to this same page is circular.
+    const stepLesson = Boolean(family.checks) && Boolean(catchup) && location.hash.startsWith(catchup[1].split("?")[0]);
+      if (catchup && !stepLesson) {
+        if (topic7Learn) block.append(quietLink("Reteach", catchup[1]));
+        else help.append(quietLink(...catchup));
+      }
+      if (flow.review) (stepLesson ? block : help).append(flow.review);
+      if (flow.extra && !stepLesson && (!flow.interpretation || q.guided)) help.append(flow.extra);
       if (help.children.length > 1) block.append(help);
       window.ALevelVocabulary?.setAssessment(block, {
         completed: accepted || revealed || Boolean(review.open),
@@ -2464,9 +2482,8 @@
   function searchActivities() {
     const saved = read();
     return Object.entries(skillDetails).map(([id, [title, description, , keywords, equivalent]]) => {
-      const [action] = activityStatus(id, saved);
       return { group: "exam", title, keywords, context: "Exam Skills · " + description,
-        equivalent, actions: [[wordingLessons[id] ? "Open" : action, wordingLessons[id]?.href || "#exam-" + id]] };
+        equivalent, actions: [["Practise", wordingLessons[id]?.href || "#exam-" + id]] };
     });
   }
   const contextualLabels = {

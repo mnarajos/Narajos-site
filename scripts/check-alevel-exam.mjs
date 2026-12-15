@@ -400,10 +400,9 @@ export async function checkALevelExam(browser, base) {
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
     await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
-    assert.match(await page.locator(".al-practice").innerText(), /In an unlinked AaBb × aabb test cross, what fraction is expected to be aabb/);
+    assert.match(await page.locator(".al-practice").innerText(), /In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
-    await page.locator(".al-practice-help > summary").click();
-    await page.getByText("Review the worked example", { exact: true }).press("Enter");
+    await page.getByText("Show an example", { exact: true }).press("Enter");
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
@@ -454,13 +453,13 @@ export async function checkALevelExam(browser, base) {
       ["scientific drawing", "exam-drawings"], ["mark schemes", "exam-points"], ["cardiac pressure", "catchup-a3-heart"],
       ["heart valves", "catchup-a3-heart"], ["disinhibition", "exam-causal"], ["enzyme inhibition", "exam-causal"],
       ["unfamiliar context", "exam-causal"], ["causal reasoning", "exam-causal"], ["dihybrid cross", "catchup-a7-dihybrid"],
-      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "catchup-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
+      ["hardy-weinberg", "catchup-a7-hardy"], ["water potential", "theory-a2-osmosis"], ["countercurrent exchange", "catchup-a3-fish"],
     ]) {
       await finder.getByRole("searchbox").fill(query);
       assert.equal(await finder.locator('a[href="#' + route + '"]').count(), 1, query);
     }
     await finder.getByRole("searchbox").fill("dihybrid cross");
-    assert(await finder.getByRole("link", { name: /Resume: Dihybrid/ }).isVisible());
+    assert(await finder.getByRole("link", { name: /^Practise/ }).first().isVisible());
     // Every original drawing appears in the rotating short sets and accepts its authored category combination.
     const seen = new Set();
     for (let round = 0; round < bank.length; round++) {
