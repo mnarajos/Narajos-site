@@ -108,12 +108,12 @@ export async function checkALevelExam(browser, base) {
         assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.scrollHeading);
         for (const name of ["Key idea", "Next step", "Previous step", "Skip the worked example", "Start step by step"])
           assert.equal(await scope.getByRole("button", { name, exact: true }).count(), 0, name + " is not on a one-page lesson");
-        assert.equal(await scope.locator(".al-scroll-section").count(), family.model.length + 1);
+        assert.equal(await scope.locator(".al-scroll-section").count(), family.model.length);
         assert.equal(await scope.locator(".al-scroll-finish:visible").count(), 0, "the way on waits for the last section");
         while (!(await scope.locator(".al-scroll-finish").isVisible())) await scope.locator(".al-scroll-skip:visible").first().click();
         assert.equal(await scope.locator(".al-scroll-section:visible .al-step-check").count(), family.checks.filter(Boolean).length);
         if (family.id === "dihybrid") {
-          assert.match(await scope.locator(".al-scroll-section").nth(2).getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
+          assert.match(await scope.locator(".al-scroll-section").nth(1).getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
           // The full 16-box square is not drawn for the learner: the check is the build-it square.
           assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
           assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);

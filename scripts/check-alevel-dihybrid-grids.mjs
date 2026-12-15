@@ -32,8 +32,8 @@ try {
       assert.equal(await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.checks[4].kind), 'square');
       assert.equal(await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.checks.length), checks.length);
       for (let i = 0; i < checks.length; i++) {
-        // Sections are numbered from 1 because the big idea comes first.
-        const section = page.locator('.al-scroll-section').nth(i + 1);
+        // Sections follow the model: the first holds only the check of earlier learning.
+        const section = page.locator(".al-scroll-section").nth(i);
         await section.waitFor({ state: 'visible' });
         if (i === 3) {
           const figure = section.locator('figure.kc-visual');

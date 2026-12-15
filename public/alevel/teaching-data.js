@@ -255,6 +255,7 @@ window.ALevelTeachingFamilies = {
     ],
     // One long page: every section is visible, with its question directly underneath.
     scroll: true,
+    scrollLayout: 2,
     scrollHeading: "Learn it step by step",
     scrollFinish: "Go to the practice questions",
     model: [

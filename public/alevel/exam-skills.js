@@ -716,10 +716,14 @@
       // only control in a question is Check. A learner who is catching up can scroll
       // back to any section, and the space between sections keeps one idea per screen.
       block.classList.add("al-scroll-lesson");
+      // Saved answers are stored by question number. When a lesson's questions are
+      // reordered, old answers would land on the wrong questions, so start them afresh.
+      if (family.scrollLayout && state.stepLayout !== family.scrollLayout) {
+        state.stepChecks = {};
+        state.stepLayout = family.scrollLayout;
+        persist();
+      }
       block.replaceChildren(node("h2", family.scrollHeading || "Learn it step by step"));
-      const idea = node("section", null, "al-scroll-section al-scroll-idea");
-      idea.append(node("h3", "The big idea", "al-step-heading"), node("p", family.principle));
-      block.append(idea);
       const sections = [];
       // A section is shown once every earlier question has been answered, had its
       // answer shown, or been skipped, so the learner works through them in order.

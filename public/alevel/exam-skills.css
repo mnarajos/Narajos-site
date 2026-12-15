@@ -891,7 +891,7 @@ html:has(.al-revision, .al-completed-review[open]) {
 /* Keep the praise tick inline inside a step check (figure SVG rules would enlarge it). */
 .al-step-check .learning-feedback__icon { width: 1.9rem; height: 1.55rem; max-width: none; margin: 0 .22rem 0 0; display: inline-block; }
 /* Open worked example above a posed question: teaching, so it is as visible as the question. */
-.al-step-example { margin: 0 0 .9rem; padding: .7rem .85rem; border: 1px solid var(--line, #97aaa5); border-left: 4px solid var(--acc, #276a62); border-radius: .6rem; background: var(--paper, #fff); }
+.al-step-example { margin: 0 0 1.1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line, #97aaa5); }
 .al-step-example-title { margin: 0 0 .3rem; font-size: 1rem; }
 .al-step-example-question { margin: 0 0 .4rem; font-weight: 600; }
 .al-step-example ol { margin: .3rem 0 0; padding-left: 1.4rem; }
