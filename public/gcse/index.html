@@ -282,7 +282,9 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .question-help{margin-top:.25rem}.question-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
 .question-help summary::before{content:"▸";margin-right:.45rem}.question-help[open] summary::before{content:"▾"}
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.actions .help-hint:disabled{opacity:.65;cursor:default}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
+.actions .help-hint:disabled{opacity:.65;cursor:default}
+/* One tidy row: Check (or Try again) full width, then Hint, Reteach and Show answer side by side. */
+.actions:has(#hint){display:flex;flex-wrap:wrap;gap:.5rem}.actions:has(#hint)>#act,.actions:has(#hint)>#continue-help{flex:1 1 100%}.actions:has(#hint)>.help-hint{flex:1 1 0;min-width:6.5rem;padding-inline:.5rem;text-align:center}.actions:has(#hint)>[hidden]{display:none}.question-help .dkbtn{margin:.25rem 0 .25rem .4rem}.actions:has(.question-help[open]){position:static;background:none}
 
 .dcopts .dcsvg,.gopts .gsk{max-height:min(190px,24vh);width:auto;max-width:100%;margin:0 auto}
 .gopts.dcopts.wide .dcsvg{max-height:min(130px,15vh)}
@@ -4619,9 +4621,9 @@ function standardHint(q){
  return L&&L.c&&q.t==="mcq"?(q.hint||GENERAL_MCQ_HINT):"";
 }
 function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:GENERAL_MCQ_HINT];if(q.hint)parts.push(q.hint);return parts;}
-/* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs one checked attempt. */
+/* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs two wrong attempts. */
 function offerAnswer(cur){
- if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!cur.attempted))return;
+ if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!((cur.wrongs||0)>=2)))return;
  clearTimeout(window.__hintT);
  window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&!cur.answerRevealed&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},window.__ksNoSupportWait?0:Math.max(0,10000-(Date.now()-cur.hintAt)));
 }
@@ -7066,7 +7068,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>'+(learnPair?'<button type="button" class="help-hint" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button>':''):'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair&&!L.cur.supportStandard?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -7483,7 +7485,7 @@ function check(){
  if((!ok||helped)&&!isQC){if(L.slop)L.qcNext=true;else if(!L.qc)scheduleQC(q0);}
  if(L.slop&&!L.cur.accounted){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
  L.cur.accounted=true;
- L.cur.lastIncorrect=!ok&&!L.dk;L.cur.attempted=true;L.cur.tryAgain=null;L.phase="fb";
+ L.cur.lastIncorrect=!ok&&!L.dk;if(!ok&&!L.dk)L.cur.wrongs=(L.cur.wrongs||0)+1;L.cur.attempted=true;L.cur.tryAgain=null;L.phase="fb";
  window.SiteVocabulary?.setAssessment(f,L.cur.lastIncorrect?L.cur.vocabPolicy:{completed:true});
  if(!L.rvMode&&!L.cur.pastRecorded){(L.past=L.past||[]).push({q:q,q0:q0});L.cur.pastRecorded=true;}
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");

@@ -4981,9 +4981,9 @@ function hintWait(resume){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur
  // A deadline that expired while teaching was open is effective immediately on return.
  if(!update())me.hwI=setInterval(update,150);}
 /* Show answer must not become a crutch: it appears 10 s after Hint is used, with no countdown.
-   A multiple-choice question in a lesson also needs one checked attempt first. */
+   A multiple-choice question in a lesson also needs two wrong attempts first. */
 function idkGate(){var b=$("#idk"),me=L&&L.cur;if(!b||!me||!me.hintAt)return;
- if(me.q.t==="mcq"&&!L.slop&&!me.tries)return;
+ if(me.q.t==="mcq"&&!L.slop&&(me.tries||0)<2)return;
  clearTimeout(me.idkT);me.idkT=setTimeout(function(){if(L&&L.cur===me&&(L.phase==="q"||L.phase==="retry")&&document.body.contains(b))b.hidden=false;},Math.max(0,10000-(Date.now()-me.hintAt)));}
 /* Try again on a multiple-choice question: back to the question. The choice is kept, and each option already tried stays marked. */
 function retryQ(){var f=$("#qf");if(!f)return;
