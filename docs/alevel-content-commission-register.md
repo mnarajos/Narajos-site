@@ -1210,8 +1210,12 @@ it does not certify complete statement-level coverage.
 - Lipid absorption #678 merged as `073cfc3375c6a65e0bb0d0555ba4ea1311c223a8`
   after all final-head CI passed and a clean merge with current main. Adds five
   connected Challenge tasks and eight independently assignable book-work questions;
-  preserves existing teaching and ordinary revision. Production verification pending
-  at this checkpoint. This fills absorption evidence gaps, not every lipid objective.
+  preserves existing teaching and ordinary revision. Live five-task Challenge and
+  eight-question book-work checks passed at 320/1280 CSS pixels, including support,
+  retry/reload, keyboard table scrolling, scoped axe and checked/draft returns.
+  Narrow data and desktop assignment renders inspected. Cloudflare deployed descendant
+  `8ff33f257c71fadaf5de25419b6c1cf6b9dd5ab4` successfully. This fills absorption
+  evidence gaps, not every lipid objective.
 - Live browser checks use viewport emulation, not physical phones, and bypass the
   execution environment's proxy certificate error. No learner-effectiveness claim.
 
