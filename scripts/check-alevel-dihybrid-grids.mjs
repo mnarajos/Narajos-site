@@ -10,7 +10,7 @@ const expected = [
   ['RrYy', 'Rryy', 'rrYy', 'rryy']
 ];
 const checks = [
-  ['choice', 'RY', 'RrYy'], ['choice', 'RY', 'Rr'],
+  ['choice', 'RY', 'RrYy'], ['choice', 'Rr', 'RY'],
   ['number', '0.5', '0.25'], ['square', '', ''],
   ['choice', '1/4', '1/16']
 ];
