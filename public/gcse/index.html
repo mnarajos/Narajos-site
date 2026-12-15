@@ -28,9 +28,10 @@
 :root{--bg:#faf9f6;--card:#fff;--ink:#24323e;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--focus:#1f4fd1;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--focus:#9db9ff}}
 *{box-sizing:border-box}
-html{font-size:100%}
-html.big{font-size:118.75%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+/* Source Sans 3 looks smaller than Poppins at the same size, so the base is 17px (and the larger-text setting keeps its ratio). */
+html{font-size:106.25%}
+html.big{font-size:126.25%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -74,7 +75,7 @@ a.topic:hover{border-color:var(--acc)}
 .topic.soon{background:transparent;border-style:dashed}
 .topic.soon .code{color:var(--muted)}
 .continue{margin:1rem 0}
-.stage h2{font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:1.5rem 0 .5rem}
+.stage h2{font-size:1.05rem;font-weight:600;color:var(--ink);margin:1.5rem 0 .5rem}
 .concept{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:.85rem 1rem}
 .concept.mastered{border-left-color:var(--good)}
 .concept.locked{background:transparent;border-style:dashed;border-left:6px solid var(--line)}
@@ -368,7 +369,7 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 @media (prefers-reduced-motion:reduce){.btn,.btn:active{transition:none;transform:none}}
 
 /* Resources panel */
-.qtop{gap:.5rem}.resbtn{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid var(--line);border-bottom-width:4px;border-radius:22px;background:var(--card);color:var(--acc);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.qtop{gap:.5rem}.resbtn{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--acc);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}.resbtn-icon{width:44px;padding:0;justify-content:center;color:var(--muted)}.resbtn:hover,.resbtn:focus-visible{border-color:var(--acc);color:var(--acc)}
 .resbtn+.hintic{margin-left:0}
 dialog.resdlg{width:min(96vw,980px);max-height:90vh;padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 dialog.resdlg::backdrop{background:rgba(0,0,0,.45)}
@@ -4362,7 +4363,7 @@ function openRes(kind){var d=$("#resdlg");if(!d){d=document.createElement("dialo
  $("#resclose").onclick=function(){d.close();};
  d.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".pt-cell"):null;if(b){var el=PTZ[+b.dataset.z];$("#pt-zoom").innerHTML=ptTile(el,true)+'<p>'+el[2]+': atomic number '+el[0]+', relative atomic mass '+el[3]+(ptGroup(el)!==null?', Group '+ptGroup(el):', transition metal')+', Period '+el[4]+'.</p>';}});
  if(d.showModal)d.showModal();else d.setAttribute("open","");}
-function resBtn(q){var k=resKind(q);return k?'<button type="button" class="resbtn" id="resbtn" data-k="'+k+'" aria-label="Resources: '+(k==="pt"?"periodic table":"physics equations")+'" title="Resources"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>'+(k==="pt"?"Periodic table":"Equations")+'</span></button>':'';}
+function resBtn(q){var k=resKind(q);if(!k)return '';/* The periodic table is a small icon button so it does not compete with the question; its name is given to screen readers and on hover. Equations keeps its word. */if(k==="pt")return '<button type="button" class="resbtn resbtn-icon" id="resbtn" data-k="pt" aria-label="Periodic table" title="Periodic table"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="1.7" y="6.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="6.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="7.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="10.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="7.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="10.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="15.3" width="2.4" height="2.4" rx=".4"/></svg></button>';return '<button type="button" class="resbtn" id="resbtn" data-k="'+k+'" aria-label="Resources: physics equations" title="Resources"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Equations</span></button>';}
 
 /* ---------- Electron and dot-and-cross diagrams (15 November) ----------
    Atom/ion spec: {k:"atom",sym:"Na",sh:["xx","xxxxxxxx","x"],br:1,ch:"+"}  (x = cross, o = dot)
@@ -6864,7 +6865,7 @@ function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
+ var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
  var path="#topic-"+t;
  /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
     one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
@@ -6874,7 +6875,7 @@ function showTopic(t,focus,route="learn"){
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");
    if(pp?.ctx)h+='<p><a href="#lesson-'+pp.ctx.join("-")+'">Unfamiliar questions from '+esc(pp.name)+'</a></p>';
-   return render(h,focus);
+   {render(h,focus);return mountStudyFinder();}
  }
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
  var concepts=availList(t),secondary=concepts.filter(examTechnique);
@@ -6925,6 +6926,7 @@ function showTopic(t,focus,route="learn"){
  }
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
+ mountStudyFinder();
 }
 
 document.addEventListener("click",function(e){
