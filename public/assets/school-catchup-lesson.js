@@ -4,12 +4,18 @@ import { createWritingPractice, year9Writing } from "./school-catchup-writing.js
 import { year9 } from "./school-catchup-year9.js";
 import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js";
 import { gcseCatchup } from "./gcse-catchup-data.js";
+import { schoolTakeHomeBox } from "./school-take-home.js";
+import { gcseLearnText } from "./gcse-learn-text.js";
+import { gcseLearnPhotos } from "./gcse-learn-photos.js";
+import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
+import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
+const genericLearn = params.get("generic") === "1";
 // These reviewed connections reuse existing teaching. Keep the original
 // year-based URLs and progress keys; GCSE context changes navigation only.
 const gcsePairs = {
@@ -62,6 +68,26 @@ function routeLink(label, href) {
   return node;
 }
 
+/* Lesson hub: a GCSE Learn lesson shows its lesson's required practical and maths skills in a "More:" line under the
+   tabs. The lesson is the one whose box the student opened on the topic page (kept for the visit), or, for a starter
+   lesson, the lesson named in the address. */
+function gcseHubMore(routes) {
+  const hub = window.GcseLessonExtras;
+  if (!hub || params.get("from") !== "gcse") return;
+  for (const link of routes.querySelectorAll("a")) {
+    const label = link.firstChild?.textContent.trim().toLowerCase();
+    if (["learn", "revise", "challenge"].includes(label)) link.dataset.routeIcon = label;
+  }
+  let lesson = genericLearn ? id : "";
+  try {
+    const opened = JSON.parse(sessionStorage.getItem("gcse-hub-lesson") || "null");
+    if (opened && opened.href && new URL(opened.href, location.origin).searchParams.get("topic") === id) lesson = opened.lesson;
+  } catch (error) {}
+  if (!lesson || (params.get("route") && params.get("route") !== "learn")) return;
+  const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash));
+  if (html) routes.insertAdjacentHTML("afterend", html);
+}
+
 function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
@@ -86,6 +112,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
     routes.append(link);
   }
   heading.after(routes);
+  gcseHubMore(routes);
   if (mode === "learn") {
     if (pair?.scope) routes.after(textElement("p", pair.scope));
     return true;
@@ -119,10 +146,142 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   return false;
 }
 
+function mountGenericLearn() {
+  if (!genericLearn) return false;
+  const title = params.get("title") || "GCSE science lesson";
+  const code = params.get("code") || "GCSE";
+  document.body.dataset.sci = (code[0] || "").toLowerCase();
+  const heading = document.querySelector("h1");
+  heading.textContent = title;
+  document.title = code + " · " + title + " | Narajos";
+  document.querySelector("[data-lesson-breadcrumb]").textContent = title;
+  const host = document.querySelector("[data-catchup-lesson]");
+  host.replaceChildren();
+  const routes = document.createElement("nav"); routes.className = "learning-routes"; routes.setAttribute("aria-label", "Learning routes");
+  const learn = document.createElement("a"); learn.href = location.pathname + location.search; learn.textContent = "Learn"; learn.setAttribute("aria-current", "page");
+  const revise = document.createElement("a"); revise.href = window.GcseTierJourney.courseHref("#lesson-" + id); revise.textContent = "Revise";
+  routes.append(learn, revise); heading.after(routes);
+  gcseHubMore(routes);
+  const specFocus = {
+    B: "the relevant AQA GCSE Biology subject content and required vocabulary",
+    C: "the relevant AQA GCSE Chemistry subject content, equations and practical contexts",
+    P: "the relevant AQA GCSE Physics subject content, relationships and units"
+  }[code[0]] || "the relevant GCSE Science specification";
+  const card = document.createElement("section"); card.className = "practice-card";
+  const written = Object.hasOwn(gcseLearnText, id) ? gcseLearnText[id] : null;
+  if (written) {
+    // Written text for this lesson. Diagrams and checks are still to be added.
+    // The glossary reads the topic from the school code, such as B1 or P5.
+    const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
+    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
+    const bank = Object.hasOwn(gcseLearnQuestions, id) ? gcseLearnQuestions[id] : null;
+    if (bank) {
+      // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
+      const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
+      const status = textElement("p", "Learn"); status.className = "route-status";
+      const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
+      model.append(status, textElement("h2", "Key idea"), idea);
+      const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
+      host.append(model);
+      mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
+      const end = model.querySelector(".school-completion");
+      if (written.watch) end.before(textElement("h2", "Watch out"), textElement("p", written.watch));
+      const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
+      if (takeHome) end.before(takeHome);
+      return true;
+    }
+    card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
+    card.firstChild.className = "route-status";
+    written.parts.forEach(([heading, paragraph], index) => {
+      card.append(textElement("h2", heading), textElement("p", paragraph));
+      if (picture && picture.after === index) { const figure = photo(picture.id, picture.title, picture.note); figure.style.marginBottom = "1.5rem"; card.append(figure); }
+    });
+    if (written.watch) card.append(textElement("h2", "Watch out"), textElement("p", written.watch));
+    const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
+    if (takeHome) card.append(takeHome);
+    const note = textElement("p", "Diagrams and questions for this lesson are still to be added. The matching Revise route has questions on this lesson.");
+    note.className = "support-note";
+    card.append(note);
+    host.append(card);
+    return true;
+  }
+  card.innerHTML = '<p class="route-status">Learn · unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
+  const takeHome = schoolTakeHomeBox("__generic__", [
+    "This is an unfinished Learn draft for the GCSE specification area shown above.",
+    "Use the lesson title and the matching Revise route to identify the required terms, relationships and examples.",
+    "Future updates will add fuller teaching, visuals and checks while keeping this page as the stable Learn entry point."
+  ]);
+  if (takeHome) card.append(takeHome);
+  const note = document.createElement("p"); note.className = "support-note"; note.textContent = "This page is deliberately marked unfinished so future improvements are easy to identify."; card.append(note); host.append(card); return true;
+}
+
+/* Diagram practice that belongs to one lesson. It sits at the end of the lesson, before the onward links, and is not
+   shown on a topic page. The values are the activity ids in diagram-practice-data.js. */
+const lessonActivities = {
+  "salt-electrolysis": "electrolysis",
+  "inheritance-cross": "inheritance",
+  "current-potential-difference": "iv-circuit",
+  "b2-ptissues": "leaf",
+  "c1-mixtures": "distillation",
+  "c1-shells": "dotx"
+};
+
+function mountLessonActivity() {
+  const activity = Object.hasOwn(lessonActivities, id) ? lessonActivities[id] : "";
+  const route = params.get("route");
+  if (!activity || (route && route !== "learn") || params.get("returnToQuestion") === "1") return;
+  const host = document.querySelector("[data-catchup-lesson]");
+  if (!host || !window.customElements) return;
+  if (activity === "dotx") { mountDotCross(host); return; }
+  if (!document.querySelector('script[src="/assets/diagram-practice.js"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/assets/diagram-practice.css";
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "/assets/diagram-practice.js";
+    document.head.append(css, script);
+  }
+  const section = document.createElement("section");
+  section.className = "lesson-activity";
+  section.id = "activity-" + activity;
+  const practice = document.createElement("diagram-practice");
+  practice.setAttribute("topic", activity);
+  section.append(practice);
+  const end = host.querySelector(".school-completion");
+  if (end) end.before(section); else host.append(section);
+  if (location.hash === "#" + section.id) section.scrollIntoView({block: "start"});
+}
+
+/* The dot and cross builder is the course's own (shared in /gcse/dotx.js), with a small host for a lesson page. */
+function mountDotCross(host) {
+  const section = document.createElement("section");
+  section.className = "lesson-activity lesson-dotx";
+  section.id = "activity-dotx";
+  const end = host.querySelector(".school-completion");
+  if (end) end.before(section); else host.append(section);
+  const load = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src; script.onload = resolve; script.onerror = reject;
+    document.head.append(script);
+  });
+  for (const href of ["/gcse/dotx.css", "/assets/school-catchup-dotx.css"]) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = href; document.head.append(css);
+  }
+  load("/gcse/dotx.js").then(() => load("/assets/school-catchup-dotx.js")).then(() => {
+    window.GcseLessonDotX.mount(section);
+    if (location.hash === "#" + section.id) section.scrollIntoView({block: "start"});
+  }).catch(() => section.remove());
+}
+
 function loadLesson() {
+  if (mountGenericLearn()) { mountLessonActivity(); return; }
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
+  // The course skin takes its subject colour from the lesson's topic code (B, C or P).
+  if (/^[BCP]/.test(lesson.code || "")) document.body.dataset.sci = lesson.code[0].toLowerCase();
   const back = senior && params.get("year") === "11" && [ "B5", "C4" ].includes(lesson.code) ? 11 : lesson.year;
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   const canonical = new URL(canonicalLink.href);
@@ -196,6 +355,8 @@ function loadLesson() {
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
+  const takeHome = schoolTakeHomeBox(id);
+  if (takeHome) model.append(takeHome);
   if (!senior) model.append(idea);
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
   model.append(...openingAnimations(id));
@@ -345,6 +506,7 @@ function loadLesson() {
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
+  mountLessonActivity();
 }
 
 loadLesson();

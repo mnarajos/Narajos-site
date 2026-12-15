@@ -850,7 +850,7 @@ function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm
  const issue=!r.live&&gLine!=="none"?calibrationIssue(r,gLine,gY):"";$("#gnote").textContent=(cr.status==="measuring"&&!r.live?"A new run is being measured; this graph remains linked to the current question. ":"")+(issue?issue+" Concentrations are withheld. ":gLine==="dots"?"Joined points can follow measurement noise; check the trend. ":"")+(r.live?"Plotting as each reading comes in. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(gLine==="none"?"Choose a line to draw through the standards.":gl?"Construction lines are switched off for this task: read the graph yourself.":guides?"Construction lines go across from each sample's reading to your line, then down to the concentration axis.":"Turn on construction lines to read each sample off your line.");}
 const GCTRL=[["gline","Line through the standards",[["none","No line"],["curve","Curve of best fit"],["straight","Straight line of best fit"],["dots","Join the points"]]],["gy","Plot",[["A","Absorbance"],["T","% transmission"]]]];
 $("#gctrls").innerHTML=GCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${(k==="gline"?gLine:gY)===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;gDraw();renderResults();save();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;const at=activeTask();if(at&&at.type==="control"){ST.graphPick=ST.graphPick||{};ST.graphPick[at.id]={line:gLine,axis:gY};}gDraw();renderResults();save();});
 $("#gguide").onclick=()=>{guides=!guides;renderTasks();};
 
 /* ---------- results ---------- */
@@ -1105,12 +1105,12 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?taskRun(t):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -1125,7 +1125,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+hintBtn(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
   h+=`<div class="crit"><p><b>Self-review (not marked automatically).</b> Tick each point you made.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Edit answer</button>`;
   if(res)return h+`<p class="spec">Review complete. You identified ${res.slice(5)} points in your answer.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -1149,7 +1149,7 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict"||at.type==="control"||at.type==="run")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.line&&at.id!==shownFor&&gLine!==at.line){gLine=at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
+ if(at&&at.line&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];gLine=saved?saved.line:at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
  const wantY=at&&(at.gy||(at.read?"A":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
  shownFor=at&&at.id;const lockedGraph=!!(at&&at.read&&tr);$$("#gctrls input").forEach(i=>i.disabled=lockedGraph);const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
@@ -1203,7 +1203,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
-  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
   if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
   renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
@@ -1254,10 +1254,12 @@ const SECTIONS=[
   res:r=>`absorbance rose from 0.00 to ${f2(sA(r,10))}: by ${f2(sA(r,2))} from 0 to 2 mmol dm⁻³, but by only ${f2(sA(r,10)-sA(r,8))} from 8 to 10.`,
   because:"Hot glucose reduces blue Cu²⁺ to copper(I), which forms a red-brown precipitate. More glucose makes more precipitate, which blocks more light. The simulated response is nonlinear; at high concentrations the limited reagent also restricts the response. A curve flattening alone does not prove which effect caused it."},
  {id:"c4",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
+  hint:"Which conditions apart from glucose concentration could affect the reaction or the reading?",
   q:"Which must be the same for every standard and every urine sample? Select all that apply.",
   opts:[{t:"Volume of sample (2 cm³)",ok:true,fb:"Less sample means less glucose."},{t:"Volume of Benedict's (2 cm³)",ok:true,fb:"More Benedict's means more Cu²⁺."},{t:"Water bath temperature",ok:true,fb:"Temperature changes how much reacts in the time."},{t:"Heating time",ok:true,fb:"Less time, less reaction."},{t:"Shaking and time before reading",ok:true,fb:"The precipitate settles."},{t:"Filter",ok:true,fb:"Absorbance depends on the wavelength."},{t:"Glucose concentration",ok:false,fb:"That is the independent variable: it must differ."},{t:"Colour after heating",ok:false,fb:"The colour is what you are measuring."}],
   why:"Keeping these conditions matched helps make the sample readings comparable with the standards. Random variation and other reducing sugars can still affect a reading."},
  {id:"c5",type:"control",m:"lab",need:N({}),filt:full,line:"none",title:"Choose the line",skill:"Choose a suitable line for a calibration graph",missing:"You need a run with the AQA set-up.",
+  hint:"Does the pattern follow a constant rate of change across the whole range?",
   q:"Under the graph, choose the line for your calibration graph, then press Check.",get:()=>gLine,ok:"curve",
   fb:{none:"Choose a line under the graph first.",straight:"A straight line misses the pattern: your points curve, so the line runs above some points and below others.",dots:"Joining the points copies every small error in the readings. A line of best fit shows the trend."},
   why:"Your points curve, so a smooth curve of best fit shows the trend without following every small error."},
@@ -1438,29 +1440,38 @@ const SECTIONS=[
 /* ---------------- Apply: no runs needed ---------------- */
 {id:"apply",area:"apply",name:"Unfamiliar data and methods",model:"lab",help:false,intro:"New graphs, methods and plans, with less support. No simulation runs are needed.",tasks:[
  {id:"a1",type:"num",panel:{diag:"cent"},title:"Supernatant readings",skill:"Read an unfamiliar calibration graph",unit:"mmol dm⁻³",tol:.2,
+  hint:"Find the sample’s absorbance on the vertical axis. How can the line give a concentration?",
   v:[{q:"Use the calibration line to find the glucose concentration of sample S. 1 decimal place.",ans:()=>Math.round(readOff(DCENT,.42,"straight","A")*10)/10,errs:()=>[[10-Math.round(readOff(DCENT,.42,"straight","A")*10)/10,"Absorbance falls as concentration rises on this graph."]],why:()=>`About ${readOff(DCENT,.42,"straight","A").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a2",type:"mcq",panel:{diag:"cent"},title:"Why centrifuge?",skill:"Explain a method variant",
+  hint:"What does spinning separate, and what could suspended particles do to light?",
   v:[{q:"Why did the student centrifuge the tubes and measure the supernatant?",opts:[K("To remove precipitate that would scatter the light"),O("To mix the precipitate evenly through the liquid","Centrifuging separates; it does not mix."),O("To speed up the reaction with the glucose","The reaction happened in the water bath."),O("To cool the tubes down before they are read","That is not what a centrifuge does.")],
     why:"Centrifuging packs the precipitate at the bottom, so the reading of the clear supernatant measures the remaining blue Cu²⁺ without interference from suspended precipitate."}]},
  {id:"a3",type:"num",panel:{diag:"trans"},title:"Reading % transmission",skill:"Read a calibration curve plotted as % transmission",unit:"mmol dm⁻³",tol:.4,
+  hint:"Find the sample’s transmission on the vertical axis. How can the curve give a concentration?",
   v:[{q:"Sample W has 50% transmission. Use the curve to find its glucose concentration. 1 decimal place.",ans:()=>Math.round(readOff(DTRANS,DTRANS.unk[0].A,"curve","T")*10)/10,errs:()=>[],why:()=>`About ${readOff(DTRANS,DTRANS.unk[0].A,"curve","T").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a4",type:"multi",panel:{diag:"flawed"},title:"Diagnose a method",skill:"Identify errors in an unfamiliar method",
+  hint:"Compare how standards and samples are handled, and consider what might change a reading.",
   q:"Which steps would make the urine results unreliable? Select all that apply.",
   opts:[{t:"Different volumes of Benedict's for urine and standards",ok:true,fb:"Different amounts of Cu²⁺."},{t:"Urine tubes heated for 2 minutes less",ok:true,fb:"Less reaction than the standards had."},{t:"Holding cuvettes by the clear sides",ok:true,fb:"Fingerprints scatter light."},{t:"Leaving the urine tubes to stand for 30 minutes",ok:true,fb:"The precipitate settles."},{t:"Zeroing with the heated 0 mmol dm⁻³ tube",ok:false,fb:"That is the AQA handbook's blank."},{t:"Using a 600 nm filter",ok:false,fb:"The handbook's filter for qualitative Benedict's."}],
   why:"Four steps treat the urine differently from the standards, or add error to the readings."},
  {id:"a5",type:"num",title:"Another serial dilution",skill:"Calculate concentrations in an unfamiliar serial dilution",unit:"mmol dm⁻³",tol:.0011,
+  hint:"What happens to the concentration at each 1-in-10 step, and how many steps are there?",
   v:[{q:"A 20 mmol dm⁻³ stock is diluted 1 in 10 three times in a row. What is the final concentration?",ans:()=>.02,errs:()=>[[.2,"That is after 2 steps."],[2,"That is after 1 step."],[6.67,"Each step divides by 10."]],why:()=>"20 → 2 → 0.2 → 0.02 mmol dm⁻³."}]},
  {id:"a6",type:"mcq",title:"Glucose in urine",skill:"Link the practical to kidney function",
+  hint:"What normally happens to glucose in the filtrate, and could that process have a limit?",
   v:[{q:"Why can the urine of a person with untreated diabetes contain glucose?",opts:[K("Filtrate glucose exceeds what PCT carriers can reabsorb"),O("Glucose molecules are too large to pass into the filtrate","Glucose is small enough to be filtered."),O("Insulin is needed to filter glucose out of the blood","Filtration does not need insulin."),O("The loop of Henle secretes extra glucose","Glucose is normally all reabsorbed in the PCT.")],
     why:"Blood glucose is so high that the co-transport proteins in the proximal convoluted tubule are saturated, so some glucose stays in the filtrate."}]},
  {id:"a7",type:"mcq",title:"A different test",skill:"Apply the idea of a reagent blank to a new context",
+  hint:"What components are present in standards besides the substance being measured?",
   v:[{q:"Biuret reagent and a colorimeter are used to find the protein concentration in urine. Which blank cancels the reagent's own colour?",opts:[K("Water plus biuret reagent, treated like the standards"),O("Distilled water on its own, in a clean and dry cuvette","Water does not cancel the reagent's colour; that is included in every reading, though a calibration can still work if all readings share it."),O("The most concentrated of the protein standards","That would make the standards read below zero; it is not a reference for protein-free solution."),O("An empty cuvette, with no liquid in it at all","Air is not like the samples, and it cancels nothing.")],
     why:"A reagent blank (water plus biuret, treated like the standards) cancels the reagent's own colour, as the heated 0 tube does for Benedict's. Distilled water is a different reference: it leaves the reagent's colour in every reading."}]},
  {id:"a8",type:"multi",title:"Plan an investigation",skill:"Plan a reliable calibration for an unfamiliar sample",
+  hint:"How could the sample be brought within the standards, and how would the result be converted back?",
   q:"A sample is expected to contain 20 to 40 mmol dm⁻³ glucose. Which steps belong in a reliable plan? Select all that apply.",
   opts:[{t:"Dilute the sample 1 in 4 as a first attempt",ok:true,fb:"20 to 40 should become 5 to 10; check the reading really is within the standards."},{t:"Treat the diluted sample exactly like the standards",ok:true,fb:"Same volumes, heating and reading."},{t:"Check the diluted reading is within the standards, then multiply by the dilution factor",ok:true,fb:"Converts back to the original sample, once you know the reading can be trusted."},{t:"Repeat the test and use a mean",ok:true,fb:"Repeats reduce the effect of random error."},{t:"Make standards up to 40 from the 10 mmol dm⁻³ stock",ok:false,fb:"Dilution cannot make anything above 10."},{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],
   why:"Dilute into range, treat identically, convert back and repeat."},
  {id:"a9",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion drawn from calibration data",
+  hint:"What does this urine test measure, and what else affects how confidently it can support a diagnosis?",
   q:"In a hypothetical case, a student uses qualitative Benedict's to estimate a urine sample at 7.0 mmol dm⁻³. The calibration curve flattens at higher concentrations. The student concludes that the person has diabetes. Evaluate this conclusion.",
   crit:[{t:"Glucose in urine may be consistent with diabetes, but there are other possible causes"},{t:"It is one sample: repeat it"},{t:"The reading is uncertain (the curve is flatter here; method errors)"},{t:"Benedict’s also responds to other reducing sugars"},{t:"Diagnosis needs further tests, such as blood glucose"}],
   model:"Glucose in urine may be consistent with diabetes but can have other causes, so it warrants further investigation rather than a diagnosis. Benedict’s also detects other reducing sugars. It is one sample, and the reading is uncertain because the curve is flatter at higher concentrations and the method has errors. Repeats and further tests, such as blood glucose measurements, would be needed before diagnosing diabetes."}]}];
