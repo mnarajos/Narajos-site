@@ -5670,3 +5670,17 @@ Linkage verification extension: inspected all four link/1–4 figure/caption ren
 
 
 Link/2 assessment-context verification: at320/1280 on the same current-main rehearsal, opened normal linkage lesson and stepped to Crossing over using Enter. Selected wrong AB/ab using keyboard Space; checked via Enter, verified feedback says those are non-recombinant and programmatic focus reaches the status. Selected Ab/aB and retried with Enter; verified scientific explanation, then Previous step / Next step restores the correct selection and feedback. No page horizontal overflow. Inspected complete320px wrong and returned-correct panels including surrounding explanation, still, simplified-model limitation, question, controls and visible focus. No new static fix required and no answers added before assessment. Desktop journey assertions passed; its full feedback panel was captured but not independently visually inspected. This closes the representative link/2 checked-feedback/step-return limitation only, not other step questions, topic-return/reteach, native zoom or manual assistive-technology testing. Source and simulation behaviour unchanged.
+
+
+### Current epistasis stepped stills — selective reconciliation
+
+Main96db790d, actual `/alevel/#catchup-a7-epistasis` → Start step by step; shared `public/alevel/catchup-guided-figures.js` epi family, mapped by `teaching-data.js` a7epistasis. Read rendered explanations and associated questions while traversing steps0–6 at320/1280; inspected each of four distinct figure/caption sources at both widths. epi/0 is reused in steps1/2 and reviewed once. No code modification.
+
+| Source / teaching purpose | Finding / outcome |
+| --- | --- |
+| epi/0, two-gene pathway | Reviewed — no change in these contexts. Colourless→pigment arrow is labelled enzyme from E; gene B branch directly labels black B_ / brown bb; ee consequence explicitly stated. This is the lesson's simplified conditional pathway, not a verified species-specific molecular mechanism. No unsupported molecular detail added. |
+| epi/1, four expected genotype classes | Reviewed — no change in these contexts.9/3/3/1 proportions and E_B_,E_bb,eeB_,eebb are readable; caption specifies unlinked genes. Preserve question marks instead of phenotype labels because identifying the black class is the accompanying question. |
+| epi/2, recessive masking | Reviewed — no change in these contexts. Both ee classes labelled white, bracket joins3+1=4; black/brown/white labels make essential distinctions independent of colour. Result9:3:4 agrees with stated model. |
+| epi/3, dominant masking | Reviewed — no change in these contexts. Bracket joins W_Y_ and W_yy classes9+3=12; wwY_ yellow and wwyy green directly labelled. Result12:3:1 agrees with stated W-masking model. |
+
+GIF recommendation: retain these labelled comparisons as stills; no evident motion-dependent teaching gap in the inspected ratio/pathway questions. Do not convert to animation merely for novelty. Review does not validate a particular real animal's pigment mechanism; broader replacement with named-species anatomy or molecular detail would need subject judgement and coordinated lesson changes. Verification limits: these are normal light phone/desktop rendered states, not checked feedback/reteach returns, dark/tablet/native zoom/manual screen reader or every reuse. Existing deferred records and assessment demand retained. Current saved fix PR browser gates remain queued/running; no merger bypass or production claim.
