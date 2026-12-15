@@ -226,3 +226,5 @@ Revise opens questions directly, including passages and practical/Exam Skills qu
 ### A-level paper-dependent topic browsing
 
 Paper 1, Paper 2 and direct topic entry show content lessons first, with Exam technique and Skills practice below in disclosures. Paper 3 topic entry shows the existing mixed/application and passage activities and skills openly, with Content knowledge in a disclosure. Paper scope is shareable (`#topic-a2?paper=p3`); these are different entrances to the same maintained activities and progress. These activities are available to everyone and are not described as compulsory. Remove legacy Stretch badges from mixed-context/passage/exam-trap catalogue entries; retain the assessed demand and all existing direct links. Do not replace existing coherent Challenge provision simply to reuse a supplementary set.
+
+- **Shared builders.** The dot and cross builder lives in `public/gcse/dotx.js` and `dotx.css`. The course's Skills practice page and the Electronic structure lesson both use it; the lesson's small host is `public/assets/school-catchup-dotx.js`. Change the builder once, in the shared file.
