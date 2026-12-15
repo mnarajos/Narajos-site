@@ -161,10 +161,10 @@ export const gcseLearnQuestionsP6 = {
    ["A rough, dark surface", "That absorbs the most."]]
  },
  "p6-emprops": {
-  prior: ["What can happen to a wave at a boundary?", "Reflected, absorbed or transmitted", "What happens depends on the wavelength and the substance.",
-   ["It is reflected straight back", "It can also be absorbed or transmitted."],
-   ["It is absorbed and the wave ends", "It can also be reflected or transmitted."],
-   ["It is transmitted unchanged", "A wave can also be reflected or absorbed."]],
+  prior: ["Which of these is an electromagnetic wave?", "Visible light", "Visible light is part of the electromagnetic spectrum and can travel through a vacuum.",
+   ["Sound", "Sound is a mechanical wave that needs particles to travel through."],
+   ["Ultrasound", "Ultrasound is a sound wave with a frequency too high to hear. It is not electromagnetic."],
+   ["Ripples on water", "Ripples on water are a mechanical wave that needs the water to travel through."]],
   parts: [
    ["What decides what happens to a wave at a surface?", "The wavelength and the substance", "Both affect whether it is reflected, absorbed or transmitted.",
     ["The colour of the room", "That does not decide it."],

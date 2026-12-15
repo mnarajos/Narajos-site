@@ -1,10 +1,10 @@
 // Questions for the written GCSE Learn lessons, C6 Rates and equilibrium, C7 Organic chemistry and C8 Chemical analysis. See gcse-learn-questions.js for the format.
 export const gcseLearnQuestionsC6 = {
  "c6-rate": {
-  prior: ["What does the rate of a reaction tell you?", "How fast reactants are used up or products are made", "The rate shows how quickly the amount of a reactant or product changes.",
-   ["How much energy the reaction releases", "That is the energy change, not the rate."],
-   ["How many products the reaction makes in total", "The total amount of product is the yield, not the rate."],
-   ["Whether the reaction is reversible", "Reversibility is a different feature of a reaction."]],
+  prior: ["Magnesium reacts with hydrochloric acid in an open flask on a balance, and the mass goes down. Why?", "A gas escapes from the flask", "The reaction makes hydrogen gas, which escapes from the open flask, so the mass on the balance goes down.",
+   ["Some of the magnesium is destroyed", "Atoms are never destroyed in a chemical reaction. The magnesium forms a new substance."],
+   ["The acid evaporates away", "The acid does not evaporate away. The mass goes down because the reaction makes a gas."],
+   ["Heat leaving the flask takes mass with it", "Energy released as heat does not change the mass in a way that a balance can measure."]],
   parts: [
    ["Which is the correct equation for the mean rate of reaction?", "Quantity of product formed ÷ time taken", "The mean rate is the quantity of reactant used, or of product formed, divided by the time taken.",
     ["Time taken ÷ quantity of product formed", "This is upside down."],
@@ -53,10 +53,10 @@ export const gcseLearnQuestionsC6 = {
    ["Add that the catalyst changes the products", "A catalyst does not change the products."]]
  },
  "c6-collision": {
-  prior: ["Which of these does a reaction need before it can happen?", "Particles that collide", "Particles must collide for a reaction to happen.",
-   ["Particles that are all the same", "Reacting particles are usually different."],
-   ["Particles that are very large", "The size of the particles is not the main requirement."],
-   ["Particles that stay still", "Particles are always moving."]],
+  prior: ["What happens to the speed of particles when a substance is heated?", "They move faster", "Heating gives the particles more kinetic energy, so they move faster.",
+   ["They move slower", "Heating gives the particles more energy, so they move faster, not slower."],
+   ["Their speed stays the same", "Particles gain kinetic energy when they are heated, so their speed changes."],
+   ["They get bigger", "Particles do not change size. It is their speed that increases."]],
   parts: [
    ["What is a successful collision?", "A collision with at least the activation energy", "A collision is successful when the particles have enough energy to react.",
     ["Any collision between two particles", "Many collisions do not have enough energy to react."],
@@ -101,10 +101,10 @@ export const gcseLearnQuestionsC6 = {
    ["The mass of catalyst, which doubles", "A catalyst is not made or used up, so its mass stays the same."]]
  },
  "c6-reversible": {
-  prior: ["What is a closed system?", "One where nothing can get in or out", "In a closed system, no substances enter or leave.",
-   ["One where only heat can get in", "In a closed system, neither substances nor particles can enter or leave."],
-   ["One that has no reactions inside it", "Reactions can happen in a closed system."],
-   ["One where the reaction has stopped", "A closed system describes the container, not the reaction."]],
+  prior: ["A reaction transfers energy from the surroundings to the reacting chemicals. What type of reaction is it?", "Endothermic", "An endothermic reaction takes in energy from the surroundings, so the surroundings get colder.",
+   ["Exothermic", "An exothermic reaction transfers energy to the surroundings, not from them."],
+   ["Combustion", "Combustion is burning in oxygen, which transfers energy to the surroundings."],
+   ["Reversible", "A reaction can be reversible whatever its energy change. This question is about the energy transfer."]],
   parts: [
    ["Which symbol shows that a reaction is reversible?", "⇌", "The symbol ⇌ shows the forward and reverse reactions.",
     ["→", "A single arrow shows a reaction that goes one way."],
