@@ -164,7 +164,7 @@ export const gcseLearnQuestionsP6 = {
   prior: ["Which of these is an electromagnetic wave?", "Visible light", "Visible light is part of the electromagnetic spectrum and can travel through a vacuum.",
    ["Sound", "Sound is a mechanical wave that needs particles to travel through."],
    ["Ultrasound", "Ultrasound is a sound wave with a frequency too high to hear. It is not electromagnetic."],
-   ["Ripples on water", "Ripples on water are a mechanical wave that needs the water to travel through."]],
+   ["Electric current", "An electric current is a flow of charge, not a wave."]],
   parts: [
    ["What decides what happens to a wave at a surface?", "The wavelength and the substance", "Both affect whether it is reflected, absorbed or transmitted.",
     ["The colour of the room", "That does not decide it."],

@@ -2,9 +2,9 @@
 export const gcseLearnQuestionsC6 = {
  "c6-rate": {
   prior: ["Magnesium reacts with hydrochloric acid in an open flask on a balance, and the mass goes down. Why?", "A gas escapes from the flask", "The reaction makes hydrogen gas, which escapes from the open flask, so the mass on the balance goes down.",
-   ["Some of the magnesium is destroyed", "Atoms are never destroyed in a chemical reaction. The magnesium forms a new substance."],
-   ["The acid evaporates away", "The acid does not evaporate away. The mass goes down because the reaction makes a gas."],
-   ["Heat leaving the flask takes mass with it", "Energy released as heat does not change the mass in a way that a balance can measure."]],
+   ["The acid is neutralised", "Neutralised acid would still be in the flask. The mass goes down because a gas escapes."],
+   ["The magnesium atoms are destroyed", "Atoms are never destroyed in a chemical reaction. They rearrange to make new substances."],
+   ["Some water evaporates away", "A little water might evaporate, but that does not explain the mass change. The reaction makes a gas, which escapes."]],
   parts: [
    ["Which is the correct equation for the mean rate of reaction?", "Quantity of product formed ÷ time taken", "The mean rate is the quantity of reactant used, or of product formed, divided by the time taken.",
     ["Time taken ÷ quantity of product formed", "This is upside down."],
@@ -56,7 +56,7 @@ export const gcseLearnQuestionsC6 = {
   prior: ["What happens to the speed of particles when a substance is heated?", "They move faster", "Heating gives the particles more kinetic energy, so they move faster.",
    ["They move slower", "Heating gives the particles more energy, so they move faster, not slower."],
    ["Their speed stays the same", "Particles gain kinetic energy when they are heated, so their speed changes."],
-   ["They get bigger", "Particles do not change size. It is their speed that increases."]],
+   ["They collide less often", "Faster particles collide more often, not less often."]],
   parts: [
    ["What is a successful collision?", "A collision with at least the activation energy", "A collision is successful when the particles have enough energy to react.",
     ["Any collision between two particles", "Many collisions do not have enough energy to react."],
