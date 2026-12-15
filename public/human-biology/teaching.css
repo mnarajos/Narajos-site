@@ -164,6 +164,10 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
   font-size: .9rem;
   overflow-wrap: anywhere;
 }
+.hb-teach-photo .hb-photo-credit,
+.hb-teach-photo .hb-image-credit {
+  font-size: .78rem;
+}
 .hb-teach-related {
   display: flex;
   flex-wrap: wrap;
@@ -346,3 +350,15 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 .hb-compare-group { border-block-start: 1px solid var(--line, #a4a8af); padding-block: .55rem; }
 .hb-compare-group h4 { margin-block: .3rem .6rem; }
 .hb-compare-group p:last-child { margin-block-end: .25rem; }
+
+/* Take home messages: the lesson's essentials, before the full teaching. */
+.hb-teaching .hb-take-home {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid currentColor;
+  border-radius: 8px;
+}
+.hb-teaching .hb-take-home h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.hb-teaching .hb-take-home ul { margin: 0; padding-left: 1.25em; }
+.hb-teaching .hb-take-home li + li { margin-top: 0.35em; }

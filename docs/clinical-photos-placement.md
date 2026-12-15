@@ -42,7 +42,7 @@ New teaching text in this PR (questions not yet written): well-child visits para
 | Peak flow meter | F171 `f171/4.2.2` (1); replaces the inhaler photo there |
 | Everyday tasks panels | F171 `f171/4.2.2` (0) |
 | Colon lining (endoscopy) | F171 `f171/4.2.1`, above the comparison |
-| Hiatus hernia diagram | F171 `f171/1.2.1.hiatus` (0) |
+| Hiatus hernia diagram (a drawn SVG, `f171-hiatus-hernia.svg`, which replaced a generated image on 10 December 2026) | F171 `f171/1.2.1.hiatus` (0) |
 | Candida illustration; fungal culture plate | F171 `f171/1.3.1.fungi` (0) |
 | Tick on skin | F171 `f171/1.3.1.bacteria` (0) |
 | Watercress and fluke eggs; farmer with dog | F171 `f171/1.3.1.worms` (0), beside the stream photo |

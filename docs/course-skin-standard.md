@@ -1,0 +1,85 @@
+# Course skin standard
+
+Status: approved by the teacher on 11 December 2026. Built in light and dark:
+
+- **Human Biology**: `public/human-biology/human-biology.css` and `human-biology-dark.css`.
+- **A-level Biology** course app: `public/alevel/alevel-skin.css`.
+- **GCSE Combined Science** course app: `public/gcse/gcse-skin.css`. The subject colour comes from the page being viewed.
+- **KS3 lessons, GCSE Learn lessons and Science by year**: `public/assets/course-skin-learn.css` (hand-written) and `course-skin-learn-generated.css`. Years 7 and 8 use the KS3 skin; Years 9 to 11 use the GCSE skin, with the subject colour taken from the lesson's topic code. `public/assets/course-skin.js` names the course on Science by year, where the year is chosen after the page loads.
+
+`course-skin-learn-generated.css` is built by `sh scripts/generate-course-skin-learn.sh` from the shared Learn stylesheets. It maps the shared teal to the course accent and gives every hard-coded colour a dark equivalent. Run it again after changing a colour in one of those stylesheets; `scripts/check-course-skins.mjs` fails if the file is out of date. Pictures and models are "light islands" (listed in `scripts/course-skin-colours.py` and in `course-skin-learn.css`): the generated dark rules skip them and they keep a white panel with dark labels. A new kind of picture container must be added to both lists.
+
+Light skin only (they stay light when the device is dark): the A-level independent-practice, evidence and pilot pages and the GCSE practicals page, because their own stylesheets have not been mapped. Not skinned: the practical simulations and the KS3 topic tiles with icons.
+
+Shared pieces, built in `public/assets/learning-feedback.js` and `.css` and `public/assets/vocabulary-panel.js` and `.css`:
+
+- **Praise by course.** KS3 and GCSE use short informal lists; A-level is calmer; Human Biology always says "That's right." In KS3, GCSE and A-level the first correct answer in a set says "Correct!" and later ones rotate through the course list. Each list is one line in `learning-feedback.js`, so wording is easy to swap.
+- **End-of-lesson celebration.** Wherever a lesson or set ends with the animated "complete" heading, a band above the heading shows confetti (KS3 twelve pieces, GCSE four), a double helix (A-level) or a pulse line (Human Biology). It plays once and is still under reduced motion.
+- **Key-term pop-up.** "Add to flashcards" (filled; shown only for terms with a reviewed Dictionary entry), then a "Dictionary" link to the Dictionary page for the course. The tapped sentence is not repeated. The pop-up takes the course corners, accent edge and heading font.
+- **Question label.** Questions spread down a Learn page are labelled "Question", with no count.
+
+Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
+
+**The skeleton is identical everywhere. Only the skin changes.**
+
+Skin values live in `public/assets/course-skins.css`, keyed by the course class on `<body>` (`course-ks3`, `course-gcse`, `course-alevel`, `course-human-biology`). A course's own stylesheet maps its existing variables to those values.
+
+## The skeleton (identical in every course)
+
+- Body text: Poppins, 16px, left-aligned, ink `#24323e`. Question stem 18px, weight 600. Options 16px and at least 48px tall. Buttons 48px tall, 16px, weight 600. Font sizes, alignment, indentation and line spacing never differ by course.
+- Tabs in this order: Learn, Revise, Challenge.
+- Before answering: **Check** (filled), then **Hint**, **Reteach** and **Show answer** (outlined). Reteach opens the question's own teaching link where it has one, otherwise the Learn page of the lesson the question belongs to; its label is set in one place (`RETEACH_LABEL` in the A-level app). After a wrong answer: **Try again** (filled), then **Hint**, **Reteach** and **Show answer**. There is no way to skip a wrong answer without seeing the answer. **Check** or **Try again** sits alone in the bar that stays at the bottom of the screen; **Hint**, **Reteach** and **Show answer** share one row beneath it.
+- **Try again** keeps the student's choice and marks each option already tried. In Learn a wrong answer gets **Try again** only, and the question is not asked again later. In Revise a wrong multiple-choice answer gets **Try again** with the correct option kept hidden, and the question is still asked again at the end of the lesson. Every other Revise question type (matching, ordering, labelling, gaps, calculations, written answers) shows the answer after a wrong attempt and returns at the end. Decided 12 December 2026.
+- **Hint** becomes available 10 seconds after a question appears. While it waits it is greyed out; no timer, countdown or progress bar is shown.
+- After a correct answer where questions come one at a time: **Continue** or **Next question** (filled), then **Reteach**. On a one-page Learn lesson the buttons disappear after a correct answer, because the lesson carries on below.
+- **Show answer** must not become a crutch. It appears 10 seconds after **Hint** is opened, with no countdown. On a Revise or Challenge multiple-choice question it also needs two wrong attempts; on other question types a checked attempt already shows the answer. A question whose answer was shown comes back later in the set. A Learn question with no hint offers it after a wrong answer.
+- One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone.
+- The wrong-answer heading is "Not quite." in every route.
+- Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
+- "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.
+- A plain panel means read. A tinted or bordered question panel means answer.
+- Key-term pop-up, in this order: the term, **Close**, the definition, an optional small diagram on a white panel (only when scientifically accurate for the term), **Add to flashcards**, **Dictionary**. It does not repeat the sentence the student tapped. It takes the course skin.
+- A celebration appears at the end of a Revise lesson: "Lesson complete", one line naming what was finished, and "Next lesson". It plays once, does not block the page, is a coded animation (not a GIF) and is off under reduced motion.
+- Topic lists have no Challenge button until every lesson in the topic has Challenge content.
+- Every diagram sits on a white panel with dark labels, in light and dark mode.
+- The Dictionary page and flashcards keep one shared look and take no course skin, because a student may use more than one course.
+
+## Light skins
+
+| | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
+| --- | --- | --- | --- | --- |
+| Page background | `#fff1cc` | `#faf9f6` | `#faf9f6` | `#f6f8fa` |
+| Accent | `#0b7a75` | Biology `#1e7d36`, Chemistry `#6a3fc0`, Physics `#1a66c2` | `#0a6b66` | `#1f3a5f`, orange detail `#e97620` |
+| Header | Solid accent, white text | White, 3px accent line, subject tag | White, thin grey line | Solid navy, white text |
+| Heading font | Fredoka bold | Poppins extra bold | Poppins bold | Poppins semi-bold |
+| Panel corners | 22px | 14px | 8px | 10px |
+| Option corners | 16px | 12px | 8px | 10px |
+| Buttons | Pill | 12px | 8px | 10px |
+| Borders | 2px | 1.5px `#d3d1c8` | 1px `#d3d1c8` | 1px `#cbd3dc` |
+
+| | Correct-answer praise | Wrong-answer wording | End of a Revise lesson |
+| --- | --- | --- | --- |
+| KS3 | Informal rotating list, for example "Nailed it!", with a pulsing gold star | "Not quite – have another go!" | Confetti, spinning rays, pulsing star, bobbing heading |
+| GCSE | Informal rotating list, for example "You cooked!", with a pulsing sparkle | "Not quite – try again" | Lighter confetti, pulsing tick |
+| A-level | "Nicely done!" with a drawn, gently pulsing tick | "Not quite." | A flowing DNA double helix, pulsing tick |
+| Human Biology | "That's right." with a short pulse trace | "Not quite." | A heartbeat line that draws across |
+
+Keep each praise list in one place so slang can be swapped as it dates. The science explanation always uses exam wording.
+
+## Dark skins
+
+Dark mode follows the device setting in every course. There is no switch on the site. **Text must never be lost:** every text and button pairing must reach 4.5:1 on the built page. A course carries `data-skin-dark` on `<body>` only once every page of that course has passed that check.
+
+Text is `#e8ecef`, quieter text `#a9b4be`. Filled buttons use the light accent with dark text `#0f1a1e`. Correct is `#7edc98` (words) and `#4cc274` (border and tick) on `#14321f`. Wrong is `#ff9c8f` (words) and `#e5645a` (border and cross) on `#3a1a17`.
+
+| | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
+| --- | --- | --- | --- | --- |
+| Page background | `#14232b` | `#151a1e` | `#121a1b` | `#0f1722` |
+| Panels | `#1e3440` | `#1f262c` | `#1b2526` | `#182435` |
+| Borders | `#3f5866` | `#3a444c` | `#364345` | `#34455c` |
+| Accent | `#5fd4c9` | Biology `#63c97a`, Chemistry `#b39bf0`, Physics `#7db5f5` | `#5ccfc4` | `#8fb4e8` |
+| Header | Solid `#0b7a75`, white text | Panel colour, 3px subject line | Panel colour, thin line | Solid `#1f3a5f`, white text |
+
+## Not yet decided
+
+- Simulations are not covered.

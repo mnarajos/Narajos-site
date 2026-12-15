@@ -3,7 +3,7 @@ const label = (parts, feedback) => ({
   type: "label", prompt: "Put each label where its line ends.", parts, feedback
 });
 const point = (prompt, answer, feedback) => ({ type: "point", prompt, answer, feedback });
-const choose = (prompt, options, answer, feedback) => ({ type: "choice", prompt, options, answer, feedback });
+const choose = (prompt, options, answer, feedback, optionFeedback) => ({ type: "choice", prompt, options, answer, feedback, optionFeedback });
 const trace = (prompt, options, answer, feedback, optionFeedback) => ({
   ...choose(prompt, options, answer, feedback), optionFeedback, showDiagram: true
 });
@@ -241,23 +241,23 @@ export const topics = {
       label(["A", "B", "C", "D"], "Follow the direction of sucrose movement and find the route water takes between the vessels."),
       point("Which structure lets sap pass from one sieve tube element to the next?", "C", "Pores through the sieve plate connect neighbouring sieve tube elements."),
       order("Put these events near the source in order.", ["Sucrose is loaded into the sieve tube", "Water potential in the sieve tube decreases", "Water enters the sieve tube by osmosis", "Hydrostatic pressure at the source increases"], "The change in water potential precedes water entry and the rise in hydrostatic pressure."),
-      choose("A leaf becomes a net exporter while a growing root uses the sugars. What drives flow along this sieve tube?", ["A hydrostatic pressure difference between source and sink", "A difference in light intensity acting directly on the sap", "Water actively pumped from one sieve element to the next"], 0, "The pressure gradient drives bulk movement along the tube."),
-      choose("A leaf takes up labelled carbon dioxide. Labelled sugars are later detected below that leaf. Which conclusion fits the evidence?", ["Sugar produced in the leaf can move to another part of the plant", "The observation by itself establishes what drives mass flow", "Only water moved away from the leaf"], 0, "Labelled sugar traces transport. The observation alone cannot identify the force driving the transport."),
+      choose("A leaf becomes a net exporter while a growing root uses the sugars. What drives flow along this sieve tube?", ["A hydrostatic pressure difference between source and sink", "A difference in light intensity acting directly on the sap", "Water actively pumped from one sieve element to the next"], 0, "The pressure gradient drives bulk movement along the tube.", [null, "What kind of difference can drive fluid along a tube?", "What drives bulk movement along the sieve tube?"]),
+      choose("A leaf takes up labelled carbon dioxide. Labelled sugars are later detected below that leaf. Which conclusion fits the evidence?", ["Sugar produced in the leaf can move to another part of the plant", "The observation by itself establishes what drives mass flow", "Only water moved away from the leaf"], 0, "Labelled sugar traces transport. The observation alone cannot identify the force driving the transport.", [null, "What was observed, and was a driving force measured?", "Which labelled substance was detected below the leaf?"]),
       written("Predict how failing to unload sucrose at the sink could affect mass flow.", ["Sucrose may accumulate at the sink, lowering water potential there.", "Less water leaves the sieve tube at the sink.", "The hydrostatic pressure difference may decrease, slowing mass flow."])
     ]
   },
   nephron: {
     group: "A-level Biology", title: "The nephron and selective reabsorption",
     cue: "Trace the filtrate from the cup around the capillary knot to the collecting duct.",
-    states: [["nephron", "Blood and filtrate routes", "The red route shows vessels around the glomerulus. The blue route shows the tubule and collecting duct. The short red vessels alongside the tubule are examples of capillaries that receive reabsorbed substances. The arrows show filtration and selected movements out of the tubule.", "A red capillary knot sits inside a blue cup at upper left. A coiled tube leaves it, loops down, returns upwards and joins a straight collecting duct."]],
-    parts: { A: part(174, 94, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
-      B: part(133, 132, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
-      C: part(300, 146, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
-      D: part(505, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
+    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
+    parts: { A: part(158, 124, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
+      B: part(188, 89, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
+      C: part(237, 150, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
+      D: part(520, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
     questions: [
       label(["A", "B", "C", "D"], "Keep the capillaries, the receiving capsule and the following tubule distinct."),
       point("Where does the filtrate first collect after crossing the filtration barrier?", "B", "The filtrate enters Bowman’s capsule before passing into the proximal tubule."),
-      choose("A large plasma protein is normally absent from filtrate. What best accounts for this?", ["It cannot cross the filtration barrier in appreciable amounts", "It cannot move along a concentration gradient anywhere in the body", "It was already reabsorbed in the collecting duct"], 0, "The barrier restricts passage of large proteins before selective reabsorption can occur."),
+      choose("A large plasma protein is normally absent from filtrate. What best accounts for this?", ["It cannot cross the filtration barrier in appreciable amounts", "It cannot move along a concentration gradient anywhere in the body", "It was already reabsorbed in the collecting duct"], 0, "The barrier restricts passage of large proteins before selective reabsorption can occur.", [null, "What property of the filtration barrier affects which molecules pass?", "At what stage must a substance enter the filtrate before it can be reabsorbed?"]),
       order("Order the events affecting a glucose molecule that is filtered and then reabsorbed.", ["The molecule crosses the filtration barrier", "Filtrate enters Bowman’s capsule", "Glucose moves from the proximal tubule into epithelial cells", "Glucose returns to the blood"], "Selective reabsorption follows filtration and returns glucose to the blood."),
       written("Explain how an increase in ADH can reduce water loss.", ["ADH increases collecting duct permeability to water.", "More water moves out of the filtrate by osmosis down a water potential gradient.", "Less water is lost in a smaller volume of more concentrated urine."])
     ]
@@ -275,8 +275,8 @@ export const topics = {
     questions: [
       label(["A", "B", "C"], "A Z line anchors thin filaments. Thick filaments are central."),
       point("Find the left-hand boundary that moves inwards during shortening.", "A", "The Z lines move closer together."),
-      choose("Which dimension remains constant as the sarcomere shortens in the model?", ["Distance between Z lines", "Width of the A band", "Width of the central region with no thin filaments"], 1, "The A band corresponds to the length of the thick filaments."),
-      choose("Why does the central region without actin become narrower?", ["Myosin shrinks along its length", "Actin and myosin both dissolve", "Actin moves farther into the central region"], 2, "Thin filaments slide inward, increasing the overlap with myosin."),
+      choose("Which dimension remains constant as the sarcomere shortens in the model?", ["Distance between Z lines", "Width of the A band", "Width of the central region with no thin filaments"], 1, "The A band corresponds to the length of the thick filaments.", ["Compare the Z-line positions and thick-filament endpoints in both states.", null, "Compare the overlap and the thick-filament endpoints in both states."]),
+      choose("Why does the central region without actin become narrower?", ["Myosin shrinks along its length", "Actin and myosin both dissolve", "Actin moves farther into the central region"], 2, "Thin filaments slide inward, increasing the overlap with myosin.", ["Compare each filament’s length and position in both states.", "What changes in overlap when filaments slide?", null]),
       written("Explain how the models show sliding rather than shortening of individual filaments.", ["The Z lines are closer together.", "The filaments keep their lengths.", "The overlap between the thin and thick filaments increases."])
     ]
   },

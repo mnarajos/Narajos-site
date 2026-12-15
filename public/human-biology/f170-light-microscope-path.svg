@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 425" role="img" aria-labelledby="title desc">
+<title id="title">A simplified light-microscope path</title>
+<desc id="desc">From bottom to top, light travels from an illuminator through the opening of a stage and a specimen on a slide, then into an objective lens and an eyepiece. The stage supports the slide. Focus controls adjust the relative distance between the slide and objective. This is a simplified pathway, not the outline of a complete instrument.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#285f68"/></marker></defs>
+<rect width="280" height="425" rx="12" fill="#f4f9f8"/>
+<g font-family="system-ui,sans-serif" fill="#243e49" text-anchor="middle">
+<text x="140" y="26" font-size="16" font-weight="700">Light through a microscope</text>
+<rect x="55" y="44" width="170" height="40" rx="8" fill="#e7eef5" stroke="#456678" stroke-width="2"/>
+<text x="140" y="69" font-size="16">Eyepiece</text>
+<rect x="55" y="125" width="170" height="40" rx="8" fill="#e7eef5" stroke="#456678" stroke-width="2"/>
+<text x="140" y="150" font-size="16">Objective lens</text>
+<rect x="55" y="218" width="170" height="32" rx="5" fill="#ffffff" stroke="#456678" stroke-width="2"/>
+<text x="140" y="240" font-size="15">Specimen on slide</text>
+<path d="M45 250h70v16H45z M165 250h70v16h-70z" fill="#cbded9" stroke="#397d75" stroke-width="2"/>
+<text x="78" y="286" font-size="15">Stage</text>
+<rect x="55" y="308" width="170" height="36" rx="8" fill="#f5e8cd" stroke="#8a6a35" stroke-width="2"/>
+<text x="140" y="332" font-size="16">Light source</text>
+<g fill="none" stroke="#285f68" stroke-width="2" marker-end="url(#arrow)">
+<path d="M140 304v-31"/><path d="M140 214v-42"/><path d="M140 121V91"/>
+</g>
+<text x="140" y="370" font-size="14">Focus changes the distance</text>
+<text x="140" y="390" font-size="14">between slide and objective.</text>
+<text x="140" y="414" font-size="13">Pathway model; not to scale.</text>
+</g></svg>

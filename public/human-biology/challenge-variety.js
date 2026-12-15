@@ -46,7 +46,7 @@ var additions=[
  hintCue:"Which term describes a pattern of several features rather than one finding?"
 },
 {
- id:"var-f171-syndrome-best",unit:"f171",area:1,section:"1.1",type:"best",level:"stretch",
+ id:"var-f171-syndrome-best",unit:"f171",area:1,section:"1.1",type:"best",level:"apply",
  register:"1.1-r03",cras:"Abstractness: reason about what a medical term does and does not tell us.",
  stem:"A doctor's note says a patient has a syndrome. Which conclusion is justified, and why?",
  options:["A recognised pattern of signs and symptoms is present","The cause of the illness has now been identified by tests","The illness must be infectious and could spread to others","The illness must be inherited from one or both parents"],
@@ -62,8 +62,8 @@ var additions=[
  id:"var-f171-who-apply",unit:"f171",area:1,section:"1.1",type:"written",level:"apply",
  register:"1.1-r01, 1.1-r02",cras:"Abstractness: apply the WHO definition to an unfamiliar person.",
  stem:"Sam has type 1 diabetes that is well controlled. Sam works full time and plays in a band. Use the WHO definition to explain how healthy Sam is.",
- markPoints:["The WHO definition includes physical, mental and social wellbeing, not just the absence of disease.","Sam's work and band suggest good social (and mental) wellbeing.","Sam has a physical condition that needs ongoing management.","So Sam can have good health in some aspects while living with a condition."],
- model:"WHO health includes physical, mental and social wellbeing, not only the absence of disease. Sam's job and band suggest good social and mental wellbeing. Diabetes is a physical condition that needs managing, so Sam is healthy in some aspects while living with a condition.",
+ markPoints:["The WHO definition includes physical, mental and social wellbeing, not just the absence of disease.","Work and the band show participation in social activities; they do not establish Sam's social or mental wellbeing.","Sam has a physical condition that needs ongoing management.","So Sam can have good health in some aspects while living with a condition."],
+ model:"WHO health includes physical, mental and social wellbeing, not only the absence of disease. Sam participates in work and a band, but these activities alone do not establish good social or mental wellbeing. We would need information about Sam's experience and feelings. Diabetes requires ongoing management. Sam may have good wellbeing while living with a condition, but the information does not establish wellbeing across all three aspects.",
  explain:"The WHO definition describes an ideal across three aspects. A person with a long-term condition can still have good wellbeing in other aspects.",
  misconception:"Having a condition does not mean a person is simply 'unhealthy' in every way.",
  hintCue:"Look at each of the three aspects of health in turn."
@@ -228,9 +228,9 @@ var additions=[
  id:"var-f171-fasciolosis-evidence",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
  register:"1.3.2-r10",cras:"Resources: select the sign from mixed information and judge its limits.",
  stem:"A patient ate wild watercress. They have pain under the right ribs and nausea. A doctor feels an enlarged, tender liver. Which finding is a sign, and why can it not confirm fasciolosis on its own?",
- markPoints:["The enlarged liver is the sign, because the doctor found it by examination (pain and nausea are symptoms).","An enlarged liver has other possible causes, so it is not specific to fasciolosis.","Eating watercress shows possible exposure but does not prove infection.","Confirmation needs evidence of the fluke, such as eggs in a faeces sample or a blood test."],
- model:"The enlarged liver is a sign because the doctor found it by examination; pain and nausea are symptoms. Many conditions enlarge the liver, and eating watercress only shows possible exposure. Fasciolosis needs confirming with evidence of the fluke, such as eggs in faeces or a blood test.",
- explain:"Signs and exposure history make a disease more likely, but only evidence of the organism confirms it.",
+ markPoints:["The enlarged liver is the sign, because the doctor found it by examination (pain and nausea are symptoms).","An enlarged liver has other possible causes, so it is not specific to fasciolosis.","Eating watercress shows possible exposure but does not prove infection.","Diagnosis needs appropriate investigations, such as examination of faeces for eggs or blood tests interpreted with the history and examination."],
+ model:"The enlarged liver is a sign because the doctor found it by examination; pain and nausea are symptoms. Many conditions enlarge the liver, and eating watercress only shows possible exposure. Further investigations may include examination of faeces for eggs or blood tests, interpreted alongside the history and examination. Blood tests can provide indirect evidence of infection.",
+ explain:"Signs and exposure history guide further investigation. Finding characteristic eggs is direct evidence; appropriate blood tests can provide indirect evidence. A diagnosis does not always require finding the organism itself.",
  misconception:"Pain is not a sign just because the doctor writes it down; it is still reported by the patient.",
  hintCue:"Which finding did the doctor detect, rather than the patient describe?"
 },
@@ -341,7 +341,7 @@ var additions=[
  hintCue:"Actual size = image size ÷ magnification. Change mm into µm first."
 },
 {
- id:"var-f170-scale-bar",unit:"f170",area:1,section:"1.1.2",type:"number",level:"stretch",
+ id:"var-f170-scale-bar",unit:"f170",area:1,section:"1.1.2",type:"number",level:"apply",
  cras:"Resources and Strategy: choose the scale bar as the measurement and decide the method.",
  stem:"On a micrograph, a scale bar labelled 5 µm is 20 mm long. Calculate the magnification of the micrograph.",
  correct:4000,tolerance:0,answerUnit:"×",
@@ -412,9 +412,9 @@ var additions=[
  id:"var-f170-microbiota-mechanism",unit:"f170",area:4,section:"4.2",type:"written",level:"stretch",
  cras:"Complexity and Strategy: two plausible explanations for one result, then choose evidence to separate them.",
  stem:"In a lab dish, Salmonella grows less when a resident gut bacterium is also present. Give two possible explanations. Then describe one extra test to help decide between them.",
- markPoints:["The resident bacterium uses up nutrients that Salmonella needs (competition).","The resident bacterium releases a substance that inhibits Salmonella.","Test: grow Salmonella in liquid where the resident bacterium has grown, after removing the bacterium and adding fresh nutrients.","If Salmonella is still slowed, an inhibitory substance is more likely; if not, competition for nutrients is more likely."],
- model:"Either the resident bacterium uses up the nutrients Salmonella needs, or it releases a substance that inhibits Salmonella. Grow Salmonella in the liquid the resident bacterium grew in, with the bacterium removed and nutrients topped up. If growth is still slow, a substance is responsible; if growth is normal, competition is more likely.",
- explain:"Separating two explanations needs a test where one explanation is removed but the other remains.",
+ markPoints:["The resident bacterium uses up nutrients that Salmonella needs (competition).","The resident bacterium releases a substance that inhibits Salmonella.","Test: remove resident bacteria from their growth liquid, replenish nutrients and compare Salmonella growth with a fresh-medium control, using matched pH, temperature and starting Salmonella numbers.","Reduced growth in the treated liquid supports a retained inhibitory substance; normal growth is consistent with nutrient competition but does not rule out an inhibitor lost during preparation."],
+ model:"Either the resident bacterium uses up the nutrients Salmonella needs, or it releases a substance that inhibits Salmonella. Remove the resident bacteria from their growth liquid and replenish nutrients. Compare Salmonella growth in this liquid with growth in fresh medium, matching pH, temperature and starting Salmonella numbers. Reduced growth supports a retained inhibitory substance. Normal growth is consistent with nutrient competition but does not rule out an inhibitor removed or inactivated during preparation.",
+ explain:"The comparison tests for an inhibitory effect remaining after nutrient replacement. Matched conditions reduce alternative explanations; preparation can remove or alter an inhibitor, so neither outcome establishes a unique cause.",
  misconception:"A lab dish result does not prove the same effect happens in the human gut.",
  hintCue:"One explanation takes something away from Salmonella. The other adds something."
 }

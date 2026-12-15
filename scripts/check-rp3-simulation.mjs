@@ -9,6 +9,7 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!exis
 const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await page.addInitScript(()=>{const seed=sessionStorage.getItem('rp3-hint-test-seed');if(seed){localStorage.setItem('nj-rp3-v1',seed);sessionStorage.removeItem('rp3-hint-test-seed');}});
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   for (const route of ['', '?route=revise', '?route=challenge']) {
@@ -29,6 +30,9 @@ try {
   assert(!(await page.locator('#raw-results').evaluate(el=>el.open)));
   await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).click();
   await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).click();
+  await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
+  assert.match(await page.locator('#task-c3').innerText(),/inside and outside/);
+  assert(await page.locator('#task-c3 input[name="c3o"][value="0"]').isChecked());assert(await page.locator('#task-c3 input[name="c3r"][value="0"]').isChecked());
   await page.getByRole('button',{name:'Lock prediction and reason'}).click();
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Run experiment');
   assert(await page.locator('#call').isEnabled());
@@ -67,6 +71,10 @@ try {
   await number('c4',Math.round((cylinder.m1-cylinder.m0)/cylinder.m0*1000)/10);
   assert(await page.locator('#graph-options').evaluate(el=>el.open));
   await page.locator('input[name="gline"][value="curve"]').locator('..').click();
+  await page.getByRole('button',{name:/Hint/}).click();assert.match(await page.locator('#task-c7').innerText(),/overall trend/);
+  assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
+  await page.getByRole('link',{name:/Back to required practical 3/}).click();await page.waitForURL('**/alevel/#practical-3');await page.goBack();
+  assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
   await page.locator('#tasks [data-act="ctl"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
   await number('c8',model.zero.toFixed(2));
@@ -81,6 +89,10 @@ try {
   await number('c2',6);
   await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).click();
   await page.locator('#tasks [data-act="check"]').click();await next();
+  await page.locator('#task-c6 input[value="0"]').check();await page.getByRole('button',{name:/Hint/}).click();
+  assert(await page.locator('#task-c6 input[value="0"]').isChecked());await page.locator('#task-c6 input[value="6"]').check();
+  await page.locator('#task-c6 [data-act="multi"]').click();assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Some correct choices are still missing/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Not this one/);
+  await page.locator('#task-c6 input[value="6"]').uncheck();await page.locator('#task-c6 input[value="0"]').uncheck();
   for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).click();
   await page.locator('#tasks [data-act="multi"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
@@ -88,10 +100,18 @@ try {
   await page.locator('#nav [data-area="apply"]').click();
   assert.match(await page.locator('#tasks').innerText(), /Mean of three repeats/);
   await page.locator('#in-a1').fill('-4.1');
+  await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
+  assert.match(await page.locator('#tasks').innerText(),/signed changes/);assert.equal(await page.locator('#in-a1').inputValue(),'-4.1');
   await page.locator('#tasks [data-act="num"]').click();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
+  // The written Apply hint preserves a draft through self-check and revision.
+  await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));for(const id of ['a1','a2','a3','a4','a5','a6','a7'])d.st.adv[id]=true;sessionStorage.setItem('rp3-hint-test-seed',JSON.stringify(d));});await page.reload();
+  await page.locator('#wr-a8').fill('Consider the size of the sample and variation.');
+  await page.getByRole('button',{name:/Hint/}).click();assert.equal(await page.locator('#wr-a8').inputValue(),'Consider the size of the sample and variation.');
+  await page.getByRole('button',{name:'Compare with the checklist'}).click();await page.getByRole('button',{name:'Revise my answer'}).click();
+  assert.equal(await page.locator('#wr-a8').inputValue(),'Consider the size of the sample and variation.');
   // Different potatoes is an illustrative comparison, not a claim about all stored potatoes.
   await page.locator('#nav [data-area="explore"]').click();
   const potatoes = page.locator('.vcard').filter({has:page.getByRole('heading', {name:'Different potatoes'})});
@@ -115,6 +135,8 @@ try {
   await potatoes.getByRole('button',{name:'Continue'}).click();
   assert.match(await page.locator('#tasks').innerText(), /If a potato loses water during storage/);
   await page.getByText('It could become more negative as cells lose turgor and their solutes become more concentrated',{exact:true}).click();
+  await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
+  assert.match(await page.locator('#tasks').innerText(),/properties of potato cells/);assert(await page.locator('#task-p4 input[value="0"]').isChecked());
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(), /not a rule for every stored potato/);
   assert.doesNotMatch(await page.locator('#tasks').innerText(), /stored potatoes usually/i);

@@ -95,7 +95,7 @@
       ask("pre", pre, "Check your prior understanding"),
       Object.assign(input("roles", "Laboratory disciplines", [lesson.explain[0]], [1]), { figures: () => recapFigs().slice(0, 1) }),
       ask("discipline", discipline),
-      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1) }),
+      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1), photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodTube || []) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
       Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
@@ -126,7 +126,7 @@
     Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."
-    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")] }),
+    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodFilm || []) }),
     ask("biopsy", mc("biopsy", "Link", "Why is a biopsy examined as a thin stained section rather than as a whole lump?", 3,
       "Light must pass through, and staining makes structures visible.",
       [["A whole lump would be too heavy for the slide.", "The issue is light passing through and contrast, not weight."],

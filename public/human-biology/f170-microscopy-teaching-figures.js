@@ -20,6 +20,9 @@
   const wet = figure('f170-wet-mount',310,
     'A side view shows a coverslip over a thin specimen in liquid, supported by a glass slide, with light passing through.',
     'Locate the coverslip, specimen and slide. Thicknesses are exaggerated; some stains improve contrast but a preparation that kills cells cannot show their movement.');
+  const lightPath = figure('f170-light-microscope-path',425,
+    'A simplified vertical pathway shows light from a source passing through a specimen on a slide supported by a stage, then through the objective and eyepiece. Focus controls change the relative distance between slide and objective.',
+    'Follow the arrows from the light source to the specimen, objective and eyepiece. The separated stage sections leave an opening for light. This is a pathway model, not an outline of a whole microscope.');
   const prep = figure('f170-fractionation-prep',370,
     'Cells are broken open in a cold buffered isotonic solution. A filter holds larger debris while the filtered homogenate passes through for centrifugation.',
     'Follow the components from broken cells through the filter. The cold, buffered isotonic solution helps preserve suitable conditions for cell components.');
@@ -29,7 +32,7 @@
   const printed = figure('f170-print-magnification',325,
     'In a hypothetical print, a 30 millimetre image of a scale bar represents 20 micrometres. Converting 30 millimetres to 30,000 micrometres gives a magnification of 1,500. A larger copy of a blur remains unresolved.',
     'Convert both lengths to the same units before dividing. The bar is schematic; enlarging a print does not add resolved detail.');
-  lesson.explainDiagrams = {...lesson.explainDiagrams,0:[ratio],1:[resolution],2:[wet]};
+  lesson.explainDiagrams = {...lesson.explainDiagrams,0:[ratio],1:[resolution],2:[wet],3:[lightPath]};
   lesson.afterComparisonDiagrams = {...lesson.afterComparisonDiagrams,0:[prep],1:[spins],2:[spins]};
   lesson.modelDiagrams = {...lesson.modelDiagrams,0:ratio,1:ratio,2:ratio,3:printed};
 }());

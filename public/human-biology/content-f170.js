@@ -18,7 +18,7 @@ window.KeystoneHumanData={
           "points": [
             "Most differentiated human cells have a membrane, cytoplasm, and nucleus. A mature erythrocyte is an important exception: it lacks a nucleus and mitochondria.",
             "Rough endoplasmic reticulum carries ribosomes; the Golgi modifies and packages cell products. Mitochondria supply ATP by aerobic respiration.",
-            "Adult stem cells may remain quiescent, then divide and differentiate in response to local signals; pluripotent stem cells can form a wider range of cell types."
+            "Adult stem cells can self-renew and form specialised cells. In bone marrow they replace blood cells; stem cells in skin and the intestinal lining help renew or repair those tissues. Local signals can activate quiescent stem cells. Pluripotent stem cells have wider developmental potential and can be maintained undifferentiated in suitable culture conditions before differentiation is induced."
           ],
           "cards": [
             {
@@ -54,6 +54,48 @@ window.KeystoneHumanData={
                 "Mitochondrion"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.1-05",
+              "q": "What two abilities distinguish a stem cell from most fully specialised cells?",
+              "a": "It can self-renew and give rise to specialised cells through differentiation.",
+              "aliases": [],
+              "explain": "Self-renewal maintains a stem-cell population; differentiation produces cells with specialised roles."
+            },
+            {
+              "id": "1.1.1-06",
+              "q": "After skin damage, local signals activate quiescent stem cells. How can their descendants support repair and maintain the stem-cell supply?",
+              "a": "Some descendants differentiate to replace skin cells; others remain stem cells through self-renewal.",
+              "aliases": [],
+              "explain": "Quiescent means alive but not actively dividing. A signal can change stem-cell activity; it does not mean every descendant must specialise."
+            },
+            {
+              "id": "1.1.1-07",
+              "q": "How does the potential of an embryonic stem cell compare with a blood-forming adult stem cell?",
+              "a": "An embryonic stem cell is pluripotent and can form many body cell types; a blood-forming adult stem cell normally produces a more restricted range of blood cells.",
+              "aliases": [],
+              "explain": "Embryonic stem cells contribute to development; adult blood-forming stem cells maintain and repair the blood-cell supply."
+            },
+            {
+              "id": "1.1.1-08",
+              "q": "How can a laboratory increase a population of pluripotent stem cells before producing a specialised cell type?",
+              "a": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation.",
+              "aliases": [],
+              "explain": "Growth of the undifferentiated population and directing differentiation are distinct stages."
+            },
+            {
+              "id": "1.1.1-09",
+              "q": "A stem cell has remained quiescent for years. What can local signals change when replacement cells are needed?",
+              "a": "They can activate the stem cell to divide, giving rise to cells that self-renew or differentiate.",
+              "aliases": [],
+              "explain": "A quiescent cell is alive but not actively dividing; it is not necessarily dead or permanently inactive."
+            },
+            {
+              "id": "1.1.1-10",
+              "q": "Name two adult tissues containing stem cells and identify a cell type each can replace.",
+              "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
+              "aliases": [],
+              "explain": "Skin stem cells renewing the epidermis are another example. Accept other accurate tissue and replacement-cell pairings."
             }
           ],
           "scenario": {
@@ -67,7 +109,7 @@ window.KeystoneHumanData={
           "title": "Microscopy and cell measurements",
           "summary": "Microscopy methods reveal different scales of organisation; image size and actual size must use consistent units.",
           "points": [
-            "A light microscope can examine live cells; electron microscopes offer much greater resolution but require extensive specimen preparation.",
+            "A light microscope uses a light source, stage, objective lens, eyepiece and focus controls. It can examine suitable living cells; electron microscopes offer much greater resolution but require extensive specimen preparation.",
             "TEM reveals thin internal sections; SEM provides detailed images of surfaces.",
             "Preparation affects the evidence. Thin sections help transmitted light pass through and reduce overlap. Stains increase contrast. Observations of living motion need a preparation that preserves cell activity.",
             "Magnification = image size ÷ actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume."
@@ -108,6 +150,41 @@ window.KeystoneHumanData={
                 "1,000"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.2-05",
+              "q": "Which part of a light microscope supports the slide?",
+              "a": "Stage",
+              "aliases": ["Microscope stage"],
+              "explain": "The stage supports the slide; the objective lens is positioned close to the specimen."
+            },
+            {
+              "id": "1.1.2-06",
+              "q": "How do the objective lens and eyepiece each contribute to a microscope image?",
+              "a": "The objective forms an enlarged image of the specimen; the eyepiece magnifies that image further.",
+              "aliases": [],
+              "explain": "The objective is near the specimen. The eyepiece is the lens the observer looks through."
+            },
+            {
+              "id": "1.1.2-07",
+              "q": "A specimen is nearly sharp after selecting a higher-power objective. Which focus control is suitable, and why?",
+              "a": "Fine focus: it makes small adjustments to sharpen the image without a large movement towards the slide.",
+              "aliases": [],
+              "explain": "Coarse focus makes larger adjustments. At higher power, fine focus helps reduce the risk of the objective contacting the slide."
+            },
+            {
+              "id": "1.1.2-08",
+              "q": "Why begin with a low-power objective when searching for cells on a slide?",
+              "a": "It usually gives a wider field of view, making the cells easier to locate and centre.",
+              "aliases": [],
+              "explain": "A higher-power view covers a smaller area. Start by finding the specimen before looking at it in greater detail."
+            },
+            {
+              "id": "1.1.2-09",
+              "q": "A compound microscope uses a ×10 eyepiece and a ×40 objective. What is its total optical magnification?",
+              "a": "×400",
+              "aliases": ["400", "400x", "x400"],
+              "explain": "Multiply the two lens magnifications: 10 × 40 = 400. This is separate from measuring an image and its actual size."
             }
           ],
           "scenario": {
@@ -289,6 +366,55 @@ window.KeystoneHumanData={
                 "Maternally inherited"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.5-05",
+              "q": "Which DNA bases pair with each other?",
+              "a": "Adenine pairs with thymine; cytosine pairs with guanine.",
+              "aliases": ["A with T and C with G"],
+              "explain": "The complementary pairs are A–T and C–G. State both pairs; do not pair a base with itself."
+            },
+            {
+              "id": "1.1.5-06",
+              "q": "What three components make up a DNA nucleotide?",
+              "a": "A deoxyribose sugar, a phosphate group and a base.",
+              "aliases": ["Deoxyribose phosphate base"],
+              "explain": "The sugar and phosphate contribute to the backbone; each nucleotide also carries one of the four DNA bases."
+            },
+            {
+              "id": "1.1.5-07",
+              "q": "Why does the order of bases on one DNA strand determine the bases opposite it?",
+              "a": "Each base has a complementary partner: A pairs with T and C pairs with G.",
+              "aliases": [],
+              "explain": "The pairing rule selects the partner at each position, rather than allowing any base to pair with any other."
+            },
+            {
+              "id": "1.1.5-08",
+              "q": "How does complementary base pairing help genetic information pass to new cells?",
+              "a": "Each original strand acts as a template for a new complementary strand, helping copy the DNA before cell division.",
+              "aliases": [],
+              "explain": "A–T and C–G pairing determines the new strand's sequence. Each copied DNA molecule contains one original and one new strand."
+            },
+            {
+              "id": "1.1.5-09",
+              "q": "Distinguish a gene from a genome.",
+              "a": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA.",
+              "aliases": [],
+              "explain": "A genome includes genes and other DNA. A gene is part of the genome, not a separate complete set of DNA."
+            },
+            {
+              "id": "1.1.5-10",
+              "q": "Give one benefit of the Human Genome Project for research or healthcare.",
+              "a": "Its reference sequence helps researchers investigate genes associated with conditions, which can support the development of tests or treatments.",
+              "aliases": [],
+              "explain": "Credit another relevant use of the reference sequence, such as comparing DNA sequences in research. It does not make everyone's DNA identical or guarantee a treatment."
+            },
+            {
+              "id": "1.1.5-11",
+              "q": "One DNA strand is written top to bottom as G C A C. Write the complementary bases in the same top-to-bottom order.",
+              "a": "C G T G",
+              "aliases": ["CGTG"],
+              "explain": "G pairs with C, C with G and A with T. Match each position across, then read the partners in the stated order."
             }
           ],
           "scenario": {
@@ -351,7 +477,7 @@ window.KeystoneHumanData={
           "title": "Tissue structure and function",
           "summary": "The organisation of epithelia, muscle, connective tissues, and blood explains their different roles.",
           "points": [
-            "A thin squamous epithelium gives substances a short path for exchange. Where a surface faces abrasion, multiple epithelial layers can protect underlying tissues as surface cells are lost. Ciliated epithelium moves surface materials; cuboidal epithelium is common in secretion and absorption.",
+            "A thin squamous epithelium gives substances a short path for exchange. Simple squamous means one layer of flat cells; multiple layers can protect against abrasion. Ciliated epithelium moves material along surfaces; cuboidal cells often absorb or secrete. The basement membrane is a non-cellular layer between epithelium and connective tissue that helps anchor the sheet. After superficial injury, some surviving epithelial cells can spread and divide over an intact membrane to replace lost cells; the membrane itself does not divide. Repair varies with the injury.",
             "Skeletal muscle is typically voluntary and striated; cardiac muscle is striated and interconnected; smooth muscle occurs in hollow organs.",
             "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets."
           ],
@@ -363,7 +489,7 @@ window.KeystoneHumanData={
               "aliases": [
                 "Simple squamous epithelium"
               ],
-              "explain": ""
+              "explain": "Squamous describes flattened cells. A simple squamous epithelium has one layer; some squamous epithelia have several layers."
             },
             {
               "id": "1.2.2-02",
@@ -386,7 +512,42 @@ window.KeystoneHumanData={
               "q": "Membrane supporting epithelial cells and helping tissue repair",
               "a": "Basement membrane",
               "aliases": [],
-              "explain": ""
+              "explain": "This non-cellular layer helps anchor the epithelium. Surviving epithelial cells, rather than the membrane, divide to replace cells; repair depends on the injury."
+            },
+            {
+              "id": "1.2.2-05",
+              "q": "Give the precise name for an epithelium with one layer of flattened cells.",
+              "a": "Simple squamous epithelium",
+              "aliases": ["Simple squamous"],
+              "explain": "Simple means one layer; squamous describes the flattened shape. Squamous alone does not specify how many layers there are."
+            },
+            {
+              "id": "1.2.2-06",
+              "q": "Where is the basement membrane in relation to an epithelium and its underlying connective tissue?",
+              "a": "Between the basal surface of the epithelium and the connective tissue",
+              "aliases": ["Between the epithelium and connective tissue"],
+              "explain": "The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
+            },
+            {
+              "id": "1.2.2-07",
+              "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
+              "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
+              "aliases": [],
+              "explain": "The basement membrane helps anchor the epithelial sheet; it does not produce replacement cells by dividing. Easy detachment alone does not establish which component is affected."
+            },
+            {
+              "id": "1.2.2-08",
+              "q": "Name one site where simple cuboidal epithelial cells contribute to absorption or secretion.",
+              "a": "Kidney tubules, such as the proximal tubule",
+              "aliases": ["Kidney tubules", "Kidney tubule", "Renal tubules", "Renal tubule", "Proximal tubule", "Proximal renal tubule", "Small gland ducts", "Small ducts of glands", "Thyroid follicles", "Thyroid follicle"],
+              "explain": "Some cuboidal cells in kidney tubules absorb and secrete substances. Other valid sites can include small gland ducts and thyroid follicles; shape alone does not establish the exact function of a cell."
+            },
+            {
+              "id": "1.2.2-09",
+              "q": "Describe the arrangement and shape of cells in simple cuboidal epithelium as seen in a section.",
+              "a": "One layer of cells that are roughly as tall as they are wide",
+              "aliases": ["A single layer of roughly cube-shaped cells"],
+              "explain": "Simple refers to the number of layers. Cuboidal describes the approximate cell shape; the appearance can vary with the plane of section."
             }
           ],
           "scenario": {
@@ -456,11 +617,14 @@ window.KeystoneHumanData={
         {
           "id": "2.1.1",
           "title": "What physiologists study",
-          "summary": "Human physiology studies the functions of organs and organ systems in health, exercise, and disease.",
+          "summary": "Human physiology is the applied study of how organs and organ systems function in health, activity and disease.",
           "points": [
-            "Anatomy describes structure; physiology investigates function and regulation.",
-            "Physiologists use measurements to characterise responses to exercise, illness, treatment, or ageing.",
-            "Measurements need context: a result may change with activity, hydration, or time of day."
+            "Anatomy describes structure; physiology investigates function and regulation. For example, locating the heart valves is anatomy; measuring blood flow through them investigates function.",
+            "A physiologist applies knowledge of body systems by measuring function and interpreting results in context. For example, pulse rate may differ at rest and after activity.",
+            "Measurements need context: pulse rate may change with activity, hydration or time of day. Record the conditions and compare readings taken under suitable conditions.",
+            "In health and social care, physiologists can measure heart or lung function and share findings with the care team to support assessment or monitor change. Results can help staff plan support for a person's activities; roles depend on the service and the practitioner's training.",
+            "In a general wellbeing clinic, an exercise physiologist might assess fitness and use the findings and the person's circumstances to help plan suitable physical activity. In sport, a physiologist might monitor responses to training and discuss adjustments with the athlete and coach.",
+            "The same type of measurement can serve different purposes. A heart-rate response could help guide activity for wellbeing or help a sports team review training. One reading alone does not explain every cause or provide a complete assessment."
           ],
           "cards": [
             {
@@ -495,6 +659,41 @@ window.KeystoneHumanData={
                 "To improve reliability"
               ],
               "explain": ""
+            },
+            {
+              "id": "2.1.1-05",
+              "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
+              "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
+              "aliases": [],
+              "explain": "Name a relevant measurement and its use. Other suitable examples include heart rate or blood pressure. A result contributes evidence to the team; it does not by itself explain every possible cause."
+            },
+            {
+              "id": "2.1.1-06",
+              "q": "How could an exercise physiologist contribute to a general wellbeing clinic?",
+              "a": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity.",
+              "aliases": [],
+              "explain": "For example, they might measure a response to exercise or review changes over time. The aim is suitable support for that person, not a claim that one exercise plan fits everyone."
+            },
+            {
+              "id": "2.1.1-07",
+              "q": "How might a sports physiologist use measurements to support training?",
+              "a": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach.",
+              "aliases": [],
+              "explain": "Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
+            },
+            {
+              "id": "2.1.1-08",
+              "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
+              "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
+              "aliases": [],
+              "explain": "The measurement can be similar while the immediate purpose differs. Other sensible examples that distinguish health support from training support are valid; the settings can also overlap."
+            },
+            {
+              "id": "2.1.1-09",
+              "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
+              "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
+              "aliases": [],
+              "explain": "A trend is evidence of a change, not proof of its cause. Consider whether the tests were comparable as well as what other information the team needs."
             }
           ],
           "scenario": {
@@ -1250,10 +1449,78 @@ window.KeystoneHumanData={
               "id": "4.1.2-04",
               "q": "Medical term for athlete's foot",
               "a": "Tinea pedis",
-              "aliases": [
-                "Athlete's foot"
-              ],
-              "explain": ""
+              "aliases": [],
+              "explain": "Tinea pedis names the infection; tinea is not the name of the fungal genus."
+            },
+            {
+              "id": "4.1.2-05",
+              "q": "Give one role of fungal cytoplasm and explain how cell contents help maintain shape.",
+              "a": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape.",
+              "aliases": [],
+              "explain": "Reactions and support are distinct roles. Cell contents act together with the wall; cytoplasm alone does not determine shape."
+            },
+            {
+              "id": "4.1.2-06",
+              "q": "Give two functions of the chitin-containing fungal cell wall.",
+              "a": "It helps support the cell's shape and protects it.",
+              "aliases": [],
+              "explain": "The wall contains chitin as well as other components; it is outside the cell membrane."
+            },
+            {
+              "id": "4.1.2-07",
+              "q": "What is a fungal septum, and what can pass through its pore?",
+              "a": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore.",
+              "aliases": [],
+              "explain": "Septa and their pores vary between fungi; a septum is not an entire hyphal branch."
+            },
+            {
+              "id": "4.1.2-08",
+              "q": "How can closing a septal pore help when a hyphal compartment is damaged?",
+              "a": "It can help isolate the damaged compartment from its neighbours.",
+              "aliases": [],
+              "explain": "This can limit spread of damage, while also limiting movement through that pore."
+            },
+            {
+              "id": "4.1.2-09",
+              "q": "What are two roles of fungal spores?",
+              "a": "Reproduction and dispersal",
+              "aliases": ["Dispersal and reproduction", "Reproduction and spread"],
+              "explain": "Spores can help a fungus reproduce and spread; detailed spore formation is not required here."
+            },
+            {
+              "id": "4.1.2-10",
+              "q": "What term describes obtaining nutrients from non-living organic material?",
+              "a": "Saprotrophic nutrition",
+              "aliases": ["Saprotrophic", "Saprophytic", "Saprotroph", "Saprophyte"],
+              "explain": "A saprotroph digests non-living organic material externally and absorbs soluble products."
+            },
+            {
+              "id": "4.1.2-11",
+              "q": "How do ectoparasitic and endoparasitic lifestyles differ?",
+              "a": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host.",
+              "aliases": [],
+              "explain": "Both obtain resources from a living host; the terms distinguish position."
+            },
+            {
+              "id": "4.1.2-12",
+              "q": "Which fungal genus can cause aspergillosis?",
+              "a": "Aspergillus",
+              "aliases": ["Aspergillus species", "Aspergillus sp"],
+              "explain": "Aspergillosis can affect the lungs; effects vary with the individual and form of disease."
+            },
+            {
+              "id": "4.1.2-13",
+              "q": "Which fungal genus can cause vaginal candidiasis?",
+              "a": "Candida",
+              "aliases": ["Candida species", "Candida sp"],
+              "explain": "Candida-associated infection can affect other sites too."
+            },
+            {
+              "id": "4.1.2-14",
+              "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
+              "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
+              "aliases": [],
+              "explain": "Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
             }
           ],
           "scenario": {

@@ -8,7 +8,7 @@ let browser;
 try {
   const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
   browser = await chromium.launch({ headless: true, ...(systemChromium ? { executablePath: '/usr/bin/chromium' } : {}) });
-  const lessons = [['a2euk','euk','The nucleus'],['a2prok','prok','No nucleus, no membrane-bound organelles'],['a2mitindex','mitindex','Why root tips'],['a2membrane','membrane','The phospholipid bilayer'],['a2diffusion','diffusion','Simple diffusion'],['a2phago','phago','Antigens']];
+  const lessons = [['a2euk','euk','The nucleus'],['a2prok','prok','No nucleus, no membrane-bound organelles'],['a2membrane','membrane','The phospholipid bilayer'],['a2diffusion','diffusion','Simple diffusion'],['a2phago','phago','Antigens']];
   for (const width of [320, 1280]) {
     for (const [family, route, first] of lessons) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });

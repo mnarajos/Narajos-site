@@ -48,7 +48,7 @@
       ],
       modelAnswer: [
         "At the high partial pressure of oxygen in the lungs, haemoglobin binds oxygen in red blood cells. In an actively respiring tissue the partial pressure is lower, favouring dissociation of oxyhaemoglobin. Oxygen can diffuse into cells and acts as the final electron acceptor in aerobic respiration. Reversible binding therefore allows a large quantity of oxygen to be transported and released where it is needed.",
-        "An insulin receptor in the cell-surface membrane of a muscle cell also binds a molecule specifically. Binding of insulin initiates signalling that increases the number of glucose transporters in the membrane. When glucose concentration is higher outside than inside, glucose can enter faster by facilitated diffusion. Haemoglobin carries and releases the molecule that it binds. Binding at the insulin receptor increases uptake of a substrate the muscle can use for respiration.",
+        "An insulin receptor in the cell-surface membrane of a muscle cell also binds a molecule specifically. Binding of insulin initiates signalling that increases the number of glucose carriers in the membrane. When glucose concentration is higher outside than inside, glucose can enter faster by facilitated diffusion. Haemoglobin carries and releases the molecule that it binds. Binding at the insulin receptor increases uptake of a substrate the muscle can use for respiration.",
       ],
       repairs: [
         "What is different about oxygen partial pressure at a working muscle and in the lungs? Trace what happens to the bound oxygen.",

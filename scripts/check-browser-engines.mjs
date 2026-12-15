@@ -72,7 +72,7 @@ try {
   await open("/gcse/");
   const gcseSearch = page.getByRole("searchbox", { name: "Topic or keyword" });
   await gcseSearch.fill("organisation");
-  await page.getByRole("link", { name: "Learn and practise: Organisation", exact: true }).click();
+  await page.getByRole("link", { name: "Browse topic: Organisation", exact: true }).click();
   await page.getByRole("heading", { name: /Organisation/, level: 1 }).waitFor();
   await fits();
 

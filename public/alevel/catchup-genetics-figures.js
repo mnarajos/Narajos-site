@@ -54,7 +54,7 @@
    'sampling/1': [more['sampling/0']]
   };
   const key = id + '/' + group;
-  const f = topic === 'a4' && (fig[key] || more[key] || (id === 'natsel' && group === 1 ? more['natsel/0'] : id === 'biodiv' && group === 1 ? more['biodiv/0'] : null));
+  const f = topic === 'a4' && (fig[key] || more[key] || (id === 'natsel' && group === 1 ? more['natsel/0'] : null));
   if (!f && !(topic === 'a4' && reuse[key])) return old(topic,id,group);
   const entries = topic === 'a4' && reuse[key] ? reuse[key] : id === 'meiosisvar' && group === 0 ? [f,fig.crossing] : id === 'linkp1' && group === 0 ? [f,more['natsel/0']] : [f];
   return entries.map(a => `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${a[0]}</strong></div><div class="kc-visual-art"><svg viewBox="0 0 320 ${a[4]||215}" role="img" aria-label="${a[1]}" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;min-width:0;height:auto;font:16px system-ui,sans-serif;fill:#233e4c">${a[3]}</svg></div><figcaption>${a[2]}</figcaption></figure>`).join('');
