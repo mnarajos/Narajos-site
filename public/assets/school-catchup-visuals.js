@@ -248,12 +248,12 @@ function enzymeExample(changed, warm) {
     "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
   return diagram(changed ? "The substrate keeps its shape. The active site is now a V-shaped recess and cannot fit the substrate."
     : "An orange rectangular substrate fits the rectangular pocket in a teal enzyme.", `
-    <path d="${solid}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    <path d="${solid}"${changed ? ' transform="translate(0 20)"' : ""} fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
     <rect x="135" y="${changed ? 42 : 76}" width="50" height="26" rx="2" fill="#f5bc73" stroke="${rust}" stroke-width="2"/>
-    ${text(changed ? 120 : 160,28,"Substrate",ink,20)}
-    ${text(160,140,"Enzyme",ink,20)}
-    ${changed ? text(250,48,"Active site",ink,20) + line(216,53,177,85,ink) : ""}
-    ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`);
+    ${text(160,28,"Substrate",ink,20)}
+    ${text(160,changed ? 160 : 140,"Enzyme",ink,20)}
+    ${changed ? text(250,75,"Active site",ink,20) + line(216,80,193,80,ink) + line(193,80,175,106.4,ink) : ""}
+    ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`, 320, 210);
 }
 const enzymeStages = {
   cool: ["Cool", () => picture("The substrate fits", enzymeExample(false,false),"At a lower temperature there are fewer successful collisions each second.")],

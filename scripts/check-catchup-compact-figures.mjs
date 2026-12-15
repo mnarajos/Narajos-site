@@ -100,7 +100,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       const keyFigure = page.locator('.al-key figure').first();
       await keyFigure.waitFor();
       assert.equal(await page.locator('details.al-key-notes').count(), 0, 'step lessons have no second copy of the notes');
-      await page.getByRole('button', {name: 'Go straight to questions', exact: true}).click();
+      await page.getByRole('button', {name: 'Skip the worked example', exact: true}).click();
       assert.equal(await page.locator('.al-key figure').count(), 0, 'teaching figures should not remain in the independent question view');
 
       await page.goto(base + '/human-biology/#catchup/f175/a2');
