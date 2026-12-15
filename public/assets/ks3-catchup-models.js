@@ -22,13 +22,14 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
 // force acts; the arrows are the same length because the forces are the same size. (A free body
 // diagram, with the pupil drawn as a dot, can follow in a later lesson.)
 export function sittingStill() {
-  const body = "#7d8f98"; // the pupil and chair are drawn quietly so the force arrows stand out
+  // The pupil is orange and the chair grey, so neither can be mistaken for the blue force arrows.
+  const body = "#d9822b", chair = "#8b989f";
   return picture("Forces on a pupil sitting still", diagram(
     "A pupil sits still on a chair. An arrow labelled weight, 500 newtons, starts on the pupil and points down. An arrow of the same length labelled reaction force, 500 newtons, starts where the chair touches the pupil and points up.", `
     ${line(70,182,230,182,ink,2)}
-    <path d="M118 66v64h60 M120 130v52 M176 130v52" fill="none" stroke="${body}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 66v64h60 M120 130v52 M176 130v52" fill="none" stroke="${chair}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M134 56v66h42v58" fill="none" stroke="${body}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    ${circle(134,40,9,"#e8c4a4",body,2)}
+    ${circle(134,40,9,body,body,2)}
     ${arrow(134,108,134,178,blue,3.5)}${arrow(158,122,158,52,blue,3.5)}
     ${text(62,150,"Weight",ink,18)}${text(62,172,"500 N",blue,20)}
     ${text(250,72,"Reaction force",ink,18)}${text(250,96,"500 N",blue,20)}
