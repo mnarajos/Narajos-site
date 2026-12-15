@@ -179,7 +179,7 @@ export const gcseLearnQuestionsP6 = {
     ["A steady heat", "They produce an alternating current."],
     ["A light beam", "They produce an alternating current."]]
   ],
-  apply: ["A wave hits a boundary at 90°. What happens to its direction?", "It does not change direction", "A wave that hits a boundary at 90° does not change direction.",
+  apply: ["A wave travels along the normal and hits a boundary. What happens to its direction?", "It does not change direction", "A wave that hits a boundary along the normal does not change direction, even though its speed changes.",
    ["It bends towards the normal", "That is for waves at other angles."],
    ["It bends away from the normal", "That is for waves at other angles."],
    ["It turns back on itself", "That is reflection."]]
