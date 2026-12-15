@@ -224,4 +224,6 @@ A written Learn page that has an entry in `public/assets/gcse-learn-questions*.j
 
 All 129 written Learn pages now have questions: B1 to B7, C1 to C10, P1, P4, P5, P6 and P7.
 
+The last teaching question and the Try it yourself question have no teaching between them, so they share one frame that shows one question at a time ("Question 1 of 2", then "Try it yourself 2 of 2"), with Continue after a correct answer and Back. Any inline step with `frame: true` joins the question before it in this way.
+
 The GCSE app lists these lessons in `GCSE_WRITTEN_LEARN` (public/gcse/index.html), so their Learn tab is available and opens the written page instead of showing "In development". Challenge stays "In development". `scripts/check-gcse-learn-questions.mjs` checks that the list matches the written text.

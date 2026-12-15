@@ -94,36 +94,11 @@
     '<input type="search" placeholder="Search topics, e.g. enzymes or cells" autocomplete="off"></label>' +
     '<div class="study-finder-chips" data-finder-chips role="group" aria-label="Show results from" hidden></div>' +
     '<p role="status"></p><ul aria-label="Topic results"></ul>' + '</section>';
-  const practiceTopics = {
-    c1: [["distillation", "Simple distillation"]],
-    c4: [["electrolysis", "Electrolysis in solution"]],
-    p2: [["iv-circuit", "Measuring current and potential difference"]],
-    b2: [["leaf", "Leaf structure and gas exchange"]],
-    b6: [["inheritance", "Inheritance grids"]],
-    a3: [["phloem", "The mass flow hypothesis"]],
-    a6: [["synapse", "Synaptic transmission"], ["sarcomere", "Sliding filaments"], ["nephron", "The nephron"]]
-  };
-
+  // Catch-up link on a GCSE topic page. Diagram practice now sits inside its Learn lesson, not on the topic page.
   function topicPractice(topicId, includeCatchup = true) {
-    const activities = practiceTopics[topicId];
     const gcseCode = location.pathname === "/gcse/" && /^[bcp][1-9]0?$/.test(topicId);
-    const catchup = gcseCode && includeCatchup ? '<p><a href="/science-catch-up/?topic=' + topicId +
+    return gcseCode && includeCatchup ? '<p><a href="/science-catch-up/?topic=' + topicId +
       '">Catch up on this topic</a> · Guided explanation and practice</p>' : "";
-    if (!activities || !document.head) return catchup;
-    if (!document.querySelector('script[src="/assets/diagram-practice.js"]')) {
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "/assets/diagram-practice.css";
-      const script = document.createElement("script");
-      script.type = "module";
-      script.src = "/assets/diagram-practice.js";
-      document.head.append(css, script);
-    }
-    const requested = new URLSearchParams(location.search).get("activity");
-    return catchup + activities.map(([id, title]) =>
-      '<details class="topic-diagram-activity"' + (id === requested ? ' open' : '') + '><summary>' + title +
-      ' · Diagram and questions</summary><diagram-practice topic="' + id + '"></diagram-practice></details>'
-    ).join("");
   }
 
   window.NarajosTopicFinder = {markup, mount, topicPractice};

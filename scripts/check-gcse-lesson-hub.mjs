@@ -60,7 +60,7 @@ try{
   assert.doesNotMatch(await page.locator('main').innerText(),/Builds on/);
   // Required practicals and maths skills are icons on the lesson that uses them, practicals first.
   assert.deepEqual(data[1].icons,['Required practical 15: Resistance of a wire','Maths skill: Potential difference, current, and resistance']);
-  assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Maths skill: Circuit symbols']);
+  assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Skill practice: Circuit symbols']);
   // Below the lessons: exam technique only. Nothing matched to a lesson is repeated there.
   assert.deepEqual(await page.locator('main .hub-topic-more > details > summary').allInnerTexts(),['Exam technique']);
   assert.equal(await page.locator('main .hub-topic-more a[href^="#practice-"], main .hub-topic-more a[href^="#practical-"]').count(),0);
@@ -72,6 +72,11 @@ try{
   await page.goto(app+'#topic-p2');await rows.first().waitFor();
   await rows.first().locator('.hub-row-revise').press('Enter');await page.locator('#qf').waitFor();
   // A Learn lesson opened from a box shows the lesson's practical and skills in a "More:" line under the tabs.
+  // Drawing and recall skills get the pencil, not the calculator; Electronic structure carries two of them.
+  await page.goto(app+'#topic-c1');await rows.first().waitFor();
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-shells"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip+'|'+i.dataset.icon)),['Skill practice: Electronic structure|practice','Skill practice: Build a dot and cross diagram|practice']);
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-isotopes"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.icon)),['skill'],'a calculation keeps the calculator');
+  assert(!/Build a dot and cross/.test(await page.locator('.hub-topic-more').innerText()),'Build a dot and cross diagram is no longer loose in Exam technique');
   await page.goto(app+'#topic-b1');await rows.first().waitFor();
   const micro=rows.filter({hasText:'Microscopy and magnification (part 1)'});
   assert.deepEqual(await micro.locator('.hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip)),['Required practical 1: Microscopy','Maths skill: Magnification']);

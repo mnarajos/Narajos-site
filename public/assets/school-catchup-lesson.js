@@ -215,8 +215,44 @@ function mountGenericLearn() {
   const note = document.createElement("p"); note.className = "support-note"; note.textContent = "This page is deliberately marked unfinished so future improvements are easy to identify."; card.append(note); host.append(card); return true;
 }
 
+/* Diagram practice that belongs to one lesson. It sits at the end of the lesson, before the onward links, and is not
+   shown on a topic page. The values are the activity ids in diagram-practice-data.js. */
+const lessonActivities = {
+  "salt-electrolysis": "electrolysis",
+  "inheritance-cross": "inheritance",
+  "current-potential-difference": "iv-circuit",
+  "b2-ptissues": "leaf",
+  "c1-mixtures": "distillation"
+};
+
+function mountLessonActivity() {
+  const activity = Object.hasOwn(lessonActivities, id) ? lessonActivities[id] : "";
+  const route = params.get("route");
+  if (!activity || (route && route !== "learn") || params.get("returnToQuestion") === "1") return;
+  const host = document.querySelector("[data-catchup-lesson]");
+  if (!host || !window.customElements) return;
+  if (!document.querySelector('script[src="/assets/diagram-practice.js"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/assets/diagram-practice.css";
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "/assets/diagram-practice.js";
+    document.head.append(css, script);
+  }
+  const section = document.createElement("section");
+  section.className = "lesson-activity";
+  section.id = "activity-" + activity;
+  const practice = document.createElement("diagram-practice");
+  practice.setAttribute("topic", activity);
+  section.append(practice);
+  const end = host.querySelector(".school-completion");
+  if (end) end.before(section); else host.append(section);
+  if (location.hash === "#" + section.id) section.scrollIntoView({block: "start"});
+}
+
 function loadLesson() {
-  if (mountGenericLearn()) return;
+  if (mountGenericLearn()) { mountLessonActivity(); return; }
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -446,6 +482,7 @@ function loadLesson() {
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
+  mountLessonActivity();
 }
 
 loadLesson();

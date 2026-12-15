@@ -48,6 +48,9 @@ Registered in `public/assets/catchup-photos.js` and placed by `public/assets/gcs
 | `offshore-wind-farm.webp` (640 x 480) | [Wind Turbines at Rhyl Flats, Geograph 4443736](https://www.geograph.org.uk/photo/4443736) | David Dixon | CC BY-SA 2.0 | GCSE P1, Energy resources, after Renewable |
 | `ammonite.webp` (635 x 640) | [Dactylioceras commune Ammonite Fossil from Yorkshire England.jpg](https://commons.wikimedia.org/wiki/File:Dactylioceras_commune_Ammonite_Fossil_from_Yorkshire_England.jpg) | James St. John | CC BY 2.0 | GCSE B6, Fossils, after How fossils form |
 | `phagocytosis-tem.webp` (640 x 589) | [TEM of cell performing phagocytosis, Wellcome Collection](https://wellcomecollection.org/works/tkvkaupc) | Dr Jeremy Skepper | CC BY 4.0 | GCSE B3, Human defence systems, after White blood cells |
+| `mitosis-three-stages.webp` (640 x 212) | [Human chromosomes at three stages of mitosis, Wellcome Collection](https://wellcomecollection.org/works/vg5fkerk) | Laura Trinkle-Mulcahy | CC BY 4.0 | GCSE B1, Chromosomes and mitosis, after The cell cycle |
+| `rondonia-deforestation.webp` (640 x 640) | [STS046-103-053, NASA Image and Video Library](https://images.nasa.gov/details/sts046-103-053) | NASA | Public domain | GCSE B7, Land use and deforestation, after Deforestation |
+| `iron-filings-magnet.webp` (640 x 352) | [Bar-magnet-iron-filings max.jpg](https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg) | MikeRun and Vera Wurmsdobler | CC BY-SA 4.0 | GCSE P7, Magnetic fields, after Field lines |
 
 Limits: the diamond is a single octahedral crystal, not a cut stone. The micrograph shows one cell taking in another, so the caption says "another cell" and does not name a pathogen. The wind farm photo shows turbines, not the electricity they make.
 

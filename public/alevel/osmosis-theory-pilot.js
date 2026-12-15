@@ -60,7 +60,7 @@
     },
     "challenge-total": {
       route: "challenge", title: "Combine water-potential components", intro: `<p>For this model of a plant cell, total water potential = solute potential + pressure potential. Solute potential is −900 kPa and pressure potential is +250 kPa.</p>`,
-      prompt: "Calculate the cell's total water potential. Enter a signed number in kPa.", kind: "number", answer: -650, tolerance: 0.01,
+      prompt: "Calculate the cell's total water potential. Enter a signed number in kPa.", kind: "number", signed: true, answer: -650, tolerance: 0.01,
       hints: ["Add the signed solute and pressure terms; the pressure term is positive."],
       correct: "Correct. −900 + 250 = −650 kPa. This is the total water potential to compare with the solution.",
       retry: "Add the positive pressure term to the negative solute term and retain the sign.",

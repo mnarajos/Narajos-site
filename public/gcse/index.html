@@ -4774,11 +4774,11 @@ function hubIcon(kind){
   revise:'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'}[kind];
  return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 }
-/* A lesson box's icons: required practicals, then maths skills, each a shortcut on a laptop and a hint on a touch screen. */
+/* A lesson box's icons: required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
 function hubRowIcons(t,c,shown){
  var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
  var list=window.GcseLessonExtras.extras(t+"-"+c.id).filter(function(x){
-  if(x.kind==="skill"){var k=SKILLS.filter(function(y){return y.id===x.id;})[0];if(!k||(k.ht&&S.tier==="F"))return false;}
+  if(x.kind==="skill"||x.kind==="practice"){var k=SKILLS.filter(function(y){return y.id===x.id;})[0];if(!k||(k.ht&&S.tier==="F"))return false;}
   shown[x.kind+"-"+x.id]=true;return true;});
  return '<p class="hub-row-icons">'+list.map(function(x){
   var attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
@@ -7054,7 +7054,7 @@ function showTopic(t,focus,route="learn"){
 
  /* Below the lessons: exam technique, plus any practical or skill that is not on a lesson's box. */
  var looseRps=relatedPracticals.filter(function(r){return !shown["practical-"+r[0]];});
- var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F")&&!shown["skill-"+x.id];});
+ var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F")&&!shown["skill-"+x.id]&&!shown["practice-"+x.id];});
  if(secondary.length||sks.length||looseRps.length){
   h+='<section class="hub-topic-more" aria-labelledby="hub-more-h"><h2 id="hub-more-h">More for this topic</h2><details class="topic-more-practice"><summary>Exam technique</summary>';
   if(secondary.length)h+='<ul class="gcse-teaching-links">'+secondary.map(function(c){

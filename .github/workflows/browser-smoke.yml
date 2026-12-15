@@ -57,7 +57,8 @@ jobs:
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
-    timeout-minutes: 35
+    # The complete cross-course suite exceeds 35 minutes on hosted runners.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -99,12 +100,15 @@ jobs:
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-lesson-activities.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test microscopy evidence
+        run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions

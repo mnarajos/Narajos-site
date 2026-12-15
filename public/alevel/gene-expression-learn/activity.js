@@ -19,7 +19,7 @@
       route:'learn',title:'A change without an amino-acid change',intro:`${context}<p>In the original example the coding DNA triplet is <strong>5′–GCT–3′</strong>, paired with template DNA <strong>3′–CGA–5′</strong>. A substitution changes the coding triplet to <strong>5′–GCC–3′</strong>.</p>${key}`,
       prompt:'Which mRNA codon does the changed coding triplet produce, and what happens to the amino acid?',kind:'choice',
       choices:[['correct','GCC; the amino acid stays alanine'],['same','GCU; the codon does not change'],['wrong','CGG; the amino acid stays alanine']],answer:'correct',
-      hints:['Write the coding strand 5′ → 3′ as RNA, replacing T with U, then compare GCU and GCC in the key.'],
+      hints:['Write each coding triplet as RNA in the 5′ → 3′ direction, then compare the codons using the supplied key.'],
       correct:'The original coding GCT gives mRNA GCU; changed coding GCC gives mRNA GCC. Both codons specify alanine. The DNA changed even though the amino acid did not.',
       retry:'Use the coding strand in the same 5′ → 3′ direction to obtain the RNA codon, then use the supplied key.',
       model:'GCT → GCC in coding DNA gives GCU → GCC in mRNA. Both code for alanine: the genetic code is degenerate.',next:'learn-transfer'

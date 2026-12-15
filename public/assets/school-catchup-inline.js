@@ -138,8 +138,20 @@ export function mountInlineJourney(host, model, lesson) {
     if (step.guide) add(labelled("Do this first", step.guide, "school-guided-prompt"));
     const hintText = hints.steps?.[index] || step.clue || step.hint;
     const card = questionCard(step, hintText, index + 1, "Question", id, lastTeachId);
+    // A question with no teaching before it joins the question before it, in one frame that shows one question at a time.
+    const before = step.frame && cards.at(-1);
+    if (before) {
+      let frame = before.parentElement.classList.contains("school-question-frame") ? before.parentElement : null;
+      if (!frame) {
+        frame = element("section", "", "school-question-frame");
+        frame.setAttribute("aria-label", "Questions");
+        before.before(frame);
+        frame.append(before);
+      }
+      card.hidden = true;
+      frame.append(card);
+    } else add(card);
     cards.push(card);
-    add(card);
   });
 
   if (retry) {
@@ -183,6 +195,35 @@ export function mountInlineJourney(host, model, lesson) {
       saved[heading.id] = {prompt: heading.textContent, answer: choice?.textContent || "", feedback: feedback.textContent, solved: card.dataset.solved === "true"};
       try { sessionStorage.setItem(sessionKey, JSON.stringify(saved)); } catch (_) { /* keep working without storage */ }
       persist();
+    });
+  }
+
+  for (const frame of document.querySelectorAll(".school-question-frame")) {
+    const group = [...frame.children].filter(child => child.matches("[data-catchup-check]"));
+    group.forEach((card, position) => {
+      const label = card.querySelector(".ks3-question-label");
+      label.textContent = (position === group.length - 1 && /^Try it yourself/.test(label.textContent) ? "Try it yourself" : "Question") + " " + (position + 1) + " of " + group.length;
+      const show = target => {
+        group.forEach(other => { other.hidden = other !== target; });
+        target.querySelector("h3").tabIndex = -1;
+        target.querySelector("h3").focus();
+      };
+      const nav = element("div", "", "school-journey-actions school-frame-actions");
+      if (position > 0) {
+        const back = element("button", "Back", "school-secondary");
+        back.type = "button";
+        back.addEventListener("click", () => show(group[position - 1]));
+        nav.append(back);
+      }
+      if (position < group.length - 1) {
+        const next = element("button", "Continue", "school-primary");
+        next.type = "button";
+        next.hidden = card.dataset.solved !== "true";
+        next.addEventListener("click", () => show(group[position + 1]));
+        card.addEventListener("ks3-check-change", () => { next.hidden = card.dataset.solved !== "true"; });
+        nav.append(next);
+      }
+      if (nav.children.length) card.querySelector(".ks3-feedback").after(nav);
     });
   }
 

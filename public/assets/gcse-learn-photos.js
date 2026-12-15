@@ -12,5 +12,11 @@ export const gcseLearnPhotos = {
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
   "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
-    note: "Turbines at sea off the coast of North Wales. They generate electricity without burning fuel, but only while the wind blows."}
+    note: "Turbines at sea off the coast of North Wales. They generate electricity without burning fuel, but only while the wind blows."},
+  "b1-chrom": {after: 1, id: "mitosis-three-stages", title: "Human cells during mitosis",
+    note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
+  "b7-land": {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
+    note: "Rondônia in western Brazil in 1992. The dark areas are forest. The brown patches are cleared land, many of them in blocks beside roads and around the town."},
+  "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
+    note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
 };
