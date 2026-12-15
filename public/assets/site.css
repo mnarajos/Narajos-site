@@ -272,10 +272,7 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 
 /* Refined visual direction (December 2026), piloted page by page.
    Applies only where <body> carries .refine-v2, so other pages are unchanged.
-   Source Sans 3 is self-hosted (SIL Open Font License, see /assets/fonts/source-sans-3/OFL.txt). */
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-600-normal.woff2') format('woff2')}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-700-normal.woff2') format('woff2')}
+   Source Sans 3 is declared in home-link.css, which every page loads. */
 .refine-v2{--refine-font:'Source Sans 3','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--refine-radius-control:6px;--refine-radius-panel:8px;--refine-boundary:#85827a;font-family:var(--refine-font);font-size:17px;line-height:1.55}
 /* The narajos home control is left alone: it must look the same on every page. */
 .refine-v2 .site-nav summary,.refine-v2 .site-nav>a,.refine-v2 .btn{font-family:var(--refine-font)}
