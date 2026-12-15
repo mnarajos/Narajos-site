@@ -92,10 +92,13 @@ jobs:
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
+      - name: Retain drafts before and after teaching hints
+        run: node scripts/check-alevel-teaching-hint-retention.mjs
       - name: Test A-level immunity accuracy and returns
         run: |
           node scripts/check-alevel-immunity-precision.mjs
           node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-multi-hint-concealment.mjs
           node scripts/check-alevel-revise-controls.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
@@ -108,6 +111,8 @@ jobs:
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
       - name: Test microscopy evidence
         run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence

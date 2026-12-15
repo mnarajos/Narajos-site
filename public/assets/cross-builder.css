@@ -29,3 +29,9 @@
  .gen-two th,.gen-two td{min-width:0}
  .gen-two .gen-pick{min-width:1.6rem;font-size:.88rem}
 }
+
+/* Error markers must not widen the two-gene grid beyond a phone panel. */
+@media (max-width: 480px) {
+  .gen-two .gen-pick.gen-wrong { border-width: 2px; }
+  .gen-two .gen-pick.gen-wrong::after { display: block; line-height: 1; }
+}

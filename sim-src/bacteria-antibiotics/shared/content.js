@@ -74,7 +74,7 @@ function diagHTML(k){
   return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
 //@@ alevel
  if(k==="stats"){const B=[24,26,22,25,23],H=[22,21,25,20,23];const row=(n,a)=>`<tr><th scope="row">${n}</th>${a.map(v=>`<td>${v}</td>`).join("")}</tr>`;
-  return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Mean ± 2 standard deviations includes about 95% of the data.</p></div>`;}
+  return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Standard deviation describes the spread of the measured diameters.</p></div>`;}
  if(k==="minus"){return`<div class="fig app"><h3 class="figh">Clear zone and disc</h3><svg viewBox="0 0 320 200" role="img" aria-label="A clear zone with the disc at its centre. The whole clear zone has diameter D; the disc has diameter 6 mm. The ring between them is where bacteria were stopped from growing."><rect width="320" height="200" fill="#c9c9c9" rx="8"/><circle cx="110" cy="100" r="80" fill="#fff"/><circle cx="110" cy="100" r="22" fill="#f4efe0" stroke="#222"/><path d="M30 100 H190" stroke="#c0392b" stroke-width="1.6"/><path d="M30 94 v12 M190 94 v12" stroke="#c0392b" stroke-width="1.6"/><text x="62" y="92" text-anchor="middle" class="elab small">D</text><path d="M88 128 H132" stroke="#2f6f9f" stroke-width="1.6"/><text x="110" y="146" text-anchor="middle" class="elab small">6 mm</text><path class="ldr" d="M168 60 L212 40" stroke="#222"/><text class="elab small" x="216" y="38">area where</text><text class="elab small" x="216" y="54">bacteria did</text><text class="elab small" x="216" y="70">not grow</text></svg></div>`;}
 //@@ human
  if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:15},{L:"S",x:18,y:-16,d:13},{L:"T",x:18,y:18,d:21},{L:"C",x:-18,y:18,d:12}];
@@ -108,20 +108,20 @@ const SECTIONS=[
  {id:"c2",type:"run",title:"Make a lawn",skill:"Carry out aseptic technique",m:"x",need:LAWN,panel:"lab",
   text:`In the Practical tab, do the first three steps: disinfect and light the Bunsen, add the drops of culture, then spread them. Watch where the lid is and where the flame is.`,
   res:()=>"Lawn spread. The bacteria are invisible for now: they will grow into a lawn in the incubator."},
- {id:"c3",type:"multi",title:"Aseptic technique",skill:"Describe aseptic techniques",panel:"lab",hint:"Ask two things of each statement: does it keep unwanted microbes out of the dish and the culture, and is the reason given for it correct? Check the reasons as well as the actions.",q:"Which are aseptic techniques that would be credited in an exam? Select all that apply.",
+ {id:"c3",type:"multi",title:"Aseptic technique",skill:"Describe aseptic techniques",panel:"lab",hint:"How could each action prevent contamination or the spread of microbes, and is its stated reason sound?",q:"Which are aseptic techniques that would be credited in an exam? Select all that apply.",
   opts:[{t:"Flame the neck of the culture bottle after removing the lid",ok:true,fb:"Kills microbes on the neck, so they do not fall into the culture."},
    {t:"Lift the lid of the Petri dish only at an angle, not fully off",ok:true,fb:"Stops microbes in the air from landing on the agar."},
    {t:"Work near a roaring Bunsen flame",ok:true,fb:"Rising air carries airborne microbes up and away."},
    {t:"Put used pipettes and spreaders straight into disinfectant",ok:true,fb:"Stops the culture spreading to the bench or to you."},
    {t:"Flame the lid of the agar plate",ok:false,fb:"Not credited: this would melt a plastic lid, and it is not part of the method."},
-   {t:"Work quickly with the lid off",ok:false,fb:"Not credited: the lid should only be lifted at an angle, never taken off."},
+   {t:"Work quickly with the lid off",ok:false,fb:"A fully open plate exposes the agar to the air."},
    {t:"Wear gloves",ok:false,fb:"Not credited as an aseptic technique; washing hands is."},
-   {t:"The rising air from the flame kills the bacteria",ok:false,fb:"Not credited: the rising air carries microbes away; it does not kill them."}],
+   {t:"The rising air from the flame kills the bacteria",ok:false,fb:"Airflow and heat are different mechanisms. Consider where airborne microbes go."}],
   why:"Examiners credit: wash hands or disinfect surfaces; sterile pipette; flame the neck of the bottle; lift the lid only at an angle; work near rising air from the Bunsen; sterile spreader; used equipment straight into disinfectant. They do not credit: flame the lid or the agar, \"sterilise surfaces\", rising air \"kills bacteria\", gloves, working quickly with the lid off."},
  {id:"c4",type:"mcq",title:"Controls",skill:"Choose positive and negative controls",panel:"lab",v:[
-  {hint:"A negative control is treated exactly like the test discs, except for the one thing being tested. What else are the test discs soaked in?",q:"A student tests a new plant extract, dissolved in ethanol, on paper discs. What should the negative control disc contain?",opts:[K("Ethanol only, with no plant extract"),O("Nothing: a dry paper disc","This would not show whether the ethanol itself stops growth."),O("A known antibiotic","That is a positive control: it shows the bacteria can be inhibited."),O("Sterile nutrient broth","Broth contains no solvent, so it does not match the test discs.")],
+  {hint:"What should the control share with the test disc, and which variable should be absent?",q:"A student tests a new plant extract, dissolved in ethanol, on paper discs. What should the negative control disc contain?",opts:[K("Ethanol only, with no plant extract"),O("Nothing: a dry paper disc","This would not show whether the ethanol itself stops growth."),O("A known antibiotic","A known antibiotic checks a different aspect of the method."),O("Sterile nutrient broth","Broth contains no solvent, so it does not match the test discs.")],
    why:"A negative control is the same as the test disc but without the test substance: here, ethanol only. It shows that the paper disc and the solvent do not stop growth on their own."},
-  {hint:"A positive control uses a substance already known to stop this bacterium. If it failed to give a clear zone, what would that tell you about your method?",q:"What does a positive control show?",opts:[K("That the bacteria can be inhibited, so the method works"),O("That the solvent does not affect growth","That is the negative control."),O("That the plate was not contaminated","Controls do not show contamination."),O("That the test substance is effective","Only the test disc can show that.")],
+  {hint:"What would a result from a substance with a known effect tell you about the test method?",q:"What does a positive control show?",opts:[K("That the bacteria can be inhibited, so the method works"),O("That the solvent does not affect growth","That is the negative control."),O("That the plate was not contaminated","Controls do not show contamination."),O("That the test substance is effective","Only the test disc can show that.")],
    why:"A positive control is a known antimicrobial (an antibiotic, antiseptic or disinfectant). If it gives a clear zone, the bacteria are susceptible and the method can detect an effect."}]},
  {id:"c5",type:"run",title:"Ring, tape, incubate",skill:"Complete the plate",m:"x",need:PLATE,panel:"lab",
   text:`Finish the method in the Practical tab: press the multi-disc ring flat, tape the lid and label the base, then invert the plate and incubate it.`,
@@ -153,18 +153,18 @@ const SECTIONS=[
   res:()=>"The plate is incubating at 25 °C. Watch the lawn grow in the Plate tab."},
 //@@ alevel
  {id:"c6",type:"mcq",title:"Tape and invert",skill:"Explain how plates are sealed and stored",panel:"plate",v:[
-  {hint:"Think about which bacteria could grow if no air at all could get in, and why a school would not want them to grow.",q:"Why is the lid held on with two pieces of tape, rather than sealed all the way round?",opts:[K("So oxygen can still get in, which stops anaerobic bacteria, more likely to be harmful, from growing"),O("So the lid can be lifted to check the plate during incubation","Plates are never opened after incubation."),O("So that water vapour can escape and the agar dries out","Drying the agar is not the aim."),O("So the plate can be inverted easily","Taping all round would also allow that.")],
-   why:"Two pieces stop the lid coming off, but leave a gap for air. Sealing it all round would make it anaerobic, which favours anaerobic bacteria, more likely to be pathogens."},
-  {hint:"As the plate warms and cools, water condenses on the inside. Think about which way it runs if the plate is the right way up, and where it ends up if the plate is inverted.",q:"Why is the plate incubated upside down?",opts:[K("So condensation collects on the lid instead of dripping onto the agar"),O("So the discs stay in contact with the bacteria","The discs stick to the agar either way."),O("So the label on the base can be read","The label is not the reason."),O("So oxygen can reach the bacteria","Air gets in through the gap left by the tape.")],
+  {hint:"How could sealing the plate completely change conditions for contaminating microbes?",q:"Why is the lid held on with two pieces of tape, rather than sealed all the way round?",opts:[K("To allow air in and reduce conditions that favour anaerobic contaminants"),O("So the lid can be lifted to check the plate during incubation","Plates are never opened after incubation."),O("So that water vapour can escape and the agar dries out","Drying the agar is not the aim."),O("So the plate can be inverted easily","Taping all round would also allow that.")],
+   why:"Two pieces hold the lid in place while allowing air exchange. Completely sealing a plate can favour anaerobic conditions and the growth of some unwanted contaminants."},
+  {hint:"How might turning the plate over change where condensation collects?",q:"Why is the plate incubated upside down?",opts:[K("So condensation collects on the lid instead of dripping onto the agar"),O("So the discs stay in contact with the bacteria","The discs stick to the agar either way."),O("So the label on the base can be read","The label is not the reason."),O("So oxygen can reach the bacteria","Air gets in through the gap left by the tape.")],
    why:"Drops of condensation falling on the agar would spread the bacteria and spoil the lawn."}]},
  {id:"c7",type:"mcq",title:"Why 25 °C?",skill:"Explain the incubation temperature",panel:"plate",v:[
-  {hint:"Think about the temperature of the human body, and which bacteria grow best at that temperature.",q:"Why are school plates incubated at 25 °C, not 37 °C?",opts:[K("At 25 °C, bacteria that cause disease in humans are less likely to grow"),O("E. coli cannot grow at 37 °C","It grows well at 37 °C."),O("Antibiotics are destroyed at 37 °C","That is not the reason."),O("25 °C is the optimum temperature for E. coli","Its optimum is nearer 37 °C.")],
+  {hint:"How might incubation temperature affect the risk from unintended microbes?",q:"Why are school plates incubated at 25 °C, not 37 °C?",opts:[K("At 25 °C, bacteria that cause disease in humans are less likely to grow"),O("E. coli cannot grow at 37 °C","It grows well at 37 °C."),O("Antibiotics are destroyed at 37 °C","That is not the reason."),O("25 °C is the optimum temperature for E. coli","Its optimum is nearer 37 °C.")],
    why:"Human pathogens grow best near body temperature, 37 °C. Incubating at 25 °C makes it less likely that any harmful contaminant grows."}]},
  {id:"c8",type:"mcq",title:"Why a clear zone?",skill:"Explain the clear zones",panel:"close",v:[
   {hint:"Open the Close-up tab and watch what the antibiotic does after it leaves the disc. What happens to bacteria that it reaches?",q:"Use the Close-up tab. Why is there a clear zone around some discs?",opts:[K("The antibiotic diffused out of the disc into the agar and killed the bacteria, or stopped them growing"),O("The disc absorbed the nutrients from the agar around it","The negative control disc has no clear zone."),O("The bacteria moved away from the antibiotic","Bacteria in a lawn do not move away."),O("The antibiotic dissolved the agar around the disc","The agar is still there: it is clear because no bacteria grew.")],
    why:"The antibiotic diffuses out of the disc, so its concentration is highest near the disc and falls further away. Where it is concentrated enough, bacteria cannot grow or are killed."},
-  {hint:"Here the lawn had already grown before the discs were added. So what must have happened to the bacteria that were already there?",q:"A student grew a lawn of bacteria first, then added discs of disinfectant. Clear zones appeared. Why?",opts:[K("The disinfectant diffused out and killed the bacteria already growing there"),O("The disinfectant stopped bacteria from growing","The lawn had already grown, so the bacteria were killed."),O("The disc took up nutrients","A control disc would also give a zone."),O("The bacteria were washed away","Nothing washes them away.")],
-   why:"Because the lawn had already grown, a clear zone means the bacteria there were killed: examiners do not credit \"growth was prevented\" for this one."}]},
+  {hint:"What was visible before treatment, and does a clear region directly measure whether cells are viable?",q:"A student grew a lawn of bacteria first, then added discs of disinfectant. Clear zones appeared. What can be concluded from this observation alone?",opts:[K("The disinfectant may have killed cells, but a separate test is needed to assess viability"),O("The bacteria were definitely killed","Does the appearance of a clear region directly measure viability?"),O("The disinfectant definitely only prevented further growth","Can appearance alone distinguish prevented growth from reduced viability?"),O("The bacteria must have been washed away","What evidence would establish that cells were physically removed?")],
+   why:"Killing is one possible explanation, but a clear region alone is not a direct measurement of viability. A separate validated viability test under appropriate conditions could provide further evidence."}]},
  {id:"c9",type:"measure",title:"Measure the clear zones",skill:"Measure clear zones",m:"x",need:PLATE,panel:"plate",missing:"Incubate a plate first.",
   hint:"Measure the diameter: all the way across the clear zone, through the disc at its centre. Line up the 0 mark of the ruler with one edge and read the other edge. Then turn the ruler and measure at right angles.",q:"Measure the clear zones around discs B, E and H. For each, measure across the zone left to right, then turn the ruler and measure top to bottom.",
   why:"Zones are rarely perfect circles, so two diameters at right angles give a better mean. You measure through the base, so the lid stays on."},
@@ -175,28 +175,28 @@ const SECTIONS=[
   why:()=>{const d=md("H");return`r = ${f1(d)} ÷ 2 = ${f2(d/2)} mm. Area = 3.14 × ${f2(d/2)}² = <b>${Math.round(area(d))} mm²</b>.`;}},
  {id:"c11",type:"num",title:"How many times bigger?",skill:"Compare zones using areas",m:"x",need:PLATE,panel:"data",missing:"Incubate a plate first.",
   pre:()=>`<p>Mean diameters: B <b>${f1(md("B"))} mm</b>, A <b>${f1(md("A"))} mm</b>.</p>`,
-  hint:"Compare the areas, not the diameters. Work out each area first, then divide one by the other.",q:"Use the areas of the clear zones to work out how many times bigger the clear zone round B is than the clear zone round A. Give your answer to 2 significant figures.",unit:"times",rel:.03,
+  hint:"How does area depend on diameter, and which zone is the reference for the ratio?",q:"Use the areas of the clear zones to work out how many times bigger the clear zone round B is than the clear zone round A. Give your answer to 2 significant figures.",unit:"times",rel:.03,
   ans:()=>area(md("B"))/area(md("A")),errs:()=>[[md("B")/md("A"),"You compared diameters. Compare areas: square the radii first."],[area(md("B"))-area(md("A")),"That is the difference. Divide one area by the other."]],
   why:()=>`Area B = ${Math.round(area(md("B")))} mm², area A = ${Math.round(area(md("A")))} mm². ${Math.round(area(md("B")))} ÷ ${Math.round(area(md("A")))} = <b>${(area(md("B"))/area(md("A"))).toPrecision(2)}</b>. Because area depends on r², the ratio of areas is the ratio of diameters squared.`},
  {id:"c12",type:"num",title:"Where did bacteria not grow?",skill:"Subtract the disc",m:"x",need:PLATE,panel:{diag:"minus"},missing:"Incubate a plate first.",
   pre:()=>`<p>Exam questions use the whole clear zone, disc included. But the disc itself is not agar, so the area where bacteria were actually stopped from growing is the clear zone minus the disc. Mean diameter of H: <b>${f1(md("H"))} mm</b>; the disc is 6 mm across.</p>`,
-  hint:"The diameter you measured includes the disc. Work out the area of the whole circle first, then think about what you need to take away.",q:"Calculate the area of agar around H where bacteria did not grow. Use π = 3.14 and give your answer to the nearest whole number.",unit:"mm²",tol:1,
+  hint:"Which quantities should be subtracted: diameters or areas? How can each area be found from its diameter?",q:"Calculate the area of agar around H where bacteria did not grow. Use π = 3.14 and give your answer to the nearest whole number.",unit:"mm²",tol:1,
   ans:()=>Math.round(area(md("H"))-area(DISC)),errs:()=>{const d=md("H");return[[area(d),"That is the whole clear zone. Take away the area of the 6 mm disc."],[3.14*((d-DISC)/2)**2,"You subtracted the diameters first. Work out both areas, then subtract."],[area(d-DISC),"Subtract the areas, not the diameters."]];},
   why:()=>{const d=md("H");return`Whole zone ${Math.round(area(d))} mm² − disc ${Math.round(area(DISC))} mm² (3.14 × 3²) = <b>${Math.round(area(d)-area(DISC))} mm²</b>.`;}},
  {id:"c13",type:"mcq",title:"A bigger zone, a better antibiotic?",skill:"Interpret zone size",panel:"close",v:[
-  {hint:"In the Close-up tab, compare how far colistin and tetracycline have spread after the same time. What else, besides how well an antibiotic works, could make a zone small?",q:"C (colistin) gave a small clear zone. In the Close-up tab, compare colistin with tetracycline. What does a small zone show?",opts:[K("Not necessarily that it is less effective: zone size also depends on how fast it diffuses through agar"),O("That colistin is the least effective antibiotic on the plate","D and F had no zone at all; and a slow-diffusing antibiotic gives a small zone."),O("That the bacteria near C are resistant","A resistant lawn would grow right up to the disc."),O("That the disc for C contained less antibiotic","The discs are made with fixed amounts; diffusion is the key difference here.")],
+  {hint:"What could affect how far an antibiotic reaches through agar, as well as its effect on bacteria?",q:"C (colistin) gave a small clear zone. In the Close-up tab, compare colistin with tetracycline. What does a small zone show?",opts:[K("Not necessarily that it is less effective: zone size also depends on how fast it diffuses through agar"),O("That colistin is the least effective antibiotic on the plate","D and F had no zone at all; and a slow-diffusing antibiotic gives a small zone."),O("That the bacteria near C are resistant","A resistant lawn would grow right up to the disc."),O("That the disc for C contained less antibiotic","The discs are made with fixed amounts; diffusion is the key difference here.")],
    why:"Zone size depends on how effective the antibiotic is, its concentration in the disc, and how fast it diffuses through agar. Large molecules such as colistin diffuse slowly, so they give small zones even when effective."}]},
  {id:"c14",type:"mcq",title:"Colonies in a clear zone",skill:"Explain antibiotic resistance from a plate",panel:{diag:"res"},v:[
-  {hint:"Think about one bacterium in the lawn that was already different from the others before R arrived. What happened to it, and what did it go on to do?",q:"There are colonies inside the clear zone round R. What is the best explanation?",opts:[K("Some bacteria had a mutation making them resistant to R; each survivor grew into a colony"),O("The antibiotic in R ran out halfway through","The rest of the zone is still clear."),O("The colonies are a different species that the student added","The plate was made from a pure culture."),O("The bacteria became resistant because they were exposed to R","Mutations happen by chance; R only selects them.")],
+  {hint:"How might differences already present among bacteria affect what happens after exposure?",q:"There are colonies inside the clear zone round R. What is the best explanation?",opts:[K("Some bacteria had a mutation making them resistant to R; each survivor grew into a colony"),O("The antibiotic in R ran out halfway through","The rest of the zone is still clear."),O("The colonies are a different species that the student added","The plate was made from a pure culture."),O("The bacteria became resistant because they were exposed to R","Mutations happen by chance; R only selects them.")],
    why:"Mutations arise at random. The antibiotic kills susceptible bacteria; a resistant mutant survives, divides and forms a colony. This is selection for resistance."}]},
- {id:"c15",type:"multi",title:"Variables to control",skill:"Identify variables to control",panel:"plate",hint:"A variable to control is something that could change the result apart from the thing being deliberately changed and the thing being measured. Which options are things the student should keep the same?",q:"A student compares different concentrations of one disinfectant on paper discs. Which variables should she control? Select all that apply.",
+ {id:"c15",type:"multi",title:"Variables to control",skill:"Identify variables to control",panel:"plate",hint:"Which factors besides disinfectant concentration could affect the clear zone?",q:"A student compares different concentrations of one disinfectant on paper discs. Which variables should she control? Select all that apply.",
   opts:[{t:"The size of the paper discs",ok:true,fb:"Bigger discs hold more disinfectant."},{t:"The type of paper (absorbency)",ok:true,fb:"Affects how much disinfectant each disc holds."},{t:"How long each disc soaks in the disinfectant",ok:true,fb:"Affects how much it absorbs."},{t:"The volume of culture spread on the plate",ok:true,fb:"Affects how dense the lawn is."},{t:"The concentration of disinfectant",ok:false,fb:"That is the independent variable."},{t:"The diameter of the clear zone",ok:false,fb:"That is the dependent variable."}],
   why:"Mark schemes credit the same size of disc, the same material or absorbency, and the same time soaking. Also the same culture volume, incubation temperature and time."},
  {id:"c16",type:"mcq",title:"Could it be chance?",skill:"Use standard deviation to compare means",panel:{diag:"stats"},v:[
-  {hint:"Work out mean ± 2 SD for each antibiotic and compare the two ranges. If they overlap, can you be sure the difference is real?",q:"Use the class results. Is the difference between the mean clear zones for B and H likely to be due to chance?",opts:[K("Yes: mean ± 2 SD gives 20.8 to 27.2 mm for B and 18.4 to 26.0 mm for H; these overlap"),O("No: B's mean is bigger, so B is more effective","The means differ, but the spread of the data is large."),O("No: the standard deviations are both small","Compare mean ± 2 SD for each; the ranges overlap."),O("Yes: the means are within 2 mm of each other","The test is whether mean ± 2 SD ranges overlap, not the difference in means.")],
-   why:"Mean ± 2 SD contains about 95% of the data. When the ranges overlap, the difference in means could be due to chance (it is not significant)."}]},
+  {hint:"What do the standard deviations describe, and what further analysis would assess the difference between means?",q:"Use the class results. What can you conclude about the difference between the mean clear zones for B and H?",opts:[K("The ranges overlap, but an appropriate statistical test is needed to assess the difference between means"),O("No: B's mean is bigger, so B is more effective","The means differ, but the spread of the data is large."),O("No: the standard deviations are both small","The spread must be considered alongside the means; a suitable statistical test is needed."),O("Yes: the means are within 2 mm of each other","Neither a small difference in means nor overlapping SD ranges alone establishes statistical significance.")],
+   why:"Standard deviation describes variation among observations. Mean ± 2 SD ranges are not confidence intervals for the means, and their overlap alone does not establish statistical significance. Use an appropriate test for the design and its assumptions."}]},
  {id:"c17",type:"mcq",title:"Safety",skill:"Handle incubated plates safely",panel:"plate",v:[
-  {hint:"Think about what must stay closed until the plate is made safe, and what makes sure any bacteria that survived are killed before disposal.",q:"After incubation, which is correct?",opts:[K("Measure through the base with the lid on, then the plate is autoclaved at 121 °C for 15 minutes"),O("Open the plate to measure the zones more accurately","Plates must not be opened after incubation."),O("Wash the plate in disinfectant and reuse it","Everything is sterilised by steam before disposal."),O("Put the plate in the bin with the lid taped","It must be autoclaved first.")],
+  {hint:"What precautions limit exposure to the organisms grown and make the plate safe for disposal?",q:"After incubation, which is correct?",opts:[K("Measure through the base with the lid on, then the plate is autoclaved at 121 °C for 15 minutes"),O("Open the plate to measure the zones more accurately","Plates must not be opened after incubation."),O("Wash the plate in disinfectant and reuse it","Everything is sterilised by steam before disposal."),O("Put the plate in the bin with the lid taped","It must be autoclaved first.")],
    why:"Once incubated, a plate may contain a large population of bacteria, including possible contaminants. Keep it closed, then sterilise it by steam (121 °C, 15 minutes) before disposal."}]}]}];
 //@@ human
  {id:"c10",type:"measure",title:"Measure the clear zones",skill:"Measure clear zones",m:"x",need:PLATE,panel:"plate",missing:"Incubate a plate first.",
@@ -238,9 +238,16 @@ const SECTIONS=[
 const BEY="Serial dilution is not in the F170 specification. It is included because it is a common way to count bacteria.";
 //@@ end
 const STEPQ={angle:"Lift the lid only at an angle, not right off",invert:"Incubate the plate upside down",neck:"Flame the neck of the culture bottle",bench:"Disinfect the bench and wash hands",spreader:"Use a sterile spreader"};
+//@@ alevel
+//@@ human
 const STEPFB={angle:"Airborne microbes, such as mould spores, would land on the surface at random and grow on top of the lawn.",invert:"Condensation would drip onto the agar and smear bacteria into the clear zones.",neck:"Contaminants would be in the culture itself, so they would be spread over the whole plate with the E. coli.",bench:"Microbes from skin or the bench, often small shiny yellow or white colonies, would appear in a few places, often near the edge where the dish was handled.",spreader:"A dirty spreader would also spread a contaminant over the whole plate."};
+//@@ end
 const MOPTS=[["angle","invert","neck","bench"],["invert","angle","spreader","bench"],["neck","invert","angle","bench"]];
+//@@ alevel
+const mystQ=(vi,why)=>({q:`Which aseptic step did the student leave out for plate ${["X","Y","Z"][vi]}? Look at the plate in the Activity tab.`,opts:MOPTS[vi].map((k,i)=>i===0?K(STEPQ[k]):O(STEPQ[k],"Would that missed step produce the pattern shown on this plate?")),why});
+//@@ human
 const mystQ=(vi,why)=>({q:`Which aseptic step did the student leave out for plate ${["X","Y","Z"][vi]}? Look at the plate in the Activity tab.`,opts:MOPTS[vi].map((k,i)=>i===0?K(STEPQ[k]):O(STEPQ[k],STEPFB[k])),why});
+//@@ end
 function anomHTML(){const A=[14,16,15,3,15];return`<div class="fig app"><h3 class="figh">Clear zones round wells of garlic extract</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th scope="row">Diameter / mm</th>${A.map(v=>`<td>${v}</td>`).join("")}</tr></tbody></table></div><p class="spec">Simulated class results. Each well was 6 mm across and held 50 mm³ of extract.</p></div>`;}
 function diltHTML(){return`<div class="fig app"><h3 class="figh">Making the concentrations: 20 cm³ of each</h3><div class="scroll"><table class="dt"><thead><tr><th>Concentration / %</th><th>10% stock / cm³</th><th>Sterile water / cm³</th></tr></thead><tbody><tr><td>10</td><td>20</td><td>0</td></tr><tr><td>5</td><td>10</td><td>10</td></tr><tr class="mine"><td>2.5</td><td>?</td><td>?</td></tr><tr><td>1</td><td>2</td><td>18</td></tr><tr><td>0</td><td>0</td><td>20</td></tr></tbody></table></div></div>`;}
 //@@ alevel
@@ -265,21 +272,36 @@ SECTIONS.push(
  {id:"e1",type:"run",title:"Leave steps out",skill:"Link each aseptic step to the contamination it prevents",m:"x",need:{ev:"contam"},filt:r=>r.d.off.length>0,panel:{diag:"w:contam"},
   text:"In the Activity tab, tap a step to leave it out, then make the plate and incubate. Try leaving out different steps, one at a time, and compare the plates.",
   res:r=>`Your last plate left out ${r.d.off.length} step${r.d.off.length>1?"s":""}. Each missing step lets in microbes from a different source: the air, the bench, your hands, the bottle or the spreader.`},
+//@@ alevel
+ {id:"e2",type:"mcq",title:"Mystery plates",skill:"Identify a missed aseptic step from a plate",panel:{diag:"w:mystery"},hint:"Where and in what pattern is growth visible, and which step could affect that pattern?",v:[
+//@@ human
  {id:"e2",type:"mcq",title:"Mystery plates",skill:"Identify a missed aseptic step from a plate",panel:{diag:"w:mystery"},v:[
+//@@ end
   mystQ(0,"Moulds and other colonies sit on top of the lawn in a few random places, including inside the clear zones: they landed from the air after the bacteria were spread. Working away from a roaring flame would give a similar plate."),
   mystQ(1,"Condensation formed on the lid and dripped onto the agar, smearing bacteria into the clear zones. Upside down, the drops collect on the lid instead."),
   mystQ(2,"Contaminant colonies are spread evenly over the whole plate, so they were in the culture itself. Flaming the neck kills microbes on the rim of the bottle so they cannot fall in. A spreader that was not sterile would give a similar plate, so it is not one of the options.")]},
+//@@ alevel
+ {id:"e3",type:"mcq",title:"Contaminant or resistant mutant?",skill:"Distinguish contamination from resistance",panel:{diag:"res"},hint:"Which visible characteristics can you compare, and what can appearance alone establish?",v:[
+  {q:"Colonies have grown inside a clear zone. How could you investigate whether they are resistant E. coli or a contaminant without opening the plate?",opts:[K("Compare their appearance with the lawn; differences may suggest contamination, but appearance alone cannot confirm identity or resistance"),O("Open the plate and smell the colonies","Plates are never opened after incubation."),O("Count them: more than five colonies means contamination","The number does not tell you what they are."),O("Contaminants only grow inside clear zones","Contaminants can grow anywhere on the plate.")],
+   why:"Differences in colour, shape or texture can suggest contamination, but similar-looking colonies may have different identities and resistant mutants need not look identical. Appearance alone cannot confirm identity or resistance; further testing requires appropriate facilities."}]},
+ {id:"e4",type:"mcq",title:"How contamination spoils results",skill:"Explain the effect of contamination on results",panel:{diag:"w:contam"},hint:"How could growth inside the clear region affect its apparent size?",v:[
+//@@ human
  {id:"e3",type:"mcq",title:"Contaminant or resistant mutant?",skill:"Distinguish contamination from resistance",panel:{diag:"res"},v:[
   {q:"Colonies have grown inside a clear zone. How could you tell whether they are resistant E. coli or a contaminant?",opts:[K("Compare them with the lawn: resistant E. coli look the same as the lawn; a contaminant usually looks different in colour, shape or texture"),O("Open the plate and smell the colonies","Plates are never opened after incubation."),O("Count them: more than five colonies means contamination","The number does not tell you what they are."),O("Contaminants only grow inside clear zones","Contaminants can grow anywhere on the plate.")],
    why:"Resistant mutants are still E. coli, so their colonies look like the lawn. Colonies of a different colour, shape or texture point to contamination. You cannot be certain from appearance alone."}]},
  {id:"e4",type:"mcq",title:"How contamination spoils results",skill:"Explain the effect of contamination on results",panel:{diag:"w:contam"},v:[
+//@@ end
 //@@ alevel
   {q:"A contaminant that is not affected by antibiotic H grows across the plate, including inside H's clear zone. What effect does this have on the results?",opts:[K("The clear zone round H looks smaller, so H seems less effective than it is"),O("The clear zone round H looks bigger, so H seems more effective","The contaminant covers part of the zone, so it looks smaller."),O("No effect: only E. coli is affected by antibiotics","The contaminant grows where E. coli cannot."),O("H seems more effective, because it is killing two species","H is not killing the contaminant.")],
 //@@ human
   {q:"A contaminant that is not affected by antibiotic T grows across the plate, including inside T's clear zone. What effect does this have on the results?",opts:[K("The clear zone round T looks smaller, so T seems less effective than it is"),O("The clear zone round T looks bigger, so T seems more effective","The contaminant covers part of the zone, so it looks smaller."),O("No effect: only E. coli is affected by antibiotics","The contaminant grows where E. coli cannot."),O("T seems more effective, because it is killing two species","T is not killing the contaminant.")],
 //@@ end
    why:"Clear zones measure how much the antibiotic stopped E. coli. Any contaminant growing in the zone hides part of it, so the zone is measured as smaller and the antibiotic seems less effective."}]},
+//@@ alevel
+ {id:"e5",type:"mcq",title:"A contaminated plate",skill:"Handle a contaminated plate safely",panel:{diag:"w:contam"},hint:"What risks do unknown colonies present, and how should the used plate be made safe?",v:[
+//@@ human
  {id:"e5",type:"mcq",title:"A contaminated plate",skill:"Handle a contaminated plate safely",panel:{diag:"w:contam"},v:[
+//@@ end
   {q:"A student's plate has fuzzy mould colonies. What should happen to it?",opts:[K("Keep it taped shut and give it to the teacher to be autoclaved"),O("Open it in a fume cupboard to look at the mould","Plates are never opened after incubation: mould spores and unknown bacteria could be released."),O("Wash it out in the sink with disinfectant","Everything goes through the autoclave first."),O("Scrape the mould off and measure the clear zones","Never open the plate.")],
    why:"Contaminants are unknown and could be pathogens, and mould releases spores. A sealed plate is safe; it is sterilised in the autoclave (121 °C for 15 minutes) before disposal."}]}]},
 //@@ alevel
@@ -301,11 +323,15 @@ SECTIONS.push(
   text:"In the Activity tab, make the dilutions: each time, 1 cm³ of the previous tube goes into 9 cm³ of sterile water and is mixed.",
   res:()=>"Seven dilutions. Each tube is ten times more dilute than the one before."},
 //@@ alevel
- {id:"s2",type:"mcq",title:"Dilution factor",skill:"Work out a dilution factor",panel:{diag:"w:dil"},v:[
+ {id:"s2",type:"mcq",title:"Dilution factor",skill:"Work out a dilution factor",panel:{diag:"w:dil"},hint:"What happens to the dilution factor at each transfer, and how many transfers have taken place?",v:[
 //@@ human
  {id:"s2",type:"mcq",title:"Dilution factor",beyond:BEY,skill:"Work out a dilution factor",panel:{diag:"w:dil"},v:[
 //@@ end
+//@@ alevel
+  {q:"How many times more dilute than the broth is the fourth tube?",opts:[K("10 000 times (10⁴): it has been diluted by ten four times"),O("40 times","Each step multiplies the dilution by ten; it does not add ten."),O("4 times","Four is the number of transfers. What happens to the dilution at each transfer?"),O("1000 times","Count the steps: there are four.")],
+//@@ human
   {q:"How many times more dilute than the broth is the fourth tube?",opts:[K("10 000 times (10⁴): it has been diluted by ten four times"),O("40 times","Each step multiplies the dilution by ten; it does not add ten."),O("4 times","Each step dilutes it ten times, not twice."),O("1000 times","Count the steps: there are four.")],
+//@@ end
    why:"1 cm³ into 9 cm³ makes 10 cm³, a tenfold dilution. Four tenfold dilutions: 10 × 10 × 10 × 10 = 10⁴, so the fourth tube is 10⁻⁴ of the broth's concentration."}]},
 //@@ alevel
  {id:"s3",type:"run",title:"Find a countable plate",skill:"Choose a plate to count",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},
@@ -315,14 +341,18 @@ SECTIONS.push(
   text:"Choose a tube, spread 0.1 cm³ of it on a plate and incubate. Keep going until you have a plate with between 20 and 100 separate colonies.",
   res:r=>`The 10⁻⁶ plate: separate colonies that you can count.`},
 //@@ alevel
- {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",skill:"Justify the choice of plate",panel:{diag:"w:dil"},v:[
+ {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",skill:"Justify the choice of plate",panel:{diag:"w:dil"},hint:"How might crowding or very small counts affect the reliability of an estimate?",v:[
 //@@ human
  {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",beyond:BEY,skill:"Justify the choice of plate",panel:{diag:"w:dil"},v:[
 //@@ end
+//@@ alevel
+  {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count alone does not establish contamination. How can a very small count affect an estimate?"),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
+//@@ human
   {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count is from a dilute sample, not contamination."),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
+//@@ end
    why:"Crowded colonies overlap and merge, so the count is too low. With very few colonies, a small chance difference makes a big percentage difference to the estimate."}]},
 //@@ alevel
- {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
+ {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",hint:"How can you keep track of which colonies you have already counted?",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
 //@@ human
  {id:"s5",type:"num",title:"Count the colonies",beyond:BEY,skill:"Count colonies",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
 //@@ end
@@ -330,64 +360,112 @@ SECTIONS.push(
   ans:r=>r.d.n,errs:()=>[],generic:"Count again: tap each colony once, working across the plate in strips so you do not miss any or count one twice.",
   why:r=>`There are <b>${r.d.n}</b> colonies. Counting in strips, and marking each colony, stops you missing one or counting one twice.`},
 //@@ alevel
- {id:"s6",type:"num",title:"Bacteria in the broth",skill:"Calculate the number of bacteria in the original culture",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
+ {id:"s6",type:"num",title:"Bacteria in the broth",skill:"Calculate the number of bacteria in the original culture",hint:"What volume was plated, and how can the diluted count be scaled back to the original broth?",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
 //@@ human
  {id:"s6",type:"num",title:"Bacteria in the broth",beyond:BEY,skill:"Calculate the number of bacteria in the original culture",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
 //@@ end
   pre:r=>`<p>Your 10⁻⁶ plate had <b>${r?r.d.n:"—"}</b> colonies, from 0.1 cm³ of the 10⁻⁶ tube.</p>`,
   q:"Estimate the number of bacteria in 1 cm³ of the original broth. Standard form such as 4.5 × 10^8 or 4.5e8 is fine.",unit:"per cm³",rel:.02,
+//@@ alevel
+  ans:r=>r.d.n*1e7,errs:r=>[[r.d.n*1e6,"You found the number in 0.1 cm³. Divide by 0.1 (multiply by 10) for 1 cm³."],[r.d.n*1e5,"Have you divided by the plated volume and scaled back using the dilution factor?"],[r.d.n*10,"Multiply by the dilution factor, 10⁶, as well."],[r.d.n*1e8,"Check the dilution factor: the tube is 10⁻⁶, so multiply by 10⁶."]],
+//@@ human
   ans:r=>r.d.n*1e7,errs:r=>[[r.d.n*1e6,"You found the number in 0.1 cm³. Divide by 0.1 (multiply by 10) for 1 cm³."],[r.d.n*1e5,"Divide by the volume spread, 0.1 cm³: do not multiply by it."],[r.d.n*10,"Multiply by the dilution factor, 10⁶, as well."],[r.d.n*1e8,"Check the dilution factor: the tube is 10⁻⁶, so multiply by 10⁶."]],
+//@@ end
   why:r=>`${r.d.n} colonies in 0.1 cm³ of the 10⁻⁶ dilution. In 1 cm³ of that tube: ${r.d.n} ÷ 0.1 = ${r.d.n*10}. In the broth: ${r.d.n*10} × 10⁶ = <b>${(r.d.n*1e7).toExponential(2).replace("e+"," × 10^")}</b> per cm³.`},
 //@@ alevel
- {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},v:[
+ {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},hint:"What must be true about colony formation for the count to equal the total number of bacteria?",v:[
 //@@ human
  {id:"s7",type:"mcq",title:"An underestimate?",beyond:BEY,skill:"Evaluate a colony count",panel:{diag:"w:dil"},v:[
 //@@ end
   {q:"Why is this likely to underestimate the number of bacteria in the broth?",opts:[K("Two or more bacteria close together grow into one colony, and dead bacteria do not form colonies"),O("Some colonies are contaminants","That would make it an overestimate."),O("The colonies keep dividing after 48 hours","The plate is counted once, after incubation."),O("Each colony is a single bacterium","A colony is millions of cells grown from one bacterium, or from a clump.")],
    why:"Each colony grows from one living bacterium or a clump of them. Clumps, and cells that land close together, give one colony, and dead cells give none: so the count underestimates the total."}]}]},
 {id:"wells",area:"explore",group:"skills",name:"Wells instead of discs",model:"lab",intro:"Plant extracts in wells cut with a cork borer: volume, depth and anomalies.",card:"Cut a well, fill it with 50 mm³ of plant extract, and find out how deep it must be.",exam:"The volume of a cylinder, and choosing the median when there is an anomaly.",tasks:[
+//@@ alevel
+ {id:"w1",type:"num",title:"How deep?",skill:"Use the volume of a cylinder",panel:{diag:"w:well"},hint:"Which radius corresponds to the diameter, and how can the cylinder-volume relationship be rearranged for depth?",
+//@@ human
  {id:"w1",type:"num",title:"How deep?",skill:"Use the volume of a cylinder",panel:{diag:"w:well"},
+//@@ end
   q:"A student cuts wells with a 6 mm cork borer and puts 50 mm³ of plant extract in each. What is the minimum depth of each well? Use π = 3.14 and give your answer to 2 significant figures.",unit:"mm",tol:.03,
   ans:()=>1.8,errs:()=>[[50/(3.14*36),"You used the diameter. The radius is 3 mm."],[50/(3.14*3),"Square the radius: volume = πr²h."],[50/(2*3.14*3),"Use πr², the area of the circle, not 2πr."]],
   why:()=>"Volume = πr²h, so h = 50 ÷ (3.14 × 3²) = 50 ÷ 28.26 = 1.77 mm, which is <b>1.8 mm</b> to 2 significant figures."},
  {id:"w2",type:"run",title:"Test your answer",skill:"Check a calculation by experiment",m:"x",need:{ev:"well"},filt:r=>r.d.d===6&&r.d.spill===0,panel:{diag:"w:well"},
   text:"In the Activity tab, use the 6 mm borer. Set the depth, then add 50 mm³ of extract. Try a depth that is too shallow first, then find one that holds all 50 mm³.",
   res:r=>`A 6 mm well ${r.d.h.toFixed(1)} mm deep holds ${Math.round(3.14*9*r.d.h)} mm³: all 50 mm³ fits.`},
+//@@ alevel
+ {id:"w3",type:"mcq",title:"An overflowing well",skill:"Explain the effect of overfilling",panel:{diag:"w:well"},hint:"How might extract on the surface change what the clear zone represents?",v:[
+//@@ human
  {id:"w3",type:"mcq",title:"An overflowing well",skill:"Explain the effect of overfilling",panel:{diag:"w:well"},v:[
+//@@ end
   {q:"Why would overflowing extract make the result invalid?",opts:[K("The extract spreads over the agar surface, so the clear zone is not just from extract diffusing out of the well"),O("The bacteria would drown","Overflow spreads the extract; it does not drown the lawn."),O("The extract would evaporate","The problem is where the extract goes."),O("It would make the agar deeper","The agar depth does not change.")],
    why:"The clear zone should come only from extract diffusing out of the well. Extract that spills across the surface makes the zone bigger or irregular."}]},
+//@@ alevel
+ {id:"w4",type:"mcq",title:"Why use wells?",skill:"Compare wells with paper discs",panel:{diag:"w:well"},hint:"What can be measured or controlled about the extract applied to a well or a disc?",v:[
+//@@ human
  {id:"w4",type:"mcq",title:"Why use wells?",skill:"Compare wells with paper discs",panel:{diag:"w:well"},v:[
+//@@ end
   {q:"Suggest an advantage of putting plant extract in wells rather than soaking it into paper discs.",opts:[K("A known, equal volume of extract goes into every well"),O("Wells let the bacteria reach the extract more easily","The extract diffuses into the agar either way."),O("Wells do not need aseptic technique","Aseptic technique is still needed."),O("Wells always give bigger clear zones","Not necessarily: it depends on the extract.")],
    why:"With discs, the volume absorbed depends on the paper and the soaking time. A well is filled with a measured volume, so every well gets the same amount."}]},
+//@@ alevel
+ {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},hint:"How does ordering the values help locate the median?",
+//@@ human
  {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},
+//@@ end
   q:"Find the median diameter of the clear zones.",unit:"mm",tol:.01,
+//@@ alevel
+  ans:()=>15,errs:()=>[[12.6,"That is the mean. For the median, put the values in order and take the middle one."],[3,"Does the smallest value occupy the middle position when all five are ordered?"]],
+//@@ human
   ans:()=>15,errs:()=>[[12.6,"That is the mean. For the median, put the values in order and take the middle one."],[3,"Put the values in order first: 3, 14, 15, 15, 16."]],
+//@@ end
   why:()=>"In order: 3, 14, 15, 15, 16. The middle value is <b>15 mm</b>. The mean is 12.6 mm."},
+//@@ alevel
+ {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},hint:"How does an extreme value affect the two averages differently?",v:[
+//@@ human
  {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},v:[
+//@@ end
   {q:"Why is the median a better average than the mean for these results?",opts:[K("Plate 4 is anomalous: it pulls the mean down, but hardly affects the median"),O("The median is always more accurate than the mean","Without an anomaly, the mean uses all the data."),O("The median includes every result","The mean uses every value; the median is the middle one."),O("The mean cannot be used for diameters","It can, when there are no anomalies.")],
    why:"3 mm is far below the others: perhaps the extract leaked out, or was not added. It lowers the mean to 12.6 mm, but the median, 15 mm, is unaffected."}]}]},
 //@@ alevel
-{id:"conc",area:"explore",group:"wider",name:"Concentration of disinfectant",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and the minimum inhibitory concentration.",tasks:[
+{id:"conc",area:"explore",group:"wider",name:"Concentration of disinfectant",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and interpreting what a disc test can show.",tasks:[
 //@@ human
 {id:"conc",area:"explore",group:"wider",name:"Antiseptic strength",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and the minimum inhibitory concentration.",tasks:[
 //@@ end
+//@@ alevel
+ {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},hint:"What fraction of the final solution must be stock, based on the target and stock concentrations?",
+//@@ human
  {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},
+//@@ end
   q:"Using a 10% stock, how much stock solution do you need to make 20 cm³ of 2.5% disinfectant?",unit:"cm³",tol:.01,
+//@@ alevel
+  ans:()=>5,errs:()=>[[15,"That is the volume of water. Which volume did the question ask you to calculate?"],[2.5,"Is the percentage a volume? How can the stock and target concentrations guide the dilution?"],[8,"Which concentration is the stock, and how does it compare with the target?"]],
+//@@ human
   ans:()=>5,errs:()=>[[15,"That is the volume of water. The stock is 4 times more concentrated, so you need a quarter of 20 cm³."],[2.5,"2.5% is a quarter of 10%, so use a quarter of 20 cm³."],[8,"The stock is 4 times more concentrated than you need: 20 ÷ 4."]],
+//@@ end
   why:()=>"2.5% is a quarter of 10%, so a quarter of the 20 cm³ is stock: <b>5 cm³</b> of stock and 15 cm³ of sterile water."},
  {id:"k2",type:"run",title:"Run it",skill:"Collect results",m:"x",need:{ev:"conc"},panel:{diag:"w:conc"},
   text:"In the Activity tab, make the plate and incubate it. The results table and graph appear after 48 hours.",
   res:()=>"Results are in the table and on the graph under the plate."},
+//@@ alevel
+ {id:"k3",type:"mcq",title:"Describe the pattern",skill:"Describe a relationship",panel:{diag:"w:conc"},hint:"How do changes in diameter compare with changes in concentration, including where no zone appears?",v:[
+//@@ human
  {id:"k3",type:"mcq",title:"Describe the pattern",skill:"Describe a relationship",panel:{diag:"w:conc"},v:[
+//@@ end
   {q:"Which best describes the relationship between concentration and clear-zone diameter?",opts:[K("Above 1%, the diameter increases with concentration, but by less and less: it is not proportional"),O("The diameter is directly proportional to concentration","Doubling the concentration from 5% to 10% does not double the diameter."),O("The diameter increases steadily from 0%","There is no zone at 0% or 1%."),O("There is no relationship","Higher concentrations do give bigger zones.")],
    why:"Concentration falls steeply with distance from the disc, so doubling the concentration only moves the edge of the zone a little further out. There is no zone at all at 1%."}]},
+//@@ alevel
+ {id:"k4",type:"mcq",title:"What the disc test shows",skill:"Interpret disc concentrations and their limits",panel:{diag:"w:conc"},hint:"Which discs show visible zones, and does a disc concentration tell you the concentration throughout the agar?",v:[
+  {q:"What is the lowest tested disc concentration with a visible clear zone, and can this plate establish the minimum inhibitory concentration (MIC)?",opts:[K("2.5%; the plate alone does not establish the MIC"),O("1%; the plate establishes the MIC","Compare the 1% and 2.5% observations."),O("2.5%; this is exactly the MIC","The concentration on a disc is not the measured concentration throughout the agar."),O("10%; no lower concentration produced a zone","Compare the lower tested concentrations.")],
+   why:"In this model, 2.5% is the lowest tested disc concentration with a visible zone. The disinfectant diffuses through agar and its concentration varies with distance, so the applied disc concentration is not the MIC. A dilution test at defined concentrations can determine the MIC."}]},
+ {id:"k5",type:"mcq",title:"A better estimate",skill:"Improve a disc-concentration comparison",panel:{diag:"w:conc"},hint:"Where did the observations change, and how could more tested concentrations narrow that range?",v:[
+  {q:"How could the student investigate the lowest disc concentration producing a visible zone more precisely?",opts:[K("Repeat with more concentrations between 1% and 2.5%, such as 1.25%, 1.5%, 1.75% and 2%"),O("Repeat with 20% and 40% disinfectant","Compare the range where the observed result changes."),O("Incubate the plate for longer","Use the same incubation conditions when comparing concentrations."),O("Use bigger paper discs","That changes the amount on each disc as well as the comparison.")],
+//@@ human
  {id:"k4",type:"mcq",title:"Minimum inhibitory concentration",skill:"Estimate the minimum inhibitory concentration",panel:{diag:"w:conc"},v:[
   {q:"The minimum inhibitory concentration (MIC) is the lowest concentration that stops growth. What can you conclude from this plate?",opts:[K("The MIC is between 1% and 2.5%"),O("The MIC is 1%","1% gave no clear zone, so it did not stop growth."),O("The MIC is 0%","0% is the negative control."),O("The MIC is 10%","10% gave the biggest zone, but lower concentrations also stopped growth.")],
    why:"2.5% gave a clear zone and 1% did not, so the lowest concentration that stops growth lies between them."}]},
  {id:"k5",type:"mcq",title:"A better estimate",skill:"Improve a method",panel:{diag:"w:conc"},v:[
   {q:"How could the student find the MIC more precisely?",opts:[K("Repeat with more concentrations between 1% and 2.5%, such as 1.25%, 1.5%, 1.75% and 2%"),O("Repeat with 20% and 40% disinfectant","The MIC is below 2.5%, so higher concentrations will not help."),O("Incubate the plate for longer","That does not change which concentrations stop growth."),O("Use bigger paper discs","That changes the amount on each disc, not the precision of the MIC.")],
+//@@ end
 //@@ alevel
-   why:"Smaller intervals between concentrations near the MIC narrow the range it lies in."}]}]});
+   why:"Smaller intervals near the observed change can narrow the range of disc concentrations. This remains a disc-diffusion result, not an MIC measurement."}]}]});
 //@@ human
    why:"Smaller intervals between concentrations near the MIC narrow the range it lies in."}]}]},
 {id:"biome",area:"explore",group:"wider",name:"Helpful microbes",model:"lab",intro:"The human biome: bacteria and fungi that help us.",card:"Gut bacteria that make vitamins, fight pathogens and train the immune system; probiotics.",exam:"The benefits of the human biome, and how probiotics change it.",tasks:[
@@ -400,25 +478,25 @@ SECTIONS.push(
 /* ================= Apply ================= */
 //@@ alevel
 SECTIONS.push({id:"apply",area:"apply",name:"Apply",model:"lab",intro:"New antimicrobials and new data: exam-style questions using the same ideas.",tasks:[
- {id:"a1",type:"write",title:"Describe aseptic technique",skill:"Describe aseptic technique",q:"A student spreads a broth culture of bacteria onto an agar plate. Describe the aseptic techniques she should use. (4 marks: one for each technique)",
+ {id:"a1",type:"write",title:"Describe aseptic technique",skill:"Describe aseptic technique",hint:"Consider sources of contamination during transfer and how the culture is contained.",q:"A student spreads a broth culture of bacteria onto an agar plate. Describe the aseptic techniques she should use. (4 marks: one for each technique)",
   crit:[{t:"Wash hands, or disinfect the bench"},{t:"Flame the neck of the culture bottle after removing the lid"},{t:"Lift the lid of the Petri dish only at an angle (not right off)"},{t:"Work near a roaring Bunsen flame, so rising air carries microbes away"},{t:"Use a sterile pipette and a sterile spreader (dipped in ethanol and flamed, or single-use)"},{t:"Put used pipettes and spreaders straight into disinfectant"}],
   model:"Wash my hands and wipe the bench with disinfectant. Work next to a roaring Bunsen flame, so rising air carries microbes up and away. Remove the lid of the bottle and pass its neck through the flame. Use a sterile pipette to add the culture, lifting the Petri dish lid only at an angle. Spread it with a spreader dipped in ethanol and flamed, then put the used pipette into disinfectant."},
- {id:"a2",type:"num",title:"Area in cm²",skill:"Calculate an area and convert units",q:"A clear zone has a diameter of 18 mm. Calculate its area in cm². Use π = 3.14 and give your answer to 3 significant figures.",unit:"cm²",tol:.006,
+ {id:"a2",type:"num",title:"Area in cm²",skill:"Calculate an area and convert units",hint:"Which dimension is needed for a circle’s area, and how do square units change between mm and cm?",q:"A clear zone has a diameter of 18 mm. Calculate its area in cm². Use π = 3.14 and give your answer to 3 significant figures.",unit:"cm²",tol:.006,
   ans:()=>2.54,errs:()=>[[254.34,"That is in mm². 1 cm² = 100 mm², so divide by 100."],[10.17,"You used the diameter in cm. The radius is 0.9 cm."],[25.43,"1 cm² is 100 mm², not 10 mm²."]],
   why:()=>"r = 18 ÷ 2 = 9 mm = 0.9 cm. Area = 3.14 × 0.9² = <b>2.54 cm²</b>."},
- {id:"a3",type:"num",title:"Percentage increase",skill:"Calculate a percentage change in area",q:"Garlic extract gave a clear zone 12 mm across. Adding vinegar to the extract increased it to 18 mm. Calculate the percentage increase in the area of the clear zone.",unit:"%",tol:.6,
+ {id:"a3",type:"num",title:"Percentage increase",skill:"Calculate a percentage change in area",hint:"How do the diameters relate to the areas, and which area is the starting value for the percentage?",q:"Garlic extract gave a clear zone 12 mm across. Adding vinegar to the extract increased it to 18 mm. Calculate the percentage increase in the area of the clear zone.",unit:"%",tol:.6,
   ans:()=>125,errs:()=>[[50,"That is the increase in diameter. Use the areas: area depends on r²."],[55.6,"Divide the increase by the original area, not the new one."],[225,"That is the new area as a percentage of the old. Take away 100%."]],
   why:()=>"Area ∝ r², so the areas are in the ratio 9² : 6² = 81 : 36. Increase = (81 − 36) ÷ 36 × 100 = <b>125%</b>."},
- {id:"a4",type:"num",title:"Bacteria from a dilution",skill:"Calculate the number of bacteria in a culture",q:"A culture was diluted to 10⁻³. 0.2 cm³ was spread on a plate and 85 colonies grew. Calculate the number of bacteria in 1 cm³ of the original culture.",unit:"per cm³",rel:.02,
+ {id:"a4",type:"num",title:"Bacteria from a dilution",skill:"Calculate the number of bacteria in a culture",hint:"How can the count be scaled to 1 cm³ of the dilution, then back to the original culture?",q:"A culture was diluted to 10⁻³. 0.2 cm³ was spread on a plate and 85 colonies grew. Calculate the number of bacteria in 1 cm³ of the original culture.",unit:"per cm³",rel:.02,
   ans:()=>4.25e5,errs:()=>[[8.5e4,"Divide by the volume spread (0.2 cm³) to get the number per cm³."],[1.7e4,"Divide by 0.2; do not multiply by it."],[425,"Multiply by the dilution factor, 10³, too."]],
   why:()=>"85 ÷ 0.2 = 425 per cm³ of the dilution. × 10³ = <b>4.25 × 10⁵</b> per cm³ of the culture."},
- {id:"a5",type:"num",title:"Population growth",skill:"Calculate the number of generations and the population",q:"A bacterium divides every 20 minutes. Starting from one cell, how many bacteria will there be after 4 hours, if none die?",unit:"bacteria",tol:.5,
-  ans:()=>4096,errs:()=>[[24,"There are 12 divisions in 4 hours, and the number doubles each time: 2¹²."],[12,"That is the number of divisions. The population doubles each time."],[2048,"4 hours is 240 minutes: 240 ÷ 20 = 12 divisions, so 2¹²."]],
+ {id:"a5",type:"num",title:"Population growth",skill:"Calculate the number of generations and the population",hint:"Make the time units match. How many generations occur, and what happens to the population each time?",q:"A bacterium divides every 20 minutes. Starting from one cell, how many bacteria will there be after 4 hours, if none die?",unit:"bacteria",tol:.5,
+  ans:()=>4096,errs:()=>[[24,"Does each division add the same number, or multiply the existing population?"],[12,"That is the number of divisions. The population doubles each time."],[2048,"Check your hours-to-minutes conversion and count the 20-minute periods before doubling."]],
   why:()=>"240 ÷ 20 = 12 divisions. The number doubles each time: 2¹² = <b>4096</b>."},
- {id:"a6",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion",q:"Antibiotic H gave the largest clear zone on a student's plate. She concludes: “H is the best antibiotic to treat infections caused by these bacteria.” Evaluate her conclusion. (3 marks)",
+ {id:"a6",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion",hint:"What else affects zone size, and what can one plate not tell you about treatment in a person?",q:"Antibiotic H gave the largest clear zone on a student's plate. She concludes: “H is the best antibiotic to treat infections caused by these bacteria.” Evaluate her conclusion. (3 marks)",
   crit:[{t:"Zone size also depends on how fast the antibiotic diffuses through agar, not just how effective it is"},{t:"Only one plate, or no repeats: the difference may be due to chance (no statistical test)"},{t:"Conditions on a plate are different from inside the body (and the effect on human cells or side effects is unknown)"},{t:"Only one strain was tested; bacteria causing the infection may be different or resistant"},{t:"Supporting point: the largest zone does suggest H stopped growth over the largest area"}],
   model:"The large zone suggests H inhibited growth over the biggest area. But zone size also depends on how fast each antibiotic diffuses through the agar, so a smaller zone does not mean a less effective antibiotic. There was only one plate, so the difference may be due to chance. A plate at 25 °C is not the body: we do not know how H behaves in the body, or whether it harms human cells."},
- {id:"a7",type:"mcq",title:"Plan an investigation",skill:"Plan an investigation into an antimicrobial",v:[
+ {id:"a7",type:"mcq",title:"Plan an investigation",skill:"Plan an investigation into an antimicrobial",hint:"What must the comparison isolate, and how can the method be kept consistent and safe?",v:[
   {q:"A student wants to find out whether tea tree oil is antimicrobial. Which plan is best?",opts:[K("Discs soaked in tea tree oil dissolved in ethanol, and control discs soaked in ethanol only, on lawns of E. coli; same disc size and soaking time; 3 plates; measure zone diameters after 48 hours at 25 °C"),O("Put a drop of tea tree oil on a plate and count the colonies after a week","No control, no lawn, and incubating for a week risks contamination."),O("Discs soaked in tea tree oil on one plate, and nothing on another plate","The control must be a disc with the solvent only."),O("Discs soaked in tea tree oil, incubated at 37 °C so the bacteria grow faster","37 °C favours human pathogens; use 25 °C.")],
    why:"A good plan uses a solvent-only control, controls disc size, soaking time, culture volume, temperature and time, repeats the plates, and incubates at 25 °C."}]}]});
 //@@ human
