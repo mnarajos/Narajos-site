@@ -1,6 +1,16 @@
 # Static scientific diagram audit
 
-## Current checkpoint — 12 December 2026
+## Current checkpoint — 15 December 2026
+
+**Audit active; inventory and context verification incomplete.** Read the latest source-specific entries at the end of this document before acting on historical “ready/unmerged” or “no change” notes. Those notes describe the version and placement checked then; they do not establish current PR state or site-wide accessibility conformance.
+
+- **Latest reconciled main:** `b3035e51`. Since the historical checkpoint, the GCSE enzyme leader/spacing repair #713, cell transfer width #716, epithelial label size #704 and other source-specific deliveries recorded below have been merged and verified live. #262's culture-vessel and organoid updates were revisited in the current normal lesson without further changes. Preserve current main and separately owned content/simulation changes.
+- **Delivery queue checked this turn:** #546 `80263f22` → #547 `07473a2d` → #548 `7a424e7d` → #549 `c9bf21a4` forms the microbiology static-diagram stack. Fresh #546/#549 hosted gates are queued; #547/#548 have green saved heads, but must be rechecked after retargeting. #721 `f6d90fd4` particle contrast and #526 `e9350c09` pedigree target outlines await browser final gates. Do not merge incomplete gates. Use normal merges where stack ancestry is required; verify the deployed result before recording delivery. #566 retains separate antimicrobial engine/investigation ownership.
+- **Known deferred work:** #508 airway arrow lacks a verified supported entry to its intended label activity. Human microbiology purity/contaminant wording, generic epithelial cell proportions versus adjacent cuboidal prose, and other named subject/large-layout findings remain deferred. The detailed entries distinguish repaired P1 defects from remaining limitations; the GIF list is a recommendation list, not completed media work.
+- **Discovery remaining:** the last full source-name scans used `95313756`, not current main. They covered standalone SVG basenames and matching JavaScript/HTML drawing markers, but did not close CSS-only/raster discovery, ownership, generated variants or indirect uses. Reconcile newer sources, repeated question states and distinct lesson/assessment placements selectively. Counts of files or screenshots are not counts of unique reviewed scientific diagrams. No reliable whole-site remaining-work estimate is available.
+- **Record/workflow:** this cumulative document is preserved on `audit/diagram-main-reconciliation` via draft #485 against its historical #483 base. Do not blindly retarget or merge that old documentation stack. Product fixes have their own logical PRs. The source and context findings below are authoritative; their verification scope must travel with any extracted inventory or report.
+
+## Historical checkpoint — 12 December 2026
 
 **The site-wide audit remains in progress.** Use the [current change and GIF list](#current-change-and-gif-candidates) to choose follow-up work. Earlier narrative entries describe the versions checked at the time; later source-specific entries may supersede them. “Updated and verified” refers to the verification recorded for that source and context, not whole-site accessibility conformance.
 
