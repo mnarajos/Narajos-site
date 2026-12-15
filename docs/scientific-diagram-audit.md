@@ -5852,3 +5852,9 @@ Sources `public/alevel/catchup-inheritance-details.js` a7/genterms/0, a7/codom/0
 - **Updated and verified.** Build `254cd9ea-6369-45b5-ab68-be8ecc588603` succeeded for `ac2612125d9711b50b62a6b5fa26b5e8d931d3fd`; deployment `d061b5de-31be-45a2-9e60-39b02a7e9416` serves version `c18ae4bd-4bdb-47ca-91d1-da4499a16efa` at 100%, with version/build mapping confirmed.
 - Initial live check during running deployment still reproduced old wrong-state overflow; do not treat that pre-rollout result as verification. After both public CSS files byte-matched the reviewed files, reran actual Learn square journeys at 320/768/1280: keyboard wrong/correct feedback, focus, question-panel fit, 44px control height and no page errors passed. Inspected production phone wrong/correct states; rightmost genotypes and error markers remain inside the grid.
 - #704 failed-jobs rerun is queued; #713 final aggregate smoke remains queued. Neither merged. Overall audit, discovery and deferred subject/context work remain incomplete.
+
+
+### Delivery checkpoint — GCSE enzyme leader #713
+
+- Both hosted gates now success on `8449b515`; no submitted reviews or review threads. Marked ready, rehearsed cleanly against latest main `6d4d2271` (preserving #708 multi-hint concealment and #701 grid changes). Only the expected enzyme source differs. Repeated 16 visits/48 static states with all three keyboard controls, meaningful label bounds, distinct leader outside enzyme material, constant substrate shape and no page overflow; site/diff checks passed.
+- Guarded squash merge completed as `0b6998029b8e8a6a9db689605d1948b75c383eb7`. Existing before/after, light/dark, CVD/grayscale and actual native Chrome 200% inspections are recorded above. No enzyme mechanism, existing animation or assessment demand changed. Production verification pending.
