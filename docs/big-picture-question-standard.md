@@ -25,6 +25,7 @@ Every Big Picture Question must pass all seven.
 - **Short.** A student can hold the whole question in mind at once.
 - **No visual scaffold.** The question must make sense with nothing but its words: no diagram, model or set-up has to be shown or imagined in detail for it to be understood.
 - **Concrete.** It refers to something that can be seen, felt or pictured.
+- **Nothing answers it early.** Summary or take home messages go at the end of the lesson, just before the return to the question, never under the opening question.
 - **The lesson returns to it.** The last step asks the student to answer the opening question with what they now know. A hook that is never closed leaves the lesson's purpose unresolved.
 - **A second, harder question may come mid-lesson** to extend the idea or challenge over-generalising. It may use terms the lesson has taught by then.
 - **Generate several candidates before choosing.** Write at least three for a lesson, test each against the seven tests, then pick. Record the candidates and the reason for the choice.

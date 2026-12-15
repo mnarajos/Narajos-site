@@ -41,7 +41,7 @@ export const bigPictureSteps = {
     place: "opening",
     heading: "Sitting still",
     figure: "sitting-still",
-    text: "Gravity pulls you down all the time. You are not moving downwards because the chair pushes up on you just as hard. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
+    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the chair pushes up on you just as hard. This push is called the normal contact force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
     check: check("A book rests on a table. Gravity pulls it down with 5 N. How big is the push from the table?", "5 N upwards", "The book is not moving, so the forces on it are balanced. The table pushes up as hard as gravity pulls down.", [
       ["0 N, because the book is not moving", "A still object can have forces on it. Here the two forces are balanced."],
       ["More than 5 N, to hold the book up", "A bigger upward force would make the book start to move upwards."]

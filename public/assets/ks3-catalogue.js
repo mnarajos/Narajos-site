@@ -464,8 +464,9 @@ function renderLesson(lesson, year, index) {
   const bigStep = Object.hasOwn(bigPictureSteps, lesson.id) ? bigPictureSteps[lesson.id] : null;
   // Activate prior knowledge before the new material.
   teaching.append(recallFor(lesson.id));
+  // The take home messages close the lesson, just before the return to the Big Picture Question,
+  // so they do not answer the opening question before the teaching.
   const takeHome = ks3TakeHomeBox(lesson.id);
-  if (takeHome) teaching.append(takeHome);
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -596,6 +597,7 @@ function renderLesson(lesson, year, index) {
     element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension) : null;
   if (extensionPanel && !additionalPractice.length) checks.append(extensionPanel);
   checks.append(transfer);
+  if (takeHome) checks.append(takeHome);
   // Close the lesson by returning to its Big Picture Question (the opening heading).
   if (Object.hasOwn(bigPictureAnswers, lesson.id)) {
     const closing = element("article", "", "practice-card");

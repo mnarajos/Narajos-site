@@ -18,18 +18,21 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
     `,320,186), showExplanation ? explanation : undefined);
 }
 
-// A pupil sitting still: gravity down and the push from the chair up, equal in size.
+// A pupil sitting still, with a free body diagram beside the picture. In the free body diagram the
+// pupil is a dot, each arrow starts on the dot and points the way the force acts, and the arrows are
+// the same length because the forces are the same size.
 export function sittingStill() {
-  return picture("Vertical forces on a pupil sitting still", diagram(
-    "A pupil sits still on a chair. A 500 newton force from gravity acts downwards and a 500 newton push from the chair acts upwards.", `
-    ${line(96,176,236,176,ink,2)}
-    <path d="M138 62v62h56 M140 124v52 M192 124v52" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M150 52v64h42v52 M150 74l28 22" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    ${circle(150,36,9,"#db9963",ink,2)}
-    ${arrow(92,64,92,134,blue,3)}${arrow(246,134,246,64,blue,3)}
-    ${text(62,42,"Gravity",ink,18)}${text(62,160,"500 N",blue,20)}
-    ${text(262,42,"Push from chair",ink,18)}${text(258,160,"500 N",blue,20)}
-    `,340,190), "The two forces are equal in size and act in opposite directions. The pupil stays still.");
+  return picture("Forces on a pupil sitting still", diagram(
+    "On the left, a pupil sits still on a chair. On the right, a free body diagram shows the pupil as a dot. An arrow labelled weight, 500 newtons, points down from the dot. An arrow of the same length labelled normal contact force, 500 newtons, points up from the dot.", `
+    ${line(22,176,138,176,ink,2)}
+    <path d="M58 62v62h56 M60 124v52 M112 124v52" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 52v64h42v52 M70 74l28 22" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${circle(70,36,9,"#db9963",ink,2)}
+    ${arrow(226,96,226,40,blue,3.5)}${arrow(226,104,226,160,blue,3.5)}
+    ${circle(226,100,6,ink,ink)}
+    ${text(226,24,"Normal contact force",ink,18)}${text(238,74,"500 N",blue,20,"start")}
+    ${text(226,186,"Weight",ink,18)}${text(238,140,"500 N",blue,20,"start")}
+    `,340,196), "The dot stands for the pupil. Each arrow starts on the dot and points the way the force acts. The arrows are the same length because the forces are the same size.");
 }
 
 function flower(missed, tube = false) {
