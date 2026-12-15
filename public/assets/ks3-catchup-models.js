@@ -18,6 +18,20 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
     `,320,186), showExplanation ? explanation : undefined);
 }
 
+// A pupil sitting still: gravity down and the push from the chair up, equal in size.
+export function sittingStill() {
+  return picture("Vertical forces on a pupil sitting still", diagram(
+    "A pupil sits still on a chair. A 500 newton force from gravity acts downwards and a 500 newton push from the chair acts upwards.", `
+    ${line(96,176,236,176,ink,2)}
+    <path d="M138 62v62h56 M140 124v52 M192 124v52" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 52v64h42v52 M150 74l28 22" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${circle(150,36,9,"#db9963",ink,2)}
+    ${arrow(92,64,92,134,blue,3)}${arrow(246,134,246,64,blue,3)}
+    ${text(62,42,"Gravity",ink,18)}${text(62,160,"500 N",blue,20)}
+    ${text(262,42,"Push from chair",ink,18)}${text(258,160,"500 N",blue,20)}
+    `,340,190), "The two forces are equal in size and act in opposite directions. The pupil stays still.");
+}
+
 function flower(missed, tube = false) {
   const pollen = missed ? arrow(86,77,28,70,rust,3.5) : arrow(88,77,146,47,rust,3.5);
   return picture(tube ? "Fertilisation can happen in the ovule" : missed ? "Pollen misses the stigma" : "Pollination",

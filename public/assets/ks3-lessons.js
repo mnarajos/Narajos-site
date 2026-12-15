@@ -8,15 +8,16 @@ const lesson = (id, unit, title, visual, notice, explain, questions, transfer, m
 
 // Model answers to each lesson's Big Picture Question (its title), shown in the closing step
 // "Back to the big question". Drafts for teacher review. See docs/big-picture-question-standard.md.
-// Forces and Types of Reaction have none yet: their questions change when those lessons are reworked.
 export const bigPictureAnswers = {
   "fair-tests": "Change one thing on purpose and measure one result. Keep everything else that could affect the result the same. Repeat to check that the readings are similar.",
   "states-of-matter": "The energy the ice takes in is used to overcome the attractions between its particles. It does not make them move faster, so the temperature stays the same until the ice has melted.",
   "atoms-and-compounds": "Pure water is one substance. Every group of atoms in it is the same compound. Air is several different substances mixed together, so it is always a mixture.",
+  "forces": "The chair or floor pushes up on you as hard as gravity pulls you down. The forces are balanced, so the resultant force is zero and your movement does not change.",
   "the-body": "Oxygen passes from the air sacs in your lungs into the blood by diffusion. The blood carries it to the muscle cells in your feet, which use it in aerobic respiration.",
   "energy-transfers": "The lamp transfers energy by light, which is useful, and by heating. The energy transferred by heating warms the lamp and spreads into the surroundings.",
   "reproduction": "Pollen is moved to a stigma. This is pollination. Then the nuclei of a male and a female sex cell join inside an ovule. This is fertilisation, and the ovule can form a seed.",
   "acids-and-alkalis": "Toothpaste is a weak alkali. It neutralises acid on your teeth, which raises the pH towards 7.",
+  "chemical-reactions": "Heavier. Iron in the steel joins with oxygen from the air to make rust, so the rusty steel contains extra atoms. Mass is conserved. The extra mass came from the oxygen.",
   "light-and-sound": "Light travels much faster through air than sound does, so the light from the lightning reaches you first.",
   "space": "Earth spins about once every 24 hours. It is night where you live when your side of Earth faces away from the Sun.",
   "health-and-lifestyle": "Digestion breaks the protein into smaller molecules. These are absorbed through the wall of the small intestine into the blood, which carries them to cells. Cells use them as building blocks for growth and repair.",
@@ -30,6 +31,33 @@ export const bigPictureAnswers = {
   "metals": "No. Some metals are more reactive than others. A more reactive metal, such as iron, can displace a less reactive metal, such as copper, from its compound in solution.",
   "journey-speed": "Yes. Average speed is distance divided by time, so a shorter journey is faster if it takes much less time. For example, 10 m in 2 s is 5 m/s, but 20 m in 10 s is 2 m/s.",
   "balanced-moments": "The lighter pupil sits further from the pivot. The seesaw balances when the two moments are equal, and a moment is force multiplied by distance from the pivot."
+};
+
+// Extra teaching a lesson needs so that it can answer its Big Picture Question.
+// "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
+// Drafts for teacher review. See docs/big-picture-question-standard.md.
+export const bigPictureSteps = {
+  forces: {
+    place: "opening",
+    heading: "Sitting still",
+    figure: "sitting-still",
+    text: "Gravity pulls you down all the time. You are not moving downwards because the chair pushes up on you just as hard. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
+    check: check("A book rests on a table. Gravity pulls it down with 5 N. How big is the push from the table?", "5 N upwards", "The book is not moving, so the forces on it are balanced. The table pushes up as hard as gravity pulls down.", [
+      ["0 N, because the book is not moving", "A still object can have forces on it. Here the two forces are balanced."],
+      ["More than 5 N, to hold the book up", "A bigger upward force would make the book start to move upwards."]
+    ]),
+    bridge: "Can something be moving even when all the forces on it are balanced?"
+  },
+  "chemical-reactions": {
+    place: "closing",
+    heading: "When steel rusts",
+    table: { caption: "Mass of a steel nail left in damp air (no rust has flaked off)", headers: ["Before rusting", "After rusting"], rows: [["10.0 g", "10.4 g"]] },
+    text: "Rusting is a chemical reaction too. Iron in the steel joins with oxygen from the air to make rust. The rust contains the iron atoms and the oxygen atoms that joined them, so the rusty nail has more mass than the clean nail had. Mass is still conserved. The mass of the rust equals the mass of the iron plus the mass of the oxygen that joined it.",
+    check: check("A steel nail rusts in damp air. No rust flakes off. Why does the reading on the balance go up?", "Oxygen from the air has joined the iron.", "The oxygen atoms are now part of the rust on the nail, so they are on the balance too.", [
+      ["The reaction made new atoms.", "A chemical reaction rearranges atoms. It does not make new ones."],
+      ["Rust is heavier than air.", "The reading goes up because atoms from the air are now part of the nail."]
+    ])
+  }
 };
 
 export const rampAngleQuestion = "How does ramp angle affect the distance a toy car rolls after it leaves the ramp?";
@@ -103,7 +131,7 @@ export const curriculum = {
       ],
       "One sample contains only identical groups. Every group has three atoms of one type bonded to one atom of another type. Is it an element, compound, or mixture? Explain.",
       "It is a compound. Different types of atom are chemically bonded in each group, and the sample contains only that substance."),
-    lesson("forces", "Forces", "Can a cyclist keep moving when the forces balance?",
+    lesson("forces", "Forces", "If gravity is pulling you down, why aren’t you moving downwards?",
       { type: "forces", caption: "Two horizontal forces on a moving cyclist", left: "40 N backwards", right: "40 N forwards" },
       "Look at the arrows on the cyclist. Compare their sizes and directions.",
       ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero.",
@@ -188,7 +216,7 @@ export const curriculum = {
       ],
       "Two pupils start with identical acidic solutions. Both add the same alkali. One finishes at pH 7 and the other at pH 9. Explain why the second result can happen.",
       "The second pupil may have added alkali in excess, after there was enough to neutralise the acid. The solution is then alkaline."),
-    lesson("chemical-reactions", "Types of Reaction", "Why might a fizzing reaction seem to lose mass?",
+    lesson("chemical-reactions", "Types of Reaction", "When steel rusts, does it get heavier or lighter?",
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
       "Read the balance before and after the reaction in the sealed flask.",
       ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed.",

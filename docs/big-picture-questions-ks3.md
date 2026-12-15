@@ -4,7 +4,7 @@ Draft for the teacher's choice, 15 December 2026. Tested against the [Big Pictur
 
 ## Decisions (teacher, 15 December 2026)
 
-Built into the lessons in this pull request, each with a closing step "Back to the big question" and a draft model answer for review:
+Built into the lessons in this pull request, each with a closing step "Back to the big question" and a draft model answer for review. All 22 KS3 lessons now have the closing step:
 
 | Lesson | Chosen question | Change to the lesson |
 | --- | --- | --- |
@@ -19,10 +19,14 @@ Built into the lessons in this pull request, each with a closing step "Back to t
 | Electricity and Electromagnetism | How do electrical currents flow? | None |
 | Metals and their Reactions | Do all metals react the same way? | None |
 
-Chosen but not yet built, because the lesson must change first:
+Also built, with new teaching so the lesson can answer its question (all new wording is a draft for review):
 
-- **Forces:** "If gravity is pulling you down, why aren't you moving downwards?", with the mid-lesson question "Can something be moving even when all the forces on it are balanced?". Needs the new sitting-still step and diagram drafted below.
-- **Types of Reaction:** "When steel rusts, does it get heavier or lighter?". Needs a new step: rusting steel gains mass because oxygen from the air joins it, the mirror image of the fizzing reaction that seems to lose mass.
+- **Forces:** "If gravity is pulling you down, why aren't you moving downwards?". New opening step "Sitting still": a diagram of a pupil on a chair with gravity (500 N down) and the push from the chair (500 N up), a paragraph introducing balanced forces and resultant force, and a check about a book resting on a table. Then the mid-lesson question "Can something be moving even when all the forces on it are balanced?" leads into the existing cyclist model, which is unchanged.
+- **Types of Reaction:** "When steel rusts, does it get heavier or lighter?". New closing step "When steel rusts": a small table (a steel nail, 10.0 g before and 10.4 g after rusting in damp air, with no rust flaked off; illustrative figures), a paragraph explaining that oxygen from the air joins the iron, and a check. The fizzing-reaction teaching is unchanged, so the lesson now shows mass seeming to fall (gas leaves) and mass rising (gas joins).
+
+Both lessons gain one take-home line and a hint for the new check. Their existing questions, hints, Revise and Challenge content are untouched.
+
+**Open point for the teacher:** the "Take home messages" box sits at the top of every KS3 lesson, directly under the Big Picture Question, and it states the answer before the teaching starts. That works against a question meant to be "not yet answerable".
 
 The ten questions that already passed keep their wording and gain the same closing step.
 
