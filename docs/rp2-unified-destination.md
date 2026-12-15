@@ -41,3 +41,17 @@ and diffusion also affect size. This aligns the take-home message with the
 existing qualified teaching and practical feedback. The four-message summary and
 reflow were checked in rendered 320/1280 views; site/diff checks passed. No question,
 answer, diagram, model or saved-progress identifier changes.
+
+RP11 follow-up: inspected `ALevelTeachingFamilies.a6dilution` and exercised its
+nine teaching/check stages at 320/1280 px. Preserve the sequence: earlier-learning
+check → dilution factor → new concentration → stock volume → serial dilution →
+calibration interpolation → original-sample correction → combined worked problem
+→ fresh transfer. Calculations verified include 12/3 = 4, 20/4 = 5, 10/5 = 2,
+16→8→4→2, interpolation to 5 mmol dm⁻³, 2.4×5 = 12, 25/25 = 1 cm³ and
+50/40 = 1.25 cm³. Typical wrong answers receive specific feedback; rendered
+controls and page reflow passed at both widths. The two later practice tasks and
+all optional support states were source-inspected rather than fully exercised.
+The lesson's generic Benedict's wording should be qualified as the quantitative
+remaining-blue method during consolidation; do not imply every Benedict's
+measurement has a decreasing absorbance relationship. No new teaching sequence
+is justified merely by the separate location of this effective existing one.
