@@ -617,6 +617,19 @@
         focus(checkHost.querySelector('[role="status"]'));
       };
       box.append(prompt, form);
+      // A posed question can carry an open worked example that uses different values.
+      // It sits above the question card because a learner who is catching up needs
+      // to read how the method works before trying it. It never contains this
+      // question's own answer (that is the closed "Show the working" below).
+      if (c.example?.steps?.length) {
+        const example = node("section", null, "al-step-example");
+        example.setAttribute("aria-label", "Worked example");
+        example.append(node("h4", "Worked example", "al-step-example-title"), node("p", c.example.prompt, "al-step-example-question"));
+        const steps = node("ol", null, "al-model-steps");
+        c.example.steps.forEach(line => steps.append(node("li", line)));
+        example.append(steps);
+        box.prepend(example);
+      }
       // A posed question can carry its own working. It is the answer to this very
       // question, so it stays closed until the learner has tried, and opens after an
       // incorrect attempt or Show answer. It is called "Show the working" because it
