@@ -38,8 +38,8 @@ const gcsePairs = {
   "active-transport": {topic: "b1", revisions: [["active", "Active transport"]]},
   "gas-exchange": {topic: "b2", revisions: [["lungs", "The lungs and gas exchange"]]},
   "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
-  enzymes: {topic: "b2", scope: "This lesson focuses on active-site shape, temperature and denaturation. The revision sets also cover other enzyme ideas and the amylase practical.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
-  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
+  enzymes: {topic: "b2", revisions: [["enzymes", "Enzymes and temperature"]]},
+  "amylase-endpoint": {topic: "b2", revisions: [["enzymes2", "Amylase pH practical and data"]]},
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
   "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
@@ -354,10 +354,17 @@ function loadLesson() {
   const label = document.createElement("strong");
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
-  model.append(title, notice);
-  const takeHome = schoolTakeHomeBox(id);
-  if (takeHome) model.append(takeHome);
-  if (!senior) model.append(idea);
+  // A streamlined lesson (Enzymes is the sample) opens with the title and the
+  // picture, then the key idea once. It has no "Start here" line and no Take
+  // home box above the questions; the Take home messages come after them.
+  const streamlined = Boolean(lesson.streamlined);
+  if (streamlined) model.append(title);
+  else {
+    model.append(title, notice);
+    const takeHome = schoolTakeHomeBox(id);
+    if (takeHome) model.append(takeHome);
+    if (!senior) model.append(idea);
+  }
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
   model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
@@ -375,6 +382,7 @@ function loadLesson() {
     }
   }
   if (visual) model.append(visual);
+  if (streamlined && !senior) model.append(idea);
   if (!senior && lesson.visual) {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
@@ -502,6 +510,11 @@ function loadLesson() {
   // draft and model use the same keys and reveal as the former disclosure.
   if (!senior && inlineWritingLessons.includes(id)) {
     model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
+  if (streamlined) {
+    const recap = schoolTakeHomeBox(id);
+    const finish = model.querySelector(".school-completion");
+    if (recap && finish) finish.before(recap);
   }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.

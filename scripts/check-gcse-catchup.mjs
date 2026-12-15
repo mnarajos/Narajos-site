@@ -533,7 +533,7 @@ export async function checkGCSECatchup(browser, base) {
       const completionLinks = async () => {
         const paired = {
           "ruler-drop": [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]],
-          "amylase-endpoint": [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]],
+          "amylase-endpoint": [["Revise: Amylase pH practical and data", "/gcse/#lesson-b2-enzymes2"]],
           "plant-transport": [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]],
           "current-potential-difference": [["Revise: Potential difference and resistance", "/gcse/#lesson-p2-resistance"], ["Revise: Series and parallel circuits", "/gcse/#lesson-p2-series"], ["Revise: Resistors and I–V characteristics", "/gcse/#lesson-p2-components"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"]],
           "domestic-electricity": [["Revise: Mains electricity", "/gcse/#lesson-p2-mains"]],

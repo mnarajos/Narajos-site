@@ -154,7 +154,7 @@ export const year9 = {
     q("A different organism has a gas exchange surface folded many times. How could folding help?", "It gives more surface area for diffusion.", "More area is available for gases to cross at the same time.", "It turns diffusion into respiration.", "It removes the need for a difference in concentration.")),
 
   enzymes: lesson("B2", "Enzymes and temperature",
-    "Why can gentle warming help an enzyme while stronger heat can stop it working?",
+    "How does temperature affect enzyme activity?",
     "Compare the active site before and after strong heating.",
     "An enzyme is a biological catalyst. Gentle warming makes enzyme and substrate particles move faster, so successful collisions happen more often. At high temperatures the active site can change shape, so fewer substrates bind and the reaction slows.",
     ["A model of enzyme action", ["State", "Active site", "Result"], [
@@ -199,6 +199,12 @@ export const year9 = {
     ],
     q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
 };
+
+// Enzymes is the sample for the streamlined lesson layout: the three questions
+// share one frame that shows one question at a time.
+year9.enzymes.streamlined = true;
+year9.enzymes.steps[1].frame = true;
+year9.enzymes.steps[2].frame = true;
 
 applyYear9Scaffolds(year9);
 applyNotices(year9);

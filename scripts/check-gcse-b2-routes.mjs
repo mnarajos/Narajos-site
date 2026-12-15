@@ -7,8 +7,8 @@ import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 const lessons = [
  {id:'gas-exchange',title:'Gas exchange',label:'Oxygen diffusion and exchange surfaces',year:9,revisions:[['lungs','The lungs and gas exchange']]},
  {id:'plant-transport',title:'Two transport systems in plants',label:'Xylem and phloem pathways and selected rate factors',year:10,revisions:[['transpiration','Transpiration and translocation']]},
- {id:'enzymes',title:'Enzymes and temperature',label:'Active-site shape and denaturation',year:9,revisions:[['enzymes','Enzymes (part 1)'],['enzymes2','Enzymes (part 2)']],scope:/active.site.*temperature.*denaturation/i},
- {id:'amylase-endpoint',title:'Measuring amylase activity at different pH values',label:'Amylase pH practical and data',year:10,revisions:[['enzymes','Enzymes (part 1)'],['enzymes2','Enzymes (part 2)']],scope:/amylase.*pH.*method and data/i}
+ {id:'enzymes',title:'Enzymes and temperature',label:'Active-site shape and denaturation',year:9,revisions:[['enzymes','Enzymes and temperature']]},
+ {id:'amylase-endpoint',title:'Measuring amylase activity at different pH values',label:'Amylase pH practical and data',year:10,revisions:[['enzymes2','Amylase pH practical and data']]}
 ];
 const {server,base}=await servePublic();let browser;
 try {
@@ -71,8 +71,8 @@ try {
  }
  const enzymePrompts=[
   ['enzymes','Why does each enzyme work on only one type of substrate?','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
-  ['enzymes','In the amylase practical, why is a water bath used?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data'],
-  ['enzymes2','Explain why an enzyme stops working at a very high temperature.','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
+  ['enzymes2','In the amylase practical, why is a water bath used?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data'],
+  ['enzymes','Explain why an enzyme stops working at a very high temperature.','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
   ['enzymes2','A student investigates how pH affects amylase. Here are four steps from her method. Which step would make her results invalid?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data']
  ];
  for(const [id,prompt,learnTitle,learnId,label] of enzymePrompts){
@@ -90,8 +90,8 @@ try {
   ['lungs','Which gas diffuses from the alveoli into the blood for use in respiration?','Oxygen diffusion and exchange surfaces','gas-exchange',9],
   ['transpiration','In simple words, what is translocation?','Xylem and phloem pathways and selected rate factors','plant-transport',10],
   ['enzymes','Why does each enzyme work on only one type of substrate?','Active-site shape and denaturation','enzymes',9],
-  ['enzymes','In the amylase practical, why is a water bath used?','Amylase pH practical and data','amylase-endpoint',10],
-  ['enzymes2','Explain why an enzyme stops working at a very high temperature.','Active-site shape and denaturation','enzymes',9],
+  ['enzymes2','In the amylase practical, why is a water bath used?','Amylase pH practical and data','amylase-endpoint',10],
+  ['enzymes','Explain why an enzyme stops working at a very high temperature.','Active-site shape and denaturation','enzymes',9],
   ['enzymes2','A student investigates how pH affects amylase. Here are four steps from her method. Which step would make her results invalid?','Amylase pH practical and data','amylase-endpoint',10]
  ];
  for(const [id,prompt,label,learnId,year] of embedded){
@@ -111,9 +111,9 @@ try {
  await completeInlineLesson(page,['Across the barrier at an air sac','More oxygen can cross in the same time.','Oxygen diffuses across it more slowly.']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: The lungs and gas exchange'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
  // Incomplete matches must not be presented as if they were relevant teaching.
- await loadQuestion('enzymes','The graph shows the effect of pH on enzyme X. What is its optimum pH?');
+ await loadQuestion('enzymes2','The graph shows the effect of pH on enzyme X. What is its optimum pH?');
  assert.equal(await page.locator('#question-learn').count(),0,'Unreviewed enzyme question has no misleading question-level Learn link');
- await loadQuestion('enzymes','Required practical: a student times how long amylase takes to break down starch at pH 7. Her times are 120 s, 130 s and 360 s. What should she do with the 360 s result?');
+ await loadQuestion('enzymes2','Required practical: a student times how long amylase takes to break down starch at pH 7. Her times are 120 s, 130 s and 360 s. What should she do with the 360 s result?');
  assert.equal(await page.locator('#question-learn').count(),0,'Anomalies and deciding whether to omit a repeat are not taught by the amylase endpoint lesson');
  await loadQuestion('lungs','Put these in the order that air passes through them when you breathe in.');
  assert.equal(await page.locator('#question-learn').count(),0,'Airway sequencing is not misrepresented by the partial gas-exchange lesson');
