@@ -1,24 +1,24 @@
 // Questions for the written GCSE Learn lessons, C3 Quantitative chemistry, C4 Chemical changes and C5 Energy changes. See gcse-learn-questions.js for the format.
 export const gcseLearnQuestionsC3 = {
  "c3-measure": {
-  prior: ["How do you work out the mean of three readings?", "Add them up and divide by 3", "The mean is the total of the readings divided by the number of readings.",
+  prior: ["How do you work out the mean of three readings?", "Add them up and divide by 3", "The mean is the total of the readings divided by the number of readings. For 4, 6 and 8 the total is 18, and 18 ÷ 3 = 6.",
    ["Subtract the smallest from the largest", "That gives the range, not the mean."],
    ["Add them up and multiply by 3", "You divide the total by the number of readings."],
    ["Pick the reading that is in the middle", "That is the median. The mean uses all the readings."]],
   parts: [
-   ["Readings are 24.0, 24.4, 24.2 and 30.1 cm³. What should you do about 30.1?", "Treat it as anomalous and check it before averaging", "A result that does not fit the pattern is anomalous. Check it and decide whether to leave it out.",
+   ["Readings are 31.5, 31.9, 31.7 and 38.2 cm³. What should you do about 38.2?", "Treat it as anomalous and check it first", "A result that does not fit the pattern is anomalous. Check it and repeat it if you can. Then decide whether to leave it out and say why.",
     ["Include it, because every result counts equally", "An anomalous result should be checked before it is averaged."],
-    ["Replace it with the mean of the other readings", "You should not invent a result. Check it and decide whether to leave it out."],
+    ["Replace it with the mean of the other readings", "You should not invent a result. Check it, repeat it if you can, and then decide whether to leave it out."],
     ["Average only the two readings in the middle", "Use all the results that fit the pattern, not just two."]],
-   ["Readings are 24.0, 24.4 and 24.2 cm³. What is the uncertainty in the mean?", "± 0.2 cm³", "The range is 0.4 cm³. The uncertainty is about half the range, which is 0.2 cm³.",
-    ["± 0.4 cm³", "0.4 cm³ is the range. The uncertainty is half of it."],
-    ["± 24.2 cm³", "24.2 cm³ is the mean, not the uncertainty."],
-    ["± 0.1 cm³", "Half of the range of 0.4 is 0.2, not 0.1."]],
+   ["Readings are 18.1, 18.7 and 18.4 cm³. What is the uncertainty in the mean?", "± 0.3 cm³", "The range is 18.7 − 18.1 = 0.6 cm³. On this course, the uncertainty is half the range, which is 0.3 cm³.",
+    ["± 0.6 cm³", "0.6 cm³ is the range. The uncertainty is half of it."],
+    ["± 18.4 cm³", "18.4 cm³ is the mean, not the uncertainty."],
+    ["± 0.15 cm³", "That is half of the half-range. Half of the range of 0.6 is 0.3."]],
    ["Repeat results are close to each other but far from the true value. How can they be described?", "Precise, but not accurate", "Results close to each other are precise. Results close to the true value are accurate.",
     ["Accurate, but not precise", "Accurate results are close to the true value. These are not."],
     ["Both accurate and precise", "They are far from the true value, so they are not accurate."],
     ["Neither accurate nor precise", "They are close to each other, so they are precise."]],
-   ["Two means differ by 0.1 g. Each has an uncertainty of ± 0.3 g. What can you say?", "You cannot be sure there is a real difference", "If the difference is smaller than the uncertainty, you cannot be sure that there is a real difference.",
+   ["Two means differ by 0.1 g. Each has an uncertainty of ± 0.3 g. What can you say?", "The data do not show a clear difference", "The difference is smaller than the uncertainty, so the data do not show a clear difference. More repeats would help.",
     ["There is a real difference, because 0.1 is above zero", "The difference is smaller than the uncertainty, so it may not be real."],
     ["The two results must both be accurate", "The size of a difference does not show accuracy."],
     ["The uncertainty must have been worked out wrongly", "A small difference does not show that the uncertainty is wrong."]]
