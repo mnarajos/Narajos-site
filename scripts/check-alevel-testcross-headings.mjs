@@ -10,8 +10,10 @@ try {
     for (const route of ['exam-dihybrid', 'catchup-a7-dihybrid']) {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion: 'reduce' });
       await page.goto(base + '/alevel/#' + route);
-      await page.getByRole('button', { name: 'Start step by step', exact: true }).press('Enter');
-      for (let step = 0; step < 6; step++) await page.getByRole('button', { name: 'Next step', exact: true }).press('Enter');
+      // The lesson is one page. Later sections appear as earlier questions are skipped.
+      await page.locator('.al-scroll-lesson').waitFor();
+      const lastSection = page.getByRole('heading', { name: 'One more cross', exact: true });
+      while (!(await lastSection.isVisible())) await page.locator('.al-scroll-skip:visible').first().click();
       const figure = page.locator('figure').filter({ has: page.getByText('A dihybrid test cross', { exact: true }) });
       await figure.waitFor({ state: 'visible' });
       const geometry = await figure.locator('svg').evaluate(svg => {
@@ -35,15 +37,13 @@ try {
       assert.match(await figure.locator('svg').getAttribute('aria-label'), /four gametes.*round yellow.*round green.*wrinkled yellow.*wrinkled green/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
 
-      const card = page.locator('.al-step-check');
+      const card = page.locator('.al-scroll-section:visible .al-step-check').last();
       await card.getByRole('radio', { name: '9 : 3 : 3 : 1', exact: true }).focus();
       await page.keyboard.press('Space');
       await card.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       await card.locator('.al-feedback').waitFor();
       assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 0);
-      await page.getByRole('button', { name: 'Previous step', exact: true }).press('Enter');
-      await page.getByRole('button', { name: 'Next step', exact: true }).press('Enter');
-      assert.ok(await card.getByRole('radio', { name: '9 : 3 : 3 : 1', exact: true }).isChecked(), 'Step return retains the draft response');
+      assert.ok(await card.getByRole('radio', { name: '9 : 3 : 3 : 1', exact: true }).isChecked(), 'A wrong answer stays selected after Check');
       await card.getByRole('radio', { name: '1 : 1 : 1 : 1', exact: true }).focus();
       await page.keyboard.press('Space');
       await card.getByRole('button', { name: /^(Check|Try again)$/, exact: true }).press('Enter');
@@ -51,7 +51,7 @@ try {
       await page.close();
     }
   }
-  console.log('Test-cross column headings, readable labels, retained genotypes, keyboard feedback and step returns passed.');
+  console.log('Test-cross column headings, readable labels, retained genotypes and keyboard feedback passed on the one-page lesson.');
 } finally {
   await browser.close();
   server.close();

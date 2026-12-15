@@ -901,3 +901,17 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
 .al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
 .al-step-worked li { margin-bottom: .35rem; }
+
+/* One-page lesson: generous space between sections keeps one idea on screen at a time. */
+.al-scroll-lesson .al-scroll-section {
+  margin-block: 0;
+  padding-block: 2rem;
+  border-top: 1px solid #d7e1e6;
+}
+.al-scroll-lesson .al-scroll-section:first-of-type { border-top: 0; padding-top: .5rem; }
+.al-scroll-lesson .al-step-heading { font-size: 1.1rem; margin-block: 0 .6rem; }
+.al-scroll-lesson .al-scroll-section > p { margin-block: 0 1rem; max-width: 40rem; }
+.al-scroll-lesson .al-scroll-section > .al-guided-visual,
+.al-scroll-lesson .al-scroll-section > figure { margin-block: 1rem 1.25rem; }
+.al-scroll-lesson .al-step-check-host:not(:empty) { margin-top: 1.5rem; }
+.al-scroll-lesson .al-scroll-finish { margin-top: 2rem; }

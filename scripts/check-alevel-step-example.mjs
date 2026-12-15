@@ -15,21 +15,27 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${base}/alevel/#catchup-a7-dihybrid`, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: /^(See worked example|Start step by step)$/ }).press('Enter');
-    const steps = await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.model.length);
-    let found = false;
-    for (let step = 0; step < steps && !found; step++) {
-      if (await page.locator('.al-step-example').count()) { found = true; break; }
-      await page.getByRole('button', { name: 'Next step', exact: true }).click();
-    }
-    assert(found, 'a step has the worked example');
+    await page.locator('.al-scroll-lesson').waitFor();
+    // Sections appear in order: only the first question shows until it is answered or skipped.
+    const heading = name => page.getByRole('heading', { name, exact: true });
+    assert.equal(await heading('Gametes').isVisible(), false, 'later sections wait for the first question');
+    const first = page.locator('.al-scroll-section:visible .al-step-check').first();
+    await first.getByRole('radio', { name: '¼', exact: true }).check();
+    await first.getByRole('button', { name: 'Check', exact: true }).click();
+    await heading('Gametes').waitFor({ state: 'visible' });
+    // No stepper controls on a one-page lesson; a question can be skipped to look ahead.
+    for (const name of ['Next step', 'Previous step', 'Skip the worked example'])
+      assert.equal(await page.getByRole('button', { name, exact: true }).count(), 0, name + ' is gone');
+    assert(await page.getByRole('button', { name: 'Skip this question', exact: true }).first().isVisible());
+    assert.equal(await page.locator('.al-step-example').isVisible(), false, 'the example waits for its section');
+    while (!(await page.locator('.al-step-example').isVisible())) await page.locator('.al-scroll-skip:visible').first().click();
     const example = page.locator('.al-step-example');
     assert(await example.isVisible(), 'the example is visible without opening anything');
     assert.equal(await example.locator('xpath=ancestor::details').count(), 0, 'the example is not in a disclosure');
     // It sits above the question's label and prompt.
     const order = await page.evaluate(() => {
       const ex = document.querySelector('.al-step-example');
-      const label = document.querySelector('.al-step-check-label');
+      const label = ex.closest('.al-step-check').querySelector('.al-step-check-label');
       return Boolean(ex.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
     assert(order, 'the example comes before the question');
@@ -46,7 +52,7 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
   }
-  console.log('A-level step lesson: open worked example above the question, working closed, passed at 320 and 1280 px.');
+  console.log('One-page A-level lesson: questions in order, open worked example above the question, working closed, passed at 320 and 1280 px.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
