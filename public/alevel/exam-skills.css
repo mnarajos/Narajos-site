@@ -895,3 +895,8 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
 .al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
 .al-step-worked li { margin-bottom: .35rem; }
+
+/* Give the two-gene square the card space it needs on the narrowest phones. */
+@media (max-width: 360px) {
+  .al-model .al-step-check:has(.gen-two) { margin-inline: -.65rem; }
+}
