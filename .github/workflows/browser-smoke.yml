@@ -108,6 +108,8 @@ jobs:
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
       - name: Test microscopy evidence
         run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
