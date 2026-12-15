@@ -277,10 +277,10 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 @font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-600-normal.woff2') format('woff2')}
 @font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-700-normal.woff2') format('woff2')}
 .refine-v2{--refine-font:'Source Sans 3','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--refine-radius-control:6px;--refine-radius-panel:8px;--refine-boundary:#85827a;font-family:var(--refine-font);font-size:17px;line-height:1.55}
-.refine-v2 .site-nav summary,.refine-v2 .site-nav>a,.refine-v2 .narajos-home,.refine-v2 .btn{font-family:var(--refine-font)}
+/* The narajos home control is left alone: it must look the same on every page. */
+.refine-v2 .site-nav summary,.refine-v2 .site-nav>a,.refine-v2 .btn{font-family:var(--refine-font)}
 .refine-v2 .site-nav summary,.refine-v2 .site-nav>a{font-size:15px;font-weight:600}
 .refine-v2 .site-dropdown a{font-size:15px}
-.refine-v2 .narajos-home{border-radius:var(--refine-radius-control);font-size:17px}
 .refine-v2 .site-dropdown{border-radius:var(--refine-radius-panel);box-shadow:0 6px 20px rgba(24,38,47,.1)}
 .refine-v2 h1,.refine-v2 h2,.refine-v2 h3{letter-spacing:0;line-height:1.2}
 .refine-v2 .home-simple{padding:56px 0 72px}
