@@ -18,10 +18,10 @@ export const gcseLearnQuestionsC3 = {
     ["Accurate, but not precise", "Accurate results are close to the true value. These are not."],
     ["Both accurate and precise", "They are far from the true value, so they are not accurate."],
     ["Neither accurate nor precise", "They are close to each other, so they are precise."]],
-   ["Two means differ by 0.1 g. Each has an uncertainty of ± 0.3 g. What can you say?", "The data do not show a clear difference", "The difference is smaller than the uncertainty, so the data do not show a clear difference. More repeats would help.",
-    ["There is a real difference, because 0.1 is above zero", "The difference is smaller than the uncertainty, so it may not be real."],
-    ["The two results must both be accurate", "The size of a difference does not show accuracy."],
-    ["The uncertainty must have been worked out wrongly", "A small difference does not show that the uncertainty is wrong."]]
+   ["Set A is 18.4 ± 0.3 cm³ and set B is 18.4 ± 0.1 cm³. Which set is more precise?", "Set B, because its uncertainty is smaller", "A smaller uncertainty means the readings are closer together, so set B is more precise.",
+    ["Set A, because its uncertainty is larger", "A larger uncertainty means the readings are more spread out, so they are less precise."],
+    ["Neither, because the means are the same", "Precision depends on the spread of the readings, not on the mean."],
+    ["Set B, because its mean is nearer the true value", "The uncertainty does not tell you how close the mean is to the true value."]]
   ],
   apply: ["A student measures 25.2, 25.6 and 25.4 cm³. Which is the correct way to write the result?", "25.4 ± 0.2 cm³", "The mean is 25.4 cm³ and the range is 0.4 cm³, so the uncertainty is ± 0.2 cm³.",
    ["25.4 ± 0.4 cm³", "0.4 cm³ is the range. The uncertainty is half the range."],
