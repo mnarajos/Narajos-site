@@ -286,7 +286,7 @@ export const schoolTakeHome = {
   "Gas exchange is faster when the concentration difference is maintained: breathing replaces the air in the alveoli and blood flow removes oxygen."
  ],
  "enzymes": [
-  "An enzyme is a biological catalyst.",
+  "An enzyme is a protein that acts as a biological catalyst. Its active site has a shape that only a complementary substrate fits.",
   "Increasing the temperature gives particles more kinetic energy, so there are more successful collisions and the rate increases up to the optimum.",
   "Above the optimum the enzyme is denatured: the active site changes shape, so the substrate no longer fits and the rate falls."
  ],

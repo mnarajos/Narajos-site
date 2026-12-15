@@ -266,6 +266,39 @@ function enzymes() {
 export const enzymeWarming = () => steps("An enzyme at a lower and a higher temperature, both below the optimum", [enzymeStages.cool, enzymeStages.warm]);
 export const enzymeHeated = () => enzymeStages.heat[1]();
 
+// The four stages of the lock and key model, with the part names written on
+// the picture, so the animation that follows has something to be matched to.
+const enzymeBody = "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
+function mechanismStage(stage) {
+  const body = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>`;
+  const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
+  const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
+  if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
+    ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
+    ${text(160, 22, "The reaction happens here", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  return diagram("The two products have left the active site. The enzyme has the same shape as before.", `${body}${piece(70, 30, 30, "#f5bc73")}${piece(220, 30, 30, "#fbe3c0")}
+    ${arrow(128, 60, 108, 50, rust)}${arrow(192, 60, 212, 50, rust)}${text(85, 22, "Product", ink, 18)}${text(235, 22, "Product", ink, 18)}${enzymeLabel}`);
+}
+export const enzymeMechanism = () => steps("The four stages of the lock and key model", [
+  ["1 Binding", () => picture("The substrate fits the active site", mechanismStage(0), "The shapes are complementary.")],
+  ["2 Complex", () => picture("An enzyme–substrate complex forms", mechanismStage(1), "The substrate is bound to the active site.")],
+  ["3 Reaction", () => picture("The reaction takes place", mechanismStage(2), "The substrate becomes products while it is bound.")],
+  ["4 Release", () => picture("The products leave", mechanismStage(3), "The enzyme is unchanged and can be used again.")]
+]);
+
+// A substrate with a different shape does not fit: why each enzyme is specific.
+export function enzymeSpecific() {
+  const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
+    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+  return picture("A substrate with a different shape",
+    diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
+    "Its shape is not complementary to the active site, so it cannot bind.");
+}
+
 // Rate of reaction against temperature for an enzyme with an optimum of 40 °C.
 // Labels are black and the colour is kept for the curve (docs/diagram-standard.md).
 export function enzymeRateGraph() {
