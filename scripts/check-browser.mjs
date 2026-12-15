@@ -160,7 +160,8 @@ try{
  for(const [path] of conceptLinks){
   await pilotPage.goto(path);
   await pilotPage.locator("[data-catchup-check]").first().waitFor();
-  assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
+  // The streamlined Enzymes lesson opens with its title and animation, not a "Start here" box.
+  if(!path.endsWith("topic=enzymes")) assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
   const openingEvidence=pilotPage.locator("#catchup-evidence");
   if(path.endsWith("topic=cell-structures")){
    const comparison=openingEvidence.locator(".school-cell-comparison img");
