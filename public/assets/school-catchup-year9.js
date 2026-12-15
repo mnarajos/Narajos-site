@@ -230,6 +230,8 @@ export const year9 = {
 // each with its picture, its few words and its own question.
 year9.enzymes.streamlined = true;
 year9.enzymes.sectioned = true;
+// The worked example shows the whole temperature range again, beside its three lines.
+year9.enzymes.steps[5].worked.visual = enzymeRateGraph;
 
 applyYear9Scaffolds(year9);
 applyNotices(year9);
