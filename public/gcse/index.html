@@ -6860,7 +6860,7 @@ function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
+ var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
  var path="#topic-"+t;
  /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
     one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
@@ -6870,7 +6870,7 @@ function showTopic(t,focus,route="learn"){
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");
    if(pp?.ctx)h+='<p><a href="#lesson-'+pp.ctx.join("-")+'">Unfamiliar questions from '+esc(pp.name)+'</a></p>';
-   return render(h,focus);
+   {render(h,focus);return mountStudyFinder();}
  }
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
  var concepts=availList(t),secondary=concepts.filter(examTechnique);
@@ -6927,6 +6927,7 @@ function showTopic(t,focus,route="learn"){
  }
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
+ mountStudyFinder();
 }
 
 document.addEventListener("click",function(e){
