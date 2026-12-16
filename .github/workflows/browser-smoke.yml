@@ -409,6 +409,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
+      - name: Test A-level carbohydrate hints
+        run: |
+          node scripts/check-alevel-sugar-choice-hints.mjs
+          node scripts/check-alevel-sugar-format-hints.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
