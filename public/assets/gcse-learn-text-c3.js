@@ -3,15 +3,15 @@ export const gcseLearnTextC3 = {
  "c3-measure": {
   idea: "Every measurement has an uncertainty, and repeating a measurement helps you to judge how reliable it is.",
   parts: [
-   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Ignore any anomalous result, which is a result that does not fit the pattern."],
-   ["Range and uncertainty", "The range is the largest value minus the smallest value. The uncertainty in the mean is about half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
+   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why."],
+   ["Range and uncertainty", "The range is the largest value minus the smallest value. On this course, the uncertainty in the mean is taken as half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
    ["Accuracy and precision", "A result is accurate if it is close to the true value. Results are precise if they are close to each other. A small range shows that the repeat results are precise. Results can be precise but still not accurate."],
-   ["Using the idea", "When you compare two results, check whether the difference is bigger than the uncertainty. If it is smaller, you cannot be sure that there is a real difference."]
+   ["Using the uncertainty", "The uncertainty shows how far the readings spread either side of the mean. A smaller uncertainty means the results are more precise. For example, 18.4 ± 0.1 cm³ is more precise than 18.4 ± 0.3 cm³. It does not show that either mean is accurate."]
   ],
-  watch: "Do not average anomalous results. Check and decide whether to leave them out first.",
+  watch: "Do not average an anomalous result without checking it. Repeat it if you can, and say why you left it out.",
   take: [
    "Mean = total of readings ÷ number of readings, and range = largest − smallest.",
-   "The uncertainty in a mean is about half the range, and you write it as mean ± uncertainty.",
+   "On this course, the uncertainty in a mean is taken as half the range, and you write it as mean ± uncertainty.",
    "Accurate means close to the true value. Precise means that repeat results are close to each other."
   ]
  },

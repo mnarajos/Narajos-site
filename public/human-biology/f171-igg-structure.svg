@@ -8,14 +8,15 @@
     <path d="M115 81 L163 143" stroke="#9b5426" stroke-width="9"/>
     <path d="M285 81 L237 143" stroke="#9b5426" stroke-width="9"/>
     <path d="M161 132 L173 127 M239 132 L227 127 M188 174 L212 174 M188 190 L212 190" stroke="#26333a" stroke-width="3"/>
-    <path d="M101 49 L122 72 M299 49 L278 72 M92 112 L139 112 M96 234 L184 234 M277 234 L216 234 M283 290 L207 190" stroke="#26333a" stroke-width="2"/>
+    <path d="M116 64 L122 72 M278 64 L278 72 M75 112 L139 112 M86 234 L184 234 M245 238 L216 234 M283 270 L207 190" stroke="#26333a" stroke-width="2"/>
   </g>
-  <g fill="#182a34" font-family="sans-serif" font-size="16">
-    <text x="6" y="30">Binding site</text><text x="6" y="49">(variable parts)</text>
-    <text x="272" y="30">Binding site</text><text x="272" y="49">(same specificity)</text>
-    <text x="6" y="112">Light chain</text><text x="6" y="234">Heavy chain</text>
-    <text x="280" y="229">Constant region</text><text x="280" y="248">of heavy chains</text>
-    <text x="214" y="310">Disulfide bonds</text>
+  <g fill="#182a34" font-family="sans-serif" font-size="23">
+    <text x="6" y="28">Binding site</text><text x="6" y="56">(variable parts)</text>
+    <text x="246" y="28">Binding site</text><text x="211" y="56">(same specificity)</text>
+    <text x="6" y="105">Light</text><text x="6" y="133">chain</text>
+    <text x="6" y="213">Heavy</text><text x="6" y="241">chain</text>
+    <text x="260" y="169">Constant</text><text x="260" y="197">region of</text><text x="260" y="225">heavy chains</text>
+    <text x="214" y="296">Disulfide bonds</text>
   </g>
-  <text x="6" y="330" font-family="sans-serif" font-size="14" fill="#354a54">Schematic, not to scale; one IgG molecule</text>
+  <text x="6" y="330" font-family="sans-serif" font-size="23" fill="#354a54">Schematic; not to scale</text>
 </svg>

@@ -241,7 +241,7 @@ try {
       await page.goto(base + path);
       if (mode === "poppins") await page.addStyleTag({ content: fontCSS });
       await page.evaluate(() => document.fonts.ready);
-      if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => font.family === "Poppins" && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
+      if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => /Source Sans 3/.test(font.family) && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
       const tables = page.locator(label === "practice" ? ".data-wrap" : "#nutrient-cycles-pilot .osm-table-wrap");
       for (const table of await tables.all()) {
         assert(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${label}: ${mode} table fits at ${width}px`);

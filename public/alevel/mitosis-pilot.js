@@ -13,7 +13,17 @@
       intro:`<p>The mitotic index is a snapshot: cells in mitosis divided by all cells counted, including interphase. It is not the rate at which individual cells divide.</p><p><strong>Worked example:</strong> Of 100 clearly classified cells, 20 are in mitosis and 80 in interphase. The mitotic index is 20 ÷ 100 = 0.20, or 20%.</p><p>A larger index can reflect more cells entering mitosis or cells spending longer there. Comparing growth needs further evidence. Estimating time from the fraction also requires representative sampling and assumptions about cycling cells and their distribution through the cycle. For this teaching model, assume a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions.</p>` + window.ALevelCatchupFigures.render("a2","mitindex",2),
       prompt:"Which denominator should be used when 15 cells are in mitosis and 45 are in interphase?",kind:"choice",
       choices:[["all","60 cells"],["interphase","45 cells"],["mitosis","15 cells"]],answer:"all",
-      hints:["The denominator represents every clearly classified cell counted."],correct:"Use all 60 cells. The mitotic index is 15 ÷ 60 = 0.25.",retry:"Count both interphase and mitotic cells in the total.",model:"15 + 45 = 60; 15 ÷ 60 = 0.25.",next:"learn-squash"
+      hints:["The denominator represents every clearly classified cell counted."],correct:"Use all 60 cells. The mitotic index is 15 ÷ 60 = 0.25.",retry:"Count both interphase and mitotic cells in the total.",model:"15 + 45 = 60; 15 ÷ 60 = 0.25.",next:"learn-rate"
+    },
+    "learn-rate": {
+      route:"learn",title:"Snapshot or rate?",
+      intro:`<p>Two onion root-tip samples are counted using the same rules. In sample X, 0.10 of the clearly classified cells are in mitosis. In sample Y, 0.20 are in mitosis.</p>`,
+      prompt:"A student says, “Cells in sample Y divide twice as fast as cells in sample X.” What do the two mitotic indices show?",kind:"choice",
+      choices:[["snapshot","A larger proportion of counted cells in Y were in mitosis when fixed"],["rate","Cells in Y complete the whole cell cycle in half the time of cells in X"],["count","Sample Y contains twice as many cells in total as sample X"]],answer:"snapshot",
+      hints:["Does a proportion taken at one moment tell you how long a cell cycle lasts?"],
+      correct:"Correct. A mitotic index is a snapshot proportion. A higher value could come from more cells entering mitosis or from cells spending longer in it, so it does not give a rate on its own.",
+      retry:"The index compares cells in mitosis with all the cells counted at one moment. Does that measure the time a cycle takes, or the number of cells?",
+      model:"The index is the proportion of counted cells in mitosis at the moment the tissue was fixed. It does not measure how long the cell cycle takes or how many cells there are.",next:"learn-squash"
     },
     "learn-squash": {
       route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}${window.ALevelCatchupFigures.render("a2","mitindex",1)}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more reliable.</p></div>${fieldA}</div>`,
@@ -88,7 +98,7 @@
       model: "A: 12 ÷ 60 = 0.20. B: 15 ÷ 100 = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
     }
   };
-  const previousTask = { "learn-squash":"learn-index", "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };
+  const previousTask = { "learn-squash":"learn-rate", "learn-rate":"learn-index", "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };
   const hintTerms = { "learn-squash": ["meristem", "meristem"] };
   const wordHelpTargets = {
     "learn-count": ["mitotic-index"], "learn-apply": ["mitotic-index"], "revise-index": ["mitotic-index"], "revise-apply": ["mitotic-index"]
@@ -106,6 +116,6 @@
     targetedTeaching: (route, id) => id === "learn-size" || id === "revise-size" ? sizeTeaching : route === "revise" ? counting + teaching : teaching + counting,
     targetedTeachingTitle: (route, id) => id === "learn-size" || id === "revise-size" ? "Revisit actual size and magnification" : route === "revise" ? "Revisit mitotic index and sampling" : "Revisit the root-tip practical",
     invalidNumberMessage: id => id === "learn-size" || id === "revise-size" ? "Enter a number in µm, without a unit or % sign." : "Enter the mitotic index as a decimal proportion, without a % sign.",
-    reteachTarget: (id, route) => id === "revise-size" ? "learn-size" : id === "learn-apply" || route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
+    reteachTarget: (id, route) => id === "learn-rate" ? "learn-index" : id === "revise-size" ? "learn-size" : id === "learn-apply" || route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
   });
 })();

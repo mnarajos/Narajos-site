@@ -89,7 +89,7 @@ async function installTestHooks(page){
  });
  await page.addInitScript(()=>{window.name='kstest';});
 }
-async function loadFont(page){await page.addStyleTag({content:fontCSS});await page.evaluate(async()=>{await document.fonts.load('700 16px Poppins');await document.fonts.ready;});}
+async function loadFont(page){await page.addStyleTag({content:fontCSS});await page.evaluate(async()=>{await document.fonts.load('700 16px "Source Sans 3"');await document.fonts.ready;});}
 async function reflow(page,label){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${label}: page fits viewport`);
  const bad=await page.locator('#qf legend,#qf label,#qf .oitem,#fb').evaluateAll(nodes=>nodes.filter(el=>{

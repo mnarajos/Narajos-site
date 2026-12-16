@@ -129,10 +129,12 @@
   register(2, (host, ui) => {
     const setup = card(host, "From root tip to microscope", "Cells divide in the meristem, a region just behind the root tip. Staining makes chromosomes visible. A squash spreads the cells into a thin layer so you can distinguish neighbouring cells and count them.");
     const prep = element("ol");
-    ["Soften the tip with hydrochloric acid, rinse, then stain the tissue. The stain increases contrast between chromosomes and the background.",
-      "Place a coverslip over the tissue. Press straight down to spread it without sliding the coverslip sideways.",
-      "Find the meristem at low power. Centre and focus it before moving to a higher-power objective. At high power, use the fine focus."]
-      .forEach(step => prep.append(element("li", step)));
+    [["Leave the roots in hydrochloric acid, then rinse them in distilled water.", "The acid breaks down the links between neighbouring cells, so they separate and can be spread into a single layer. It also lets the stain pass into the cells and stops mitosis, so each cell stays at the stage it had reached. Rinsing removes the acid."],
+      ["Cut off the tip of the root and place it on a slide.", "The tip contains the meristem, where cells are dividing. Cells further from the tip are not dividing."],
+      ["Cover the tip with stain and macerate it with a mounted needle.", "The stain binds to DNA, so the chromosomes show up against the background. Without it they are hard to see. Macerating separates the cells."],
+      ["Lower a coverslip over the tissue, then press straight down on it between paper without sliding it sideways.", "Pressing spreads the cells into a layer one cell thick, so light passes through and cells do not overlap. Sliding the coverslip would roll or tear the cells and could move chromosomes."],
+      ["Find the meristem at low power. Centre and focus it before moving to a higher-power objective. At high power, use the fine focus.", "Low power gives the widest field of view, so the meristem is easier to find. Centring first keeps the cells in view when the magnification increases, and the fine focus gives the sharpness needed to tell stages apart."]]
+      .forEach(([step, reason]) => prep.append(element("li", `${step} Why: ${reason}`)));
     setup.append(squashDiagram(), details("Why each preparation step matters", prep));
 
     const worked = card(host, "Count the cells in Field A", "Mitotic index is the number of cells in mitosis divided by all counted cells, including interphase. Use the centre of the nucleus or the midpoint between two chromosome groups to decide whether a cell is in the frame. Include centres on the top and left edges and exclude those on the bottom and right. Record unclear cells separately and leave them out of both counts.");
