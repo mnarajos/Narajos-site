@@ -482,7 +482,7 @@ function loadLesson() {
     const siblings = Object.keys(year9).filter(key => year9[key].code === lesson.code);
     const at = siblings.indexOf(id);
     const link = (key, label) => ({label, href: "/science-catch-up/lesson/?topic=" + key});
-    completion = [...(completion || []),
+    completion = [...(completion || (lesson.code ? [{label: "Revise " + lesson.code, href: "/gcse/#topic-" + lesson.code.toLowerCase()}] : [])),
       ...(at > 0 ? [link(siblings[at - 1], "Previous: " + year9[siblings[at - 1]].title)] : []),
       ...(at >= 0 && at < siblings.length - 1 ? [link(siblings[at + 1], "Next: " + year9[siblings[at + 1]].title)] : [])];
   }
