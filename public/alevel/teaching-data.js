@@ -2468,6 +2468,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"kind": "choice", "prompt": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?", "options": ["Rough ER and Golgi apparatus", "Chloroplasts and vacuoles", "Smooth ER and lysosomes"], "answer": 0, "hints": ["Enzymes are proteins."], "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi."},
       {"kind": "writing", "prompt": "Describe how a protein to be secreted is made and leaves the cell.", "hints": ["What carries the instructions out of the nucleus, and which structures make, modify and move the protein?"], "points": ["mRNA leaves the nucleus through a nuclear pore.", "The protein is made on ribosomes on the rough ER and processed in the rough ER.", "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.", "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."]},
     ],
+    relatedLesson: ["Microscopy evidence", "#catchup-a2-micro", "A real electron micrograph of a cell is in the microscopy lesson."],
     catchup: "a2-euk",
     misconception: "Saying ribosomes make lipids, or that the Golgi makes proteins rather than modifying them.",
     specification: "3.2.1.1",
