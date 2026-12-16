@@ -22,7 +22,7 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 - **Remove what does not teach.** Decoration, background, shading and 3D effects add load. If removing something does not change the point, remove it.
 - **Keep related things together.** Put each label next to its part, and put the figure next to the text it supports. A student should not have to look back and forth.
 - **Show order in the figure.** Number steps or lay them out left to right or top to bottom when sequence matters.
-- **Aim for about four to six new elements** in a figure for novices. Beyond that, split it or build it up in stages.
+- **Introduce unfamiliar elements manageably.** Group related parts or build a mechanism in stages when this helps, then show the relationships together. There is no universal permitted item count: prior knowledge and how the elements interact matter. Do not omit required structures or useful labels to meet a number.
 - **Build detail up with expertise.** A figure that suits a novice can overload a confident student with unneeded guidance, and the reverse. Reveal detail later, not at the start. Omit what the specification does not need.
 - **Do not make students decode the key.** Direct labels beat a colour key. Keep any key short.
 - **Do not over-explain.** A familiar convention, such as red for oxygenated blood, needs no caption. Add a note only where a student could otherwise take away a wrong idea.
