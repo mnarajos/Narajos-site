@@ -58,3 +58,8 @@
 .dp-selection{display:none}
 .dp-chip[aria-pressed=true] .dp-selection{display:inline}
 .dp-practice .dp-marker[aria-pressed=true]{outline:3px double #203643;outline-offset:2px}
+
+/* Keep screening values and 44px targets separate at narrow widths. */
+.dp-screening{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;padding-bottom:.35rem}
+.dp-screening .dp-stage{min-width:600px}
+.dp-screening .dp-scroll-hint{margin:.25rem 0 .5rem}
