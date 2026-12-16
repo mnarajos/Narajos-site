@@ -36,12 +36,27 @@ export const bigPictureAnswers = {
 // Extra teaching a lesson needs so that it can answer its Big Picture Question.
 // "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
 // Drafts for teacher review. See docs/big-picture-question-standard.md.
+// Pilot: the model answer split into separate points for point-by-point self-review.
+// Each point is one claim the lesson has taught. Drafts for teacher review.
+export const bigPicturePoints = {
+  forces: [
+    "The chair or floor pushes up on you. This push is the reaction force.",
+    "The push up is the same size as the pull of gravity down.",
+    "The forces are balanced, so the resultant force is zero and your movement does not change."
+  ],
+  "chemical-reactions": [
+    "The steel gets heavier.",
+    "Iron in the steel joins with oxygen from the air to make rust.",
+    "The extra mass comes from the oxygen. Mass is conserved."
+  ]
+};
+
 export const bigPictureSteps = {
   forces: {
     place: "opening",
     heading: "Sitting still",
     figure: "sitting-still",
-    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the chair pushes up on you just as hard. This push is called the reaction force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
+    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the floor pushes up on you just as hard. This push is called the reaction force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
     check: check("A book rests on a table. Gravity pulls it down with 5 N. How big is the push from the table?", "5 N upwards", "The book is not moving, so the forces on it are balanced. The table pushes up as hard as gravity pulls down.", [
       ["0 N, because the book is not moving", "A still object can have forces on it. Here the two forces are balanced."],
       ["More than 5 N, to hold the book up", "A bigger upward force would make the book start to move upwards."]
@@ -73,7 +88,7 @@ export const curriculum = {
       ["Change the ramp angle on purpose. The factor you change is the [independent variable].",
        "Measure how far the toy rolls from the foot of the ramp to where it stops. The result you measure is the [dependent variable].",
        "Keep other factors that could affect the result the same. These are [control variables|control variable]. Use the same toy and load, the same ramp surface and the same release point. Let go without pushing.",
-       "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
+       "Repeat each setup and compare the readings. If the same method gives similar readings, the measurement is repeatable. A clear method helps: use the foot of the ramp as 0 cm each time, so that someone else can repeat your test. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
       [
         check(rampAngleQuestion + " Which condition should change?", "The ramp angle", "Change the angle to answer this question. Keep the toy, load, ramp surface, and release point the same.", [
           ["The toy used", "Changing the toy could change the distance. Use the same one for both runs."],
@@ -86,6 +101,10 @@ export const curriculum = {
         check("A pupil starts the toy near the top on the shallow ramp and halfway up on the steep ramp. What should they change to make this a fair test of angle?", "Start the toy at the same release point in both runs", "Then ramp angle is the only setting deliberately changed. Starting lower down can also change the distance.", [
           ["Use the same angle for both runs", "Keep two different angles because angle is the factor being tested."],
           ["Repeat each setup with the current release points", "Repeats help you check consistency. Both angle and release point would still differ."]
+        ]),
+        check("A pupil rolls the same toy down the same ramp three times from the same release point. The distances are 62 cm, 63 cm and 61 cm. What do these readings show?", "The readings are similar, so the measurement is repeatable", "Similar readings from repeated runs of the same setup show that the measurement is repeatable.", [
+          ["The ramp angle has no effect on the distance", "The angle was not changed in these runs, so they cannot show its effect."],
+          ["The readings must be wrong because they are not exactly the same", "Small differences between repeat readings are normal. Similar readings are what a repeatable measurement looks like."]
         ])
       ],
       "How does water temperature affect how long sugar takes to dissolve? Plan two runs. Say what you would change, what you would measure and two things you would keep the same. Explain why one of your controls matters.",

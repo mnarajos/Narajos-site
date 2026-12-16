@@ -26,14 +26,14 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 
 ## The skeleton (identical in every course)
 
-- Body text: Poppins, 16px, left-aligned, ink `#24323e`. Exception from 15 December 2026, approved by the teacher: KS3 and GCSE (the GCSE app and the shared Learn lessons) use Source Sans 3 at 17px, because it looks smaller than Poppins at the same size; see `docs/visual-refinement/refine-v2-pilot.md`. A-level and Human Biology follow batch by batch. Question stem 18px, weight 600. Options 16px and at least 48px tall. Buttons 48px tall, 16px, weight 600. Font sizes, alignment, indentation and line spacing never differ by course.
+- Body text: Poppins, 16px, left-aligned, ink `#24323e`. From December 2026, approved by the teacher: all four courses (the course apps and the shared Learn lessons) use Source Sans 3 at 17px, because it looks smaller than Poppins at the same size; see `docs/visual-refinement/refine-v2-pilot.md`. Poppins stays as the fallback. The homepage and the main non-course pages also use Source Sans 3 (pilot log, batches 1 and 5); the tool pages follow in batch 6. The A-level practical pages and the individual simulations use the system font. Question stem 18px, weight 600. Options 16px and at least 48px tall. Buttons 48px tall, 16px, weight 600. Font sizes, alignment, indentation and line spacing never differ by course.
 - Tabs in this order: Learn, Revise, Challenge.
-- Before answering: **Check** (filled), then **Hint**, **Reteach** and **Show answer** (outlined). Reteach opens the question's own teaching link where it has one, otherwise the Learn page of the lesson the question belongs to; its label is set in one place (`RETEACH_LABEL` in the A-level app). After a wrong answer: **Try again** (filled), then **Hint**, **Reteach** and **Show answer**. There is no way to skip a wrong answer without seeing the answer. **Check** or **Try again** sits alone in the bar that stays at the bottom of the screen; **Hint**, **Reteach** and **Show answer** share one row beneath it.
+- Before answering: **Check** (filled), then **Hint**, **Reteach** and **Show answer** (outlined). Reteach opens the question's own teaching link where it has one, otherwise the Learn page of the lesson the question belongs to; its label is set in one place (`RETEACH_LABEL` in the A-level app). After a wrong answer: **Try again** (filled), then **Hint**, **Reteach** and **Show answer**. The normal checked sequence does not offer Continue to bypass a wrong answer. An opt-in scrolling pilot's explicit skip is a separate reviewed behaviour; it must not mark skipped work complete or remove direct access to other routes. **Check** or **Try again** sits alone in the bar that stays at the bottom of the screen; **Hint**, **Reteach** and **Show answer** share one row beneath it.
 - **Try again** keeps the student's choice and marks each option already tried. In Learn a wrong answer gets **Try again** only, and the question is not asked again later. In Revise a wrong multiple-choice answer gets **Try again** with the correct option kept hidden, and the question is still asked again at the end of the lesson. Every other Revise question type (matching, ordering, labelling, gaps, calculations, written answers) shows the answer after a wrong attempt and returns at the end. Decided 12 December 2026.
 - **Hint** becomes available 10 seconds after a question appears. While it waits it is greyed out; no timer, countdown or progress bar is shown.
 - After a correct answer where questions come one at a time: **Continue** or **Next question** (filled), then **Reteach**. On a one-page Learn lesson the buttons disappear after a correct answer, because the lesson carries on below.
 - **Show answer** must not become a crutch. It appears 10 seconds after **Hint** is opened, with no countdown. On a Revise or Challenge multiple-choice question it also needs two wrong attempts; on other question types a checked attempt already shows the answer. A question whose answer was shown comes back later in the set. A Learn question with no hint offers it after a wrong answer.
-- One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone. One exception, asked for by the teacher on 15 December 2026: the GCSE periodic table button on a question is a small icon button (a stylised periodic table) so that it does not compete with the question; it is named "Periodic table" for screen readers and on hover.
+- One filled button per screen. It means "do this next". Learning action buttons keep visible words. Familiar utility/navigation controls may be icon-only with an accessible name under the shared standard; do not replace ambiguous learning actions with unexplained icons. This skin standard does not impose new controls on simulations, which are outside its scope. One exception, asked for by the teacher on 15 December 2026: the GCSE periodic table button on a question is a small icon button (a stylised periodic table) so that it does not compete with the question; it is named "Periodic table" for screen readers and on hover.
 - The wrong-answer heading is "Not quite." in every route.
 - Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
 - "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.
@@ -51,16 +51,16 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 | Page background | `#fff1cc` | `#faf9f6` | `#faf9f6` | `#f6f8fa` |
 | Accent | `#0b7a75` | Biology `#1e7d36`, Chemistry `#6a3fc0`, Physics `#1a66c2` | `#0a6b66` | `#1f3a5f`, orange detail `#e97620` |
 | Header | Solid accent, white text | White, 3px accent line, subject tag | White, thin grey line | Solid navy, white text |
-| Heading font | Fredoka bold | Source Sans 3 bold | Poppins bold | Poppins semi-bold |
-| Panel corners | 22px | 8px | 8px | 10px |
-| Option corners | 16px | 6px | 8px | 10px |
-| Buttons | Pill | 6px | 8px | 10px |
+| Heading font | Fredoka bold | Source Sans 3 bold | Source Sans 3 bold | Source Sans 3 semi-bold |
+| Panel corners | 22px | 8px | 8px | 8px |
+| Option corners | 16px | 6px | 8px | 8px |
+| Buttons | Pill | 6px | 8px | 8px |
 | Borders | 2px | 1.5px `#d3d1c8` | 1px `#d3d1c8` | 1px `#cbd3dc` |
 
 | | Correct-answer praise | Wrong-answer wording | End of a Revise lesson |
 | --- | --- | --- | --- |
-| KS3 | Informal rotating list, for example "Nailed it!", with a pulsing gold star | "Not quite – have another go!" | Confetti, spinning rays, pulsing star, bobbing heading |
-| GCSE | Informal rotating list, for example "You cooked!", with a pulsing sparkle | "Not quite – try again" | Lighter confetti, pulsing tick |
+| KS3 | Informal rotating list, for example "Nailed it!", with a pulsing gold star | "Not quite." | Confetti, spinning rays, pulsing star, bobbing heading |
+| GCSE | Informal rotating list, for example "You cooked!", with a pulsing sparkle | "Not quite." | Lighter confetti, pulsing tick |
 | A-level | "Nicely done!" with a drawn, gently pulsing tick | "Not quite." | A flowing DNA double helix, pulsing tick |
 | Human Biology | "That's right." with a short pulse trace | "Not quite." | A heartbeat line that draws across |
 

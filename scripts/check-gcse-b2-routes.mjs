@@ -108,7 +108,7 @@ try {
  // Finish a real gas-exchange lesson from GCSE and follow its specific destination.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
  await page.goto(base+'/science-catch-up/lesson/?topic=gas-exchange&from=gcse&revise=lungs');
- await completeInlineLesson(page,['From the air in the alveolus into the blood','More oxygen can cross in the same time.','They make the diffusion distance short.','It carries oxygen away, so a concentration difference is maintained.','Oxygen diffuses across it more slowly.']);
+ await completeInlineLesson(page,['From the air in the alveolus into the blood','More area is available for gases to cross at the same time.','They make the diffusion distance short.','It carries oxygen away, so a concentration difference is maintained.','Oxygen diffuses across it more slowly.']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Oxygen and the alveoli'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
  // Incomplete matches must not be presented as if they were relevant teaching.
  await loadQuestion('enzymes2','The graph shows the effect of pH on enzyme X. What is its optimum pH?');

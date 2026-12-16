@@ -1578,7 +1578,7 @@ try{
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
   // Forces and Types of Reaction each have one extra check for their Big Picture Question.
-  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
+  const pilotCount={"fair-tests":4,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
@@ -2000,7 +2000,7 @@ try{
  const circuit=desktop.locator('diagram-practice[topic="iv-circuit"] .dp-question').first();
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
- const target=circuit.getByRole("button",{name:/^A\./});
+ const target=circuit.getByRole("button",{name:/^1\./});
  await desktop.evaluate(()=>document.fonts.ready);
  await chip.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const ch=await chip.boundingBox(), to=await target.boundingBox();
@@ -2009,7 +2009,7 @@ try{
  await desktop.mouse.down();
  await desktop.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
  await desktop.mouse.up();
- assert.match(await circuit.locator(".dp-placements").innerText(),/A · Ammeter/);
+ assert.match(await circuit.locator(".dp-placements").innerText(),/1 · Ammeter/);
 
  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await touch.goto(base+"/diagram-practice/#electrolysis");

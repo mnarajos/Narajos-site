@@ -97,9 +97,19 @@ jobs:
       - name: Test A-level immunity accuracy and returns
         run: |
           node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-mixed-memory-return.mjs
+          node scripts/check-alevel-lipid-attachment-hints.mjs
+          node scripts/check-alevel-lipid-choice-hints.mjs
+          node scripts/check-alevel-lipid-format-hints.mjs
           node scripts/check-alevel-support-layout.mjs
           node scripts/check-alevel-multi-hint-concealment.mjs
+          node scripts/check-alevel-matching-hint-concealment.mjs
+          node scripts/check-alevel-grid-hint-concealment.mjs
+          node scripts/check-alevel-nonempty-hint-stages.mjs
           node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
+          node scripts/check-alevel-monomer-choice-hints.mjs
+          node scripts/check-alevel-monomer-format-hints.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
@@ -399,10 +409,18 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
+      - name: Test A-level carbohydrate hints
+        run: |
+          node scripts/check-alevel-sugar-choice-hints.mjs
+          node scripts/check-alevel-sugar-format-hints.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test A-level polysaccharide hints
+        run: |
+          node scripts/check-alevel-polysaccharide-choice-hints.mjs
+          node scripts/check-alevel-polysaccharide-format-hints.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4

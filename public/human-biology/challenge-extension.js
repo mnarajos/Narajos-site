@@ -51,8 +51,8 @@ var additions=[
     "options": [
       "It forms a physical barrier to pathogen entry",
       "It produces a unique antibody to each new infection",
-      "It stores all the body's memory B cells",
-      "It replaces the need for white blood cells"
+      "It makes memory B cells that remember each pathogen",
+      "It engulfs pathogens by phagocytosis"
     ],
     "correct": 0,
     "model": "It forms a physical barrier to pathogen entry.",
@@ -163,9 +163,9 @@ var additions=[
     "stem": "What happens in an autoimmune disease?",
     "options": [
       "An immune response targets the body's own tissues",
-      "The immune system stops recognising all microbes",
-      "The body acquires antibodies only through injection",
-      "The skin becomes completely impermeable to antigens"
+      "Harmless substances in the environment trigger an immune response",
+      "The body fails to make antibodies after an infection or vaccine",
+      "The body gains antibodies from its mother or from an injection"
     ],
     "correct": 0,
     "model": "The immune response mistakenly targets self tissues.",
@@ -281,9 +281,9 @@ var additions=[
     "stem": "What is the main role of mRNA delivered by an mRNA vaccine?",
     "options": [
       "It instructs some recipient cells to make a selected antigen",
-      "It directly supplies ready-made antibodies to every pathogen",
+      "It directly supplies ready-made antibodies to the recipient",
       "It acts as a living attenuated bacterium in the body",
-      "It replaces the recipient's chromosomal DNA"
+      "It inserts itself into the recipient's chromosomal DNA"
     ],
     "correct": 0,
     "model": "Instructions for making a selected antigen",
@@ -318,9 +318,9 @@ var additions=[
     "stem": "Which statement best describes the purpose of palliative care?",
     "options": [
       "Improve quality of life by relieving distressing symptoms",
-      "Guarantee a cure for the underlying disease",
-      "Replace all treatment immediately after diagnosis",
-      "Provide care only during the final hours of life"
+      "Slow the disease until it is cured",
+      "Treat the physical symptoms but not emotional needs",
+      "Provide care once all other treatments have failed"
     ],
     "correct": 0,
     "model": "Improve quality of life and relieve suffering.",
@@ -369,9 +369,9 @@ var additions=[
     "stem": "Why are measurements repeated under similar conditions when monitoring a chronic condition?",
     "options": [
       "To compare change over time more meaningfully",
-      "To guarantee the condition has been cured",
-      "To ensure every reading has exactly the same value",
-      "To remove the need to interpret symptoms"
+      "To check whether the condition has been cured",
+      "To find the single reading closest to the true value",
+      "To avoid asking the patient about symptoms"
     ],
     "correct": 0,
     "model": "To make changes over time more comparable.",
@@ -423,8 +423,8 @@ var additions=[
     "stem": "Why is routine vaccination primarily a preventative intervention?",
     "options": [
       "It prepares specific immune responses before a later infection",
-      "It removes all symptoms immediately after any infection",
-      "It replaces antibiotics in every bacterial illness",
+      "It treats the symptoms once an infection has started",
+      "It kills the pathogens already inside the body",
       "It restores organs already damaged by a disease"
     ],
     "correct": 0,
@@ -522,9 +522,9 @@ var additions=[
     "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
     "options": [
       "To recognise changes in control and inform care decisions",
-      "To guarantee identical results at every appointment",
-      "To establish that asthma can never change over time",
-      "To replace every discussion of symptoms with one number"
+      "To check that the readings are the same at every appointment",
+      "To show that the asthma has been cured",
+      "To avoid asking about symptoms and triggers"
     ],
     "correct": 0,
     "model": "Monitor changes and help guide care.",
@@ -1028,7 +1028,7 @@ additions.push(...[
     "type": "diagram",
     "options": [
       "Complementarity at its antigen-binding site",
-      "The length of its stem alone",
+      "The length of its stem",
       "The colour of the molecule in the diagram",
       "The antigen having the same mass as the antibody"
     ],

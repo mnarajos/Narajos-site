@@ -63,12 +63,12 @@ body.course-alevel {
   --skin-radius-control: 8px;
   --skin-header-bg: #fff;
   --skin-header-ink: #24323e;
-  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
 }
 
 body.course-human-biology {
-  --skin-popup-radius: 14px;
+  --skin-popup-radius: 12px;
   --skin-popup-edge: 2px;
   --skin-accent: #1f3a5f;
   --skin-accent-soft: #e5ecf4;
@@ -77,12 +77,12 @@ body.course-human-biology {
   --skin-panel: #fff;
   --skin-line: #cbd3dc;
   --skin-border: 1px;
-  --skin-radius-panel: 10px;
-  --skin-radius-option: 10px;
-  --skin-radius-control: 10px;
+  --skin-radius-panel: 8px;
+  --skin-radius-option: 8px;
+  --skin-radius-control: 8px;
   --skin-header-bg: #1f3a5f;
   --skin-header-ink: #fff;
-  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 600;
 }
 
@@ -143,3 +143,7 @@ html body:is(.course-ks3, .course-gcse, .course-alevel, .course-human-biology)[c
   border-left-color: var(--skin-accent);
   border-radius: var(--skin-radius-option);
 }
+
+/* A-level Biology and Human Biology use Source Sans 3 at a 17px base (their apps set the base).
+   The phone tabs keep the text and padding they had at 16px, so they are no taller. */
+@media (max-width:30rem){body:is(.course-alevel,.course-human-biology) main .learning-routes > a{padding-inline:.35rem;font-size:.83rem}body:is(.course-alevel,.course-human-biology) main .learning-routes > a > small{font-size:.7059rem}}
