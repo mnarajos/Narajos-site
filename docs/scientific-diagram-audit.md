@@ -3728,3 +3728,14 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
   - The parts are numbered 1–3 rather than lettered, so marker A is not confused with the ammeter symbol.
   - The markers sit beside their components with no label line, because a thin line in a circuit diagram could be mistaken for a wire. `diagram-practice.js` now supports numbered keys and markers without lines ("bare" callouts).
 Follow-up: marker 3 (resistor) sits just above the resistor without touching it, and marker 2 sits just below the voltmeter, checked at 320 and 768 px.
+
+**Diagram-guide audit, A-level batch 1 (topics 2 and 3), 16 December 2026.** Automated checks on all 170 A-level catch-up lessons at 320–375 px found no overlapping or clipped figure text and no label lines ending in a dot. All 38 topic 2 figures and 71 topic 3 figures were then reviewed by eye at 360 px. Fixed:
+- *Sodium–glucose co-transport* (`catchup-exchange-figures.js`, `absorption/0`): the blood-side "Glucose" label sat on the carrier; the "Co-transporter" label line ended on the membrane beside the transporter. Both labels now sit clear, and the line ends on the transporter at a clear angle.
+- *Fluid-mosaic membrane* (`catchup-figures.js`): the carbohydrate-chain label line stopped short of the chain; it now touches it.
+- *Airways to the alveoli* (`catchup-exchange-extra-figures.js`): the "Bronchiole" label line was a short horizontal stub; the label now sits top right with a clear line to a bronchiole.
+- *A rolled leaf retains humid air* (`catchup-xerophyte-roll.js`): the "Waxy cuticle" line stopped short of the cuticle; it now touches it.
+- *Villi and microvilli* (`absorption/2`): "Blood capillaries" and "Lacteal" ran together, and the "Villus" line was a 9-unit stub. "Lacteal" now sits to the right with its own line, and "Villus" has a clear line to the outline.
+- *Calculate cardiac output*: "70 mL" overflowed the container; the container is wider.
+- *A simplified capillary model*: the re-entry arrowhead ran into "Venous"; both arrows now start or end at the capillary wall.
+
+Not changed, for a decision: 19 full-width A-level figures (for example "Inside a eukaryotic cell", "A bacterial cell", the respiration and photosynthesis pathways) keep a 455 px minimum width below 540 px, so on phones about a quarter of each figure starts off-screen and must be scrolled sideways.

@@ -12,7 +12,7 @@
     <g stroke="#47747a" stroke-width="2">${[30,55,80,105,130,155,180,205,230].map(x=>`<path d="M${x-3} 80v27m6-27v27m-6 37v-27m6 27v-27"/>`).join("")}</g>
     <path d="M94 64 Q81 91 92 111 Q81 131 94 160 L122 160 Q135 131 123 111 Q133 91 122 64Z" fill="#b9c9ee" stroke="#516eaa" stroke-width="2"/>
     <path d="M108 64V53l-9-8 9-8 9 8 9-8" fill="none" stroke="#995b86" stroke-width="3"/>
-    <path d="M163 91l7 7-6 9 6 9-7 8" fill="none" stroke="#bc7729" stroke-width="4"/></g><path d="M30 182L30 210M108 184L118 234M172 140L220 210M118 60L160 34" stroke="#344958" stroke-width="1.5" fill="none"/><text x="4" y="18" text-anchor="start">Outside cell</text><text x="256" y="20" text-anchor="end">carbohydrate</text><text x="256" y="38" text-anchor="end">chain</text><text x="4" y="226" text-anchor="start">phospholipid</text><text x="130" y="250" text-anchor="middle">membrane protein</text><text x="256" y="226" text-anchor="end">cholesterol</text><text x="130" y="284" text-anchor="middle">Cytoplasm</text>`
+    <path d="M163 91l7 7-6 9 6 9-7 8" fill="none" stroke="#bc7729" stroke-width="4"/></g><path d="M30 182L30 210M108 184L118 234M172 140L220 210M122 63L160 34" stroke="#344958" stroke-width="1.5" fill="none"/><text x="4" y="18" text-anchor="start">Outside cell</text><text x="256" y="20" text-anchor="end">carbohydrate</text><text x="256" y="38" text-anchor="end">chain</text><text x="4" y="226" text-anchor="start">phospholipid</text><text x="130" y="250" text-anchor="middle">membrane protein</text><text x="256" y="226" text-anchor="end">cholesterol</text><text x="130" y="284" text-anchor="middle">Cytoplasm</text>`
   },
   "a1/enzymes/1": {
    title: "Induced fit at the active site",
