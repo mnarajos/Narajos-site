@@ -89,6 +89,22 @@ the learner's relevant prior knowledge to set the depth and pace.
   whether the next action is to continue, practise independently or revisit a
   specific idea.
 
+### Try to make a convincing lesson fail
+
+Use applicable rows when reviewing a new or substantially changed sequence.
+Test the learner's actual path, including what is visible before they respond.
+A single strong question or attractive screen cannot establish how the
+sequence works.
+
+| Stress test | What to look for and correct |
+| --- | --- |
+| **Copy the answer** | Try to answer by matching the question to the visible heading, notes, worked example, diagram label or answer options. Supported checks can use the notes. For a task intended as recall or transfer, put the answer behind the existing reveal or change the case so copying no longer works. Keep the notes available by choice. |
+| **Guess through the lesson** | Look for implausible distractors or repetition of the same move. Try to pass by recognising familiar wording. Where the objective involves explanation, construction or data interpretation, include a task that elicits that work and give the learner a reliable way to review it. |
+| **Start with the wrong idea** | Make a plausible mistake. Follow the hint or Reteach, return to the task and use the feedback. Check that support addresses the specific obstacle, preserves the response where supported and leaves some thinking to do. |
+| **Start in the middle** | Open the shared question, lesson stage or deck directly. Check that the learner knows the topic, what information they need and the next action. Enter Revise with the notes closed and check that the deck or questions match the chosen scope. |
+| **Lose the visual or the tab** | Use a narrow viewport, keyboard and a representative essential visual without motion or external media. Leave and return during an answer. Check data and scales remain usable, editable responses recover as described and the site accurately describes what is saved. |
+| **Succeed now, try later** | Attempt the fresh application and a later retrieval prompt. Check that each tests the intended idea, the later prompt can be attempted before reveal and the learner can reach relevant practice without making their own notes or cards. |
+
 Use the existing [editing checklist](editing-checklist.md) for review evidence.
 For substantial changes, record the course and route, objective, example of
 progression and what you observed on a representative independent journey.
