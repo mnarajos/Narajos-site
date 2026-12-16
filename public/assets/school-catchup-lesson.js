@@ -178,9 +178,9 @@ function mountGenericLearn() {
     if (bank) {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
-      const status = textElement("p", "Learn"); status.className = "route-status";
+      // No "Learn" label here: the selected Learn tab above already says which route this is.
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
-      model.append(status, textElement("h2", "Key idea"), idea);
+      model.append(textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});

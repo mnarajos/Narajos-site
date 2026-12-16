@@ -22,7 +22,7 @@ body.course-ks3 {
   --skin-radius-control: 999px;
   --skin-header-bg: #0b7a75;
   --skin-header-ink: #fff;
-  --skin-heading-font: Fredoka, Poppins, system-ui, sans-serif;
+  --skin-heading-font: Fredoka, "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
 }
 
@@ -41,7 +41,7 @@ body.course-gcse {
   --skin-radius-control: 6px;
   --skin-header-bg: #fff;
   --skin-header-ink: #24323e;
-  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
 }
 
