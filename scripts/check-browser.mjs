@@ -1147,7 +1147,7 @@ try{
  await screen(navPage,"cardiac-optional-ecg-mobile");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
- await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f170/p-']").count(),29);
  assert.equal(await navPage.locator(".k-progression-area").count(),4);
  const labelledLink=navPage.locator("[href^='#challenge/f170/p-']").first();
@@ -1190,7 +1190,7 @@ try{
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.setViewportSize({width:390,height:844});
  await navPage.goto(base+"/human-biology/#challenge/f171/build");
- await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f171/p-']").count(),21);
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Progression menu overflows phone width");
  await screen(navPage,"human-progressive-mobile");

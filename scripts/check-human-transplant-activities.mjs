@@ -20,7 +20,8 @@ export async function checkHumanTransplantActivities(browser, base) {
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.goto(`${base}/human-biology/`);
     await f170();
-    await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
+    await main.locator("details.hb-more-practice > summary").click();
+    await main.getByRole("link", {name: "Guided question sequences", exact: true}).click();
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
     await main.getByRole("link", {name: /Unit overview/}).click();
@@ -91,8 +92,9 @@ export async function checkHumanTransplantActivities(browser, base) {
 
     await page.getByRole("link", {name: "Overview", exact: true}).click();
     await f170();
-    // The F170 unit page no longer lists transplant activities; they stay on Build Understanding, lesson 2.1.4 and Skills.
-    await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
+    // The F170 unit page no longer lists transplant activities; they stay in Guided question sequences, lesson 2.1.4 and Skills.
+    await main.locator("details.hb-more-practice > summary").click();
+    await main.getByRole("link", {name: "Guided question sequences", exact: true}).click();
     await activity(judgementTitle).click();
     await main.getByRole("heading", {name: judgementTitle}).waitFor();
     for (const [conclusion, mechanism] of [["benefit", "waste"], ["risk", "water"]]) {
