@@ -5,6 +5,7 @@
   const assets = "/assets/required-practicals/";
   const svgNamespace = "http://www.w3.org/2000/svg";
   const shareAlike = "https://creativecommons.org/licenses/by-sa/4.0/";
+  const shareAlike3 = "https://creativecommons.org/licenses/by-sa/3.0/";
 
   function element(tag, text, className) {
     const result = document.createElement(tag);
@@ -64,7 +65,7 @@
     }
     const caption = element("figcaption", info.caption + " ");
     const credit = element("small");
-    credit.append(link(info.author, info.source), " · ", info.licence ? link("CC BY-SA 4.0", info.licence) : "Public domain", " · " + info.modifications);
+    credit.append(link(info.author, info.source), " · ", info.licence ? link(info.licenceName || "CC BY-SA 4.0", info.licence) : "Public domain", " · " + info.modifications);
     caption.append(credit);
 
     const dialog = element("dialog", null, "al-figure-dialog");
@@ -143,7 +144,7 @@
       source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped and converted to WebP"
     });
     worked.append(element("p", "Worked example. The cell on the left has visibly condensed chromosomes and counts as one dividing cell. The two other nuclei whose centres lie inside the frame are in interphase. The partial nucleus at the far left has its centre outside. Mitotic index = 1 ÷ 3 ≈ 0.33."),
-      details("Review the visible signs of each stage", element("p", "Interphase has an intact nucleus with diffuse staining. In prophase, chromosomes condense and become individually visible, and the nuclear envelope breaks down. Late prophase, sometimes called prometaphase, counts as prophase here. In metaphase they line up at the equator. In anaphase two sets move apart. In telophase two nuclei reform in a single cell and chromosomes become less distinct.")));
+      details("Review the visible signs of each stage", element("p", "Interphase has an intact nucleus with diffuse staining. In prophase, chromosomes condense and become individually visible, and the nuclear envelope breaks down. Late prophase, sometimes called prometaphase, counts as prophase here. In metaphase they line up at the equator. In anaphase two sets move apart. In telophase two nuclei reform in a single cell and chromosomes become less distinct. In plant cells a cell plate then forms between the two nuclei and grows into a new cell wall, which divides the cell in two (cytokinesis).")));
 
     const practice = card(host, "Apply the same rule to Field B", "In this second onion root-tip micrograph, mark the faint patch at the lower left and the mottled round patch midway down the right as unclear. Apply the same count to the rest of the frame. The two practice fields help you learn the rule. For a real estimate, choose positions in advance across the same region at fixed stage intervals or by random coordinates.");
     photo(practice, {
@@ -224,6 +225,68 @@
         "Only part of each cell is in the frame. Condensed chromosomes could belong to a cell starting prophase or finishing telophase, and the rest of the cell is needed to tell.",
         "The counting rule uses the centre of each cell, so a cell touching the edge is not automatically left out. These two are unclear because the stage cannot be identified."],
       hint: "What do you need to see in the whole cell to tell the early stages from the last one?", independent: true
+    });
+
+    const telo = card(host, "Name the stage in Field D", "This photograph shows telophase in a plant cell, and another cell nearby. After the chromosomes reach the poles, a plant cell builds a new wall between the two new nuclei. The first sign is a faint line called the cell plate, which is not yet a complete wall. Look for two nuclei still in one cell.");
+    photo(telo, {
+      file: "rp2-onion-telophase.webp", width: 900, height: 525, title: "Field D",
+      alt: "Onion root-tip micrograph. Cell A is one tall cell with two dense dark masses, one at the top and one at the bottom, and a paler region between them with a faint line across its middle. Cell B, to the left, has a round nucleus with dark threads that can be seen individually and no clear nuclear outline.",
+      caption: "Field D · onion root-tip micrograph.", author: "Natalierussell77", licence: shareAlike,
+      source: "https://commons.wikimedia.org/wiki/File:Mitosis_in_Onion_Root_-_various_stages_(Metaphase_and_Telophase_with_cell_plate).jpg", modifications: "cropped, resized, converted to WebP, with separate letter markers",
+      marks: marker("A", 800, 60, 610, 110) + marker("B", 320, 60, 205, 160) + marker("C", 800, 290, 575, 240)
+    });
+    ui.choice(telo, {
+      prompt: "Which stage does cell A show?",
+      options: ["Anaphase", "Telophase", "Metaphase", "Interphase"], correct: 1,
+      feedback: ["In anaphase the chromosomes are still moving apart and there is no sign of a new wall. In A the two groups have reached the ends of the cell.",
+        "Two groups of chromosomes have reached opposite ends of one cell and a faint line is forming between them. This is telophase, with the cell not yet divided.",
+        "In metaphase the chromosomes are lined up across the middle of the cell. In A they are at the two ends.",
+        "An interphase cell has one nucleus. A has two dense groups of chromosomes in one cell."],
+      hint: "Count the nuclei or chromosome groups and see where they are in the cell.", independent: true
+    });
+    ui.choice(telo, {
+      prompt: "What is the faint line at C, between the two groups?",
+      options: ["The cell plate, where a new cell wall starts to form", "A finished cell wall, so the two cells have already separated", "The old cell wall, which has moved to the middle"], correct: 0,
+      feedback: ["The cell plate forms between the two new nuclei and grows outwards into a new cell wall that divides the cell in two.",
+        "The line is faint and sits inside one cell with both groups of chromosomes. The wall is not complete yet, so the cell has not divided.",
+        "The old wall is the outer boundary of the cell. The new line forms inside the cell, between the two groups."],
+      hint: "The two groups are still inside one outline. Is a wall already across the whole cell?", independent: true
+    });
+    ui.choice(telo, {
+      prompt: "Cell B has a round nucleus with dark threads that are individually visible and a nuclear outline that is fading. Which stage is it?",
+      options: ["Interphase", "Prophase", "Anaphase", "Telophase"], correct: 1,
+      feedback: ["Interphase nuclei are evenly stained with no individual chromosomes. B has visible chromosomes.",
+        "Chromosomes are condensing and becoming individually visible while the nuclear envelope breaks down. This is the start of prophase.",
+        "In anaphase two groups of chromosomes are moving apart. B has one group.",
+        "In telophase there are two groups of chromosomes in one cell. B has one nucleus."],
+      hint: "Look for individual chromosomes, then count the groups.", independent: true
+    });
+
+    const series = card(host, "Name the stage in Field E", "This micrograph has a scale bar. After telophase, cytokinesis divides the cell in two, so a cell that has divided has one nucleus in each daughter cell. Use what you can see in each lettered cell to decide whether mitosis is under way or has finished.");
+    photo(series, {
+      file: "rp2-onion-series.webp", width: 900, height: 576, title: "Field E",
+      alt: "Onion root-tip micrograph with a 50 micrometre scale bar at the bottom left. A has long thin dark threads loosely spread in a round region with no nuclear outline. B has a tight cluster of dark rod-shaped chromosomes at the middle of a cell. C has two groups of thin chromosomes at opposite ends of one cell. D and E are each a pair of adjacent cells with a thin wall between them, and one compact dark nucleus in each cell.",
+      caption: "Field E · onion root-tip micrograph.", author: "Josef Reischig", licence: shareAlike3, licenceName: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg", modifications: "resized and converted to WebP, with separate letter markers",
+      marks: marker("A", 110, 90, 212, 146) + marker("B", 665, 120, 754, 182) + marker("C", 650, 380, 745, 332) + marker("D", 585, 195, 680, 245) + marker("E", 860, 40, 820, 93)
+    });
+    series.append(details("Worked example: cells A and B", element("p", "Cell A has no nuclear outline, and its chromosomes are condensed into long threads that are individually visible. This is prophase. In cell B the chromosomes are in a tight cluster across the middle of the cell. This is metaphase.")));
+    ui.choice(series, {
+      prompt: "Cell C has two groups of chromosomes at opposite ends of one cell and no wall between them. Which stage is it?",
+      options: ["Metaphase", "Anaphase", "Telophase", "Prophase"], correct: 1,
+      feedback: ["In metaphase the chromosomes are lined up in the middle. In C they have moved apart.",
+        "Two sets of chromosomes are moving towards opposite poles, and the cell has not yet divided. This is anaphase.",
+        "In telophase the two groups would be compact and new nuclei would be forming. In C the chromosomes are still spread out as thin threads.",
+        "In prophase the chromosomes are in one group and have not yet separated."],
+      hint: "Count the groups of chromosomes and compare where they are in the cell.", independent: true
+    });
+    ui.choice(series, {
+      prompt: "D and E are each a pair of cells with one compact dark nucleus in each cell, and a thin wall between them. What does this show?",
+      options: ["Mitosis has finished and cytokinesis has divided the cell into two daughter cells", "Anaphase is moving two sets of chromosomes apart in one cell", "Both cells are in metaphase, ready to divide"], correct: 0,
+      feedback: ["A wall now separates the two nuclei, so each has its own cell. Mitosis is complete and these are new daughter cells, or cells finishing cytokinesis.",
+        "In anaphase the two sets of chromosomes are still in one cell with no wall between them. Here each nucleus has its own cell.",
+        "In metaphase the chromosomes are lined up in one cell and the nucleus has gone. These nuclei are still intact."],
+      hint: "How many cells contain each nucleus, and is there a wall between the two nuclei?", independent: true
     });
   });
 
