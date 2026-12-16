@@ -356,6 +356,7 @@
       "ks3-independent-variable": ["SCI-0453", "ks3"], "ks3-diffusion": ["SCI-0253", "ks3"],
       "ks3-enzyme": ["SCI-0323", "ks3"], "gcse-independent-variable": ["SCI-0453", "gcse"],
       "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-0622", "gcse"],
+      "gcse-active-transport": ["SCI-0017", "gcse"], "gcse-concentration-gradient": ["SCI-0188", "gcse"],
       "gcse-enzyme": ["SCI-0323", "gcse"], "gcse-quadrat": ["SCI-0727", "gcse"],
       "aaq-diffusion": ["SCI-0253", "aaq"],
       "ks3-dependent-variable": ["SCI-0241", "ks3"], "ks3-control-variable": ["SCI-0214", "ks3"],
