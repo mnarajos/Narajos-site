@@ -70,6 +70,21 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 - Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
 - Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
 
+## Colour scheme (decided 16 December 2026)
+
+Each colour has one job, so a colour never has to be read two ways on the same screen.
+
+| Job | Colour | Rule |
+|---|---|---|
+| Brand | Orange | Logo, top rule and site navigation only. Never a course, a button inside a course, or feedback. |
+| KS3 | Teal `#0b7a75` | Same on the homepage card and inside the course. |
+| GCSE | Green `#1e7d36` | Homepage card and the course default. Inside the course the subject colours take over: biology green, chemistry purple, physics blue. |
+| A-level Biology | Blue `#3563a4` | Homepage card and the course accent. The eight topic colours stay. |
+| Human Biology | Purple `#7a4ea1` | Homepage card and the course accent. |
+| Feedback | Green correct, red wrong, amber caution | Always with a word or icon. No course uses red, amber or orange-brown, so nothing sits next to the wrong-answer colour. |
+
+Batches: (a) homepage cards: KS3 from orange-brown to teal, GCSE to the course green; (b) A-level accent from teal to blue; (c) Human Biology accent from navy to purple. `docs/course-skin-standard.md` is updated as each course changes.
+
 ## Plan
 
 The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
