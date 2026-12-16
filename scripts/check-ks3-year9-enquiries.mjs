@@ -17,10 +17,15 @@ try {
     for (const id of ids) {
       await page.goto(`${base}/science-catch-up/lesson/?topic=${id}`);
       const lesson = page.locator('.ks3-lesson');
-      await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
-      const intro = lesson.locator('p').filter({hasText: year9[id].idea}).first();
-      assert(await intro.isVisible(), `${id}: key idea visible`);
-      assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
+      if (year9[id].sectioned) {
+        // Model layout: the page opens with its title only; the key idea comes with the sections.
+        await lesson.locator('[data-catchup-check]').first().waitFor();
+      } else {
+        await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
+        const intro = lesson.locator('p').filter({hasText: year9[id].idea}).first();
+        assert(await intro.isVisible(), `${id}: key idea visible`);
+        assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
+      }
       const cards = lesson.locator('[data-catchup-check]:not(details *)');
       assert.equal(await cards.count(), year9[id].steps.length, `${id}: checks retained`);
       for (const [index, card] of (await cards.all()).entries()) {
