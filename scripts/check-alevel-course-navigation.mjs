@@ -66,7 +66,7 @@ try {
     await checkAccessibility();
     const shortcutLinks=shortcuts.getByRole('link');
     assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
-      ['Topics','#topics'],['Required practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
+      ['Topics','#topics'],['Practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
     ]);
     const dictionary=page.getByRole('banner').getByRole('link',{name:'Science Dictionary',exact:true});
     assert.equal(await dictionary.getAttribute('href'),'/dictionary/?course=alevel-biology');
@@ -175,8 +175,8 @@ try {
       await heading('By paper');
     }
     await home();
-    await activate(courseTabs.getByRole('link',{name:'Required practicals',exact:true}));
-    await courseTabs.locator('[aria-current="page"]').getByText('Required practicals',{exact:true}).waitFor();
+    await activate(courseTabs.getByRole('link',{name:'Practicals',exact:true}));
+    await courseTabs.locator('[aria-current="page"]').getByText('Practicals',{exact:true}).waitFor();
     assert.equal(await main.locator('.rp-entry').count(),12);
     await capture('practicals');
     await activate(link(/Glucose calibration/));

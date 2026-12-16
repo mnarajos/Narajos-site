@@ -6748,7 +6748,7 @@ function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=docu
 var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
 function courseOverview(current){
  return '<h1>A-level Biology</h1><nav class="course-content-tabs course-content-tabs-all" aria-label="Course content">'+
-  [["topics","Topics"],["practicals","Required practicals"],["flashcards","Flashcards"],["exam","Exam Skills"],["papers","By paper"]].map(function(item){
+  [["topics","Topics"],["practicals","Practicals"],["flashcards","Flashcards"],["exam","Exam Skills"],["papers","By paper"]].map(function(item){
    return '<a href="#'+item[0]+'"'+(item[0]===current?' aria-current="page"':'')+'>'+item[1]+'</a>';
   }).join("")+'</nav>';
 }
@@ -8478,7 +8478,7 @@ function setOrigin(h){var m;
  else if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)ORIGIN={h:h,label:"Back to "+pp.name};}
  else if((m=/^questions-p([123])(?:-(a[1-8]))?$/.exec(h)))ORIGIN={h:h,label:m[2]?"Back to "+DATA[m[2]].title+" questions":"Back to Paper "+m[1]+" questions"};
  else if(h==="practice")ORIGIN={h:h,label:"Back to Maths skills"};
- else if(h==="practicals")ORIGIN={h:h,label:"Back to Required practicals"};
+ else if(h==="practicals")ORIGIN={h:h,label:"Back to Practicals"};
  else if(h==="flashcards"||h==="timed")ORIGIN={h:"flashcards",label:"Back to Flashcards"};
  else if((m=/^flash-(p[123])$/.exec(h))){var fp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fp)ORIGIN={h:h,label:"Back to "+fp.name+" flashcards"};}
  else if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)ORIGIN={h:h,label:"Back to "+px.name+" "+(m[1]==="ptopics"?"topics":m[1]==="prac"?"practicals":"maths skills")};}
