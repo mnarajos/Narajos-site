@@ -1576,7 +1576,8 @@ try{
   const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  // Forces and Types of Reaction each have one extra check for their Big Picture Question.
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
