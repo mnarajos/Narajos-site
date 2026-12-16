@@ -5,7 +5,7 @@ import { osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js
 const worked = (title, ...lines) => ({title, lines});
 const reference = (label, render) => ({label, render});
 
-function readings(caption, headers, ...data) {
+export function readings(caption, headers, ...data) {
   return reference("Question data", () => {
     const table = node("table", "", "school-question-table");
     table.createCaption().textContent = caption;

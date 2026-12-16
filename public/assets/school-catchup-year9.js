@@ -1,5 +1,5 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, exchangeSurface, groupOneExamples } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, exchangeSurface, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
 import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
 
@@ -133,7 +133,8 @@ export const year9 = {
         worked: {title: "Read the particle counts", lines: [
           "All sodium nuclei contain 11 protons. Changing protons would change the element.",
           "Sodium nuclei with 12 or 13 neutrons are different isotopes of sodium.",
-          "The sodium ion has 10 electrons: +11 from the protons and −10 from the electrons gives a total of +1."], visual: () => year9Visual("atomic-number")}}
+          "The sodium ion has 10 electrons: +11 from the protons and −10 from the electrons gives a total of +1."], visual: () => year9Visual("atomic-number")},
+        reference: readings("Three sodium examples", ["Example", "Protons", "Neutrons", "Electrons"], ["Atom", "11", "12", "11"], ["Ion", "11", "12", "10"], ["Isotope", "11", "13", "11"])}
     ]),
 
   "periodic-table": lesson("C1", "Groups in the periodic table",
