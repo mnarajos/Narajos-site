@@ -452,6 +452,12 @@ jobs:
           node scripts/check-alevel-biochemical-format-hints.mjs
           node scripts/check-alevel-biochemical-numeric-hints.mjs
 
+      - name: Test enzyme term and causal reasoning hints
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
