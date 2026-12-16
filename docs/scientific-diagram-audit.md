@@ -3750,3 +3750,12 @@ Not changed, for a decision: 19 full-width A-level figures (for example "Inside 
 
 Checked and left unchanged: the virus receptor (the reference images also draw receptors as Y or cup shapes) and the HIV structure (it matches the reference images). All redrawn figures were rendered in their lessons at 360 px.
 Teacher review follow-up: the aorta is now drawn as a hollow vessel, with a wall outline and lumen, three branches from the arch and an open cut end, so it reads as a blood vessel. In both eukaryotic-cell figures, small vesicles now sit at the Golgi apparatus's trans face, the side away from the nucleus and rough ER. Every vesicle was checked to lie inside the cell, clear of the membrane; the compact figure's Golgi moved up to allow this.
+
+## A-level topic 1 reference-image check (16 Dec 2026)
+
+All 57 topic 1 figures were compared with standard reference images. Two disagreed with the references:
+
+- *Polysaccharides and glucose units*: glycogen showed one branch, starch was a single straight chain, and cellulose was named but not drawn. Cellulose now shows two straight, unbranched β-glucose chains with alternate units inverted (a tab marks each unit's orientation) and dashed hydrogen bonds between the chains, as reference images and AQA mark schemes describe it. Starch now shows amylose as an unbranched helix (coil) above branched amylopectin, matching AQA mark schemes ("helix / coiled"). Glycogen is now a highly branched molecule with many short chains, matching AQA's description (more branched than amylopectin).
+- *Branched and straight chains*: glycogen was a set of stepped lines that did not read as branching. It is now a branching tree with many chain ends.
+
+Checked and left unchanged: α- and β-glucose, disaccharides, cellulose, food tests, triglyceride, phospholipid, protein structure levels, enzyme models and graphs, nucleotides, DNA and RNA, replication, Meselson–Stahl bands, ATP, and the water figures. Both redrawn figures were rendered in their lesson at 360 px.
