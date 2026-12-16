@@ -13,6 +13,13 @@ areas.forEach(function(area){
   section.cards.forEach(function(card){card.sectionId=section.id;card.areaId=area.id;byCard[card.id]=card;cards.push(card);});
  });
 });
+const f171TopicTitles=["Causes and effects of disease","Treatment and management","The immune response","Diagnosis and monitoring","Research and evidence"];
+function f171CardTopic(scope){return /^f171-a([1-5])$/.exec(scope)?.[1];}
+function flashcardReturn(scope){
+ const topic=f171CardTopic(scope);
+ if(topic)return ["unit/f171/a"+topic+"?route=learn",f171TopicTitles[Number(topic)-1]];
+ return scope.startsWith("f171")?["flashcards/f171","F171 flashcards"]:["flashcards","Flashcards"];
+}
 const f171Decks=window.KeystoneF171Recall||[];
 const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map(([q,a,aliases],index)=>{
  const id="f171-"+sectionId+"-"+(index+1);
@@ -51,6 +58,8 @@ function scopeName(scope){
  if(scope==="all")return "All F170 topics";
  if(areaById[scope])return "Topic Area "+areaById[scope].number+": "+areaById[scope].title;
  if(bySection[scope])return bySection[scope].id+": "+bySection[scope].title;
+ const topic=f171CardTopic(scope);
+ if(topic)return "F171 · "+f171TopicTitles[Number(topic)-1];
  if(scope.startsWith("f171"))return "F171 · Active recall";
  if(scope==="due")return "Due flashcards";
  if(scope==="weak")return "Weak flashcards";
@@ -142,6 +151,8 @@ function showLearn(id){
 function cardsFor(scope){
  if(scope==="f171")return f171Cards.slice();
  if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id));
+ const topic=f171CardTopic(scope);
+ if(topic)return f171Cards.filter(c=>c.sectionId.startsWith(topic+"."));
  if(scope.startsWith("f171-"))return f171Cards.filter(c=>c.sectionId===scope.slice(5));
  if(scope==="due")return cards.filter(function(c){return review.due(c.id);});
  if(scope==="weak")return cards.filter(function(c){return review.weak(c.id);});
@@ -170,8 +181,7 @@ function showFlashMenu(){
  render('<div class="k-wrap">'+h+'</div>');
 }
 function showF171FlashMenu(){
- const titles=["Causes and effects of disease","Treatment and management","The immune response","Diagnosis and monitoring","Research and evidence"];
- const groups=titles.map((title,index)=>{
+ const groups=f171TopicTitles.map((title,index)=>{
   const decks=f171Decks.filter(([section])=>section.startsWith((index+1)+"."));
   const links=decks.map(([section,name,items])=>'<article class="paper area-card"><h3>'+esc(name)+'</h3><p>'+items.length+' cards</p>'+link("cards/f171-"+section,"Practise "+name.toLowerCase(),"primary")+'</article>').join("");
   return '<h2 class="k-subhead">'+esc(title)+'</h2><div class="grid">'+links+'</div>';
@@ -193,7 +203,7 @@ function createSession(type,scope){
 }
 function showCard(){
  var id=active.queue[0],c=byCard[id];if(!c){active.queue.shift();saveSession();return drawSession();}
- var h='<div class="flash-panel">'+crumb(active.scope.startsWith("f171")?"flashcards/f171":"flashcards","Flashcards")+'<div class="eyebrow">'+esc(scopeName(active.scope))+'</div><h1>Recall the biology</h1>';
+ var h='<div class="flash-panel">'+crumb(...flashcardReturn(active.scope))+'<div class="eyebrow">'+esc(scopeName(active.scope))+'</div><h1>Recall the biology</h1>';
  h+='<section class="paper"><div class="flash-brow"><span>'+esc(c.sectionId)+' · '+esc(c.sectionTitle||bySection[c.sectionId].title)+'</span><span>'+active.completed+' / '+active.initial+' completed</span></div><div class="progress-track" role="progressbar" aria-label="Flashcards completed" aria-valuemin="0" aria-valuemax="'+active.initial+'" aria-valuenow="'+Math.min(active.completed,active.initial)+'"><div style="width:'+(100*active.completed/active.initial)+'%"></div></div>';
  h+='<div class="eyebrow">Question</div><p class="question">'+esc(c.q)+'</p><label for="typed" class="small muted">Your answer (optional)</label><input id="typed" class="typed" autocomplete="off" spellcheck="false" placeholder="Try to recall before revealing">';
  h+='<div class="action-row"><button class="button primary" type="button" data-action="reveal">Reveal answer</button>'+
@@ -254,9 +264,10 @@ function finish(){
  var old=active;if(!old)return showHome();active=null;saveSession();
  const cards=old.type==="cards";
  const heading=window.KeystoneFeedback.markup("complete",{label:"Session complete",animate:old.initial>=4});
- var h='<div class="flash-panel">'+crumb(cards?"flashcards":"practice","Back to revision")+'<h1>'+heading+'</h1><div class="paper panel"><h2>'+old.initial+' '+(cards?"flashcards":"questions")+' completed</h2><p>'+old.correctFirst+' marked “'+(cards?"Got it":"Understood")+'” on the first attempt. Items marked “'+(cards?"Not yet":"Need more practice")+'” were revisited in this set.</p>';
+ const [returnRoute,returnLabel]=cards?flashcardReturn(old.scope):["practice","Explanation practice"];
+ var h='<div class="flash-panel">'+crumb(returnRoute,returnLabel)+'<h1>'+heading+'</h1><div class="paper panel"><h2>'+old.initial+' '+(cards?"flashcards":"questions")+' completed</h2><p>'+old.correctFirst+' marked “'+(cards?"Got it":"Understood")+'” on the first attempt. Items marked “'+(cards?"Not yet":"Need more practice")+'” were revisited in this set.</p>';
  if(cards)h+='<p>Cards you marked “Got it” are scheduled to return after an interval. Your review progress stays in this browser.</p>';
- h+='<div class="actions">'+link(old.type==="cards"?"flashcards":"practice","Choose another set","primary")+link("home","Back to overview")+'</div></div></div>';
+ h+='<div class="actions">'+link(returnRoute,"Back to "+returnLabel,"primary")+link("home","Back to overview")+'</div></div></div>';
  render(h);
 }
 function empty(message){render(crumb("home","Overview")+'<div class="empty"><h2>Nothing to review here</h2><p>'+esc(message)+'</p><div class="actions">'+link("flashcards","Choose flashcards","primary")+link("practice","Practice instead")+'</div></div>');}

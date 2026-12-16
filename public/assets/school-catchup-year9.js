@@ -282,7 +282,7 @@ export const year9 = {
           ["The enzyme has already denatured and stopped working.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
           ["Warming gives each enzyme extra active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
       {...teach("Why a high temperature stops the reaction",
-        "A protein is held in its shape by bonds. Above the optimum temperature these bonds break and the enzyme changes shape, including its active site. The substrate no longer fits, so the enzyme is denatured. This is permanent. The enzyme has not been killed, because enzymes are not alive.",
+        "A protein is held in its shape by bonds. Heating well above the optimum can disrupt interactions that hold the enzyme in shape. The active site changes shape, so fewer substrates bind successfully. This is denaturation. Cooling may not restore the original shape or activity. The enzyme has not been killed, because enzymes are not alive.",
         q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as it reacts with the substrate.", "The heat makes more substrate for the enzyme.")),
         after: enzymeHeated},
       {...q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme."), frame: true},

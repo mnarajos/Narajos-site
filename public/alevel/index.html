@@ -7592,7 +7592,9 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   return;
  }
  if(exam&&exam.hasCatchup(t,c.id)){
-  render(h+takeHomeBox(t,c.id)+'<div class="al-catchup-journey"></div>',focus);
+  var recapAtEnd=t==='a7'&&c.id==='dihybrid';
+  var takeHome=takeHomeBox(t,c.id);
+  render(h+(recapAtEnd?'':takeHome)+'<div class="al-catchup-journey"></div>'+(recapAtEnd?takeHome:''),focus);
   var recap=document.createElement('details');
   recap.className='al-key-notes';
   // Arriving from a question (with a return link), open the notes so the reference is in view.
