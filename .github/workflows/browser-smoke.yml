@@ -100,6 +100,7 @@ jobs:
           node scripts/check-alevel-support-layout.mjs
           node scripts/check-alevel-multi-hint-concealment.mjs
           node scripts/check-alevel-matching-hint-concealment.mjs
+          node scripts/check-alevel-grid-hint-concealment.mjs
           node scripts/check-alevel-revise-controls.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
