@@ -908,6 +908,12 @@
           guide.append(node("summary", family.guideLabel || "Common command words"), entries);
           panel.append(guide);
         }
+        // An optional pointer to another lesson (`relatedLesson: [label, href, sentence]` in the lesson data).
+        if (family.relatedLesson) {
+          const related = node("p", family.relatedLesson[2] ? family.relatedLesson[2] + " " : "", "al-related-lesson");
+          related.append(quietLink(family.relatedLesson[0], family.relatedLesson[1]));
+          panel.append(related);
+        }
         panel.append(start);
         if (options.notes) panel.append(options.notes);
         active.append(panel);

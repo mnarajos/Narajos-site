@@ -60,8 +60,42 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 
 - About, Teaching and learning, Support, Privacy, Terms, the simulation catalogue and the teaching article carry `refine-v2 refine-pages` on `<body>`, so they use Source Sans 3 like the homepage.
 - Their text sizes were set in pixels for Poppins. `font-size-adjust:.516` draws Source Sans 3 about 6% larger on these pages, the same step the courses take with their 17px base. Browsers without `font-size-adjust` show the same typeface slightly smaller.
-- Card corners and layout on these pages are unchanged in this batch.
+- Follow-up the same day: panels on these pages take the homepage's 8px corners and buttons and small icon tiles take 6px (`refine-v2-batch5-corners-teaching-before-after-390.webp`). Pills and circles keep their shape.
 - Before (left) and after (right): `refine-v2-batch5-teaching-before-after-390.webp`, `refine-v2-batch5-simulations-before-after-1280.webp`, `refine-v2-batch5-about-before-after-390.webp`.
+
+## Batch 6: tool pages (16 December 2026)
+
+- The pages that share the site stylesheet now carry `refine-v2 refine-pages`: Science Dictionary, Science practice, Science writing practice (all its pages), the guided enzyme investigations, diagram practice, the two A-level independent practice pages and the not-found page.
+- Retrieval Questions (`/teacher/`) has its own inline styles: its heading and body fonts now start with Source Sans 3, drawn about 6% larger with `font-size-adjust`.
+- Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
+- Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
+
+## Batch 7: tidy-ups (16 December 2026)
+
+- Tool pages: the remaining rounder panels (practice cards, writing steps, link cards) take 8px and text boxes take 6px.
+- GCSE lessons: the breadcrumb stops at the topic. The lesson title was repeated in small text directly above the page heading; it stays in the page for assistive technology structure but is hidden.
+- Lesson status labels: "Learn · text only" becomes "Text only" and "Learn · unfinished draft" becomes "Unfinished draft", because the Learn tab already says Learn.
+
+## Colour scheme (owner decision, 16 December 2026)
+
+Status: decided by the site owner on 16 December 2026 ("Go with your leans", choosing the research-led seasons set). It supersedes the homepage card colours of batch 1. Course skins change only as each step below lands, and `docs/course-skin-standard.md` is updated in the same change.
+
+Each colour has one job. The four course colours follow the seasons in the order a student meets the courses.
+
+| Job | Colour | Rule |
+|---|---|---|
+| Brand | Orange | Logo, top rule and site navigation. |
+| KS3 | Teal `#0b7a75` | Homepage card and the course accent (unchanged inside). |
+| GCSE | Sky blue `#2f6fb8` | Homepage card only. Inside the course the subject colours stay: biology green, chemistry purple, physics blue. |
+| A-level Biology | Orange-brown `#a84a13` | Homepage card only. Inside, the course keeps its teal accent `#0a6b66` and its eight topic colours (owner decision, 16 December 2026). |
+| Human Biology | Navy `#1f3a5f` | Homepage card and the course accent (unchanged inside). |
+| Feedback | Green correct, red wrong, amber caution | Always with a word or icon. |
+
+Evidence considered: colour helps when it signals organisation (multimedia signalling research); warm colours have a small positive effect on comprehension (emotional design studies); green with orange-brown, blue with purple, and teal with plum are hard to tell apart with red-green colour blindness (EU data visualisation guide), so the set has no green card. Measured smallest difference between any two cards (CIE76): 29 for typical vision, 28 and 30 under simulated deuteranopia and protanopia. The owner's position: cards also carry a name and a drawing, so colour-blind separation is a benefit, not a requirement. White text contrast on the cards: 5.2, 5.1, 5.8 and 11.5 to 1.
+
+Known limits: teal and sky blue are neighbours; GCSE's card cannot match a course that is coloured by subject; A-level's card does not match its teal accent. A trial of orange-brown as the A-level accent made the Check and Leave lesson buttons read like warnings next to the wrong-answer red, so the owner chose to leave the course teal.
+
+Steps: (a) homepage cards. No course skin changes.
 
 ## Plan
 
@@ -69,7 +103,6 @@ The teacher asked Claude to carry out this work directly (15 December 2026); the
 
 ## Open
 
-- Typeface on the remaining pages outside the courses (Science Dictionary, Retrieval Questions, Science writing practice, guided enzyme investigation, the individual simulations).
-- Card corners on the non-course pages are still rounder than the homepage's 8px.
+- Typeface on the A-level practical pages and the individual simulations (system font today).
 - The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
