@@ -107,6 +107,9 @@ jobs:
           node scripts/check-alevel-grid-hint-concealment.mjs
           node scripts/check-alevel-nonempty-hint-stages.mjs
           node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
+          node scripts/check-alevel-monomer-choice-hints.mjs
+          node scripts/check-alevel-monomer-format-hints.mjs
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
