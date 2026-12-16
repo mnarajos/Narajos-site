@@ -3709,7 +3709,7 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
 - *Read activation energy*: redrawn.
   - The reactants start clearly higher than the products.
   - The reactant energy level is a blue horizontal line, labelled "Reactants" in blue beneath it. The product level is green, labelled "Products" in green beneath it.
-  - The y-axis is labelled "Energy", to the left of the axis, with no units, because no values are shown.
+  - The y-axis is labelled "Energy", written horizontally to the left of the axis, with no units, because no values are shown. (Rotated text was measured by the site's label check as if horizontal and flagged as overlapping.)
   - The x-axis is labelled "Time", at the teacher's request. AQA's own figures use "Progress of reaction".
   - The activation energy marker runs from the reactant level to the peak, with a dashed line to the peak.
 - *Measure a temperature change*: the plain line-and-dot is now a simple bulb thermometer, with a glass tube, scale marks, a red liquid column and a bulb.
