@@ -87,15 +87,15 @@ Each colour has one job. The four course colours follow the seasons in the order
 | Brand | Orange | Logo, top rule and site navigation. |
 | KS3 | Teal `#0b7a75` | Homepage card and the course accent (unchanged inside). |
 | GCSE | Sky blue `#2f6fb8` | Homepage card only. Inside the course the subject colours stay: biology green, chemistry purple, physics blue. |
-| A-level Biology | Orange-brown `#a84a13` | Homepage card. Inside the course: headers and navigation only, never answer buttons or feedback. The eight topic colours stay. |
+| A-level Biology | Orange-brown `#a84a13` | Homepage card only. Inside, the course keeps its teal accent `#0a6b66` and its eight topic colours (owner decision, 16 December 2026). |
 | Human Biology | Navy `#1f3a5f` | Homepage card and the course accent (unchanged inside). |
 | Feedback | Green correct, red wrong, amber caution | Always with a word or icon. |
 
 Evidence considered: colour helps when it signals organisation (multimedia signalling research); warm colours have a small positive effect on comprehension (emotional design studies); green with orange-brown, blue with purple, and teal with plum are hard to tell apart with red-green colour blindness (EU data visualisation guide), so the set has no green card. Measured smallest difference between any two cards (CIE76): 29 for typical vision, 28 and 30 under simulated deuteranopia and protanopia. The owner's position: cards also carry a name and a drawing, so colour-blind separation is a benefit, not a requirement. White text contrast on the cards: 5.2, 5.1, 5.8 and 11.5 to 1.
 
-Known limits: teal and sky blue are neighbours; GCSE's card cannot match a course that is coloured by subject.
+Known limits: teal and sky blue are neighbours; GCSE's card cannot match a course that is coloured by subject; A-level's card does not match its teal accent. A trial of orange-brown as the A-level accent made the Check and Leave lesson buttons read like warnings next to the wrong-answer red, so the owner chose to leave the course teal.
 
-Steps: (a) homepage cards; (b) A-level headers and navigation from teal to orange-brown.
+Steps: (a) homepage cards. No course skin changes.
 
 ## Plan
 
