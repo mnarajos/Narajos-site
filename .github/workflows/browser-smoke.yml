@@ -405,6 +405,11 @@ jobs:
         run: node scripts/check-browser.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
+      - name: Test A-level biochemical-test hints
+        run: |
+          node scripts/check-alevel-biochemical-choice-hints.mjs
+          node scripts/check-alevel-biochemical-format-hints.mjs
+          node scripts/check-alevel-biochemical-numeric-hints.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
       - name: Retain viewport screenshots for visual review
