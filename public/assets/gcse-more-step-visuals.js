@@ -499,16 +499,16 @@ function rulerControls() {
     '<circle cx="20" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
     '<path d="M10 42C9 30 28 28 30 40C24 34 16 35 13 46Z" fill="'+hair+'"/>'+
     '<rect x="72" y="34" width="10" height="78" fill="#fff4d9" stroke="'+ink+'" stroke-width="1.6"/>'+
-    line(72,80,78,80,ink,1.8)+line(72,66,76,66,ink,1.2)+line(72,52,76,52,ink,1.2)+line(72,38,76,38,ink,1.2)+
-    '<text x="88" y="84" fill="'+ink+'" font-size="11" font-weight="700" text-anchor="middle">0</text>';
-  const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>';
+    line(72,80,78,80,ink,1.8)+line(72,66,76,66,ink,1.2)+line(72,52,76,52,ink,1.2)+line(72,38,76,38,ink,1.2);
+  // The zero label is drawn outside the scaled group so label checks measure it where it appears.
+  const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>'+text(x+111,113,'0',ink,14);
   return fig('Keep the ruler-drop start comparable',
     'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the hand is held level with the ruler’s zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
     text(78,20,'Trial 1',ink,15)+text(240,20,'Trial 2',ink,15)+trial(22)+trial(184)+
     text(160,192,'Same starting position',ink,15)+
-    text(78,226,'Release after 2 s',teal,15)+text(240,226,'Release after 5 s',teal,15)+
-    text(160,260,'Vary the delay before release',ink,15),
-    'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',272);
+    text(78,222,'Release after',teal,15)+text(78,250,'2 s',teal,15)+text(240,222,'Release after',teal,15)+text(240,250,'5 s',teal,15)+
+    text(160,286,'Vary the delay before release',ink,15),
+    'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',298);
 }
 function circuitMeters() {
   return fig('Measuring a component',
