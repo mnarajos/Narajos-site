@@ -15,6 +15,12 @@ links the site's wider research review.
 | EEF [Teacher Feedback to Improve Pupil Learning](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback) and Van der Kleij et al. [computer-based feedback meta-analysis](https://doi.org/10.3102/0034654314564881) | Give information about the task or reasoning and a chance to use it. Use question-specific criteria for open responses. | Check whether a learner knows what to change after an error. A fixed response can help with anticipated misconceptions. Open-ended misconceptions and ambiguous responses may still need a teacher's judgement. |
 | W3C [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Treat reflow, keyboard access, visible focus, accessible names and non-colour cues as access to the lesson. | Follow representative tasks with keyboard and on a narrow viewport. Verify programmatic labels and alternatives and use assistive technology where the changed interaction warrants it. |
 
+For the workbook model, distinguish access to the notes from the activity of
+retrieval. Keep the teaching available as a reference, and give learners a
+separate prompt they can answer from memory before checking. Use flashcards for
+short recall and questions for application and explanation. This is Narajos's
+design choice about how learners spend their study time.
+
 ## Comparable learning resources
 
 The observations below describe specific design patterns visible in public

@@ -7,9 +7,13 @@ Start with the essential idea a pupil needs to understand. Choose a prompt that 
 ## Independent lesson, page and task design
 
 Use this standard when creating or substantially revising a learner journey. The
-goal is an interactive textbook a learner can use independently. The page takes
-on some of a tutor's work by sequencing ideas, showing the reasoning, eliciting
-a response and giving a useful next move. Use the [shared UI standards](learning-and-ui-standards.md)
+goal is an interactive textbook and workbook a learner can use independently.
+Provide the key notes, definitions, explanations and diagrams on the teaching
+page as a reference the learner can revisit. Alternate teaching input with
+questions or tasks to complete. Do not require learners to copy, transcribe or
+produce notes as part of the lesson. Use their writing time for answers,
+calculations, explanations and other scientific work. Give feedback that helps
+them decide what to try next. Use the [shared UI standards](learning-and-ui-standards.md)
 for the actual controls and reveal rules. The [evidence and examples](independent-learning-evidence.md)
 explain the basis for these choices.
 
@@ -28,20 +32,27 @@ explain the basis for these choices.
    supported attempt and then to a fresh case. Keep definitions and accessible
    representations available throughout. Fade cues that do the thinking for
    the learner as knowledge becomes secure.
-4. **Plan the recovery.** For a plausible error, decide what evidence to point
+4. **Plan active recall.** Use short questions and link to relevant existing
+   flashcards where they help recall the key terms, facts and relationships.
+   Ask the learner to recall before revealing the answer. Keep notes available
+   for checking or reteaching after an attempt, and keep the answer off the
+   face of a flashcard or out of view during a retrieval question. Revisit
+   important knowledge later through flashcards and questions, including
+   changed examples. Match the flashcard scope to the taught content.
+5. **Plan the recovery.** For a plausible error, decide what evidence to point
    out, what the shared Hint can cue without giving the answer, and which
    teaching a targeted Reteach would open. Give feedback that explains the
    relevant distinction, followed by a chance to use it in a retry or fresh
    task where useful. A strong answer should also get the scientific reason.
-5. **Finish with evidence and a next step.** Ask learners to use the idea with
+6. **Finish with evidence and a next step.** Ask learners to use the idea with
    changed information, a different representation or a fresh example. Return
    to the opening enquiry where one exists. Offer a relevant next action.
    Keep completion, objective checking and written self-review distinct.
 
 | Route | What the learner meets | What the author verifies |
 | --- | --- | --- |
-| **Learn** | Explanation and checks in a meaningful order, with modelling where needed and a fresh application. The analogous worked example stays near the task. | A learner new to the idea can work without a teacher, external video or guess at an omitted causal step. The example does not give away the specific independent response. |
-| **Revise** | A question or a meaningful choice of activities on entry, followed by retrieval and ordinary course application. Specific help remains available from the task. | The learner tries to retrieve before seeing teaching or answers. Where coverage needs it, include later retrieval in a different context or mixed set. |
+| **Learn** | Key notes and explanations interleaved with workbook tasks, with modelling where needed and a fresh application. The analogous worked example stays near the task. | A learner new to the idea can work without a teacher, external video or guess at an omitted causal step. The example does not give away the specific independent response. |
+| **Revise** | A question or a meaningful choice of activities on entry, followed by retrieval and ordinary course application. Specific help and relevant notes remain available from the task. Scoped flashcards give a direct option for active recall. | The learner tries to retrieve before seeing teaching or answers. Where coverage needs it, include later retrieval in a different context or mixed set. |
 | **Challenge** | A manageable entry into unfamiliar reasoning, increasing demands on evidence selection, linked ideas, methods or evaluation. | The science stays within the intended scope. The difficulty comes from the reasoning. A learner can clarify context or recover missing knowledge without having the central inference supplied up front. |
 
 ### Apply the standard to the course
@@ -72,6 +83,7 @@ the learner's relevant prior knowledge to set the depth and pace.
   return to the original task. Check the draft and feedback survive the journey
   as documented. For written work, compare against meaningful criteria and a
   model after the attempt, then revise the response.
+- **Use of learner time:** Check that the key notes are supplied and the learner's work involves recall, reasoning or application. Try the flashcards and retrieval questions to check that an answer can be attempted before the reveal.
 - **Independence:** Try the later task without looking at an answer. Check it
   tests the same objective with something meaningful changed. Make it clear
   whether the next action is to continue, practise independently or revisit a
