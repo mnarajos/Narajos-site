@@ -13,7 +13,7 @@ Then read only the specialist sources needed for the change:
 | Your change | Source of the detailed requirement |
 | --- | --- |
 | Learning routes, navigation, support, checking, feedback, return and progress | [Learning and UI standard](learning-and-ui-standards.md) |
-| Explanations, modelling, supported and independent application | [Teaching content](teaching-content-standards.md); the linked course specification and course plan |
+| Teaching quality, sufficient quantity by route/resource type, question-bank expansion and external-resource selection | [Teaching content](teaching-content-standards.md); the linked course specification and course plan |
 | Wording and response instructions | [Instructional language](instructional-language-standard.md) and [language checklist](language-regression-checklist.md) |
 | Colours, typography, controls and spacing | [Visual conventions](visual-conventions.md); [course skins](course-skin-standard.md) for their explicitly covered resources |
 | Diagrams, photographs, graphs and accessible alternatives | [Diagram standard](diagram-standard.md) and [diagram checklist](diagram-audit-checklist.md) |
@@ -66,7 +66,7 @@ scientific accuracy, educational effectiveness or improved student learning.
    A short concept need not carry every stage. A practical, simulation or Exam Skills
    activity can retain a structure suited to its purpose.
 3. **Vary representation for a reason.** Use text, images, diagrams, data and questions
-   when each contributes to the objective. Do not impose an image quota, decorative
+   when each contributes to the objective. Use the diagram standard to choose a representation for the learning job and review its science, evidence and accessible equivalent. Do not impose an image quota, decorative
    variety or a question after every paragraph. Keep related information together;
    do not conceal data necessary for the current question in an optional disclosure.
 4. **Keep productive demand.** Learn, Revise and Challenge are purposes, not attainment
