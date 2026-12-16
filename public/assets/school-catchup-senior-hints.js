@@ -73,9 +73,10 @@ export const seniorHints = {
   ]},
   "molecular-melting": {steps: [
     "Covalent bonds hold atoms together. Look for the bonds between atoms inside one molecule.",
-    "Follow one whole iodine molecule when the solid melts. What moves past what?",
-    "Melting needs energy to overcome one kind of attraction. Is it the bonds inside molecules or the attractions between them?"
-  ], retry: "Covalent bonds hold atoms inside each molecule. Does boiling need to break them?"},
+    "Follow one whole water molecule when the ice melts. Does it stay a water molecule?",
+    "Melting needs energy to overcome one kind of attraction. Is it the bonds inside molecules or the attractions between them?",
+    "Covalent bonds hold atoms inside each molecule. Does boiling need to break them?"
+  ]},
   "vaccine-memory": {steps: [
     "Reread “Specific defences”. Which feature of a pathogen do antibodies bind to?",
     "Think about what the immune system has already done after a vaccine. How does that change its next response?",

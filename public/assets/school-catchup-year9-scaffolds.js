@@ -215,17 +215,6 @@ const scaffolds = {
       guide: "Put 60 J on top and 150 J underneath. Convert the decimal to a percentage."},
     {clue: "Find the part of the input that was useful. Use useful output divided by the whole input.", hint: "Calculate 70 ÷ 200 and multiply by 100."}
   ],
-  "molecular-melting": [
-    {worked: worked("Track the circled water molecule", "In ice, attractions between molecules hold them in an ordered arrangement.",
-      "During melting, enough of those attractions are overcome for whole water molecules to move past one another.",
-      "The covalent bonds within each water molecule stay intact."), reference: reference("Ice and liquid water models", () => year9Visual("molecular-melting"))},
-    {...q("Solid iodine consists of pairs of bonded iodine atoms. When the solid melts, what can move past what?", "Whole iodine molecules can move past one another.",
-      "Melting overcomes some attractions between molecules. The bonds within each iodine molecule remain intact.",
-      ["Separate iodine atoms move past one another.", "The pairs stay bonded. The change is in how the whole molecules are arranged and move."],
-      ["The same molecules remain fixed in a lattice.", "In a liquid the molecules can move past one another."]),
-      guide: "Treat each bonded pair like the circled molecule in the ice model. Follow the whole pair as a unit."},
-    {clue: "Think about what has to move past what when the solid turns into a liquid.", hint: "Forces between separate molecules are weaker than the covalent bonds inside them."}
-  ]
 };
 
 export function applyYear9Scaffolds(lessons) {
@@ -249,7 +238,7 @@ export function applyYear9Scaffolds(lessons) {
   }
   // Worked figures are shown with the worked explanation only, not the
   // independent check. Each model is selected for the reasoning it supports.
-  for (const id of ["atomic-number", "periodic-table", "energy-transfer", "molecular-melting"]) {
+  for (const id of ["atomic-number", "periodic-table", "energy-transfer"]) {
     const example = lessons[id].steps[0].worked;
     if (example) example.visual = () => year9Visual(id);
   }

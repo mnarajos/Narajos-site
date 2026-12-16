@@ -291,12 +291,25 @@ export const year9 = {
       ["Between neighbouring molecules", "Attractions hold neighbouring molecules near each other"],
       ["When it melts", "Molecules can move past one another. Their atoms stay bonded."]]],
     [
-      q("Where are the covalent bonds in this model?", "Between atoms within one molecule", "Covalent bonds join atoms. Attractions also act between separate molecules.", "Only between whole molecules", "Only at the outside edge of the solid"),
-      guided("Follow one entire molecule across the change of state.",
+      {...teach("Two kinds of attraction",
+        "A simple molecular substance is made of small molecules. Strong covalent bonds join the atoms within each molecule. Much weaker attractions act between neighbouring molecules. The model shows water as ice and as a liquid.",
+        q("Where are the covalent bonds in this model?", "Between atoms within one molecule", "Covalent bonds join atoms. Weaker attractions act between separate molecules.", "Only between whole molecules", "Only at the outside edge of the solid")),
+        after: () => year9Visual("molecular-melting")},
+      {...teach("What happens when it melts",
+        "When a simple molecular substance melts, the attractions between its molecules are partly overcome. The molecules can then move past one another. The covalent bonds inside each molecule do not break, so each molecule stays the same.",
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
-      q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All their covalent bonds are weak.", "Their molecules have no particles inside them.")
-    ],
-    q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
+        after: () => year9Visual("molecular-melting")},
+      {...teach("Why the melting point is low",
+        "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points.",
+        q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All their covalent bonds are weak.", "Their molecules have no particles inside them."))},
+      {...teach("Put it together",
+        "To explain melting or boiling a molecular substance, say which attractions are overcome and which bonds stay. The attractions between molecules are overcome. The covalent bonds within molecules stay intact.",
+        q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules")),
+        worked: {title: "Track one iodine molecule when the solid melts", lines: [
+          "Solid iodine is made of pairs of bonded iodine atoms, held near each other by weak attractions.",
+          "On melting, enough of those attractions are overcome for whole molecules to move past one another.",
+          "The bond inside each pair stays intact, so the molecules do not break apart."], visual: () => year9Visual("molecular-melting")}}
+    ])
 };
 
 // Enzymes is the sample for the sectioned lesson layout: six short sections,
@@ -309,6 +322,8 @@ year9["gas-exchange"].streamlined = true;
 year9["gas-exchange"].sectioned = true;
 year9["ionic-conduction"].streamlined = true;
 year9["ionic-conduction"].sectioned = true;
+year9["molecular-melting"].streamlined = true;
+year9["molecular-melting"].sectioned = true;
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
