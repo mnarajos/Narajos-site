@@ -219,6 +219,24 @@
       if (entry.dictionaryCard) {
         const [id, course] = entry.dictionaryCard;
         const action = button("vocabulary-control vocabulary-flashcard", "Add to flashcards");
+        const setLabel = text => {
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("width", "18");
+          icon.setAttribute("height", "18");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "1.5");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          icon.setAttribute("aria-hidden", "true");
+          icon.setAttribute("focusable", "false");
+          icon.innerHTML = '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/>';
+          icon.style.flex = "none";
+          icon.style.marginInlineEnd = ".45rem";
+          action.replaceChildren(icon, text);
+        };
+        setLabel("Add to flashcards");
         const status = element("p", "vocabulary-context");
         status.setAttribute("role", "status");
         try {
@@ -227,7 +245,7 @@
           const saved = raw ? JSON.parse(raw) : { version: 1, cards: [] };
           if (saved.version !== 1 || !Array.isArray(saved.cards)) throw new Error("Invalid saved data");
           const existing = saved.cards.some(card => card.id === id && card.course === course);
-          action.textContent = existing ? "Remove from flashcards" : "Add to flashcards";
+          setLabel(existing ? "Remove from flashcards" : "Add to flashcards");
           action.addEventListener("click", async () => {
             const shouldAdd = action.textContent === "Add to flashcards";
             action.disabled = true;
@@ -240,7 +258,7 @@
                 else return false;
               });
               const present = result.cards.some(card => card.id === id && card.course === course);
-              action.textContent = present ? "Remove from flashcards" : "Add to flashcards";
+              setLabel(present ? "Remove from flashcards" : "Add to flashcards");
               status.textContent = present ? "Flashcard saved on this device." : "Flashcard removed.";
             } catch (_) { status.textContent = "Flashcard could not be saved on this device."; }
             finally { action.disabled = false; }

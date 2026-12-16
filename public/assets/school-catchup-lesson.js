@@ -7,6 +7,7 @@ import { gcseCatchup } from "./gcse-catchup-data.js";
 import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseLearnText } from "./gcse-learn-text.js";
 import { gcseLearnPhotos } from "./gcse-learn-photos.js";
+import { gcseLearnFigures } from "./gcse-learn-figures.js";
 import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
@@ -36,10 +37,10 @@ const gcsePairs = {
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
   osmosis: {topic: "b1", revisions: [["osmosis", "Osmosis (part 1)"]]},
   "active-transport": {topic: "b1", revisions: [["active", "Active transport"]]},
-  "gas-exchange": {topic: "b2", revisions: [["lungs", "The lungs and gas exchange"]]},
-  "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
-  enzymes: {topic: "b2", scope: "This lesson focuses on active-site shape, temperature and denaturation. The revision sets also cover other enzyme ideas and the amylase practical.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
-  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
+  "gas-exchange": {topic: "b2", revisions: [["lungs", "Oxygen and the alveoli"]]},
+  "plant-transport": {topic: "b2", revisions: [["transpiration", "Xylem, phloem and translocation"]]},
+  enzymes: {topic: "b2", revisions: [["enzymes", "Enzymes and temperature"]]},
+  "amylase-endpoint": {topic: "b2", revisions: [["enzymes2", "Amylase pH practical and data"]]},
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
   "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
@@ -47,7 +48,7 @@ const gcsePairs = {
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"], ["resist", "Resistant bacteria", "b6"]]}
 };
-const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy", b7: "Ecology", c3: "Quantitative chemistry", c4: "Chemical changes", c5: "Energy changes", c6: "The rate and extent of chemical change", c9: "Chemistry of the atmosphere", p5: "Forces", p6: "Waves"};
 
 function routeHref(mode) {
   const target = new URL(location.href);
@@ -155,6 +156,21 @@ function mountGenericLearn() {
   heading.textContent = title;
   document.title = code + " · " + title + " | Narajos";
   document.querySelector("[data-lesson-breadcrumb]").textContent = title;
+  // Generic Learn lessons belong to a GCSE topic, so the trail leads back to the GCSE course, not Year 9.
+  {
+    const topicKey = id.split("-")[0];
+    const inDialog = params.get("returnToQuestion") === "1" && window.parent !== window;
+    const crumb = (text, hash) => {
+      const item = document.createElement(inDialog ? "span" : "a");
+      if (!inDialog) item.href = window.GcseTierJourney.courseHref(hash);
+      item.textContent = text;
+      return item;
+    };
+    const separator = () => { const span = document.createElement("span"); span.setAttribute("aria-hidden", "true"); span.textContent = "›"; return span; };
+    const current = document.createElement("span");
+    current.setAttribute("data-lesson-breadcrumb", ""); current.setAttribute("aria-current", "page"); current.textContent = title;
+    document.querySelector(".resource-breadcrumb").replaceChildren(crumb("GCSE Science", ""), separator(), crumb(gcseTopicTitles[topicKey] || topicKey.toUpperCase(), "#topic-" + topicKey), separator(), current);
+  }
   const host = document.querySelector("[data-catchup-lesson]");
   host.replaceChildren();
   const routes = document.createElement("nav"); routes.className = "learning-routes"; routes.setAttribute("aria-label", "Learning routes");
@@ -173,15 +189,16 @@ function mountGenericLearn() {
     // Written text for this lesson. Diagrams and checks are still to be added.
     // The glossary reads the topic from the school code, such as B1 or P5.
     const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
-    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
+    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : Object.hasOwn(gcseLearnFigures, id) ? gcseLearnFigures[id] : null;
+    const pictureBuilder = picture ? (picture.build ? picture.build : () => photo(picture.id, picture.title, picture.note)) : null;
     const bank = Object.hasOwn(gcseLearnQuestions, id) ? gcseLearnQuestions[id] : null;
     if (bank) {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
-      const status = textElement("p", "Learn"); status.className = "route-status";
+      // No "Learn" label here: the selected Learn tab above already says which route this is.
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
-      model.append(status, textElement("h2", "Key idea"), idea);
-      const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
+      model.append(textElement("h2", "Key idea"), idea);
+      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");
@@ -194,7 +211,7 @@ function mountGenericLearn() {
     card.firstChild.className = "route-status";
     written.parts.forEach(([heading, paragraph], index) => {
       card.append(textElement("h2", heading), textElement("p", paragraph));
-      if (picture && picture.after === index) { const figure = photo(picture.id, picture.title, picture.note); figure.style.marginBottom = "1.5rem"; card.append(figure); }
+      if (picture && picture.after === index) { const figure = pictureBuilder(); figure.style.marginBottom = "1.5rem"; card.append(figure); }
     });
     if (written.watch) card.append(textElement("h2", "Watch out"), textElement("p", written.watch));
     const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
@@ -354,12 +371,22 @@ function loadLesson() {
   const label = document.createElement("strong");
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
-  model.append(title, notice);
-  const takeHome = schoolTakeHomeBox(id);
-  if (takeHome) model.append(takeHome);
-  if (!senior) model.append(idea);
+  // A streamlined lesson (Enzymes is the sample) opens with the title and the
+  // picture, then the key idea once. It has no "Start here" line and no Take
+  // home box above the questions; the Take home messages come after them.
+  const streamlined = Boolean(lesson.streamlined);
+  // A sectioned lesson shows only its title here: every picture and the few
+  // words that go with it sit in the section that teaches them.
+  const sectioned = Boolean(lesson.sectioned);
+  if (streamlined) model.append(title);
+  else {
+    model.append(title, notice);
+    const takeHome = schoolTakeHomeBox(id);
+    if (takeHome) model.append(takeHome);
+    if (!senior) model.append(idea);
+  }
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
-  model.append(...openingAnimations(id));
+  if (!sectioned) model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (!senior && id === "periodic-table") {
     // The full table is useful reference, but the opening task concerns the
@@ -374,8 +401,9 @@ function loadLesson() {
       visual.firstElementChild.append(reference);
     }
   }
-  if (visual) model.append(visual);
-  if (!senior && lesson.visual) {
+  if (visual && !sectioned) model.append(visual);
+  if (streamlined && !senior && !sectioned) model.append(idea);
+  if (!senior && lesson.visual && !sectioned) {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
     box.className = "writing-data";
@@ -502,6 +530,11 @@ function loadLesson() {
   // draft and model use the same keys and reveal as the former disclosure.
   if (!senior && inlineWritingLessons.includes(id)) {
     model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
+  if (streamlined) {
+    const recap = schoolTakeHomeBox(id);
+    const finish = model.querySelector(".school-completion");
+    if (recap && finish) finish.before(recap);
   }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.

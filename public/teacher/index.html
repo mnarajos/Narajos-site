@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focused Questions | Narajos Keystone</title>
+<title>Retrieval Questions | Narajos Keystone</title>
 <meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
 <link rel="canonical" href="https://narajos.com/teacher/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
-<meta property="og:title" content="Focused Questions – Narajos Keystone">
+<meta property="og:title" content="Retrieval Questions – Narajos Keystone">
 <meta property="og:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
 <meta property="og:url" content="https://narajos.com/teacher/">
-<meta property="og:image" content="https://narajos.com/assets/social/focused-questions-v1.png">
+<meta property="og:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Narajos Keystone logo with Focused Questions">
+<meta property="og:image:alt" content="Narajos Keystone logo with Retrieval Questions">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Focused Questions – Narajos Keystone">
+<meta name="twitter:title" content="Retrieval Questions – Narajos Keystone">
 <meta name="twitter:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
-<meta name="twitter:image" content="https://narajos.com/assets/social/focused-questions-v1.png">
-<meta name="twitter:image:alt" content="Narajos Keystone logo with Focused Questions">
+<meta name="twitter:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
+<meta name="twitter:image:alt" content="Narajos Keystone logo with Retrieval Questions">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
@@ -30,7 +30,7 @@
   --ink:#1F2937; --muted:#566a6d; --paper:#F8F7F3; --card:#ffffff; --line:#d5dfdd;
   --brand:#0a6b66; --brand-ink:#ffffff; --brand-soft:#e3f2ef; --gold:#c9891a; --warn:#b4471f; --ok:#1e7d36;
   --need:#9a4d00; --need-bg:#fde7c4; --need-soft:#fff8ec; --recent:#1d5fae; --recent-bg:#dde9fb; --older:#6b3fa8; --older-bg:#ece3fa; --today:#1a6f30; --today-bg:#dcf2e1; --skill:#0a6b66; --skill-bg:#d9f0ec;
-  --display:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Source Sans 3","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -41,6 +41,8 @@
   --brand:#33b3a4; --brand-ink:#06201d; --brand-soft:#173a37; --gold:#e3a83b; --warn:#ff8a5c; --ok:#5fcf7a; --need:#ffb35c; --need-bg:#4a2c08; --need-soft:#2a2112; --recent:#8db8f5; --recent-bg:#16304f; --older:#c3a6f2; --older-bg:#2e2047; --today:#7fd896; --today-bg:#163821; --skill:#6fd3c6; --skill-bg:#123a36; color-scheme: dark; }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+/* Source Sans 3 looks smaller than the system font at the same size, so it is drawn about 6% larger. */
+body{font-size-adjust:.516}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -169,11 +171,14 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-svg .lb{font:17px var(--body);fill:var(--ink)}.rt-svg .b{font-weight:700}.rt-svg .c{text-anchor:middle}.rt-svg .hl{fill:var(--warn);font-weight:700}
 .rt-radtypes .lb{font-size:21px}
 .rt-contam .lb{font-size:22px}
+.rt-states .lb{font-size:28px}
 .rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
+.rt-tangent .lb{font-size:28px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
 .rt-svg .wave{fill:none;stroke:var(--brand);stroke-width:3}.rt-svg .body{fill:var(--brand-soft);stroke:var(--line);stroke-width:2}
 .rt-svg .dot{fill:var(--warn)}.rt-svg .src{fill:var(--gold)}.rt-svg .box{fill:none;stroke:var(--line);stroke-width:2}.rt-svg .ptc{fill:#3c7fd0;opacity:.8}
+.rt-states .ptc{opacity:1}
 .pop{animation:pop .5s ease both}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2vh;font-size:clamp(1.1rem,2.1vw,1.8rem)}
@@ -243,7 +248,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 <body>
 <header class="brand">
   <svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-  <h1><span class="eyebrow">Narajos Keystone</span>Focused Questions</h1>
+  <h1><span class="eyebrow">Narajos Keystone</span>Retrieval Questions</h1>
   <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
 </header>
 
@@ -754,12 +759,12 @@ contam:`<svg viewBox="0 0 560 300" class="rt-svg rt-contam" role="img" aria-labe
  <circle cx="420" cy="80" r="22" class="body"/><rect x="395" y="104" width="50" height="80" rx="18" class="body"/>
  <text x="420" y="216" class="lb c">exposed to</text><text x="420" y="245" class="lb c">radiation</text><text x="420" y="277" class="lb c hl">no material deposited</text></g>
 </svg>`,
-states:`<svg viewBox="0 0 560 232" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random. Each box has the same number of particles.">
- ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="186" class="lb b c">${n}</text></g>`).join("")}
+states:`<svg viewBox="0 0 560 270" class="rt-svg rt-states" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random. Each box has the same number of particles.">
+ ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="192" class="lb b c">${n}</text></g>`).join("")}
  ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${67+(i%3)*28}" cy="${62+Math.floor(i/3)*28}" r="12" class="ptc"/>`).join("")}
  ${[[236,140],[262,143],[289,141],[315,139],[248,116],[276,114],[303,117],[257,90],[290,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d1"/>`).join("")}
  ${[[418,52],[470,40],[516,56],[410,96],[462,92],[520,104],[422,138],[474,146],[514,134]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d2"/>`).join("")}
- <text x="280" y="222" class="lb c pop d2">Same number of particles in each box</text>
+ <text x="280" y="231" class="lb c pop d2"><tspan x="280">Same number of particles</tspan><tspan x="280" dy="28">in each box</tspan></text>
 </svg>`
 };
 
@@ -2396,12 +2401,13 @@ Object.assign(RT_GEN,{g_rf:"chromatography",g_vir:"electricity",g_charge:"electr
 
 // ===================== Reteach cards: KS2, Years 7–9 =====================
 Object.assign(SVGS,{
-dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster">
+dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph of one journey: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster, and a line going down means coming back towards the start">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
- <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60,250 200,175" class="ray pop d0"/><text x="125" y="245" class="lb b pop d0">moving</text>
- <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
- <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance from start (m)</text>
+ <polyline points="60,250 170,190" class="ray pop d0"/><text x="105" y="245" class="lb b pop d0">moving</text>
+ <polyline points="170,190 290,190" class="ray pop d1"/><text x="180" y="175" class="lb b pop d1">stationary</text>
+ <polyline points="290,190 370,60" class="ray hlr pop d2"/><text x="215" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <polyline points="370,60 490,160" class="ray pop d3"/><text x="450" y="115" class="lb b pop d3">going back</text>
 </svg>`,
 seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>
@@ -2505,6 +2511,7 @@ Object.assign(RT_MAP,{
  sk7:{bar:"tables",units:"tables",anomaly:"mean",repeat:"mean"},
  fo7:{friction:"friction7",frictionerr:"friction7",ice:"friction7"},
  ce7:{nucleus:"nucleus7",diffusion:"diffusion7",roothair:"specialised",sperm:"specialised",tissue:"organisation"},
+ pa1:{smell:"diffusion7"},
  pa3:{bubbles:"boiling7",evapboil:"boiling7",stateat:"mpbp",solidat:"mpbp",mpice:"mpbp",bpwater:"mpbp"},
  ae2:{magnetic:"magnetic7"},
  ae3:{magnetic3:"magnetic7",mercury3:"metals7",best:"metals7",shiny:"metals7",layers:"metals7"},
@@ -2543,14 +2550,14 @@ ivgraphs:`<svg viewBox="0 0 600 250" class="rt-svg" role="img" aria-label="I–V
  <path d="M225 170 C255 168 270 140 300 110 C330 80 345 52 375 50" class="ray pop d1" fill="none"/><text x="300" y="225" class="lb b c pop d1">filament lamp</text><text x="300" y="245" class="lb c pop d1">curve flattens: R rises</text>
  <path d="M425 110 L520 110 C540 108 548 80 560 40" class="ray hlr pop d2" fill="none"/><text x="500" y="225" class="lb b c pop d2">diode</text><text x="500" y="245" class="lb c pop d2">one direction only</text>
 </svg>`,
-dtgraph11:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
+dtgraph11:`<svg viewBox="0 0 560 380" class="rt-svg rt-tangent" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
  <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="90" class="lb b pop d0">gets steeper: accelerating</text>
- <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="132" class="lb b pop d1">tangent</text>
+ <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="325" class="lb b pop d0">gets steeper: accelerating</text>
+ <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="135" class="lb b pop d1">tangent</text>
  <line x1="300" y1="181.6" x2="400" y2="181.6" class="ray dash pop d2"/><line x1="400" y1="181.6" x2="400" y2="124.6" class="ray dash pop d2"/>
- <text x="350" y="204" class="lb c pop d2">run</text><text x="410" y="158" class="lb pop d2">rise</text>
- <text x="75" y="118" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
+ <text x="350" y="210" class="lb c pop d2">run</text><text x="410" y="174" class="lb pop d2">rise</text>
+ <text x="75" y="360" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
 </svg>`
 });
 Object.assign(RETEACH,{

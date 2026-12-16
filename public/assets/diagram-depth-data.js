@@ -39,10 +39,10 @@ export const depthTopics={
  screening:topic("Human Biology F171","Interpreting screening results","Read the screening result across rows and the actual condition down columns.",[
   ["screening-grid","Fictional results","Of 200 people, 28 screened positive. A separate assessment established who actually had the condition.","Positive row: 16 with the condition and 12 without it. Negative row: 4 with the condition and 168 without it."]
  ],{
-  A:part(250,140,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
-  B:part(380,140,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
-  C:part(250,210,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
-  D:part(380,210,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
+  A:part(250,180,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
+  B:part(380,180,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
+  C:part(250,280,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
+  D:part(380,280,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
  },[
   label(["A","B","C","D"],"Compare the screening result with the actual condition."),
   point("Select the people the screening test missed.","C","Four people had the condition despite screening negative."),
@@ -77,12 +77,12 @@ export const depthTopics={
   written("Describe how the first and last rays compare.",["They have the same direction and slope.","They are offset because the ray travelled in a different direction inside the glass."])
  ]),
  synapse:topic("A-level Biology","Transmission across a cholinergic synapse","Follow the signal from the terminal to the receiving membrane.",[
-  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","A presynaptic terminal has vesicles. Receptors below it face a narrow gap."],
-  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Neurotransmitter moves across a narrow space towards receptors."]
+  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","An action potential arrives down the axon into the synaptic knob. The knob holds mitochondria and vesicles of acetylcholine, with calcium channels in its membrane. Receptors in the postsynaptic membrane face it across the synaptic cleft."],
+  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Calcium ions enter the synaptic knob through open channels. A vesicle has fused with the presynaptic membrane and released acetylcholine, which diffuses across the cleft and binds to receptors on the postsynaptic membrane."]
  ],{
-  A:part(139,109,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
-  B:part(179,203,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
-  C:part(181,227,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
+  A:part(336,166,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
+  B:part(300,220,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
+  C:part(324,256,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[
   match("Place each process where it happens.",{A:"Stores acetylcholine before release",B:"Acetylcholine crosses by diffusion",C:"Acetylcholine binds here"},"The electrical signal leads to chemical transmission across the gap."),
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),
@@ -90,7 +90,7 @@ export const depthTopics={
   choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion.",[null,"What role does calcium have between the impulse and vesicle fusion?","What must happen after the impulse arrives for vesicles to release transmitter?"]),
   written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It remains available in the cleft longer and can continue to bind receptors.","Sodium entry and depolarising stimulation may last longer."])
  ]),
- trolley:topic("Focused Writing","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
+ trolley:topic("Science writing practice","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
   ["trolley-force","Trolley, pulley and hanging mass","Transferring masses from the trolley to the hanger varies the weight of the hanger while keeping the total moving mass constant.","A trolley on a track is connected over a pulley to a hanging mass. A motion sensor faces the trolley."]
  ],{
   A:part(96,140,"Device pointing towards the trolley","Motion sensor","Supplies data about the trolley's motion."),

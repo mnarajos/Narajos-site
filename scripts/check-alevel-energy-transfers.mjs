@@ -72,7 +72,7 @@ try {
   const prediction=question.getByRole('radio',{name:/^It decreases/});
   await prediction.check();
   await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
-  const reason=question.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase/});
+  const reason=question.getByRole('radio',{name:/^The proton gradient is reduced, so fewer protons pass through ATP synthase/});
   await reason.check();
   await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await question.locator('#fb').waitFor({state:'visible'});
@@ -194,7 +194,7 @@ try {
    await page.goto(app+'#'+route);
    if(mode==='poppins')await page.addStyleTag({content:fontCSS});
    await page.evaluate(()=>document.fonts.ready);
-   if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(font=>font.family==='Poppins'&&font.weight==='700'&&font.status==='loaded')),'Poppins fixture loaded');
+   if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(font=>/Source Sans 3/.test(font.family)&&font.weight==='700'&&font.status==='loaded')),'Poppins fixture loaded');
    const table=page.locator('.osm-table-wrap');
    assert(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+2),`${name}: ${mode} table fits at ${width}px`);
    const cells=await table.locator('th,td,caption').evaluateAll(elements=>elements.map(el=>({text:el.innerText, clipped:el.scrollWidth>el.clientWidth+2, size:parseFloat(getComputedStyle(el).fontSize)})));

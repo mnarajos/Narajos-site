@@ -135,7 +135,9 @@ export function mountInlineJourney(host, model, lesson) {
       add(teaching);
     }
     if (step.worked) add(workedExample(step.worked));
-    if (step.guide) add(labelled("Do this first", step.guide, "school-guided-prompt"));
+    // A "Do this first" prompt belongs to its own question, so inside a frame it moves into that question's card.
+    const guide = step.guide ? labelled("Do this first", step.guide, "school-guided-prompt") : null;
+    if (guide && !(step.frame && cards.length)) add(guide);
     const hintText = hints.steps?.[index] || step.clue || step.hint;
     const card = questionCard(step, hintText, index + 1, "Question", id, lastTeachId);
     // A question with no teaching before it joins the question before it, in one frame that shows one question at a time.
@@ -149,6 +151,7 @@ export function mountInlineJourney(host, model, lesson) {
         frame.append(before);
       }
       card.hidden = true;
+      if (guide) card.querySelector(".ks3-question-label")?.after(guide);
       frame.append(card);
     } else add(card);
     cards.push(card);
