@@ -17,7 +17,7 @@ try {
     assert(await page.locator('a[href="#practice-stats"]').count());
   }
   await page.goto(base + '/alevel/#lesson-p3s-stats');
-  await page.locator('#go').click();
+  await page.locator("#qf").waitFor();
   for (let i = 0; i < 7; i++) {
     await page.evaluate(index => window.__k.selectStats(index), i);
     if (i === 3 || i === 4) {
@@ -27,7 +27,6 @@ try {
     assert.equal(await page.locator('#act').innerText(), 'Review answer');
     assert.equal(await page.locator('#ms').innerText(), '');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator('#qhelp summary').click();
     await page.locator('#hint').click();
     const hint = await page.locator('#hintbox').innerText();
     assert(!/t-test|7\.82|5\.99|reject|significant|negative/i.test(hint));

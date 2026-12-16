@@ -10,15 +10,15 @@ const app=base+'/alevel/';
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(app+'#topic-a5');
- const rendered=await page.locator('.concept-links a').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href')).sort());
+ const rendered=await page.locator('a.lesson-row-title').evaluateAll(links=>links.map(a=>a.getAttribute('href')).filter(href=>!/^#(lesson-|catchup-a\d-(traps|ctx)\d$)/.test(href)).sort());
  assert.deepEqual(rendered,ids.map(learnHref).sort(),'all Topic 5 mappings are covered');
  for(const id of ids){
   const learn=learnHref(id),revise='#lesson-a5-'+id;
   const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
   assert.equal(await card.count(),1,`${id}: card`);
   const title=(await card.locator('h3 a').innerText()).trim();
-  assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-  assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+  assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+  assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
   await page.goto(app+learn);
   assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
   assert((await page.locator('main').innerText()).length>120,`${id}: teaching content`);
@@ -75,7 +75,7 @@ try{
 
   await student.goto(app+'#topic-a5');
   const card=student.locator('.concept').filter({has:student.locator('h3 a[href="#catchup-a5-chemios"]')});
-  await card.getByRole('link',{name:/^Learn/}).press('Enter');
+  await card.locator('a.lesson-row-title').press('Enter');
   const link=student.getByRole('link',{name:'Predict how a proton leak affects ATP production'});
   assert.equal(await link.getAttribute('href'),'#lesson-a5-chemios?task=proton-leak');
   await link.press('Enter');
@@ -86,7 +86,7 @@ try{
   assert.equal(await progress.getAttribute('aria-valuenow'),'0');
   assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize);
   const prediction=student.getByRole('radio',{name:/^It decreases/});
-  const reason=student.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase.*smaller proton gradient slows ATP production by oxidative phosphorylation/i});
+  const reason=student.getByRole('radio',{name:/^The proton gradient is reduced, so fewer protons pass through ATP synthase/i});
   const feedback=student.locator('#fb');
   assert(await reason.isHidden());
   assert(await feedback.isHidden());
@@ -141,7 +141,7 @@ try{
   const question=await p.locator('#qf legend').innerText(),checked=await p.locator('#fb').innerText();
   await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-  await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+  await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
   await p.locator('#chromatography-pilot').waitFor();
   const rp7Simulation=p.getByRole('link',{name:/Open simulation/});
   assert.equal(await rp7Simulation.getAttribute('target'),'_blank');
@@ -160,7 +160,7 @@ try{
   await oxygen.focus();await p.keyboard.press('Space');
   await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-  await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+  await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
   await p.locator('#rp-activity').waitFor();
   const rp9Simulation=p.getByRole('link',{name:'Open simulation',exact:true});
   assert.equal(await rp9Simulation.getAttribute('target'),'_blank');
@@ -178,9 +178,9 @@ try{
    for(let step=0;step<75;step++){
     if(await p.locator('#rtgo').count()){await p.locator('#rtgo').press('Enter');continue;}
     if(!await p.locator('#qf').count())break;
-    if(await p.locator(`#qf a[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
-    if(alternate&&await p.locator(`#qf a[href="${alternate}"]`).count())return alternate;
-    await p.locator('#qhelp summary').press('Enter');await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
+    if(await p.locator(`#qf a:not([data-fallback])[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
+    if(alternate&&await p.locator(`#qf a:not([data-fallback])[href="${alternate}"]`).count())return alternate;
+    await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
    }
    assert.fail(`${id}: ${href} question not reached`);
   };
@@ -188,7 +188,7 @@ try{
   await seekTarget('respiro','#practice-respvol');
   const originalQuestion=await p.locator('#qf legend').innerText();
   await p.locator('#numin').fill('9.87');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.match(await p.locator('main').innerText(),/Volume = πr²l/,'matching capillary-volume worked example');
   await p.getByRole('button',{name:'Now try one'}).press('Enter');
@@ -207,7 +207,7 @@ try{
   await p.locator('#numin').waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),originalQuestion);
   assert.equal(await p.locator('#numin').inputValue(),'9.87','calculation detour restores original draft');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'reopening practice restores its question');
   assert(await firstOption.isChecked(),'reopening practice restores its response');
@@ -220,7 +220,7 @@ try{
   await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
   assert.equal(await p.locator('#numin').inputValue(),'9.87','other teaching preserves original draft');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice survives another teaching visit');
   assert(await firstOption.isChecked(),'practice response survives another teaching visit');
@@ -233,7 +233,7 @@ try{
   await p.waitForURL(/#topic-a5$/);
   await seekTarget('respiro','#practice-respvol');
   await p.locator('#numin').fill('1.23');
-  await p.locator('#qf a[href="#practice-respvol"]').press('Enter');
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert(await p.getByRole('button',{name:'Now try one'}).isVisible(),'fresh lesson starts a new worked example');
   assert.equal(await p.locator('#qf').count(),0,'prior practice question is not restored into a new lesson');
@@ -245,7 +245,7 @@ try{
    const destination=await seekTarget('productivity',href,example==='eff'?'#catchup-a5-ctx5':null);
    const prompt=await p.locator('#qf legend').innerText();
    await p.locator('#numin').fill('42');
-   await p.locator(`#qf a[href="${destination}"]`).press('Enter');
+   await p.locator(`#qf a:not([data-fallback])[href="${destination}"]`).press('Enter');
    const returnName=destination.startsWith('#practice-')?'Return to your topic question':'Return to your question';
    await p.getByRole('link',{name:returnName,exact:true}).waitFor();
    assert.match(await p.locator('main').innerText(),expected,`${example}: matching teaching`);
@@ -262,7 +262,7 @@ try{
     ['farming','#catchup-a5-farming'],['nitrogen','#catchup-a5-nitrogen']
    ]){
     await seekTarget(id,href,null,true);
-    assert.match(await p.locator(`#qf a[href="${href}"]`).innerText(),/\(related\)/i,`${id}: partial support is labelled related`);
+    assert.match(await p.locator(`#qf a:not([data-fallback])[href="${href}"]`).innerText(),/\(related\)/i,`${id}: partial support is labelled related`);
    }
   }
   await p.close();

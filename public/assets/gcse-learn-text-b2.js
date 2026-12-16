@@ -1,0 +1,116 @@
+// Learn text for unfinished GCSE Biology lessons, B2 Organisation. Text only: diagrams and questions are added later.
+export const gcseLearnTextB2 = {
+ "b2-levels": {
+  idea: "Cells are organised into tissues, tissues into organs, and organs into organ systems that work together in an organism.",
+  parts: [
+   ["The levels", "A tissue is a group of cells with a similar structure and function. An organ is a group of different tissues that work together to do a job. An organ system is a group of organs that work together to do a bigger job. Organ systems work together to make a whole organism."],
+   ["Example: the digestive system", "The digestive system digests and absorbs food. Its organs include the glands (such as the pancreas and salivary glands), the stomach, the liver and the small and large intestines. The glands make digestive juices, and the small intestine absorbs the soluble food molecules."],
+   ["Example: the stomach", "The stomach is an organ made of different tissues. Muscular tissue churns the food and digestive juices. Glandular tissue makes the digestive juices, including enzymes and acid. Epithelial tissue covers the inside and outside surfaces."]
+  ],
+  watch: "A tissue is one group of similar cells. An organ is made of several different tissues.",
+  take: [
+   "Cells make tissues, tissues make organs, and organs make organ systems.",
+   "An organ is a group of different tissues that work together, for example the stomach.",
+   "The stomach has muscular tissue (churns food), glandular tissue (makes digestive juices) and epithelial tissue (covers surfaces)."
+  ]
+ },
+ "b2-heart": {
+  idea: "The heart is a double pump: the right side sends blood to the lungs and the left side sends blood to the body.",
+  parts: [
+   ["Two circuits", "The circulatory system is a double circulatory system. In the first circuit, the right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. Blood picks up oxygen in the lungs and returns to the left atrium through the pulmonary vein. In the second circuit, the left ventricle pumps oxygenated blood to the body through the aorta."],
+   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body."],
+   ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate."]
+  ],
+  watch: "Do not mix up the sides. Remember that the right side sends blood to the lungs, and the left side sends it to the rest of the body.",
+  take: [
+   "The right ventricle pumps deoxygenated blood to the lungs. The left ventricle pumps oxygenated blood to the body.",
+   "Valves stop backflow. The left ventricle has a thicker wall because it pumps at a higher pressure.",
+   "Cells in the right atrium form the natural pacemaker, and the coronary arteries supply the heart muscle."
+  ]
+ },
+ "b2-vessels": {
+  idea: "Arteries, veins and capillaries have different structures that suit their different jobs.",
+  parts: [
+   ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow."],
+   ["Veins", "Veins carry blood to the heart. The blood is at lower pressure. The walls are thinner and the lumen is larger, so blood flows easily. Veins have valves that stop the blood flowing backwards."],
+   ["Capillaries", "Capillaries are very small vessels that connect arteries to veins. They carry blood close to every cell. Their walls are only one cell thick and are permeable, so substances such as oxygen and glucose can diffuse in and out quickly."]
+  ],
+  watch: "Arteries carry blood away from the heart. Veins carry blood towards it. This is not about oxygen: the pulmonary artery carries deoxygenated blood.",
+  take: [
+   "Arteries have thick, elastic, muscular walls and a narrow lumen, because they carry blood away from the heart at high pressure.",
+   "Veins have thinner walls, a larger lumen and valves, because they carry blood to the heart at lower pressure.",
+   "Capillaries have walls one cell thick, so substances diffuse across them easily."
+  ]
+ },
+ "b2-blood": {
+  idea: "Blood is a tissue with four parts: plasma, red blood cells, white blood cells and platelets.",
+  parts: [
+   ["Plasma", "Plasma is the liquid part of the blood. It carries carbon dioxide from the organs to the lungs. It carries soluble food molecules from the small intestine to the other organs. It also carries urea from the liver to the kidneys. It also carries hormones."],
+   ["Red blood cells", "Red blood cells carry oxygen from the lungs to the body. They contain haemoglobin, which binds to oxygen to form oxyhaemoglobin. They have no nucleus, so there is more room for haemoglobin. They are a biconcave disc shape, which gives a large surface area for absorbing oxygen."],
+   ["White blood cells and platelets", "White blood cells defend the body against pathogens. Some engulf pathogens (phagocytosis). Others make antibodies or antitoxins. Platelets are small fragments of cells. They help the blood to clot at a wound, which stops blood loss and keeps pathogens out."]
+  ],
+  watch: "Red blood cells have no nucleus. White blood cells do have one.",
+  take: [
+   "Plasma transports carbon dioxide, soluble food molecules, urea and hormones.",
+   "Red blood cells contain haemoglobin to carry oxygen. They have no nucleus and a biconcave shape.",
+   "White blood cells defend against pathogens, and platelets help blood to clot."
+  ]
+ },
+ "b2-chd": {
+  idea: "Coronary heart disease happens when the coronary arteries are narrowed, so less blood reaches the heart muscle.",
+  parts: [
+   ["What goes wrong", "In coronary heart disease, layers of fatty material build up inside the coronary arteries. This narrows them and reduces the blood flow to the heart muscle. The muscle then gets less oxygen, so it cannot work as well."],
+   ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
+   ["Heart failure and faulty valves", "In heart failure, the heart cannot pump enough blood. A donor heart can be transplanted, and artificial hearts are sometimes used to keep a patient alive while they wait for a donor. Faulty heart valves can be replaced with biological valves (from animals) or mechanical valves."]
+  ],
+  watch: "A stent is put inside the artery to open it. A statin is a drug that lowers blood cholesterol. They are different treatments.",
+  take: [
+   "Fatty material builds up in the coronary arteries, which narrows them and reduces blood flow to the heart muscle.",
+   "A stent holds an artery open, and statins reduce blood cholesterol, which slows the build-up of fatty material.",
+   "Heart failure may be treated by a donor heart, and a faulty valve can be replaced with a biological or mechanical valve."
+  ]
+ },
+ "b2-health": {
+  idea: "Health is the state of physical and mental well-being. Diseases, risk factors and lifestyle can all change it.",
+  parts: [
+   ["Types of disease", "Communicable diseases are caused by pathogens and can pass from one person to another. Non-communicable diseases do not pass between people. Diseases can interact. For example, a weak immune system makes infections more likely, and a virus in a cell can trigger some cancers."],
+   ["Risk factors", "A risk factor is something that is linked to an increased chance of getting a disease. It may be part of a person's lifestyle, such as diet, smoking or alcohol. It may also be a substance in the body or the environment. Smoking is a risk factor for lung disease, lung cancer and cardiovascular disease. Obesity is a risk factor for type 2 diabetes. Alcohol can damage the liver and brain."],
+   ["Correlation and cause", "A correlation shows that two things change together. It does not prove that one causes the other. To show a cause, scientists need a possible mechanism and evidence from carefully controlled studies."],
+   ["The cost of disease", "Non-communicable diseases are costly to the individual, to the local community and to the whole country. Treating them takes money and workers, and illness can stop people from working."]
+  ],
+  watch: "A risk factor makes a disease more likely. It does not mean that everyone with the risk factor will get the disease.",
+  take: [
+   "Health is the state of physical and mental well-being.",
+   "A risk factor is linked to an increased chance of a disease: for example smoking and lung cancer, or obesity and type 2 diabetes.",
+   "A correlation does not by itself prove a cause."
+  ]
+ },
+ "b2-cancer": {
+  idea: "Cancer is the result of changes in cells that lead to uncontrolled growth and division.",
+  parts: [
+   ["Tumours", "A tumour is a mass of abnormal cells. A benign tumour stays in one place, often inside a membrane, and does not spread to other parts of the body. A malignant tumour is cancer. Its cells invade nearby tissues and spread to other parts of the body in the blood, where they form secondary tumours."],
+   ["Risk factors", "Some risk factors for cancer are lifestyle factors. Smoking is linked to lung cancer. Obesity is linked to some types of cancer. UV exposure is linked to skin cancer. Some viruses can trigger cancer, for example the human papillomavirus (HPV) with cervical cancer. There are also genetic risk factors, which are passed on in families."],
+   ["What this means", "Knowing the risk factors helps people to lower their risk, for example by not smoking and by protecting the skin from UV light. Treatment is easier when cancer is found early."]
+  ],
+  watch: "Benign and malignant tumours are not the same. Only malignant tumours spread and form secondary tumours.",
+  take: [
+   "Cancer is uncontrolled cell growth and division caused by changes in cells.",
+   "Benign tumours stay in one place. Malignant tumour cells invade other tissues and spread in the blood to form secondary tumours.",
+   "Risk factors include smoking, obesity, UV exposure, some viruses and inherited genes."
+  ]
+ },
+ "b2-ptissues": {
+  idea: "Plant organs, such as leaves, are made of tissues that each do a different job.",
+  parts: [
+   ["Tissues in a leaf", "Epidermal tissue covers the surfaces of the leaf. Palisade mesophyll tissue carries out most of the photosynthesis. Spongy mesophyll tissue has air spaces between its cells, so gases can diffuse through the leaf. Xylem and phloem tissues form the veins of the leaf."],
+   ["Transport tissues", "Xylem tissue carries water and mineral ions from the roots to the rest of the plant. Phloem tissue carries dissolved sugars from the leaves to the rest of the plant. Both have tubes made of specialised cells."],
+   ["Meristem tissue", "Meristem tissue is found at the growing tips of shoots and roots. Its cells can differentiate into many types of plant cell, which lets the plant grow."]
+  ],
+  watch: "Xylem carries water and minerals. Phloem carries sugars. Do not mix them up.",
+  take: [
+   "Palisade mesophyll carries out photosynthesis, and spongy mesophyll has air spaces for gas diffusion.",
+   "Xylem carries water and mineral ions. Phloem carries dissolved sugars.",
+   "Meristem tissue at the tips of shoots and roots can differentiate into different cell types, so the plant can grow."
+  ]
+ }
+};

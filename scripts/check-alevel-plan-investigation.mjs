@@ -185,7 +185,7 @@ export async function checkPlanInvestigation(browser, base, axeSource) {
         const saved = await vocabulary.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
         assert.notEqual(saved.stages[id].helped, true, `${id}: vocabulary lookup does not count as planning help`);
         if (id === 'cress') {
-          assert.equal(await vocabulary.locator('[data-plan-field]').count(), 0, 'Word help does not reveal planning scaffolds');
+          assert.equal(await vocabulary.locator('[data-plan-field]').count(), 0, 'Glossary does not reveal planning scaffolds');
           assert.equal(await vocabulary.locator('[data-plan-first]').count(), 1, 'The uncued first attempt remains available');
         }
         await action(vocabulary,'back').click();

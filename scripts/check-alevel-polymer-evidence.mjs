@@ -17,8 +17,8 @@ async function audit(page,selector,label){
 }
 async function loadFont(page){
   await page.addStyleTag({content:fontCSS});
-  await page.evaluate(async()=>{await document.fonts.load('700 16px Poppins');await document.fonts.ready;});
-  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+  await page.evaluate(async()=>{await document.fonts.load('700 16px "Source Sans 3"');await document.fonts.ready;});
+  assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
 }
 async function textFits(page,selector,label){
   const failures=await page.locator(selector).evaluateAll(elements=>elements.flatMap(el=>{
@@ -45,9 +45,10 @@ try {
       for(const concept of ['polysac','enzymes']){
         const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#catchup-a1-${concept}"]`)});
         assert.equal(await card.count(),1);
-        assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),`#polymer-${concept}?route=challenge`);
+        assert.equal(await card.locator(`a[href="#polymer-${concept}?route=challenge"]`).count(),1,'existing polymer Challenge remains available');
         assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/polymer-evidence/');
-        await card.getByRole('link',{name:'Unfamiliar polymers: Learn'}).press('Enter');
+        // Lesson hub: the box's Challenge star opens the polymer activity; its Learn route keeps its own address.
+        await page.goto(page.url().replace(/#.*$/,'')+`#polymer-${concept}?route=learn`);
         await pilot.getByRole('heading',{name:'Read the structure'}).waitFor();
         assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
         assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),`#lesson-a1-${concept}`);

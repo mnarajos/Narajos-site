@@ -1,0 +1,5 @@
+.lipid-table{overflow-x:auto;margin:1rem 0;padding-bottom:.25rem}
+.lipid-table table{width:100%;min-width:30rem;border-collapse:collapse}
+.lipid-table caption{text-align:left;font-weight:600;padding:.5rem 0}
+.lipid-table th,.lipid-table td{padding:.65rem;text-align:left;border:1px solid var(--line,#c8c8c3);vertical-align:top}
+.lipid-table:focus-visible{outline:3px solid var(--blue,#295ca4);outline-offset:3px}

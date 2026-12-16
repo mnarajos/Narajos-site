@@ -81,6 +81,13 @@
       caption: "Lock and key: the active site already has the shape of the substrate. Induced fit: the active site changes shape slightly as the substrate binds. In both models the substrate becomes products, the products leave, and the enzyme can act again.",
       description: "Two blue enzyme molecules side by side. The left one is labelled Lock and key and the right one Induced fit. An orange substrate molecule approaches the active site of each. In the lock and key enzyme the active site has the same shape as the substrate. In the induced fit enzyme the active site is a different, rounder shape that changes as the substrate binds. The substrate sits in the active site and is converted into two green product molecules. The products move away from each enzyme, and each active site is empty and ready for another substrate."
     },
+    // GCSE and Year 9 to 11 catch-up: lock and key only (induced fit is A-level).
+    "enzyme-lock-and-key": {
+      width: 464, height: 540,
+      title: "How a substrate fits an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. The substrate fits into the active site and becomes products. The products leave, and the enzyme can act again.",
+      description: "A blue enzyme molecule labelled Lock and key. An orange substrate molecule approaches the active site. The active site has the same shape as the substrate. The substrate sits in the active site and is converted into two green product molecules. The products move away from the enzyme, and the active site is empty and ready for another substrate."
+    },
     "greenhouse-steps": {
       width: 800, height: 500,
       title: "The greenhouse effect in steps",

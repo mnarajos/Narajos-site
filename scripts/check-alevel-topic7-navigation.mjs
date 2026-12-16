@@ -12,12 +12,12 @@ try {
    await page.goto(site.base+'/alevel/#topic-a7'); await page.locator('h1').first().waitFor();
    if (before) await page.screenshot({path:`docs/alevel-topic7-navigation/${label}-index-${width}.png`});
    await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1',JSON.stringify({a7mono:{phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}})));
-   await page.goto(site.base+'/alevel/#catchup-a7-genterms'); await page.getByRole('heading',{name:'Review your progress'}).waitFor();
+   await page.goto(site.base+'/alevel/#catchup-a7-genterms'); await page.getByRole('heading',{name:/Review your progress|Lesson questions complete/}).waitFor();
    if (label === 'after') { assert(await page.getByRole('link',{name:'Revise this subtopic'}).isVisible()); assert(await page.getByRole('link',{name:/Next subtopic: Codominance/}).isVisible()); }
    if (before) await page.locator('.al-catchup-journey').screenshot({path:`docs/alevel-topic7-navigation/${label}-completion-${width}.png`});
   }
   await page.evaluate(()=>localStorage.removeItem('keystone.alevel.exam-skills.v1'));
-  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Go straight to questions',exact:true}).waitFor();
+  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Skip the worked example',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1',JSON.stringify({a7mono:{phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}})));
   await page.goto(after.base+'/alevel/#topic-a7');
   for (const tier of ['F','FH']) {
@@ -26,7 +26,8 @@ try {
    assert.equal(await page.locator('input[name=tier]').count(),0);
    for(const name of ['Autosomal linkage','Epistasis']) assert(await page.getByRole('heading',{name:new RegExp(name)}).count());
   }
-  const nav=page.getByRole('navigation',{name:'Topic 7 specification sections'}); await nav.getByRole('link',{name:/3.7.4/}).press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'st3');
+  // Lesson hub: Topic 7 lessons sit under three headings for parts of the topic, which replace the older section links.
+  assert.deepEqual((await page.locator('main > section.stage > h2').allInnerTexts()).slice(0,3).map(x=>x.toUpperCase()),['7A GENETICS','7B POPULATIONS AND EVOLUTION','7C POPULATIONS IN ECOSYSTEMS']);
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
   const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene/); const radio=page.locator('#qf').getByText('gametes',{exact:true}).locator('..').locator('input'); await radio.check();
   for(const checked of [false,true]) {
@@ -46,7 +47,7 @@ try {
   await page.goto(after.base+'/alevel/#practical-12'); await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).click(); await page.locator('#qf').waitFor(); await page.locator('a.exit').press('Enter'); await page.waitForURL('**/#practical-12');
   await page.goto(after.base+'/alevel/#practical-12?route=revise'); await page.locator('#qf').waitFor(); await page.locator('#qf input[type=radio]').first().check(); await page.locator('#act').press('Enter'); await page.locator('#fb').waitFor({state:'visible'}); await page.locator('a.exit').press('Enter'); await page.waitForURL('**/#practical-12');
   await page.evaluate(()=>{const k='keystone.alevel.exam-skills.v1'; const saved=JSON.parse(localStorage.getItem(k)||'{}'); saved.dihybrid={phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}; localStorage.setItem(k,JSON.stringify(saved));});
-  await page.goto(after.base+'/alevel/#exam-dihybrid'); await page.getByRole('heading',{name:'Review your progress'}).waitFor(); assert.equal(await page.getByRole('link',{name:'Revise this subtopic'}).count(),0); assert.equal(await page.getByRole('link',{name:/Next subtopic:/}).count(),0);
+  await page.goto(after.base+'/alevel/#exam-dihybrid'); await page.getByRole('heading',{name:/Review your progress|Lesson questions complete/}).waitFor(); assert.equal(await page.getByRole('link',{name:'Revise this subtopic'}).count(),0); assert.equal(await page.getByRole('link',{name:/Next subtopic:/}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)); assert.deepEqual(errors,[]); await page.close();
  }
  console.log('Topic 7: checked and draft round trips, assignment direct entry, RP12, section keyboard navigation and reflow passed at desktop and 375px.');
