@@ -1,11 +1,12 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion } from "./ks3-lessons.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps } from "./ks3-lessons.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
+import { ks3TakeHomeBox } from "./ks3-take-home.js";
 import { scienceParagraph } from "./ks3-words.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
 import { addKS3Journey } from "./school-catchup-ks3.js";
-import { ks3CatchupModel } from "./ks3-catchup-models.js";
+import { ks3CatchupModel, sittingStill } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
@@ -61,6 +62,19 @@ function topicItem(topic) {
 for (const list of document.querySelectorAll("[data-ks3-year]")) {
   const year = list.dataset.ks3Year;
   for (const topic of topicsForYear(year)) list.append(topicItem(topic));
+}
+
+const finderHost = document.querySelector("[data-ks3-year]") && document.getElementById("main");
+if (finderHost && window.NarajosTopicFinder) {
+  const entries = ["7", "8"].flatMap(year => topicsForYear(year).map(topic => {
+    const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
+    url.searchParams.set("guided", "1");
+    return {key: year + "." + (topic.id || topic.href), group: year, groups: [year], title: activityName(topic),
+      context: "Year " + year + (topic.title ? " · " + topic.title : ""), keywords: String(topic.id || "").replaceAll("-", " "),
+      actions: [["Learn", url.pathname + url.search]]};
+  }));
+  finderHost.insertAdjacentHTML("afterbegin", window.NarajosTopicFinder.markup);
+  window.NarajosTopicFinder.mount(finderHost, {groups: [{id: "7", label: "Year 7"}, {id: "8", label: "Year 8"}], entries});
 }
 
 function openLinkedYear() {
@@ -375,6 +389,20 @@ function modelReport() {
   return output;
 }
 
+// Teaching added so a lesson can answer its Big Picture Question: a heading, a figure or table,
+// a paragraph, one check and, for an opening step, the question that leads into the main model.
+function bigPictureStep(step, renderVisual) {
+  const section = element("section", "", "ks3-explanation");
+  section.dataset.ks3BigStep = step.place;
+  section.append(element("h3", step.heading));
+  if (step.figure === "sitting-still") section.append(sittingStill());
+  if (step.table) section.append(renderVisual(step.table));
+  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big", 1));
+  const parts = [section];
+  if (step.bridge) parts.push(element("h3", step.bridge, "ks3-big-bridge"));
+  return parts;
+}
+
 function renderQuestion(question, number, offset) {
   const article = element("article", "", "practice-card");
   article.dataset.catchupCheck = "";
@@ -437,7 +465,7 @@ function renderLesson(lesson, year, index) {
   // Each check sits straight after the explanation it depends on. By default
   // check n follows paragraph n; extra checks follow the last paragraph.
   const inlineChecks = {
-    "fair-tests": [0, 1, 2],
+    "fair-tests": [0, 1, 2, 3],
     "states-of-matter": [0, 2, 1],
     "health-and-lifestyle": [0, 1, 2, 3],
     "periodic-table": [1, 2, 3],
@@ -446,8 +474,12 @@ function renderLesson(lesson, year, index) {
     "earth-structure": [0, 0, 1]
   }[lesson.id] || lesson.questions.map((_, i) => Math.min(i, lesson.explain.length - 1));
   teaching.append(element("h2", lesson.title, "school-opening-hook"));
+  const bigStep = Object.hasOwn(bigPictureSteps, lesson.id) ? bigPictureSteps[lesson.id] : null;
   // Activate prior knowledge before the new material.
   teaching.append(recallFor(lesson.id));
+  // The take home messages close the lesson, just before the return to the Big Picture Question,
+  // so they do not answer the opening question before the teaching.
+  const takeHome = ks3TakeHomeBox(lesson.id);
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -459,12 +491,13 @@ function renderLesson(lesson, year, index) {
     ramp.dataset.catchupFirstEvidence = "";
     ramp.tabIndex = -1;
     const setup = element("p", "", "ks3-ramp-setup ks3-instruction");
-    setup.append(element("strong", "Start here: "), "Release the toy from the ramp. Use the ruler to measure how far it rolls from the foot of the ramp. Then try a shallow ramp and a steep ramp with the same toy. Change only the angle.");
+    setup.append(element("strong", "Start here: "), "Roll the same toy down a shallow ramp and then a steep ramp. Change only the angle, and measure how far it rolls from the foot of the ramp.");
     teaching.append(setup, ramp);
     import("./toy-ramp.js");
     explanation.classList.add("ks3-fair-example");
     explanation.append(aim, element("p", lesson.notice), renderVisual(lesson.visual));
   } else {
+    if (bigStep?.place === "opening") teaching.append(...bigPictureStep(bigStep, renderVisual));
     teaching.append(cue);
     const predictions = {
       "balanced-moments": "If you move the right weight further from the pivot, which end will drop? Then press “3 m” to check."
@@ -531,6 +564,7 @@ function renderLesson(lesson, year, index) {
     });
   });
   teaching.append(explanation);
+  if (bigStep?.place === "closing") teaching.append(...bigPictureStep(bigStep, renderVisual));
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
       element("p", "In your test, use the same toy in both runs.")));
@@ -576,6 +610,17 @@ function renderLesson(lesson, year, index) {
     element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension) : null;
   if (extensionPanel && !additionalPractice.length) checks.append(extensionPanel);
   checks.append(transfer);
+  if (takeHome) checks.append(takeHome);
+  // Close the lesson by returning to its Big Picture Question (the opening heading).
+  if (Object.hasOwn(bigPictureAnswers, lesson.id)) {
+    const closing = element("article", "", "practice-card");
+    closing.dataset.ks3BigQuestion = "";
+    const asked = element("p");
+    asked.append(element("strong", lesson.title));
+    closing.append(element("h3", "Back to the big question"), asked,
+      disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
+    checks.append(closing);
+  }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
   if (practicePanel) checks.append(practicePanel);
   if (extensionPanel && additionalPractice.length) checks.append(extensionPanel);

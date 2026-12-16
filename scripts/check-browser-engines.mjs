@@ -72,7 +72,7 @@ try {
   await open("/gcse/");
   const gcseSearch = page.getByRole("searchbox", { name: "Topic or keyword" });
   await gcseSearch.fill("organisation");
-  await page.getByRole("link", { name: "Learn and practise: Organisation", exact: true }).click();
+  await page.getByRole("link", { name: "Browse topic: Organisation", exact: true }).click();
   await page.getByRole("heading", { name: /Organisation/, level: 1 }).waitFor();
   await fits();
 
@@ -85,7 +85,7 @@ try {
   await fits();
 
   await open("/alevel/?exam-check=1#exam-osmosis");
-  await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
+  await page.getByRole("button", { name: "Skip the worked example", exact: true }).press("Enter");
   const numeric = page.locator(".al-practice input[name=number]");
   await numeric.fill("−500");
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");

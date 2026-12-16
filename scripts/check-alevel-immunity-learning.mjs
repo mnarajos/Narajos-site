@@ -25,8 +25,8 @@ async function audit(page,selector,label){
 }
 async function loadFont(page){
   await page.addStyleTag({content:fontCSS});
-  await page.evaluate(async()=>{await document.fonts.load('700 16px Poppins');await document.fonts.ready;});
-  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+  await page.evaluate(async()=>{await document.fonts.load('700 16px "Source Sans 3"');await document.fonts.ready;});
+  assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
 }
 async function assertTable(page,selector){
   const cells=await page.locator(selector).evaluateAll(elements=>elements.map(el=>{
@@ -50,10 +50,12 @@ try {
         const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#immunity-${concept}?route=learn"]`)});
         assert.equal(await card.count(),1,`${concept} Learn entry`);
         assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),`#lesson-a2-${concept}`);
-        assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),`#immunity-${concept}?route=challenge`);
-        assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
-        await card.getByRole('link',{name:/^Learn/}).press('Enter');
+        // Lesson hub: Challenge and Independent Practice are reached from the lesson page.
+        {const hints=await card.locator('.lesson-icon .sr-only').allTextContents();assert(hints.includes('Independent Practice')&&hints.at(-1)==='Challenge');}
+        await card.locator('h3 a').press('Enter');
         await pilot.getByRole('heading',{name:heading}).waitFor();
+        assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Challenge',exact:true}).getAttribute('href').then(href=>href.split('&')[0]),`#immunity-${concept}?route=challenge`);
+        assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
         assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
         assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),`#lesson-a2-${concept}`);
         await page.goto(app+'#topic-a2');
@@ -64,7 +66,7 @@ try {
       assert.deepEqual(writtenChecks.map(x=>x.id),['learn-transfer','challenge-change','challenge-vaccines','challenge-signal']);
       assert(writtenChecks.every(x=>x.criteria.length<140 && x.model.length>x.criteria.length),'each written task has concise criteria and a fuller model');
       assert(await pilot.getByRole('img',{name:/antigen-presenting cell displays a foreign antigen/i}).isVisible(),'existing antigen-presentation figure reused');
-      const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>{const r=document.createRange();r.selectNodeContents(x);const b=x.getBoundingClientRect();return {text:x.textContent.trim(),width:b.width,height:b.height,lines:r.getClientRects().length,clipped:x.scrollWidth>x.clientWidth+1};}));
+      const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>{const r=document.createRange();r.selectNodeContents(x);const b=x.getBoundingClientRect();return {text:x.textContent.trim(),width:b.width,height:b.height,lines:[...r.getClientRects()].filter(q=>q.width>0).reduce((o,q)=>q.top>=o.bottom-2?{n:o.n+1,bottom:q.bottom}:{n:o.n,bottom:Math.max(o.bottom,q.bottom)},{n:0,bottom:-1e9}).n,clipped:x.scrollWidth>x.clientWidth+1};}));
       assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);
       assert(routes.every(x=>x.lines===1&&x.height>=44&&!x.clipped),'route labels fit on one line');
       assert(Math.max(...routes.map(x=>x.width))-Math.min(...routes.map(x=>x.width))<2,'route choices are equal width');
