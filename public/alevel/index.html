@@ -4968,9 +4968,9 @@ function hintRungs(q){
  if(sh)r.push(function(){return "Method: "+sh;});
  else if(cueOK&&!q.hintPrompt){var cue=keyCue(q);if(cue)r.push(function(){return "Clue: "+cue;});}
  if(q.hint&&!q.cards)r.push(function(){return "Clue: "+q.hint;});
- if(q.t==="mcq"||q.t==="multi")r.push(function(){return ruleOut($("#qf"),q.a)?"One wrong answer has been ruled out.":"";});
- else if(q.t==="two"&&!q.cards)r.push(function(){return ruleOut(L.cur.step?$("#p2"):$("#p1"),L.cur.step?q.a2:q.a)?"One wrong answer has been ruled out.":"";});
- else if(q.t==="pick"&&q.err)r.push(function(){var sn=q.text.split(/[.!?]\s/).findIndex(function(x){return new RegExp("\\b"+q.asks[0][1]+"\\b","i").test(x);});return sn>=0&&q.text.split(/[.!?]\s/).length>1?"The wrong word is in the "+(["first","second","third","fourth","fifth","sixth"][sn])+" sentence.":"";});
+ if((q.t==="mcq"||q.t==="multi")&&q.opts.length>=4&&q.opts.length>(Array.isArray(q.a)?q.a.length:1)+1)r.push(function(){return ruleOut($("#qf"),q.a)?"One wrong answer has been ruled out.":"";});
+ else if(q.t==="two"&&!q.cards&&(L.cur.step?q.opts2:q.opts).length>=4)r.push(function(){return ruleOut(L.cur.step?$("#p2"):$("#p1"),L.cur.step?q.a2:q.a)?"One wrong answer has been ruled out.":"";});
+ else if(q.t==="pick"&&q.err&&q.text.split(/[.!?]\s/).length>1)r.push(function(){var sn=q.text.split(/[.!?]\s/).findIndex(function(x){return new RegExp("\\b"+q.asks[0][1]+"\\b","i").test(x);});return sn>=0&&q.text.split(/[.!?]\s/).length>1?"The wrong word is in the "+(["first","second","third","fourth","fifth","sixth"][sn])+" sentence.":"";});
  else if(q.t==="short"&&!q.noAnswerHints)r.push(function(){var kws=[],sn={};q.marks.forEach(function(m2){kwList(m2).forEach(function(w){var k=kwStem(w);if(!sn[k]&&w.length>=5){sn[k]=1;kws.push(w.toLowerCase());}});});return kws.length?"Key words you could use: "+shuffle(kws).slice(0,5).sort().join(", ")+".":"";});
  return r;
 }
