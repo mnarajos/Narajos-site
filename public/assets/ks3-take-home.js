@@ -16,6 +16,7 @@ export const ks3TakeHome = {
   "A mixture contains more than one substance that are not chemically bonded."
  ],
  "forces": [
+  "A still object has forces on it too. Gravity pulls you down and the chair pushes up just as hard.",
   "Balanced forces are equal and opposite, so the resultant force (the overall push or pull) is zero.",
   "A cyclist already moving straight ahead continues at the same speed when the forces balance.",
   "A non-zero resultant force can change the speed or the direction of movement."
@@ -43,7 +44,8 @@ export const ks3TakeHome = {
  "chemical-reactions": [
   "A chemical reaction rearranges atoms to form new substances, and bubbles can be evidence that a new gas has formed.",
   "In a sealed flask (a closed system) the gas stays inside, so the total mass is conserved.",
-  "In an open flask the gas can escape, so the balance reading falls even though the total mass is conserved."
+  "In an open flask the gas can escape, so the balance reading falls even though the total mass is conserved.",
+  "When steel rusts, oxygen from the air joins the iron, so its mass goes up."
  ],
  "light-and-sound": [
   "Light travels much faster through air than sound, so you see lightning before you hear thunder.",

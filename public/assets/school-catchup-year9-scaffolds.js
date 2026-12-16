@@ -234,17 +234,6 @@ const scaffolds = {
       reference: reference("Flat and folded surfaces", exchangeSurface)},
     {clue: "Identify what changed in the structure, then say how that affects the distance oxygen must travel.", hint: "Oxygen must cross a longer path through the thicker barrier."}
   ],
-  enzymes: [
-    {worked: worked("Separate collision effects from shape changes", "When cool, enzyme and substrate particles move more slowly and collide successfully less often.",
-      "Gentle warming can increase successful collisions while the same substrate still fits.",
-      "Strong heating can denature the enzyme. The active site changes, so fewer enzyme–substrate complexes form.")},
-    {...q("An enzyme is gently warmed. The substrate still fits its active site. Why can the reaction speed up?", "Successful collisions happen more often.",
-      "The particles move faster on average. The shape still allows enzyme–substrate complexes to form.",
-      ["The enzyme has denatured.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
-      ["Warming gives each enzyme more active sites.", "Gentle warming changes the frequency of successful collisions. It does not add active sites."]),
-      guide: "Hold the shape constant in your explanation. What does warming do to particle movement?"},
-    {clue: "Distinguish a change in particle speed from a change in enzyme shape.", hint: "Think about whether the original substrate fits the active site after cooling."}
-  ],
   "ionic-conduction": [
     {worked: worked("Check charge, then movement", "A solid salt still has positive and negative ions. They vibrate in fixed positions.",
       "Melting frees the ions to move through the liquid. When a salt dissolves, its separated ions can move through the solution.",
@@ -294,7 +283,7 @@ export function applyYear9Scaffolds(lessons) {
   }
   // Worked figures are shown with the worked explanation only, not the
   // independent check. Each model is selected for the reasoning it supports.
-  for (const id of ["atomic-number", "periodic-table", "energy-transfer", "enzymes", "ionic-conduction", "molecular-melting"]) {
+  for (const id of ["atomic-number", "periodic-table", "energy-transfer", "ionic-conduction", "molecular-melting"]) {
     const example = lessons[id].steps[0].worked;
     if (example) example.visual = () => year9Visual(id);
   }

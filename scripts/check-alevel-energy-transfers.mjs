@@ -72,7 +72,7 @@ try {
   const prediction=question.getByRole('radio',{name:/^It decreases/});
   await prediction.check();
   await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
-  const reason=question.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase/});
+  const reason=question.getByRole('radio',{name:/^The proton gradient is reduced, so fewer protons pass through ATP synthase/});
   await reason.check();
   await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await question.locator('#fb').waitFor({state:'visible'});

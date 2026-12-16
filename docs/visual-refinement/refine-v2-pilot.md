@@ -25,7 +25,35 @@ Changes are piloted page by page. A page opts in with `class="refine-v2"` on `<b
 
 Checked: `node scripts/check-site.mjs` passes. In Chromium at 320, 390, 768 and 1280px: each course link has its exact accessible name and destination, no drawing overlaps card text, no horizontal overflow, and none with WCAG text spacing applied. White text on the four card colours measures 5.65:1 or better.
 
+## Batch 2: GCSE app (15 December 2026)
+
+The teacher chose to keep the lesson boxes of the lesson hub standard and refine them, not to turn them into ruled rows.
+
+- Source Sans 3 across the GCSE app at a 17px base. The larger-text setting keeps its ratio.
+- GCSE skin corners: panels 8px, options and controls 6px (were 14px and 12px). This applies to GCSE Learn lessons too, through the shared skin values. The Periodic table button, the settings button and the subject cards now take the skin's corners.
+- Section headings on topic pages are sentence case in ink, not small capitals in grey.
+- The periodic table button on a question is a 44px icon button showing a stylised periodic table, with no visible word, at the teacher's request. The Equations button keeps its word and loses its heavy lower border.
+- Page titles use the skin's heading font at weight 700 (was Poppins at 750 to 800).
+- Not changed: the lesson boxes, their Revise buttons and icons, every route, the subject colours, the Check bar, feedback colours, flashcards and the Dictionary (which take no course skin), and the shared narajos home and dictionary buttons in the header.
+- GCSE Learn lessons change typeface in batch 3, because their stylesheets are shared with KS3.
+
+Checked in Chromium: light and dark; no horizontal overflow at 320px on the course home, a subject page, three topic pages, a question and flashcards, with the larger-text setting on. Before and after: `refine-v2-gcse-topic-390.webp`, `refine-v2-gcse-question-home-390.webp`.
+
+## Batch 3: KS3 and GCSE Learn lessons (15 December 2026)
+
+- Source Sans 3 at a 17px base on the shared Learn pages: KS3 lessons, GCSE Learn lessons, Science by year and the GCSE practicals page. KS3 headings stay in Fredoka; GCSE headings use Source Sans 3 bold. The rule is in `public/assets/course-skin-learn.css`.
+- The A-level pages that load the same stylesheet are excluded and keep Poppins.
+- Phone tabs keep the text and padding they had at 16px, so they are no taller.
+- A browser without `:has()` keeps the 16px base and still gets the typeface.
+
+Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson, the KS3 cells model, the KS3 home, Science by year, a GCSE Learn lesson, the GCSE practicals page and an A-level evidence page: no horizontal overflow, including with a wider fallback font; tab heights unchanged; the A-level page unchanged; no page errors. Light and dark captures: `refine-v2-ks3-lesson-390.webp`, `refine-v2-gcse-lesson-390.webp`.
+
+## Plan
+
+The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
+
 ## Open
 
-- GCSE topic lists: a ruled-row version was mocked up, but the lesson hub standard of 13 December 2026 says each lesson is one box. Waiting for the teacher's decision.
+- Typeface on A-level and Human Biology.
+- The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.

@@ -1,6 +1,18 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific } from "./school-catchup-visuals.js";
+
+const lockAndKeyAnimation = () => {
+  const animation = document.createElement("lesson-animation");
+  animation.setAttribute("resource", "enzyme-lock-and-key");
+  return animation;
+};
+const figures = (...makers) => () => {
+  const group = document.createElement("div");
+  group.append(...makers.map(make => make()));
+  return group;
+};
 
 const q = question;
 const guided = (hint, task) => ({...task, hint});
@@ -154,19 +166,51 @@ export const year9 = {
     q("A different organism has a gas exchange surface folded many times. How could folding help?", "It gives more surface area for diffusion.", "More area is available for gases to cross at the same time.", "It turns diffusion into respiration.", "It removes the need for a difference in concentration.")),
 
   enzymes: lesson("B2", "Enzymes and temperature",
-    "Why can gentle warming help an enzyme while stronger heat can stop it working?",
-    "Compare the active site before and after strong heating.",
-    "An enzyme is a biological catalyst. Gentle warming makes enzyme and substrate particles move faster, so successful collisions happen more often. At high temperatures the active site can change shape, so fewer substrates bind and the reaction slows.",
+    "How does temperature affect enzyme activity?",
+    "Compare the active site before and after a high temperature.",
+    "An enzyme is a biological catalyst. Increasing the temperature gives enzyme and substrate particles more kinetic energy, so there are more successful collisions. At a temperature above the optimum the active site can change shape, so fewer substrates bind and the reaction slows.",
     ["A model of enzyme action", ["State", "Active site", "Result"], [
       ["At a suitable temperature", "Shape is complementary to the substrate", "Substrates can bind and react"],
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],
     [
-      q("Where does a substrate normally bind?", "At the enzyme’s active site", "The substrate can bind where the shapes are complementary.", "At every part of the enzyme", "On a cell wall instead"),
-      guided("Compare the active site after gentle warming and after strong heating.",
-        q("Why can strong heating lower the enzyme’s activity?", "The active site changes shape and fewer substrates bind.", "This change is called denaturation.", "The enzyme is used up as a reactant.", "The heat creates more substrate.")),
-      q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme.")
-    ],
-    q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate stops being a molecule.")),
+      {...teach("What an enzyme is",
+        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do.",
+        q("What are enzymes made of?", "Protein", "An enzyme is a protein folded into a particular shape.", "Carbohydrate", "Fat"))},
+      {...teach("How the lock and key model works",
+        "Each enzyme has an active site with a particular shape. A substrate with a complementary shape fits into it, like a key in a lock, and they form an enzyme–substrate complex. The reaction happens while the substrate is bound. Then the products are released, and the enzyme is unchanged, ready to be used again.",
+        q("In the lock and key model, which part of the enzyme does the substrate fit into?", "The active site", "The substrate fits where the shapes are complementary.", "Any part of the enzyme", "The outside of the enzyme")),
+        after: figures(enzymeMechanism, lockAndKeyAnimation)},
+      {...teach("Why each enzyme works on only one substrate",
+        "The shape of an active site is specific to one shape of substrate. A substrate with a different shape is not complementary, so it cannot fit and the enzyme cannot catalyse that reaction. For example, amylase breaks down starch but it cannot break down protein.",
+        q("Why can amylase not break down protein?", "The shape of protein molecules is not complementary to the active site of amylase.", "Only a substrate that fits the active site can bind to the enzyme.",
+          ["Protein molecules are too warm.", "Temperature is not the reason. The shape of the substrate decides whether it can bind."],
+          ["The amylase has been used up.", "An enzyme is not used up. It can be used again."])),
+        after: enzymeSpecific},
+      teach("Why increasing the temperature speeds up the reaction",
+        "As the temperature increases, enzyme and substrate particles gain kinetic energy and move faster. There are more frequent collisions, and more of them are successful. So the rate of reaction increases, as long as the temperature is below the optimum.",
+        q("The temperature of an enzyme-controlled reaction is increased, but stays below the optimum. Why does the rate increase?", "There are more successful collisions between enzyme and substrate.",
+          "The particles have more kinetic energy and collide more often. The active site is unchanged, so enzyme–substrate complexes still form.",
+          ["The enzyme has denatured.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
+          ["Warming gives each enzyme more active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
+      {...teach("Why a high temperature stops the reaction",
+        "A protein is held in its shape by bonds. Above the optimum temperature these bonds break and the enzyme changes shape, including its active site. The substrate no longer fits, so the enzyme is denatured. This is permanent. The enzyme has not been killed, because enzymes are not alive.",
+        q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as a reactant.", "The heat creates more substrate.")),
+        after: enzymeHeated},
+      {...q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme."), frame: true},
+      {...teach("Reading the graph",
+        "The rate of reaction rises with temperature up to the optimum temperature, where it is highest. Above the optimum, the rate falls steeply as the enzyme is denatured. At low temperatures the rate is low, but the enzyme is not denatured.",
+        q("At which temperature is the rate of reaction highest on this graph?", "40 °C", "The curve reaches its peak at 40 °C. This is the optimum temperature.",
+          ["20 °C", "The rate is still rising at 20 °C. The peak is further right."],
+          ["60 °C", "At 60 °C the rate has fallen to about zero because the enzyme is denatured."])),
+        after: enzymeRateGraph},
+      {...teach("Put it together",
+        "Each enzyme also has an optimum pH. A pH far from the optimum changes the shape of the active site, as a high temperature does, and the enzyme is denatured. Use what you know about the active site to decide what has changed.",
+        q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate changes into an enzyme.")),
+        worked: {title: "Separate collision effects from shape changes", lines: [
+          "When cool, enzyme and substrate particles move more slowly and collide successfully less often.",
+          "Increasing the temperature below the optimum gives more successful collisions while the same substrate still fits.",
+          "A temperature above the optimum can denature the enzyme. The active site changes, so fewer enzyme–substrate complexes form."]}}
+    ]),
 
   "ionic-conduction": lesson("C2", "Ionic compounds and conductivity",
     "What changes about a salt when it melts and starts to conduct electricity?",
@@ -199,6 +243,13 @@ export const year9 = {
     ],
     q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
 };
+
+// Enzymes is the sample for the sectioned lesson layout: six short sections,
+// each with its picture, its few words and its own question.
+year9.enzymes.streamlined = true;
+year9.enzymes.sectioned = true;
+// The worked example shows the whole temperature range again, beside its three lines.
+year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
 applyYear9Scaffolds(year9);
 applyNotices(year9);

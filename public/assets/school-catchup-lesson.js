@@ -36,10 +36,10 @@ const gcsePairs = {
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
   osmosis: {topic: "b1", revisions: [["osmosis", "Osmosis (part 1)"]]},
   "active-transport": {topic: "b1", revisions: [["active", "Active transport"]]},
-  "gas-exchange": {topic: "b2", revisions: [["lungs", "The lungs and gas exchange"]]},
-  "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
-  enzymes: {topic: "b2", scope: "This lesson focuses on active-site shape, temperature and denaturation. The revision sets also cover other enzyme ideas and the amylase practical.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
-  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
+  "gas-exchange": {topic: "b2", revisions: [["lungs", "Oxygen and the alveoli"]]},
+  "plant-transport": {topic: "b2", revisions: [["transpiration", "Xylem, phloem and translocation"]]},
+  enzymes: {topic: "b2", revisions: [["enzymes", "Enzymes and temperature"]]},
+  "amylase-endpoint": {topic: "b2", revisions: [["enzymes2", "Amylase pH practical and data"]]},
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
   "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
@@ -178,9 +178,9 @@ function mountGenericLearn() {
     if (bank) {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
-      const status = textElement("p", "Learn"); status.className = "route-status";
+      // No "Learn" label here: the selected Learn tab above already says which route this is.
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
-      model.append(status, textElement("h2", "Key idea"), idea);
+      model.append(textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
@@ -354,12 +354,22 @@ function loadLesson() {
   const label = document.createElement("strong");
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
-  model.append(title, notice);
-  const takeHome = schoolTakeHomeBox(id);
-  if (takeHome) model.append(takeHome);
-  if (!senior) model.append(idea);
+  // A streamlined lesson (Enzymes is the sample) opens with the title and the
+  // picture, then the key idea once. It has no "Start here" line and no Take
+  // home box above the questions; the Take home messages come after them.
+  const streamlined = Boolean(lesson.streamlined);
+  // A sectioned lesson shows only its title here: every picture and the few
+  // words that go with it sit in the section that teaches them.
+  const sectioned = Boolean(lesson.sectioned);
+  if (streamlined) model.append(title);
+  else {
+    model.append(title, notice);
+    const takeHome = schoolTakeHomeBox(id);
+    if (takeHome) model.append(takeHome);
+    if (!senior) model.append(idea);
+  }
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
-  model.append(...openingAnimations(id));
+  if (!sectioned) model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (!senior && id === "periodic-table") {
     // The full table is useful reference, but the opening task concerns the
@@ -374,8 +384,9 @@ function loadLesson() {
       visual.firstElementChild.append(reference);
     }
   }
-  if (visual) model.append(visual);
-  if (!senior && lesson.visual) {
+  if (visual && !sectioned) model.append(visual);
+  if (streamlined && !senior && !sectioned) model.append(idea);
+  if (!senior && lesson.visual && !sectioned) {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
     box.className = "writing-data";
@@ -502,6 +513,11 @@ function loadLesson() {
   // draft and model use the same keys and reveal as the former disclosure.
   if (!senior && inlineWritingLessons.includes(id)) {
     model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
+  if (streamlined) {
+    const recap = schoolTakeHomeBox(id);
+    const finish = model.querySelector(".school-completion");
+    if (recap && finish) finish.before(recap);
   }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
