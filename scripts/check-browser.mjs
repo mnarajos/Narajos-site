@@ -77,7 +77,7 @@ try{
  assert.equal(await siteMenus.count(),2);
  await siteMenus.nth(1).press("Enter");
  const teacherLinks=siteNavigation.locator(".teacher-menu a");
- assert.deepEqual(await teacherLinks.allTextContents(),["Retrieval Questions","Science writing practice"]);
+ assert.deepEqual(await teacherLinks.allTextContents(),["Retrieval questions","Science writing practice"]);
  await pilotPage.keyboard.press("Escape");
  assert(!(await teacherLinks.first().isVisible()));
  for(const width of [320,390]){
@@ -430,7 +430,7 @@ try{
  const teacherMenu=desktop.locator(".site-nav .teacher-menu");
  await teacherMenu.locator("summary").click();
  assert(await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).isVisible());
- assert(await teacherMenu.getByRole("link",{name:"Retrieval Questions",exact:true}).isVisible());
+ assert(await teacherMenu.getByRole("link",{name:"Retrieval questions",exact:true}).isVisible());
  await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
  await desktop.getByRole("heading",{name:"Science writing practice",exact:true,level:1}).waitFor();
  assert.equal(await desktop.locator("main textarea").count(),0,"The chooser should contain links to activities");
@@ -854,7 +854,7 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)"]);
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Quiz length"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
@@ -870,7 +870,7 @@ try{
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
  assert(await understanding.locator("svg").isVisible());
- await setup.getByText("Advanced settings",{exact:true}).click();
+ await setup.getByText("Do Now settings",{exact:true}).click();
  await setup.getByRole("button",{name:"Securing basics",exact:true}).click();
  assert.equal(await setup.getByRole("button",{name:"Securing basics",exact:true}).getAttribute("aria-pressed"),"true");
  const challenge=setup.getByRole("button",{name:"+ 1 Challenge question",exact:true});
@@ -971,7 +971,7 @@ try{
    return [...document.body.querySelectorAll("*")].filter(el=>el.getBoundingClientRect().right>innerWidth+3)
     .slice(0,8).map(el=>[el.tagName,el.className,Math.round(el.getBoundingClientRect().right)]);
   });
-  assert.deepEqual(fqOverflow,[],"Retrieval Questions overflows at "+width);
+  assert.deepEqual(fqOverflow,[],"Retrieval questions overflows at "+width);
   const bar=fq.locator("#sumbar");
   await bar.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+200,behavior:"instant"}));
   assert((await bar.boundingBox()).y>=-1,"The question actions should stay visible while scrolling");
@@ -1261,7 +1261,7 @@ try{
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");
  await phoneTeacherMenu.locator("summary").click();
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Teacher Tools dropdown overflows the phone viewport");
- assert(await phoneTeacherMenu.getByRole("link",{name:"Retrieval Questions",exact:true}).isVisible());
+ assert(await phoneTeacherMenu.getByRole("link",{name:"Retrieval questions",exact:true}).isVisible());
  await phoneTeacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
  const yearIntroLinks = await navPage.locator('.spo-year-links a').evaluateAll(links=>links.map(link=>link.href));
  assert.equal(yearIntroLinks.length,7);

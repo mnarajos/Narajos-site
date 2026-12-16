@@ -3728,3 +3728,25 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
   - The parts are numbered 1–3 rather than lettered, so marker A is not confused with the ammeter symbol.
   - The markers sit beside their components with no label line, because a thin line in a circuit diagram could be mistaken for a wire. `diagram-practice.js` now supports numbered keys and markers without lines ("bare" callouts).
 Follow-up: marker 3 (resistor) sits just above the resistor without touching it, and marker 2 sits just below the voltmeter, checked at 320 and 768 px.
+
+**Diagram-guide audit, A-level batch 1 (topics 2 and 3), 16 December 2026.** Automated checks on all 170 A-level catch-up lessons at 320–375 px found no overlapping or clipped figure text and no label lines ending in a dot. All 38 topic 2 figures and 71 topic 3 figures were then reviewed by eye at 360 px. Fixed:
+- *Sodium–glucose co-transport* (`catchup-exchange-figures.js`, `absorption/0`): the blood-side "Glucose" label sat on the carrier; the "Co-transporter" label line ended on the membrane beside the transporter. Both labels now sit clear, and the line ends on the transporter at a clear angle.
+- *Fluid-mosaic membrane* (`catchup-figures.js`): the carbohydrate-chain label line stopped short of the chain; it now touches it.
+- *Airways to the alveoli* (`catchup-exchange-extra-figures.js`): the "Bronchiole" label line was a short horizontal stub; the label now sits top right with a clear line to a bronchiole.
+- *A rolled leaf retains humid air* (`catchup-xerophyte-roll.js`): the "Waxy cuticle" line stopped short of the cuticle; it now touches it.
+- *Villi and microvilli* (`absorption/2`): "Blood capillaries" and "Lacteal" ran together, and the "Villus" line was a 9-unit stub. "Lacteal" now sits to the right with its own line, and "Villus" has a clear line to the outline.
+- *Calculate cardiac output*: "70 mL" overflowed the container; the container is wider.
+- *A simplified capillary model*: the re-entry arrowhead ran into "Venous"; both arrows now start or end at the capillary wall.
+
+Not changed, for a decision: 19 full-width A-level figures (for example "Inside a eukaryotic cell", "A bacterial cell", the respiration and photosynthesis pathways) keep a 455 px minimum width below 540 px, so on phones about a quarter of each figure starts off-screen and must be scrolled sideways.
+
+**Accuracy check against reference images, A-level topics 2 and 3, 16 December 2026.** Figures were compared with standard A-level reference diagrams found through Google Images (Save My Exams, MyEdSpace, Cognito, Wikipedia and others). Six were inaccurate and have been redrawn following `docs/diagram-standard.md` and `docs/diagram-making-guide.md`:
+- *Coronary blood supply*: the aorta was a hook plunging into the heart. It now arches up and out of the heart, and the left and right coronary arteries branch from its base and run over the outer surface. They are labelled from the person's left and right, which the caption explains.
+- *Tissue fluid and lymph* (used in four lessons): the lymphatic vessel was a flat bar. It now shows tissue cells bathed in tissue fluid and a blind-ended lymph capillary that drains the excess.
+- *Gas exchange in a leaf*: the palisade cells were a row of squares. The figure now has a cuticle, an upper epidermis, tall packed palisade cells with chloroplasts, spongy mesophyll with air spaces, and a lower epidermis with a stoma between guard cells. Each layer is labelled.
+- *Inside a eukaryotic cell* (wide and compact versions): the rough ER was separate lines below the nucleus. It is now curved, flattened sacs studded with ribosomes, wrapping round the nucleus and joined to the nuclear envelope.
+- *Preparing a cell fraction*: homogenisation was a V shape in a beaker. It is now a blender (homogeniser) jug with blades on a motor base.
+- *Structure of an artery*: the figure lacked the outer collagen layer. It now shows the endothelium, a thick elastic and smooth-muscle layer, and an outer collagen layer, with a wider lumen so its label fits.
+
+Checked and left unchanged: the virus receptor (the reference images also draw receptors as Y or cup shapes) and the HIV structure (it matches the reference images). All redrawn figures were rendered in their lessons at 360 px.
+Teacher review follow-up: the aorta is now drawn as a hollow vessel, with a wall outline and lumen, three branches from the arch and an open cut end, so it reads as a blood vessel. In both eukaryotic-cell figures, small vesicles now sit at the Golgi apparatus's trans face, the side away from the nucleus and rough ER. Every vesicle was checked to lie inside the cell, clear of the membrane; the compact figure's Golgi moved up to allow this.

@@ -135,13 +135,19 @@ Now: "Can one metal take another metal's place in a solution?" Fails comprehensi
 
 For each chosen question: change the lesson heading, add a closing step that asks the student to answer it (with a model answer for the teacher to approve), and make any small lesson change noted above. Every new line of teaching text is a draft for teacher review.
 
-## Pilot: point-by-point self-review at the plenary (16 December 2026)
+## Point-by-point self-review at the plenary (16 December 2026)
 
-Status: pilot, requested by the site owner on 16 December 2026 ("pilot it first"). It applies to Forces and Types of reaction only and is not a rule for other lessons until the owner has reviewed it.
+Status: decided by the site owner on 16 December 2026 for KS3, after a two-lesson pilot ("Yes roll out to others"). It is not yet a rule for other courses, and `docs/big-picture-question-standard.md` is unchanged.
 
-In these two lessons "Back to the big question" asks the pupil to write an answer, then shows the model answer as separate points with a tick box each, followed by the full model answer and "Finish self-review". The site reports only how many points the pupil ticked; it does not mark the answer. The answer and ticks are kept in the browser. The other KS3 lessons keep the single "Compare your answer" model.
+In all 22 engine lessons and the three hand-built pages (cells, gas pressure, adaptation), "Back to the big question" asks the pupil to write an answer, then shows the model answer as separate points with a tick box each, followed by the full model answer and "Finish self-review". The site reports only how many points the pupil ticked; it does not mark the answer. The answer and ticks are kept in the browser. The points live in `public/assets/ks3-lessons.js` (`bigPicturePoints`, `handBuiltBigQuestions`); each is one claim the lesson teaches. The owner reviewed all 25 sets.
 
-Draft points for the owner to check:
+During that review the owner reworded four questions. These supersede the wordings in the tables above:
 
-- **Forces** ("If gravity is pulling you down, why aren't you moving downwards?"): (1) The chair or floor pushes up on you. This push is the reaction force. (2) The push up is the same size as the pull of gravity down. (3) The forces are balanced, so the resultant force is zero and your movement does not change.
-- **Types of reaction** ("When steel rusts, does it get heavier or lighter?"): (1) The steel gets heavier. (2) Iron in the steel joins with oxygen from the air to make rust. (3) The extra mass comes from the oxygen. Mass is conserved.
+| Lesson | Question from 16 December 2026 |
+| --- | --- |
+| The Body | How does oxygen from one breath reach all the cells in your body? |
+| Energy transfers | Why do lamps warm up when they light up? |
+| Space | If the Sun is always shining, where does it go at night time? |
+| Separating Techniques | How can a filter stop sand but let salt through? |
+
+The Space question invites the idea that the Sun moves, so its model answer opens "The Sun stays where it is." It does not say Earth stays in the same position, because the lesson also teaches Earth's orbit. The Body lesson's text now says the blood carries oxygen "to cells all around the body, such as muscle cells", so the lesson answers the reworded question.
