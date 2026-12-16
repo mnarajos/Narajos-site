@@ -484,30 +484,32 @@ export function ionsInElectrolytes() {
     'Compare the ion types. In aqueous solutions, ions from water can also contribute to electrode products. The symbols do not show relative amounts.', 345);
 }
 function rulerControls() {
-  // Each trial shows a plain seated pupil (not a stick figure) with the forearm resting on a desk, so posture and
-  // hand position are visibly the same. The open finger and thumb sit either side of the ruler at its zero mark.
+  // Each trial shows a plain seated pupil (not a stick figure) with the forearm resting on a desk beside the ruler,
+  // so posture and hand position are visibly the same. The open finger and thumb sit either side of the ruler's zero.
   const top='#9bb7d4', topLine='#5f7fa3', legs='#5c6577', skin='#e3b58f', skinLine='#b8885f', hair='#4a3426', wood='#e6d7bb', woodLine='#9c8357';
-  const trial=x=>
-    '<path d="M'+(x+4)+' 96H'+(x+36)+'M'+(x+8)+' 96V58M'+(x+10)+' 96V122M'+(x+32)+' 96V122" fill="none" stroke="#8d969c" stroke-width="3" stroke-linecap="round"/>'+
-    '<rect x="'+(x+56)+'" y="92" width="52" height="6" rx="1" fill="'+wood+'" stroke="'+woodLine+'" stroke-width="1.5"/>'+line(x+62,98,x+62,122,woodLine,3)+
-    '<path d="M'+(x+18)+' 90H'+(x+44)+'V120" fill="none" stroke="'+legs+'" stroke-width="9" stroke-linejoin="round"/>'+
-    '<path d="M'+(x+38)+' 121h11" stroke="#2f2f33" stroke-width="5" stroke-linecap="round"/>'+
-    '<rect x="'+(x+12)+'" y="58" width="18" height="36" rx="7" fill="'+top+'" stroke="'+topLine+'" stroke-width="1.6"/>'+
-    '<path d="M'+(x+22)+' 64L'+(x+34)+' 86H'+(x+98)+'" fill="none" stroke="'+topLine+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<path d="M'+(x+22)+' 64L'+(x+34)+' 86H'+(x+88)+'" fill="none" stroke="'+top+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<path d="M'+(x+89)+' 86H'+(x+99)+'" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
-    '<path d="M'+(x+101)+' 83L'+(x+113)+' 79M'+(x+101)+' 89L'+(x+113)+' 93" stroke="'+skinLine+'" stroke-width="3.5" stroke-linecap="round"/>'+
-    '<rect x="'+(x+18)+'" y="49" width="7" height="10" fill="'+skin+'"/>'+
-    '<circle cx="'+(x+22)+'" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
-    '<path d="M'+(x+12)+' 42C'+(x+11)+' 30 '+(x+30)+' 28 '+(x+32)+' 40C'+(x+26)+' 34 '+(x+18)+' 35 '+(x+15)+' 46Z" fill="'+hair+'"/>'+
-    '<rect x="'+(x+115)+'" y="40" width="12" height="76" fill="#fff4d9" stroke="'+ink+'" stroke-width="1.8"/>'+
-    line(x+115,86,x+122,86,ink,2)+line(x+115,72,x+120,72,ink,1.5)+line(x+115,58,x+120,58,ink,1.5)+text(x+135,91,'0',ink,14);
-  const clock=(x,second)=>circle(x,171,17,'#edf4f2',teal,2)+line(x,171,x,158,teal,2)+line(x,171,x+(second?10:5),171+(second?6:-8),teal,2);
+  const pupil=
+    '<path d="M4 96H32M6 96V58M8 96V122M30 96V122" fill="none" stroke="#8d969c" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M16 92H40V120" fill="none" stroke="'+legs+'" stroke-width="9" stroke-linejoin="round"/><path d="M35 121h11" stroke="#2f2f33" stroke-width="5" stroke-linecap="round"/>'+
+    '<rect x="38" y="84" width="34" height="5" rx="1" fill="'+wood+'" stroke="'+woodLine+'" stroke-width="1.5"/>'+line(66,89,66,122,woodLine,3)+
+    '<rect x="10" y="58" width="18" height="36" rx="7" fill="'+top+'" stroke="'+topLine+'" stroke-width="1.6"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+topLine+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+top+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M55 80H61" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
+    '<path d="M63 77L71 73M63 83L71 87" stroke="'+skinLine+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<rect x="16" y="49" width="7" height="10" fill="'+skin+'"/>'+
+    '<circle cx="20" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
+    '<path d="M10 42C9 30 28 28 30 40C24 34 16 35 13 46Z" fill="'+hair+'"/>'+
+    '<rect x="72" y="34" width="10" height="78" fill="#fff4d9" stroke="'+ink+'" stroke-width="1.6"/>'+
+    line(72,80,78,80,ink,1.8)+line(72,66,76,66,ink,1.2)+line(72,52,76,52,ink,1.2)+line(72,38,76,38,ink,1.2)+
+    '<text x="88" y="84" fill="'+ink+'" font-size="11" font-weight="700" text-anchor="middle">0</text>';
+  const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>';
   return fig('Keep the ruler-drop start comparable',
-    'Two trials show the same seated posture: the forearm rests on the desk and the open finger and thumb sit either side of the ruler at its zero mark. Clock hands differ to represent varying the delay before release, rather than releasing at a predictable count. The clocks do not show measured times.',
-    text(80,22,'Trial 1',ink,15)+text(238,22,'Trial 2',ink,15)+trial(10)+trial(168)+
-    text(160,142,'Same starting position',ink,15)+clock(120,false)+clock(200,true)+text(160,222,'Vary release delay',teal,15),
-    'Compare posture and the starting gap, then vary the release delay so the catcher cannot anticipate it. Use practice trials before collecting results.',240);
+    'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the open finger and thumb sit either side of the ruler at its zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
+    text(78,20,'Trial 1',ink,15)+text(240,20,'Trial 2',ink,15)+trial(22)+trial(184)+
+    text(160,192,'Same starting position',ink,15)+
+    text(78,226,'Release at 2 s',teal,15)+text(240,226,'Release at 5 s',teal,15)+
+    text(160,260,'Vary the delay before release',ink,15),
+    'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',272);
 }
 function circuitMeters() {
   return fig('Measuring a component',
