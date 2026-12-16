@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   guidance-contract:
@@ -14,10 +15,20 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Test the evidence gate
         run: node scripts/check-guidance-contract-test.mjs
-      - name: Check entry points and PR evidence
+      - name: Read changed paths as data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api --paginate --slurp "repos/$GH_REPO/pulls/$PR_NUMBER/files" --jq '[.[][] | (.filename, .previous_filename) | select(type == "string")] | unique' > "$RUNNER_TEMP/guidance-files.json"
+      - name: Check scope, final-head evidence and preservation
+        env:
+          GUIDANCE_FILES_PATH: ${{ runner.temp }}/guidance-files.json
         run: node scripts/check-guidance-contract.mjs

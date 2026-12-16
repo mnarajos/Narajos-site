@@ -152,11 +152,17 @@ web chat without repository access cannot discover them automatically. Link this
 guide explicitly there. Existing sessions/branches must refresh current main and
 reread relevant guidance; a documentation merge does not refresh every chat.
 
-The PR template requests applicable rule IDs, decisions and verification evidence.
-The **Guidance contract** workflow checks the entry points, known IDs and a
-non-empty evidence structure. It does not certify that a model read or understood
-the standards or that its claims are true. Making that status a required merge
-check needs repository rules/branch protection; no such setting is asserted here.
+The PR template requests affected scope/types, applicable rule IDs, decisions and
+verification tied to the full reviewed head, distinguishing current and earlier
+checks. Navigation/control changes declare preservation evidence; content work
+distinguishes authorship, scientific review and journey verification. Safeguard
+changes identify their effect, reason and authorisation. See the checklist for the
+exact fields; a declared limitation is not proof of completed QA.
+The **Guidance contract** workflow checks entry points, known/type-relevant IDs,
+current PR head, changed-file scope and the required evidence sections. It does not certify that a model read or understood
+the standards or that its claims are true. The main-branch ruleset was verified on 16 December 2026 as active and requiring
+this status plus PR-based merging. This does not make declarations scientific proof
+or prevent authorised changes to the workflow itself.
 Do not replace scientific/editorial review and functional tests with this check.
 
 Activation order: merge the reviewed guidance/entry points/workflow first; then a
