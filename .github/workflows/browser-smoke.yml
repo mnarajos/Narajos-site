@@ -97,6 +97,7 @@ jobs:
       - name: Test A-level immunity accuracy and returns
         run: |
           node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-mixed-memory-return.mjs
           node scripts/check-alevel-support-layout.mjs
           node scripts/check-alevel-multi-hint-concealment.mjs
           node scripts/check-alevel-matching-hint-concealment.mjs

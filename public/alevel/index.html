@@ -1372,7 +1372,7 @@ DATA.a2={
    {"t":"sort","tier":"F","q":"Sort each statement about mitosis: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Spindle fibres attach to the centromeres",0],["Sister chromatids separate in anaphase",0],["Cells make proteins and organelles in interphase",0],["The cell cycle is the same as mitosis",1],["Chromosomes line up in homologous pairs in mitosis",1]],"why":"The cell cycle includes interphase as well as mitosis. Chromosomes line up individually at the equator in mitosis; homologous pairs line up in meiosis I.","alt":"a2-traps2-2","hintPrompt":"Distinguish the whole cell cycle from nuclear division. Compare the arrangement and movement of individual chromosomes with homologous pairs.","nomnem":true},
    {"t":"two","tier":"F","q":"The number of virus particles increases inside an infected host cell. Which explanation fits?","opts":["The host cell’s ribosomes and enzymes make viral parts, which assemble into new particles","The virus copies its genetic material and then divides by binary fission inside the cell"],"a":0,"q2":"What makes it the right explanation?","opts2":["Viruses are acellular, so they cannot divide; the host cell makes their parts","Binary fission only happens in eukaryotic cells, so viruses use mitosis instead","Viruses have their own ribosomes, so they make their own parts and then they divide"],"a2":0,"why":"Viruses are not cells. Their nucleic acid and proteins are made by the host cell and assembled into new particles.","fit":true,"nomnem":true,"hintPrompt":"Compare the machinery available in a viral particle with that in its host. What would be needed to make another particle?"},
    {"t":"two","tier":"F","q":"A student says a newly discovered bacterium must contain plasmids. Which explanation fits?","opts":["This is not certain: many bacteria have plasmids, but not all of them do","This is certain: every prokaryotic cell has plasmids as well as circular DNA"],"a":0,"q2":"What makes it the right explanation?","opts2":["Plasmids, capsules and flagella are found in some prokaryotes, not in every one","Plasmids are the only DNA in a prokaryotic cell, so every single cell must have them","All bacteria have plasmids, but archaea and some viruses do not have them"],"a2":0,"why":"Plasmids, capsules and flagella occur in some bacteria, but they are not present in every bacterial cell. A familiar diagram does not establish that every member has all the features shown.","fit":true,"nomnem":true,"hintPrompt":"Distinguish a feature that some members of a group have from one that every member must have. What evidence would justify “must”?"},
-   {"t":"two","tier":"F","q":"Which explanation describes how immune memory can give a faster response to a second exposure to the same antigen?","opts":["Memory B cells rapidly form plasma cells that release matching antibodies","The antigen directly changes all lymphocytes to make the same antibody"],"a":0,"q2":"What makes it the right explanation?","opts2":["Memory B cells can rapidly form cells that make antibodies for that antigen","Antibodies always persist unchanged for life, so there can be no new response","Memory cells directly digest the pathogen, without producing other cells"],"a2":0,"why":"Memory B cells can respond rapidly to the same antigen and form plasma cells that secrete antibodies. Pre-existing antibodies can also contribute to protection, and their levels vary.","fit":true,"nomnem":true,"hintPrompt":"Distinguish recognising the antigen from making and releasing antibodies. Which steps would already be prepared after the first exposure?"}
+   {"t":"two","tier":"F","q":"Which explanation describes how immune memory can give a faster response to a second exposure to the same antigen?","opts":["Memory B cells rapidly form plasma cells that release matching antibodies","The antigen directly changes all lymphocytes to make the same antibody"],"a":0,"q2":"What makes it the right explanation?","opts2":["Memory B cells can rapidly form cells that make antibodies for that antigen","Antibodies always persist unchanged for life, so there can be no new response","Memory cells directly digest the pathogen, without producing other cells"],"a2":0,"why":"Memory B cells can respond rapidly to the same antigen and form plasma cells that secrete antibodies. Pre-existing antibodies can also contribute to protection, and their levels vary.","fit":true,"nomnem":true,"hintPrompt":"Distinguish recognising the antigen from making and releasing antibodies. Which steps would already be prepared after the first exposure?","teaching":"#immunity-humoral?route=learn&task=learn-memory"}
   ]},
 
  {id:"ctx2",title:"Unfamiliar contexts: cells",spec:"3.2",needs:["active","humoral"],key:["Find the familiar idea underneath the new context: <b>membrane transport</b>, <b>organelle function</b>, <b>cell recognition</b> or the <b>immune response</b>.","If one step of a process is blocked, follow the chain: what stops, and what happens <b>next</b> because of it?","<b>Co-transport</b> of glucose depends on a sodium ion gradient, which is kept by the <b>active transport</b> of sodium ions out of the cell.","Viruses enter cells when their <b>attachment proteins</b> bind to complementary receptor proteins on the cell.","Water moves by osmosis from a less negative to a more negative water potential."],gate:"Every answer still uses Topic 2 ideas – the context is new, the biology is not.",st:5,tier:"H",
@@ -7163,7 +7163,7 @@ function showTopicDevelopment(t,c,mode,focus){
  render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · '+esc(DATA[t].code)+'</p>'+
   topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
-function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a2"&&L.c&&L.c.id==="traps2")||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
 function showTopic(t,focus,paper){
  L=null;var T=DATA[t];window._tc=t;
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
@@ -7532,7 +7532,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   if(!suspendedA1Lesson)c.qs.forEach(function(q){
    if(q.taskLabel)h+='<p><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'?task='+encodeURIComponent(q.task)+'">'+esc(q.taskLabel)+'</a></p>';
   });
-  if(suspendedA1Lesson&&(suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id||suspendedA1Lesson.lesson==="lesson-"+t+"-"+c.id||(t==='a2'&&c.id==='hiv'&&/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(suspendedA1Lesson.lesson)&&/^immunity-/.test(suspendedA1Lesson.teaching))))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
+  if(suspendedA1Lesson&&(mixedMemoryTeachingReturn(suspendedA1Lesson,"catchup-"+t+"-"+c.id)||suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id||suspendedA1Lesson.lesson==="lesson-"+t+"-"+c.id||(t==='a2'&&c.id==='hiv'&&/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(suspendedA1Lesson.lesson)&&/^immunity-/.test(suspendedA1Lesson.teaching))))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  }
  if(!mapped&&!returnRoute&&suspendedA1Lesson&&suspendedA1Lesson.teaching==='catchup-'+t+'-'+c.id&&!(t==='a2'&&c.id==='osmosis')&&!isPlantConcept(t,c))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  if(t==='a2'&&c.id==='osmosis'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-osmosis')h+='<p><a href="#lesson-a2-osmosis">Return to your question</a></p>';
@@ -8608,7 +8608,7 @@ function showPolymerEvidence(concept,params,focus){
 function showImmunityLearning(concept,params,focus){
  L=null;window._tc="a2";
  var c=DATA.a2.byId[concept],route=params.get("route")==="challenge"?"challenge":"learn";
- var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a2-"+concept;
+ var returning=suspendedA1Lesson&&(suspendedA1Lesson.lesson==="lesson-a2-"+concept||mixedMemoryTeachingReturn(suspendedA1Lesson,"immunity-"+concept));
  render('<p class="crumb"><a href="#topic-a2">← Topic 2: Cells</a></p><h1 id="immunity-heading">'+esc(c.title)+'</h1><p class="spec">AQA AS and A-level Biology · Specific responses and antibody evidence · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'')+'<div id="immunity-pilot"></div><p><a href="#catchup-a2-'+concept+'">Review '+esc(c.title)+' key ideas</a> · <a href="/alevel/independent-practice/immunity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$("#immunity-pilot");
  leaveOsmosisPilot=window.ALevelImmunityLearning.mount(host,{concept:concept,route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
@@ -8712,8 +8712,14 @@ function resumeNestedPractice(work){
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  if(history.state&&history.state.kg){NAVG.on=true;NAVG.h=location.hash;}else guardOn();
 }
+// The mixed-memory question teaches through the existing humoral lesson and its recap.
+function mixedMemoryTeachingReturn(saved,hash){
+ return !!(saved&&saved.lesson==="lesson-a2-traps2"&&/^immunity-humoral(?:\?|$)/.test(saved.teaching)&&
+   (/^immunity-humoral(?:\?|$)/.test(hash)||hash==="catchup-a2-humoral"));
+}
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
+ if(lesson.t==="a2"&&lesson.c.id==="traps2"&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  var concept=lesson.t+"-"+lesson.c.id;
@@ -8753,6 +8759,7 @@ function isLessonTeachingRoute(lesson,hash){
 }
 function suspendedPracticalMatches(saved,hash){
  if(!saved)return false;
+ if(mixedMemoryTeachingReturn(saved,hash))return true;
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
