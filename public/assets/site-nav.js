@@ -45,7 +45,7 @@
    </div>
   </details>
   <details class="teacher-menu"><summary>Teaching Tools</summary>
-   <div class="site-dropdown"><a href="/teacher/">Retrieval Questions</a><a href="/teaching/focused-writing/">Science writing practice</a></div></details>`;
+   <div class="site-dropdown"><a href="/teacher/">Retrieval questions</a><a href="/teaching/focused-writing/">Science writing practice</a></div></details>`;
  header.append(nav);
  if(location.pathname.indexOf("/ks3/")===0&&!header.querySelector(".header-dictionary")){
   var dict=document.createElement("a");
