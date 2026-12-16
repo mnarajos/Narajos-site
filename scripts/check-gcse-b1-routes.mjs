@@ -186,11 +186,7 @@ try {
   const activeFeedback=await page.locator('#fb').innerText();
   await page.getByRole('button',{name:'Reteach: Active transport'}).press('Enter');
   const earlierFrame=page.frameLocator('#gcse-learn-dialog iframe');
-  await earlierFrame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
-  await earlierFrame.getByRole('link',{name:'Osmosis and partially permeable membranes'}).press('Enter');
-  await earlierFrame.getByRole('heading',{name:'Osmosis',exact:true}).waitFor();
-  await page.getByRole('heading',{name:/(^|\. )Learn: Osmosis$/}).waitFor();
-  assert.equal(await page.locator('#gcse-learn-dialog iframe').getAttribute('title'),'Learn: Osmosis');
+  await earlierFrame.getByRole('heading',{name:'Active transport',exact:true}).waitFor();
   assert.equal(await earlierFrame.locator('form#qf').count(),0,'Earlier idea does not open GCSE inside GCSE');
   await earlierFrame.locator('a[href="/gcse/"]').first().evaluate(link => link.click());
   assert(await page.locator('#gcse-learn-warning').isVisible(),'A GCSE navigation asks before leaving the saved question');

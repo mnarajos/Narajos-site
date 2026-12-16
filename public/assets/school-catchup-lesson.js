@@ -57,6 +57,14 @@ function routeHref(mode) {
   return target.pathname + target.search;
 }
 
+function keyIdea(text) {
+  const paragraph = document.createElement("p");
+  const label = document.createElement("strong");
+  label.textContent = "Key idea: ";
+  paragraph.append(label, text);
+  return paragraph;
+}
+
 function textElement(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -366,14 +374,9 @@ function loadLesson() {
   const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting", "gas-exchange"];
   title.textContent = senior ? "Lesson notes" : lesson.hook;
   if (!senior) title.className = "school-opening-hook";
-  const notice = document.createElement("p");
-  notice.className = "ks3-instruction";
-  const noticeLabel = document.createElement("strong");
-  noticeLabel.textContent = "Start here: ";
-  notice.append(noticeLabel, lesson.notice);
   const idea = document.createElement("p");
   const label = document.createElement("strong");
-  label.textContent = "The key idea. ";
+  label.textContent = "Key idea: ";
   idea.append(label, lesson.idea);
   // A streamlined lesson (Enzymes is the sample) opens with the title and the
   // picture, then the key idea once. It has no "Start here" line and no Take
@@ -384,7 +387,7 @@ function loadLesson() {
   const sectioned = Boolean(lesson.sectioned);
   if (streamlined) model.append(title);
   else {
-    model.append(title, notice);
+    model.append(title);
     const takeHome = schoolTakeHomeBox(id);
     if (takeHome) model.append(takeHome);
     if (!senior) model.append(idea);
@@ -441,30 +444,6 @@ function loadLesson() {
   if (senior) model.append(idea);
   const supplemental = senior ? null : year9OpeningSupplement(id);
   if (supplemental) model.append(supplemental);
-  const earlier = lesson.earlier ? [lesson.earlier[0], "/science-catch-up/lesson/?topic=" + lesson.earlier[1]] : {
-    osmosis: ["States of matter", "/ks3/lesson/?topic=states-of-matter&guided=1"],
-    "active-transport": ["Osmosis and partially permeable membranes", "/science-catch-up/lesson/?topic=osmosis"],
-    "gas-exchange": ["How blood carries oxygen to the muscles", "/ks3/lesson/?topic=the-body&guided=1"],
-    "ionic-conduction": ["Atomic number, isotopes and ions", "/science-catch-up/lesson/?topic=atomic-number"]
-  }[id];
-  if (earlier) {
-    const prerequisite = document.createElement("details");
-    const summary = document.createElement("summary");
-    const link = document.createElement("a");
-    summary.textContent = "Revisit an earlier idea";
-    link.textContent = earlier[0];
-    const earlierUrl = new URL(earlier[1], location.origin);
-    // Keep the suspended GCSE question reachable in the outer dialog while
-    // moving between related catch-up lessons inside it.
-    if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
-      earlierUrl.searchParams.set("from", "gcse");
-      if (params.has("tier")) earlierUrl.searchParams.set("tier", params.get("tier"));
-      if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
-    }
-    link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
-    prerequisite.append(summary, link);
-    model.append(prerequisite);
-  }
   let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
@@ -519,6 +498,14 @@ function loadLesson() {
     revise.searchParams.set("route", "revise");
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
+  }
+  if (!questionReturn && !gcseContext) {
+    const siblings = Object.keys(year9).filter(key => year9[key].code === lesson.code);
+    const at = siblings.indexOf(id);
+    const link = (key, label) => ({label, href: "/science-catch-up/lesson/?topic=" + key});
+    completion = [...(completion || (lesson.code ? [{label: "Revise " + lesson.code, href: "/gcse/#topic-" + lesson.code.toLowerCase()}] : [])),
+      ...(at > 0 ? [link(siblings[at - 1], "Previous: " + year9[siblings[at - 1]].title)] : []),
+      ...(at >= 0 && at < siblings.length - 1 ? [link(siblings[at + 1], "Next: " + year9[siblings[at + 1]].title)] : [])];
   }
   addStepAnimations(lesson, id);
   const journey = {...lesson, id, completion};

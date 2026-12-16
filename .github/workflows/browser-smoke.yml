@@ -409,6 +409,8 @@ jobs:
           # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
+      - name: Test retrieval quiz sources and saved sets
+        run: node scripts/check-focused-progression.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
       - name: Test A-level carbohydrate hints

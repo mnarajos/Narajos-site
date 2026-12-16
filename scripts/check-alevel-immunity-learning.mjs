@@ -143,7 +143,7 @@ try {
         await page.locator('#act').press('Enter');
         const feedback=await page.locator('#fb').innerText();
         await page.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
-        await pilot.getByRole('heading',{name:'A changed antigen'}).waitFor();
+        await pilot.getByRole('heading',{name:{cellmed:'Which cell is attacked?',humoral:'Different antibodies',vaccines:'What does the vaccine contain?'}[concept]}).waitFor();
         await page.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
         assert.equal(await page.locator('#qf legend').first().innerText(),prompt);
         assert.equal(await page.locator('#qf input[type=radio]:checked').inputValue(),selected,`${concept} answer restored`);
@@ -165,10 +165,10 @@ try {
       assert(await choice.isChecked(),'indirect ELISA response restored');
       assert.equal(await page.locator('#fb').innerText(),elisaFeedback,'indirect ELISA feedback restored');
 
-      await page.goto(app+'#immunity-vaccines?route=challenge&task=challenge-vaccines');
+      await page.goto(app+'#immunity-hiv?route=challenge&task=challenge-vaccines');
       await loadFont(page);
       assert.match(await pilot.innerText(),/simulated vaccines/i);
-      assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-vaccines');
+      assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-hiv');
       const counts=await pilot.locator('.immunity-table tbody tr').nth(1).locator('td').allInnerTexts();
       const rates=counts.map(value=>{const m=/^(\d+) of (\d+)$/.exec(value);assert(m);return Number(m[1])/Number(m[2])*100;});
       assert.deepEqual(rates,[6,4],'infection rates agree with the displayed dataset');
@@ -192,11 +192,11 @@ try {
       assert.match(await pilot.locator('textarea').inputValue(),/A: 6%/,'route switch restores draft');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/has not marked your writing/i,'route switch restores review');
 
-      await page.goto(app+'#immunity-humoral?route=challenge&task=challenge-change');
+      await page.goto(app+'#immunity-hiv?route=challenge&task=challenge-change');
       await pilot.locator('textarea').fill('The changed binding site may fit less well; other responses may still contribute.');
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/other immune responses may still contribute/i);
-      await page.goto(app+'#immunity-humoral?route=challenge&task=challenge-control');
+      await page.goto(app+'#immunity-hiv?route=challenge&task=challenge-control');
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
       assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
@@ -211,15 +211,39 @@ try {
       await pilot.getByRole('radio',{name:/Investigate the unexpected control signal/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/unbound enzyme-linked antibody/i);
-      await page.goto(app+'#immunity-humoral?route=challenge&task=challenge-signal');
+      await page.goto(app+'#immunity-hiv?route=challenge&task=challenge-signal');
       await pilot.locator('textarea').fill('X has a stronger signal, but exact concentration and clinical protection are not established.');
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/without appropriate calibration.*exact antibody concentration/is);
       assert.match(await pilot.locator('.osm-feedback').innerText(),/does not establish.*ill or transmit/is);
-      for(const [concept,heading] of [['cellmed','A changed antigen'],['humoral','A changed antigen'],['vaccines','A changed antigen']]){
+      // Each lesson has its own Challenge, using only that lesson and earlier ones.
+      const sets=await page.evaluate(()=>Object.fromEntries(Object.entries(window.ALevelImmunityLearning.challengeSets).map(([c,t])=>[c,Object.values(t).map(x=>({kind:x.kind,text:[x.title,x.intro,x.prompt,(x.choices||[]).map(y=>y[1]).join(' '),x.model].join(' ')}))])));
+      assert.deepEqual(Object.fromEntries(Object.entries(sets).map(([c,t])=>[c,t.length])),{cellmed:8,humoral:8,vaccines:7});
+      for(const [concept,tasks] of Object.entries(sets)){
+        assert.equal(tasks[0].kind,'choice',`${concept} starts with an accessible choice question`);
+        assert(tasks.some(x=>x.kind==='number')&&tasks.some(x=>x.kind==='written'),`${concept} mixes formats`);
+      }
+      assert(sets.cellmed.every(x=>!/memory cell|ELISA|vaccin|secondary response/i.test(x.text)),'T-cell Challenge uses no later content');
+      assert(sets.humoral.every(x=>!/ELISA|vaccin|herd|passive/i.test(x.text)),'B-cell Challenge uses no later content');
+      for(const [concept,heading] of [['cellmed','Which cell is attacked?'],['humoral','Different antibodies'],['vaccines','What does the vaccine contain?']]){
         await page.goto(app+`#challenge-a2-${concept}`);
         await pilot.getByRole('heading',{name:heading}).waitFor();
+        assert.equal(await pilot.locator('.osm-eyebrow').innerText(),`Challenge · 1 of ${sets[concept].length}`);
+        await audit(page,'#immunity-pilot',`${concept} Challenge ${width}`);
       }
+      await page.goto(app+'#immunity-cellmed?route=challenge&task=cm-rounds');
+      await pilot.locator('#osmosis-answer').fill('6');
+      await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+      assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
+      await page.goto(app+'#immunity-vaccines?route=challenge&task=va-herdcalc');
+      await pilot.locator('#osmosis-answer').fill('97.5');
+      await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+      assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
+      await page.goto(app+'#immunity-humoral?route=challenge&task=hu-explain');
+      await pilot.locator('textarea').fill('Memory cells divide rapidly into plasma cells.');
+      await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
+      assert.equal(await pilot.locator('.osm-feedback .osm-criteria li').count(),3,'mark points listed one at a time');
+      await assertTable(page,'.immunity-table th,.immunity-table td');
 
       await page.goto(base+'/alevel/independent-practice/immunity-evidence/');
       await loadFont(page);
