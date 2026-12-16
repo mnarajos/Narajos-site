@@ -101,7 +101,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"What’s the best way to set up a science experiment?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
@@ -1577,7 +1577,8 @@ try{
   const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  // Forces and Types of Reaction each have one extra check for their Big Picture Question.
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
