@@ -6,11 +6,65 @@ const lesson = (id, unit, title, visual, notice, explain, questions, transfer, m
   id, unit, title, visual, notice, explain, questions, transfer, model, related
 });
 
+// Model answers to each lesson's Big Picture Question (its title), shown in the closing step
+// "Back to the big question". Drafts for teacher review. See docs/big-picture-question-standard.md.
+export const bigPictureAnswers = {
+  "fair-tests": "Change one thing on purpose and measure one result. Keep everything else that could affect the result the same. Repeat to check that the readings are similar.",
+  "states-of-matter": "The energy the ice takes in is used to overcome the attractions between its particles. It does not make them move faster, so the temperature stays the same until the ice has melted.",
+  "atoms-and-compounds": "Pure water is one substance. Every group of atoms in it is the same compound. Air is several different substances mixed together, so it is always a mixture.",
+  "forces": "The chair or floor pushes up on you as hard as gravity pulls you down. The forces are balanced, so the resultant force is zero and your movement does not change.",
+  "the-body": "Oxygen passes from the air sacs in your lungs into the blood by diffusion. The blood carries it to the muscle cells in your feet, which use it in aerobic respiration.",
+  "energy-transfers": "The lamp transfers energy by light, which is useful, and by heating. The energy transferred by heating warms the lamp and spreads into the surroundings.",
+  "reproduction": "Pollen is moved to a stigma. This is pollination. Then the nuclei of a male and a female sex cell join inside an ovule. This is fertilisation, and the ovule can form a seed.",
+  "acids-and-alkalis": "Toothpaste is a weak alkali. It neutralises acid on your teeth, which raises the pH towards 7.",
+  "chemical-reactions": "Heavier. Iron in the steel joins with oxygen from the air to make rust, so the rusty steel contains extra atoms. Mass is conserved. The extra mass came from the oxygen.",
+  "light-and-sound": "Light travels much faster through air than sound does, so the light from the lightning reaches you first.",
+  "space": "Earth spins about once every 24 hours. It is night where you live when your side of Earth faces away from the Sun.",
+  "health-and-lifestyle": "Digestion breaks the protein into smaller molecules. These are absorbed through the wall of the small intestine into the blood, which carries them to cells. Cells use them as building blocks for growth and repair.",
+  "periodic-table": "Look at its group in the periodic table. Elements in the same group often have similar chemical properties, so an element is likely to react like the others in its group.",
+  "separating-techniques": "Sand is insoluble, so it stays as solid grains that the filter paper traps. The salt has dissolved in the water, so it passes through with the water.",
+  "work-done": "A push transfers energy when it moves an object in the direction of the push. The energy transferred is the work done, which is force multiplied by distance.",
+  "respiration": "The cells of a seed need energy to grow. They use oxygen in aerobic respiration to transfer that energy. Respiration happens in cells, so leaves are not needed for it.",
+  "earth-structure": "Often, yes. Grains pressed and cemented together point to sedimentary rock. Crystals that grew as molten rock cooled point to igneous rock. Layers alone can mislead, so look at the grains or crystals and how they fit together.",
+  "photosynthesis": "A plant makes its own food. Photosynthesis uses energy transferred by light to make glucose from carbon dioxide and water.",
+  "electricity": "A current is a flow of charge. A cell can drive it only around a complete circuit. A gap anywhere in a single loop stops it.",
+  "metals": "No. Some metals are more reactive than others. A more reactive metal, such as iron, can displace a less reactive metal, such as copper, from its compound in solution.",
+  "journey-speed": "Yes. Average speed is distance divided by time, so a shorter journey is faster if it takes much less time. For example, 10 m in 2 s is 5 m/s, but 20 m in 10 s is 2 m/s.",
+  "balanced-moments": "The lighter pupil sits further from the pivot. The seesaw balances when the two moments are equal, and a moment is force multiplied by distance from the pivot."
+};
+
+// Extra teaching a lesson needs so that it can answer its Big Picture Question.
+// "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
+// Drafts for teacher review. See docs/big-picture-question-standard.md.
+export const bigPictureSteps = {
+  forces: {
+    place: "opening",
+    heading: "Sitting still",
+    figure: "sitting-still",
+    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the chair pushes up on you just as hard. This push is called the reaction force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
+    check: check("A book rests on a table. Gravity pulls it down with 5 N. How big is the push from the table?", "5 N upwards", "The book is not moving, so the forces on it are balanced. The table pushes up as hard as gravity pulls down.", [
+      ["0 N, because the book is not moving", "A still object can have forces on it. Here the two forces are balanced."],
+      ["More than 5 N, to hold the book up", "A bigger upward force would make the book start to move upwards."]
+    ]),
+    bridge: "Can something be moving even when all the forces on it are balanced?"
+  },
+  "chemical-reactions": {
+    place: "closing",
+    heading: "When steel rusts",
+    table: { caption: "Mass of a steel nail left in damp air (no rust has flaked off)", headers: ["Before rusting", "After rusting"], rows: [["10.0 g", "10.4 g"]] },
+    text: "Rusting is a chemical reaction too. Iron in the steel joins with oxygen from the air to make rust. The rust contains the iron atoms and the oxygen atoms that joined them, so the rusty nail has more mass than the clean nail had. Mass is still conserved. The mass of the rust equals the mass of the iron plus the mass of the oxygen that joined it.",
+    check: check("A steel nail rusts in damp air. No rust flakes off. Why does the reading on the balance go up?", "Oxygen from the air has joined the iron.", "The oxygen atoms are now part of the rust on the nail, so they are on the balance too.", [
+      ["The reaction made new atoms.", "A chemical reaction rearranges atoms. It does not make new ones."],
+      ["Rust is heavier than air.", "The reading goes up because atoms from the air are now part of the nail."]
+    ])
+  }
+};
+
 export const rampAngleQuestion = "How does ramp angle affect the distance a toy car rolls after it leaves the ramp?";
 
 export const curriculum = {
   7: [
-    lesson("fair-tests", "Science Skills", "How do we plan experiments scientifically?",
+    lesson("fair-tests", "Science Skills", "What’s the best way to set up a science experiment?",
       { caption: "Example results from the ramp model", headers: ["Setting or result", "Run A", "Run B"],
         rows: [["Ramp angle", "10° (shallow)", "30° (steep)"], ["Toy and load", "Car, unloaded", "Car, unloaded"],
           ["Ramp surface", "Smooth plastic", "Smooth plastic"], ["Release point", "Near the top", "Near the top"],
@@ -19,7 +73,7 @@ export const curriculum = {
       ["Change the ramp angle on purpose. The factor you change is the [independent variable].",
        "Measure how far the toy rolls from the foot of the ramp to where it stops. The result you measure is the [dependent variable].",
        "Keep other factors that could affect the result the same. These are [control variables|control variable]. Use the same toy and load, the same ramp surface and the same release point. Let go without pushing.",
-       "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
+       "Repeat each setup and compare the readings. If the same method gives similar readings, the measurement is repeatable. A clear method helps: use the foot of the ramp as 0 cm each time, so that someone else can repeat your test. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
       [
         check(rampAngleQuestion + " Which condition should change?", "The ramp angle", "Change the angle to answer this question. Keep the toy, load, ramp surface, and release point the same.", [
           ["The toy used", "Changing the toy could change the distance. Use the same one for both runs."],
@@ -32,6 +86,10 @@ export const curriculum = {
         check("A pupil starts the toy near the top on the shallow ramp and halfway up on the steep ramp. What should they change to make this a fair test of angle?", "Start the toy at the same release point in both runs", "Then ramp angle is the only setting deliberately changed. Starting lower down can also change the distance.", [
           ["Use the same angle for both runs", "Keep two different angles because angle is the factor being tested."],
           ["Repeat each setup with the current release points", "Repeats help you check consistency. Both angle and release point would still differ."]
+        ]),
+        check("A pupil rolls the same toy down the same ramp three times from the same release point. The distances are 62 cm, 63 cm and 61 cm. What do these readings show?", "The readings are similar, so the measurement is repeatable", "Similar readings from repeated runs of the same setup show that the measurement is repeatable.", [
+          ["The ramp angle has no effect on the distance", "The angle was not changed in these runs, so they cannot show its effect."],
+          ["The readings must be wrong because they are not exactly the same", "Small differences between repeat readings are normal. Similar readings are what a repeatable measurement looks like."]
         ])
       ],
       "How does water temperature affect how long sugar takes to dissolve? Plan two runs. Say what you would change, what you would measure and two things you would keep the same. Explain why one of your controls matters.",
@@ -60,11 +118,11 @@ export const curriculum = {
       ],
       "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
       "The energy helps overcome attractions between its particles so they can move past one another. Their average kinetic energy does not increase during melting, so the temperature stays steady."),
-    lesson("atoms-and-compounds", "Atoms, Elements, and Compounds", "Can two joined atoms still be part of an element?",
+    lesson("atoms-and-compounds", "Atoms, Elements, and Compounds", "Why can water be pure, but air is always a mixture?",
       { type: "molecules", caption: "Three samples shown as particles", panels: [{ label: "Sample A", groups: ["aa", "aa", "aa"] }, { label: "Sample B", groups: ["ab", "ab", "ab"] }, { label: "Sample C", groups: ["aa", "ab", "aa"] }] },
       "The letters X and Y stand for different types of atom. Joined circles are bonded atoms. Find the sample with both types of atom in every group.",
       ["Use the letter in each circle to identify the type of [atom]. An [element] has one type of atom. Two atoms of that type can still be joined together.",
-       "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. Compare groups of circles to see whether the sample contains one substance or more."],
+       "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. In science, pure means one substance only. Pure water is a compound. Air is a mixture of several substances. Compare groups of circles to see whether the sample contains one substance or more."],
       [
         check("What is sample A?", "An element", "All its atoms are one type, even though they are joined in pairs.", [
           ["A compound", "A compound contains different types of atom bonded together. All the atoms in A are the same type."],
@@ -77,7 +135,7 @@ export const curriculum = {
       ],
       "One sample contains only identical groups. Every group has three atoms of one type bonded to one atom of another type. Is it an element, compound, or mixture? Explain.",
       "It is a compound. Different types of atom are chemically bonded in each group, and the sample contains only that substance."),
-    lesson("forces", "Forces", "Can a cyclist keep moving when the forces balance?",
+    lesson("forces", "Forces", "If gravity is pulling you down, why aren’t you moving downwards?",
       { type: "forces", caption: "Two horizontal forces on a moving cyclist", left: "40 N backwards", right: "40 N forwards" },
       "Look at the arrows on the cyclist. Compare their sizes and directions.",
       ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero.",
@@ -128,7 +186,7 @@ export const curriculum = {
       ],
       "Another lamp transfers 4 J by light and 6 J by heating for the same 10 J input. Which lamp is more efficient at lighting the room? Explain.",
       "The second lamp transfers 4 J usefully instead of 3 J, with the same input. A greater fraction of its input is useful, so it is more efficient."),
-    lesson("reproduction", "Human and Plant Reproduction", "Does a flower get fertilised as soon as pollen lands on its stigma?",
+    lesson("reproduction", "Human and Plant Reproduction", "How do plants make seeds?",
       { type: "flow", caption: "A flowering plant forms seeds", panels: ["Pollen reaches a stigma", "A male sex cell reaches an ovule", "Sex cells join", "A seed develops"] },
       "Follow the pollen from the anther to the stigma.",
       ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen.",
@@ -145,11 +203,11 @@ export const curriculum = {
       ],
       "A pollen grain lands on a stigma. Its tube stops before reaching the ovule. Explain why this pollen grain cannot lead to a seed.",
       "Pollination has happened. The male nucleus cannot reach the egg cell in the ovule, so fertilisation cannot happen and the ovule cannot form a seed by this route."),
-    lesson("acids-and-alkalis", "Acids and Alkalis", "If a liquid goes from pH 3 to pH 5, has it stopped being acidic?",
+    lesson("acids-and-alkalis", "Acids and Alkalis", "How does toothpaste protect your teeth from acid?",
       { type: "ph", caption: "Universal indicator readings for three solutions", panels: [{ label: "A", value: 3 }, { label: "B", value: 7 }, { label: "C", value: 10 }] },
       "Find the pH 7 solution. Then find the one with the lowest pH.",
       ["Use [pH|ph] to describe a solution. At room temperature, below 7 is acidic, 7 is neutral, and above 7 is alkaline. [Universal indicator] changes colour across the scale.",
-       "Adding an alkali to an acid can raise its pH. The reaction is called [neutralisation]. Use the final pH to decide whether the solution is still acidic, neutral, or now alkaline."],
+       "Adding an alkali to an acid can raise its pH. The reaction is called [neutralisation]. Toothpaste is a weak alkali, so it can neutralise acid on your teeth. Use the final pH to decide whether the solution is still acidic, neutral, or now alkaline."],
       [
         check("Which sample is alkaline?", "C, pH 10", "Alkaline solutions have a pH above 7.", [
           ["A, pH 3", "A pH of 3 is below 7, so A is acidic."],
@@ -162,7 +220,7 @@ export const curriculum = {
       ],
       "Two pupils start with identical acidic solutions. Both add the same alkali. One finishes at pH 7 and the other at pH 9. Explain why the second result can happen.",
       "The second pupil may have added alkali in excess, after there was enough to neutralise the acid. The solution is then alkaline."),
-    lesson("chemical-reactions", "Types of Reaction", "Why might a fizzing reaction seem to lose mass?",
+    lesson("chemical-reactions", "Types of Reaction", "When steel rusts, does it get heavier or lighter?",
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
       "Read the balance before and after the reaction in the sealed flask.",
       ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed.",
@@ -215,7 +273,7 @@ export const curriculum = {
       "The opposite side faces away from the Sun. Earth blocks the light, so that side is experiencing night.")
   ],
   8: [
-    lesson("health-and-lifestyle", "Health and Lifestyle", "How do we gain nutrition from food?",
+    lesson("health-and-lifestyle", "Health and Lifestyle", "How does the protein in your lunch end up building the muscles in your body?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the three foods and the nutrients each one contains.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
@@ -243,7 +301,7 @@ export const curriculum = {
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
       "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. Digestion breaks protein into smaller molecules which are absorbed into the blood and carried to cells. A wider selection of foods adds nutrients.",
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
-    lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
+    lesson("periodic-table", "The Periodic Table", "How can we predict how elements will react?",
       { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Find neon. Then find the other elements in the same column.",
       ["Elements are ordered by atomic number. A horizontal row is a period. A vertical column is a [group]. Elements in a group often have similar [chemical properties].",
@@ -285,7 +343,7 @@ export const curriculum = {
       ],
       "You have a mixture of sand and sugar. Describe how to recover both solids using water, a filter and evaporation.",
       "Dissolve the sugar in water. Filter the mixture to collect the sand in the paper. Gently evaporate some water from the sugar solution and allow crystals to form."),
-    lesson("work-done", "Energy", "If you push two trolleys equally hard, do you always transfer the same energy?",
+    lesson("work-done", "Energy", "How can a push transfer energy?",
       { type: "bars", caption: "Same 10 N push in the direction of movement on two trolleys", max: 4, bars: [["Trolley A moved", 2, "m"], ["Trolley B moved", 4, "m"]] },
       "Compare how far each trolley moves. Check the size of each push.",
       ["A push or pull transfers energy when it moves an object in the direction of the force. The energy transferred is called [work done].",
@@ -340,7 +398,7 @@ export const curriculum = {
       ],
       "Two samples both have bands. In one, the bands contain rounded grains cemented together. In the other, the bands are made of interlocking crystals. Which do you have stronger evidence for calling sedimentary? Explain.",
       "The rounded, cemented grains are stronger evidence for sedimentary rock. Grains settle in layers and can become compacted and cemented. The bands of interlocking crystals need a different explanation or more evidence."),
-    lesson("photosynthesis", "Photosynthesis", "Can a plant make glucose in the dark if it has plenty of water?",
+    lesson("photosynthesis", "Photosynthesis", "Where does a plant get its food if it never eats?",
       { type: "flow", caption: "A leaf exposed to light", panels: ["Carbon dioxide + water", "Leaf in light", "Glucose + oxygen"] },
       "Find the arrows for what goes into the leaf and what comes out.",
       ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen.",
@@ -357,7 +415,7 @@ export const curriculum = {
       ],
       "A plant has plenty of water and carbon dioxide but is kept in darkness. Explain what happens to photosynthesis and what its cells can still do.",
       "Photosynthesis stops without light to supply energy. Cells can still respire using stored sugars while they have fuel and, for aerobic respiration, oxygen."),
-    lesson("electricity", "Electricity and Electromagnetism", "Can a break anywhere in the loop put the lamp out?",
+    lesson("electricity", "Electricity and Electromagnetism", "How do electrical currents flow?",
       { type: "circuits", caption: "Two circuits with the same lamp and cell" },
       "Trace each wire from one end of the cell to the other. Then press “Close switch in circuit A”.",
       ["An [electric current] is a flow of charge. A working electrical cell can drive a current around a [complete circuit].",
@@ -374,7 +432,7 @@ export const curriculum = {
       ],
       "An electromagnet works when a current flows through its wire coil. Explain why its switch can make it pick up and drop a small iron object.",
       "Closing the switch completes the circuit. Current in the coil makes a magnetic field that attracts iron. Opening the switch breaks the circuit, so the field from the current disappears and the object can fall."),
-    lesson("metals", "Metals and their Reactions", "Can one metal take another metal’s place in a solution?",
+    lesson("metals", "Metals and their Reactions", "Do all metals react the same way?",
       { type: "flow", caption: "An iron strip is placed in copper sulfate solution", panels: ["Grey iron in blue solution", "A reddish copper coating appears", "Iron enters the solution"] },
       "Find the new solid coating on the metal strip.",
       ["[Reactivity] describes how readily a substance reacts. In [displacement], a more reactive metal can take the place of a less reactive metal in a compound in solution.",

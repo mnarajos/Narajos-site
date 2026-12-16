@@ -86,7 +86,7 @@ try{
   assert.equal(await progress.getAttribute('aria-valuenow'),'0');
   assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize);
   const prediction=student.getByRole('radio',{name:/^It decreases/});
-  const reason=student.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase.*smaller proton gradient slows ATP production by oxidative phosphorylation/i});
+  const reason=student.getByRole('radio',{name:/^The proton gradient is reduced, so fewer protons pass through ATP synthase/i});
   const feedback=student.locator('#fb');
   assert(await reason.isHidden());
   assert(await feedback.isHidden());

@@ -281,7 +281,7 @@ export const topics = {
     ]
   },
   insulation: {
-    group: "Focused Writing", title: "Explain a difference in cooling",
+    group: "Science writing practice", title: "Explain a difference in cooling",
     cue: "Compare the two cans. Find the one thing the experiment changes.",
     states: [["insulation", "Two cooling setups", "Each can starts at 60 °C. After ten minutes the bare can reads 47 °C and the felt-wrapped can reads 53 °C.", "Two metal cans each holding water and a thermometer. Only the right-hand can has a layer around its sides. Heat transfer is shown by arrows."]],
     parts: { A: part(219, 146, "Probe dipping into the first can", "Thermometer", "Measures the water temperature."),
@@ -295,7 +295,7 @@ export const topics = {
     ]
   },
   quadrats: {
-    group: "Focused Writing", title: "Evaluate a claim about mowing",
+    group: "Science writing practice", title: "Evaluate a claim about mowing",
     cue: "Compare the two patches and the size and spread of the squares used to sample them.",
     states: [["quadrats", "Sampling two meadow patches", "Each drawn grid is one quadrat of the same area. The drawing shows sampling positions. Use the supplied counts, rather than counting drawing marks.", "Two adjacent meadow patches. Six equal square grids sample locations in each patch."]],
     parts: { A: part(120, 123, "Square grid in the left patch", "Quadrat", "Defines a standard area to sample."),
