@@ -31,7 +31,7 @@ try {
   // Lesson hub: a GCSE topic page has lesson boxes and no Learn / Revise / Challenge tabs.
   await page.locator("main li.hub-row").first().waitFor();
   assert.equal(await routes.count(), 0);
-  await page.getByRole("link", {name:/(^|\. )Learn: Amylase pH practical and data$/}).first().tap();
+  await page.locator("main li.hub-row").getByRole("link", {name: "Amylase pH practical and data", exact: true}).first().tap();
   await page.locator(".resource-breadcrumb").getByRole("link", {name: "Organisation", exact: true}).press("Enter");
   await page.goto(base + "/gcse/#topic-b2?route=challenge");
   await selected(/Challenge/);
