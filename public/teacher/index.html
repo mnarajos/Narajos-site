@@ -30,7 +30,7 @@
   --ink:#1F2937; --muted:#566a6d; --paper:#F8F7F3; --card:#ffffff; --line:#d5dfdd;
   --brand:#0a6b66; --brand-ink:#ffffff; --brand-soft:#e3f2ef; --gold:#c9891a; --warn:#b4471f; --ok:#1e7d36;
   --need:#9a4d00; --need-bg:#fde7c4; --need-soft:#fff8ec; --recent:#1d5fae; --recent-bg:#dde9fb; --older:#6b3fa8; --older-bg:#ece3fa; --today:#1a6f30; --today-bg:#dcf2e1; --skill:#0a6b66; --skill-bg:#d9f0ec;
-  --display:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Source Sans 3","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -41,6 +41,8 @@
   --brand:#33b3a4; --brand-ink:#06201d; --brand-soft:#173a37; --gold:#e3a83b; --warn:#ff8a5c; --ok:#5fcf7a; --need:#ffb35c; --need-bg:#4a2c08; --need-soft:#2a2112; --recent:#8db8f5; --recent-bg:#16304f; --older:#c3a6f2; --older-bg:#2e2047; --today:#7fd896; --today-bg:#163821; --skill:#6fd3c6; --skill-bg:#123a36; color-scheme: dark; }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+/* Source Sans 3 looks smaller than the system font at the same size, so it is drawn about 6% larger. */
+body{font-size-adjust:.516}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -2508,6 +2510,7 @@ Object.assign(RT_MAP,{
  sk7:{bar:"tables",units:"tables",anomaly:"mean",repeat:"mean"},
  fo7:{friction:"friction7",frictionerr:"friction7",ice:"friction7"},
  ce7:{nucleus:"nucleus7",diffusion:"diffusion7",roothair:"specialised",sperm:"specialised",tissue:"organisation"},
+ pa1:{smell:"diffusion7"},
  pa3:{bubbles:"boiling7",evapboil:"boiling7",stateat:"mpbp",solidat:"mpbp",mpice:"mpbp",bpwater:"mpbp"},
  ae2:{magnetic:"magnetic7"},
  ae3:{magnetic3:"magnetic7",mercury3:"metals7",best:"metals7",shiny:"metals7",layers:"metals7"},

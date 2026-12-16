@@ -60,8 +60,15 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 
 - About, Teaching and learning, Support, Privacy, Terms, the simulation catalogue and the teaching article carry `refine-v2 refine-pages` on `<body>`, so they use Source Sans 3 like the homepage.
 - Their text sizes were set in pixels for Poppins. `font-size-adjust:.516` draws Source Sans 3 about 6% larger on these pages, the same step the courses take with their 17px base. Browsers without `font-size-adjust` show the same typeface slightly smaller.
-- Card corners and layout on these pages are unchanged in this batch.
+- Follow-up the same day: panels on these pages take the homepage's 8px corners and buttons and small icon tiles take 6px (`refine-v2-batch5-corners-teaching-before-after-390.webp`). Pills and circles keep their shape.
 - Before (left) and after (right): `refine-v2-batch5-teaching-before-after-390.webp`, `refine-v2-batch5-simulations-before-after-1280.webp`, `refine-v2-batch5-about-before-after-390.webp`.
+
+## Batch 6: tool pages (16 December 2026)
+
+- The pages that share the site stylesheet now carry `refine-v2 refine-pages`: Science Dictionary, Science practice, Science writing practice (all its pages), the guided enzyme investigations, diagram practice, the two A-level independent practice pages and the not-found page.
+- Retrieval Questions (`/teacher/`) has its own inline styles: its heading and body fonts now start with Source Sans 3, drawn about 6% larger with `font-size-adjust`.
+- Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
+- Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
 
 ## Plan
 
@@ -69,7 +76,6 @@ The teacher asked Claude to carry out this work directly (15 December 2026); the
 
 ## Open
 
-- Typeface on the remaining pages outside the courses (Science Dictionary, Retrieval Questions, Science writing practice, guided enzyme investigation, the individual simulations).
-- Card corners on the non-course pages are still rounder than the homepage's 8px.
+- Typeface on the A-level practical pages and the individual simulations (system font today).
 - The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
