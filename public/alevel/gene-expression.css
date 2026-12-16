@@ -1,1 +1,9 @@
 .strand-table{width:100%;border-collapse:collapse;margin:.65rem 0;font-size:.94rem}.strand-table caption{text-align:left;font-weight:700}.strand-table th,.strand-table td{border:1px solid #c5d5d0;padding:.25rem;text-align:left}.strand-table td,.gene-expression .sequence{font-family:ui-monospace,monospace}.strand-table td{white-space:nowrap}.gene-expression .sequence{overflow-wrap:anywhere}.codon-key{margin:1rem 0}.codon-key summary{cursor:pointer;padding:.65rem;min-height:44px;font-weight:700}.codon-key summary:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}.codon-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.45rem}.codon-list div{padding:.4rem;border:1px solid #c5d5d0;border-radius:.3rem}.codon-list dt{font-weight:700}.codon-list dd{margin:0}
+/* Lesson Challenge tables (codon keys, data). */
+.gene-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.gene-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1rem}
+.gene-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.gene-table th,.gene-table td{padding:.4rem .3rem;border:1px solid var(--osm-line,#cbd7d3);text-align:left;vertical-align:top;overflow-wrap:break-word}
+.gene-table thead{background:var(--osm-soft,#e6f2ef)}
+.gene-table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
+.osm-criteria ul{margin:.25rem 0 .5rem;padding-left:1.25rem}
