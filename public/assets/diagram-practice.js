@@ -40,7 +40,7 @@ const callouts = {
   filtration: [[154, 167], [420, 163], [425, 310]],
   "circuit-open": [[255, 140], [545, 192], [160, 190]],
   "gas-syringe": [[513, 95], [34, 72], [276, 57]],
-  "iv-circuit": [[548, 132], [392, 116], [225, 232]],
+  "iv-circuit": [[548, 112, "bare"], [300, 328, "bare"], [300, 118, "bare"]],
   electrolysis: [[154, 119], [460, 121], [326, 309]],
   leaf: [[128, 64], [421, 177], [301, 332], [500, 54]],
   phloem: [[81, 190], [498, 161], [277, 233], [540, 309]],
@@ -69,9 +69,11 @@ function draw(state, marks = [], tools = {}) {
   const leaders = svgElement("svg", { viewBox: "0 0 600 360", "aria-hidden": "true", class: "dp-leaders" });
   stage.append(leaders);
   for (const [key, part, node] of marks) {
-    const [x, preferredY] = callouts[state[0]][key.charCodeAt(0) - 65];
+    // Parts are keyed A, B, C… or, where letters would clash with circuit symbols, 1, 2, 3….
+    const [x, preferredY, bare] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
     const y = Math.max(50, Math.min(335, preferredY));
-    leaders.append(svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
+    // "bare" markers sit beside their part with no label line, e.g. in circuits, where a line could be mistaken for a wire.
+    if (bare !== "bare") leaders.append(svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
     node.classList.add("dp-marker");
     node.style.left = (x / 6) + "%";
     node.style.top = (y / 3.6) + "%";
