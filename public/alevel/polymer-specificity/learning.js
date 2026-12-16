@@ -71,7 +71,7 @@
   // Challenge (polysaccharides): inulin and agavins.
   const agNodes = [['F', 70, 130], ['F', 114, 130], ['F', 158, 130], ['F', 202, 130], ['F', 246, 130], ['F', 290, 130],
     ['F', 158, 172], ['F', 202, 172], ['F', 246, 172], ['F', 290, 172], ['F', 246, 88], ['F', 290, 88]];
-  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 430, ['G', 'F'], 215,
+  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. Inulin is one unbranched chain. Agavin is branched: at a branch point, one fructose unit is joined to three others. The dots show that the inulin chain continues.', 430, ['G', 'F'], 215,
     title('Inulin', 12, 18) + molecule([['G', 70, 40]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 114, 40)), chainEdges(7)) + '<text x="352" y="45" font-size="16" fill="#000">…</text>' +
     title('Agavin', 12, 74) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
     label('branch point', 150, 100, 189, 122, 'end'),
@@ -126,7 +126,7 @@
     },
     'poly-challenge-monomer': {
       route: 'challenge', title: 'Read the diagram',
-      intro: `<p>Chicory roots store carbohydrate as <b>inulin</b>. Agave plants store a similar carbohydrate, an <b>agavin</b>.</p>${figInulin}`,
+      intro: `<p>Chicory roots store carbohydrate as <b>inulin</b>, an unbranched polysaccharide. Agave plants store a similar carbohydrate, an <b>agavin</b>, which is branched.</p>${figInulin}`,
       prompt: 'Which monosaccharide makes up most of an inulin molecule?', kind: 'choice',
       choices: [['fructose', 'Fructose'], ['glucose', 'Glucose'], ['galactose', 'Galactose'], ['sucrose', 'Sucrose']],
       answer: 'fructose', hints: ['Use the key: which shape is repeated along the chain?'],
@@ -168,10 +168,10 @@
     },
     'poly-challenge-branch': {
       route: 'challenge', title: 'Branched or unbranched?',
-      intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
+      intro: `${figInulin}<p>Inulin is unbranched and agavin is branched. An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
       prompt: 'Which would release fructose more rapidly, and why?', kind: 'choice',
       choices: [['agavin', 'Agavin, because its branches give more chain ends where fructose can be removed'], ['inulin', 'Inulin, because its long unbranched chains have more ends'], ['mass', 'Agavin, because branched molecules contain more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
-      answer: 'agavin', hints: ['The enzyme acts only at chain ends. Count the ends on each diagram.'],
+      answer: 'agavin', hints: ['The enzyme acts only at chain ends. Which molecule has more ends: the branched one or the unbranched one?'],
       correct: 'Agavin is branched, so it has more chain ends where the enzyme can remove fructose at the same time, as glycogen does with glucose.', retry: 'The enzyme acts only at chain ends. Which molecule has more ends?',
       model: 'Agavin, because it is branched, so it has more chain ends where fructose can be removed.', next: 'poly-challenge-rate'
     },
