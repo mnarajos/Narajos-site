@@ -118,7 +118,7 @@
       intro: `<p>Imagine that decomposition of dead algae increases the rate of aerobic microbial respiration in a lake. Assume all other oxygen inputs and losses remain unchanged for the period considered.</p>`,
       prompt: "What would this change predict about dissolved oxygen, and why?", kind: "choice",
       choices: [["fall", "It may fall because aerobic respiration uses oxygen"], ["rise", "It must rise because respiration releases oxygen"], ["nitrate", "It must remain unchanged because nitrate is not oxygen"]], answer: "fall",
-      hints: ["Which gas do organisms use in aerobic respiration?"],
+      hints: ["How would more aerobic respiration affect the balance of oxygen inputs and losses?"],
       correct: "Greater aerobic respiration uses oxygen; under the stated assumptions dissolved oxygen may fall.",
       retry: "Consider whether aerobic respiration uses or releases oxygen, and keep the stated assumptions in view.",
       model: "Dissolved oxygen may fall because aerobic respiration uses oxygen while the other inputs and losses are held unchanged.", next: "challenge-water"

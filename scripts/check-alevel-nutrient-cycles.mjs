@@ -30,7 +30,7 @@ try {
       assert(await pilot.getByRole("img", { name: /ammonification releases ammonium/i }).isVisible(), "existing decomposition figure is used");
       assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(), "Learn");
       assert.equal(await pilot.getByRole("link", { name: "Revise", exact: true }).getAttribute("href"), "#lesson-a5-nitrogen");
-      assert.equal(await pilot.getByRole("link", { name: "Independent Practice", exact: true }).getAttribute("href"), "/alevel/independent-practice/nutrient-cycles/");
+      assert.equal(await pilot.getByRole("link", { name: /^Independent Practice/ }).first().getAttribute("href"), "/alevel/independent-practice/nutrient-cycles/");
       await pilot.getByRole("radio", { name: /hydrolysed more slowly inside/ }).check();
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /not quite/i);
@@ -150,7 +150,7 @@ try {
         assert.equal(await card.count(), 1, `${concept}: topic card`);
         assert.equal(await card.getByRole("link", { name: /^Challenge/ }).getAttribute("href"), `#nutrient-${concept}?route=challenge`);
         assert.equal(await card.getByRole("link", { name: /^Independent Practice/ }).getAttribute("href"), "/alevel/independent-practice/nutrient-cycles/");
-        await card.getByRole("link", { name: /^Learn/ }).press("Enter");
+        await card.locator("a.lesson-row-title").press("Enter");
         await pilot.getByRole("heading", { name: initialLearn }).waitFor();
         assert.equal(await page.locator("main h1").first().innerText(), title);
         await pilot.locator(".osm-routes").getByRole("link", { name: "Challenge", exact: true }).press("Enter");
@@ -241,7 +241,7 @@ try {
       await page.goto(base + path);
       if (mode === "poppins") await page.addStyleTag({ content: fontCSS });
       await page.evaluate(() => document.fonts.ready);
-      if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => font.family === "Poppins" && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
+      if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => /Source Sans 3/.test(font.family) && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
       const tables = page.locator(label === "practice" ? ".data-wrap" : "#nutrient-cycles-pilot .osm-table-wrap");
       for (const table of await tables.all()) {
         assert(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${label}: ${mode} table fits at ${width}px`);

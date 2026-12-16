@@ -241,24 +241,90 @@ function gasExchange() {
   ]);
 }
 
+// Three states of one enzyme model. The streamlined Enzymes lesson shows them in
+// the section that teaches each one: Cool and Higher temperature together, then Above the optimum.
+function enzymeExample(changed, warm) {
+  const solid = changed ? "M46 76H137l23 26 25-26h89v54q0 26-26 26H72q-26 0-26-26Z" :
+    "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
+  return diagram(changed ? "The substrate keeps its shape. The active site is now a V-shaped recess and cannot fit the substrate."
+    : "An orange rectangular substrate fits the rectangular pocket in a teal enzyme.", `
+    <path d="${solid}"${changed ? ' transform="translate(0 20)"' : ""} fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    <rect x="135" y="${changed ? 42 : 76}" width="50" height="26" rx="2" fill="#f5bc73" stroke="${rust}" stroke-width="2"/>
+    ${text(160,28,"Substrate",ink,20)}
+    ${text(160,changed ? 160 : 140,"Enzyme",ink,20)}
+    ${changed ? text(250,75,"Active site",ink,20) + line(216,80,193,80,ink) + line(193,80,175,106.4,ink) : ""}
+    ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`, 320, 210);
+}
+const enzymeStages = {
+  cool: ["Cool", () => picture("The substrate fits", enzymeExample(false,false),"At a lower temperature there are fewer successful collisions each second.")],
+  warm: ["Higher temperature", () => picture("Same shape, more successful collisions", enzymeExample(false,true),"More kinetic energy, so more successful collisions and a faster rate.")],
+  heat: ["Above the optimum", () => picture("The active site changes shape", enzymeExample(true,false),"The enzyme is denatured and the substrate no longer fits.")]
+};
 function enzymes() {
-  function example(changed, warm) {
-    const solid = changed ? "M46 76H137l23 26 25-26h89v54q0 26-26 26H72q-26 0-26-26Z" :
-      "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
-    return diagram(changed ? "The substrate keeps its shape. The active site is now a V-shaped recess and cannot fit the substrate."
-      : "An orange rectangular substrate fits the rectangular pocket in a teal enzyme.", `
-      <path d="${solid}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
-      <rect x="135" y="${changed ? 42 : 76}" width="50" height="26" rx="2" fill="#f5bc73" stroke="${rust}" stroke-width="2"/>
-      ${text(changed ? 120 : 160,28,"Substrate",rust,20)}
-      ${text(160,140,"Enzyme",teal,20)}
-      ${changed ? text(250,48,"Active site",teal,20) + line(216,53,177,85,teal) : ""}
-      ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`);
+  return steps("How temperature changes enzyme activity", Object.values(enzymeStages));
+}
+export const enzymeHeated = () => enzymeStages.heat[1]();
+
+// The four stages of the lock and key model, with the part names written on
+// the picture, so the animation that follows has something to be matched to.
+const enzymeBody = "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
+function mechanismStage(stage) {
+  const body = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>`;
+  const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
+  const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
+  if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
+    ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
+    ${text(160, 22, "The reaction happens here", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  return diagram("The two products have left the active site. The enzyme has the same shape as before.", `${body}${piece(70, 30, 30, "#f5bc73")}${piece(220, 30, 30, "#fbe3c0")}
+    ${arrow(128, 60, 108, 50, rust)}${arrow(192, 60, 212, 50, rust)}${text(85, 22, "Product", ink, 18)}${text(235, 22, "Product", ink, 18)}${enzymeLabel}`);
+}
+export const enzymeMechanism = () => steps("The four stages of the lock and key model", [
+  ["1 Binding", () => picture("The substrate fits the active site", mechanismStage(0), "The shapes are complementary.")],
+  ["2 Complex", () => picture("An enzyme–substrate complex forms", mechanismStage(1), "The substrate is bound to the active site.")],
+  ["3 Reaction", () => picture("The reaction takes place", mechanismStage(2), "The substrate becomes products while it is bound.")],
+  ["4 Release", () => picture("The products leave", mechanismStage(3), "The enzyme is unchanged and can be used again.")]
+]);
+
+// A substrate with a different shape does not fit: why each enzyme is specific.
+export function enzymeSpecific() {
+  const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
+    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+  return picture("A substrate with a different shape",
+    diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
+    "Its shape is not complementary to the active site, so it cannot bind.");
+}
+
+// Rate of reaction against temperature for an enzyme with an optimum of 40 °C.
+// Labels are black and the colour is kept for the curve (docs/diagram-standard.md).
+export function enzymeRateGraph() {
+  const left = 58, right = 304, base = 176, top = 46;
+  const x = t => left + t * (right - left) / 70;
+  const y = r => base - r * (base - top);
+  const points = [[0,.02],[10,.12],[20,.3],[30,.62],[37,.9],[40,1],[43,.9],[47,.56],[52,.2],[57,.04],[60,0]];
+  // Smooth the curve through the points (Catmull-Rom converted to cubic segments).
+  const at = i => points[Math.max(0, Math.min(points.length - 1, i))];
+  let path = `M${x(points[0][0]).toFixed(1)} ${y(points[0][1]).toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const c1 = [x(p1[0]) + (x(p2[0]) - x(p0[0])) / 6, y(p1[1]) + (y(p2[1]) - y(p0[1])) / 6];
+    const c2 = [x(p2[0]) - (x(p3[0]) - x(p1[0])) / 6, y(p2[1]) - (y(p3[1]) - y(p1[1])) / 6];
+    path += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x(p2[0]).toFixed(1)} ${y(p2[1]).toFixed(1)}`;
   }
-  return steps("How temperature changes enzyme activity", [
-    ["Cool", () => picture("The substrate fits",example(false,false),"At a cool temperature there are fewer successful collisions each second.")],
-    ["Warm gently", () => picture("Same shape, more successful collisions",example(false,true),"The particles move faster, so the reaction can speed up.")],
-    ["Heat strongly", () => picture("The active site changes shape",example(true,false),"Fewer substrates can bind. This is denaturation.")]
-  ]);
+  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 15)).join("");
+  const drawing = `
+    ${line(left, base, right + 8, base, ink, 2)}${line(left, base, left, top - 8, ink, 2)}
+    ${ticks}
+    <path d="${path}" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round"/>
+    ${text(x(40), top - 14, "Highest rate", ink, 16)}
+    ${text((left + right) / 2, 216, "Temperature (°C)", ink, 16)}
+    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="16" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
+  return picture("Rate of reaction against temperature",
+    diagram("Graph of the rate of an enzyme-controlled reaction against temperature from 0 to 70 degrees Celsius. The rate rises as the temperature increases, reaches its highest value at 40 degrees Celsius, then falls steeply and reaches zero at about 60 degrees Celsius.", drawing, 320, 226),
+    "The rate rises, reaches a peak, then falls steeply. Rate is shown in arbitrary units.");
 }
 
 function conduction() {

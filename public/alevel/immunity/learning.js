@@ -6,7 +6,7 @@
   const bCellFigure = window.ALevelImmunityFigures?.render('a2', 'humoral', 0) || '';
   const responseFigure = window.ALevelImmunityFigures?.render('a2', 'humoral', 2) || '';
   const roles = '<p>An antigen-presenting cell displays a foreign antigen. A helper T cell with a complementary receptor can be activated and divide. Helper T cells stimulate appropriate B cells; the selected B cells divide by mitosis and differentiate into plasma cells and memory cells.</p><p>Plasma cells secrete antibodies. Their antigen-binding sites are complementary to particular antigens. Antibodies can bind, neutralise or agglutinate targets; binding does not itself mean that antibodies directly kill a pathogen.</p>';
-  const memory = '<p>Memory B cells specific to an antigen can respond rapidly on later exposure, forming antibody-secreting cells. Compare a later response to the <em>same antigen</em> with the first response; prior exposure to other antigens cannot be assumed.</p><p>Individuals and antigens vary. Antibody concentration, illness and transmission are different measurements; one does not by itself establish the others.</p>';
+  const memory = '<p>Memory B cells specific to an antigen can respond rapidly on later exposure, dividing and differentiating to form antibody-secreting plasma cells. Compare a later response to the <em>same antigen</em> with the first response; prior exposure to other antigens cannot be assumed.</p><p>Individuals and antigens vary. Antibody concentration, illness and transmission are different measurements; one does not by itself establish the others.</p>';
   const elisa = '<p>In this indirect ELISA, a known antigen is fixed to a well. The patient’s serum is added; matching patient antibodies may bind. A wash removes unbound serum. An enzyme-linked second antibody binds any retained patient antibody. After another wash, substrate is added; enzyme on retained second antibody produces a coloured product.</p><p>A known positive and a no-matching-antibody negative control help interpret the run. A signal supports antibody binding under those assay conditions; without suitable calibration it does not give a precise antibody concentration or establish protection.</p>';
   const evidence = '<p>Compare like measurements and use the correct denominator. A difference between observed percentages describes this sample; without design and uncertainty information it does not establish a cause or statistical significance. Binding, antibody concentration, infection, illness and transmission are distinct outcomes.</p>';
   const table = (caption, headers, rows) => `<div class="immunity-table-scroll" role="region" tabindex="0" aria-label="${caption}"><table class="immunity-table"><caption>${caption}</caption><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -21,9 +21,9 @@
       intro:`<p>A phagocyte can present an antigen from an engulfed pathogen. A helper T cell with a complementary receptor binds to the presented antigen and can be activated.</p><p><strong>Worked example:</strong> an antigen-presenting cell displays antigen P. A helper T cell with a receptor complementary to P can bind and, after activation, divide. It can help stimulate other immune cells; it does not turn into a B cell.</p>${antigenFigure}`,
       prompt:'Which cell can bind the displayed antigen using a complementary receptor?', kind:'choice',
       choices:[['helper','A matching helper T cell'],['red','A red blood cell carrying haemoglobin'],['platelet','A platelet forming a blood clot']], answer:'helper',
-      hints:['Find the cell and its receptor in the worked example.'],
+      hints:['What must match the displayed antigen for a cell to recognise it?'],
       correct:'A helper T cell with a complementary receptor can bind to the presented antigen and be activated.',
-      retry:'Look for the receptor complementary to the displayed antigen, rather than a cell involved in oxygen transport or clotting.',
+      retry:'Which cell has a receptor that could match the displayed antigen?',
       model:'A matching helper T cell binds using its complementary receptor.', next:'learn-clone'
     },
     'learn-clone': {
@@ -31,17 +31,17 @@
       intro:`<p>A B cell whose surface antibody binds antigen P is selected. With helper T-cell stimulation it divides by mitosis to form a clone. Cells in the clone can differentiate into plasma cells and memory cells.</p><p><strong>Worked example:</strong> plasma cells descended from this B cell secrete antibodies with binding sites complementary to P. Memory cells can contribute to a faster response if P is encountered again.</p>${bCellFigure}`,
       prompt:'Which cell secretes large quantities of antibodies?',kind:'choice',
       choices:[['plasma','Plasma cell'],['memory','Memory B cell'],['phagocyte','Phagocyte']],answer:'plasma',
-      hints:['Follow the two branches in the B-cell diagram.'],
+      hints:['Which B-cell descendant is specialised for secretion, and what is the other descendant’s later role?'],
       correct:'Plasma cells secrete antibodies. Memory cells can respond on later exposure to the same antigen.',
       retry:'One branch secretes antibody now; the other helps a response on later exposure.',
       model:'A plasma cell secretes antibodies. Their antigen-binding sites have a complementary shape to the antigen.',next:'learn-memory'
     },
     'learn-memory': {
       route:'learn', title:'Compare later exposure',
-      intro:`<p>The graph illustrates a first and later exposure to the <strong>same antigen</strong>. Memory cells formed after the first exposure can produce a faster secondary response. The diagram is schematic, not measured data.</p>${responseFigure}<p>Imagine a person has memory B cells for antigen P. Assume antigen Q has never been encountered and does not share a recognised binding site with P.</p>`,
+      intro:`${memory}${responseFigure}<p>Imagine a person has memory B cells for antigen P. Assume antigen Q has never been encountered and does not share a recognised binding site with P.</p>`,
       prompt:'Which prediction follows for the antibody responses?',kind:'choice',
       choices:[['specific','P memory cells can respond rapidly; Q needs a first Q-specific response'],['both','The P memory cells must respond equally to Q'],['neither','Neither antigen can trigger an antibody response']],answer:'specific',
-      hints:['The existing memory cells are specific to P; the comparison states there is no prior Q response.'],
+      hints:['Would memory cells for P necessarily recognise Q? Consider the stated exposure history.'],
       correct:'P-specific memory can support a faster response to P. The stated assumptions leave Q to trigger a first Q-specific response.',
       retry:'The graph compares repeat exposure to the same antigen, not all possible antigens.',
       model:'P-specific memory cells can respond rapidly to P. With no Q-specific memory and no shared recognised binding site, Q requires a first Q-specific response.',next:'learn-elisa'
@@ -53,7 +53,7 @@
       choices:[['wash','To reduce signal from unbound enzyme-linked antibody'],['fix','To attach the patient antigen to the well'],['diagnose','To prove the patient is protected from illness']],answer:'wash',
       hints:['What could unbound enzyme still do when substrate is added?'],
       correct:'Unbound enzyme-linked antibody can produce colour even without patient antibody retained in the well. Washing reduces that unwanted signal.',
-      retry:'The wash removes unbound material; a colour result alone is not proof of clinical protection.',
+      retry:'Consider what can happen to unbound enzyme-linked antibody before substrate is added.',
       model:'The wash removes unbound enzyme-linked antibody, reducing colour that would otherwise arise without bound patient antibody.',next:'learn-transfer'
     },
     'learn-transfer': {

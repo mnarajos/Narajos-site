@@ -10,8 +10,7 @@
 .dp-stage{position:relative;width:100%;border:1px solid #bfd3d2;border-radius:.55rem;background:#fafcfb}
 .dp-stage img{display:block;width:100%;height:auto;border-radius:inherit;pointer-events:none}
 .dp-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dp-leaders line{stroke:#405663;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.dp-leaders circle{fill:#fff;stroke:#223b48;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dp-leaders line{stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .dp-practice button{font:inherit;font-weight:650;border:1px solid #48787a;border-radius:.45rem;background:#fff;color:#203643;padding:.44rem .65rem;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
 .dp-practice button:disabled{opacity:.57;cursor:default}
 .dp-practice :is(summary,button,input,textarea):focus-visible{outline:3px solid #b25313;outline-offset:3px}
@@ -58,3 +57,8 @@
 .dp-selection{display:none}
 .dp-chip[aria-pressed=true] .dp-selection{display:inline}
 .dp-practice .dp-marker[aria-pressed=true]{outline:3px double #203643;outline-offset:2px}
+
+/* Keep screening values and 44px targets separate at narrow widths. */
+.dp-screening{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;padding-bottom:.35rem}
+.dp-screening .dp-stage{min-width:600px}
+.dp-screening .dp-scroll-hint{margin:.25rem 0 .5rem}

@@ -1,6 +1,18 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific } from "./school-catchup-visuals.js";
+
+const lockAndKeyAnimation = () => {
+  const animation = document.createElement("lesson-animation");
+  animation.setAttribute("resource", "enzyme-lock-and-key");
+  return animation;
+};
+const figures = (...makers) => () => {
+  const group = document.createElement("div");
+  group.append(...makers.map(make => make()));
+  return group;
+};
 
 const q = question;
 const guided = (hint, task) => ({...task, hint});
@@ -20,11 +32,11 @@ export const year9 = {
       teach("Inside a cell", "The nucleus holds DNA. Ribosomes are tiny structures that build proteins. A diagram may show them as dots.", q("Which structure makes proteins?", "Ribosomes", "Ribosomes assemble proteins.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Ribosomes make proteins."], ["The cell wall", "The cell wall supports the cell. Ribosomes make proteins."])),
       teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration takes place in mitochondria. Both plant and animal cells have them.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
-      teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Every plant cell must contain chloroplasts.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs do not contain them."])),
+      teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell, not a plant cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Chloroplasts are needed in every plant cell for photosynthesis.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
       {...q("Which label gives the best evidence that this could be a plant cell?", "A", "A points to the cell wall. Plant cells can lack chloroplasts. The mitochondrion and nucleus are found in both plant and animal cells.", ["B", "B points to a mitochondrion. Both plant and animal cells contain mitochondria."], ["C", "C points to the nucleus. This is found in both plant and animal cells."]),
         image: ["/assets/ks3-diagrams/root-cell-check.svg", "Three labels on an unfamiliar cell. A points to its thick outer boundary. B points to a small oval with a folded line. C points to the large dark oval."]}
     ],
-    q("Why does a root hair cell have a long extension?", "It increases the surface area for absorption.", "The extension allows more surface contact with the soil.", "It makes the cell divide faster.", "It replaces the cell membrane.")),
+    q("Why does a root hair cell have a long extension?", "It increases the surface area for absorption.", "The extension allows more surface contact with the soil.", "It makes the cell divide more quickly.", "It replaces the cell membrane around the cell.")),
 
   osmosis: lesson("B1", "Osmosis",
     "Why might a piece of potato gain mass in water?",
@@ -59,7 +71,7 @@ export const year9 = {
       }),
       q("An aquatic plant takes up ions when their concentration is lower outside its cells. Which process allows this?", "Active transport", "The ions move against their concentration gradient. This requires energy.", "Diffusion", "Osmosis")
     ],
-    q("Which observation most strongly suggests active transport?", "Ions enter a cell even though their concentration is already higher inside.", "Movement from lower to higher concentration requires an energy-dependent process in this example.", "A gas spreads through air.", "Water crosses a partially permeable membrane.")),
+    q("Which observation most strongly suggests active transport?", "Ions enter a cell even though their concentration is already higher inside.", "Movement from lower to higher concentration requires an energy-dependent process in this example.", "A gas spreads out through the air in a room.", "Water crosses a partially permeable membrane into a cell.")),
 
   mitosis: lesson("B1", "Mitosis",
     "How does each new cell get a full copy of the original cell’s DNA?",
@@ -74,9 +86,9 @@ export const year9 = {
       teach("Copy, separate, divide", "The cell copies its DNA first. During mitosis the chromosome copies separate into two nuclei. The cell then divides.",
         guided("Find the step where the chromosome copies separate.", q("Which step is mitosis itself?", "Division of the nucleus", "During mitosis the chromosome copies are separated to form two nuclei.", "Absorption of water", "The cell growing larger"))),
       teach("Mitosis in living things", "Skin makes new cells to replace damaged ones. Plants make new cells as they grow. Each new cell needs the same genetic information as the original.", q("A plant makes new cells at a root tip. How do those cells normally receive the same genetic information as the original cell?", "DNA is copied, then copies separate before the cell divides.", "The copied DNA supplies a complete set of information to each nucleus.", "Each new cell receives half the genes.", "The new cells make different genes during growth.")),
-      q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each nucleus gets half of the genes.", "So the cells stop containing DNA.")
+      q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each new nucleus gets only half of the genes.", "So the new cells no longer contain any DNA.")
     ],
-    q("What could happen if an original cell divided without first copying its DNA?", "The two new cells could fail to receive a complete set of genetic information.", "Copies must be made before they can be distributed to both cells.", "Both cells would automatically receive an extra set.", "The amount of DNA inside each cell would double.")),
+    q("What could happen if an original cell divided without first copying its DNA?", "The two new cells could fail to receive a complete set of genetic information.", "Copies must be made before they can be distributed to both cells.", "Both cells would receive an extra complete set of genes.", "The amount of DNA inside each new cell would double.")),
 
   "atomic-number": lesson("C1", "Atomic number and isotopes",
     "If a sodium atom loses an electron, is it still sodium?",
@@ -88,7 +100,7 @@ export const year9 = {
       q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons"),
       guided("Protons are positive and electrons are negative. Compare their numbers.",
         q("What is the charge if there are 11 protons and 10 electrons?", "+1", "There is one more positive charge than negative charge.", "−1", "0")),
-      q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Different elements", "Ions of different charges")
+      q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Atoms of different elements", "Ions with different charges")
     ],
     q("A neutral chlorine atom gains an electron. Why is it still chlorine?", "Its nucleus still contains the same number of protons.", "The electron change affects charge. The proton number identifies chlorine.", "The neutron number always identifies the element.", "A new proton enters to balance the electron.")),
 
@@ -118,9 +130,9 @@ export const year9 = {
       teach("Stores during the fall", "Energy is stored in different ways. A raised ball has energy in a gravitational potential store. As it falls and speeds up, energy is transferred to its kinetic store.", q("Which store gains energy while the ball speeds up?", "Kinetic store", "A moving object has energy in its kinetic store.", "Chemical store", "Gravitational potential store")),
       teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
         q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
-      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It all returns to a gravitational potential store.")),
+      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It is transferred to the bicycle’s chemical store.", "It is transferred to the brakes’ gravitational potential store.")),
     ],
-    q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Energy is destroyed on each impact.", "Its weight rises after each bounce.")),
+    q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Some energy is used up and lost at each bounce.", "Its weight falls after each bounce.")),
 
   "energy-transfer": lesson("P1", "Power and energy",
     "Can a more powerful device use less energy overall?",
@@ -131,7 +143,7 @@ export const year9 = {
     [
       q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate."),
       guided("Multiply power in watts by time in seconds.",
-        q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J.", "A larger number of seconds always means more power.", "Power and energy are the same quantity.")),
+        q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J.", "A larger number of seconds means more power.", "Power and energy are the same quantity.")),
       q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because 70 ÷ 200 = 0.35", "Efficiency compares useful output with total input.", "65%, because that is the fraction wasted.", "130%, because 200 − 70 = 130")
     ],
     q("One lamp transfers 24 J of useful light from 60 J supplied. What fraction of its input was useful?", "0.4, or 40%", "Divide the useful 24 J by the total 60 J.", "0.6, or 60%", "36%, because 60 − 24 = 36")),
@@ -146,7 +158,7 @@ export const year9 = {
       ["Bloodstream", "Blood carries oxygen via the heart to muscle capillaries"],
       ["Muscle capillaries", "Oxygen diffuses from blood into muscle cells"]]],
     [
-      q("Where does oxygen first enter the blood in this sequence?", "Across the barrier at an air sac", "Oxygen diffuses from air in an alveolus to blood in nearby capillaries.", "Inside the heart", "Inside the muscle"),
+      q("Where does oxygen first enter the blood in this sequence?", "Across the barrier at an air sac", "Oxygen diffuses from air in an alveolus to blood in nearby capillaries.", "Inside the heart chambers", "Inside the muscle"),
       guided("Think about the distance a molecule must move across the wall.",
         q("Why do thin walls help?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
       q("An exchange surface is damaged and becomes thicker. With other conditions unchanged, what is likely to happen?", "Oxygen diffuses across it more slowly.", "A thicker barrier increases the diffusion distance.", "Oxygen diffuses faster because there is more wall.", "Oxygen can only move by active transport.")
@@ -154,19 +166,51 @@ export const year9 = {
     q("A different organism has a gas exchange surface folded many times. How could folding help?", "It gives more surface area for diffusion.", "More area is available for gases to cross at the same time.", "It turns diffusion into respiration.", "It removes the need for a difference in concentration.")),
 
   enzymes: lesson("B2", "Enzymes and temperature",
-    "Why can gentle warming help an enzyme while stronger heat can stop it working?",
-    "Compare the active site before and after strong heating.",
-    "An enzyme is a biological catalyst. Gentle warming makes enzyme and substrate particles move faster, so successful collisions happen more often. At high temperatures the active site can change shape, so fewer substrates bind and the reaction slows.",
+    "How does temperature affect enzyme activity?",
+    "Compare the active site before and after a high temperature.",
+    "An enzyme is a biological catalyst. Increasing the temperature gives enzyme and substrate particles more kinetic energy, so there are more successful collisions. At a temperature above the optimum the active site can change shape, so fewer substrates bind and the reaction slows.",
     ["A model of enzyme action", ["State", "Active site", "Result"], [
       ["At a suitable temperature", "Shape is complementary to the substrate", "Substrates can bind and react"],
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],
     [
-      q("Where does a substrate normally bind?", "At the enzyme’s active site", "The substrate can bind where the shapes are complementary.", "At every part of the enzyme", "On a cell wall instead"),
-      guided("Compare the active site after gentle warming and after strong heating.",
-        q("Why can strong heating lower the enzyme’s activity?", "The active site changes shape and fewer substrates bind.", "This change is called denaturation.", "The enzyme is used up as a reactant.", "The heat creates more substrate.")),
-      q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme.")
-    ],
-    q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate stops being a molecule.")),
+      {...teach("What an enzyme is",
+        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do.",
+        q("What are enzymes made of?", "Protein", "An enzyme is a protein folded into a particular shape.", "Carbohydrate", "Fat"))},
+      {...teach("How the lock and key model works",
+        "Each enzyme has an active site with a particular shape. A substrate with a complementary shape fits into it, like a key in a lock, and they form an enzyme–substrate complex. The reaction happens while the substrate is bound. Then the products are released, and the enzyme is unchanged, ready to be used again.",
+        q("In the lock and key model, which part of the enzyme does the substrate fit into?", "The active site", "The substrate fits where the shapes are complementary.", "Any part of the enzyme", "The outside of the enzyme")),
+        after: figures(enzymeMechanism, lockAndKeyAnimation)},
+      {...teach("Why each enzyme works on only one substrate",
+        "The shape of an active site is specific to one shape of substrate. A substrate with a different shape is not complementary, so it cannot fit and the enzyme cannot catalyse that reaction. For example, amylase breaks down starch but it cannot break down protein.",
+        q("Why can amylase not break down protein?", "The shape of protein molecules is not complementary to the active site of amylase.", "Only a substrate that fits the active site can bind to the enzyme.",
+          ["Protein molecules are too warm to be broken down.", "Temperature is not the reason. The shape of the substrate decides whether it can bind."],
+          ["The amylase has been used up on the starch.", "An enzyme is not used up. It can be used again."])),
+        after: enzymeSpecific},
+      teach("Why increasing the temperature speeds up the reaction",
+        "As the temperature increases, enzyme and substrate particles gain kinetic energy and move faster. There are more frequent collisions, and more of them are successful. So the rate of reaction increases, as long as the temperature is below the optimum.",
+        q("The temperature of an enzyme-controlled reaction is increased, but stays below the optimum. Why does the rate increase?", "There are more successful collisions between enzyme and substrate.",
+          "The particles have more kinetic energy and collide more often. The active site is unchanged, so enzyme–substrate complexes still form.",
+          ["The enzyme has already denatured and stopped working.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
+          ["Warming gives each enzyme extra active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
+      {...teach("Why a high temperature stops the reaction",
+        "A protein is held in its shape by bonds. Above the optimum temperature these bonds break and the enzyme changes shape, including its active site. The substrate no longer fits, so the enzyme is denatured. This is permanent. The enzyme has not been killed, because enzymes are not alive.",
+        q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as it reacts with the substrate.", "The heat makes more substrate for the enzyme.")),
+        after: enzymeHeated},
+      {...q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme."), frame: true},
+      {...teach("Reading the graph",
+        "The rate of reaction rises with temperature up to the optimum temperature, where it is highest. Above the optimum, the rate falls steeply as the enzyme is denatured. At low temperatures the rate is low, but the enzyme is not denatured.",
+        q("At which temperature is the rate of reaction highest on this graph?", "40 °C", "The curve reaches its peak at 40 °C. This is the optimum temperature.",
+          ["20 °C", "The rate is still rising at 20 °C. The peak is further right."],
+          ["60 °C", "At 60 °C the rate has fallen to about zero because the enzyme is denatured."])),
+        after: enzymeRateGraph},
+      {...teach("Put it together",
+        "Each enzyme also has an optimum pH. A pH far from the optimum changes the shape of the active site, as a high temperature does, and the enzyme is denatured. Use what you know about the active site to decide what has changed.",
+        q("A change in pH alters an enzyme’s active site. What can happen to the reaction?", "It may slow because fewer substrates fit.", "The active-site shape affects whether the enzyme and substrate can bind.", "It must speed up because there is more enzyme.", "The substrate changes into an enzyme.")),
+        worked: {title: "Separate collision effects from shape changes", lines: [
+          "When cool, enzyme and substrate particles move more slowly and collide successfully less often.",
+          "Increasing the temperature below the optimum gives more successful collisions while the same substrate still fits.",
+          "A temperature above the optimum can denature the enzyme. The active site changes, so fewer enzyme–substrate complexes form."]}}
+    ]),
 
   "ionic-conduction": lesson("C2", "Ionic compounds and conductivity",
     "What changes about a salt when it melts and starts to conduct electricity?",
@@ -195,10 +239,17 @@ export const year9 = {
       q("Where are the covalent bonds in this model?", "Between atoms within one molecule", "Covalent bonds join atoms. Attractions also act between separate molecules.", "Only between whole molecules", "Only at the outside edge of the solid"),
       guided("Follow one entire molecule across the change of state.",
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
-      q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All their covalent bonds are weak.", "Their molecules have no particles inside them.")
+      q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All the covalent bonds in their molecules are weak.", "Their molecules contain no particles to hold together.")
     ],
     q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
 };
+
+// Enzymes is the sample for the sectioned lesson layout: six short sections,
+// each with its picture, its few words and its own question.
+year9.enzymes.streamlined = true;
+year9.enzymes.sectioned = true;
+// The worked example shows the whole temperature range again, beside its three lines.
+year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
 applyYear9Scaffolds(year9);
 applyNotices(year9);

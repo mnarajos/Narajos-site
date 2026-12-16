@@ -44,7 +44,7 @@
      ["Monocyte", "A monocyte has an indented nucleus and can develop into a macrophage."]],
     "A neutrophil is flexible, moves through tissue and engulfs particles.",
     ["Use the nucleus shape in the table."],
-    "Look at the white cell table and compare the nucleus shapes.");
+    "Look at the nucleus shapes in the diagram above.");
 
   // Each question changes one feature of the cell and asks what follows, so the student separates shape, contents and flexibility.
   const trace = [
@@ -73,6 +73,16 @@
       ["For each patient, ask which of the three features has changed."],
       "Read the red blood cell paragraph again. Separate what shape, haemoglobin and flexibility each do.", "Separate the causes"), {id: "oxygen-causes"})
   ];
+
+  // Moved from the end-of-lesson check: it follows the white cell table directly.
+  const whiteMonocyte = Object.assign(choice("Which observation would best show that a white cell is a monocyte rather than a neutrophil?", 2,
+      [["Its nucleus has several distinct lobes joined by thin strands.", "Several nuclear lobes describe a neutrophil."],
+       ["It takes small particles inside a compartment in its cytoplasm.", "Neutrophils and monocytes both engulf particles, so this does not separate them."],
+       ["After entering tissue, it enlarges and develops into a macrophage.", ""],
+       ["It releases granule proteins onto a parasite too large to engulf.", "That describes an eosinophil."]],
+      "A monocyte can develop into a macrophage after entering tissue. A neutrophil does not, and both engulf particles.",
+      ["Which observation would be true for only one of the two cells?"],
+      "Look at the white cell table and compare the neutrophil row with the monocyte row."), {id: "recap-monocyte"});
 
   const stem = [
     Object.assign(choice("Which description fits a quiescent adult stem cell?", 1,
@@ -114,14 +124,6 @@
       "Use the nucleus to identify the cell, then look at what it does with material.",
       ["Separate recognising a cell from explaining what it does."],
       "Read the paragraph about white blood cells."), {id: "q7-1"}),
-    Object.assign(choice("Which observation would best show that a white cell is a monocyte rather than a neutrophil?", 2,
-      [["Its nucleus has several distinct lobes joined by thin strands.", "Several nuclear lobes describe a neutrophil."],
-       ["It takes small particles inside a compartment in its cytoplasm.", "Neutrophils and monocytes both engulf particles, so this does not separate them."],
-       ["After entering tissue, it enlarges and develops into a macrophage.", ""],
-       ["It releases granule proteins onto a parasite too large to engulf.", "That describes an eosinophil."]],
-      "A monocyte can develop into a macrophage after entering tissue. A neutrophil does not, and both engulf particles.",
-      ["Which observation would be true for only one of the two cells?"],
-      "Look at the white cell table and compare the neutrophil row with the monocyte row."), {id: "recap-monocyte"}),
     Object.assign(choice("Red blood cells cannot divide once they are mature. Which statement best explains how the supply of red cells is maintained?", 1,
       [["Mature red cells divide in the bone marrow, then move out into the blood.", "A mature red cell has no nucleus and cannot divide."],
        ["Marrow stem cells divide; descendants differentiate into red cells that lose their nuclei.", ""],
@@ -136,15 +138,40 @@
     {type: "ask", heading: "Check your prior understanding", q: prior},
     {type: "input", key: "red", heading: "Red blood cells", explain: [0]},
     {type: "ask", id: "red-pair", q: recallRed},
-    {type: "input", heading: "White blood cells", explain: [1], table: true},
-    {type: "set", id: "q4", qs: [recallWhite, whiteLarge]},
+    {type: "input", heading: "Recognise a white blood cell", paragraphs: [
+      "White blood cells have nuclei. A nuclear outline can help you recognise a cell."
+    ], figures: () => (lesson.explainDiagrams?.[1] || []).filter(d => /white-cell-nuclei/.test(d.src))},
+    {type: "ask", id: "q4-0", q: recallWhite},
+    {type: "input", heading: "Link the feature to the job", paragraphs: [
+      "To explain a white cell's function, look for the equipment it uses to recognise, engulf or release material."
+    ], table: true},
+    {type: "ask", id: "recap-monocyte", q: whiteMonocyte},
+    {type: "input", heading: "Apply it to a new observation", paragraphs: [
+      "Some targets are too large to enclose. Compare engulfing a small particle with releasing granule contents towards a target outside the cell."
+    ], figures: () => (lesson.explainDiagrams?.[1] || []).filter(d => /white-cell-defence/.test(d.src))},
+    {type: "ask", id: "white-large", q: whiteLarge},
     {type: "set", id: "oxygen", reteachInput: "red", heading: "Apply what you know about red cells", intro: "Answer each question in turn. Each one changes one feature of the cell and asks what follows.", qs: trace},
-    {type: "input", heading: "Stem cells", paragraphs: [
-      "Adult stem cells stay in particular tissues, such as the bone marrow where blood cells are made. Most of the time they are quiescent, which means they rest and do not divide.",
-      "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. The other can remain a stem cell, so the store is renewed.",
-      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form only the cell types of their own tissue."
+    {type: "input", heading: "Adult stem cells at work", paragraphs: [
+      "Adult stem cells occur in tissues including bone marrow, skin and the intestinal lining. They supply replacement cells: marrow stem cells supply blood cells, while skin and intestinal stem cells renew their linings. Some remain quiescent for long periods: alive but not actively dividing.",
+      "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. The other can remain a stem cell, so the store is renewed."
     ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
-    {type: "set", id: "stem", qs: stem},
+    {type: "set", id: "stem", qs: [stem[0], stem[1]]},
+    {type: "input", heading: "Adult and pluripotent stem cells", paragraphs: [
+      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form a more restricted range of cell types associated with their tissue. Their main role is maintenance and repair, whereas embryonic stem cells contribute to development."
+    ]},
+    {type: "ask", id: "stem-claim", q: stem[2]},
+    {type: "input", heading: "Stem cells in the laboratory", paragraphs: [
+      "In vitro means outside the body. Under suitable culture conditions, human pluripotent stem cells can multiply for long periods while remaining undifferentiated. This expands the supply of stem cells. Changing signals in the culture can then induce differentiation into specialised cells; the outcome depends on the cells and conditions.",
+      "For example, researchers needing repeated supplies of a specialised cell can first expand the stem-cell population, then guide some cells to differentiate. Self-renewal maintains a source; differentiation produces cells with the required specialised features. These are different outcomes."
+    ]},
+    {type: "ask", id: "stem-culture-apply", heading: "Use the research plan", q: Object.assign(window.KeystoneHumanTeaching.choice(
+      "Researchers keep one pluripotent cell population undifferentiated and induce differentiation in a separate group. Which account explains both parts of the plan?", 2,
+      [["Both groups must stop dividing before either can supply cells for research.", "The undifferentiated population can multiply to maintain the source."],
+       ["Differentiation maintains the stem-cell source; self-renewal makes specialised cells.", "These roles are reversed. Self-renewal maintains stem cells; differentiation produces specialised features."],
+       ["Self-renewal maintains a continuing source; changed signals produce specialised cells in the separate group.", ""],
+       ["Pluripotency means every cell becomes the required type without changing the conditions.", "Pluripotency is a capacity. Suitable conditions and signals are needed to guide the outcome."]],
+      "Keeping a self-renewing population provides a continuing source. Changed signals can guide a separate group to specialise for current investigations.",
+      ["Separate maintaining a source from producing cells for a particular job."]), {id: "stem-culture-apply", reteach: "Return to the culture example and distinguish expansion from differentiation."})},
     {type: "set", id: "q7", heading: "Check the lesson", qs: recap},
     {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply}
   ];
@@ -153,4 +180,9 @@
   Object.defineProperty(lesson.apply, "afterDiagrams", {get: () => (lesson.comparisonDiagrams || []).filter(d => d.assessmentSensitive)});
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.1"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-stem-culture-source", "Apply: stem-cell supplies"]];
 })();
