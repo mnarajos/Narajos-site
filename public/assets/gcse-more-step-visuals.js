@@ -485,7 +485,7 @@ export function ionsInElectrolytes() {
 }
 function rulerControls() {
   // Each trial shows a plain seated pupil (not a stick figure) with the forearm resting on a desk beside the ruler,
-  // so posture and hand position are visibly the same. The open finger and thumb sit either side of the ruler's zero.
+  // so posture and hand position are visibly the same. The hand is held level with the ruler's zero mark.
   const top='#9bb7d4', topLine='#5f7fa3', legs='#5c6577', skin='#e3b58f', skinLine='#b8885f', hair='#4a3426', wood='#e6d7bb', woodLine='#9c8357';
   const pupil=
     '<path d="M4 96H32M6 96V58M8 96V122M30 96V122" fill="none" stroke="#8d969c" stroke-width="3" stroke-linecap="round"/>'+
@@ -494,8 +494,7 @@ function rulerControls() {
     '<rect x="10" y="58" width="18" height="36" rx="7" fill="'+top+'" stroke="'+topLine+'" stroke-width="1.6"/>'+
     '<path d="M20 64L28 80H54" fill="none" stroke="'+topLine+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
     '<path d="M20 64L28 80H54" fill="none" stroke="'+top+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<path d="M55 80H61" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
-    '<path d="M63 77L71 73M63 83L71 87" stroke="'+skinLine+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M55 80H66" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
     '<rect x="16" y="49" width="7" height="10" fill="'+skin+'"/>'+
     '<circle cx="20" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
     '<path d="M10 42C9 30 28 28 30 40C24 34 16 35 13 46Z" fill="'+hair+'"/>'+
@@ -504,10 +503,10 @@ function rulerControls() {
     '<text x="88" y="84" fill="'+ink+'" font-size="11" font-weight="700" text-anchor="middle">0</text>';
   const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>';
   return fig('Keep the ruler-drop start comparable',
-    'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the open finger and thumb sit either side of the ruler at its zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
+    'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the hand is held level with the ruler’s zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
     text(78,20,'Trial 1',ink,15)+text(240,20,'Trial 2',ink,15)+trial(22)+trial(184)+
     text(160,192,'Same starting position',ink,15)+
-    text(78,226,'Release at 2 s',teal,15)+text(240,226,'Release at 5 s',teal,15)+
+    text(78,226,'Release after 2 s',teal,15)+text(240,226,'Release after 5 s',teal,15)+
     text(160,260,'Vary the delay before release',ink,15),
     'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',272);
 }
