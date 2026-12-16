@@ -71,11 +71,11 @@
   // Challenge (polysaccharides): inulin and agavins.
   const agNodes = [['F', 70, 130], ['F', 114, 130], ['F', 158, 130], ['F', 202, 130], ['F', 246, 130], ['F', 290, 130],
     ['F', 158, 172], ['F', 202, 172], ['F', 246, 172], ['F', 290, 172], ['F', 246, 88], ['F', 290, 88]];
-  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. Inulin is one unbranched chain. Agavin is branched: at a branch point, one fructose unit is joined to three others. The dots show that the inulin chain continues.', 430, ['G', 'F'], 215,
+  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 430, ['G', 'F'], 215,
     title('Inulin', 12, 18) + molecule([['G', 70, 40]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 114, 40)), chainEdges(7)) + '<text x="352" y="45" font-size="16" fill="#000">…</text>' +
     title('Agavin', 12, 74) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
-    label('branch point', 150, 100, 189, 122, 'end'),
-    'Inulin: one glucose unit followed by a long unbranched chain of fructose units. Agavin: fructose units that form a main chain with two branches, so it has several chain ends.');
+    '',
+    'Inulin: one glucose unit followed by a long single chain of fructose units. Agavin: fructose units arranged as a main chain with two side chains joined to it part-way along.');
 
   // Learn (enzymes): sucrose and lactose.
   const figSucLac = figure('Sucrose and lactose. Each shape is one monosaccharide; each line is a glycosidic bond.', 330, ['G', 'Ga', 'F'], 125,
@@ -126,7 +126,7 @@
     },
     'poly-challenge-monomer': {
       route: 'challenge', title: 'Read the diagram',
-      intro: `<p>Chicory roots store carbohydrate as <b>inulin</b>, an unbranched polysaccharide. Agave plants store a similar carbohydrate, an <b>agavin</b>, which is branched.</p>${figInulin}`,
+      intro: `<p>Chicory roots store carbohydrate as <b>inulin</b>. Agave plants store a similar carbohydrate, an <b>agavin</b>.</p>${figInulin}`,
       prompt: 'Which monosaccharide makes up most of an inulin molecule?', kind: 'choice',
       choices: [['fructose', 'Fructose'], ['glucose', 'Glucose'], ['galactose', 'Galactose'], ['sucrose', 'Sucrose']],
       answer: 'fructose', hints: ['Use the key: which shape is repeated along the chain?'],
@@ -144,11 +144,11 @@
     },
     'poly-challenge-water': {
       route: 'challenge', title: 'Count the bonds',
-      intro: `${figInulin}<p>One inulin molecule contains 30 monosaccharide units: 1 glucose and 29 fructose, in one unbranched chain.</p>`,
+      intro: `${figInulin}<p>One inulin molecule contains 30 monosaccharide units: 1 glucose and 29 fructose.</p>`,
       prompt: 'How many molecules of water are needed to hydrolyse this inulin molecule completely into monosaccharides?', kind: 'number', answer: 29, tolerance: 0,
-      hints: ['How many glycosidic bonds join 30 units in one unbranched chain?'],
-      correct: '30 units in one chain are joined by 29 glycosidic bonds, and hydrolysing each bond uses one molecule of water.', retry: 'Count bonds, not units: a chain of n units has n − 1 glycosidic bonds.',
-      model: '29. Thirty units in one unbranched chain are joined by 29 glycosidic bonds; hydrolysis of each bond uses one molecule of water.', next: 'poly-challenge-compare'
+      hints: ['How many glycosidic bonds join 30 units into one molecule?'],
+      correct: '30 units in one molecule are joined by 29 glycosidic bonds, and hydrolysing each bond uses one molecule of water.', retry: 'Count bonds, not units: a chain of n units has n − 1 glycosidic bonds.',
+      model: '29. Thirty units in one molecule are joined by 29 glycosidic bonds; hydrolysis of each bond uses one molecule of water.', next: 'poly-challenge-compare'
     },
     'poly-challenge-compare': {
       route: 'challenge', title: 'Compare inulin with starch',
@@ -168,11 +168,11 @@
     },
     'poly-challenge-branch': {
       route: 'challenge', title: 'Branched or unbranched?',
-      intro: `${figInulin}<p>Inulin is unbranched and agavin is branched. An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
+      intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
       prompt: 'Which would release fructose more rapidly, and why?', kind: 'choice',
-      choices: [['agavin', 'Agavin, because its branches give more chain ends where fructose can be removed'], ['inulin', 'Inulin, because its long unbranched chains have more ends'], ['mass', 'Agavin, because branched molecules contain more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
-      answer: 'agavin', hints: ['The enzyme acts only at chain ends. Which molecule has more ends: the branched one or the unbranched one?'],
-      correct: 'Agavin is branched, so it has more chain ends where the enzyme can remove fructose at the same time, as glycogen does with glucose.', retry: 'The enzyme acts only at chain ends. Which molecule has more ends?',
+      choices: [['agavin', 'Agavin, because it has more chain ends where fructose can be removed'], ['inulin', 'Inulin, because it has more chain ends where fructose can be removed'], ['mass', 'Agavin, because branched molecules contain more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
+      answer: 'agavin', hints: ['The enzyme acts only at chain ends. Look at the shape of each molecule in the diagram: which has more ends?'],
+      correct: 'The diagram shows agavin is branched, so it has more chain ends where the enzyme can remove fructose at the same time, as glycogen does with glucose.', retry: 'The enzyme acts only at chain ends. Which molecule has more ends?',
       model: 'Agavin, because it is branched, so it has more chain ends where fructose can be removed.', next: 'poly-challenge-rate'
     },
     'poly-challenge-rate': {

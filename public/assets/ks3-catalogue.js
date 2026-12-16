@@ -1,4 +1,5 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps } from "./ks3-lessons.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints } from "./ks3-lessons.js";
+import { bigQuestionReview } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -617,8 +618,10 @@ function renderLesson(lesson, year, index) {
     closing.dataset.ks3BigQuestion = "";
     const asked = element("p");
     asked.append(element("strong", lesson.title));
-    closing.append(element("h3", "Back to the big question"), asked,
-      disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
+    closing.append(element("h3", "Back to the big question"), asked);
+    // Pilot lessons: write an answer, then tick the model points it makes. Others: one model answer.
+    if (Object.hasOwn(bigPicturePoints, lesson.id)) closing.append(bigQuestionReview(lesson.id, bigPicturePoints[lesson.id], bigPictureAnswers[lesson.id]));
+    else closing.append(disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
     checks.append(closing);
   }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;

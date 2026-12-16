@@ -3713,3 +3713,16 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
   - The x-axis is labelled "Time", at the teacher's request. AQA's own figures use "Progress of reaction".
   - The activation energy marker runs from the reactant level to the peak, with a dashed line to the peak.
 - *Measure a temperature change*: the plain line-and-dot is now a simple bulb thermometer, with a glass tube, scale marks, a red liquid column and a bulb.
+
+**Checked after the site-wide arrow and label-line changes, 16 December 2026.** All 13 practice diagrams with label lines were rendered at phone width now that label lines end without a dot. Five had lines that could be misread, and their label points and marker positions were changed: refraction (`glass-ray`: the incident-ray line ran almost parallel to the ray, and the incident and emergent lines were too short to notice), sealed syringe (`gas-syringe`: the sealed-end line ran along the barrel wall; it now ends on the closed tip), current–voltage circuit (`iv-circuit`: markers sat on or against the ammeter, voltmeter and resistor; lines now end on each symbol's outline), breathing in (`breath-in`: the diaphragm line ran along the diaphragm and ended where the movement arrow starts; it now approaches from below at a clear angle) and warm skin (`skin-warm`: the blood-vessel line crossed the sweat duct; the sweat-gland line now ends on the coil). Markers may now sit lower in the figure (up to 335 rather than 310 of 360 units) so a line can approach from below. The shared `arrow()` helper now draws a very short arrow as its head alone, so a shaft can never point backwards. The other eight diagrams were checked and left as they were.
+
+**Teacher review of the re-aimed practice diagrams, 16 December 2026.**
+- *Warm skin:* the sweat duct now ends flush with the skin surface, and the radiation arrows start just above the skin so they cannot be read as label lines.
+- *Breathing in and out:* the trachea and bronchi are drawn thicker, with wider lumens. The breathing-in diaphragm is flatter, while breathing out keeps its dome.
+- *Sealed syringe:* the outlined inner rectangle, which looked like a block of ice, is now an unoutlined pale fill.
+- *Current–voltage circuit:*
+  - The cell symbol now has a long thin plate and a short thick plate.
+  - The voltmeter sits on a branch below the resistor.
+  - The parts are numbered 1–3 rather than lettered, so marker A is not confused with the ammeter symbol.
+  - The markers sit beside their components with no label line, because a thin line in a circuit diagram could be mistaken for a wire. `diagram-practice.js` now supports numbered keys and markers without lines ("bare" callouts).
+Follow-up: marker 3 (resistor) sits just above the resistor without touching it, and marker 2 sits just below the voltmeter, checked at 320 and 768 px.

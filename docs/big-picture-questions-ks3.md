@@ -134,3 +134,14 @@ Now: "Can one metal take another metal's place in a solution?" Fails comprehensi
 ## After the choices
 
 For each chosen question: change the lesson heading, add a closing step that asks the student to answer it (with a model answer for the teacher to approve), and make any small lesson change noted above. Every new line of teaching text is a draft for teacher review.
+
+## Pilot: point-by-point self-review at the plenary (16 December 2026)
+
+Status: pilot, requested by the site owner on 16 December 2026 ("pilot it first"). It applies to Forces and Types of reaction only and is not a rule for other lessons until the owner has reviewed it.
+
+In these two lessons "Back to the big question" asks the pupil to write an answer, then shows the model answer as separate points with a tick box each, followed by the full model answer and "Finish self-review". The site reports only how many points the pupil ticked; it does not mark the answer. The answer and ticks are kept in the browser. The other KS3 lessons keep the single "Compare your answer" model.
+
+Draft points for the owner to check:
+
+- **Forces** ("If gravity is pulling you down, why aren't you moving downwards?"): (1) The chair or floor pushes up on you. This push is the reaction force. (2) The push up is the same size as the pull of gravity down. (3) The forces are balanced, so the resultant force is zero and your movement does not change.
+- **Types of reaction** ("When steel rusts, does it get heavier or lighter?"): (1) The steel gets heavier. (2) Iron in the steel joins with oxygen from the air to make rust. (3) The extra mass comes from the oxygen. Mass is conserved.
