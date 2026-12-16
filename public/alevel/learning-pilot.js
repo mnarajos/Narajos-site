@@ -236,7 +236,7 @@
         clearFeedback();
         feedback.dataset.outcome = outcome;
         if (outcome === "review") {
-          feedback.innerHTML = `<p><strong>Review answer.</strong> Compare your response with these criteria; the site has not marked your writing.</p><p>${task.criteria}</p><p><strong>Model:</strong> ${task.model}</p>`;
+          feedback.innerHTML = `<p><strong>Review answer.</strong> Compare your response with these criteria; the site has not marked your writing.</p>${/^\s*<(?:p|ul|ol)[\s>]/.test(task.criteria) ? `<div class="osm-criteria">${task.criteria}</div>` : `<p>${task.criteria}</p>`}<p><strong>Model:</strong> ${task.model}</p>`;
         } else if (outcome === "revealed") {
           feedback.innerHTML = task.kind === "written" ? `<p><strong>Model answer:</strong> ${task.model}</p><p>Your response has not been marked by the site.</p>` : `<p><strong>Answer:</strong> ${task.model}</p>`;
         } else {

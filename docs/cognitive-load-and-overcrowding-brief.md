@@ -1,10 +1,20 @@
-# Brief: reduce visual overcrowding and cognitive load in every lesson
+# Cognitive-load and overcrowding audit brief
 
-Written 15 December 2026 for any Claude chat asked to work on this. Read `docs/learning-and-ui-standards.md` first. This brief adds the evidence from the Enzymes and dihybrid samples and says what to produce.
+**Scope: an audit and named layout samples, not a second site-wide rulebook.**
+Read the [editing guide](editing-guide.md) and the relevant canonical standards
+first. Prepared from the Enzymes and dihybrid sample reviews recorded in
+[#711](https://github.com/mnarajos/Narajos-site/pull/711), 15 December 2026;
+reconciled with the shared control rules in this documentation change.
 
-## The aim
+The aim is to make the biology easier to understand by removing unnecessary
+presentation demands, while retaining the scientific relationships, useful
+practice, support and accessible information. Fewer visible elements alone do
+not establish a better learning experience.
 
-A Learn lesson exists for a student who missed the lesson and is catching up from scratch. Everything is judged by cognitive load: how much that student must hold in mind, look at and decide on one screen. Fewer things on screen, one new idea at a time, and space between ideas.
+The observations below are the original sample review's reports, not a new
+measurement or evidence of improved student learning. Input boxes needed to
+construct a Punnett square are productive task controls; distinguish these from
+redundant navigation or repeated instructions when interpreting counts.
 
 ## What we found (so you do not have to rediscover it)
 
@@ -23,58 +33,61 @@ A Learn lesson exists for a student who missed the lesson and is catching up fro
 - Two questions did not add anything to the one before (a genotype vocabulary check, and "Try another" repeating the exam question). One tested linkage, which a later lesson teaches.
 - A skill was needed before the exam question (grouping boxes by phenotype, 3/16) but was never checked, so the exam question asked for two new things at once.
 
-## Decisions already made (15 December 2026, by the teacher)
+## Use the agreed sources
 
-- A box on a topic page has a title and one quiet Revise link, nothing else. Where two Learn lessons shared one Revise set, the set is split by subject so each lesson has its own box.
-- In Learn, a worked example is open on the page. In Revise and Challenge it stays closed behind "Show an example". A closed control that holds a question's own answer is called "Show the working".
-- Questions that follow each other with no teaching between them share one frame that shows one at a time.
-- A step lesson can be one scrolling page: a short section for each idea with its figure and its own question; the next section appears once the question above is answered or "Skip this question" is pressed; no Next, Previous or Skip the worked example; generous space and a divider between sections. The code is opt-in (`scroll: true` on a family in `public/alevel/teaching-data.js`, drawn by `public/alevel/exam-skills.js`, styled under `.al-scroll-lesson` in `public/alevel/exam-skills.css`).
-- Every question in a lesson must add one thing to the one before it. Retrieval of the same skill belongs in practice, not in the lesson.
-- Tap-to-define terms stay as they are for now: one button at the first use of a term in each section of text, plus any term in a question. The teacher floated making later uses look plain but stay tappable. That was not adopted, because a tappable word that does not look tappable is hard to discover, and a keyboard or screen-reader user still meets it as a button.
+- [Learning and UI](learning-and-ui-standards.md) owns routes, lesson-hub exceptions,
+  worked-example visibility and the control/answer-reveal table. In Learn, an
+  analogous worked example is open where needed; the question's own working is
+  a separate reveal. Hint is delayed; applicable Revise/Challenge MCQ answer
+  access requires the documented two wrong attempts. Other response formats have
+  their documented review behaviour. Do not use the former one-attempt or
+  never-reveal summaries to overwrite these distinctions.
+- [Course skins](course-skin-standard.md) and [visual conventions](visual-conventions.md)
+  own typography, colours and action hierarchy within their scope. The lesson-hub
+  standard explicitly permits its named icons/shortcuts; “title and Revise only”
+  does not remove them. Simulations retain purpose-appropriate controls.
+- [Teaching content](teaching-content-standards.md), [instructional language](instructional-language-standard.md)
+  and [diagram quality](diagram-standard.md) govern explanations, questions and
+  representations. Preserve useful retrieval and fresh transfer; question variety
+  is purposeful, not novelty for its own sake.
+- [The editing guide's decision record](editing-guide.md#4-reconciled-decisions-and-boundaries)
+  preserves the glossary direction, source restriction and unresolved scope rather
+  than restating them as a new policy here.
 
-## Other rules that already apply (gathered 15 December 2026 from the teacher's earlier decisions)
+## Pilot and proposal boundaries
 
-These are in the repository standards or the teacher's project notes. Read the source before relying on a summary here, and where a source says "proposal" or "pilot", treat it as guidance with exceptions, not a fixed rule.
+The scrolling step lesson (`scroll: true` in `public/alevel/teaching-data.js`,
+rendered by `exam-skills.js` and styled by `.al-scroll-lesson`) is opt-in. Its
+proposed sequence reveals the next short input/question section after an answer
+or explicit skip, with no duplicate Next/Previous row. Preserve revisiting,
+responses and truthful completion; do not convert every lesson or simulation.
 
-**Priorities when rules compete** (from the curriculum coverage pilot plan, which sets the order):
-1. Scientific accuracy: no errors in teaching, questions, feedback or numbers.
-2. Preserve access, saved state and stable identifiers. Stable web addresses, lesson and question ids, saved responses, progress keys and return-to-question behaviour always win over removing a duplicate, unless every one of them is verifiably unchanged.
-3. Teach before assessing: the first check after new input must be reachable.
-4. Reduce unnecessary load (repetition, summaries that give the answer away, duplicate controls) without removing essential teaching, data or hints.
-5. Add something new only to fill a verified gap, and say why.
+About 90 words/one figure, equal-weight reading/question cards and the suggested
+figure placement are proposals with age/phase/photograph exceptions, not universal
+requirements. KS3 retains its lighter layout until the scoped pilot is reviewed.
+The [sequence document](learning-sequence-and-progression-standard.md) is also a
+draft. Do not promote any of these through an unrelated content fix.
 
-**Control rules (course skin standard, approved 11 and 12 December 2026; repository copy `docs/course-skin-standard.md`):**
-- One filled button per screen, meaning "do this next". Every other button is outlined. Buttons keep their words; icons are never used alone.
-- Before an answer: Check (filled), then Hint, Reteach and Show answer. After a wrong answer: Try again (filled), then the same three. There is no Continue after a wrong answer, so a question cannot be skipped without seeing the answer. On a one-page Learn lesson the buttons disappear after a correct answer because the lesson carries on below.
-- Show answer appears only after Hint has been opened and ten seconds have passed, with no countdown on screen. In Revise, Challenge and Skills Practice it also needs one checked attempt. On a one-page Learn lesson it needs Hint and the ten seconds only; a Learn question with no hint offers it after a wrong answer.
-- "Question n of N" appears only inside a frame that steps through several questions one at a time. It never appears on questions spread down a page.
-- A plain panel means read; a tinted or bordered question panel means answer. Explanations of how the site works go in the footer, not above the content.
-- Text sizes do not differ by course: body 16 px with 1.55 line spacing; question stem 18 px; answer options at least 48 px tall and 8 px apart; buttons 48 px tall.
-- A key term has a dotted underline and opens a panel from the bottom (term, Close, definition, optional small diagram, Add to flashcards, Dictionary). It does not repeat the sentence just tapped.
-- A wrong answer never reveals the correct one; the heading is "Not quite." in every course.
+## Audit deliverables when this audit is commissioned
 
-**Reading and questions (proposal, 15 December 2026, "not a hard and fast rule: consider age and phase, and photos"; a pilot is a draft and nothing is merged):**
-- A Learn lesson is a conversation: read, then do, then read the next bit. Teaching has the same card weight as a question.
-- Chunk the reading: about 90 words, or one figure, between questions; split a long explanation with a subheading rather than a question.
-- Figures and photographs belong to the reading: full width, before the text that refers to them, with a caption and alt text. A photograph a question depends on stays with that question.
-- Years 7 to 9 keep the lighter layout until the teacher has seen the pilot with that age group.
+1. Measure visible interface features at 390 px and a representative desktop width,
+   including their positions and disclosure states. Separate navigation/support,
+   vocabulary and productive task inputs; count panels and teaching words with a
+   documented definition. Link the recorded state to its lesson and route.
+2. Review the high-density states in context: what must the student notice,
+   remember, decide and do? Record split attention, inaccessible information,
+   redundancy and the most useful correction. Counts identify candidates; they
+   are not a cognitive-load score or a sufficient ranking by educational harm.
+3. Propose any numeric limits with scope, rationale, exceptions and a review method.
+   No validated universal control/word/box limit is established by the samples or
+   by the site's cited research. Keep proposed limits separate from acceptance rules.
+4. Keep inventory/measurement work separate from learner-visible samples. Produce
+   one coherent lesson sample per PR when that is the commissioned review unit,
+   using the existing components and a preview. Do not remove essential reasoning,
+   assessment demand, accessible alternatives or support to meet a count.
 
-**Lesson pages and topic pages (lesson hub standard, live for A-level):** a lesson is one box; Revise sits inside the box; the "More:" line under the tabs is the one place for a lesson's Independent Practice, practical and simulation; older one-line links to the same place are removed. Do not add new links under a lesson title.
-
-**Questions and diagrams you may touch while fixing load:**
-- Multiple choice: four options by default (three wrong); three or two only when the options are a complete set or a deliberate two-way choice, never filler. The correct option uses the exact wording that would earn the mark and must not stand out by being longer or more scientific than the distractors. Distractors are plausible and target real misconceptions.
-- Diagrams: labels and label lines black, colour kept for the drawing; label lines thin and straight, touching the part named, with no dot at the end; arrows through a membrane cross it; more colour for KS3, soft colour for GCSE and A-level; model cell structures on AQA question papers. Do not use Wikimedia Commons as a photo source.
-
-## What to produce
-
-1. **A measurement, not an opinion.** A script that opens each lesson at a phone width (390 px) and lists, for each screen-height of content: the number of interactive controls (buttons, links, disclosures, inputs), the number of boxes with a background or border, the number of new terms, and the words of teaching text. Output one table for the whole site, worst lessons first. Use the browser helpers in `scripts/browser-test-site.mjs`.
-2. **Proposed limits**, justified by that table and by cognitive load research, written as a section for `docs/learning-and-ui-standards.md`: for example a maximum number of controls per screen, a maximum of one new idea per section, minimum space between sections, one box style per job.
-3. **A ranked list of lessons that break the limits,** with the one change that would help each most. Do not rewrite lesson content in the same pull request; one lesson per pull request, as a sample, with a preview link.
-
-## How to work with the teacher
-
-- When you suggest anything, give at least two options and say which you would choose and why.
-- When you refer to an earlier section, term or decision, restate what it says rather than naming it.
-- For A-level Biology wording, check AQA papers, mark schemes and examiners' reports for the terms used.
-- Do not merge a draft that changes what a learner sees until the teacher has read it on a preview.
-- Run the related checks in `scripts/`; the long browser checks run in GitHub, so wait for them before merging.
+For a design sample commissioned for owner review, present concrete options and
+hold that sample until its preview has been reviewed. This does not withdraw
+existing authorisation for routine content fixes or create a site-wide approval
+loop. Run relevant checks, review the final head and observe the rendered journey;
+wait for required checks before an authorised release.

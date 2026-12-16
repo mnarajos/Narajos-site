@@ -31,3 +31,5 @@
 .study-finder-chip[aria-pressed=true]{background:#e3eeeb;border-color:#2c6b5f;box-shadow:inset 0 0 0 1px #2c6b5f}
 .study-finder-chip:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 #main .study-finder{margin-block:.6rem 1rem;padding:0;border:0}
+
+.course-ks3 #main .study-finder{margin-top:1.1rem}

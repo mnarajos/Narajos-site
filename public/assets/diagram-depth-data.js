@@ -14,8 +14,8 @@ export const depthTopics={
   ["skin-cool","Too cold","Less blood flows near the surface, reducing heat loss. Sweating decreases.","Narrowed vessels run under the skin. No sweat is shown."]
  ],{
   A:part(220,104,"Outer edge next to the air","Skin surface","Sweat evaporates from here."),
-  B:part(306,246,"Coiled structure with a duct to the surface","Sweat gland","Secretes sweat."),
-  C:part(281,193,"Red vessel below the outer layers","Blood vessel","Blood carries energy towards the surface.")
+  B:part(338,266,"Coiled structure with a duct to the surface","Sweat gland","Secretes sweat."),
+  C:part(369,227,"Red vessel below the outer layers","Blood vessel","Blood carries energy towards the surface.")
  },[
   match("Match each role to the part of the skin.",{A:"Where evaporation cools the skin",B:"Produces sweat",C:"Carries warm blood near the surface"},"The gland produces sweat. Evaporation at the surface cools the skin."),
   point("Which structure secretes sweat?","B","Follow the duct from the coiled gland."),
@@ -39,10 +39,10 @@ export const depthTopics={
  screening:topic("Human Biology F171","Interpreting screening results","Read the screening result across rows and the actual condition down columns.",[
   ["screening-grid","Fictional results","Of 200 people, 28 screened positive. A separate assessment established who actually had the condition.","Positive row: 16 with the condition and 12 without it. Negative row: 4 with the condition and 168 without it."]
  ],{
-  A:part(250,140,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
-  B:part(380,140,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
-  C:part(250,210,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
-  D:part(380,210,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
+  A:part(250,180,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
+  B:part(380,180,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
+  C:part(250,280,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
+  D:part(380,280,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
  },[
   label(["A","B","C","D"],"Compare the screening result with the actual condition."),
   point("Select the people the screening test missed.","C","Four people had the condition despite screening negative."),
@@ -66,7 +66,7 @@ export const depthTopics={
  refraction:topic("KS3","Trace light through a glass block","Compare the angle between the ray and the dashed normal at each surface.",[
   ["glass-ray","Air, glass, air","The ray bends towards the normal entering glass and away from it leaving glass. The emerging ray is parallel to the incoming ray.","A red ray passes into a glass block between air regions. It is nearer the vertical normal inside the block."]
  ],{
-  A:part(240,110,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
+  A:part(200,83,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
   B:part(294,173,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
   C:part(450,325,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
   D:part(272,160,"Dashed line perpendicular to the first surface","Normal","Angles of incidence and refraction are measured from this line.")
@@ -77,12 +77,12 @@ export const depthTopics={
   written("Describe how the first and last rays compare.",["They have the same direction and slope.","They are offset because the ray travelled in a different direction inside the glass."])
  ]),
  synapse:topic("A-level Biology","Transmission across a cholinergic synapse","Follow the signal from the terminal to the receiving membrane.",[
-  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","A presynaptic terminal has vesicles. Receptors below it face a narrow gap."],
-  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Neurotransmitter moves across a narrow space towards receptors."]
+  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","An action potential arrives down the axon into the synaptic knob. The knob holds mitochondria and vesicles of acetylcholine, with calcium channels in its membrane. Receptors in the postsynaptic membrane face it across the synaptic cleft."],
+  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Calcium ions enter the synaptic knob through open channels. A vesicle has fused with the presynaptic membrane and released acetylcholine, which diffuses across the cleft and binds to receptors on the postsynaptic membrane."]
  ],{
-  A:part(139,109,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
-  B:part(179,203,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
-  C:part(181,227,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
+  A:part(351,161,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
+  B:part(389,218,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
+  C:part(338,252,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[
   match("Place each process where it happens.",{A:"Stores acetylcholine before release",B:"Acetylcholine crosses by diffusion",C:"Acetylcholine binds here"},"The electrical signal leads to chemical transmission across the gap."),
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),
