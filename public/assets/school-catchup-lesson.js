@@ -47,7 +47,7 @@ const gcsePairs = {
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"], ["resist", "Resistant bacteria", "b6"]]}
 };
-const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy", b7: "Ecology", c3: "Quantitative chemistry", c4: "Chemical changes", c5: "Energy changes", c6: "The rate and extent of chemical change", c9: "Chemistry of the atmosphere", p5: "Forces", p6: "Waves"};
 
 function routeHref(mode) {
   const target = new URL(location.href);
@@ -155,6 +155,21 @@ function mountGenericLearn() {
   heading.textContent = title;
   document.title = code + " · " + title + " | Narajos";
   document.querySelector("[data-lesson-breadcrumb]").textContent = title;
+  // Generic Learn lessons belong to a GCSE topic, so the trail leads back to the GCSE course, not Year 9.
+  {
+    const topicKey = id.split("-")[0];
+    const inDialog = params.get("returnToQuestion") === "1" && window.parent !== window;
+    const crumb = (text, hash) => {
+      const item = document.createElement(inDialog ? "span" : "a");
+      if (!inDialog) item.href = window.GcseTierJourney.courseHref(hash);
+      item.textContent = text;
+      return item;
+    };
+    const separator = () => { const span = document.createElement("span"); span.setAttribute("aria-hidden", "true"); span.textContent = "›"; return span; };
+    const current = document.createElement("span");
+    current.setAttribute("data-lesson-breadcrumb", ""); current.setAttribute("aria-current", "page"); current.textContent = title;
+    document.querySelector(".resource-breadcrumb").replaceChildren(crumb("GCSE Science", ""), separator(), crumb(gcseTopicTitles[topicKey] || topicKey.toUpperCase(), "#topic-" + topicKey), separator(), current);
+  }
   const host = document.querySelector("[data-catchup-lesson]");
   host.replaceChildren();
   const routes = document.createElement("nav"); routes.className = "learning-routes"; routes.setAttribute("aria-label", "Learning routes");
