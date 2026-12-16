@@ -143,7 +143,7 @@
       source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped and converted to WebP"
     });
     worked.append(element("p", "Worked example. The cell on the left has visibly condensed chromosomes and counts as one dividing cell. The two other nuclei whose centres lie inside the frame are in interphase. The partial nucleus at the far left has its centre outside. Mitotic index = 1 ÷ 3 ≈ 0.33."),
-      details("Review the visible signs of each stage", element("p", "Interphase has an intact nucleus with diffuse staining. In prophase, chromosomes condense and become individually visible. In metaphase they line up at the equator. In anaphase two sets move apart. In telophase two nuclei reform in a single cell and chromosomes become less distinct.")));
+      details("Review the visible signs of each stage", element("p", "Interphase has an intact nucleus with diffuse staining. In prophase, chromosomes condense and become individually visible, and the nuclear envelope breaks down. Late prophase, sometimes called prometaphase, counts as prophase here. In metaphase they line up at the equator. In anaphase two sets move apart. In telophase two nuclei reform in a single cell and chromosomes become less distinct.")));
 
     const practice = card(host, "Apply the same rule to Field B", "In this second onion root-tip micrograph, mark the faint patch at the lower left and the mottled round patch midway down the right as unclear. Apply the same count to the rest of the frame. The two practice fields help you learn the rule. For a real estimate, choose positions in advance across the same region at fixed stage intervals or by random coordinates.");
     photo(practice, {
@@ -169,6 +169,62 @@
     });
     ui.stretch(practice, "Would choosing fields with the clearest clusters affect the estimate?",
       "Choosing fields because they have visible chromosome clusters tends to overestimate the proportion dividing. Agree the sampling positions before looking at division and keep the focus, region and counting rules consistent. Report how many cells were excluded because they were unclear.");
+
+    const stages = card(host, "Name the stage in Field C", "Cells A to E in this onion root-tip micrograph are in interphase or one of the stages of mitosis. Decide whether a nuclear envelope is present, whether the chromosomes are visible, and where they are in the cell. Use the stage guide in the Field A section if you need it.");
+    photo(stages, {
+      file: "rp2-onion-stages.webp", width: 900, height: 450, title: "Field C",
+      alt: "Onion root-tip micrograph with five lettered cells. A and E each have a round, evenly stained nucleus with a smooth outline. B has two separate groups of dark chromosomes at opposite ends of one cell, with a paler region between them. C has a bundle of dark threads with no nuclear outline. D has dark rod-shaped chromosomes spread across the middle of a cell with no nuclear outline.",
+      caption: "Field C · onion root-tip micrograph.", author: "Shoba Shanti · CIL:43552",
+      source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped, resized, converted to WebP, with separate letter markers",
+      marks: marker("A", 150, 36, 98, 74) + marker("B", 130, 238, 72, 298) + marker("C", 258, 52, 190, 120) + marker("D", 548, 300, 636, 360) + marker("E", 872, 118, 806, 184)
+    });
+    stages.append(details("Worked example: cell C", element("p", "Cell C has no nuclear outline, and its chromosomes are condensed into dark threads that are individually visible. Nothing is lined up at the equator and no groups are moving apart. This is prophase.")));
+    ui.choice(stages, {
+      prompt: "Cells A and E each have a round nucleus that is evenly stained and smoothly outlined. Which stage are they in?",
+      options: ["Interphase", "Prophase", "Metaphase", "Telophase"], correct: 0,
+      feedback: ["The intact nucleus with diffuse staining and no visible chromosomes shows interphase.",
+        "In prophase the nuclear envelope has broken down and the chromosomes are visible as threads. These nuclei are smooth and evenly stained.",
+        "In metaphase there is no nucleus and the chromosomes are lined up at the equator.",
+        "In telophase the chromosomes are still visible as two groups. Each of these cells has one smooth nucleus."],
+      hint: "Look for a nuclear outline and for individually visible chromosomes."
+    });
+    ui.choice(stages, {
+      prompt: "Which stage does cell D show?",
+      options: ["Interphase", "Prophase", "Metaphase", "Anaphase"], correct: 2,
+      feedback: ["Cell D has no nucleus. It has dark chromosomes that are visible individually.",
+        "In prophase the chromosomes are still condensing and have not lined up. In D they are arranged across the middle of the cell.",
+        "The nuclear envelope has gone and the chromosomes are arranged across the middle of the cell. This is metaphase.",
+        "In anaphase there are two separate groups moving towards opposite poles. D shows one group across the middle."],
+      hint: "Look for where the chromosomes lie compared with the centre of the cell, and for a nuclear outline.", independent: true
+    });
+    ui.choice(stages, {
+      prompt: "Which stage does cell B show?",
+      options: ["Prophase", "Metaphase", "Anaphase", "Interphase"], correct: 2,
+      feedback: ["In prophase the chromosomes are condensed in one group in the cell. B has two groups.",
+        "In metaphase the chromosomes are in one line across the middle. In B they have moved apart.",
+        "Two groups of visibly condensed chromosomes are moving towards opposite poles, with a paler region between them. This is anaphase.",
+        "An interphase cell has one intact nucleus with diffuse staining. B has two groups of dark chromosomes."],
+      hint: "Count the groups of chromosomes in the cell and compare where they are.", independent: true
+    });
+
+    const edge = card(host, "Cells you cannot classify", "Sometimes the stage cannot be named from what is in the frame. In this strip from the top edge of Field C, two cells each show a dense mass of condensed chromosomes, but the frame cuts through both cells.");
+    photo(edge, {
+      file: "rp2-onion-cut-off.webp", width: 760, height: 400, title: "top edge of Field C",
+      alt: "Strip along the top edge of an onion root-tip micrograph. Two cells, marked A and B, each have a dense mass of dark chromosomes touching the top edge. Most of each cell lies above the frame.",
+      caption: "Top edge of Field C · onion root-tip micrograph.", author: "Shoba Shanti · CIL:43552",
+      source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped, resized, converted to WebP, with separate letter markers",
+      marks: marker("A", 140, 200, 280, 80) + marker("B", 560, 230, 670, 100)
+    });
+    ui.choice(edge, {
+      prompt: "Why should cells A and B be recorded as unclear and left out of the mitotic index?",
+      options: ["Their chromosomes are condensed, so they must be in metaphase.",
+        "The frame cuts through each cell, so you cannot tell whether it is starting prophase or finishing telophase.",
+        "Any cell that touches the edge of the frame is always left out."], correct: 1,
+      feedback: ["Condensed chromosomes appear in prophase, metaphase, anaphase and telophase, so they do not show metaphase on their own.",
+        "Only part of each cell is in the frame. Condensed chromosomes could belong to a cell starting prophase or finishing telophase, and the rest of the cell is needed to tell.",
+        "The counting rule uses the centre of each cell, so a cell touching the edge is not automatically left out. These two are unclear because the stage cannot be identified."],
+      hint: "What do you need to see in the whole cell to tell the early stages from the last one?", independent: true
+    });
   });
 
   register(5, (host, ui) => {
