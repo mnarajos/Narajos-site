@@ -5964,8 +5964,8 @@ Runtime extraction through existing kstest seam found **23 authored non-spot tap
 
 | Figure reference | Revise topic/concept context | This delivery |
 | --- | --- | --- |
-| `triglyc` | `a1/lipids` | Additional shared-list consumer; no new rendered review in this delivery |
-| `aminoAcid` | `a1/proteins` | Additional shared-list consumer; no new rendered review in this delivery |
+| `triglyc` | `a1/lipids` | Current label-question initial/filled layout reviewed without change; small chemical glyphs and other variants remain bounded below |
+| `aminoAcid` | `a1/proteins` | Current label-question initial/filled layout reviewed without change; small chemical glyphs and other variants remain bounded below |
 | `nucleotide` | `a1/nucleic` | Initial/filled review found obscured shapes; local repair verified in #738, hosted checks pending; see latest entry |
 | `atpFig` | `a1/atp` | Current initial/correct/incorrect assessment placement reviewed without change; bounded source/reuse limits in latest entry |
 | `eukCell` | `a2/euk` | Current #525 checked-state coverage |
@@ -6150,3 +6150,20 @@ Confirmed the actual GCSE Biology Topic 1 hub at `/gcse/#topic-b1` generates the
 Refined label measurement to the SVG text screen transform, excluding SVG padding rather than estimating from its outer box. All 16 before/after placements still pass >=14px; actual minimum is ~14.06px at 320 dark (~14.12 light), superseding the initial outer-width estimate ~14.51px. Geometry/alt remains identical except the fibre colour, and the 3.56:1 fibre contrast is unchanged. This is a measurement correction, not a new font or layout edit.
 
 #761 remains draft at `69ff0af4`, hosted website/browser gates queued at the last check. Broader model/terminology remains Deferred; native zoom/CVD-specific/manual screen-reader limits retained. #547's fresh browser run is still in progress; do not merge it from its old green checks.
+
+
+### Amino-acid and triglyceride assessment follow-up — current main 9cd9f376
+
+Two site-authored constructors in `public/alevel/index.html`, each reviewed once for its one labelled DATA question:
+- `FIGS.aminoAcid(true)`, `a1/proteins`: identify the amine/carboxyl/R groups in the general alpha-amino-acid formula. **Reviewed — no change** to the current question layout. Central C has H, R, the N/H group and carboxyl group in the appropriate arrangement; the carboxyl C has C=O and OH. The full structural alternative names the displayed atoms/relationships without supplying assessed group labels. The short leaders approach the intended chemical groups; filled labels do not obstruct the formula, although the lower H is close to the amine label on phones. No scientific/layout change warranted from these renders.
+- `FIGS.triglyc(true)`, `a1/lipids`: identify glycerol, an ester link and a fatty-acid chain. **Reviewed — no change** to the current question layout. Three-carbon glycerol backbone has CH₂/CH/CH₂, three O–C(=O) links and three chains; the middle chain has a C=C double bond. Filled word labels remain readable and the components remain visible. No new assessed answer/cue added. The small existing leader gap beneath the ester link does not create a competing possible bond in this labelled placement; do not adjust an otherwise interpretable formula just for cosmetic precision.
+
+Course-science cross-check: [AQA AS/A-level Biology specification](https://filestore.aqa.org.uk/resources/biology/specifications/AQA-7401-7402-SP-2015.PDF), 3.1.3 lipids and 3.1.4.1 general properties of proteins. The specification names triglycerides from glycerol/three fatty acids, ester formation by condensation, and the general amino-acid NH₂/COOH/R representation. Preserve that assessed model and do not add unsupported stereochemical or physiological-pH detail. These are identification questions, not complete atom-scale or process animations.
+
+Verification: 16 actual authored-question placements (two figures × 320/390/768/1280 × light/dark), using the normal renderer and existing test-only queue seam with lesson route hashes. Correct assignment by keyboard, all three numbered feedback entries and page reflow pass. Inspected phone initial/filled for both and filled amino-acid desktop dark. This extends the #525 feedback-consumer review, not full normal/random entry or every question state. Other desktop/tablet captures exist but were not all manually inspected. No product changes/tests added.
+
+**P2 Deferred:** supporting chemical symbols remain below the site's 14px displayed-label target on phones. A larger formula/response arrangement or a suitably scoped enlargement needs separate layout verification; do not indiscriminately enlarge atom letters into bonds. Incorrect/revealed/return states, native zoom, dedicated CVD, measured contrast and manual screen-reader output not newly checked. Additional `triglycS()` unsaturation assessment calls the same constructor with different overlays; this variant is not closed by the present labelled-state review. Other generator/exam reuses remain to trace. **GIF: no** for either fixed identification assessment. Any separate condensation/hydrolysis teaching sequence is a distinct objective and must first check existing media, with reviewed science and a persistent still/text equivalent.
+
+### PR #547 gate investigation — preserved failure
+
+Fresh browser run `49777778776` has a failed **Synthetic performance sample**, job `153352799488`. Log shows the failure during the **before/baseline** sample: navigation to local `/alevel/` timed out after 30,000ms waiting for DOMContentLoaded, at `scripts/measure-site.mjs:52`. The changed Human control-plate comparison was not reached. This is not evidence of a measured after-change performance regression; no timing threshold or test was removed/relaxed. Remaining Chromium checks are still running; other shown browser/interaction/accessibility engine jobs passed. Keep #547 unmerged. When the run completes, rerun only failed jobs once on the unchanged head to establish whether baseline navigation was transient; inspect a repeated failure rather than blindly retrying. #548/#549 remain behind this gate; #761 browser workflow remains queued, website passes.
