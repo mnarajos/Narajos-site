@@ -36,6 +36,21 @@ export const bigPictureAnswers = {
 // Extra teaching a lesson needs so that it can answer its Big Picture Question.
 // "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
 // Drafts for teacher review. See docs/big-picture-question-standard.md.
+// Pilot: the model answer split into separate points for point-by-point self-review.
+// Each point is one claim the lesson has taught. Drafts for teacher review.
+export const bigPicturePoints = {
+  forces: [
+    "The chair or floor pushes up on you. This push is the reaction force.",
+    "The push up is the same size as the pull of gravity down.",
+    "The forces are balanced, so the resultant force is zero and your movement does not change."
+  ],
+  "chemical-reactions": [
+    "The steel gets heavier.",
+    "Iron in the steel joins with oxygen from the air to make rust.",
+    "The extra mass comes from the oxygen. Mass is conserved."
+  ]
+};
+
 export const bigPictureSteps = {
   forces: {
     place: "opening",

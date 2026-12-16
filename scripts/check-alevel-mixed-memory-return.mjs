@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const { server, base } = await servePublic();
+const options = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium')
+  ? { executablePath: '/usr/bin/chromium' } : {};
+const browser = await chromium.launch(options);
+try {
+  for (const width of [320, 1280]) for (const viaRecap of [false, true]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.route('**/alevel/', async route => {
+      const response = await route.fetch();
+      let html = await response.text();
+      const marker = 'if(window.name==="kstest")window.__k=';
+      assert(html.includes(marker));
+      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.traps2;startLesson('a2',c);L.queue=[c.qs[14],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
+      await route.fulfill({ response, body: html });
+    });
+    await page.addInitScript(() => window.name = 'kstest');
+    await page.clock.install();
+    await page.goto(`${base}/alevel/#lesson-a2-traps2`);
+    const question = await page.evaluate(() => window.__mixedMemoryAudit());
+    assert.equal(question.teaching, '#immunity-humoral?route=learn&task=learn-memory');
+    for (const step of [0, 1]) {
+      const name = step ? 'b' : 'a';
+      await page.locator(`input[name="${name}"][value="1"]`).press('Space');
+      for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
+        await page.clock.fastForward(10001);
+        await page.locator('#hint').press('Enter');
+      }
+      const snapshot = await page.evaluate(name => ({
+        checked: [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value),
+        disabled: [...document.querySelectorAll(`input[name="${name}"]:disabled`)].map(e => e.value),
+        hint: document.querySelector('#hintbox').innerHTML,
+      }), name);
+      await page.locator('.q-reteach').press('Enter');
+      await page.locator('#immunity-pilot #osm-task-heading').waitFor();
+      const returnLink = page.getByRole('link', { name: 'Return to your question', exact: true });
+      assert(await returnLink.isVisible(), 'Targeted memory teaching must return to the mixed question');
+      const teaching = await page.locator('#immunity-pilot').innerText();
+      assert.match(teaching, /Memory B cells specific to an antigen[\s\S]*plasma cells/);
+      assert.match(teaching, /same antigen/);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+      if (width === 320 && !viaRecap && step === 0) await page.screenshot({ path: '/tmp/mixed-memory-teaching-320.png', fullPage: true });
+      if (viaRecap) {
+        await page.getByRole('link', { name: 'Review B lymphocytes and antibodies key ideas', exact: true }).press('Enter');
+        await page.locator('#immunity-pilot').waitFor({ state: 'detached' });
+        await returnLink.waitFor();
+      }
+      await returnLink.press('Enter');
+      await page.locator('#qf').waitFor();
+      await page.waitForFunction(({ name, snapshot }) =>
+        JSON.stringify([...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value)) === JSON.stringify(snapshot.checked), { name, snapshot });
+      const restored = await page.evaluate(name => ({
+        checked: [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value),
+        disabled: [...document.querySelectorAll(`input[name="${name}"]:disabled`)].map(e => e.value),
+        hint: document.querySelector('#hintbox').innerHTML,
+      }), name);
+      assert.deepEqual(restored, snapshot);
+      await page.locator(`input[name="${name}"][value="${step ? question.a2 : question.a}"]`).press('Space');
+      await page.locator('#act').press('Enter');
+      console.log(JSON.stringify({ width, step, viaRecap, responseAndHintsRetained: true }));
+    }
+    assert(await page.locator('#fb.good').isVisible());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+    if (!viaRecap && await page.locator('.q-reteach').isVisible()) {
+      const feedback = await page.locator('#fb').innerText();
+      await page.locator('.q-reteach').press('Enter');
+      await page.locator('#immunity-pilot #osm-task-heading').waitFor();
+      await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
+      await page.locator('#fb.good').waitFor();
+      assert.equal(await page.locator('#fb').innerText(), feedback);
+      console.log(JSON.stringify({ width, checkedFeedbackRetained: true }));
+    }
+    if (!viaRecap) {
+      await page.evaluate(() => window.__mixedMemoryAudit());
+      await page.locator('input[name="a"][value="1"]').press('Space');
+      assert(await page.locator('#hint').isDisabled());
+      await page.locator('.q-reteach').press('Enter');
+      await page.locator('#immunity-pilot #osm-task-heading').waitFor();
+      await page.clock.fastForward(5000);
+      await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
+      await page.locator('#qf').waitFor();
+      assert(await page.locator('input[name="a"][value="1"]').isChecked());
+      assert(await page.locator('#hint').isDisabled());
+      assert(!await page.locator('#hintbox').isVisible());
+      await page.clock.fastForward(5001);
+      assert(!await page.locator('#hint').isDisabled(), 'Teaching return preserves the original silent-wait deadline');
+      console.log(JSON.stringify({ width, immediateTeaching: true, waitDeadlineRetained: true }));
+    }
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  server.close();
+}

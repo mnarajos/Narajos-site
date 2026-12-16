@@ -25,7 +25,9 @@ export function arrow(x1, y1, x2, y2, color = teal, width = 2.5) {
   const dx = size * .45 * Math.sin(angle);
   const dy = size * .45 * Math.cos(angle);
   // The shaft stops at the base of the head, so the arrow ends in a clean point.
-  return line(x1, y1, x, y, color, width) +
+  // A very short arrow is drawn as its head alone, so the shaft never points backwards.
+  const shaft = Math.hypot(x2 - x1, y2 - y1) > size ? line(x1, y1, x, y, color, width) : "";
+  return shaft +
     `<path d="M${x2} ${y2} L${x + dx} ${y - dy} L${x - dx} ${y + dy} Z" fill="${color}"/>`;
 }
 

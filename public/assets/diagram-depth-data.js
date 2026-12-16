@@ -14,8 +14,8 @@ export const depthTopics={
   ["skin-cool","Too cold","Less blood flows near the surface, reducing heat loss. Sweating decreases.","Narrowed vessels run under the skin. No sweat is shown."]
  ],{
   A:part(220,104,"Outer edge next to the air","Skin surface","Sweat evaporates from here."),
-  B:part(306,246,"Coiled structure with a duct to the surface","Sweat gland","Secretes sweat."),
-  C:part(281,193,"Red vessel below the outer layers","Blood vessel","Blood carries energy towards the surface.")
+  B:part(338,266,"Coiled structure with a duct to the surface","Sweat gland","Secretes sweat."),
+  C:part(369,227,"Red vessel below the outer layers","Blood vessel","Blood carries energy towards the surface.")
  },[
   match("Match each role to the part of the skin.",{A:"Where evaporation cools the skin",B:"Produces sweat",C:"Carries warm blood near the surface"},"The gland produces sweat. Evaporation at the surface cools the skin."),
   point("Which structure secretes sweat?","B","Follow the duct from the coiled gland."),
@@ -66,7 +66,7 @@ export const depthTopics={
  refraction:topic("KS3","Trace light through a glass block","Compare the angle between the ray and the dashed normal at each surface.",[
   ["glass-ray","Air, glass, air","The ray bends towards the normal entering glass and away from it leaving glass. The emerging ray is parallel to the incoming ray.","A red ray passes into a glass block between air regions. It is nearer the vertical normal inside the block."]
  ],{
-  A:part(240,110,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
+  A:part(200,83,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
   B:part(294,173,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
   C:part(450,325,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
   D:part(272,160,"Dashed line perpendicular to the first surface","Normal","Angles of incidence and refraction are measured from this line.")
