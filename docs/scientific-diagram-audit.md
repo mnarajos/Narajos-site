@@ -3739,3 +3739,13 @@ Follow-up: marker 3 (resistor) sits just above the resistor without touching it,
 - *A simplified capillary model*: the re-entry arrowhead ran into "Venous"; both arrows now start or end at the capillary wall.
 
 Not changed, for a decision: 19 full-width A-level figures (for example "Inside a eukaryotic cell", "A bacterial cell", the respiration and photosynthesis pathways) keep a 455 px minimum width below 540 px, so on phones about a quarter of each figure starts off-screen and must be scrolled sideways.
+
+**Accuracy check against reference images, A-level topics 2 and 3, 16 December 2026.** Figures were compared with standard A-level reference diagrams found through Google Images (Save My Exams, MyEdSpace, Cognito, Wikipedia and others). Six were inaccurate and have been redrawn following `docs/diagram-standard.md` and `docs/diagram-making-guide.md`:
+- *Coronary blood supply*: the aorta was a hook plunging into the heart. It now arches up and out of the heart, and the left and right coronary arteries branch from its base and run over the outer surface. They are labelled from the person's left and right, which the caption explains.
+- *Tissue fluid and lymph* (used in four lessons): the lymphatic vessel was a flat bar. It now shows tissue cells bathed in tissue fluid and a blind-ended lymph capillary that drains the excess.
+- *Gas exchange in a leaf*: the palisade cells were a row of squares. The figure now has a cuticle, an upper epidermis, tall packed palisade cells with chloroplasts, spongy mesophyll with air spaces, and a lower epidermis with a stoma between guard cells. Each layer is labelled.
+- *Inside a eukaryotic cell* (wide and compact versions): the rough ER was separate lines below the nucleus. It is now curved, flattened sacs studded with ribosomes, wrapping round the nucleus and joined to the nuclear envelope.
+- *Preparing a cell fraction*: homogenisation was a V shape in a beaker. It is now a blender (homogeniser) jug with blades on a motor base.
+- *Structure of an artery*: the figure lacked the outer collagen layer. It now shows the endothelium, a thick elastic and smooth-muscle layer, and an outer collagen layer, with a wider lumen so its label fits.
+
+Checked and left unchanged: the virus receptor (the reference images also draw receptors as Y or cup shapes) and the HIV structure (it matches the reference images). All redrawn figures were rendered in their lessons at 360 px.
