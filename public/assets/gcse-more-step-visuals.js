@@ -1349,18 +1349,18 @@ function rootHairOsmosis() {
   const lead = (x1,y1,x2,y2) => line(x1,y1,x2,y2,k,1.3);
   return fig('Water entering a root hair cell',
     'A root hair cell with a tall body and a long thin extension pointing right. The cell has a wall, a cell membrane close against the wall, cytoplasm, a white vacuole and a nucleus in the body. A wavy arrow shows water from the soil crossing the wall and membrane into the root hair. Water enters by osmosis when the soil solution is more dilute than the cell contents.',
-    '<g transform="translate(10 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H274 A24 24 0 0 1 274 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
-    '<path d="M121 37 H163 Q169 37 169 43 V103 H274 A17 17 0 0 1 274 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
+    '<g transform="translate(24 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H244 A24 24 0 0 1 244 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
+    '<path d="M121 37 H163 Q169 37 169 43 V103 H244 A17 17 0 0 1 244 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
     '<path d="M126 100 Q134 86 150 90 Q164 96 160 116 Q164 140 152 156 Q138 170 128 154 Q120 128 126 100 Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.4"/>'+
     '<ellipse cx="142" cy="62" rx="15" ry="12" fill="#9a86b8" stroke="#6e5a91" stroke-width="1.4"/></g>'+
-    photon(262,76,262,120,water,2.2,14,2.6)+
-    lab(262,66,'Water','middle')+
-    lab(196,40,'Cell wall','start')+lead(215,46,215,96)+
-    lab(255,186,'Cell membrane','middle')+lead(255,168,255,137)+
-    lab(100,52,'Nucleus','end')+lead(105,48,137,58)+
-    lab(100,124,'Vacuole','end')+lead(105,120,136,118)+
-    lab(100,190,'Cytoplasm','end')+lead(105,186,142,186),
-    'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',230);
+    photon(256,76,256,120,water,2.2,14,2.6)+
+    lab(256,66,'Water','middle')+
+    lab(204,40,'Cell wall','start')+lead(214,46,214,96)+
+    lab(312,236,'Cell membrane','end')+lead(255,218,255,137)+
+    lab(118,52,'Nucleus','end')+lead(123,48,151,58)+
+    lab(118,124,'Vacuole','end')+lead(123,120,150,118)+
+    lab(118,190,'Cytoplasm','end')+lead(123,186,156,186),
+    'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',250);
 }
 function leafVapourPath() {
   return fig('Water vapour leaves a leaf',
