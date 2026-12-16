@@ -47,7 +47,7 @@ try {
     assert.equal(await main.getByRole("combobox").count(), 0);
     await capture("physics");
 
-    await activate(resources.getByRole("link", {name: "Required practicals", exact: true}));
+    await activate(resources.getByRole("link", {name: "Practicals", exact: true}));
     await within("practicals-p", "Physics required practicals");
     assert.equal(await main.locator('a[href="#practical-16"]').count(), 1);
     assert.equal(await main.locator('a[href="#practical-4"]').count(), 0);
