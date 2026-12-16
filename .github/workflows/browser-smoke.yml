@@ -465,6 +465,9 @@ jobs:
       - name: Test initial-rate method hints and retries
         run: node scripts/check-alevel-initial-rate-hints.mjs
 
+      - name: Test nucleic format reasoning hints
+        run: node scripts/check-alevel-nucleic-format-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
