@@ -48,12 +48,20 @@ Checked in Chromium: light and dark; no horizontal overflow at 320px on the cour
 
 Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson, the KS3 cells model, the KS3 home, Science by year, a GCSE Learn lesson, the GCSE practicals page and an A-level evidence page: no horizontal overflow, including with a wider fallback font; tab heights unchanged; the A-level page unchanged; no page errors. Light and dark captures: `refine-v2-ks3-lesson-390.webp`, `refine-v2-gcse-lesson-390.webp`.
 
+## Batch 4: A-level Biology and Human Biology (16 December 2026)
+
+- Both courses use Source Sans 3 at a 17px base, in the course apps and on their Learn pages. Human Biology's stylesheet set its base in pixels; it now sets it on the page root so its sizes scale together.
+- Human Biology corners go from 10px to 8px (pop-ups 14px to 12px). A-level corners were already 8px.
+- Phone tabs (Learn, Revise, Challenge) keep 14px text so they are no taller than before.
+- Checks that confirmed the old typeface had loaded before measuring layout now confirm Source Sans 3 has loaded.
+- Before (left) and after (right) at 390px: `refine-v2-batch4-alevel-home-before-after-390.webp`, `refine-v2-batch4-alevel-question-before-after-390.webp`, `refine-v2-batch4-human-biology-home-before-after-390.webp`.
+
 ## Plan
 
 The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
 
 ## Open
 
-- Typeface on A-level and Human Biology.
+- Typeface on the non-course pages.
 - The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
