@@ -540,6 +540,8 @@ try{
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
+ assert(await examFocus.isHidden(),"Secondary options start collapsed");
+ await desktop.locator("details.hb-more-practice > summary").click();
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
@@ -1227,6 +1229,7 @@ try{
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
+ await navPage.locator("details.hb-more-practice > summary").click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");
