@@ -151,3 +151,7 @@ During that review the owner reworded four questions. These supersede the wordin
 | Separating Techniques | How can a filter stop sand but let salt through? |
 
 The Space question invites the idea that the Sun moves, so its model answer opens "The Sun stays where it is." It does not say Earth stays in the same position, because the lesson also teaches Earth's orbit. The Body lesson's text now says the blood carries oxygen "to cells all around the body, such as muscle cells", so the lesson answers the reworded question.
+
+### Extension to written tasks in Learn lessons (16 December 2026)
+
+The owner asked for the same point-by-point self-review wherever a student writes an answer that the site does not mark. First step: the four written "Try it yourself" tasks in the shared Learn lesson component (`public/assets/school-catchup-transfer.js`: cell structures, quadrat evidence, electrode evidence, spring evidence). After "Show model answer" the student now ticks the model points their answer made; the model explanation, optional revision and "Finish self-review" are unchanged. The KS3 "Try it yourself" tasks and A-level written answers follow separately.
