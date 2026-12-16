@@ -13,7 +13,7 @@
 <path transform="translate(200 242)" d="M-14 -6H-5V0A5 5 0 0 0 5 0V-6H14V22H-14Z" fill="#cfe9e4" stroke="#26786e" stroke-width="2.4" stroke-linejoin="round"/>
 <path transform="translate(262 245)" d="M-14 -6H-5V0A5 5 0 0 0 5 0V-6H14V22H-14Z" fill="#cfe9e4" stroke="#26786e" stroke-width="2.4" stroke-linejoin="round"/>
 <path transform="translate(324 242)" d="M-14 -6H-5V0A5 5 0 0 0 5 0V-6H14V22H-14Z" fill="#cfe9e4" stroke="#26786e" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M380 201Q394 219 380 237" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M383 207Q395 217.5 383 228" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>
 <path d="M262 4V44" stroke="#b5532a" stroke-width="5" stroke-linecap="round"/><path d="M262 60L252 42H272Z" fill="#b5532a"/>
 <text x="292" y="30" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#000">Action potential</text>
 </svg>
