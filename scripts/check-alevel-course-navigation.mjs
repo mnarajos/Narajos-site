@@ -68,7 +68,7 @@ try {
     assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
       ['Topics','#topics'],['Practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
     ]);
-    const dictionary=page.getByRole('banner').getByRole('link',{name:'Science Dictionary',exact:true});
+    const dictionary=page.getByRole('banner').getByRole('link',{name:'Dictionary and flashcards',exact:true});
     assert.equal(await dictionary.getAttribute('href'),'/dictionary/?course=alevel-biology');
     if(!touch) {
       await shortcutLinks.first().focus();
