@@ -3690,3 +3690,5 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
 
 
 **Practice-diagram label lines, 16 December 2026.** Label lines drawn by `public/assets/diagram-practice.js` are now black and no longer end in a dot, matching `docs/diagram-standard.md`. This applies to every practice diagram.
+
+**Added and verified — GCSE muscle cell figure, 16 December 2026.** The GCSE Learn lesson on specialised cells (`b1-spec`) had no figure. `public/assets/gcse-learn-figures.js` adds "Inside a muscle cell" after the animal examples, in soft colour and in the same spindle shape as the KS3 figure: protein fibres along the cell, many mitochondria, a small nucleus to one side and ribosomes as tiny black dots. Cell membrane, nucleus, mitochondrion, ribosome and protein fibres are labelled in black with straight black label lines. The lesson text now refers to the diagram. The lesson renderer in `school-catchup-lesson.js` accepts drawn figures as well as photos, and `scripts/check-gcse-learn-text.mjs` checks the figure count and text alternative. Checked in the lesson at 320 and 768 px with no console errors and no sideways overflow.

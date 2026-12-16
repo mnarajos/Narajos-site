@@ -452,7 +452,7 @@ function renderLesson(lesson, year, index) {
   // Each check sits straight after the explanation it depends on. By default
   // check n follows paragraph n; extra checks follow the last paragraph.
   const inlineChecks = {
-    "fair-tests": [0, 1, 2],
+    "fair-tests": [0, 1, 2, 3],
     "states-of-matter": [0, 2, 1],
     "health-and-lifestyle": [0, 1, 2, 3],
     "periodic-table": [1, 2, 3],
@@ -478,7 +478,7 @@ function renderLesson(lesson, year, index) {
     ramp.dataset.catchupFirstEvidence = "";
     ramp.tabIndex = -1;
     const setup = element("p", "", "ks3-ramp-setup ks3-instruction");
-    setup.append(element("strong", "Start here: "), "Release the toy from the ramp. Use the ruler to measure how far it rolls from the foot of the ramp. Then try a shallow ramp and a steep ramp with the same toy. Change only the angle.");
+    setup.append(element("strong", "Start here: "), "Roll the same toy down a shallow ramp and then a steep ramp. Change only the angle, and measure how far it rolls from the foot of the ramp.");
     teaching.append(setup, ramp);
     import("./toy-ramp.js");
     explanation.classList.add("ks3-fair-example");

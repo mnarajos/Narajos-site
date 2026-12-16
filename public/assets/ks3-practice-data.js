@@ -3,7 +3,7 @@ import { question as q } from "./school-catchup-journey.js";
 // Hints for the inline checks in KS3 Learn, in the lesson's question order
 // (catchup-q1, q2, ...). Each hint points to the evidence without giving the answer.
 export const inlineHints = {
-  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?"],
+  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?", "Is the angle being changed in these three runs? Compare the three distances."],
   "states-of-matter": ["Look at how the solid particles move.", "Compare the particle motion in the solid and liquid.", "Does the temperature rise while ice melts? What else could the energy be doing?"],
   "health-and-lifestyle": ["Which nutrient supplies building blocks?", "Read every nutrient in the lentil row.", "Follow food through digestion and absorption.", "What carries glucose to cells, and what happens inside them?"],
   "periodic-table": ["Compare potassium's group with lithium and sodium.", "Look at the properties of the other Group 7 elements.", "Find argon's group and its other members."],
