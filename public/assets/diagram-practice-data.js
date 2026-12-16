@@ -56,7 +56,7 @@ export const topics = {
     parts: {
       A: part(300, 82, "Upper central airway", "Trachea", "Carries air towards the two bronchi."),
       B: part(155, 157, "Curved bar outside a lung", "Rib cage", "Moves up and out during inhalation."),
-      C: part(301, 282, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
+      C: part(382, 289, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
     },
     questions: [
       label(["A", "B", "C"], "Use each leader line to distinguish an airway, bones and the muscle below the lungs."),
@@ -173,7 +173,7 @@ export const topics = {
     cue: "Follow the piston as it moves towards the sealed end. Think about what happens to the same gas particles.",
     states: [["gas-syringe", "A sealed syringe", "The arrow shows the direction of the applied push. This model assumes the gas stays at the same temperature.", "A capped syringe with gas particles trapped to the left of a piston. An arrow points from the handle towards the gas."]],
     parts: { A: part(460, 169, "Moving rectangle attached to the handle", "Piston", "Changes the volume of the trapped gas."),
-      B: part(72, 176, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
+      B: part(56, 177, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
       C: part(276, 169, "Region containing the green dots", "Trapped gas", "Its particle number stays fixed.") },
     questions: [
       point("What moves to reduce the volume?", "A", "The piston moves into the gas space."),
@@ -185,13 +185,13 @@ export const topics = {
   "iv-circuit": {
     group: "GCSE Combined Science", title: "Measuring current and potential difference",
     cue: "Trace the main loop and the branch across the resistor. See which meter sits in each.",
-    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch joining the two sides of the resistor."]],
-    parts: { A: part(490, 202, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
-      B: part(300, 176, "Meter on the branch", "Voltmeter", "Measures potential difference across the resistor."),
-      C: part(298, 287, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
+    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch below the resistor, joining its two sides."]],
+    parts: { 1: part(480, 112, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
+      2: part(300, 255, "Meter on the branch below the resistor", "Voltmeter", "Measures potential difference across the resistor."),
+      3: part(300, 175, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
     questions: [
-      label(["A", "B", "C"], "Ammeter in series. Voltmeter across the component."),
-      point("Where is the meter that measures charge passing through the component each second?", "A", "Charge per second is current, measured by the ammeter."),
+      label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
+      point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
       number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])

@@ -30,7 +30,7 @@
   --ink:#1F2937; --muted:#566a6d; --paper:#F8F7F3; --card:#ffffff; --line:#d5dfdd;
   --brand:#0a6b66; --brand-ink:#ffffff; --brand-soft:#e3f2ef; --gold:#c9891a; --warn:#b4471f; --ok:#1e7d36;
   --need:#9a4d00; --need-bg:#fde7c4; --need-soft:#fff8ec; --recent:#1d5fae; --recent-bg:#dde9fb; --older:#6b3fa8; --older-bg:#ece3fa; --today:#1a6f30; --today-bg:#dcf2e1; --skill:#0a6b66; --skill-bg:#d9f0ec;
-  --display:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Source Sans 3","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -41,6 +41,8 @@
   --brand:#33b3a4; --brand-ink:#06201d; --brand-soft:#173a37; --gold:#e3a83b; --warn:#ff8a5c; --ok:#5fcf7a; --need:#ffb35c; --need-bg:#4a2c08; --need-soft:#2a2112; --recent:#8db8f5; --recent-bg:#16304f; --older:#c3a6f2; --older-bg:#2e2047; --today:#7fd896; --today-bg:#163821; --skill:#6fd3c6; --skill-bg:#123a36; color-scheme: dark; }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+/* Source Sans 3 looks smaller than the system font at the same size, so it is drawn about 6% larger. */
+body{font-size-adjust:.516}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -2399,12 +2401,13 @@ Object.assign(RT_GEN,{g_rf:"chromatography",g_vir:"electricity",g_charge:"electr
 
 // ===================== Reteach cards: KS2, Years 7–9 =====================
 Object.assign(SVGS,{
-dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster">
+dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph of one journey: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster, and a line going down means coming back towards the start">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
- <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60,250 200,175" class="ray pop d0"/><text x="125" y="245" class="lb b pop d0">moving</text>
- <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
- <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance from start (m)</text>
+ <polyline points="60,250 170,190" class="ray pop d0"/><text x="105" y="245" class="lb b pop d0">moving</text>
+ <polyline points="170,190 290,190" class="ray pop d1"/><text x="180" y="175" class="lb b pop d1">stationary</text>
+ <polyline points="290,190 370,60" class="ray hlr pop d2"/><text x="215" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <polyline points="370,60 490,160" class="ray pop d3"/><text x="450" y="115" class="lb b pop d3">going back</text>
 </svg>`,
 seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>

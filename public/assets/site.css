@@ -300,3 +300,10 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
    Their sizes were set in pixels for Poppins. Source Sans 3 looks smaller at the same size, so
    font-size-adjust draws it about 6% larger, the same step the courses take with their 17px base. */
 .refine-v2.refine-pages{font-size-adjust:.516}
+/* Corners on the non-course pages match the homepage: 8px panels, 6px buttons and small tiles.
+   Pills and circles keep their shape. */
+.refine-pages :is(.card,.keystone-panel,.app-card,.nudge,.panel,.simulation-row,.support-callout,.support-confirmation fieldset){border-radius:var(--refine-radius-panel)}
+.refine-pages :is(.btn,.symbol,.sim-card-icon){border-radius:var(--refine-radius-control)}
+/* Tool pages: the same 8px panels and 6px fields. */
+.refine-pages main :is(.practice-card,.spo-intro,.writing-step,.writing-scaffold,.writing-purpose,.writing-sentence,.dp-stage,.dp-stage img,.dp-question,.tr-model,[class*="enzyme-choice"] > a,.practice-choices a){border-radius:var(--refine-radius-panel)}
+.refine-pages main textarea{border-radius:var(--refine-radius-control)}
