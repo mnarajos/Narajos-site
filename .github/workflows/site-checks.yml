@@ -20,6 +20,8 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   pull_request:
@@ -40,6 +42,8 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   workflow_dispatch:
@@ -66,4 +70,5 @@ jobs:
           node scripts/check-alevel-molecules-figures.mjs
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
+          node scripts/check-option-counts.mjs
 
