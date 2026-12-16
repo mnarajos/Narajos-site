@@ -3,7 +3,7 @@ export const ks3TakeHome = {
  "fair-tests": [
   "The independent variable is the factor you change on purpose; the dependent variable is the result you measure.",
   "Control variables are the other factors that could affect the result, so keep them the same (for the ramp: the same toy and load, ramp surface and release point).",
-  "A repeatable method uses the same starting point (0 cm at the foot of the ramp) each time, and repeating each setup shows whether the readings are similar."
+  "Repeating a setup and getting similar readings shows that a measurement is repeatable. A clear method, with the same 0 cm at the foot of the ramp each time, lets someone else repeat the test."
  ],
  "states-of-matter": [
   "In ice, particles vibrate around fixed positions, and they vibrate faster as the ice warms.",

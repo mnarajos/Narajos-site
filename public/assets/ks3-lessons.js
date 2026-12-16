@@ -73,7 +73,7 @@ export const curriculum = {
       ["Change the ramp angle on purpose. The factor you change is the [independent variable].",
        "Measure how far the toy rolls from the foot of the ramp to where it stops. The result you measure is the [dependent variable].",
        "Keep other factors that could affect the result the same. These are [control variables|control variable]. Use the same toy and load, the same ramp surface and the same release point. Let go without pushing.",
-       "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
+       "Repeat each setup and compare the readings. If the same method gives similar readings, the measurement is repeatable. A clear method helps: use the foot of the ramp as 0 cm each time, so that someone else can repeat your test. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
       [
         check(rampAngleQuestion + " Which condition should change?", "The ramp angle", "Change the angle to answer this question. Keep the toy, load, ramp surface, and release point the same.", [
           ["The toy used", "Changing the toy could change the distance. Use the same one for both runs."],
@@ -86,6 +86,10 @@ export const curriculum = {
         check("A pupil starts the toy near the top on the shallow ramp and halfway up on the steep ramp. What should they change to make this a fair test of angle?", "Start the toy at the same release point in both runs", "Then ramp angle is the only setting deliberately changed. Starting lower down can also change the distance.", [
           ["Use the same angle for both runs", "Keep two different angles because angle is the factor being tested."],
           ["Repeat each setup with the current release points", "Repeats help you check consistency. Both angle and release point would still differ."]
+        ]),
+        check("A pupil rolls the same toy down the same ramp three times from the same release point. The distances are 62 cm, 63 cm and 61 cm. What do these readings show?", "The readings are similar, so the measurement is repeatable", "Similar readings from repeated runs of the same setup show that the measurement is repeatable.", [
+          ["The ramp angle has no effect on the distance", "The angle was not changed in these runs, so they cannot show its effect."],
+          ["The readings must be wrong because they are not exactly the same", "Small differences between repeat readings are normal. Similar readings are what a repeatable measurement looks like."]
         ])
       ],
       "How does water temperature affect how long sugar takes to dissolve? Plan two runs. Say what you would change, what you would measure and two things you would keep the same. Explain why one of your controls matters.",
