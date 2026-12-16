@@ -3704,3 +3704,12 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
 - *KS3 gas exchange*: the five figures in the gas exchange lesson were inspected at 320 px with no clash found. An automated check for overlapping or clipped figure text across all KS3 and catch-up lessons found no real clashes (the hits were two-line labels and axis numbers whose boxes touch but whose letters do not).
 - *Ruler drop*: the "Keep the ruler-drop start comparable" figure referred to the ruler zero without showing it; a "0" now marks the zero line on both rulers. The ruler numbers in "Align the zero mark" are larger (15 rather than 12 units). The stick figures remain, for the diagram-guide audit.
 - *GCSE reaction profiles*: "Read activation energy" now labels the marker directly as "Activation energy", with a dashed line from the marker to the peak, instead of relying on the key "Activation energy: red marker". In "Measure a temperature change" the thermometer and cup label lines now touch their parts, with a gap before the label text.
+
+**Teacher review of the reaction-profile and calorimetry figures, 16 December 2026.**
+- *Read activation energy*: redrawn.
+  - The reactants start clearly higher than the products.
+  - The reactant energy level is a blue horizontal line, labelled "Reactants" in blue beneath it. The product level is green, labelled "Products" in green beneath it.
+  - The y-axis is labelled "Energy", to the left of the axis, with no units, because no values are shown.
+  - The x-axis is labelled "Time", at the teacher's request. AQA's own figures use "Progress of reaction".
+  - The activation energy marker runs from the reactant level to the peak, with a dashed line to the peak.
+- *Measure a temperature change*: the plain line-and-dot is now a simple bulb thermometer, with a glass tube, scale marks, a red liquid column and a bulb.
