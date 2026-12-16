@@ -88,6 +88,8 @@ jobs:
           node scripts/check-alevel-biochemical-inference.mjs
       - name: Check A-level ATP assay and synthase precision
         run: node scripts/check-alevel-atp-precision.mjs
+      - name: Test generated dilution reasoning hints
+        run: node scripts/check-alevel-dilution-hints.mjs
       - name: Test A-level polymer and enzyme evidence
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
