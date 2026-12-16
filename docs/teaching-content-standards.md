@@ -4,6 +4,84 @@ For site-wide learning routes, interface behaviour and review criteria, use the 
 
 Start with the essential idea a pupil needs to understand. Choose a prompt that makes that idea worth thinking about. Model the reasoning in short steps, then use a check that can help distinguish a possible misunderstanding from a secure answer. A single response may suggest an explanation but does not establish what a pupil understands. Build in feedback, another attempt and a fresh application where useful.
 
+## Independent lesson, page and task design
+
+Use this standard when creating or substantially revising a learner journey. The
+goal is an interactive textbook a learner can use independently. The page takes
+on some of a tutor's work by sequencing ideas, showing the reasoning, eliciting
+a response and giving a useful next move. Use the [shared UI standards](learning-and-ui-standards.md)
+for the actual controls and reveal rules. The [evidence and examples](independent-learning-evidence.md)
+explain the basis for these choices.
+
+### Design the journey before writing the page
+
+1. **Name the learning outcome.** Specify what the learner should be able to
+   explain, predict, interpret, calculate or evaluate, and what they need to
+   know first. Give a short way to recover essential prior knowledge at the
+   point of need. Keep the starting route directly accessible.
+2. **Teach the relationship.** Put a useful observation, figure or worked
+   example beside the explanation it supports. Model what to notice, which
+   idea or method to choose and why it applies. Keep related reasoning together.
+   Let content determine the number and size of stages.
+3. **Check and fade.** Ask for a response that provides evidence about the
+   objective. Where reasoning is new, move from modelling to a partially
+   supported attempt and then to a fresh case. Keep definitions and accessible
+   representations available throughout. Fade cues that do the thinking for
+   the learner as knowledge becomes secure.
+4. **Plan the recovery.** For a plausible error, decide what evidence to point
+   out, what the shared Hint can cue without giving the answer, and which
+   teaching a targeted Reteach would open. Give feedback that explains the
+   relevant distinction, followed by a chance to use it in a retry or fresh
+   task where useful. A strong answer should also get the scientific reason.
+5. **Finish with evidence and a next step.** Ask learners to use the idea with
+   changed information, a different representation or a fresh example. Return
+   to the opening enquiry where one exists. Offer a relevant next action.
+   Keep completion, objective checking and written self-review distinct.
+
+| Route | What the learner meets | What the author verifies |
+| --- | --- | --- |
+| **Learn** | Explanation and checks in a meaningful order, with modelling where needed and a fresh application. The analogous worked example stays near the task. | A learner new to the idea can work without a teacher, external video or guess at an omitted causal step. The example does not give away the specific independent response. |
+| **Revise** | A question or a meaningful choice of activities on entry, followed by retrieval and ordinary course application. Specific help remains available from the task. | The learner tries to retrieve before seeing teaching or answers. Where coverage needs it, include later retrieval in a different context or mixed set. |
+| **Challenge** | A manageable entry into unfamiliar reasoning, increasing demands on evidence selection, linked ideas, methods or evaluation. | The science stays within the intended scope. The difficulty comes from the reasoning. A learner can clarify context or recover missing knowledge without having the central inference supplied up front. |
+
+### Apply the standard to the course
+
+These examples show how to vary the teaching. Use the course specification and
+the learner's relevant prior knowledge to set the depth and pace.
+
+| Course | Teach and represent | Practise and respond |
+| --- | --- | --- |
+| **KS3 Science** | Start from an observable event and make the invisible mechanism explicit. In melting, link what the ice does, what particles do and what the graph shows at the same point in time. Introduce terms as they become useful. | Predict what the thermometer will do, explain the plateau and apply the reasoning to another substance. If the learner thinks heating has stopped, distinguish energy transfer from a rise in average kinetic energy. |
+| **GCSE Science** | Keep subject and tier context clear. Link observable results to the relevant model, graph or calculation. In enzymes, connect changes in enzyme activity to the graph and distinguish effects of low and high temperatures. Model how to read the axes and link data to an explanation. | Check a misconception, then ask for the reasoning on a new graph. Mix core retrieval with course-appropriate practical, quantitative and written application. Use the chosen tier's scope where it affects the task. |
+| **A-level Biology** | Model a multi-step causal argument, a quantitative choice or an experimental inference. For osmosis, compare signed water potentials, predict net movement and then connect that movement to cell effects. Make assumptions and limits of models explicit. | Progress from checks of individual reasoning steps to independent method choice, interpretation of fresh evidence and evaluation. At equal water potential, distinguish movement in both directions from zero net movement. Link practicals, simulations and Independent Practice at the point of use. |
+| **Human Biology** | In F170, link structure, function and measurement. Trace a secreted protein through relevant structures before reasoning from a change to one of them. In F171, connect normal function, pathological change, consequences and management using accessible fictional cases and relevant evidence. | In F170, move from concise precise recall to interpretation of an unfamiliar figure or measurement. In F171, work from a short causal explanation to comparison and justified judgement using case evidence. Give written review criteria that distinguish biological reasoning, use of evidence and contextual relevance. Apply the existing boundaries for coursework units. |
+
+### Review the actual learner experience
+
+- **Attention:** At a narrow width, can the learner see what to inspect, what
+  to do and where to go next? Keep required data, legends and instructions
+  near the reasoning they support. Preserve useful controls for the scientific
+  task. Remove repeated summaries, competing navigation, and disclosures that
+  hide essential teaching or make students remember data from another screen.
+- **Access:** Follow the same objective with keyboard and touch. Check reflow,
+  focus, labels, response entry and readable diagrams. Use a text, still or
+  worked-data equivalent where motion, colour or an external resource would
+  otherwise carry essential information. Keep descriptions informative without
+  revealing answers to assessment items.
+- **Recovery:** Try a plausible wrong answer, use the relevant support, and
+  return to the original task. Check the draft and feedback survive the journey
+  as documented. For written work, compare against meaningful criteria and a
+  model after the attempt, then revise the response.
+- **Independence:** Try the later task without looking at an answer. Check it
+  tests the same objective with something meaningful changed. Make it clear
+  whether the next action is to continue, practise independently or revisit a
+  specific idea.
+
+Use the existing [editing checklist](editing-checklist.md) for review evidence.
+For substantial changes, record the course and route, objective, example of
+progression and what you observed on a representative independent journey.
+Judge sufficiency by the objective and the reasoning required.
+
 ## Scientific explanations
 
 Teach the Single Paragraph Outline explicitly at KS3, GCSE, A-level and Human Biology. Adapt the scientific content and language to the learner's prior knowledge.
