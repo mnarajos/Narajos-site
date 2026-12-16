@@ -16,7 +16,7 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
     const headings = await page.locator(".hb-sequence h2").allInnerTexts();
     // The prior-understanding check comes first; Take home messages follow the final practice (learning-and-ui-standards.md, Opening and End).
-    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
+    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "Recognise a white blood cell"]);
     assert(headings.indexOf("Take home messages") > headings.indexOf("Try it yourself"), "take home messages come after the final practice");
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
@@ -69,8 +69,10 @@ export async function checkHumanSequenceSavedAnswers(browser, base) {
     await page.goto(`${base}/human-biology/#catchup/f170/1.1.1`);
     await page.locator(".hb-sequence").waitFor();
     const visible = set => set.locator("[data-hb-seq-card]:not([hidden])");
-    const white = page.locator("[data-hb-seq-set]").filter({ hasText: "too large for any white cell" });
-    assert.match(await visible(white).innerText(), /too large for any white cell/, "the replaced white cell question starts unanswered");
+    const white = page.locator('[data-hb-seq-card="white-large"]');
+    assert.match(await white.innerText(), /too large for any white cell/, "the replaced white cell question starts unanswered");
+    assert.equal(await white.locator('[data-learning-feedback="correct"]').count(), 0, "the replaced white cell question shows no inherited result");
+    assert.equal(await page.locator('[data-hb-seq-card="q4-0"] [data-learning-feedback="correct"]').count(), 1, "the kept nucleus-shape answer still shows");
     const oxygen = page.locator("[data-hb-seq-set]").filter({ hasText: "Apply what you know about red cells" });
     assert.equal(await visible(oxygen).count(), 1);
     assert.match(await visible(oxygen).innerText(), /spherical instead of biconcave/i, "an old answer does not attach to the new first oxygen question");
@@ -79,7 +81,8 @@ export async function checkHumanSequenceSavedAnswers(browser, base) {
     assert.equal(await written.locator("textarea").inputValue(), "My saved written response");
     assert.equal(await written.getByText("Compare with the model").count(), 1, "the saved written response still shows");
     const recap = page.locator("[data-hb-seq-set]").filter({ hasText: "Check the lesson" });
-    assert.match(await visible(recap).innerText(), /monocyte rather than a neutrophil/i, "the recap resumes after its kept, saved answer");
+    assert.match(await visible(recap).innerText(), /cannot divide once they are mature/i, "the recap resumes after its kept, saved answers");
+    assert.equal(await page.locator('[data-hb-seq-card="recap-monocyte"] [data-learning-feedback="correct"]').count(), 0, "the monocyte question, now beside the white cell table, starts unanswered");
     assert.equal(await page.locator('[data-hb-seq-card="stem-quiescent"]:not([hidden])').count(), 1, "stem cell questions start unanswered");
     const back = await oxygen.locator("a[data-hb-seq-back]").first().getAttribute("href");
     assert.equal(back, "#hb-seq-input-red", "oxygen Reteach returns to Red blood cells");
