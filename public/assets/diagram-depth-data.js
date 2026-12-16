@@ -77,12 +77,12 @@ export const depthTopics={
   written("Describe how the first and last rays compare.",["They have the same direction and slope.","They are offset because the ray travelled in a different direction inside the glass."])
  ]),
  synapse:topic("A-level Biology","Transmission across a cholinergic synapse","Follow the signal from the terminal to the receiving membrane.",[
-  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","A presynaptic terminal has vesicles. Receptors below it face a narrow gap."],
-  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Neurotransmitter moves across a narrow space towards receptors."]
+  ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","An action potential arrives down the axon into the synaptic knob. The knob holds mitochondria and vesicles of acetylcholine, with calcium channels in its membrane. Receptors in the postsynaptic membrane face it across the synaptic cleft."],
+  ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Calcium ions enter the synaptic knob through open channels. A vesicle has fused with the presynaptic membrane and released acetylcholine, which diffuses across the cleft and binds to receptors on the postsynaptic membrane."]
  ],{
-  A:part(139,109,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
-  B:part(179,203,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
-  C:part(181,227,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
+  A:part(336,166,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
+  B:part(300,220,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
+  C:part(324,256,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[
   match("Place each process where it happens.",{A:"Stores acetylcholine before release",B:"Acetylcholine crosses by diffusion",C:"Acetylcholine binds here"},"The electrical signal leads to chemical transmission across the gap."),
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),
