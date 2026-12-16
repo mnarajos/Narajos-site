@@ -313,7 +313,7 @@ function intro(unit,mode="learn",areaCode){
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
-  ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
+  ...(ladders?[[prefix+"build","Guided question sequences"]]:[]),
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
   ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
   [prefix+"sam","Exam-style focus"]
@@ -351,13 +351,15 @@ function intro(unit,mode="learn",areaCode){
  }
  if(!area&&mode==="learn"){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
-  h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
+  h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Mixed revision</h2><p>Use Revise after studying a few topics to practise choosing the relevant ideas. You do not need to finish the unit first. Choose Challenge when you want more demanding application.</p><div class="hb-practice-pills">'+
    pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
    (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">Other ways to practise</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  h+='<details class="hb-more-practice"><summary>More practice options</summary>'+
+   (knowledge?'<p>Use Fix mistakes to revisit questions you have struggled with, or Quick mix for a short selection.</p>':'<p>Guided question sequences work through selected ideas step by step. Use them alongside a topic when you need more support; they are not a course to finish after the unit.</p><p>Fix mistakes revisits questions you have struggled with. Quick mix is a shorter selection than unit Revise; Exam-style focus selects questions linked to sample-assessment demands.</p><p>'+(f170?'Explanation practice focuses on written biological reasoning.':'Clinical case questions connect several questions about one fictional person.')+'</p>')+
+   '<ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></details>';
   // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
@@ -535,7 +537,7 @@ function showClinicalCases(){
 }
 function progressionMenu(unit){
  visible=false;var points=ladders.points.filter(function(p){return p.unit===unit;});
- var h='<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Unit overview</a></p><div class="k-unit-hero"><div class="k-eyebrow">'+unit.toUpperCase()+' · Step by step</div><h1>Build understanding</h1><p>Choose one idea. Work through the examples in order and read the explanation after each step.</p></div><p class="k-source">'+points.length+' selected teaching ideas across the unit. Each section contains further required content: this is not yet complete statement-by-statement coverage. Rotating sequences offer a different third question on repeat.</p>';
+ var h='<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Unit overview</a></p><div class="k-unit-hero"><div class="k-eyebrow">'+unit.toUpperCase()+' · Step by step</div><h1>Guided question sequences</h1><p>Build understanding of one idea alongside your topic study. Work through the examples in order and read the explanation after each step. You do not need to finish the unit first.</p></div><p class="k-source">'+points.length+' selected teaching ideas across the unit. Each section contains further required content: this is not yet complete statement-by-statement coverage. Rotating sequences offer a different third question on repeat.</p>';
  if(unit==="f170"&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+transplantRows("challenge/f170/build",["kidney-evidence","dialysis-judgement"])+'</ul></section>';
  var area=0;points.forEach(function(p){if(area!==p.area){if(area)h+='</div></details>';area=p.area;h+='<details class="k-progression-area"'+(area===1?' open':'')+'><summary>'+esc(areaName(unit,area))+'</summary><div class="k-progression-list">';}
   h+='<article class="paper k-skill-card"><small>'+unit.toUpperCase()+' · '+esc(p.section)+'</small><h3>'+esc(p.statement)+'</h3><p>'+(p.fixed?'Choose a category and reason for each of four treatments.':'Foundation → misconception → exam focus → challenge')+'</p><a class="button primary" href="#challenge/'+unit+'/'+p.id+'">Start sequence<span class="sr-only">: '+esc(p.statement)+'</span></a></article>';
