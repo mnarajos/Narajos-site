@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retrieval Questions | Narajos Keystone</title>
-<meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
+<meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
 <link rel="canonical" href="https://narajos.com/teacher/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Retrieval Questions – Narajos Keystone">
-<meta property="og:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
+<meta property="og:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
 <meta property="og:url" content="https://narajos.com/teacher/">
 <meta property="og:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Narajos Keystone logo with Retrieval Questions">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Retrieval Questions – Narajos Keystone">
-<meta name="twitter:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
+<meta name="twitter:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
 <meta name="twitter:image:alt" content="Narajos Keystone logo with Retrieval Questions">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -40,6 +40,7 @@
   --ink:#e6efee; --muted:#9fb3b1; --paper:#0f1a1b; --card:#16262a; --line:#2a3d40;
   --brand:#33b3a4; --brand-ink:#06201d; --brand-soft:#173a37; --gold:#e3a83b; --warn:#ff8a5c; --ok:#5fcf7a; --need:#ffb35c; --need-bg:#4a2c08; --need-soft:#2a2112; --recent:#8db8f5; --recent-bg:#16304f; --older:#c3a6f2; --older-bg:#2e2047; --today:#7fd896; --today-bg:#163821; --skill:#6fd3c6; --skill-bg:#123a36; color-scheme: dark; }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
 /* Source Sans 3 looks smaller than the system font at the same size, so it is drawn about 6% larger. */
 body{font-size-adjust:.516}
@@ -61,6 +62,8 @@ main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding
 .pill:disabled{opacity:.45;cursor:not-allowed}
 select{width:100%;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
 .hint{font-size:.875rem;color:var(--muted);margin-top:5px}
+#source-list{border:0;padding:0;margin:10px 0;max-height:260px;overflow:auto} #source-list label{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:6px 0;font-size:.875rem} #source-list input{flex:none;margin-top:5px} #source-search{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#saved-sets{margin-bottom:14px} #saved-sets label{display:block;margin-top:10px} #set-name{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card)} #saved-sets .btn{margin-top:8px}
 .step-number{margin-inline-end:.38rem;color:var(--brand)}
 .panel .pill{min-height:44px}
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -270,6 +273,8 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
         <button type="button" class="pill" data-v="quiz" aria-pressed="false">MWB quiz</button>
       </div>
     </div>
+    <details id="purpose-settings" open>
+      <summary>Question purposes</summary>
     <div class="step">
       <h2 id="purpose-heading"><span class="step-number">4</span> Purpose(s)</h2>
       <div class="types" id="types" role="group" aria-labelledby="purpose-heading" aria-describedby="purpose-help">
@@ -278,13 +283,27 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
         <button type="button" class="type" data-v="C" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Check understanding</button>
         <button type="button" class="type" data-v="A" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Apply &amp; challenge</button>
       </div>
-      <p class="hint" id="purpose-help">Select one or more.</p>
+      <p class="hint" id="purpose-help">Select one or more. Restricting purposes may shorten the sequence.</p>
+    </div>
+    </details>
+    <div class="step" id="quiz-settings" hidden>
+      <h2><label for="quiz-count">Quiz length</label></h2>
+      <select id="quiz-count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select>
+      <details id="quiz-sources"><summary>Question sources <span id="source-count"></span></summary>
+        <p class="hint">Tick the topics or lessons this quiz may use. Changing the main topic or year resets this choice.</p>
+        <label for="source-search">Find a source</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
+        <fieldset id="source-list"><legend>Potential question sources</legend></fieldset>
+        <button type="button" class="btn" id="reset-sources">Use selected lesson only</button>
+      </details>
+      <p class="hint" id="sequence-help"></p>
+      <details><summary>Presentation timing</summary><label><input type="checkbox" id="quiz-timed"> Use automatic countdowns</label><p class="hint">Off by default: move on when your class is ready.</p></details>
+      <p class="hint" id="quiz-availability" role="status"></p>
     </div>
     <div id="extstep">
       <button type="button" class="pill challenge" id="useext" aria-pressed="false"><span class="challenge-check" aria-hidden="true">✓</span>+ 1 Challenge question</button>
     </div>
-    <details>
-      <summary>Advanced settings</summary>
+    <details id="donow-settings">
+      <summary>Do Now settings</summary>
       <div class="opt"><label class="t">Knowledge</label>
         <div class="pills" id="know"><button class="pill" data-v="mixed" aria-pressed="true">Mixed</button><button class="pill" data-v="recent" aria-pressed="false">Recent</button><button class="pill" data-v="older" aria-pressed="false">Older</button></div></div>
       <div class="opt"><label class="t">Class level</label>
@@ -293,6 +312,16 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   </section>
 
   <section class="results" aria-label="Questions">
+    <p id="draft-status" class="hint" role="status" hidden></p>
+    <details id="saved-sets"><summary>Save or reuse a set</summary>
+      <p class="hint">Saved only in this browser. Avoid student names or personal information.</p>
+      <label for="set-name">Set name</label><input id="set-name" maxlength="80" placeholder="e.g. Bonding — lesson 3">
+      <button type="button" class="btn" id="save-set">Save current set</button>
+      <label for="saved-set">Saved sets</label><select id="saved-set"><option value="">Choose a saved set</option></select>
+      <button type="button" class="btn" id="load-set">Load set</button>
+      <button type="button" class="btn" id="delete-set">Delete saved set</button>
+      <p class="hint" id="saved-status" role="status"></p>
+    </details>
     <div class="sumbar" id="sumbar" hidden>
       <div class="total" id="total" role="status"></div>
       <div class="actions">
@@ -2633,21 +2662,22 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 
 
 </script>
+<script src="/teacher/progression.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={year:10,lesson:null,mode:"donow",types:["R"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={sources:null,timed:false,count:5,year:10,lesson:null,mode:"donow",types:["R"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
 const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
-function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));}catch(_){/* Storage may be disabled. */}}
+function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
- try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null;
+ try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
+  const c=d.config; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>SEQ[S.year].includes(k)):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
-  if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
+  if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
  }catch(_){return false;}
 }
 const SECS={short:20,tf:35,mcq:30,error:30,who:40,explain:75,calc:60};
@@ -2667,9 +2697,9 @@ const isNeed=q=>needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent="Year "+y;b.setAttribute("aria-pressed",y===S.year);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent="Year "+y+(y>=12?" · A-level Biology":"");b.setAttribute("aria-pressed",y===S.year);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
 function initLessons(){
@@ -2680,7 +2710,7 @@ function initLessons(){
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
   sel.value=sug; S.lesson=sug;
   $("#coverage").textContent=TODAY[S.year].length+" topic sets for Year "+S.year+". Review them against your teaching sequence.";
-  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;regen();});sel._bound=true;}
+  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
 }
 function bindPills(id,key,after){
   document.querySelectorAll("#"+id+" [data-v]").forEach(b=>b.addEventListener("click",()=>{
@@ -2754,6 +2784,7 @@ function slotOf(l){ return partition().recent.includes(l)||l===S.lesson?"recent"
     if(q.why) q.why=q.why.replace(/\b([A-D])(?= –)/g,m=>"ABCD"[("ABCD".indexOf(m)+r)%n]); }
 })();
 function generate(){
+  if(S.mode==="quiz")return generateQuiz();
   const P=partition(); const used=new Set(); const ideas=new Set(); const out=[];
   const types=S.types.slice();
   // pick n questions of one purpose from a set of lessons
@@ -2856,6 +2887,7 @@ function pickExt(cur){
   extQ=all.length?shuffle(all)[0]:cur||null;
 }
 function moreLike(i){
+  if(S.mode==="quiz"){toast("Keep this progression, or change the topic, purposes or quiz length.");return;}
   const cur=sugg[i]; const P=partition();
   if(cur.gen){const g=GENS.find(x=>x.id===cur.gen); const q=makeGen(g); sugg[i]={...q,slot:cur.slot,reason:reasonFor(q,cur.slot),on:cur.on}; customised=true;render(); return;}
   const keys=isNeed(cur)?needsOf():(cur.slot==="older"?P.older:P.recent);
@@ -2895,7 +2927,8 @@ function card(q,i){
     <div class="ans">Answer: <b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
     <div class="meta"><span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}</span>${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${cat==="need"?'<span class="chip c-need">Aim: 100%</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><span class="time">${Math.round(secsOf(q,true)/5)*5} s</span><button class="more" ${q.on?"":"hidden"}>Swap for similar</button></div>`;
-  li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=!q.on;summary();});
+  li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
+  li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
   li.querySelector(".more").addEventListener("click",()=>moreLike(i));
   return li;
 }
@@ -2914,8 +2947,16 @@ function render(){
   const ol=$("#qlist"); ol.innerHTML="";
   $("#empty").hidden=sugg.length>0; $("#sumbar").hidden=!sugg.length;
   syncChallenge();
+  $("#quiz-settings").hidden=S.mode!=="quiz";
+  $("#quiz-count").value=S.count;
+  $("#quiz-timed").checked=S.timed;
+  $("#donow-settings").hidden=S.mode==="quiz";
+  renderSources();
+  $("#sequence-help").textContent=quizSourceKeys().length>1?"Mixed sources: questions are grouped by existing demand labels. Review topic transitions and support for your class; this is not a prepared progression across topics.":FQ_SEQUENCES[quizSourceKeys()[0]]?"Prepared sequence: supported recall towards independent application. Longer sets add intermediate questions. Review suitability for your class.":"These questions stay on the selected topic and are ordered by existing level labels. Review the order: this bank has no prepared scaffold progression.";
+  $("#newset").hidden=S.mode==="quiz";
+  $("#quiz-availability").textContent=S.mode==="quiz"?`${sugg.length} of ${S.count} requested questions available from the chosen sources and purposes. No repeated questions are added to fill a set.`:"";
   sugg.forEach((q,i)=>{
-    if(i===5){ if(S.mode==="donow"&&extQ) ol.appendChild(extCard());
+    if(i===5&&S.mode!=="quiz"){ if(S.mode==="donow"&&extQ) ol.appendChild(extCard());
       const d=document.createElement("li");d.className="divider";d.textContent="Spares – tick to add";ol.appendChild(d);}
     ol.appendChild(card(q,i));
   });
@@ -2984,7 +3025,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 // ---------- present ----------
 const R={list:[],i:0,timer:null,left:0,total:0,paused:false,phase:""};
 function openStage(){ $("#stage").classList.add("open"); document.body.style.overflow="hidden"; }
-function closeStage(){ stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
+function closeStage(){ clearInterval(R.showTimer); stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
 function stopTimer(){clearInterval(R.timer);R.timer=null;}
 function clearTimer(){stopTimer();R.total=0;$("#tbar i").style.width="0%";$("#clock").textContent="";}
 function startTimer(sec,onEnd){
@@ -3030,11 +3071,11 @@ function boardQuestion(){
   $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
   $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":"Write your answer on your whiteboard. Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
-  else { R.phase="q"; startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe()); ctrls([...timerBtns(),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
+  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer(); ctrls([...(S.timed?timerBtns():[]),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
 }
 function showMe(){
   stopTimer(); const c=$("#count"); let n=3; c.textContent=n; c.classList.add("open");
-  const h=setInterval(()=>{n--; if(n>0){c.textContent=n;} else if(n===0){c.textContent="Show me!";} else {clearInterval(h); c.classList.remove("open"); afterShow();}},800);
+  clearInterval(R.showTimer); const h=R.showTimer=setInterval(()=>{n--; if(n>0){c.textContent=n;} else if(n===0){c.textContent="Show me!";} else {clearInterval(h); c.classList.remove("open"); afterShow();}},800);
 }
 function afterShow(){
   const q=R.list[R.i]; clearTimer();
@@ -3149,6 +3190,8 @@ function syncChallenge(){
  $("#useext").setAttribute("aria-pressed",String(S.ext));
 }
 function syncMode(){
+  $("#purpose-settings").open=S.mode!=="quiz";
+  if(S.mode==="quiz"){S.types=["R","P","C","A"];document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed","true"));}
   S.seq=S.mode==="quiz"?"build":"ind"; // Do Now: separate questions; quiz: builds to a challenge
   regen();
 }
@@ -3158,6 +3201,16 @@ setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
 bindPills("modes","mode",syncMode);
+$("#purpose-settings").open=S.mode!=="quiz";
+$("#source-search").addEventListener("input",filterSources);
+$("#reset-sources").addEventListener("click",()=>{S.sources=null;regen();});
+$("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;saveDraft();});
+$("#quiz-count").addEventListener("change",e=>{
+ const previous=new Map(sugg.map(q=>[q.id,q.on]));
+ S.count=Number(e.target.value);sugg=generate();
+ sugg.forEach(q=>{if(previous.has(q.id))q.on=previous.get(q.id);});
+ customised=true;render();
+});
 bindPills("know","know",regen); bindPills("cls","cls",regen);
 $("#useext").addEventListener("click",()=>{S.ext=!S.ext;render();});
 $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft();});
@@ -3182,6 +3235,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#stage").classLi
 // Recover the last locally saved question set, or offer a new one.
 if(!recovered)sugg=generate(); render();
 </script>
+<script src="/teacher/saved-sets.js"></script>
 </body>
 </html>
 

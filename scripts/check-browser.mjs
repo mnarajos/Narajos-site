@@ -854,7 +854,7 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)"]);
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Quiz length"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
@@ -870,7 +870,7 @@ try{
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
  assert(await understanding.locator("svg").isVisible());
- await setup.getByText("Advanced settings",{exact:true}).click();
+ await setup.getByText("Do Now settings",{exact:true}).click();
  await setup.getByRole("button",{name:"Securing basics",exact:true}).click();
  assert.equal(await setup.getByRole("button",{name:"Securing basics",exact:true}).getAttribute("aria-pressed"),"true");
  const challenge=setup.getByRole("button",{name:"+ 1 Challenge question",exact:true});

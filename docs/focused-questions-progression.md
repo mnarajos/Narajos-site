@@ -1,0 +1,39 @@
+# Focused Questions classroom sequences
+
+In Focused Questions select Year 11, then **Bonding, structure and dot and cross diagrams** or **Chemistry Paper 1 — mixed topics**, then **MWB quiz**. The quiz opens with all purposes selected. Choose 5, 10, 15 or 20 questions. These two banks each have 20 authored questions, with short sets sampled in sequence from first to last; longer sets add intermediate practice. Teachers can untick questions before presenting, copying or printing.
+
+Year 12 covers biological molecules, cells and membranes, exchange and transport, and genetic information. Year 13 covers energy transfers, responses and homeostasis, genetics and ecosystems, and control of gene expression. Each is a starter set of six questions aligned to the site's AQA course; these are not comprehensive specification coverage.
+
+The prepared sequences move from supported recall through linked reasoning and independent application. Their order is an editorial teaching judgement, not a measured difficulty scale. Classroom prior knowledge still matters. For other existing topics the quiz now stays within the selected topic and sorts using existing level/purpose metadata; teachers should review these sequences, which do not have an authored scaffold progression. Purposes can restrict the bank and therefore shorten or remove parts of the progression. The interface reports the available count rather than repeating prompts or borrowing from unrelated topics. Class-level weighting and recent/older knowledge remain Do Now settings, hidden in quiz mode; prepared quiz order is fixed. Swapping is disabled for quizzes to preserve the sequence.
+
+Checks: `node scripts/check-site.mjs` and `node scripts/check-focused-progression.mjs` (Playwright with system Chromium; override CHROMIUM_PATH as needed). Browser checks cover lengths, endpoints, duplicate prevention, topic scope, every Biology set, saved-state restoration, presentation opening and mobile overflow. No classroom trial or comprehensive accessibility audit is implied.
+
+
+## Adversarial review and improvements
+
+Review method: challenge the tool with classroom counterexamples rather than accepting its labels: extend a short quiz after excluding a question; request more questions than exist; change purposes; reload; load a named set after switching topics; disable browser storage; insert markup into a set name; start with and without timing; use a narrow phone viewport. Existing clipboard and print checks were also exercised.
+
+| Failure or friction | Resolution |
+| --- | --- |
+| A longer set replaced earlier questions | Fill the largest gaps in a stable sequence; preserve teacher exclusions when changing length. |
+| Quiz settings suggested controls that had no effect | Hide Do Now settings and the ineffective shuffle action in quiz mode. |
+| Purpose choices dominate the quiz setup | Collapse purposes for quizzes; retain access for deliberate refinement. |
+| Level sorting implied an authored scaffold progression | Explain the distinction for legacy banks; remove unsupported “most gradual” length labels. |
+| Presentation advances before a discussion is finished | Default quizzes to teacher pacing; optional automatic timing sits in a fold-out. |
+| Closing during “show me” left a live interval | Cancel that interval when closing. |
+| Only one draft could be reused | Add a named, device-local library, capped at 20 sets, in a fold-out. Loading a set restores its settings and selections. |
+| Storage failure silently lost work | Show a draft warning and explicit save failures, with copy/print as alternatives. |
+| CSS overrode native hidden behaviour | Add an explicit hidden rule and assert effective visibility in browser checks. |
+
+Validation: focused Playwright checks and the existing Focused Questions smoke section passed (including clipboard, print/PDF, Do Now and mobile layouts). Site checks and whitespace checks passed. The mobile screenshot was visually inspected. No deployment or classroom trial performed.
+
+Highest-value next work: extend and scientifically review Biology banks (currently six items per topic); add visual answer exemplars for dot and cross questions; then extend the source catalogue and review prerequisite relationships between mixed topics. Avoid presenting an arbitrary concatenation of topic banks as one gradual learning sequence. These are recommendations, not implemented features.
+
+
+## Choosing question sources
+
+MWB quizzes now have a collapsed **Question sources** picker beside quiz length. The selected lesson is the default. Teachers can search the available catalogue and tick one or more lessons, including earlier learning listed for that year. A source is a bank already present in Focused Questions, not every lesson on the wider website. Each label reports the number of matching questions available and, for selected sources, the number included in the current quiz. The teacher can deselect the main lesson and use other sources alone. At least one source is required. **Use selected lesson only** resets the choice; changing the year or main lesson also resets it, as the interface explains.
+
+Questions are drawn only from the selected sources and selected purposes. Sources take turns contributing candidates; when the requested count is smaller than the number of sources, some sources can contribute zero, shown in their labels. Normalised duplicate prompts are removed. Increasing length uses a stable selection priority, preserving existing questions and exclusions. Mixed sets are ordered using existing demand metadata; no cross-topic scaffold progression is claimed. Named saved sets and draft recovery retain source choices. Old saved sets without source choices use their selected lesson.
+
+Additional browser checks exercise strict source scope, search, deselecting the main lesson, preventing an empty selection, persistence across refresh and named-set loading, and reset to the main lesson.
