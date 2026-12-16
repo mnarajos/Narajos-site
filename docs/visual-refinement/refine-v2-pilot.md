@@ -56,12 +56,20 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 - Checks that confirmed the old typeface had loaded before measuring layout now confirm Source Sans 3 has loaded.
 - Before (left) and after (right) at 390px: `refine-v2-batch4-alevel-home-before-after-390.webp`, `refine-v2-batch4-alevel-question-before-after-390.webp`, `refine-v2-batch4-human-biology-home-before-after-390.webp`.
 
+## Batch 5: non-course pages (16 December 2026)
+
+- About, Teaching and learning, Support, Privacy, Terms, the simulation catalogue and the teaching article carry `refine-v2 refine-pages` on `<body>`, so they use Source Sans 3 like the homepage.
+- Their text sizes were set in pixels for Poppins. `font-size-adjust:.516` draws Source Sans 3 about 6% larger on these pages, the same step the courses take with their 17px base. Browsers without `font-size-adjust` show the same typeface slightly smaller.
+- Card corners and layout on these pages are unchanged in this batch.
+- Before (left) and after (right): `refine-v2-batch5-teaching-before-after-390.webp`, `refine-v2-batch5-simulations-before-after-1280.webp`, `refine-v2-batch5-about-before-after-390.webp`.
+
 ## Plan
 
 The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
 
 ## Open
 
-- Typeface on the non-course pages.
+- Typeface on the remaining pages outside the courses (Science Dictionary, Retrieval Questions, Science writing practice, guided enzyme investigation, the individual simulations).
+- Card corners on the non-course pages are still rounder than the homepage's 8px.
 - The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
