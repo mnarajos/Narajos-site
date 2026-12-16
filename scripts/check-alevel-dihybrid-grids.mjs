@@ -10,10 +10,9 @@ const expected = [
   ['RrYy', 'Rryy', 'rrYy', 'rryy']
 ];
 // One entry per check in the one-page dihybrid lesson: [kind, a wrong answer, the right answer].
-// The second section ("Two genes at once") teaches without a question, and the fifth check
-// is the buildable square.
+// The fifth check is the buildable square.
 const checks = [
-  ['choice', 'RY', 'RrYy'], ['choice', 'Rr', 'RY'],
+  ['choice', '½', '¼'], ['choice', 'RY', 'RrYy'], ['choice', 'Rr', 'RY'],
   ['number', '0.5', '0.25'], ['square', '', ''],
   ['choice', '1/4', '1/16'], ['choice', '1/16', '3/16'],
   ['number', '10', '30'], ['choice', '9 : 3 : 3 : 1', '1 : 1 : 1 : 1']
