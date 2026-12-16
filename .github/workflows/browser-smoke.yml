@@ -454,6 +454,9 @@ jobs:
       - name: Test native keyboard activation for answer builders
         run: node scripts/check-alevel-builder-keyboard.mjs
 
+      - name: Test enzyme reasoning hints
+        run: node scripts/check-alevel-enzyme-choice-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
