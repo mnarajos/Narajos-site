@@ -2000,7 +2000,7 @@ try{
  const circuit=desktop.locator('diagram-practice[topic="iv-circuit"] .dp-question').first();
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
- const target=circuit.getByRole("button",{name:/^A\./});
+ const target=circuit.getByRole("button",{name:/^1\./});
  await desktop.evaluate(()=>document.fonts.ready);
  await chip.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const ch=await chip.boundingBox(), to=await target.boundingBox();
@@ -2009,7 +2009,7 @@ try{
  await desktop.mouse.down();
  await desktop.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
  await desktop.mouse.up();
- assert.match(await circuit.locator(".dp-placements").innerText(),/A · Ammeter/);
+ assert.match(await circuit.locator(".dp-placements").innerText(),/1 · Ammeter/);
 
  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await touch.goto(base+"/diagram-practice/#electrolysis");
