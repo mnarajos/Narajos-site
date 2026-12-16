@@ -2398,12 +2398,13 @@ Object.assign(RT_GEN,{g_rf:"chromatography",g_vir:"electricity",g_charge:"electr
 
 // ===================== Reteach cards: KS2, Years 7–9 =====================
 Object.assign(SVGS,{
-dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster">
+dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph of one journey: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster, and a line going down means coming back towards the start">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
- <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60,250 200,175" class="ray pop d0"/><text x="125" y="245" class="lb b pop d0">moving</text>
- <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
- <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance from start (m)</text>
+ <polyline points="60,250 170,190" class="ray pop d0"/><text x="105" y="245" class="lb b pop d0">moving</text>
+ <polyline points="170,190 290,190" class="ray pop d1"/><text x="180" y="175" class="lb b pop d1">stationary</text>
+ <polyline points="290,190 370,60" class="ray hlr pop d2"/><text x="215" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <polyline points="370,60 490,160" class="ray pop d3"/><text x="450" y="115" class="lb b pop d3">going back</text>
 </svg>`,
 seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>
