@@ -49,7 +49,7 @@ var additions=[
  id:"var-f171-syndrome-best",unit:"f171",area:1,section:"1.1",type:"best",level:"apply",
  register:"1.1-r03",cras:"Abstractness: reason about what a medical term does and does not tell us.",
  stem:"A doctor's note says a patient has a syndrome. Which conclusion is justified, and why?",
- options:["A recognised pattern of signs and symptoms is present","The cause of the illness has now been identified by tests","The illness must be infectious and could spread to others","The illness must be inherited from one or both parents"],
+ options:["A recognised pattern of signs and symptoms is present","The cause of the illness has now been identified by tests","The illness is infectious and could spread to others","The illness is inherited from one or both parents"],
  correct:0,
  reasons:["A syndrome names features that occur together; its cause may be unknown","A syndrome is named only after the gene that causes it has been found","A syndrome is a group of symptoms that is always caused by one pathogen","A syndrome is diagnosed only after a laboratory test confirms its cause"],
  reasonCorrect:0,

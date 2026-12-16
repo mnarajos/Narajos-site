@@ -341,7 +341,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": ["It omits some whole-body physiology","Cultured cells respond to drugs in exactly the same way as the whole body","Cultured cells always contain different DNA from the patient","Cultured cells cannot take up drugs from the culture medium"],
+      "options": ["It omits some whole-body physiology","Cultured cells respond to drugs in exactly the same way as the whole body","Cultured cells usually contain different DNA from the patient","Cultured cells take up drugs from the culture medium too slowly to respond"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -1172,7 +1172,7 @@ window.KeystoneHumanChallenges={
       "figure": null,
       "options": [
         "B had the larger zone in this test. The difference alone does not rank clinical effectiveness.",
-        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at any site.",
+        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at that site.",
         "The carrier result establishes that differences in diffusion played no role.",
         "The zone sizes alone classify the sample as resistant to A and susceptible to B."
       ],
@@ -1425,7 +1425,7 @@ window.KeystoneHumanChallenges={
         "Antigen-specific memory cells can respond and multiply rapidly",
         "The vaccine supplies antibodies that keep multiplying after vaccination",
         "Antigen remains in the blood and directly neutralises the pathogen",
-        "Memory cells engulf matching pathogens before any other cells respond"
+        "Memory cells engulf matching pathogens before other cells respond"
       ],
       "correct": 0,
       "model": "Antigen-specific memory lymphocytes enable a faster response",
@@ -1494,7 +1494,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Every bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
+      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Each bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
       "correct": 0,
       "model": "Selection of resistant variants",
       "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
@@ -1927,8 +1927,8 @@ window.KeystoneHumanChallenges={
       "stem": "Which interpretation of the stationary phase of a bacterial growth curve is most defensible?",
       "options": [
         "Cell division may continue while the number of cells dying approximately balances new cells.",
-        "Every bacterial cell permanently stops dividing once the culture reaches stationary phase.",
-        "The population stops rising because all bacterial cells have been destroyed.",
+        "Bacterial cells permanently stop dividing once the culture reaches stationary phase.",
+        "The population stops rising because most bacterial cells have been destroyed.",
         "The total number rises steadily but the graph appears flat because time stops."
       ],
       "correct": 0,
@@ -1959,9 +1959,9 @@ window.KeystoneHumanChallenges={
       "stem": "Which clinical conclusion follows from a large zone of inhibition around an antibiotic disc?",
       "options": [
         "Growth was inhibited under test conditions; treating a patient needs more evidence.",
-        "The antibiotic is guaranteed to cure infections caused by every strain of that species.",
+        "The antibiotic will cure infections caused by other strains of that species.",
         "The largest zone proves that the disc contains the greatest dose of drug.",
-        "The zone confirms the exact antibiotic dose needed for every patient."
+        "The zone confirms the exact antibiotic dose needed for a patient."
       ],
       "correct": 0,
       "reasons": [
@@ -1992,8 +1992,8 @@ window.KeystoneHumanChallenges={
       "options": [
         "The result may require diagnostic confirmation because false positives can occur.",
         "A positive screen definitively establishes disease regardless of prevalence.",
-        "A positive screening result has no value until symptoms develop.",
-        "A positive screening result is proof that treatment must start immediately."
+        "A positive screening result has little value until symptoms develop.",
+        "A positive screening result is proof that treatment should start immediately."
       ],
       "correct": 0,
       "reasons": [
@@ -2052,7 +2052,7 @@ window.KeystoneHumanChallenges={
         "ADH increases collecting-duct water permeability and reduces urine volume.",
         "ADH decreases collecting-duct water permeability and reduces urine volume.",
         "ADH makes water move by active transport directly into the urine.",
-        "ADH acts only in the bladder, where the urine is stored."
+        "ADH acts in the bladder, where the urine is stored."
       ],
       "correct": 0,
       "model": "ADH increases reabsorption of water by the collecting ducts.",
