@@ -81,8 +81,8 @@ export const depthTopics={
   ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Calcium ions enter the synaptic knob through open channels. A vesicle has fused with the presynaptic membrane and released acetylcholine, which diffuses across the cleft and binds to receptors on the postsynaptic membrane."]
  ],{
   A:part(336,166,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
-  B:part(350,214,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
-  C:part(324,252,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
+  B:part(300,220,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
+  C:part(324,256,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[
   match("Place each process where it happens.",{A:"Stores acetylcholine before release",B:"Acetylcholine crosses by diffusion",C:"Acetylcholine binds here"},"The electrical signal leads to chemical transmission across the gap."),
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),

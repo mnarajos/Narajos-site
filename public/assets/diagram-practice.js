@@ -29,7 +29,7 @@ const callouts = {
   "screening-grid": [[159, 116], [504, 116], [159, 272], [504, 272]],
   "simple-distillation": [[64, 73], [377, 87], [525, 313]],
   "glass-ray": [[100, 65], [407, 189], [494, 304], [156, 201]],
-  "synapse-rest": [[530, 120], [530, 214], [530, 290]],
+  "synapse-rest": [[530, 120], [530, 232], [324, 320]],
   "trolley-force": [[71, 55], [365, 55], [420, 270]],
   "inheritance-grid": [[252, 119], [416, 119], [252, 247], [416, 247]],
   "breath-in": [[355, 47], [58, 218], [470, 310]],
@@ -72,7 +72,6 @@ function draw(state, marks = [], tools = {}) {
     const [x, preferredY] = callouts[state[0]][key.charCodeAt(0) - 65];
     const y = Math.max(50, Math.min(310, preferredY));
     leaders.append(svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
-    leaders.append(svgElement("circle", { cx:part.x, cy:part.y, r:4.5 }));
     node.classList.add("dp-marker");
     node.style.left = (x / 6) + "%";
     node.style.top = (y / 3.6) + "%";
