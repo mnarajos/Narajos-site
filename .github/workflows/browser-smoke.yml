@@ -451,6 +451,11 @@ jobs:
           node scripts/check-alevel-biochemical-choice-hints.mjs
           node scripts/check-alevel-biochemical-format-hints.mjs
           node scripts/check-alevel-biochemical-numeric-hints.mjs
+      - name: Test native keyboard activation for answer builders
+        run: node scripts/check-alevel-builder-keyboard.mjs
+
+      - name: Test enzyme reasoning hints
+        run: node scripts/check-alevel-enzyme-choice-hints.mjs
 
       - name: Test enzyme term and causal reasoning hints
         run: |
