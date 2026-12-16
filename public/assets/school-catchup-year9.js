@@ -32,11 +32,11 @@ export const year9 = {
       teach("Inside a cell", "The nucleus holds DNA. Ribosomes are tiny structures that build proteins. A diagram may show them as dots.", q("Which structure makes proteins?", "Ribosomes", "Ribosomes assemble proteins.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Ribosomes make proteins."], ["The cell wall", "The cell wall supports the cell. Ribosomes make proteins."])),
       teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration takes place in mitochondria. Both plant and animal cells have them.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
-      teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Chloroplasts are needed in every plant cell for photosynthesis.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
+      teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell, not a plant cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Chloroplasts are needed in every plant cell for photosynthesis.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
       {...q("Which label gives the best evidence that this could be a plant cell?", "A", "A points to the cell wall. Plant cells can lack chloroplasts. The mitochondrion and nucleus are found in both plant and animal cells.", ["B", "B points to a mitochondrion. Both plant and animal cells contain mitochondria."], ["C", "C points to the nucleus. This is found in both plant and animal cells."]),
         image: ["/assets/ks3-diagrams/root-cell-check.svg", "Three labels on an unfamiliar cell. A points to its thick outer boundary. B points to a small oval with a folded line. C points to the large dark oval."]}
     ],
-    q("Why does a root hair cell have a long extension?", "It increases the surface area for absorption.", "The extension allows more surface contact with the soil.", "It makes the cell divide faster.", "It replaces the cell membrane.")),
+    q("Why does a root hair cell have a long extension?", "It increases the surface area for absorption.", "The extension allows more surface contact with the soil.", "It makes the cell divide more quickly.", "It replaces the cell membrane around the cell.")),
 
   osmosis: lesson("B1", "Osmosis",
     "Why might a piece of potato gain mass in water?",
@@ -71,7 +71,7 @@ export const year9 = {
       }),
       q("An aquatic plant takes up ions when their concentration is lower outside its cells. Which process allows this?", "Active transport", "The ions move against their concentration gradient. This requires energy.", "Diffusion", "Osmosis")
     ],
-    q("Which observation most strongly suggests active transport?", "Ions enter a cell even though their concentration is already higher inside.", "Movement from lower to higher concentration requires an energy-dependent process in this example.", "A gas spreads through air.", "Water crosses a partially permeable membrane.")),
+    q("Which observation most strongly suggests active transport?", "Ions enter a cell even though their concentration is already higher inside.", "Movement from lower to higher concentration requires an energy-dependent process in this example.", "A gas spreads out through the air in a room.", "Water crosses a partially permeable membrane into a cell.")),
 
   mitosis: lesson("B1", "Mitosis",
     "How does each new cell get a full copy of the original cell’s DNA?",
@@ -86,9 +86,9 @@ export const year9 = {
       teach("Copy, separate, divide", "The cell copies its DNA first. During mitosis the chromosome copies separate into two nuclei. The cell then divides.",
         guided("Find the step where the chromosome copies separate.", q("Which step is mitosis itself?", "Division of the nucleus", "During mitosis the chromosome copies are separated to form two nuclei.", "Absorption of water", "The cell growing larger"))),
       teach("Mitosis in living things", "Skin makes new cells to replace damaged ones. Plants make new cells as they grow. Each new cell needs the same genetic information as the original.", q("A plant makes new cells at a root tip. How do those cells normally receive the same genetic information as the original cell?", "DNA is copied, then copies separate before the cell divides.", "The copied DNA supplies a complete set of information to each nucleus.", "Each new cell receives half the genes.", "The new cells make different genes during growth.")),
-      q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each nucleus gets half of the genes.", "So the cells stop containing DNA.")
+      q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each new nucleus gets only half of the genes.", "So the new cells no longer contain any DNA.")
     ],
-    q("What could happen if an original cell divided without first copying its DNA?", "The two new cells could fail to receive a complete set of genetic information.", "Copies must be made before they can be distributed to both cells.", "Both cells would automatically receive an extra set.", "The amount of DNA inside each cell would double.")),
+    q("What could happen if an original cell divided without first copying its DNA?", "The two new cells could fail to receive a complete set of genetic information.", "Copies must be made before they can be distributed to both cells.", "Both cells would receive an extra complete set of genes.", "The amount of DNA inside each new cell would double.")),
 
   "atomic-number": lesson("C1", "Atomic number and isotopes",
     "If a sodium atom loses an electron, is it still sodium?",
@@ -100,7 +100,7 @@ export const year9 = {
       q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons"),
       guided("Protons are positive and electrons are negative. Compare their numbers.",
         q("What is the charge if there are 11 protons and 10 electrons?", "+1", "There is one more positive charge than negative charge.", "−1", "0")),
-      q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Different elements", "Ions of different charges")
+      q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Atoms of different elements", "Ions with different charges")
     ],
     q("A neutral chlorine atom gains an electron. Why is it still chlorine?", "Its nucleus still contains the same number of protons.", "The electron change affects charge. The proton number identifies chlorine.", "The neutron number always identifies the element.", "A new proton enters to balance the electron.")),
 
@@ -158,7 +158,7 @@ export const year9 = {
       ["Bloodstream", "Blood carries oxygen via the heart to muscle capillaries"],
       ["Muscle capillaries", "Oxygen diffuses from blood into muscle cells"]]],
     [
-      q("Where does oxygen first enter the blood in this sequence?", "Across the barrier at an air sac", "Oxygen diffuses from air in an alveolus to blood in nearby capillaries.", "Inside the heart", "Inside the muscle"),
+      q("Where does oxygen first enter the blood in this sequence?", "Across the barrier at an air sac", "Oxygen diffuses from air in an alveolus to blood in nearby capillaries.", "Inside the heart chambers", "Inside the muscle"),
       guided("Think about the distance a molecule must move across the wall.",
         q("Why do thin walls help?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
       q("An exchange surface is damaged and becomes thicker. With other conditions unchanged, what is likely to happen?", "Oxygen diffuses across it more slowly.", "A thicker barrier increases the diffusion distance.", "Oxygen diffuses faster because there is more wall.", "Oxygen can only move by active transport.")
@@ -183,18 +183,18 @@ export const year9 = {
       {...teach("Why each enzyme works on only one substrate",
         "The shape of an active site is specific to one shape of substrate. A substrate with a different shape is not complementary, so it cannot fit and the enzyme cannot catalyse that reaction. For example, amylase breaks down starch but it cannot break down protein.",
         q("Why can amylase not break down protein?", "The shape of protein molecules is not complementary to the active site of amylase.", "Only a substrate that fits the active site can bind to the enzyme.",
-          ["Protein molecules are too warm.", "Temperature is not the reason. The shape of the substrate decides whether it can bind."],
-          ["The amylase has been used up.", "An enzyme is not used up. It can be used again."])),
+          ["Protein molecules are too warm to be broken down.", "Temperature is not the reason. The shape of the substrate decides whether it can bind."],
+          ["The amylase has been used up on the starch.", "An enzyme is not used up. It can be used again."])),
         after: enzymeSpecific},
       teach("Why increasing the temperature speeds up the reaction",
         "As the temperature increases, enzyme and substrate particles gain kinetic energy and move faster. There are more frequent collisions, and more of them are successful. So the rate of reaction increases, as long as the temperature is below the optimum.",
         q("The temperature of an enzyme-controlled reaction is increased, but stays below the optimum. Why does the rate increase?", "There are more successful collisions between enzyme and substrate.",
           "The particles have more kinetic energy and collide more often. The active site is unchanged, so enzyme–substrate complexes still form.",
-          ["The enzyme has denatured.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
-          ["Warming gives each enzyme more active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
+          ["The enzyme has already denatured and stopped working.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
+          ["Warming gives each enzyme extra active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
       {...teach("Why a high temperature stops the reaction",
         "A protein is held in its shape by bonds. Above the optimum temperature these bonds break and the enzyme changes shape, including its active site. The substrate no longer fits, so the enzyme is denatured. This is permanent. The enzyme has not been killed, because enzymes are not alive.",
-        q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as a reactant.", "The heat creates more substrate.")),
+        q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as it reacts with the substrate.", "The heat makes more substrate for the enzyme.")),
         after: enzymeHeated},
       {...q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme."), frame: true},
       {...teach("Reading the graph",
@@ -239,7 +239,7 @@ export const year9 = {
       q("Where are the covalent bonds in this model?", "Between atoms within one molecule", "Covalent bonds join atoms. Attractions also act between separate molecules.", "Only between whole molecules", "Only at the outside edge of the solid"),
       guided("Follow one entire molecule across the change of state.",
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
-      q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All their covalent bonds are weak.", "Their molecules have no particles inside them.")
+      q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All the covalent bonds in their molecules are weak.", "Their molecules contain no particles to hold together.")
     ],
     q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules"))
 };
