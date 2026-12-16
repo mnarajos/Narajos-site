@@ -223,12 +223,12 @@ export function applyYear9Scaffolds(lessons) {
   lessons["cell-structures"].steps[0].visual = nucleusAndRibosomes;
   lessons["cell-structures"].steps[1].visual = muscleCell;
   lessons["cell-structures"].steps[2].visual = plantCellJobs;
-  lessons["active-transport"].steps[0].visual = transportComparison;
-  lessons["active-transport"].steps[1].visual = () => year9Visual("active-transport");
-  lessons["active-transport"].steps[2].visual = gutTransport;
-  lessons.mitosis.steps[0].visual = () => year9Visual("mitosis");
-  lessons.mitosis.steps[1].visual = () => year9Visual("mitosis");
-  lessons.mitosis.steps[2].visual = mitosisInTissues;
+  lessons["active-transport"].steps[0].after = transportComparison;
+  lessons["active-transport"].steps[1].after = () => year9Visual("active-transport");
+  lessons["active-transport"].steps[2].after = gutTransport;
+  lessons.mitosis.steps[0].after = () => year9Visual("mitosis");
+  lessons.mitosis.steps[1].after = () => year9Visual("mitosis");
+  lessons.mitosis.steps[2].after = mitosisInTissues;
   lessons["atomic-number"].retry = q("A neutral oxygen atom gains two electrons. What happens?", "It becomes an oxygen ion with charge −2.",
     "The proton number is unchanged. Two extra electrons give a net negative charge of −2.",
     ["It becomes an oxygen ion with charge +2.", "Each added electron contributes a negative charge."],

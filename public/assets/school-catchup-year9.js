@@ -89,9 +89,9 @@ export const year9 = {
         ...q("Cells in the gut take up a dissolved nutrient when its concentration is lower in the gut than inside the cells. What is needed?", "Active transport using energy", "There is net movement against a concentration gradient.", "Diffusion down the gradient", "Water moving by osmosis"),
         image: ["/assets/ks3-diagrams/gut-transport-check.svg", "A dissolved nutrient moves from the gut, where its concentration is lower, into a gut cell, where its concentration is higher."]
       }),
-      q("An aquatic plant takes up ions when their concentration is lower outside its cells. Which process allows this?", "Active transport", "The ions move against their concentration gradient. This requires energy.", "Diffusion", "Osmosis")
-    ],
-    q("Which observation most strongly suggests active transport?", "Ions enter a cell even though their concentration is already higher inside.", "Movement from lower to higher concentration requires an energy-dependent process in this example.", "A gas spreads through air.", "Water crosses a partially permeable membrane.")),
+      teach("Put it together", "To decide whether a substance is moving by active transport, compare the direction of movement with the concentration gradient. Movement from lower to higher concentration needs energy from respiration.",
+        q("An aquatic plant takes up ions when their concentration is lower outside its cells. Which process allows this?", "Active transport", "The ions move against their concentration gradient. This requires energy.", "Diffusion", "Osmosis"))
+    ]),
 
   mitosis: lesson("B1", "Mitosis",
     "How does each new cell get a full copy of the original cell’s DNA?",
@@ -106,9 +106,9 @@ export const year9 = {
       teach("Copy, separate, divide", "The cell copies its DNA first. During mitosis the chromosome copies separate into two nuclei. The cell then divides.",
         guided("Find the step where the chromosome copies separate.", q("Which step is mitosis itself?", "Division of the nucleus", "During mitosis the chromosome copies are separated to form two nuclei.", "Absorption of water", "The cell growing larger"))),
       teach("Mitosis in living things", "Skin makes new cells to replace damaged ones. Plants make new cells as they grow. Each new cell needs the same genetic information as the original.", q("A plant makes new cells at a root tip. How do those cells normally receive the same genetic information as the original cell?", "DNA is copied, then copies separate before the cell divides.", "The copied DNA supplies a complete set of information to each nucleus.", "Each new cell receives half the genes.", "The new cells make different genes during growth.")),
-      q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each nucleus gets half of the genes.", "So the cells stop containing DNA.")
-    ],
-    q("What could happen if an original cell divided without first copying its DNA?", "The two new cells could fail to receive a complete set of genetic information.", "Copies must be made before they can be distributed to both cells.", "Both cells would automatically receive an extra set.", "The amount of DNA inside each cell would double.")),
+      teach("Put it together", "Each new cell needs a full set of DNA. So the DNA is copied first, then the copies separate into two nuclei, and then the cell divides.",
+  q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each nucleus gets half of the genes.", "So the cells stop containing DNA."))
+    ]),
 
   "atomic-number": lesson("C1", "Atomic number and isotopes",
     "If a sodium atom loses an electron, is it still sodium?",
@@ -324,8 +324,13 @@ year9["ionic-conduction"].streamlined = true;
 year9["ionic-conduction"].sectioned = true;
 year9["molecular-melting"].streamlined = true;
 year9["molecular-melting"].sectioned = true;
+for (const id of ["active-transport", "mitosis"]) { year9[id].streamlined = true; year9[id].sectioned = true; }
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
 applyYear9Scaffolds(year9);
+{
+  const first = year9["active-transport"].steps[0];
+  first.after = figures(() => animationFigure("diffusion-solute")(), first.after);
+}
 applyNotices(year9);

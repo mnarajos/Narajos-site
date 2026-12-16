@@ -12,9 +12,7 @@ const placements = {
   // Osmosis places its animations itself, after the written explanation of
   // the section they belong to (school-catchup-year9.js).
   // Gas exchange places its animation itself, after the written explanation.
-  // The first step contrasts diffusion with active transport. The animation
-  // shows the diffusion half; the still comparison stays below it.
-  "active-transport": { steps: { 0: { names: ["diffusion-solute"] } } },
+  // Active transport places its animation itself, after the written explanation.
   "parallel-circuits": {
     opening: ["circuit-parallel"],
     steps: { 2: { names: ["circuit-series"] } }

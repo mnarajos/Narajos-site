@@ -20,13 +20,13 @@ export const seniorHints = {
     "Active transport needs energy. Which option would cut the supply of that energy?",
     "Compare the concentration in the gut with the concentration inside the cells. Which direction is the nutrient moving?",
     "Ions move into the cell from lower to higher concentration. Which process can do that?"
-  ], retry: "Look for ions moving against the concentration gradient. Diffusion cannot do that."},
+  ]},
   mitosis: {steps: [
     "Each new cell needs a full set of DNA. What must happen to the DNA before it can be shared?",
     "Separate three events: copying the DNA, dividing the nucleus, and dividing the rest of the cell. Which one is mitosis itself?",
     "Put the steps in order: copy the DNA, separate the copies, then divide the cell.",
     "Each new cell must have a complete set of genetic information. What does separating the copies make possible?"
-  ], retry: "Without a copy, there would be only one set of DNA to share between two cells."},
+  ]},
   "atomic-number": {steps: [
     "Look for the number that is the same in all three nuclei.",
     "Add +9 for the protons, then add −10 for the electrons.",
