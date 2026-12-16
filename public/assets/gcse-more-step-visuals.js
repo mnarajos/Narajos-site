@@ -486,7 +486,7 @@ export function ionsInElectrolytes() {
 function rulerControls() {
   const trial=x=>circle(x,56,10,'#f2d4c3',rust)+line(x,67,x,97,ink,2)+line(x,77,x+28,91,ink,2)+
     line(x+28,87,x+34,87,ink,2)+line(x+28,95,x+34,95,ink,2)+line(x-10,100,x+10,100,ink,2)+line(x,97,x+16,111,ink,2)+
-    '<rect x="'+(x+37)+'" y="53" width="14" height="58" fill="#fff4d9" stroke="'+ink+'" stroke-width="2"/>'+line(x+37,91,x+45,91,ink,2);
+    '<rect x="'+(x+37)+'" y="53" width="14" height="58" fill="#fff4d9" stroke="'+ink+'" stroke-width="2"/>'+line(x+37,91,x+45,91,ink,2)+text(x+60,96,'0',ink,14);
   const clock=(x,second)=>circle(x,171,17,'#edf4f2',teal,2)+line(x,171,x,158,teal,2)+line(x,171,x+(second?10:5),171+(second?6:-8),teal,2);
   return fig('Keep the ruler-drop start comparable',
     'Two schematic trials show the same seated posture, hand position and gap beside the ruler zero. Clock hands differ to represent varying the delay before release, rather than releasing at a predictable count. The clocks do not show measured times.',
@@ -592,7 +592,7 @@ function temperaturePractical() {
     'A thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
     '<path d="M54 66 L67 155 H155 L168 66 Z" fill="#e2f0ee" stroke="'+teal+'" stroke-width="3"/>'+
     '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+line(115,19,115,120,rust,5)+circle(115,121,7,rust,rust)+
-    text(228,25,'Thermometer',ink,14)+line(125,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(170,89,189,89,ink,1.5)+
+    text(228,25,'Thermometer',ink,14)+line(118,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(165,89,182,89,ink,1.5)+
     text(160,190,'Stir and record',ink,14)+text(160,222,'peak or minimum',ink,14),
     'Compare the starting temperature with the peak or minimum. Insulation reduces energy transfer to the surroundings.',240);
 }
@@ -1846,11 +1846,11 @@ function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),
 export function activationBarrier() {
   return fig('Read activation energy',
     'A reaction energy profile starts at a reactant energy level, rises to a peak, then falls to a lower product energy level. Activation energy is the vertical energy difference between the reactants and the peak.',
-    line(45,148,286,148)+line(45,148,45,35)+text(45,25,'Energy (arbitrary units)',ink,15,'start')+text(160,198,'Progress of reaction',ink,15)+
+    line(45,148,286,148)+line(45,148,45,35)+text(45,18,'Energy (arbitrary units)',ink,15,'start')+text(160,198,'Progress of reaction',ink,15)+
     '<path d="M55 125 H100 C132 125 135 55 164 55 S202 136 247 136 H277" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    line(75,125,75,55,rust,2)+line(68,125,82,125,rust,2)+line(68,55,82,55,rust,2)+text(160,225,'Activation energy: red marker',rust,15)+
+    line(75,125,75,55,rust,2)+line(68,125,82,125,rust,2)+line(68,55,82,55,rust,2)+line(84,55,150,55,rust,1.5,'4 4')+text(52,46,'Activation energy',rust,15,'start')+
     text(89,172,'Reactants',ink,14)+text(243,172,'Products',ink,14),
-    'Measure the energy difference from the reactant level to the peak. This example has lower-energy products.',246);
+    'Measure the energy difference from the reactant level to the peak. This example has lower-energy products.',212);
 }
 function wireField() {
   return fig('Field around a straight wire',
