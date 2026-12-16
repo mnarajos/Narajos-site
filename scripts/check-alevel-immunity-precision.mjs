@@ -91,8 +91,8 @@ async function openQuestion(page, concept, text) {
   await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   await page.goto(`${app}#lesson-a2-${concept}`);
   await page.addStyleTag({content:fontCSS});
-  await page.evaluate(async () => { await document.fonts.load('700 16px Poppins'); await document.fonts.ready; });
-  assert(await page.evaluate(() => [...document.fonts].some(f => f.family === 'Poppins' && f.weight === '700' && f.status === 'loaded')), 'production font fixture loaded');
+  await page.evaluate(async () => { await document.fonts.load('700 16px "Source Sans 3"'); await document.fonts.ready; });
+  assert(await page.evaluate(() => [...document.fonts].some(f => /Source Sans 3/.test(f.family) && f.weight === '700' && f.status === 'loaded')), 'production font fixture loaded');
   if (await page.locator('#go').count()) await page.locator('#go').press('Enter');
   for (let i = 0; i < 70; i++) {
     if (await page.locator('#rtgo').count()) { await page.locator('#rtgo').press('Enter'); continue; }
@@ -200,7 +200,7 @@ try {
     // stored question source or the nearby antibody figure.
     await page.goto(`${app}#catchup-a2-cellmed`);
     await page.addStyleTag({content:fontCSS});
-    await page.evaluate(async () => { await document.fonts.load('700 16px Poppins'); await document.fonts.ready; });
+    await page.evaluate(async () => { await document.fonts.load('700 16px "Source Sans 3"'); await document.fonts.ready; });
     assert.match(await page.locator('main').innerText(), /B cells \(which divide and differentiate into plasma cells that secrete antibodies\)/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'cell-mediated Learn reflows');
     await page.screenshot({path:`/tmp/narajos-immunity-cellmed-learn-${width}.png`,fullPage:true});

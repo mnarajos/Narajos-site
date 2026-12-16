@@ -31,7 +31,7 @@ try {
   assert.equal(await y7.evaluate(e=>e.open),true);
   await y7.locator('a').first().click();
   await page.locator('.school-opening-hook').waitFor();
-  assert.match(await page.locator('main').innerText(),/plan experiments scientifically/i);
+  assert.match(await page.locator('main').innerText(),/set up a science experiment/i);
   assert.deepEqual(errors,[]); await page.close();
  }
  console.log('KS3 year browsing: ordered links, keyboard, return hashes and desktop/320px layouts passed.');

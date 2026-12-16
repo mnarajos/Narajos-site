@@ -33,7 +33,8 @@ try {
       }
       // Learn checks sit inline beside the teaching and are marked as questions.
       const inline = page.locator('.ks3-lesson [data-catchup-check]');
-      assert.equal(await inline.count(), 2, `${id}: two inline checks`);
+      // Forces has one extra check for its Big Picture Question.
+      assert.equal(await inline.count(), id === 'forces' ? 3 : 2, `${id}: inline checks`);
       const second = inline.nth(1);
       assert.equal((await second.locator('.ks3-question-label').innerText()).trim(), 'Question');
       await second.locator('button[data-correct]').click();

@@ -31,7 +31,7 @@ try {
   const topicViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
   assert.deepEqual(topicViolations,[]);
   await page.goto(base+'/alevel/#lesson-a2-euk?task=prerequisite-1');
-  await page.getByText('From GCSE: which part of a cell contains the genetic material?',{exact:true}).waitFor();
+  await page.getByText('From GCSE: which part of a typical animal cell contains most of its DNA?',{exact:true}).waitFor();
   await page.addScriptTag({content:axe.source});
   const questionViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
   assert.deepEqual(questionViolations,[]);

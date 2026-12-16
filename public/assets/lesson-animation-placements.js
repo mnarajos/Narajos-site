@@ -8,8 +8,7 @@
 const placements = {
   // Active-site model: lock and key only. Induced fit is not in the GCSE
   // specification, so the two-model animation (enzyme-binding) is kept for
-  // A-level and Human Biology. The still diagrams stay in the lesson.
-  enzymes: { opening: ["enzyme-lock-and-key"] },
+  // A-level and Human Biology. The Enzymes lesson places the lock and key animation itself, after the written explanation.
   // The still membrane diagram stays: the first two steps and their questions
   // refer to its sides A and B. In the third step the animation replaces the
   // still diagram of a single plant cell.
