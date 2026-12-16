@@ -7,7 +7,7 @@ pilots and unresolved items below do not become approved by being listed here.
 
 ## 1. What to read and what takes precedence
 
-**Quick start:** read sections 1–3 before editing; use sections 4–6 as the decision/evidence reference. Read the relevant sections of the [learning and UI standard](learning-and-ui-standards.md).
+**Quick start:** use the [task checklist](editing-checklist.md), then read sections 1–3 before editing; use sections 4–6 as the decision/evidence reference. Read the relevant sections of the [learning and UI standard](learning-and-ui-standards.md).
 Then read only the specialist sources needed for the change:
 
 | Your change | Source of the detailed requirement |
@@ -143,3 +143,25 @@ before making a new empirical claim or turning a recommendation into a rule.
   only under existing authorisation and applicable protections, then verify production.
 - A handover should link this guide and the specific task/register/PR, not paste a
   new condensed set of rules that can drift from the sources.
+
+## 7. Agent entry points and the PR gate
+
+Codex uses root `AGENTS.md`; Claude Code has root `CLAUDE.md` importing the same
+instructions. This covers clients that load repository instructions; an ordinary
+web chat without repository access cannot discover them automatically. Link this
+guide explicitly there. Existing sessions/branches must refresh current main and
+reread relevant guidance; a documentation merge does not refresh every chat.
+
+The PR template requests applicable rule IDs, decisions and verification evidence.
+The **Guidance contract** workflow checks the entry points, known IDs and a
+non-empty evidence structure. It does not certify that a model read or understood
+the standards or that its claims are true. Making that status a required merge
+check needs repository rules/branch protection; no such setting is asserted here.
+Do not replace scientific/editorial review and functional tests with this check.
+
+Activation order: merge the reviewed guidance/entry points/workflow first; then a
+repository administrator can make **Guidance contract** required under the actual
+PR rules. Verify that protection rather than assuming it. Give already running
+chats one instruction to refresh main and reread the guide/checklist; new supported
+repository sessions should discover their entry point. A passed evidence-structure
+check is never a substitute for inspecting the change itself.
