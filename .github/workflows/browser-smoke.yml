@@ -460,6 +460,9 @@ jobs:
       - name: Test enzyme-factor reasoning hints
         run: node scripts/check-alevel-enzyme-factor-choice-hints.mjs
 
+      - name: Test initial-rate method hints and retries
+        run: node scripts/check-alevel-initial-rate-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
