@@ -3709,4 +3709,4 @@ The same pass raised the smaller labels in four Human Biology diagrams in the sa
   - The voltmeter sits on a branch below the resistor.
   - The parts are numbered 1–3 rather than lettered, so marker A is not confused with the ammeter symbol.
   - The markers sit beside their components with no label line, because a thin line in a circuit diagram could be mistaken for a wire. `diagram-practice.js` now supports numbered keys and markers without lines ("bare" callouts).
-Follow-up: marker 3 (resistor) moved down to sit just above the resistor, clearly beside it rather than between the cell and the resistor.
+Follow-up: marker 3 (resistor) sits just above the resistor without touching it, and marker 2 sits just below the voltmeter, checked at 320 and 768 px.
