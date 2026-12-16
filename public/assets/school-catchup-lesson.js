@@ -187,8 +187,8 @@ function mountGenericLearn() {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
       // No "Learn" label here: the selected Learn tab above already says which route this is.
-      const idea = keyIdea(written.idea); idea.className = "ks3-instruction";
-      model.append(idea);
+      const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
+      model.append(textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
@@ -198,7 +198,7 @@ function mountGenericLearn() {
       if (takeHome) end.before(takeHome);
       return true;
     }
-    card.append(textElement("p", "Learn · text only"), keyIdea(written.idea));
+    card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
     written.parts.forEach(([heading, paragraph], index) => {
       card.append(textElement("h2", heading), textElement("p", paragraph));
