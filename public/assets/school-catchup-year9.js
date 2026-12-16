@@ -1,5 +1,5 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds, dissolvedIons, exchangeSurface } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, exchangeSurface, groupOneExamples } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
 import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
 
@@ -35,10 +35,10 @@ export const year9 = {
       teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration takes place in mitochondria. Both plant and animal cells have them.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
       teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Every plant cell must contain chloroplasts.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs do not contain them."])),
-      {...q("Which label gives the best evidence that this could be a plant cell?", "A", "A points to the cell wall. Plant cells can lack chloroplasts. The mitochondrion and nucleus are found in both plant and animal cells.", ["B", "B points to a mitochondrion. Both plant and animal cells contain mitochondria."], ["C", "C points to the nucleus. This is found in both plant and animal cells."]),
-        image: ["/assets/ks3-diagrams/root-cell-check.svg", "Three labels on an unfamiliar cell. A points to its thick outer boundary. B points to a small oval with a folded line. C points to the large dark oval."]}
-    ],
-    q("Why does a root hair cell have a long extension?", "It increases the surface area for absorption.", "The extension allows more surface contact with the soil.", "It makes the cell divide faster.", "It replaces the cell membrane.")),
+      teach("Put it together", "To decide what kind of cell you are looking at, use the structures you can see. A cell wall suggests a plant cell. Chloroplasts are not the only sign, because many plant cells have none.",
+  {...q("Which label gives the best evidence that this could be a plant cell?", "A", "A points to the cell wall. Plant cells can lack chloroplasts. The mitochondrion and nucleus are found in both plant and animal cells.", ["B", "B points to a mitochondrion. Both plant and animal cells contain mitochondria."], ["C", "C points to the nucleus. This is found in both plant and animal cells."]),
+        image: ["/assets/ks3-diagrams/root-cell-check.svg", "Three labels on an unfamiliar cell. A points to its thick outer boundary. B points to a small oval with a folded line. C points to the large dark oval."]})
+    ]),
 
   osmosis: lesson("B1", "Osmosis",
     "Why might a piece of potato gain mass in water?",
@@ -117,12 +117,24 @@ export const year9 = {
     ["Compare the particles in the examples", ["Example", "Protons", "Neutrons", "Electrons"], [
       ["Sodium atom", "11", "12", "11"], ["Sodium ion", "11", "12", "10"], ["Different sodium isotope", "11", "13", "11"]]],
     [
-      q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons"),
-      guided("Protons are positive and electrons are negative. Compare their numbers.",
+      {...teach("Protons identify the element",
+        "An atom has a nucleus made of protons and neutrons, with electrons around it. The number of protons is the atomic number. It identifies the element: every sodium atom has 11 protons.",
+        q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons")),
+        after: () => year9Visual("atomic-number")},
+      teach("Ions and charge",
+        "A neutral atom has equal numbers of protons and electrons. Protons are positive and electrons are negative. If an atom gains or loses electrons it becomes an ion with an overall charge.",
         q("What is the charge if there are 11 protons and 10 electrons?", "+1", "There is one more positive charge than negative charge.", "−1", "0")),
-      q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Different elements", "Ions of different charges")
-    ],
-    q("A neutral chlorine atom gains an electron. Why is it still chlorine?", "Its nucleus still contains the same number of protons.", "The electron change affects charge. The proton number identifies chlorine.", "The neutron number always identifies the element.", "A new proton enters to balance the electron.")),
+      teach("Isotopes",
+        "Isotopes are atoms of the same element with different numbers of neutrons. They have the same number of protons, so they are the same element.",
+        q("Two neutral atoms have six protons. One has six neutrons and one has eight. What are they?", "Different isotopes of the same element", "They have the same proton number and different neutron numbers.", "Different elements", "Ions of different charges")),
+      {...teach("Put it together",
+        "To decide what a particle is, count the protons first: they give the element. Then compare electrons with protons for the charge, and neutrons for the isotope.",
+        q("A magnesium atom starts with 12 protons, 12 neutrons and 12 electrons. It loses two electrons. Which result describes the new particle?", "A magnesium ion with charge +2", "Its 12 protons identify magnesium. +12 and −10 give charge +2.", ["A magnesium ion with charge −2", "Losing two negative electrons leaves two more positive charges than negative charges."], ["A different isotope of magnesium", "Isotopes differ in neutron number. Here only electron number changes."])),
+        worked: {title: "Read the particle counts", lines: [
+          "All sodium nuclei contain 11 protons. Changing protons would change the element.",
+          "Sodium nuclei with 12 or 13 neutrons are different isotopes of sodium.",
+          "The sodium ion has 10 electrons: +11 from the protons and −10 from the electrons gives a total of +1."], visual: () => year9Visual("atomic-number")}}
+    ]),
 
   "periodic-table": lesson("C1", "Groups in the periodic table",
     "Why do lithium and sodium react in similar ways?",
@@ -131,12 +143,23 @@ export const year9 = {
     ["Outer electrons of some Group 1 metals", ["Element", "Electrons in shells", "Outer-shell electrons"], [
       ["Lithium", "2, 1", "1"], ["Sodium", "2, 8, 1", "1"], ["Potassium", "2, 8, 8, 1", "1"]]],
     [
-      q("What do lithium and sodium have in common in the model?", "One outer-shell electron", "Their other shells differ. Both end with one electron in the outer shell.", "The same total number of electrons", "The same number of occupied shells"),
-      guided("Use the last number rather than the total number of electrons.",
-        q("An atom has the arrangement 2, 8, 8, 1. Which shown group is it likely to belong to?", "Group 1", "It has one outer-shell electron.", "Group 8", "A group determined by its total number of electrons")),
-      q("Two atoms have arrangements 2, 7 and 2, 8, 7. Why might their reactions be similar?", "Both have seven electrons in the outer shell.", "Their outer-shell electrons can be involved in forming bonds or ions.", "They have the same number of shells.", "They have the same mass.")
-    ],
-    q("Which information best predicts similar reactions for two Group 1 elements?", "They each have one electron in the outer shell.", "In this group, the same outer-shell arrangement helps explain the similarity.", "Each has exactly one proton.", "They each have the same number of occupied shells.")),
+      {...teach("Outer electrons decide the group",
+        "The electrons in an atom are arranged in shells. The last number in an electron arrangement is the number of electrons in the outer shell. Elements in the same group have the same number of electrons in their outer shell.",
+        q("What do lithium and sodium have in common in the model?", "One outer-shell electron", "Their other shells differ. Both end with one electron in the outer shell.", "The same total number of electrons", "The same number of shells")),
+        after: () => year9Visual("periodic-table")},
+      teach("Reading an electron arrangement",
+        "Read an arrangement from the inner shell outwards. In 2, 8, 8, 1 the last number is 1, so the atom has one outer-shell electron and is in Group 1.",
+        q("An atom has the arrangement 2, 8, 8, 1. Which group is it likely to belong to?", "Group 1", "It has one outer-shell electron.", "Group 8", "A group decided by its total number of electrons")),
+      teach("Why a group reacts in similar ways",
+        "The outer-shell electrons are the ones involved in chemical reactions. Elements with the same number of outer-shell electrons therefore react in similar ways.",
+        q("Two atoms have arrangements 2, 7 and 2, 8, 7. Why might their reactions be similar?", "Both have seven electrons in the outer shell.", "Their outer-shell electrons can be involved in the same kinds of reaction.", "Both have the same total number of electrons.", "Both have the same number of shells.")),
+      {...teach("Put it together",
+        "To predict whether two elements react similarly, compare the last number in each electron arrangement. The same last number means the same number of outer-shell electrons.",
+        q("An unfamiliar metal has the electron arrangement 2, 8, 18, 8, 1. Which of these elements is most likely to react similarly?", "Potassium (2, 8, 8, 1)", "Both have one outer-shell electron. Their inner shells can differ.", ["Magnesium (2, 8, 2)", "Magnesium ends in 2 and the unfamiliar metal ends in 1."], ["Chlorine (2, 8, 7)", "Chlorine has seven outer-shell electrons, whereas the unfamiliar metal has one."])),
+        worked: {title: "Read from the inner shell outwards", lines: [
+          "Lithium is 2, 1. The last number tells us there is one electron in the outer shell.",
+          "Sodium (2, 8, 1) and potassium (2, 8, 8, 1) also end in 1. That shared outer arrangement helps explain their similar reactions."], visual: groupOneExamples}}
+    ]),
 
   "energy-stores": lesson("P1", "Energy stores and transfers",
     "A dropped ball stops on the ground. Where has its energy gone?",
@@ -151,8 +174,9 @@ export const year9 = {
       teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
         q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
       teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It all returns to a gravitational potential store.")),
-    ],
-    q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Energy is destroyed on each impact.", "Its weight rises after each bounce.")),
+      teach("Put it together", "Energy is conserved, but each transfer spreads some of it to the thermal stores of the surroundings, where less of it is useful. To explain a loss, name the stores the energy moved to.",
+        q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Energy is destroyed on each impact.", "Its weight rises after each bounce."))
+    ]),
 
   "energy-transfer": lesson("P1", "Power and energy",
     "Can a more powerful device use less energy overall?",
@@ -161,12 +185,24 @@ export const year9 = {
     ["Compare two devices", ["Device", "Power", "Time", "Total transfer"], [
       ["A", "100 W", "2 s", "200 J"], ["B", "50 W", "10 s", "500 J"]]],
     [
-      q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate."),
-      guided("Multiply power in watts by time in seconds.",
-        q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J.", "A larger number of seconds always means more power.", "Power and energy are the same quantity.")),
-      q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because 70 ÷ 200 = 0.35", "Efficiency compares useful output with total input.", "65%, because that is the fraction wasted.", "130%, because 200 − 70 = 130")
-    ],
-    q("One lamp transfers 24 J of useful light from 60 J supplied. What fraction of its input was useful?", "0.4, or 40%", "Divide the useful 24 J by the total 60 J.", "0.6, or 60%", "36%, because 60 − 24 = 36")),
+      {...teach("Power",
+        "Power is the rate at which energy is transferred. It is measured in watts. One watt is one joule transferred each second.",
+        q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate.")),
+        after: () => year9Visual("energy-transfer")},
+      teach("Total energy transferred",
+        "The total energy transferred depends on the power and on how long the device runs. Energy transferred in joules equals power in watts multiplied by time in seconds.",
+        q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J. A transfers 100 J each second for 2 s, which gives 200 J.", "Its power is higher.", "It wastes less energy.")),
+      teach("Efficiency",
+        "Efficiency compares the useful energy transferred with the total energy supplied: efficiency = useful energy transferred by the device ÷ total energy supplied to the device. Multiply by 100 to give a percentage.",
+        q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because 70 ÷ 200 = 0.35", "Efficiency compares useful output with total input.", "70%, because 70 J is useful.", "65%, because 130 J is wasted.")),
+      {...teach("Put it together",
+        "To compare devices, work out the total energy from power × time. To compare how well they use that energy, calculate the efficiency from the useful output and the total input.",
+        q("One lamp transfers 24 J of useful light from 60 J supplied. What fraction of its input was useful?", "0.4, or 40%", "Divide the useful 24 J by the total 60 J.", "0.6, or 60%", "2.5, or 250%")),
+        worked: {title: "Calculate efficiency", lines: [
+          "Efficiency = useful output ÷ total input. Use the same unit for both.",
+          "A lamp transfers 30 J by useful light from 120 J supplied. 30 ÷ 120 = 0.25.",
+          "0.25 is the decimal efficiency. Multiply by 100 to write it as 25%."], visual: efficiencyExample}}
+    ]),
 
   "gas-exchange": lesson("B2", "Gas exchange",
     "Why does a lung have millions of tiny air sacs?",
@@ -324,11 +360,13 @@ year9["ionic-conduction"].streamlined = true;
 year9["ionic-conduction"].sectioned = true;
 year9["molecular-melting"].streamlined = true;
 year9["molecular-melting"].sectioned = true;
+for (const id of ["cell-structures", "energy-stores", "atomic-number", "periodic-table", "energy-transfer"]) { year9[id].streamlined = true; year9[id].sectioned = true; }
 for (const id of ["active-transport", "mitosis"]) { year9[id].streamlined = true; year9[id].sectioned = true; }
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
 applyYear9Scaffolds(year9);
+year9["energy-stores"].steps[0].after = () => year9Visual("energy-stores");
 {
   const first = year9["active-transport"].steps[0];
   first.after = figures(() => animationFigure("diffusion-solute")(), first.after);

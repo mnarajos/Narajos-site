@@ -6,7 +6,7 @@ export const seniorHints = {
     "Think about what a contracting muscle needs a steady supply of, and which structure releases it.",
     "Ask what a root hair cell does, and whether it would be in the light underground.",
     "Look for the label that points to the thick outer boundary. Chloroplasts are not the only sign of a plant cell."
-  ], retry: "Think about the job of a root hair cell, then ask what a longer extension gives it more of."},
+  ]},
   osmosis: {steps: [
     "Think about where the particles start and where they end up. Is that from more crowded to less crowded?",
     "Reread the first paragraph. Which particles can cross a partially permeable membrane?",
@@ -29,24 +29,28 @@ export const seniorHints = {
   ]},
   "atomic-number": {steps: [
     "Look for the number that is the same in all three nuclei.",
-    "Add +9 for the protons, then add −10 for the electrons.",
-    "Losing electrons takes away negative charge. Count the protons and the electrons that remain.",
-  ], retry: "Gaining electrons adds negative charge. Count how many extra negative charges there are."},
+    "Add +11 for the protons, then add −10 for the electrons.",
+    "Isotopes have the same number of protons. What is different about them?",
+    "Losing electrons takes away negative charge. Count the protons and the electrons that remain."
+  ]},
   "periodic-table": {steps: [
     "Find the marked electron in each outer shell. How many are there for each element?",
-    "Read the last number in 2, 8, 18, 8, 1. Which element has the same last number?",
-    "Compare the last number in each arrangement: 2, 7 and 2, 8, 7."
-  ], retry: "Group 1 elements have the same number of electrons in the outer shell."},
+    "Read the last number in 2, 8, 8, 1.",
+    "Compare the last number in each arrangement: 2, 7 and 2, 8, 7.",
+    "Read the last number in 2, 8, 18, 8, 1. Which element has the same last number?"
+  ]},
   "energy-stores": {steps: [
     "As the ball falls it gets faster. Which energy store depends on speed?",
     "At the end the ball has stopped. Where does the energy go during the impact?",
-    "Braking uses friction. Which store gains energy when surfaces rub together?"
-  ], retry: "Each bounce loses some energy. Where does it spread to?"},
+    "Braking uses friction. Which store gains energy when surfaces rub together?",
+    "Each bounce loses some energy. Where does it spread to?"
+  ]},
   "energy-transfer": {steps: [
     "Power is energy transferred each second. Compare the power values for A and B.",
-    "Efficiency = useful energy ÷ total input. Put 60 J on top and 150 J underneath.",
-    "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage."
-  ], retry: "Divide the useful energy by the energy supplied: 24 ÷ 60."},
+    "Energy = power × time. Work out the total for A and for B.",
+    "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage.",
+    "Divide the useful energy by the energy supplied: 24 ÷ 60."
+  ]},
   "gas-exchange": {steps: [
     "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
     "A folded surface has more places for molecules to cross. What does that do to the amount crossing each second?",

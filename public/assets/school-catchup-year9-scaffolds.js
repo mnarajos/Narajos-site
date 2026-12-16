@@ -120,7 +120,7 @@ function gutTransport() {
   return concentrationPanel("Absorption by a gut cell", "Gut lumen: lower", "Cell: higher", true, "Glucose molecules");
 }
 
-function efficiencyExample() {
+export function efficiencyExample() {
   return picture("Energy transferred by a lamp", diagram(
     "A lamp receives 120 joules. It transfers 30 joules by useful light and 90 joules to other transfers such as heating.", `
     <rect x="20" y="37" width="280" height="37" fill="#eff4f4" stroke="${ink}" stroke-width="2"/>
@@ -131,7 +131,7 @@ function efficiencyExample() {
     "The useful part is one quarter of the whole: 30 ÷ 120 = 0.25, or 25%.");
 }
 
-function groupOneExamples() {
+export function groupOneExamples() {
   const host = node("div");
   host.append(year9Visual("periodic-table"));
   host.append(picture("Potassium electron arrangement", diagram(
@@ -176,53 +176,14 @@ const scaffolds = {
   "active-transport": [, {clue: "The ions are moving from lower to higher concentration.", hint: "What process supplies the energy needed to move ions this way?"}],
   mitosis: [, {clue: "Separate three events: copying DNA, dividing the nucleus, and dividing the rest of the cell.",
     hint: "Look for the point where the two nuclei form."}],
-  "atomic-number": [
-    {worked: worked("Read the particle counts", "All sodium nuclei contain 11 protons. Changing protons would change the element.",
-      "Sodium nuclei with 12 or 13 neutrons are different isotopes of sodium.",
-      "The sodium ion has 10 electrons: +11 from the protons and −10 from the electrons gives a total of +1."),
-      reference: readings("Three sodium examples", ["Example", "Protons", "Neutrons", "Electrons"], ["Atom", "11", "12", "11"], ["Ion", "11", "12", "10"], ["Isotope", "11", "13", "11"])},
-    {...q("An ion has 9 protons and 10 electrons. What is its overall charge?", "−1", "+9 and −10 give −1. There is one extra negative charge.",
-      ["+1", "There are more electrons than protons. Electrons are negative."],
-      ["0", "A neutral atom has equal numbers of protons and electrons."]), guide: "Start with +9 for the protons. Add −10 for the electrons."},
-    {...q("A magnesium atom starts with 12 protons, 12 neutrons and 12 electrons. It loses two electrons. Which result describes the new particle?", "A magnesium ion with charge +2",
-      "Its 12 protons identify magnesium. +12 and −10 give charge +2.",
-      ["A magnesium ion with charge −2", "Losing two negative electrons leaves two more positive charges than negative charges."],
-      ["A different isotope of magnesium", "Isotopes differ in neutron number. Here only electron number changes."]),
-      clue: "Proton number identifies the element. Compare the positive and negative charges that remain.", hint: "There are now 10 electrons. Work out +12 plus −10."}
-  ],
-  "periodic-table": [
-    {worked: worked("Read from the inner shell outwards", "Lithium is 2, 1. The last number tells us there is one electron in the outer shell.",
-      "Sodium (2, 8, 1) and potassium (2, 8, 8, 1) also end in 1. That shared outer arrangement helps explain their similar reactions."),
-      reference: readings("Electron arrangements", ["Element", "Shells, from inner to outer"], ["Lithium", "2, 1"], ["Sodium", "2, 8, 1"], ["Potassium", "2, 8, 8, 1"])},
-    {...q("An unfamiliar metal has the electron arrangement 2, 8, 18, 8, 1. Which of these elements is most likely to react similarly?", "Potassium (2, 8, 8, 1)",
-      "Both have one outer-shell electron. Their inner shells can differ.",
-      ["Magnesium (2, 8, 2)", "Magnesium ends in 2 and the unfamiliar metal ends in 1."],
-      ["Chlorine (2, 8, 7)", "Chlorine has seven outer-shell electrons, whereas the unfamiliar metal has one."]),
-      guide: "Read the last number in each arrangement. You only need the number of electrons in the outer shell."},
-    {clue: "The final number counts the outer-shell electrons.", hint: "Compare the 7 in 2, 7 with the 7 in 2, 8, 7."}
-  ],
-  "energy-transfer": [
-    {worked: worked("Distinguish power from total energy", "A transfers 100 J each second. In 2 seconds it transfers 200 J.",
-      "B transfers only 50 J each second, but runs for 10 seconds and transfers 500 J. Its power is lower, but its total transfer is larger."),
-      reference: readings("Two energy transfers", ["Device", "Power", "Time"], ["A", "100 W", "2 s"], ["B", "50 W", "10 s"])},
-    {...q("A motor receives 150 J and transfers 60 J usefully. What percentage is useful?", "40%",
-      "60 ÷ 150 = 0.4. Multiply by 100 to express it as 40%.",
-      ["60%", "90 J goes to other transfers, so 60% is the non-useful fraction."],
-      ["0.4%", "0.4 is the decimal. To write it as a percentage, multiply by 100."]),
-      worked: worked("Calculate efficiency", "Efficiency = useful output ÷ total input. Use the same unit for both.",
-        "A lamp transfers 30 J by useful light from 120 J supplied. 30 ÷ 120 = 0.25.",
-        "0.25 is the decimal efficiency. Multiply by 100 to write it as 25%."),
-      guide: "Put 60 J on top and 150 J underneath. Convert the decimal to a percentage."},
-    {clue: "Find the part of the input that was useful. Use useful output divided by the whole input.", hint: "Calculate 70 ÷ 200 and multiply by 100."}
-  ],
 };
 
 export function applyYear9Scaffolds(lessons) {
   // The membrane model explains the first two stages; the cell view applies it
   // to a different situation rather than assuming the opening view does so.
-  lessons["cell-structures"].steps[0].visual = nucleusAndRibosomes;
-  lessons["cell-structures"].steps[1].visual = muscleCell;
-  lessons["cell-structures"].steps[2].visual = plantCellJobs;
+  lessons["cell-structures"].steps[0].after = nucleusAndRibosomes;
+  lessons["cell-structures"].steps[1].after = muscleCell;
+  lessons["cell-structures"].steps[2].after = plantCellJobs;
   lessons["active-transport"].steps[0].after = transportComparison;
   lessons["active-transport"].steps[1].after = () => year9Visual("active-transport");
   lessons["active-transport"].steps[2].after = gutTransport;
@@ -238,10 +199,4 @@ export function applyYear9Scaffolds(lessons) {
   }
   // Worked figures are shown with the worked explanation only, not the
   // independent check. Each model is selected for the reasoning it supports.
-  for (const id of ["atomic-number", "periodic-table", "energy-transfer"]) {
-    const example = lessons[id].steps[0].worked;
-    if (example) example.visual = () => year9Visual(id);
   }
-  lessons["periodic-table"].steps[0].worked.visual = groupOneExamples;
-  lessons["energy-transfer"].steps[1].worked.visual = efficiencyExample;
-}
