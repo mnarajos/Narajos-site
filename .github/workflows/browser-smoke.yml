@@ -452,6 +452,12 @@ jobs:
           node scripts/check-alevel-biochemical-format-hints.mjs
           node scripts/check-alevel-biochemical-numeric-hints.mjs
 
+      - name: Test enzyme-factor formats and inhibition sequence
+        run: |
+          node scripts/check-alevel-enzyme-factor-formats-hints.mjs
+          node scripts/check-alevel-enzyme-factor-alternatives-hints.mjs
+          node scripts/check-alevel-enzyme-factor-sequence-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
