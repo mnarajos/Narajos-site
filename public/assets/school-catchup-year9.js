@@ -1,5 +1,5 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds, exchangeSurface } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, dissolvedIons, exchangeSurface } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
 import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
 
@@ -258,12 +258,29 @@ export const year9 = {
       ["Solid", "Held in fixed positions in a lattice", "No mobile ions to carry the current"],
       ["Molten", "Free to move past one another", "Mobile ions can carry the current"]]],
     [
-      q("Which particles can carry charge in molten sodium chloride?", "Moving ions", "Both positive and negative ions can move through the liquid.", "Uncharged salt molecules", "Only loose protons"),
-      guided("The ions are charged in both rows. Which property changes when the solid melts?",
-        q("Why does solid sodium chloride fail to conduct?", "Its ions are held in fixed positions.", "A flow of charge needs charged particles able to move through the substance.", "Its ions have no charge while solid.", "The solid contains no particles.")),
-      q("Magnesium chloride dissolves in water. Why can its solution conduct?", "Its ions are free to move in the solution.", "Mobile positive and negative ions can carry charge.", "It becomes a metal.", "All the ions lose their charge.")
-    ],
-    q("A molten ionic compound solidifies. What explains the fall in conductivity?", "Its ions are now held in position in the lattice.", "The charges are still present, but they can no longer move through the solid.", "The liquid ions turn into neutral atoms.", "The electrons in each ion are all lost.")),
+      {...teach("What an ionic compound is",
+        "An ionic compound is made of positive and negative ions. In a solid, the ions are held in a regular arrangement called a giant ionic lattice. Strong electrostatic forces act between oppositely charged ions.",
+        q("What particles make up sodium chloride?", "Positive and negative ions", "An ionic compound is made of oppositely charged ions.", "Uncharged molecules", "Only loose electrons")),
+        after: () => year9Visual("ionic-conduction")},
+      {...teach("Why a solid does not conduct",
+        "An electric current is a flow of charge. In a solid ionic compound the ions are charged, but they are held in fixed positions and can only vibrate. They cannot move through the solid, so it does not conduct.",
+        q("Why does solid sodium chloride not conduct electricity?", "Its ions are held in fixed positions.", "A flow of charge needs charged particles that are free to move.", "Its ions have no charge while solid.", "The solid contains no particles.")),
+        after: () => year9Visual("ionic-conduction")},
+      {...teach("Why a molten salt conducts",
+        "When an ionic compound melts, the lattice breaks down. The ions are free to move through the liquid. Positive ions move towards the negative electrode and negative ions move towards the positive electrode. The moving ions carry the charge, so the molten compound conducts.",
+        q("Which particles carry charge in molten sodium chloride?", "Moving ions", "Both positive and negative ions can move through the liquid.", "Uncharged salt molecules", "Only loose protons"))},
+      {...teach("Why a solution conducts",
+        "When an ionic compound dissolves in water, its ions separate and spread through the solution. These ions are free to move, so the solution conducts too.",
+        q("Magnesium chloride dissolves in water. Why can its solution conduct?", "Its ions are free to move in the solution.", "Mobile positive and negative ions can carry charge.", "It becomes a metal.", "All the ions lose their charge.")),
+        after: dissolvedIons},
+      {...teach("Put it together",
+        "To explain conduction, say whether the ions are free to move. Then link that to the flow of charge. An ionic compound conducts when it is molten or dissolved, but not when it is solid.",
+        q("A molten ionic compound solidifies. What explains the fall in conductivity?", "Its ions are now held in position in the lattice.", "The charges are still present, but they can no longer move through the solid.", "The liquid ions turn into neutral atoms.", "The electrons in each ion are all lost.")),
+        worked: {title: "Explain why a molten salt conducts but a solid does not", lines: [
+          "In both states the compound contains positive and negative ions.",
+          "In the solid, the ions are held in fixed positions in the lattice, so no charge can flow.",
+          "In the liquid, the ions are free to move, so they carry charge and the compound conducts."], visual: () => year9Visual("ionic-conduction")}}
+    ]),
 
   "molecular-melting": lesson("C2", "Melting molecular substances",
     "Do the atoms in each water molecule separate when ice melts?",
@@ -290,6 +307,8 @@ year9.osmosis.streamlined = true;
 year9.osmosis.sectioned = true;
 year9["gas-exchange"].streamlined = true;
 year9["gas-exchange"].sectioned = true;
+year9["ionic-conduction"].streamlined = true;
+year9["ionic-conduction"].sectioned = true;
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 

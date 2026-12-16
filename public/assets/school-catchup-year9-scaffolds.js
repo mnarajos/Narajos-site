@@ -143,7 +143,7 @@ function groupOneExamples() {
   return host;
 }
 
-function dissolvedIons() {
+export function dissolvedIons() {
   const host = node("div");
   host.append(year9Visual("ionic-conduction"));
   host.append(picture("Ions in a salt solution", diagram(
@@ -215,14 +215,6 @@ const scaffolds = {
       guide: "Put 60 J on top and 150 J underneath. Convert the decimal to a percentage."},
     {clue: "Find the part of the input that was useful. Use useful output divided by the whole input.", hint: "Calculate 70 ÷ 200 and multiply by 100."}
   ],
-  "ionic-conduction": [
-    {worked: worked("Check charge, then movement", "A solid salt still has positive and negative ions. They vibrate in fixed positions.",
-      "Melting frees the ions to move through the liquid. When a salt dissolves, its separated ions can move through the solution.",
-      "Mobile ions carry charge. Both a molten salt and a salt solution can therefore conduct.")},
-    {guide: "The two examples contain the same charged ions. Focus on what the ions can do in each state.",
-      clue: "A current needs a flow of charge.", hint: "The ions can vibrate in a solid lattice. Can they travel through the solid?"},
-    {clue: "First identify the charged particles in magnesium chloride. Then ask whether they can move through the solution.", hint: "The solvent lets separated positive and negative ions move."}
-  ],
   "molecular-melting": [
     {worked: worked("Track the circled water molecule", "In ice, attractions between molecules hold them in an ordered arrangement.",
       "During melting, enough of those attractions are overcome for whole water molecules to move past one another.",
@@ -257,11 +249,10 @@ export function applyYear9Scaffolds(lessons) {
   }
   // Worked figures are shown with the worked explanation only, not the
   // independent check. Each model is selected for the reasoning it supports.
-  for (const id of ["atomic-number", "periodic-table", "energy-transfer", "ionic-conduction", "molecular-melting"]) {
+  for (const id of ["atomic-number", "periodic-table", "energy-transfer", "molecular-melting"]) {
     const example = lessons[id].steps[0].worked;
     if (example) example.visual = () => year9Visual(id);
   }
   lessons["periodic-table"].steps[0].worked.visual = groupOneExamples;
-  lessons["ionic-conduction"].steps[0].worked.visual = dissolvedIons;
   lessons["energy-transfer"].steps[1].worked.visual = efficiencyExample;
 }

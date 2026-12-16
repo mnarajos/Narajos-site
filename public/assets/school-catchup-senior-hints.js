@@ -65,10 +65,12 @@ export const seniorHints = {
     "Think about whether the substrate can still fit once the active site has a different shape."
   ]},
   "ionic-conduction": {steps: [
-    "A current is a flow of charge. Which particles in molten sodium chloride carry charge?",
-    "Compare the ions in the solid and the molten salt. What can the ions do in each state?",
-    "Name the charged particles in magnesium chloride. Are they free to move once dissolved?"
-  ], retry: "Think about whether the ions can still move once the compound is solid."},
+    "Name the charged particles in an ionic compound. Are they molecules or ions?",
+    "A current is a flow of charge. Can the ions in a solid move through it?",
+    "Which particles move in the liquid? Think about both positive and negative ions.",
+    "Name the charged particles in magnesium chloride. Are they free to move once dissolved?",
+    "Compare the solid and the liquid. What can the ions do in each state?"
+  ]},
   "molecular-melting": {steps: [
     "Covalent bonds hold atoms together. Look for the bonds between atoms inside one molecule.",
     "Follow one whole iodine molecule when the solid melts. What moves past what?",
