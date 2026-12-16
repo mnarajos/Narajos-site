@@ -13,7 +13,7 @@ try {
     await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
     await page.goto(base+'/alevel/');
     assert.deepEqual(await page.locator('.course-content-tabs a').evaluateAll(links=>links.map(a=>a.hash)),['#topics','#practicals','#flashcards','#exam','#papers']);
-    await page.getByRole('link',{name:/Required practicals/}).first().click();
+    await page.getByRole('link',{name:/^Practicals$/}).first().click();
     await page.locator('.rp-entry').last().waitFor();
     assert.equal(await page.locator('.rp-entry').count(),12);
     assert.equal(await page.locator('.rp-entry a, .rp-entry button').count(),0);

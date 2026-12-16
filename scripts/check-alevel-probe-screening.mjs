@@ -136,7 +136,7 @@ try {
     await page.goto(`${base}/__probe-fixture#theory-a8-probes?route=challenge&task=challenge-controls`);
     if(mode==='poppins')await page.addStyleTag({content:fontCSS});
     await page.evaluate(()=>document.fonts.ready);
-    if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+    if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
     const checkCells=async selector=>{
       const cells=await page.locator(selector).evaluateAll(elements=>elements.map(el=>{
         const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const broken=[];

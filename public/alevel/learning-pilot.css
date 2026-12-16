@@ -12,7 +12,7 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
   --osm-line: var(--line, #e3e4e2);
   --osm-accent: var(--acc, #146c69);
   color: var(--osm-ink);
-  font-family: 'Poppins', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Source Sans 3', 'Poppins', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
   margin: .75rem 0 2rem;

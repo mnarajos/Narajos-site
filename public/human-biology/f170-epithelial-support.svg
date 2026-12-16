@@ -2,7 +2,7 @@
   <title id="title">A lining in section</title>
   <desc id="desc">Epithelial cells form a sheet on a thin basement membrane, with connective tissue underneath. The cells' exposed surface faces a space above.</desc>
   <style>
-    text { font: 15px system-ui, sans-serif; fill: #1d3440; }
+    text { font: 16px system-ui, sans-serif; fill: #1d3440; }
     .title { font-size: 16px; font-weight: 700; }
     .leader { fill: none; stroke: #263e47; stroke-width: 1.5; }
   </style>

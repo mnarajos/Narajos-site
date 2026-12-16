@@ -34,7 +34,7 @@ function microHTML(){const R=rng(5);let rib="";for(let i=0;i<30;i++){let x,y;do{
  for(let i=0;i<10;i++){const a=-2.2+i*.48;f+=`<circle cx="${(250+17*Math.cos(a)).toFixed(1)}" cy="${(70+17*Math.sin(a)).toFixed(1)}" r="5.5" fill="#5f7d4a" stroke="#3e5a2e"/>`;}
  f+=ld(60,168,12,100,"start","Hypha")+ld(197,108,60,48,"start","Septum (cross-wall)")+ld(262,54,312,22,"end","Spores")+`</svg>`;
  return`<div class="fig app"><h3 class="figh">Bacterium <span class="spec">about 2 µm long</span></h3>${b}<div class="mgrid"><div><h3 class="figh">Virus <span class="spec">about 0.1 µm</span></h3>${v}</div><div><h3 class="figh">Fungus <span class="spec">hyphae about 5 µm wide</span></h3>${f}</div></div><p class="spec">Not to scale: a virus is about 20 times smaller than this bacterium.</p></div>`;}
-function shapesHTML(){let s=`<svg viewBox="0 0 480 170" role="img" aria-label="Three bacteria drawn as seen under a microscope. X: round cells in clusters. Y: rod-shaped cells. Z: spiral cells." class="dgm"><rect width="480" height="170" rx="10" class="dbg"/>`;
+function shapesHTML(){let s=`<svg viewBox="0 0 480 170" role="img" aria-label="Three bacteria drawn as seen under a microscope. X: round cells in clusters. Y: rod-shaped cells. Z: spiral cells." class="dgm shapes"><rect width="480" height="170" rx="10" class="dbg"/>`;
  [[70,60],[88,52],[82,74],[100,68],[64,80],[106,86],[90,92],[118,62]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="#c9b3e0" stroke="#6b4c8a" stroke-width="1.5"/>`);
  [[200,56,20],[246,74,-10],[214,98,8],[270,46,30]].forEach(([x,y,a])=>s+=`<rect x="${x-22}" y="${y-8}" width="44" height="16" rx="8" transform="rotate(${a} ${x} ${y})" fill="#c9b3e0" stroke="#6b4c8a" stroke-width="1.5"/>`);
  [[326,58],[338,100]].forEach(([x,y])=>{let d=`M${x} ${y}`;for(let i=0;i<4;i++)d+=` q8 -14 16 0 t16 0`;s+=`<path d="${d}" fill="none" stroke="#6b4c8a" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9b3e0" stroke-width="4" stroke-linecap="round"/>`;});
@@ -64,7 +64,11 @@ function milkHTML(){const X=t=>50+t/72*320,Y=v=>190-(v-2)/7*170;let s=`<svg view
  return`<div class="fig app"><h3 class="figh">Bacteria in milk at two temperatures</h3>${s}<p class="spec">Simulated data, log scale.</p></div>`;}
 //@@ end
 function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg viewBox="0 0 ${opts.w||330} 220" role="img" aria-label="${esc(opts.aria||"Agar plate")}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#c9c9c9" stroke="#222" stroke-width="1.4"/>`;
+//@@ alevel
  zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"/>`;});
+//@@ human
+ zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"${opts.outline?' stroke="#555" stroke-width="1.5"':""}/>`;});
+//@@ end
  (opts.cols||[]).forEach(([x,y])=>s+=`<circle cx="${cx+x*sc}" cy="${cy+y*sc}" r="2.6" fill="#8a8a8a" stroke="#555" stroke-width=".6"/>`);
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
@@ -77,8 +81,8 @@ function diagHTML(k){
   return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Standard deviation describes the spread of the measured diameters.</p></div>`;}
  if(k==="minus"){return`<div class="fig app"><h3 class="figh">Clear zone and disc</h3><svg viewBox="0 0 320 200" role="img" aria-label="A clear zone with the disc at its centre. The whole clear zone has diameter D; the disc has diameter 6 mm. The ring between them is where bacteria were stopped from growing."><rect width="320" height="200" fill="#c9c9c9" rx="8"/><circle cx="110" cy="100" r="80" fill="#fff"/><circle cx="110" cy="100" r="22" fill="#f4efe0" stroke="#222"/><path d="M30 100 H190" stroke="#c0392b" stroke-width="1.6"/><path d="M30 94 v12 M190 94 v12" stroke="#c0392b" stroke-width="1.6"/><text x="62" y="92" text-anchor="middle" class="elab small">D</text><path d="M88 128 H132" stroke="#2f6f9f" stroke-width="1.6"/><text x="110" y="146" text-anchor="middle" class="elab small">6 mm</text><path class="ldr" d="M168 60 L212 40" stroke="#222"/><text class="elab small" x="216" y="38">area where</text><text class="elab small" x="216" y="54">bacteria did</text><text class="elab small" x="216" y="70">not grow</text></svg></div>`;}
 //@@ human
- if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:15},{L:"S",x:18,y:-16,d:13},{L:"T",x:18,y:18,d:21},{L:"C",x:-18,y:18,d:12}];
-  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
+ if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:23},{L:"S",x:18,y:-16,d:21},{L:"T",x:18,y:18,d:29},{L:"C",x:-18,y:18,d:20}];
+  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{outline:true,aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
  if(k==="micro")return microHTML();if(k==="shapes")return shapesHTML();if(k==="streak")return streakHTML();if(k==="koch")return kochHTML();if(k==="milk")return milkHTML();
  if(k==="anom")return anomHTML();if(k==="dilt")return diltHTML();
 //@@ end
