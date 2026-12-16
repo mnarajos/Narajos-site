@@ -305,10 +305,10 @@ export const year9 = {
       {...teach("Put it together",
         "To explain melting or boiling a molecular substance, say which attractions are overcome and which bonds stay. The attractions between molecules are overcome. The covalent bonds within molecules stay intact.",
         q("A simple molecular substance boils. What stays intact during this change of state?", "The covalent bonds within its molecules", "Boiling separates molecules from one another.", "The fixed positions of the molecules", "All attractions between neighbouring molecules")),
-        worked: {title: "Track one iodine molecule when the solid melts", lines: [
-          "Solid iodine is made of pairs of bonded iodine atoms, held near each other by weak attractions.",
+        worked: {title: "Compare ice and liquid water", lines: [
+          "In ice, the molecules sit in a regular pattern and every molecule is held by attractions to its neighbours.",
           "On melting, enough of those attractions are overcome for whole molecules to move past one another.",
-          "The bond inside each pair stays intact, so the molecules do not break apart."], visual: () => year9Visual("molecular-melting")}}
+          "The bonds inside each molecule stay intact, so each molecule is still H2O."], visual: () => year9Visual("molecular-melting")}}
     ])
 };
 

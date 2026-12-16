@@ -345,25 +345,43 @@ function conduction() {
 }
 
 function melting() {
-  const fixed = [[83,53],[160,53],[237,53],[83,112],[160,112],[237,112]];
-  const moving = [[74,68],[148,48],[219,71],[112,112],[184,113],[254,117]];
-  function state(title, positions, liquid) {
-    const molecule = ([x,y],index) => `<g ${index===1 ? `transform="rotate(${liquid ? 24 : 0} ${x} ${y})"` : ""}>
-      ${line(x-14,y+12,x,y,blue,4)}${line(x,y,x+14,y+12,blue,4)}
-      ${circle(x,y,12,"#e3a48e",rust)}${circle(x-14,y+12,6,"white",blue)}${circle(x+14,y+12,6,"white",blue)}
-      ${index===1 ? `<ellipse cx="${x}" cy="${y+6}" rx="29" ry="24" fill="none" stroke="${teal}" stroke-width="2.5"/>` : ""}
-      </g>`;
-    return picture(title,diagram(liquid ?
-      "Six complete water molecules are still close together in the liquid. The circled molecule has moved and still has its two blue bonds." :
-      "Six complete water molecules occupy a fixed arrangement in ice. Dashed lines show attractions between molecules. Solid blue lines join atoms within each molecule.", `
-      ${line(positions[0][0]+18,positions[0][1]+14,positions[3][0]-8,positions[3][1]-9,violet,2,"4 4")}
-      ${line(positions[2][0],positions[2][1]+16,positions[5][0]-9,positions[5][1]-10,violet,2,"4 4")}
-      ${positions.map(molecule).join("")}
-      ${text(160,161,"Follow the circled molecule",teal,20)}`),liquid ? "The complete molecules can move past one another." : "Attractions hold molecules in a fixed arrangement overall.");
-  }
+  // Ice: two fused hexagonal rings, the pattern of an ice crystal drawn flat. Every molecule is
+  // joined to its neighbours by dashed attractions. Liquid: the same ten molecules, no pattern.
+  const R = 60, centres = [[84, 98], [84 + R * Math.sqrt(3), 98]];
+  const key = ([x, y]) => `${Math.round(x)},${Math.round(y)}`;
+  const vertices = new Map(), edges = new Map();
+  centres.forEach(([cx, cy], ring) => {
+    const ids = [-90, -30, 30, 90, 150, 210].map(angle => {
+      const point = [cx + R * Math.cos(angle * Math.PI / 180), cy + R * Math.sin(angle * Math.PI / 180)];
+      if (!vertices.has(key(point))) vertices.set(key(point), {point, outward: angle});
+      return key(point);
+    });
+    ids.forEach((id, i) => {
+      const other = ids[(i + 1) % 6], edge = [id, other].sort().join("|");
+      edges.set(edge, [id, other]);
+    });
+  });
+  const molecule = ([x, y], outward) => {
+    const hydrogen = [outward - 55, outward + 55].map(angle => [x + 27 * Math.cos(angle * Math.PI / 180), y + 27 * Math.sin(angle * Math.PI / 180)]);
+    return hydrogen.map(([hx, hy]) => line(x, y, hx, hy, blue, 4)).join("") +
+      circle(x, y, 12, "#e3a48e", rust) + hydrogen.map(([hx, hy]) => circle(hx, hy, 6, "white", blue)).join("");
+  };
+  const dash = ([x1, y1], [x2, y2]) => {
+    const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length;
+    return line(x1 + ux * 21, y1 + uy * 21, x2 - ux * 21, y2 - uy * 21, violet, 2.5, "5 4");
+  };
+  const ice = [...vertices.values()];
+  const iceSvg = [...edges.values()].map(([from, to]) => dash(vertices.get(from).point, vertices.get(to).point)).join("") +
+    ice.map(({point, outward}) => molecule(point, outward)).join("");
+  const liquid = [[52, 62, 20], [112, 44, 200], [170, 66, 100], [226, 50, 300], [78, 118, 60], [142, 112, 250], [198, 128, 140], [248, 104, 330], [38, 150, 10], [106, 168, 220]];
+  const liquidSvg = [[0, 1], [1, 2], [4, 5], [6, 7]].map(([i, j]) => dash([liquid[i][0], liquid[i][1]], [liquid[j][0], liquid[j][1]])).join("") +
+    liquid.map(([x, y, angle]) => molecule([x, y], angle)).join("");
+  const state = (title, description, body, caption) => picture(title, diagram(description, body, 280, 200), caption);
   const panel = node("div");
-  panel.append(compare(state("Ice",fixed,false),state("Liquid water",moving,true)),
-    node("p","Solid blue lines join atoms within a molecule. Dashed lines show some attractions between molecules.","catchup-molecule-legend"));
+  panel.append(compare(
+    state("Ice", "Ten water molecules in a regular pattern of hexagonal rings, as in an ice crystal. Dashed lines join every molecule to its neighbours. Solid blue lines join atoms within each molecule.", iceSvg, "Every molecule is held in place by attractions to its neighbours."),
+    state("Liquid water", "The same ten water molecules in the liquid, with no regular pattern. Only a few dashed lines remain. Each molecule still has its two blue bonds.", liquidSvg, "Some attractions are overcome. Whole molecules move past one another.")),
+    node("p", "Solid blue lines join atoms within a molecule. Dashed lines show attractions between molecules.", "catchup-molecule-legend"));
   return panel;
 }
 
