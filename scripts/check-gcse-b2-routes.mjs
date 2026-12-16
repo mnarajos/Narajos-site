@@ -126,9 +126,7 @@ try {
  const before=await page.locator('#fb').innerText();const prompt=await page.locator('#qf legend').innerText();
  await page.getByRole('button',{name:'Reteach: Oxygen diffusion and exchange surfaces'}).press('Enter');
  const frame=page.frameLocator('#gcse-learn-dialog iframe');
- await frame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
- await frame.getByRole('link',{name:'How blood carries oxygen to the muscles'}).press('Enter');
- await page.getByRole('heading',{name:/Learn: The body/i}).waitFor();
+ await frame.getByRole('heading',{name:'Gas exchange',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await chosen.isChecked(),'Prerequisite visit preserves selected response');

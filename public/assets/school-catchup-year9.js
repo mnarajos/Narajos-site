@@ -48,6 +48,9 @@ export const year9 = {
       ["More dilute solution", "Water can cross in both directions", "More concentrated solution"],
       ["Net movement starts here", "Net water movement →", "Net movement is towards this side"]]],
     [
+      teach("Check what you know first",
+        "Osmosis is a special case of diffusion, which you meet before this lesson in cells and their membranes. Answer this first, so that you can build on it.",
+        q("What is diffusion?", "The net movement of particles from a region of higher concentration to a region of lower concentration.", "Diffusion is the net movement of particles down a concentration gradient.", ["The movement of particles from a region of lower concentration to a region of higher concentration.", "That is movement against the concentration gradient, which needs energy."], ["The movement of water only", "Diffusion applies to many substances, not only water."])),
       teach("What osmosis is",
         "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. The membrane lets small water molecules through, but not the larger dissolved particles.",
         q("What moves through the membrane by osmosis?", "Water molecules", "Osmosis is the diffusion of water through a partially permeable membrane.", ["Dissolved sugar", "Osmosis describes the movement of water, not of the dissolved substance."], "All particles in the solution")),

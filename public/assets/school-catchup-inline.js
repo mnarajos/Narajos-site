@@ -100,11 +100,13 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
     opened = true;
     setTimeout(() => { answerBox.hidden = false; status.textContent = "Show answer is available."; }, 10000);
   });
-  card.append(hint);
+  const help = element("div", "", "catchup-help");
+  help.append(hint);
   const reteach = element("a", "Reteach");
   reteach.href = "#" + teachHeadingId;
   reteach.setAttribute("aria-label", "Reteach: go back to the teaching for this question");
-  card.append(reteach);
+  help.append(reteach);
+  card.append(help);
   return card;
 }
 

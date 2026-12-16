@@ -8,6 +8,7 @@ export const seniorHints = {
     "Look for the label that points to the thick outer boundary. Chloroplasts are not the only sign of a plant cell."
   ], retry: "Think about the job of a root hair cell, then ask what a longer extension gives it more of."},
   osmosis: {steps: [
+    "Think about where the particles start and where they end up. Is that from more crowded to less crowded?",
     "Reread the first paragraph. Which particles can cross a partially permeable membrane?",
     "Find the more dilute side first. Water moves net towards the more concentrated side.",
     "Which is more concentrated, the potato cell contents or the salt solution? Water moves net towards that one.",

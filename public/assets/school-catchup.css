@@ -408,3 +408,17 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
 .school-question-frame { margin-block: 1rem; }
 .school-question-frame > [hidden] { display: none; }
 .school-frame-actions { margin-top: .75rem; }
+
+/* Year 9 to 11 Learn: question card help line and key points (16 December 2026) */
+.ks3-lesson [data-catchup-check] { padding: .6rem .75rem; margin-block: .75rem; }
+.catchup-help { position: relative; }
+.catchup-help > a {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.catchup-help > details > summary { min-height: 44px; display: flex; align-items: center; width: 6rem; }
+.key-point { font-weight: 700; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .18em; }
