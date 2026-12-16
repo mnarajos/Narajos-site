@@ -119,7 +119,7 @@ export function mountInlineJourney(host, model, lesson) {
   const hints = seniorHints[id] || {};
   const insertBefore = model.querySelector(".school-higher-tier");
   const add = node => insertBefore ? insertBefore.before(node) : model.append(node);
-  const notesHeading = model.querySelector("h2");
+  const notesHeading = model.querySelector("h2") || model.firstElementChild;
   notesHeading.id ||= "lesson-notes-" + id;
   let lastTeachId = notesHeading.id;
   const cards = [];

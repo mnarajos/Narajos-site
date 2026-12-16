@@ -160,8 +160,8 @@ try{
  for(const [path] of conceptLinks){
   await pilotPage.goto(path);
   await pilotPage.locator("[data-catchup-check]").first().waitFor();
-  // The streamlined Enzymes lesson opens with its title and animation, not a "Start here" box.
-  if(!path.endsWith("topic=enzymes")) assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
+  // Year 9 to 11 lessons have no "Start here" box.
+  assert.equal(await pilotPage.getByText("Start here:",{exact:false}).count(),0,path);
   const openingEvidence=pilotPage.locator("#catchup-evidence");
   if(path.endsWith("topic=cell-structures")){
    const comparison=openingEvidence.locator(".school-cell-comparison img");
@@ -221,22 +221,22 @@ try{
   await card.getByRole("button",{name:"Check",exact:true}).click();
   await card.locator(".ks3-feedback").filter({hasText:expected}).waitFor();
  };
- assert(await osmosisCards.nth(0).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
- assert.equal(await osmosisCards.nth(0).getByRole("textbox").count(),0);
- await pick(osmosisCards.nth(0),"Dissolved sugar",/Not quite/);
+ await pick(osmosisCards.nth(0),"The net movement of particles from a region of higher concentration to a region of lower concentration.",/\S/);
+ assert(await osmosisCards.nth(1).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
+ assert.equal(await osmosisCards.nth(1).getByRole("textbox").count(),0);
+ await pick(osmosisCards.nth(1),"Dissolved sugar",/Not quite/);
  await screen(pilotPage,"year-9-catch-up-check-mobile");
- await pick(osmosisCards.nth(0),"Water molecules",/\S/);
- assert(await pilotPage.getByRole("heading",{name:"Movement in both directions",exact:true}).first().isVisible());
- assert(await osmosisCards.nth(1).locator("summary",{hasText:"Hint"}).first().isVisible());
+ await pick(osmosisCards.nth(1),"Water molecules",/\S/);
+ assert(await pilotPage.getByRole("heading",{name:"Which way water moves",exact:true}).first().isVisible());
+ assert(await osmosisCards.nth(2).locator("summary",{hasText:"Hint"}).first().isVisible());
  assert(await pilotPage.getByRole("img",{name:/Side A is more dilute/}).first().isVisible());
- assert((await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("Partially permeable membrane"));
- assert(!(await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("A → B"));
- await pick(osmosisCards.nth(1),"From B to A",/B is the more concentrated side\./);
- await pick(osmosisCards.nth(1),"From A to B",/\S/);
- await pick(osmosisCards.nth(2),"Salt leaves the potato by osmosis.",/Not quite/);
- await pick(osmosisCards.nth(2),"Water moves out by osmosis.",/\S/);
- await pick(osmosisCards.nth(3),"From the cells into the water",/Not quite/);
- await pick(osmosisCards.nth(3),"From the water into the leaf cells",/\S/);
+ await pick(osmosisCards.nth(2),"From B to A",/B is the more concentrated side\./);
+ await pick(osmosisCards.nth(2),"From A to B",/\S/);
+ await pick(osmosisCards.nth(3),"Salt leaves the potato by osmosis.",/Not quite/);
+ await pick(osmosisCards.nth(3),"Water moves out by osmosis.",/\S/);
+ await pick(osmosisCards.nth(4),"The solution had the same concentration as the potato cell contents.",/\S/);
+ await pick(osmosisCards.nth(5),"From the cells into the water",/Not quite/);
+ await pick(osmosisCards.nth(5),"From the water into the leaf cells",/\S/);
  assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).getAttribute("href"),"/gcse/#lesson-b1-osmosis");
  assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:/Choose another Year/}).count(),0);
  await pilotPage.reload();
