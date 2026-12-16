@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
 <rect width="600" height="360" fill="#fafcfb"/>
-<path d="M20 270C70 254 112 240 146 236Q262 244 378 236C412 240 452 254 500 270V370H20Z" fill="#dcedf4" stroke="#3a789b" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M100 370V262C100 248 120 238 146 236Q262 244 378 236C404 238 424 248 424 262V370Z" fill="#dcedf4" stroke="#3a789b" stroke-width="3.2" stroke-linejoin="round"/>
 <path d="M244 -6V40C244 66 140 70 132 122C128 160 136 186 150 198Q262 210 374 198C388 186 396 160 392 122C384 70 280 66 280 40V-6Z" fill="#ebe3f4" stroke="#79568a" stroke-width="3.2" stroke-linejoin="round"/>
 <g transform="translate(196 104) rotate(-18)"><rect x="-24" y="-11" width="48" height="22" rx="11" fill="#f6dfae" stroke="#a8693c" stroke-width="2.4"/><path d="M-16 4l4-8l4 8l4-8l4 8l4-8l4 8l4-8" fill="none" stroke="#a8693c" stroke-width="1.8" stroke-linejoin="round"/></g><g transform="translate(328 104) rotate(18)"><rect x="-24" y="-11" width="48" height="22" rx="11" fill="#f6dfae" stroke="#a8693c" stroke-width="2.4"/><path d="M-16 4l4-8l4 8l4-8l4 8l4-8l4 8l4-8" fill="none" stroke="#a8693c" stroke-width="1.8" stroke-linejoin="round"/></g>
 <circle cx="216" cy="150" r="15" fill="#fff" stroke="#79568a" stroke-width="2.6"/><circle cx="211" cy="146" r="3.6" fill="#aa4554"/><circle cx="221" cy="147" r="3.6" fill="#aa4554"/><circle cx="216" cy="155" r="3.6" fill="#aa4554"/>
