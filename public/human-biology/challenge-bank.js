@@ -85,12 +85,12 @@ window.KeystoneHumanChallenges={
         "Cell-surface membrane",
         "Nuclear envelope",
         "Cytoplasm",
-        "Mitochondrion"
+        "Cell wall"
       ],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "The thin boundary encloses the cytoplasm and regulates exchange with the environment.",
-      "misconception": "A nuclear envelope surrounds the nucleus, not the entire cell.",
+      "misconception": "Human cells have no cell wall, and a nuclear envelope surrounds only the nucleus. The outer boundary of a human cell is the cell-surface membrane.",
       "samAligned": true,
       "hintCue": "Follow the arrow to the precise boundary of the whole cell, not the boundary of its nucleus."
     },
@@ -341,7 +341,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": ["It omits some whole-body physiology","Cultured cells never respond to drugs","Cultured cells are always cancerous, so results are never valid","Cultured cells cannot be kept alive for more than a few minutes"],
+      "options": ["It omits some whole-body physiology","Cultured cells respond to drugs in exactly the same way as the whole body","Cultured cells always contain different DNA from the patient","Cultured cells cannot take up drugs from the culture medium"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -831,14 +831,14 @@ window.KeystoneHumanChallenges={
       "stem": "Where do sperm typically mature after leaving the testes?",
       "options": [
         "Epididymis",
-        "Ureter",
+        "Vas deferens",
         "Prostate gland",
         "Seminal vesicle"
       ],
       "correct": 0,
       "model": "Epididymis",
       "explain": "Sperm transit and mature within the epididymis.",
-      "misconception": "The ureter carries urine from kidney to bladder.",
+      "misconception": "The vas deferens carries sperm from the epididymis towards the urethra; sperm mature before they reach it.",
       "samAligned": false,
       "hintCue": "The sperm leave their site of production before they are fully mature."
     },
@@ -1604,11 +1604,11 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which structure controls movement into and out of a human cell?",
-      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Mitochondrial matrix"],
+      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Cell wall"],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "Its lipid bilayer and proteins support selective exchange.",
-      "misconception": "Distinguish the defining function from related but different biological ideas.",
+      "misconception": "Human cells have no cell wall; the cell-surface membrane is the boundary that controls what crosses.",
       "hints": [
         "Recall the main function before checking the options.",
         "Think about the boundary between the whole cell and its environment."
@@ -1678,7 +1678,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "warmup",
       "warmup": true,
-      "stem": "Which structure is not present in viruses as a group?",
+      "stem": "Which structure found in all living cells is missing from viruses as a group?",
       "options": [
         "Ribosomes",
         "Protein capsid",

@@ -90,7 +90,7 @@ export const depthTopics={
   choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion.",[null,"What role does calcium have between the impulse and vesicle fusion?","What must happen after the impulse arrives for vesicles to release transmitter?"]),
   written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It remains available in the cleft longer and can continue to bind receptors.","Sodium entry and depolarising stimulation may last longer."])
  ]),
- trolley:topic("Focused Writing","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
+ trolley:topic("Science writing practice","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
   ["trolley-force","Trolley, pulley and hanging mass","Transferring masses from the trolley to the hanger varies the weight of the hanger while keeping the total moving mass constant.","A trolley on a track is connected over a pulley to a hanging mass. A motion sensor faces the trolley."]
  ],{
   A:part(96,140,"Device pointing towards the trolley","Motion sensor","Supplies data about the trolley's motion."),

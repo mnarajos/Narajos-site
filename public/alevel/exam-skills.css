@@ -915,3 +915,8 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-scroll-lesson .al-scroll-section > figure { margin-block: 1rem 1.25rem; }
 .al-scroll-lesson .al-step-check-host:not(:empty) { margin-top: 1.5rem; }
 .al-scroll-lesson .al-scroll-finish { margin-top: 2rem; }
+
+/* Give the two-gene square the card space it needs on the narrowest phones. */
+@media (max-width: 360px) {
+  .al-model .al-step-check:has(.gen-two) { margin-inline: -.65rem; }
+}

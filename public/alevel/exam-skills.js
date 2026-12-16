@@ -525,6 +525,18 @@
         label.append(input);
         form.append(label);
       }
+      function retainStepDraft() {
+        if (done) return;
+        if (c.kind === "choice") {
+          const selected = form.querySelector('input[name="step-answer"]:checked');
+          if (selected) saved.response = +selected.value;
+        } else if (form.elements.number) {
+          saved.response = form.elements.number.value;
+        } else return;
+        persist();
+      }
+      form.addEventListener("input", retainStepDraft);
+      form.addEventListener("change", retainStepDraft);
       const status = node("div", null, "al-feedback");
       status.setAttribute("role", "status");
       status.setAttribute("aria-atomic", "true");
@@ -555,6 +567,7 @@
         buttons.append(submit);
         if (c.hints?.length && !saved.hint) {
           const hint = button("", () => {
+            retainStepDraft();
             saved.hint = true;
             saved.hintAt = Date.now();
             persist();

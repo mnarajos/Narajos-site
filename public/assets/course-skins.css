@@ -22,12 +22,12 @@ body.course-ks3 {
   --skin-radius-control: 999px;
   --skin-header-bg: #0b7a75;
   --skin-header-ink: #fff;
-  --skin-heading-font: Fredoka, Poppins, system-ui, sans-serif;
+  --skin-heading-font: Fredoka, "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
 }
 
 body.course-gcse {
-  --skin-popup-radius: 18px;
+  --skin-popup-radius: 10px;
   --skin-popup-edge: 4px;
   --skin-accent: #1e7d36;
   --skin-accent-soft: #e6f3e9;
@@ -36,13 +36,13 @@ body.course-gcse {
   --skin-panel: #fff;
   --skin-line: #d3d1c8;
   --skin-border: 1.5px;
-  --skin-radius-panel: 14px;
-  --skin-radius-option: 12px;
-  --skin-radius-control: 12px;
+  --skin-radius-panel: 8px;
+  --skin-radius-option: 6px;
+  --skin-radius-control: 6px;
   --skin-header-bg: #fff;
   --skin-header-ink: #24323e;
-  --skin-heading-font: Poppins, system-ui, sans-serif;
-  --skin-heading-weight: 800;
+  --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
+  --skin-heading-weight: 700;
 }
 
 body.course-gcse[data-sci="c"] { --skin-accent: #6a3fc0; --skin-accent-soft: #eee8fa; }

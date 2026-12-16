@@ -13,7 +13,7 @@ const expected = [
 // The second section ("Two genes at once") teaches without a question, and the fifth check
 // is the buildable square.
 const checks = [
-  ['choice', '½', '¼'], null, ['choice', 'RY', 'Rr'],
+  ['choice', 'RY', 'RrYy'], ['choice', 'Rr', 'RY'],
   ['number', '0.5', '0.25'], ['square', '', ''],
   ['choice', '1/4', '1/16'], ['choice', '1/16', '3/16'],
   ['number', '10', '30'], ['choice', '9 : 3 : 3 : 1', '1 : 1 : 1 : 1']

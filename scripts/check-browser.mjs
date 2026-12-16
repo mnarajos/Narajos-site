@@ -77,7 +77,7 @@ try{
  assert.equal(await siteMenus.count(),2);
  await siteMenus.nth(1).press("Enter");
  const teacherLinks=siteNavigation.locator(".teacher-menu a");
- assert.deepEqual(await teacherLinks.allTextContents(),["Focused Questions","Focused Writing"]);
+ assert.deepEqual(await teacherLinks.allTextContents(),["Retrieval Questions","Science writing practice"]);
  await pilotPage.keyboard.press("Escape");
  assert(!(await teacherLinks.first().isVisible()));
  for(const width of [320,390]){
@@ -101,7 +101,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"What’s the best way to set up a science experiment?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
@@ -160,7 +160,8 @@ try{
  for(const [path] of conceptLinks){
   await pilotPage.goto(path);
   await pilotPage.locator("[data-catchup-check]").first().waitFor();
-  assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
+  // The streamlined Enzymes lesson opens with its title and animation, not a "Start here" box.
+  if(!path.endsWith("topic=enzymes")) assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
   const openingEvidence=pilotPage.locator("#catchup-evidence");
   if(path.endsWith("topic=cell-structures")){
    const comparison=openingEvidence.locator(".school-cell-comparison img");
@@ -428,10 +429,10 @@ try{
  assert(await menus.nth(0).locator("summary").evaluate(el=>document.activeElement===el),"Escape did not return focus to menu summary");
  const teacherMenu=desktop.locator(".site-nav .teacher-menu");
  await teacherMenu.locator("summary").click();
- assert(await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).isVisible());
- assert(await teacherMenu.getByRole("link",{name:"Focused Questions",exact:true}).isVisible());
- await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).click();
- await desktop.getByRole("heading",{name:"Focused Writing",exact:true,level:1}).waitFor();
+ assert(await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).isVisible());
+ assert(await teacherMenu.getByRole("link",{name:"Retrieval Questions",exact:true}).isVisible());
+ await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
+ await desktop.getByRole("heading",{name:"Science writing practice",exact:true,level:1}).waitFor();
  assert.equal(await desktop.locator("main textarea").count(),0,"The chooser should contain links to activities");
  for (const thumbnail of await desktop.locator(".writing-choices img").all()) {
   await thumbnail.scrollIntoViewIfNeeded();
@@ -970,7 +971,7 @@ try{
    return [...document.body.querySelectorAll("*")].filter(el=>el.getBoundingClientRect().right>innerWidth+3)
     .slice(0,8).map(el=>[el.tagName,el.className,Math.round(el.getBoundingClientRect().right)]);
   });
-  assert.deepEqual(fqOverflow,[],"Focused Questions overflows at "+width);
+  assert.deepEqual(fqOverflow,[],"Retrieval Questions overflows at "+width);
   const bar=fq.locator("#sumbar");
   await bar.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+200,behavior:"instant"}));
   assert((await bar.boundingBox()).y>=-1,"The question actions should stay visible while scrolling");
@@ -1260,8 +1261,8 @@ try{
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");
  await phoneTeacherMenu.locator("summary").click();
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Teacher Tools dropdown overflows the phone viewport");
- assert(await phoneTeacherMenu.getByRole("link",{name:"Focused Questions",exact:true}).isVisible());
- await phoneTeacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).click();
+ assert(await phoneTeacherMenu.getByRole("link",{name:"Retrieval Questions",exact:true}).isVisible());
+ await phoneTeacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
  const yearIntroLinks = await navPage.locator('.spo-year-links a').evaluateAll(links=>links.map(link=>link.href));
  assert.equal(yearIntroLinks.length,7);
  for(const path of yearIntroLinks){
@@ -1336,7 +1337,7 @@ try{
  await potatoTransfer.locator("textarea").fill("Dilute solution: +5%, concentrated solution: −6%.");
  await potatoTransfer.getByRole("button",{name:"Check my sentence",exact:true}).click();
  await potatoTransfer.getByRole("status").filter({hasText:"2 of 2 data results matched."}).waitFor();
- await checkReadingSpacing(navPage,"Focused Writing short answers");
+ await checkReadingSpacing(navPage,"Science writing practice short answers");
  await navPage.getByText("Plan your paragraph",{exact:true}).click();
  const outlineCheck=navPage.getByRole("button",{name:"Check my outline",exact:true});
  const outlineReview=navPage.locator(".writing-outline-review");
@@ -1576,7 +1577,8 @@ try{
   const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  // Forces and Types of Reaction each have one extra check for their Big Picture Question.
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
