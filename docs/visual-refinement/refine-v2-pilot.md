@@ -70,6 +70,12 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 - Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
 - Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
 
+## Batch 7: tidy-ups (16 December 2026)
+
+- Tool pages: the remaining rounder panels (practice cards, writing steps, link cards) take 8px and text boxes take 6px.
+- GCSE lessons: the breadcrumb stops at the topic. The lesson title was repeated in small text directly above the page heading; it stays in the page for assistive technology structure but is hidden.
+- Lesson status labels: "Learn · text only" becomes "Text only" and "Learn · unfinished draft" becomes "Unfinished draft", because the Learn tab already says Learn.
+
 ## Plan
 
 The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
