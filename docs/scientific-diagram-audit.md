@@ -5975,7 +5975,7 @@ Runtime extraction through existing kstest seam found **23 authored non-spot tap
 | `antibodyFig` | `a2/humoral` | Current initial/filled question reviewed at four widths/both themes; P1 filled-label obstruction remains Deferred; see latest entry |
 | `hivFig` | `a2/hiv` | Current #525 checked-state coverage |
 | `leafFig` | `a3/leafgas` | Additional shared-list consumer; no new rendered review in this delivery |
-| `lungsFig` | `a3/lungs` | Additional shared-list consumer; no new rendered review in this delivery |
+| `lungsFig` | `a3/lungs` | Current initial/filled question reviewed at four widths/both themes; no product change; partial phone branch-junction obstruction remains P2 Deferred |
 | `heartA` | `a3/circulation` | Additional shared-list consumer; no new rendered review in this delivery |
 | `crossOver` | `a4/meiosisvar` | Additional shared-list consumer; no new rendered review in this delivery |
 | `chloroFig` | `a5/lightdep` | Current #525 checked-state coverage |
@@ -6211,3 +6211,14 @@ Fresh #548 gates now queued: website `49785890392`, browser `49785890331`, bacte
 Eight actual question placements (320/390/768/1280 × light/dark) pass keyboard assignment, correct checking, six feedback-list entries and page reflow. Inspected initial and correctly filled 320px light renders and initial 1280px dark render with question/instructions visible. Used the normal renderer's existing test-only queue seam at main snapshot `f45bef49`; not a full random lesson-entry/return journey. Native zoom, dedicated CVD, measured contrast, incorrect/reveal states and manual screen-reader output not newly verified.
 
 **Additional P2 Deferred:** the disulfide leader ends between the two stem cross-links, at the right chain edge. Source geometry corroborates the rendered ambiguity. A five-unit endpoint adjustment could meet the lower link, but its contrast while crossing the heavy chain also needs inspection; do not automatically move scientifically meaningful objects or treat a geometric hit test as sufficient. Review together with the obstructed-label layout rather than introduce an unverified micro-fix. **GIF: no** for this identification task; motion would not resolve the label/leader defects. Broader generated/exam reuses remain to trace. Reference: existing #480 drawing/#525 feedback; no new product PR.
+
+
+### Human gas-exchange system — bounded current-context review
+
+**Source/context:** `FIGS.lungsFig`, `public/alevel/index.html`; one authored `a3/lungs` structure-identification question, `/alevel/#lesson-a3-lungs`. Site-authored source retained from snapshot `f45bef49`. Learner must trace trachea → two bronchi → narrower bronchioles → terminal alveolar clusters and identify the diaphragm below. Lesson explanation correctly separates this structure-identification objective from the alveolar diffusion barrier; this coarse drawing does not teach the microscopic barrier. Branch hierarchy and five assessed names are consistent with the supplied lesson and AQA 7402 3.3.2. No change to model, answers or demand.
+
+**Status: Reviewed — no change** for current initial assessment layout; **P2 Deferred** for the filled phone layout: the bronchiole label partly covers the bronchial/bronchiolar junction. Other branches and terminal sacs remain visible; no new P0/P1 failure established. The alveoli leader terminates just above its target cluster rather than on a sac outline; assess a precise endpoint together with the shared filled-layout follow-up. Preserve the qualitative schematic; do not add detail implying these are realistic alveolar numbers/proportions. Existing answer-safe position-based alternative remains useful.
+
+Eight actual question placements at 320/390/768/1280 × light/dark pass keyboard assignment, correct Check feedback, five numbered feedback-list entries and page reflow. Inspected initial/filled phone light and filled desktop dark with question or feedback visible; initial drawing remains legible, named branches are distinguishable by geometry/position without colour alone. Scratch server initially failed with `listen EPERM 127.0.0.1`; reran with authorised network permissions, without product changes. Test uses existing queue seam and real authored question, not full random entry/return. Incorrect/reveal states, native zoom, dedicated CVD, measured contrast and manual screen-reader output not newly verified.
+
+**GIF recommendation: no** for this fixed identification assessment. A ventilation teaching sequence is a separate objective and should check existing media before proposing a new asset. Other generated/exam reuses still need tracing; this does not close site-wide discovery. Prior #198 alternative improvement preserved; no new product PR.
