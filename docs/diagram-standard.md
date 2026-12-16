@@ -1,5 +1,7 @@
 # Diagram standard
 
+For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`.
+
 This standard describes what makes a scientific diagram, graph or figure good enough to teach with on Narajos. It covers diagrams, graphs, photographs and generated images in KS3 Science, GCSE Science, A-level Biology and Human Biology, in Learn, Revise and Challenge.
 
 It sits beside the [visual conventions](visual-conventions.md) and the [learning and UI standards](learning-and-ui-standards.md). Those documents set page layout, typography and interaction. This one sets what a figure must do and must not do. If they conflict, the learning and UI standards take precedence. To check existing figures against this standard, use the [diagram audit checklist](diagram-audit-checklist.md).
