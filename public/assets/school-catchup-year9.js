@@ -369,6 +369,10 @@ year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 applyYear9Scaffolds(year9);
 year9["energy-stores"].steps[0].after = () => year9Visual("energy-stores");
 {
+  const first = year9["cell-structures"].steps[0];
+  first.after = figures(() => year9Visual("cell-structures"), first.after);
+}
+{
   const first = year9["active-transport"].steps[0];
   first.after = figures(() => animationFigure("diffusion-solute")(), first.after);
 }
