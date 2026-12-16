@@ -10,6 +10,28 @@ It sits beside the [visual conventions](visual-conventions.md) and the [learning
 
 A good figure lets a student see one idea, correctly, with the least effort, and leaves them with no wrong idea they did not have before. Every rule below serves one of those parts: **one idea**, **correct**, **low effort**, **no new misconception**.
 
+## Choose the representation for its learning job
+
+A diagram is useful when it makes a relationship easier to see, not simply when
+it makes a page colourful. Use the representation that supplies the needed evidence:
+
+| Learning job | Useful representation and key check |
+| --- | --- |
+| Recognise a real specimen or method | A verified photograph/micrograph with orientation and relevant visible detail; add calibration only when the source establishes it. |
+| Understand structure or containment | A simplified diagram with correct boundaries, relative positions and nesting; for example a nucleolus belongs inside a nucleus. Mark consequential simplifications. |
+| Follow a mechanism | A causal sequence or controllable animation with clear movement, start/end states, compartments and arrow meanings. Do not depict two events together in a way that invents a causal link. |
+| Compare systems or changes | Matched views with comparable scale/orientation and consistent labels, so the intended difference is visible. Do not change irrelevant features or use colour alone. |
+| Interpret numerical evidence | A graph/table with correct variables, units, scale, data and uncertainty; distinguish measured, simulated and schematic values. A fitted line does not establish the mechanism or statistical significance. |
+| Practise visual identification or measurement | A fresh representation with the information needed to reason, without the target answer labelled or disclosed by its alternative. Responsive measurement needs a calibrated scale, not assumed physical screen size. |
+
+For every figure, check scientific truth, its task-specific purpose, recognisability,
+labels/arrows, readable rendering and an equivalent accessible route to the information.
+Simplification must preserve the mechanism, anatomy and relevant evidence. Generated
+visuals require the same scientific inspection as any other source; realism is not
+proof of authenticity. A generated scene is not an observed specimen or dataset.
+For assessment alternatives, provide equivalent observations/data rather than an
+answer, and never withhold necessary information merely to avoid a cue.
+
 ## 1. One diagram, one job
 
 - Decide what the student should notice before drawing. Write it as a sentence: "The infrared leaving the surface is absorbed, and some returns."
@@ -24,7 +46,7 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 - **Remove what does not teach.** Decoration, background, shading and 3D effects add load. If removing something does not change the point, remove it.
 - **Keep related things together.** Put each label next to its part, and put the figure next to the text it supports. A student should not have to look back and forth.
 - **Show order in the figure.** Number steps or lay them out left to right or top to bottom when sequence matters.
-- **Aim for about four to six new elements** in a figure for novices. Beyond that, split it or build it up in stages.
+- **Introduce unfamiliar elements manageably.** Group related parts or build a mechanism in stages when this helps, then show the relationships together. There is no universal permitted item count: prior knowledge and how the elements interact matter. Do not omit required structures or useful labels to meet a number.
 - **Build detail up with expertise.** A figure that suits a novice can overload a confident student with unneeded guidance, and the reverse. Reveal detail later, not at the start. Omit what the specification does not need.
 - **Do not make students decode the key.** Direct labels beat a colour key. Keep any key short.
 - **Do not over-explain.** A familiar convention, such as red for oxygenated blood, needs no caption. Add a note only where a student could otherwise take away a wrong idea.

@@ -43,9 +43,9 @@ export function sittingStill() {
     <circle cx="163" cy="61" r="1.8" fill="#2b2b2b"/><circle cx="177" cy="61" r="1.8" fill="#2b2b2b"/>
     <path d="M165 71Q170 73 175 71" fill="none" stroke="#9a6a4c" stroke-width="1.6" stroke-linecap="round"/>
     </g>
-    ${arrow(170,104,170,30,blue,4)}${arrow(170,278,170,352,blue,4)}
+    ${arrow(170,104,170,28,blue,4.5)}${arrow(170,278,170,354,blue,4.5)}
     ${label(186,46,"Reaction force","start")}${label(186,326,"Weight","start")}
-    `,340,362), "Each arrow starts on the pupil and points out the way the force acts. The arrows are the same length because the forces are the same size.");
+    `,340,362), "The arrows are the same length because the forces are the same size.");
 }
 
 function flower(missed, tube = false) {

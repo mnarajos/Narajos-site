@@ -1,5 +1,14 @@
 # Narajos website
 
+## Editing the website
+
+Before changing files or opening a pull request, read the [editing guide](docs/editing-guide.md)
+and [task checklist](docs/editing-checklist.md), then the relevant source standards.
+Codex uses [AGENTS.md](AGENTS.md); Claude Code imports it through [CLAUDE.md](CLAUDE.md).
+Use the PR template to record applicable rules, concrete decisions and actual verification.
+A guidance check verifies that record's structure, not the truth of a claim that it was read.
+
+
 Source files for [narajos.com](https://narajos.com/).
 
 ## Structure

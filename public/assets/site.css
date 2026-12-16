@@ -304,3 +304,6 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
    Pills and circles keep their shape. */
 .refine-pages :is(.card,.keystone-panel,.app-card,.nudge,.panel,.simulation-row,.support-callout,.support-confirmation fieldset){border-radius:var(--refine-radius-panel)}
 .refine-pages :is(.btn,.symbol,.sim-card-icon){border-radius:var(--refine-radius-control)}
+/* Tool pages: the same 8px panels and 6px fields. */
+.refine-pages main :is(.practice-card,.spo-intro,.writing-step,.writing-scaffold,.writing-purpose,.writing-sentence,.dp-stage,.dp-stage img,.dp-question,.tr-model,[class*="enzyme-choice"] > a,.practice-choices a){border-radius:var(--refine-radius-panel)}
+.refine-pages main textarea{border-radius:var(--refine-radius-control)}
