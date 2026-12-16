@@ -407,6 +407,10 @@ jobs:
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test A-level polysaccharide hints
+        run: |
+          node scripts/check-alevel-polysaccharide-choice-hints.mjs
+          node scripts/check-alevel-polysaccharide-format-hints.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
