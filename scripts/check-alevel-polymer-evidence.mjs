@@ -59,8 +59,8 @@ try {
       await page.goto(app+'#polymer-polysac?route=learn&task=poly-learn-read');
       await loadFont(page);
       assert.equal(await page.locator('h1#polymer-heading').innerText(),'Unfamiliar polymers');
-      assert.match(await pilot.locator('figure.polymer-diagram svg').first().getAttribute('aria-label'),/Raffinose.*Stachyose/);
-      assert.equal(await pilot.locator('figure.polymer-diagram svg').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','diagram sits on a white panel');
+      assert.match(await pilot.locator('figure.polymer-diagram svg[role=img]').first().getAttribute('aria-label'),/Raffinose.*Stachyose/);
+      assert.equal(await pilot.locator('figure.polymer-diagram .polymer-diagram-panel').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','diagram sits on a white panel');
       const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>{const r=document.createRange();r.selectNodeContents(x);const b=x.getBoundingClientRect();return {text:x.textContent.trim(),width:b.width,height:b.height,lines:r.getClientRects().length,clipped:x.scrollWidth>x.clientWidth+1};}));
       assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);
       assert(routes.every(x=>x.lines===1&&x.height>=44&&!x.clipped));
@@ -147,7 +147,7 @@ try {
       assert(await pilot.locator('.polymer-table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'enzyme results table fits without clipping');
       await audit(page,'#polymer-pilot',`Enzyme Challenge ${width}`);
       await page.goto(app+'#polymer-enzymes?route=challenge&task=enz-challenge-related');
-      assert.match(await pilot.locator('figure.polymer-diagram svg').getAttribute('aria-label'),/Sucrose.*Inulin/);
+      assert.match(await pilot.locator('figure.polymer-diagram svg[role=img]').getAttribute('aria-label'),/Sucrose.*Inulin/);
       await page.goto(app+'#polymer-enzymes?route=learn&task=enz-learn-related');
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
       assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
