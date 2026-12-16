@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const {server,base}=await servePublic();
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']});
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/teacher/');
+ assert.equal(await page.title(),'Retrieval questions | Narajos Keystone');
  await page.getByRole('button',{name:'Year 11',exact:true}).click();
  await page.getByRole('button',{name:'MWB quiz',exact:true}).click();
  assert.equal(await page.locator('#lesson').inputValue(),'fq-bond');
@@ -50,7 +52,8 @@ try{
  await page.setViewportSize({width:375,height:812});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.getByRole('button',{name:'Year 11',exact:true}).click();
  await page.locator('#quiz-sources summary').click();
- await page.locator('#source-list input[value="c1"]').check();
+ await page.locator('#source-list input[value="c1"]').press('Space');
+ assert(await page.locator('#source-list input[value="c1"]').isChecked());
  let mixed=await page.evaluate(()=>sugg.map(q=>q.l));
  assert.deepEqual([...new Set(mixed)].sort(),['c1','fq-bond']);
  const initialMixed=await questions();
@@ -78,5 +81,5 @@ try{
  await blocked.goto(base+'/teacher/');await blocked.locator('#saved-sets summary').click();
  await blocked.fill('#set-name','Test');await blocked.click('#save-set');
  assert.match(await blocked.locator('#saved-status').textContent(),/Could not save/);assert(await blocked.locator('#draft-status').isVisible());await blocked.close();
- assert.deepEqual(errors,[]);console.log('Focused Questions progression checks passed: lengths, scope, all Biology topics, restore, presentation and mobile overflow.');
+ assert.deepEqual(errors,[]);console.log('Retrieval questions progression checks passed: lengths, scope, all Biology topics, restore, presentation and mobile overflow.');
 }finally{await browser.close();server.close();}
