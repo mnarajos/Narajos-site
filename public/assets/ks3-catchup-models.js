@@ -24,10 +24,10 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
 // (A free body diagram, with the pupil drawn as a dot, can follow in a later lesson.)
 export function sittingStill() {
   const top = "#9bb7d4", topLine = "#5f7fa3", legs = "#5c6577", legsLine = "#3b4252", skin = "#e3b58f", skinLine = "#b8885f", hair = "#4a3426", shoe = "#2f2f33";
-  const force = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/>${arrow(x1, y1, x2, y2, blue, 4)}`;
   const label = (x, y, name, anchor) => `<text x="${x}" y="${y}" fill="#000" font-size="18" font-weight="700" text-anchor="${anchor}">${name}</text><text x="${x}" y="${y + 23}" fill="${blue}" font-size="20" font-weight="700" text-anchor="${anchor}">500 N</text>`;
   return picture("Forces on a pupil sitting still", diagram(
-    "A pupil sits still on the floor with their legs crossed. An arrow labelled weight, 500 newtons, starts at the middle of the pupil and points down. An arrow of the same length labelled reaction force, 500 newtons, starts where the pupil touches the floor and points up.", `
+    "A pupil sits still on the floor with their legs crossed. An arrow labelled weight, 500 newtons, points down away from the pupil. An arrow of the same length labelled reaction force, 500 newtons, points up away from the pupil. As in a free body diagram, both arrows start on the pupil and point outwards.", `
+    <g transform="translate(0 76)">
     <rect x="20" y="200" width="300" height="9" fill="#e6eaeb"/>${line(20,200,320,200,ink,2)}
     <path d="M86 198C78 182 92 166 122 164H218C248 166 262 182 254 198Z" fill="${legs}" stroke="${legsLine}" stroke-width="2" stroke-linejoin="round"/>
     <ellipse cx="122" cy="196" rx="15" ry="6" fill="${shoe}"/><ellipse cx="218" cy="196" rx="15" ry="6" fill="${shoe}"/>
@@ -42,9 +42,10 @@ export function sittingStill() {
     <path d="M151 60C148 38 160 32 170 32C182 32 193 38 189 60C186 48 178 44 170 44C162 44 155 48 151 60Z" fill="${hair}"/>
     <circle cx="163" cy="61" r="1.8" fill="#2b2b2b"/><circle cx="177" cy="61" r="1.8" fill="#2b2b2b"/>
     <path d="M165 71Q170 73 175 71" fill="none" stroke="#9a6a4c" stroke-width="1.6" stroke-linecap="round"/>
-    ${force(156,130,156,198)}${force(184,198,184,130)}
-    ${label(150,232,"Weight","end")}${label(190,232,"Reaction force","start")}
-    `,340,262), "Each arrow starts on the pupil and points the way the force acts. The arrows are the same length because the forces are the same size.");
+    </g>
+    ${arrow(170,104,170,30,blue,4)}${arrow(170,278,170,352,blue,4)}
+    ${label(186,46,"Reaction force","start")}${label(186,326,"Weight","start")}
+    `,340,362), "Each arrow starts on the pupil and points out the way the force acts. The arrows are the same length because the forces are the same size.");
 }
 
 function flower(missed, tube = false) {
