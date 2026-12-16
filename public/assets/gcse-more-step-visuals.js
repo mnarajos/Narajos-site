@@ -1870,14 +1870,13 @@ export function activationBarrier() {
   const reactCol = blue, prodCol = '#2f7d4f';
   return fig('Read activation energy',
     'An energy profile for a reaction plotted as energy against time. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
-    line(58,170,306,170,ink,2)+line(58,170,58,22,ink,2)+
-    '<text x="34" y="96" fill="'+ink+'" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 34 96)">Energy</text>'+
-    text(179,196,'Time',ink,15)+
-    '<path d="M138 88C164 88 164 38 186 38S212 128 240 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
-    line(76,88,138,88,reactCol,4)+line(240,128,300,128,prodCol,4)+
-    text(108,108,'Reactants',reactCol,14)+text(270,149,'Products',prodCol,14)+
-    line(112,88,112,38,rust,2)+line(105,88,119,88,rust,2)+line(105,38,119,38,rust,2)+line(121,38,180,38,rust,1.5,'4 4')+
-    text(76,28,'Activation energy',rust,14,'start'),
+    line(80,170,312,170,ink,2)+line(80,170,80,22,ink,2)+
+    text(74,72,'Energy',ink,15,'end')+text(196,196,'Time',ink,15)+
+    '<path d="M152 88C175 88 175 38 197 38S220 128 246 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
+    line(94,88,152,88,reactCol,4)+line(246,128,308,128,prodCol,4)+
+    text(123,110,'Reactants',reactCol,14)+text(274,150,'Products',prodCol,14)+
+    line(128,88,128,38,rust,2)+line(121,88,135,88,rust,2)+line(121,38,135,38,rust,2)+line(137,38,191,38,rust,1.5,'4 4')+
+    text(90,28,'Activation energy',rust,14,'start'),
     'Measure the energy difference from the reactant level to the peak. The products have less energy than the reactants.',214);
 }
 function wireField() {
