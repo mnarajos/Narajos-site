@@ -54,10 +54,10 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${base}/alevel/#catchup-a7-dihybrid`);
     const host = page.locator('.al-catchup-journey');
-    await host.getByRole('button', { name: /^(See worked example|Start step by step)$/ }).click();
-    const kinds = await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.checks.map(c => c.kind));
-    for (let i = 0; i < kinds.indexOf('square'); i++) await host.getByRole('button', { name: 'Next step' }).click();
-    const box = host.locator('.al-step-check');
+    // The dihybrid lesson is one page: skip questions until the square appears.
+    await host.locator('.al-scroll-lesson').waitFor();
+    while (!(await host.locator('.gen-pick').first().isVisible())) await host.locator('.al-scroll-skip:visible').first().click();
+    const box = host.locator('.al-step-check').filter({ has: page.locator('.gen-pick') });
     const picks = box.locator('.gen-pick');
     assert.equal(await picks.count(), 8, 'four boxes, two genes each');
     assert.equal(await box.locator('.gen-given').count(), 24, 'twelve boxes are given');

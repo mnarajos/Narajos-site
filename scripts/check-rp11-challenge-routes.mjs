@@ -46,8 +46,8 @@ try {
     try {
       await page.goto(course+'#practical-11');
       await page.addStyleTag({content:fonts});
-      await page.evaluate(async()=>{await document.fonts.load('700 16px Poppins');await document.fonts.ready;});
-      assert(await page.evaluate(()=>[...document.fonts].some(font=>font.family==='Poppins'&&font.weight==='700'&&font.status==='loaded')));
+      await page.evaluate(async()=>{await document.fonts.load('700 16px "Source Sans 3"');await document.fonts.ready;});
+      assert(await page.evaluate(()=>[...document.fonts].some(font=>/Source Sans 3/.test(font.family)&&font.weight==='700'&&font.status==='loaded')));
       const first=page.locator('#rp-activity .rp-question').first();
       await first.getByRole('textbox').fill('5');
       await first.getByRole('button',{name:'Check answer'}).click();

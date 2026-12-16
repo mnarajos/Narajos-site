@@ -150,7 +150,7 @@ requireTrue(alevel.includes('href="#catchup-')&&alevel.includes('if(h==="catchup
 requireTrue(home.includes('href="/human-biology/"'),"Human Biology link missing from homepage");
 requireTrue(read("human-biology/index.html").includes('/human-biology/app.js'),"Human Biology application script missing");
 requireTrue(read("human-biology/index.html").includes('href="/" id="site-home"'),"Human Biology site return link missing");
-requireTrue(home.includes("Focused Questions"),"Teacher tool not discoverable from homepage");
+requireTrue(home.includes("Retrieval Questions"),"Teacher tool not discoverable from homepage");
 const sharedHeaderPages=["index.html","teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html"];
 for(const p of sharedHeaderPages){
  const html=read(p);
@@ -184,7 +184,7 @@ for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html"
 const teachingOverview=read("teaching/index.html");
 const learnerCards=[...teachingOverview.matchAll(/<a class="app-card[^"]*" href="(\/[^"]+)"/g)].map(m=>m[1]);
 requireTrue(learnerCards.join(",")==="/gcse/,/alevel/,/human-biology/","Teaching overview must show all three learner apps before educator tools");
-requireTrue(teachingOverview.includes('href="/teacher/"')&&teachingOverview.includes("For educators"),"Focused Questions needs a separate educator section");
+requireTrue(teachingOverview.includes('href="/teacher/"')&&teachingOverview.includes("For educators"),"Retrieval Questions needs a separate educator section");
 requireTrue(home.includes("complement classroom teaching rather than replace it"),"Homepage missing teacher-complement rationale");
 requireTrue(home.includes("Learning &amp; Teaching in Science"),"Homepage title missing");
 requireTrue(home.includes("used freely for personal study and classroom teaching"),"Homepage missing educational permission");
@@ -236,8 +236,8 @@ try{
  requireTrue(humanIndex.includes("reproduction-simulation.js")&&humanIndex.includes("reproduction-simulation.css"),"F175 interactive model assets missing");
  requireTrue(read("human-biology/reproduction-simulation.js").includes("LH surge")&&read("human-biology/companion.js").includes("KeystoneReproductionSimulation.mount"),"F175 hormone-sequence model must be available in catch-up");
 }catch(e){failures.push("Catch-up visual script failed to parse or render: "+e.message);}
-requireTrue(teacher.includes('class="narajos-home" aria-label="Narajos homepage"'),"Focused Questions return link missing");
-requireTrue(["printq","printms","printboth"].every(id=>teacher.includes('id="'+id+'"')),"Focused Questions print options missing");
+requireTrue(teacher.includes('class="narajos-home" aria-label="Narajos homepage"'),"Retrieval Questions return link missing");
+requireTrue(["printq","printms","printboth"].every(id=>teacher.includes('id="'+id+'"')),"Retrieval Questions print options missing");
 for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");

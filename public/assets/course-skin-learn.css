@@ -10,6 +10,18 @@
 html body[data-skin-learn]{--bg:var(--skin-bg);--surface:var(--skin-panel);--card:var(--skin-panel);--narajos-control-radius:var(--skin-radius-control);--narajos-panel-radius:var(--skin-radius-panel);background:var(--skin-bg)}
 html body[data-skin-learn] main :is(h1,h2){font-family:var(--skin-heading-font);font-weight:var(--skin-heading-weight)}
 
+/* Typeface (refined direction, December 2026): Learn pages use Source Sans 3 at a 17px base,
+   because it looks smaller than Poppins at the same size. KS3 headings stay in Fredoka through the skin.
+   A-level and Human Biology pages that load this stylesheet use it too.
+   A browser without :has() keeps the 16px base. See docs/visual-refinement/refine-v2-pilot.md. */
+html:has(> body[data-skin-learn]){font-size:106.25%}
+html body[data-skin-learn]{--refine-font:"Source Sans 3",Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--refine-font);font-size:1rem}
+html body[data-skin-learn] :is(.site-nav summary,.site-nav > a,.site-dropdown a,.btn,button,input,select,textarea){font-family:var(--refine-font)}
+/* Likewise the small food photos on narrow screens keep their 96px size. */
+@media (max-width:40rem){html body[data-skin-learn] .ks3-food-comparison .catchup-picture img.catchup-photo{width:5.647rem;height:5.647rem}}
+/* The larger base must not make the phone tabs taller: keep their text and padding at the sizes they had at 16px. */
+@media (max-width:30rem){html body[data-skin-learn] main :is(.learning-routes,nav.school-journey-actions) > :is(a,[aria-current]){padding-inline:.35rem;font-size:.8235rem}html body[data-skin-learn] main .learning-routes > a > small{font-size:.7059rem}}
+
 /* Corners */
 html body[data-skin-learn] :is(.practice-card,.school-journey,.school-check,.school-completion,.school-continue,.study-finder,.school-topic-list > li,.school-year-grid li,.ks3-year-menu details,.ks3-explore,.spo-intro){border-radius:var(--skin-radius-panel)}
 html body[data-skin-learn] :is(.ks3-choices button,.school-check-options label,.practice-card .ks3-fair-options label,.practice-choices a,.ks3-topic-list a){border-radius:var(--skin-radius-option)}

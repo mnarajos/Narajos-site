@@ -3,7 +3,7 @@ import { question as q } from "./school-catchup-journey.js";
 // Hints for the inline checks in KS3 Learn, in the lesson's question order
 // (catchup-q1, q2, ...). Each hint points to the evidence without giving the answer.
 export const inlineHints = {
-  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?"],
+  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?", "Is the angle being changed in these three runs? Compare the three distances."],
   "states-of-matter": ["Look at how the solid particles move.", "Compare the particle motion in the solid and liquid.", "Does the temperature rise while ice melts? What else could the energy be doing?"],
   "health-and-lifestyle": ["Which nutrient supplies building blocks?", "Read every nutrient in the lentil row.", "Follow food through digestion and absorption.", "What carries glucose to cells, and what happens inside them?"],
   "periodic-table": ["Compare potassium's group with lithium and sodium.", "Look at the properties of the other Group 7 elements.", "Find argon's group and its other members."],
@@ -17,8 +17,10 @@ export const inlineHints = {
     "On dark bark, which colour do birds spot more easily? Which insects then leave more offspring?"],
   "atoms-and-compounds": ["Read the letter in every circle. How many types of atom are there?",
     "Compare the groups in Sample C. Are they all the same?"],
-  forces: ["Compare the two arrows. What is 40 N − 40 N?",
-    "Compare 20 N forwards with 40 N backwards. Which way does the resultant force act?"],
+  // Forces and Types of Reaction have one extra check for their Big Picture Question, so they map by heading id.
+  forces: {"catchup-qbig": "The book stays still. What must be true of the two forces on it?",
+    "catchup-q1": "Compare the two arrows. What is 40 N − 40 N?",
+    "catchup-q2": "Compare 20 N forwards with 40 N backwards. Which way does the resultant force act?"},
   "the-body": ["Follow the arrows from the air you breathe in. Where does oxygen first meet the blood?",
     "Find the long middle part of the route. What flows through vessels around the body?"],
   "energy-transfers": ["Which bar shows the transfer that lights the room?",
@@ -27,8 +29,9 @@ export const inlineHints = {
     "In both humans and plants, what happens to the nuclei of the male and female sex cells?"],
   "acids-and-alkalis": ["Alkaline means a pH above 7. Which reading is above 7?",
     "Compare the final pH with 7. Is 6 below 7, at 7 or above 7?"],
-  "chemical-reactions": ["Look at the stopper. Can the gas leave the sealed flask?",
-    "Count the X and Y atoms before and after. Have any atoms been lost or added?"],
+  "chemical-reactions": {"catchup-q1": "Look at the stopper. Can the gas leave the sealed flask?",
+    "catchup-q2": "Count the X and Y atoms before and after. Have any atoms been lost or added?",
+    "catchup-qbig": "Where could extra atoms come from if nothing was added by hand?"},
   "light-and-sound": ["Both signals start at the strike. Which one travels faster through air?",
     "A vacuum has no particles. Which signal needs particles to pass it on?"],
   space: ["Each day, does the Sun travel around Earth, or does Earth spin?",

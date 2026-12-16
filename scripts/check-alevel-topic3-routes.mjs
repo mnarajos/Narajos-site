@@ -78,7 +78,7 @@ try {
     await p.locator('main h1').filter({hasText:/surface area/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-    const answer=p.getByText('Diffusion through their outer surface would be too slow',{exact:true}).locator('..').locator('input');
+    const answer=p.getByText('They have a small surface area to volume ratio',{exact:true}).locator('..').locator('input');
     await answer.focus();await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');

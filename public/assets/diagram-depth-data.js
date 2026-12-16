@@ -39,10 +39,10 @@ export const depthTopics={
  screening:topic("Human Biology F171","Interpreting screening results","Read the screening result across rows and the actual condition down columns.",[
   ["screening-grid","Fictional results","Of 200 people, 28 screened positive. A separate assessment established who actually had the condition.","Positive row: 16 with the condition and 12 without it. Negative row: 4 with the condition and 168 without it."]
  ],{
-  A:part(250,140,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
-  B:part(380,140,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
-  C:part(250,210,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
-  D:part(380,210,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
+  A:part(250,180,"Positive row, condition-present column","True positive","Screened positive and had the condition."),
+  B:part(380,180,"Positive row, condition-absent column","False positive","Screened positive without having the condition."),
+  C:part(250,280,"Negative row, condition-present column","False negative","Screened negative despite having the condition."),
+  D:part(380,280,"Negative row, condition-absent column","True negative","Screened negative and did not have the condition.")
  },[
   label(["A","B","C","D"],"Compare the screening result with the actual condition."),
   point("Select the people the screening test missed.","C","Four people had the condition despite screening negative."),
@@ -90,7 +90,7 @@ export const depthTopics={
   choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion.",[null,"What role does calcium have between the impulse and vesicle fusion?","What must happen after the impulse arrives for vesicles to release transmitter?"]),
   written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It remains available in the cleft longer and can continue to bind receptors.","Sodium entry and depolarising stimulation may last longer."])
  ]),
- trolley:topic("Focused Writing","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
+ trolley:topic("Science writing practice","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
   ["trolley-force","Trolley, pulley and hanging mass","Transferring masses from the trolley to the hanger varies the weight of the hanger while keeping the total moving mass constant.","A trolley on a track is connected over a pulley to a hanging mass. A motion sensor faces the trolley."]
  ],{
   A:part(96,140,"Device pointing towards the trolley","Motion sensor","Supplies data about the trolley's motion."),
