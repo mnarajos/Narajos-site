@@ -2441,7 +2441,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Mitochondria and chloroplasts",
       "Ribosomes and ER",
       "Golgi and lysosomes",
-      "Cell walls and vacuoles",
+      "Cell-surface membrane, cell walls and vacuoles",
       "Cells, tissues and organs",
     ],
     model: [
@@ -2449,8 +2449,8 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The nucleus contains chromosomes: long, linear DNA wound around proteins (histones). A nucleolus makes ribosomes. The nuclear envelope has pores that let mRNA out.",
       "Mitochondria are the site of aerobic respiration, which makes ATP. Chloroplasts, in plants and algae, are the site of photosynthesis.",
       "Ribosomes make proteins. Rough ER is covered in ribosomes and processes the proteins they make. Smooth ER has no ribosomes and makes and processes lipids.",
-      "The Golgi apparatus modifies proteins and lipids and packages them into vesicles. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, which hold digestive enzymes.",
-      "Plant and algal cells have a cellulose cell wall and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
+      "The Golgi apparatus modifies proteins and lipids and packages them into vesicles. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
+      "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant and algal cells also have a cellulose cell wall outside the membrane, and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
       "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system.",
     ],
     checks: [
@@ -2464,6 +2464,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "Which organelle is the site of aerobic respiration?", "options": ["Mitochondrion", "Ribosome", "Golgi apparatus"], "answer": 0, "hints": ["Where is ATP made?"], "why": "Mitochondria carry out aerobic respiration and make ATP."},
+      {"kind": "choice", "prompt": "Which structure controls which substances enter and leave a eukaryotic cell?", "options": ["Cell-surface membrane", "Nuclear envelope", "Golgi apparatus"], "answer": 0, "hints": ["Which structure surrounds every eukaryotic cell?"], "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it."},
       {"kind": "choice", "prompt": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?", "options": ["Rough ER and Golgi apparatus", "Chloroplasts and vacuoles", "Smooth ER and lysosomes"], "answer": 0, "hints": ["Enzymes are proteins."], "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi."},
       {"kind": "writing", "prompt": "Describe how a protein to be secreted is made and leaves the cell.", "hints": ["What carries the instructions out of the nucleus, and which structures make, modify and move the protein?"], "points": ["mRNA leaves the nucleus through a nuclear pore.", "The protein is made on ribosomes on the rough ER and processed in the rough ER.", "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.", "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."]},
     ],
