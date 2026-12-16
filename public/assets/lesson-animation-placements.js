@@ -9,13 +9,8 @@ const placements = {
   // Active-site model: lock and key only. Induced fit is not in the GCSE
   // specification, so the two-model animation (enzyme-binding) is kept for
   // A-level and Human Biology. The Enzymes lesson places the lock and key animation itself, after the written explanation.
-  // The still membrane diagram stays: the first two steps and their questions
-  // refer to its sides A and B. In the third step the animation replaces the
-  // still diagram of a single plant cell.
-  osmosis: {
-    opening: ["osmosis-utube"],
-    steps: { 2: { names: ["osmosis-plant-cells"], replace: true } }
-  },
+  // Osmosis places its animations itself, after the written explanation of
+  // the section they belong to (school-catchup-year9.js).
   // Movement across the gas exchange surface. The still comparison of a thin
   // and a thicker barrier stays, because the animation does not show thickness.
   "gas-exchange": { opening: ["gas-exchange-alveolus"] },

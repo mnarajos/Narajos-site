@@ -38,7 +38,7 @@ function exchangeSurface() {
     ${text(160,148,"Same overall width",ink,19)}`,320,160));
 }
 
-function waterLeavingCell() {
+export function waterLeavingCell() {
   return picture("A plant cell in concentrated brine", diagram(
     "A plant cell is surrounded by concentrated brine. Water crosses the cell membrane in both directions, with more moving out of the cell.", `
     <rect x="14" y="25" width="292" height="132" rx="10" fill="#f5f0e5" stroke="${rust}" stroke-width="2"/>
@@ -173,8 +173,6 @@ function mitosisInTissues() {
 }
 
 const scaffolds = {
-  osmosis: [, {reference: reference("Membrane diagram", osmosisQuestionDiagram),
-    clue: "Water can cross both ways. Compare the two concentrations.", hint: "Find the side with fewer dissolved particles in the same volume."}],
   "active-transport": [, {clue: "The ions are moving from lower to higher concentration.", hint: "What process supplies the energy needed to move ions this way?"}],
   mitosis: [, {clue: "Separate three events: copying DNA, dividing the nucleus, and dividing the rest of the cell.",
     hint: "Look for the point where the two nuclei form."}],
@@ -258,9 +256,6 @@ const scaffolds = {
 export function applyYear9Scaffolds(lessons) {
   // The membrane model explains the first two stages; the cell view applies it
   // to a different situation rather than assuming the opening view does so.
-  lessons.osmosis.steps[0].visual = () => year9Visual("osmosis");
-  lessons.osmosis.steps[1].visual = () => year9Visual("osmosis");
-  lessons.osmosis.steps[2].visual = waterLeavingCell;
   lessons["cell-structures"].steps[0].visual = nucleusAndRibosomes;
   lessons["cell-structures"].steps[1].visual = muscleCell;
   lessons["cell-structures"].steps[2].visual = plantCellJobs;

@@ -8,11 +8,12 @@ export const seniorHints = {
     "Look for the label that points to the thick outer boundary. Chloroplasts are not the only sign of a plant cell."
   ], retry: "Think about the job of a root hair cell, then ask what a longer extension gives it more of."},
   osmosis: {steps: [
-    "Reread the first paragraph on partially permeable membranes. Which particles can cross?",
+    "Reread the first paragraph. Which particles can cross a partially permeable membrane?",
     "Find the more dilute side first. Water moves net towards the more concentrated side.",
-    "Which solution is more concentrated, the potato or the salt solution? Water moves towards that one.",
+    "Which is more concentrated, the potato cell contents or the salt solution? Water moves net towards that one.",
+    "If the amounts of water crossing each way are equal, is there a net movement?",
     "Compare the water outside with the cell contents. Which is more dilute?"
-  ], retry: "Pure water is more dilute than the potato cell contents. Water moves net towards the more concentrated side."},
+  ]},
   "active-transport": {steps: [
     "Compare the direction of movement with the concentration gradient. Is it down the gradient or against it?",
     "Active transport needs energy. Which option would cut the supply of that energy?",

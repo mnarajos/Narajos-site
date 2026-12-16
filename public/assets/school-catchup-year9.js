@@ -1,13 +1,15 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
-import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific } from "./school-catchup-visuals.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
-const lockAndKeyAnimation = () => {
+// A lesson animation placed after the written explanation of its section.
+const animationFigure = name => () => {
   const animation = document.createElement("lesson-animation");
-  animation.setAttribute("resource", "enzyme-lock-and-key");
+  animation.setAttribute("resource", name);
   return animation;
 };
+const lockAndKeyAnimation = animationFigure("enzyme-lock-and-key");
 const figures = (...makers) => () => {
   const group = document.createElement("div");
   group.append(...makers.map(make => make()));
@@ -46,13 +48,28 @@ export const year9 = {
       ["More dilute solution", "Water can cross in both directions", "More concentrated solution"],
       ["Net movement starts here", "Net water movement →", "Net movement is towards this side"]]],
     [
-      teach("Partially permeable membranes", "A partially permeable membrane lets water molecules cross. Some dissolved particles are too large to pass through.", q("What moves through the membrane by osmosis?", "Water molecules", "Osmosis describes movement of water through a partially permeable membrane.", ["Dissolved sugar", "Osmosis describes the water, not the movement of solute."], "All particles in the solution")),
-      teach("Movement in both directions", "Look at sides A and B in the notes. Water crosses both ways. The net direction is the way more water crosses overall.",
-        guided("Find the dilute side first. That is where the net movement starts.", q("Which way is the net movement of water in the model?", "From A to B", "More water moves from dilute A to concentrated B than moves back.", ["From B to A", "B is the more concentrated side. The net movement of water is towards B."], ["There is no movement in either direction", "Water crosses both ways. The net direction shows which way more crosses."]))),
-      teach("Water leaving cells", "Cucumber in salty brine can lose water. More water moves from its cells into the brine than moves back in.", q("A potato piece loses mass in a concentrated salt solution. What most directly explains the loss?", "Water moves out by osmosis.", "The solution outside is more concentrated than the cell contents, so there is net movement out.", ["Salt leaves the potato by osmosis.", "Osmosis describes net movement of water."], "The cells have to divide.")),
-      q("A wilted leaf is put into pure water. Its cells gain water. Which way is the net movement?", "From the water into the leaf cells", "The water outside is more dilute than the cell contents, so water moves into the cells by osmosis.", "From the cells into the water", "There is no net movement")
-    ],
-    q("A similar potato piece gains mass in pure water. Which way was the net movement?", "From the water into the potato cells", "The solution outside is more dilute than the cell contents.", "From the potato cells into the water", "There was no net movement")),
+      teach("What osmosis is",
+        "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. The membrane lets small water molecules through, but not the larger dissolved particles.",
+        q("What moves through the membrane by osmosis?", "Water molecules", "Osmosis is the diffusion of water through a partially permeable membrane.", ["Dissolved sugar", "Osmosis describes the movement of water, not of the dissolved substance."], "All particles in the solution")),
+      {...teach("Which way water moves",
+        "A dilute solution has more water molecules and fewer dissolved particles in the same volume. Water molecules cross the membrane in both directions, but more cross from the dilute side to the concentrated side. The overall difference is the net movement of water.",
+        q("Which way is the net movement of water across the membrane in the diagram?", "From A to B", "Side A is more dilute, so more water molecules cross from A to B than from B to A.", ["From B to A", "B is the more concentrated side. The net movement of water is towards B."], ["There is no movement in either direction", "Water crosses both ways. The net direction shows which way more molecules cross."])),
+        after: figures(osmosisQuestionDiagram, animationFigure("osmosis-utube"))},
+      {...teach("Osmosis in a plant cell",
+        "A plant cell has a partially permeable membrane. In concentrated salt solution, the solution is more concentrated than the cell contents, so water moves out of the cell by osmosis. In pure water, water moves into the cell.",
+        q("A potato piece loses mass in a concentrated salt solution. What most directly explains the loss?", "Water moves out by osmosis.", "The solution outside is more concentrated than the cell contents, so there is net movement out.", ["Salt leaves the potato by osmosis.", "Osmosis describes the movement of water, not salt."], ["The potato cells burst.", "A potato cell losing water shrinks. It does not burst."])),
+        after: animationFigure("osmosis-plant-cells")},
+      teach("When there is no change in mass",
+        "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same.",
+        q("A potato piece has the same mass before and after time in a sugar solution. What does this suggest?", "The solution had the same concentration as the potato cell contents.", "There was no net movement of water, so the mass did not change.", ["The membrane stopped water moving.", "Water still crosses in both directions. The amounts are equal."], ["The solution was pure water.", "In pure water the potato would gain mass."])),
+      {...teach("Put it together",
+        "To decide the direction, compare the solution outside the cells with the contents inside. Water moves net from the more dilute side to the more concentrated side. Then say what this does to the mass or the shape of the cell.",
+        q("A wilted leaf is put into pure water. Its cells gain water. Which way is the net movement?", "From the water into the leaf cells", "The water outside is more dilute than the cell contents, so water moves into the cells by osmosis.", "From the cells into the water", "There is no net movement")),
+        worked: {title: "Decide the direction from the concentrations", lines: [
+          "A potato piece is put into pure water. Pure water is more dilute than the cell contents.",
+          "More water molecules move into the cells than move out.",
+          "The net movement is into the potato, so its mass increases."], visual: () => year9Visual("osmosis")}}
+    ]),
 
   "active-transport": lesson("B1", "Active transport",
     "How can a root cell take in mineral ions when their concentration is already higher inside?",
@@ -248,6 +265,8 @@ export const year9 = {
 // each with its picture, its few words and its own question.
 year9.enzymes.streamlined = true;
 year9.enzymes.sectioned = true;
+year9.osmosis.streamlined = true;
+year9.osmosis.sectioned = true;
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 
