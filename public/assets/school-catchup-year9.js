@@ -9,6 +9,20 @@ const animationFigure = name => () => {
   animation.setAttribute("resource", name);
   return animation;
 };
+// The shell models come first. The full table stays available as optional reference.
+function periodicTableFigure() {
+  const visual = year9Visual("periodic-table");
+  const table = visual.querySelector(".catchup-periodic-scroll")?.parentElement;
+  if (table) {
+    const reference = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Explore the full periodic table (optional)";
+    table.replaceWith(reference);
+    reference.append(summary, table);
+  }
+  return visual;
+}
+
 const lockAndKeyAnimation = animationFigure("enzyme-lock-and-key");
 const figures = (...makers) => () => {
   const group = document.createElement("div");
@@ -147,7 +161,7 @@ export const year9 = {
       {...teach("Outer electrons decide the group",
         "The electrons in an atom are arranged in shells. The last number in an electron arrangement is the number of electrons in the outer shell. Elements in the same group have the same number of electrons in their outer shell.",
         q("What do lithium and sodium have in common in the model?", "One outer-shell electron", "Their other shells differ. Both end with one electron in the outer shell.", "The same total number of electrons", "The same number of shells")),
-        after: () => year9Visual("periodic-table")},
+        after: periodicTableFigure},
       teach("Reading an electron arrangement",
         "Read an arrangement from the inner shell outwards. In 2, 8, 8, 1 the last number is 1, so the atom has one outer-shell electron and is in Group 1.",
         q("An atom has the arrangement 2, 8, 8, 1. Which group is it likely to belong to?", "Group 1", "It has one outer-shell electron.", "Group 8", "A group decided by its total number of electrons")),
