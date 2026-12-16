@@ -450,6 +450,9 @@ jobs:
           node scripts/check-alevel-biochemical-format-hints.mjs
           node scripts/check-alevel-biochemical-numeric-hints.mjs
 
+      - name: Test enzyme reasoning hints
+        run: node scripts/check-alevel-enzyme-choice-hints.mjs
+
   chromium-smoke:
     if: ${{ always() }}
     needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
