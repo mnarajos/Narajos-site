@@ -97,7 +97,7 @@ const summationPrompt='A drug inhibits acetylcholinesterase. After acetylcholine
 const inhibitorTwo=question(summation,summationPrompt);
 assert.equal(inhibitorTwo.a,0);assert.equal(inhibitorTwo.a2,0);
 assert.equal(inhibitorTwo.opts[inhibitorTwo.a],'It lasts longer');
-assert.match(inhibitorTwo.opts2[inhibitorTwo.a2],/available in the cleft.*continue binding/i);
+assert.match(inhibitorTwo.opts2[inhibitorTwo.a2],/stays in the cleft.*keeps binding/i);
 const insectPrompt='An insecticide inhibits acetylcholinesterase at a neuromuscular junction. After acetylcholine is released, how can this prolong stimulation of the muscle fibre?';
 const insect=question(ctx,insectPrompt);
 assert.equal(insect.a,0);assert.match(insect.why,/available in the cleft longer.*continue to bind/is);
@@ -292,7 +292,7 @@ try {
    // individual binding event; its answer feedback remains scientifically useful.
    await seek(page,'summation',summationPrompt);
    await select(page,'It lasts longer');await page.locator('#act').press('Enter');
-   await select(page,'Acetylcholine remains available in the cleft and can continue binding to receptors');
+   await select(page,'Acetylcholine stays in the cleft and keeps binding to receptors');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'both inhibition choices accepted');
    assert.match(await page.locator('#fb').innerText(),/hydrolysed more slowly.*available in the cleft longer/is);

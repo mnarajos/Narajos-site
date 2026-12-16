@@ -26,7 +26,7 @@ function status() {
 const callouts = {
   "skin-warm": [[118, 51], [430, 310], [454, 167]],
   "cycle-curves": [[400, 60], [130, 96], [498, 121]],
-  "screening-grid": [[159, 116], [504, 116], [159, 272], [504, 272]],
+  "screening-grid": [[150, 180], [508, 180], [150, 280], [508, 280]],
   "simple-distillation": [[64, 73], [377, 87], [525, 313]],
   "glass-ray": [[100, 65], [407, 189], [494, 304], [156, 201]],
   "synapse-rest": [[370, 70], [330, 190], [78, 303]],
@@ -114,6 +114,13 @@ function draw(state, marks = [], tools = {}) {
     dialog.showModal();
     region.focus();
   });
+  if (state[0] === "screening-grid") {
+    figure.classList.add("dp-screening");
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "region");
+    figure.setAttribute("aria-label", "Screening results diagram; scroll horizontally if needed");
+    figure.append(el("p", "Scroll across to view all columns if needed.", "dp-scroll-hint"));
+  }
   figure.append(stage, inspect);
   return figure;
 }

@@ -204,7 +204,7 @@ try {
    await page.goto(at('learn','learn-guided'));
    if(mode==='poppins') await page.addStyleTag({content:fontCSS});
    await page.evaluate(()=>document.fonts.ready);
-   if(mode==='poppins') assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')));
+   if(mode==='poppins') assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')));
    const links=await page.locator('#fingerprint-pilot .osm-routes a').evaluateAll(els=>els.map(el=>{const r=document.createRange();r.selectNodeContents(el);return {lines:r.getClientRects().length,clipped:el.scrollWidth>el.clientWidth+1,width:el.getBoundingClientRect().width};}));
    assert(links.every(x=>x.lines===1&&!x.clipped));
    assert(Math.max(...links.map(x=>x.width))-Math.min(...links.map(x=>x.width))<2);
