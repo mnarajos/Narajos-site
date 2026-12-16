@@ -605,11 +605,17 @@ function emissions() {
     'Compare the composition of each emission. The sketches are not to scale.',175);
 }
 function temperaturePractical() {
+  // A simple bulb thermometer: glass tube with a red liquid column rising from the bulb.
+  const glass='#7d8f99';
   return fig('Measure a temperature change',
-    'A thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
+    'A bulb thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
     '<path d="M54 66 L67 155 H155 L168 66 Z" fill="#e2f0ee" stroke="'+teal+'" stroke-width="3"/>'+
-    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+line(115,19,115,120,rust,5)+circle(115,121,7,rust,rust)+
-    text(228,25,'Thermometer',ink,14)+line(125,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(170,89,189,89,ink,1.5)+
+    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+
+    '<rect x="109" y="12" width="12" height="108" rx="6" fill="#fff" stroke="'+glass+'" stroke-width="2"/>'+
+    '<circle cx="115" cy="127" r="10" fill="#c0392b" stroke="'+glass+'" stroke-width="2"/>'+
+    '<rect x="112.5" y="58" width="5" height="66" fill="#c0392b"/>'+
+    [30,44,58,72,86].map(y=>line(109,y,113,y,glass,1.2)).join('')+
+    text(228,25,'Thermometer',ink,14)+line(122,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(165,89,182,89,ink,1.5)+
     text(160,190,'Stir and record',ink,14)+text(160,222,'peak or minimum',ink,14),
     'Compare the starting temperature with the peak or minimum. Insulation reduces energy transfer to the surroundings.',240);
 }
@@ -1861,13 +1867,19 @@ function rfWorked() {
 }
 function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),rfWorked);}
 export function activationBarrier() {
+  // Reactant and product energy levels are colour-coded, and each label matches its level's colour and sits under it.
+  const reactCol = blue, prodCol = '#2f7d4f';
   return fig('Read activation energy',
-    'A reaction energy profile starts at a reactant energy level, rises to a peak, then falls to a lower product energy level. Activation energy is the vertical energy difference between the reactants and the peak.',
-    line(45,148,286,148)+line(45,148,45,35)+text(45,25,'Energy (arbitrary units)',ink,15,'start')+text(160,198,'Progress of reaction',ink,15)+
-    '<path d="M55 125 H100 C132 125 135 55 164 55 S202 136 247 136 H277" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    line(75,125,75,55,rust,2)+line(68,125,82,125,rust,2)+line(68,55,82,55,rust,2)+text(160,225,'Activation energy: red marker',rust,15)+
-    text(89,172,'Reactants',ink,14)+text(243,172,'Products',ink,14),
-    'Measure the energy difference from the reactant level to the peak. This example has lower-energy products.',246);
+    'An energy profile for a reaction plotted as energy against time. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
+    line(58,170,306,170,ink,2)+line(58,170,58,22,ink,2)+
+    '<text x="34" y="96" fill="'+ink+'" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 34 96)">Energy</text>'+
+    text(179,196,'Time',ink,15)+
+    '<path d="M138 88C164 88 164 38 186 38S212 128 240 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
+    line(76,88,138,88,reactCol,4)+line(240,128,300,128,prodCol,4)+
+    text(108,108,'Reactants',reactCol,14)+text(270,149,'Products',prodCol,14)+
+    line(112,88,112,38,rust,2)+line(105,88,119,88,rust,2)+line(105,38,119,38,rust,2)+line(121,38,180,38,rust,1.5,'4 4')+
+    text(76,28,'Activation energy',rust,14,'start'),
+    'Measure the energy difference from the reactant level to the peak. The products have less energy than the reactants.',214);
 }
 function wireField() {
   return fig('Field around a straight wire',
