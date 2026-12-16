@@ -364,9 +364,9 @@ window.KeystoneHumanKnowledge={
       "stem": "What is the aim of somatic gene therapy?",
       "options": [
         "Change genes in selected body cells",
-        "Change all inherited genes in gametes",
-        "Replace an entire organ immediately",
-        "Stop DNA replication in all cells"
+        "Change the genes in eggs and sperm so children inherit them",
+        "Replace a damaged organ with a donor organ",
+        "Add a drug that blocks a faulty protein"
       ],
       "correct": 0,
       "model": "Change genes in selected body cells",
@@ -386,8 +386,8 @@ window.KeystoneHumanKnowledge={
       "stem": "Which statement about targeted gene editing is accurate?",
       "options": [
         "It can alter a chosen DNA sequence.",
-        "It changes every gene in all cells.",
-        "It guarantees no unintended changes.",
+        "It changes the genes in all cells of the body at once.",
+        "It avoids unintended changes elsewhere in the genome.",
         "It works without cellular processes."
       ],
       "correct": 0,
@@ -416,8 +416,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "Test biological samples",
         "Repair broken bones surgically",
-        "Prescribe every medicine",
-        "Perform all patient consultations"
+        "Prescribe medicines to patients",
+        "Carry out patient consultations"
       ],
       "correct": 0,
       "model": "Testing biological samples",
@@ -518,7 +518,7 @@ window.KeystoneHumanKnowledge={
       "stem": "Why are some tissue samples stained before microscopy?",
       "options": [
         "To make structures easier to distinguish",
-        "To enlarge every cell permanently",
+        "To make the cells larger so they are easier to see",
         "To make the slide sterile before it is viewed",
         "To measure the pH of the tissue directly"
       ],
@@ -947,7 +947,7 @@ window.KeystoneHumanKnowledge={
         "It does not distinguish fat from muscle",
         "It directly measures blood glucose",
         "It measures the levels of vitamins in the blood",
-        "It detects every illness that affects body weight"
+        "It does not take height into account"
       ],
       "correct": 0,
       "model": "It does not distinguish fat from muscle",
@@ -1028,8 +1028,8 @@ window.KeystoneHumanKnowledge={
       "stem": "What does the placenta allow between mother and foetus?",
       "options": [
         "Exchange of substances",
-        "Mixing of all maternal and foetal blood",
-        "Production of every foetal organ",
+        "Mixing of maternal and foetal blood",
+        "Digestion of the mother’s food for the foetus",
         "Pumping of blood around the foetus"
       ],
       "correct": 0,
@@ -1617,9 +1617,9 @@ window.KeystoneHumanKnowledge={
       "stem": "Why can concussion need monitoring even without a visible skull fracture?",
       "options": [
         "Brain function may be disturbed",
-        "A fracture is always necessary",
-        "Every symptom ends immediately",
-        "Only bone damage matters"
+        "A fracture is necessary for a brain injury",
+        "Symptoms end as soon as the person stands up",
+        "Damage to the skull is the main injury to check"
       ],
       "correct": 0,
       "model": "Brain function may be disturbed",
@@ -1716,9 +1716,9 @@ window.KeystoneHumanKnowledge={
       "stem": "A receptor agonist usually:",
       "options": [
         "Activates its receptor",
-        "Always destroys the receptor",
-        "Stops all ligand binding",
-        "Changes every gene"
+        "Destroys the receptor",
+        "Blocks the receptor",
+        "Removes the ligand from the receptor"
       ],
       "correct": 0,
       "model": "Activates its receptor",
@@ -1796,9 +1796,9 @@ window.KeystoneHumanKnowledge={
       "stem": "Why use a placebo in a controlled trial?",
       "options": [
         "To compare against a control condition",
-        "To guarantee the drug is harmless",
-        "To replace informed consent",
-        "To remove every source of bias"
+        "To show that the drug is harmless",
+        "To avoid needing informed consent",
+        "To remove bias from the results"
       ],
       "correct": 0,
       "model": "Comparison with a control",
@@ -1843,8 +1843,8 @@ window.KeystoneHumanKnowledge={
       "stem": "What is often a key aim of a Phase 1 clinical trial?",
       "options": [
         "Assess initial safety and tolerability",
-        "Prove long-term benefits in the whole population",
-        "Replace all later trials",
+        "Show long-term benefits in the whole population",
+        "Replace the later phases of testing",
         "Determine the exact sales price"
       ],
       "correct": 0,
