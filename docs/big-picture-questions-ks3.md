@@ -26,7 +26,7 @@ Also built, with new teaching so the lesson can answer its question (all new wor
 
 Both lessons gain one take-home line and a hint for the new check. Their existing questions, hints, Revise and Challenge content are untouched.
 
-**Take home messages (decided 15 December 2026):** the box moves from the top of each KS3 lesson to the end, just before "Back to the big question", so it no longer answers the opening question before the teaching. The three hand-built KS3 pages (cells, gas pressure, adaptation) are not changed here.
+**Take home messages (decided 15 December 2026):** the box moves from the top of each KS3 lesson to the end, just before "Back to the big question", so it no longer answers the opening question before the teaching. The three hand-built KS3 pages (cells, gas pressure, adaptation) were brought into line on 16 December 2026: each keeps its opening question, and now ends with the take home messages followed by "Back to the big question" and a draft model answer.
 
 The ten questions that already passed keep their wording and gain the same closing step.
 
