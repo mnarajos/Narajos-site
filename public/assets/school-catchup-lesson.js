@@ -169,7 +169,9 @@ function mountGenericLearn() {
     const separator = () => { const span = document.createElement("span"); span.setAttribute("aria-hidden", "true"); span.textContent = "›"; return span; };
     const current = document.createElement("span");
     current.setAttribute("data-lesson-breadcrumb", ""); current.setAttribute("aria-current", "page"); current.textContent = title;
-    document.querySelector(".resource-breadcrumb").replaceChildren(crumb("GCSE Science", ""), separator(), crumb(gcseTopicTitles[topicKey] || topicKey.toUpperCase(), "#topic-" + topicKey), separator(), current);
+    // The lesson title is the page heading directly below, so the trail stops at the topic.
+    const lastSeparator = separator(); lastSeparator.hidden = true; current.hidden = true;
+    document.querySelector(".resource-breadcrumb").replaceChildren(crumb("GCSE Science", ""), separator(), crumb(gcseTopicTitles[topicKey] || topicKey.toUpperCase(), "#topic-" + topicKey), lastSeparator, current);
   }
   const host = document.querySelector("[data-catchup-lesson]");
   host.replaceChildren();
@@ -207,7 +209,7 @@ function mountGenericLearn() {
       if (takeHome) end.before(takeHome);
       return true;
     }
-    card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
+    card.append(textElement("p", "Text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
     written.parts.forEach(([heading, paragraph], index) => {
       card.append(textElement("h2", heading), textElement("p", paragraph));
@@ -222,7 +224,7 @@ function mountGenericLearn() {
     host.append(card);
     return true;
   }
-  card.innerHTML = '<p class="route-status">Learn · unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
+  card.innerHTML = '<p class="route-status">Unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
   const takeHome = schoolTakeHomeBox("__generic__", [
     "This is an unfinished Learn draft for the GCSE specification area shown above.",
     "Use the lesson title and the matching Revise route to identify the required terms, relationships and examples.",
@@ -333,7 +335,9 @@ function loadLesson() {
     const current = document.createElement("span");
     current.setAttribute("aria-current", "page");
     current.textContent = lesson.title;
-    trail.replaceChildren(course, separator(), topic, separator(), current);
+    // The lesson title is the page heading directly below, so the trail stops at the topic.
+    const lastSeparator = separator(); lastSeparator.hidden = true; current.hidden = true;
+    trail.replaceChildren(course, separator(), topic, lastSeparator, current);
     const practicalNumber = params.get("practical");
     if (!questionReturn && /^(?:[1-9]|1[0-9]|2[01])$/.test(practicalNumber || "")) {
       const practical = document.createElement("a");

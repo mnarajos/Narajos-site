@@ -70,20 +70,32 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 - Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
 - Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
 
-## Colour scheme (decided 16 December 2026)
+## Batch 7: tidy-ups (16 December 2026)
 
-Each colour has one job, so a colour never has to be read two ways on the same screen.
+- Tool pages: the remaining rounder panels (practice cards, writing steps, link cards) take 8px and text boxes take 6px.
+- GCSE lessons: the breadcrumb stops at the topic. The lesson title was repeated in small text directly above the page heading; it stays in the page for assistive technology structure but is hidden.
+- Lesson status labels: "Learn · text only" becomes "Text only" and "Learn · unfinished draft" becomes "Unfinished draft", because the Learn tab already says Learn.
+
+## Colour scheme (owner decision, 16 December 2026)
+
+Status: decided by the site owner on 16 December 2026 ("Go with your leans", choosing the research-led seasons set). It supersedes the homepage card colours of batch 1. Course skins change only as each step below lands, and `docs/course-skin-standard.md` is updated in the same change.
+
+Each colour has one job. The four course colours follow the seasons in the order a student meets the courses.
 
 | Job | Colour | Rule |
 |---|---|---|
-| Brand | Orange | Logo, top rule and site navigation only. Never a course, a button inside a course, or feedback. |
-| KS3 | Teal `#0b7a75` | Same on the homepage card and inside the course. |
-| GCSE | Green `#1e7d36` | Homepage card and the course default. Inside the course the subject colours take over: biology green, chemistry purple, physics blue. |
-| A-level Biology | Blue `#3563a4` | Homepage card and the course accent. The eight topic colours stay. |
-| Human Biology | Purple `#7a4ea1` | Homepage card and the course accent. |
-| Feedback | Green correct, red wrong, amber caution | Always with a word or icon. No course uses red, amber or orange-brown, so nothing sits next to the wrong-answer colour. |
+| Brand | Orange | Logo, top rule and site navigation. |
+| KS3 | Teal `#0b7a75` | Homepage card and the course accent (unchanged inside). |
+| GCSE | Sky blue `#2f6fb8` | Homepage card only. Inside the course the subject colours stay: biology green, chemistry purple, physics blue. |
+| A-level Biology | Orange-brown `#a84a13` | Homepage card. Inside the course: headers and navigation only, never answer buttons or feedback. The eight topic colours stay. |
+| Human Biology | Navy `#1f3a5f` | Homepage card and the course accent (unchanged inside). |
+| Feedback | Green correct, red wrong, amber caution | Always with a word or icon. |
 
-Batches: (a) homepage cards: KS3 from orange-brown to teal, GCSE to the course green; (b) A-level accent from teal to blue; (c) Human Biology accent from navy to purple. `docs/course-skin-standard.md` is updated as each course changes.
+Evidence considered: colour helps when it signals organisation (multimedia signalling research); warm colours have a small positive effect on comprehension (emotional design studies); green with orange-brown, blue with purple, and teal with plum are hard to tell apart with red-green colour blindness (EU data visualisation guide), so the set has no green card. Measured smallest difference between any two cards (CIE76): 29 for typical vision, 28 and 30 under simulated deuteranopia and protanopia. The owner's position: cards also carry a name and a drawing, so colour-blind separation is a benefit, not a requirement. White text contrast on the cards: 5.2, 5.1, 5.8 and 11.5 to 1.
+
+Known limits: teal and sky blue are neighbours; GCSE's card cannot match a course that is coloured by subject.
+
+Steps: (a) homepage cards; (b) A-level headers and navigation from teal to orange-brown.
 
 ## Plan
 

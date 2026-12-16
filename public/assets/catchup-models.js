@@ -24,7 +24,8 @@ export function arrow(x1, y1, x2, y2, color = teal, width = 2.5) {
   const y = y2 - size * Math.sin(angle);
   const dx = size * .45 * Math.sin(angle);
   const dy = size * .45 * Math.cos(angle);
-  return line(x1, y1, x2, y2, color, width) +
+  // The shaft stops at the base of the head, so the arrow ends in a clean point.
+  return line(x1, y1, x, y, color, width) +
     `<path d="M${x2} ${y2} L${x + dx} ${y - dy} L${x - dx} ${y + dy} Z" fill="${color}"/>`;
 }
 
