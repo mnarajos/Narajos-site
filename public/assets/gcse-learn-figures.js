@@ -12,7 +12,7 @@ const dots = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fil
 
 function muscleCell() {
   const cell = `<path d="M14 120C66 54 254 54 306 120C254 186 66 186 14 120Z" fill="#f6e0dc" stroke="${WALL}" stroke-width="2"/>`;
-  const fibres = `<g fill="none" stroke="#d6a99a" stroke-width="1.5"><path d="M32 104Q160 74 288 104"/><path d="M22 120H298"/><path d="M32 136Q160 166 288 136"/></g>`;
+  const fibres = `<g fill="none" stroke="#9c6b59" stroke-width="1.5"><path d="M32 104Q160 74 288 104"/><path d="M22 120H298"/><path d="M32 136Q160 166 288 136"/></g>`;
   const mitochondria = [[72, 112, -8], [100, 136, 6], [122, 104, 0], [166, 136, 4], [176, 106, -6], [206, 112, 6], [252, 110, -4], [262, 132, 6], [140, 128, 0]]
     .map(([x, y, t]) => mito(x, y, t)).join("");
   const nucleus = `<ellipse cx="222" cy="148" rx="22" ry="9" fill="#9a86b8" stroke="${violet}" stroke-width="1.8"/>`;
