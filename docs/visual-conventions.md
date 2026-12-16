@@ -1,6 +1,6 @@
 # Narajos visual conventions
 
-Use these conventions alongside the [learning and UI standards](learning-and-ui-standards.md), which govern learning routes and interaction behaviour. Apply the visual language to new work and gradually when revising existing components.
+Use these conventions alongside the [learning and UI standards](learning-and-ui-standards.md), which govern learning routes and interaction behaviour. Apply the visual language to new work and gradually when revising existing components. For resources explicitly covered by the [course skin standard](course-skin-standard.md), its course-specific font, radius, colour and control-size values override the general fallback values below; preserve the shared control meanings. Layout pilots do not establish a new site-wide skin.
 
 - Use the public site's Poppins typography with its existing fallbacks. Use one clear page heading and short steps; aim for at least 16px explanation text, 14px supporting labels, a 1.55 line height and a prose measure of about 70 characters. Keep decorative captions and metadata subordinate.
 - Use an 8px spacing rhythm, leaving clear space between teaching, practice and feedback. Reuse thin borders and existing radius tokens: approximately `.875rem` for panels and `.55rem` for controls. Use existing tokens in `public/assets/home-link.css` for shared controls, focus and surfaces.
