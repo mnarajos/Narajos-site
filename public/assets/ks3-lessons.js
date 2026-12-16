@@ -36,12 +36,27 @@ export const bigPictureAnswers = {
 // Extra teaching a lesson needs so that it can answer its Big Picture Question.
 // "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
 // Drafts for teacher review. See docs/big-picture-question-standard.md.
+// Pilot: the model answer split into separate points for point-by-point self-review.
+// Each point is one claim the lesson has taught. Drafts for teacher review.
+export const bigPicturePoints = {
+  forces: [
+    "The chair or floor pushes up on you. This push is the reaction force.",
+    "The push up is the same size as the pull of gravity down.",
+    "The forces are balanced, so the resultant force is zero and your movement does not change."
+  ],
+  "chemical-reactions": [
+    "The steel gets heavier.",
+    "Iron in the steel joins with oxygen from the air to make rust.",
+    "The extra mass comes from the oxygen. Mass is conserved."
+  ]
+};
+
 export const bigPictureSteps = {
   forces: {
     place: "opening",
     heading: "Sitting still",
     figure: "sitting-still",
-    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the chair pushes up on you just as hard. This push is called the reaction force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
+    text: "Gravity pulls you down all the time. This pull is your weight. You are not moving downwards because the floor pushes up on you just as hard. This push is called the reaction force. Two forces that are equal in size and act in opposite directions are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. So your movement does not change.",
     check: check("A book rests on a table. Gravity pulls it down with 5 N. How big is the push from the table?", "5 N upwards", "The book is not moving, so the forces on it are balanced. The table pushes up as hard as gravity pulls down.", [
       ["0 N, because the book is not moving", "A still object can have forces on it. Here the two forces are balanced."],
       ["More than 5 N, to hold the book up", "A bigger upward force would make the book start to move upwards."]

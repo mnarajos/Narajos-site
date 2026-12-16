@@ -336,4 +336,6 @@
   ]
 };
   Object.keys(TH).forEach(key => { if (L[key]) L[key].takeHome = TH[key]; });
+  // F170 1.1.1 follows the lesson standard: its Take home messages come after the final practice, not above the opening check.
+  if (L["f170/1.1.1"]) L["f170/1.1.1"].takeHomeAtEnd = true;
 })();

@@ -472,8 +472,8 @@ var notes={
  [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
- [["the kidneys stay damaged", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
- [["it has to be repeated regularly", "waste builds up again between sessions"],["it takes a long time"]]],
+ [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
+ [["it must be repeated while kidney function remains inadequate", "waste builds up again between sessions while the kidneys cannot remove enough"],["it takes a long time", "every patient needs dialysis for life"]]],
 "var3-f171-screening-vaccination":[
  [["both are used before symptoms appear", "both aim to reduce harm from disease"],["both help people"]],
  [["vaccination prevents an infection", "screening finds disease early so treatment can start sooner"],["they work in different ways"]]],
