@@ -63,13 +63,20 @@ Checked in Chromium at 320 and 390px against the previous site, on a KS3 lesson,
 - Card corners and layout on these pages are unchanged in this batch.
 - Before (left) and after (right): `refine-v2-batch5-teaching-before-after-390.webp`, `refine-v2-batch5-simulations-before-after-1280.webp`, `refine-v2-batch5-about-before-after-390.webp`.
 
+## Batch 6: tool pages (16 December 2026)
+
+- The pages that share the site stylesheet now carry `refine-v2 refine-pages`: Science Dictionary, Science practice, Science writing practice (all its pages), the guided enzyme investigations, diagram practice, the two A-level independent practice pages and the not-found page.
+- Retrieval Questions (`/teacher/`) has its own inline styles: its heading and body fonts now start with Source Sans 3, drawn about 6% larger with `font-size-adjust`.
+- Not changed: the A-level practical pages and the individual simulations. They have always used the device's system font, not Poppins, and their layouts are dense, so changing them is a separate decision.
+- Before (left) and after (right): `refine-v2-batch6-writing-before-after-390.webp`, `refine-v2-batch6-retrieval-questions-before-after-1280.webp`, `refine-v2-batch6-dictionary-before-after-390.webp`.
+
 ## Plan
 
 The teacher asked Claude to carry out this work directly (15 December 2026); the earlier written brief for another agent is retired, and this log is the plan. Order agreed: KS3 and GCSE Learn lessons (batch 3), then A-level Biology, then Human Biology, then the remaining non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue). Each batch is its own pull request with before and after captures, and merges only when every automated check has passed.
 
 ## Open
 
-- Typeface on the remaining pages outside the courses (Science Dictionary, Retrieval Questions, Science writing practice, guided enzyme investigation, the individual simulations).
+- Typeface on the A-level practical pages and the individual simulations (system font today).
 - Card corners on the non-course pages are still rounder than the homepage's 8px.
 - The homepage drawings are provisional.
 - The Privacy page still describes Google Fonts accurately, because the shared stylesheet still loads Poppins for other pages.
