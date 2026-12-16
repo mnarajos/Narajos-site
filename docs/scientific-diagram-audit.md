@@ -5972,7 +5972,7 @@ Runtime extraction through existing kstest seam found **23 authored non-spot tap
 | `eukCell` | `a2/euk` | Current #525 checked-state coverage |
 | `prokA` | `a2/prok` | Current #525 checked-state coverage |
 | `fluidMosaic` | `a2/membrane` | Additional shared-list consumer; no new rendered review in this delivery |
-| `antibodyFig` | `a2/humoral` | Additional shared-list consumer; no new rendered review in this delivery |
+| `antibodyFig` | `a2/humoral` | Current initial/filled question reviewed at four widths/both themes; P1 filled-label obstruction remains Deferred; see latest entry |
 | `hivFig` | `a2/hiv` | Current #525 checked-state coverage |
 | `leafFig` | `a3/leafgas` | Additional shared-list consumer; no new rendered review in this delivery |
 | `lungsFig` | `a3/lungs` | Additional shared-list consumer; no new rendered review in this delivery |
@@ -6200,3 +6200,14 @@ Automatic #547 build `b0c2f530-ad1c-4565-a8f4-cdfadfc5c074` succeeded. Latest ch
 Retargeting #548 alone did not trigger new workflow runs. Merged current main `c21a1fde` cleanly into its existing history, preserving old `7a424e7d` and producing **`b323621fa0dfed1098b20f0553415b32ccddc5c9`**. Pushed normally (no force). The PR remains two files/eight changed colour lines relative to main. Generated Human page matches the shared builder after the merge; all existing main content/hints/typography preserved. Eight current streak placements pass keyboard correct feedback/reflow, phone drawing inspected; both-course axe/viewport checks (320/1280 light/dark), site 88 pages/614 links and diff checks pass. Earlier before/after geometry/contrast and full simulation evidence remain recorded, not repeated as a new behaviour audit.
 
 Fresh #548 gates now queued: website `49785890392`, browser `49785890331`, bacteria `49785890402`. Only these/new-head results cover the sync; old green 7a424e7d runs do not. Leave unmerged pending them. #549 stays on the streak branch, with all source fixes preserved for later integration. #761 browser remains in progress; #764 website succeeded/browser queued. Calvin source and test changes remain committed in their own draft, not folded into the microbiology stack.
+
+
+### Antibody assessment — current-context review, no product change
+
+**Source/context:** `FIGS.antibodyFig`, `public/alevel/index.html`, authored `a2/humoral` label question, lesson hash `/alevel/#lesson-a2-humoral`. One shared source reviewed once. Learner must distinguish binding tips, variable/constant regions, heavy/light chains and disulfide links from the visible four-chain Y model. Correct pairings remain assessed; no answer cues added. Cross-checked four-chain organisation against AQA 7402 section 3.2.4; schematic is not a molecular-scale depiction.
+
+**Status: Deferred, P1** for the existing filled phone layout. Current initial drawing separates both arms, two stem chains and short cross-links, but the correctly filled antigen-binding-site label obscures the left tip at 320px. The #525 accessible numbered feedback list mitigates answer identification; it does not restore visibility of the hidden structure. Repositioning labels requires a coordinated initial/partial/correct/incorrect layout check, preserving assessment demand. No cosmetic drawing change made merely to claim progress.
+
+Eight actual question placements (320/390/768/1280 × light/dark) pass keyboard assignment, correct checking, six feedback-list entries and page reflow. Inspected initial and correctly filled 320px light renders and initial 1280px dark render with question/instructions visible. Used the normal renderer's existing test-only queue seam at main snapshot `f45bef49`; not a full random lesson-entry/return journey. Native zoom, dedicated CVD, measured contrast, incorrect/reveal states and manual screen-reader output not newly verified.
+
+**Additional P2 Deferred:** the disulfide leader ends between the two stem cross-links, at the right chain edge. Source geometry corroborates the rendered ambiguity. A five-unit endpoint adjustment could meet the lower link, but its contrast while crossing the heavy chain also needs inspection; do not automatically move scientifically meaningful objects or treat a geometric hit test as sufficient. Review together with the obstructed-label layout rather than introduce an unverified micro-fix. **GIF: no** for this identification task; motion would not resolve the label/leader defects. Broader generated/exam reuses remain to trace. Reference: existing #480 drawing/#525 feedback; no new product PR.
