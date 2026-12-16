@@ -13,13 +13,13 @@ export const bigPictureAnswers = {
   "states-of-matter": "The energy the ice takes in is used to overcome the attractions between its particles. It does not make them move faster, so the temperature stays the same until the ice has melted.",
   "atoms-and-compounds": "Pure water is one substance. Every group of atoms in it is the same compound. Air is several different substances mixed together, so it is always a mixture.",
   "forces": "The chair or floor pushes up on you as hard as gravity pulls you down. The forces are balanced, so the resultant force is zero and your movement does not change.",
-  "the-body": "Oxygen passes from the air sacs in your lungs into the blood by diffusion. The blood carries it to the muscle cells in your feet, which use it in aerobic respiration.",
+  "the-body": "Oxygen passes from the air sacs in your lungs into the blood by diffusion. The blood carries it to cells all around your body, which use it in aerobic respiration.",
   "energy-transfers": "The lamp transfers energy by light, which is useful, and by heating. The energy transferred by heating warms the lamp and spreads into the surroundings.",
   "reproduction": "Pollen is moved to a stigma. This is pollination. Then the nuclei of a male and a female sex cell join inside an ovule. This is fertilisation, and the ovule can form a seed.",
   "acids-and-alkalis": "Toothpaste is a weak alkali. It neutralises acid on your teeth, which raises the pH towards 7.",
   "chemical-reactions": "Heavier. Iron in the steel joins with oxygen from the air to make rust, so the rusty steel contains extra atoms. Mass is conserved. The extra mass came from the oxygen.",
   "light-and-sound": "Light travels much faster through air than sound does, so the light from the lightning reaches you first.",
-  "space": "Earth spins about once every 24 hours. It is night where you live when your side of Earth faces away from the Sun.",
+  "space": "The Sun stays where it is. Earth is always rotating on its axis, about once every 24 hours. It is night where you live when your side of Earth faces away from the Sun.",
   "health-and-lifestyle": "Digestion breaks the protein into smaller molecules. These are absorbed through the wall of the small intestine into the blood, which carries them to cells. Cells use them as building blocks for growth and repair.",
   "periodic-table": "Look at its group in the periodic table. Elements in the same group often have similar chemical properties, so an element is likely to react like the others in its group.",
   "separating-techniques": "Sand is insoluble, so it stays as solid grains that the filter paper traps. The salt has dissolved in the water, so it passes through with the water.",
@@ -36,19 +36,130 @@ export const bigPictureAnswers = {
 // Extra teaching a lesson needs so that it can answer its Big Picture Question.
 // "opening" steps come before the lesson's main model; "closing" steps come after its explanation.
 // Drafts for teacher review. See docs/big-picture-question-standard.md.
-// Pilot: the model answer split into separate points for point-by-point self-review.
-// Each point is one claim the lesson has taught. Drafts for teacher review.
+// The model answer split into separate points for point-by-point self-review at
+// "Back to the big question". Each point is one claim the lesson has taught.
+// Reviewed by the site owner on 16 December 2026.
 export const bigPicturePoints = {
+  "fair-tests": [
+    "Change one thing on purpose.",
+    "Measure one result.",
+    "Keep everything else that could affect the result the same.",
+    "Repeat to check that the readings are similar."
+  ],
+  "states-of-matter": [
+    "The ice is still taking in energy while it melts.",
+    "The energy is used to overcome the attractions between the particles.",
+    "The energy does not make the particles move faster, so the temperature stays the same."
+  ],
+  "atoms-and-compounds": [
+    "Pure means one substance only.",
+    "Pure water is one substance. It is a compound.",
+    "Air is several different substances mixed together."
+  ],
   forces: [
     "The chair or floor pushes up on you. This push is the reaction force.",
     "The push up is the same size as the pull of gravity down.",
     "The forces are balanced, so the resultant force is zero and your movement does not change."
   ],
+  "the-body": [
+    "Oxygen passes from the air sacs in the lungs into the blood.",
+    "It moves into the blood by diffusion.",
+    "The blood carries the oxygen to cells all around your body."
+  ],
+  "energy-transfers": [
+    "The lamp transfers energy by light. This is the useful transfer.",
+    "The lamp also transfers energy by heating.",
+    "The energy transferred by heating warms the lamp and spreads into the surroundings."
+  ],
+  reproduction: [
+    "Pollen is moved to a stigma. This is pollination.",
+    "The nuclei of a male and a female sex cell join. This is fertilisation.",
+    "Fertilisation happens inside an ovule, and the ovule can form a seed."
+  ],
+  "acids-and-alkalis": [
+    "Toothpaste is a weak alkali.",
+    "It neutralises the acid on your teeth.",
+    "This raises the pH towards 7."
+  ],
   "chemical-reactions": [
     "The steel gets heavier.",
     "Iron in the steel joins with oxygen from the air to make rust.",
     "The extra mass comes from the oxygen. Mass is conserved."
+  ],
+  "light-and-sound": [
+    "The light and the sound come from the same lightning strike.",
+    "Light travels much faster through air than sound does.",
+    "So the light reaches you first."
+  ],
+  space: [
+    "The Sun stays where it is.",
+    "Earth is always rotating on its axis, about once every 24 hours.",
+    "It is night where you live when your side of Earth faces away from the Sun."
+  ],
+  "health-and-lifestyle": [
+    "Digestion breaks the protein into smaller molecules.",
+    "These are absorbed through the wall of the small intestine into the blood.",
+    "The blood carries them to cells.",
+    "Cells use them as building blocks for growth and repair."
+  ],
+  "periodic-table": [
+    "Look at the element’s group in the periodic table.",
+    "Elements in the same group often have similar chemical properties.",
+    "So an element is likely to react like the others in its group."
+  ],
+  "separating-techniques": [
+    "Sand is insoluble, so it stays as solid grains.",
+    "The filter paper traps the grains of sand.",
+    "The salt has dissolved in the water, so it passes through with the water."
+  ],
+  "work-done": [
+    "A push transfers energy when it moves an object.",
+    "The object moves in the direction of the push.",
+    "The energy transferred is the work done, which is force multiplied by distance."
+  ],
+  respiration: [
+    "The cells of a seed need energy to grow.",
+    "They use oxygen in aerobic respiration to transfer that energy.",
+    "Respiration happens in cells, so leaves are not needed for it."
+  ],
+  "earth-structure": [
+    "Often, yes. The grains or crystals are clues.",
+    "Grains pressed and cemented together point to sedimentary rock.",
+    "Crystals that grew as molten rock cooled point to igneous rock.",
+    "Layers alone can mislead."
+  ],
+  photosynthesis: [
+    "A plant makes its own food.",
+    "It makes glucose from carbon dioxide and water.",
+    "This is photosynthesis. It uses energy transferred by light."
+  ],
+  electricity: [
+    "A current is a flow of charge.",
+    "A cell drives the current around a complete circuit.",
+    "A gap anywhere in a single loop stops the current."
+  ],
+  metals: [
+    "No. Some metals are more reactive than others.",
+    "A more reactive metal can displace a less reactive metal from its compound in solution.",
+    "For example, iron displaces copper from copper sulfate solution."
+  ],
+  "journey-speed": [
+    "Yes.",
+    "Average speed is distance divided by time.",
+    "A shorter journey is faster if it takes much less time."
+  ],
+  "balanced-moments": [
+    "The lighter pupil sits further from the pivot.",
+    "A moment is force multiplied by distance from the pivot.",
+    "The seesaw balances when the two moments are equal."
   ]
+};
+
+// The same for the three hand-built KS3 pages, which load ks3-big-question-pages.js.
+export const handBuiltBigQuestions = {
+  cells: { points: ["Cells have different shapes.", "The leaf cell and the cheek cell both have a cell membrane, cytoplasm and a nucleus.", "The leaf cell also has a cell wall, chloroplasts and a large vacuole."] },
+  particles: { points: ["Pushing the pump squeezes the gas into a smaller space.", "The particles hit the walls more often.", "The pressure rises and pushes back harder on the pump."] },
+  adaptation: { points: ["On dark bark, birds spot pale insects more easily.", "So more dark insects survive.", "They leave more offspring, which inherit the dark colour.", "Over generations, dark insects become more common in the population."] }
 };
 
 export const bigPictureSteps = {
@@ -167,11 +278,11 @@ export const curriculum = {
       ],
       "A crate is moving to the right. You push right with 70 N and friction acts left with 30 N. Give the overall force and describe the effect on the crate.",
       "The overall force is 40 N to the right. The crate speeds up because the overall force acts in the direction it is moving."),
-    lesson("the-body", "The Body", "How does oxygen from one breath reach the muscles in your feet?",
+    lesson("the-body", "The Body", "How does oxygen from one breath reach all the cells in your body?",
       { type: "flow", caption: "Follow oxygen through the body", panels: ["Air in the lungs", "Blood", "Muscle cells"] },
       "Follow the arrows from the lungs to a muscle.",
       ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion]. In diffusion, particles spread from where they are more concentrated (crowded) to where they are less concentrated. The air in the air sacs has more oxygen than the blood arriving at the lungs.",
-       "The blood carries oxygen to muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity."],
+       "The blood carries oxygen to cells all around the body, such as muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity."],
       [
         check("Where does oxygen enter the blood?", "At the air sacs in the lungs", "Oxygen diffuses from air in the air sacs into the blood nearby.", [
           ["Inside the heart", "The heart pumps blood. Oxygen enters the blood at the lungs."],
@@ -184,7 +295,7 @@ export const curriculum = {
       ],
       "Why do breathing and heart rate rise during a run? Use the idea of oxygen supply.",
       "Working muscles need more oxygen for aerobic respiration. Faster breathing helps bring in more oxygen and a faster heartbeat helps carry it to muscles more quickly."),
-    lesson("energy-transfers", "Energy", "Why does a lamp get warm when its job is to give light?",
+    lesson("energy-transfers", "Energy", "Why do lamps warm up when they light up?",
       { type: "bars", caption: "Energy transferred by a lamp in one second", max: 10, bars: [["By light", 3, "J"], ["By heating", 7, "J"]] },
       "Compare the two bars. Then add the two values.",
       ["The lamp transfers energy to the surroundings by light and by heating. An [energy transfer] is useful if it helps with the job. Light is useful for lighting a room.",
@@ -269,7 +380,7 @@ export const curriculum = {
       ],
       "Two fireworks burst at different distances. The light arrives almost at once for both. Which is likely to have the longer wait before you hear it, and why?",
       "The more distant firework. Its sound has further to travel at the speed of sound, so the delay is longer."),
-    lesson("space", "Space", "If the Sun is still shining, why is it night where you live?",
+    lesson("space", "Space", "If the Sun is always shining, where does it go at night time?",
       { type: "earth", caption: "Light from the Sun illuminates one side of Earth", panels: ["Day", "Night"] },
       "The dot marks one place on Earth. Press “Turn Earth a quarter turn” and watch the dot.",
       ["Earth's [rotation] is its *spin* about an [axis], roughly once every 24 hours. When your location faces the Sun, it is daytime there.",
@@ -341,7 +452,7 @@ export const curriculum = {
       "Rubidium is likely to be reactive. It belongs to the same group as lithium, sodium, and potassium, which are reactive metals."),
     { unit: "Motion and Pressure", title: "Why is a blocked bicycle pump harder to push?", href: "/ks3/particles/" },
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
-    lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
+    lesson("separating-techniques", "Separating Techniques", "How can a filter stop sand but let salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
       "Follow the sand and the salt water through the filter.",
       ["In a salt [solution], salt has dissolved in water. Sand remains as solid grains. Examine where both substances go in the diagram.",
