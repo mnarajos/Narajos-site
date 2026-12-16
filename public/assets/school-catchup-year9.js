@@ -1,7 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, exchangeSurface } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
-import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
 
 // A lesson animation placed after the written explanation of its section.
 const animationFigure = name => () => {
@@ -175,12 +175,30 @@ export const year9 = {
       ["Bloodstream", "Blood carries oxygen via the heart to muscle capillaries"],
       ["Muscle capillaries", "Oxygen diffuses from blood into muscle cells"]]],
     [
-      q("Where does oxygen first enter the blood in this sequence?", "Across the barrier at an air sac", "Oxygen diffuses from air in an alveolus to blood in nearby capillaries.", "Inside the heart", "Inside the muscle"),
-      guided("Think about the distance a molecule must move across the wall.",
-        q("Why do thin walls help?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
-      q("An exchange surface is damaged and becomes thicker. With other conditions unchanged, what is likely to happen?", "Oxygen diffuses across it more slowly.", "A thicker barrier increases the diffusion distance.", "Oxygen diffuses faster because there is more wall.", "Oxygen can only move by active transport.")
-    ],
-    q("A different organism has a gas exchange surface folded many times. How could folding help?", "It gives more surface area for diffusion.", "More area is available for gases to cross at the same time.", "It turns diffusion into respiration.", "It removes the need for a difference in concentration.")),
+      {...teach("What gas exchange is",
+        "Gas exchange is the movement of oxygen into the blood and carbon dioxide out of it by diffusion across an exchange surface. In the lungs this happens in millions of tiny air sacs called alveoli. Each alveolus is surrounded by capillaries.",
+        q("In the lungs, which way does oxygen diffuse across the wall of an alveolus?", "From the air in the alveolus into the blood", "The concentration of oxygen is higher in the alveolus than in the blood, so oxygen diffuses into the blood.", ["From the blood into the air in the alveolus", "Carbon dioxide moves in this direction. Oxygen moves into the blood."], ["It is pumped across by active transport", "Oxygen crosses by diffusion, which does not need energy from the cell."])),
+        after: animationFigure("gas-exchange-alveolus")},
+      {...teach("Why a large surface area helps",
+        "A large surface area gives more places for gases to cross at the same time. The millions of alveoli give the lungs a very large surface area, so more oxygen can diffuse into the blood every second.",
+        q("Two exchange surfaces are the same overall width. How could the folds on B affect exchange?", "More oxygen can cross in the same time.", "Folding increases the total surface area available for diffusion, with other conditions unchanged.", ["Each oxygen molecule has to travel through thicker walls.", "Folds add surface. The walls can still be equally thin."], ["Diffusion no longer needs a concentration difference.", "Folding changes the area. Net diffusion still depends on a concentration difference."])),
+        after: figures(smallerAirSpaces, exchangeSurface)},
+      {...teach("Why thin walls help",
+        "The walls of the alveoli and of the capillaries are very thin. This gives a short diffusion distance, so oxygen crosses into the blood faster. Look at what happens when the barrier is made thicker.",
+        q("Why do thin walls help gas exchange?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
+        after: () => year9Visual("gas-exchange")},
+      {...teach("Why blood flow and breathing help",
+        "Diffusion is faster when there is a bigger difference in concentration. Breathing keeps the concentration of oxygen in the alveolus high. A good blood supply carries oxygen away, so the concentration in the blood stays lower.",
+        q("Why does a good blood supply help gas exchange?", "It carries oxygen away, so a concentration difference is maintained.", "A steep concentration difference makes diffusion faster.", "It makes the walls of the alveoli thicker.", "It means oxygen no longer needs to diffuse.")),
+        after: maintainedGradient},
+      {...teach("Put it together",
+        "To explain a change in gas exchange, name the feature that changed: surface area, thickness of the wall, or the concentration difference. Then say how that changes the distance or the number of places oxygen can cross.",
+        q("An exchange surface is damaged and becomes thicker. With other conditions unchanged, what is likely to happen?", "Oxygen diffuses across it more slowly.", "A thicker barrier increases the diffusion distance.", "Oxygen diffuses faster because there is more wall.", "Oxygen can only move by active transport.")),
+        worked: {title: "Explain why a thin wall helps", lines: [
+          "Start with structure: the air-sac and capillary walls form a thin barrier.",
+          "Link it to diffusion: oxygen travels a shorter distance into the blood.",
+          "With the same surface area and concentration difference, oxygen enters the blood faster."], visual: () => year9Visual("gas-exchange")}}
+    ]),
 
   enzymes: lesson("B2", "Enzymes and temperature",
     "How does temperature affect enzyme activity?",
@@ -267,6 +285,8 @@ year9.enzymes.streamlined = true;
 year9.enzymes.sectioned = true;
 year9.osmosis.streamlined = true;
 year9.osmosis.sectioned = true;
+year9["gas-exchange"].streamlined = true;
+year9["gas-exchange"].sectioned = true;
 // The worked example shows the whole temperature range again, beside its three lines.
 year9.enzymes.steps[7].worked.visual = enzymeRateGraph;
 

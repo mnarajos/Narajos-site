@@ -47,10 +47,12 @@ export const seniorHints = {
     "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage."
   ], retry: "Divide the useful energy by the energy supplied: 24 ÷ 60."},
   "gas-exchange": {steps: [
-    "Follow the arrows in the order the oxygen moves. Where does it first cross a barrier into the blood?",
+    "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
     "A folded surface has more places for molecules to cross. What does that do to the amount crossing each second?",
+    "A thin wall is a short distance for each oxygen molecule to travel. What does that do to the rate?",
+    "Diffusion is faster when the difference in concentration is bigger. What does blood flow do to the oxygen concentration in the blood?",
     "A thicker wall means a longer distance for each oxygen molecule to travel. What does that do to the rate?"
-  ], retry: "A thicker layer is a longer distance. What does that do to how fast oxygen diffuses across?"},
+  ]},
   enzymes: {steps: [
     "Enzymes are made from the same kind of molecule as muscle and hair. Which food group is that?",
     "The substrate fits the part of the enzyme that has a matching shape. What is that part called?",

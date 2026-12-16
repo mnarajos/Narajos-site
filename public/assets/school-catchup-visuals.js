@@ -191,9 +191,8 @@ function efficiencyNote() {
     "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is 4 ÷ 10 = 0.4, or 40%.");
 }
 
-function maintainedGradient() {
-  const host = node("div");
-  host.append(picture("Keeping oxygen moving into blood", diagram(
+export function maintainedGradient() {
+  return picture("Keeping oxygen moving into blood", diagram(
     "Air in an air sac has more oxygen than incoming blood. Ventilation refreshes the air and blood flow carries oxygen away. A net oxygen arrow points across the wall into the blood.", `
     <rect x="24" y="34" width="272" height="61" rx="7" fill="#e6f3fa" stroke="${teal}" stroke-width="2"/>
     <rect x="24" y="100" width="272" height="48" rx="7" fill="#f8e2de" stroke="${rust}" stroke-width="2"/>
@@ -202,15 +201,17 @@ function maintainedGradient() {
     ${arrow(160,74,160,118,blue,3)}${arrow(195,124,270,124,rust,2.5)}
     ${text(160,22,"Air refreshed by breathing",blue,16)}${text(160,168,"Blood flows away",rust,16)}
     ${text(80,88,"More oxygen",ink,16)}${text(80,141,"Less oxygen",ink,16)}`,320,180),
-    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present."));
-  host.append(picture("Many small air spaces", diagram(
+    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present.");
+}
+
+export function smallerAirSpaces() {
+  return picture("Many small air spaces", diagram(
     "A model compares one spherical air space with four smaller spherical air spaces of the same total volume. The four small spheres have a greater total surface area.", `
     ${circle(70,90,39.685,"#e6f3fa",teal,2)}
     ${[[190,62],[244,62],[190,116],[244,116]].map(([x,y])=>circle(x,y,25,"#e6f3fa",teal,2)).join("")}
     ${text(70,29,"One space",ink,17)}${text(217,24,"Four smaller",ink,17)}
     ${text(160,160,"Same total volume",ink,17)}${text(160,181,"in this model",ink,17)}`,320,200),
-    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres."));
-  return host;
+    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres.");
 }
 
 export function year9OpeningSupplement(id) {
@@ -231,7 +232,7 @@ export function year9OpeningSupplement(id) {
     return photo("potassium-water", "Potassium reacting with water",
       "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
-  return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
+  return id === "energy-transfer" ? efficiencyNote() : null;
 }
 
 function gasExchange() {

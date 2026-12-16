@@ -29,7 +29,7 @@ function readings(caption, headers, ...data) {
   });
 }
 
-function exchangeSurface() {
+export function exchangeSurface() {
   const bottom = [82, 136, 190, 244].map(x => `<path d="M${x-21} 121v-50q0-18 21-18t21 18v50" fill="#e3f3f6" stroke="${teal}" stroke-width="2"/>`).join("");
   return picture("Two exchange surfaces of the same overall width", diagram(
     "Surface A is flat. Surface B has four folds in the same overall width. Both are shown from the side.", `
@@ -215,23 +215,6 @@ const scaffolds = {
       guide: "Put 60 J on top and 150 J underneath. Convert the decimal to a percentage."},
     {clue: "Find the part of the input that was useful. Use useful output divided by the whole input.", hint: "Calculate 70 ÷ 200 and multiply by 100."}
   ],
-  "gas-exchange": [
-    {worked: worked("Explain why a thin wall helps", "Start with structure: the air-sac and capillary walls form a thin barrier.",
-      "Link it to diffusion: oxygen travels a shorter distance into the blood.",
-      "With the same surface area and concentration difference, oxygen enters the blood faster."),
-      reference: reference("Air sac and blood vessel", () => {
-        const figure = airSac();
-        figure.querySelector("figcaption span")?.remove();
-        return figure;
-      })},
-    {...q("Two exchange surfaces are the same overall width. How could the folds on B affect exchange?", "More oxygen can cross in the same time.",
-      "Folding increases the total surface area available for diffusion, with other conditions unchanged.",
-      ["Each oxygen molecule has to travel through thicker walls.", "Folds add surface. The walls can still be equally thin."],
-      ["Diffusion no longer needs a concentration difference.", "Folding changes the area. Net diffusion still depends on a concentration difference."]),
-      guide: "Imagine tracing along each surface. Which offers more places for oxygen to cross?",
-      reference: reference("Flat and folded surfaces", exchangeSurface)},
-    {clue: "Identify what changed in the structure, then say how that affects the distance oxygen must travel.", hint: "Oxygen must cross a longer path through the thicker barrier."}
-  ],
   "ionic-conduction": [
     {worked: worked("Check charge, then movement", "A solid salt still has positive and negative ions. They vibrate in fixed positions.",
       "Melting frees the ions to move through the liquid. When a salt dissolves, its separated ions can move through the solution.",
@@ -269,10 +252,6 @@ export function applyYear9Scaffolds(lessons) {
     "The proton number is unchanged. Two extra electrons give a net negative charge of −2.",
     ["It becomes an oxygen ion with charge +2.", "Each added electron contributes a negative charge."],
     ["It becomes a different element.", "Changing protons would change the element. This change affects only electrons."]);
-  lessons["gas-exchange"].retry = q("A thin layer builds up across a fish’s gill surface. The area stays the same. How could this affect oxygen uptake?",
-    "Oxygen diffuses more slowly because it crosses a longer distance.", "Increasing the thickness increases the diffusion distance, with other conditions unchanged.",
-    ["Oxygen diffuses faster because the layer makes the barrier thicker.", "A thicker barrier increases the distance oxygen must travel."],
-    ["Oxygen must move by active transport.", "Oxygen still diffuses across the barrier when there is a concentration difference."]);
   for (const [id, additions] of Object.entries(scaffolds)) {
     lessons[id].steps = lessons[id].steps.map((step, index) => ({...step, ...additions[index]}));
   }
@@ -284,6 +263,5 @@ export function applyYear9Scaffolds(lessons) {
   }
   lessons["periodic-table"].steps[0].worked.visual = groupOneExamples;
   lessons["ionic-conduction"].steps[0].worked.visual = dissolvedIons;
-  lessons["gas-exchange"].steps[0].worked.visual = () => year9Visual("gas-exchange");
   lessons["energy-transfer"].steps[1].worked.visual = efficiencyExample;
 }
