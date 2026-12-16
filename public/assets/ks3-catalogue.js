@@ -64,6 +64,19 @@ for (const list of document.querySelectorAll("[data-ks3-year]")) {
   for (const topic of topicsForYear(year)) list.append(topicItem(topic));
 }
 
+const finderHost = document.querySelector("[data-ks3-year]") && document.getElementById("main");
+if (finderHost && window.NarajosTopicFinder) {
+  const entries = ["7", "8"].flatMap(year => topicsForYear(year).map(topic => {
+    const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
+    url.searchParams.set("guided", "1");
+    return {key: year + "." + (topic.id || topic.href), group: year, groups: [year], title: activityName(topic),
+      context: "Year " + year + (topic.title ? " · " + topic.title : ""), keywords: String(topic.id || "").replaceAll("-", " "),
+      actions: [["Learn", url.pathname + url.search]]};
+  }));
+  finderHost.insertAdjacentHTML("afterbegin", window.NarajosTopicFinder.markup);
+  window.NarajosTopicFinder.mount(finderHost, {groups: [{id: "7", label: "Year 7"}, {id: "8", label: "Year 8"}], entries});
+}
+
 function openLinkedYear() {
   const match = /^#year-(7|8)$/.exec(location.hash);
   if (match) document.querySelector(`[data-ks3-year="${match[1]}"]`)?.closest("details")?.setAttribute("open", "");
