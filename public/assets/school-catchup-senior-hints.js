@@ -51,10 +51,15 @@ export const seniorHints = {
     "A thicker wall means a longer distance for each oxygen molecule to travel. What does that do to the rate?"
   ], retry: "A thicker layer is a longer distance. What does that do to how fast oxygen diffuses across?"},
   enzymes: {steps: [
-    "A substrate fits the part of the enzyme that is shaped to hold it. What is that part called?",
-    "The active site is unchanged. Think about what gentle warming does to how fast the particles move.",
-    "Heat can change the shape of the active site. Does cooling put the original shape back?"
-  ], retry: "Think about whether the substrate can still fit once the active site has a different shape."},
+    "Enzymes are made from the same kind of molecule as muscle and hair. Which food group is that?",
+    "The substrate fits the part of the enzyme that has a matching shape. What is that part called?",
+    "Only a substrate with a complementary shape can fit the active site. Is the shape of protein the same as the shape of starch?",
+    "The active site is unchanged. Think about what a higher temperature does to the kinetic energy of the particles.",
+    "A temperature above the optimum can change the shape of the active site. Can the substrate still fit?",
+    "A temperature above the optimum can change the shape of the active site. Does cooling put the original shape back?",
+    "Find the highest point of the curve, then read straight down to the temperature axis.",
+    "Think about whether the substrate can still fit once the active site has a different shape."
+  ]},
   "ionic-conduction": {steps: [
     "A current is a flow of charge. Which particles in molten sodium chloride carry charge?",
     "Compare the ions in the solid and the molten salt. What can the ions do in each state?",
