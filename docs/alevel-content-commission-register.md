@@ -555,6 +555,17 @@ example is distinct from arterial pressure receptors. Pulse measures the
 response, with neither sympathetic nor parasympathetic activity directly
 observed. Assignment duration and student outcomes remain unmeasured.
 
+### Second messenger model · AQA 3.6.4.2
+
+The lesson has two teaching figures and Revise checks on membrane binding,
+adenylate cyclase, cyclic AMP and glycogenolysis. The topic's existing
+blood-glucose workbook covers the linked reasoning in questions 4–6:
+explain the pathway, interpret what bypassing one step shows and propose
+a control or measurement. The [signalling section](../public/alevel/independent-practice/glucose-evidence/index.html#liver)
+is now accessible directly from Learn and returns to the lesson. This reuse
+adds access to an existing independent application. A dedicated progressive
+Challenge sequence for this lesson remains unverified.
+
 ## Required practicals: existing provision and next check
 
 Practical-level source triage, not a complete browser or assessment audit.

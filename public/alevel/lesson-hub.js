@@ -28,6 +28,7 @@
   productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{exam:ex("calvin","Follow the Calvin cycle")}
  },a6:{
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
+  secondmsg:{practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},

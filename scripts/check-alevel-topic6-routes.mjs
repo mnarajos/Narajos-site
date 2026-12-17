@@ -92,6 +92,19 @@ try {
 
   for (const width of [375,1280]) {
     const p = await openPage(width);
+    await p.goto(course+'#catchup-a6-secondmsg');
+    const assignment='independent-practice/glucose-evidence/#liver';
+    await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
+    await p.waitForURL(course+assignment);
+    const signalling=p.locator('section[aria-labelledby="liver"]');
+    const review=signalling.getByLabel('Review answer to question 5',{exact:true});
+    assert.equal(await review.evaluate(node=>node.parentElement.open),false);
+    await review.press('Enter');
+    assert(await review.evaluate(node=>node.parentElement.open));
+    assert.match(await signalling.innerText(),/do not prove.*blocks the glucagon receptor/i);
+    await signalling.getByRole('link',{name:'The second messenger model',exact:true}).press('Enter');
+    await p.waitForURL(course+'#catchup-a6-secondmsg');
+
     const inverse = p.getByRole('link',{name:'Reteach: finding the stock volume', exact:true});
     await findQuestion(p, 'glucal', inverse);
     const legend = p.locator('#qf legend'), input = p.locator('#numin'), feedback = p.locator('#fb');
