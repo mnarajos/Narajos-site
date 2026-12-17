@@ -1272,3 +1272,32 @@ cross-page storage mechanism is introduced. Direct model entry retains its Topic
 return. This is access to existing application, not evidence that the muscle
 Independent Practice requirement is complete. The larger same-tab save limitation
 remains separate work and must not be disguised as a solved return journey.
+
+### Route inventory checkpoint · 17 December 2026
+
+Current-main baseline `022809d7`, including #844, #846 and #848. The browser
+evaluated the course's own subtopic, Learn and Challenge routing functions.
+The counts exclude dedicated passage and Exam Skills entries and explicit
+mixed-practice labels. Some topic-wide activities still have standard lesson
+metadata and appear in the counts.
+
+| Topic | Mapped rows | Learn destination recorded | Direct Challenge advertised |
+| --- | ---: | ---: | ---: |
+| 1 | 14 | 14 | 5 |
+| 2 | 17 | 17 | 7 |
+| 3 | 20 | 20 | 5 |
+| 4 | 18 | 18 | 5 |
+| 5 | 19 | 19 | 9 |
+| 6 | 25 | 25 | 4 |
+| 7 | 19 | 19 | 7 |
+| 8 | 11 | 11 | 2 |
+
+This is an access inventory. It does not establish the depth of Learn, the
+quality of the challenge, or completion of the objective audit. Development
+labels can coexist with relevant existing material. For example, co-transport
+has a passage and Independent Practice, summation has the flytrap passage, and
+the RP2 practical route itself offers Challenge. The muscle model contains six
+maintained Challenge questions even when the theory page advertises its own
+Challenge as in development. This PR addresses that access case. Topic 8's
+transcription-factor Learn lesson already links the regulation Exam Skill;
+those tasks should be mapped to their intended objectives before adding more.
