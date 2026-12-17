@@ -21,6 +21,9 @@ active. Use this release record alongside the earlier objective entries.
 | Other A-level releases | Live xylem/phloem (#844), selection/speciation (#846) and osmosis (#848) Challenge entrances opened their intended tasks at both widths. The osmosis interpolation accepted 0.34 mol dm⁻³. #859 qualified the inference, merged as `b4edda51` and passed live keyboard and written feedback checks at both widths. |
 | Enzyme reasoning support | #826 merged as `c1a30238`; both focused suites and all 14 final checks passed. The live high-temperature question's Hint, selection through Reteach and correct completion passed at 320/1280 CSS pixels. Later items were checked locally; the published source contains their updated prompts. |
 | Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
+| RP12 evidence access | #868 merged as `e2bebb56` after all 13 checks passed. Live transect questions, saved response and review, two model links and Revise verified at 320/1280 CSS pixels. |
+| Topic 5 ecology | #864 merged as `bd81e4dc` after all 14 checks passed. Restored farming design and nitrogen tracer bookmarks, response recovery and the revised productivity feedback passed in production at both widths. |
+| HIV, IAA and transects | #861 merged as `7ea617c0` after all 14 checks passed. Default Challenge entrance and previous design bookmarks worked in production at both widths, with written review and draft recovery. The RP12 entrance also passed after the merge. |
 
 **Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
 to RP12 against production at 390 CSS pixels. All 36 URLs returned their
@@ -48,10 +51,38 @@ practical competence were not measured.
 
 | Remaining decision | Evidence and current action |
 | --- | --- |
-| Open existing practical application | #868 connects RP12 Challenge to the three maintained transect evidence tasks while preserving both models and the separate assignment. Local browser and site checks passed. RP1 has inhibition interpretation and a separate endpoint/initial-rate assignment. RP10 already has a five-task Apply sequence. Both have locally verified access changes, queued behind #868 to avoid overlapping practical routing edits. |
-| RP8 and RP9 application depth | RP8 teaches DCPIP with suitable controls and an existing short application. Its former `photo-dcpip` theory task link opens a different question. A local RP8 Challenge addresses the missing progression using a simulated dataset, a background-effect comparison and follow-up design. RP9 already teaches yeast endpoints, bounds a reading and compares rates. Its Apply sequence mostly transfers to gas measurement, so a named-variable evidence comparison remains an objective to verify before extending it. Sufficient separate book-work coverage and timing are unverified. |
-| Topic 6 and adjacent Challenge work | #703 opens the existing muscle model tasks directly. A standalone muscle assignment and its duration remain unverified. #861 expands three lesson-specific sequences and its latest head retains existing HIV, IAA and transect task bookmarks and draft keys. |
+| Open existing practical application | RP1 has inhibition interpretation and a separate endpoint/initial-rate assignment. RP10 already has a five-task Apply sequence. Both have locally verified access changes, queued after the open RP8 change to avoid overlapping practical routing edits. |
+| RP8 and RP9 application depth | RP8 teaches DCPIP with suitable controls and an existing short application. Its former `photo-dcpip` theory task link opens a different question. #874 adds a simulated dataset, a background-effect comparison and follow-up design. Its hosted Hint timer test was corrected and the final head is in CI. RP9’s gas-measurement Apply remains useful. A local yeast Challenge adds evidence for a named-variable comparison and a recorded observation limit. Sufficient separate book-work coverage and timing remain unverified. |
+| Topic 6 access | #703 opens the existing muscle model tasks directly. Its Chromium job reached the 45-minute limit. #876 moves a 19-test block into a parallel Chromium job and retains it in the release gate. A standalone muscle assignment and its duration remain unverified. |
 | Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
+
+## Current course route inventory · 17 December 2026
+
+Baseline `7ea617c0`. The course’s own lesson classification identified
+143 rows across Topics 1–8 after excluding dedicated exam technique and
+explicit practice rows. All 143 Learn destinations and all 48 advertised
+Challenge destinations rendered in a local browser at 320 CSS pixels, with
+no development notices or whole-page overflow in the inspected views.
+External font requests were disabled for this inventory.
+
+| Topic | Learn destinations rendered | Challenge destinations rendered | Rows linking Independent Practice from Learn or Challenge |
+| --- | ---: | ---: | ---: |
+| 1 | 14 | 5 | 5 |
+| 2 | 17 | 7 | 7 |
+| 3 | 20 | 5 | 4 |
+| 4 | 18 | 5 | 6 |
+| 5 | 19 | 9 | 9 |
+| 6 | 25 | 6 | 7 |
+| 7 | 19 | 7 | 11 |
+| 8 | 11 | 4 | 3 |
+
+The same assignment can serve several rows, and related practice can sit
+elsewhere on the site. These findings establish access. Teaching depth,
+assignment suitability and objective-level assessment remain separate checks.
+Prioritise the verified practical gaps first. Next, check the intended
+application and practice on the Topic 3 gas exchange and circulation routes
+and the outstanding Topic 8 regulation and genome objectives against existing
+passages and assignments before adding another resource.
 
 ## Topics 1–8 resumption · 17 December 2026
 
