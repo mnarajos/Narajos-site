@@ -55,6 +55,8 @@ The F171 palliative-care and dialysis corrections in #763 are live. Both questio
 
 After #966 and #969 the combined written-response walkthrough passed. It exercises every authored question, including the additional F170 grip and F174 assimilation responses, and checks saved answers. A refreshed coursework comparison found 25 sections with a tagged teaching input but no section-level ledger link (10 F172, 4 F173, 8 F174, 3 F175). #976 then mapped three F172 §2.3.2 statements to the existing inheritance lesson. Chromium loaded its live karyotype image and confirmed the trisomy 21, 47,XXY and 45,X examples. Independent transfer to an unfamiliar image remains open.
 
+The rehearsal through #985 contains 115 registered Learn lessons across the school units (48 F170, 32 F171, 7 F172, 9 F173, 11 F174 and 8 F175). All appear once on their unit pages. The separately rendered kidney-transplant diagram brings the proposed total to 116 destinations. Production last verified 90. #978 adds independent interpretation of inherited predisposition, #985 compares energy surplus with PKU, and #966 now uses the HFEA clinic guide to distinguish embryos from transfer procedures. #946 maps the existing case-control, cohort and confounding teaching. With the new F175 HFEA-data row, the combined curriculum check passed for 819 rows. Individual releases still require hosted checks and production checks.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
