@@ -56,6 +56,41 @@ export async function checkPlantTransportPilot(browser, base) {
       assert.equal(await host.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1, id);
       if (await host.locator(".osm-table-wrap").count()) assert(await host.locator(".osm-table-wrap").evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${id} table fits`);
     }
+    // Previously published aphid task URLs still lead to their own sequence.
+    await go("challenge", "challenge-tracer-a");
+    const tracerHeading = "Aphid stylets and labelled carbon · part a";
+    await host.getByRole("heading", { name: tracerHeading, exact: true }).waitFor();
+    assert.equal(await host.locator(".osm-eyebrow").innerText(), "Challenge · 1 of 5");
+    const tracerDraft = "Pressure in the sieve tube is higher than at the cut end.";
+    await host.getByRole("textbox").fill(tracerDraft);
+    await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    await page.clock.fastForward(10001);
+    await host.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
+    await host.locator(".osm-hints").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Explain pressure in phloem", exact: true }).waitFor();
+    await host.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: tracerHeading, exact: true }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), tracerDraft);
+    await host.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    assert.match(await host.locator(".osm-feedback").innerText(), /hydrostatic pressure.*higher.*open cut end/i);
+    await host.getByRole("link", { name: "Continue: Aphid stylets and labelled carbon · part b", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Aphid stylets and labelled carbon · part b", exact: true }).waitFor();
+    await host.getByRole("textbox").fill("10");
+    await host.getByRole("button", { name: "Check answer", exact: true }).press("Enter");
+    assert.match(await host.locator(".osm-feedback").innerText(), /10 cm h⁻¹/);
+    await page.reload();
+    await host.getByRole("heading", { name: "Aphid stylets and labelled carbon · part b", exact: true }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), "10");
+
+    await go("challenge", "challenge-ph-evaluate");
+    await host.getByRole("heading", { name: "Evaluate the claim", exact: true }).waitFor();
+    await host.getByRole("textbox").fill("The outflow supports local pressure above the cut end, but does not measure pressure elsewhere.");
+    await host.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    const phloemReview = await host.locator(".osm-feedback").innerText();
+    assert.match(phloemReview, /higher pressure inside the sieve tube than at the cut end/i);
+    assert.match(phloemReview, /do not measure a pressure difference from source to sink/i);
+    assert.doesNotMatch(phloemReview, /solutes moving in different directions/i);
+
     await go("challenge", "challenge-xy-evaluate");
     assert.equal(await host.locator("details.plant-contexts summary").innerText(), "Optional: more unfamiliar contexts about roots");
     assert.equal(await host.locator("details.plant-contexts a").count(), 5);
@@ -235,6 +270,12 @@ export async function checkPlantTransportPilot(browser, base) {
       }
       await table.evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("data-table") });
+      await capture.goto(`${app}#plant-transport?route=challenge&task=challenge-tracer-a`);
+      await host.getByRole("heading", { name: "Aphid stylets and labelled carbon · part a", exact: true }).waitFor();
+      assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: tracer context reflows`);
+      const tracerTable = host.getByRole("region", { name: "Scrollable illustrative data table" });
+      assert(await tracerTable.evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${label}: tracer columns fit`);
+      await capture.screenshot({ path: output("tracer-bookmark") });
     } finally { await capture.close(); }
   }
   console.log("Plant transport routes, calculations, self-review, support, continuity and viewports passed.");
