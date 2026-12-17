@@ -4,6 +4,11 @@
   const key = "f170/1.1.1.endosymbiosis";
   const lesson = {
     title: "Why do mitochondria have their own DNA?",
+    takeHome: [
+      "Most DNA in a human cell lies in the nucleus. A mitochondrion also has its own circular DNA.",
+      "Mitochondrial ribosomes resemble bacterial ribosomes, and mitochondria divide from existing mitochondria. Both observations support bacterial ancestry.",
+      "Many mitochondrial proteins are encoded in the nucleus and imported, so a mitochondrion depends on the cell."
+    ],
     revision: 1,
     practice: "1.1.1",
     goal: "Use similarities and differences between human cells, bacteria and mitochondria to explain the endosymbiotic theory.",
