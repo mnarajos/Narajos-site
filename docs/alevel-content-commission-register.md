@@ -19,6 +19,8 @@ active. Use this release record alongside the earlier objective entries.
 | Cancer evidence | #858 merged as `4cd65e09b`. Live Learn and Challenge verified with written review at both widths. Scoped axe check passed on the Challenge task. |
 | Workbook guidance | #832 merged as `d90bc30f`. The canonical teaching standard and checklist on main cover supplied notes, active recall, answer cues and scoped flashcard returns. |
 | Other A-level releases | Live xylem/phloem (#844), selection/speciation (#846) and osmosis (#848) Challenge entrances opened their intended tasks at both widths. The osmosis interpolation accepted 0.34 mol dm⁻³. #859 qualified the inference, merged as `b4edda51` and passed live keyboard and written feedback checks at both widths. |
+| Enzyme reasoning support | #826 merged as `c1a30238`; both focused suites and all 14 final checks passed. The live high-temperature question's Hint, selection through Reteach and correct completion passed at 320/1280 CSS pixels. Later items were checked locally; the published source contains their updated prompts. |
+| Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
 
 **Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
 to RP12 against production at 390 CSS pixels. All 36 URLs returned their
@@ -40,14 +42,16 @@ fonts loaded.
    enzyme-inhibition package and animal-behaviour theory each cover related
    objectives. Practical coverage needs its own evidence.
 
-**Still open:** #703 integrates direct access to six existing muscle-model
-Challenge tasks. #862 adds the locally verified receptor and heart-rate evidence
-sequences and assignment. The remaining objective audit includes Independent
-Practice suitability, practical Challenge mapping and Topic 8 regulation and
-genome work beyond the delivered stem-cell, cancer, probe and fingerprint
-packages. Production checks used viewport emulation and bypassed the execution
-proxy certificate error. Learner outcomes and hands-on practical competence
-were not measured.
+**Reconciled at `9692194c`.** Production checks used viewport emulation and
+bypassed the execution proxy certificate error. Learner outcomes and hands-on
+practical competence were not measured.
+
+| Remaining decision | Evidence and current action |
+| --- | --- |
+| Open existing practical application | #868 connects RP12 Challenge to the three maintained transect evidence tasks while preserving both models and the separate assignment. Local browser and site checks passed. RP1 has inhibition interpretation and a separate endpoint/initial-rate assignment. RP10 already has a five-task Apply sequence. Both have locally verified access changes, queued behind #868 to avoid overlapping practical routing edits. |
+| RP8 and RP9 application depth | RP8 teaches DCPIP with suitable controls and an existing short application. Its former `photo-dcpip` theory task link opens a different question. A local RP8 Challenge addresses the missing progression using a simulated dataset, a background-effect comparison and follow-up design. RP9 already teaches yeast endpoints, bounds a reading and compares rates. Its Apply sequence mostly transfers to gas measurement, so a named-variable evidence comparison remains an objective to verify before extending it. Sufficient separate book-work coverage and timing are unverified. |
+| Topic 6 and adjacent Challenge work | #703 opens the existing muscle model tasks directly. A standalone muscle assignment and its duration remain unverified. #861 expands three lesson-specific sequences and its latest head retains existing HIV, IAA and transect task bookmarks and draft keys. |
+| Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
 
 ## Topics 1–8 resumption · 17 December 2026
 
