@@ -6,10 +6,10 @@ Coordinator owns integration and production checks. The unit ledgers retain the 
 
 | Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
 | --- | ---: | ---: | --- |
-| F170 | 37 | 28 | #911 (mitochondrial ancestry) and #917 (heat balance and core temperature monitoring) are live. #933 compares glucose monitoring methods and the evidence needed for a low-glucose warning. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. |
+| F170 | 37 | 28 | #911 (mitochondrial ancestry) and #917 (heat balance and core temperature monitoring) are live. #933 compares glucose monitoring methods and the evidence needed for a low-glucose warning. #935 links hypo- and hyperglycaemia to symptoms and compares the longer-term implications of activity in type 1 and type 2 diabetes. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. |
 | F171 | 29 | 18 | #912 is live and develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. |
 | F172 Genetics | 4 | 21 | #910 is live. Students interpret chromosome number and structure from karyotype evidence. #932 compares the products and purposes of replication, transcription and translation. #918 teaches telomere protection and division history alongside DNA replication. |
-| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. #920 develops fluorescence labelling and interpretation of optical sections. #929 teaches erythrocyte counts from a grid volume, dilution and mean. |
+| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. #920 develops fluorescence labelling and interpretation of optical sections. #929 teaches erythrocyte counts from a grid volume, dilution and mean. #936 adds specimen mount choice, observation errors and handling hazards required by OCR section 2.1. |
 | F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 is live. Students compare energy rates per kilogram per hour and evaluate what the figures show about activity. #927 separates drawing glucose and amino acids from the area overview. |
 | F175 Reproduction | 5 | 16 | #909 is live and covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. #926 develops cycle timing and interpretation of a progesterone result in the existing lessons. |
 
@@ -29,9 +29,9 @@ Both F170 releases passed all 14 hosted PR checks. Production Chromium at 320 an
 
 | Priority | Owner | Section and review question |
 | --- | --- | --- |
-| 1 | F170 content | Review #924 and #933 alongside the existing glucose-tolerance lesson. Next inspect low versus high glucose effects and lifestyle implications in 3.1.2-r04/r05. |
+| 1 | F170 content | Review #924 and #933 alongside the existing glucose-tolerance lesson. Check #935 against 3.1.2-r04/r05 and retain its distinction between immediate symptoms and longer-term risk. |
 | 2 | F171 content | In 5.2 and 5.3, can students use feasibility, bias and proportionality to justify a decision without a checklist? Check the two submitted lessons and linked practice together after release. |
-| 3 | F173 content | In 2.1, can students choose wet or dry mounts, recognise limitations and interpret a mean erythrocyte count with dilution? Compare current teaching with the explicit OCR practical requirements. |
+| 3 | F173 content | In 2.1, can students choose wet or dry mounts, recognise limitations and interpret a mean erythrocyte count with dilution? Review #929 and #936 with the existing area overview. Preserve the distinction between knowledge practice and centre-assessed practical performance. |
 | 4 | F175 content | In 1.1, check whether students can move from recalling cycle hormones to interpreting a timed blood result and uncertainty about ovulation. |
 | 5 | F172 content | In 1.1, map the existing base-pairing, replication and expression teaching beside the new telomere check. Test whether a student can explain the different products of replication and transcription. |
 | 6 | F174 content | In 1.1, map the existing macronutrient lesson against required structures, sources and uses. Check whether students can generate a comparison beyond classifying a food. |
