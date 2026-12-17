@@ -115,6 +115,25 @@ await checkTopic({
   await p.locator('#act').press('Enter');
   assert.match(await p.locator('#fb').innerText(),/does not mean individual bees have identical genomes/i);
 
+  const recurrence = p.locator('#qf legend').filter({hasText:/relative percentage decrease in recurrence|second simulated comparison/});
+  await findQuestion(p,course + '#lesson-a8-pass8',recurrence);
+  if (await passage.getAttribute('open') === null) await passage.locator('summary').press('Enter');
+  assert.match(await passage.innerText(),/activated receptor acts as a transcription factor/);
+  assert.match(await passage.innerText(),/In a simulated comparison/);
+  await p.locator('#numin').fill((await recurrence.innerText()).includes('second simulated') ? '35.7' : '34.4');
+  await p.locator('#act').press('Enter');
+  await p.locator('#fb.good').waitFor();
+
+  await p.goto(course + '#topic-a8');
+  await p.locator('h1').filter({hasText:'Control of gene expression'}).waitFor();
+  await p.goto(course + '#lesson-a8-pass8?task=recurrence-claim');
+  await p.locator('#qf legend').filter({hasText:/Tamoxifen stops breast cancer coming back/}).waitFor();
+  const recurrenceAnswer = p.getByRole('radio',{name:/In the simulated data, recurrence is lower/});
+  await recurrenceAnswer.press('Space');
+  await p.locator('#act').press('Enter');
+  await p.locator('#fb.good').filter({hasText:'11 percentage points lower'}).waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
   await p.goto(course + '#catchup-a8-cancer');
   await p.getByText(/Growth rates vary\. A rapidly growing mass alone does not show invasion/).waitFor();
   await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
