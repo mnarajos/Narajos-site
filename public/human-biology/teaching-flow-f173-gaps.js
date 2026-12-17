@@ -114,15 +114,24 @@
 
   add("f173/a2", mc => [
     Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
-      "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
+      "A fluorescent dye absorbs light of a suitable wavelength and emits light at a longer wavelength. A dye can bind a target such as DNA. A dye attached to an antibody can mark the molecule that antibody recognises. The position of the signal helps locate the target. A dark region may simply contain other material that the chosen label does not reveal.",
+      "In a thick sample, light from several depths can overlap. A confocal microscope focuses laser light into the specimen. A pinhole blocks much of the out-of-focus light before it reaches the detector. This gives an optical section: an image of a thin layer, without physically cutting the specimen. Images at successive depths can be combined to show the arrangement in three dimensions.",
+      "For example, two bright spots appear to overlap in a view of a tissue. One may lie above the other. Compare successive optical sections to test whether the signals come from different depths. This takes longer than recording a single image, and repeated illumination can fade the labels."
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and a fluorescence view showing a bright nucleus against a dark background.", "The bright nucleus shows where the DNA label gives a strong signal.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
-      "Only structures bound by the fluorescent label glow.",
+      "The chosen label reveals particular molecules.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],
        ["The laser destroys the unlabelled structures.", "The light excites the label. It does not remove other structures."],
        ["Fluorescence uses electrons instead of light.", "Fluorescence microscopy uses light, not electrons."]],
-      "The dye or antibody binds chosen molecules, so only those structures give out light.",
+      "Here the fluorescent dye provides contrast. Its signal shows where the labelled molecules are concentrated.",
       ["What makes a structure glow?"], "Read the paragraph on fluorescence.")),
+    ask("optical-depth", mc("optical-depth", "Interpret", "Two signals overlap in a single view. In a stack of optical sections, one is strongest near the surface and the other deeper in the tissue. Which conclusion is supported?", 1,
+      "Their apparent overlap may come from viewing different depths together.",
+      [["The two labels must bind to the same molecule wherever it occurs.", "Overlap in a single view does not identify a molecule or establish contact."],
+       ["The brighter signal must mark a physically larger structure.", "Brightness depends on factors such as label concentration. It does not directly measure size."],
+       ["The tissue must have been cut into slices between recordings.", "An optical section is obtained by selecting light from a depth. Physical slicing is unnecessary."]],
+      "The stack provides depth information missing from the single view. Signals at different depths can line up along the same viewing direction.",
+      ["What does moving the focus through the sample change?"], "Review the example of two spots in the same view.")),
     Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."
