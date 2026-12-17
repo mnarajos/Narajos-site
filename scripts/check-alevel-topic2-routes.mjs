@@ -3,9 +3,9 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','osmchain'];
-const immunityIds = new Set(['cellmed','humoral','vaccines']);
-const learnHref = id => id==='mitindex'?'#practical-2?route=learn':immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
+const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','medicine','osmchain'];
+const immunityIds = new Set(['cellmed','humoral','vaccines','hiv','medicine']);
+const learnHref = id => id==='mitindex'?'#practical-2?route=learn':immunityIds.has(id) ? `#immunity-${id==='hiv'?'hiv-core':id}?route=learn` : `#catchup-a2-${id}`;
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const app = base+'/alevel/';
@@ -161,6 +161,40 @@ try {
     assert.match(p.url(),/#practical-4\?route=revise&task=revise-evidence/);
     assert(await pilot.locator('input[value="tonoplast"]').isChecked(),'RP4 draft restored');
     assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'retry','RP4 feedback restored');
+
+    await p.goto(app+'#immunity-hiv-core?route=learn');
+    const immunity=p.locator('#immunity-pilot');
+    await immunity.getByRole('heading',{name:'How does HIV enter and copy itself?'}).waitFor();
+    assert.equal(await immunity.getByRole('img').count(),1,'the existing HIV particle diagram supports the entry task');
+    await immunity.locator('input[value="copy"]').check();
+    await immunity.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.equal(await immunity.locator('.osm-feedback').getAttribute('data-outcome'),'retry');
+    await immunity.getByRole('button',{name:'Try again'}).press('Enter');
+    await immunity.locator('input[value="entry"]').check();
+    await immunity.getByRole('button',{name:'Check answer'}).press('Enter');
+    await immunity.getByRole('link',{name:'Continue: Distinguish viruses from bacteria'}).press('Enter');
+    await immunity.getByRole('textbox').fill('HIV uses host ribosomes to make proteins.');
+    await immunity.getByRole('button',{name:'Review answer'}).press('Enter');
+    await immunity.getByText(/targets bacterial ribosomes/i).waitFor();
+    await p.reload();
+    assert.equal(await immunity.getByRole('textbox').inputValue(),'HIV uses host ribosomes to make proteins.');
+    await p.screenshot({path:`/tmp/narajos-hiv-learn-${viewport.width}.png`});
+
+    await p.goto(app+'#immunity-medicine?route=learn&task=learn-elisa');
+    await immunity.getByRole('heading',{name:'Work through an indirect ELISA'}).waitFor();
+    assert.equal(await immunity.getByRole('img').count(),1,'the existing well diagram accompanies ELISA');
+    await immunity.locator('input[value="wash"]').check();
+    await immunity.getByRole('button',{name:'Check answer'}).press('Enter');
+    await immunity.getByRole('link',{name:'Continue: Compare the controls and sample'}).press('Enter');
+    await immunity.getByRole('textbox').fill('The negative control changed colour.');
+    await immunity.getByRole('button',{name:'Review answer'}).press('Enter');
+    await immunity.getByText(/cannot distinguish a specific patient signal/i).waitFor();
+    await p.screenshot({path:`/tmp/narajos-antibodies-learn-${viewport.width}.png`});
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'the medical evidence task reflows');
+    await immunity.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+    await immunity.getByRole('heading',{level:2,name:/control/i}).first().waitFor();
+    await p.goto(app+'#immunity-hiv?route=learn&task=learn-elisa');
+    await immunity.getByRole('heading',{name:'Work through an indirect ELISA'}).waitFor();
     await p.close();
   }
   console.log(`Checked ${ids.length} Topic 2 mappings, osmosis pilot, and desktop/mobile question and RP4 returns.`);

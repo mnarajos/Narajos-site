@@ -6,6 +6,32 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Learn development · first batch
+
+Use the current specification for required depth and the AQA schemes of work
+for teaching blocks and progression. Their suggested class-contact timings
+inform the relative scope. A website lesson boundary follows the change in
+the learner's objective. [AS scheme of work](https://cdn.sanity.io/files/p28bar15/green/d6b61fa0bfba2893c7a18e86c9925f6724ef08d3.docx) · [Year 2 scheme of work](https://cdn.sanity.io/files/p28bar15/green/fbe98de2e867ab3d5d2ce5a8aebb3910fd37e4ca.docx)
+
+| Scope | Lesson decision and delivered Learn objectives |
+| --- | --- |
+| 2 · §3.2.4 | **Two lessons.** The AS scheme puts HIV structure, replication, AIDS and antibiotics in one block (0.2 weeks), and antibody targeting, tests and ethics in another (0.4 weeks). `#immunity-hiv-core?route=learn` teaches virus structure and entry, host dependence and loss of immune protection in three stages. `#immunity-medicine?route=learn` teaches specificity, targeting, indirect ELISA, its controls and ethical evaluation in five. Retain the original mixed HIV question positions and existing ELISA and HIV evidence addresses. The medicine Revise lesson reuses six relevant questions. [Specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells) |
+| 3 · §3.3.3 | **Keep digestion and absorption separate.** The AS scheme groups starch, protein and lipid breakdown as digestion. A five-stage Learn sequence at `#catchup-a3-digestion` uses the existing figures, distinguishes hydrolysis from absorption, and asks students to predict the effect of inhibiting one enzyme and transfer that reasoning in writing. The downstream ileum lesson remains the place for transport and micelles. [Specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment) |
+| 7 · §3.7.3 | **Extend the existing speciation lesson.** `#catchup-a7-speciation` now models chance sampling of a neutral allele, then provides fresh frequency data to distinguish a bottleneck from evidence of reproductive isolation. Gene flow and the allopatric and sympatric distinction stay with the same lesson. [Specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only) |
+| 8 · §3.8.3 | **Keep genome projects as one lesson.** The Year 2 scheme allocates a separate 0.4-week block. The four-stage Learn sequence at `#catchup-a8-genome` distinguishes automated sequencing, coding predictions, differences between cells and organisms, and the evidence needed to select a possible vaccine antigen. Reuse the linked same-DNA workbook. [Specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only) |
+
+The opening questions were chosen for the reasoning the last task uses:
+nutrient absorption rather than an enzyme-name list or a generic question
+about food, and different proteins in cells with the same DNA rather than
+the definition of a genome or a question about sequencing speed.
+
+This batch samples specific objectives. Continue the Learn audit across
+the rest of Topics 2, 3, 7 and 8 before applying the same review to Topics
+1, 4, 5 and 6. Recheck immunity prerequisites, lung-disease and tissue-fluid
+explanations, variation before selection, and the distinct objectives within
+recombinant technology. Check the held recombinant-evidence work before
+authoring overlapping material.
+
 ## Production and practical access checkpoint · 17 December 2026
 
 Baseline for this checkpoint: main `b4edda51`. The review sampled teaching
