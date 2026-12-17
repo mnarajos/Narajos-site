@@ -134,7 +134,9 @@
  function icon(kind,label,href,title){
   label=label||ICONS[kind][0];
   var inside=iconDrawing(kind)+'<span class="sr-only">'+esc(label)+'</span>';
-  if(href)return '<a class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'" href="'+esc(href)+'" aria-label="'+esc(label+": "+title)+'">'+inside+'</a>';
+  var muscle=/^\/alevel\/muscle-contraction\//.test(href||'');
+  if(muscle){label+=' (opens in a new tab)';inside=iconDrawing(kind)+'<span class="sr-only">'+esc(label)+'</span>';}
+  if(href)return '<a'+(muscle?' target="_blank" rel="noopener noreferrer"':'')+' class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'" href="'+esc(href)+'" aria-label="'+esc(label+": "+title)+'">'+inside+'</a>';
   return '<span class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'">'+inside+'</span>';
  }
  /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
@@ -224,7 +226,7 @@
  }
 
  /* A practical's own simulation opens in the same tab; a model or an outside simulation opens in a new one, as before. */
- function sameTab(href){return /^\/alevel\//.test(href)&&href!==MUSCLE;}
+ function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE;}
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};

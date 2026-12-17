@@ -1440,6 +1440,55 @@ working links or question counts alone cannot establish adequate Learn, Challeng
 or Independent Practice. Manual screen-reader and physical-device checks, measured
 assignment duration and student learning evidence remain unavailable.
 
+### Existing muscle Challenge access · 14 December 2026
+
+Scope: AQA §3.6.3; preserve the six existing model tasks (`h1`–`h6`), their
+answers, stored observations and controls. No new content bank or assignment.
+The muscle, sliding-filament part 1 and part 2 Challenge entrances now select the
+existing model's Challenge using `?route=challenge`; legacy Challenge hashes reach
+that destination. Explicit routes override a different saved area while retaining
+responses and results, and deliberate route changes update the shareable URL.
+Focus moves to the actual Challenge heading on direct entry.
+
+The first same-tab prototype exposed an existing limitation: leaving the theory
+app does not preserve an unsubmitted response through its paused-lesson save.
+This change therefore retains the model's established new-tab convention for
+Challenge entrances, including the lesson-hub icon and learning-route control.
+The accessible label states that a new tab opens. The original theory question
+remains available in its tab, including its draft or checked feedback; no new
+cross-page storage mechanism is introduced. Direct model entry retains its Topic 6
+return. This is access to existing application, not evidence that the muscle
+Independent Practice requirement is complete. The larger same-tab save limitation
+remains separate work and must not be disguised as a solved return journey.
+
+### Route inventory checkpoint · 17 December 2026
+
+Current-main baseline `022809d7`, including #844, #846 and #848. The browser
+evaluated the course's own subtopic, Learn and Challenge routing functions.
+The counts exclude dedicated passage and Exam Skills entries and explicit
+mixed-practice labels. Some topic-wide activities still have standard lesson
+metadata and appear in the counts.
+
+| Topic | Mapped rows | Learn destination recorded | Direct Challenge advertised |
+| --- | ---: | ---: | ---: |
+| 1 | 14 | 14 | 5 |
+| 2 | 17 | 17 | 7 |
+| 3 | 20 | 20 | 5 |
+| 4 | 18 | 18 | 5 |
+| 5 | 19 | 19 | 9 |
+| 6 | 25 | 25 | 4 |
+| 7 | 19 | 19 | 7 |
+| 8 | 11 | 11 | 2 |
+
+This is an access inventory. It does not establish the depth of Learn, the
+quality of the challenge, or completion of the objective audit. Development
+labels can coexist with relevant existing material. For example, co-transport
+has a passage and Independent Practice, summation has the flytrap passage, and
+the RP2 practical route itself offers Challenge. The muscle model contains six
+maintained Challenge questions even when the theory page advertises its own
+Challenge as in development. This PR addresses that access case. Topic 8's
+transcription-factor Learn lesson already links the regulation Exam Skill;
+those tasks should be mapped to their intended objectives before adding more.
 ### Regulation evidence access · 17 December 2026
 
 **AQA §3.8.2.2.** Epigenetics and RNA interference had Learn and Revise
@@ -1458,6 +1507,7 @@ Challenge navigation, a worked-example return, draft reload and self-review
 at 320 and 1280 CSS pixels. The change provides a direct evidence task for
 each lesson. It does not establish assignment duration or complete Topic 8
 coverage.
+
 
 ### Stem-cell differentiation evidence · 17 December 2026
 
