@@ -126,15 +126,17 @@ try {
     assert.match(await assignment.locator('#measure figcaption').innerText(), /illustrative schematic/i);
     for(const caption of await assignment.locator('.data-table caption').all())assert.match(await caption.innerText(),/simulated/i);
     assert.equal(await assignment.locator('details.answer[open]').count(), 0);
-    assert.equal(await assignment.locator('#measure table tbody td').allTextContents().then(a => a.join(',')), '24,20,8');
+    // The page chooses one of three problem sets (A 24/20, B 26/22, C 20/16 mm); the control well is always 8 mm.
+    assert.match(await assignment.locator('#measure table tbody td').allTextContents().then(a => a.join(',')), /^(24,20|26,22|20,16),8$/);
     for(const table of await assignment.locator('.data-table').all())assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,`Assignment data must fit at ${width}px`);
     if(width===320){
       await assignment.addScriptTag({content:axe.source});
       const violations=await assignment.evaluate(async()=>(await window.axe.run(document.querySelector('#main'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+': '+v.help));
       assert.deepEqual(violations,[]);
     }
-    await assignment.getByText('Check and improve · questions 1–2', { exact: true }).press('Enter');
-    assert.match(await assignment.locator('#measure details').innerText(), /402 mm².*264 mm².*1\.52/s);
+    // Self-marking opens only after the learner says the answers are written, one point at a time.
+    await assignment.locator('#measure').getByRole('button', { name: "I've written my answers" }).press('Enter');
+    assert.match(await assignment.locator('#measure .ip-point-current').innerText(), /Point 1 of 3[\s\S]*clear zone beyond the edge of well X/);
     assert.equal(await assignment.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `Independent Practice overflow at ${width}px`);
     assert.equal(await oldFeedback.getAttribute('data-outcome'),'independent','assignment must not discard the open practical answer');
     await assignment.getByRole('link', { name: /Return to required practical 6/ }).click();

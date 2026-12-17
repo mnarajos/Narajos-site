@@ -268,6 +268,7 @@ jobs:
           node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+          node scripts/check-independent-practice.mjs
       - name: Test RP5 heart-dissection evidence
         run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation

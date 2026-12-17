@@ -17,6 +17,9 @@
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/assets/course-skin-learn-generated.css">
 <link rel="stylesheet" href="/assets/course-skin-learn.css">
+<link rel="stylesheet" href="/assets/independent-practice.css">
+<script defer src="/alevel/independent-practice/antimicrobial-evidence/marking.js"></script>
+<script defer src="/assets/independent-practice.js"></script>
 </head>
 <body class="course-alevel" data-skin-learn>
 <a class="skip" href="#main">Skip to main content</a>
@@ -25,14 +28,14 @@
 <div class="page-hero">
  <p class="breadcrumb"><a href="/alevel/#practical-6">← Required practical 6</a></p>
  <h1>Antimicrobial evidence</h1>
- <p class="lead">Independent Practice · approximately 25–35 minutes</p>
- <p>Write your numbered answers in your book. Attempt each section before opening its <strong>Check and improve</strong>. Use the criteria and model to review your work; these are examples of defensible answers, not automatic marks.</p>
+ <p class="lead ip-legacy">Independent Practice · approximately 25–35 minutes</p>
+ <p class="ip-legacy">Write your numbered answers in your book. Attempt each section before opening its <strong>Check and improve</strong>. Use the criteria and model to review your work; these are examples of defensible answers, not automatic marks.</p>
  <p>The data below are simulated and the plate is an illustrative schematic. This practice develops reasoning; it does not demonstrate hands-on competence.</p>
  <nav aria-label="Practice sections"><ol><li><a href="#measure">Measure</a></li><li><a href="#compare">Compare</a></li><li><a href="#evaluate">Evaluate</a></li></ol></nav>
 </div>
 <article class="practice-card" id="measure">
  <h2>1 · Measure the zones</h2>
- <p class="time">About 10–12 minutes, including checking</p>
+ <p class="time ip-legacy">About 10–12 minutes, including checking</p>
  <p>In a simulated investigation, two antimicrobial solutions, X and Y, and a solvent-only control are placed in separate 8 mm wells in an agar lawn. X and Y have the same stated mass concentration; equal volumes are used for all three wells. Each zone is circular. Total diameters are measured through the centre and include the well.</p>
  <figure>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" aria-labelledby="plate-title plate-desc">
@@ -45,7 +48,7 @@
   </svg>
   <figcaption>Illustrative schematic: dashed lines mark clear-zone edges. Use the table for measurements.</figcaption>
  </figure>
- <div class="data-table" role="region" aria-label="Simulated total zone diameters" tabindex="0"><table><caption>Simulated measurements</caption><thead><tr><th scope="col">Well</th><th scope="col">Total diameter / mm</th></tr></thead><tbody><tr><th scope="row">X</th><td>24</td></tr><tr><th scope="row">Y</th><td>20</td></tr><tr><th scope="row">Solvent only</th><td>8</td></tr></tbody></table></div>
+ <div class="data-table" role="region" aria-label="Simulated total zone diameters" tabindex="0"><table><caption>Simulated measurements</caption><thead><tr><th scope="col">Well</th><th scope="col">Total diameter / mm</th></tr></thead><tbody><tr><th scope="row">X</th><td data-ip-v="X">24</td></tr><tr><th scope="row">Y</th><td data-ip-v="Y">20</td></tr><tr><th scope="row">Solvent only</th><td>8</td></tr></tbody></table></div>
  <ol>
   <li>Describe what is directly visible beyond X and beyond the solvent-only well. What does the control help you check?</li>
   <li>Calculate the area of clear agar <em>outside the well</em> for X and for Y. Use π = 3.142 and give each answer to 3 significant figures. By what factor is X’s clear agar area larger than Y’s?</li>
@@ -59,7 +62,7 @@
 </article>
 <article class="practice-card" id="compare">
  <h2>2 · Compare fairly</h2>
- <p class="time">About 7–9 minutes, including checking</p>
+ <p class="time ip-legacy">About 7–9 minutes, including checking</p>
  <ol start="3">
   <li>A student says Y has no effect because its zone is smaller than X’s. Evaluate this claim using the solvent-only control and the measurements.</li>
   <li>On another simulated plate, the edge of a zone is diffuse. One student reads its diameter as 20 mm and another reads 18 mm. Suggest a reason for the difference and a way to improve the measurement. Explain why re-reading that plate does not replace independent repeats.</li>
@@ -75,9 +78,9 @@
 </article>
 <article class="practice-card" id="evaluate">
  <h2>3 · Evaluate repeated measurements</h2>
- <p class="time">About 8–12 minutes, including checking</p>
+ <p class="time ip-legacy">About 8–12 minutes, including checking</p>
  <p>Three independently prepared plates are used for each antimicrobial. Conditions and well sizes are matched as stated above. The solvent-only controls show 8 mm total diameters. These results are simulated.</p>
- <div class="data-table" role="region" aria-label="Simulated repeated zone measurements" tabindex="0"><table><caption>Simulated total zone diameter / mm, by plate</caption><thead><tr><th scope="col">Solution</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">X</th><td>22</td><td>24</td><td>26</td></tr><tr><th scope="row">Y</th><td>18</td><td>20</td><td>22</td></tr></tbody></table></div>
+ <div class="data-table" role="region" aria-label="Simulated repeated zone measurements" tabindex="0"><table><caption>Simulated total zone diameter / mm, by plate</caption><thead><tr><th scope="col">Solution</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">X</th><td data-ip-v="X1">22</td><td data-ip-v="X2">24</td><td data-ip-v="X3">26</td></tr><tr><th scope="row">Y</th><td data-ip-v="Y1">18</td><td data-ip-v="Y2">20</td><td data-ip-v="Y3">22</td></tr></tbody></table></div>
  <ol start="6">
   <li>Calculate the mean diameter for each solution. State the range of measured diameters for each.</li>
   <li>Evaluate the claim: “X will always produce a larger zone than Y.” Include the results, variation and a limitation of extending the conclusion.</li>
@@ -90,7 +93,7 @@
   <p><strong>8.</strong> Compare the same antimicrobial at the same concentration and volume in both agar types, with the same organism and other matched conditions. Include an appropriate solvent-only control for each medium and use several independently prepared plates per condition. Summarise the measurements and their variation. This comparison targets the agar change while reducing the chance of confusing it with differences in other variables; alternative well-controlled designs can also be valid.</p>
   <p class="end"><strong>Finished:</strong> add any missing reasoning to your book and revisit <a href="/alevel/#practical-6">the practical</a> if useful.</p>
  </details>
- <p><a href="#main">Back to the start</a> · <a href="/alevel/#practical-6">Return to required practical 6</a></p>
+ <p class="ip-keep"><a href="#main">Back to the start</a> · <a href="/alevel/#practical-6">Return to required practical 6</a></p>
 </article>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><a href="/privacy/">Privacy</a></div></footer>
