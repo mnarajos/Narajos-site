@@ -8719,7 +8719,7 @@ function showHaemoglobinEvidence(concept,params,focus){
 function showLipidEvidence(params,focus){
  L=null;window._tc="a3";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a3-absorption";
- render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="lipid-evidence-heading">Lipid absorption evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a3-absorption">Return to your question</a></p>':'')+'<div id="lipid-evidence"></div><p><a href="/alevel/independent-practice/lipid-evidence/">Independent Practice: lipid digestion and absorption</a> · <a href="/alevel/independent-practice/co-transport/">Co-transport practice</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="lipid-evidence-heading">Absorption in the ileum</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a3-absorption">Return to your question</a></p>':'')+'<div id="lipid-evidence"></div><p><a href="/alevel/independent-practice/lipid-evidence/">Independent Practice: lipid digestion and absorption</a> · <a href="/alevel/independent-practice/co-transport/">Co-transport practice</a></p>',focus);
  var host=$("#lipid-evidence");leaveOsmosisPilot=window.ALevelLipidEvidence.mount(host,{task:params.get("task")});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
@@ -8873,7 +8873,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a8-stemcells'&&/^challenge-a8-stemcells(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
- if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
+ if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-[a-z-]+$/.test(hash)))return true;
  if(saved.lesson==='lesson-a8-cancer'&&/^challenge-a8-cancer(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a3-absorption'&&/^challenge-a3-absorption(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-micro'&&/^challenge-a2-micro(?:\?|$)/.test(hash))return true;
@@ -8996,12 +8996,12 @@ function route(focus){
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
- if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
+ if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-[a-z-]+)$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-[a-z-]+)$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-(enzfactors|enzfactors2)\?from-enzyme=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a1',DATA.a1.byId[m[1]],null,focus,'challenge-a1-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-hiv\?from-hiv=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a2',DATA.a2.byId.hiv,null,focus,'challenge-a2-hiv?task='+m[1]);
- if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-(?:read|calculate|sample|decision))$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
+ if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-[a-z-]+)$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
  if((m=/^catchup-a6-glucose\?from-glucose=(glucose-(?:compare|response|limit|design))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
