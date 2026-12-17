@@ -546,3 +546,5 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .ks3-big-message:empty,.ks3-big-result:empty{display:none}
 .ks3-big-message{margin:.4rem 0 0;font-weight:650}
 .ks3-big-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
+/* The same points inside a "Compare your answer" reveal ("Try it yourself"). */
+fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}

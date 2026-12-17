@@ -159,3 +159,7 @@ The owner asked for the same point-by-point self-review wherever a student write
 ### A-level pilot (17 December 2026)
 
 Status: pilot, requested by the owner on 17 December 2026 ("you should pilot on the A-level written answers"). One page only: the blood glucose Independent Practice page (`/alevel/independent-practice/glucose-evidence/`). Each of its nine "Review answer" reveals now lists the model answer as points to tick, above the unchanged model answer; `public/alevel/independent-practice/model-points.js` turns the list into tick boxes and reports the count. Wording follows the AQA specification (3.6.4.2: adenylate cyclase, cyclic AMP, protein kinase; glycogenesis, glycogenolysis, gluconeogenesis) and AQA mark scheme phrasing ("insulin binds to receptors", "activates enzymes"). The other 22 Independent Practice pages are unchanged until the owner has reviewed the pilot.
+
+### KS3 "Try it yourself" (17 December 2026)
+
+Status: owner decision, 17 December 2026 ("I trust you, so that's absolutely fine"); the owner did not review the points line by line. In 21 KS3 engine lessons and the three hand-built pages, the "Compare your answer" reveal under "Try it yourself" now lists the model answer as points to tick, above the unchanged model answer, with a live count. The existing answer box, its saved draft and "Help with your answer" are unchanged. Science Skills keeps its structured plan form and has no points. Points live in `public/assets/ks3-lessons.js` (`tryItPoints`, `handBuiltTryIt`).
