@@ -37,16 +37,21 @@ try{for(const width of [320,1280]){
  await pilot.getByRole('textbox').fill('6');await pilot.getByRole('button',{name:'Check answer',exact:true}).press('Enter');assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
  await pilot.getByRole('link',{name:/Continue: Explain the increase/}).press('Enter');await pilot.getByRole('heading',{name:'Explain the increase',exact:true}).waitFor();
  await pilot.locator('textarea').fill('Increases of 6 and 2; insulin adds GLUT4 carriers.');await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/GLUT4/);
- await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await p.locator('a[href="#challenge-a6-glucose?task=glucose-response"]').first().press('Enter');assert.match(await pilot.locator('textarea').inputValue(),/Increases of 6 and 2/);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
+ await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await p.locator('a[href="#challenge-a6-glucose?task=glucose-explain"]').first().press('Enter');assert.match(await pilot.locator('textarea').inputValue(),/Increases of 6 and 2/);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
  await p.reload();assert.match(await pilot.locator('textarea').inputValue(),/Increases of 6 and 2/);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
  await p.goto(app+'#challenge-a6-glucose?task=glucose-ratio');await pilot.getByRole('heading',{name:'Compare the responses',exact:true}).waitFor();await pilot.getByRole('textbox').fill('33');await pilot.getByRole('button',{name:'Check answer',exact:true}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/2 ÷ 6/);
- await pilot.getByRole('link',{name:/Continue: Evaluate the claim/}).press('Enter');await pilot.getByRole('heading',{name:'Evaluate the claim',exact:true}).waitFor();assert.match(await pilot.innerText(),/Challenge · 8 of 8/);assert.doesNotMatch(await pilot.innerText(),/diabetes/i);await pilot.locator('textarea').fill('Receptors were not measured.');await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/receptors were not measured/);
+ await pilot.getByRole('link',{name:/Continue: Evaluate the claim/}).press('Enter');await pilot.getByRole('heading',{name:'Evaluate the claim',exact:true}).waitFor();assert.match(await pilot.innerText(),/Challenge · 8 of 11/);assert.doesNotMatch(await pilot.innerText(),/diabetes/i);await pilot.locator('textarea').fill('Receptors were not measured.');await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/receptors were not measured/);
  await audit(p,'#glucose-evidence-pilot');await p.screenshot({path:`/tmp/glucose-challenge-${width}.png`,fullPage:true});
  await p.goto(app+'#challenge-a6-glucose?task=glucose-compare');await pilot.getByRole('heading',{name:'Read the table',exact:true}).waitFor();const region=pilot.getByRole('region',{name:'Meal response data'});await region.focus();if(width===320){await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>document.querySelector('[aria-label="Meal response data"]').scrollLeft>0);}
  await p.goto(app+'#topic-a6');await p.evaluate(()=>sessionStorage.clear());await p.reload();await findQuestion(p,app+'#lesson-a6-glucose',p.locator('#qf legend').filter({hasText:'From GCSE: which hormone lowers the blood glucose concentration?'}));
  await checkQuestionReturns(p,{answer:()=>p.locator('#qf').getByText('Adrenaline',{exact:true}).locator('..').locator('input').check(),readAnswer:()=>p.locator('#qf input:checked').inputValue(),detours:[async()=>{
   await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');await pilot.getByRole('heading',{name:'Read the table',exact:true}).waitFor();await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await p.locator('a[href="#challenge-a6-glucose?task=glucose-compare"]').first().press('Enter');await pilot.getByRole('heading',{name:'Read the table',exact:true}).waitFor();await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');await p.waitForURL('**/#lesson-a6-glucose');
  }]});
+ await p.goto(app+'#challenge-a6-glucose?task=glucose-design');
+ await pilot.getByRole('heading',{name:'Distinguish explanations',exact:true}).waitFor();
+ await pilot.locator('textarea').fill('Measure membrane carriers independently of uptake.');
+ await p.reload();
+ assert.equal(await pilot.locator('textarea').inputValue(),'Measure membrane carriers independently of uptake.');
  await p.goto(base+'/alevel/independent-practice/glucose-evidence/');assert.equal(await p.locator('.question').count(),9);assert.equal(await p.locator('.question details[open]').count(),0);
  const numbers=await p.locator('table tbody').evaluateAll(bs=>bs.map(b=>[...b.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent.trim()))));
  assert.equal(((+numbers[0][1][1]-+numbers[0][2][1])/+numbers[0][1][1]*100).toFixed(1),'37.5');assert.equal(((+numbers[0][1][2]-+numbers[0][2][2])/+numbers[0][1][2]*100).toFixed(1),'14.3');
@@ -59,7 +64,7 @@ try{for(const width of [320,1280]){
  }
  const blocked=await browser.newPage({viewport:{width:320,height:850}});
  await blocked.addInitScript(()=>{Storage.prototype.setItem=function(){throw new Error('unavailable');};});
- await blocked.goto(app+'#challenge-a6-glucose?task=glucose-response');
+ await blocked.goto(app+'#challenge-a6-glucose?task=glucose-explain');
  const noSave=blocked.locator('#glucose-evidence-pilot');
  await noSave.locator('textarea').fill('My draft remains on this page.');
  await noSave.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
