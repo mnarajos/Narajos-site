@@ -24,6 +24,23 @@ try {
       const caption=page.locator('.rate-axis-caption');assert.equal(await caption.isVisible(),width<672);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      if(fig==='ebSeedlings'||fig==='ebStomata'){
+        const svg=page.locator('#qf > figure svg').first();
+        const labels=await svg.locator('text').evaluateAll(ns=>ns.map(n=>{
+          const r=n.getBoundingClientRect(),s=n.ownerSVGElement.getBoundingClientRect(),m=n.getScreenCTM();
+          return {text:n.textContent,size:parseFloat(getComputedStyle(n).fontSize)*Math.hypot(m.a,m.b),
+            inside:r.left>=s.left-.5&&r.right<=s.right+.5&&r.top>=s.top-.5&&r.bottom<=s.bottom+.5};
+        }));
+        assert.ok(labels.every(l=>l.size>=14),JSON.stringify(labels));
+        assert.ok(labels.every(l=>l.inside),'Graph labels must remain within their frame');
+        assert.equal(await svg.locator('tspan').count(),2,'Category labels wrap instead of shrinking');
+        assert.ok(labels.some(l=>l.text==='Bars show ± 2 standard deviations'));
+        if(width<672){
+          const graph=await svg.boundingBox(),cap=await caption.boundingBox();
+          assert.ok(cap.y>=graph.y+graph.height,'Caption must follow the graph');
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page overflow');
+      }
       if(fig==='ebStomata'){
         const label=await page.locator('#qf > figure svg').first().getAttribute('aria-label');
         assert.match(label,/Upper surface: 40, range 28 to 52/);
