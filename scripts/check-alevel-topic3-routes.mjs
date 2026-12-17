@@ -92,6 +92,22 @@ try {
     assert(await answer.isChecked(),'Back restores response');
     assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+
+    await p.goto(app+'#lesson-a3-circulation?task=ventricle-pressure');
+    await p.locator('#qf legend').filter({hasText:'pressure is higher in the left ventricle'}).waitFor();
+    const reverse=p.getByRole('radio',{name:'Some blood flows from the right ventricle to the left ventricle',exact:true});
+    await reverse.press('Space');
+    await p.locator('#act').press('Enter');
+    assert.match(await p.locator('#fb').innerText(),/flow through the opening is from left to right/);
+    await p.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    const downGradient=p.getByRole('radio',{name:'Some blood flows from the left ventricle to the right ventricle',exact:true});
+    await downGradient.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb.good').waitFor();
+    assert.match(await p.locator('#fb').innerText(),/extra blood through the lungs/);
+    await p.goto(app+'#catchup-a3-circulation');
+    await p.getByText(/from the higher-pressure ventricle to the lower-pressure one/).waitFor();
+
     // Both legacy plant banks open their matching Learn pilot task and preserve the draft.
     for(const id of ['xylem','phloem']){
       await p.goto(app+`#lesson-a3-${id}`);
