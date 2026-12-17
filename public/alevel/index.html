@@ -724,6 +724,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/cross-challenge/challenge.js"></script>
 <script src="/alevel/replication-evidence/learning.js"></script>
 <script src="/alevel/neural-evidence/learning.js"></script>
+<script src="/alevel/receptor-evidence/challenge.js"></script>
 <script src="/alevel/glucose-evidence/learning.js"></script>
 <script src="/alevel/diversity-evidence/learning.js"></script>
 <script src="/alevel/hiv-evidence/learning.js"></script>
@@ -2760,7 +2761,7 @@ DATA.a6={
    {"t":"mcq","tier":"H","q":"A drug slows the release of neurotransmitter at synapses. What happens to the time taken for a reflex?","opts":["It gets longer, so the response is slower","It gets longer, so the response is faster","It gets shorter, so the response is slower","It does not change, as reflexes do not use synapses"],"a":0,"fb":[null,"A longer time means a slower response.","A shorter time would mean a faster response.","A reflex arc has synapses between its neurones."],"why":"Do not mix up time and speed: a longer response time means a slower response."}
   ]},
 
- {id:"pacinian",title:"Receptors: the Pacinian corpuscle",spec:"3.6.1.2",needs:[],key:["Receptors are <b>specific</b>: each responds to only one type of stimulus.","The <b>Pacinian corpuscle</b> detects mechanical pressure. The end of a sensory neurone is surrounded by layers of connective tissue (lamellae).","Pressure deforms the lamellae, which stretches the neurone membrane and opens <b>stretch-mediated sodium ion channels</b>.","Sodium ions diffuse in, producing a <b>generator potential</b>. If this reaches the <b>threshold</b>, an action potential is produced."],gate:"A receptor converts a stimulus into a generator potential. Only past the threshold does it become an action potential.",st:2,
+ {id:"pacinian",title:"Receptors: the Pacinian corpuscle",spec:"3.6.1.2",needs:[],key:["Receptors are <b>specific</b>: each responds to only one type of stimulus.","The <b>Pacinian corpuscle</b> detects mechanical pressure. The end of a sensory neurone is surrounded by layers of connective tissue (lamellae).","Pressure deforms the lamellae, which stretches the neurone membrane and opens <b>stretch-mediated sodium ion channels</b>.","Sodium ions diffuse in, producing a <b>generator potential</b>. If this reaches the <b>threshold</b>, an action potential is produced.","For example, if threshold is 10 mV above rest, a generator potential of 6 mV above rest is too small to trigger an action potential. A generator potential can vary in size; an action potential is all or nothing."],gate:"A receptor converts a stimulus into a generator potential. Only past the threshold does it become an action potential.",st:2,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what do receptors do?","opts":["Detect stimuli","Release hormones","Contract to cause movement","Carry oxygen"],"a":0,"why":"Receptors detect changes in the environment (stimuli), such as pressure, light, or temperature."},
    {"t":"order","tier":"F","q":"Put these in order to describe how a Pacinian corpuscle responds to pressure.","items":["Pressure deforms the lamellae","The neurone membrane is stretched","Stretch-mediated sodium ion channels open","Sodium ions diffuse into the neurone","A generator potential is produced","If it reaches threshold, an action potential is produced"],"why":"Pressure → stretch → Na⁺ channels → generator potential → threshold → action potential."},
@@ -7072,6 +7073,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
+ if(t==="a6"&&(c.id==="pacinian"||c.id==="hrcontrol"))return true;
  if(t==="a8"&&(c.id==="stemcells"||c.id==="cancer"))return true;
  return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!(t==="a3"&&c.id==="absorption")&&!(t==="a2"&&c.id==="micro")&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isDiversityEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
 }
@@ -7127,6 +7129,16 @@ function showGlucoseEvidence(params,focus){
  L=null;window._tc='a6';
  render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="glucose-evidence-heading">Blood-glucose evidence</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a6-glucose">Return to your question</a></p>':'')+'<div id="glucose-evidence-pilot"></div><p><a href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$('#glucose-evidence-pilot');leaveOsmosisPilot=window.ALevelGlucoseEvidence.mount(host,{task:params.get('task')});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showReceptorEvidence(concept,params,focus){
+ var c=DATA.a6.byId[concept], returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a6-'+concept;
+ L=null;window._tc='a6';
+ render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="receptor-evidence-heading">'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
+  (returning?'<p><a href="#lesson-a6-'+esc(concept)+'">Return to your question</a></p>':'')+
+  '<div id="receptor-evidence-pilot"></div><p><a href="/alevel/independent-practice/receptor-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ var host=$('#receptor-evidence-pilot');
+ leaveOsmosisPilot=window.ALevelReceptorEvidence.mount(host,concept,params.get('task'));
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showNeuralEvidence(params,focus){
@@ -7573,6 +7585,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isHIVEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: HIV evidence (opens in a new tab)</a></p>';
  if(isDiversityEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: community-diversity evidence (opens in a new tab)</a></p>';
  if(isGlucoseEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: blood-glucose evidence (opens in a new tab)</a></p>';
+ if(t==='a6'&&(c.id==='pacinian'||c.id==='hrcontrol'))practicalAction+='<p><a href="/alevel/independent-practice/receptor-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: receptor and heart-rate evidence (opens in a new tab)</a></p>';
  if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: neural signalling (opens in a new tab)</a></p>';
  if(isReplicationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: replication evidence (opens in a new tab)</a></p>';
  if(isPopulationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: population evidence (opens in a new tab)</a></p>';
@@ -8761,6 +8774,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isHIVEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a2-hiv(?:\?|$)/.test(hash))return true;
  if(isDiversityEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a4-biodiv(?:\?|$)/.test(hash))return true;
  if(isGlucoseEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-glucose(?:\?|$)/.test(hash))return true;
+ if(/^a6-(?:pacinian|hrcontrol)$/.test(concept)&&hash.split('?')[0]==='challenge-'+concept)return true;
  if(isNeuralEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-synapse(?:\?|$)/.test(hash))return true;
  if(isReplicationEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-replication(?:\?|$)/.test(hash))return true;
  if(isPopulationEvidenceConcept(lesson.t,lesson.c)&&new RegExp('^challenge-a7-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8801,6 +8815,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a2-hiv'&&(/^(?:challenge-a2-hiv|catchup-a2-hiv\?from-hiv=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a4-biodiv'&&(/^(?:challenge-a4-biodiv|catchup-a4-biodiv\?from-diversity=)(?:\?|diversity-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-glucose'&&(/^(?:challenge-a6-glucose|catchup-a6-glucose\?from-glucose=)(?:\?|glucose-|$)/.test(hash)))return true;
+ if(/^lesson-a6-(?:pacinian|hrcontrol)$/.test(saved.lesson)&&hash.split('?')[0]==='challenge-'+concept)return true;
  if(saved.lesson==='lesson-a6-synapse'&&(/^(?:challenge-a6-synapse|catchup-a6-synapse\?from-neural=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a1-replication'&&(/^(?:challenge-a1-replication|catchup-a1-replication\?from-replication=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(/^lesson-a7-(?:varsel|speciation)$/.test(saved.lesson)&&(new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||new RegExp('^catchup-'+concept+'\\?from-population=(?:vs|sp)-[a-z]+$').test(hash)))return true;
@@ -8982,6 +8997,7 @@ function route(focus){
  if((m=/^challenge-a2-hiv(?:\?(.*))?$/.exec(h)))return showHIVEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a4-biodiv(?:\?(.*))?$/.exec(h)))return showDiversityEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-glucose(?:\?(.*))?$/.exec(h)))return showGlucoseEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a6-(pacinian|hrcontrol)(?:\?(.*))?$/.exec(h)))return showReceptorEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a1-replication(?:\?(.*))?$/.exec(h)))return showReplicationEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a7-(varsel|speciation)(?:\?(.*))?$/.exec(h)))return showPopulationEvidence(m[1],new URLSearchParams(m[2]||''),focus);
