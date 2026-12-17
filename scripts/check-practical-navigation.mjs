@@ -73,6 +73,8 @@ try {
         await page.reload();
         assert.equal(await draft.inputValue(),response);
         assert.match(await feedback.innerText(),/33 percentage points/);
+        const tableRegion=pilot.getByRole('region',{name:'Simulated transect observations'});
+        assert(await tableRegion.evaluate(node=>node.scrollWidth<=node.clientWidth+1),`RP12 data columns overflow at ${width}`);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP12 Challenge overflow at ${width}`);
         await page.getByRole('link',{name:'Return to RP12 Learn',exact:true}).press('Enter');
         await page.locator('#rp-learn').waitFor({state:'visible'});
