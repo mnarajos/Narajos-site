@@ -57,33 +57,58 @@ practical competence were not measured.
 | Topic 6 access | #703 opens the existing muscle model tasks directly. Its Chromium job reached the 45-minute limit. #876 moves a 19-test block into a parallel Chromium job and retains it in the release gate. A standalone muscle assignment and its duration remain unverified. |
 | Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
 
-## Current course route inventory · 17 December 2026
+## Current course route and assignment inventory · 17 December 2026
 
-Baseline `7ea617c0`. The course’s own lesson classification identified
-143 rows across Topics 1–8 after excluding dedicated exam technique and
-explicit practice rows. All 143 Learn destinations and all 48 advertised
-Challenge destinations rendered in a local browser at 320 CSS pixels, with
-no development notices or whole-page overflow in the inspected views.
-External font requests were disabled for this inventory.
+Baseline `2f00512c`. The course’s lesson classification identified 143 rows
+across Topics 1–8 after excluding dedicated exam technique and explicit
+practice rows. All 143 Learn and 143 Revise destinations and all 50 advertised
+Challenge destinations rendered in a local browser at 320 CSS pixels without
+a development notice on the route entered or whole-page horizontal overflow.
+External font requests were disabled. This confirms route access and initial
+presentation. It does not verify every question, interaction or objective.
 
-| Topic | Learn destinations rendered | Challenge destinations rendered | Rows linking Independent Practice from Learn or Challenge |
-| --- | ---: | ---: | ---: |
-| 1 | 14 | 5 | 5 |
-| 2 | 17 | 7 | 7 |
-| 3 | 20 | 5 | 4 |
-| 4 | 18 | 5 | 6 |
-| 5 | 19 | 9 | 9 |
-| 6 | 25 | 6 | 7 |
-| 7 | 19 | 7 | 11 |
-| 8 | 11 | 4 | 3 |
+| Topic | Learn | Revise | Advertised Challenge | Rows linking Independent Practice in Learn or Challenge |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 14 | 14 | 5 | 5 |
+| 2 | 17 | 17 | 7 | 7 |
+| 3 | 20 | 20 | 5 | 4 |
+| 4 | 18 | 18 | 5 | 6 |
+| 5 | 19 | 19 | 9 | 9 |
+| 6 | 25 | 25 | 6 | 7 |
+| 7 | 19 | 19 | 7 | 11 |
+| 8 | 11 | 11 | 6 | 3 |
+| **Total** | **143** | **143** | **50** | **52** |
 
-The same assignment can serve several rows, and related practice can sit
-elsewhere on the site. These findings establish access. Teaching depth,
-assignment suitability and objective-level assessment remain separate checks.
-Prioritise the verified practical gaps first. Next, check the intended
-application and practice on the Topic 3 gas exchange and circulation routes
-and the outstanding Topic 8 regulation and genome objectives against existing
-passages and assignments before adding another resource.
+All 25 standalone pages in `/alevel/independent-practice/` had a link from at
+least one scanned lesson. At 320 and 1280 CSS pixels, all 204 answer or
+grouped review disclosures started closed and opened and closed by keyboard.
+Co-transport’s question 4 correctly follows the review of question 3. None of
+the 25 pages required a typed response or overflowed horizontally at page level
+with reviews closed or opened one at a time. The 204 count is review controls,
+which can cover more than one prompt. It is not a question count or an
+assessment of the underlying science. Energy practice, the genetic-crosses
+assignment and simulation Apply routes sit outside this particular audit.
+
+| Learning objective cluster | Existing standalone book-work to retain |
+| --- | --- |
+| 1 · Polymers, enzymes and replication | Polymer structure and enzyme specificity, enzyme rates, replication evidence. |
+| 2 · Cells, transport and immunity | Fractionation, co-transport across three contexts, specific immunity and HIV evidence. |
+| 3 · Transport and dissection | Lipid absorption, haemoglobin and oxygen delivery, heart-dissection evidence. Co-transport is shared with Topic 2. |
+| 4 · Expression, populations and practical evidence | Strand-to-protein reasoning, sampling and diversity, antimicrobial evidence. |
+| 5 · Energy transfers | Nutrient-cycle evidence and productivity/farming. The linked `#energy-practice` is separate. |
+| 6 · Responses and regulation | Auxin, receptors and heart rate, neural timing, blood glucose and ADH. Co-transport is reused in kidney Learn. |
+| 7 · Population and sampling evidence | Population change and transects. The linked genetic-crosses activity is separate. |
+| 8 · Differentiation and screening | Stem cells, DNA probes and DNA profiles. |
+
+One assignment can serve several lessons. A missing direct link from a given
+lesson does not establish a missing objective. Assignment duration,
+screen-reader use and learner outcomes were not measured. For remaining gaps,
+compare the actual independent task and its prerequisite teaching before
+commissioning a duplicate. The current priority is practical Challenge (RP8,
+RP9) and direct access to the maintained RP1, RP10 and muscle questions.
+The existing fish-gill Exam Skill already has guided, transfer and written
+model tasks. Check the transfer demand before choosing how to expose it as
+a lesson Challenge.
 
 ## Topics 1–8 resumption · 17 December 2026
 
