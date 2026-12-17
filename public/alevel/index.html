@@ -4472,7 +4472,12 @@ FIGS.punnett=function(){return htmlTable("Cross between two heterozygous mice (B
 FIGS.mouseCurve=function(){return lineChart({label:"Oxyhaemoglobin dissociation curves for a human and a mouse. Both are S-shaped. The mouse curve is to the right of the human curve: at 4 kPa oxygen, human haemoglobin is 55% saturated and mouse haemoglobin 35%.",
  series:[{name:"Human",li:2,lx:-9,ly:-2,anc:"end",pts:[[0,0],[2,20],[4,55],[6,80],[8,90],[10,95],[12,97],[14,98]]},{name:"Mouse",li:3,lx:14,ly:26,pts:[[0,0],[2,10],[4,35],[6,62],[8,80],[10,89],[12,94],[14,96]]}],x0:0,x1:14,xs:2,xm:1,xd:0,y0:0,y1:100,ys:20,ym:10,xt:"Partial pressure of oxygen (kPa)",yt:"Saturation of haemoglobin (%)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"').replace('x="46" y="208" text-anchor="end">0<','x="43" y="208" text-anchor="end">0<').replace('x="52" y="220" text-anchor="middle">0<','x="52" y="222" text-anchor="middle">0<');};
 FIGS.rateTemp=function(){return lineChart({label:"Line graph of the rate of an enzyme-controlled reaction against temperature. The rate is 0.6 at 10 °C, 1.5 at 20 °C, 2.4 at 30 °C and 2.4 at 40 °C (cm³ per minute).",
- pts:[[10,0.6],[20,1.5],[30,2.4],[40,2.4]],x0:10,x1:40,xs:10,xm:5,xd:0,y0:0,y1:3,ys:0.5,ym:0.25,xt:"Temperature (°C)",yt:"Rate of reaction (cm³ min⁻¹)"});};
+ pts:[[10,0.6],[20,1.5],[30,2.4],[40,2.4]],x0:10,x1:40,xs:10,xm:5,xd:0,y0:0,y1:3,ys:0.5,ym:0.25,xt:"Temperature (°C)",yt:"Rate of reaction (cm³ min⁻¹)"})
+ .replace(/class="f-sm"/g,'class="f-sm" style="font-size:20px"')
+ .replace('translate(14 109) rotate(-90)','translate(-8 109) rotate(-90)')
+ .replace(/y="220"/g,'y="232"')
+ .replace('x="189" y="244"','x="189" y="278"')
+ .replace('viewBox="0 0 340 250"','viewBox="-36 -46 376 342"');};
 FIGS.ebBP=function(){return barsFig(["Group A","Group B"],[16.8,17.6],[1.4,1.6],20,2,"Mean blood pressure / kPa","Group","Bar chart of mean systolic blood pressure. Bars show plus or minus 2 standard deviations. Group A: 16.8 kPa, range 15.4 to 18.2. Group B: 17.6 kPa, range 16.0 to 19.2. The bars overlap.").replace("</svg>",sdKey().replace('y="10"','y="-16"')+"</svg>")
  .replace(/class="f-sm"/g,'class="f-sm" style="font-size:20px"')
  .replace('translate(11 109) rotate(-90)','translate(-8 109) rotate(-90)')
@@ -5117,12 +5122,12 @@ function practicalRoute(number,mode){
  return "#practical-"+number+(mode==="learn"?"":"?route="+mode);
 }
 function topicChallengePractical(t,id){
- var practical=t==="a6"&&practicalFor(t,id);
- return practical?practical[0]:null;
+ var practical=practicalFor(t,id);
+ return practical&&[5,6,7,8,9,10,11].includes(practical[0])?practical[0]:null;
 }
 function legacyPracticalRoute(hash){
- var topicChallenge=/^challenge-a6-([a-z0-9]+)$/.exec(hash);
- var challengeNumber=topicChallenge&&topicChallengePractical("a6",topicChallenge[1]);
+ var topicChallenge=/^challenge-(a[1-8])-([a-z0-9]+)$/.exec(hash);
+ var challengeNumber=topicChallenge&&topicChallengePractical(topicChallenge[1],topicChallenge[2]);
  if(challengeNumber)return {number:challengeNumber,mode:"challenge"};
  // Evidence activities support shareable task URLs. The original practice
  // hashes still open the existing in-page activities.
@@ -6765,19 +6770,25 @@ FIGS.ebEnzyme=function(){var T=[20,30,35,40,45,50],R=[0.5,0.9,1.25,1.4,1.2,0.6],
  [20,25,30,35,40,45,50,55].forEach(function(t){var X=gx(t,x0,x1).toFixed(1);g+='<line class="f-axis" x1="'+X+'" y1="204" x2="'+X+'" y2="209"/><text class="f-sm" x="'+X+'" y="222" text-anchor="middle">'+t+'</text>';});
  g+='<polyline class="f-line" points="'+T.map(function(t,i){return gx(t,x0,x1).toFixed(1)+','+gy(R[i],0,1.6).toFixed(1);}).join(' ')+'"/>';
  T.forEach(function(t,i){var X=gx(t,x0,x1).toFixed(1);g+=ebBar(X,R[i],SD[i],1.6)+circ(X,gy(R[i],0,1.6).toFixed(1),3.6,"f-dot");});
- return svg("0 0 340 250","Line graph of the mean rate of an enzyme-controlled reaction against temperature. Bars show plus or minus 2 standard deviations. 20 °C: 0.5 (bars 0.4 to 0.6). 30 °C: 0.9 (0.75 to 1.05). 35 °C: 1.25 (1.05 to 1.45). 40 °C: 1.4 (1.2 to 1.6). 45 °C: 1.2 (1.0 to 1.4). 50 °C: 0.6 (0.45 to 0.75). The bars at 35, 40 and 45 °C overlap.",g+sdKey());};
+ return svg("-36 -46 376 342","Line graph of the mean rate of an enzyme-controlled reaction against temperature. Bars show plus or minus 2 standard deviations. 20 °C: 0.5 (bars 0.4 to 0.6). 30 °C: 0.9 (0.75 to 1.05). 35 °C: 1.25 (1.05 to 1.45). 40 °C: 1.4 (1.2 to 1.6). 45 °C: 1.2 (1.0 to 1.4). 50 °C: 0.6 (0.45 to 0.75). The bars at 35, 40 and 45 °C overlap.",(g+sdKey().replace('y="10"','y="-16"')).replace(/class="f-sm"/g,'class="f-sm" style="font-size:20px"')
+ .replace(/y="222"/g,'y="232"')
+ .replace('translate(11 109) rotate(-90)','translate(-8 109) rotate(-90)')
+ .replace('x="189" y="242"','x="189" y="278"'));};
 FIGS.ebScatter=function(){var P=[[1,62],[2,66],[2,70],[3,69],[4,75],[4,72],[5,78],[6,80],[6,76],[7,84],[8,86]],g='',x0=0,x1=9,top=100,bot=50;
  for(var v=50;v<=100;v+=10){var y=gy(v,bot,top).toFixed(1);g+='<line class="f-grid" x1="52" y1="'+y+'" x2="326" y2="'+y+'"/><text class="f-sm" x="46" y="'+(+y+4)+'" text-anchor="end">'+v+'</text>';}
  for(var c=0;c<=9;c++){var X=gx(c,x0,x1).toFixed(1);g+='<line class="f-axis" x1="'+X+'" y1="204" x2="'+X+'" y2="209"/><text class="f-sm" x="'+X+'" y="222" text-anchor="middle">'+c+'</text>';}
  g+='<line class="f-axis" x1="52" y1="14" x2="52" y2="204"/><line class="f-axis" x1="52" y1="204" x2="326" y2="204"/><text class="f-sm" x="189" y="242" text-anchor="middle">Cups of coffee per day</text><text class="f-sm" transform="translate(11 109) rotate(-90)" text-anchor="middle">Resting heart rate / bpm</text>';
  P.forEach(function(p){g+=circ(gx(p[0],x0,x1).toFixed(1),gy(p[1],bot,top).toFixed(1),4,"f-dot");});
- g+='<text class="f-txt" x="70" y="34" style="font-size:12px">r = 0.97, P &lt; 0.05</text>';
- return svg("0 0 340 250","Scatter graph of resting heart rate (beats per minute) against cups of coffee per day for 11 people. As coffee intake rises from 1 to 8 cups, heart rate rises from about 62 to 86 beats per minute. A label reads: correlation coefficient r = 0.97, P less than 0.05. The y-axis starts at 50.",g);};
+ g+='<text class="f-txt" x="70" y="-16" style="font-size:20px">r = 0.97, P &lt; 0.05</text>';
+ return svg("-36 -46 376 342","Scatter graph of resting heart rate (beats per minute) against cups of coffee per day for 11 people. As coffee intake rises from 1 to 8 cups, heart rate rises from about 62 to 86 beats per minute. A label reads: correlation coefficient r = 0.97, P less than 0.05. The y-axis starts at 50.",g.replace(/class="f-sm"/g,'class="f-sm" style="font-size:20px"')
+ .replace('translate(11 109) rotate(-90)','translate(-8 109) rotate(-90)')
+ .replace(/y="222"/g,'y="232"')
+ .replace('x="189" y="242"','x="189" y="278"'));};
 
 function sdKey(t){return '<text class="f-sm" x="326" y="10" text-anchor="end">'+(t||"Bars show ± 2 standard deviations")+'</text>';}
 FIGS.ebFour=function(){var cats=["S1, none","S1, fert.","S2, none","S2, fert."],means=[18,26,18.5,16.7],sds=[4,4.5,2.8,3],top=36,n=4,w=274/n,g=ebAxes(top,4,"Mean root growth / mm","Strain of plant and treatment");
  cats.forEach(function(c,i){var cx=52+w*(i+0.5),y=gy(means[i],0,top);g+='<rect class="f-bar" x="'+(cx-w*0.28).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(w*0.56).toFixed(1)+'" height="'+(204-y).toFixed(1)+'" fill-opacity="0.75"/>'+ebBar(cx.toFixed(1),means[i],sds[i],top)+'<text class="f-sm" x="'+cx.toFixed(1)+'" y="222" text-anchor="middle">'+c+'</text>';});
- return svg("0 0 340 250","Bar chart of mean root growth in mm for two strains of plant, S1 and S2, each without and with fertiliser. Bars show plus or minus 2 standard deviations. S1 without fertiliser: 18, range 14 to 22. S1 with fertiliser: 26, range 21.5 to 30.5. S2 without fertiliser: 18.5, range 15.7 to 21.3. S2 with fertiliser: 16.7, range 13.7 to 19.7.",g+sdKey());};
+ return svg("-36 -46 376 342","Bar chart of mean root growth in mm for two strains of plant, S1 and S2, each without and with fertiliser. Bars show plus or minus 2 standard deviations. S1 without fertiliser: 18, range 14 to 22. S1 with fertiliser: 26, range 21.5 to 30.5. S2 without fertiliser: 18.5, range 15.7 to 21.3. S2 with fertiliser: 16.7, range 13.7 to 19.7.",g+sdKey());};
 FIGS.ebBand=function(){var x0=0,x1=60,top=1.4,bot=0.2,g='',M=function(x){return 0.55+0.6*Math.exp(-x/14);},Sd=function(x){return 0.03+x*0.0016;};
  for(var v=0.2;v<=1.4001;v+=0.2){var y=gy(v,bot,top).toFixed(1);g+='<line class="f-grid" x1="52" y1="'+y+'" x2="326" y2="'+y+'"/><text class="f-sm" x="46" y="'+(+y+4)+'" text-anchor="end">'+r6(v)+'</text>';}
  for(var c=0;c<=60;c+=10){var X=gx(c,x0,x1).toFixed(1);g+='<line class="f-axis" x1="'+X+'" y1="204" x2="'+X+'" y2="209"/><text class="f-sm" x="'+X+'" y="222" text-anchor="middle">'+c+'</text>';}
@@ -8607,6 +8618,7 @@ function setOrigin(h){var m;
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
+ if(hash==="challenge-a5-chromat")hash=practicalRoute(7,"challenge").slice(1);
  var match=/^practical-([237])(?:\?|$)/.exec(hash) || (/^practical-4\?/.test(hash)?[null,"4"]:null);
  var theory=/^theory-a2-osmosis(?:\?|$)/.test(hash);
  if(!match&&!theory)return null;
@@ -8883,9 +8895,9 @@ function isLessonTeachingRoute(lesson,hash){
 function suspendedPracticalMatches(saved,hash){
  if(!saved)return false;
  if(mixedMemoryTeachingReturn(saved,hash))return true;
- var practicalLesson=/^lesson-a6-([a-z0-9]+)$/.exec(saved.lesson);
- var challengePractical=practicalLesson&&topicChallengePractical("a6",practicalLesson[1]);
- if(challengePractical&&legacyPracticalRoute(hash)?.number===challengePractical)return true;
+ var practicalLesson=/^lesson-(a[1-8])-([a-z0-9]+)$/.exec(saved.lesson);
+ var challengePractical=practicalLesson&&topicChallengePractical(practicalLesson[1],practicalLesson[2]);
+ if(challengePractical&&(legacyPracticalRoute(hash)||osmosisPilotRoute(hash))?.number===challengePractical)return true;
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
