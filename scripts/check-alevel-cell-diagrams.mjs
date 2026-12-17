@@ -26,6 +26,34 @@ try {
       await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
       const svg = page.locator('svg[role="img"]').last();
       assert.match(await svg.getAttribute('aria-label'), /Positions 1 to [456] point, respectively/);
+      if (fig === 'prokA') {
+        const clarity = await svg.evaluate(root => {
+          const luminance = colour => {
+            const [r,g,b] = colour.match(/[\d.]+/g).slice(0,3).map(Number).map(v => {
+              v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+            });
+            return .2126*r + .7152*g + .0722*b;
+          };
+          const contrast = (a,b) => {
+            const [low,high] = [luminance(a),luminance(b)].sort((x,y) => x-y);
+            return (high+.05)/(low+.05);
+          };
+          const cytoplasm = getComputedStyle(root.querySelector('rect.f-cyto')).fill;
+          const dna = [...root.querySelectorAll('.f-dna')];
+          const ribosomes = [...root.querySelectorAll('circle:not([class])')];
+          const membrane = root.querySelector('rect[fill="none"]') || [...root.querySelectorAll('rect')].find(n => getComputedStyle(n).fill === 'none');
+          const boundary = contrast(getComputedStyle(membrane).stroke,cytoplasm);
+          return {
+            dna:dna.length, ribosomes:ribosomes.length, boundary,
+            minDNA:Math.min(...dna.map(n => contrast(getComputedStyle(n).stroke,cytoplasm))),
+            minRibosome:Math.min(...ribosomes.map(n => contrast(getComputedStyle(n).fill,cytoplasm)))
+          };
+        });
+        assert.equal(clarity.dna,3);
+        assert.equal(clarity.ribosomes,6);
+        assert.ok(clarity.boundary >= 3 && clarity.minDNA >= 3 && clarity.minRibosome >= 3,
+          `Prokaryotic features need contrast against cytoplasm, ${width}px ${colorScheme}: ${JSON.stringify(clarity)}`);
+      }
       if (fig === 'antibodyFig') {
         for (const name of [...labels,'receptor protein']) {
           await page.getByRole('button',{name,exact:true}).press('Enter');
