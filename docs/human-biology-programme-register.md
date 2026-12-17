@@ -49,6 +49,8 @@ F175 #966 adds a separate §4.2 Learn lesson on interpreting fertility treatment
 
 A second inventory counted the destinations students can actually open from all six unit pages. Production has **90 distinct Learn destinations** (40 F170, 31 F171, 4 Genetics, 4 Biomedical, 6 Nutrition, 5 Reproduction). The 89 registered lessons each have one unit-page link. F170 also links once to a short kidney-transplant diagram lesson rendered by the existing recap system. Its artery, vein and ureter prompts were present on the live route. The local rehearsal through #966 similarly has **113 destinations**, including that diagram lesson and all 112 registered lessons. These navigation counts do not establish statement-level teaching depth.
 
+The combined rehearsal of #944 and #969 maps F170 2.1.3-r13 to the disuse lesson, worked stair-climbing example and self-reviewed grip response; all 818 curriculum rows validated after the totals were recomputed. For 2.1.3-r08, the existing [organ systems lesson](https://narajos.com/human-biology/#catchup/f170/2.2.1) already teaches reduced filtration and urea accumulation and checks that relationship by selection. Review tissue damage and its clinical effects before extending it. For 2.1.3-r06, the key-term bank defines a gastric ulcer. The inspected Learn material still needs an explanation connecting damage to the lining or a tumour to impaired function, and a case that distinguishes the two.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
