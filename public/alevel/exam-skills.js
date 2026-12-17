@@ -1377,7 +1377,7 @@
       block.append(heading);
       if (flow.paper) heading.append(node("span", count, "al-task-count"));
       else if (!flow.interpretation) block.append(node("p", count, "al-task-count"));
-      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure;
+      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure || q.photo;
       let question = block;
       if (flow.paper && review.open) {
         question = node("details", null, "al-question-review");
@@ -1388,13 +1388,26 @@
       let prompt;
       if (hasStimulus) {
         const stimulus = node("div", null, "al-task-stimulus");
-        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : "Evidence to analyse";
+        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : q.photo ? "Micrograph" : "Evidence to analyse";
         stimulusHeading = node("h3", label, "al-stimulus-heading");
         stimulus.append(stimulusHeading);
         if (q.essayTitle) stimulus.append(node("p", q.essayTitle, "al-essay-title"));
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        // An optional real photograph or micrograph: { src, width, height, alt, credit }. The credit is shown beneath it.
+        if (q.photo) {
+          const figure = node("figure", null, "al-task-photo");
+          const image = node("img");
+          Object.assign(image, { src: q.photo.src, width: q.photo.width, height: q.photo.height, alt: q.photo.alt, loading: "lazy" });
+          image.style.maxWidth = "100%";
+          image.style.height = "auto";
+          const credit = node("figcaption", q.photo.credit);
+          figure.style.margin = "0";
+          Object.assign(credit.style, { fontSize: "0.85rem", fontWeight: "400", marginTop: "0.4rem" });
+          figure.append(image, credit);
+          stimulus.append(figure);
+        }
         if (q.guidedFigure && window.ALevelGuidedFigures) {
           const figure = node("div", null, "al-guided-visual");
           figure.innerHTML = window.ALevelGuidedFigures.render(...q.guidedFigure) || "";
