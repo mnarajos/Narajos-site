@@ -30,10 +30,16 @@ try {
         : page.locator(`input[name="${name}"]:checked`).evaluateAll(es => JSON.stringify(es.map(e => e.value)));
       const original = await draft();
       const hints = [];
-      for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
+      const hintButton = page.locator('#hint');
+      for (let i = 0; i < 8 && await hintButton.isVisible(); i++) {
         await page.clock.fastForward(10001);
-        await page.locator('#hint').press('Enter');
-        const hint = await page.locator('#hintbox').innerText();
+        // Let the final 150 ms unlock interval run after the clock jump.
+        await page.clock.runFor(150);
+        assert(await hintButton.isEnabled(), 'The Hint timer unlocks the control');
+        await hintButton.press('Enter');
+        const hintBox = page.locator('#hintbox');
+        await hintBox.waitFor();
+        const hint = await hintBox.innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));
         assert(hint.trim(), 'Hint contains support');
         assert(hint.includes(q.hintPrompt));
@@ -67,10 +73,15 @@ try {
       else if (q.t === 'multi') {
         for (const input of await page.locator('input[name="a"]:checked').all()) await input.uncheck();
         for (const answer of q.a) await page.locator(`input[name="a"][value="${answer}"]`).press('Space');
-      } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
+      } else {
+        const correct = page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`);
+        await correct.press('Space');
+        assert(await correct.isChecked(), `Part ${step + 1} has the selected answer before Check`);
+      }
       await page.locator('#act').press('Enter');
+      if (q.t === 'two' && !step) await page.locator('#p2').waitFor();
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await page.locator('#fb.good').waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

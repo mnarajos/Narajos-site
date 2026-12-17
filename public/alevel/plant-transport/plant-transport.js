@@ -208,8 +208,8 @@
         intro: `${tracerTable}<p>A student claims: “Sap flowing out of a cut stylet proves the mass flow hypothesis.”</p>`,
         prompt: "Evaluate this claim. (3 marks)", kind: "written",
         hints: ["What does the flow show? What does the hypothesis also need to be true?"],
-        criteria: marks(["For: it shows the sieve-tube contents are under pressure, which mass flow predicts.", "For: the tracer peak moved away from the leaf at a measurable speed (80 cm h⁻¹), consistent with flow from source to sink.", "Against: it does not show a pressure gradient from source to sink / does not show that sucrose loading causes the pressure.", "Against: one stylet / simulated data; some evidence (e.g. solutes moving in different directions) is not explained by it alone."]) + "<p>Any three, including at least one point for and one against.</p>",
-        model: "The flow shows the sieve-tube contents are under pressure, and the tracer moved away from the leaf at 80 cm h⁻¹, both consistent with mass flow. But it does not prove the hypothesis: it does not show a pressure gradient from source to sink, or that sucrose loading causes the pressure. The data come from one simulated investigation.", next: null
+        criteria: marks(["Supports: outflow without suction indicates higher pressure inside the sieve tube than at the cut end.", "Supports: if both peaks track the same labelled material, their timing is consistent with transport away from the leaf at 80 cm h⁻¹.", "Limit: the observations do not measure a pressure difference from source to sink.", "Limit: they do not establish that sucrose loading caused the pressure difference."]) + "<p>Any three, including at least one point of support and one limitation.</p>",
+        model: "Outflow without suction indicates higher pressure inside the sieve tube than at the cut end. The tracer results are compatible with transport away from the leaf. The observations do not establish a pressure difference from source to sink or show that sucrose loading caused it.", next: null
       }
     }
   };
@@ -289,12 +289,16 @@
         else if (i > 0) previousTask[id] = `challenge-${shortIds[i - 1]}-${bank.sets[i - 1].parts.at(-1).id}`;
       });
     });
-    // The five root contexts are optional extras; the aphid context's ideas are now in the phloem sequence.
-    Object.entries(tasks).forEach(([, task]) => { if (task.next && task.next.startsWith("challenge-tracer-")) task.next = null; });
+    // Keep the optional root sequence separate from the original aphid task URLs.
+    Object.values(tasks).forEach(task => { if (task.next === "challenge-tracer-a") task.next = null; });
+    delete previousTask["challenge-tracer-a"];
     const rootIds = shortIds.slice(0, 5);
     const isRoot = id => rootIds.some(short => id.startsWith(`challenge-${short}-`));
     const learnRevise = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route !== "challenge"));
     const rootTasks = Object.fromEntries(Object.entries(tasks).filter(([id]) => isRoot(id)));
+    const tracerTasks = Object.fromEntries(Object.entries(tasks).filter(([id]) => id.startsWith("challenge-tracer-")));
+    const isPhloemTask = id => id.startsWith("challenge-ph-") || Object.hasOwn(tracerTasks, id) || id === "learn-phloem" || id === "revise-evidence";
+    Object.values(tracerTasks).forEach(task => { task.intro = task.contextIntro; });
     const common = {
       pageHeadingId: "plant-transport-page-heading", topicHref: "#topic-a3", showTopicLink: false,
       storagePrefix: "narajos.plant-transport.pilot.v1.", hintTerms, wordHelpTargets,
@@ -307,22 +311,25 @@
       ...common, practicalId: "plant-transport", tasks: {...learnRevise, ...challengeTasks},
       previousTask: {...Object.fromEntries(Object.entries(previousTask).filter(([id]) => learnRevise[id] || challengeTasks[id])), ...chain(challengeTasks)},
       routeInfo: {...routeInfo, challenge: {title: "Challenge", description, first}},
-      targetedTeaching: (route, id) => id.includes("-ph-") || id === "learn-phloem" || id === "revise-evidence" ? phloemTeaching + membraneTeaching : id.includes("-xy-") || id.includes("root-pressure") || id === "learn-xylem" || id === "revise-cohesion" || id === "revise-humidity" ? xylemTeaching + membraneTeaching : membraneTeaching,
-      targetedTeachingTitle: (route, id) => id.includes("-ph-") || id === "learn-phloem" || id === "revise-evidence" ? "Revisit phloem transport" : "Revisit water and transport",
-      reteachTarget: (id) => id.includes("-ph-") || id === "revise-evidence" ? "learn-phloem" : id.includes("-xy-") || id.includes("root-pressure") || id === "revise-cohesion" || id === "revise-humidity" ? "learn-xylem" : "learn-water"
+      targetedTeaching: (route, id) => isPhloemTask(id) ? phloemTeaching + membraneTeaching : id.includes("-xy-") || id.includes("root-pressure") || id === "learn-xylem" || id === "revise-cohesion" || id === "revise-humidity" ? xylemTeaching + membraneTeaching : membraneTeaching,
+      targetedTeachingTitle: (route, id) => isPhloemTask(id) ? "Revisit phloem transport" : "Revisit water and transport",
+      reteachTarget: (id) => id !== "learn-phloem" && isPhloemTask(id) ? "learn-phloem" : id.includes("-xy-") || id.includes("root-pressure") || id === "revise-cohesion" || id === "revise-humidity" ? "learn-xylem" : "learn-water"
     });
     const pilots = {
       xylem: make(lessonSets.xylem, "challenge-xy-vessel", "Apply the xylem lesson to unfamiliar contexts and data."),
       phloem: make(lessonSets.phloem, "challenge-ph-source", "Apply the phloem lesson to unfamiliar contexts and data."),
-      roots: make(rootTasks, "challenge-apoplast-a", "Optional extra contexts: water and ions entering roots.")
+      roots: make(rootTasks, "challenge-apoplast-a", "Optional extra contexts: water and ions entering roots."),
+      tracer: make(tracerTasks, "challenge-tracer-a", "Interpret evidence about phloem transport.")
     };
     let lesson = "xylem";
     return { mount(host, options) {
       const id = options.task || "";
       // Remember which lesson the student came from, so the Challenge tab opens that lesson's sequence.
-      if (options.lesson === "phloem" || id.startsWith("challenge-ph-") || id === "learn-phloem" || id === "revise-evidence") lesson = "phloem";
+      if (options.lesson === "phloem" || isPhloemTask(id)) lesson = "phloem";
       else if (options.lesson === "xylem" || id.startsWith("challenge-xy-") || id === "learn-xylem" || id === "revise-cohesion" || isRoot(id)) lesson = "xylem";
-      const which = isRoot(id) || isRoot(options.modeFrom || "") || isRoot(options.returnTask || "") || (options.route === "challenge" && options.lesson === "roots") ? "roots" : lesson;
+      const fromTracer = [id, options.modeFrom, options.returnTask].some(task => Object.hasOwn(tracerTasks, task));
+      const fromRoots = isRoot(id) || isRoot(options.modeFrom || "") || isRoot(options.returnTask || "") || (options.route === "challenge" && options.lesson === "roots");
+      const which = fromTracer ? "tracer" : fromRoots ? "roots" : lesson;
       Object.entries(rootTasks).forEach(([taskId, task]) => { task.intro = contextPicker(taskId === "challenge-apoplast-a", options) + task.contextIntro; });
       const last = lessonSets.xylem["challenge-xy-evaluate"];
       last.intro = last.intro.split('<details class="plant-contexts"')[0] + contextPicker(false, options).replace("Choose an unfamiliar context", "Optional: more unfamiliar contexts about roots");
