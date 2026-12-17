@@ -20,7 +20,8 @@ window.KeystoneHumanLessons = {
       options: [
         ["Less epithelial membrane is available for absorption.", ""],
         ["The muscles of the stomach can no longer contract.", "Follow the affected tissue first. Microvilli are projections of the absorptive epithelial surface."],
-        ["The liver stops making all digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."]
+        ["The liver stops making most digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."],
+        ["The small intestine can no longer move food along.", "Microvilli enlarge the absorptive surface. Muscle in the gut wall moves food along."]
       ], answer: 0, hints: ["Identify the normal role of the surface facing the gut contents.", "Microvilli enlarge its membrane surface area."],
       explanation: "Less surface area for transport can reduce the rate at which the small intestine absorbs digested nutrients."
     },

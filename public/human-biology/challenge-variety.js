@@ -215,7 +215,7 @@ var additions=[
  id:"var-f171-covid-best",unit:"f171",area:1,section:"1.3.2",type:"best",level:"apply",
  register:"1.3.2-r01",cras:"Strategy: judge what the evidence can and cannot show.",
  stem:"A student has a measured fever and a cough. Can we conclude they have COVID-19? Choose the answer and the reason.",
- options:["No, the findings do not identify the cause","Yes, the cough confirms a respiratory virus","Yes, a measured fever confirms SARS-CoV-2","No, because COVID-19 does not cause a fever"],
+ options:["No, the findings do not identify the cause","Yes, the cough confirms a respiratory virus","Yes, a measured fever confirms SARS-CoV-2","No, because COVID-19 usually does not cause a fever"],
  correct:0,
  reasons:["Fever and cough occur in other infections too, so a test must detect the virus","A cough can be heard by others, so it shows which virus is present","A measured fever is more accurate than a symptom, so it identifies the cause","COVID-19 causes loss of taste and smell instead of a fever or a cough"],
  reasonCorrect:0,
