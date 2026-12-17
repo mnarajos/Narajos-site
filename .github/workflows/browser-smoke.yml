@@ -96,27 +96,6 @@ jobs:
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Retain drafts before and after teaching hints
         run: node scripts/check-alevel-teaching-hint-retention.mjs
-      - name: Test A-level immunity accuracy and returns
-        run: |
-          node scripts/check-alevel-immunity-precision.mjs
-          node scripts/check-alevel-mixed-memory-return.mjs
-          node scripts/check-alevel-lipid-attachment-hints.mjs
-          node scripts/check-alevel-lipid-choice-hints.mjs
-          node scripts/check-alevel-lipid-format-hints.mjs
-          node scripts/check-alevel-support-layout.mjs
-          node scripts/check-alevel-multi-hint-concealment.mjs
-          node scripts/check-alevel-matching-hint-concealment.mjs
-          node scripts/check-alevel-grid-hint-concealment.mjs
-          node scripts/check-alevel-nonempty-hint-stages.mjs
-          node scripts/check-alevel-revise-controls.mjs
-          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
-          node scripts/check-alevel-monomer-choice-hints.mjs
-          node scripts/check-alevel-monomer-format-hints.mjs
-          node scripts/check-alevel-lesson-hub.mjs
-          node scripts/check-human-lesson-hub.mjs
-          node scripts/check-gcse-lesson-hub.mjs
-          node scripts/check-lesson-activities.mjs
-          node scripts/check-gcse-lesson-dotx.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
@@ -472,9 +451,54 @@ jobs:
           node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
           node scripts/check-alevel-enzyme-factor2-format-hints.mjs
 
+  chromium-lesson-support:
+    runs-on: ubuntu-24.04
+    # Keep lesson support and hub tests off the 45-minute route-check critical path.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
+      - name: Test A-level immunity accuracy and returns
+        run: |
+          node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-mixed-memory-return.mjs
+          node scripts/check-alevel-lipid-attachment-hints.mjs
+          node scripts/check-alevel-lipid-choice-hints.mjs
+          node scripts/check-alevel-lipid-format-hints.mjs
+          node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-multi-hint-concealment.mjs
+          node scripts/check-alevel-matching-hint-concealment.mjs
+          node scripts/check-alevel-grid-hint-concealment.mjs
+          node scripts/check-alevel-nonempty-hint-stages.mjs
+          node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
+          node scripts/check-alevel-monomer-choice-hints.mjs
+          node scripts/check-alevel-monomer-format-hints.mjs
+          node scripts/check-alevel-lesson-hub.mjs
+          node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-lesson-activities.mjs
+          node scripts/check-gcse-lesson-dotx.mjs
+      - name: Retain lesson-support screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-lesson-support-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
   chromium-smoke:
     if: ${{ always() }}
-    needs: [chromium-checks, chromium-interactions, alevel-hint-interactions]
+    needs: [chromium-checks, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - name: Require all Chromium jobs to succeed
@@ -482,7 +506,8 @@ jobs:
           CHECKS_RESULT: ${{ needs.chromium-checks.result }}
           INTERACTIONS_RESULT: ${{ needs.chromium-interactions.result }}
           HINTS_RESULT: ${{ needs.alevel-hint-interactions.result }}
-        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success && test "$HINTS_RESULT" = success
+          LESSON_SUPPORT_RESULT: ${{ needs.chromium-lesson-support.result }}
+        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success && test "$HINTS_RESULT" = success && test "$LESSON_SUPPORT_RESULT" = success
 
 
   additional-browser-smoke:

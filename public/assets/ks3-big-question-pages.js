@@ -1,11 +1,16 @@
-// Hand-built KS3 pages: turn the static "Back to the big question" model answer into the
-// same point-by-point self-review the lesson engine uses. Without this script the page
-// keeps its "Compare your answer" disclosure.
-import { handBuiltBigQuestions } from "./ks3-lessons.js";
-import { bigQuestionReview } from "./ks3-big-question-review.js";
+// Hand-built KS3 pages: give "Try it yourself" and "Back to the big question" the same
+// point-by-point self-review the lesson engine uses. Without this script each keeps its
+// plain "Compare your ..." reveal.
+import { handBuiltBigQuestions, handBuiltTryIt } from "./ks3-lessons.js";
+import { bigQuestionReview, modelPointTicks } from "./ks3-big-question-review.js";
 
 const card = document.querySelector("[data-ks3-big-question][data-ks3-big-page]");
-const entry = card && handBuiltBigQuestions[card.dataset.ks3BigPage];
+const page = card?.dataset.ks3BigPage;
+const entry = page && handBuiltBigQuestions[page];
 const disclosure = card?.querySelector("details");
 const model = disclosure?.querySelector("p")?.textContent.trim();
-if (entry && disclosure && model) disclosure.replaceWith(bigQuestionReview("page-" + card.dataset.ks3BigPage, entry.points, model));
+if (entry && disclosure && model) disclosure.replaceWith(bigQuestionReview("page-" + page, entry.points, model));
+
+// "Try it yourself" keeps its own answer box and reveal; the points go inside the reveal.
+const tryReveal = [...document.querySelectorAll("[data-ks3-transfer] > details")].find(d => /^Compare your/.test(d.querySelector("summary")?.textContent || ""));
+if (page && handBuiltTryIt[page] && tryReveal) tryReveal.querySelector("summary").after(modelPointTicks("try-page-" + page, handBuiltTryIt[page]));
