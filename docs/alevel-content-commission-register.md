@@ -547,7 +547,7 @@ understanding and does not demonstrate hands-on competence.
 | 6 Antimicrobials | Agar-plate photo, ruler/zone activity, controls and question bank | #243 added practical Challenge and assignable evidence practice; check other aseptic objectives separately. |
 | 7 Chromatography | Three-route pilot and `/alevel/chromatography/` fresh Apply tasks; `#energy-practice?task=ip-pigments` compares two solvents within the energy assignment | Preserve these; check Apply assignability and duration before adding Rf questions. |
 | 8 Chloroplast dehydrogenase | `#practical-8-simulation` teaches the DCPIP method using light, dark and no-extract comparisons; `#practical-8-practice` applies those controls and explores lamp heating | The prior theory task address `photo-dcpip` no longer opens a DCPIP item. `#practical-8?route=challenge` adds a coherent simulated dataset for mean rate, background correction and follow-up design. The existing model, question bank and practice remain. DCPIP is an electron-transfer proxy. Carbon fixation is not measured, and book-work suitability and learner timing remain unverified. |
-| 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | Check Apply assignability and duration. The respirometer cross-practice does not replace RP9's investigation of a named variable in a single-celled culture. |
+| 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | The gas-measurement Apply tasks remain available in the full model. `#practical-9?route=challenge` uses a fresh yeast dataset to compare glucose concentrations. The three tasks calculate a mean reciprocal endpoint index, use an observation limit and evaluate the conclusion. This is the indirect dye comparison required for the stated investigation; it does not measure a gas-volume rate. Assignment duration remains unverified. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Challenge links the existing five-task Apply activity at `/alevel/choice-chamber/?activity=apply`: novel movement, a speed ratio, χ², handling effects and method design. The original model and Independent Practice remain. Assignment duration is unverified. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
@@ -561,6 +561,16 @@ correction and a test of a further explanation. Practical navigation passed at
 390 and 1280 CSS pixels, including retry, written self-review and reload.
 Direct entry, the data table and scoped accessibility scans also passed at
 320 and 1280. These are local browser checks and emulated widths.
+
+**RP9 evidence and scope.** The [AQA §3.5.2 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only)
+requires an investigation of a named variable in cultures of single-celled
+organisms. The `challenge-mean`, `challenge-bound` and `challenge-conclusion`
+tasks connect a calculation to interpretation of a simulated observation
+limit. The endpoint index is 0.26 min⁻¹ for the higher-glucose group, based
+on the three reciprocals. A tube still blue at 10 minutes has no exact
+observed index. If an endpoint occurs later, the index would be below
+0.10 min⁻¹. This adds quantitative comparison and written reasoning alongside
+the original yeast temperature model and the existing respirometer tasks.
 
 ## Implementation and quality-assurance log
 

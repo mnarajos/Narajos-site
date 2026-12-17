@@ -733,6 +733,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/auxin-evidence/learning.js"></script>
 <script src="/alevel/transect-evidence/challenge.js"></script>
 <script src="/alevel/chloroplast-evidence/learning.js"></script>
+<script src="/alevel/yeast-evidence/learning.js"></script>
 <script src="/alevel/membrane-pilot.js"></script>
 <script src="/alevel/plant-transport/plant-transport.js"></script>
 <script src="/alevel/essay-practice.js"></script>
@@ -5108,10 +5109,10 @@ function practicalRoute(number,mode){
 function legacyPracticalRoute(hash){
  // Evidence activities support shareable task URLs. The original practice
  // hashes still open the existing in-page activities.
- if(/^practical-(5|6|8|12)\?/.test(hash)){
+ if(/^practical-(5|6|8|9|12)\?/.test(hash)){
   var params=new URLSearchParams(hash.slice(hash.indexOf('?')+1)),mode=params.get('route');
   if(['learn','revise','challenge'].indexOf(mode)<0)mode='learn';
-  return {number:Number(hash.match(/^practical-(5|6|8|12)/)[1]),mode:mode,task:params.get('task'),returnTask:params.get('return')};
+  return {number:Number(hash.match(/^practical-(5|6|8|9|12)/)[1]),mode:mode,task:params.get('task'),returnTask:params.get('return')};
  }
  var match=/^practical-(1[0-2]|[1-9])(?:(?:-(simulation|practice))|(?:\?route=(learn|revise|challenge)))?$/.exec(hash);
  return match?{number:Number(match[1]),jump:match[2],mode:match[3]||"learn"}:null;
@@ -5119,7 +5120,7 @@ function legacyPracticalRoute(hash){
 function practicalLearningRoutes(number,current){
  return courseLearningRoutes({
   learn:practicalRoute(number,"learn"),revise:number===12?"#lesson-a7-fieldwork":practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
- },current,[1,5,6,8,10,11,12].includes(number)?null:"challenge");
+ },current,[1,5,6,8,9,10,11,12].includes(number)?null:"challenge");
 }
 function practicalExtension(number){
  var content=number===1?
@@ -5145,7 +5146,7 @@ function syncPracticalMode(number,mode){
  var learn=main.querySelector("#rp-learn"), choice=main.querySelector("#rp-route-work");
  if(!learn||!choice)return;
  if(leavePracticalEvidence){leavePracticalEvidence();leavePracticalEvidence=null;}
- var hasEvidence=[5,6,8,12].includes(number);
+ var hasEvidence=[5,6,8,9,12].includes(number);
  var rpEvidence=hasEvidence?legacyPracticalRoute(location.hash.slice(1)):null;
  var evidenceTeaching=(number===5||number===6)&&rpEvidence&&mode==='learn'&&rpEvidence.task==='learn-reteach';
  learn.hidden=mode!=="learn"||!!evidenceTeaching;
@@ -5157,7 +5158,7 @@ function syncPracticalMode(number,mode){
  if(nav)nav.outerHTML=practicalLearningRoutes(number,mode);
  if(hasEvidence&&number!==12&&(mode==='challenge'||evidenceTeaching)){
   var host=choice.querySelector('#rp'+number+'-evidence-pilot');
-  var evidencePilot=number===5?window.RP5HeartEvidence:number===6?window.RP6EvidencePilot:window.RP8LightEvidence;
+  var evidencePilot={5:window.RP5HeartEvidence,6:window.RP6EvidencePilot,8:window.RP8LightEvidence,9:window.RP9YeastEvidence}[number];
   leavePracticalEvidence=evidencePilot.mount(host,{route:mode,task:rpEvidence&&rpEvidence.task,returnTask:rpEvidence&&rpEvidence.returnTask});
   // The practical already supplies the complete three-route navigation.
   host.querySelector('.osm-routes')?.remove();
@@ -5197,7 +5198,7 @@ function showPractical(number,focus,pilot){
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
    number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Root-tip squash and mitotic index</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
-   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':number===8?' id="rp8-page-heading"':number===12?' id="rp12-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
+   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':number===8?' id="rp8-page-heading"':number===9?' id="rp9-page-heading"':number===12?' id="rp12-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
   (rp2QuestionReturn?'<p><a href="#lesson-a2-mitindex">Return to your question</a></p>':'')+'<p class="lead">'+esc(number===2?'Understand mitotic index, prepare a root-tip squash and interpret cell counts.':RP_DETAILS[number-1][1])+'</p>'+(number===2?'<p><a class="btn" href="/alevel/root-tip-mitosis/" target="_blank" rel="noopener">Open simulation<span class="sr-only"> (opens in a new tab)</span></a> Prepare a virtual squash, identify stages and count cells.</p>':'')+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+

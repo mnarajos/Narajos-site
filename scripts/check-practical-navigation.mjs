@@ -83,6 +83,36 @@ try {
         await pilot.getByRole('heading',{name:'Test an explanation for the slowdown'}).waitFor();
         await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
         await page.locator('#rp-learn').waitFor({state:'visible'});
+      } else if (number===9) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        const pilot=page.locator('#rp9-evidence-pilot');
+        await pilot.getByRole('heading',{name:'Calculate a mean rate index'}).waitFor();
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Challenge');
+        assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/respiration/');
+        const calculation=pilot.getByRole('textbox');
+        const check=pilot.getByRole('button',{name:'Check answer',exact:true});
+        const feedback=pilot.locator('.osm-feedback');
+        await calculation.fill('0.25');
+        await check.press('Enter');
+        assert.equal(await feedback.getAttribute('data-outcome'),'retry');
+        await calculation.fill('0.26');
+        await check.press('Enter');
+        assert.equal(await feedback.getAttribute('data-outcome'),'correct');
+        await pilot.getByRole('link',{name:'Continue: Use an observation limit'}).press('Enter');
+        await pilot.getByRole('heading',{name:'Use an observation limit'}).waitFor();
+        assert.equal(new URL(page.url()).hash,'#practical-9?route=challenge&task=challenge-bound');
+        const response='If the endpoint is reached later, the index is below 0.10 min⁻¹.';
+        await pilot.getByRole('textbox').fill(response);
+        await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+        assert.match(await feedback.innerText(),/upper bound/);
+        await page.reload();
+        assert.equal(await pilot.getByRole('textbox').inputValue(),response);
+        assert.equal(await feedback.getAttribute('data-outcome'),'review');
+        await pilot.getByRole('link',{name:'Continue: Assess the glucose comparison'}).press('Enter');
+        await pilot.getByRole('heading',{name:'Assess the glucose comparison'}).waitFor();
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.locator('#rp-learn').waitFor({state:'visible'});
       } else if (number===12) {
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
