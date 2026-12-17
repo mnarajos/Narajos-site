@@ -4803,7 +4803,7 @@ FIGS.chloroFig=function(){var g='<ellipse cx="170" cy="110" rx="150" ry="85" sty
  g+='<ellipse cx="96" cy="152" rx="20" ry="11" style="fill:#fff;stroke:var(--ink)"/>';
  [[210,150],[220,160],[130,60],[268,140],[60,110]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" style="fill:var(--ink)"/>';});
  g='<g transform="translate(0 40)">'+g+'</g>';
- g+='<path class="f-thin" d="M280 92L304 20M168 96L132 12M206 168L232 274M84 198L38 266"/>';
+ g+='<path class="f-thin" d="M280 92L304 20M168 96L132 12M245 180L232 274M84 198L38 266"/>';
  return svg("0 0 340 300","Diagram of a chloroplast with lines ending in numbered circles. Positions 1 to 4 point, respectively, to: the double membrane around the outside; a stack of flattened discs; the fluid around the stacks of discs; and a pale oval grain.",g);};
 FIGS.mitoFig=function(){var cx=180,cy=100,rx=138,ry=68,w=5.5,dp=38,k=Math.PI/180,
   pt=function(u){return [cx+rx*Math.cos(u*k),cy+ry*Math.sin(u*k)];},
