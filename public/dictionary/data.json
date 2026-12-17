@@ -1400,7 +1400,7 @@
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "In AQA GCSE beta-minus decay questions, the beta particle is a high-speed electron emitted from the nucleus.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -2709,13 +2709,13 @@
     {
       "id": "SCI-0168",
       "term": "closed system",
-      "sense": "General",
+      "sense": "chemistry / matter exchange",
       "definition": "A system that does not exchange matter with its surroundings.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "This is the matter-exchange meaning used in chemistry. For GCSE momentum questions, see closed system (mechanics).",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -4662,6 +4662,7 @@
       "definition": "A change in shape or length that disappears when the force is removed.",
       "subject": "Physics",
       "courses": [
+        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -5262,7 +5263,7 @@
         "alevel-biology",
         "aaq"
       ],
-      "note": "",
+      "note": "For GCSE, add that an enzyme is a protein or that it is specific to its substrate when an extended definition is asked for.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": [
@@ -5628,7 +5629,7 @@
       "id": "SCI-1037",
       "term": "exon",
       "sense": "General",
-      "definition": "A section of RNA retained in the mature transcript after splicing.",
+      "definition": "A sequence in a gene that is represented in the mature RNA after splicing. In a protein-coding gene, exons include the sequences that code for amino acids.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -6336,7 +6337,7 @@
       "id": "SCI-0388",
       "term": "gene",
       "sense": "General",
-      "definition": "A section of DNA that codes for a functional product, such as a protein or RNA.",
+      "definition": "A sequence of DNA bases that codes for a polypeptide or a functional RNA.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -7076,7 +7077,7 @@
       "id": "SCI-0430",
       "term": "homeostasis",
       "sense": "General",
-      "definition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
+      "definition": "The regulation of internal conditions to maintain optimum conditions for cells and their enzymes to function.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -8277,7 +8278,7 @@
       "id": "SCI-0503",
       "term": "limiting factor",
       "sense": "General",
-      "definition": "A factor in shortest supply that restricts the rate of a process.",
+      "definition": "A factor that restricts the rate of a process. Increasing this factor increases the rate until something else limits it.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -8553,7 +8554,7 @@
       "id": "SCI-0521",
       "term": "malignant tumour",
       "sense": "General",
-      "definition": "A cancerous growth that can invade surrounding tissues and spread.",
+      "definition": "A cancerous mass formed by uncontrolled cell division. It can invade nearby tissues, and its cells can spread to other parts of the body in the blood or lymph.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -9158,10 +9159,11 @@
       "id": "SCI-0558",
       "term": "Moments",
       "sense": "General",
-      "definition": "Turning effects of forces around a pivot, calculated using force times perpendicular distance.",
+      "definition": "The turning effects of forces about a pivot. Each moment is the force multiplied by the perpendicular distance from the pivot to the line of action of the force.",
       "subject": "Physics",
       "courses": [
-        "ks3"
+        "ks3",
+        "gcse"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -11404,7 +11406,7 @@
         "ks3",
         "alevel-biology"
       ],
-      "note": "",
+      "note": "In AQA A-level Biology, include that members of the group can potentially interbreed when defining a population.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": []
@@ -12481,7 +12483,7 @@
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "For a simple GCSE inheritance question with two copies of the gene, the recessive characteristic is expressed when both alleles are recessive.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -12537,9 +12539,10 @@
       "definition": "An increase in observed wavelength, often caused by a source moving away or by expansion of space.",
       "subject": "Physics",
       "courses": [
+        "gcse",
         "alevel-physics"
       ],
-      "note": "",
+      "note": "For AQA GCSE Separate Physics, describe the increase in the wavelength of light from galaxies as they move away from us.",
       "source": "https://www.ocr.org.uk/qualifications/as-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/",
       "aliases": [],
       "links": []
@@ -15217,6 +15220,7 @@
       "subject": "Biology",
       "courses": [
         "ks3",
+        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -16444,6 +16448,314 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1122",
+      "term": "closed system",
+      "sense": "mechanics",
+      "definition": "A system on which the resultant external force is zero. Its total momentum stays constant.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1123",
+      "term": "tumour",
+      "sense": "cell division",
+      "definition": "A mass of abnormal cells formed by uncontrolled cell division.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/1cb18b1577c3a68737742f0fc171ad140f07c32e.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1124",
+      "term": "mutagenic agent",
+      "sense": "mutation",
+      "definition": "A factor that increases the rate at which mutations occur.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1125",
+      "term": "locus",
+      "sense": "genetics",
+      "definition": "The fixed position of a gene on a chromosome.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1126",
+      "term": "universal genetic code",
+      "sense": "protein synthesis",
+      "definition": "The same codon specifies the same amino acid in almost all organisms.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1127",
+      "term": "non-overlapping genetic code",
+      "sense": "protein synthesis",
+      "definition": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1128",
+      "term": "degenerate genetic code",
+      "sense": "protein synthesis",
+      "definition": "More than one codon can specify the same amino acid.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1129",
+      "term": "proteome",
+      "sense": "gene expression",
+      "definition": "The full range of proteins that a cell or organism can produce.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/21bd8032de54852a99cd6e118c09f0849f7a196b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1130",
+      "term": "DNA probe",
+      "sense": "genetic analysis",
+      "definition": "A short single strand of DNA with a base sequence complementary to the target DNA sequence.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1131",
+      "term": "autosomal linkage",
+      "sense": "inheritance",
+      "definition": "Two or more genes are carried on the same non-sex chromosome. Their alleles tend to be inherited together.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1132",
+      "term": "all-or-nothing principle",
+      "sense": "action potentials",
+      "definition": "An action potential occurs only when the threshold is reached. Above threshold, a stronger stimulus does not make the action potential larger.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/8313ba556e79d6002b8485ec7d5d32fc59f3b322.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1133",
+      "term": "double circulatory system",
+      "sense": "mammalian circulation",
+      "definition": "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1134",
+      "term": "dilute aqueous solution",
+      "sense": "solutions",
+      "definition": "A solution in water with a low concentration of dissolved solute.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/e3dcb4e72a6c8a2f6cfc37281cc757bf056f2b07.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1135",
+      "term": "direct potential difference",
+      "sense": "electricity",
+      "definition": "A potential difference whose polarity stays the same.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/475c8c2130e9efd93cca6ece96813d9f82d63320.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1136",
+      "term": "electric field",
+      "sense": "electrostatics",
+      "definition": "The region around a charged object where another charged object experiences an electric force.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Assessed in AQA GCSE Separate Physics.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/7188b187220753525bbb59e8104e2959f5069738.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1137",
+      "term": "induced magnet",
+      "sense": "magnetism",
+      "definition": "A material that becomes magnetic in an external magnetic field and usually loses most or all of that magnetism when the field is removed.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1138",
+      "term": "inelastic deformation",
+      "sense": "forces and elasticity",
+      "definition": "A change in shape or length that remains when the force is removed.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5e2fe0ed4db0ab732d0a74ccde6bba73b4a3850b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1139",
+      "term": "bioleaching",
+      "sense": "metal extraction",
+      "definition": "Using bacteria to produce a solution containing soluble compounds of the metal being extracted.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Assessed in AQA GCSE Separate Chemistry.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/2639704c5e10b186b8f4f6b244dafe02c0d256a1.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1140",
+      "term": "moon",
+      "sense": "astronomy",
+      "definition": "A natural satellite that orbits a planet.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Assessed in AQA GCSE Separate Physics.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/f0b99263e7100deeb481a0e94752823ab4b7eed8.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1141",
+      "term": "homologous chromosomes",
+      "sense": "chromosome pairs",
+      "definition": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1142",
+      "term": "system",
+      "sense": "physics",
+      "definition": "An object or a group of objects being studied together. Objects in a system can interact with one another.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-2F/MS/June%202018%20MS.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1143",
+      "term": "power input",
+      "sense": "energy transfer",
+      "definition": "The energy transferred to a device each second.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-1F/MS/June%202019%20MS.pdf",
       "aliases": [],
       "links": []
     }
