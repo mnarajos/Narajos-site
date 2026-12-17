@@ -88,8 +88,9 @@ function neutralisation() {
   return picture("pH while alkali is added", diagram(
     "On a pH scale, the reading increases from pH 3 to pH 6 after alkali is added. Both readings are below neutral pH 7.", `
     ${line(35,90,285,90,ink,3)}${[3,6,7,10].map((v,i) => line([65,155,185,275][i],82,[65,155,185,275][i],98,ink,2)+text([65,155,185,275][i],118,String(v),ink,17)).join("")}
-    ${circle(65,90,5,rust,rust)}${circle(155,90,5,blue,blue)}${arrow(72,63,148,63,teal,2.5)}
-    ${text(110,48,"Add alkali",teal,17)}${text(87,149,"Still acidic",rust,17)}${text(224,149,"Neutral at 7",ink,17)}`,320,170),
+    ${circle(65,90,5,teal,teal)}${circle(155,90,5,teal,teal)}${arrow(65,44,155,44,teal,2.5)}
+    ${text(110,30,"Add alkali",ink,17)}${text(65,72,"Start",ink,17)}${text(155,72,"Finish",ink,17)}
+    ${text(185,145,"Neutral",ink,17)}`,320,160),
     "Compare the final reading with 7: pH 6 is less acidic than pH 3, but it is still acidic.");
 }
 
