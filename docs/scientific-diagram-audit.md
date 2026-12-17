@@ -6677,3 +6677,23 @@ Exact local routes checked in the bounded survey above. These are discovery/moun
 | `synapse` | `/alevel/#catchup-a6-synapse` | Component exposed; model states selected/decoded |
 | `trolley` | `/teaching/focused-writing/gcse/trolley-acceleration/#activity-trolley` | Component exposed; model states selected/decoded |
 | `inheritance` | `/science-catch-up/lesson/?topic=inheritance-cross&from=gcse#activity-inheritance` | Component exposed; model states selected/decoded |
+
+### 17 December continuation — practice-image assessment consumers reconciled
+
+DOC-01/QA-01: traced the current Human Biology `challenge.js` picture map and runtime question bank at #866 head `1dbacf92` (inherited main snapshot `858c383d`). Eleven current questions reuse seven original practice SVG sources. These are existing inventory entries, **not eleven new diagrams** and not eleven completed scientific reviews:
+
+| Shared SVG under `public/assets/practice-diagrams/` | Current assessment consumers (unit / section / question ID) | Context verification this continuation |
+| --- | --- | --- |
+| `airway.svg` | F170 / 1.2.2 / `visual-f170-airway-goblet`, `visual-f170-airway-block` | Normal section route `/human-biology/#challenge/f170/1.2.2` exposed the written pollutant/cilia question on a fresh set. Inspected actual 320-light and 1280-dark captures; captured/reflow-checked both themes at both widths. Assessment omits identification labels deliberately; no B target is present, so this does not verify the separate #508 labelling clearance problem. |
+| `breath-in.svg` | F170 / 2.2.2 / `visual-f170-volume-pressure` | Runtime/source consumer confirmed; this assessment placement not newly rendered here. |
+| `cuff.svg` | F171 / 4.1 / `visual-f171-cuff-systolic`; F171 / 4.2.2 / `case-visual-rested-pressure` | Runtime/source consumers confirmed; placements still need targeted current assessment verification. |
+| `cast.svg` | F171 / 2.1 / `visual-f171-cast-mechanism`; F171 / 5.2 / `case-visual-cast-comparison` | Runtime/source consumers confirmed; placements not newly rendered here. |
+| `antibody.svg` | F171 / 3.1 / `visual-f171-antibody-region`, `visual-f171-antibody-change` | Runtime/source consumers confirmed; placements not newly rendered here. |
+| `septal-openings.svg` | F170 / 2.1.3 / `f170-septal-openings` | Existing additional inventory source outside the 30 configured practice-state assets; not a newly discovered unique source or new review. |
+| `chromatogram.svg` | F173 / 3.4 / `f173-chromatogram-transfer` | Existing additional inventory source outside those 30; retain prior review and remaining small-label finding. |
+
+**Remaining discovery:** the seven missing fresh-entry practice widgets from the previous index are still unresolved. `catchup-visuals.js` also maps `f170/2.1.4.graft` to `kidney-graft`, and broader F171 `a2` to cast / `a4` to cuff plus screening. These are source mappings, not proof that the current normal lesson mounts them. Trace the caller's `has()`/render gating and later lesson states before changing availability or declaring these assets unused. Supported Challenge scope is the section (or explicitly supported case/lesson scope): an arbitrary visual question ID did not select that question and was rejected as route evidence; no question-bank/session injection was used to manufacture the photographed context.
+
+**Airway outcome:** current assessment context is readable at the inspected widths, with white picture panel in both themes and no label collisions. This is a bounded assessment-context check, not closure of #508 or a full re-review of every use. The schematic separates cells and omits a real airway referent; any change to tissue arrangement or additional biological detail needs a separate teaching/science judgement and before/after evidence. No source change made. A short, keyed ciliary-beating/mucus-transport loop remains a possible **teaching-only GIF recommendation**, with trapped particles moving with mucus towards the throat and explicit simplified-model limitations; keep assessment identification demand and static equivalent. Reuse any suitable existing animation before commissioning another. No animation implemented.
+
+Scratch evidence: `/workspace/discover-practice-challenge-uses.mjs`, `practice-challenge-current-uses.json`, `practice-challenge-discovery-results.txt`, `airway-challenge-{320,1280}-{light,dark}.png`. Persistent consumer table above does not depend on these untracked files surviving. No feedback, return, native zoom, physical-device or screen-reader check claimed for this additional bounded discovery. #866 is unchanged and still awaits its complete hosted browser workflow before readiness/merge.
