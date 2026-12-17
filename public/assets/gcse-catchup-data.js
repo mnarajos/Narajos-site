@@ -855,6 +855,22 @@ for (const lesson of Object.values(gcseCatchup)) for (const step of lesson.steps
 
 applyNotices(gcseCatchup);
 
+// Vaccination is the first Year 10 lesson trialled in the Year 9 to 11 model layout.
+gcseCatchup["vaccine-memory"].streamlined = true;
+gcseCatchup["vaccine-memory"].sectioned = true;
+// The antibody-level graph sits in the vaccination section, where it is the evidence for a faster response.
+const vaccination = gcseCatchup["vaccine-memory"];
+const vaccineResponseEvidence = originalOpeningFigures["vaccine-memory"];
+vaccination.steps[1].visual = () => readableGcseFigure(() => gcseVisual(vaccineResponseEvidence));
+// The last section puts the ideas together with an open worked example. The separate optional question is removed.
+Object.assign(vaccination.steps[3], {
+  teach: ["Put it together", "A vaccine prepares a specific immune response. If the same pathogen is met later, the white blood cells make the correct antibodies more quickly. A different pathogen carries different antigens, so those antibodies do not bind to it."],
+  worked: {title: "Decide whether a vaccine will help", lines: [
+    "A person is vaccinated against the measles virus. Later they are infected with the measles virus.",
+    "The antibodies bind to the antigens on the measles virus, and the white blood cells make more of them more quickly.",
+    "The response is faster, so the person is less likely to become ill."]}});
+delete vaccination.retry;
+
 // Ordinary Year 10 and 11 lessons moved to the Year 9 to 11 model layout: one picture and one question per
 // section, a "Put it together" worked example before the last question, and no separate optional question.
 // The optional question stays in the lesson data (kept as retiredRetry) so it can be reused.

@@ -21,7 +21,7 @@ for (const [id, lesson] of Object.entries(all)) {
     if (step.teach) texts.push([`step${i + 1} teach`, step.teach[1]]);
     if (!native.has(id) && !seniorHints[id]?.steps?.[i]) issues.push(`step${i + 1} has no question-specific hint`);
   });
-  texts.push(["retry prompt", lesson.retry.prompt]);
+  if (lesson.retry) texts.push(["retry prompt", lesson.retry.prompt]);
   for (const [name, text] of texts) {
     if (!text) continue;
     for (const sentence of long(text)) issues.push(`${name}: ${words(sentence)} words: ${sentence.slice(0, 90)}`);
