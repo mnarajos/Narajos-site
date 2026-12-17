@@ -646,6 +646,7 @@ load("human-biology/teaching-f171.js");
 load("human-biology/teaching-knowledge.js");
 load("human-biology/teaching-sequence.js");
 load("human-biology/teaching-flow-kit.js");
+load("human-biology/f171-confidentiality.js");
 load("human-biology/f170-mitochondrial-origin.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
