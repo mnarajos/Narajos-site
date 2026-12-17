@@ -28,9 +28,9 @@
       "Most instructions for mitochondrial proteins now reside in the cell nucleus. The proteins are made on cytoplasmic ribosomes and imported. This explains how a mitochondrion can retain its own DNA yet depend on the rest of the cell."
     ]},
     {type: "ask", id: "evidence", q: kit.choice("evidence", "Compare", "Which observation is more informative about mitochondrial ancestry than simply finding proteins in a mitochondrion?", 1, [
-      ["The mitochondrion uses enzymes.", "Enzymes occur throughout cells. Their presence alone says little about ancestry."],
-      ["Its ribosomes share features with bacterial ribosomes.", ""],
-      ["Its surrounding cell contains water.", "Water is common to all living cells and does not distinguish this explanation."]
+      ["Its enzymes catalyse reactions during respiration.", "Enzymes occur throughout cells. Their presence alone says little about ancestry."],
+      ["Its ribosomes resemble bacterial ribosomes.", ""],
+      ["Its membrane controls the movement of substances.", "Many organelles regulate exchange across a membrane. That function alone gives little evidence for bacterial ancestry."]
     ], "The comparison identifies a specific similarity in the machinery for making proteins. That observation contributes evidence alongside the DNA and division patterns.", ["Which observation compares a particular structure with its bacterial counterpart?"], "Revisit the comparison of ribosomes.")},
     {type: "ask", id: "ancestry", heading: "Try it yourself", q: transfer}
   ]);
