@@ -101,6 +101,12 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("textbox").fill("Water enters by osmosis in pure water.");
     await theory.getByRole("button", { name: "Review answer" }).press("Enter");
     assert.equal(await theory.locator(".osm-feedback .osm-criteria li").count(), 3);
+    await go("theory-a2-osmosis?route=challenge&task=challenge-evaluate");
+    await theory.getByRole("textbox").fill("The zero-change concentration is an estimate.");
+    await theory.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.match(await theory.locator(".osm-feedback").innerText(), /similar initial water potentials/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /do not establish exact equality/i);
+
 
     await go("practical-3?route=learn&task=learn-method");
     let host = page.locator("#osmosis-pilot");
