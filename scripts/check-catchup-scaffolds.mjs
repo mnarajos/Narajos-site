@@ -60,6 +60,8 @@ export async function checkCatchupScaffolds(browser, base) {
           // The complete table is optional on KS3 pages: open it to inspect.
           const full = page.locator("details.ks3-full-periodic").first();
           if (await full.count()) await full.locator(":scope > summary").click();
+          const year9Reference = page.getByText("Explore the full periodic table (optional)", {exact: true});
+          if (await year9Reference.count()) await year9Reference.click();
           assert.match(await grid.locator("..").locator("..").innerText(), /Hydrogen is shown separately.*not an alkali metal/);
           assert(await grid.getByText("H", {exact: true}).isVisible());
           assert(await grid.getByText("He", {exact: true}).isVisible());
@@ -154,7 +156,7 @@ export async function checkCatchupScaffolds(browser, base) {
     assert(await page.getByText(/\+11 from the protons and −10/).first().isVisible());
     assert(await page.getByRole("region", {name: "Isotope and ion comparisons"}).first().isVisible());
     assert(await page.getByRole("table", {name: "Three sodium examples"}).first().isVisible());
-    await completeInlineLesson(page, ["11 protons", "−1", "A magnesium ion with charge +2"]);
+    await completeInlineLesson(page, ["11 protons", "+1", "Different isotopes of the same element", "A magnesium ion with charge +2"]);
     const completionLinks = async pairs => {
       await page.locator(".school-completion").waitFor();
       const links = page.locator(".school-completion").getByRole("link", {name: /^Revise:/});
@@ -172,7 +174,7 @@ export async function checkCatchupScaffolds(browser, base) {
     await page.locator("[data-catchup-check]").first().waitFor();
     assert(await page.getByRole("heading", {name: "Worked example: Calculate efficiency"}).isVisible());
     assert(await page.getByRole("img", {name: /A lamp receives 120 joules/}).first().isVisible());
-    await completeInlineLesson(page, ["A, because its power is higher.", "40%", "35%, because 70 ÷ 200 = 0.35"]);
+    await completeInlineLesson(page, ["A, because its power is higher.", "It runs for longer, enough to make up for its lower power.", "35%, because 70 ÷ 200 = 0.35", "0.4, or 40%"]);
     await completionLinks([
       ["Revise: Power", "/gcse/#lesson-p1-power"],
       ["Revise: Efficiency", "/gcse/#lesson-p1-efficiency"]

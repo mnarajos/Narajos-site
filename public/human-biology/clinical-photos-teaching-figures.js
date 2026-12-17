@@ -130,7 +130,7 @@
   rollator: photo('rollator-walking',
    'A smiling older man walks along a bright corridor with a four-wheeled rollator that has a seat and a bag.',
    'A rollator: a wheeled walking aid with brakes and a seat.'),
-  hiatus: { ...photo('hiatus-hernia-diagram', 'Labelled diagram of a hiatus hernia. The upper stomach moves up through the opening in the diaphragm into the chest cavity, while the rest of the stomach stays in the abdomen.'), width: 800, height: 800 },
+  hiatus: { src: '/human-biology/f171-hiatus-hernia.svg', width: 360, height: 360, compact: true, alt: 'Side view of the chest and abdomen, divided by the diaphragm. The oesophagus comes down through a wide opening in the diaphragm. The upper part of the stomach has slid up through the opening and sits in the chest cavity. The rest of the stomach stays below the diaphragm in the abdominal cavity.' },
   polio: photo('oral-polio-vaccine',
    'A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.',
    'An oral vaccine given as drops.'),

@@ -54,7 +54,7 @@ try {
     await page.locator('#mitosis-pilot').waitFor({state: 'visible'});
     await page.goto(base + '/alevel/#catchup-a6-sliding2');
     assert.equal(await page.locator('.companion-chunk figure').count(), 4);
-    const link = page.getByRole('link', {name: /Open muscle contraction model/}).first();
+    const link = page.locator('main a[href="/alevel/muscle-contraction/"]').first();
     assert.equal(await link.getAttribute('href'), '/alevel/muscle-contraction/');
     const slidingCheck = page.locator('[data-pilot-check="sliding"]');
     assert(!(await slidingCheck.getByText('ATP binding detaches the head.', {exact: false}).isVisible()));

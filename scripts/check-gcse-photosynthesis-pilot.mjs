@@ -37,7 +37,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await revisionLink.isVisible(), "Existing B4 revision is available on direct task entry");
     assert.match(await revisionLink.getAttribute("href"), /^\/gcse\/#topic-b4$/);
     assert.doesNotMatch(await revisionLink.getAttribute("class") || "", /school-primary/, "Revision stays secondary to the current task");
-    assert(!(await page.getByRole("button", { name: "Word help", exact: true }).isVisible()), "The pilot uses contextual Hint vocabulary without an extra toolbar");
+    assert(!(await page.getByRole("button", { name: "Glossary", exact: true }).isVisible()), "The pilot uses contextual Hint vocabulary without an extra toolbar");
     assert.equal(await task.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-photosynthesis"]').count(), 0, "An assessed definition must not reveal the answer");
     assert(await task.getByRole("button", { name: "Hint", exact: true }).isEnabled());
     assert.equal(await task.getByText("Reteach", { exact: true }).count(), 1, "Targeted teaching is available before an attempt");
@@ -357,10 +357,10 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await other.locator(".school-check").getByRole("heading", { name: "Which gas does photosynthesis produce?" }).waitFor();
     assert.deepEqual(JSON.parse(await other.evaluate(key => localStorage.getItem(key), otherKey)).notes.previous, ["Unrelated work"]);
     await other.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
-    assert(await other.getByRole("button", { name: "Word help", exact: true }).isVisible(), "Other GCSE lessons retain the legacy glossary toolbar");
+    assert(await other.getByRole("button", { name: "Glossary", exact: true }).isVisible(), "Other GCSE lessons retain the legacy glossary toolbar");
     const card = other.locator("[data-catchup-check]").first();
     await card.waitFor();
-    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question 1 of 4", "Other GCSE lessons use the one-page layout");
+    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question", "Other GCSE lessons use the one-page layout");
     await card.getByText("Hint", { exact: true }).press("Enter");
     assert(await card.getByText("Reread “Specific defences”", { exact: false }).isVisible(), "Other GCSE lessons give a question-specific hint");
   } finally { await other.close(); }

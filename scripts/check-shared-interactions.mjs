@@ -51,6 +51,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await fits(page,"sentence order");
 
   await page.goto(base + "/ks3/lesson/?topic=separating-techniques");
+  await activate(page.getByText("More practice (optional)",{exact:true}));
   const sequence=page.locator("[data-separation-order]");
   for(const [pos,id] of [1,0,2,3].entries()) {
     await activate(sequence.locator('[data-order-card="'+id+'"]'));
@@ -59,6 +60,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await activate(sequence.getByRole("button",{name:"Check order"}));
   assert.match(await sequence.locator(".writing-order-feedback").innerText(), /Review step 1/i);
   await page.reload();
+  await activate(page.getByText("More practice (optional)",{exact:true}));
   await activate(sequence.locator('[data-order-card="0"]'));
   await activate(sequence.locator("[data-order-position]").first().locator("[data-order-place]"));
   await activate(sequence.getByRole("button",{name:"Check order"}));
@@ -96,6 +98,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await activate(dialog.getByRole("button",{name:"Close enlarged diagram"}));
   assert(await inspect.evaluate(el=>el===document.activeElement));
   await page.reload();
+  await activate(page.getByText("More practice (optional)",{exact:true}));
   await activate(labels.locator("summary"));
   assert.match(await labels.locator(".dp-placements").innerText(),/C · Filtrate/);
   await place(labels,"Filter paper","A");
@@ -163,9 +166,15 @@ export async function checkStudentJourney(page, base, touch = false) {
   await activate(page.getByRole("button",{name:"Show model answer"}));
   await page.getByText(/^Model explanation[.].*12 mm/).waitFor();
   assert(await written.evaluate(node=>node.readOnly));
+  // Point-by-point self-review: the model points carry tick boxes and the result reports the ticks.
+  const reviewPoints = page.locator(".self-review-point");
+  assert.equal(await reviewPoints.count(),3,"three model points for the spring task");
+  await reviewPoints.nth(0).getByRole("checkbox").check();
   await page.getByLabel("Your revised explanation (optional)").fill("The proportional prediction was 12 mm. Unload the spring and compare its length with its original length.");
   await activate(page.getByRole("button",{name:"Finish self-review"}));
+  await page.getByText(/You ticked 1 of 3 points/).waitFor();
   await page.reload();
+  assert.equal(await page.locator(".self-review-point input:checked").count(),1,"the tick is kept on return");
   assert.equal(await written.inputValue(),firstClaim);
   assert.match(await page.getByLabel("Your revised explanation (optional)").inputValue(),/Unload the spring/);
   await page.getByText("Written response self-reviewed",{exact:true}).waitFor();
