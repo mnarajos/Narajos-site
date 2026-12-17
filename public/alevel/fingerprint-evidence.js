@@ -62,7 +62,7 @@
     },
     'challenge-mixture': {
       route:'challenge',title:'Interpret a model mixture',
-      intro:`<p>A crime-scene trace contains DNA from exactly two people. At one VNTR locus it shows fragments of 100, 140 and 160 bp. One contributor is known to have 100 and 140 bp. Two suspects, X and Y, have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
+      intro:`<p>In this simulated trace, exactly two people contributed DNA and all their alleles at this VNTR locus were detected. The trace shows fragments of 100, 140 and 160 bp. One contributor has fragments of 100 and 140 bp. Two possible second contributors have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
       prompt:'Which possible second contributor fits the stated mixture model?',kind:'choice',choices:[['x','X fits; Y would add a 180 bp band'],['y','Y fits; X would add a 160 bp band'],['certain','X is uniquely identified as the contributor']],answer:'x',
       hints:['Combine each candidate’s bands with those of the known contributor. Shared lengths appear at the same position.'],
       correct:'The union for the known contributor and X is 100, 140 and 160 bp. Y would also produce 180 bp in this complete-detection model. X is compatible, not uniquely identified.',
@@ -79,10 +79,10 @@
     },
     'challenge-contamination': {
       route:'challenge',title:'Evaluate a reported match',
-      intro:'<p>A trace from a crime scene and a suspect’s DNA match at four VNTR loci. However, a negative control containing no DNA also produced a band.</p>',
+      intro:'<p>In a simulated investigation, a trace and a suspect’s reference sample show the same fragment lengths at four VNTR loci. A negative control prepared without sample or reference DNA also produced a band.</p>',
       prompt:'A lawyer says: “The DNA proves the suspect was at the scene.” Evaluate this statement. (3 marks)',kind:'written',
       hints:['Consider both the failed negative control and what matching lengths can tell you about deposition.'],
-      criteria:'<p>Mark points:</p><ul><li>For: four loci match, which makes a match by chance less likely.</li><li>The band in the negative control shows contamination, so the result may not be reliable / should be repeated.</li><li>Only four loci were tested; other people could share these lengths / more loci are needed.</li><li>DNA does not show when or how it got there, so it cannot prove the suspect was present.</li></ul><p>Any three.</p>',
+      criteria:'<p>Mark points:</p><ul><li>The matching lengths are compatible with a shared source. Other people could share the same lengths.</li><li>The unexpected band suggests possible contamination or another problem with the run. Investigate it and repeat with valid controls.</li><li>Even a valid match does not show when or how DNA was deposited, so it cannot establish that the suspect was present.</li></ul>',
       model:'Matching lengths at four loci are compatible with a shared source, but the negative control suggests possible contamination, so the run needs investigation. Even a valid profile cannot establish when or how DNA was deposited or prove presence. Repeat with valid controls, check the reference and use more loci and independent evidence.',next:null
     }
   };

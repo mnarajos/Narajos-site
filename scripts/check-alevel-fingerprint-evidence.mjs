@@ -87,6 +87,8 @@ try {
   await pilot.getByRole('radio',{name:'Both are compatible at these loci'}).check();
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   await pilot.getByRole('link',{name:/Continue: Interpret a model mixture/}).press('Enter');
+  await pilot.getByRole('heading',{name:'Interpret a model mixture',exact:true}).waitFor();
+  assert.match(await pilot.innerText(),/exactly two people contributed DNA and all their alleles .* were detected/i);
   data=await rows(page,'Possible contributors at the same locus (bp)');
   const union=a=>[...new Set(a)].sort((a,b)=>a-b);
   assert.deepEqual(union([100,140,...nums(data[0][1])]),[100,140,160]);
@@ -119,10 +121,12 @@ try {
   await page.screenshot({path:`/tmp/fingerprint-challenge-${width}.png`,fullPage:true});
   await pilot.getByRole('link',{name:/Continue: Evaluate a reported match/}).press('Enter');
   await pilot.getByRole('heading',{name:'Evaluate a reported match'}).waitFor();
-  assert.match(await pilot.innerText(),/negative control containing no DNA also produced a band/i);
+  assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA also produced a band/i);
   await pilot.locator('textarea').fill('The control needs investigation and a match cannot establish presence.');
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await pilot.locator('.osm-criteria').innerText(),/contamination/i);
+  const controlCriteria=await pilot.locator('.osm-criteria').innerText();
+  assert.match(controlCriteria,/suggests possible contamination or another problem/i);
+  assert.match(controlCriteria,/does not show when or how DNA was deposited/i);
   // The old question remains intact through both checked and unchecked detours.
   for(const checked of [false,true]){
     await page.goto(course+'#lesson-a8-fingerprint');
