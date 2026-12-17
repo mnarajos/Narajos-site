@@ -1,3 +1,7 @@
+/* Source Sans 3, self-hosted (SIL Open Font License, see /assets/fonts/source-sans-3/OFL.txt). Used by pages and courses on the refined visual direction; a page that does not name the family does not download it. */
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/source-sans-3/source-sans-3-latin-700-normal.woff2') format('woff2')}
 /* One main-site return control across pages, apps and simulations. */
 a.narajos-home{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:8px 11px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#24313b;text-decoration:none;white-space:nowrap;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
 a.narajos-home img{display:block;flex:none;width:28px;height:28px;object-fit:contain}
@@ -5,6 +9,13 @@ a.narajos-home span{display:inline;letter-spacing:0;text-transform:lowercase}
 a.narajos-home:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3;text-decoration:none}
 a.narajos-home:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
 header.brand>a.narajos-home{margin-left:auto}
+/* Course return control in plain-page headers, beside the Narajos home control. */
+.narajos-header-start{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+a.narajos-course{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:8px 12px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#24313b;text-decoration:none;white-space:nowrap;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+a.narajos-course:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3;text-decoration:none}
+a.narajos-course:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
+@media print{a.narajos-course{display:none}}
+@media(max-width:699px){.topbar-inner:has(>a.header-dictionary)>.narajos-header-start{max-inline-size:calc(100% - 56px)}}
 
 /* Match the site header accent without affecting the simulation controls. */
 header.top:has(> .top-inner > a.narajos-home),
@@ -284,7 +295,7 @@ header.top > .top-inner :is(a.brand, #bnav a):focus-visible {
 }
 
 /* Dictionary shortcut shared by the course headers (icon only, same size as the home control). */
-a.header-dictionary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;min-height:44px;padding:8px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#24313b;text-decoration:none}
+a.header-dictionary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;min-height:44px;padding:8px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#002147;text-decoration:none}
 a.header-dictionary svg{display:block;width:21px;height:21px}
 a.header-dictionary:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3}
 a.header-dictionary:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}

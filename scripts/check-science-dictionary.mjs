@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
 assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
-assert.equal(data.entries.length, 1094);
+assert.equal(data.entries.length, 1121);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
@@ -40,7 +40,7 @@ try {
     assert.deepEqual(results.violations.map(v => v.id), []);
     await page.close();
   }
-  // Two tabs and Word help must update the same collection without replacing
+  // Two tabs and Glossary must update the same collection without replacing
   // a newer snapshot or losing review history from another tab.
   {
     const context = await browser.newContext();
@@ -66,7 +66,7 @@ try {
     assert.equal(history.seen,1);
     await lesson.locator('[data-vocabulary-term="gcse-enzyme"]').first().press('Enter');
     const panel=lesson.locator('dialog.vocabulary-panel[open]');
-    await panel.getByRole('button',{name:'Add flashcard',exact:true}).click();
+    await panel.getByRole('button',{name:'Add to flashcards',exact:true}).click();
     await panel.getByText('Flashcard saved on this device.').waitFor();
     await article(second,'osmosis').getByRole('button',{name:'Remove flashcard',exact:true}).click();
     await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).waitFor();
@@ -122,9 +122,9 @@ try {
   await wordFailure.goto(base+'/science-catch-up/lesson/?topic=enzymes');
   await wordFailure.locator('[data-vocabulary-term="gcse-enzyme"]').first().press('Enter');
   const wordPanel=wordFailure.locator('dialog.vocabulary-panel[open]');
-  await wordPanel.getByRole('button',{name:'Add flashcard',exact:true}).click();
+  await wordPanel.getByRole('button',{name:'Add to flashcards',exact:true}).click();
   await wordPanel.getByText('Flashcard could not be saved on this device.').waitFor();
-  assert.equal(await wordPanel.getByRole('button',{name:'Add flashcard',exact:true}).count(),1);
+  assert.equal(await wordPanel.getByRole('button',{name:'Add to flashcards',exact:true}).count(),1);
   await wordFailure.close();
   console.log('Science dictionary checks passed: search, senses, persistence, retry, layouts, accessibility and storage failure.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

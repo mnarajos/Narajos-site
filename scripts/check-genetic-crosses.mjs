@@ -51,6 +51,9 @@ try {
      for(const [field,value] of Object.entries(wrong[id]))await page.locator('#field-'+field).fill(value);
      await page.getByRole('button',{name:'Check',exact:true}).click();
      for(const field of Object.keys(wrong[id]))assert.match(await page.locator('#feedback-'+field).innerText(),/Not quite.+Try again/s,`${id}.${field} wrong feedback`);
+     if(id==='mono'){const text=await page.locator('#feedback-ratio').innerText();assert.match(text,/Which offspring genotypes/);assert.doesNotMatch(text,/Map Pp and pp/);}
+     if(id==='dihybrid'){for(const field of ['gametes1','gametes2']){const text=await page.locator('#feedback-'+field).innerText();assert.match(text,/alleles can the/);assert.doesNotMatch(text,/as well as/);}assert.doesNotMatch(await page.locator('#feedback-p').innerText(),/only in aabb/);}
+     if(id==='sex-transfer')assert.doesNotMatch(await page.locator('#feedback-son').innerText(),/receives Y.*Xᴺ/);
     }
     for(const [field,value] of Object.entries(cases[id]))await page.locator('#field-'+field).fill(value);
     await page.getByRole('button',{name:'Check',exact:true}).click();
@@ -110,6 +113,7 @@ try {
    await field.fill('my practice draft');
    await activity.locator('#task-menu').evaluate(el=>el.closest('details').open=true);
    await activity.locator('#task-menu a[href="#mono"]').click();
+   await activity.getByRole('heading',{name:'Build a cross from evidence',exact:true}).waitFor();
    assert.equal(new URL(activity.url()).searchParams.get('return'),concept,concept+': source survives step navigation');
    await activity.getByRole('link',{name:/Return to .* Learn/}).focus();
    await Promise.all([activity.waitForEvent('close'),activity.keyboard.press('Enter').catch(error=>{if(!activity.isClosed())throw error;})]);

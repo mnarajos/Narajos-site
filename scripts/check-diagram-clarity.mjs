@@ -68,8 +68,8 @@ try {
   }
   await page.close();
   const inheritance = await browser.newPage({viewport:{width:390,height:850}});
-  await inheritance.goto(base + '/gcse/#topic-b6');
-  await inheritance.getByText('Inheritance grids · Diagram and questions',{exact:true}).click();
+  await inheritance.goto(base + '/science-catch-up/lesson/?topic=inheritance-cross&from=gcse');
+  await inheritance.locator('diagram-practice[topic="inheritance"]').waitFor();
   const grid = inheritance.locator('diagram-practice[topic="inheritance"]');
   await grid.getByText('Match each description to its homozygous outcome.',{exact:true}).click();
   const match = grid.locator('.dp-question[open]');
@@ -80,5 +80,51 @@ try {
   await match.getByRole('button',{name:'Check answer'}).click();
   assert.match(await match.getByRole('status').innerText(), /Correct!/);
   await inheritance.close();
+  // The stoma and gas-entry path must remain visible behind a 44px target.
+  for (const width of [320,1280]) for (const colorScheme of ['light','dark']) {
+    for (const url of ['/diagram-practice/#leaf','/ks3/lesson/?topic=photosynthesis']) {
+      const leafPage=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});
+      await leafPage.goto(base+url);
+      const activity=leafPage.locator('diagram-practice[topic="leaf"]');
+      await activity.waitFor({state:'attached'});
+      for (const details of await activity.locator('xpath=ancestor::details').all()) {
+        if (!await details.evaluate(e=>e.open)) await details.locator(':scope > summary').press('Enter');
+      }
+      const labels=activity.locator('.dp-question').first();
+      await labels.locator('summary').press('Enter');
+      const leafImage=labels.locator('.dp-stage img');
+      // Hidden details can leave their lazy image without a selected source until it enters view.
+      await leafImage.scrollIntoViewIfNeeded();
+      await leafPage.waitForFunction(img=>img.complete&&img.naturalWidth>0,await leafImage.elementHandle());
+      await leafImage.evaluate(e=>e.decode());
+      const clear=await labels.evaluate(async section=>{
+        const image=section.querySelector('.dp-stage img'),r=image.getBoundingClientRect();
+        const stage=section.querySelector('.dp-stage').getBoundingClientRect();
+        const target=section.querySelector('[data-target="C"]').getBoundingClientRect();
+        const {topics}=await import('/assets/diagram-practice-data.js');
+        const c=topics.leaf.parts.C,scale=r.width/section.querySelector('.dp-leaders').viewBox.baseVal.width;
+        const pore={left:r.left+(c.x-14)*scale,right:r.left+(c.x+14)*scale,
+          top:r.top+(c.y-16)*scale,bottom:r.top+(c.y+16)*scale};
+        const overlay=section.querySelector('.dp-leaders');
+        if (getComputedStyle(overlay).backgroundColor!=='rgba(0, 0, 0, 0)') return false;
+        const leader=overlay.querySelector('path');
+        if (!leader) return false;
+        const end=leader.getPointAtLength(leader.getTotalLength()).matrixTransform(leader.getScreenCTM());
+        return target.width>=44&&target.height>=44&&target.left>=stage.left&&target.right<=stage.right
+          &&target.top>=stage.top&&target.bottom<=stage.bottom
+          &&!(target.left<pore.right&&target.right>pore.left&&target.top<pore.bottom&&target.bottom>pore.top)
+          &&Math.abs(end.x-(r.left+c.x*scale))<2&&Math.abs(end.y-(r.top+c.y*scale))<2
+          &&getComputedStyle(leader).fill==='none'&&getComputedStyle(leader).stroke==='rgb(0, 0, 0)';
+      });
+      assert.ok(clear,`Leaf pore and callout frame, ${url} ${width}px ${colorScheme}`);
+      const point=activity.locator('.dp-question').nth(1);
+      await point.locator('summary').press('Enter');
+      await point.getByRole('button',{name:/^C\./}).press('Enter');
+      await point.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
+      assert.match(await point.getByRole('status').innerText(),/Correct/i);
+      assert.ok(await leafPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      await leafPage.close();
+    }
+  }
   console.log('Diagram clarity checks passed.');
 } finally { await browser.close(); server.close(); }
