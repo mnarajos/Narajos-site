@@ -47,6 +47,21 @@ await checkTopic({
   await p.locator('#fb.good').waitFor();
   assert.match(await p.locator('#fb').innerText(),/genes and other DNA/);
 
+  await p.goto(course+'#catchup-a8-genome');
+  const sequenceFigure=p.locator('figure').filter({has:p.getByRole('img',{name:/UAA ends translation and adds no amino acid/})});
+  await sequenceFigure.getByText('Methionine · alanine',{exact:true}).waitFor();
+  await sequenceFigure.getByText('UAA ends translation',{exact:true}).waitFor();
+  const assignment='independent-practice/stem-cell-evidence/#different-proteins';
+  await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
+  await p.waitForURL(course+assignment);
+  const explanation=p.locator('#different-proteins');
+  assert.equal(await explanation.locator('details').getAttribute('open'),null);
+  await explanation.getByLabel('Review answer to question 2').press('Enter');
+  assert.match(await explanation.locator('details').innerText(),/without changing the DNA/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  await explanation.getByRole('link',{name:'Using genome projects',exact:true}).press('Enter');
+  await p.waitForURL(course+'#catchup-a8-genome');
+
   const reteach = p.locator('#qf a:not([data-fallback])[href="#catchup-a8-epigen"]');
   const option = p.getByText('One with tumour suppressor genes silenced by methylation',{exact:true}).locator('..').locator('input');
   await findQuestion(p,course + '#lesson-a8-cancer',option);

@@ -1606,6 +1606,13 @@ genome figures and the separate teaching sequences remain available.
 
 Evidence: [AQA gene-expression specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
 and the [NHGRI genome definition](https://www.genome.gov/genetics-glossary/Genome).
+
+| AQA §3.8.3 objective | Evidence and decision |
+| --- | --- |
+| Sequencing breadth and automation | Learn names sequencing across organisms and automation. The existing Revise completion question retrieves these ideas. Preserve. |
+| Sequence and predicted proteins | Learn models coding DNA, mRNA and the genetic code, then states the potential application to antigen research. Revise contrasts typical bacterial and human genomes and includes a written application. The diagram now separates the stop signal from the predicted amino-acid sequence. |
+| Limits of predicting the proteome | Learn uses the same genome in two cells, then considers regulation and splicing. Revise includes independent written reasoning about why sequence alone is insufficient. Reuse the existing stem-cell assignment’s [different-proteins task](../public/alevel/independent-practice/stem-cell-evidence/index.html#different-proteins) for explanation in a new context. It does not independently test splicing or the compact-genome comparison. Keep these objectives visible for future upper-demand application. |
+
 The Topic 8 route regression now checks the corrected Learn wording, accepts
 the four intended pairings in the checked question and displays the new
 genome feedback. No new Challenge or assignment coverage is claimed.
