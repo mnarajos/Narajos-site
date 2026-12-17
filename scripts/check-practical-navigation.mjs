@@ -49,6 +49,45 @@ try {
         await page.getByRole('heading',{name:number===5?'Observe and infer':'Interpret the control'}).waitFor();
         await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
         await page.waitForURL(`**/#practical-${number}`);
+      } else if (number===12) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        const pilot=page.locator('#rp12-evidence-pilot');
+        await pilot.getByRole('heading',{name:'Describe the evidence'}).waitFor();
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Challenge');
+        assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).count(),1);
+        assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/species-distribution/');
+        assert.equal(await page.getByRole('link',{name:'Open soil moisture and quadrats model',exact:true}).getAttribute('href'),'#practical-12-simulation');
+        assert.equal(await page.getByRole('link',{name:/^Transect evidence assignment/}).getAttribute('href'),'/alevel/independent-practice/transect-evidence/');
+        const draft=pilot.getByRole('textbox');
+        const response='Cover increases by 33 percentage points. Light increases and the count of people falls.';
+        await draft.fill(response);
+        await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+        const feedback=pilot.locator('.osm-feedback');
+        assert.match(await feedback.innerText(),/33 percentage points/);
+        await pilot.getByRole('link',{name:'Continue: Evaluate the claim'}).press('Enter');
+        await pilot.getByRole('heading',{name:'Evaluate the claim'}).waitFor();
+        assert.equal(new URL(page.url()).hash,'#practical-12?route=challenge&task=challenge-evaluate');
+        await page.goBack();
+        await pilot.getByRole('heading',{name:'Describe the evidence'}).waitFor();
+        await page.reload();
+        assert.equal(await draft.inputValue(),response);
+        assert.match(await feedback.innerText(),/33 percentage points/);
+        const tableRegion=pilot.getByRole('region',{name:'Simulated transect observations'});
+        assert(await tableRegion.evaluate(node=>node.scrollWidth<=node.clientWidth+1),`RP12 data columns overflow at ${width}`);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP12 Challenge overflow at ${width}`);
+        await page.getByRole('link',{name:'Return to RP12 Learn',exact:true}).press('Enter');
+        await page.locator('#rp-learn').waitFor({state:'visible'});
+        for(let visit=0;visit<2;visit++){
+          await routes.getByRole('link',{name:'Revise',exact:true}).press('Enter');
+          await page.waitForURL('**/#lesson-a7-fieldwork');
+          assert.match(await page.locator('#qf legend').first().innerText(),/which piece of equipment is used to sample plants in a field/i);
+          const exit=page.locator('a.exit');
+          assert.equal(await exit.getAttribute('href'),'#practical-12');
+          await exit.press('Enter');
+          await page.waitForURL('**/#practical-12');
+          await page.locator('#rp-learn').waitFor({state:'visible'});
+        }
       } else if (number===11) {
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         assert.equal(await routes.getByRole('link').count(),3);
@@ -69,28 +108,13 @@ try {
         await routes.getByRole('link',{name:/^Challenge/}).press('Enter');
         await page.getByRole('heading',{name:'Site in development'}).waitFor();
         await page.getByRole('link',{name:'Open Revise',exact:true}).press('Enter');
-        if (number===12) {
-          const checkFieldwork = async () => {
-            await page.waitForURL('**/#lesson-a7-fieldwork');
-            assert.match(await page.locator('#qf legend').first().innerText(),/which piece of equipment is used to sample plants in a field/i);
-            assert.equal(await page.locator('a.exit').getAttribute('href'),'#practical-12');
-            await page.evaluate(()=>{window.testPracticalExit=new Promise(resolve=>addEventListener('hashchange',()=>resolve(),{once:true}));});
-            await page.locator('a.exit').press('Enter');
-            await page.evaluate(()=>window.testPracticalExit);
-            await page.waitForURL('**/#practical-12');
-          };
-          await checkFieldwork();
-          await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).press('Enter');
-          await checkFieldwork();
-        } else {
-          await page.waitForURL(`**/#practical-${number}?route=revise`);
-          const questions=page.getByRole('link',{name:'Open questions',exact:true});
-          await questions.waitFor();
-          assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Revise');
-          assert.match(await questions.getAttribute('href'),/^#lesson-a[1-8]-/);
-          await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
-          await page.waitForURL(`**/#practical-${number}`);
-        }
+        await page.waitForURL(`**/#practical-${number}?route=revise`);
+        const questions=page.getByRole('link',{name:'Open questions',exact:true});
+        await questions.waitFor();
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Revise');
+        assert.match(await questions.getAttribute('href'),/^#lesson-a[1-8]-/);
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.waitForURL(`**/#practical-${number}`);
       }
       const practiceLink=page.getByRole('link',{name:number===11?'Worked practice':'Independent Practice',exact:true});
       await practiceLink.waitFor();
