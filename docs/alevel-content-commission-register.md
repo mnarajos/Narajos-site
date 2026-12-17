@@ -113,11 +113,21 @@ One assignment can serve several lessons. A missing direct link from a given
 lesson does not establish a missing objective. Assignment duration,
 screen-reader use and learner outcomes were not measured. For remaining gaps,
 compare the actual independent task and its prerequisite teaching before
-commissioning a duplicate. The current priority is practical Challenge (RP8,
-RP9) and direct access to the maintained RP1, RP10 and muscle questions.
-The existing fish-gill Exam Skill already has guided, transfer and written
-model tasks. Check the transfer demand before choosing how to expose it as
-a lesson Challenge.
+commissioning a duplicate.
+
+**Recheck at `cbfe9420`.** All 143 Learn and 143 Revise entrances rendered at
+320 CSS pixels. All 53 advertised Challenge destinations rendered, including
+the three additional Topic 6 entrances to the existing muscle model. The scan
+included the model URL and found no development notice or page-wide overflow
+on those advertised routes. These are entry checks. The practical release
+record above covers RP8 and the separate RP1, RP9 and RP10 follow-up.
+
+| Scope | Reviewed provision and decision |
+| --- | --- |
+| Fish gas exchange · 3.3.2 | The countercurrent Exam Skill compares gradients, applies the principle to solute transfer and has a written comparison of flow directions. The existing haemoglobin assignment's questions 9–10 independently assess fish-gill partial-pressure gradients and a claim about reversing flow. Link that section from the fish lesson. A dedicated multi-step Challenge and a full assignment across exchange surfaces remain unverified. |
+| Heart and cardiac cycle · 3.3.4.1 | The cardiac-valve Exam Skill models pressure crossings. Questions 4–6 of the heart-dissection assignment independently assess systemic flow, pressure-driven valve closure and the function of chordae tendineae. Link that section from the heart lesson. The assignment explicitly separates still-image observations from inferences about pressure or movement. |
+| Energy transfers · 3.5.1–3.5.2 | `#energy-practice` has independent written questions spanning photosynthetic evidence, respiration rates, pigment identification and comparing chemiosmosis. The browser suite verified paper self-review, reflow and accessible task interaction at 320/1280 CSS pixels. Keep this alongside the practical routes. |
+| Inheritance · 3.7.1 | The existing genetic-crosses assignment's 19 steps passed at 375/1280 CSS pixels, including symbolic and written review, support, alternate teaching entrances and return with drafts. It covers progressive crosses and linked application without requiring another general inheritance assignment. |
 
 ## Topics 1–8 resumption · 17 December 2026
 
@@ -489,7 +499,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Digestion and absorption · 3.3.3 | L/R `digestion`, `absorption` include enzyme, micelle and pump questions. `/alevel/independent-practice/co-transport/` is a separately assignable, self-reviewed ileum/kidney/leaf activity; preserve it. Check lipid and wider digestion transfer before ranking. | U |
 | Haemoglobin loading/unloading · 3.3.4.1 | [#309](https://github.com/mnarajos/Narajos-site/pull/309) delivered a lesson Challenge and `/alevel/independent-practice/haemoglobin-evidence/`, alongside the existing geese passage and Exam Skills. #869 proposes separate haemoglobin and Bohr Challenges and includes absorption and biodiversity. Check its dataset assumptions, retained outcomes and response keys before release. | P2 at baseline; delivered. Assignment duration and new PR under review. |
 | Mammalian circulation and transport · 3.3.4.1 | L/R `circulation`, `heart`, `vessels`, `cvd` include cardiac-cycle, pressure and risk-data questions. `#exam-extended` models oxygen delivery when blood flow and oxygen content change, and RP5 book-work already has substantial heart-dissection reasoning. The revised `ventricle-pressure` question supplies the pressure difference and assesses blood flow through a septal opening. Extra pulmonary flow is a pressure-dependent outcome, as illustrated by the [CDC explanation](https://www.cdc.gov/heart-defects/about/ventricular-septal-defect.html). Assess dedicated circulation evidence and assignment depth separately. | Corrected assessment; wider coverage U |
-| Plant mass transport · 3.3.4.2 | `#plant-transport` has Learn/Revise and six multipart unfamiliar Challenge sets at `#plant-transport?route=challenge`; `#lesson-a3-pass3b` applies phloem evidence and the co-transport IP includes a leaf example. Preserve them and assess whether the existing activities are assignable and cover the broader objective before adding an assignment. | U |
+| Plant mass transport · 3.3.4.2 | `#plant-transport` has separate xylem and phloem Challenges (eight and seven tasks) and five optional root contexts. The original aphid evidence has five parts and is available by its existing `#plant-transport?route=challenge&task=challenge-tracer-a` address. It compares pressure at a cut end, estimates tracer speed and evaluates the limits of the observations. `#lesson-a3-pass3b` applies phloem evidence and the co-transport IP includes a leaf example. An independent assignment spanning both transport systems remains unverified. | U |
 | **4. Genetic information, expression and mutations** · 3.4.1–3.4.3 | L/R `dnachrom`, `code`, `rnas`, `transcription`, `translation`, `mutation`, `chromut` include template-to-mRNA and codon-table tasks; `ctx4` applies stop codons and deletions. `/teaching/simulations/molecular-biology/` models transcription, splicing and translation, and `#exam-regulation` includes substantial gene-expression evidence work. A progressive aligned strand-to-codon-to-protein mutation comparison and coherent fresh assignment remain candidates, not a missing whole topic. Link any refinement from `#catchup-a4-transcription`, `#catchup-a4-translation` and `#challenge-a4-mutation`; label strand direction, supply the code and qualify functional and phenotype predictions. Confirm C/IP adequacy in the existing activities before ranking. | P2? |
 | Meiosis and variation · 3.4.3 | L/R `meiosis`, `meiosisvar` include figures, DNA-mass graphs and gamete questions. `#practice-chromo` has staged chromosome/chromatid counts, DNA mass, non-disjunction and combinations; `/alevel/inheritance-carrier/` has substantial crosses and linkage practice. Preserve both; check whether unfamiliar chromosome diagrams after each division need a separate assignment. | P3? |
 | Selection, species and classification · 3.4.4–3.4.5 | L/R `natsel`, `selection`, `species`, `taxonomy`; `#lesson-a4-pass4` applies selection to finch data, while `#lesson-a4-pass4b` and `ctx4` evaluate sequence evidence and relatedness. Preserve these and check independent assignment coverage. | U |
