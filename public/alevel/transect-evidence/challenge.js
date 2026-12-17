@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  let practicalPilot;
+  window.ALevelRP12TransectEvidence={mount(host, task){
+    practicalPilot ||= makePilot('practical-12','rp12-page-heading');
+    return practicalPilot.mount(host,{route:'challenge',task:Object.hasOwn(tasks,task)?task:'challenge-describe'});
+  }};
   const data = `<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class="osm-table-wrap" role="region" tabindex="0" aria-label="Simulated transect observations"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope="col">m from path</th><th scope="col">Cover / %</th><th scope="col">People / h</th><th scope="col">Light / klux</th></tr></thead><tbody><tr><th scope="row">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope="row">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope="row">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope="row">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p>`;
   const tasks={
     'challenge-describe':{route:'challenge',title:'Describe the evidence',intro:data,prompt:'Calculate the difference in plant cover between 0 m and 12 m, in percentage points. Describe how cover and the two other measurements vary along the transect.',kind:'written',hints:['Compare the first and last cover values. Check the direction of each measurement.'],criteria:'Calculate 43 − 10 = 33 percentage points. Cover and light increase with distance; the recorded number of people decreases. Distinguish a percentage-point difference from a relative percentage increase.',model:'Cover is 33 percentage points higher at 12 m than at 0 m (43 − 10). Cover and the recorded light intensity rise with distance, while the number of people recorded in the hour falls.',next:'challenge-evaluate'},
@@ -9,10 +14,6 @@
   const previous={'challenge-evaluate':'challenge-describe','challenge-design':'challenge-evaluate'};
   function makePilot(practicalId, pageHeadingId='transect-evidence-heading'){return window.NarajosLearningPilot.create({practicalId,pageHeadingId,topicHref:'/alevel/#topic-a7',storagePrefix:'narajos.alevel.transect-evidence.v1.',tasks,previousTask:previous,routeInfo:{challenge:{title:'Challenge',description:'Investigate an observed pattern.',first:'challenge-describe'}},singleReteach:true,
     targetedTeaching:(route,id)=>id==='challenge-describe'?'<p>Percentage cover is the proportion of the quadrat area covered by the species. A change from 10% to 43% is 33 percentage points. A transect records change across a gradient.</p>':id==='challenge-evaluate'?'<p>An association between two measurements does not establish that one caused the other. Other variables may change with distance, and nearby quadrats in one transect need not be independent replicates.</p>':'<p>Compare several independently replicated, comparable sites or plots. Record the proposed cause and other relevant conditions. A controlled manipulation can strengthen inference, but the control must account for other effects of the intervention.</p>',reteachTarget:()=> 'challenge-describe'});}
-  const practicalPilot=makePilot('practical-12','rp12-page-heading');
-  window.ALevelRP12TransectEvidence={mount(host, task){
-    return practicalPilot.mount(host,{route:'challenge',task:Object.hasOwn(tasks,task)?task:'challenge-describe'});
-  }};
   const pilots={standalone:makePilot('transect-evidence'),course:makePilot('challenge-a7-fieldwork')};
   window.ALevelTransectEvidence={mount(host,options={}){const pilot=pilots[options.course?'course':'standalone'];const task=Object.hasOwn(tasks,options.task)?options.task:'challenge-describe';return pilot.mount(host,{...options,route:'challenge',task});}};
 })();
