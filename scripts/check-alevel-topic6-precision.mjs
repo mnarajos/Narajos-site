@@ -241,7 +241,7 @@ try {
     await review.press('Enter');
     const answer=review.locator('..');
     assert(await answer.evaluate(el=>el.open));
-    if(number===1)assert.match(await answer.innerText(),/25%.*60%/);
+    if(number===1)assert.match(await answer.innerText(),/25%.*60%/s);
     if(number===5)assert.match(await answer.innerText(),/62%/);
     await reflows(page);
     await review.press('Enter');
