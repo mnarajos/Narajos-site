@@ -1,0 +1,138 @@
+# Assessable rules: the short list
+
+Status: **draft for owner review, 17 December 2026.** Commissioned by the owner to make work quicker to assess. It is an index of rules that already exist; it creates none. Each rule is one sentence, says how it is checked, and links to the standard that owns it. **Where this page and its source differ, the source governs**, and this page is corrected. Rules marked "A-level only", "Years 9 to 11" and so on keep that scope.
+
+How to use it: pick the rule codes that apply to the change (the [editing checklist](editing-checklist.md) says which), then answer each row yes or no. A "no" needs either a fix or a line under "Exceptions and limits" in the pull request.
+
+**How each rule is checked**
+
+- **Script** means an automated check exists and is named. A pass is evidence for that rule only.
+- **Look** means a person or agent opens the page and looks, at a phone width and a desktop width.
+- **Owner** means it is a judgement only the teacher can settle; record it as not reviewed until they have.
+
+## Every change (DOC-01, QA-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| D1 | The work starts from the current published branch and does not overwrite another session's open work. | Look (branch and open pull requests) | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
+| D2 | A pilot, draft or proposal is not rolled out wider than its stated scope. | Look | [Editing guide §2](editing-guide.md#2-decision-status) |
+| D3 | A new shared decision is written into the standard that owns it, with date, scope and who decided. | Look | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
+| D4 | The pull request has Standards applied, Verification (naming QA-01) and Exceptions and limits, each with real content. | Script: `check-guidance-contract.mjs` | [Editing checklist](editing-checklist.md#pr-evidence-format) |
+| D5 | Verification names the checks actually run, the widths actually viewed and what was not tested. | Look | [Editing checklist](editing-checklist.md) |
+| D6 | Nothing merges with a failed or unfinished check. | Look (check results) | Owner instruction; [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
+| D7 | The whole site still passes its page and link check. | Script: `check-site.mjs` | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
+
+## Science (SCI-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| S1 | Every scientific statement, calculation and answer is correct for the course's specification. | Owner | [Teaching content: scientific explanations](teaching-content-standards.md#scientific-explanations) |
+| S2 | Wording follows the exam board's specification, mark schemes and examiners' reports, not informal phrases a student might repeat in an exam. | Owner; Script for Years 9 to 11: `check-senior-language.mjs` | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
+| S3 | No causal step is removed to make text shorter. | Owner | [Instructional language §6](instructional-language-standard.md#6-what-not-to-do) |
+| S4 | A Challenge uses only that lesson, earlier lessons and the course's stated prior knowledge. | Owner | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
+| S5 | Simulated or invented data is labelled as simulated. | Look | [Teaching content: sufficient provision](teaching-content-standards.md#sufficient-provision-decide-by-objective-not-resource-count) |
+| S6 | Online practical work is not described as hands-on competence, and one correct answer is not described as mastery. | Look | [Learning and UI: progress](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+
+## Lesson design (LRN-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| L1 | A teaching Learn lesson opens with a Big Picture Question and returns to it at the end (practice and consolidation activities are exempt). | Look | [Big Picture Question standard](big-picture-question-standard.md) |
+| L2 | The Big Picture Question is one question, uses no term the lesson is about to teach, and is resolved by what the lesson teaches. | Owner | [Big Picture Question standard](big-picture-question-standard.md#the-seven-tests) |
+| L3 | Teaching and questions alternate: an explanation, then its question. | Look | [Instructional language §3](instructional-language-standard.md#lesson-structure) |
+| L4 | A question, hint or diagram exercise does not test a term or idea the lesson has not taught. | Owner | [Instructional language §3](instructional-language-standard.md#lesson-structure) |
+| L5 | A worked example uses a different case or values from the question it prepares for, so the answer is not on the page. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| L6 | In Learn, nothing a learner needs is hidden in a closed fold-out; only Hint, the answer or working, and term definitions start closed. | Look | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
+| L7 | The lesson ends with a fresh task the learner does alone. | Look | [Teaching content: design the journey](teaching-content-standards.md#design-the-journey-before-writing-the-page) |
+| L8 | The Take home messages come once, after the practice and before the return to the big question. | Script (Key Stage 3): `check-ks3-take-home.mjs`; Look elsewhere | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
+| L9 | Learners are not asked to copy notes; the notes are supplied and their writing time goes on answers. | Look | [Teaching content: independent lesson design](teaching-content-standards.md#independent-lesson-page-and-task-design) |
+| L10 | There is no fixed number of questions, pictures or resources per lesson; an item is added only for a named gap. | Owner | [Teaching content: how much is enough](teaching-content-standards.md#how-much-material-is-enough) |
+| L11 | Independent Practice keeps that exact name and is never shown as a fourth route beside Learn, Revise and Challenge. | Look | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
+
+## Questions, answers and feedback (ASM-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| A1 | The site marks only answers it can judge reliably; written answers are compared by the learner and never called marked. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
+| A2 | Every model answer sits in the light purple panel labelled "Model answer", and that purple is used for nothing else. | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) (pending merge) |
+| A3 | A-level Independent Practice shows tick-box marking points in mark-scheme shorthand first, grouped by part, then the model answer in bullets with marking points in bold and calculations set out as working. | Look; Script per page (for example `check-alevel-glucose-evidence.mjs`) | Same section (pending merge) |
+| A4 | A count of ticked points is the learner's own review and is never called a mark or grade. | Look | Same section (pending merge) |
+| A5 | Each question states the expected response, units and precision where they matter. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| A6 | Wrong options are plausible, and the right one does not stand out by length, precision or grammar. | Owner; Script for option counts: `check-option-counts.mjs` | [Teaching content: how much is enough](teaching-content-standards.md#how-much-material-is-enough) |
+| A7 | Every hint is written for its own question and points to the first step without giving the answer. | Owner | [Instructional language §4](instructional-language-standard.md#4-hints-clues-and-feedback) |
+| A8 | Feedback on a wrong answer corrects the idea behind it in one or two sentences and offers a next step. | Owner | [Instructional language §4](instructional-language-standard.md#4-hints-clues-and-feedback) |
+| A9 | Feedback does not claim a misconception from one answer. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| A10 | A definition, alternative text or open example never gives away the answer being assessed. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+
+## Controls and layout (UI-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| U1 | Controls use the shared names with their shared meanings: Check, Hint, Show answer, Show an example, Review answer, Reteach, Try again, Back, Continue. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
+| U2 | Hint becomes available 10 seconds after the question appears, greyed out until then, with no countdown shown. | Script: route checks (for example `check-gcse-lesson-reteach.mjs`); Look | Same table |
+| U3 | Show answer becomes available 10 seconds after Hint is opened; in Revise and Challenge a multiple-choice question also needs two wrong attempts. | Script: route checks; Look | Same table |
+| U4 | Reteach is available from the start, without a wrong answer first, and returns to the same question with the response kept. | Script: route checks; Look | Same table |
+| U5 | There is one filled button on the screen, for the next thing to do; other actions are outlined or links. | Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
+| U6 | Correct is green and wrong is red in every course, used for nothing else, and always paired with words. | Script: `check-course-skins.mjs`; Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
+| U7 | Praise after a checked correct answer comes from the shared feedback component, with no "correct with support" wording. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| U8 | "Question n of N" appears only where questions are shown one at a time, never on questions spread down a page. | Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
+| U9 | Each course uses its own skin (colours, corners, heading font) and no page restyles it locally. | Script: `check-course-skins.mjs`, `check-human-biology-skin.mjs` | [Course skin standard](course-skin-standard.md) |
+| U10 | Text and buttons reach 4.5:1 contrast in light and dark. | Script: `check-course-skins.mjs`, `check-dark-mode.mjs` | [Course skin standard: dark skins](course-skin-standard.md#dark-skins) |
+| U11 | After a Learn stylesheet colour changes, the generated dark stylesheet is rebuilt. | Script: `check-course-skins.mjs` | [Course skin standard](course-skin-standard.md) |
+| U12 | The page does not scroll sideways at 320 px; a wide table or diagram scrolls inside its own area. | Script: most page checks; Look | [Learning and UI: progress, simulations and accessibility](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+| U13 | Every control works by keyboard, shows a visible focus outline and is at least 44 px to touch. | Script: readability and accessibility checks; Look | [Visual conventions](visual-conventions.md) |
+| U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Script: `check-ks3-language.mjs`; Look | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
+| U15 | The key idea is one line beginning "Key idea:", and bold underlined key points are used only a few times a lesson. | Look | [Learning and UI: key idea and key points](learning-and-ui-standards.md#key-idea-and-key-points-decided-16-december-2026) |
+
+## Navigation and saved work (NAV-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| N1 | Existing addresses and anchors still open the right thing. | Script: `check-site.mjs` and route checks | [Learning and UI: orientation](learning-and-ui-standards.md#orientation-navigation-and-adoption) |
+| N2 | A page opened directly shows its course, topic and title and has a visible way back to the topic. | Look | Same section |
+| N3 | Going to Reteach, Back or another tab and returning restores the same question, response and feedback. | Script: route checks; Look | Same section |
+| N4 | The page says truthfully what is saved on the device and reports when saving fails. | Script: several page checks (blocked storage); Look | [Learning and UI: progress](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+| N5 | No student account is needed and no personal data is collected. | Look | [Learning and UI: orientation](learning-and-ui-standards.md#orientation-navigation-and-adoption) |
+| N6 | A route that is not ready stays visible, is marked as in development and offers a way back; it is never a dead link. | Look | Same section |
+| N7 | On a topic page each lesson is one box of equal height, with its icons in the fixed order and one Revise button. | Script: `check-alevel-lesson-hub.mjs`, `check-gcse-lesson-hub.mjs` | [Learning and UI: lesson hub](learning-and-ui-standards.md#orientation-navigation-and-adoption) |
+| N8 | A lesson's Independent Practice, practical and simulation are linked once, on its "More:" line. | Script: lesson-hub checks; Look | Same section |
+
+## Diagrams, photographs and graphs (VIS-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| V1 | Each figure has one job, and its title or caption states that point. | Owner | [Diagram standard §1](diagram-standard.md#1-one-diagram-one-job) |
+| V2 | Labels and leader lines are black; a leader line is thin and straight, ends on the part and has no dot or arrowhead. | Script: `check-diagram-clarity.mjs`; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V3 | No text sits on a line, edge, shading or another label, and labels are readable on a phone (at least 14 px as shown). | Script: `check-diagram-clarity.mjs`; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V4 | Axes carry the quantity and unit, and arrows say what they mean. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V5 | The figure uses the words the lesson uses and introduces no new term. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V6 | Figures follow the settled conventions: cathode left and anode right; oxygenated blood red and deoxygenated blue; conventional current; oxygen red, carbon dioxide black, water blue. | Look | [Visual conventions: science figure conventions](visual-conventions.md#science-figure-conventions) |
+| V7 | Information is not carried by colour alone, and a text or data equivalent is provided without giving away an answer. | Look | [Diagram standard](diagram-standard.md#choose-the-representation-for-its-learning-job) |
+| V8 | Every diagram sits on a white panel with dark labels in light and dark mode. | Script: `check-dark-mode.mjs`; Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
+| V9 | Motion can be paused or stepped, and the page works with reduced motion. | Look | [Teaching content: visuals](teaching-content-standards.md#visuals) |
+| V10 | A reused image has a licence that permits it and a credit giving title, creator, source, licence and changes. | Look | [Teaching content: visuals](teaching-content-standards.md#visuals) |
+
+## External videos and simulations (EXT-01)
+
+| # | Rule | Checked by | Source |
+| --- | --- | --- | --- |
+| E1 | The actual video segment or simulation was reviewed for accuracy and course fit, not just its title or creator. | Owner | [Teaching content: external resources](teaching-content-standards.md#selecting-and-maintaining-external-resources) |
+| E2 | The lesson's teaching and questions still work if the external site is blocked. | Look | Same section |
+| E3 | Videos use the privacy-enhanced player with autoplay off, and captions were checked. | Look | [Learning and UI: sequenced activities and video](learning-and-ui-standards.md#sequenced-activities-and-video) |
+| E4 | The record gives the address, creator, objective, useful time window, date reviewed and reception evidence. | Look | [Teaching content: external resources](teaching-content-standards.md#selecting-and-maintaining-external-resources) |
+
+## Known gaps in this list
+
+- It covers the nine core standards. Course plans, the Human Biology question-writing standard and the Keystone privacy guidance are not summarised here and still apply.
+- "Script: route checks" means the per-course route check scripts; the exact script depends on the course and topic and is not listed row by row.
+- The row-to-script links were written from script names and the standards' own text. Each "Script" entry should be confirmed by reading the script before this page is treated as agreed.
+- Rules A2 to A4 point to a section that is in an open pull request and is not yet on the published branch.
+
+## Places where the standards disagree or are unclear
+
+Listed for the owner to settle; this page does not pick a winner.
+
+1. **Body font.** The visual conventions say Poppins at 16 px; the course skin standard records the December 2026 decision to use Source Sans 3 at 17 px in all four courses. The skin standard is newer.
+2. **Label size on figures.** The diagram standard says supporting labels are at least 14 px as displayed; the Years 9 to 11 Learn page rule says labels are at least 18 SVG units. They measure different things, but a reader can take them as two different minimums.
+3. **Name of the answer control.** The control table says Key Stage 3 uses "Show answer" while other courses keep "Help" until their language audit; the course skin standard lists "Show answer" for every course.
+4. **A condensed list like this one.** The editing guide tells sessions not to paste "a new condensed set of rules that can drift from the sources". This page exists by owner instruction; if it is agreed, the guide should say that this is the one permitted short list and that the sources still govern.
