@@ -100,6 +100,9 @@ try {
     await pilot.getByRole('heading',{name:'Evaluate the claim'}).waitFor();
     assert.match(await pilot.innerText(),/Challenge · 7 of 8/);
     assert.equal(await pilot.locator('textarea').inputValue(),'','the new question has its own response key');
+    await pilot.locator('textarea').fill('A negative result does not exclude other causes.');
+    await pilot.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+    assert.match(await pilot.locator('.osm-feedback').innerText(),/false negative is possible/);
     await page.goto(base+'/alevel/#theory-a8-probes?route=challenge&task=challenge-evidence');
     await pilot.getByRole('heading',{name:'What can the screen tell us?'}).waitFor();
     await pilot.locator('textarea').fill('18 of 27 probe-positive samples contain P.');

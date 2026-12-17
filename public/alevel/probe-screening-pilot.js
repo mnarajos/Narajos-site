@@ -103,8 +103,8 @@
       intro:'<p>Another woman is screened with the same <i>BRCA1</i> probe. There is no probe signal, and all controls worked.</p>',
       prompt:'She says: “This result means I will not develop breast cancer.” Evaluate her conclusion. (3 marks)',kind:'written',
       hints:['What does the probe test for, and what else affects the risk of cancer?'],
-      criteria:'<p>Mark points:</p><ul><li>For: the controls worked, so she probably does not have this particular allele.</li><li>The probe only detects one sequence; she could have a different harmful allele of <i>BRCA1</i> or of another gene.</li><li>Breast cancer has other causes, such as environmental factors / age, so this result cannot rule out breast cancer.</li></ul>',
-      model:'Because the controls worked, she probably does not have the allele the probe detects. But the probe only tests one sequence, so she could have a different harmful allele of BRCA1 or another gene. Breast cancer also has other causes, so this result cannot rule out breast cancer.',next:null
+      criteria:'<p>Mark points:</p><ul><li>The controls worked and the screened sequence was not detected. A negative result does not guarantee that the sequence is absent.</li><li>The probe tests a specific sequence. She could have a different harmful allele of <i>BRCA1</i> or of another gene.</li><li>Breast cancer risk also depends on factors such as age or environment, so this result cannot rule out breast cancer.</li></ul>',
+      model:'The test did not detect the specific sequence. Even with working controls, a false negative is possible. The probe does not check for other variants of BRCA1 or in other genes. Breast cancer risk also depends on other factors, so this result cannot rule it out.',next:null
     },
     'challenge-evidence': {
       route:'challenge',title:'What can the screen tell us?',
