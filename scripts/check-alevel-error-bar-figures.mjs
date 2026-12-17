@@ -59,6 +59,20 @@ try {
           assert.ok(!(box.x<p.x+p.width&&p.x<box.x+box.width&&box.y<p.y+p.height&&p.y<box.y+box.height),'statistic must not cover plotted points');
         }
       }
+      if(['ebBP','ebBand'].includes(fig)){
+        const svg=page.locator('#qf > figure svg').first();
+        const labels=await svg.locator('text').evaluateAll(ns=>ns.map(n=>{
+          const r=n.getBoundingClientRect(),s=n.ownerSVGElement.getBoundingClientRect(),m=n.getScreenCTM();
+          return {text:n.textContent,size:parseFloat(getComputedStyle(n).fontSize)*Math.hypot(m.a,m.b),
+            inside:r.left>=s.left-.5&&r.right<=s.right+.5&&r.top>=s.top-.5&&r.bottom<=s.bottom+.5};
+        }));
+        assert.ok(labels.every(l=>l.size>=14),'Comparison graph labels must remain readable: '+JSON.stringify(labels));
+        assert.ok(labels.every(l=>l.inside),'Comparison graph labels must stay inside their frame');
+        assert.ok(labels.some(l=>l.text===(fig==='ebBP'?'Bars show ± 2 standard deviations':'± 2 SD')));
+        if(fig==='ebBand')assert.ok(labels.some(l=>l.text==='mean'));
+        if(width<672){const graph=await svg.boundingBox(),cap=await caption.boundingBox();assert.ok(cap.y>=graph.y+graph.height);}
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page overflow');
+      }
       if(q.t==='num')await page.locator('#numin').fill(String(q.a));
       else {const scope=q.t==='two'?'#p1 ':'';await page.locator(`${scope}label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');}
       await page.locator('#act').focus();await page.keyboard.press('Enter');
