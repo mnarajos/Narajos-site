@@ -473,9 +473,9 @@ function showHome(render){
  h+='</div><p class="k-small-note">Guided lessons and short recaps cover selected content. NEA units use general examples for independent learning.</p></div>';
  render(h);
 }
-function focusedLessonLinks(unit,area){
+function focusedLessonLinks(unit,area,includeHeading=true){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+ return (includeHeading&&links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
   esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
@@ -493,7 +493,7 @@ function areaLessons(unit,a,heading){
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
    if(unit==="f171"&&a.code==="a1"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
