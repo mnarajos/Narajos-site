@@ -6,6 +6,53 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Production and practical access checkpoint · 17 December 2026
+
+Baseline for this checkpoint: main `b4edda51`. The eight-topic programme is
+active. Use this release record alongside the earlier objective entries.
+
+| Work | Release and representative evidence |
+| --- | --- |
+| Workbook changes | #836 merged as `2163789b`. Verified live GCSE Challenge and Foundation return, F171 scoped flashcards and completion return, and the F170 organelles and A-level dihybrid summary placement at 320/1280 CSS pixels. |
+| Flytrap passage and range audit | #852 merged as `692b8871`. The live passage contains the revised snap-buckling explanation and retains the timing and summation context at both widths. The final hosted hint suite passed. |
+| Stem-cell differentiation | #853 merged as `ff873a1d`. The performance retry passed on the reviewed head after a baseline navigation timeout. Live Learn wording, direct written Challenge review and assignment review passed at both widths. |
+| Cancer evidence | #858 merged as `4cd65e09b`. Live Learn and Challenge verified with written review at both widths. Scoped axe check passed on the Challenge task. |
+| Workbook guidance | #832 merged as `d90bc30f`. The canonical teaching standard and checklist on main cover supplied notes, active recall, answer cues and scoped flashcard returns. |
+| Other A-level releases | Live xylem/phloem (#844), selection/speciation (#846) and osmosis (#848) Challenge entrances opened their intended tasks at both widths. The osmosis interpolation accepted 0.34 mol dm⁻³. #859 qualified the inference, merged as `b4edda51` and passed live keyboard and written feedback checks at both widths. |
+| Enzyme reasoning support | #826 merged as `c1a30238`; both focused suites and all 14 final checks passed. The live high-temperature question's Hint, selection through Reteach and correct completion passed at 320/1280 CSS pixels. Later items were checked locally; the published source contains their updated prompts. |
+| Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
+
+**Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
+to RP12 against production at 390 CSS pixels. All 36 URLs returned their
+practical or its maintained question sequence. RP1, RP8, RP9, RP10 and RP12
+still displayed a development notice for Challenge. The scan establishes access
+and availability. It does not assess the scope of linked Apply activities or
+the educational adequacy of each teaching route. Follow-up Learn checks on RP1
+and RP7 found no persistent whole-page horizontal overflow at 320/390 after
+fonts loaded.
+
+1. **RP12 access first.** The theory lesson already has a maintained transect
+   evidence Challenge and separate book-work. Check which tasks match the
+   practical objectives and connect them from the practical entrance with a
+   meaningful return. Keep both simulations and the existing Revise set.
+2. **RP8 and RP9.** Map existing simulation Apply and Topic 5 data questions to
+   the practical variables, measurements and controls. Identify any missing
+   uncertainty or transfer tasks before authoring.
+3. **RP1 and RP10.** Inspect the available simulation practice in context. The
+   enzyme-inhibition package and animal-behaviour theory each cover related
+   objectives. Practical coverage needs its own evidence.
+
+**Reconciled at `9692194c`.** Production checks used viewport emulation and
+bypassed the execution proxy certificate error. Learner outcomes and hands-on
+practical competence were not measured.
+
+| Remaining decision | Evidence and current action |
+| --- | --- |
+| Open existing practical application | #868 connects RP12 Challenge to the three maintained transect evidence tasks while preserving both models and the separate assignment. Local browser and site checks passed. RP1 has inhibition interpretation and a separate endpoint/initial-rate assignment. RP10 already has a five-task Apply sequence. Both have locally verified access changes, queued behind #868 to avoid overlapping practical routing edits. |
+| RP8 and RP9 application depth | RP8 teaches DCPIP with suitable controls and an existing short application. Its former `photo-dcpip` theory task link opens a different question. A local RP8 Challenge addresses the missing progression using a simulated dataset, a background-effect comparison and follow-up design. RP9 already teaches yeast endpoints, bounds a reading and compares rates. Its Apply sequence mostly transfers to gas measurement, so a named-variable evidence comparison remains an objective to verify before extending it. Sufficient separate book-work coverage and timing are unverified. |
+| Topic 6 and adjacent Challenge work | #703 opens the existing muscle model tasks directly. A standalone muscle assignment and its duration remain unverified. #861 expands three lesson-specific sequences and its latest head retains existing HIV, IAA and transect task bookmarks and draft keys. |
+| Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
+
 ## Topics 1–8 resumption · 17 December 2026
 
 Baseline `9ba5eaa3`. The new programme includes Topic 8 and supersedes the
@@ -398,6 +445,35 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Probes, genetic screening and evidence · 3.8.4.2 | Baseline L/R `probes`, probe figure and `ctx8` risk evaluation; inspected Learn lacked worked/guided interpretation, Challenge was a development state, and no sustained equivalent assignment was found. [#248](https://github.com/mnarajos/Narajos-site/pull/248) connects new Learn, Challenge and book-work while retaining those resources. | P1 at baseline; reassess remaining scope |
 | Genetic fingerprinting · 3.8.4.3 | Baseline `#catchup-a8-fingerprint` has VNTR and gel schematics; `#lesson-a8-fingerprint` has a simple gel and short family/forensic questions. `ctx8` is mixed practice and the #248 assignment concerns probes. The inspected objective lacked a worked-to-independent multilocus journey, sustained direct Challenge and a substantial separately assignable fingerprint activity. The local package fills this bounded gap; retain the existing material. | P1 at baseline; reassess remaining scope |
 
+### Topic 6 receptor and autonomic evidence · 17 December 2026
+
+**AQA §§3.6.1.2–3.6.1.3.** Current Learn and Revise already cover the Pacinian
+mechanism, below-threshold stimuli, the SAN and the receptor–medulla–SAN
+pathway. The cardiac model and neural evidence package teach different
+objectives. In the inspected source, no existing connected tasks compared
+measured receptor signals with threshold and used pulse data to evaluate
+a reflex explanation.
+
+- Preserve the existing mechanism and retrieval questions. Give Pacinian
+  Learn a worked threshold comparison with fresh values.
+- The Pacinian Challenge moves from 7/16 mV above rest versus a 12 mV
+  threshold to explaining why stronger stimulation can alter firing frequency
+  without increasing the amplitude of an action potential.
+- The heart-rate Challenge follows an isolated pressure change through to the
+  SAN. A fall from 80 to 68 beats per minute is 15%, and the recorded pulse
+  alone cannot identify the autonomic pathway.
+- The separately assignable book-work page uses different receptor values
+  and a contrasting pressure decrease (72 to 90 beats per minute, +25%).
+  It asks learners to distinguish pressure receptors from chemoreceptors,
+  compare the generator potential with the threshold, and limit conclusions
+  to the observations. Review models accompany all six questions.
+
+The course specification was checked for scope. Data are simulated, and the
+mechanisms concern a simplified short-term response. The Pacinian receptor
+example is distinct from arterial pressure receptors. Pulse measures the
+response, with neither sympathetic nor parasympathetic activity directly
+observed. Assignment duration and student outcomes remain unmeasured.
+
 ## Required practicals: existing provision and next check
 
 Practical-level source triage, not a complete browser or assessment audit.
@@ -417,7 +493,7 @@ understanding and does not demonstrate hands-on competence.
 | 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | Check Apply assignability and duration. The respirometer cross-practice does not replace RP9's investigation of a named variable in a single-celled culture. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
-| 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both. The latter's Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
+| 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
 
 ## Implementation and quality-assurance log
 

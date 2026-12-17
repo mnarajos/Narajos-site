@@ -53,6 +53,28 @@ try {
         await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
       }
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+      if (fig === 'heartA') {
+        const clear = await page.locator('#qf .tapwrap').evaluate(w => {
+          const rect=e=>e.getBoundingClientRect();
+          const targets=[...w.querySelectorAll('.tgt')].map(rect);
+          const parts=[...w.querySelectorAll('svg rect,svg path,svg line')].filter(e=>!e.classList.contains('f-thin')).map(rect);
+          const texts=[...w.querySelectorAll('svg text')];
+          const frame=rect(w.closest('figure'));
+          const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+          const leader=w.querySelector('svg path.f-thin');
+          const segment=leader.getAttribute('d').match(/M[^M]+/g)[4].match(/^M([\d.]+) ([\d.]+)/);
+          const point=new DOMPoint(+segment[1],+segment[2]);
+          const valve=w.querySelector('svg path[d^="M64 128"]');
+          const onValve=valve.isPointInStroke(point.matrixTransform(leader.getScreenCTM()).matrixTransform(valve.getScreenCTM().inverse()));
+          const backgrounds=[...w.querySelectorAll('svg .f-vac')].every(e=>getComputedStyle(e).fill==='rgb(214, 234, 248)')
+            &&getComputedStyle(w.querySelector('svg .f-mito')).fill==='rgb(242, 184, 128)';
+          return backgrounds&&onValve&&targets.every((r,i)=>r.left>=frame.left&&r.right<=frame.right&&r.top>=frame.top&&r.bottom<=frame.bottom
+            &&!parts.some(p=>overlaps(r,p))&&!targets.slice(i+1).some(t=>overlaps(r,t)))
+            &&texts.every(t=>parseFloat(getComputedStyle(t).fontSize)*Math.hypot(t.getScreenCTM().a,t.getScreenCTM().b)>=14
+              &&!targets.some(r=>overlaps(r,rect(t))));
+        });
+        assert.ok(clear,`Heart, valves and orientation note remain visible, ${width}px ${colorScheme}`);
+      }
     }
     for (const [index,answer] of [[0,'0.05 s'],[1,'0.15 s']]) {
       await page.evaluate(i => window.__auditShow('heart','cardiacGraph',i),index);
