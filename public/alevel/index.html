@@ -718,6 +718,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/nutrient-cycles/learning.js"></script>
 <script src="/alevel/productivity-evidence/learning.js"></script>
 <script src="/alevel/population-evidence/challenge.js"></script>
+<script src="/alevel/stem-cell-evidence/challenge.js"></script>
 <script src="/alevel/hardy-challenge/challenge.js"></script>
 <script src="/alevel/cross-challenge/challenge.js"></script>
 <script src="/alevel/replication-evidence/learning.js"></script>
@@ -3530,7 +3531,7 @@ DATA.a8={
    {"t":"two","tier":"H","q":"A question asks: “Explain why a deletion of one base usually has a greater effect than a substitution.” (3 marks) Which answer would score more marks?","cards":["A deletion causes a frame shift, so every triplet after it changes and many amino acids change. A substitution changes only one triplet and, as the code is degenerate, may not change any amino acid.","A deletion removes a base completely, which is more serious than swapping one base for another, because something is lost from the gene, so the protein made from it will not work."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":0,"q2":"What is the best reason?","opts2":["A explains frame shift and degeneracy and compares the two","B uses the word ‘deletion’ and says the protein will not work","B is shorter and easier to follow, so examiners prefer it","Both say that a deletion is more serious, so they would score the same"],"a2":0,"why":"‘Something is lost’ is not a mechanism. Compare the number of triplets affected.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."}
   ]},
 
- {id:"stemcells",learnRoutes:true,title:"Totipotency and stem cells",spec:"3.8.2.1",needs:[],key:["<b>Totipotent</b> cells can divide and produce any type of body cell. During development, totipotent cells translate only part of their DNA, resulting in <b>cell specialisation</b>.","Totipotent cells occur only for a limited time in early mammalian embryos.","<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.","Unipotent cells in the heart can form cardiomyocytes.","<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.","Pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."],gate:"All the body cells have the same genes. Specialisation depends on which genes are expressed – the rest of this topic explains how.",st:1,
+ {id:"stemcells",learnRoutes:true,title:"Totipotency and stem cells",spec:"3.8.2.1",needs:[],key:["<b>Totipotent</b> cells can divide and produce any type of body cell. As cells specialise, they express different sets of genes. DNA is transcribed into RNA and mRNA is translated into polypeptides. The resulting proteins help give specialised cells their structures and functions.","For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.","Totipotent cells occur only for a limited time in early mammalian embryos.","<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.","Unipotent cells in the heart can form cardiomyocytes.","<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.","Pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."],gate:"All the body cells have the same genes. Specialisation depends on which genes are expressed – the rest of this topic explains how.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what is special about a stem cell?","opts":["It can differentiate into other types of cell","It can only produce cells of the same type","It has a larger nucleus than other cells","It has a different number of chromosomes from other body cells"],"a":0,"why":"Stem cells are undifferentiated: they can divide and differentiate into other cell types."},
    {"t":"match","tier":"F","q":"Match each type of stem cell to what it can become.","pairs":[["Totipotent","Any type of cell, including the placenta"],["Pluripotent","Almost any type of cell in the body"],["Multipotent","A limited number of related cell types"],["Unipotent","Only one type of cell"]],"why":"Toti- = all; pluri- = many; multi- = several; uni- = one."},
@@ -7070,6 +7071,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
+ if(t==="a8"&&c.id==="stemcells")return true;
  return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!(t==="a3"&&c.id==="absorption")&&!(t==="a2"&&c.id==="micro")&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isDiversityEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
 }
 function topicRouteNav(t,c,current){
@@ -7152,6 +7154,16 @@ function showHardyChallenge(params,focus){
  L=null;window._tc='a7';
  render('<p class="crumb"><a href="#topic-a7">← Topic 7</a></p><h1 id="hardy-challenge-heading">Hardy–Weinberg challenge</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a7-hardy">Return to your question</a></p>':'')+'<div id="hardy-challenge-pilot"></div>',focus);
  var host=$('#hardy-challenge-pilot');leaveOsmosisPilot=window.ALevelHardyChallenge.mount(host,{task:params.get('task')});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showStemCellEvidence(params,focus){
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a8-stemcells';
+ L=null;window._tc='a8';
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8</a></p><h1 id="stem-cell-evidence-heading">Evidence of cell specialisation</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
+  (returning?'<p><a href="#lesson-a8-stemcells">Return to your question</a></p>':'')+
+  '<div id="stem-cell-evidence-pilot"></div><p><a href="/alevel/independent-practice/stem-cell-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ var host=$('#stem-cell-evidence-pilot');
+ leaveOsmosisPilot=window.ALevelStemCellEvidence.mount(host,params.get('task'));
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showPopulationEvidence(concept,params,focus){
@@ -7559,6 +7571,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(learnVideo)practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a class="al-video" href="https://www.youtube.com/watch?v='+learnVideo[0]+'" target="_blank" rel="noopener noreferrer"><span class="al-sr">Video by Miss Estruch: </span><span aria-hidden="true">▶ </span>'+learnVideo[1].charAt(0).toUpperCase()+learnVideo[1].slice(1)+'<span aria-hidden="true"> · Miss Estruch ↗</span><span class="al-sr"> (opens YouTube in a new tab)</span></a></li></ul>';
  if(isProductivityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice: productivity and farming evidence</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
+ if(t==='a8'&&c.id==='stemcells')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/stem-cell-evidence/">Independent Practice: evidence of cell specialisation</a></p>';
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isImmunityConcept(t,c))practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a href="#immunity-'+c.id+'?route=learn">Step-by-step model of the immune response</a></li><li><a href="/alevel/independent-practice/immunity-evidence/">Practice with immunity evidence</a></li></ul>';
  if(isHaemoglobinConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/haemoglobin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
@@ -8746,6 +8759,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isEnergyConcept(lesson.t,lesson.c)&&/^energy-practice(?:\?|$)/.test(hash))return true;
  if(isNutrientConcept(lesson.t,lesson.c)&&new RegExp('^(?:nutrient-|challenge-a5-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isProductivityConcept(lesson.t,lesson.c)&&new RegExp('^productivity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
+ if(concept==='a8-stemcells'&&/^challenge-a8-stemcells(?:\?|$)/.test(hash))return true;
  if(isProbeConcept(lesson.t,lesson.c)&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(isFingerprintConcept(lesson.t,lesson.c)&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(isHaemoglobinConcept(lesson.t,lesson.c)&&/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash))return true;
@@ -8784,6 +8798,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a5-(?:nitrogen|phosphorus|fertil)$/.test(saved.lesson)&&
    new RegExp('^(?:nutrient-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a5-(?:productivity|farming)$/.test(saved.lesson)&&new RegExp('^(?:(?:productivity-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)|catchup-a5-'+concept.replace(/^a5-/, '')+'\\?from-productivity=)').test(hash))return true;
+ if(saved.lesson==='lesson-a8-stemcells'&&/^challenge-a8-stemcells(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
@@ -8942,6 +8957,7 @@ function route(focus){
  if((m=/^challenge-a6-adh(?:\?(.*))?$/.exec(h)))return showADHEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a2-(cellmed|humoral|vaccines)(?:\?(.*))?$/.exec(h))){var immunityChallengeParams=new URLSearchParams(m[2]||'');immunityChallengeParams.set('route','challenge');return showImmunityLearning(m[1],immunityChallengeParams,focus);}
  if((m=/^immunity-(cellmed|humoral|vaccines|hiv)(?:\?(.*))?$/.exec(h)))return showImmunityLearning(m[1],new URLSearchParams(m[2]||''),focus);
+ if((m=/^challenge-a8-stemcells(?:\?(.*))?$/.exec(h)))return showStemCellEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a8-probes(?:\?(.*))?$/.exec(h))){var probeChallengeParams=new URLSearchParams(m[1]||'');probeChallengeParams.set('route','challenge');return showProbeScreening(probeChallengeParams,focus);}
  if((m=/^theory-a8-probes(?:\?(.*))?$/.exec(h)))return showProbeScreening(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a8-fingerprint(?:\?(.*))?$/.exec(h))){var fingerprintChallengeParams=new URLSearchParams(m[1]||'');fingerprintChallengeParams.set('route','challenge');return showFingerprintEvidence(fingerprintChallengeParams,focus);}

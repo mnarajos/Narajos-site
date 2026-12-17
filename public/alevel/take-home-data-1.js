@@ -930,7 +930,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development they translate only part of their DNA, which leads to cell specialisation.",
+"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
 "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
 "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
 ],
