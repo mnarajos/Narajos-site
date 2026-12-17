@@ -6,6 +6,11 @@
     title: "Measuring cells with an eyepiece graticule",
     goal: "Calibrate the eyepiece scale for one objective lens and use it to find a cell width in micrometres.",
     practice: "a2",
+    takeHome: [
+      "The stage micrometer supplies a known length. Count intervals between two pairs of aligned marks.",
+      "Divide the known length by the number of eyepiece divisions to find the length of one division.",
+      "Multiply the specimen span in divisions by that length. Recalibrate when you change the objective lens."
+    ],
     revision: 1,
     explain: [
       "An eyepiece graticule is a scale seen through the eyepiece. Its divisions stay the same apparent width when the objective lens changes, but the image of the specimen changes size. To interpret a division, first find the length it represents at that objective.",
