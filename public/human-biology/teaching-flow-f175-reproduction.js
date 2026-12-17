@@ -86,6 +86,23 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "booking", prior: true, heading: "What the first appointment is for", review: [1, 2], paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "booking", heading: "Separate history from measurement", reteachInput: "booking", qs: booking },
+      { type: "input", key: "personal-needs", heading: "How can the conversation change the care offered?", paragraphs: [
+        "Previous pregnancies and medical conditions can affect what care is useful this time. Family history from either biological parent can identify an inherited condition worth discussing. A history gives a reason to offer further assessment. It cannot establish whether this foetus has the condition.",
+        "Asking about mental health, support at home, smoking, alcohol and other drug use can identify practical help the patient wants. For example, someone anxious about giving birth may value a discussion with the midwife and an antenatal class. Someone struggling to attend visits may need help arranging appointments.",
+        "A private conversation gives the patient a chance to discuss domestic abuse or female genital mutilation (FGM) safely. The midwife can explain confidentiality and safeguarding responsibilities, listen to the patient's concerns and arrange appropriate support. Previous FGM can also mean specialist assessment is needed when planning the birth."
+      ] },
+      { type: "input", key: "booking-tests", heading: "What does each booking test tell the team?", paragraphs: [
+        "Blood pressure gives a starting measurement. A urine test can detect protein. Raised blood pressure and protein in urine later in pregnancy can prompt assessment for pre-eclampsia. A single urine result has other possible explanations and needs clinical interpretation.",
+        "A full blood count can reveal low haemoglobin, prompting assessment for anaemia. Blood grouping identifies the patient's ABO group and rhesus D status. If the patient is rhesus D negative, the team can assess whether care is needed to reduce the risk of antibodies forming against rhesus D positive red cells.",
+        "Screening for HIV, hepatitis B and syphilis is offered because an infection may be present without symptoms. A positive screening result leads to follow-up. When infection is confirmed, appropriate care can protect the patient and reduce the risk to the baby.",
+        "Height and weight allow the team to calculate BMI. It is one piece of evidence for discussing nutrition, activity and care needs. Advice also takes account of health, preferences and circumstances."
+      ] },
+      { type: "ask", id: "booking-support-reason", heading: "Connect a finding to a decision", q: window.KeystoneHumanTeaching.written(
+        "A fictional booking record notes low haemoglobin and difficulty getting time off work for appointments. Explain one follow-up for each finding and why a blood test alone cannot address both needs.",
+        ["Low haemoglobin warrants assessment for anaemia and its cause.", "Discuss appointment arrangements or practical support with the patient.", "A blood measurement provides evidence about physical health. The conversation identifies a barrier to attending care."],
+        "The team could investigate the low haemoglobin to establish the cause before advising on treatment. Agreeing a feasible appointment time could help the patient attend that follow-up. The blood count measures haemoglobin, while the patient's account explains the difficulty attending.",
+        ["Which finding concerns oxygen-carrying capacity? Which concerns access to care?"]
+      ) },
       { type: "input", key: "monitoring", table: true, heading: "Tracking development later", review: [3], paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "monitoring", heading: "Choose the evidence", reteachInput: "monitoring", qs: monitoring },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
