@@ -445,14 +445,8 @@ div.model-points ul{margin:.2rem 0 .6rem}
 .model-points-check label:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
 .model-points-check .model-points-result:empty{display:none}
 .model-points-check .model-points-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
-:is(.model-points-check,div.model-points,.model-answer) u{text-decoration-thickness:2px;text-underline-offset:3px}
+:is(.model-points-check,div.model-points) u{text-decoration-thickness:2px;text-underline-offset:3px}
 /* The model answer is purple so it reads as the worked answer, apart from the question and the marking. */
-.model-answer{margin:1rem 0 0;padding:.7rem .9rem;border:1px solid #cdbce0;border-radius:var(--skin-radius-option,.5rem);background:#faf7fd;color:#4a2a70}
-.model-answer .model-answer-label{margin:0 0 .4rem;font-weight:700}
-.model-answer ul{margin:.3rem 0;padding-inline-start:1.2rem}
-.model-answer li{margin:.35rem 0}
-.model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
-.model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #cdbce0;line-height:1.75;font-variant-numeric:tabular-nums}
 
 .paragraph-board{grid-template-columns:minmax(0,1fr)}
 .paragraph-bank{display:block}

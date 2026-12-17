@@ -270,7 +270,7 @@ to reuse a supplementary set.
 
 ### Marking points and model answers for written self-review (decided 17 December 2026)
 
-Status: owner decision, 17 December 2026. **Agreed requirement** for every "Review answer" in A-level Independent Practice. **Guidance** wherever else a learner writes an answer that the site does not mark. The aim is that a student can mark their own answer quickly and correctly, as a teacher would with a mark scheme, without having to hunt through a paragraph.
+Status: owner decision, 17 December 2026. **Agreed requirement** for every "Review answer" in A-level Independent Practice, and, for the model answer panel, in every course. **Guidance** wherever else a learner writes an answer that the site does not mark. The aim is that a student can mark their own answer quickly and correctly, as a teacher would with a mark scheme, without having to hunt through a paragraph.
 
 Where it applies: any written answer the site does not mark. Where the site checks the answer itself, use Check, not this pattern.
 
@@ -285,7 +285,9 @@ Where it applies: any written answer the site does not mark. Where the site chec
 
 **Model answer**
 
-- The model answer follows the points, labelled "Model answer", in the purple model-answer panel so that it is clearly a model and not teaching text or feedback.
+- **The model answer panel is the same in every course** (Key Stage 3, Years 9 to 11, A-level and Human Biology; owner decision, 17 December 2026: "visually a defining thing in the website"). Every model answer that a learner compares their own writing with sits in a light purple filled box with near-black writing and a purple "Model answer" label: fill `#efe6fa`, border `#b79ad8`, text `#1b1b1f`, label `#4a2a70`. Use the shared `model-answer` class from `site.css`; do not restyle it per course or per page. Dark mode uses the generated dark equivalent.
+- Purple is reserved for model answers. Do not use this fill for teaching text, feedback, hints, warnings or decoration, so that a student learns that purple means "this is what a good answer looks like".
+- The model answer follows the marking points where there are any, labelled "Model answer", not "Model explanation" or an unlabelled paragraph.
 - Write it as bullet points, one step of reasoning per bullet, in the order a good answer would give them. Bullet points are encouraged in students' own answers too.
 - Put each marking point in **bold** where it appears in the model, and underline the crucial word or qualifier (for example <u>not</u>, <u>net</u>, a unit or a direction).
 - Set out any calculation as working, as a student should write it: what is being calculated, one step per line, the substitution shown, and the final answer in bold with its unit. Do not write a calculation as one line of prose.
@@ -294,5 +296,5 @@ Where it applies: any written answer the site does not mark. Where the site chec
 **Limits**
 
 - A count of ticks is not a mark or a grade and is never described as one.
-- Younger year groups use the same idea in a lighter form: tick points in plain sentences after "Compare your answer" or "Show model answer" (Key Stage 3 plenary and "Try it yourself", Years 9 to 11 Learn written tasks). The mark-scheme shorthand and the purple set-out model answer have been agreed for A-level only.
+- Younger year groups use the same idea in a lighter form: tick points in plain sentences after "Compare your answer" or "Show model answer" (Key Stage 3 plenary and "Try it yourself", Years 9 to 11 Learn written tasks). The purple model answer panel applies to them as well; the mark-scheme shorthand, bold marking points and bulleted layout inside it have been agreed for A-level only.
 - Implementation and the list of converted pages are recorded in [big-picture-questions-ks3.md](big-picture-questions-ks3.md); this section is the rule.

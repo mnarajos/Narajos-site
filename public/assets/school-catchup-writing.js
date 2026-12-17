@@ -44,7 +44,12 @@ export function createWritingPractice(topic, [prompt, help, example]) {
   card.dataset.ks3Transfer = "";
   card.dataset.writingHelp = help;
   const compare = node("details");
-  compare.append(node("summary", "Compare your explanation"), node("p", example));
+  const model = node("div");
+  model.className = "model-answer";
+  const label = node("p", "Model answer");
+  label.className = "model-answer-label";
+  model.append(label, node("p", example));
+  compare.append(node("summary", "Compare your explanation"), model);
   card.append(node("h3", "Try it yourself"), node("p", prompt), compare);
   addPracticeAnswer(card, topic);
   return card;
