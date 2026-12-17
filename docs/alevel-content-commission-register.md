@@ -22,6 +22,7 @@ active. Use this release record alongside the earlier objective entries.
 | Enzyme reasoning support | #826 merged as `c1a30238`; both focused suites and all 14 final checks passed. The live high-temperature question's Hint, selection through Reteach and correct completion passed at 320/1280 CSS pixels. Later items were checked locally; the published source contains their updated prompts. |
 | Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
 | RP12 evidence access | #868 merged as `e2bebb56` after all 13 checks passed. Live transect questions, saved response and review, two model links and Revise verified at 320/1280 CSS pixels. |
+| RP8 DCPIP evidence | #874 merged as `3132f979` after all 13 checks passed. Cloudflare build `0b977a29-e7ed-4c89-9ac7-f8911696af95` succeeded. Live Challenge verified at 320/1280 CSS pixels, including numeric feedback, written review and reload, experimental design, and links to Learn and the maintained simulation. |
 | Topic 5 ecology | #864 merged as `bd81e4dc` after all 14 checks passed. Restored farming design and nitrogen tracer bookmarks, response recovery and the revised productivity feedback passed in production at both widths. |
 | HIV, IAA and transects | #861 merged as `7ea617c0` after all 14 checks passed. Default Challenge entrance and previous design bookmarks worked in production at both widths, with written review and draft recovery. The RP12 entrance also passed after the merge. |
 | Epigenetics and RNA interference | #872 merged as `82f1c1a0` after all 13 checks passed. Cloudflare build `f8d08ed0-efb5-4e83-bb0b-da781db50352` succeeded. At 320/1280 CSS pixels, live Learn led to the matching Challenge, work survived example return and reload, written review opened, and the normal Exam Skills position was preserved. The existing dataset, explanations and self-review are shared. |
@@ -52,8 +53,8 @@ practical competence were not measured.
 
 | Remaining decision | Evidence and current action |
 | --- | --- |
-| Open existing practical application | RP1 has inhibition interpretation and a separate endpoint/initial-rate assignment. RP10 already has a five-task Apply sequence. Both have locally verified access changes, queued after the open RP8 change to avoid overlapping practical routing edits. |
-| RP8 and RP9 application depth | RP8 teaches DCPIP with suitable controls and an existing short application. Its former `photo-dcpip` theory task link opens a different question. #874 adds a simulated dataset, a background-effect comparison and follow-up design. Its hosted Hint timer test was corrected and the final head is in CI. RP9’s gas-measurement Apply remains useful. A local yeast Challenge adds evidence for a named-variable comparison and a recorded observation limit. Sufficient separate book-work coverage and timing remain unverified. |
+| Open existing practical application | The RP1 follow-up connects directly to inhibitor rate-pattern interpretation and the separate endpoint versus initial-rate assignment. The same change connects RP10 to the model's existing five Apply tasks. Both entrances passed the combined local practical navigation check. |
+| RP8 and RP9 application depth | RP8’s released Challenge uses simulated DCPIP data to compare background effects and plan a follow-up investigation. RP9’s gas-measurement Apply remains useful. The follow-up adds yeast data for comparing starting glucose concentration and interpreting a recorded observation limit. It was tested alongside RP1 and RP10. Sufficient separate book-work coverage and timing remain unverified. |
 | Topic 6 access | #703 opens the existing muscle model tasks directly. Its Chromium job reached the 45-minute limit. #876 moves a 19-test block into a parallel Chromium job and retains it in the release gate. A standalone muscle assignment and its duration remain unverified. |
 | Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
 
@@ -539,7 +540,7 @@ understanding and does not demonstrate hands-on competence.
 
 | RP | Existing material to preserve | Next objective-level check |
 |---|---|---|
-| 1 Enzyme rate | Learn/Revise, `/alevel/enzyme-rate/` and separate-model `/alevel/enzyme-rate/colorimeter/` | Link existing harder data tasks; distinguish endpoint 1/time from initial rate and assess assignment scope. |
+| 1 Enzyme rate | Learn/Revise, `/alevel/enzyme-rate/` and separate-model `/alevel/enzyme-rate/colorimeter/` | Challenge links the maintained inhibition dataset and the separate endpoint/initial-rate assignment. The standalone RP1 model has no populated Apply area; both that model and the colorimeter remain available. Assignment duration is unverified. |
 | 2 Root-tip squash | Learn/Revise/Challenge pilot and `/alevel/root-tip-mitosis/`, including pooled fields, Apply and sampling investigations | Preserve the existing work; check assignment suitability and learner timing before adding practice. |
 | 3 Plant tissue water potential | Full pilot and `/alevel/water-potential/` | Preserve dilution, signed change and fresh-tissue tasks; check assignment adequacy. |
 | 4 Membrane permeability | Challenge investigations and `/alevel/beetroot/` with temperature, ethanol and detergent | Preserve tonoplast/cell-surface membrane and absorbance limitations; assess assignment scope. |
@@ -547,8 +548,8 @@ understanding and does not demonstrate hands-on competence.
 | 6 Antimicrobials | Agar-plate photo, ruler/zone activity, controls and question bank | #243 added practical Challenge and assignable evidence practice; check other aseptic objectives separately. |
 | 7 Chromatography | Three-route pilot and `/alevel/chromatography/` fresh Apply tasks; `#energy-practice?task=ip-pigments` compares two solvents within the energy assignment | Preserve these; check Apply assignability and duration before adding Rf questions. |
 | 8 Chloroplast dehydrogenase | `#practical-8-simulation` teaches the DCPIP method using light, dark and no-extract comparisons; `#practical-8-practice` applies those controls and explores lamp heating | The prior theory task address `photo-dcpip` no longer opens a DCPIP item. `#practical-8?route=challenge` adds a coherent simulated dataset for mean rate, background correction and follow-up design. The existing model, question bank and practice remain. DCPIP is an electron-transfer proxy. Carbon fixation is not measured, and book-work suitability and learner timing remain unverified. |
-| 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | Check Apply assignability and duration. The respirometer cross-practice does not replace RP9's investigation of a named variable in a single-celled culture. |
-| 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
+| 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | The gas-measurement Apply tasks remain available in the full model. `#practical-9?route=challenge` uses a fresh yeast dataset to compare glucose concentrations. The three tasks calculate a mean reciprocal endpoint index, use an observation limit and evaluate the conclusion. Dye reduction supplies an indirect comparison for this investigation. It does not measure a gas-volume rate. Assignment duration remains unverified. |
+| 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Challenge links the existing five-task Apply activity at `/alevel/choice-chamber/?activity=apply`: novel movement, a speed ratio, χ², handling effects and method design. The original model and Independent Practice remain. Assignment duration is unverified. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
 
@@ -561,6 +562,16 @@ correction and a test of a further explanation. Practical navigation passed at
 390 and 1280 CSS pixels, including retry, written self-review and reload.
 Direct entry, the data table and scoped accessibility scans also passed at
 320 and 1280. These are local browser checks and emulated widths.
+
+**RP9 evidence and scope.** The [AQA §3.5.2 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only)
+requires an investigation of a named variable in cultures of single-celled
+organisms. The `challenge-mean`, `challenge-bound` and `challenge-conclusion`
+tasks connect a calculation to interpretation of a simulated observation
+limit. The endpoint index is 0.26 min⁻¹ for the higher-glucose group, based
+on the three reciprocals. A tube still blue at 10 minutes has no exact
+observed index. If an endpoint occurs later, the index would be below
+0.10 min⁻¹. This adds quantitative comparison and written reasoning alongside
+the original yeast temperature model and the existing respirometer tasks.
 
 ## Implementation and quality-assurance log
 
