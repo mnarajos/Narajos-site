@@ -1,6 +1,14 @@
 # Static scientific diagram audit
 
-## Current checkpoint — 17 December 2026
+## Resume here — 17 December 2026, after PR #1017
+
+- **Production verified.** #957 A-level identification label clearance, merge `0b1de6dd`, and #1007 chloroplast stroma leader, merge `15c9d011`. See the source-specific entries below for live journeys and verification limits.
+- **Delivery queue.** #992 owns the black, continuous ramp-foot leader and removal of the teal dot. #1013 owns the separate repeated-distance measures. #1009 owns the three GCSE rate graphs. #1014, #1015, #1016 and #1017 cover nutrition, pH, immunity and the electromagnet respectively. Check the current head and latest CI before merging any of these independent changes.
+- **Older ready PRs.** Their previous successful checks may predate the repository's guidance gate. #541 has been reconciled with current main and its normal CI restarted. Recheck intact source and current consumers before taking another from the older queue.
+- **Discovery.** Source-grouped user-facing inventory remains incomplete. Recent reconciliations cover the #965 Learn changes, the #994 niche lesson, and inactive KS3 temperature-map entries. #890 muscle-fibre Independent Practice was already traced below. Generated states, indirect reuse, CSS diagrams and editable raster provenance remain open.
+- **Decisions and evidence.** See the [change and GIF list](#current-change-and-gif-candidates) and subsequent source-specific entries. This log remains on the documentation branch for #485. Its historical base is a separate delivery concern.
+
+## Earlier checkpoint — 17 December 2026
 
 **Audit active; inventory and context verification incomplete.** This checkpoint supersedes old “ready/unmerged” notes. Source entries below retain their exact verification limits; none establishes whole-site conformance.
 
@@ -7588,3 +7596,7 @@ Following #957, resolved audit-record conflicts on #984 (`8b173925`), #992 (`42a
 - **Updated and verified locally** in #1017, `dc0505c1`. `electromagnet()` in `public/assets/ks3-step-visuals.js`, second key idea in the ordinary Electricity lesson. Removed the hollow leader-end marker which resembled a switch contact. Repositioned the coil and clip labels beside their objects using black type. The conductor path, component symbols, colour of the drawing, alt and assessment are preserved. Compared before/after in four widths and both themes, inspected grayscale, 200% and 400% native zoom, and checked positive keyboard feedback in eight placements. KS3 route, site and diagram-mapping checks passed. The remaining pedagogical recommendation is in the GIF list.
 - **Reviewed — no change.** `speedTimeline()` in that file, `/ks3/lesson/?topic=journey-speed`. In the 10 m / 5 s example the distance ticks are evenly spaced at 2 m and the 1 s arrow spans the first interval. The caption distinguishes the illustrated average from a claim of constant speed. The adjacent question uses a different distance. Measured at 320/390/768/1280 px in both themes and inspected phone and desktop renders. Smallest supporting text at 320 px was 14.66 px. A static scale supports comparison without replay.
 - **Discovery correction** on main `0b1de6dd`. The earlier rows for `meltingGraph()` and `warmingParticles()` describe a previous Particles and their Behaviour lesson. The current ordinary and guided routes bypass the old temperature mapping in `explanationVisual()`. At 320 and 1280 px both routes contained the melting interactive, the solid-vibration and liquid-motion figures, the liquid/gas comparison and four existing media stills. Neither legacy temperature figure was present. No current layout or GIF change for those two legacy helpers. Remaining discovery covers indirect consumers elsewhere.
+
+### A-level pressure receptor release refresh, PR #541
+
+**Updated and verified locally.** Merged current main into the PR at `5e622808`. Its only product difference from `0b1de6dd` is the three inner lamella outline colours in `public/alevel/catchup-response-figures.js`. Re-exercised the ordinary `/alevel/#catchup-a6-pacinian` lesson before and after at 320/390/768/1280 px in both themes. The three strokes have 3.27:1 contrast with the fill, up from 2.37:1. Both labels measure at least 14.24 px in the narrow views. Inspected grayscale and actual 200%/400% zoom. Keyboard Start questions and return to the figure passed at both magnifications. Site and visual-integrity checks passed. Updated the PR evidence to meet current guidance. Hosted checks and production verification are pending.
