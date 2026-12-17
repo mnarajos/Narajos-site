@@ -61,9 +61,9 @@ try {
       if (id === 'cell-structures') {
         const input = lesson.locator('.school-transfer textarea');
         await input.fill('Ribosomes make proteins.');
-        assert.equal(await lesson.getByText('Model explanation.', {exact: false}).count(), 0);
+        assert.equal(await lesson.locator('.model-answer').count(), 0);
         await lesson.getByRole('button', {name: 'Show model answer'}).click();
-        assert(await lesson.getByText('Model explanation.', {exact: false}).isVisible());
+        assert(await lesson.locator('.model-answer').first().isVisible());
       }
       if (id === 'periodic-table') {
         const reference = lesson.locator('details').filter({hasText: 'Explore the full periodic table (optional)'});
