@@ -4,7 +4,7 @@
   const core = `<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>`;
   const compareFigure = window.ALevelGuidedFigures?.render("osmosis", 0) || "";
   const movementFigure = window.ALevelGuidedFigures?.render("osmosis", 1) || "";
-  const osmosisRP3Table = `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated potato results"><table><caption>Simulated results: percentage change in mass of potato cylinders after 24 hours</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Change in mass / %</th></tr></thead><tbody><tr><th scope="row">0.0</th><td>+12</td></tr><tr><th scope="row">0.2</th><td>+5</td></tr><tr><th scope="row">0.4</th><td>−2</td></tr><tr><th scope="row">0.6</th><td>−8</td></tr></tbody></table></div>`;
+  const osmosisRP3Table = `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated potato results"><table><caption>Simulated results: change in mass after 24 hours (one potato cylinder per concentration)</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Change in mass / %</th></tr></thead><tbody><tr><th scope="row">0.0</th><td>+12</td></tr><tr><th scope="row">0.2</th><td>+5</td></tr><tr><th scope="row">0.4</th><td>−2</td></tr><tr><th scope="row">0.6</th><td>−8</td></tr></tbody></table></div>`;
   const tasks = {
     "learn-compare": {
       route: "learn", title: "Compare water potentials", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea and worked example</p>${core}<p>For example, −200 kPa is higher than −600 kPa because −200 is closer to zero.</p></div>${compareFigure}</div>`,
@@ -64,7 +64,7 @@
       prompt: "Which solution has the highest water potential?", kind: "choice",
       choices: [["water", "Pure water"], ["low", "0.2 mol dm⁻³ sucrose"], ["high", "0.5 mol dm⁻³ sucrose"], ["same", "They are all the same"]], answer: "water",
       hints: ["Of two negative numbers, the one closer to zero is higher."],
-      correct: "Pure water has the highest possible water potential, 0 kPa. Adding solute makes it more negative.", retry: "−1450 is lower than −540: it is further below zero.",
+      correct: "At atmospheric pressure, pure water is at 0 kPa, the highest value in this table. Both sucrose solutions have lower water potentials.", retry: "−1450 is lower than −540: it is further below zero.",
       model: "Pure water (0 kPa).", next: "challenge-blood"
     },
     "challenge-blood": {
@@ -78,12 +78,12 @@
     },
     "challenge-drip": {
       route: "challenge", title: "A hospital drip",
-      intro: `<p>A patient who cannot drink is given a drip of 0.9% sodium chloride solution into a vein, not pure water.</p>`,
-      prompt: "Why is 0.9% sodium chloride used?", kind: "choice",
-      choices: [["equal", "It has the same water potential as blood plasma, so there is no net movement of water into or out of blood cells"], ["higher", "It has a higher water potential than blood, so water enters the cells"], ["salt", "The cells need sodium ions to carry out osmosis"], ["energy", "It provides energy for the cells"]], answer: "equal",
+      intro: `<p>An intravenous fluid has a water potential close to that of blood plasma. Consider its effect on red blood cells compared with pure water.</p>`,
+      prompt: "Why does this fluid cause less change in red blood cell volume than pure water?", kind: "choice",
+      choices: [["equal", "Its water potential is close to that of the plasma, so it causes much less net movement of water into or out of red blood cells than pure water"], ["higher", "It has a higher water potential than blood, so water enters the cells"], ["salt", "The cells need sodium ions to carry out osmosis"], ["energy", "It provides energy for the cells"]], answer: "equal",
       hints: ["What would pure water do to red blood cells?"],
-      correct: "With the same water potential as plasma, there is no net movement of water by osmosis, so blood cells neither swell and burst nor shrink.", retry: "Pure water has a higher water potential than blood and would make cells burst.",
-      model: "It has the same water potential as plasma, so there is no net water movement.", next: "challenge-percent"
+      correct: "A fluid close to plasma in water potential causes little change in the gradient across the red blood cell membrane. Pure water would lower the solute concentration outside the cells, favouring net water entry.", retry: "Pure water has a higher water potential than blood and would make cells burst.",
+      model: "The fluid is close to plasma in water potential, so it causes much less net movement than pure water would.", next: "challenge-percent"
     },
     "challenge-percent": {
       route: "challenge", title: "Percentage change in mass",
@@ -123,8 +123,8 @@
       intro: `${osmosisRP3Table}<p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>`,
       prompt: "Evaluate this conclusion. (3 marks)", kind: "written",
       hints: ["How was 0.34 found? How many concentrations and repeats were there?"],
-      criteria: "<p>Mark points:</p><ul><li>For: 0.34 is where the line crosses 0% change, where there is no net water movement, so the water potentials are equal.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so it is hard to judge reliability.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
-      model: "The 0% point is where there is no net movement of water, so the water potentials are equal; that fits 0.34 mol dm⁻³. But the value assumes a straight line between 0.2 and 0.4, with no concentrations tested in between, and there is one cylinder per concentration, so the estimate is uncertain. It may apply only to this potato, and the results are simulated.", next: null
+      criteria: "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so it is hard to judge reliability.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
+      model: "Assuming mass change mainly reflects water movement, the zero-change estimate is consistent with the potato tissue and solution having similar initial water potentials. The estimate of 0.34 mol dm⁻³ assumes a straight line between the two tested concentrations. Closely spaced concentrations and replicate cylinders would help assess the uncertainty. These simulated results do not establish exact equality or a value for other potatoes.", next: null
     }
   };
   const previousTask = { "learn-movement": "learn-compare", "learn-cells": "learn-movement", "learn-apply": "learn-cells", "revise-explain": "revise-direction", "challenge-blood": "challenge-highest", "challenge-drip": "challenge-blood", "challenge-percent": "challenge-drip", "challenge-curve": "challenge-percent", "challenge-explain": "challenge-curve", "challenge-blot": "challenge-explain", "challenge-evaluate": "challenge-blot" };
