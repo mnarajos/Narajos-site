@@ -325,10 +325,12 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
+ "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
@@ -473,9 +475,9 @@ function showHome(render){
  h+='</div><p class="k-small-note">Guided lessons and short recaps cover selected content. NEA units use general examples for independent learning.</p></div>';
  render(h);
 }
-function focusedLessonLinks(unit,area){
+function focusedLessonLinks(unit,area,includeHeading=true){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+ return (includeHeading&&links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
   esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
@@ -493,7 +495,7 @@ function areaLessons(unit,a,heading){
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
    if(unit==="f171"&&a.code==="a1"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
@@ -505,6 +507,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }

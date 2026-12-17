@@ -49,9 +49,11 @@ try {
       }
       if(fig==='ebScatter'){
         const svg=page.locator('#qf > figure svg').first();
+        const layout=await svg.evaluate(s=>{const box=s.getBoundingClientRect();const ts=[...s.querySelectorAll('text')];return {min:Math.min(...ts.map(t=>parseFloat(getComputedStyle(t).fontSize)*Math.hypot(t.getScreenCTM().a,t.getScreenCTM().b))),inside:ts.every(t=>{const r=t.getBoundingClientRect();return r.left>=box.left-.5&&r.right<=box.right+.5&&r.top>=box.top-.5&&r.bottom<=box.bottom+.5}),reflow:document.documentElement.scrollWidth<=innerWidth+2};});
+        assert.ok(layout.min>=14&&layout.inside&&layout.reflow,JSON.stringify({fig,width,colorScheme,...layout}));
         const label=svg.locator('text').filter({hasText:'r ='});
         assert.equal(await label.count(),1);
-        assert.equal(await label.evaluate(e=>getComputedStyle(e).fontSize),width<672?'18px':'12px');
+        assert.equal(await label.evaluate(e=>getComputedStyle(e).fontSize),'20px');
         const box=await label.boundingBox(), bounds=await svg.boundingBox();
         assert.ok(box.x>=bounds.x&&box.y>=bounds.y&&box.x+box.width<=bounds.x+bounds.width&&box.y+box.height<=bounds.y+bounds.height);
         for(const point of await svg.locator('circle').all()){
