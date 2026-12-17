@@ -28,5 +28,18 @@ assert.ok(await form.locator(`input[value="${answer}"]`).isChecked(),'Draft reta
 await form.getByRole('button',{name:'Check answer',exact:true}).press('Enter');assert.ok(['supported','independent'].includes(await form.locator('[data-outcome]').getAttribute('data-outcome')),'Keyboard answer receives positive feedback');
 assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'No page overflow');
 }await p.close();}
-console.log('RP2 photograph-marker readability, keyboard enlargement/close, draft retention and feedback passed at32 placements.');
+// A 295 by 189 CSS viewport reproduces the short viewing area observed at native 400% zoom.
+// The full-resolution viewer must fit a complete badge, even though the image itself can pan.
+for(const colorScheme of ['light','dark']){
+const p=await browser.newPage({viewport:{width:295,height:189},colorScheme,reducedMotion:'reduce'});
+await p.goto(base+'/alevel/#practical-2?route=challenge');await p.getByText('Explore the full practical and worked answers',{exact:true}).click();
+for(const title of ['Field C','top edge of Field C','Field D','Field E']){
+await p.getByRole('button',{name:'Enlarge '+title,exact:true}).press('Enter');const dialog=p.locator('dialog[open]');await dialog.waitFor();
+const size=await dialog.evaluate(d=>({view:d.querySelector('.al-drawing-zoom').clientHeight,
+ text:Math.max(...[...d.querySelectorAll('[data-rp2-marker-letter]')].map(t=>t.getBoundingClientRect().height)),
+ badge:Math.max(...[...d.querySelectorAll('[data-rp2-marker-badge]')].map(t=>t.getBoundingClientRect().height))}));
+assert.ok(size.text>0&&size.text<=size.view&&size.badge<=size.view,JSON.stringify({title,colorScheme,...size}));
+await p.keyboard.press('Escape');}
+await p.close();}
+console.log('RP2 photograph-marker checks passed:32 width/theme placements and8 short-view enlargements.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}

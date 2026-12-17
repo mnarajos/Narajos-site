@@ -45,7 +45,7 @@
   // The scientific target coordinates and the other practicals' markers stay unchanged.
   function rp2Marker(letter, labelX, labelY, targetX, targetY) {
     return marker(letter, labelX, labelY, targetX, targetY)
-      .replace('r="24"', 'r="36"').replace('font-size="28"', 'font-size="54"');
+      .replace('r="24"', 'r="36" data-rp2-marker-badge=""').replace('font-size="28"', 'font-size="54" data-rp2-marker-letter=""');
   }
 
   function photo(host, info) {
@@ -91,7 +91,12 @@
       enlarged.style.maxWidth = "none";
       enlarged.querySelector("img").loading = "eager";
       const marks = enlarged.querySelector("svg");
-      if (marks) marks.style.minWidth = "0";
+      if (marks) {
+        marks.style.minWidth = "0";
+        // Full-resolution photos already have enough space for the original badges.
+        marks.querySelectorAll("[data-rp2-marker-badge]").forEach(badge => badge.setAttribute("r", "24"));
+        marks.querySelectorAll("[data-rp2-marker-letter]").forEach(letter => letter.setAttribute("font-size", "28"));
+      }
       view.replaceChildren(enlarged);
       dialog.showModal();
       view.scrollTo(0, 0);
