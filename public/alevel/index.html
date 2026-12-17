@@ -5086,7 +5086,8 @@ var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRo
 // same activity only for its Catch up round trip; no browser storage is needed.
 var rp11CatchupWork=null,rp11LastFocus=null;
 function practicalPracticeLink(number){
- if(number===5)return '<p class="rp-independent"><a href="/alevel/independent-practice/heart-dissection-evidence/">Independent Practice</a> · <a href="#practical-5-practice">Worked practice</a></p>';
+ var bookwork={1:"enzyme-rate-evidence",5:"heart-dissection-evidence",12:"transect-evidence"}[number];
+ if(bookwork)return '<p class="rp-independent rp-practice-choices"><a href="/alevel/independent-practice/'+bookwork+'/">Independent Practice</a><a href="#practical-'+number+'-practice">Worked practice</a></p>';
  if(number===6)return '<p class="rp-independent"><a href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="rp6-practice-new-tab">Independent Practice</a> <span id="rp6-practice-new-tab">(opens in a new tab)</span></p>';
  if(number===11)return '<p class="rp-independent"><a href="#practical-11-practice">Worked practice</a></p>';
  return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice</a></p>';
@@ -5129,8 +5130,7 @@ function practicalLearningRoutes(number,current){
 }
 function practicalExtension(number){
  var content=number===1?
-  '<p><a class="btn" href="#challenge-a1-enzfactors2?task=challenge-pattern" target="_blank" rel="noopener noreferrer">Interpret enzyme inhibition data<span class="sr-only"> (opens in a new tab)</span></a><br>Compare how initial rates change as substrate concentration increases.</p>'+
-  '<p><a href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Enzyme-rate evidence assignment<span class="sr-only"> (opens in a new tab)</span></a><br>Use fresh endpoint and initial-rate data.</p>':
+  '<p><a class="btn" href="#challenge-a1-enzfactors2?task=challenge-pattern" target="_blank" rel="noopener noreferrer">Interpret enzyme inhibition data<span class="sr-only"> (opens in a new tab)</span></a><br>Compare how initial rates change as substrate concentration increases.</p>':
   '<p><a class="btn" href="/alevel/choice-chamber/?activity=apply" target="_blank" rel="noopener noreferrer">Apply choice-chamber evidence<span class="sr-only"> (opens in a new tab)</span></a><br>Interpret unfamiliar animal responses, calculate and evaluate an investigation.</p>';
  return '<section class="osmosis-pilot" aria-labelledby="rp-extension-heading"><div class="osm-task"><h2 id="rp-extension-heading">Challenge activities</h2>'+content+'</div></section>';
 }
@@ -5171,7 +5171,7 @@ function syncPracticalMode(number,mode){
   var transect=choice.querySelector('#rp12-evidence-pilot');
   leavePracticalEvidence=window.ALevelRP12TransectEvidence.mount(transect,rpEvidence&&rpEvidence.task);
   transect.querySelector('.osm-routes')?.remove();
-  transect.insertAdjacentHTML('afterend','<p><a href="#practical-12">Return to RP12 Learn</a> · <a href="/alevel/independent-practice/transect-evidence/" target="_blank" rel="noopener noreferrer">Transect evidence assignment<span class="sr-only"> (opens in a new tab)</span></a></p>');
+  transect.insertAdjacentHTML('afterend','<p><a href="#practical-12">Return to RP12 Learn</a></p>');
  }
 }
 function practicalJump(number,mode){

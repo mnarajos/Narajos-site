@@ -5,6 +5,7 @@ import { servePublic } from './browser-test-site.mjs';
 const {server,base}=await servePublic();
 let browser;
 const pilotHost = {2:'#mitosis-pilot',3:'#osmosis-pilot',7:'#chromatography-pilot'};
+const bookworkPath = {1:'enzyme-rate-evidence',5:'heart-dissection-evidence',6:'antimicrobial-evidence',12:'transect-evidence'};
 try {
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   for(const [width,height,scheme] of [[1280,900,'light'],[390,844,'dark']]) {
@@ -122,7 +123,7 @@ try {
         assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).count(),1);
         assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/species-distribution/');
         assert.equal(await page.getByRole('link',{name:'Open soil moisture and quadrats model',exact:true}).getAttribute('href'),'#practical-12-simulation');
-        assert.equal(await page.getByRole('link',{name:/^Transect evidence assignment/}).getAttribute('href'),'/alevel/independent-practice/transect-evidence/');
+        assert.equal(await page.locator('main a[href="/alevel/independent-practice/transect-evidence/"]').count(),1);
         const draft=pilot.getByRole('textbox');
         const response='Cover increases by 33 percentage points. Light increases and the count of people falls.';
         await draft.fill(response);
@@ -162,7 +163,7 @@ try {
           if(number===1) {
             await activity.getByRole('heading',{name:'Enzyme inhibition evidence',exact:true}).waitFor();
             await activity.getByRole('heading',{name:'Compare the rates',exact:true}).waitFor();
-            assert.equal(await page.getByRole('link',{name:/^Enzyme-rate evidence assignment/}).getAttribute('href'),'/alevel/independent-practice/enzyme-rate-evidence/');
+            assert.equal(await page.locator('main a[href="/alevel/independent-practice/enzyme-rate-evidence/"]').count(),1);
           } else {
             await activity.getByRole('heading',{name:'Taxis or kinesis?',exact:true}).waitFor();
             assert.equal(new URL(activity.url()).searchParams.get('activity'),'apply');
@@ -207,10 +208,24 @@ try {
       }
       const practiceLink=page.getByRole('link',{name:number===11?'Worked practice':'Independent Practice',exact:true});
       await practiceLink.waitFor();
-      assert.equal(await practiceLink.getAttribute('href'),number===5?'/alevel/independent-practice/heart-dissection-evidence/':number===6?'/alevel/independent-practice/antimicrobial-evidence/':`#practical-${number}-practice`);
+      const assignment=bookworkPath[number]&&`/alevel/independent-practice/${bookworkPath[number]}/`;
+      assert.equal(await practiceLink.getAttribute('href'),assignment||`#practical-${number}-practice`);
+      if(number===1||number===12){
+        await practiceLink.press('Enter');
+        await page.waitForURL(base+assignment);
+        const review=page.locator('main details > summary').first();
+        const answer=page.locator('main details').first();
+        assert.equal(await answer.getAttribute('open'),null);
+        assert.equal(await page.locator('main input:not([type=hidden]),main textarea,main select').count(),0);
+        await review.press('Enter');
+        assert(await answer.evaluate(node=>node.open));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+        await page.getByRole('link',{name:`Required practical ${number}`,exact:true}).press('Enter');
+        await page.waitForURL(`**/#practical-${number}`);
+      }
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
       if(number===6) await page.goto(base+'/alevel/#practical-6-practice');
-      else if(number===5) await page.getByRole('link',{name:'Worked practice',exact:true}).press('Enter');
+      else if(assignment) await page.getByRole('link',{name:'Worked practice',exact:true}).press('Enter');
       else {await practiceLink.focus();await page.keyboard.press('Enter');}
       await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
       assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
@@ -314,7 +329,7 @@ try {
       assert.equal(await independent.isVisible(),false);
       const evidence=number===10?page.locator('[data-time]'):page.locator('[data-status]');
       const initial=await evidence.innerText();
-      await page.getByRole('link',{name:'Independent Practice',exact:true}).click();
+      await page.getByRole('link',{name:number===12?'Worked practice':'Independent Practice',exact:true}).click();
       await independent.waitFor({state:'visible'});
       assert.equal(await evidence.innerText(),initial);
       await independent.getByRole('radio',{name:answer}).check();
