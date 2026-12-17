@@ -858,9 +858,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours grow slowly, are usually surrounded by a capsule and do not spread; malignant tumours grow rapidly, are not encapsulated and can spread to other tissues (metastasis).",
-"Tumour suppressor genes slow cell division and repair DNA; a mutation that stops them working, or abnormal increased methylation, can lead to uncontrolled cell division.",
-"Proto-oncogenes stimulate cell division; a mutation can turn one into a permanently activated oncogene, and abnormal decreased methylation can over-activate it. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
+"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
 "A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
 ],
 "a8-ctx8": [

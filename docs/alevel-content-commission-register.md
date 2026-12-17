@@ -1328,3 +1328,27 @@ data and no clinical or experimental efficacy is claimed. The cancer pathway
 and the wider Topic 8 audit remain separate work. Topic 8 route checks passed
 for all 11 concept pairs, including the new Challenge route, draft reload and
 book-work review.
+
+### Cancer and gene expression · 17 December 2026
+
+**AQA §3.8.2.3.** The Learn/Revise pair and the tumour boundary figure already
+provide useful mechanism teaching and questions. The regulation activity
+explains promoter access. At the audited baseline the direct cancer Challenge
+was in development. The bounded extension addresses a different demand:
+judging evidence of invasion and separating a causal claim from a comparison
+of gene expression in fictional samples.
+
+- Learn and the summary now centre the distinction between localised and
+  invasive growth. Growth rate alone cannot distinguish benign from malignant.
+  Clarified variable tumour suppressor roles and qualified epigenetic effects.
+- Existing Revise retains tumour classification and activation/inactivation
+  tasks. The question on methylation now concerns a stated model instead of
+  predicting clinical effectiveness. Removed an uncited examiner statistic.
+- Three new written Challenge tasks move from invasion evidence to a chain of
+  regulation and finally to a causal inference. Existing revision and related
+  regulation practice retain their roles. A longer standalone cancer assignment
+  was not verified and is a separate coverage question.
+
+Scientific reference: [NCI, What Is Cancer?](https://www.cancer.gov/about-cancer/understanding/what-is-cancer),
+sections on invasion and types of genes involved in cancer. All sample
+observations are fictional and support interpretation rather than diagnosis.
