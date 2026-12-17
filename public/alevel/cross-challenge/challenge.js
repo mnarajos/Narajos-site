@@ -44,9 +44,15 @@
           ['Two things must both be true: the healthy child is a carrier, and two carriers have an affected child.', 'Multiply 2/3 by ¼.'],
           'The healthy child is a carrier with probability 2/3. Two carriers have an affected child with probability ¼. 2/3 × 1/4 = 1/6 = 0.17.',
           'Multiply two probabilities: the healthy child is a carrier (2/3, not 1) and two carriers have an affected child (1/4).',
-          'The healthy child is Aa with probability 2/3. Aa × Aa gives aa with probability 1/4. P(grandchild has PKU) = 2/3 × 1/4 = 1/6 = 0.17.')
+          'The healthy child is Aa with probability 2/3. Aa × Aa gives aa with probability 1/4. P(grandchild has PKU) = 2/3 × 1/4 = 1/6 = 0.17.'),
+        'challenge-explain': T('Exam question (c): explain', 'written', null,
+          'The couple say: “We have already had a child with PKU, so our next child will not have it.” Explain why they are wrong. (2 marks)', null, {
+            hints: ['Does the first child change the gametes for the next one?'],
+            criteria: '<p>Mark points:</p><ul><li>Which gametes fuse is random / each child is an independent event.</li><li>So the probability of PKU is still ¼ (0.25) for each child.</li></ul>',
+            model: 'Which egg and sperm fuse is random each time, so each child is an independent event. The probability of PKU is still ¼ for every child, whatever happened before.'
+          }),
       },
-      order: ['challenge-genotypes', 'challenge-one', 'challenge-two', 'challenge-carrier', 'challenge-grandchild'],
+      order: ['challenge-genotypes', 'challenge-one', 'challenge-two', 'challenge-carrier', 'challenge-grandchild', 'challenge-explain'],
       teaching: {
         'challenge-genotypes': '<p>A recessive phenotype needs two recessive alleles. A child with PKU is aa, so each parent passed on a. A healthy parent also has A, so the parents are Aa.</p>',
         'challenge-one': '<p>Draw the Punnett square for Aa × Aa. Each box has a probability of ¼, so one aa box means a probability of ¼ for each child.</p>',
@@ -92,9 +98,15 @@
           ['Three things must all be true: II-2 is a carrier, the partner is a carrier, and the child inherits a from both.', 'Multiply the three probabilities you have found: 2/3 × 0.04 × ¼.'],
           'II-2 is a carrier with probability 2/3. The partner is a carrier with probability 0.04. Two carriers have an affected child with probability ¼. 2/3 × 0.04 × 1/4 = 0.0067, about 1 in 150.',
           'Multiply three probabilities: II-2 is a carrier (2/3, not 1), the partner is a carrier (0.04) and two carriers have an affected child (¼).',
-          'P(II-2 is Aa) = 2/3. P(partner is Aa) = 1/25. P(aa from Aa × Aa) = 1/4. Probability = 2/3 × 1/25 × 1/4 = 1/150 = 0.0067.')
+          'P(II-2 is Aa) = 2/3. P(partner is Aa) = 1/25. P(aa from Aa × Aa) = 1/4. Probability = 2/3 × 1/25 × 1/4 = 1/150 = 0.0067.'),
+        'challenge-family-explain': T('Exam question (c): explain', 'written', null,
+          'Explain why the probability that II-2 is a carrier is 2/3, not 1/2. (2 marks)', null, {
+            hints: ['Which outcome from Aa × Aa can II-2 not have?'],
+            criteria: '<p>Mark points:</p><ul><li>II-2 is healthy, so II-2 cannot be aa / the aa outcome is removed.</li><li>Of the three remaining outcomes (AA, Aa, Aa), two are Aa.</li></ul>',
+            model: 'II-2 does not have cystic fibrosis, so the aa outcome is not possible. Of the remaining outcomes AA, Aa and Aa, two are carriers, so the probability is 2/3.'
+          }),
       },
-      order: ['challenge-parents', 'challenge-sibling', 'challenge-partner', 'challenge-two-carriers', 'challenge-family-child'],
+      order: ['challenge-parents', 'challenge-sibling', 'challenge-partner', 'challenge-two-carriers', 'challenge-family-child', 'challenge-family-explain'],
       teaching: {
         'challenge-parents': '<p>Two healthy parents with an affected child are both carriers. The child is aa, so each parent passed on a. Healthy parents also have A.</p>',
         'challenge-sibling': '<p>A healthy child of two carriers can be AA, Aa or Aa. The aa outcome is removed because we know the person is healthy, so the denominator is 3, not 4.</p>',
@@ -139,9 +151,15 @@
           ['Find the probability of wrinkled (rr) and the probability of green (yy), then multiply them.', 'rr from Rr × Rr is ¼. yy from Yy × yy is ½. Then multiply by 160.'],
           'P(wrinkled) = ¼ and P(green) = ½, so P(wrinkled green) = 1/8. Then 1/8 × 160 = 20 offspring.',
           'Find the probability for each gene separately (wrinkled is rr; green is yy), multiply them, then multiply by 160.',
-          'P(rr) = 1/4 from Rr × Rr. P(yy) = 1/2 from Yy × yy. P(rryy) = 1/4 × 1/2 = 1/8. 1/8 × 160 = 20 offspring.')
+          'P(rr) = 1/4 from Rr × Rr. P(yy) = 1/2 from Yy × yy. P(rryy) = 1/4 × 1/2 = 1/8. 1/8 × 160 = 20 offspring.'),
+        'challenge-ratio-explain': T('Exam question (c): explain', 'written', null,
+          'When the cross was carried out, 26 of the 160 offspring had wrinkled green seeds instead of the expected 20. Suggest why the observed number differs from the expected number. (2 marks)', null, {
+            hints: ['Is fertilisation random?'],
+            criteria: '<p>Mark points:</p><ul><li>Fertilisation / which gametes fuse is random.</li><li>So observed numbers vary by chance from expected ratios, especially in small samples.</li></ul>',
+            model: 'Which gametes fuse at fertilisation is random, so observed numbers differ by chance from the expected ratio. Chance is one possible explanation for the difference of six offspring.'
+          }),
       },
-      order: ['challenge-shape', 'challenge-colour', 'challenge-why', 'challenge-both', 'challenge-count'],
+      order: ['challenge-shape', 'challenge-colour', 'challenge-why', 'challenge-both', 'challenge-count', 'challenge-ratio-explain'],
       teaching: {
         'challenge-shape': '<p>Take one gene at a time. Rr × Rr gives RR, Rr, Rr and rr. Round seeds need at least one R, so three of the four boxes are round.</p>',
         'challenge-colour': '<p>Take one gene at a time. Yy × yy gives Yy, Yy, yy and yy. Yellow needs a Y allele, which comes only from the Yy parent.</p>',

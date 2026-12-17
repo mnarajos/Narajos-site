@@ -4633,15 +4633,15 @@ FIGS.eukCell=function(){var g='<rect class="f-cyto" x="66" y="28" width="268" he
  g='<g transform="translate(200 152) scale(0.8) translate(-200 -152)">'+g+'</g><path class="f-thin" d="M147.2 155.2L14 120M160.0 80.0L14 40M280.0 177.6L386 190M252.8 224.0L386 250M115.2 224.0L14 250M307.2 110.4L386 100"/>';
  return svg("0 0 400 300","Diagram of an animal cell as seen with an electron microscope, not to scale. Positions 1 to 6 point, respectively, to: a dark round body inside the nucleus; stacks of membranes dotted with tiny granules; a stack of curved flattened sacs with small vesicles beside it; an oval organelle with a folded inner membrane; a small round vesicle; and the outer boundary of the cell.",g);};
 FIGS.prokA=function(){var g='<rect x="70" y="56" width="248" height="128" rx="60" style="fill:var(--card);stroke:var(--ink);stroke-dasharray:6 4"/>';
- g+='<rect class="f-cyto" x="84" y="70" width="220" height="100" rx="48" style="stroke-width:6"/><rect x="94" y="80" width="200" height="80" rx="38" style="fill:none;stroke:var(--ink)"/>';
+ g+='<rect class="f-cyto" x="84" y="70" width="220" height="100" rx="48" style="fill:#f7f1d6;stroke-width:6"/><rect x="94" y="80" width="200" height="80" rx="38" style="fill:none;stroke:var(--ink)"/>';
  g+='<path class="f-dna" d="M130 122c8-18 22 10 34-6s20 14 32 0 14 14 20-4c4-14-18-18-28-8s-24-12-36-2-24-2-22 20z"/>'+circ(256,102,7,"f-dna")+circ(266,140,6,"f-dna");
  [[118,100],[122,144],[226,96],[232,146],[282,120],[112,124]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" style="fill:var(--ink)"/>';});
  g+='<path class="f-ink" style="fill:none;stroke-width:2" d="M298 152c12 8 6 20 18 26s8 18 20 22 10 16 22 18"/>';
  g='<g transform="translate(200 120) scale(0.9) translate(-200 -120)">'+g+'</g><path class="f-thin" d="M119.0 66.0L14 40M277.4 84.0L386 50M336.8 204.6L386 214M256.7 103.8L386 120M155.0 123.6L14 150M129.8 141.6L14 210"/>';
- return svg("0 0 400 240","Diagram of a prokaryotic cell, not to scale. Positions 1 to 6 point, respectively, to: a dashed outer layer around the whole cell; a thick layer inside it; a long whip-like tail; a tiny ring of thread; a long tangled loop of thread in the middle; and one of the tiny dots in the cytoplasm.",g);};
-FIGS.hivFig=function(){var g='<circle class="f-cyto" cx="150" cy="125" r="80" style="stroke-width:4"/>';
+ return svg("0 0 400 240","Diagram of a prokaryotic cell, not to scale. Positions 1 to 6 point, respectively, to: a dashed outer layer around the whole cell; a thick layer inside it; a long whip-like tail; a tiny ring of thread; a long tangled loop of thread in the middle; and one of the tiny dots in the cytoplasm.",g.replace(/class="f-dna"/g,'class="f-dna" style="stroke:#b03a6b"'));};
+FIGS.hivFig=function(){var g='<circle class="f-cyto" cx="150" cy="125" r="80" style="fill:#f7f1d6;stroke-width:4"/>';
  for(var a=0;a<8;a++){var t=a*Math.PI/4,x1=150+80*Math.cos(t),y1=125+80*Math.sin(t),x2=150+96*Math.cos(t),y2=125+96*Math.sin(t);g+='<line class="f-ink" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><circle class="f-p" cx="'+x2+'" cy="'+y2+'" r="6"/>';}
- g+='<polygon class="f-n" points="128,72 172,72 186,178 114,178"/><path class="f-dna" d="M138 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24M162 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24"/>'+circ(150,100,4,"f-p")+circ(150,160,4,"f-p");
+ g+='<polygon class="f-n" style="fill:#cfd2d6" points="128,72 172,72 186,178 114,178"/><path class="f-dna" style="stroke:#b03a6b" d="M138 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24M162 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24"/>'+circ(150,100,4,"f-p")+circ(150,160,4,"f-p");
  g='<g transform="translate(200 140) scale(0.85) translate(-200 -140) translate(50 15)">'+g+'</g><path class="f-thin" d="M257.8 82.2L386 40M151.6 188.4L14 230M228.1 169.8L386 200M189.8 130.7L14 110M200.0 169.8L386 140"/>';
  return svg("0 0 400 280","Diagram of HIV, not to scale. Positions 1 to 5 point, respectively, to: a knob sticking out from the surface; the outer layer of the particle; a cone-shaped inner boundary; two wavy strands inside that boundary; and a small dot inside it.",g);};
 FIGS.mitosisFig=function(){var g="";function X(x,y){return '<path class="f-ink" style="stroke-width:3" d="M'+(x-5)+' '+(y-5)+'L'+(x+5)+' '+(y+5)+'M'+(x+5)+' '+(y-5)+'L'+(x-5)+' '+(y+5)+'"/>';}
@@ -8719,7 +8719,7 @@ function showHaemoglobinEvidence(concept,params,focus){
 function showLipidEvidence(params,focus){
  L=null;window._tc="a3";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a3-absorption";
- render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="lipid-evidence-heading">Lipid absorption evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a3-absorption">Return to your question</a></p>':'')+'<div id="lipid-evidence"></div><p><a href="/alevel/independent-practice/lipid-evidence/">Independent Practice: lipid digestion and absorption</a> · <a href="/alevel/independent-practice/co-transport/">Co-transport practice</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="lipid-evidence-heading">Absorption in the ileum</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a3-absorption">Return to your question</a></p>':'')+'<div id="lipid-evidence"></div><p><a href="/alevel/independent-practice/lipid-evidence/">Independent Practice: lipid digestion and absorption</a> · <a href="/alevel/independent-practice/co-transport/">Co-transport practice</a></p>',focus);
  var host=$("#lipid-evidence");leaveOsmosisPilot=window.ALevelLipidEvidence.mount(host,{task:params.get("task")});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
@@ -8873,7 +8873,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a8-stemcells'&&/^challenge-a8-stemcells(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
- if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
+ if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-[a-z-]+$/.test(hash)))return true;
  if(saved.lesson==='lesson-a8-cancer'&&/^challenge-a8-cancer(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a3-absorption'&&/^challenge-a3-absorption(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-micro'&&/^challenge-a2-micro(?:\?|$)/.test(hash))return true;
@@ -8996,12 +8996,12 @@ function route(focus){
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
- if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
+ if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-[a-z-]+)$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-[a-z-]+)$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-(enzfactors|enzfactors2)\?from-enzyme=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a1',DATA.a1.byId[m[1]],null,focus,'challenge-a1-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-hiv\?from-hiv=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a2',DATA.a2.byId.hiv,null,focus,'challenge-a2-hiv?task='+m[1]);
- if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-(?:read|calculate|sample|decision))$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
+ if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-[a-z-]+)$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
  if((m=/^catchup-a6-glucose\?from-glucose=(glucose-(?:compare|response|limit|design))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
