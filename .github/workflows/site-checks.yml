@@ -48,6 +48,12 @@ on:
       - '.github/workflows/site-checks.yml'
   workflow_dispatch:
 
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
