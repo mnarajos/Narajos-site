@@ -14,6 +14,11 @@
     const lesson = {
       title: "Choosing a healthcare study design",
       goal: "Choose a study design for a health question and explain which conclusions its results support.",
+      takeHome: [
+        "A cohort study groups people by exposure and compares how often an outcome develops.",
+        "A case-control study starts with people with and without an outcome and compares their earlier exposures.",
+        "An association can suggest an explanation. Differences between groups may also account for the result."
+      ],
       revision: 1,
       explain: [
         "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). They compare earlier exposures. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
