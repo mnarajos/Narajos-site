@@ -4810,7 +4810,7 @@ FIGS.chromFig=function(){var g='<rect x="100" y="8" width="110" height="246" sty
  g+='<line x1="100" y1="230" x2="210" y2="230" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="100" y1="30" x2="210" y2="30" style="stroke:#3a7bd5;stroke-dasharray:6 3;stroke-width:2"/>';
  for(var c=0;c<=8;c++){var y=230-c*25;g+=Ln(58,y,70,y,"f-ink")+'<text class="f-sm" x="52" y="'+(y+4)+'" text-anchor="end">'+c+'</text>';}
  g+=Ln(70,230,70,30,"f-ink")+'<text class="f-sm" x="40" y="252" text-anchor="middle">cm</text>';
- [[7.6,"#e3a21a","A"],[5.6,"#7a8b4a","B"],[3.6,"#2f8f5b","C"],[2.4,"#9bbf3f","D"]].forEach(function(p){var y=230-p[0]*25;g+='<ellipse cx="155" cy="'+y+'" rx="14" ry="7" style="fill:'+p[1]+'"/><text class="f-txt" x="182" y="'+(y+5)+'">'+p[2]+'</text>';});
+ [[7.6,"#e3a21a","A"],[5.6,"#7a8b4a","B"],[3.6,"#2f8f5b","C"],[2.4,"#9bbf3f","D"]].forEach(function(p){var y=230-p[0]*25;g+='<ellipse cx="155" cy="'+y+'" rx="14" ry="7" style="fill:'+p[1]+';stroke:var(--ink);stroke-width:1.5"/><text class="f-txt" x="182" y="'+(y+5)+'">'+p[2]+'</text>';});
  g+='<text class="f-sm" x="216" y="29">solvent</text><text class="f-sm" x="216" y="51">front</text><text class="f-sm" x="216" y="234">origin</text>';
  g+='<text class="f-sm" x="155" y="273" text-anchor="middle">Schematic chromatogram</text>';
  return svg("0 0 300 280","Schematic chromatogram of leaf pigments next to a centimetre scale. The origin line is at 0 cm and the solvent front is at 8.0 cm. There are four spots: A at 7.6 cm (orange-yellow), B at 5.6 cm (grey-green), C at 3.6 cm (blue-green) and D at 2.4 cm (yellow-green).",g.replace(/class="(f-sm|f-txt)"/g,'class="$1" style="font-size:16px"'));};

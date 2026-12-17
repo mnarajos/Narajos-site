@@ -26,6 +26,18 @@ try {
         return {label:node.textContent,size:parseFloat(getComputedStyle(node).fontSize)*Math.hypot(matrix.a,matrix.b),
           inside:box.x>=view.x&&box.y>=view.y&&box.x+box.width<=view.x+view.width&&box.y+box.height<=view.y+view.height};
       }));
+      const spots=await page.locator('#qf svg ellipse').evaluateAll(nodes=>nodes.map(node=>{
+        const style=getComputedStyle(node);
+        const luminance=color=>{
+          const channels=color.match(/[\d.]+/g).slice(0,3).map(Number).map(channel=>{const value=channel/255;return value<=.04045?value/12.92:((value+.055)/1.055)**2.4;});
+          return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+        };
+        const paper=getComputedStyle(node.ownerSVGElement.querySelector('rect')).fill;
+        const values=[luminance(style.stroke),luminance(paper)].sort((a,b)=>a-b);
+        return {contrast:(values[1]+.05)/(values[0]+.05),strokeWidth:parseFloat(style.strokeWidth)};
+      }));
+      assert.equal(spots.length,4,'All four pigment spots must remain visible');
+      for(const spot of spots)assert(spot.contrast>=3&&spot.strokeWidth>=1,`Pigment outline lacks contrast at ${width}px/${colorScheme}`);
       assert(text.length>0,'Chromatogram labels are missing');
       for(const label of text){
         assert(label.size>=14,`Unreadable chromatogram label at ${width}px/${colorScheme}: ${label.label} (${label.size}px)`);
