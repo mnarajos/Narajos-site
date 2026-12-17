@@ -155,3 +155,7 @@ The Space question invites the idea that the Sun moves, so its model answer open
 ### Extension to written tasks in Learn lessons (16 December 2026)
 
 The owner asked for the same point-by-point self-review wherever a student writes an answer that the site does not mark. First step: the four written "Try it yourself" tasks in the shared Learn lesson component (`public/assets/school-catchup-transfer.js`: cell structures, quadrat evidence, electrode evidence, spring evidence). After "Show model answer" the student now ticks the model points their answer made; the model explanation, optional revision and "Finish self-review" are unchanged. The KS3 "Try it yourself" tasks and A-level written answers follow separately.
+
+### KS3 "Try it yourself" (17 December 2026)
+
+Status: owner decision, 17 December 2026 ("I trust you, so that's absolutely fine"); the owner did not review the points line by line. In 21 KS3 engine lessons and the three hand-built pages, the "Compare your answer" reveal under "Try it yourself" now lists the model answer as points to tick, above the unchanged model answer, with a live count. The existing answer box, its saved draft and "Help with your answer" are unchanged. Science Skills keeps its structured plan form and has no points. Points live in `public/assets/ks3-lessons.js` (`tryItPoints`, `handBuiltTryIt`).
