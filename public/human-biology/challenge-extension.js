@@ -522,7 +522,7 @@ var additions=[
     "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
     "options": [
       "To recognise changes in control and inform care decisions",
-      "To check that the readings are the same at every appointment",
+      "To check that the readings are the same at each appointment",
       "To show that the asthma has been cured",
       "To avoid asking about symptoms and triggers"
     ],

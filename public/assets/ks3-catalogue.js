@@ -1,5 +1,5 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints } from "./ks3-lessons.js";
-import { bigQuestionReview } from "./ks3-big-question-review.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
+import { bigQuestionReview, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -588,7 +588,10 @@ function renderLesson(lesson, year, index) {
   transfer.append(element("h3", "Try it yourself"), element("p", lesson.transfer));
   if (lesson.id === "health-and-lifestyle") transfer.append(renderVisual(lesson.visual));
   if (fairTests) transfer.append(fairTestPlan("sugar-investigation-plan", "Write your plan"));
-  transfer.append(disclosure("Compare your answer", element("p", lesson.model)));
+  // Inside the reveal, the pupil ticks the model points their answer makes, then reads the model.
+  const compared = disclosure("Compare your answer", element("p", lesson.model));
+  if (Object.hasOwn(tryItPoints, lesson.id)) compared.querySelector("summary").after(modelPointTicks("try-" + lesson.id, tryItPoints[lesson.id]));
+  transfer.append(compared);
   const follow = linkForward(lesson.id);
   const finish = element("p", "", "catchup-finish");
   finish.append(link("Choose another Year " + year + " topic", yearLink.href));

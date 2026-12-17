@@ -1960,7 +1960,7 @@ window.KeystoneHumanChallenges={
       "options": [
         "Growth was inhibited under test conditions; treating a patient needs more evidence.",
         "The antibiotic will cure infections caused by other strains of that species.",
-        "The largest zone proves that the disc contains the greatest dose of drug.",
+        "The largest zone shows that the disc contains the greatest dose of drug.",
         "The zone confirms the exact antibiotic dose needed for a patient."
       ],
       "correct": 0,
