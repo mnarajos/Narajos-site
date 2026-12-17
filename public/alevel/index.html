@@ -6994,7 +6994,7 @@ function topicChallengeHref(t,c){
  if(t==="a2"&&c.id==="osmosis")return "#theory-a2-osmosis?route=challenge";
  if(isAuxinEvidenceConcept(t,c))return "#auxin-evidence?route=challenge";
  if(isGeneExpressionConcept(t,c))return "#gene-expression-"+c.id+"?route=challenge";
- if(isPlantConcept(t,c))return "#plant-transport?route=challenge";
+ if(isPlantConcept(t,c))return "#plant-transport?route=challenge&task=challenge-"+(c.id==="phloem"?"ph-source":"xy-vessel");
  if(isNutrientConcept(t,c))return "#nutrient-"+c.id+"?route=challenge";
  if(isProbeConcept(t,c))return "#theory-a8-probes?route=challenge";
  if(isFingerprintConcept(t,c))return "#theory-a8-fingerprint?route=challenge";
@@ -7573,7 +7573,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
  if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener" aria-label="Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)">Independent Practice (opens in a new tab)</a></p>';
- if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
+ if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="'+topicChallengeHref(t,c)+'">'+(c.id==='phloem'?'Phloem':'Xylem')+': unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="actionpot")practicalAction+='<lesson-media resource="neuron-action-potential"></lesson-media>';
  if(t==="a6"&&["muscle","sliding","sliding2"].includes(c.id))practicalAction+='<p><a href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>';
@@ -8566,7 +8566,7 @@ function plantTransportRoute(hash){
  var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
  var route=params.get("route");
  if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
- return {route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
+ return {route:route,task:params.get("task"),lesson:params.get("lesson"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
 }
 function showPlantTransport(options,focus){
  L=null;window._tc="a3";
