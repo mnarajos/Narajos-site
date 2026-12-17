@@ -1251,3 +1251,35 @@ Complete the remaining objective-level audit alongside these bounded decisions;
 working links or question counts alone cannot establish adequate Learn, Challenge
 or Independent Practice. Manual screen-reader and physical-device checks, measured
 assignment duration and student learning evidence remain unavailable.
+
+### Stem-cell differentiation evidence · 17 December 2026
+
+**Topic 8, AQA §3.8.2.1.** The existing Learn and Revise cover potency classes,
+differential gene expression, the carrot example and possible applications.
+The regulation activity models access and binding in transcription. It does not
+distinguish expression of a marker from evidence of function or from the range
+of fates a starting cell could produce. The direct stem-cell Challenge showed
+development at 320 and 1280 CSS pixels. No sustained assignment for that specific
+evidence objective was found in the inspected activities.
+
+- **Learn:** Correct the specification's shorthand about translating DNA in the
+  explanation and summary. Add the distinction between a characteristic protein
+  and evidence of its function, using haemoglobin as a worked comparison.
+- **Challenge:** At `#challenge-a8-stemcells`, interpret simulated evidence of
+  muscle-like differentiation. Progress from expression to a conditional
+  percentage (21/36 = 58.3%), function and limits on a claim of pluripotency.
+  Existing Revise remains available. The new written tasks use self-review.
+- **Independent Practice:** At `/alevel/independent-practice/stem-cell-evidence/`,
+  compare a fresh fictional nerve-cell dataset (48/80 = 60%, 54/120 = 45%).
+  Separate expression, cell survival and differentiation, then reason about
+  function and transfer the inference to another cell type. Five questions
+  with review models, with no measured duration claimed.
+
+AQA's published §3.8.2.1 was checked for eligibility. Topic 4's distinction
+between transcription and translation governs the molecular wording. A single
+functional observation cannot establish mature identity, and observations in
+one lineage cannot establish pluripotency. These are simulated educational
+data and no clinical or experimental efficacy is claimed. The cancer pathway
+and the wider Topic 8 audit remain separate work. Topic 8 route checks passed
+for all 11 concept pairs, including the new Challenge route, draft reload and
+book-work review.

@@ -56,6 +56,29 @@ await checkTopic({
   assert.equal(await p.locator('#qf a:not([data-fallback])[href^="#catchup-"]').count(),0);
   assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a8-stemcells');
 
+  await p.goto(course + '#catchup-a8-stemcells');
+  await p.getByText(/mRNA is translated into polypeptides/).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+  await p.getByRole('heading',{name:'Explain the new protein'}).waitFor();
+  const draft = p.locator('#osmosis-answer');
+  await draft.fill('The same gene can be expressed differently.');
+  await p.reload();
+  await draft.waitFor();
+  assert.equal(await draft.inputValue(),'The same gene can be expressed differently.');
+  await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+  assert.match(await p.locator('.osm-feedback').innerText(),/transcription of the gene/);
+  await p.getByRole('link',{name:'Continue: Use two kinds of evidence'}).press('Enter');
+  await p.getByRole('heading',{name:'Use two kinds of evidence'}).waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
+  await p.goto(course+'independent-practice/stem-cell-evidence/');
+  await p.getByRole('heading',{name:'Evidence of cell specialisation'}).waitFor();
+  const answer = p.getByText(/48 ÷ 80 =|48 ÷ 80 × 100 = 60%/);
+  assert.equal(await answer.isVisible(),false);
+  await p.getByLabel('Review answer to question 1').press('Enter');
+  assert.match(await answer.innerText(),/45%/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
   // The bee passage is a teaching model, not a claim that a real colony has
   // one genome or that the simulated result establishes causation.
   const beeQuestion = p.locator('#qf legend').filter({hasText:'queens and workers share many genes'});
