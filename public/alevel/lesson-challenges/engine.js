@@ -8,6 +8,8 @@
   const key = (t, id) => t + '-' + id;
   const marks = (items, note) => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>${note ? `<p>${note}</p>` : ''}`;
   const table = (label, caption, head, rows) => `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="${label}"><table><caption>${caption}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  /* A diagram on a white panel with dark labels (diagram standard), described for screen readers. */
+  const figure = (id, title, viewBox, body, caption, maxWidth) => `<figure class="osm-figure lesson-challenge-figure" style="margin:1rem 0;width:100%;max-width:${maxWidth || '30rem'}"><div style="background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem"><svg viewBox="${viewBox}" role="img" aria-labelledby="${id}-t" style="display:block;width:100%;height:auto" font-family="inherit"><title id="${id}-t">${title}</title>${body}</svg></div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   function add(t, id, set) {
     const ids = set.tasks.map(task => task.id), tasks = {}, previousTask = {};
     set.tasks.forEach((task, i) => {
@@ -32,7 +34,7 @@
     return pilots[k];
   }
   window.ALevelLessonChallenges = {
-    add, marks, table,
+    add, marks, table, figure,
     has: (t, id) => Boolean(sets[key(t, id)]),
     list: () => Object.keys(sets).map(k => [k.slice(0, 2), k.slice(3)]),
     set: (t, id) => sets[key(t, id)],

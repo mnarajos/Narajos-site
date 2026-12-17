@@ -63,11 +63,21 @@
     ]
   });
 
+  /* PCR temperature profile for two cycles: 95 °C 30 s, 55 °C 30 s, 72 °C 60 s. */
+  const tx = t => 50 + t * 1.25, ty = c => 190 - (c - 40) * 2.6;
+  const seg = [[0, 95], [30, 95], [30, 55], [60, 55], [60, 72], [120, 72], [120, 95], [150, 95], [150, 55], [180, 55], [180, 72], [240, 72]];
+  const pcrLine = 'M' + seg.map(([t, c]) => `${tx(t).toFixed(1)} ${ty(c).toFixed(1)}`).join('L');
+  const pcrFig = C.figure('pcr-fig', 'Graph of temperature against time for two PCR cycles. Each cycle: 95 °C for 30 seconds, then 55 °C for 30 seconds, then 72 °C for 60 seconds.', '0 0 370 232',
+    `<g stroke="#000" stroke-width="1.3" fill="none"><path d="M50 30V190H356"/>${[40, 55, 72, 95].map(c => `<path d="M45 ${ty(c)}H50"/>`).join('')}${[0, 60, 120, 180, 240].map(t => `<path d="M${tx(t)} 190V195"/>`).join('')}</g>` +
+    `<g font-size="12" fill="#000">${[40, 55, 72, 95].map(c => `<text x="41" y="${ty(c) + 4}" text-anchor="end">${c}</text>`).join('')}${[0, 60, 120, 180, 240].map(t => `<text x="${tx(t)}" y="209" text-anchor="middle">${t}</text>`).join('')}<text x="203" y="226" text-anchor="middle">Time / s</text><text x="12" y="110" text-anchor="middle" transform="rotate(-90 12 110)">Temperature / °C</text></g>` +
+    `<path d="${pcrLine}" stroke="#c8553d" stroke-width="2.5" fill="none" stroke-linejoin="round"/>` +
+    `<g font-size="12" fill="#000"><text x="${tx(15)}" y="${ty(95) - 8}" text-anchor="middle">P</text><text x="${tx(45)}" y="${ty(55) + 18}" text-anchor="middle">Q</text><text x="${tx(90)}" y="${ty(72) - 8}" text-anchor="middle">R</text></g>`,
+    'P, Q and R mark the three stages of the first cycle.', '26rem');
   /* Making DNA fragments and PCR */
   C.add('a8', 'fragments', {
     teaching: '<p>DNA fragments can be made by reverse transcriptase (cDNA from mRNA), by restriction endonucleases cutting at specific, often palindromic, recognition sequences (often leaving sticky ends), or by a gene machine from a known sequence. Promoter and terminator regions may be added so the fragment can be transcribed. PCR copies a fragment in vitro: 95 °C separates strands; about 55 °C lets primers bind; about 72 °C lets DNA polymerase extend the primers. In an ideal model, copies = starting copies × 2ⁿ.</p>',
     tasks: [
-      {id: 'fr-temp', title: 'PCR temperatures', intro: '<p>A PCR cycle uses three temperatures.</p>', prompt: 'What happens at 95 °C?', kind: 'choice',
+      {id: 'fr-temp', title: 'PCR temperatures', intro: `<p>The graph shows the temperature in a PCR machine during two cycles.</p>${pcrFig}`, prompt: 'What happens during stage P?', kind: 'choice',
         choices: [['sep', 'The DNA strands separate'], ['prime', 'Primers bind'], ['extend', 'DNA polymerase extends the primers'], ['cut', 'Restriction enzymes cut the DNA']], answer: 'sep',
         hints: ['Hydrogen bonds break at high temperature.'], correct: 'At 95 °C, hydrogen bonds between bases break and the strands separate.', retry: 'Primers bind at about 55 °C.', model: 'Strands separate.'},
       {id: 'fr-copies', title: 'Count the copies', intro: '<p>A PCR starts with 10 copies of a DNA fragment and runs for 20 cycles. Assume perfect doubling.</p>', prompt: 'How many copies are made? (2²⁰ = 1,048,576)', kind: 'number', answer: 10485760, tolerance: 0, unitLabel: 'copies',
@@ -82,8 +92,8 @@
       {id: 'fr-primers', title: 'Why primers?', intro: '<p>Two primers are added to a PCR mixture.</p>', prompt: 'Why are primers needed?', kind: 'choice',
         choices: [['start', 'DNA polymerase needs a short double-stranded region to start adding nucleotides at the 3′ end'], ['cut', 'Primers cut the DNA'], ['heat', 'Primers stop the DNA overheating'], ['join', 'Primers join fragments together']], answer: 'start',
         hints: ['Where does DNA polymerase add nucleotides?'], correct: 'Primers bind to the start of the target sequence, giving DNA polymerase a 3′ end to extend.', retry: 'Ligase joins fragments; restriction enzymes cut.', model: 'To give DNA polymerase a starting point.'},
-      {id: 'fr-time', title: 'How long?', intro: '<p>Each PCR cycle takes 3 minutes. A scientist needs 30 cycles.</p>', prompt: 'How long will the PCR take, in hours?', kind: 'number', answer: 1.5, tolerance: 0.001, unitLabel: 'hours',
-        hints: ['30 × 3 minutes.'], correct: '90 minutes = 1.5 hours.', retry: 'Convert minutes to hours.', model: '1.5 hours.'},
+      {id: 'fr-time', title: 'How long?', intro: `${pcrFig}<p>A scientist runs 30 cycles with the timings shown in the graph.</p>`, prompt: 'How long will the PCR take, in minutes?', kind: 'number', answer: 60, tolerance: 0.001, unitLabel: 'minutes',
+        hints: ['One cycle lasts 30 + 30 + 60 s.'], correct: 'One cycle = 120 s = 2 minutes; 30 × 2 = 60 minutes.', retry: 'Find the length of one cycle from the graph first.', model: '60 minutes.'},
       {id: 'fr-evaluate', title: 'Evaluate the calculation', intro: `<p>A PCR started with 100 copies. After 25 cycles, the expected number with perfect doubling was 3.4 × 10⁹, but the measured number was 6.0 × 10⁸.</p>`, prompt: 'A student says: “The PCR machine must be broken.” Evaluate this statement. (3 marks)', kind: 'written',
         hints: ['Is perfect doubling realistic?'],
         criteria: marks(['The measured number is about 18% of the ideal prediction, so copying was less efficient than perfect doubling.', 'Real PCR efficiency is often below 100% / reagents (nucleotides, primers) run out in later cycles, so fewer copies are expected.', 'So the machine is not necessarily broken; a positive control would show whether the PCR works normally.'], 'Any three.'),
