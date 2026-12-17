@@ -3,7 +3,7 @@
 ## Resume here — 17 December 2026, after PR #1017
 
 - **Production verified.** #957 A-level identification label clearance, merge `0b1de6dd`, and #1007 chloroplast stroma leader, merge `15c9d011`. See the source-specific entries below for live journeys and verification limits.
-- **Delivery queue.** #992 owns the black, continuous ramp-foot leader and removal of the teal dot. #1013 owns the separate repeated-distance measures. #1009 owns the three GCSE rate graphs. #1014, #1015, #1016 and #1017 cover nutrition, pH, immunity and the electromagnet respectively. Check the current head and latest CI before merging any of these independent changes.
+- **Delivery queue.** #992 owns the black, continuous ramp-foot leader and removal of the teal dot. #1013 owns the separate repeated-distance measures. #1009 delivered the three GCSE rate graphs at `c677ef77`. Twelve production journeys passed. #1014, #1015, #1016 and #1017 cover nutrition, pH, immunity and the electromagnet respectively. Check the current head and latest CI before merging any of these independent changes.
 - **Older ready PRs.** Their previous successful checks may predate the repository's guidance gate. #541 has been reconciled with current main and its normal CI restarted. Recheck intact source and current consumers before taking another from the older queue.
 - **Discovery.** Source-grouped user-facing inventory remains incomplete. Recent reconciliations cover the #965 Learn changes, the #994 niche lesson, and inactive KS3 temperature-map entries. #890 muscle-fibre Independent Practice was already traced below. Generated states, indirect reuse, CSS diagrams and editable raster provenance remain open.
 - **Decisions and evidence.** See the [change and GIF list](#current-change-and-gif-candidates) and subsequent source-specific entries. This log remains on the documentation branch for #485. Its historical base is a separate delivery concern.
@@ -7600,3 +7600,15 @@ Following #957, resolved audit-record conflicts on #984 (`8b173925`), #992 (`42a
 ### A-level pressure receptor release refresh, PR #541
 
 **Updated and verified locally.** Merged current main into the PR at `5e622808`. Its only product difference from `0b1de6dd` is the three inner lamella outline colours in `public/alevel/catchup-response-figures.js`. Re-exercised the ordinary `/alevel/#catchup-a6-pacinian` lesson before and after at 320/390/768/1280 px in both themes. The three strokes have 3.27:1 contrast with the fill, up from 2.37:1. Both labels measure at least 14.24 px in the narrow views. Inspected grayscale and actual 200%/400% zoom. Keyboard Start questions and return to the figure passed at both magnifications. Site and visual-integrity checks passed. Updated the PR evidence to meet current guidance. Hosted checks and production verification are pending.
+
+### GCSE rate graphs delivered and checked in production
+
+**Updated and verified.** #1009 merged at `c677ef7767f61fe3318c7d3798882b2890134e91`. Cloudflare production build `142f83c3-2333-421f-95a1-b74ffaba660d` passed. The ordinary public GCSE lessons served all three updated graph functions. Completed twelve production journeys at 320 and 1280 px in both themes:
+
+- `c6/rate`, `FIGS.rateGraph`. The seconds caption and keyboard data-table disclosure worked. Returning from teaching preserved both a selected answer and checked feedback. Phone caption contrast measured 13.12:1.
+- `c6/factors`, `FIGS.rateTwo`. Direct experiment labels, distinct line and marker styles, second-based scale and the two-stage keyboard answer were present.
+- `c6/traps`, `FIGS.gasCurve`. The scale and caption used minutes. The plateau question gave correct feedback.
+
+Inspected all three live phone renders. Scale text on the last two sources measured at least 14 px in each check. This production sample supplements the nine source-question placements exercised locally. The older assessment-equivalence findings remain separate.
+
+**Test dependency delivered.** #1011 merged at `13883c06f6d073034cd3b378ab49d693c4d3e2fc`. GitHub identified the corrected-body Guidance contract as the passing required check on the exact head. The full browser suite passed. The change is confined to the A-level Revise test clock.
