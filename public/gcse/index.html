@@ -280,6 +280,15 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 /* Picture options (15 November fix): keep all four in view. Smaller on short screens, four across on wide screens,
    and the Check button sits after the options instead of floating over them. */
 .actions.flow{position:static;background:none}.hr-axis-caption,.gcse-graph-caption{display:none}@media(max-width:42rem){.hr-axis-caption,.gcse-graph-caption{display:grid;gap:.2rem;margin:.4rem 0;line-height:1.35}}
+@media(max-width:42rem){
+ .rate-graph-scale text{font-size:19px}
+ .rate-graph-scale text[text-anchor="end"]{transform:translate(-20px,6px)}
+ .rate-graph-scale text[text-anchor="middle"]{transform:translateY(33px)}
+ .rate-graph-scale text:last-child{transform:translate(-4px,33px)}
+ /* The adjacent caption supplies both axis titles at this width. */
+ .rate-graph-scale ~ text.f-sm{display:none}
+}
+@media(max-width:319px){.rate-graph-scale text{font-size:21px}}
 .question-help{margin-top:.25rem}.question-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
 .question-help summary::before{content:"▸";margin-right:.45rem}.question-help[open] summary::before{content:"▾"}
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -3970,8 +3979,10 @@ function lineChart(o){
  function X(v){return L+(v-o.x0)/(o.x1-o.x0)*pw;} function Y(v){return T+ph-(v-o.y0)/(o.y1-o.y0)*ph;}
  for(var v=o.y0;v<=o.y1+1e-9;v+=o.ym){g+='<line class="f-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/>';}
  for(v=o.x0;v<=o.x1+1e-9;v+=o.xm){g+='<line class="f-grid" y1="'+T+'" y2="'+(T+ph)+'" x1="'+X(v)+'" x2="'+X(v)+'"/>';}
+ if(o.scaleClass)g+='<g class="'+o.scaleClass+'">';
  for(v=o.y0;v<=o.y1+1e-9;v+=o.ys){g+='<text class="f-sm" x="'+(L-(o.yTickGap||6))+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(+v.toFixed(2))+'</text>';}
  var xd=o.xd!=null?o.xd:1;for(v=o.x0;v<=o.x1+1e-9;v+=o.xs){g+='<text class="f-sm" x="'+X(v)+'" y="'+(T+ph+16)+'" text-anchor="middle">'+v.toFixed(xd)+'</text>';}
+ if(o.scaleClass)g+='</g>';
  if(o.y0<0)g+='<line class="f-zero" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>';
  var SER=o.series||[{pts:o.pts}];
  (o.fits||[]).forEach(function(F){g+='<polyline class="f-line" style="stroke-dasharray:'+(F.dash||"none")+'" points="'+F.pts.map(function(p){return X(p[0])+","+Y(p[1]);}).join(" ")+'"/>';if(F.name){var e=F.lab||F.pts[F.pts.length-1];g+='<text class="f-txt" style="font-size:15px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round" x="'+(X(e[0])+(F.dx||5))+'" y="'+(Y(e[1])+(F.dy||5))+'">'+esc(F.name)+'</text>';}});
@@ -3986,7 +3997,7 @@ function lineChart(o){
  g+='<text class="f-sm" transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">'+esc(o.yt)+'</text>';
  if(o.series){var xs=o.series[0].pts.map(function(p){return p[0];});
   return svg("0 0 "+W+" "+H,o.label,g)+'<details><summary>Show data table</summary>'+htmlTable(esc(o.yt),[esc(o.xt)].concat(o.series.map(function(z){return esc(z.name);})),xs.map(function(x,i){return [x.toFixed(xd)].concat(o.series.map(function(z){return z.pts[i][1];}));}))+'</details>';}
- return svg("0 0 "+W+" "+H,o.label,g)+table([o.xt,o.yt],o.pts.map(function(p){return [p[0].toFixed(xd),(o.signed&&p[1]>0?"+":"")+p[1]];}));
+ return svg("0 0 "+W+" "+(H+(o.bottomPadding||0)),o.label,g)+table([o.xt,o.yt],o.pts.map(function(p){return [p[0].toFixed(xd),(o.signed&&p[1]>0?"+":"")+p[1]];}));
 }
 function lab(x1,y1,x2,y2,t){return '<line class="f-thin" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><text class="f-txt" x="'+(x2+6)+'" y="'+(y2+5)+'">'+t+'</text>';}
 var FIGS={
@@ -4246,7 +4257,7 @@ FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The react
   '<line class="f-zero" x1="120" y1="100" x2="315" y2="100"/>'+
   '<line class="f-thin" x1="180" y1="98" x2="180" y2="36"/><path class="f-ink" d="M175 44l5-8 5 8"/><text class="f-txt" x="188" y="74">A</text>'+
   '<line class="f-thin" x1="290" y1="102" x2="290" y2="156"/><path class="f-ink" d="M285 148l5 8 5-8"/><text class="f-txt" x="298" y="134">B</text>');};
-FIGS.rateGraph=function(){return lineChart({label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
+FIGS.rateGraph=function(){return lineChart({scaleClass:"rate-graph-scale",bottomPadding:12,label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
   pts:[[0,0],[20,30],[40,48],[60,57],[80,60],[100,60]],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replace("</svg>",'</svg><figcaption class="gcse-graph-caption"><span>Horizontal axis: Time (s)</span><span>Vertical axis: Volume of gas (cm³)</span></figcaption>');};
 FIGS.rateTwo=function(){return lineChart({label:"Line graph of volume of gas against time for two experiments. Experiment 1 rises steeply and levels off at 60 cubic centimetres after 40 seconds. Experiment 2 rises less steeply and reaches 60 cubic centimetres after 100 seconds.",
   series:[{name:"Experiment 1",li:2,pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",li:2,labelDy:20,pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replaceAll('style="font-size:13px"','style="font-size:15px"');};
