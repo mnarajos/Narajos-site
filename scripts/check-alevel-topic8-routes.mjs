@@ -112,4 +112,34 @@ await checkTopic({
   await p.getByRole('heading',{name:'Connect expression to cell division'}).waitFor();
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 
+  const regulationProgress={phase:'model',modelIndex:1,index:0,queue:[0,1,2],completed:false};
+  await p.evaluate(progress=>{
+    const key='keystone.alevel.exam-skills.v1';
+    localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),geneExpression:progress}));
+  },regulationProgress);
+  for (const [concept, evidence] of [
+    ['epigen', 'Leaf measurements (mean; range)'],
+    ['rnai', 'Measurements after RNA introduction (mean; range)']
+  ]) {
+    const route=course+'#challenge-a8-'+concept;
+    await p.goto(course+'#catchup-a8-'+concept);
+    await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+    await p.waitForURL(route);
+    const investigation=p.locator('#regulation-evidence');
+    await investigation.getByRole('table',{name:evidence,exact:true}).waitFor();
+    const response=investigation.locator('textarea');
+    const written='The measurements support a possible explanation for '+concept+'.';
+    await response.fill(written);
+    await investigation.getByRole('button',{name:'Work through an example',exact:true}).press('Enter');
+    await investigation.getByRole('button',{name:'Return to your response',exact:true}).first().press('Enter');
+    assert.equal(await response.inputValue(),written);
+    await p.reload();
+    assert.equal(await response.inputValue(),written);
+    await investigation.getByRole('button',{name:'Compare with the checklist',exact:true}).press('Enter');
+    await investigation.getByRole('button',{name:'Finish review',exact:true}).waitFor();
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  }
+  const savedRegulation=await p.evaluate(()=>JSON.parse(localStorage.getItem('keystone.alevel.exam-skills.v1')).geneExpression);
+  for(const key of Object.keys(regulationProgress)) assert.deepEqual(savedRegulation[key],regulationProgress[key]);
+
 });

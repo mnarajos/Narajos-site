@@ -7073,7 +7073,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
- if(t==="a8"&&(c.id==="stemcells"||c.id==="cancer"))return true;
+ if(t==="a8"&&["stemcells","cancer","epigen","rnai"].includes(c.id))return true;
  return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!(t==="a3"&&c.id==="absorption")&&!(t==="a2"&&c.id==="micro")&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isDiversityEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
 }
 function topicRouteNav(t,c,current){
@@ -7174,6 +7174,14 @@ function showPopulationEvidence(concept,params,focus){
  render('<p class="crumb"><a href="#topic-a7">← Topic 7</a></p><h1 id="population-evidence-heading">Population evidence</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a7-'+esc(concept)+'">Return to your question</a></p>':'')+'<div id="population-evidence-pilot"></div><p><a href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$('#population-evidence-pilot');leaveOsmosisPilot=window.ALevelPopulationEvidence.mount(host,{concept:concept,task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showRegulationEvidence(concept,focus){
+ var c=DATA.a8.byId[concept],returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a8-'+concept;
+ L=null;window._tc='a8';
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · Challenge</p>'+
+  (returning?'<p><a href="#lesson-a8-'+concept+'">Return to your question</a></p>':'')+
+  topicRouteNav('a8',c,'challenge')+'<div id="regulation-evidence"></div><p><a href="#exam-regulation">Gene expression investigations</a></p>',focus);
+ window.ALevelExamSkills.regulationEvidence($('#regulation-evidence'),concept);
 }
 function showCancerEvidence(params,focus){
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a8-cancer';
@@ -8975,6 +8983,7 @@ function route(focus){
  if((m=/^theory-a8-probes(?:\?(.*))?$/.exec(h)))return showProbeScreening(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a8-fingerprint(?:\?(.*))?$/.exec(h))){var fingerprintChallengeParams=new URLSearchParams(m[1]||'');fingerprintChallengeParams.set('route','challenge');return showFingerprintEvidence(fingerprintChallengeParams,focus);}
  if((m=/^theory-a8-fingerprint(?:\?(.*))?$/.exec(h)))return showFingerprintEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a8-(epigen|rnai)$/.exec(h)))return showRegulationEvidence(m[1],focus);
  if((m=/^challenge-a8-cancer(?:\?(.*))?$/.exec(h)))return showCancerEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a7-fieldwork(?:\?(.*))?$/.exec(h)))return showTransectEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^auxin-evidence(?:\?(.*))?$/.exec(h)))return showAuxinEvidence(new URLSearchParams(m[1]||''),focus);

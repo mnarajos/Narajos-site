@@ -1340,6 +1340,25 @@ working links or question counts alone cannot establish adequate Learn, Challeng
 or Independent Practice. Manual screen-reader and physical-device checks, measured
 assignment duration and student learning evidence remain unavailable.
 
+### Regulation evidence access · 17 December 2026
+
+**AQA §3.8.2.2.** Epigenetics and RNA interference had Learn and Revise
+but their direct Challenge routes showed development notices. The maintained
+Gene expression investigations already offer independent methylation and RNA
+evidence cases, with a worked example and written self-review.
+
+`#challenge-a8-epigen` opens the leaf evidence case, and
+`#challenge-a8-rnai` opens the RNA comparison. Both use the existing question,
+answer and saved-response keys from `#exam-regulation`. The main Exam Skills
+sequence retains its position and worked example step. The separate
+transcription-factor Challenge remains an open objective-level check.
+
+The Topic 8 browser suite passed all 11 concept pairs and verified direct
+Challenge navigation, a worked-example return, draft reload and self-review
+at 320 and 1280 CSS pixels. The change provides a direct evidence task for
+each lesson. It does not establish assignment duration or complete Topic 8
+coverage.
+
 ### Stem-cell differentiation evidence · 17 December 2026
 
 **Topic 8, AQA §3.8.2.1.** The existing Learn and Revise cover potency classes,
