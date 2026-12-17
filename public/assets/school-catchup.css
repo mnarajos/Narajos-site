@@ -426,3 +426,12 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
 }
 .catchup-help > details > summary { min-height: 44px; display: flex; align-items: center; width: 6rem; }
 .key-point { font-weight: 700; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .18em; }
+
+/* Written tasks: point-by-point self-review. The student ticks the model points their answer made. */
+.self-review-points{margin:1rem 0 .6rem;padding:0;border:0;min-width:0}
+.self-review-points legend{padding:0;font-weight:700}
+.self-review-points > p{margin:.2rem 0 .5rem}
+label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.45rem 0;padding:.6rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.55rem);background:#fff;font-weight:400;cursor:pointer}
+.self-review-point input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
+.self-review-point:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.self-review-point:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
