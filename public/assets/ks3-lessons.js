@@ -155,6 +155,136 @@ export const bigPicturePoints = {
   ]
 };
 
+// The model answer of each "Try it yourself" task as separate points, for the same
+// self-review. Science Skills is absent: its task keeps the structured plan form.
+// Drafted 16 December 2026; the owner approved them without a line-by-line review.
+export const tryItPoints = {
+  "states-of-matter": [
+    "The energy helps overcome the attractions between the particles.",
+    "The particles can then move past one another.",
+    "The average kinetic energy of the particles does not increase, so the temperature stays steady."
+  ],
+  "atoms-and-compounds": [
+    "It is a compound.",
+    "Different types of atom are chemically bonded in each group.",
+    "The sample contains only that one substance."
+  ],
+  forces: [
+    "The overall force is 40 N.",
+    "It acts to the right.",
+    "The crate speeds up, because the overall force acts in the direction it is moving."
+  ],
+  "the-body": [
+    "Working muscles need more oxygen for aerobic respiration.",
+    "Faster breathing brings in more oxygen.",
+    "A faster heartbeat carries the oxygen to the muscles more quickly."
+  ],
+  "energy-transfers": [
+    "The second lamp is more efficient.",
+    "It transfers 4 J usefully, by light, instead of 3 J.",
+    "The input is the same, so a greater fraction of it is useful."
+  ],
+  reproduction: [
+    "Pollination has happened.",
+    "The male nucleus cannot reach the egg cell in the ovule.",
+    "So fertilisation cannot happen and the ovule cannot form a seed."
+  ],
+  "acids-and-alkalis": [
+    "The second pupil added more alkali than was needed to neutralise the acid.",
+    "The solution is then alkaline."
+  ],
+  "chemical-reactions": [
+    "Some gas escapes from the open flask.",
+    "The escaped gas is no longer on the balance.",
+    "If the escaped gas were included, the total mass would be the same."
+  ],
+  "light-and-sound": [
+    "The more distant firework.",
+    "Its sound has further to travel.",
+    "Sound travels much more slowly than light, so the delay is longer."
+  ],
+  space: [
+    "It is night on the opposite side.",
+    "The opposite side faces away from the Sun.",
+    "Earth blocks the light."
+  ],
+  "health-and-lifestyle": [
+    "The body needs more than energy.",
+    "A balanced diet must supply protein for growth and repair, and other nutrients.",
+    "Digestion breaks protein into smaller molecules.",
+    "These are absorbed into the blood and carried to cells."
+  ],
+  "periodic-table": [
+    "Rubidium is likely to be a reactive metal.",
+    "It is in the same group as lithium, sodium and potassium.",
+    "Elements in the same group often have similar chemical properties."
+  ],
+  "separating-techniques": [
+    "Dissolve the sugar in water.",
+    "Filter the mixture to collect the sand in the paper.",
+    "Evaporate some water from the sugar solution and let crystals form."
+  ],
+  "work-done": [
+    "The first winch does 50 × 3 = 150 J.",
+    "The second winch does 25 × 6 = 150 J.",
+    "They do the same work."
+  ],
+  respiration: [
+    "Its cells take in oxygen by diffusion.",
+    "The cells use the oxygen with glucose in aerobic respiration.",
+    "Respiration happens in cells, so lungs are not needed for it."
+  ],
+  "earth-structure": [
+    "The sample with rounded, cemented grains.",
+    "Grains settle in layers and can become compacted and cemented.",
+    "The interlocking crystals need a different explanation or more evidence."
+  ],
+  photosynthesis: [
+    "Photosynthesis stops, because there is no light to supply energy.",
+    "The cells can still respire.",
+    "They use stored sugars to respire."
+  ],
+  electricity: [
+    "Closing the switch completes the circuit, so a current flows in the coil.",
+    "The current makes a magnetic field that attracts the iron.",
+    "Opening the switch breaks the circuit, so the field disappears and the object falls."
+  ],
+  metals: [
+    "The order is zinc, iron, copper.",
+    "Zinc displaces iron, so zinc is more reactive than iron.",
+    "Iron displaces copper, so iron is more reactive than copper."
+  ],
+  "journey-speed": [
+    "The first pupil averages 60 ÷ 30 = 2 m/s.",
+    "The second pupil averages 100 ÷ 50 = 2 m/s.",
+    "Their average speeds are the same. The second pupil goes further but takes proportionally longer."
+  ],
+  "balanced-moments": [
+    "Put it 2 m from the pivot.",
+    "The moment on the left is 20 N × 1 m = 20 N m.",
+    "The moment on the right must be equal: 10 N × 2 m = 20 N m."
+  ]
+};
+export const handBuiltTryIt = {
+  cells: [
+    "The rigid outer boundary is the cell wall.",
+    "The cell wall supports the cell and helps it keep its shape.",
+    "The green structures are chloroplasts.",
+    "Chloroplasts absorb light for photosynthesis."
+  ],
+  particles: [
+    "The air is squeezed into a smaller space.",
+    "The particles hit the walls and the plunger more often.",
+    "The pressure increases and pushes back on the plunger."
+  ],
+  adaptation: [
+    "Plants with thicker coatings lose less water.",
+    "They are more likely to survive and reproduce.",
+    "Some of their offspring inherit the thicker coating.",
+    "Over generations, the thicker coating becomes more common."
+  ]
+};
+
 // The same for the three hand-built KS3 pages, which load ks3-big-question-pages.js.
 export const handBuiltBigQuestions = {
   cells: { points: ["Cells have different shapes.", "The leaf cell and the cheek cell both have a cell membrane, cytoplasm and a nucleus.", "The leaf cell also has a cell wall, chloroplasts and a large vacuole."] },
