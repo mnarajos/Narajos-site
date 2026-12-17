@@ -5,6 +5,11 @@
   const lesson = {
     title: "How do contraceptive methods differ?",
     practice: "a1",
+    takeHome: [
+      "Condoms form a physical barrier. They also reduce the risk of sexually transmitted infections.",
+      "A copper IUD impairs sperm function. A hormonal IUS releases progestogen and thickens cervical mucus.",
+      "Medicines that speed up hormone breakdown can reduce the effectiveness of some hormonal methods. A condom works independently of hormone levels."
+    ],
     revision: 1,
     goal: "Compare where methods act, how they affect the chance of conception and what can change their effectiveness.",
     explain: [
