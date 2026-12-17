@@ -90,6 +90,39 @@ try {
   }
   await page.close();
 
+  for (const width of [320,1280]) {
+    const p = await openPage(width);
+    for (const [id, number, title, activity] of [
+      ['taxes', 10, 'Animal responses', '/alevel/choice-chamber/?activity=apply'],
+      ['glucal', 11, 'Glucose calibration', '/alevel/glucose-calibration/?activity=apply']
+    ]) {
+      const learn = '#catchup-a6-' + id;
+      const challenge = '#practical-' + number + '?route=challenge';
+      const routes = p.getByRole('navigation',{name:'Learning routes'});
+      const useChallenge = routes.getByRole('link',{name:'Challenge',exact:true});
+      const expectChallenge = async () => {
+        await p.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
+        await p.locator('main a[href="' + activity + '"]').waitFor();
+        assert.equal(await useChallenge.getAttribute('aria-current'),'page');
+        assert.equal(await p.getByRole('heading',{name:'Site in development'}).count(),0);
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+      };
+      await p.goto(topic);
+      const card = p.locator('.concept').filter({has:p.locator('h3 a[href="' + learn + '"]')});
+      await card.locator('a.lesson-icon[href="' + challenge + '"]').press('Enter');
+      await expectChallenge();
+      assert.equal(new URL(p.url()).hash,challenge);
+      await p.goto(course + learn);
+      await useChallenge.press('Enter');
+      await expectChallenge();
+      await p.getByRole('link',{name:'Back to Learn'}).press('Enter');
+      await p.waitForURL(course + learn);
+      await p.goto(course + '#challenge-a6-' + id);
+      await expectChallenge();
+    }
+    await p.close();
+  }
+
   for (const width of [375,1280]) {
     const p = await openPage(width);
     const inverse = p.getByRole('link',{name:'Reteach: finding the stock volume', exact:true});
@@ -98,11 +131,27 @@ try {
     const question = await legend.innerText();
     assert.match(question, /What volume of stock solution is needed/);
     const answer = question.includes('needs 10 cm³') ? '0.5' : '2';
+    const visitChallenge = async () => {
+      const routes = p.getByRole('navigation',{name:'Learning routes'});
+      await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:'Challenge activities',exact:true}).waitFor();
+      assert.equal(new URL(p.url()).hash, '#practical-11?route=challenge');
+      await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+      await p.locator('#rp-learn:not([hidden])').waitFor();
+      await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+      await p.waitForURL(course + '#lesson-a6-glucal');
+      await legend.waitFor();
+      assert.equal(await legend.innerText(),question);
+      assert.equal(await input.inputValue(),answer);
+    };
     await input.fill(answer);
+    await visitChallenge();
     await p.locator('#act').press('Enter');
     await feedback.waitFor({state:'visible'});
     const checked = await feedback.innerText();
     assert.match(checked, /Correct/);
+    await visitChallenge();
+    assert.equal(await feedback.innerText(),checked);
     const learn = p.getByRole('link',{name:'Learn', exact:true});
     for (const [link, viaTeaching] of [[inverse, false], [inverse, true], [learn, false]]) {
       await link.press('Enter');
