@@ -336,6 +336,7 @@ const focusedLessons={
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
