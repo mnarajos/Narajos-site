@@ -46,6 +46,18 @@
        ["TCGA", "Pair the bases one by one in order: G with C, A with T, T with A, C with G."]],
       "G pairs with C, A with T, T with A and C with G, giving CTAG.",
       ["Pair each base with its partner in turn."], "Read the first paragraph on base pairing.")),
+    input("telomeres", "Why do the ends of chromosomes need protection?", [
+      "A human nuclear chromosome is a linear DNA molecule. At each end is a telomere, a stretch of repeated DNA associated with protective proteins. The protected end is kept distinct from a broken DNA strand. This helps prevent chromosomes joining end to end.",
+      "When DNA is copied, the very ends can be difficult to copy completely. In many body cells the telomeres shorten over successive divisions. Losing some repeated DNA initially leaves neighbouring genes intact. If the telomeres become too short to protect the ends, the cell may stop dividing.",
+      "Telomeres often shorten with age in dividing tissues. Cells in different tissues have different division histories, so a single telomere length cannot give someone's exact age."
+    ]),
+    ask("telomere-ends", mc("telomere-ends", "Interpret", "Two samples from one person have different average telomere lengths. What could explain the difference?", 1,
+      "The cells have undergone different numbers of divisions.",
+      [["The shorter ends show that the cells have fewer chromosomes.", "An end can shorten while the number of chromosomes stays the same."],
+       ["The longer ends show that every chromosome carries extra genes.", "Telomere length can vary through the number of DNA repeats at the ends."],
+       ["The shorter ends show that all the nearby genes have been lost.", "Loss of some telomere repeats can leave the neighbouring genes intact."]],
+      "Different histories of cell division could account for different lengths. The lengths alone do not establish how often either cell population divided.",
+      ["What happens to the ends of chromosomes in many dividing body cells?"], "Review how repeated DNA protects chromosome ends.")),
     input("expression", "Gene expression and environment", [
       "Almost every body cell contains the same genes, but different cell types switch on different genes. Gene expression uses the information in a gene to make its product. For a protein-coding gene this involves transcription and translation. Gene regulation controls when and how much product is made. This lets specialised cells make proteins suited to their functions.",
       "Phenotype depends on genotype and environment together. Identical twins share the same alleles, yet differences in diet, activity or exposure can make their phenotypes differ.",
