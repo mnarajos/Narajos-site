@@ -98,7 +98,6 @@ try {
       if (scope === "cell-microscope-method") await match.selectOption("2");
       else await pellet.check();
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       const target = page.locator(scope === "cell-microscope-method"
         ? '[data-hb-explanation="comparison"]' : '[data-hb-explanation="fractionation"]');
       await target.waitFor({ state: "visible" });
@@ -186,7 +185,6 @@ try {
       const restarted = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), sessionKey(scope));
       assert.equal(restarted.returnTo, origin(id), "repeating preserves the exact originating step");
       await page.getByRole("link", { name: "Return to lesson", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.locator(".k-catchup-concept").waitFor();
       assert.match(page.url(), /#catchup\/f170\/1\.1\.3\/1$/);
     } finally { await page.close(); }
