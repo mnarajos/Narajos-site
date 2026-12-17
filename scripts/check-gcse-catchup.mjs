@@ -260,19 +260,19 @@ export async function checkGCSECatchup(browser, base) {
     await figureOnce("eighty becquerels", "decay activity");
     assert((await page.locator(".ks3-lesson").first().textContent() + await page.locator(".school-step-notes").allTextContents()).includes("40 Bq"), "decay halving stage lacks the original bars");
     await page.goto(lessonURL("parallel-circuits", 10));
-    const parallelOpening = page.locator("#catchup-evidence");
+    const parallelOpening = page.locator("main").first(); // model layout: the junction figure and branch control sit in their own sections
     assert((await parallelOpening.textContent()).includes("0.5 A in equals"), "parallel opening lacks its junction example");
     await parallelOpening.getByRole("button", {name: "Open branch A"}).click();
     assert((await parallelOpening.textContent()).includes("Lamp B still has a complete circuit"), "opening branch control did not update its circuit");
     const glucoseId = "glucose-control";
     const glucoseKey = `narajos.catchup.v1.10.${glucoseId}`;
     await page.goto(lessonURL(glucoseId, 10));
-    assert.equal(await page.locator('#catchup-evidence svg[aria-label*="simplified muscle cell"]').count(), 1, "glucose opening lacks the uptake model");
+    assert.equal(await page.locator('main svg[aria-label*="simplified muscle cell"]').count(), 1, "glucose lesson lacks the uptake model");
     await figureOnce("simplified muscle cell", "glucose uptake");
     const massId = "mass-conservation";
     const massKey = `narajos.catchup.v1.10.${massId}`;
     await page.goto(lessonURL(massId, 10));
-    assert.equal(await page.locator('#catchup-evidence svg[aria-label*="Two matching reactions"]').count(), 1, "mass opening lacks the gas-escape comparison");
+    assert.equal(await page.locator('main svg[aria-label*="Two matching reactions"]').count(), 1, "mass lesson lacks the gas-escape comparison");
     await figureOnce("Two matching reactions", "mass gas-escape comparison");
     assert((await page.locator("main").first().textContent()).includes("Sealed before"), "mass lesson lacks the original measurements");
     await page.goto(lessonURL("wave-motion", 11));
@@ -311,6 +311,8 @@ export async function checkGCSECatchup(browser, base) {
       ["dynamic-equilibrium", "At dynamic equilibrium in a closed system"],
     ]) {
       const lesson = gcseCatchup[id], key = `narajos.catchup.v1.${lesson.year}.${id}`;
+      // A lesson in the model layout (sectioned) has no opening evidence block: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       const figure = `svg[aria-label*="${fragment}"]`;
       await page.goto(teachingURL(id, lesson.year));
       assert.equal(await page.locator(`#catchup-evidence ${figure}`).count(), 1, `${id}: additional opening figure missing`);
@@ -324,6 +326,8 @@ export async function checkGCSECatchup(browser, base) {
       .filter(([, lesson]) => lesson.visual?.[0] === "custom").map(([id]) => id)]);
     for (const id of openingIds) {
       const lesson = gcseCatchup[id];
+      // A lesson in the model layout (sectioned) has no opening panel: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       await page.goto(teachingURL(id, lesson.year));
       const evidence = page.locator("#catchup-evidence");
       const opening = evidence.locator(":scope > figure, :scope > div");
