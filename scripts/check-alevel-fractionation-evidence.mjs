@@ -119,7 +119,7 @@ try{
    for(let i=1;i<=10;i++){
     const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);
     await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);
-    const text=await review.locator('..').innerText();assert.match(text,/Check:.*Model:/s);assert.match(text,models[i-1]);await review.press('Enter');
+    const text=await review.locator('..').innerText();assert.match(text,/Mark your answer.*Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
    }
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/106 U.*14 U/is);
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');
