@@ -8966,9 +8966,9 @@ function route(focus){
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
  if((m=/^catchup-a7-(varsel|speciation)\?from-population=((?:vs|sp)-[a-z]+)$/.exec(h)))return showCatchup('a7',DATA.a7.byId[m[1]],null,focus,'challenge-a7-'+m[1]+'?task='+m[2]);
- if((m=/^catchup-a5-(productivity|farming)\?from-productivity=(challenge-(?:npp|consumer|denominator|predict|evaluate|design))$/.exec(h))){
+ if((m=/^catchup-a5-(productivity|farming)\?from-productivity=(challenge-[a-z]+(?:-[a-z]+)?)$/.exec(h))){
   var pt=m[1],pid=m[2];
-  if((pt==='productivity'&&['challenge-npp','challenge-consumer','challenge-denominator'].includes(pid))||(pt==='farming'&&['challenge-predict','challenge-evaluate','challenge-design'].includes(pid)))return showCatchup('a5',DATA.a5.byId[pt],null,focus,'productivity-'+pt+'?route=challenge&task='+pid);
+  if((pt==='productivity'&&['challenge-p-equation','challenge-p-why','challenge-npp','challenge-consumer','challenge-p-herbivore','challenge-denominator','challenge-p-units','challenge-p-evaluate'].includes(pid))||(pt==='farming'&&['challenge-f-weeds','challenge-f-pests','challenge-f-calf','challenge-f-shed','challenge-predict','challenge-f-percent','challenge-evaluate','challenge-design'].includes(pid)))return showCatchup('a5',DATA.a5.byId[pt],null,focus,'productivity-'+pt+'?route=challenge&task='+pid);
  }
  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9-]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
