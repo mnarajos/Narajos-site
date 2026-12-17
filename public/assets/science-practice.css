@@ -7,7 +7,8 @@
 .practice-card table{border-collapse:collapse;max-width:100%;margin:.7rem 0;font-variant-numeric:tabular-nums}
 .practice-card th,.practice-card td{border:1px solid #a9b9b2;padding:.35rem .6rem;text-align:left}
 .practice-card table caption{text-align:left;font-weight:700;margin-bottom:.3rem}
-.practice-card .model{background:#f0f7f4;border-left:4px solid #367b70;padding:.6rem .9rem}
+/* Model writing uses the site-wide model answer colours (docs/visual-conventions.md). */
+.practice-card .model{background:#efe6fa;border:1px solid #b79ad8;border-radius:var(--skin-radius-option,.5rem);color:#1b1b1f;padding:.6rem .9rem}
 .practice-card label{display:block;font-weight:650;margin:.75rem 0 .22rem}
 .practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:var(--narajos-control-radius,.55rem);padding:.6rem;font:inherit;resize:vertical}
 .practice-card :is(a,summary,textarea):focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
@@ -297,7 +298,7 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
  border-radius:.55rem;padding:.45rem .8rem .65rem;margin:.65rem 0
 }
 .writing-card .writing-step>summary[data-writing-cue="model"]{color:#234e72;--writing-cue-color:#3f6f95}
-.writing-card .writing-step:has(>summary[data-writing-cue="model"]) :is(.writing-example-plan>div,.model){background:#f8fbfe}
+.writing-card .writing-step:has(>summary[data-writing-cue="model"]) .writing-example-plan>div{background:#f8fbfe}
 .writing-sentence-model,.writing-outline-review .writing-report details:has(>summary){
  background:#eff6fc;border-inline-start:4px solid #3f6f95;padding-inline:.65rem;border-radius:.35rem
 }
