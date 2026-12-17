@@ -213,7 +213,7 @@ try {
     await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
     await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
     await p.getByLabel('Review answer to question 4').press('Enter');
-    await p.getByText(/The percentage rise is .*25%/).waitFor();
+    await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }
