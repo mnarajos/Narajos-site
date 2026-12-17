@@ -50,7 +50,7 @@ try {
         assert(await practice.isVisible());
         await practice.getByLabel('Your answer').fill('An independent explanation');
         assert.equal(await practice.locator('details').filter({hasText: 'Compare your explanation'}).evaluate(el => el.open), false);
-        const areaModel = lesson.getByText('Many small air spaces', {exact: true});
+        const areaModel = lesson.getByText('Alveoli give a large surface area', {exact: true});
         assert(await areaModel.evaluate(el => {
           const first = document.querySelector('#catchup-q1').closest('[data-catchup-check]');
           const second = document.querySelector('#catchup-q2').closest('[data-catchup-check]');
