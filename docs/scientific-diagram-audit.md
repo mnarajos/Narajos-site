@@ -6604,7 +6604,7 @@ Checked and left unchanged: α- and β-glucose, disaccharides, cellulose, food t
 
 ## 17 December — bounded practice-diagram source/mount inventory
 
-Runtime data extraction from `diagram-practice-data.js` plus `diagram-depth-data.js` on source snapshot858c383d finds **25 configured topics and30 distinct SVG assets**, grouped once below by source under `public/assets/practice-diagrams/`. Opening the named normal lesson routes and optional disclosures, then selecting existing model-state controls with the keyboard, confirmed **23 assets across20 visible tested route entries**. Seven discovery entries remain: no legacy destination for `kidney-graft`, and no practice component on fresh direct entry to the legacy Human Biology destinations for `airway`, `cuff`, `cast`, `antibody`, `cycle` and `screening`.
+Runtime data extraction from `diagram-practice-data.js` plus `diagram-depth-data.js` on source snapshot858c383d finds **25 configured topics and30 distinct SVG assets**, grouped once below by source under `public/assets/practice-diagrams/`. On local head `1dbacf92` (data/routes inherited from `858c383d`), opening the named normal lesson routes and optional disclosures, then selecting existing model-state controls with the keyboard, confirmed **23 assets across20 visible tested route entries**. Seven discovery entries remain: no legacy destination for `kidney-graft`, and no practice component on fresh direct entry to the legacy Human Biology destinations for `airway`, `cuff`, `cast`, `antibody`, `cycle` and `screening`.
 
 A failed fresh-entry mount **does not establish an unused diagram**: existing Challenge, later-step/history, fallback and other direct-image consumers must still be traced. In particular this corroborates #508's missing normal label-activity entry; it does not remove the known airway Challenge contexts from the inventory. The existing per-source scientific review statuses remain authoritative. This addendum records configured purpose/state labels and actual mounts, not30 new scientific reviews, and does not reset older partial reviews or count repeated teaching/question use as separate originals. No visual/scientific verification is claimed solely from data extraction or successful image decoding.
 
@@ -6642,3 +6642,38 @@ A failed fresh-entry mount **does not establish an unused diagram**: existing Ch
 | `inheritance-grid.svg` | inheritance — Ff × Ff | inheritance |
 
 **Routes tested (source is shared, not counted again):** legacy destinations from `diagram-practice-redirect.js`, plus KS3 Photosynthesis for `leaf` and `#catchup-a6-sliding2` for `sarcomere`. Exact paths, mounted flags and state assets are preserved in `/workspace/practice-diagram-current-uses.json` and `practice-diagram-discovery-results.txt`; the discovery script is `/workspace/discover-practice-diagram-uses.mjs`. Confirmed labels in the table identify topics, not a promise of complete independent-lesson or all-assessment-state review. Next discovery: trace those seven missing entries and other indirect image/assessment uses, then reconcile with the existing source rows. Whole-site CSS-only/raster ownership and post-scan sources remain open; this bounded group is not a global remaining-work estimate.
+
+
+### Practice-component route index for resumption
+
+Exact local routes checked in the bounded survey above. These are discovery/mount results, not additional diagram-review statuses. “Not found” used a3.5-second component wait after document load and means only fresh-entry discovery remains; later steps, restored state and other consumers are not ruled out.
+
+| Configured topic | Route checked | Fresh-entry result |
+| --- | --- | --- |
+| `kidney-graft` | No legacy destination configured | Not found / trace other consumers |
+| `breathing` | `/human-biology/#catchup/f170/2.2.2` | Component exposed; model states selected/decoded |
+| `airway` | `/human-biology/#catchup/f170/1.2.2` | Not found / trace other consumers |
+| `cuff` | `/human-biology/#catchup/f171/4.2.2` | Not found / trace other consumers |
+| `cast` | `/human-biology/#catchup/f171/2.1` | Not found / trace other consumers |
+| `antibody` | `/human-biology/#catchup/f171/a3` | Not found / trace other consumers |
+| `filtration` | `/ks3/lesson/?topic=separating-techniques#activity-filtration` | Component exposed; model states selected/decoded |
+| `circuits` | `/ks3/lesson/?topic=electricity#activity-circuits` | Component exposed; model states selected/decoded |
+| `syringe` | `/ks3/particles/#activity-syringe` | Component exposed; model states selected/decoded |
+| `iv-circuit` | `/science-catch-up/lesson/?topic=current-potential-difference&from=gcse#activity-iv-circuit` | Component exposed; model states selected/decoded |
+| `electrolysis` | `/science-catch-up/lesson/?topic=salt-electrolysis&from=gcse#activity-electrolysis` | Component exposed; model states selected/decoded |
+| `leaf` | `/science-catch-up/lesson/?generic=1&topic=b2-ptissues&title=Plant%20tissues&code=4.2&year=10&from=gcse#activity-leaf` | Component exposed; model states selected/decoded |
+| `leaf` | `/ks3/lesson/?topic=photosynthesis` | Component exposed; model states selected/decoded |
+| `phloem` | `/alevel/#catchup-a3-phloem` | Component exposed; model states selected/decoded |
+| `nephron` | `/alevel/#catchup-a6-kidney` | Component exposed; model states selected/decoded |
+| `sarcomere` | `/alevel/#catchup-a6-sliding` | Component exposed; model states selected/decoded |
+| `sarcomere` | `/alevel/#catchup-a6-sliding2` | Component exposed; model states selected/decoded |
+| `insulation` | `/teaching/focused-writing/gcse/compare-insulation/#activity-insulation` | Component exposed; model states selected/decoded |
+| `quadrats` | `/teaching/focused-writing/gcse/meadow-biodiversity/#activity-quadrats` | Component exposed; model states selected/decoded |
+| `thermoregulation` | `/human-biology/#catchup/f170/3.1.1` | Component exposed; model states selected/decoded |
+| `cycle` | `/human-biology/#catchup/f170/3.3.2` | Not found / trace other consumers |
+| `screening` | `/human-biology/#catchup/f171/4.2.1` | Not found / trace other consumers |
+| `distillation` | `/science-catch-up/lesson/?generic=1&topic=c1-mixtures&title=Mixtures%20and%20separation&code=5.1&year=10&from=gcse#activity-distillation` | Component exposed; model states selected/decoded |
+| `refraction` | `/ks3/lesson/?topic=light-and-sound#activity-refraction` | Component exposed; model states selected/decoded |
+| `synapse` | `/alevel/#catchup-a6-synapse` | Component exposed; model states selected/decoded |
+| `trolley` | `/teaching/focused-writing/gcse/trolley-acceleration/#activity-trolley` | Component exposed; model states selected/decoded |
+| `inheritance` | `/science-catch-up/lesson/?topic=inheritance-cross&from=gcse#activity-inheritance` | Component exposed; model states selected/decoded |
