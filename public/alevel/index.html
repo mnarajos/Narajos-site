@@ -465,6 +465,10 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .filltab{border-collapse:collapse;margin:.5rem 0;font-size:.95rem;width:100%}.filltab th,.filltab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}.filltab thead th{background:var(--soft,#eef3f7)}.filltab input{width:5.5rem}.filltab select{width:100%;min-width:5rem;font-size:.9rem}
 @media (max-width:560px){.filltab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.filltab,.filltab tbody,.filltab tr,.filltab th,.filltab td{display:block;width:100%}.filltab tr{border:1px solid var(--line);border-radius:10px;margin:0 0 .6rem;padding:.35rem .5rem}.filltab th,.filltab td{border:0;padding:.25rem 0}.filltab td::before{content:attr(data-label);display:block;font-size:.82rem;font-weight:600;color:#4a5a67}.filltab input{width:8rem}}
 .punnett .pfix{display:block;font-size:.8rem;margin-top:.15rem;color:#b42318}.punnett .pcorner{font-size:.8rem;font-weight:400}
+#water-thermal-pilot .osm-table-wrap table{width:100%;min-width:0;table-layout:fixed}
+#water-thermal-pilot .osm-table-wrap th,#water-thermal-pilot .osm-table-wrap td{padding:.5rem .375rem;overflow-wrap:anywhere}
+#water-thermal-pilot .osm-table-wrap th:first-child{width:24%}
+#water-thermal-pilot .osm-table-wrap th:last-child{width:43%}
 </style>
 <link rel="stylesheet" href="/assets/spaced-review.css">
 <link rel="stylesheet" href="/assets/catchup-visuals.css">
@@ -694,6 +698,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/investigation-practice.js"></script>
 <script src="/alevel/required-practicals.js"></script>
 <script src="/alevel/learning-pilot.js"></script>
+<script src="/alevel/water-thermal-evidence.js"></script>
 <script src="/alevel/lesson-hub.js"></script>
 <script src="/alevel/gene-expression-learn/activity.js"></script>
 <script src="/alevel/gene-expression-challenge/activity.js"></script>
@@ -991,7 +996,7 @@ DATA.a1={
    {"t":"two","tier":"F","q":"Marking trap. A student writes: “Respiration produces energy, which is stored in ATP.” Would this answer gain the mark?","opts":["Gains the mark","Does not gain it"],"a":1,"q2":"Which is the best reason?","opts2":["Energy is released, not produced","It is correct, because respiration makes new energy","It should say that ATP is a polysaccharide","It should say respiration happens only in muscle"],"a2":0,"why":"Energy cannot be produced. Respiration releases energy from glucose, and some is used to make ATP from ADP and Pi.","nomnem":true}
   ]},
 
- {id:"water",title:"Water and inorganic ions",spec:"3.1.7 · 3.1.8",needs:["monopoly"],key:["Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.","Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little loss of water through evaporation.","Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.","Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP."],gate:"Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",st:1,
+ {id:"water",title:"Water and inorganic ions",spec:"3.1.7 · 3.1.8",needs:["monopoly"],key:["Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.","Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little water loss. When sweat evaporates, energy is transferred from the skin. At the same air temperature and air speed, higher humidity generally slows evaporation.","Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.","Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP."],gate:"Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"Which of these makes up most of the mass of a living cell?","opts":["Water","Protein","DNA","Fat"],"a":0,"why":"Most of a cell is water, which is why its properties matter so much in biology."},
    {"t":"match","tier":"F","q":"Match each property of water to why it is important.","pairs":[["Relatively high heat capacity","Buffers changes in temperature"],["Large latent heat of vaporisation","Cooling effect with little loss of water"],["Strong cohesion","Supports columns of water in xylem"],["Important solvent","Metabolic reactions occur in solution"]],"why":"These are the four properties listed in the specification."},
@@ -7079,6 +7084,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
+ if(t==="a1"&&c.id==="water")return true;
  if(t==="a6"&&(c.id==="pacinian"||c.id==="hrcontrol"))return true;
  if(t==="a8"&&["stemcells","cancer","epigen","rnai"].includes(c.id))return true;
  return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!(t==="a3"&&c.id==="absorption")&&!(t==="a2"&&c.id==="micro")&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isDiversityEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
@@ -7128,6 +7134,17 @@ function showDiversityEvidence(params,focus){
  L=null;window._tc='a4';
  render('<p class="crumb"><a href="#topic-a4">← Topic 4</a></p><h1 id="diversity-evidence-heading">Biodiversity evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a4-biodiv">Return to your question</a></p>':'')+'<div id="diversity-evidence-pilot"></div><p><a href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$('#diversity-evidence-pilot');leaveOsmosisPilot=window.ALevelDiversityEvidence.mount(host,{task:params.get('task')});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showWaterThermalEvidence(params,focus){
+ var concept=DATA.a1.byId.water, returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a1-water';
+ L=null;window._tc='a1';
+ render('<p class="crumb"><a href="#topic-a1">← Topic 1: Biological molecules</a></p><h1 id="water-thermal-heading">Water and temperature</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+
+  (returning?'<p><a href="#lesson-a1-water">Return to your question</a></p>':'')+
+  topicRouteNav('a1',concept,'challenge')+'<div id="water-thermal-pilot"></div>',focus);
+ var host=$('#water-thermal-pilot');
+ leaveOsmosisPilot=window.ALevelWaterThermalEvidence.mount(host,{route:'challenge',task:params.get('task')});
+ host.querySelector('.osm-routes')?.remove();
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showGlucoseEvidence(params,focus){
@@ -8786,6 +8803,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isAuxinEvidenceConcept(lesson.t,lesson.c)&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(isEnzymeEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-(?:enzfactors|enzfactors2)(?:\?|$)/.test(hash))return true;
  if(isHIVEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a2-hiv(?:\?|$)/.test(hash))return true;
+ if(concept==="a1-water"&&hash.split("?")[0]==="challenge-a1-water")return true;
  if(isDiversityEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a4-biodiv(?:\?|$)/.test(hash))return true;
  if(isGlucoseEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-glucose(?:\?|$)/.test(hash))return true;
  if(/^a6-(?:pacinian|hrcontrol)$/.test(concept)&&hash.split('?')[0]==='challenge-'+concept)return true;
@@ -8827,6 +8845,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a6-tropisms'&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(/^lesson-a1-(?:enzfactors|enzfactors2)$/.test(saved.lesson)&&(/^(?:challenge-a1-(?:enzfactors|enzfactors2)|catchup-a1-(?:enzfactors|enzfactors2)\?from-enzyme=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a2-hiv'&&(/^(?:challenge-a2-hiv|catchup-a2-hiv\?from-hiv=)(?:\?|challenge-|$)/.test(hash)))return true;
+ if(saved.lesson==='lesson-a1-water'&&hash.split('?')[0]==='challenge-a1-water')return true;
  if(saved.lesson==='lesson-a4-biodiv'&&(/^(?:challenge-a4-biodiv|catchup-a4-biodiv\?from-diversity=)(?:\?|diversity-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-glucose'&&(/^(?:challenge-a6-glucose|catchup-a6-glucose\?from-glucose=)(?:\?|glucose-|$)/.test(hash)))return true;
  if(/^lesson-a6-(?:pacinian|hrcontrol)$/.test(saved.lesson)&&hash.split('?')[0]==='challenge-'+concept)return true;
@@ -9011,6 +9030,7 @@ function route(focus){
  if((m=/^challenge-a1-(enzfactors|enzfactors2)(?:\?(.*))?$/.exec(h)))return showEnzymeEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-hiv(?:\?(.*))?$/.exec(h)))return showHIVEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a4-biodiv(?:\?(.*))?$/.exec(h)))return showDiversityEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a1-water(?:\?(.*))?$/.exec(h)))return showWaterThermalEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-glucose(?:\?(.*))?$/.exec(h)))return showGlucoseEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-(pacinian|hrcontrol)(?:\?(.*))?$/.exec(h)))return showReceptorEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
