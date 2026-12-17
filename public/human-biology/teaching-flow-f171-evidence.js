@@ -8,6 +8,42 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // OCR F171 §5.2. The area overview develops trial interpretation and analytics.
+  (function () {
+    const key = "f171/5.2";
+    const lesson = {
+      title: "Choosing a healthcare study design",
+      goal: "Choose a study design for a health question and explain which conclusions its results support.",
+      revision: 1,
+      explain: [
+        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). They compare earlier exposures. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
+        "In a cohort study, researchers identify a group and compare outcomes according to exposure. For example, they can recruit adults without the condition, record their exposure and see who develops the condition over the same follow-up period. With complete follow-up, the number of new cases divided by the number initially at risk gives a risk for each group. Long follow-up costs time and people may leave the study.",
+        "In a randomised controlled trial, chance determines which intervention a participant is offered. Random allocation helps balance other influences between groups. An intervention must be ethically acceptable. Researchers could randomly offer two acceptable forms of support, but could not deliberately assign a harmful exposure."
+      ]
+    };
+    window.KeystoneHumanLessons[key] = lesson;
+    const k = kit.begin(key);
+    const apply = window.KeystoneHumanTeaching.written(
+      "A clinic finds 16 people with a rare sleep disorder. It wants to investigate whether night work was more common before diagnosis. Choose a feasible design, explain whom to compare and give one limitation relevant to this clinic.",
+      ["Select a case-control study and use the 16 people with the disorder as cases.", "Choose controls from the same population who do not have the disorder and compare past night work over a comparable period.", "Explain a relevant limitation, such as incomplete shift records, recall differences or another exposure linked to night work."],
+      "The clinic can start with the 16 cases and recruit comparable people without the disorder from the population that supplied those cases. Compare their night-work histories over the same earlier period. Starting with cases avoids waiting for rare new diagnoses. If cases remember disrupted shifts more readily than controls, the apparent difference may exaggerate the association. Other justified limitations are possible.",
+      ["Which group has already been found? How could the quality of the historical evidence differ between groups?"]
+    );
+    k.finish([
+      {type: "input", key: "designs", heading: "How did people enter the groups?", paragraphs: lesson.explain},
+      {type: "input", key: "worked-risk", heading: "Worked comparison: risk during follow-up", paragraphs: [
+        "A fictional cohort starts with 100 night workers and 200 day workers who all have normal blood pressure. Over the same two years, 12 night workers and 18 day workers develop high blood pressure. Everyone completes follow-up. The day group has more new cases, but it also started with twice as many people.",
+        "Compare proportions: 12 ÷ 100 = 12% and 18 ÷ 200 = 9%. The observed two-year risk was three percentage points higher among night workers. If night workers were older on average, age might explain part of the difference. The study can examine an association without establishing that changing shifts caused the outcome."
+      ]},
+      {type: "ask", id: "sample-denominator", q: k.choice("sample-denominator", "Interpret", "Another team deliberately recruits 30 cases and 30 controls. Why would 30 divided by 60 give a misleading estimate of the population risk?", 1, [
+        ["The observation period should be doubled.", "Changing the time period does not undo selection by outcome."],
+        ["The team chose how many people with the condition to include.", ""],
+        ["Sixty people are too few for division to be possible.", "You can calculate the sample proportion. The difficulty is interpreting it as population risk."]
+      ], "Half this sample has the condition by design. Compare previous exposures between cases and controls. Estimating risk requires a denominator that represents people initially at risk.", ["What determined the number of cases in the sample?"], "Revisit how a case-control sample is selected.")},
+      {type: "ask", id: "rare-outcome", heading: "Try it yourself", q: apply}
+    ]);
+  })();
+
   // ------------------------------------------------------------ a5 what a study supports about cause
   (function () {
     const k = kit.begin("f171/a5");
