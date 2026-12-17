@@ -53,6 +53,8 @@ The combined rehearsal of #944 and #969 maps F170 2.1.3-r13 to the disuse lesson
 
 The F171 palliative-care and dialysis corrections in #763 are live. Both question and mark-note assets served by Narajos.com matched the reviewed files. Navigation #762 was reconciled with main 52d85fad at b1b9299e. Site, curriculum, cross-course navigation, transplant activities, glucose and Area 3 browser checks passed locally, including the previously failing glucose step. Hosted release checks restarted.
 
+After #966 and #969 the combined written-response walkthrough passed. It exercises every authored question, including the additional F170 grip and F174 assimilation responses, and checks saved answers. A refreshed coursework comparison found 25 sections with a tagged teaching input but no section-level ledger link (10 F172, 4 F173, 8 F174, 3 F175). #976 then mapped three F172 §2.3.2 statements to the existing inheritance lesson. Chromium loaded its live karyotype image and confirmed the trisomy 21, 47,XXY and 45,X examples. Independent transfer to an unfamiliar image remains open.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
