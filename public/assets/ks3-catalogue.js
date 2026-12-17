@@ -1,5 +1,5 @@
 import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
-import { bigQuestionReview, modelPointTicks } from "./ks3-big-question-review.js";
+import { bigQuestionReview, modelAnswerBox, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -589,7 +589,7 @@ function renderLesson(lesson, year, index) {
   if (lesson.id === "health-and-lifestyle") transfer.append(renderVisual(lesson.visual));
   if (fairTests) transfer.append(fairTestPlan("sugar-investigation-plan", "Write your plan"));
   // Inside the reveal, the pupil ticks the model points their answer makes, then reads the model.
-  const compared = disclosure("Compare your answer", element("p", lesson.model));
+  const compared = disclosure("Compare your answer", modelAnswerBox(lesson.model));
   if (Object.hasOwn(tryItPoints, lesson.id)) compared.querySelector("summary").after(modelPointTicks("try-" + lesson.id, tryItPoints[lesson.id]));
   transfer.append(compared);
   const follow = linkForward(lesson.id);
@@ -624,7 +624,7 @@ function renderLesson(lesson, year, index) {
     closing.append(element("h3", "Back to the big question"), asked);
     // Pilot lessons: write an answer, then tick the model points it makes. Others: one model answer.
     if (Object.hasOwn(bigPicturePoints, lesson.id)) closing.append(bigQuestionReview(lesson.id, bigPicturePoints[lesson.id], bigPictureAnswers[lesson.id]));
-    else closing.append(disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
+    else closing.append(disclosure("Compare your answer", modelAnswerBox(bigPictureAnswers[lesson.id])));
     checks.append(closing);
   }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
