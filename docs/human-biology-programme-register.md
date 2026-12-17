@@ -43,6 +43,8 @@ The coursework audit has a different evidence gap. In the combined rehearsal bef
 
 Checking the coursework Revise source pointers against actual Learn inputs found 29 sections that had a matching input but lacked a direct teaching reference in a ledger row at that checkpoint (10 Genetics, 4 Biomedical, 11 Nutrition and 4 Reproduction). These are candidates for a content review, not evidence of full coverage. For example, the F174 §1.3.2 villus input existed but gave an inaccurate account of fat transport. #960 corrects the explanation, figure and feedback, then checks assimilation with a new written case. Mobile and desktop figure, saved-answer and written-draft checks passed.
 
+The F174 area overview already explains traffic-light colours. The additional teaching on branch `learn/f174-food-labels` targets §§2.1.1–2.1.2: dietary reference values across life stages, safe intakes, percentage changes from different baselines and portion calculations. The independent case distinguishes percentage by food mass from percentage of an adult daily reference. Its unit link, recap, written draft and responsive page passed local checks. The branch is saved for hosted review.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
