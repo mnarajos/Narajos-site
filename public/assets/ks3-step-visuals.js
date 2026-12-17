@@ -19,13 +19,13 @@ function fairTest(index) {
   if (index === 0) return compare(ramp("shallow", "Shallow ramp"), ramp("steep", "Steeper ramp"));
   if (index === 1) return ramp("shallow", "Measure the outcome", true);
   return picture("Keep the other conditions the same", diagram("Two ramp tests use the same toy, surface and release point; only the ramp angle changes.",
-    `${text(160,28,"Same in both runs",teal,17)}
+    `${text(160,28,"Same in both runs",ink,19)}
     <rect x="42" y="52" width="42" height="15" rx="4" fill="#eab776" stroke="${rust}"/>
     ${circle(51,70,5,"white",ink)}${circle(75,70,5,"white",ink)}
     ${line(132,67,188,67,teal,5)}${line(136,56,142,62,teal)}${line(155,56,161,62,teal)}${line(174,56,180,62,teal)}
     ${line(231,52,282,76,teal,3)}${circle(240,56,5,"#eab776",rust)}${arrow(240,39,240,50,rust,2)}
-    ${text(64,99,"Toy",ink,18)}${text(160,99,"Surface",ink,18)}${text(255,99,"Release",ink,17)}${text(255,119,"point",ink,17)}
-    ${text(160,155,"Change only the angle",rust,16)}`), "Compare the controls before linking a change in distance to angle.");
+    ${text(64,99,"Toy",ink,19)}${text(160,99,"Surface",ink,19)}${text(255,99,"Release",ink,19)}${text(255,121,"point",ink,19)}
+    ${text(160,155,"Change only the angle",ink,19)}`), "Compare the controls before linking a change in distance to angle.");
 }
 
 function particles(title, positions, note, description, motion = "") {
@@ -214,9 +214,9 @@ function repeatedRuns() {
   const stops = [210, 214, 206];
   return picture("Repeat the same setup", diagram(
     "Three illustrative runs begin at the same ramp foot and end at similar stopping points. Double arrows show the measured distance each time.", `
-    ${line(95,22,95,141,teal,2)}${text(95,18,"Ramp foot: 0",teal,17)}
-    ${stops.map((x,i)=>{const y=44+i*45;return text(35,y+5,"Run "+(i+1),ink,17)+arrow(99,y,x,y,blue,2)+arrow(x,y,99,y,blue,2)+line(x,y-10,x,y+10,rust,2);}).join("")}
-    ${text(249,35,"Stop",rust,17)}`,320,165),
+    ${line(95,29,95,141,teal,2)}${text(95,21,"Ramp foot: 0","#000",19)}
+    ${stops.map((x,i)=>{const y=44+i*45;return text(35,y+5,"Run "+(i+1),ink,19)+arrow(95,y,x,y,blue,2)+arrow(x,y,95,y,blue,2)+line(x,y-10,x,y+10,rust,2);}).join("")}
+    ${text(249,35,"Stop","#000",19)}`,320,165),
     "Use the same zero for each run and compare the distances. The endpoints here are illustrative, not measured results.");
 }
 
