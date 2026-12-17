@@ -7216,3 +7216,8 @@ RP2 CVD continuation — all16 saved phone captures now individually inspected i
 
 
 #481 release gates: entire browser50075409633 including chromium-smoke aggregate now success at7191865e. Fresh reviews/threads empty, actual mainf42a6dec merge-tree clean8d3d2d06, four own files39insertions/8deletions. Marked ready under existing authorisation; ready-event Guidance50083599094 queued, must pass before guarded merge. No source changes/restarts; #479 live dependency already fulfilled. New #922/#923 remain draft with their fresh gates in progress.
+
+
+### Scatter/rate merge — #481
+
+Exact7191865e merged through safeguards as76c8d36ec6d917d38a68bfb8ca44e9e0184f78b6. Full browser50075409633 including chromium-smoke and ready-event Guidance50083599094 pass; fresh reviews/threads empty, final main6ee54b13 merge-tree clean705c2054, four own files39insertions/8deletions. No admin/force/bypass. Automatic exact-merge buildca8acdd9-d3f9-4fb5-9c73-6049f9de9d7d observed queued. Production verification pending /workspace/check-scatter-rate-live-sequence.mjs; do not claim live yet. #922 production probe /workspace/check-rp2-marker-live.mjs prepared/syntax-checked only, not run before its own delivery.
