@@ -74,6 +74,12 @@ try {
       await answer.fill("16");
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /16 percentage points/i);
+      await pilot.getByRole("link", { name: /Continue: Interpret the tracer evidence/ }).press("Enter");
+      await pilot.getByRole("heading", { name: "Interpret the tracer evidence" }).waitFor();
+      assert.match(page.url(), /task=challenge-tracer-interpret$/);
+      await pilot.getByRole("textbox").fill("Oxygen limits nitrification. The measurements show recovery after two hours.");
+      await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /instantaneous rate/i);
       await pilot.getByRole("link", { name: /Continue: From leaf to nitrate/ }).press("Enter");
       await pilot.getByRole("heading", { name: "From leaf to nitrate" }).waitFor();
       const response = pilot.getByLabel(/Describe how the nitrogen in the leaf proteins/);
@@ -89,7 +95,7 @@ try {
       assert.equal(await pilot.locator(".osm-feedback").getAttribute("data-outcome"), "review", "switching routes restores self-review");
       await pilot.getByRole("link", { name: /Continue: Evaluate the explanation/ }).press("Enter");
       await pilot.getByRole("heading", { name: "Evaluate the explanation" }).waitFor();
-      assert.match(await pilot.innerText(), /Challenge · 7 of 7/);
+      assert.match(await pilot.innerText(), /Challenge · 8 of 8/);
       await pilot.getByText("Reteach", { exact: true }).first().press("Enter");
       assert.match(await pilot.locator(".osm-teaching").innerText(), /nitrifying bacteria/i);
       await audit(page, `Challenge ${viewport.width}`, "#nutrient-cycles-pilot");

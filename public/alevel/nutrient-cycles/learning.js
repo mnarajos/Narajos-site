@@ -227,10 +227,10 @@
     "challenge-f-harvest": {
       route: "challenge", concept: "fertil", title: "Why add fertiliser?",
       intro: `<p>In a natural grassland, plants die and decompose where they grew. In a wheat field, the crop is harvested and taken away.</p>`,
-      prompt: "Why does the wheat field need fertiliser but the grassland does not?", kind: "choice",
+      prompt: "Why can harvesting increase the need to replace nutrients in the wheat field?", kind: "choice",
       choices: [["removed", "Harvesting removes nitrogen and phosphorus in the crop, so they are not returned to the soil by decomposition"], ["faster", "Wheat photosynthesises faster than grass"], ["bacteria", "Wheat fields contain no saprobionts"], ["water", "Wheat needs more water than grass"]], answer: "removed",
       hints: ["What happens to the nutrients in each type of plant?"],
-      correct: "Harvesting transfers the crop’s nitrogen- and phosphorus-containing compounds out of the field, so fertilisers replace them.", retry: "Think about where the nutrients in the plants end up.",
+      correct: "Harvesting transfers the crop’s nitrogen- and phosphorus-containing compounds out of the field, so adding fertiliser can help replace them.", retry: "Think about where the nutrients in the plants end up.",
       model: "Harvesting removes nutrients in the crop, so they are not recycled into the soil.", next: "challenge-f-yield"
     },
     "challenge-f-yield": {
@@ -263,7 +263,7 @@
   // Keep each subtopic's routes and next actions within the selected concept.
   // The separate assignment brings the three concepts together afterwards.
   const sequences = {
-    nitrogen: { learn: ["learn-decomposition", "learn-oxygen", "learn-transfer"], challenge: ["challenge-n-ammonium", "challenge-n-nitrify", "challenge-n-clover", "challenge-n-waterlog", "challenge-tracer", "challenge-n-explain", "challenge-n-evaluate"] },
+    nitrogen: { learn: ["learn-decomposition", "learn-oxygen", "learn-transfer"], challenge: ["challenge-n-ammonium", "challenge-n-nitrify", "challenge-n-clover", "challenge-n-waterlog", "challenge-tracer", "challenge-tracer-interpret", "challenge-n-explain", "challenge-n-evaluate"] },
     phosphorus: { learn: ["learn-phosphate-flow", "learn-phosphorus"], challenge: ["challenge-p-molecule", "challenge-p-rock", "challenge-fungi-predict", "challenge-p-percent", "challenge-p-explain", "challenge-fungi"] },
     fertil: { learn: ["learn-fertiliser", "learn-water"], challenge: ["challenge-f-harvest", "challenge-f-yield", "challenge-f-leach", "challenge-f-explain", "challenge-water-predict", "challenge-water"] }
   };
