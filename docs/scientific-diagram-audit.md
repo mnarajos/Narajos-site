@@ -6600,3 +6600,45 @@ Checked and left unchanged: α- and β-glucose, disaccharides, cellulose, food t
 
 
 **#866 production baseline / metadata checkpoint:** confirmed the existing P0 on the live KS3 Photosynthesis page at320px/dark: computed leader background `rgb(255,255,255)`, picture absent while labels remain. Inspected `/workspace/leaf-practice-live-before-ks3-320-dark.png`; result `leaf-practice-live-before-results.txt`. This is before evidence, not a deployed repair. The fix remains on draft #866 at exact head `1dbacf9210f55fba4e4e2937d6b6b059994102f8` pending hosted checks. `gh pr edit` hit the deprecated Projects classic GraphQL field; checked that no body update occurred, then successfully updated the exact body through the connected GitHub `update_pull_request` tool and independently confirmed the completed skin-crawl result is present. No source/head or base change. On resume, prefer that connector for metadata updates if the older CLI repeats this error; normal Git remains authenticated.
+
+
+## 17 December — bounded practice-diagram source/mount inventory
+
+Runtime data extraction from `diagram-practice-data.js` plus `diagram-depth-data.js` on source snapshot858c383d finds **25 configured topics and30 distinct SVG assets**, grouped once below by source under `public/assets/practice-diagrams/`. Opening the named normal lesson routes and optional disclosures, then selecting existing model-state controls with the keyboard, confirmed **23 assets across20 visible tested route entries**. Seven discovery entries remain: no legacy destination for `kidney-graft`, and no practice component on fresh direct entry to the legacy Human Biology destinations for `airway`, `cuff`, `cast`, `antibody`, `cycle` and `screening`.
+
+A failed fresh-entry mount **does not establish an unused diagram**: existing Challenge, later-step/history, fallback and other direct-image consumers must still be traced. In particular this corroborates #508's missing normal label-activity entry; it does not remove the known airway Challenge contexts from the inventory. The existing per-source scientific review statuses remain authoritative. This addendum records configured purpose/state labels and actual mounts, not30 new scientific reviews, and does not reset older partial reviews or count repeated teaching/question use as separate originals. No visual/scientific verification is claimed solely from data extraction or successful image decoding.
+
+| One source asset | Configured purpose/state uses | Visible component entry confirmed in this survey |
+| --- | --- | --- |
+| `kidney-graft.svg` | kidney-graft — A donor kidney in the lower abdomen | **Not confirmed on these entry routes**; trace other uses |
+| `breath-in.svg` | breathing — Breathing in | breathing |
+| `breath-out.svg` | breathing — Breathing out | breathing |
+| `airway.svg` | airway — Airway lining | **Not confirmed on these entry routes**; trace other uses |
+| `cuff.svg` | cuff — Upper-arm measurement | **Not confirmed on these entry routes**; trace other uses |
+| `cast.svg` | cast — Forearm cast cutaway | **Not confirmed on these entry routes**; trace other uses |
+| `antibody.svg` | antibody — One antibody molecule | **Not confirmed on these entry routes**; trace other uses |
+| `filtration.svg` | filtration — Filtration apparatus | filtration |
+| `circuit-open.svg` | circuits — Switch open | circuits |
+| `circuit-closed.svg` | circuits — Switch closed | circuits |
+| `gas-syringe.svg` | syringe — A sealed syringe | syringe |
+| `iv-circuit.svg` | iv-circuit — An I–V circuit | iv-circuit |
+| `electrolysis.svg` | electrolysis — Copper chloride solution | electrolysis |
+| `leaf.svg` | leaf — Leaf cross-section | leaf / GCSE Plant tissues; leaf / KS3 Photosynthesis |
+| `phloem.svg` | phloem — One source-to-sink route | phloem |
+| `nephron.svg` | nephron — Blood and filtrate routes | nephron |
+| `sarcomere-long.svg` | sarcomere — Longer sarcomere | sarcomere / catchup-a6-sliding; sarcomere / catchup-a6-sliding2 |
+| `sarcomere-short.svg` | sarcomere — Shorter sarcomere | sarcomere / catchup-a6-sliding; sarcomere / catchup-a6-sliding2 |
+| `insulation.svg` | insulation — Two cooling setups | insulation |
+| `quadrats.svg` | quadrats — Sampling two meadow patches | quadrats |
+| `skin-warm.svg` | thermoregulation — Too warm | thermoregulation |
+| `skin-cool.svg` | thermoregulation — Too cold | thermoregulation |
+| `cycle-curves.svg` | cycle — Illustrative cycle | **Not confirmed on these entry routes**; trace other uses |
+| `screening-grid.svg` | screening — Fictional results | **Not confirmed on these entry routes**; trace other uses |
+| `simple-distillation.svg` | distillation — Distillation apparatus | distillation |
+| `glass-ray.svg` | refraction — Air, glass, air | refraction |
+| `synapse-rest.svg` | synapse — Impulse arrives | synapse |
+| `synapse-release.svg` | synapse — Transmitter crosses | synapse |
+| `trolley-force.svg` | trolley — Trolley, pulley and hanging mass | trolley |
+| `inheritance-grid.svg` | inheritance — Ff × Ff | inheritance |
+
+**Routes tested (source is shared, not counted again):** legacy destinations from `diagram-practice-redirect.js`, plus KS3 Photosynthesis for `leaf` and `#catchup-a6-sliding2` for `sarcomere`. Exact paths, mounted flags and state assets are preserved in `/workspace/practice-diagram-current-uses.json` and `practice-diagram-discovery-results.txt`; the discovery script is `/workspace/discover-practice-diagram-uses.mjs`. Confirmed labels in the table identify topics, not a promise of complete independent-lesson or all-assessment-state review. Next discovery: trace those seven missing entries and other indirect image/assessment uses, then reconcile with the existing source rows. Whole-site CSS-only/raster ownership and post-scan sources remain open; this bounded group is not a global remaining-work estimate.
