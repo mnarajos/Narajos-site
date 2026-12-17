@@ -432,6 +432,16 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .writing-card .writing-help p,.writing-card .writing-model p,.writing-order-feedback{font-size:1rem;line-height:1.55}
 
 .practice-page :is(textarea,input,select){scroll-margin-block:5rem 1rem}
+/* A-level Independent Practice: model points with tick boxes inside "Review answer". */
+.model-points-check{margin:.8rem 0;padding:0;border:0;min-width:0}
+.model-points-check legend{padding:0;font-weight:700}
+.model-points-check > p{margin:.2rem 0 .5rem}
+.model-points-check label{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.45rem 0;padding:.6rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.5rem);background:#fff;font-weight:400;cursor:pointer}
+.model-points-check input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
+.model-points-check label:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.model-points-check label:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
+.model-points-check .model-points-result:empty{display:none}
+.model-points-check .model-points-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
 
 .paragraph-board{grid-template-columns:minmax(0,1fr)}
 .paragraph-bank{display:block}
