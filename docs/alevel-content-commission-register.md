@@ -1614,3 +1614,19 @@ and the [NHGRI genome definition](https://www.genome.gov/genetics-glossary/Genom
 The Topic 8 route regression now checks the corrected Learn wording, accepts
 the four intended pairings in the checked question and displays the new
 genome feedback. No new Challenge or assignment coverage is claimed.
+
+### Transcription-factor Challenge access
+
+**AQA §3.8.2.2.** Topic 8 Learn and Revise now lead directly to the two
+maintained transcription-factor tasks in Gene regulation Exam Skills. The
+first checks a prediction about reduced activation. The second removes the
+choice scaffold and asks the learner to explain the effect of reducing
+repression, with the necessary activators and RNA polymerase still available.
+The route retains the existing task indices, draft, checklist and feedback
+records and saves its own task position. Exam Skills retains its full sequence
+and position. The oestrogen model and passage remain alongside this work.
+
+Scientific scope: [AQA 7402 gene expression](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only).
+The focused route covers the direction and explanation of regulation. A longer
+independently assignable transcription-factor task and the remaining
+statement-level genome and gene-technology audit are separate coverage decisions.

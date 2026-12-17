@@ -92,7 +92,11 @@ try {
       }
       const labels=activity.locator('.dp-question').first();
       await labels.locator('summary').press('Enter');
-      await labels.locator('.dp-stage img').evaluate(e=>e.decode());
+      const leafImage=labels.locator('.dp-stage img');
+      // Hidden details can leave their lazy image without a selected source until it enters view.
+      await leafImage.scrollIntoViewIfNeeded();
+      await leafPage.waitForFunction(img=>img.complete&&img.naturalWidth>0,await leafImage.elementHandle());
+      await leafImage.evaluate(e=>e.decode());
       const clear=await labels.evaluate(async section=>{
         const image=section.querySelector('.dp-stage img'),r=image.getBoundingClientRect();
         const stage=section.querySelector('.dp-stage').getBoundingClientRect();
