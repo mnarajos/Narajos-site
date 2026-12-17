@@ -59,7 +59,7 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 - Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
 - Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
-- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule.
 - Size boxes for the rendered text, not the number in the source. The GCSE step figures raise every label to at least 18 SVG units, so a label written as 13 draws about 40% wider. A label such as “Vaccine” or “Cu²⁺” inside a circle needs a circle wide enough for the 18-unit version, or the label goes beside or below the shape.
 - Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
 - Name every part the student needs. Do not label parts they do not need.

@@ -68,7 +68,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
-| U1 | Controls use the shared names with their shared meanings: Check, Hint, Show answer, Show an example, Review answer, Reteach, Try again, Back, Continue. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
+| U1 | Controls use the shared names with their shared meanings in every course: Check, Hint, Show answer (never "Help"), Show an example, Review answer, Reteach, Try again, Back, Continue. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
 | U2 | Hint becomes available 10 seconds after the question appears, greyed out until then, with no countdown shown. | Script: route checks (for example `check-gcse-lesson-reteach.mjs`); Look | Same table |
 | U3 | Show answer becomes available 10 seconds after Hint is opened; in Revise and Challenge a multiple-choice question also needs two wrong attempts. | Script: route checks; Look | Same table |
 | U4 | Reteach is available from the start, without a wrong answer first, and returns to the same question with the response kept. | Script: route checks; Look | Same table |
@@ -128,11 +128,11 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 - The row-to-script links were written from script names and the standards' own text. Each "Script" entry should be confirmed by reading the script before this page is treated as agreed.
 - Rules A2 to A4 point to a section that is in an open pull request and is not yet on the published branch.
 
-## Places where the standards disagree or are unclear
+## Places where the standards disagreed
 
-Listed for the owner to settle; this page does not pick a winner.
+All four were settled by the owner on 17 December 2026 and the standards were corrected in the same change.
 
 1. **Body font: settled.** Source Sans 3 at 17 px (owner, 17 December 2026). The visual conventions now say so.
-2. **Label size on figures.** The diagram standard says supporting labels are at least 14 px as displayed; the Years 9 to 11 Learn page rule says labels are at least 18 SVG units. They measure different things, but a reader can take them as two different minimums.
-3. **Name of the answer control.** The control table says Key Stage 3 uses "Show answer" while other courses keep "Help" until their language audit; the course skin standard lists "Show answer" for every course.
+2. **Label size on figures: settled.** One minimum, at least 14 px as displayed on a phone; 18 SVG units is the working number for the GCSE step figures only (owner, 17 December 2026).
+3. **Name of the answer control: settled.** "Show answer" in every course; the control table now says so (owner, 17 December 2026).
 4. **A condensed list like this one: settled.** The editing guide now names this page as the one permitted short list, with the standards still governing (owner, 17 December 2026).
