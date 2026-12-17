@@ -23,11 +23,17 @@ active. Use this release record alongside the earlier objective entries.
 | Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
 | RP12 evidence access | #868 merged as `e2bebb56` after all 13 checks passed. Live transect questions, saved response and review, two model links and Revise verified at 320/1280 CSS pixels. |
 | RP8 DCPIP evidence | #874 merged as `3132f979` after all 13 checks passed. Cloudflare build `0b977a29-e7ed-4c89-9ac7-f8911696af95` succeeded. Live Challenge verified at 320/1280 CSS pixels, including numeric feedback, written review and reload, experimental design, and links to Learn and the maintained simulation. |
+| RP1, RP9 and RP10 | #883 merged as `48f1698f` after all 15 checks passed. Cloudflare build `ba7605ca-a7bb-4c95-9c4d-eff8e822beee` succeeded. Live checks at both widths covered the RP1 inhibitor comparison and assignment link, the RP9 index calculation and bound with written review and reload, and the RP10 model entry with saved selection and switch back to Core. All three practicals returned to Learn. |
+| Circulation | #878 merged as `f913498b` after all 13 checks passed. The live ventricular-pressure question gave the expected wrong and correct feedback and restored the checked response after a Learn detour at 320/1280 CSS pixels. |
+| Topics 1–2 assessment | #867 merged as `e8d60206` after all 14 checks passed. Live checks at both widths covered enzyme rates and the inhibitor bookmark, replication evidence and Learn return, microscopy resolution, and fractionation calculation, reload and assignment review. |
+| Muscle Challenge access | #703 merged as `cbfe9420` after all 14 checks passed. All three lesson entrances opened the six existing Challenge tasks. Keyboard focus, checked and draft responses, and returns passed on production at both widths. |
+| Water and temperature | #882 merged as `ba7222bb` after all 14 checks passed. Live checks used specific heat capacity, a 1.8 °C cooling difference and a dry-pad control comparison. The checked Revise response and the written Challenge draft survived the tested return and reload at both widths. |
+| Oestrogen and transcription | #884 merged as `908726b2` after all 14 checks passed. Cloudflare build `568c07dc-fd0e-4d59-9ea0-4255adfffd10` succeeded. Live Learn and the figure describe the activated receptor as a transcription factor. The Revise comparison, incorrect and correct feedback, and return from Learn passed at 320/1280 CSS pixels. |
 | Topic 5 ecology | #864 merged as `bd81e4dc` after all 14 checks passed. Restored farming design and nitrogen tracer bookmarks, response recovery and the revised productivity feedback passed in production at both widths. |
 | HIV, IAA and transects | #861 merged as `7ea617c0` after all 14 checks passed. Default Challenge entrance and previous design bookmarks worked in production at both widths, with written review and draft recovery. The RP12 entrance also passed after the merge. |
 | Epigenetics and RNA interference | #872 merged as `82f1c1a0` after all 13 checks passed. Cloudflare build `f8d08ed0-efb5-4e83-bb0b-da781db50352` succeeded. At 320/1280 CSS pixels, live Learn led to the matching Challenge, work survived example return and reload, written review opened, and the normal Exam Skills position was preserved. The existing dataset, explanations and self-review are shared. |
 
-**Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
+**Baseline practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
 to RP12 against production at 390 CSS pixels. All 36 URLs returned their
 practical or its maintained question sequence. RP1, RP8, RP9, RP10 and RP12
 still displayed a development notice for Challenge. The scan establishes access
@@ -36,16 +42,13 @@ the educational adequacy of each teaching route. Follow-up Learn checks on RP1
 and RP7 found no persistent whole-page horizontal overflow at 320/390 after
 fonts loaded.
 
-1. **RP12 access first.** The theory lesson already has a maintained transect
-   evidence Challenge and separate book-work. Check which tasks match the
-   practical objectives and connect them from the practical entrance with a
-   meaningful return. Keep both simulations and the existing Revise set.
-2. **RP8 and RP9.** Map existing simulation Apply and Topic 5 data questions to
-   the practical variables, measurements and controls. Identify any missing
-   uncertainty or transfer tasks before authoring.
-3. **RP1 and RP10.** Inspect the available simulation practice in context. The
-   enzyme-inhibition package and animal-behaviour theory each cover related
-   objectives. Practical coverage needs its own evidence.
+RP12 now connects the maintained transect questions, both models and the
+assignment. RP8 and RP9 add measurement-specific evidence tasks. RP1 and RP10
+reuse their maintained extension activities. The release entries above record
+the checked paths for each practical. After #883, all 36 practical entrances
+again opened on production at 390 CSS pixels, with no Challenge development
+notices. This scan sampled the opening state. RP6 Challenge and RP7 Learn were
+rechecked after web fonts settled and had no page-wide overflow at 320/390.
 
 **Reconciled at `9692194c`.** Production checks used viewport emulation and
 bypassed the execution proxy certificate error. Learner outcomes and hands-on
@@ -53,10 +56,9 @@ practical competence were not measured.
 
 | Remaining decision | Evidence and current action |
 | --- | --- |
-| Open existing practical application | The RP1 follow-up connects directly to inhibitor rate-pattern interpretation and the separate endpoint versus initial-rate assignment. The same change connects RP10 to the model's existing five Apply tasks. Both entrances passed the combined local practical navigation check. |
-| RP8 and RP9 application depth | RP8’s released Challenge uses simulated DCPIP data to compare background effects and plan a follow-up investigation. RP9’s gas-measurement Apply remains useful. The follow-up adds yeast data for comparing starting glucose concentration and interpreting a recorded observation limit. It was tested alongside RP1 and RP10. Sufficient separate book-work coverage and timing remain unverified. |
-| Topic 6 access | #703 opens the existing muscle model tasks directly. Its Chromium job reached the 45-minute limit. #876 moves a 19-test block into a parallel Chromium job and retains it in the release gate. A standalone muscle assignment and its duration remain unverified. |
-| Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to the matching existing evidence questions. No new duplicate bank is needed for those objectives. Check the transcription-factor route and genome work separately, accounting for existing #280 and the delivered stem-cell, cancer, probe and fingerprint packages. Full statement-level and assignment-suitability audit remain open. |
+| Practical assignment suitability | RP8’s Challenge addresses background effects in simulated DCPIP data. RP9’s Challenge compares starting glucose and interprets an observation limit alongside the existing gas-measurement Apply. The RP1 assignment is separate book-work. Check suitability and duration of existing practical activities before adding work. |
+| Topic 6 muscle and fibres | The six model Challenge tasks assess ATP and calcium reasoning, perturbations at the neuromuscular junction, sarcomere measurements and connected written explanation. Standalone book-work and independent data interpretation specifically on fibre types remain unverified. |
+| Topic 8 gene regulation and wider coverage | #872 connects Epigenetics and RNA interference to existing evidence questions. #884 aligns oestrogen Learn, the figure and Revise. The transcription-factor Challenge entrance and wider genome scope remain open. Keep the existing #280 scope and the delivered stem-cell, cancer, probe and fingerprint packages in view. Full statement-level and assignment-suitability audit remain open. |
 
 ## Current course route and assignment inventory · 17 December 2026
 
@@ -67,6 +69,12 @@ Challenge destinations rendered in a local browser at 320 CSS pixels without
 a development notice on the route entered or whole-page horizontal overflow.
 External font requests were disabled. This confirms route access and initial
 presentation. It does not verify every question, interaction or objective.
+
+The same entry scan on `48f1698f` found 143 Learn, 143 Revise and 54
+advertised Challenge destinations at 320 CSS pixels. The four additional
+entrances since the baseline are the three muscle links and the Topic 1 water
+Challenge. No development notice or page-wide overflow was recorded for an
+advertised Challenge in that scan.
 
 | Topic | Learn | Revise | Advertised Challenge | Rows linking Independent Practice in Learn or Challenge |
 | --- | ---: | ---: | ---: | ---: |
