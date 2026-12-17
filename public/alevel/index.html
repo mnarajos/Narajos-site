@@ -5114,7 +5114,7 @@ function practicalRoute(number,mode){
 }
 function topicChallengePractical(t,id){
  var practical=practicalFor(t,id);
- return practical&&[5,8,9,10,11].includes(practical[0])?practical[0]:null;
+ return practical&&[5,6,7,8,9,10,11].includes(practical[0])?practical[0]:null;
 }
 function legacyPracticalRoute(hash){
  var topicChallenge=/^challenge-(a[1-8])-([a-z0-9]+)$/.exec(hash);
@@ -8596,6 +8596,7 @@ function setOrigin(h){var m;
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
+ if(hash==="challenge-a5-chromat")hash=practicalRoute(7,"challenge").slice(1);
  var match=/^practical-([237])(?:\?|$)/.exec(hash) || (/^practical-4\?/.test(hash)?[null,"4"]:null);
  var theory=/^theory-a2-osmosis(?:\?|$)/.test(hash);
  if(!match&&!theory)return null;
@@ -8874,7 +8875,7 @@ function suspendedPracticalMatches(saved,hash){
  if(mixedMemoryTeachingReturn(saved,hash))return true;
  var practicalLesson=/^lesson-(a[1-8])-([a-z0-9]+)$/.exec(saved.lesson);
  var challengePractical=practicalLesson&&topicChallengePractical(practicalLesson[1],practicalLesson[2]);
- if(challengePractical&&legacyPracticalRoute(hash)?.number===challengePractical)return true;
+ if(challengePractical&&(legacyPracticalRoute(hash)||osmosisPilotRoute(hash))?.number===challengePractical)return true;
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;

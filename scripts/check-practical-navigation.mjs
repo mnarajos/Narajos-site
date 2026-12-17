@@ -366,6 +366,8 @@ try {
     const routes=page.getByRole('navigation',{name:'Learning routes'});
     for (const [topic,id,number,taskTitle] of [
       ['a3','dissect',5,'Observe and infer'],
+      ['a4','aseptic',6,'Interpret the control'],
+      ['a5','chromat',7,'Compare pigment movement'],
       ['a5','dcpip',8,'Calculate an early rate'],
       ['a5','respiro',9,'Calculate a mean rate index']
     ]) {
@@ -410,6 +412,22 @@ try {
       assert.equal(await input.inputValue(),value);
       if (checked) assert.equal(await feedback.innerText(),message);
     }
+
+    const rp7Lesson=course+'#lesson-a5-chromat';
+    const pigmentQuestion=page.locator('#qf legend').filter({hasText:/Calculate the Rf value of spot [A-D]/});
+    await findQuestion(page,rp7Lesson,pigmentQuestion);
+    const pigmentPrompt=await pigmentQuestion.innerText();
+    const [,spot]=/spot ([A-D])/.exec(pigmentPrompt);
+    const rf={A:'0.95',B:'0.70',C:'0.45',D:'0.30'}[spot];
+    await input.fill(rf);
+    await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+    await page.getByRole('heading',{name:'Compare pigment movement',exact:true}).waitFor();
+    await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await routes.locator('[aria-current="page"]').filter({hasText:'Learn'}).waitFor();
+    await page.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+    await page.waitForURL(rp7Lesson);
+    assert.equal(await pigmentQuestion.innerText(),pigmentPrompt);
+    assert.equal(await input.inputValue(),rf);
     assert.deepEqual(errors,[]);
     await page.close();
   }
