@@ -1945,7 +1945,7 @@ export const moreGcseStepVisuals = {
   'inheritance-cross': {0:genotypeAndPhenotype,2:selectionAndInheritance},
   'chromatography': {0:() => grouped(chromatographyPhases,
     () => photo('black-ink-chromatography', 'Black ink separated on paper', 'The water carries the ink up the paper. The ink is a mixture: its dyes travel different distances, so they separate into coloured bands.')),1:rfDistance,2:gasTests},
-  'latent-heat': {0:storedEnergy,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
+  'latent-heat': {0:heatParticles,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
   'parallel-circuits': {2:parallelAndSeries},
   'reaction-profiles': {0:activationBarrier,2:temperatureAndDirection},
   'mass-conservation': {2:concentrationExample},
