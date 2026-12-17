@@ -77,7 +77,7 @@ Worked examples expose decisions and reasoning, not only the result. Do not add 
 | **Show answer** | Reveals the correct answer with its explanation. It becomes available 10 seconds after Hint is opened, without a visible countdown. Where questions come one at a time and can return later in the set (Revise and Challenge), a multiple-choice question also needs two wrong attempts first, and a question whose answer was shown comes back later. On a one-page Learn lesson it needs Hint and the wait only; a Learn question with no hint offers it after a wrong answer. It does not claim the response has been marked. Targeted teaching remains immediately available. There is no separate answer-reveal control. This standard calls the control "Help" elsewhere. KS3 uses the label **Show answer**; other courses keep the earlier label **Help** until their language audit, then adopt **Show answer**. |
 | **Show an example** | Opens a worked example or analogous step; it does not submit or mark the response. Used for optional analogous support in Revise/Challenge. Essential Learn modelling is open; omit a duplicate reveal when that example is already visible. |
 | **Check** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
-| **Review answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. |
+| **Review answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. Where the answer is written, follow [Marking points and model answers](#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026). |
 | **Reteach** | The student-facing label for the targeted teaching action. Keep it quietly available from the start, including before an attempt, and offer it after Help or when a response suggests an explanation may help. Open the relevant Learn explanation, preserving the question, response and context, with a clear return to the same question. If Learn is in development, provide a usable relevant explanation or existing teaching instead; the development state is not teaching. One access point may serve these purposes; do not duplicate it. |
 | **Try again** | Lets the learner revise or retry the current response; it does not silently erase it. In Learn a wrong answer gets Try again only, and the question is not asked again later. In Revise a wrong multiple-choice answer gets Try again with the correct option kept hidden, and the question is still asked again at the end of the lesson. Other Revise question types (matching, ordering, labelling, gaps, calculations and written answers) show the answer after a wrong attempt, and the question returns at the end (decided 12 December 2026). |
 | **Back** | Returns to the previous task with its response and feedback restored. Offer Try again separately when applicable; returning does not erase the response by default. |
@@ -267,3 +267,32 @@ to reuse a supplementary set.
 - Year 9 to 11 Learn lessons have no "Start here" line. A lesson that builds on another starts with a prior-learning check question, not a "Revisit an earlier idea" disclosure.
 - Every Year 9 to 11 lesson ends with Revise, Previous and Next buttons, where there is a previous or next lesson in the same topic.
 - On a question card, Hint is on the left and Reteach is on the same line, aligned right.
+
+### Marking points and model answers for written self-review (decided 17 December 2026)
+
+Status: owner decision, 17 December 2026. **Agreed requirement** for every "Review answer" in A-level Independent Practice. **Guidance** wherever else a learner writes an answer that the site does not mark. The aim is that a student can mark their own answer quickly and correctly, as a teacher would with a mark scheme, without having to hunt through a paragraph.
+
+Where it applies: any written answer the site does not mark. Where the site checks the answer itself, use Check, not this pattern.
+
+**Marking points ("Mark your answer")**
+
+- Show the marking points first, each with a tick box. The student ticks the points they made and the page reports the count ("You ticked 3 of 5"). State that this is the student's own review; the site has not marked the writing.
+- Write each point as a real mark scheme does: a short phrase, not a sentence. Use "/" between acceptable alternatives, brackets for words that are not required, **AND** where two things are both needed for the point, and underline a word that must be present. For example: "A measurement (e.g. less insulin secreted) AND an explanation"; "Table gives group means, not data on individuals".
+- For an open question with many creditable answers, give the requirement and a small "e.g." example, not a single fixed answer.
+- When a question asks for more than one thing, group the points under a short heading for each part (for example "Calculation" and "Interpretation"), so the student can see which part each point belongs to. Write "any two" in the heading when only some of the listed points are needed.
+- One creditable idea per point. Do not put a "Look for:" or "Check:" sentence above the points; the points are the criteria.
+- Use the wording of the specification and of AQA mark schemes for the same idea. Different correct wording by the student still counts, and the instruction beside the points says so.
+
+**Model answer**
+
+- The model answer follows the points, labelled "Model answer", in the purple model-answer panel so that it is clearly a model and not teaching text or feedback.
+- Write it as bullet points, one step of reasoning per bullet, in the order a good answer would give them. Bullet points are encouraged in students' own answers too.
+- Put each marking point in **bold** where it appears in the model, and underline the crucial word or qualifier (for example <u>not</u>, <u>net</u>, a unit or a direction).
+- Set out any calculation as working, as a student should write it: what is being calculated, one step per line, the substitution shown, and the final answer in bold with its unit. Do not write a calculation as one line of prose.
+- Keep the science of the model complete. Shorter sentences are the aim; missing causal steps, units or limits of the evidence are not.
+
+**Limits**
+
+- A count of ticks is not a mark or a grade and is never described as one.
+- Younger year groups use the same idea in a lighter form: tick points in plain sentences after "Compare your answer" or "Show model answer" (Key Stage 3 plenary and "Try it yourself", Years 9 to 11 Learn written tasks). The mark-scheme shorthand and the purple set-out model answer have been agreed for A-level only.
+- Implementation and the list of converted pages are recorded in [big-picture-questions-ks3.md](big-picture-questions-ks3.md); this section is the rule.
