@@ -284,7 +284,7 @@ function mechanismStage(stage) {
   const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
   const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
   if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
-    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${enzymeLabel}`);
   if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
     ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
   if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
@@ -303,7 +303,7 @@ export const enzymeMechanism = () => steps("The four stages of the lock and key 
 export function enzymeSpecific() {
   const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
     ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
-    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+    ${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
   return picture("A substrate with a different shape",
     diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
     "Its shape is not complementary to the active site, so it cannot bind.");
