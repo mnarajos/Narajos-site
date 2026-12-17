@@ -23,6 +23,10 @@ await checkTopic({
       await quietLearn.press('Enter');
       await p.waitForURL('**/#catchup-a8-cancer');
       await back();
+    }, async () => {
+      await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:'Distinguish growth from invasion'}).waitFor();
+      await back();
     }]
   });
   assert.match(await p.locator('#fb').innerText(),/correct/i);
@@ -92,5 +96,20 @@ await checkTopic({
   await beeAnswer.press('Space');
   await p.locator('#act').press('Enter');
   assert.match(await p.locator('#fb').innerText(),/does not mean individual bees have identical genomes/i);
+
+  await p.goto(course + '#catchup-a8-cancer');
+  await p.getByText(/Growth rates vary\. A rapidly growing mass alone does not show invasion/).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+  await p.getByRole('heading',{name:'Distinguish growth from invasion'}).waitFor();
+  const cancerDraft = p.locator('#osmosis-answer');
+  await cancerDraft.fill('B invaded neighboring tissue.');
+  await p.reload();
+  await cancerDraft.waitFor();
+  assert.equal(await cancerDraft.inputValue(),'B invaded neighboring tissue.');
+  await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+  assert.match(await p.locator('.osm-feedback').innerText(),/stronger evidence of malignancy/);
+  await p.getByRole('link',{name:'Continue: Connect expression to cell division'}).press('Enter');
+  await p.getByRole('heading',{name:'Connect expression to cell division'}).waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 
 });
