@@ -340,6 +340,7 @@ const focusedLessons={
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
   "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
  ]},
+ "f170/3.2.1.trace":{area:"a3",section:"3.2.1",title:"How do you read a nerve impulse trace?",practice:"3.2.1",lines:["Follow the voltage at one point on an axon over time."]},
  "f171/1.2.1.hodgkin":{area:"a1",title:"Hodgkin lymphoma and lymph nodes",practice:"f171-hodgkin-mechanism-transfer",lines:[
   "Hodgkin lymphoma is a cancer of lymphatic tissue. Affected nodes may enlarge as tumour tissue and surrounding inflammatory cells accumulate.",
   "The effects depend on the sites involved. A swollen node or a report of night sweats alone cannot establish the diagnosis."
