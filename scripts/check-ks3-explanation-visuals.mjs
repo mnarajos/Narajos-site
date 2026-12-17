@@ -2,7 +2,7 @@
 // not establish that a figure explains every fact or that it is scientifically correct.
 import assert from "node:assert/strict";
 import {ks3ExplanationVisuals} from "../public/assets/ks3-step-visuals.js";
-import {year9OpeningSupplement, maintainedGradient, smallerAirSpaces} from "../public/assets/school-catchup-visuals.js";
+import {year9OpeningSupplement, maintainedGradient, alveoliSurface} from "../public/assets/school-catchup-visuals.js";
 import {year9} from "../public/assets/school-catchup-year9.js";
 import {curriculum, motionLessons} from "../public/assets/ks3-lessons.js";
 import {ks3Scaffolds, withKS3Scaffolds} from "../public/assets/school-catchup-ks3-scaffolds.js";
@@ -31,7 +31,7 @@ for(const [id,figures] of Object.entries(ks3ExplanationVisuals)) for(const [inde
   checkFigure(render(), `${id}/${index}`); explanationCount++;
 }
 checkFigure(year9OpeningSupplement("energy-transfer"), "Year 9 energy-transfer opening");
-for(const [name, render] of Object.entries({maintainedGradient, smallerAirSpaces})) checkFigure(render(), `Year 9 gas-exchange ${name}`);
+for(const [name, render] of Object.entries({maintainedGradient, alveoliSurface})) checkFigure(render(), `Year 9 gas-exchange ${name}`);
 assert.equal(year9OpeningSupplement("unknown"),null);
 assert.equal(year9OpeningSupplement("gas-exchange"),null);
 let workedCount=0;
