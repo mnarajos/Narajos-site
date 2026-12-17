@@ -18,7 +18,7 @@ for (const [id, lesson] of Object.entries(all)) {
   const texts = [["notice", lesson.notice], ["idea", lesson.idea], ["hook", lesson.hook]];
   lesson.steps.forEach((step, i) => {
     texts.push([`step${i + 1} prompt`, step.prompt], [`step${i + 1} reasoning`, step.reasoning]);
-    if (step.teach) texts.push([`step${i + 1} teach`, step.teach[1]]);
+    if (step.teach) texts.push([`step${i + 1} teach`, step.teach[1].replaceAll("**", "")]);
     if (!native.has(id) && !seniorHints[id]?.steps?.[i]) issues.push(`step${i + 1} has no question-specific hint`);
   });
   texts.push(["retry prompt", lesson.retry.prompt]);

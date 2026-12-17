@@ -263,7 +263,7 @@ to reuse a supplementary set.
 ### Key idea and key points (decided 16 December 2026)
 
 - The key idea is one line that begins **Key idea:** (bold, with a colon) followed by the most important concept of the lesson. It is not a heading.
-- Anything a student must understand and think about carefully is written in bold and underlined, as a textbook does (class `key-point`). Use it sparingly, a few times a lesson. Glossary term links keep their own dotted style and are not key points.
+- Anything a student must understand and think about carefully is written in bold and underlined, as a textbook does (class `key-point`). Use it sparingly, a few times a lesson. Glossary term links keep their own dotted style and are not key points. Mark a short phrase, not a whole sentence. In Year 9 to 11 lesson data, put `**` on each side of the phrase in the teaching text; the page shows it as a `key-point`. Applied first to the eleven Year 9 lessons in `school-catchup-year9.js` (one or two phrases each, 16 December 2026); other lessons are not yet marked.
 - Year 9 to 11 Learn lessons have no "Start here" line. A lesson that builds on another starts with a prior-learning check question, not a "Revisit an earlier idea" disclosure.
 - Every Year 9 to 11 lesson ends with Revise, Previous and Next buttons, where there is a previous or next lesson in the same topic.
 - On a question card, Hint is on the left and Reteach is on the same line, aligned right.
