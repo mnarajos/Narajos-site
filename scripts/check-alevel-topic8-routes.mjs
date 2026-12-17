@@ -8,6 +8,24 @@ await checkTopic({
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],
     ['#practice-pct',/percentage change/i], ['#exam-regulation',/Regulate gene expression/i]]
 }, async (p,course) => {
+  await p.goto(course+'#catchup-a8-genome');
+  await p.getByText(/DNA sequence gives its protein-coding potential/).waitFor();
+  await p.getByText(/Liver and muscle cells in the same person generally share a genome/).waitFor();
+  const genomePair=p.locator('#qf .ptile').filter({hasText:'All the genetic material in a cell'});
+  await findQuestion(p,course+'#lesson-a8-genome',genomePair);
+  const meanings=[
+    ['Genome','All the genetic material in a cell'],
+    ['Proteome','The full range of proteins that a cell can produce'],
+    ['Genotype','The genetic constitution of an organism'],
+    ['Phenotype','The expression of the genotype and its interaction with the environment']
+  ];
+  for (const [term,meaning] of meanings) {
+    await p.locator('#pl').getByRole('button',{name:term,exact:true}).press('Space');
+    await p.locator('#pr').getByRole('button',{name:meaning,exact:true}).press('Space');
+  }
+  await p.locator('#fb.good').waitFor();
+  assert.match(await p.locator('#fb').innerText(),/genes and other DNA/);
+
   const reteach = p.locator('#qf a:not([data-fallback])[href="#catchup-a8-epigen"]');
   const option = p.getByText('One with tumour suppressor genes silenced by methylation',{exact:true}).locator('..').locator('input');
   await findQuestion(p,course + '#lesson-a8-cancer',option);

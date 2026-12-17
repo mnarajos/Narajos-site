@@ -1479,3 +1479,19 @@ of gene expression in fictional samples.
 Scientific reference: [NCI, What Is Cancer?](https://www.cancer.gov/about-cancer/understanding/what-is-cancer),
 sections on invasion and types of genes involved in cancer. All sample
 observations are fictional and support interpretation rather than diagnosis.
+
+### Genome and proteome wording · 17 December 2026
+
+**AQA §§3.4.2, 3.8.3.** Topic 4 RNA and Topic 8 genome-project lessons, their
+matching feedback, the Topic 8 flashcard and both take-home summaries now
+include non-coding DNA in the definition of a genome. The genome-project bank
+distinguishes candidate protein sequences from the proteins present in a
+particular cell or condition. The typical-bacterium comparison specifies
+spliceosomal introns and recognises bacterial gene regulation. Both existing
+genome figures and the separate teaching sequences remain available.
+
+Evidence: [AQA gene-expression specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
+and the [NHGRI genome definition](https://www.genome.gov/genetics-glossary/Genome).
+The Topic 8 route regression now checks the corrected Learn wording, accepts
+the four intended pairings in the checked question and displays the new
+genome feedback. No new Challenge or assignment coverage is claimed.
