@@ -2,9 +2,9 @@
   "use strict";
 
   const core = `<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>`;
-  const pressure = `<p>In a plant cell, pressure potential can contribute to the cell's total water potential. For a simple model, total water potential = solute potential + pressure potential.</p><p>For example, if solute potential is −700 kPa and pressure potential is +200 kPa, total water potential is −500 kPa. Compare this total with the surrounding solution, not with the solute term alone.</p>`;
   const compareFigure = window.ALevelGuidedFigures?.render("osmosis", 0) || "";
   const movementFigure = window.ALevelGuidedFigures?.render("osmosis", 1) || "";
+  const osmosisRP3Table = `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated potato results"><table><caption>Simulated results: percentage change in mass of potato cylinders after 24 hours</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Change in mass / %</th></tr></thead><tbody><tr><th scope="row">0.0</th><td>+12</td></tr><tr><th scope="row">0.2</th><td>+5</td></tr><tr><th scope="row">0.4</th><td>−2</td></tr><tr><th scope="row">0.6</th><td>−8</td></tr></tbody></table></div>`;
   const tasks = {
     "learn-compare": {
       route: "learn", title: "Compare water potentials", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea and worked example</p>${core}<p>For example, −200 kPa is higher than −600 kPa because −200 is closer to zero.</p></div>${compareFigure}</div>`,
@@ -56,31 +56,82 @@
       prompt: "Explain the initial water movement and how it relates to the change in mass. Write your explanation, then review it against the criteria.", kind: "written",
       hints: ["Compare the initial water potentials, name the membrane and link net movement to mass."],
       criteria: "Identify the solution as having the higher initial water potential; describe net movement into cells across partially permeable membranes by osmosis; link water uptake to increased mass.",
-      model: "The solution initially has the higher water potential. Water moves net into cells across partially permeable membranes by osmosis, increasing the tissue's mass.", next: "challenge-total"
+      model: "The solution initially has the higher water potential. Water moves net into cells across partially permeable membranes by osmosis, increasing the tissue's mass.", next: "challenge-highest"
     },
-    "challenge-total": {
-      route: "challenge", title: "Combine water-potential components", intro: `<p>For this model of a plant cell, total water potential = solute potential + pressure potential. Solute potential is −900 kPa and pressure potential is +250 kPa.</p>`,
-      prompt: "Calculate the cell's total water potential. Enter a signed number in kPa.", kind: "number", signed: true, answer: -650, tolerance: 0.01,
-      hints: ["Add the signed solute and pressure terms; the pressure term is positive."],
-      correct: "Correct. −900 + 250 = −650 kPa. This is the total water potential to compare with the solution.",
-      retry: "Add the positive pressure term to the negative solute term and retain the sign.",
-      model: "Total water potential is −900 + 250 = −650 kPa.", next: "challenge-predict"
+    "challenge-highest": {
+      route: "challenge", title: "Which is highest?",
+      intro: `<p>Three solutions are kept at atmospheric pressure.</p><div class="osm-table-wrap" tabindex="0" role="region" aria-label="Water potentials of three solutions"><table><caption>Water potential of three solutions</caption><thead><tr><th scope="col">Solution</th><th scope="col">Water potential / kPa</th></tr></thead><tbody><tr><th scope="row">Pure water</th><td>0</td></tr><tr><th scope="row">0.2 mol dm⁻³ sucrose</th><td>−540</td></tr><tr><th scope="row">0.5 mol dm⁻³ sucrose</th><td>−1450</td></tr></tbody></table></div>`,
+      prompt: "Which solution has the highest water potential?", kind: "choice",
+      choices: [["water", "Pure water"], ["low", "0.2 mol dm⁻³ sucrose"], ["high", "0.5 mol dm⁻³ sucrose"], ["same", "They are all the same"]], answer: "water",
+      hints: ["Of two negative numbers, the one closer to zero is higher."],
+      correct: "Pure water has the highest possible water potential, 0 kPa. Adding solute makes it more negative.", retry: "−1450 is lower than −540: it is further below zero.",
+      model: "Pure water (0 kPa).", next: "challenge-blood"
     },
-    "challenge-predict": {
-      route: "challenge", title: "Apply the total potential", intro: `<p>A plant cell has solute potential −900 kPa and pressure potential +250 kPa. In this model, total water potential is their sum. The surrounding solution is initially at −700 kPa.</p>`,
-      prompt: "What is the initial net direction of water movement?", kind: "choice",
-      choices: [["out", "Out of the cell into the solution"], ["in", "Into the cell from the solution"], ["none", "There is no net movement"]], answer: "out",
-      hints: ["Calculate the cell's total water potential before comparing it with the solution."],
-      correct: "Correct. The cell's total is −650 kPa, higher than the solution's −700 kPa, so water initially moves net out. Potentials can change as the cell loses water.",
-      retry: "Add the cell's two components first. Compare that total, including its sign, with −700 kPa.",
-      model: "The cell's total is −900 + 250 = −650 kPa. This is higher than −700 kPa, so water initially moves net out into the solution.", next: null
+    "challenge-blood": {
+      route: "challenge", title: "Red blood cells in water",
+      intro: `<p>Red blood cells are placed in pure water. After a few minutes many of them have burst.</p>`,
+      prompt: "Which explanation is correct?", kind: "choice",
+      choices: [["osmosis", "Water entered by osmosis, from a higher water potential outside to a lower water potential inside, and there is no cell wall"], ["active", "Water was actively transported into the cells"], ["solute", "Solutes moved into the cells by osmosis"], ["out", "Water left the cells by osmosis, so they collapsed"]], answer: "osmosis",
+      hints: ["Compare the water potential of pure water with that of the cytoplasm."],
+      correct: "Water moved by osmosis from the higher water potential outside to the lower water potential inside. Animal cells have no cell wall, so they swell and burst.", retry: "Osmosis is the movement of water, not solutes, and it is passive.",
+      model: "Water entered by osmosis from higher to lower water potential; with no cell wall, the cells burst.", next: "challenge-drip"
+    },
+    "challenge-drip": {
+      route: "challenge", title: "A hospital drip",
+      intro: `<p>A patient who cannot drink is given a drip of 0.9% sodium chloride solution into a vein, not pure water.</p>`,
+      prompt: "Why is 0.9% sodium chloride used?", kind: "choice",
+      choices: [["equal", "It has the same water potential as blood plasma, so there is no net movement of water into or out of blood cells"], ["higher", "It has a higher water potential than blood, so water enters the cells"], ["salt", "The cells need sodium ions to carry out osmosis"], ["energy", "It provides energy for the cells"]], answer: "equal",
+      hints: ["What would pure water do to red blood cells?"],
+      correct: "With the same water potential as plasma, there is no net movement of water by osmosis, so blood cells neither swell and burst nor shrink.", retry: "Pure water has a higher water potential than blood and would make cells burst.",
+      model: "It has the same water potential as plasma, so there is no net water movement.", next: "challenge-percent"
+    },
+    "challenge-percent": {
+      route: "challenge", title: "Percentage change in mass",
+      intro: `<p>In required practical 3, a potato cylinder of mass 2.50 g was left in 0.6 mol dm⁻³ sucrose solution. Its final mass was 2.30 g.</p>`,
+      prompt: "Calculate the percentage change in mass. Enter a signed number.", unitLabel: "%", kind: "number", signed: true, answer: -8, tolerance: 0.05,
+      hints: ["(final − initial) ÷ initial × 100. A loss is negative."],
+      correct: "(2.30 − 2.50) ÷ 2.50 × 100 = −8.0%.", retry: "Subtract the initial mass from the final mass first; a loss gives a negative value.",
+      model: "−8.0%.", next: "challenge-curve"
+    },
+    "challenge-curve": {
+      route: "challenge", title: "Find the no-change point",
+      intro: osmosisRP3Table,
+      prompt: "Assume the change is linear between 0.2 and 0.4 mol dm⁻³. Estimate the sucrose concentration that would give no change in mass. Give your answer to two decimal places.", unitLabel: "mol dm⁻³", kind: "number", answer: 0.34, tolerance: 0.005,
+      hints: ["Between 0.2 and 0.4 the change falls by 7 percentage points. How far along must it go to fall by 5?"],
+      correct: "0.2 + 0.2 × 5 ÷ 7 = 0.34 mol dm⁻³.", retry: "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
+      model: "0.34 mol dm⁻³ (0.2 + 0.2 × 5/7).", next: "challenge-explain"
+    },
+    "challenge-explain": {
+      route: "challenge", title: "Explain the results",
+      intro: osmosisRP3Table,
+      prompt: "Explain why the potato gained mass in pure water but lost mass in 0.6 mol dm⁻³ sucrose. (3 marks)", kind: "written",
+      hints: ["Compare the water potential of the potato cells with each solution."],
+      criteria: "<p>Mark points:</p><ul><li>In pure water, the water potential outside is higher than inside the potato cells, so water enters by osmosis and mass increases.</li><li>In 0.6 mol dm⁻³ sucrose, the water potential outside is lower than inside the cells, so water leaves by osmosis and mass decreases.</li><li>Osmosis is across a partially permeable (cell-surface) membrane.</li></ul>",
+      model: "In pure water the water potential outside is higher than in the potato cells, so water enters by osmosis across the partially permeable membrane and mass increases. In 0.6 mol dm⁻³ sucrose the water potential outside is lower, so water leaves by osmosis and mass decreases.", next: "challenge-blot"
+    },
+    "challenge-blot": {
+      route: "challenge", title: "Before weighing",
+      intro: `<p>After removing each cylinder from its solution, the student blotted it gently with paper towel before weighing.</p>`,
+      prompt: "Why?", kind: "choice",
+      choices: [["surface", "To remove solution from the surface, so the mass only reflects water gained or lost by the tissue"], ["dry", "To dry out the tissue so all cylinders have the same water content"], ["sugar", "To remove sucrose that had entered the cells"], ["stop", "To stop osmosis by sealing the surface"]], answer: "surface",
+      hints: ["What would liquid on the outside add to the mass?"],
+      correct: "Surface liquid would add mass that is not water taken up by the tissue, so blotting the same way each time makes the results valid.", retry: "Blotting removes liquid on the outside only.",
+      model: "To remove surface solution so the mass reflects water gained or lost by the tissue.", next: "challenge-evaluate"
+    },
+    "challenge-evaluate": {
+      route: "challenge", title: "Evaluate the conclusion",
+      intro: `${osmosisRP3Table}<p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>`,
+      prompt: "Evaluate this conclusion. (3 marks)", kind: "written",
+      hints: ["How was 0.34 found? How many concentrations and repeats were there?"],
+      criteria: "<p>Mark points:</p><ul><li>For: 0.34 is where the line crosses 0% change, where there is no net water movement, so the water potentials are equal.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so it is hard to judge reliability.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
+      model: "The 0% point is where there is no net movement of water, so the water potentials are equal; that fits 0.34 mol dm⁻³. But the value assumes a straight line between 0.2 and 0.4, with no concentrations tested in between, and there is one cylinder per concentration, so the estimate is uncertain. It may apply only to this potato, and the results are simulated.", next: null
     }
   };
-  const previousTask = { "learn-movement": "learn-compare", "learn-cells": "learn-movement", "learn-apply": "learn-cells", "revise-explain": "revise-direction", "challenge-predict": "challenge-total" };
+  const previousTask = { "learn-movement": "learn-compare", "learn-cells": "learn-movement", "learn-apply": "learn-cells", "revise-explain": "revise-direction", "challenge-blood": "challenge-highest", "challenge-drip": "challenge-blood", "challenge-percent": "challenge-drip", "challenge-curve": "challenge-percent", "challenge-explain": "challenge-curve", "challenge-blot": "challenge-explain", "challenge-evaluate": "challenge-blot" };
   const routeInfo = {
     learn: { title: "Learn", description: "Build understanding of osmosis and water potential.", first: "learn-compare" },
     revise: { title: "Revise", description: "Retrieve and apply water-potential reasoning.", first: "revise-direction" },
-    challenge: { title: "Challenge", description: "Apply water-potential components to a new situation.", first: "challenge-total" }
+    challenge: { title: "Challenge", description: "Apply this lesson to unfamiliar contexts and data.", first: "challenge-highest" }
   };
   window.OsmosisTheoryPilot = window.NarajosLearningPilot.create({
     practicalId: "theory-a2-osmosis", pageHeadingId: "osmosis-theory-heading", topicHref: "#topic-a2", storagePrefix: "narajos.osmosis-theory.pilot.v1.",
@@ -89,9 +140,9 @@
     hintTerms: { "learn-compare": ["water-potential", "water potential"] },
     wordHelpTargets: { "learn-compare": ["water-potential"], "learn-movement": ["osmosis", "water-potential"], "learn-apply": ["osmosis", "water-potential"] },
     incidentalTerms: ["osmosis", "water-potential", "solute", "turgor-pressure"],
-    targetedTeaching: route => route === "challenge" ? pressure + core : core,
-    targetedTeachingTitle: route => route === "challenge" ? "Revisit water-potential components" : "Revisit water potential and osmosis",
-    invalidNumberMessage: () => "Enter a signed number in kPa, without a unit or % sign.",
-    reteachTarget: (id, route) => route === "challenge" ? "learn-cells" : id === "learn-compare" ? "learn-compare" : "learn-movement"
+    targetedTeaching: () => core,
+    targetedTeachingTitle: () => "Revisit water potential and osmosis",
+    invalidNumberMessage: id => id === "challenge-curve" ? "Enter a number in mol dm⁻³, without a unit." : "Enter a signed number, without a unit or % sign.",
+    reteachTarget: (id, route) => route === "challenge" ? "learn-movement" : id === "learn-compare" ? "learn-compare" : "learn-movement"
   });
 })();
