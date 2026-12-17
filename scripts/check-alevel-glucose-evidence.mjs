@@ -49,6 +49,7 @@ try{for(const width of [320,1280]){
  assert.equal(((+numbers[0][1][1]-+numbers[0][2][1])/+numbers[0][1][1]*100).toFixed(1),'37.5');assert.equal(((+numbers[0][1][2]-+numbers[0][2][2])/+numbers[0][1][2]*100).toFixed(1),'14.3');
  const slope=(+numbers[2][2][1])/(+numbers[2][2][0]);assert.equal(slope,0.08);assert(Math.abs(0.28/slope-3.5)<1e-10);assert.equal(Math.round(0.28/slope*4),14);
  for(let n=1;n<=9;n++){await p.locator(`#question-${n} summary`).press('Enter');assert(await p.locator(`#question-${n} details`).getAttribute('open')!==null);}
+ assert.equal(await p.locator('.model-points-check').count(),9,'each answer has model points to tick');await p.locator('#question-4 .model-points-check input').first().check();assert.match(await p.locator('#question-4 .model-points-result').innerText(),/You ticked 1 of 5 points.*site has not marked/);await p.locator('#question-4 .model-points-check input').first().uncheck();
  assert.match(await p.locator('#question-5 details').innerText(),/does not|not established/);assert.match(await p.locator('#question-8 details').innerText(),/method,.*standards|own standards/);
  await audit(p,'main');await p.screenshot({path:`/tmp/glucose-assignment-${width}.png`,fullPage:true});
  assert.deepEqual(errors,[]);await p.close();

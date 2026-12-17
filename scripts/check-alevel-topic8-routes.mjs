@@ -23,6 +23,10 @@ await checkTopic({
       await quietLearn.press('Enter');
       await p.waitForURL('**/#catchup-a8-cancer');
       await back();
+    }, async () => {
+      await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:'Distinguish growth from invasion'}).waitFor();
+      await back();
     }]
   });
   assert.match(await p.locator('#fb').innerText(),/correct/i);
@@ -56,6 +60,29 @@ await checkTopic({
   assert.equal(await p.locator('#qf a:not([data-fallback])[href^="#catchup-"]').count(),0);
   assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a8-stemcells');
 
+  await p.goto(course + '#catchup-a8-stemcells');
+  await p.getByText(/mRNA is translated into polypeptides/).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+  await p.getByRole('heading',{name:'Explain the new protein'}).waitFor();
+  const draft = p.locator('#osmosis-answer');
+  await draft.fill('The same gene can be expressed differently.');
+  await p.reload();
+  await draft.waitFor();
+  assert.equal(await draft.inputValue(),'The same gene can be expressed differently.');
+  await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+  assert.match(await p.locator('.osm-feedback').innerText(),/transcription of the gene/);
+  await p.getByRole('link',{name:'Continue: Use two kinds of evidence'}).press('Enter');
+  await p.getByRole('heading',{name:'Use two kinds of evidence'}).waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
+  await p.goto(course+'independent-practice/stem-cell-evidence/');
+  await p.getByRole('heading',{name:'Evidence of cell specialisation'}).waitFor();
+  const answer = p.getByText(/48 ÷ 80 =|48 ÷ 80 × 100 = 60%/);
+  assert.equal(await answer.isVisible(),false);
+  await p.getByLabel('Review answer to question 1').press('Enter');
+  assert.match(await answer.innerText(),/45%/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
   // The bee passage is a teaching model, not a claim that a real colony has
   // one genome or that the simulated result establishes causation.
   const beeQuestion = p.locator('#qf legend').filter({hasText:'queens and workers share many genes'});
@@ -69,5 +96,20 @@ await checkTopic({
   await beeAnswer.press('Space');
   await p.locator('#act').press('Enter');
   assert.match(await p.locator('#fb').innerText(),/does not mean individual bees have identical genomes/i);
+
+  await p.goto(course + '#catchup-a8-cancer');
+  await p.getByText(/Growth rates vary\. A rapidly growing mass alone does not show invasion/).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+  await p.getByRole('heading',{name:'Distinguish growth from invasion'}).waitFor();
+  const cancerDraft = p.locator('#osmosis-answer');
+  await cancerDraft.fill('B invaded neighboring tissue.');
+  await p.reload();
+  await cancerDraft.waitFor();
+  assert.equal(await cancerDraft.inputValue(),'B invaded neighboring tissue.');
+  await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+  assert.match(await p.locator('.osm-feedback').innerText(),/stronger evidence of malignancy/);
+  await p.getByRole('link',{name:'Continue: Connect expression to cell division'}).press('Enter');
+  await p.getByRole('heading',{name:'Connect expression to cell division'}).waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 
 });

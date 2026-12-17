@@ -6,6 +6,94 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Production and practical access checkpoint · 17 December 2026
+
+Baseline for this checkpoint: main `b4edda51`. The eight-topic programme is
+active. Use this release record alongside the earlier objective entries.
+
+| Work | Release and representative evidence |
+| --- | --- |
+| Workbook changes | #836 merged as `2163789b`. Verified live GCSE Challenge and Foundation return, F171 scoped flashcards and completion return, and the F170 organelles and A-level dihybrid summary placement at 320/1280 CSS pixels. |
+| Flytrap passage and range audit | #852 merged as `692b8871`. The live passage contains the revised snap-buckling explanation and retains the timing and summation context at both widths. The final hosted hint suite passed. |
+| Stem-cell differentiation | #853 merged as `ff873a1d`. The performance retry passed on the reviewed head after a baseline navigation timeout. Live Learn wording, direct written Challenge review and assignment review passed at both widths. |
+| Cancer evidence | #858 merged as `4cd65e09b`. Live Learn and Challenge verified with written review at both widths. Scoped axe check passed on the Challenge task. |
+| Workbook guidance | #832 merged as `d90bc30f`. The canonical teaching standard and checklist on main cover supplied notes, active recall, answer cues and scoped flashcard returns. |
+| Other A-level releases | Live xylem/phloem (#844), selection/speciation (#846) and osmosis (#848) Challenge entrances opened their intended tasks at both widths. The osmosis interpolation accepted 0.34 mol dm⁻³. #859 qualified the inference, merged as `b4edda51` and passed live keyboard and written feedback checks at both widths. |
+
+**Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
+to RP12 against production at 390 CSS pixels. All 36 URLs returned their
+practical or its maintained question sequence. RP1, RP8, RP9, RP10 and RP12
+still displayed a development notice for Challenge. The scan establishes access
+and availability. It does not assess the scope of linked Apply activities or
+the educational adequacy of each teaching route. Follow-up Learn checks on RP1
+and RP7 found no persistent whole-page horizontal overflow at 320/390 after
+fonts loaded.
+
+1. **RP12 access first.** The theory lesson already has a maintained transect
+   evidence Challenge and separate book-work. Check which tasks match the
+   practical objectives and connect them from the practical entrance with a
+   meaningful return. Keep both simulations and the existing Revise set.
+2. **RP8 and RP9.** Map existing simulation Apply and Topic 5 data questions to
+   the practical variables, measurements and controls. Identify any missing
+   uncertainty or transfer tasks before authoring.
+3. **RP1 and RP10.** Inspect the available simulation practice in context. The
+   enzyme-inhibition package and animal-behaviour theory each cover related
+   objectives. Practical coverage needs its own evidence.
+
+**Still open:** #703 integrates direct access to six existing muscle-model
+Challenge tasks. #862 adds the locally verified receptor and heart-rate evidence
+sequences and assignment. The remaining objective audit includes Independent
+Practice suitability, practical Challenge mapping and Topic 8 regulation and
+genome work beyond the delivered stem-cell, cancer, probe and fingerprint
+packages. Production checks used viewport emulation and bypassed the execution
+proxy certificate error. Learner outcomes and hands-on practical competence
+were not measured.
+
+## Topics 1–8 resumption · 17 December 2026
+
+Baseline `9ba5eaa3`. The new programme includes Topic 8 and supersedes the
+historical pause below. The original coverage rationale and release records
+remain evidence for their own baselines. The following checks are representative
+route checks against this checkout, with desktop and 320 CSS pixel viewports.
+They confirm that these maintained Learn, Challenge and Independent Practice entries
+render without whole-page horizontal overflow. They do not establish that every
+task or specification statement has been checked, or measure learning outcomes
+or assignment duration.
+
+| Topic | Representative existing provision to preserve | Next decision |
+| --- | --- | --- |
+| 1 | Replication Challenge and `replication-evidence/` assignment are on main (#306). Polymer and enzyme evidence packages also exist. | Sample other molecular objectives against their teaching and independent work. Check active hints and figure work before editing. |
+| 2 | Fractionation Challenge and assignment render. Topic 2 now also has separate T-cell, B-cell and vaccine Challenges (#838); microscopy identification and antibody labelling have newer releases (#827, #842). | Reconcile the pending osmosis refinement #848 against the live staged theory and RP3 resources. |
+| 3 | Lipid absorption Challenge and book-work render. RP5 session evidence is already recorded. | Review #844's xylem and phloem Challenges against existing plant transport material and diagnose its hint check before release. |
+| 4 | Biodiversity Challenge and diversity assignment render. Individual gene-expression Challenges are now on main (#840). | Inspect remaining genetics and sampling transfer before proposing more tasks. |
+| 5 | Productivity Challenge and farming assignment render (#303). New photosynthesis and oxidative phosphorylation entrances are on main (#841). | Check stage-to-stage chemistry explanations and RP7–RP9 application against those updated destinations. |
+| 6 | ADH Challenge and assignment render. Neural (#310) and auxin (#311) packages are already integrated. | Preserve those packages. Review #703 for direct muscle access and sample cardiac and Pacinian evidence against existing tasks. |
+| 7 | Variation and selection reaches the population evidence Challenge and assignment (#305); #312 provides a separate transect assignment. | Review #846 against that existing material to identify the distinct benefit of its lesson-specific entrants. Its performance check failed on the inspected head. |
+| 8 | Fingerprinting (#278) and probe screening (#248) Challenge and assignments render. Existing regulation practice and its figures warrant a separate walkthrough. | Stem-cell and cancer Learn render at both widths. Their direct Challenge routes show development notices. Compare the core Revise tasks with the broader regulation activity before assigning priority or writing new work. #280 is an existing draft; avoid duplicating it. |
+
+Shared checks: the hosted logs identify three distinct failures. #836's
+Chromium interaction test waited for the former F171 flashcard return label.
+The assertion was updated on #836 and final CI is pending. #844's biochemical
+choice-hint check failed a correct-feedback assertion; the choice, format and
+numeric scripts passed locally on its failing head. #852's initial-rate retry
+test captured a mismatched first hint. Its test now waits for the actual Hint
+control to become enabled after advancing the clock, then checks the same
+authored hint, draft and retry result. The full focused suite passed locally.
+The separate local shared-browser run timed out waiting for the zoom extension
+service worker. This is distinct from the hosted #836 failure.
+The workbook standards #832 are separate from the learner-visible #836.
+Neither appears as a merged release at this checkpoint.
+
+**Topic 6 passage correction.** The abstract of Forterre et al. (2005),
+[How the Venus flytrap snaps](https://doi.org/10.1038/nature03185), identifies
+active triggering of a rapid snap-buckling closure. The passage now distinguishes
+the snap from a possible contribution of water pressure. Its osmosis question
+explicitly supplies a membrane and the direction of the gradient. The original
+speed values, answer and summation journey are retained. The updated passage
+opened at 320 and 1280 CSS pixels. The existing Topic 6 route suite passed
+all 24 lesson pairs and their navigation checks, including the passage. Site
+validation passed.
+
 ## Reconciliation · 13 December 2026
 
 Source baseline `d362f6b6`. This is a bounded continuation of the existing
@@ -1301,3 +1389,59 @@ maintained Challenge questions even when the theory page advertises its own
 Challenge as in development. This PR addresses that access case. Topic 8's
 transcription-factor Learn lesson already links the regulation Exam Skill;
 those tasks should be mapped to their intended objectives before adding more.
+
+### Stem-cell differentiation evidence · 17 December 2026
+
+**Topic 8, AQA §3.8.2.1.** The existing Learn and Revise cover potency classes,
+differential gene expression, the carrot example and possible applications.
+The regulation activity models access and binding in transcription. It does not
+distinguish expression of a marker from evidence of function or from the range
+of fates a starting cell could produce. The direct stem-cell Challenge showed
+development at 320 and 1280 CSS pixels. No sustained assignment for that specific
+evidence objective was found in the inspected activities.
+
+- **Learn:** Correct the specification's shorthand about translating DNA in the
+  explanation and summary. Add the distinction between a characteristic protein
+  and evidence of its function, using haemoglobin as a worked comparison.
+- **Challenge:** At `#challenge-a8-stemcells`, interpret simulated evidence of
+  muscle-like differentiation. Progress from expression to a conditional
+  percentage (21/36 = 58.3%), function and limits on a claim of pluripotency.
+  Existing Revise remains available. The new written tasks use self-review.
+- **Independent Practice:** At `/alevel/independent-practice/stem-cell-evidence/`,
+  compare a fresh fictional nerve-cell dataset (48/80 = 60%, 54/120 = 45%).
+  Separate expression, cell survival and differentiation, then reason about
+  function and transfer the inference to another cell type. Five questions
+  with review models, with no measured duration claimed.
+
+AQA's published §3.8.2.1 was checked for eligibility. Topic 4's distinction
+between transcription and translation governs the molecular wording. A single
+functional observation cannot establish mature identity, and observations in
+one lineage cannot establish pluripotency. These are simulated educational
+data and no clinical or experimental efficacy is claimed. The cancer pathway
+and the wider Topic 8 audit remain separate work. Topic 8 route checks passed
+for all 11 concept pairs, including the new Challenge route, draft reload and
+book-work review.
+
+### Cancer and gene expression · 17 December 2026
+
+**AQA §3.8.2.3.** The Learn/Revise pair and the tumour boundary figure already
+provide useful mechanism teaching and questions. The regulation activity
+explains promoter access. At the audited baseline the direct cancer Challenge
+was in development. The bounded extension addresses a different demand:
+judging evidence of invasion and separating a causal claim from a comparison
+of gene expression in fictional samples.
+
+- Learn and the summary now centre the distinction between localised and
+  invasive growth. Growth rate alone cannot distinguish benign from malignant.
+  Clarified variable tumour suppressor roles and qualified epigenetic effects.
+- Existing Revise retains tumour classification and activation/inactivation
+  tasks. The question on methylation now concerns a stated model instead of
+  predicting clinical effectiveness. Removed an uncited examiner statistic.
+- Three new written Challenge tasks move from invasion evidence to a chain of
+  regulation and finally to a causal inference. Existing revision and related
+  regulation practice retain their roles. A longer standalone cancer assignment
+  was not verified and is a separate coverage question.
+
+Scientific reference: [NCI, What Is Cancer?](https://www.cancer.gov/about-cancer/understanding/what-is-cancer),
+sections on invasion and types of genes involved in cancer. All sample
+observations are fictional and support interpretation rather than diagnosis.

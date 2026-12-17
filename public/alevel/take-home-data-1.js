@@ -858,9 +858,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours grow slowly, are usually surrounded by a capsule and do not spread; malignant tumours grow rapidly, are not encapsulated and can spread to other tissues (metastasis).",
-"Tumour suppressor genes slow cell division and repair DNA; a mutation that stops them working, or abnormal increased methylation, can lead to uncontrolled cell division.",
-"Proto-oncogenes stimulate cell division; a mutation can turn one into a permanently activated oncogene, and abnormal decreased methylation can over-activate it. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
+"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
 "A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
 ],
 "a8-ctx8": [
@@ -930,7 +930,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development they translate only part of their DNA, which leads to cell specialisation.",
+"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
 "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
 "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
 ],
