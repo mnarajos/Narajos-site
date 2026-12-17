@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { findQuestion } from './alevel-pairs-route-checks.mjs';
 import { servePublic } from './browser-test-site.mjs';
 
 const {server,base}=await servePublic();
@@ -360,6 +361,54 @@ try {
       await link.click();
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
       assert.equal(new URL(page.url()).hash,`#practical-${number}-practice`);
+    }
+    const course=base+'/alevel/';
+    const routes=page.getByRole('navigation',{name:'Learning routes'});
+    for (const [topic,id,number,taskTitle] of [
+      ['a3','dissect',5,'Observe and infer'],
+      ['a5','dcpip',8,'Calculate an early rate'],
+      ['a5','respiro',9,'Calculate a mean rate index']
+    ]) {
+      const learn=`#catchup-${topic}-${id}`;
+      const challenge=`#practical-${number}?route=challenge`;
+      const oldChallenge=`#challenge-${topic}-${id}`;
+      const task=page.getByRole('heading',{name:taskTitle,exact:true});
+      await page.goto(course+`#topic-${topic}`);
+      const row=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+      await row.locator(`a.lesson-icon[href="${challenge}"]`).press('Enter');
+      await page.waitForURL(course+challenge);
+      await task.waitFor();
+      assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Challenge');
+      await page.goto(course+learn);
+      await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await task.waitFor();
+      await page.getByRole('link',{name:'Back to Learn'}).press('Enter');
+      await page.waitForURL(course+learn);
+      await page.goto(course+oldChallenge);
+      await task.waitFor();
+      assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Challenge');
+    }
+
+    const originalQuestion=page.locator('#qf legend').filter({hasText:/By how much did the absorbance fall in the light between 0 and/});
+    const rp8Lesson=course+'#lesson-a5-dcpip';
+    await findQuestion(page,rp8Lesson,originalQuestion);
+    const questionText=await originalQuestion.innerText();
+    const input=page.locator('#numin');
+    const value=/10 minutes/.test(questionText)?'0.70':'0.35';
+    await input.fill(value);
+    const feedback=page.locator('#fb.good');
+    for (const checked of [false,true]) {
+      if (checked) await page.locator('#act').press('Enter');
+      const message=checked?await feedback.innerText():null;
+      await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await page.getByRole('heading',{name:'Calculate an early rate',exact:true}).waitFor();
+      await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+      await page.locator('#rp-learn:not([hidden])').waitFor();
+      await page.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+      await page.waitForURL(rp8Lesson);
+      assert.equal(await originalQuestion.innerText(),questionText);
+      assert.equal(await input.inputValue(),value);
+      if (checked) assert.equal(await feedback.innerText(),message);
     }
     assert.deepEqual(errors,[]);
     await page.close();
