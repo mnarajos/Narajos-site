@@ -70,6 +70,7 @@ try {
   assert.equal(await page.locator('a.lesson-icon[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');
   await page.goto(course+'#lesson-a6-pass6b');
   assert.match(await page.locator('#psg summary').innerText(),/Venus flytrap/i,'old passage URL opens maintained content');
+  assert.match(await page.locator('#psg').textContent(), /0\.1 seconds as the lobes snap/, 'flytrap timing remains and the passage describes the snap');
   for (const [hash, evidence] of [
     ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
     ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],

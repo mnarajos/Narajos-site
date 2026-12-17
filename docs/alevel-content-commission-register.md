@@ -6,6 +6,47 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Topics 1–8 resumption · 17 December 2026
+
+Baseline `9ba5eaa3`. The new programme includes Topic 8 and supersedes the
+historical pause below. The original coverage rationale and release records
+remain evidence for their own baselines. The following checks are representative
+route checks against this checkout, with desktop and 320 CSS pixel viewports.
+They confirm that these maintained Learn, Challenge and Independent Practice entries
+render without whole-page horizontal overflow. They do not establish that every
+task or specification statement has been checked, or measure learning outcomes
+or assignment duration.
+
+| Topic | Representative existing provision to preserve | Next decision |
+| --- | --- | --- |
+| 1 | Replication Challenge and `replication-evidence/` assignment are on main (#306). Polymer and enzyme evidence packages also exist. | Sample other molecular objectives against their teaching and independent work. Check active hints and figure work before editing. |
+| 2 | Fractionation Challenge and assignment render. Topic 2 now also has separate T-cell, B-cell and vaccine Challenges (#838); microscopy identification and antibody labelling have newer releases (#827, #842). | Reconcile the pending osmosis refinement #848 against the live staged theory and RP3 resources. |
+| 3 | Lipid absorption Challenge and book-work render. RP5 session evidence is already recorded. | Review #844's xylem and phloem Challenges against existing plant transport material and diagnose its hint check before release. |
+| 4 | Biodiversity Challenge and diversity assignment render. Individual gene-expression Challenges are now on main (#840). | Inspect remaining genetics and sampling transfer before proposing more tasks. |
+| 5 | Productivity Challenge and farming assignment render (#303). New photosynthesis and oxidative phosphorylation entrances are on main (#841). | Check stage-to-stage chemistry explanations and RP7–RP9 application against those updated destinations. |
+| 6 | ADH Challenge and assignment render. Neural (#310) and auxin (#311) packages are already integrated. | Preserve those packages. Review #703 for direct muscle access and sample cardiac and Pacinian evidence against existing tasks. |
+| 7 | Variation and selection reaches the population evidence Challenge and assignment (#305); #312 provides a separate transect assignment. | Review #846 against that existing material to identify the distinct benefit of its lesson-specific entrants. Its performance check failed on the inspected head. |
+| 8 | Fingerprinting (#278) and probe screening (#248) Challenge and assignments render. Existing regulation practice and its figures warrant a separate walkthrough. | Stem-cell and cancer Learn render at both widths. Their direct Challenge routes show development notices. Compare the core Revise tasks with the broader regulation activity before assigning priority or writing new work. #280 is an existing draft; avoid duplicating it. |
+
+Shared checks: the #836 hosted Chromium interaction step failed. The downstream
+Chromium smoke result aggregates that failure. A local baseline interaction run reached the extension-based zoom check and
+then timed out waiting for the Chromium extension service worker. The hosted log download returned HTTP 403,
+so the hosted failure has not been attributed to the same cause. #844 failed
+its biochemical hints step in CI. The choice, format and numeric hint scripts
+passed on the same checkout locally. No CI check was weakened or rerun blindly.
+The workbook standards #832 are separate from the learner-visible #836.
+Neither appears as a merged release at this checkpoint.
+
+**Topic 6 passage correction.** The abstract of Forterre et al. (2005),
+[How the Venus flytrap snaps](https://doi.org/10.1038/nature03185), identifies
+active triggering of a rapid snap-buckling closure. The passage now distinguishes
+the snap from a possible contribution of water pressure. Its osmosis question
+explicitly supplies a membrane and the direction of the gradient. The original
+speed values, answer and summation journey are retained. The updated passage
+opened at 320 and 1280 CSS pixels. The existing Topic 6 route suite passed
+all 24 lesson pairs and their navigation checks, including the passage. Site
+validation passed.
+
 ## Reconciliation · 13 December 2026
 
 Source baseline `d362f6b6`. This is a bounded continuation of the existing
