@@ -68,6 +68,8 @@ const photos = {
   "iron-filings-magnet": ["Bar magnet with iron filings", "MikeRun and Vera Wurmsdobler", "by-sa/4.0", 640, 352,
     "A bar magnet with a green south end and a red north end, labelled S and N, lying in a grey background of fine iron filings that curve from one end round to the other and crowd close together near the ends.",
     {url: "https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg", label: "Bar-magnet-iron-filings max.jpg, Wikimedia Commons"}],
+  "blood-film-neutrophil": ["Blood-neutrophil1.jpg", "Echinaceapallida", "by-sa/4.0", 300, 300,
+    "A stained blood film. A large pale cell in the middle has a purple nucleus split into four lobes. Paler pink red blood cells, with lighter centres, surround it and have no purple nucleus."],
   "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,
     "A black and white electron micrograph of a large white blood cell. A round, dark cell sits inside a pocket at the lower right of its cytoplasm, where it is being digested.",
     {url: "https://wellcomecollection.org/works/tkvkaupc", label: "TEM of cell performing phagocytosis, Wellcome Collection"}]
@@ -101,7 +103,7 @@ export function photo(id, title, note, tile = false) {
     licence === "pd" ? "Public domain" :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
-      id === "granite" ? " · converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
+      id === "granite" ? " · converted to WebP" : id === "blood-film-neutrophil" ? " · cropped to one cell, resized and converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   caption.append(node("strong", title), node("span", note), credit);
   figure.append(image, caption);
   return figure;
