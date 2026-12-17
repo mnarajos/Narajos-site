@@ -311,6 +311,8 @@ export async function checkGCSECatchup(browser, base) {
       ["dynamic-equilibrium", "At dynamic equilibrium in a closed system"],
     ]) {
       const lesson = gcseCatchup[id], key = `narajos.catchup.v1.${lesson.year}.${id}`;
+      // A lesson in the model layout (sectioned) has no opening evidence block: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       const figure = `svg[aria-label*="${fragment}"]`;
       await page.goto(teachingURL(id, lesson.year));
       assert.equal(await page.locator(`#catchup-evidence ${figure}`).count(), 1, `${id}: additional opening figure missing`);
@@ -324,6 +326,8 @@ export async function checkGCSECatchup(browser, base) {
       .filter(([, lesson]) => lesson.visual?.[0] === "custom").map(([id]) => id)]);
     for (const id of openingIds) {
       const lesson = gcseCatchup[id];
+      // A lesson in the model layout (sectioned) has no opening panel: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       await page.goto(teachingURL(id, lesson.year));
       const evidence = page.locator("#catchup-evidence");
       const opening = evidence.locator(":scope > figure, :scope > div");
