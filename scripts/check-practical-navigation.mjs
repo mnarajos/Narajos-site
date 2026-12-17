@@ -161,6 +161,7 @@ try {
         try {
           if(number===1) {
             await activity.getByRole('heading',{name:'Enzyme inhibition evidence',exact:true}).waitFor();
+            await activity.getByRole('heading',{name:'Compare the rates',exact:true}).waitFor();
             assert.equal(await page.getByRole('link',{name:/^Enzyme-rate evidence assignment/}).getAttribute('href'),'/alevel/independent-practice/enzyme-rate-evidence/');
           } else {
             await activity.getByRole('heading',{name:'Taxis or kinesis?',exact:true}).waitFor();
