@@ -132,6 +132,27 @@ try {
     await p.getByRole('link',{name:'Return to your topic question', exact:true}).click();
     assert.equal(await legend.innerText(), original);
     assert.equal(await input.inputValue(), '47');
+    for (const [concept, heading, next, model] of [
+      ['pacinian', 'Predict the action potential', 'Explain the difference', /below the 12 mV threshold/],
+      ['hrcontrol', 'Trace the pressure response', 'Evaluate the pulse reading', /Greater parasympathetic influence/]
+    ]) {
+      await p.goto(course+'#catchup-a6-'+concept);
+      await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:heading,exact:true}).waitFor();
+      const draft = p.locator('#osmosis-answer');
+      await draft.fill('Compare the measured evidence with the mechanism.');
+      await p.reload();
+      assert.equal(await draft.inputValue(),'Compare the measured evidence with the mechanism.');
+      await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+      assert.match(await p.locator('.osm-feedback').innerText(),model);
+      await p.getByRole('link',{name:'Continue: '+next}).press('Enter');
+      await p.getByRole('heading',{name:next,exact:true}).waitFor();
+    }
+    await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
+    await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
+    await p.getByLabel('Review answer to question 4').press('Enter');
+    await p.getByText(/The percentage rise is .*25%/).waitFor();
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }
   assert.deepEqual(errors, []);

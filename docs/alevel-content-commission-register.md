@@ -441,6 +441,35 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Probes, genetic screening and evidence · 3.8.4.2 | Baseline L/R `probes`, probe figure and `ctx8` risk evaluation; inspected Learn lacked worked/guided interpretation, Challenge was a development state, and no sustained equivalent assignment was found. [#248](https://github.com/mnarajos/Narajos-site/pull/248) connects new Learn, Challenge and book-work while retaining those resources. | P1 at baseline; reassess remaining scope |
 | Genetic fingerprinting · 3.8.4.3 | Baseline `#catchup-a8-fingerprint` has VNTR and gel schematics; `#lesson-a8-fingerprint` has a simple gel and short family/forensic questions. `ctx8` is mixed practice and the #248 assignment concerns probes. The inspected objective lacked a worked-to-independent multilocus journey, sustained direct Challenge and a substantial separately assignable fingerprint activity. The local package fills this bounded gap; retain the existing material. | P1 at baseline; reassess remaining scope |
 
+### Topic 6 receptor and autonomic evidence · 17 December 2026
+
+**AQA §§3.6.1.2–3.6.1.3.** Current Learn and Revise already cover the Pacinian
+mechanism, below-threshold stimuli, the SAN and the receptor–medulla–SAN
+pathway. The cardiac model and neural evidence package teach different
+objectives. In the inspected source, no existing connected tasks compared
+measured receptor signals with threshold and used pulse data to evaluate
+a reflex explanation.
+
+- Preserve the existing mechanism and retrieval questions. Give Pacinian
+  Learn a worked threshold comparison with fresh values.
+- The Pacinian Challenge moves from 7/16 mV above rest versus a 12 mV
+  threshold to explaining why stronger stimulation can alter firing frequency
+  without increasing the amplitude of an action potential.
+- The heart-rate Challenge follows an isolated pressure change through to the
+  SAN. A fall from 80 to 68 beats per minute is 15%, and the recorded pulse
+  alone cannot identify the autonomic pathway.
+- The separately assignable book-work page uses different receptor values
+  and a contrasting pressure decrease (72 to 90 beats per minute, +25%).
+  It asks learners to distinguish pressure receptors from chemoreceptors,
+  compare the generator potential with the threshold, and limit conclusions
+  to the observations. Review models accompany all six questions.
+
+The course specification was checked for scope. Data are simulated, and the
+mechanisms concern a simplified short-term response. The Pacinian receptor
+example is distinct from arterial pressure receptors. Pulse measures the
+response, with neither sympathetic nor parasympathetic activity directly
+observed. Assignment duration and student outcomes remain unmeasured.
+
 ## Required practicals: existing provision and next check
 
 Practical-level source triage, not a complete browser or assessment audit.
