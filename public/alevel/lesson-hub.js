@@ -30,7 +30,8 @@
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
-  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE}
+  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE},
+  fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle fibre evidence"}}
  },a7:{
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
   hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
