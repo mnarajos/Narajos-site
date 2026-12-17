@@ -53,7 +53,7 @@ export const seniorHints = {
   ]},
   "gas-exchange": {steps: [
     "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
-    "A folded surface has more places for molecules to cross. What does that do to the amount crossing each second?",
+    "Each alveolus has its own boundary where gases cross. What happens to the total boundary when there are many alveoli?",
     "A thin wall is a short distance for each oxygen molecule to travel. What does that do to the rate?",
     "Diffusion is faster when the difference in concentration is bigger. What does blood flow do to the oxygen concentration in the blood?",
     "A thicker wall means a longer distance for each oxygen molecule to travel. What does that do to the rate?"
