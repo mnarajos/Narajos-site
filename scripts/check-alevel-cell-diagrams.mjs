@@ -6,8 +6,8 @@ import { servePublic } from './browser-test-site.mjs';
 const {server, base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
-  for (const width of [320, 1280]) {
-    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  for (const width of [320, 1280]) for (const colorScheme of ['light','dark']) {
+    const page = await browser.newPage({viewport:{width,height:900},colorScheme,reducedMotion:'reduce'});
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
       const html = (await response.text()).replace('if(window.name==="kstest")window.__k=',
@@ -26,6 +26,31 @@ try {
       await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
       const svg = page.locator('svg[role="img"]').last();
       assert.match(await svg.getAttribute('aria-label'), /Positions 1 to [456] point, respectively/);
+      if (fig === 'antibodyFig') {
+        for (const name of [...labels,'receptor protein']) {
+          await page.getByRole('button',{name,exact:true}).press('Enter');
+          await page.getByRole('button',{name:'Position 1: empty',exact:true}).press('Enter');
+          const visible = await svg.evaluate(e => {
+            const w=e.closest('.tapwrap'),t=w.querySelector('[data-k="0"]').getBoundingClientRect();
+            const cups=e.querySelector('path.f-ink').getBoundingClientRect(),box=w.closest('figure').getBoundingClientRect();
+            const overlaps=t.left<cups.right&&t.right>cups.left&&t.top<cups.bottom&&t.bottom>cups.top;
+            return !overlaps&&t.left>=box.left&&t.right<=box.right&&t.top>=box.top&&t.bottom<=box.bottom;
+          });
+          assert.ok(visible,`Binding tips remain visible with ${name}, ${width}px ${colorScheme}`);
+          await page.getByRole('button',{name:`Position 1: ${name}. Tap to remove.`,exact:true}).press('Enter');
+        }
+        const connected = await svg.evaluate(e => {
+          const paths=[...e.querySelectorAll('path.f-thin')];
+          const segments=paths.flatMap(path=>(path.getAttribute('d').match(/M[^M]+/g)||[]).map(part=>{const points=[...part.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(m=>new DOMPoint(+m[1],+m[2]));return {path,start:points[0],end:points.at(-1)};}));
+          const targets=[...e.closest('.tapwrap').querySelectorAll('.tgt')];
+          const endInTarget=targets.every(t=>{const r=t.getBoundingClientRect();return segments.some(s=>{const p=s.end.matrixTransform(s.path.getScreenCTM());return p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom;});});
+          const on=(segment,part)=>part.isPointInStroke(segment.start.matrixTransform(segment.path.getScreenCTM()).matrixTransform(part.getScreenCTM().inverse()));
+          const bridge=e.querySelector('path[d^="M145 137H155"]'),cups=e.querySelector('path.f-ink');
+          return segments.length===6&&endInTarget&&segments.some(s=>on(s,bridge))&&segments.some(s=>on(s,cups));
+        });
+        assert.ok(connected,'Leaders meet the binding-site symbol, disulfide link and answer targets');
+      }
+
       for (const [i,name] of labels.entries()) {
         await page.getByRole('button',{name,exact:true}).click();
         await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
@@ -51,12 +76,12 @@ try {
       if (index === 0) {
         for (const [position,cell] of ['Cell C','Cell A','Cell D','Cell B'].entries()) {
           while (await page.locator('#ord .otext').allTextContents().then(items => items.indexOf(cell)) > position)
-            await page.getByRole('button',{name:`Move up: ${cell}`}).click();
+            await page.getByRole('button',{name:`Move up: ${cell}`}).press('Enter');
         }
       } else {
-        await page.getByText('Cell D',{exact:true}).click();
+        await page.getByRole('radio',{name:'Cell D',exact:true}).press('Space');
       }
-      await page.getByRole('button',{name:'Check',exact:true}).click();
+      await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
     await page.close();
