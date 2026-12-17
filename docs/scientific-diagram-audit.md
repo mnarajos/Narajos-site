@@ -7372,3 +7372,8 @@ Measured actual text contrast in both themes: minimum6.163:1 against light figur
 
 
 Delivery checkpoint after Year9 label review: #922 c1a6a881 and #92333cabdf9 remain ready with complete original browser suites green, ready-event Guidance queued. #93054cbb876 final browser aggregate queued; #947fcbb9ac3 draft hosted jobs queued. No failure repaired by bypass/restart, no new merge or production claim. #9527fbf349d is a separate narrow font fix, not an expansion of existing PR scope. Whole-site discovery and all remaining reuse contexts are still incomplete; no reliable whole-site estimate.
+
+
+### #922 guarded merge — production build pending
+
+Merged exact reviewed head c1a6a881 through GitHub's normal squash endpoint as **5eb22ee4b04c2a9592756288b7d409129691c8a0**. All17 reported checks green, including complete browser/aggregate, RP1/RP2 regression, website, three Guidance checks and Workers preview. PR ready, reviews and inline threads empty. Fresh maincf16a83e merge-tree726c865a clean; own scope remains three files77insertions/5deletions. Preserved owner #918 telomere and #921 patient-information work; their learning contexts are not new diagram reviews. Cloudflare automatic exact-merge build **fb7de6ca-9b26-45bf-bbab-8d626c738417** queued at checkpoint; no manual deploy, live claim or rollback. Prepared40-case real-production probe /workspace/check-rp2-marker-live.mjs must run after successful build/version mapping; inspect production renders. #923 ready-event Guidance still queued; #930 aggregate pending.
