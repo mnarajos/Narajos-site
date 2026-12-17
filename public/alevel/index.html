@@ -5112,7 +5112,14 @@ function practicalResources(number){
 function practicalRoute(number,mode){
  return "#practical-"+number+(mode==="learn"?"":"?route="+mode);
 }
+function topicChallengePractical(t,id){
+ var practical=t==="a6"&&practicalFor(t,id);
+ return practical?practical[0]:null;
+}
 function legacyPracticalRoute(hash){
+ var topicChallenge=/^challenge-a6-([a-z0-9]+)$/.exec(hash);
+ var challengeNumber=topicChallenge&&topicChallengePractical("a6",topicChallenge[1]);
+ if(challengeNumber)return {number:challengeNumber,mode:"challenge"};
  // Evidence activities support shareable task URLs. The original practice
  // hashes still open the existing in-page activities.
  if(/^practical-(5|6|8|9|12)\?/.test(hash)){
@@ -7029,6 +7036,8 @@ function routeInDevelopment(message,returnHref,returnLabel){
   '<aside class="support-callout" aria-labelledby="support-development-heading"><h3 id="support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></div></section>';
 }
 function topicChallengeHref(t,c){
+ var practical=topicChallengePractical(t,c.id);
+ if(practical)return practicalRoute(practical,"challenge");
  if(t==="a6"&&["muscle","sliding","sliding2"].includes(c.id))return "/alevel/muscle-contraction/?route=challenge";
  if(t==="a2"&&c.id==="osmosis")return "#theory-a2-osmosis?route=challenge";
  if(isAuxinEvidenceConcept(t,c))return "#auxin-evidence?route=challenge";
@@ -8816,6 +8825,8 @@ function mixedMemoryTeachingReturn(saved,hash){
 }
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
+ var challengePractical=topicChallengePractical(lesson.t,lesson.c.id);
+ if(challengePractical&&hash===practicalRoute(challengePractical,"challenge").slice(1))return true;
  if(lesson.t==="a2"&&lesson.c.id==="traps2"&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
@@ -8861,6 +8872,9 @@ function isLessonTeachingRoute(lesson,hash){
 function suspendedPracticalMatches(saved,hash){
  if(!saved)return false;
  if(mixedMemoryTeachingReturn(saved,hash))return true;
+ var practicalLesson=/^lesson-a6-([a-z0-9]+)$/.exec(saved.lesson);
+ var challengePractical=practicalLesson&&topicChallengePractical("a6",practicalLesson[1]);
+ if(challengePractical&&legacyPracticalRoute(hash)?.number===challengePractical)return true;
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
@@ -9068,7 +9082,7 @@ function route(focus){
  if((m=/^nutrient-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h)))return showNutrientCycles(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a5-(chemios|oxphos|lightdep|calvin)(?:\?(.*))?$/.exec(h)))return showEnergyChallenge(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^energy-practice(?:\?(.*))?$/.exec(h)))return showEnergyPractice(new URLSearchParams(m[1]||''),focus);
- if((m=/^(challenge|learn)-(a[1-8])-([a-z0-9]+)$/.exec(h))&&DATA[m[2]]?.byId[m[3]]){
+ if(!nextPractical&&(m=/^(challenge|learn)-(a[1-8])-([a-z0-9]+)$/.exec(h))&&DATA[m[2]]?.byId[m[3]]){
   var subtopic=DATA[m[2]].byId[m[3]];
   if(m[1]==="learn"&&subtopicHasLearn(m[2],subtopic))return showCatchup(m[2],subtopic,null,focus);
   return showTopicDevelopment(m[2],subtopic,m[1],focus);
