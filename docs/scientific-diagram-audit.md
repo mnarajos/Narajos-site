@@ -7210,3 +7210,6 @@ GCSE rate-caption candidate500adcab reconciled with main da6d8e75 through ordina
 
 
 GCSE rate-caption delivery saved as draft #923, head33cabdf96eefc372f2e30ef3527002a2691a84b0. Fresh mainf42a6dec merge rehearsals clean for #922 (tree34a78acc) and #923 (tree9cf30bcf). Both have exactly scoped three-file product diffs; hosted browser gates running/queued. #4817191865e final job now at GCSE subject/tier checks, completed steps green. No new merge or production claim; all tracked work committed/pushed.
+
+
+RP2 CVD continuation — all16 saved phone captures now individually inspected in bounded two-image batches (four composites ×achromatopsia/deuteranopia/protanopia/tritanopia). Letters and two-tone leader targets remain distinct in each, with adjacent task visible. This supersedes the earlier representative-only inspection limit; it does not certify the external photographs’ interpretation or all pixel contrast. #922 description updated; product head c1a6a881 unchanged, existing CI preserved.
