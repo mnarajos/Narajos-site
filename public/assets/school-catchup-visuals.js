@@ -43,8 +43,8 @@ function cells() {
 }
 
 function osmosis(forQuestion = false) {
-  const water = [[55,56],[38,82],[103,60],[84,112],[47,135],[113,150],[58,168],[124,177],
-    [217,53],[192,106],[250,81],[265,172],[206,163],[283,146],[285,61],[235,137]];
+  const water = [[55,56],[38,82],[103,60],[84,112],[47,135],[113,150],[58,168],[124,177],[22,100],[138,152],
+    [217,53],[192,106],[250,81],[265,172],[206,163],[235,137]];
   const solute = [[116,100],[94,154],[205,78],[241,55],[275,101],[209,139],[246,166],[272,124]];
   const drawing = `
     <rect x="14" y="33" width="292" height="154" rx="10" fill="#e6f3fa" stroke="${ink}" stroke-width="2"/>
@@ -58,7 +58,7 @@ function osmosis(forQuestion = false) {
     ${circle(42,229,4,"white",blue)}${text(53,234,"Water",ink,15,"start")}
     <rect x="157" y="224" width="10" height="10" fill="${violet}"/>
     ${text(173,234,"Dissolved particles",ink,14,"start")}`;
-  const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute. Side B is more concentrated.";
+  const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute, with more water particles and fewer dissolved particles. Side B is more concentrated, with fewer water particles and more dissolved particles.";
   return forQuestion ? picture("Sides A and B", diagram(description, drawing, 320, 244))
     : picture("Net water movement A → B",
       diagram(description + " Water crosses both ways, but more crosses from A to B.", drawing, 320, 244),
@@ -191,9 +191,8 @@ function efficiencyNote() {
     "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is 4 ÷ 10 = 0.4, or 40%.");
 }
 
-function maintainedGradient() {
-  const host = node("div");
-  host.append(picture("Keeping oxygen moving into blood", diagram(
+export function maintainedGradient() {
+  return picture("Keeping oxygen moving into blood", diagram(
     "Air in an air sac has more oxygen than incoming blood. Ventilation refreshes the air and blood flow carries oxygen away. A net oxygen arrow points across the wall into the blood.", `
     <rect x="24" y="34" width="272" height="61" rx="7" fill="#e6f3fa" stroke="${teal}" stroke-width="2"/>
     <rect x="24" y="100" width="272" height="48" rx="7" fill="#f8e2de" stroke="${rust}" stroke-width="2"/>
@@ -202,15 +201,17 @@ function maintainedGradient() {
     ${arrow(160,74,160,118,blue,3)}${arrow(195,124,270,124,rust,2.5)}
     ${text(160,22,"Air refreshed by breathing",blue,16)}${text(160,168,"Blood flows away",rust,16)}
     ${text(80,88,"More oxygen",ink,16)}${text(80,141,"Less oxygen",ink,16)}`,320,180),
-    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present."));
-  host.append(picture("Many small air spaces", diagram(
+    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present.");
+}
+
+export function smallerAirSpaces() {
+  return picture("Many small air spaces", diagram(
     "A model compares one spherical air space with four smaller spherical air spaces of the same total volume. The four small spheres have a greater total surface area.", `
     ${circle(70,90,39.685,"#e6f3fa",teal,2)}
     ${[[190,62],[244,62],[190,116],[244,116]].map(([x,y])=>circle(x,y,25,"#e6f3fa",teal,2)).join("")}
     ${text(70,29,"One space",ink,17)}${text(217,24,"Four smaller",ink,17)}
     ${text(160,160,"Same total volume",ink,17)}${text(160,181,"in this model",ink,17)}`,320,200),
-    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres."));
-  return host;
+    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres.");
 }
 
 export function year9OpeningSupplement(id) {
@@ -231,7 +232,7 @@ export function year9OpeningSupplement(id) {
     return photo("potassium-water", "Potassium reacting with water",
       "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
-  return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
+  return id === "energy-transfer" ? efficiencyNote() : null;
 }
 
 function gasExchange() {
@@ -241,24 +242,90 @@ function gasExchange() {
   ]);
 }
 
+// Three states of one enzyme model. The streamlined Enzymes lesson shows them in
+// the section that teaches each one: Cool and Higher temperature together, then Above the optimum.
+function enzymeExample(changed, warm) {
+  const solid = changed ? "M46 76H137l23 26 25-26h89v54q0 26-26 26H72q-26 0-26-26Z" :
+    "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
+  return diagram(changed ? "The substrate keeps its shape. The active site is now a V-shaped recess and cannot fit the substrate."
+    : "An orange rectangular substrate fits the rectangular pocket in a teal enzyme.", `
+    <path d="${solid}"${changed ? ' transform="translate(0 20)"' : ""} fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    <rect x="135" y="${changed ? 42 : 76}" width="50" height="26" rx="2" fill="#f5bc73" stroke="${rust}" stroke-width="2"/>
+    ${text(160,28,"Substrate",ink,20)}
+    ${text(160,changed ? 160 : 140,"Enzyme",ink,20)}
+    ${changed ? text(250,75,"Active site",ink,20) + line(216,80,193,80,ink) + line(193,80,175,106.4,ink) : ""}
+    ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`, 320, 210);
+}
+const enzymeStages = {
+  cool: ["Cool", () => picture("The substrate fits", enzymeExample(false,false),"At a lower temperature there are fewer successful collisions each second.")],
+  warm: ["Higher temperature", () => picture("Same shape, more successful collisions", enzymeExample(false,true),"More kinetic energy, so more successful collisions and a faster rate.")],
+  heat: ["Above the optimum", () => picture("The active site changes shape", enzymeExample(true,false),"The enzyme is denatured and the substrate no longer fits.")]
+};
 function enzymes() {
-  function example(changed, warm) {
-    const solid = changed ? "M46 76H137l23 26 25-26h89v54q0 26-26 26H72q-26 0-26-26Z" :
-      "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
-    return diagram(changed ? "The substrate keeps its shape. The active site is now a V-shaped recess and cannot fit the substrate."
-      : "An orange rectangular substrate fits the rectangular pocket in a teal enzyme.", `
-      <path d="${solid}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
-      <rect x="135" y="${changed ? 42 : 76}" width="50" height="26" rx="2" fill="#f5bc73" stroke="${rust}" stroke-width="2"/>
-      ${text(changed ? 120 : 160,28,"Substrate",rust,20)}
-      ${text(160,140,"Enzyme",teal,20)}
-      ${changed ? text(250,48,"Active site",teal,20) + line(216,53,177,85,teal) : ""}
-      ${warm ? arrow(109,65,129,82,rust)+arrow(211,65,191,82,rust) : ""}`);
+  return steps("How temperature changes enzyme activity", Object.values(enzymeStages));
+}
+export const enzymeHeated = () => enzymeStages.heat[1]();
+
+// The four stages of the lock and key model, with the part names written on
+// the picture, so the animation that follows has something to be matched to.
+const enzymeBody = "M46 76H133v28h54V76h87v54q0 26-26 26H72q-26 0-26-26Z";
+function mechanismStage(stage) {
+  const body = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>`;
+  const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
+  const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
+  if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
+    ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
+    ${text(160, 22, "The reaction happens here", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
+  return diagram("The two products have left the active site. The enzyme has the same shape as before.", `${body}${piece(70, 30, 30, "#f5bc73")}${piece(220, 30, 30, "#fbe3c0")}
+    ${arrow(128, 60, 108, 50, rust)}${arrow(192, 60, 212, 50, rust)}${text(85, 22, "Product", ink, 18)}${text(235, 22, "Product", ink, 18)}${enzymeLabel}`);
+}
+export const enzymeMechanism = () => steps("The four stages of the lock and key model", [
+  ["1 Binding", () => picture("The substrate fits the active site", mechanismStage(0), "The shapes are complementary.")],
+  ["2 Complex", () => picture("An enzyme–substrate complex forms", mechanismStage(1), "The substrate is bound to the active site.")],
+  ["3 Reaction", () => picture("The reaction takes place", mechanismStage(2), "The substrate becomes products while it is bound.")],
+  ["4 Release", () => picture("The products leave", mechanismStage(3), "The enzyme is unchanged and can be used again.")]
+]);
+
+// A substrate with a different shape does not fit: why each enzyme is specific.
+export function enzymeSpecific() {
+  const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
+    ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
+    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+  return picture("A substrate with a different shape",
+    diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
+    "Its shape is not complementary to the active site, so it cannot bind.");
+}
+
+// Rate of reaction against temperature for an enzyme with an optimum of 40 °C.
+// Labels are black and the colour is kept for the curve (docs/diagram-standard.md).
+export function enzymeRateGraph() {
+  const left = 58, right = 304, base = 176, top = 46;
+  const x = t => left + t * (right - left) / 70;
+  const y = r => base - r * (base - top);
+  const points = [[0,.02],[10,.12],[20,.3],[30,.62],[37,.9],[40,1],[43,.9],[47,.56],[52,.2],[57,.04],[60,0]];
+  // Smooth the curve through the points (Catmull-Rom converted to cubic segments).
+  const at = i => points[Math.max(0, Math.min(points.length - 1, i))];
+  let path = `M${x(points[0][0]).toFixed(1)} ${y(points[0][1]).toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const c1 = [x(p1[0]) + (x(p2[0]) - x(p0[0])) / 6, y(p1[1]) + (y(p2[1]) - y(p0[1])) / 6];
+    const c2 = [x(p2[0]) - (x(p3[0]) - x(p1[0])) / 6, y(p2[1]) - (y(p3[1]) - y(p1[1])) / 6];
+    path += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x(p2[0]).toFixed(1)} ${y(p2[1]).toFixed(1)}`;
   }
-  return steps("How temperature changes enzyme activity", [
-    ["Cool", () => picture("The substrate fits",example(false,false),"At a cool temperature there are fewer successful collisions each second.")],
-    ["Warm gently", () => picture("Same shape, more successful collisions",example(false,true),"The particles move faster, so the reaction can speed up.")],
-    ["Heat strongly", () => picture("The active site changes shape",example(true,false),"Fewer substrates can bind. This is denaturation.")]
-  ]);
+  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 15)).join("");
+  const drawing = `
+    ${line(left, base, right + 8, base, ink, 2)}${line(left, base, left, top - 8, ink, 2)}
+    ${ticks}
+    <path d="${path}" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round"/>
+    ${text(x(40), top - 14, "Highest rate", ink, 16)}
+    ${text((left + right) / 2, 216, "Temperature (°C)", ink, 16)}
+    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="16" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
+  return picture("Rate of reaction against temperature",
+    diagram("Graph of the rate of an enzyme-controlled reaction against temperature from 0 to 70 degrees Celsius. The rate rises as the temperature increases, reaches its highest value at 40 degrees Celsius, then falls steeply and reaches zero at about 60 degrees Celsius.", drawing, 320, 226),
+    "The rate rises, reaches a peak, then falls steeply. Rate is shown in arbitrary units.");
 }
 
 function conduction() {
@@ -278,25 +345,43 @@ function conduction() {
 }
 
 function melting() {
-  const fixed = [[83,53],[160,53],[237,53],[83,112],[160,112],[237,112]];
-  const moving = [[74,68],[148,48],[219,71],[112,112],[184,113],[254,117]];
-  function state(title, positions, liquid) {
-    const molecule = ([x,y],index) => `<g ${index===1 ? `transform="rotate(${liquid ? 24 : 0} ${x} ${y})"` : ""}>
-      ${line(x-14,y+12,x,y,blue,4)}${line(x,y,x+14,y+12,blue,4)}
-      ${circle(x,y,12,"#e3a48e",rust)}${circle(x-14,y+12,6,"white",blue)}${circle(x+14,y+12,6,"white",blue)}
-      ${index===1 ? `<ellipse cx="${x}" cy="${y+6}" rx="29" ry="24" fill="none" stroke="${teal}" stroke-width="2.5"/>` : ""}
-      </g>`;
-    return picture(title,diagram(liquid ?
-      "Six complete water molecules are still close together in the liquid. The circled molecule has moved and still has its two blue bonds." :
-      "Six complete water molecules occupy a fixed arrangement in ice. Dashed lines show attractions between molecules. Solid blue lines join atoms within each molecule.", `
-      ${line(positions[0][0]+18,positions[0][1]+14,positions[3][0]-8,positions[3][1]-9,violet,2,"4 4")}
-      ${line(positions[2][0],positions[2][1]+16,positions[5][0]-9,positions[5][1]-10,violet,2,"4 4")}
-      ${positions.map(molecule).join("")}
-      ${text(160,161,"Follow the circled molecule",teal,20)}`),liquid ? "The complete molecules can move past one another." : "Attractions hold molecules in a fixed arrangement overall.");
-  }
+  // Ice: two fused hexagonal rings, the pattern of an ice crystal drawn flat. Every molecule is
+  // joined to its neighbours by dashed attractions. Liquid: the same ten molecules, no pattern.
+  const R = 60, centres = [[84, 98], [84 + R * Math.sqrt(3), 98]];
+  const key = ([x, y]) => `${Math.round(x)},${Math.round(y)}`;
+  const vertices = new Map(), edges = new Map();
+  centres.forEach(([cx, cy], ring) => {
+    const ids = [-90, -30, 30, 90, 150, 210].map(angle => {
+      const point = [cx + R * Math.cos(angle * Math.PI / 180), cy + R * Math.sin(angle * Math.PI / 180)];
+      if (!vertices.has(key(point))) vertices.set(key(point), {point, outward: angle});
+      return key(point);
+    });
+    ids.forEach((id, i) => {
+      const other = ids[(i + 1) % 6], edge = [id, other].sort().join("|");
+      edges.set(edge, [id, other]);
+    });
+  });
+  const molecule = ([x, y], outward) => {
+    const hydrogen = [outward - 55, outward + 55].map(angle => [x + 27 * Math.cos(angle * Math.PI / 180), y + 27 * Math.sin(angle * Math.PI / 180)]);
+    return hydrogen.map(([hx, hy]) => line(x, y, hx, hy, blue, 4)).join("") +
+      circle(x, y, 12, "#e3a48e", rust) + hydrogen.map(([hx, hy]) => circle(hx, hy, 6, "white", blue)).join("");
+  };
+  const dash = ([x1, y1], [x2, y2]) => {
+    const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length;
+    return line(x1 + ux * 21, y1 + uy * 21, x2 - ux * 21, y2 - uy * 21, violet, 2.5, "5 4");
+  };
+  const ice = [...vertices.values()];
+  const iceSvg = [...edges.values()].map(([from, to]) => dash(vertices.get(from).point, vertices.get(to).point)).join("") +
+    ice.map(({point, outward}) => molecule(point, outward)).join("");
+  const liquid = [[52, 62, 20], [112, 44, 200], [170, 66, 100], [226, 50, 300], [78, 118, 60], [142, 112, 250], [198, 128, 140], [248, 104, 330], [38, 150, 10], [106, 168, 220]];
+  const liquidSvg = [[0, 1], [1, 2], [4, 5], [6, 7]].map(([i, j]) => dash([liquid[i][0], liquid[i][1]], [liquid[j][0], liquid[j][1]])).join("") +
+    liquid.map(([x, y, angle]) => molecule([x, y], angle)).join("");
+  const state = (title, description, body, caption) => picture(title, diagram(description, body, 280, 200), caption);
   const panel = node("div");
-  panel.append(compare(state("Ice",fixed,false),state("Liquid water",moving,true)),
-    node("p","Solid blue lines join atoms within a molecule. Dashed lines show some attractions between molecules.","catchup-molecule-legend"));
+  panel.append(compare(
+    state("Ice", "Ten water molecules in a regular pattern of hexagonal rings, as in an ice crystal. Dashed lines join every molecule to its neighbours. Solid blue lines join atoms within each molecule.", iceSvg, "Every molecule is held in place by attractions to its neighbours."),
+    state("Liquid water", "The same ten water molecules in the liquid, with no regular pattern. Only a few dashed lines remain. Each molecule still has its two blue bonds.", liquidSvg, "Some attractions are overcome. Whole molecules move past one another.")),
+    node("p", "Solid blue lines join atoms within a molecule. Dashed lines show attractions between molecules.", "catchup-molecule-legend"));
   return panel;
 }
 

@@ -55,6 +55,22 @@ const junctionSort=question(summation,'Sort each feature: neuromuscular junction
 assert.equal(junctionSort.why,'Both are cholinergic; the neuromuscular junction links a motor neurone to a muscle.');
 const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
 assert.match(muscleFigures,/In this model, chloride enters and potassium leaves.*depend on the ion gradients/is);
+const cardiacKey=source.slice(source.indexOf('{id:"heartrate"'),source.indexOf('\n  qs:[',source.indexOf('{id:"heartrate"')));
+assert.match(cardiacKey,/ventricles contract from the apex upwards/);
+assert.doesNotMatch(cardiacKey,/base \(apex\)/);
+const fibres=questions('fibres','homeo');
+const fibrePrompt='A question asks: “Compare structural adaptations of fast and slow skeletal muscle fibres for supplying ATP.” (2 marks) Which answer would score more marks?';
+const fibreComparison=question(fibres,fibrePrompt);
+assert.equal(fibres.length,10);assert.equal(fibres[8],fibreComparison);
+assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
+assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
+assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
+assert.doesNotMatch(fibreComparison.why,/5%|GCSE level/);
+const fibreEnergy=question(fibres,'Which feature is the odd one out?');
+assert.match(fibreEnergy.opts2[fibreEnergy.a2],/relatively large store/);
+assert.match(fibreEnergy.why,/Both fibre types contain phosphocreatine/);
+const fibreGroups=fibres.find(q=>q.t==='sort'&&q.venn);
+assert.equal(fibreGroups.cats[fibreGroups.items.find(([text])=>text==='Store of phosphocreatine')[1]],'Shared');
 
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
@@ -86,7 +102,7 @@ const summationPrompt='A drug inhibits acetylcholinesterase. After acetylcholine
 const inhibitorTwo=question(summation,summationPrompt);
 assert.equal(inhibitorTwo.a,0);assert.equal(inhibitorTwo.a2,0);
 assert.equal(inhibitorTwo.opts[inhibitorTwo.a],'It lasts longer');
-assert.match(inhibitorTwo.opts2[inhibitorTwo.a2],/available in the cleft.*continue binding/i);
+assert.match(inhibitorTwo.opts2[inhibitorTwo.a2],/stays in the cleft.*keeps binding/i);
 const insectPrompt='An insecticide inhibits acetylcholinesterase at a neuromuscular junction. After acetylcholine is released, how can this prolong stimulation of the muscle fibre?';
 const insect=question(ctx,insectPrompt);
 assert.equal(insect.a,0);assert.match(insect.why,/available in the cleft longer.*continue to bind/is);
@@ -150,11 +166,12 @@ async function reflows(page){
  const clipped=await page.locator('#qf legend,#qf label,#fb').evaluateAll(nodes=>nodes.filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>n.innerText));
  assert.deepEqual(clipped,[],'question and feedback fit their containers');
 }
-async function detourAndReturn(page,selected,feedback){
+async function detourAndReturn(page,selected,feedback,advance=true){
  await page.getByRole('link',{name:'Learn',exact:true}).press('Enter');
  await page.getByRole('link',{name:'Return to your question'}).press('Enter');
  assert(await selected.isChecked(),'teaching return restores the checked response');
  assert.equal(await page.locator('#fb').innerText(),feedback,'teaching return restores feedback');
+ if(!advance)return;
  await page.locator('#act').press('Enter');await page.locator('#qback').press('Enter');
  assert(await selected.isChecked(),'Back restores checked response');
  assert.equal(await page.locator('#fb').innerText(),feedback,'Back restores checked feedback');
@@ -165,6 +182,56 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   try {
+   await page.goto(`${base}/alevel/#catchup-a6-heartrate`);
+   assert.match(await page.locator('main').innerText(),/ventricles contract from the apex upwards/);
+   assert.doesNotMatch(await page.locator('main').innerText(),/base \(apex\)/);
+   await seek(page,'fibres',fibrePrompt);
+   await select(page,fibreComparison.opts[1]);await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreComparison.opts2[1]);await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/B describes properties and uses/);
+   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),0);
+   await reflows(page);
+   await seek(page,'fibres',fibrePrompt);
+   const structural=await select(page,fibreComparison.opts[0]);await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreComparison.opts2[0]);await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),1);
+   await reflows(page);await detourAndReturn(page,structural,await page.locator('#fb').innerText());
+   await page.locator('#fb').scrollIntoViewIfNeeded();
+   const fibreFeedbackBox=await page.locator('#fb').boundingBox(),continueBox=await page.locator('#act').boundingBox();
+   assert(fibreFeedbackBox.y+fibreFeedbackBox.height<=continueBox.y+2,'reviewed fibre feedback can be read above Continue');
+   await page.screenshot({path:`/tmp/narajos-a6-fibre-comparison-${width}.png`});
+   await seek(page,'fibres',fibreEnergy.q);
+   await select(page,fibreEnergy.opts[fibreEnergy.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreEnergy.opts2[fibreEnergy.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb.good').filter({hasText:/Both fibre types contain phosphocreatine/}).waitFor();
+
+   await page.goto(`${base}/alevel/#catchup-a6-fibres`);
+   const practicePath='/alevel/independent-practice/muscle-fibre-evidence/';
+   await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
+   await page.waitForURL(base+practicePath);
+   await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
+   assert.equal(await page.locator('main details[open]').count(),0);
+   assert.equal(await page.locator('main details').count(),7);
+   for(let number=1;number<=7;number++){
+    const review=page.getByLabel(`Review answer ${number}`,{exact:true});
+    await review.press('Enter');
+    const answer=review.locator('..');
+    assert(await answer.evaluate(el=>el.open));
+    if(number===1)assert.match(await answer.innerText(),/25%.*60%/);
+    if(number===5)assert.match(await answer.innerText(),/62%/);
+    await reflows(page);
+    await review.press('Enter');
+   }
+   await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
+   await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
+   await page.waitForURL(`${base}/alevel/#catchup-a6-fibres`);
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.
    await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
@@ -208,15 +275,23 @@ try {
    await page.locator('#fb').waitFor({state:'visible'});
    let fb=await page.locator('#fb').innerText();
    assert.match(fb,/inhibiting the enzyme slows hydrolysis/i);
-   assert.match(fb,/remains available in the cleft longer.*continue binding/is);
+   // The correct option and its explanation stay concealed until a corrected attempt.
+   assert.doesNotMatch(fb,/remains available in the cleft longer/i);
+   assert.equal(await page.locator('#qf label.opt.right').count(),0,'correct option stays hidden');
    await reflows(page);
    if(width===320){
-    const correct=page.locator('#qf label.opt.right');
+    const correct=page.locator('#qf label.opt.wrong');
     const positions=await correct.evaluate(el=>{const text=el.querySelector('.otext').getBoundingClientRect(),mark=el.querySelector('.mark').getBoundingClientRect(),box=el.getBoundingClientRect();return {textBottom:text.bottom,markTop:mark.top,markRight:mark.right,boxRight:box.right};});
-    assert(positions.markTop>=positions.textBottom-1 && positions.markRight<=positions.boxRight, 'correct-answer label wraps below the option at narrow width');
+    assert(positions.markTop>=positions.textBottom-1 && positions.markRight<=positions.boxRight, 'answer label wraps below the option at narrow width');
    }
-   await detourAndReturn(page,wrong,fb);
+   await detourAndReturn(page,wrong,fb,false);
    await page.screenshot({path:`/tmp/narajos-a6-inhibition-wrong-${width}.png`,fullPage:true});
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   const corrected=await select(page,'Stimulation may last longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   fb=await page.locator('#fb').innerText();
+   assert.match(fb,/remains available in the cleft longer.*continue binding/is);
+   await detourAndReturn(page,corrected,fb);
 
    await seek(page,'synapse',synapsePrompt);
    const right=await select(page,'Stimulation may last longer');
@@ -250,7 +325,7 @@ try {
    // individual binding event; its answer feedback remains scientifically useful.
    await seek(page,'summation',summationPrompt);
    await select(page,'It lasts longer');await page.locator('#act').press('Enter');
-   await select(page,'Acetylcholine remains available in the cleft and can continue binding to receptors');
+   await select(page,'Acetylcholine stays in the cleft and keeps binding to receptors');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'both inhibition choices accepted');
    assert.match(await page.locator('#fb').innerText(),/hydrolysed more slowly.*available in the cleft longer/is);
@@ -262,6 +337,10 @@ try {
    await select(page,'Acetylcholine cannot be released, so the muscle fibre is stimulated over and over again');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/does not stop acetylcholine release/i);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/remains available in the cleft longer/i);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'Acetylcholine remains available for longer and can continue to bind receptors');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
    assert.match(await page.locator('#fb').innerText(),/remains available in the cleft longer.*continue to bind/is);
    await seek(page,'ctx6',insectPrompt);
    await select(page,'Acetylcholine remains available for longer and can continue to bind receptors');
@@ -304,8 +383,12 @@ try {
    await select(page,'Nerve agents block acetylcholine receptors, so no depolarisation can occur at all');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/receptor blocking.*not inhibition of acetylcholinesterase/is);
-   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
    await reflows(page);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
    await seek(page,'ebeyond',nervePrompt,'p3w');
    await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
@@ -323,8 +406,12 @@ try {
    await select(page,'41 of 60 is over two thirds of the patients, so this proves the toxin works');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/high proportion does not show the toxin caused the improvement/i);
-   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
    await reflows(page);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
    await seek(page,'pass6','The company says the trial');
    await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});

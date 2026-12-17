@@ -45,13 +45,17 @@ try {
     const topic = await cellTopic.locator("strong").innerText();
     await cellTopic.press("Enter");
     await main.getByRole("heading", {level: 1, name: topic, exact: true}).waitFor();
-    await selected("Learn");
+    // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is a row of buttons.
+    const topicActions = main.getByRole("navigation", { name: "Practise the whole topic" });
+    await topicActions.waitFor();
+    assert.equal(await routes.count(), 0, "no route tabs on a topic page");
+    await fits();
     await snapshot("learn");
-    await main.getByRole("link", { name: /Generalised human cell and cell specialisation/ }).press("Enter");
+    await main.locator('a.hub-row-title[href="#catchup/f170/1.1.1"]').press("Enter");
     await heading.filter({ hasText: "Human cells and specialisation" }).waitFor();
     await main.locator('.crumb a[href="#unit/f170/a1"]').press("Enter");
     await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();
-    await routes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await topicActions.getByRole("link", { name: "Revise the whole topic", exact: true }).press("Enter");
     await selected("Revise");
     await snapshot("revise");
     const question = main.locator(".k-question-paper");
@@ -64,7 +68,6 @@ try {
     const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/a1-revise")));
     assert(draft?.queue.length);
     await main.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await main.locator(".k-catchup-concept").waitFor();
     await main.locator("[data-hb-resume]").press("Enter");
     await selected("Revise");

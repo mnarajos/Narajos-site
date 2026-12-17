@@ -38,11 +38,9 @@ try {
       const alternative=await figure.getByRole('img').getAttribute('aria-label');
       assert.match(alternative,/cycling with similar cycle lengths.*approximately uniformly distributed positions/is);
       assert.match(alternative,/not an experimental observation/i);
-      assert.match(await figure.locator('figcaption').innerText(),/representative sample of cycling cells with similar cycle lengths and roughly uniform positions.*fraction in mitosis.*estimate/is);
+      assert.match(await figure.locator('figcaption').innerText(),/under these assumptions.*representative sampling/is);
       // The assumptions sentence is taught in its own Learn step.
       const assumption=/representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions/i;
-      await page.getByRole('button',{name:'Start step by step'}).click();
-      for(let i=0;i<10&&!assumption.test(await page.locator('main').innerText());i++) await page.getByRole('button',{name:'Next step',exact:true}).click();
       assert.match(await page.locator('main').innerText(),assumption);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
       await figure.scrollIntoViewIfNeeded();await page.screenshot({path:`/tmp/mitotic-assumptions-figure-${width}.png`,fullPage:true});
