@@ -15,6 +15,7 @@ a.narajos-course{box-sizing:border-box;display:inline-flex;align-items:center;ju
 a.narajos-course:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3;text-decoration:none}
 a.narajos-course:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
 @media print{a.narajos-course{display:none}}
+@media(max-width:699px){.topbar-inner:has(>a.header-dictionary)>.narajos-header-start{max-inline-size:calc(100% - 56px)}}
 
 /* Match the site header accent without affecting the simulation controls. */
 header.top:has(> .top-inner > a.narajos-home),

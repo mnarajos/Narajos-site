@@ -302,6 +302,9 @@ function topicActions(unit,area){
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'" aria-label="Revise the whole topic">'+revise+'Revise</a>'+
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'" aria-label="Challenge the whole topic'+(development?' (in development)':'')+'">'+star+'Challenge'+(development?'<small>In development</small>':'')+'</a></nav>';
 }
+document.addEventListener("click",event=>{
+ if(event.target.closest(".hb-topic-jump"))document.querySelector(".hb-topic-practice h2")?.focus();
+});
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
@@ -315,6 +318,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
+ const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
@@ -329,8 +333,13 @@ function intro(unit,mode="learn",areaCode){
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
-  (area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
- if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  (compactTopic?"":area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(compactTopic){
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2><button type="button" class="hb-topic-jump">Jump to practice</button></div>'+
+   companion.areaRows(unit,area,true)+'</section><section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2><p>Use Revise to check what you remember and apply it to exam questions.</p>'+
+   '<nav class="hub-topic-actions" aria-label="Practise the whole topic"><a class="button primary" href="#'+esc(learningLocation(unit,"revise",area.code))+'" aria-label="Revise the whole topic">Revise</a>'+
+   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area.code))+'" aria-label="Challenge the whole topic">Challenge</a><a class="button secondary" href="#cards/area-1">Flashcards</a></nav></section>';
+ }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
