@@ -986,6 +986,27 @@ window.KeystoneHumanLessons = {
   const lesson = window.KeystoneHumanLessons["f170/1.1.1"];
   lesson.explainPhotos = {0:[lesson.explanationPhoto]};
   lesson.explainDiagrams = {0:[lesson.teachingDiagram], 1:[lesson.comparisonDiagram, ...lesson.comparisonDiagrams]};
+  // Real stained blood films for the white-cell recognition step (the same set, so the stain matches).
+  lesson.whiteCellPhotos = [
+    {src:"/assets/micrographs/hb-wbc-neutrophil.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a neutrophil in a stained blood film. Its purple nucleus is split into several lobes, in a pale pink cell among pink red cells.",
+      caption:"Neutrophil: the nucleus has several lobes.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-monocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a monocyte in a stained blood film. Its purple nucleus is indented and curved like a horseshoe, in a large pale cell among pink red cells.",
+      caption:"Monocyte: the nucleus is indented.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-monocyte.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-lymphocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a lymphocyte in a stained blood film. A large round purple nucleus fills most of a small cell, among pale pink red cells.",
+      caption:"Lymphocyte: a large, round nucleus fills most of the cell.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-lymphocyte1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"}
+  ];
   lesson.teachingDiagramModelOnly = true;
   delete lesson.explanationPhoto;
   delete lesson.comparisonDiagram;
