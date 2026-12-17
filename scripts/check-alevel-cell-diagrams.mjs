@@ -56,6 +56,18 @@ try {
         await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
       }
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+      if (fig === 'fluidMosaic') {
+        const clear = await svg.evaluate(e => {
+          const drawing=e.querySelector('g').getBoundingClientRect();
+          const frame=e.closest('figure').getBoundingClientRect();
+          return [...e.closest('.tapwrap').querySelectorAll('.tgt')].every((t,i)=>{
+            const r=t.getBoundingClientRect();
+            return (![1,2,4,5].includes(i)||!(r.left<drawing.right&&r.right>drawing.left&&r.top<drawing.bottom&&r.bottom>drawing.top))
+              &&r.left>=frame.left&&r.right<=frame.right&&r.top>=frame.top&&r.bottom<=frame.bottom;
+          });
+        });
+        assert.ok(clear,`Filled membrane labels leave the bilayer visible, ${width}px ${colorScheme}`);
+      }
     }
     await page.evaluate(() => window.__auditShow('osmosis','wpConcentrationGraph'));
     const graph = page.locator('svg[role="img"]').last();
