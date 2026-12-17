@@ -32,9 +32,8 @@ try {
       const hints = [];
       const hintButton = page.locator('#hint');
       for (let i = 0; i < 8 && await hintButton.isVisible(); i++) {
-        await page.clock.fastForward(10001);
-        // Let the final 150 ms unlock interval run after the clock jump.
-        await page.clock.runFor(150);
+        // Run each unlock interval through the deadline instead of skipping ticks.
+        await page.clock.runFor(10150);
         assert(await hintButton.isEnabled(), 'The Hint timer unlocks the control');
         await hintButton.press('Enter');
         const hintBox = page.locator('#hintbox');
