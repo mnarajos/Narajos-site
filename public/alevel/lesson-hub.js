@@ -17,7 +17,8 @@
   enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
  },a3:{
   sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
-  fish:{exam:ex("countercurrent","Countercurrent exchange")},heart:{exam:ex("pressures","Explain cardiac valve movements")}
+  fish:{exam:ex("countercurrent","Countercurrent exchange"),practice:{href:"/alevel/independent-practice/haemoglobin-evidence/#fish-exchange",name:"fish-gill gradients and flow"}},
+  heart:{exam:ex("pressures","Explain cardiac valve movements"),practice:{href:"/alevel/independent-practice/heart-dissection-evidence/#function",name:"pressure and heart valves"}}
  },a4:{
   meiosis:{skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
   aseptic:{skills:[sk("zone","Area of a clear zone"),sk("logs","Logarithms")]},investdiv:{skill:sk("stats","Choosing and using a statistical test")},
