@@ -7612,3 +7612,5 @@ Following #957, resolved audit-record conflicts on #984 (`8b173925`), #992 (`42a
 Inspected all three live phone renders. Scale text on the last two sources measured at least 14 px in each check. This production sample supplements the nine source-question placements exercised locally. The older assessment-equivalence findings remain separate.
 
 **Test dependency delivered.** #1011 merged at `13883c06f6d073034cd3b378ab49d693c4d3e2fc`. GitHub identified the corrected-body Guidance contract as the passing required check on the exact head. The full browser suite passed. The change is confined to the A-level Revise test clock.
+
+#947 now includes that test dependency at `5bc30bd4`. The integrated head passed the A-level Revise controls check at 320/1280 px and all 90 mitochondrial width/theme/label-state checks. The figure source matches the previously reviewed candidate. Fresh hosted checks are pending.
