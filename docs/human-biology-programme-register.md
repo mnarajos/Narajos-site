@@ -6,18 +6,33 @@ Coordinator owns integration and production checks. The unit ledgers retain the 
 
 | Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
 | --- | ---: | ---: | --- |
-| F170 | 37 | 28 | #911 covers mitochondrial ancestry. #917 separates heat balance and core temperature monitoring from glucose tolerance. |
-| F171 | 29 | 18 | #912 develops study design, risk comparison and limits of causal inference. |
-| F172 Genetics | 4 | 21 | #910 covers karyotype and inheritance evidence. #918 teaches telomere protection and division history alongside DNA replication. |
-| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. |
-| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 adds energy-rate interpretation. |
-| F175 Reproduction | 5 | 16 | #909 covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. |
+| F170 | 37 | 28 | #911 covers mitochondrial ancestry. #917 covers heat balance and core temperature monitoring. #924 covers water regulation and interpretation of plasma and pressure readings. |
+| F171 | 29 | 18 | #912 develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. |
+| F172 Genetics | 4 | 21 | #910 is live. Students interpret chromosome number and structure from karyotype evidence. #918 teaches telomere protection and division history alongside DNA replication. |
+| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. #920 develops fluorescence labelling and interpretation of optical sections. |
+| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 is live. Students compare energy rates per kilogram per hour and evaluate what the figures show about activity. |
+| F175 Reproduction | 5 | 16 | #909 is live and covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. |
 
-Production verification at main `f2b14c87` covered both F174 releases. Each passed all 14 PR checks before merge. On Narajos.com, Chromium at 320 and 1280 pixels opened the updated sections, checked their three take-home messages and horizontal fit, and recovered a written draft after reload without page errors. The other listed batches await integration or production verification. On the four branches for #908, #911, #912 and #915, local Chromium also checked the three take-home messages on direct load across all 93 registered Learn routes, including the units outside this commission.
+Production verification at main `f2b14c87` covered both F174 releases. Each passed all 14 PR checks before merge. On Narajos.com, Chromium at 320 and 1280 pixels opened the updated sections, checked their three take-home messages and horizontal fit, and recovered a written draft after reload without page errors. The earlier F174 checks were followed by three further releases. On the four branches for #908, #911, #912 and #915, local Chromium also checked the three take-home messages on direct load across all 93 registered Learn routes, including the units outside this commission.
 
-The coordinator checked the [OCR specification, version 8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). OCR's public planning page provided a sample scheme for F177. The full schemes for the six school units require Teach Cambridge access. No unit-specific OCR lesson count has been verified. Split where the new objective needs a distinct worked example and independent check. Keep tightly related steps together where learners can use the same example.
+The coordinator checked the [OCR specification, version 8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). OCR's public planning page provided a sample scheme for F177. The full schemes for the six school units require Teach Cambridge access. OCR lists 80 guided learning hours each for F170 and F171 and 50 each for F172–F175, including assessment time (pp. 132–134). These figures describe supervised time across a unit. No unit-specific OCR lesson count has been verified. Split where the new objective needs a distinct worked example and independent check. Keep tightly related steps together where learners can use the same example.
 
 Next, prioritise required ideas with no explicit teaching reference, then inspect long area overviews for changes of objective and missing independent application. For each reviewed section, record the existing teaching or the corrective batch in its unit ledger. Coursework lessons use fictional examples to teach underpinning knowledge. Production sign-off requires checking the released route, its practice and saved progress.
+
+#910 (F172 chromosome evidence), #909 (F175 antenatal investigations and support) and #913 (F174 energy rates) each passed all 14 PR checks before merge. Production checks at 320 and 1280 pixels on the released lessons covered the updated teaching, visible recaps and written-draft recovery for #909 and #910. For #913 they exercised the guided calculation, independent written self-review and draft recovery. The final merge in this group was `f42a6dec`. Detailed statement coverage and full assistive-technology testing remain open.
+
+### Next teaching reviews in priority order
+
+| Priority | Owner | Section and review question |
+| --- | --- | --- |
+| 1 | F170 content | Verify #924 alongside 3.1.1 and 3.1.2, then compare the remaining glucose-monitoring methods and their limitations with the existing glucose-tolerance lesson. |
+| 2 | F171 content | In 5.2 and 5.3, can students use feasibility, bias and proportionality to justify a decision without a checklist? Check the two submitted lessons and linked practice together after release. |
+| 3 | F173 content | In 2.1, can students choose wet or dry mounts, recognise limitations and interpret a mean erythrocyte count with dilution? Compare current teaching with the explicit OCR practical requirements. |
+| 4 | F175 content | In 1.1, check whether students can move from recalling cycle hormones to interpreting a timed blood result and uncertainty about ovulation. |
+| 5 | F172 content | In 1.1, map the existing base-pairing, replication and expression teaching beside the new telomere check. Test whether a student can explain the different products of replication and transcription. |
+| 6 | F174 content | In 1.1, map the existing macronutrient lesson against required structures, sources and uses. Check whether students can generate a comparison beyond classifying a food. |
+
+The coordinator owns integration and release for all six units. Reconcile overlapping topic links and the combined totals in the curriculum register from the unit ledgers, including shared skills. These review questions identify what to check next. Individual statements still need evidence in their unit ledger.
 
 ## Earlier coordination checkpoint · 15 December 2026
 
