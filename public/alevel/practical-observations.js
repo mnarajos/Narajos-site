@@ -41,6 +41,13 @@
       <text x="${labelX}" y="${labelY}" dy=".35em" fill="white" text-anchor="middle" font-size="28" font-weight="700" font-family="sans-serif">${letter}</text>`;
   }
 
+  // Keep RP2 stage letters readable when the source micrographs shrink on phones.
+  // The scientific target coordinates and the other practicals' markers stay unchanged.
+  function rp2Marker(letter, labelX, labelY, targetX, targetY) {
+    return marker(letter, labelX, labelY, targetX, targetY)
+      .replace('r="24"', 'r="36"').replace('font-size="28"', 'font-size="54"');
+  }
+
   function photo(host, info) {
     const figure = element("figure", null, "rp-diagram");
     const frame = element("div");
@@ -179,7 +186,7 @@
       alt: "Onion root-tip micrograph with five lettered cells. A and E each have a round, evenly stained nucleus with a smooth outline. B has two separate groups of dark chromosomes at opposite ends of one cell, with a paler region between them. C has a bundle of dark threads with no nuclear outline. D has dark rod-shaped chromosomes spread across the middle of a cell with no nuclear outline.",
       caption: "Field C · onion root-tip micrograph.", author: "Shoba Shanti · CIL:43552",
       source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped, resized, converted to WebP, with separate letter markers",
-      marks: marker("A", 150, 36, 98, 74) + marker("B", 130, 238, 72, 298) + marker("C", 258, 52, 190, 120) + marker("D", 548, 300, 636, 360) + marker("E", 872, 118, 806, 184)
+      marks: rp2Marker("A", 150, 40, 98, 74) + rp2Marker("B", 130, 238, 72, 298) + rp2Marker("C", 258, 52, 190, 120) + rp2Marker("D", 548, 300, 636, 360) + rp2Marker("E", 860, 118, 806, 184)
     });
     stages.append(details("Worked example: cell C", element("p", "Cell C has no nuclear outline, and its chromosomes are condensed into dark threads that are individually visible. Nothing is lined up at the equator and no groups are moving apart. This is prophase.")));
     ui.choice(stages, {
@@ -216,7 +223,7 @@
       alt: "Strip along the top edge of an onion root-tip micrograph. Two cells, marked A and B, each have a dense mass of dark chromosomes touching the top edge. Most of each cell lies above the frame.",
       caption: "Top edge of Field C · onion root-tip micrograph.", author: "Shoba Shanti · CIL:43552",
       source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped, resized, converted to WebP, with separate letter markers",
-      marks: marker("A", 140, 200, 280, 80) + marker("B", 560, 230, 670, 100)
+      marks: rp2Marker("A", 140, 200, 280, 80) + rp2Marker("B", 560, 230, 670, 100)
     });
     ui.choice(edge, {
       prompt: "Why should cells A and B be recorded as unclear and left out of the mitotic index?",
@@ -235,7 +242,7 @@
       alt: "Onion root-tip micrograph. Cell A is one tall cell with two dense dark masses, one at the top and one at the bottom, and a paler region between them with a faint line across its middle. Cell B, to the left, has a round nucleus with dark threads that can be seen individually and no clear nuclear outline.",
       caption: "Field D · onion root-tip micrograph.", author: "Natalierussell77", licence: shareAlike,
       source: "https://commons.wikimedia.org/wiki/File:Mitosis_in_Onion_Root_-_various_stages_(Metaphase_and_Telophase_with_cell_plate).jpg", modifications: "cropped, resized, converted to WebP, with separate letter markers",
-      marks: marker("A", 800, 60, 610, 110) + marker("B", 320, 60, 205, 160) + marker("C", 800, 290, 575, 240)
+      marks: rp2Marker("A", 800, 60, 610, 110) + rp2Marker("B", 320, 60, 205, 160) + rp2Marker("C", 800, 290, 575, 240)
     });
     ui.choice(telo, {
       prompt: "Which stage does cell A show?",
@@ -270,7 +277,7 @@
       alt: "Onion root-tip micrograph with a 50 micrometre scale bar at the bottom left. A has long thin dark threads loosely spread in a round region with no nuclear outline. B has a tight cluster of dark rod-shaped chromosomes at the middle of a cell. C has two groups of thin chromosomes at opposite ends of one cell. D and E are each a pair of adjacent cells with a thin wall between them, and one compact dark nucleus in each cell.",
       caption: "Field E · onion root-tip micrograph.", author: "Josef Reischig", licence: shareAlike3, licenceName: "CC BY-SA 3.0",
       source: "https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg", modifications: "resized and converted to WebP, with separate letter markers",
-      marks: marker("A", 110, 90, 212, 146) + marker("B", 665, 120, 754, 182) + marker("C", 650, 380, 745, 332) + marker("D", 585, 195, 680, 245) + marker("E", 860, 40, 820, 93)
+      marks: rp2Marker("A", 110, 90, 212, 146) + rp2Marker("B", 665, 120, 754, 182) + rp2Marker("C", 650, 380, 745, 332) + rp2Marker("D", 585, 195, 680, 245) + rp2Marker("E", 860, 40, 820, 93)
     });
     series.append(details("Worked example: cells A and B", element("p", "Cell A has no nuclear outline, and its chromosomes are condensed into long threads that are individually visible. This is prophase. In cell B the chromosomes are in a tight cluster across the middle of the cell. This is metaphase.")));
     ui.choice(series, {
