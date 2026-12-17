@@ -84,6 +84,36 @@ try {
         await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
       }
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+      if (fig === 'hivFig') {
+        const clarity = await svg.evaluate(root => {
+          const luminance = colour => {
+            const [r,g,b] = colour.match(/[\d.]+/g).slice(0,3).map(Number).map(v => {
+              v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+            });
+            return .2126*r + .7152*g + .0722*b;
+          };
+          const contrast = (a,b) => {
+            const [low,high] = [luminance(a),luminance(b)].sort((x,y) => x-y);
+            return (high+.05)/(low+.05);
+          };
+          const envelope = root.querySelector('circle.f-cyto');
+          const capsid = root.querySelector('polygon.f-n');
+          const rna = root.querySelector('path.f-dna');
+          const interior = getComputedStyle(envelope).fill;
+          const capsidFill = getComputedStyle(capsid).fill;
+          const contrasts = [
+            contrast(getComputedStyle(envelope).stroke,interior),
+            contrast(getComputedStyle(capsid).stroke,interior),
+            contrast(getComputedStyle(capsid).stroke,capsidFill),
+            contrast(getComputedStyle(root.querySelector('path.f-thin')).stroke,interior),
+            contrast(getComputedStyle(rna).stroke,capsidFill)
+          ];
+          return {minimum:Math.min(...contrasts),strands:(rna.getAttribute('d').match(/M/g)||[]).length};
+        });
+        assert.equal(clarity.strands,2);
+        assert.ok(clarity.minimum >= 3,
+          `HIV boundaries, leaders and RNA need contrast against adjacent fills, ${width}px ${colorScheme}: ${JSON.stringify(clarity)}`);
+      }
       if (fig === 'fluidMosaic') {
         const clear = await svg.evaluate(e => {
           const drawing=e.querySelector('g').getBoundingClientRect();
