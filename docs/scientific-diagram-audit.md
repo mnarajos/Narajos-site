@@ -3986,3 +3986,18 @@ Native light-desktop Field C inspected at actual200%/400% (ratios2/4, widths590/
 Fixed white-letter/dark-badge contrast16.03:1 in all32 placements. Generated16 grayscale/CVD phone captures; individually inspected representative Field C grayscale, top-edge deuteranopia, Field D grayscale and Field E protanopia with adjacent questions: letters and two-tone leader targets remain distinct. Do not claim all16 individually inspected; photograph-wide contrast/biological interpretation is not certified. Remaining vision captures preserved for selective review.
 
 **Deferred release/verification refresh:** candidate audit/rp2-marker-context-review in /workspace/Narajos-rp2-marker-context-review, initial commitbb9138f8 followed by the clone correction in this commit. Fresh open-PR file scan finds no overlapping practical-observations.js edit. Fresh hosted gates and production verification remain. Native evidence covers Field C/light only; no manual focus-trap-conformance, physical-device or screen-reader claim. Automated keyboard panning/focus-return/retention pass across32 placements. GIF No for letter markers on fixed assessment evidence; existing linked mitosis simulation is separate and unchanged. Remaining photo-stage ambiguity requires subject judgement; no reinterpretation attempted.
+
+## A-level topics 4 to 6 reference-image check (17 Dec 2026)
+
+All 197 figures in topics 4 to 6 were compared with standard reference images; topic 8 pages have no diagrams. Nine figures were redrawn:
+
+- **Transfer RNA:** now a cloverleaf, with the acceptor stem and amino acid on the 3′ end, base-paired stems, three loops, and the anticodon on the bottom loop.
+- **Antibodies bind antigens:** two heavy and two light chains, variable regions at the arm tips, and antigens on the pathogen surfaces.
+- **Enzyme–substrate complex:** the label lines are now straight and end on the active site and the substrate.
+- **Chloroplast:** a double membrane, stroma, and four grana linked by lamellae.
+- **Mitochondrion:** an outer membrane, plus an inner membrane folded into cristae.
+- **Crop energy paths and diabetes treatment:** stick figures replaced by a plain person shape and a trainer.
+- **SAN and AVN:** a front-view heart outline, with atria above larger ventricles and the apex to the heart's left. The SVC and aorta are shown, plus the SAN, AVN, non-conducting layer, bundle of His in the septum, and Purkyne tissue.
+- **Nephron:** the collecting duct is now a separate duct joined by the distal tubule, and every label line touches its part.
+
+Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as a block.
