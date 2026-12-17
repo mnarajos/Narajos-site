@@ -132,7 +132,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 
 Listed for the owner to settle; this page does not pick a winner.
 
-1. **Body font.** The visual conventions say Poppins at 16 px; the course skin standard records the December 2026 decision to use Source Sans 3 at 17 px in all four courses. The skin standard is newer.
+1. **Body font: settled.** Source Sans 3 at 17 px (owner, 17 December 2026). The visual conventions now say so.
 2. **Label size on figures.** The diagram standard says supporting labels are at least 14 px as displayed; the Years 9 to 11 Learn page rule says labels are at least 18 SVG units. They measure different things, but a reader can take them as two different minimums.
 3. **Name of the answer control.** The control table says Key Stage 3 uses "Show answer" while other courses keep "Help" until their language audit; the course skin standard lists "Show answer" for every course.
-4. **A condensed list like this one.** The editing guide tells sessions not to paste "a new condensed set of rules that can drift from the sources". This page exists by owner instruction; if it is agreed, the guide should say that this is the one permitted short list and that the sources still govern.
+4. **A condensed list like this one: settled.** The editing guide now names this page as the one permitted short list, with the standards still governing (owner, 17 December 2026).

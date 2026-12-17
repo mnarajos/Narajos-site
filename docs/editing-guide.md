@@ -141,6 +141,7 @@ before making a new empirical claim or turning a recommendation into a rule.
 - Run applicable repository checks and inspect relevant rendered states. Diagnose
   failures before rerunning. Review the final head and overlap with main; release
   only under existing authorisation and applicable protections, then verify production.
+- The [assessable rules](assessable-rules.md) page is the one permitted short list of rules (owner decision, 17 December 2026). It indexes the standards and adds no rule; where it differs from a standard, the standard governs and the list is corrected in the same change. Do not create another.
 - A handover should link this guide and the specific task/register/PR, not paste a
   new condensed set of rules that can drift from the sources.
 
