@@ -646,6 +646,7 @@ load("human-biology/teaching-f171.js");
 load("human-biology/teaching-knowledge.js");
 load("human-biology/teaching-sequence.js");
 load("human-biology/teaching-flow-kit.js");
+load("human-biology/f171-confidentiality.js");
 load("human-biology/f170-mitochondrial-origin.js");
 load("human-biology/f175-pre-eclampsia.js");
 for (const [id, route, expected] of [
