@@ -8776,7 +8776,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a6-glucose'&&(/^(?:challenge-a6-glucose|catchup-a6-glucose\?from-glucose=)(?:\?|glucose-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-synapse'&&(/^(?:challenge-a6-synapse|catchup-a6-synapse\?from-neural=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a1-replication'&&(/^(?:challenge-a1-replication|catchup-a1-replication\?from-replication=)(?:\?|challenge-|$)/.test(hash)))return true;
- if(/^lesson-a7-(?:varsel|speciation)$/.test(saved.lesson)&&(new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||new RegExp('^catchup-'+concept+'\\?from-population=challenge-(?:pattern|evaluate|design)$').test(hash)))return true;
+ if(/^lesson-a7-(?:varsel|speciation)$/.test(saved.lesson)&&(new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||new RegExp('^catchup-'+concept+'\\?from-population=(?:vs|sp)-[a-z]+$').test(hash)))return true;
  if(/^lesson-a5-(?:chemios|oxphos|lightdep|calvin)$/.test(saved.lesson)&&
    (new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||/^energy-practice(?:\?|$)/.test(hash)))return true;
  if(/^lesson-a5-(?:nitrogen|phosphorus|fertil)$/.test(saved.lesson)&&
@@ -8915,7 +8915,7 @@ function route(focus){
  if((m=/^catchup-a6-glucose\?from-glucose=(glucose-(?:compare|response|limit|design))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
- if((m=/^catchup-a7-(varsel|speciation)\?from-population=(challenge-(?:pattern|evaluate|design))$/.exec(h)))return showCatchup('a7',DATA.a7.byId[m[1]],null,focus,'challenge-a7-'+m[1]+'?task='+m[2]);
+ if((m=/^catchup-a7-(varsel|speciation)\?from-population=((?:vs|sp)-[a-z]+)$/.exec(h)))return showCatchup('a7',DATA.a7.byId[m[1]],null,focus,'challenge-a7-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a5-(productivity|farming)\?from-productivity=(challenge-(?:npp|consumer|denominator|predict|evaluate|design))$/.exec(h))){
   var pt=m[1],pid=m[2];
   if((pt==='productivity'&&['challenge-npp','challenge-consumer','challenge-denominator'].includes(pid))||(pt==='farming'&&['challenge-predict','challenge-evaluate','challenge-design'].includes(pid)))return showCatchup('a5',DATA.a5.byId[pt],null,focus,'productivity-'+pt+'?route=challenge&task='+pid);
