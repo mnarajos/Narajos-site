@@ -221,7 +221,7 @@ try{
   await card.getByRole("button",{name:"Check",exact:true}).click();
   await card.locator(".ks3-feedback").filter({hasText:expected}).waitFor();
  };
- await pick(osmosisCards.nth(0),"The net movement of particles from a region of higher concentration to a region of lower concentration.",/\S/);
+ await pick(osmosisCards.nth(0),"The dilute solution",/\S/);
  assert(await osmosisCards.nth(1).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
  assert.equal(await osmosisCards.nth(1).getByRole("textbox").count(),0);
  await pick(osmosisCards.nth(1),"Dissolved sugar",/Not quite/);
