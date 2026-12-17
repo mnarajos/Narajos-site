@@ -119,7 +119,7 @@
 .ks3-diagram-box strong{display:block}
 .ks3-flow .ks3-diagram-box{flex:1 1 6rem}
 .ks3-flow-arrow,.ks3-force{font-weight:700;color:#20564f}
-@media (max-width:38rem){
+@media (max-width:54rem){
   .ks3-food-flow .ks3-flow{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
   .ks3-food-flow .ks3-diagram-box{flex:none}
   .ks3-food-flow .ks3-flow-arrow{align-self:center;line-height:1;transform:rotate(90deg)}
