@@ -1,5 +1,14 @@
 # Narajos website
 
+## Editing the website
+
+Before changing files or opening a pull request, read the [editing guide](docs/editing-guide.md)
+and [task checklist](docs/editing-checklist.md), then the relevant source standards.
+Codex uses [AGENTS.md](AGENTS.md); Claude Code imports it through [CLAUDE.md](CLAUDE.md).
+Use the PR template to record applicable rules, concrete decisions and actual verification.
+A guidance check verifies that record's structure, not the truth of a claim that it was read.
+
+
 Source files for [narajos.com](https://narajos.com/).
 
 ## Structure
@@ -23,7 +32,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `docs/HUMAN_BIOLOGY_REVISION_RESEARCH.md` — OCR specification / sample-material research, high-yield priority rationale, content-quality checklist and coverage gaps.
 - `docs/HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md` — accessible, misconception-focused question and diagram standard with strict limits on coursework-unit support.
 - `docs/ORACLE_KEYSTONE_PEDAGOGY.md` — pedagogical and privacy standard for all Keystone apps: explicit sequencing, retrieval, scaffold fading, diagnostic reteach, transferable application and strictly local progress (no AI marking or learner telemetry).
-- `public/teacher/index.html` — Focused Questions for teachers
+- `public/teacher/index.html` — Retrieval questions for teachers
 - `public/teaching/simulations/` — simulation catalogue and five interactive models
 - `sim-src/bacteria-antibiotics/` and `scripts/build-bacteria-sim.mjs` — shared source and build for the antibiotics-on-agar simulation, which produces `public/alevel/antimicrobial-agar/index.html` (AQA RP6) and `public/human-biology/bacteria-antibiotics/index.html` (Cambridge OCR AAQ Human Biology). Edit the source and rebuild; `node scripts/build-bacteria-sim.mjs --check` fails if a committed page is out of date. Review: `docs/reviews/bacteria-antibiotics-integration.md`
 - `public/assets/site.css` — shared main-site styles
@@ -33,7 +42,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/assets/spaced-review.css` — shared flashcard styling
 - `public/privacy/index.html` — privacy information
 
-The website does not require accounts or have donation or payment features. Fonts are loaded from Google Fonts, with local system-font fallbacks. Flashcard progress is recorded only in browser localStorage, separately for Trilogy, A-level Biology and Human Biology. A correct response is first due the following day, then at progressively longer intervals; incorrect cards return within the active session. Self-assessment remains available because valid biological/scientific answers cannot always be graded by exact text matching.
+The website does not require accounts or have donation or payment features. Fonts are loaded from Google Fonts, with local system-font fallbacks. Pages piloting the refined visual direction (see `docs/visual-refinement/refine-v2-pilot.md`) use Source Sans 3 served from `public/assets/fonts/`. Flashcard progress is recorded only in browser localStorage, separately for Trilogy, A-level Biology and Human Biology. A correct response is first due the following day, then at progressively longer intervals; incorrect cards return within the active session. Self-assessment remains available because valid biological/scientific answers cannot always be graded by exact text matching.
 
 ## Publishing
 
@@ -61,9 +70,9 @@ These checks are not a replacement for browser testing.
 
 ### Manual release checks
 
-1. On mobile and desktop, navigate between the homepage, the revision applications, Focused Questions and the simulation catalogue.
+1. On mobile and desktop, navigate between the homepage, the revision applications, Retrieval questions and the simulation catalogue.
 2. Start an unfinished GCSE lesson and A-level lesson/flashcard session; try the logo, an internal link, Back, refresh and browser navigation. Confirm that cancelling the leave dialog preserves the current activity.
-3. In Focused Questions, change the year and topic, swap a question, refresh, verify the current set returns, and print the question and answer sheets.
+3. In Retrieval questions, change the year and topic, swap a question, refresh, verify the current set returns, and print the question and answer sheets.
 4. Check that all five simulations keep their primary controls visible and scrollable in portrait mobile and desktop views.
 5. Open GCSE Flashcards: test paper and topic decks, missed-card repetition, typed answers, reverse definitions, Foundation filtering, interruption and session recovery.
 6. Open A-level Spaced Review: complete an untimed/timed/reverse deck and check its results contribute to review history.

@@ -12,6 +12,17 @@ const tasks = {
   "spring-evidence": ["A spring extends 4, 8 and 15 mm at 1, 2 and 3 N. A pupil says the final point proves permanent deformation. Correct the claim using a number and a further measurement.", "Compare 15 mm with the proportional prediction. Describe an unloaded-length test.", "Proportional extension would be 12 mm at 3 N. The 15 mm reading shows a departure from proportionality. Remove the load and compare the length with the original to test for permanent extension."]
 };
 
+// The model answer of each written task as separate points for point-by-point self-review.
+// Each point is a claim a full answer makes; the student ticks the ones their answer made.
+const points = {
+  "fair-tests": ["Change the ramp height.", "Measure the distance the car travels.", "Name one thing to keep the same, such as releasing the same car without pushing.", "Explain how that thing could change the distance if it were not kept the same."],
+  "separating-techniques": ["Add water and stir to dissolve the salt.", "Filter to separate the gravel.", "Evaporate the water from the filtrate to recover the salt.", "Evaporating first would leave the salt mixed with the gravel."],
+  "cell-structures": ["The structure is the ribosome.", "Ribosomes synthesise (make) proteins.", "The cell needs many ribosomes because it releases large amounts of protein."],
+  "quadrat-evidence": ["The quadrats describe only the stream edge.", "Place quadrats using random coordinates throughout the meadow.", "Divide the total count by the total area sampled."],
+  "electrode-evidence": ["The gas is oxygen.", "It forms at the positive electrode (the anode).", "Several gases form bubbles, so bubbles alone do not identify the gas.", "Relighting a glowing splint is the test for oxygen."],
+  "spring-evidence": ["Proportional extension would be 12 mm at 3 N.", "The 15 mm reading shows the extension is no longer proportional. It does not prove permanent deformation.", "Remove the load and compare the length with the original length."]
+};
+
 export function applicationStatus(id, record = {}) {
   if (!Object.hasOwn(tasks,id)) return null;
   const outcomes = {
@@ -42,7 +53,10 @@ export function appendTransfer(host, id, state, save, evidence) {
   }
   if (id === "quadrat-evidence" || id === "cell-structures") {
     const figure = evidence?.();
-    if (figure) form.append(figure);
+    if (figure) {
+      if (id === "cell-structures") figure.style.marginInline = "0";
+      form.append(figure);
+    }
   }
   if (id === "motion-graphs") {
     const axes = line(48,24,48,132)+line(48,132,260,132);
@@ -74,11 +88,36 @@ export function appendTransfer(host, id, state, save, evidence) {
     feedback.dataset.verdict = "correct";
     feedback.innerHTML = window.KeystoneFeedback.markup(record.helped ? "corrected" : "correct", {animate});
   }
+  function reviewed() {
+    const made = (record.ticks || []).filter(Boolean).length;
+    return "Self-review complete. You ticked " + made + " of " + points[id].length + " points. Your first answer and any revision are saved.";
+  }
   function finish(focus) {
     input.readOnly = true;
     submit.hidden = true;
     if (!numeric) {
-      add("p","Check your reasoning. " + task[1]);
+      const group = add("fieldset","");
+      group.className = "self-review-points";
+      const legend = document.createElement("legend");
+      legend.textContent = "Compare your answer with the model points";
+      const guide = document.createElement("p");
+      guide.textContent = "Go through the points one at a time. Tick each point that your answer makes.";
+      group.append(legend, guide);
+      const ticks = record.ticks ||= points[id].map(() => false);
+      points[id].forEach((point, index) => {
+        const row = document.createElement("label");
+        row.className = "self-review-point";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = Boolean(ticks[index]);
+        box.onchange = () => {
+          ticks[index] = box.checked;
+          if (record.outcome === "self-reviewed") feedback.textContent = record.feedback = reviewed();
+          saveApplication();
+        };
+        row.append(box, document.createTextNode(point));
+        group.append(row);
+      });
       add("p","Model explanation. " + task[2]);
       const revisionLabel = add("label","Your revised explanation (optional)");
       const revision = add("textarea","");
@@ -91,7 +130,7 @@ export function appendTransfer(host, id, state, save, evidence) {
         done.className = "school-primary";
         done.onclick = () => {
           record.outcome = "self-reviewed";
-          feedback.textContent = record.feedback = "Self-review complete. Your first answer and any revision are saved.";
+          feedback.textContent = record.feedback = reviewed();
           done.hidden = true;
           feedback.tabIndex = -1;
           feedback.focus();

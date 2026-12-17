@@ -32,6 +32,39 @@ export async function checkPlantTransportPilot(browser, base) {
       const reteach = route === "revise" ? host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }) : host.locator(".osm-teaching summary");
       assert(await reteach.isVisible(), "Reteach is available immediately on every route");
     }
+    // Each lesson has its own Challenge; the root contexts are optional extras.
+    const sets = await page.evaluate(() => Object.fromEntries(Object.entries(window.PlantTransportPilot.lessonSets).map(([c, t]) => [c, Object.values(t).map(x => ({ kind: x.kind, text: [x.title, x.intro, x.prompt, (x.choices || []).map(y => y[1]).join(" "), x.model].join(" ") }))])));
+    for (const [lesson, tasks] of Object.entries(sets)) {
+      assert(tasks.length >= 7, lesson);
+      assert.equal(tasks[0].kind, "choice", `${lesson} starts with a choice question`);
+      assert(tasks.some(x => x.kind === "number") && tasks.some(x => x.kind === "written"), `${lesson} mixes formats`);
+    }
+    assert(sets.xylem.every(x => !/sieve tube|sucrose|aphid|mass flow|source|sink/i.test(x.text.replace(/sieve plates/i, ""))), "xylem Challenge uses no phloem content");
+    for (const [lesson, first, count] of [["xylem", "Built for a water column", 8], ["phloem", "Source or sink?", 7]]) {
+      await page.goto(`${app}#lesson-a3-${lesson}`);
+      await page.locator(`a[href^="#plant-transport?route=challenge"]`).first().press("Enter");
+      await host.getByRole("heading", { name: first }).waitFor();
+      assert.equal(await host.locator(".osm-eyebrow").innerText(), `Challenge · 1 of ${count}`);
+    }
+    await go("learn", "learn-phloem");
+    await host.locator(".osm-routes").getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Source or sink?" }).waitFor();
+    for (const [id, answer] of [["xy-change", "250"], ["xy-rate", "9.4"], ["ph-speed", "80"]]) {
+      await go("challenge", `challenge-${id}`);
+      await host.locator("#osmosis-answer").fill(answer);
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.equal(await host.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1, id);
+      if (await host.locator(".osm-table-wrap").count()) assert(await host.locator(".osm-table-wrap").evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${id} table fits`);
+    }
+    await go("challenge", "challenge-xy-evaluate");
+    assert.equal(await host.locator("details.plant-contexts summary").innerText(), "Optional: more unfamiliar contexts about roots");
+    assert.equal(await host.locator("details.plant-contexts a").count(), 5);
+    await host.getByRole("textbox").fill("The cut shoot took up water without roots.");
+    await host.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.equal(await host.locator(".osm-feedback .osm-criteria li").count(), 4, "mark points listed");
+    await host.locator("details.plant-contexts summary").press("Enter");
+    await host.locator("details.plant-contexts").getByRole("link", { name: "Cellulose and the apoplast" }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
     await go("revise", "revise-cohesion");
     const response = host.getByRole("radio", { name: "ATP bonds joining adjacent water molecules" });
     await response.check();
@@ -51,7 +84,7 @@ export async function checkPlantTransportPilot(browser, base) {
     for (const [id, heading] of [
       ["apoplast", "Cellulose and the apoplast"], ["casparian", "The Casparian strip and mineral uptake"],
       ["plasmodesmata", "Plasmodesmata and the symplast"], ["root-pressure", "Root pressure and respiration"],
-      ["aquaporins", "Aquaporins and water movement"], ["tracer", "Aphid stylets and labelled carbon"]
+      ["aquaporins", "Aquaporins and water movement"]
     ]) {
       await go("challenge", `challenge-${id}-a`);
       assert.match(await host.locator("#osm-task-heading").innerText(), new RegExp(heading));
@@ -59,7 +92,7 @@ export async function checkPlantTransportPilot(browser, base) {
     }
     for (const [id, answer] of [
       ["apoplast-c", "60%"], ["casparian-c", "60"], ["plasmodesmata-b", "40"],
-      ["root-pressure-b", "62.5"], ["aquaporins-c", "40"], ["tracer-b", "10"]
+      ["root-pressure-b", "62.5"], ["aquaporins-c", "40"]
     ]) {
       await go("challenge", `challenge-${id}`);
       const field = host.locator("#osmosis-answer");

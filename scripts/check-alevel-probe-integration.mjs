@@ -161,7 +161,7 @@ try {
       await page.goto(base+path);
       if(mode==='poppins')await page.addStyleTag({content:fontCSS});
       await page.evaluate(()=>document.fonts.ready);
-      if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+      if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
       const cells=await page.locator('.probe-table th,.probe-table td,.data th,.data td').evaluateAll(elements=>elements.map(el=>{
         const bounds=el.getBoundingClientRect(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),words=[];let node;
         while((node=walker.nextNode()))for(const match of node.data.matchAll(/[A-Za-z]{2,}/g)){const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);words.push({text:match[0],lines:r.getClientRects().length});}

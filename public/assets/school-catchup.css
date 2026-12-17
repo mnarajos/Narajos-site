@@ -91,6 +91,8 @@
 .school-lesson-table caption { text-align: left; font-weight: 700; }
 /* Preserve whole words; the surrounding data region can scroll at zoom. */
 .school-lesson-table :is(td,th) { overflow-wrap: normal; }
+/* On phones, tighter cells let short tables fit without sideways scrolling. */
+@media (max-width: 30rem) { .school-lesson-table { font-size: .94em; } .school-lesson-table:has(th:nth-child(4)) { font-size: .86em; } .school-lesson-table:has(th:nth-child(4)) :is(td,th) { padding-inline: .25rem; } .school-lesson-table :is(td,th) { padding: .4rem .35rem; hyphens: manual; } }
 /* Keep the electrode heading whole so its column has room for the short
    electrode names; the other column may still wrap naturally on phones. */
 .school-lesson-table.school-electrode-evidence th:first-child { overflow-wrap: normal; }
@@ -212,6 +214,8 @@
 .school-question-evidence :is(.catchup-drawing svg, img) { display: block; width: 100%; max-width: 27rem; height: auto; }
 .school-question-evidence :is(.catchup-picture svg, .ks3-circuit svg) { max-height: 18rem; }
 .school-question-evidence .ks3-diagram-panels { margin: .35rem 0; }
+/* On phones, a short question table should fit without sideways scrolling, so no column is hidden. */
+@media (max-width: 30rem) { .school-question-evidence { padding-inline: .35rem; } .school-question-table { font-size: .9em; } .school-question-table :is(td,th) { padding: .3rem .3rem; } .school-question-table:has(th:nth-child(4)) { font-size: .8em; } .school-question-table:has(th:nth-child(4)) :is(td,th) { padding-inline: .2rem; } }
 .school-question-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
 .school-question-table caption { text-align: start; font-weight: 650; margin-block-end: .25rem; }
 .school-question-table :is(th, td) { text-align: start; padding: .35rem; border-bottom: 1px solid #b2c7c2; }
@@ -408,3 +412,26 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
 .school-question-frame { margin-block: 1rem; }
 .school-question-frame > [hidden] { display: none; }
 .school-frame-actions { margin-top: .75rem; }
+
+/* Year 9 to 11 Learn: question card help line and key points (16 December 2026) */
+.ks3-lesson [data-catchup-check] { padding: .6rem .75rem; margin-block: .75rem; }
+.catchup-help { position: relative; }
+.catchup-help > a {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.catchup-help > details > summary { min-height: 44px; display: flex; align-items: center; width: 6rem; }
+.key-point { font-weight: 700; text-decoration: underline; text-decoration-thickness: .12em; text-underline-offset: .18em; }
+
+/* Written tasks: point-by-point self-review. The student ticks the model points their answer made. */
+.self-review-points{margin:1rem 0 .6rem;padding:0;border:0;min-width:0}
+.self-review-points legend{padding:0;font-weight:700}
+.self-review-points > p{margin:.2rem 0 .5rem}
+label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.45rem 0;padding:.6rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.55rem);background:#fff;font-weight:400;cursor:pointer}
+.self-review-point input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
+.self-review-point:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.self-review-point:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
