@@ -1,6 +1,23 @@
 # F170/F171 programme coordination register
 
-## Current coordination checkpoint · 15 December 2026
+## Learn provision for the six school units · 17 December 2026
+
+Coordinator owns integration and production checks. The unit ledgers retain the statement-level evidence. Baseline main `2d9a136e` has 84 registered lessons across the six units. The initial comparison covers 137 ledger sections. Each still needs a teaching judgement against the relevant OCR breadth and depth, including material taught in a neighbouring lesson.
+
+| Unit | Baseline lessons | Ledger sections | Batches awaiting integration and production verification |
+| --- | ---: | ---: | --- |
+| F170 | 37 | 28 | #911 gives endosymbiosis its own explanation and evidence task. |
+| F171 | 29 | 18 | #912 develops study design, risk comparison and limits of causal inference. |
+| F172 Genetics | 4 | 21 | #910 develops karyotype interpretation and qualifies inheritance reasoning. |
+| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. |
+| F174 Nutrition | 6 | 25 | #906 develops deficiency, food handling and PKU teaching. #907 teaches appraisal of complementary therapy claims. #913 checks interpretation of energy rates. |
+| F175 Reproduction | 5 | 16 | #909 develops antenatal booking investigations and support. |
+
+The coordinator checked the [OCR specification, version 8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). OCR's public planning page provided a sample scheme for F177. The full schemes for the six school units require Teach Cambridge access. No unit-specific OCR lesson count has been verified. Split where the new objective needs a distinct worked example and independent check. Keep tightly related steps together where learners can use the same example.
+
+Next, prioritise required ideas with no explicit teaching reference, then inspect long area overviews for changes of objective and missing independent application. For each reviewed section, record the existing teaching or the corrective batch in its unit ledger. Coursework lessons use fictional examples to teach underpinning knowledge. Production sign-off requires checking the released route, its practice and saved progress.
+
+## Earlier coordination checkpoint · 15 December 2026
 
 Main release `116e80d8` is deployed and production-verified. This release round integrated fungi #240 (`520219cf`), epithelial support #251 (`3061ed8f`), physiologist roles #267 (`8ff33f25`) cardiac coordination #241 (`6d1192e3`) and cultures #262 (`116e80d8`). Each had all 11 hosted checks passed before merge. The cancelled cardiac WebKit job passed on targeted retry. Production checks at 320/1280px passed relevant figures, guided answer/reload where present, linked written drafts, models/self-review, page fit and absence of page errors. Live inventory: **186 F170 / 83 F171 cards; 563 F170 / 357 F171 bank questions**. All 150 F170 card IDs released before these batches remain, with no duplicates; new application IDs occur once. Counts are not distinct objectives.
 
