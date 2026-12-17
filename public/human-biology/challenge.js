@@ -318,7 +318,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
- const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
+ const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
@@ -335,10 +335,21 @@ function intro(unit,mode="learn",areaCode){
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
   (compactTopic?"":area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
  if(compactTopic){
-  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2><button type="button" class="hb-topic-jump">Jump to practice</button></div>'+
-   companion.areaRows(unit,area,true)+'</section><section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2><p>Use Revise to check what you remember and apply it to exam questions.</p>'+
-   '<nav class="hub-topic-actions" aria-label="Practise the whole topic"><a class="button primary" href="#'+esc(learningLocation(unit,"revise",area.code))+'" aria-label="Revise the whole topic">Revise</a>'+
-   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area.code))+'" aria-label="Challenge the whole topic">Challenge</a><a class="button secondary" href="#cards/area-1">Flashcards</a></nav></section>';
+  const code=area.code;
+  const practice=[];
+  for(const [mode,label] of [["revise","Revise"],["challenge","Challenge"]]){
+   if(filter(unit,code+"-"+mode).length)practice.push('<a class="button '+(mode==="revise"?"primary":"secondary")+'" href="#'+esc(learningLocation(unit,mode,code))+'" aria-label="'+label+' the whole topic">'+label+'</a>');
+  }
+  const number=code.slice(1);
+  let deck="";
+  if(f170)deck="cards/area-"+number;
+  if(unit==="f171"&&(window.KeystoneF171Recall||[]).some(([section,,cards])=>section.startsWith(number+".")&&cards.length))deck="cards/f171-"+code;
+  if(deck)practice.push('<a class="button secondary" href="#'+esc(deck)+'">Flashcards</a>');
+  const jump=practice.length&&companion.areaProgress(unit,area).total>4;
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2>'+(jump?'<button type="button" class="hb-topic-jump">Jump to practice</button>':'')+'</div>'+companion.areaRows(unit,area,true)+'</section>';
+  if(practice.length)h+='<section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2>'+
+   (knowledge?'<p>Check your understanding of the biology for this coursework unit.</p>':'<p>Use Revise to check what you remember and apply it to exam questions.</p>')+
+   '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+practice.join("")+'</nav></section>';
  }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
