@@ -6971,3 +6971,12 @@ Actual shared Chromium local candidate: normal question sequence to stomatal t-t
 Full visual suite running on the earlier equivalent candidate source via external system-Chromium launch shim; not yet claimed passed. #8895910 still waits for its chromium-checks job; completed latest-head gates are green. Neither PR newly merged in this checkpoint.
 
 Checkpoint source: #476 latest pushed2c410a81; source/test identical to01445187, docs-only verification update. Current screening browser50050103031 still waits for chromium-checks; no newer merge/live claim.
+
+
+### 17 December — Paper3 normal sequence and full visual suite completed
+
+#476 head2c410a81 source/test unchanged from01445187. Full existing check-visual.mjs passed on the equivalent source candidate via external /usr/bin/chromium launch shim: responsive/short-viewport/touch/text-spacing checks and17 sampled page/theme axe results with no violations, plus all existing included learning/navigation checks. This broad suite does not cover the separately failed Paper3 Reteach return. Output /workspace/paper3-error-visual-results.txt; no product check modified to accommodate the missing bundled executable.
+
+Normal, non-injected Paper3 graphread sequence now separately passes all three target questions (seedling two-part, stomata two-part and stated-P MCQ) at320/1280 × light/dark,12 target encounters with keyboard choices/Check and both-stage positive feedback. Inspected actual normal-sequence phone-dark seedling and desktop-light stomata comparison captures. Probe /workspace/check-paper3-normal-sequence.mjs, paper3-normal-sequence-results.txt and paper3-normal-*.png. Initial probe stopped on a raw-string stem check incompatible with formatted question prose, then on an unimplemented sort response helper; corrected test-only traversal to await real question transitions and answer the actual sort radios. These were probe limitations, not product changes or passed attempts. This sequence deliberately has no teaching detour; the separately failed return tests remain failures.
+
+Latest screening50050103031 browser job is still running, now required-practical navigation; all completed gates green. #889 remains5910e6d5 draft; #476 remains2c410a81 draft pending hosted checks/native seedling/dark scope. No new merge or production verification this continuation. Local reviewed native tab remains at100% on127.0.0.1:44021/alevel/#lesson-p3e-graphread, served by the clean delivery worktree. Goal/inventory remain active/incomplete.
