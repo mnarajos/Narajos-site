@@ -74,18 +74,22 @@ try {
       await answer.fill("16");
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /16 percentage points/i);
-      await pilot.getByRole("link", { name: /Continue: Interpret the tracer evidence/ }).press("Enter");
-      await pilot.getByRole("heading", { name: "Interpret the tracer evidence" }).waitFor();
-      const response = pilot.getByLabel(/Suggest why less labelled nitrogen/);
-      await response.fill("Less oxygen may restrict the nitrifying microorganisms; other transfers can affect the measured end point.");
+      await pilot.getByRole("link", { name: /Continue: From leaf to nitrate/ }).press("Enter");
+      await pilot.getByRole("heading", { name: "From leaf to nitrate" }).waitFor();
+      const response = pilot.getByLabel(/Describe how the nitrogen in the leaf proteins/);
+      await response.fill("Saprobionts release ammonium; nitrifying bacteria make nitrate with oxygen.");
       await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+      assert.match(await pilot.locator(".osm-criteria").innerText(), /ammonification/i);
       await pilot.getByRole("link", { name: "Learn", exact: true }).press("Enter");
-      await pilot.getByRole("heading", { name: "Compare nitrogen pathways" }).waitFor();
-      await pilot.getByRole("link", { name: "Return to Interpret the tracer evidence" }).press("Enter");
-      await pilot.getByRole("heading", { name: "Interpret the tracer evidence" }).waitFor();
-      assert.match(await pilot.getByLabel(/Suggest why less labelled nitrogen/).inputValue(), /other transfers/);
+      await pilot.getByRole("heading", { name: "From dead material to ammonium" }).waitFor();
+      await pilot.getByRole("link", { name: "Return to From leaf to nitrate" }).press("Enter");
+      await pilot.getByRole("heading", { name: "From leaf to nitrate" }).waitFor();
+      assert.match(await pilot.getByLabel(/Describe how the nitrogen in the leaf proteins/).inputValue(), /nitrifying bacteria/);
       assert.equal(await pilot.locator(".osm-feedback").getAttribute("data-outcome"), "review", "switching routes restores self-review");
+      await pilot.getByRole("link", { name: /Continue: Evaluate the explanation/ }).press("Enter");
+      await pilot.getByRole("heading", { name: "Evaluate the explanation" }).waitFor();
+      assert.match(await pilot.innerText(), /Challenge · 7 of 7/);
       await pilot.getByText("Reteach", { exact: true }).first().press("Enter");
       assert.match(await pilot.locator(".osm-teaching").innerText(), /nitrifying bacteria/i);
       await audit(page, `Challenge ${viewport.width}`, "#nutrient-cycles-pilot");
@@ -124,7 +128,11 @@ try {
       await go("phosphorus", "route=challenge&task=challenge-fungi-predict");
       await pilot.getByRole("radio", { name: /More labelled phosphorus in plants when hyphae can cross/ }).check();
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-      await pilot.getByRole("link", { name: /Continue: Evaluate a phosphate pathway/ }).press("Enter");
+      await pilot.getByRole("link", { name: /Continue: How much more\?/ }).press("Enter");
+      await pilot.getByLabel(/percentage increase in labelled phosphorus/).fill("67");
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /67%/);
+      await go("phosphorus", "route=challenge&task=challenge-fungi");
       await pilot.getByLabel(/Use the results to explain how hyphae/).fill("The plants contain more label; independent repeats could help check the finding.");
       await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /2\.0 mg.*1\.2 mg/s);
@@ -141,9 +149,9 @@ try {
       // Each topic keeps its own Learn, Revise and Challenge; check both entry
       // directions from an answered original question, across pilot task changes.
       for (const [concept, title, initialLearn, initialChallenge, answerText, legacyTask, legacyHeading] of [
-        ["nitrogen", "The nitrogen cycle", "From dead material to ammonium", "Compare labelled nitrogen", "Proteins", "challenge-tracer-interpret", "Interpret the tracer evidence"],
-        ["phosphorus", "The phosphorus cycle and mycorrhizae", "Follow phosphate through organisms", "Predict a phosphate transfer", "Roots", "challenge-fungi", "Evaluate a phosphate pathway"],
-        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Predict an oxygen change", "To provide mineral ions for crop growth", "challenge-water", "Evaluate a water-quality claim"]
+        ["nitrogen", "The nitrogen cycle", "From dead material to ammonium", "Breaking down dead leaves", "Proteins", "challenge-n-evaluate", "Evaluate the explanation"],
+        ["phosphorus", "The phosphorus cycle and mycorrhizae", "Follow phosphate through organisms", "Where phosphate is used", "Roots", "challenge-fungi", "Evaluate a phosphate pathway"],
+        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Why add fertiliser?", "To provide mineral ions for crop growth", "challenge-water", "Evaluate a water-quality claim"]
       ]) {
         await page.goto(`${base}/alevel/#topic-a5`);
         const card = page.locator(".concept").filter({ has: page.locator(`h3 a[href="#nutrient-${concept}?route=learn"]`) });
