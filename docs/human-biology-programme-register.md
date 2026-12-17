@@ -6,12 +6,12 @@ Coordinator owns integration and production checks. The unit ledgers retain the 
 
 | Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
 | --- | ---: | ---: | --- |
-| F170 | 37 | 28 | #911 covers mitochondrial ancestry. #917 covers heat balance and core temperature monitoring. #924 covers water regulation and interpretation of plasma and pressure readings. |
-| F171 | 29 | 18 | #912 develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. |
+| F170 | 37 | 28 | #911 covers mitochondrial ancestry. #917 covers heat balance and core temperature monitoring. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. |
+| F171 | 29 | 18 | #912 is live and develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. |
 | F172 Genetics | 4 | 21 | #910 is live. Students interpret chromosome number and structure from karyotype evidence. #918 teaches telomere protection and division history alongside DNA replication. |
-| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. #920 develops fluorescence labelling and interpretation of optical sections. |
-| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 is live. Students compare energy rates per kilogram per hour and evaluate what the figures show about activity. |
-| F175 Reproduction | 5 | 16 | #909 is live and covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. |
+| F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. #920 develops fluorescence labelling and interpretation of optical sections. #929 teaches erythrocyte counts from a grid volume, dilution and mean. |
+| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 is live. Students compare energy rates per kilogram per hour and evaluate what the figures show about activity. #927 separates drawing glucose and amino acids from the area overview. |
+| F175 Reproduction | 5 | 16 | #909 is live and covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. #926 develops cycle timing and interpretation of a progesterone result in the existing lessons. |
 
 Production verification at main `f2b14c87` covered both F174 releases. Each passed all 14 PR checks before merge. On Narajos.com, Chromium at 320 and 1280 pixels opened the updated sections, checked their three take-home messages and horizontal fit, and recovered a written draft after reload without page errors. The earlier F174 checks were followed by three further releases. On the four branches for #908, #911, #912 and #915, local Chromium also checked the three take-home messages on direct load across all 93 registered Learn routes, including the units outside this commission.
 
@@ -20,6 +20,8 @@ The coordinator checked the [OCR specification, version 8](https://www.ocr.org.u
 Next, prioritise required ideas with no explicit teaching reference, then inspect long area overviews for changes of objective and missing independent application. For each reviewed section, record the existing teaching or the corrective batch in its unit ledger. Coursework lessons use fictional examples to teach underpinning knowledge. Production sign-off requires checking the released route, its practice and saved progress.
 
 #910 (F172 chromosome evidence), #909 (F175 antenatal investigations and support) and #913 (F174 energy rates) each passed all 14 PR checks before merge. Production checks at 320 and 1280 pixels on the released lessons covered the updated teaching, visible recaps and written-draft recovery for #909 and #910. For #913 they exercised the guided calculation, independent written self-review and draft recovery. The final merge in this group was `f42a6dec`. Detailed statement coverage and full assistive-technology testing remain open.
+
+Study design #912 passed all 14 hosted checks and merged as `1e5cdb91`. The production build succeeded. During rollout, the lesson and a desktop reload timed out on early attempts. A fresh visit at both 320 and 1280 pixels subsequently passed the teaching, recap, page fit and draft-recovery checks. The local combined sequence walkthrough passed before adding #929. With #929 included, sequence quality, the 808-row curriculum register and both focused F173 calculation routes passed locally. The remaining batches in the table still require their own release checks.
 
 ### Next teaching reviews in priority order
 
