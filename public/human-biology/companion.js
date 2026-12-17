@@ -628,7 +628,7 @@ const SECTION_TITLES={
  f171:{"1.1":"Definitions of health and disease","1.2":"The nature of physiological disorders/diseases","1.3":"The nature of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies",
   "3.1":"The immune system","3.2":"Immune dysfunction and clinical immunology","4.1":"Diagnostic techniques","4.2":"Monitoring techniques"}
 };
-function areaRows(unit,a){
+function areaRows(unit,a,compact=false){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
@@ -658,6 +658,15 @@ function areaRows(unit,a){
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
+  if(compact){
+   const prefix=sub?'Lesson':label;
+   const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
+   out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
+    (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
+    (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
+    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+'</li>';
+   return;
+  }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+

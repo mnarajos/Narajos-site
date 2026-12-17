@@ -10,7 +10,7 @@ export const seniorHints = {
   osmosis: {steps: [
     "Think about where the particles start and where they end up. Is that from more crowded to less crowded?",
     "Reread the first paragraph. Which particles can cross a partially permeable membrane?",
-    "Find the more dilute side first. Water moves net towards the more concentrated side.",
+    "Find the more dilute side first, which has the higher water concentration. Water moves net towards the lower water concentration.",
     "Which is more concentrated, the potato cell contents or the salt solution? Water moves net towards that one.",
     "If the amounts of water crossing each way are equal, is there a net movement?",
     "Compare the water outside with the cell contents. Which is more dilute?"
