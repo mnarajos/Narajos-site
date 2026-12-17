@@ -6,7 +6,7 @@ Coordinator owns integration and production checks. The unit ledgers retain the 
 
 | Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
 | --- | ---: | ---: | --- |
-| F170 | 37 | 28 | #911 (mitochondrial ancestry) and #917 (heat balance and core temperature monitoring) are live. #933 compares glucose monitoring methods and the evidence needed for a low-glucose warning. #935 links hypo- and hyperglycaemia to symptoms and compares the longer-term implications of activity in type 1 and type 2 diabetes. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. |
+| F170 | 37 | 28 | #911 (mitochondrial ancestry) and #917 (heat balance and core temperature monitoring) are live. #933 compares glucose monitoring methods and the evidence needed for a low-glucose warning. #935 links hypo- and hyperglycaemia to symptoms and compares the longer-term implications of activity in type 1 and type 2 diabetes. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. #944 separates heart defects from artery changes, corrects the VSD key term and maps cirrhosis teaching already on the site. |
 | F171 | 29 | 18 | #912 is live and develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. #938 extends the movement lesson from individual effects to family time, transport and clinic resources. |
 | F172 Genetics | 4 | 21 | #910 is live. Students interpret chromosome number and structure from karyotype evidence. #932 compares the products and purposes of replication, transcription and translation. #943 distinguishes mRNA evidence from the activity of a protein already made. #918 teaches telomere protection and division history alongside DNA replication. |
 | F173 Biomedical techniques | 3 | 29 | #908 is live. Students calibrate eyepiece divisions against a stage micrometer and use the result to measure a cell. #920 develops fluorescence labelling and interpretation of optical sections. #929 teaches erythrocyte counts from a grid volume, dilution and mean. #936 adds specimen mount choice, observation errors and handling hazards required by OCR section 2.1. |
@@ -29,12 +29,14 @@ A combined local rehearsal passed the Catch-up checks across 106 routes, includi
 
 The F173 graticule lesson merged as `2f11ef1b` after all 14 hosted checks. Cloudflare skipped the superseded build and deployed main `08f48a75`, which includes the lesson. Production Chromium at 320 and 1280 pixels verified the 24 µm guided answer, teaching recap, page fit and written-draft recovery. The combined local walkthrough also passed after its movement-disorder lesson fixture was updated to exercise both written responses.
 
+At production main `08f48a75`, the six school units had 88 registered Learn routes: F170 39, F171 30, F172 4, F173 4, F174 6 and F175 5. The baseline was 84. Several releases improved an existing lesson without adding a route. In the combined local rehearsal, the corresponding counts were 45, 31, 5, 6, 8 and 6 (101 routes). These are inventories, not a prescribed number of lessons.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
 | --- | --- | --- |
-| 1 | F170 content | Review #924 and #933 alongside the existing glucose-tolerance lesson. Check #935 against 3.1.2-r04/r05 and retain its distinction between immediate symptoms and longer-term risk. |
-| 2 | F171 content | In 5.2 and 5.3, can students use feasibility, bias and proportionality to justify a decision without a checklist? Check the two submitted lessons and linked practice together after release. |
+| 1 | F170 content | Review #924 and #933 alongside the existing glucose-tolerance lesson. Check #935 against 3.1.2-r04/r05. In 2.1.3 use #944 for defects and vessel changes and the existing cirrhosis case. Next review muscle deterioration and independent recognition of cardiac and lung tissue. |
+| 2 | F171 content | In 5.2 and 5.3, can students use feasibility, bias and proportionality to justify a decision without a checklist? Review the two lessons and linked practice together after release. Use #938 to test whether a learner can extend a physiological explanation to household and service effects. |
 | 3 | F173 content | In 2.1, can students choose wet or dry mounts, recognise limitations and interpret a mean erythrocyte count with dilution? Review #929 and #936 with the existing area overview. Preserve the distinction between knowledge practice and centre-assessed practical performance. |
 | 4 | F175 content | In 1.1, check whether students can move from recalling cycle hormones to interpreting a timed blood result and uncertainty about ovulation. |
 | 5 | F172 content | In 1.1, map the existing base-pairing, replication and expression teaching beside the new telomere check. Test whether a student can explain the different products of replication and transcription. |
