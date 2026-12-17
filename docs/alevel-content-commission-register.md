@@ -962,6 +962,12 @@ The myelination questions now distinguish local current spreading beneath myelin
 from action potentials being regenerated at nodes; AChE questions and the
 existing synapse diagram activity distinguish prolonged availability in the
 cleft from an individual molecule remaining bound or guaranteed continued firing.
+The follow-up to `speed` distinguishes local depolarisation from generating a
+new action potential during normal propagation. Current can spread in both
+directions. The patch immediately behind the impulse cannot yet regenerate it
+because its voltage-gated sodium channels have not recovered. The written
+myelin comparison now explains how local current brings the next node to
+threshold. Existing question IDs and routes are retained.
 The fasting question uses a qualified simplified comparison. Question order,
 keys and existing resources are retained. [AQA 7402 §3.6.2 and §3.6.4](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only),
 the [Michigan State University action-potential explanation](https://openbooks.lib.msu.edu/neuroscience/chapter/action-potentials/),
