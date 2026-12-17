@@ -66,6 +66,11 @@ assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
 assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
 assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
 assert.doesNotMatch(fibreComparison.why,/5%|GCSE level/);
+const fibreEnergy=question(fibres,'Which feature is the odd one out?');
+assert.match(fibreEnergy.opts2[fibreEnergy.a2],/relatively large store/);
+assert.match(fibreEnergy.why,/Both fibre types contain phosphocreatine/);
+const fibreGroups=fibres.find(q=>q.t==='sort'&&q.venn);
+assert.equal(fibreGroups.cats[fibreGroups.items.find(([text])=>text==='Store of phosphocreatine')[1]],'Shared');
 
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
@@ -199,6 +204,34 @@ try {
    const fibreFeedbackBox=await page.locator('#fb').boundingBox(),continueBox=await page.locator('#act').boundingBox();
    assert(fibreFeedbackBox.y+fibreFeedbackBox.height<=continueBox.y+2,'reviewed fibre feedback can be read above Continue');
    await page.screenshot({path:`/tmp/narajos-a6-fibre-comparison-${width}.png`});
+   await seek(page,'fibres',fibreEnergy.q);
+   await select(page,fibreEnergy.opts[fibreEnergy.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreEnergy.opts2[fibreEnergy.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb.good').filter({hasText:/Both fibre types contain phosphocreatine/}).waitFor();
+
+   await page.goto(`${base}/alevel/#catchup-a6-fibres`);
+   const practicePath='/alevel/independent-practice/muscle-fibre-evidence/';
+   await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
+   await page.waitForURL(base+practicePath);
+   await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
+   assert.equal(await page.locator('main details[open]').count(),0);
+   assert.equal(await page.locator('main details').count(),7);
+   for(let number=1;number<=7;number++){
+    const review=page.getByLabel(`Review answer ${number}`,{exact:true});
+    await review.press('Enter');
+    const answer=review.locator('..');
+    assert(await answer.evaluate(el=>el.open));
+    if(number===1)assert.match(await answer.innerText(),/25%.*60%/);
+    if(number===5)assert.match(await answer.innerText(),/62%/);
+    await reflows(page);
+    await review.press('Enter');
+   }
+   await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
+   await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
+   await page.waitForURL(`${base}/alevel/#catchup-a6-fibres`);
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.
    await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
