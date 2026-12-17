@@ -407,7 +407,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome is the complete set of genes in a cell; the proteome is the full range of proteins a cell can produce.",
+"The genome includes genes and other DNA. The proteome concerns the proteins a cell can produce or contains under particular conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
 "tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
 "The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
@@ -886,10 +886,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
 ],
 "a8-genome": [
-"Sequencing projects have read the genomes of a wide range of organisms, including humans; in simpler organisms the genome allows the proteome to be determined, which can identify potential antigens for vaccines.",
-"In more complex organisms, non-coding DNA and regulatory genes mean the genome cannot easily be translated into the proteome; for example liver and muscle cells share a genome but express different genes.",
+"Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
+"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
 "Sequencing methods are continuously updated and have become automated.",
-"The genome is the complete set of genes in a cell, and the proteome is the full range of proteins the cell can produce."
+"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
 ],
 "a8-invivo": [
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
