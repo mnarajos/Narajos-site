@@ -803,15 +803,23 @@
       interpretationJourney(host, options.back, options.catalogueHref);
       return;
     }
-    const state = loadFamily(family);
+    const saved = loadFamily(family);
+    const entryTask = options.entryTask;
+    const direct = Number.isInteger(entryTask);
+    const state = direct
+      ? { ...saved, phase: "practice", queue: [entryTask], index: entryTask, completed: false }
+      : saved;
     const savedPractice = ["outcomes", "drafts", "hints", "responses", "reviews"].some(field => Object.keys(state[field]).length);
     state.phase ||= savedPractice || state.completed ? "practice" : family.scroll ? "model" : "idea";
-    const persist = () => saveFamily(family, state);
+    const persist = () => saveFamily(family, direct
+      ? { ...state, phase: saved.phase, modelIndex: saved.modelIndex, queue: saved.queue, index: saved.index, completed: saved.completed }
+      : state);
     const active = node("div", null, "al-journey-stage");
     const secondary = node("div", null, "al-journey-links");
     host.append(active, secondary);
 
     function pendingIndependent() {
+      if (direct) return state.reviews[entryTask]?.finished ? [] : [entryTask];
       return family.tasks.flatMap((q, i) => q.guided || state.reviews[i]?.finished ? [] : [i]);
     }
     function skipLabel() {
@@ -824,7 +832,11 @@
       show(true);
     }
     function practiseNow(moveFocus, independent = false) {
-      if (options.paper) {
+      if (direct) {
+        state.queue = [entryTask];
+        state.index = entryTask;
+        state.completed = false;
+      } else if (options.paper) {
         const pending = family.tasks.map((_, i) => i).filter(i => !state.reviews[i]?.finished);
         // Reserve a different context when a pupil leaves a question to get help.
         const unassisted = pending.filter(i => !family.tasks[i].guided && !state.modelAssists[i]);
@@ -920,7 +932,8 @@
         if (moveFocus) focus(heading);
       } else if (state.phase === "model") {
         const allReviewed = options.paper && family.tasks.every((_, i) => state.reviews[i]?.finished);
-        const content = model(active, family, state, persist, () => practiseNow(true), allReviewed ? "Return to your responses" : undefined, () => {
+        const content = model(active, family, state, persist, () => practiseNow(true), direct ? "Return to your response" : allReviewed ? "Return to your responses" : undefined, () => {
+          if (direct) return practiseNow(true);
           state.phase = "idea";
           persist();
           show(true);
@@ -929,6 +942,7 @@
       } else if (options.paper) {
         const content = practise(active, family, state, {
           paper: options.paper,
+          persist,
           openModel,
           independent: () => practiseNow(true, true),
           skipLabel,
@@ -2763,6 +2777,14 @@
     families,
     model,
     practise,
+    regulationEvidence(host, concept) {
+      const family = window.ALevelPaperPractice.geneExpression;
+      host.classList.add("al-exam", "al-paper-practice", "al-gene-expression");
+      journey(host, family, {
+        entryTask: concept === "rnai" ? 1 : 2,
+        paper: { stimulus: "Investigation", back: ["Gene regulation Exam Skills", "#exam-regulation"], related: [] },
+      });
+    },
     hasCatchup(topic, concept) {
       return Boolean(catchupMap[topic + "-" + concept]);
     },
