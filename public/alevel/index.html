@@ -5117,12 +5117,12 @@ function practicalRoute(number,mode){
  return "#practical-"+number+(mode==="learn"?"":"?route="+mode);
 }
 function topicChallengePractical(t,id){
- var practical=t==="a6"&&practicalFor(t,id);
- return practical?practical[0]:null;
+ var practical=practicalFor(t,id);
+ return practical&&[5,6,7,8,9,10,11].includes(practical[0])?practical[0]:null;
 }
 function legacyPracticalRoute(hash){
- var topicChallenge=/^challenge-a6-([a-z0-9]+)$/.exec(hash);
- var challengeNumber=topicChallenge&&topicChallengePractical("a6",topicChallenge[1]);
+ var topicChallenge=/^challenge-(a[1-8])-([a-z0-9]+)$/.exec(hash);
+ var challengeNumber=topicChallenge&&topicChallengePractical(topicChallenge[1],topicChallenge[2]);
  if(challengeNumber)return {number:challengeNumber,mode:"challenge"};
  // Evidence activities support shareable task URLs. The original practice
  // hashes still open the existing in-page activities.
@@ -8607,6 +8607,7 @@ function setOrigin(h){var m;
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
+ if(hash==="challenge-a5-chromat")hash=practicalRoute(7,"challenge").slice(1);
  var match=/^practical-([237])(?:\?|$)/.exec(hash) || (/^practical-4\?/.test(hash)?[null,"4"]:null);
  var theory=/^theory-a2-osmosis(?:\?|$)/.test(hash);
  if(!match&&!theory)return null;
@@ -8883,9 +8884,9 @@ function isLessonTeachingRoute(lesson,hash){
 function suspendedPracticalMatches(saved,hash){
  if(!saved)return false;
  if(mixedMemoryTeachingReturn(saved,hash))return true;
- var practicalLesson=/^lesson-a6-([a-z0-9]+)$/.exec(saved.lesson);
- var challengePractical=practicalLesson&&topicChallengePractical("a6",practicalLesson[1]);
- if(challengePractical&&legacyPracticalRoute(hash)?.number===challengePractical)return true;
+ var practicalLesson=/^lesson-(a[1-8])-([a-z0-9]+)$/.exec(saved.lesson);
+ var challengePractical=practicalLesson&&topicChallengePractical(practicalLesson[1],practicalLesson[2]);
+ if(challengePractical&&(legacyPracticalRoute(hash)||osmosisPilotRoute(hash))?.number===challengePractical)return true;
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
