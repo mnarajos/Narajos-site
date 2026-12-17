@@ -291,9 +291,14 @@ function topicActions(unit,area){
  const star=icon('<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>');
  const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
  const development=!filter(unit,area+"-challenge").length;
+ const topicNumber=/^a([1-5])$/.exec(area)?.[1];
+ const flashcards=unit==="f171"
+  ? ((window.KeystoneF171Recall||[]).some(([section,,items])=>section.startsWith(topicNumber+".")&&items.length)
+    ? "cards/f171-"+area : "flashcards/f171")
+  : "flashcards";
  // Short names, in this order, so the three sit on one line even on a phone.
  return '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+
-  '<a class="button secondary" href="#flashcards">'+cards+'Flashcards</a>'+
+  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a>'+
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'" aria-label="Revise the whole topic">'+revise+'Revise</a>'+
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'" aria-label="Challenge the whole topic'+(development?' (in development)':'')+'">'+star+'Challenge'+(development?'<small>In development</small>':'')+'</a></nav>';
 }

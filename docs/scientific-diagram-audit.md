@@ -3759,3 +3759,17 @@ All 57 topic 1 figures were compared with standard reference images. Two disagre
 - *Branched and straight chains*: glycogen was a set of stepped lines that did not read as branching. It is now a branching tree with many chain ends.
 
 Checked and left unchanged: α- and β-glucose, disaccharides, cellulose, food tests, triglyceride, phospholipid, protein structure levels, enzyme models and graphs, nucleotides, DNA and RNA, replication, Meselson–Stahl bands, ATP, and the water figures. Both redrawn figures were rendered in their lesson at 360 px.
+
+## Polysaccharides figure redesign (17 Dec 2026, from teacher sketch)
+
+The *Polysaccharides and glucose units* figure was redrawn following the teacher's sketch and review:
+
+- **Amylose:** an unbranched helix of circles. The back of the coil is strongly faded.
+- **Amylopectin and glycogen:** units are now green hexagons. Each linkage turns slightly, so the chains curve rather than looking like cellulose. Glycogen is compact, with many short branches, to show it is more highly branched than amylopectin.
+- **Cellulose:** three chains of six light-purple β-glucose rings.
+  - Each ring shows its ring O, and the O alternates up and down to show that alternate units are inverted.
+  - Each glycosidic bond is drawn as C–O–C, with a small bridging O. The bend alternates up and down.
+  - Fine dotted hydrogen bonds join neighbouring chains.
+- **Layout:**
+  - Divider lines separate starch, glycogen and cellulose, with clear gaps between amylose and amylopectin.
+  - α and β are bold in the headings.

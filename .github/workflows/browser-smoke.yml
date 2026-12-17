@@ -254,6 +254,8 @@ jobs:
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
+      - name: Check workbook sequencing and scoped recall
+        run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation
         run: |
           node scripts/check-lesson-resume.mjs
