@@ -25,9 +25,13 @@ try{
   await pilot.getByRole('radio',{name:'One heavy band and one light band'}).focus();await page.keyboard.press('Space');
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/original heavy molecule stays intact/i);
   await pilot.getByRole('link',{name:/Continue: What does generation 1 show/}).press('Enter');await pilot.getByRole('heading',{name:'What does generation 1 show?',exact:true}).waitFor();
-  assert.equal(await pilot.getByRole('img',{name:/Centrifuge tubes/}).count(),1);
+  const firstFigure=pilot.getByRole('img',{name:/Centrifuge tubes/});
+  await firstFigure.waitFor();
+  assert.equal(await firstFigure.count(),1);
+  assert.equal(await pilot.getByRole('img',{name:/Generation 2/}).count(),0,'later evidence stays concealed');
   await pilot.getByRole('radio',{name:/It rules out the conservative model/}).focus();await page.keyboard.press('Space');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   await pilot.getByRole('link',{name:/Continue: Use generation 2/}).press('Enter');await pilot.getByRole('heading',{name:'Use generation 2',exact:true}).waitFor();
+  await pilot.getByRole('img',{name:/Generation 2/}).waitFor();
   await pilot.locator('textarea').fill('Compare predicted bands with both observations.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-criteria').innerText(),/Dispersive predicts a single band/);
   await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await page.locator('a[href="#challenge-a1-replication?task=challenge-second"]').first().press('Enter');

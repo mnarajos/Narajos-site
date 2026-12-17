@@ -41,7 +41,7 @@ try{
    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
    await pilot.getByRole('heading',{name:'Why ice-cold?'}).waitFor();
    assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Challenge');
-   assert.match(await pilot.innerText(),/Challenge · 1 of 7/);
+   assert.match(await pilot.innerText(),/Challenge · 1 of 12/);
    const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>({text:x.textContent.trim(),height:x.getBoundingClientRect().height,clipped:x.scrollWidth>x.clientWidth+1})));
    assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);assert(routes.every(x=>x.height>=44&&!x.clipped));
    await audit(page,'#fractionation-pilot',`Challenge first ${width}`);
@@ -55,7 +55,7 @@ try{
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');
    await select(page,'To reduce the activity of enzymes that would break down the organelles');
    await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not digested/i);
-   await page.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-transfer');
+   await page.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-rat-transfer');
    await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
    await select(page,'The mitochondria, still in the supernatant, are not spun again');
    await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not yet sedimented/i);
@@ -70,7 +70,7 @@ try{
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156 ÷ 200/);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
    await pilot.getByRole('link',{name:/Continue: Explain the supernatant/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Explain the supernatant'}).waitFor();await pilot.locator('textarea').fill('Some mitochondria broke.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/homogenisation/);
+   await pilot.getByRole('heading',{name:'Explain the supernatant'}).waitFor();await pilot.locator('textarea').fill('Some mitochondria broke.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/homogenisation/i);
    await pilot.getByRole('link',{name:/Continue: Evaluate the claim/}).press('Enter');
    await pilot.getByRole('heading',{name:'Evaluate the claim'}).waitFor();
    const draft='Most activity is in pellet 2, but other organelles may be there too.';
@@ -82,7 +82,14 @@ try{
     assert.equal(await pilot.locator('textarea').inputValue(),draft);
     assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),reviewed?'review':null);
    }
-   assert.equal(await pilot.getByRole('link',{name:/Continue:/}).count(),0);
+   await pilot.getByRole('link',{name:'Continue: Follow the material',exact:true}).press('Enter');
+   await pilot.getByRole('radio',{name:'The material still in the first supernatant is not included in the second spin',exact:true}).waitFor();
+   await page.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-recovery');
+   await pilot.getByRole('textbox').fill('64');
+   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+   assert.match(await pilot.locator('.osm-feedback').innerText(),/64 U/);
+   await page.reload();
+   assert.equal(await pilot.getByRole('textbox').inputValue(),'64');
    await page.goto(ip);
    assert.match(await page.locator('main').innerText(),/25–45 minutes.*simulated/is);
    assert.equal(await page.locator('details.answer').count(),10);assert.equal(await page.locator('details.answer[open]').count(),0);
@@ -223,5 +230,5 @@ try{
   }
  }finally{await enlarged.close();}
  assert.deepEqual(errors,[],'no browser runtime errors');
- console.log('Fractionation evidence: calculations, controls, seven Challenge tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
+ console.log('Fractionation evidence: calculations, controls, rat-liver and original protocol tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
