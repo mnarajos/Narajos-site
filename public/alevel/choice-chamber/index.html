@@ -698,7 +698,14 @@ function renderNav(){$("#nav").innerHTML=AREAS.filter(([a])=>inArea(a).length).m
   const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
-function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+function goArea(a){
+ if(a!=="apply"&&new URLSearchParams(location.search).get("activity")==="apply"){
+  const url=new URL(location.href);
+  url.searchParams.delete("activity");
+  history.replaceState(history.state,"",url);
+ }
+ ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);
+}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
  return`<p class="need">${help?`Set-up: ${esc(d)}. `:""}${ok?`<span class="ok">Ready in the Practical tab.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
@@ -1046,7 +1053,15 @@ const SECTIONS=[
 window.__rp10={latestRun,find,goArea,cApply,doStep,cStep,nextRep,rng,newLice,liceStep,countAll,SCEN,st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,setPanel,renderTasks,at:()=>activeTask(),tr:()=>tr,TP,chiOf};
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);if(panel==="track")trStep(dt);requestAnimationFrame(frame);}
-cNew();renderTasks();cSync();requestAnimationFrame(frame);
+cNew();
+const applyEntry=new URLSearchParams(location.search).get("activity")==="apply";
+if(applyEntry){ST.area="apply";ST.sec=secIdx("apply");}
+renderTasks();cSync();requestAnimationFrame(frame);
+if(applyEntry){
+ const title=$("#tasks .sechead h2");
+ title.tabIndex=-1;
+ title.focus();
+}
 }
 
 </script>

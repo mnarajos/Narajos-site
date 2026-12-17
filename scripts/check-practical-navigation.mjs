@@ -122,6 +122,30 @@ try {
           await page.waitForURL('**/#practical-12');
           await page.locator('#rp-learn').waitFor({state:'visible'});
         }
+      } else if (number===1 || number===10) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        await page.getByRole('heading',{name:'Challenge activities',exact:true}).waitFor();
+        const extension=page.getByRole('link',{name:number===1?/^Interpret enzyme inhibition data/:/^Apply choice-chamber evidence/});
+        const [activity]=await Promise.all([page.waitForEvent('popup'),extension.press('Enter')]);
+        try {
+          if(number===1) {
+            await activity.getByRole('heading',{name:'Enzyme inhibition evidence',exact:true}).waitFor();
+            assert.equal(await page.getByRole('link',{name:/^Enzyme-rate evidence assignment/}).getAttribute('href'),'/alevel/independent-practice/enzyme-rate-evidence/');
+          } else {
+            await activity.getByRole('heading',{name:'Taxis or kinesis?',exact:true}).waitFor();
+            assert.equal(new URL(activity.url()).searchParams.get('activity'),'apply');
+            const option=activity.getByRole('radio',{name:'Blowfly larvae: a taxis. Flatworms: a kinesis',exact:true});
+            await option.check();
+            await activity.reload();
+            assert(await option.isChecked());
+            await activity.getByRole('button',{name:/^Core/}).first().press('Enter');
+            assert.equal(new URL(activity.url()).searchParams.has('activity'),false);
+          }
+        } finally { await activity.close(); }
+        assert.equal(new URL(page.url()).hash,`#practical-${number}?route=challenge`);
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.locator('#rp-learn').waitFor({state:'visible'});
       } else if (number===11) {
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         assert.equal(await routes.getByRole('link').count(),3);
