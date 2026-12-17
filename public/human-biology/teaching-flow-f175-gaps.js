@@ -77,15 +77,18 @@
       "Screening gives a chance. CVS or amniocentesis can confirm, and the parents decide whether to have them.",
       ["Does screening give a definite answer?"], "Read the paragraph on screening.")),
     input("complications", "Complications in pregnancy", [
-      "An ectopic pregnancy implants outside the uterus, usually in an oviduct, and cannot continue safely. Gestational diabetes develops when placental hormones reduce the response to insulin, so blood glucose rises; it is screened for with a glucose test. Pre-eclampsia is raised blood pressure with protein in the urine after about 20 weeks, so blood pressure and urine are checked at each visit. Twins and other multiple pregnancies are monitored more closely, and babies born before 37 weeks are premature and may need support with breathing, feeding and temperature."
+      "In an ectopic pregnancy the embryo implants outside the uterine cavity, usually in an oviduct. A growing tubal pregnancy can cause serious internal bleeding. Ultrasound and clinical assessment help locate an early pregnancy.",
+      "During pregnancy, placental hormones reduce sensitivity to insulin. Gestational diabetes develops if insulin production cannot compensate sufficiently. Blood glucose testing helps identify it.",
+      "New high blood pressure after 20 weeks can prompt assessment for pre-eclampsia. Protein in the urine is one important finding. Other evidence of effects on maternal organs or the placenta can also support the diagnosis.",
+      "Twins and other multiple pregnancies need closer monitoring. Babies born before 37 completed weeks are premature and may need support with breathing, feeding or temperature."
     ]),
-    ask("x-pe", mc("x-pe", "Link", "Why are a pregnant woman's blood pressure and urine checked at every antenatal visit?", 0,
+    ask("x-pe", mc("x-pe", "Link", "Why are a pregnant woman's blood pressure and urine checked at routine face-to-face antenatal visits?", 0,
       "To look for signs of pre-eclampsia.",
       [["To find the date of conception.", "Dating uses an ultrasound scan, not blood pressure."],
        ["To check for an ectopic pregnancy.", "Ectopic pregnancy is found with a scan and symptoms early in pregnancy."],
        ["To measure the foetus's growth.", "Growth is measured on ultrasound scans."]],
-      "Pre-eclampsia shows as raised blood pressure with protein in the urine, so both are checked routinely.",
-      ["Which condition combines high blood pressure and protein in urine?"], "Read the paragraph on complications."))
+      "A rise in blood pressure and protein in the urine can alert the team to pre-eclampsia. Blood pressure, symptoms, other tests and the baby’s growth are considered together.",
+      ["Which complication can affect both blood pressure and kidney function?"], "Read the paragraph on complications."))
   ]);
 
   // ------------------------------------------------------------ a3 fertility and infertility
