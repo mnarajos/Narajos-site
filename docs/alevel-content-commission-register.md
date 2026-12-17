@@ -6,6 +6,49 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
+## Production and practical access checkpoint · 17 December 2026
+
+Baseline for this checkpoint: main `b4edda51`. The eight-topic programme is
+active. Use this release record alongside the earlier objective entries.
+
+| Work | Release and representative evidence |
+| --- | --- |
+| Workbook changes | #836 merged as `2163789b`. Verified live GCSE Challenge and Foundation return, F171 scoped flashcards and completion return, and the F170 organelles and A-level dihybrid summary placement at 320/1280 CSS pixels. |
+| Flytrap passage and range audit | #852 merged as `692b8871`. The live passage contains the revised snap-buckling explanation and retains the timing and summation context at both widths. The final hosted hint suite passed. |
+| Stem-cell differentiation | #853 merged as `ff873a1d`. The performance retry passed on the reviewed head after a baseline navigation timeout. Live Learn wording, direct written Challenge review and assignment review passed at both widths. |
+| Cancer evidence | #858 merged as `4cd65e09b`. Live Learn and Challenge verified with written review at both widths. Scoped axe check passed on the Challenge task. |
+| Workbook guidance | #832 merged as `d90bc30f`. The canonical teaching standard and checklist on main cover supplied notes, active recall, answer cues and scoped flashcard returns. |
+| Other A-level releases | Live xylem/phloem (#844), selection/speciation (#846) and osmosis (#848) Challenge entrances opened their intended tasks at both widths. The osmosis interpolation accepted 0.34 mol dm⁻³. #859 qualified the inference, merged as `b4edda51` and passed live keyboard and written feedback checks at both widths. |
+
+**Practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
+to RP12 against production at 390 CSS pixels. All 36 URLs returned their
+practical or its maintained question sequence. RP1, RP8, RP9, RP10 and RP12
+still displayed a development notice for Challenge. The scan establishes access
+and availability. It does not assess the scope of linked Apply activities or
+the educational adequacy of each teaching route. Follow-up Learn checks on RP1
+and RP7 found no persistent whole-page horizontal overflow at 320/390 after
+fonts loaded.
+
+1. **RP12 access first.** The theory lesson already has a maintained transect
+   evidence Challenge and separate book-work. Check which tasks match the
+   practical objectives and connect them from the practical entrance with a
+   meaningful return. Keep both simulations and the existing Revise set.
+2. **RP8 and RP9.** Map existing simulation Apply and Topic 5 data questions to
+   the practical variables, measurements and controls. Identify any missing
+   uncertainty or transfer tasks before authoring.
+3. **RP1 and RP10.** Inspect the available simulation practice in context. The
+   enzyme-inhibition package and animal-behaviour theory each cover related
+   objectives. Practical coverage needs its own evidence.
+
+**Still open:** #703 integrates direct access to six existing muscle-model
+Challenge tasks. #862 adds the locally verified receptor and heart-rate evidence
+sequences and assignment. The remaining objective audit includes Independent
+Practice suitability, practical Challenge mapping and Topic 8 regulation and
+genome work beyond the delivered stem-cell, cancer, probe and fingerprint
+packages. Production checks used viewport emulation and bypassed the execution
+proxy certificate error. Learner outcomes and hands-on practical competence
+were not measured.
+
 ## Topics 1–8 resumption · 17 December 2026
 
 Baseline `9ba5eaa3`. The new programme includes Topic 8 and supersedes the
