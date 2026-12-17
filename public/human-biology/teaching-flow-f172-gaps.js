@@ -27,7 +27,7 @@
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
   const PHOTOS = {
-    mutation: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
+    chromosomes: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
     expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
@@ -98,19 +98,31 @@
       ["Which parent gives a son his X chromosome?"], "Read the paragraph on sex linkage.")),
     input("pedigree", "Reading a pedigree", [
       "A pedigree is a family tree showing who has a condition. In autosomal dominant inheritance, affected people usually have an affected parent, and the condition appears in every generation. In autosomal recessive inheritance, two unaffected carriers can have an affected child, so the condition can skip a generation.",
-      "One feature alone rarely proves the pattern. Look at several generations and check whether a pattern fits all of them."
+      "Look at several generations and test whether a pattern fits all of them. In a simple pedigree model, a dominant disorder allele shows its effect in everyone who inherits it. A new mutation can also explain a real case with no affected parent."
     ]),
-    ask("pedigree", mc("pedigree", "Interpret", "Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
+    ask("pedigree", mc("pedigree", "Interpret", "Assume everyone with a dominant disorder allele shows the condition and no new mutation has occurred. Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
       "Autosomal dominant inheritance.",
       [["Autosomal recessive inheritance.", "Two unaffected carriers can have an affected child, so recessive inheritance fits."],
        ["Any inherited cause at all.", "The observation fits recessive inheritance, so an inherited cause is still possible."],
        ["Inheritance on an autosome.", "Autosomal recessive inheritance fits the observation, so autosomes are not ruled out."]],
-      "In dominant inheritance an affected child usually has an affected parent. Unaffected parents with an affected child point to a recessive allele.",
-      ["Can an unaffected parent carry a dominant allele?"], "Read the paragraph on pedigrees.")),
+      "Under the assumptions given, an affected child with an autosomal dominant allele must have inherited it from an affected parent. Two unaffected carriers can each pass on a recessive allele.",
+      ["Under the stated assumptions, who would show the dominant condition?"], "Read the paragraph on pedigrees.")),
     input("mutation", "Mutations and chromosome changes", [
       "A gene mutation changes the base sequence. In a substitution one base is replaced by another; it may change one amino acid or none. A deletion or insertion of one base shifts the reading frame, so every later codon is read differently and the protein is usually badly affected. Other changes include duplication and inversion of a section.",
-      "Whole chromosomes can also change. An extra or missing chromosome is a change in number, such as three copies of chromosome 21 in Down syndrome. A karyotype, an ordered picture of a cell's chromosomes, shows these changes. Many common conditions, such as type 2 diabetes, are complex: many genes and the environment each contribute, so they do not follow single-gene ratios."
+      "Many common conditions, including type 2 diabetes, involve several genes and environmental influences. A person can inherit an increased risk without necessarily developing the condition. A single-gene Punnett square cannot predict that outcome."
     ]),
+    input("chromosomes", "How do you read a chromosome picture?", [
+      "A karyotype arranges chromosomes by size and banding pattern. First check the number in each labelled group. In the image, group 21 contains three chromosomes while group 22 contains two. The extra copy of chromosome 21 is evidence of trisomy 21, associated with Down syndrome.",
+      "One way an extra copy arises is when chromosomes fail to separate during meiosis. A gamete may then carry two copies of chromosome 21. If the other gamete contributes one copy, the fertilised egg has three. A change in number can also involve sex chromosomes. For example, 47,XXY is associated with Klinefelter syndrome and 45,X with Turner syndrome.",
+      "Next compare the band patterns. If a chromosome breaks and a segment is lost, one copy may be shorter than its partner. If a segment reattaches to another chromosome, its bands can appear in a different group. Either change can occur in a cell that still contains 46 chromosomes. Small changes to a DNA sequence can be too small to see in a karyotype."
+    ]),
+    ask("chromosome-bands", mc("chromosome-bands", "Interpret", "A cell has 46 chromosomes. Part of the band pattern normally seen on chromosome 4 is attached to chromosome 8. Which observation supports a change in structure?", 1,
+      "Bands from one chromosome occur on another chromosome.",
+      [["There are three whole copies of chromosome 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
+       ["There are 46 chromosomes in total.", "A count alone cannot locate the segment."],
+       ["One DNA base has been replaced by another.", "Individual bases cannot be resolved in this picture."]],
+      "A change in location of a chromosome segment is a translocation. The band positions supply the evidence, even when the total chromosome count is unchanged.",
+      ["Compare the positions as well as the number of chromosomes."], "Revisit the paragraph about band patterns.")),
     ask("frameshift", mc("frameshift", "Link", "Why does deleting one base usually change a protein more than substituting one base?", 2,
       "It shifts the reading frame, so all later codons change.",
       [["A deletion always removes the whole gene from the chromosome.", "One base is lost, not the gene. The effect comes from the shifted reading frame."],
