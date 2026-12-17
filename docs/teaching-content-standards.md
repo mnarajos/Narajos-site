@@ -38,7 +38,10 @@ explain the basis for these choices.
    for checking or reteaching after an attempt, and keep the answer off the
    face of a flashcard or out of view during a retrieval question. Revisit
    important knowledge later through flashcards and questions, including
-   changed examples. Match the flashcard scope to the taught content.
+   changed examples. A flashcard shortcut from a lesson or topic should open
+   the closest matching existing deck and retain the origin for both exit and
+   completion. For a deck opened directly, use a return destination that matches
+   its scope.
 5. **Plan the recovery.** For a plausible error, decide what evidence to point
    out, what the shared Hint can cue without giving the answer, and which
    teaching a targeted Reteach would open. Give feedback that explains the
@@ -98,10 +101,10 @@ sequence works.
 
 | Stress test | What to look for and correct |
 | --- | --- |
-| **Copy the answer** | Try to answer by matching the question to the visible heading, notes, worked example, diagram label or answer options. Supported checks can use the notes. For a task intended as recall or transfer, put the answer behind the existing reveal or change the case so copying no longer works. Keep the notes available by choice. |
+| **Copy the answer** | Try to answer by matching the question to the visible heading, notes, worked example, diagram label or answer options. Keep essential notes beside a guided task when using them is part of the work. Move Take home messages below practice when they supply an answer learners are meant to recall. For a task intended as recall or transfer, use the existing answer reveal or change the case so copying no longer works. Keep the notes available by choice. |
 | **Guess through the lesson** | Look for implausible distractors or repetition of the same move. Try to pass by recognising familiar wording. Where the objective involves explanation, construction or data interpretation, include a task that elicits that work and give the learner a reliable way to review it. |
 | **Start with the wrong idea** | Make a plausible mistake. Follow the hint or Reteach, return to the task and use the feedback. Check that support addresses the specific obstacle, preserves the response where supported and leaves some thinking to do. |
-| **Start in the middle** | Open the shared question, lesson stage or deck directly. Check that the learner knows the topic, what information they need and the next action. Enter Revise with the notes closed and check that the deck or questions match the chosen scope. |
+| **Start in the middle** | Open the shared question, lesson stage or deck directly. Check that the learner knows the topic, what information they need and the next action. Enter Revise with the notes closed and check that the deck or questions match the chosen scope. Open a deck from its shortcut and check that leaving and finishing both return to the origin. |
 | **Lose the visual or the tab** | Use a narrow viewport, keyboard and a representative essential visual without motion or external media. Leave and return during an answer. Check data and scales remain usable, editable responses recover as described and the site accurately describes what is saved. |
 | **Succeed now, try later** | Attempt the fresh application and a later retrieval prompt. Check that each tests the intended idea, the later prompt can be attempted before reveal and the learner can reach relevant practice without making their own notes or cards. |
 
