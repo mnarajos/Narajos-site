@@ -325,6 +325,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f173/1.3":{area:"a1",section:"1.3",title:"Which reference values fit this result?",practice:"a1",lines:["Choose a suitable population and compare results collected under similar conditions."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
@@ -494,6 +495,7 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
