@@ -4,14 +4,16 @@
 
 Coordinator owns integration and production checks. The unit ledgers retain the statement-level evidence. Baseline main `2d9a136e` has 84 registered lessons across the six units. The initial comparison covers 137 ledger sections. Each still needs a teaching judgement against the relevant OCR breadth and depth, including material taught in a neighbouring lesson.
 
-| Unit | Baseline lessons | Ledger sections | Batches awaiting integration and production verification |
+| Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
 | --- | ---: | ---: | --- |
-| F170 | 37 | 28 | #911 gives endosymbiosis its own explanation and evidence task. |
+| F170 | 37 | 28 | #911 covers mitochondrial ancestry. #917 separates heat balance and core temperature monitoring from glucose tolerance. |
 | F171 | 29 | 18 | #912 develops study design, risk comparison and limits of causal inference. |
-| F172 Genetics | 4 | 21 | #910 develops karyotype interpretation and qualifies inheritance reasoning. |
+| F172 Genetics | 4 | 21 | #910 covers karyotype and inheritance evidence. #918 teaches telomere protection and division history alongside DNA replication. |
 | F173 Biomedical techniques | 3 | 29 | #908 separates graticule calibration from general microscopy. |
-| F174 Nutrition | 6 | 25 | #906 develops deficiency, food handling and PKU teaching. #907 teaches appraisal of complementary therapy claims. #913 checks interpretation of energy rates. |
-| F175 Reproduction | 5 | 16 | #909 develops antenatal booking investigations and support. |
+| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 adds energy-rate interpretation. |
+| F175 Reproduction | 5 | 16 | #909 covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. |
+
+Production verification at main `f2b14c87` covered both F174 releases. Each passed all 14 PR checks before merge. On Narajos.com, Chromium at 320 and 1280 pixels opened the updated sections, checked their three take-home messages and horizontal fit, and recovered a written draft after reload without page errors. The other listed batches await integration or production verification. On the four branches for #908, #911, #912 and #915, local Chromium also checked the three take-home messages on direct load across all 93 registered Learn routes, including the units outside this commission.
 
 The coordinator checked the [OCR specification, version 8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). OCR's public planning page provided a sample scheme for F177. The full schemes for the six school units require Teach Cambridge access. No unit-specific OCR lesson count has been verified. Split where the new objective needs a distinct worked example and independent check. Keep tightly related steps together where learners can use the same example.
 
