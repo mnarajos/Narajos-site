@@ -136,6 +136,7 @@
 .rp-resources { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .8rem 0; }
 .rp-resources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); font-weight: 700; }
 .rp-independent { margin: 1rem 0; }
+.rp-practice-choices { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .rp-independent a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); font-weight: 700; }
 .rp-work { margin-top: 1.65rem; scroll-margin-top: 6rem; }
 .rp-work > h2 { margin-bottom: .2rem; }
