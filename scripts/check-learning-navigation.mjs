@@ -55,7 +55,8 @@ export async function checkLearningNavigation(browser, base) {
     await page.waitForFunction(() => document.activeElement.id === "hb-units");
     await find.press("Enter");
     await page.waitForFunction(() => document.activeElement.matches("[data-topic-finder] input"));
-    assert.equal(await page.getByLabel("Subject or unit").locator("option").count(), 9);
+    await page.getByRole("searchbox", { name: "Topic or keyword" }).fill("FSH");
+    assert.equal(await page.locator("[data-finder-chips] button").count(), 9);
     for (const [term, target] of [
       ["FSH", "f175/a1"], ["ovulation", "f175/a1"], ["immunity", "f171/a3"], ["antibody", "f171/a3"],
       ["microscopy", "f170/1.1.2"], ["chromatography", "f173/a3"], ["glucose", "f170/3.1.1"],

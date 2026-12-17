@@ -14,6 +14,12 @@ export async function checkBrowserZoom(base) {
     await writeFile(join(extension,"manifest.json"),JSON.stringify({name:"Local zoom regression",version:"1.0",manifest_version:3,permissions:["tabs"],background:{service_worker:"worker.js"}}));
     await writeFile(join(extension,"worker.js"),"chrome.runtime.onInstalled.addListener(() => {});");
     context=await chromium.launchPersistentContext("",{channel:"chromium",viewport:null,args:["--window-size=1280,900","--disable-extensions-except="+extension,"--load-extension="+extension]});
+    // Zoom assertions concern local resources, not availability of remote fonts.
+    await context.route("**/*",route=>{
+      const url=route.request().url();
+      return url.startsWith(base+"/") || !/^https?:/.test(url)
+        ? route.continue() : route.abort();
+    });
     const page=await context.newPage();
     await page.goto(base+"/teaching/focused-writing/order/");
     const before=await page.evaluate(()=>({width:innerWidth,ratio:devicePixelRatio}));

@@ -533,8 +533,8 @@ export async function checkGCSECatchup(browser, base) {
       const completionLinks = async () => {
         const paired = {
           "ruler-drop": [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]],
-          "amylase-endpoint": [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]],
-          "plant-transport": [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]],
+          "amylase-endpoint": [["Revise: Amylase pH practical and data", "/gcse/#lesson-b2-enzymes2"]],
+          "plant-transport": [["Revise: Xylem, phloem and translocation", "/gcse/#lesson-b2-transpiration"]],
           "current-potential-difference": [["Revise: Potential difference and resistance", "/gcse/#lesson-p2-resistance"], ["Revise: Series and parallel circuits", "/gcse/#lesson-p2-series"], ["Revise: Resistors and I–V characteristics", "/gcse/#lesson-p2-components"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"]],
           "domestic-electricity": [["Revise: Mains electricity", "/gcse/#lesson-p2-mains"]],
           "national-grid": [["Revise: The National Grid", "/gcse/#lesson-p2-grid"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"], ["Revise: Power and energy transfer", "/gcse/#lesson-p2-power"]],
@@ -578,7 +578,7 @@ export async function checkGCSECatchup(browser, base) {
     await page.goto(lessonURL("spring-evidence", 11));
     const first = page.getByRole("textbox").first();
     await first.fill("Unloading evidence is missing.");
-    assert.equal(await page.getByText(/Model explanation[.] Proportional/).count(), 0);
+    assert.equal(await page.locator(".model-answer").filter({hasText:/Proportional/}).count(), 0);
     await page.getByRole("button", {name:"Show model answer"}).press("Enter");
     await page.getByLabel("Your revised explanation (optional)", {exact:true}).fill("Unload the spring and compare its length with the original.");
     await page.reload();
@@ -616,28 +616,28 @@ export async function checkGCSECatchup(browser, base) {
     await page.addScriptTag({content: axe.source});
     const violations = await page.evaluate(async () => (await window.axe.run({runOnly: ["wcag2a","wcag2aa"]})).violations);
     assert.deepEqual(violations.map(({id,nodes}) => [id,nodes.map(node => node.target)]), []);
-    // Revision help keeps the timed hint and show-me path available from one disclosure.
+    // Revision help on a multiple-choice question: Hint waits ten seconds, then Show answer is in the same row (no fold-out).
     await page.clock.install();
     await page.goto(base + "/gcse/");
     await page.locator("#gear > summary").press("Enter");
     await page.getByRole("radio", {name: "Foundation only", exact: true}).check();
     await page.goto(base + "/gcse/#lesson-b1-cells");
-    const revisionHelp = page.locator("#question-help");
-    assert(!(await page.locator("#dk").isVisible()));
-    await revisionHelp.locator("summary").press("Enter");
+    const revisionHelp = page.locator("#help-answer");
+    assert.equal(await page.locator("#question-help").count(), 0);
     assert(await page.locator("#hint").isDisabled());
+    assert.equal((await page.locator("#hint").innerText()).trim(), "Hint");
     await page.clock.fastForward("00:10");
     assert(await page.locator("#hint").isEnabled());
     await page.locator("#hint").press("Enter");
     assert(await page.locator("#hintbox").isVisible());
-    await page.locator("#dk").press("Enter");
+    await revisionHelp.press("Enter");
     assert(await page.locator("#fb").isVisible());
+    assert.match(await page.locator("#fb").innerText(), /^Explanation/);
     assert(!(await revisionHelp.isVisible()));
     await page.reload();
     await page.getByText("Mitochondria", {exact: true}).click();
     await page.getByRole("button",{name:"Check",exact:true}).press("Enter");
     assert.match(await page.locator("#fb").innerText(), /Correct/);
-    assert(!(await revisionHelp.isVisible()));
     assert.deepEqual(errors, []);
     console.log("GCSE catch-up: 48 routes, eighteen learning journeys, old responses, phone/tablet/desktop, enlarged text and axe passed.");
   } finally {

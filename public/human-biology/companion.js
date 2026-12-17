@@ -325,13 +325,16 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
+ "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
@@ -347,7 +350,7 @@ const focusedLessons={
 };
 function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
- const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
+ const area=key==="f173/2.1.calibration"?"a2":/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
   focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
@@ -472,9 +475,9 @@ function showHome(render){
  h+='</div><p class="k-small-note">Guided lessons and short recaps cover selected content. NEA units use general examples for independent learning.</p></div>';
  render(h);
 }
-function focusedLessonLinks(unit,area){
+function focusedLessonLinks(unit,area,includeHeading=true){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+ return (includeHeading&&links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
   esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
@@ -491,8 +494,9 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
@@ -504,6 +508,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
@@ -591,31 +596,100 @@ document.addEventListener("click",function(e){
  const st=b.nextElementSibling;if(st)st.textContent=on?"Marked as done on this device.":"";
 });
 function doneLabel(on){return on?'<span aria-hidden="true">✓</span> Done':'Mark lesson as done';}
-function areaRows(unit,a){
+/* Lesson hub (docs/learning-and-ui-standards.md): one box per lesson. The whole box opens Learn, one Revise button
+   sits inside it, and icons under the title show what else the lesson has. The drawings match the A-level set. */
+const HUB_ICONS={
+ skill:["Maths skill",'<rect x="6" y="3.5" width="12" height="17" rx="2" fill="var(--hub-paper)"/><rect x="8.5" y="6" width="7" height="3.5" rx=".8" fill="#7fc59a"/><path d="M9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01" stroke-width="2.2"/>'],
+ simulation:["Simulation",'<rect x="3.5" y="5" width="17" height="14" rx="2" fill="var(--hub-paper)"/><path d="M7 10h10M7 14.5h10"/><circle cx="10" cy="10" r="1.9" fill="#3b82c4"/><circle cx="14.500" cy="14.500" r="1.9" fill="#3b82c4"/>'],
+ challenge:["Challenge",'<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>'],
+ revise:["Revise",'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'],
+ cards:["Flashcards",'<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>']
+};
+function hubIcon(kind){return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+HUB_ICONS[kind][1]+'</svg>';}
+function hubFinePointer(){return !!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);}
+/* What else a lesson has, always in this order: simulation, maths skills, Challenge last. */
+function lessonExtras(unit,id){
+ const out=[],library=window.KeystoneHumanSkills;
+ if((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2"))out.push({kind:"simulation",label:"Simulation: bacteria and antibiotics",text:"Simulation",href:"/human-biology/bacteria-antibiotics/",newTab:true});
+ (lessonFor(unit,id)?.skills||[]).map(k=>library?.get(k)).filter(Boolean).forEach(skill=>out.push({kind:"skill",label:"Maths skill: "+skill.name,text:skill.name,href:"#skills/"+skill.unit+"/"+skill.id}));
+ const t=lessonRouteTargets(unit,id);
+ if(t.challenge)out.push({kind:"challenge",label:"Challenge",text:"Challenge",href:"#"+t.challenge,tab:true});
+ return {extras:out,targets:t};
+}
+function hubRowIcon(x,title,links){
+ const attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
+ return links?'<a'+attrs+' href="'+esc(x.href)+'"'+(x.newTab?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(x.label+": "+title)+(x.newTab?" (opens in a new tab)":"")+'">'+hubIcon(x.kind)+'</a>':
+  '<span'+attrs+'>'+hubIcon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
+}
+/* Section headings as printed in the OCR specification (Cambridge Advanced National in Human Biology, version 4, May 2025). */
+const SECTION_TITLES={
+ f170:{"1.1":"Key features of the cell and methods to observe them","1.2":"Tissue structure and function","2.1":"Human physiology","2.2":"Systems in the human body",
+  "3.1":"Key concepts of endocrinology","3.2":"Key concepts of neurobiology","3.3":"Key concepts of reproduction","4.1":"Key features of microbes","4.2":"Beneficial microbes"},
+ f171:{"1.1":"Definitions of health and disease","1.2":"The nature of physiological disorders/diseases","1.3":"The nature of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies",
+  "3.1":"The immune system","3.2":"Immune dysfunction and clinical immunology","4.1":"Diagnostic techniques","4.2":"Monitoring techniques"}
+};
+function areaRows(unit,a,compact=false){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
- const hasSpec=!!specTitles[unit];let n=0,current="",upNext="";
- // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
- return '<ul class="hb-lesson-rows">'+items.map(item=>{
-  let label=item.num,title=item.title,sub=item.sub;
-  let head="";
+ const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
+ const close=()=>{if(open){out+='</ul>';open=false;}};
+ items.forEach(item=>{
+  let label=item.num,title=item.title,sub=item.sub,head="";
   if(hasSpec){
    const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
    const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
-   if(r.main){n=0;current=section;}
+   if(r.main)current=section;
    else{
-    // An In context lesson whose specification section has no main lesson gets that section as an unlinked heading.
-    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;n=0;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
-    label="In context ("+(++n)+")";
+    // An applied lesson whose specification section has no main lesson gets that section as an unlinked heading.
+    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;head='<p class="hub-subhead"><span class="num">'+esc(section)+'</span> <strong>'+esc(mainSpecTitle(unit,section))+'</strong></p>';}
+    label="Applied:";
+   }
+   // Lessons sit under headings that follow the specification's own numbering (1.1, 1.2, …).
+   const part=(/^\d+\.\d+/.exec(item.id)||[""])[0];
+   if(part&&part!==group){
+    close();group=part;
+    // A section that is one lesson (its number is the lesson's number) needs no heading: the box carries the title.
+    const name=SECTION_TITLES[unit]?.[part];
+    if(item.id!==part)out+='<h3 class="hub-group" id="hub-group-'+esc(unit+"-"+part.replace(".","-"))+'">'+esc(part)+(name?' '+esc(name):'')+'</h3>';
    }
   }
+  // The unlinked heading for a group of applied lessons sits between lists, so it does not take a box's height.
+  if(head){close();out+=head;}
+  if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
-  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
-   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong>'+
-   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+
-   '<span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
- }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
+  const more=lessonExtras(unit,item.id);
+  if(compact){
+   const prefix=sub?'Lesson':label;
+   const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
+   out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
+    (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
+    (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
+    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+'</li>';
+   return;
+  }
+  out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
+   '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
+   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
+   (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
+   '<p class="hub-row-icons">'+more.extras.map(x=>hubRowIcon(x,title,links)).join("")+'</p></li>';
+ });
+ close();
+ return out;
 }
+/* On a lesson page, one line under the tabs links what else the lesson has: icon, then the fewest words. */
+function lessonMoreLine(unit,id){
+ const list=lessonExtras(unit,id).extras.filter(x=>!x.tab);
+ if(!list.length)return "";
+ return '<nav class="hub-more" aria-label="More for this lesson"><span class="hub-more-label">More:</span><span class="hub-more-clip"><span class="hub-more-list">'+
+  list.map(x=>'<span class="hub-more-item"><a href="'+esc(x.href)+'" data-tip="'+esc(HUB_ICONS[x.kind][0])+'"'+(x.newTab?' target="_blank" rel="noopener"':'')+'>'+hubIcon(x.kind)+
+   (x.kind==="skill"?'<span class="sr-only">Maths skill: </span>':'')+esc(x.text)+(x.newTab?'<span class="sr-only"> (opens in a new tab)</span>':'')+'</a></span>').join("")+'</span></span></nav>';
+}
+/* A click on the empty part of a lesson box opens the lesson, like its title. */
+document.addEventListener("click",function(e){
+ const row=e.target.closest&&e.target.closest(".hub-row");if(!row||e.target.closest("a,button"))return;
+ const title=row.querySelector(".hub-row-title");if(title)title.click();
+});
 function lessonNextSteps(unit,id,resuming){
  const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
  const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
@@ -636,7 +710,7 @@ function withNextSteps(render,unit,id){
    // A done toggle also sits under the route tabs at the top, for pupils who already know the lesson.
    const top='<div class="hb-done-top"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span></div>';
    const navAt=html.indexOf('aria-label="Learning routes"');
-   if(navAt>-1){const end=html.indexOf('</nav>',navAt);if(end>-1)html=html.slice(0,end+6)+top+html.slice(end+6);}
+   if(navAt>-1){const end=html.indexOf('</nav>',navAt);if(end>-1)html=html.slice(0,end+6)+lessonMoreLine(unit,id)+top+html.slice(end+6);}
    const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
    if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
   }
@@ -920,7 +994,7 @@ function lessonRoutes(origin,revision,mode,revisionTitle,resume){
   const learnReturn=label==="Learn"&&mode!=="learn";
   const name=label==="Revise"&&revisionTitle&&!current?' aria-label="Revise: '+esc(revisionTitle)+'"':"";
   if(sameQuestionSet(href,resume))href=origin+"?route="+label.toLowerCase();
-  return '<a href="#'+esc(href)+'"'+(current?' aria-current="page"':"")+(learnReturn?' data-reteach-to="'+esc(origin)+'"':"")+name+'>'+label+
+  return '<a href="#'+esc(href)+'" data-route-icon="'+label.toLowerCase()+'"'+(current?' aria-current="page"':"")+(learnReturn?' data-reteach-to="'+esc(origin)+'"':"")+name+'>'+label+
    (missing?'<small>In development</small>':"")+'</a>';
  }).join("")+'</nav>';
 }
