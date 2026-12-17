@@ -61,10 +61,19 @@
       ['The Hardy–Weinberg principle only applies if certain conditions are met. Is a school a random sample of the UK?'],
       null, null,
       'The school is not a random sample of the UK population, and carrier frequency varies between populations. The Hardy–Weinberg principle assumes a large population with random mating, no migration, no mutation and no selection, which may not all be true. The estimate is also an expected value, so chance affects the actual number.', null,
-      { criteria: '<p>Mark points:</p><ul><li>The school population may not be representative of the UK / carrier frequency differs between ethnic or regional groups.</li><li>The population may not meet Hardy–Weinberg conditions: non-random mating, migration, mutation or selection.</li><li>Chance: 67 is an expected value, so the actual number will vary.</li></ul><p>Any two.</p>' })
+      { criteria: '<p>Mark points:</p><ul><li>The school population may not be representative of the UK / carrier frequency differs between ethnic or regional groups.</li><li>The population may not meet Hardy–Weinberg conditions: non-random mating, migration, mutation or selection.</li><li>Chance: 67 is an expected value, so the actual number will vary.</li></ul><p>Any two.</p>' }),
+    'challenge-offspring': T('Extra practice: two carriers', 'number',
+      '<p>Both parents of a child are heterozygous (Aa) for the cystic fibrosis allele.</p>',
+      'What is the probability that their child has cystic fibrosis? Give your answer as a decimal.',
+      0.25, 0, 'probability',
+      ['The child needs to receive the recessive allele a from both parents.', 'What is the chance that each parent passes on a, and how do the chances combine?'],
+      'The child must receive a from both parents: 1/2 × 1/2 = 1/4 = 0.25.',
+      'Draw the Punnett square for Aa × Aa. One of the four outcomes is aa.',
+      'Aa × Aa gives AA, Aa, Aa, aa, so the probability of aa is 1/4 = 0.25.', 'challenge-child')
   };
   const order = Object.keys(tasks);
   const previous = Object.fromEntries(order.slice(1).map((id, i) => [id, order[i]]));
+  previous['challenge-offspring'] = 'challenge-partner';
   const teaching = {
     'challenge-decimal': '<p>A frequency is a fraction of the population written as a decimal. 1 in 2500 means 1 ÷ 2500. Only aa babies have cystic fibrosis, and the frequency of aa is q².</p>',
     'challenge-cases': '<p>To turn a frequency into a number of people, multiply the frequency by the number of people. A result below 1 is an expected value, so it can be rounded.</p>',

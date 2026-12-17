@@ -156,7 +156,7 @@
           'When the cross was carried out, 26 of the 160 offspring had wrinkled green seeds instead of the expected 20. Suggest why the observed number differs from the expected number. (2 marks)', null, {
             hints: ['Is fertilisation random?'],
             criteria: '<p>Mark points:</p><ul><li>Fertilisation / which gametes fuse is random.</li><li>So observed numbers vary by chance from expected ratios, especially in small samples.</li></ul>',
-            model: 'Which gametes fuse at fertilisation is random, so observed numbers differ by chance from the expected ratio. With only 160 offspring, a difference of 6 is not surprising.'
+            model: 'Which gametes fuse at fertilisation is random, so observed numbers differ by chance from the expected ratio. Chance is one possible explanation for the difference of six offspring.'
           }),
       },
       order: ['challenge-shape', 'challenge-colour', 'challenge-why', 'challenge-both', 'challenge-count', 'challenge-ratio-explain'],

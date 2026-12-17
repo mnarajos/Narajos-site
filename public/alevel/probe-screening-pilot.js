@@ -95,19 +95,27 @@
       intro:'<p>Clopidogrel is a drug that reduces the risk of blood clots. It is inactive until an enzyme in the liver converts it into its active form. Some people have an allele that codes for a less active form of this enzyme.</p>',
       prompt:'Explain how screening patients with a DNA probe for this allele could improve their treatment. (2 marks)',kind:'written',
       hints:['What happens to clopidogrel in people with the allele?'],
-      criteria:'<p>Mark points:</p><ul><li>People with the allele convert less clopidogrel to its active form, so the drug is less effective for them.</li><li>A positive result means a different drug / a different dose can be chosen (personalised medicine).</li></ul>',
-      model:'In people with the allele, less clopidogrel is converted into its active form, so it works less well. If the probe detects the allele, the doctor can choose a different drug or dose.',next:'challenge-evidence'
+      criteria:'<p>Mark points:</p><ul><li>People with the allele convert less clopidogrel to its active form, so the drug is less effective for them.</li><li>A positive result means a treatment that does not depend on this activation step may be chosen.</li></ul>',
+      model:'In people with the allele, less clopidogrel is converted into its active form, so it works less well. If the probe detects the allele, the result can help a clinician consider a drug that does not rely on the same activation step.',next:'challenge-negative-screen'
     },
-    'challenge-evidence': {
+    'challenge-negative-screen': {
       route:'challenge',title:'Evaluate the claim',
       intro:'<p>Another woman is screened with the same <i>BRCA1</i> probe. There is no probe signal, and all controls worked.</p>',
       prompt:'She says: “This result means I will not develop breast cancer.” Evaluate her conclusion. (3 marks)',kind:'written',
       hints:['What does the probe test for, and what else affects the risk of cancer?'],
-      criteria:'<p>Mark points:</p><ul><li>For: the controls worked, so she probably does not have this particular allele.</li><li>The probe only detects one sequence; she could have a different harmful allele of <i>BRCA1</i> or of another gene.</li><li>Breast cancer has other causes, such as environmental factors / age, so her risk is lower but not zero.</li></ul>',
-      model:'Because the controls worked, she probably does not have the allele the probe detects. But the probe only tests one sequence, so she could have a different harmful allele of BRCA1 or another gene. Breast cancer also has other causes, so her risk is lower but not zero.',next:null
+      criteria:'<p>Mark points:</p><ul><li>For: the controls worked, so she probably does not have this particular allele.</li><li>The probe only detects one sequence; she could have a different harmful allele of <i>BRCA1</i> or of another gene.</li><li>Breast cancer has other causes, such as environmental factors / age, so this result cannot rule out breast cancer.</li></ul>',
+      model:'Because the controls worked, she probably does not have the allele the probe detects. But the probe only tests one sequence, so she could have a different harmful allele of BRCA1 or another gene. Breast cancer also has other causes, so this result cannot rule out breast cancer.',next:null
+    },
+    'challenge-evidence': {
+      route:'challenge',title:'What can the screen tell us?',
+      intro:'<p>In a separate simulated study, an independent comparison classifies 200 samples for variant P. The probe test gives a signal for 18 of the 20 samples known to contain P, and for 9 of the 180 known not to contain P. Assume the controls worked.</p>',
+      prompt:'Calculate the percentage of probe-positive results that came from samples known to contain P. Explain one limit on applying that percentage to a different population.',kind:'written',
+      hints:['Count all positive probe results before calculating the proportion; consider whether the other population has the same proportion with P.'],
+      criteria:'Add 18 true-positive and 9 false-positive results to obtain 27 positives; calculate 18 ÷ 27 × 100 ≈ 66.7%; explain that a different prevalence or test conditions can change the proportion among positive results. Do not treat the result as a diagnosis.',
+      model:'There are 18 + 9 = 27 positive results. Of these, 18 came from samples known to contain P: 18 ÷ 27 × 100 ≈ 66.7%. The proportion may differ if the frequency of P or assay performance differs in another population; a signal alone is not a diagnosis.',next:null
     }
   };
-  const previousTask = {'learn-signal':'learn-binding','learn-control':'learn-signal','learn-interpret':'learn-control','challenge-method':'challenge-controls','challenge-design':'challenge-method','challenge-rate':'challenge-design','challenge-counsel':'challenge-rate','challenge-personal':'challenge-counsel','challenge-evidence':'challenge-personal'};
+  const previousTask = {'learn-signal':'learn-binding','learn-control':'learn-signal','learn-interpret':'learn-control','challenge-method':'challenge-controls','challenge-design':'challenge-method','challenge-rate':'challenge-design','challenge-counsel':'challenge-rate','challenge-personal':'challenge-counsel','challenge-negative-screen':'challenge-personal','challenge-evidence':'challenge-rate'};
   const routeInfo = {
     learn:{title:'Learn',description:'Follow a probe from base pairing to a cautious interpretation.',first:'learn-binding'},
     challenge:{title:'Challenge',description:'Use controls and evidence to interpret a screening result.',first:'challenge-controls'}
@@ -115,8 +123,8 @@
   const pilot = window.NarajosLearningPilot.create({
     practicalId:'theory-a8-probes', pageHeadingId:'probe-screening-heading', topicHref:'#topic-a8', showTopicLink:false, singleReteach:true,
     storagePrefix:'narajos.probe-screening.pilot.v1.', tasks, previousTask, routeInfo,
-    targetedTeaching:(route,id) => ['challenge-design','challenge-rate','challenge-counsel','challenge-personal','challenge-evidence'].includes(id) ? proportion+interpretation : id==='learn-control'||id==='challenge-controls'||id==='challenge-method' ? controls : basic+interpretation,
-    reteachTarget:(id) => ['challenge-design','challenge-rate','challenge-counsel','challenge-personal','challenge-evidence'].includes(id) ? 'learn-interpret' : id==='challenge-controls'||id==='challenge-method' ? 'learn-control' : 'learn-binding'
+    targetedTeaching:(route,id) => ['challenge-design','challenge-rate','challenge-counsel','challenge-personal','challenge-negative-screen','challenge-evidence'].includes(id) ? proportion+interpretation : id==='learn-control'||id==='challenge-controls'||id==='challenge-method' ? controls : basic+interpretation,
+    reteachTarget:(id) => ['challenge-design','challenge-rate','challenge-counsel','challenge-personal','challenge-negative-screen','challenge-evidence'].includes(id) ? 'learn-interpret' : id==='challenge-controls'||id==='challenge-method' ? 'learn-control' : 'learn-binding'
   });
   window.ALevelProbePilot = {
     tasks,

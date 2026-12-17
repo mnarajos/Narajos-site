@@ -55,6 +55,20 @@ try {
       assert.deepEqual(errors, []);
       await page.close();
     }
+    const hardy = await browser.newPage({ viewport: { width, height: 900 } });
+    await hardy.goto(base + '/alevel/#challenge-a7-hardy?task=challenge-offspring');
+    await hardy.getByRole('heading',{name:'Extra practice: two carriers'}).waitFor();
+    await hardy.locator('#osmosis-answer').fill('0.25');
+    await hardy.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.match(await hardy.locator('.osm-feedback').innerText(),/0\.25/);
+    await hardy.reload();
+    assert.equal(await hardy.locator('#osmosis-answer').inputValue(),'0.25');
+    await hardy.goto(base + '/alevel/#challenge-a7-hardy?task=challenge-partner');
+    await hardy.locator('#osmosis-answer').fill('0.039');
+    await hardy.getByRole('button',{name:'Check answer'}).press('Enter');
+    await hardy.getByRole('link',{name:/Continue: Exam question \(c\): probability for a child/}).press('Enter');
+    await hardy.getByRole('heading',{name:'Exam question (c): probability for a child'}).waitFor();
+    await hardy.close();
   }
   console.log('A-level cross Challenges: monohybrid, pedigree and dihybrid chains verified from the Topic 7 cards.');
 } finally {
