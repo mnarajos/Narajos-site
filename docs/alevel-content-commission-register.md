@@ -104,11 +104,21 @@ One assignment can serve several lessons. A missing direct link from a given
 lesson does not establish a missing objective. Assignment duration,
 screen-reader use and learner outcomes were not measured. For remaining gaps,
 compare the actual independent task and its prerequisite teaching before
-commissioning a duplicate. The current priority is practical Challenge (RP8,
-RP9) and direct access to the maintained RP1, RP10 and muscle questions.
-The existing fish-gill Exam Skill already has guided, transfer and written
-model tasks. Check the transfer demand before choosing how to expose it as
-a lesson Challenge.
+commissioning a duplicate.
+
+**Recheck at `cbfe9420`.** All 143 Learn and 143 Revise entrances rendered at
+320 CSS pixels. All 53 advertised Challenge destinations rendered, including
+the three additional Topic 6 entrances to the existing muscle model. The scan
+included the model URL and found no development notice or page-wide overflow
+on those advertised routes. These are entry checks. The practical release
+record above covers RP8 and the separate RP1, RP9 and RP10 follow-up.
+
+| Scope | Reviewed provision and decision |
+| --- | --- |
+| Fish gas exchange · 3.3.2 | The countercurrent Exam Skill compares gradients, applies the principle to solute transfer and has a written comparison of flow directions. The existing haemoglobin assignment's questions 9–10 independently assess fish-gill partial-pressure gradients and a claim about reversing flow. Link that section from the fish lesson. A dedicated multi-step Challenge and a full assignment across exchange surfaces remain unverified. |
+| Heart and cardiac cycle · 3.3.4.1 | The cardiac-valve Exam Skill models pressure crossings. Questions 4–6 of the heart-dissection assignment independently assess systemic flow, pressure-driven valve closure and the function of chordae tendineae. Link that section from the heart lesson. The assignment explicitly separates still-image observations from inferences about pressure or movement. |
+| Energy transfers · 3.5.1–3.5.2 | `#energy-practice` has independent written questions spanning photosynthetic evidence, respiration rates, pigment identification and comparing chemiosmosis. The browser suite verified paper self-review, reflow and accessible task interaction at 320/1280 CSS pixels. Keep this alongside the practical routes. |
+| Inheritance · 3.7.1 | The existing genetic-crosses assignment's 19 steps passed at 375/1280 CSS pixels, including symbolic and written review, support, alternate teaching entrances and return with drafts. It covers progressive crosses and linked application without requiring another general inheritance assignment. |
 
 ## Topics 1–8 resumption · 17 December 2026
 

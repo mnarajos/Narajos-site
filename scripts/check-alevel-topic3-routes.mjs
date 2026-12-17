@@ -93,6 +93,31 @@ try {
     assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
 
+    for(const [id, path, section, review, feedback, returnLabel] of [
+      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/Each gradient is 3 kPa/,'Gas exchange in fish'],
+      ['heart','heart-dissection-evidence','function','Review answer 5',/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
+    ]){
+      await p.goto(app+'#catchup-a3-'+id);
+      const target=app+'independent-practice/'+path+'/#'+section;
+      await p.locator('.lesson-more a[href="/alevel/independent-practice/'+path+'/#'+section+'"]').press('Enter');
+      await p.waitForURL(target);
+      const practice=p.locator('article#'+section);
+      const answer=practice.getByLabel(review,{exact:true});
+      await answer.waitFor();
+      await p.waitForFunction(id=>{
+        const heading=document.getElementById(id)?.querySelector('h2');
+        if(!heading)return false;
+        const bounds=heading.getBoundingClientRect();
+        return bounds.top>=0&&bounds.bottom<=innerHeight;
+      },section);
+      await answer.press('Enter');
+      await practice.getByText(feedback).waitFor();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Linked assignment reflows');
+      await p.screenshot({path:`/tmp/narajos-exchange-bookwork-${id}-${await p.evaluate(()=>innerWidth)}.png`});
+      await practice.getByRole('link',{name:returnLabel,exact:true}).press('Enter');
+      await p.waitForURL(app+'#catchup-a3-'+id);
+    }
+
     await p.goto(app+'#lesson-a3-circulation?task=ventricle-pressure');
     await p.locator('#qf legend').filter({hasText:'pressure is higher in the left ventricle'}).waitFor();
     const reverse=p.getByRole('radio',{name:'Some blood flows from the right ventricle to the left ventricle',exact:true});
