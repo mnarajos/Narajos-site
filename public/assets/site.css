@@ -318,5 +318,8 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 .model-answer li{margin:.35rem 0}
 .model-answer u{text-decoration-thickness:2px;text-underline-offset:3px}
 .model-answer>:last-child{margin-bottom:0}
+/* Glossary terms inside the panel keep their dotted underline but take the panel text colour:
+   course accent colours do not have enough contrast on the purple fill. */
+.model-answer :is(.context-vocabulary-term,.ks3-term){color:inherit!important;background:transparent!important}
 .model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
 .model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #b79ad8;line-height:1.75;font-variant-numeric:tabular-nums}
