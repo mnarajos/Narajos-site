@@ -280,15 +280,16 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 /* Picture options (15 November fix): keep all four in view. Smaller on short screens, four across on wide screens,
    and the Check button sits after the options instead of floating over them. */
 .actions.flow{position:static;background:none}.hr-axis-caption,.gcse-graph-caption{display:none}@media(max-width:42rem){.hr-axis-caption,.gcse-graph-caption{display:grid;gap:.2rem;margin:.4rem 0;line-height:1.35}}
+.rate-series-label{font-size:15px}
 @media(max-width:42rem){
- .rate-graph-scale text{font-size:19px}
+ .rate-graph-scale text,.rate-graph-scale ~ .rate-series-label{font-size:19px}
  .rate-graph-scale text[text-anchor="end"]{transform:translate(-20px,6px)}
  .rate-graph-scale text[text-anchor="middle"]{transform:translateY(33px)}
  .rate-graph-scale text:last-child{transform:translate(-4px,33px)}
  /* The adjacent caption supplies both axis titles at this width. */
  .rate-graph-scale ~ text.f-sm{display:none}
 }
-@media(max-width:319px){.rate-graph-scale text{font-size:21px}}
+@media(max-width:319px){.rate-graph-scale text,.rate-graph-scale ~ .rate-series-label{font-size:21px}}
 .question-help{margin-top:.25rem}.question-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
 .question-help summary::before{content:"▸";margin-right:.45rem}.question-help[open] summary::before{content:"▾"}
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -3995,9 +3996,10 @@ function lineChart(o){
  g+='<line class="f-axis" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(T+ph)+'"/><line class="f-axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'"/>';
  g+='<text class="f-sm" x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.xt)+'</text>';
  g+='<text class="f-sm" transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">'+esc(o.yt)+'</text>';
+ var viewBox="0 0 "+W+" "+(H+(o.bottomPadding||0));
  if(o.series){var xs=o.series[0].pts.map(function(p){return p[0];});
-  return svg("0 0 "+W+" "+H,o.label,g)+'<details><summary>Show data table</summary>'+htmlTable(esc(o.yt),[esc(o.xt)].concat(o.series.map(function(z){return esc(z.name);})),xs.map(function(x,i){return [x.toFixed(xd)].concat(o.series.map(function(z){return z.pts[i][1];}));}))+'</details>';}
- return svg("0 0 "+W+" "+(H+(o.bottomPadding||0)),o.label,g)+table([o.xt,o.yt],o.pts.map(function(p){return [p[0].toFixed(xd),(o.signed&&p[1]>0?"+":"")+p[1]];}));
+  return svg(viewBox,o.label,g)+'<details><summary>Show data table</summary>'+htmlTable(esc(o.yt),[esc(o.xt)].concat(o.series.map(function(z){return esc(z.name);})),xs.map(function(x,i){return [x.toFixed(xd)].concat(o.series.map(function(z){return z.pts[i][1];}));}))+'</details>';}
+ return svg(viewBox,o.label,g)+table([o.xt,o.yt],o.pts.map(function(p){return [p[0].toFixed(xd),(o.signed&&p[1]>0?"+":"")+p[1]];}));
 }
 function lab(x1,y1,x2,y2,t){return '<line class="f-thin" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><text class="f-txt" x="'+(x2+6)+'" y="'+(y2+5)+'">'+t+'</text>';}
 var FIGS={
@@ -4221,7 +4223,7 @@ FIGS.ammeterLoop=function(){return svg("0 0 320 190","A single-loop series circu
 // The sampled points follow distance = time²; draw that smooth curve so a tangent exists.
 FIGS.dtCurve=function(){return lineChart({label:"Distance–time graph. The line is a curve that gets steeper as time goes on. A point on the curve at 4 seconds is marked.",
   pts:[[0,0],[1,1],[2,4],[3,9],[4,16],[5,25],[6,36]],x0:0,x1:6,xs:1,xm:1,xd:0,y0:0,y1:40,ys:10,ym:5,xt:"Time (s)",yt:"Distance (m)",marks:[[4,"t = 4 s"]],nojoin:false}).replace(/<polyline class="f-line" points="[^"]*"\/>/,'<path class="f-line" d="M52 204Q189 204 326 33"/>');};
-// Both GCSE gas-volume assessments use the same narrow scale layout, with different time units.
+// The GCSE gas-volume charts share a narrow scale layout and retain their own time units.
 function gasVolumeChart(options){
  var chart=lineChart({...options,scaleClass:"rate-graph-scale",bottomPadding:12});
  var caption='<figcaption class="gcse-graph-caption"><span>Horizontal axis: '+esc(options.xt)+'</span><span>Vertical axis: '+esc(options.yt)+'</span></figcaption>';
@@ -4265,8 +4267,8 @@ FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The react
   '<line class="f-thin" x1="290" y1="102" x2="290" y2="156"/><path class="f-ink" d="M285 148l5 8 5-8"/><text class="f-txt" x="298" y="134">B</text>');};
 FIGS.rateGraph=function(){return gasVolumeChart({label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
   pts:[[0,0],[20,30],[40,48],[60,57],[80,60],[100,60]],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"});};
-FIGS.rateTwo=function(){return lineChart({label:"Line graph of volume of gas against time for two experiments. Experiment 1 rises steeply and levels off at 60 cubic centimetres after 40 seconds. Experiment 2 rises less steeply and reaches 60 cubic centimetres after 100 seconds.",
-  series:[{name:"Experiment 1",li:2,pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",li:2,labelDy:20,pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replaceAll('style="font-size:13px"','style="font-size:15px"');};
+FIGS.rateTwo=function(){return gasVolumeChart({label:"Line graph of volume of gas against time for two experiments. Experiment 1 rises steeply and levels off at 60 cubic centimetres after 40 seconds. Experiment 2 rises less steeply and reaches 60 cubic centimetres after 100 seconds.",
+  series:[{name:"Experiment 1",li:2,pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",li:2,labelDy:20,pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replaceAll('class="f-txt" style="font-size:13px"','class="f-txt rate-series-label"');};
 FIGS.rfFig=function(){return svg("-12 0 312 240","A chromatogram. The solvent front is 10 centimetres above the start line. One spot is 6 centimetres above the start line.",
   '<rect class="f-cyto" x="60" y="10" width="110" height="215" rx="4"/><line class="f-zero" x1="60" x2="170" y1="30" y2="30"/><line class="f-thin" x1="60" x2="170" y1="200" y2="200"/>'+
   '<ellipse class="f-spot" cx="115" cy="98" rx="10" ry="7"/>'+
@@ -7086,7 +7088,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph','rateGraph','gasCurve'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>'+(learnPair?'<button type="button" class="help-hint" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button>':''):'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair&&!L.cur.supportStandard?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph','rateGraph','gasCurve','rateTwo'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>'+(learnPair?'<button type="button" class="help-hint" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button>':''):'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair&&!L.cur.supportStandard?'<p><button type="button" class="learning-secondary" id="'+(ownPair?'question-learn':'lesson-learn')+'" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
