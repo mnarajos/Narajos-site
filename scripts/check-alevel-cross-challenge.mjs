@@ -42,6 +42,15 @@ try {
           await page.waitForFunction(text => document.querySelector('#osm-task-heading')?.textContent !== text, heading);
         }
       }
+      // Each chain ends with a short written explanation reviewed against mark points.
+      const heading = await page.locator('#osm-task-heading').innerText();
+      await page.locator('.osm-next-link').click();
+      await page.waitForFunction(text => document.querySelector('#osm-task-heading')?.textContent !== text, heading);
+      assert.match(await page.locator('#osm-task-heading').innerText(), /explain/i, `${concept}: final written step`);
+      assert.match(await page.locator('.osmosis-pilot').innerText(), new RegExp(`Challenge · ${steps.length + 1} of ${steps.length + 1}`));
+      await page.locator('textarea').fill('Fertilisation is random.');
+      await page.getByRole('button', { name: 'Review answer' }).click();
+      assert.match(await page.locator('.osm-criteria').innerText(), /Mark points/, `${concept}: mark points shown`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${concept}: reflow at ${width}px`);
       assert.deepEqual(errors, []);
       await page.close();

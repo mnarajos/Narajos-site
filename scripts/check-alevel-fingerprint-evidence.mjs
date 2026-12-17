@@ -96,7 +96,7 @@ try {
   await pilot.getByRole('link',{name:/Continue: A missing band/}).press('Enter');
   const incompleteData=await rows(page,'Trace and reference: fragment lengths (bp)');
   assert.equal(incompleteData[1][1],'200 detected; completeness unknown');
-  assert.match(await pilot.innerText(),/B sample control failed, so whether the B profile is complete is unknown/i);
+  assert.match(await pilot.innerText(),/control for locus B failed, so some B fragments may not have been detected/i);
   await pilot.locator('textarea').fill('The B profile may be incomplete; repeat with a valid control.');
   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
   assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
@@ -111,7 +111,7 @@ try {
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
   const incompleteReview=await pilot.locator('.osm-feedback').innerText();
   assert.match(incompleteReview,/not marked your writing/i);
-  assert.match(incompleteReview,/may be incomplete.*cannot exclude R/i);
+  assert.match(incompleteReview,/may be present but not detected; R cannot be excluded/i);
   assert.match(incompleteReview,/allele could have been missed.*whether the B profile is complete is unknown/i);
   assert.match(incompleteReview,/repeat B/i);
   assert.doesNotMatch(incompleteReview,/(?:known to be incomplete|profile is incomplete|trace is incomplete)/i);
@@ -119,10 +119,10 @@ try {
   await page.screenshot({path:`/tmp/fingerprint-challenge-${width}.png`,fullPage:true});
   await pilot.getByRole('link',{name:/Continue: Evaluate a reported match/}).press('Enter');
   await pilot.getByRole('heading',{name:'Evaluate a reported match'}).waitFor();
-  assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA/i);
+  assert.match(await pilot.innerText(),/negative control containing no DNA also produced a band/i);
   await pilot.locator('textarea').fill('The control needs investigation and a match cannot establish presence.');
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await pilot.locator('.osm-feedback').innerText(),/possible contamination/i);
+  assert.match(await pilot.locator('.osm-criteria').innerText(),/contamination/i);
   // The old question remains intact through both checked and unchecked detours.
   for(const checked of [false,true]){
     await page.goto(course+'#lesson-a8-fingerprint');

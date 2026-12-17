@@ -62,7 +62,7 @@
     },
     'challenge-mixture': {
       route:'challenge',title:'Interpret a model mixture',
-      intro:`<p>A simulated mixed trace at one separately analysed autosomal VNTR locus in diploid people contains fragments of 100, 140 and 160 bp. It is known in this model to contain DNA from exactly two people; all their alleles are detected and the fragments are resolved. A reliable reference for one contributor has 100 and 140 bp. Possible second contributors have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
+      intro:`<p>A crime-scene trace contains DNA from exactly two people. At one VNTR locus it shows fragments of 100, 140 and 160 bp. One contributor is known to have 100 and 140 bp. Two suspects, X and Y, have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
       prompt:'Which possible second contributor fits the stated mixture model?',kind:'choice',choices:[['x','X fits; Y would add a 180 bp band'],['y','Y fits; X would add a 160 bp band'],['certain','X is uniquely identified as the contributor']],answer:'x',
       hints:['Combine each candidate’s bands with those of the known contributor. Shared lengths appear at the same position.'],
       correct:'The union for the known contributor and X is 100, 140 and 160 bp. Y would also produce 180 bp in this complete-detection model. X is compatible, not uniquely identified.',
@@ -71,18 +71,18 @@
     },
     'challenge-incomplete': {
       route:'challenge',title:'A missing band',
-      intro:`<p>A simulated trace gives a complete profile at A. The B sample control failed, so whether the B profile is complete is unknown. A and B are separately analysed autosomal loci in diploid people; the numbers are fragment lengths in bp. Reference R is a reliable, complete single-source profile measured by the same methods.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; completeness unknown','200, 240']])}`,
-      prompt:'A student says “R is excluded because the trace has no 240 bp band at B.” Evaluate the claim and suggest a next step.',kind:'written',
+      intro:`<p>A trace is compared with suspect R at two VNTR loci, A and B. The control for locus B failed, so some B fragments may not have been detected.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; completeness unknown','200, 240']])}`,
+      prompt:'A student says: “R is excluded because the trace has no 240 bp band at B.” Evaluate this claim. (3 marks)',kind:'written',
       hints:['Is the trace known to show every allele at B?'],
-      criteria:'Recognise that the failed B control means the profile may be incomplete, so the undetected 240 bp cannot exclude R; state that A is compatible but does not establish a full match; suggest checking sample quality and repeating B or obtaining a fresh sample.',
+      criteria:'<p>Mark points:</p><ul><li>The B control failed, so the 240 bp fragment may be present but not detected; R cannot be excluded.</li><li>Locus A matches, but one locus is not enough to show a match.</li><li>Repeat the test at B with working controls / test more loci.</li></ul>',
       model:'R cannot be excluded on the basis of the undetected 240 bp band: the failed control means the allele could have been missed. Whether the B profile is complete is unknown. The A lengths agree, but they do not establish a full match. Investigate the failed control and repeat B or obtain another suitable sample.',next:'challenge-contamination'
     },
     'challenge-contamination': {
       route:'challenge',title:'Evaluate a reported match',
-      intro:'<p>A simulated run compares a trace and a reference at four separately analysed autosomal loci in diploid people. Fragment lengths measured by the same methods agree, but a negative control prepared without sample or reference DNA also produces a band. The reference was collected separately; there is no information about how the trace was deposited.</p>',
-      prompt:'Evaluate the statement “The trace proves the reference donor was at the scene.” Give a practical next step.',kind:'written',
+      intro:'<p>A trace from a crime scene and a suspect’s DNA match at four VNTR loci. However, a negative control containing no DNA also produced a band.</p>',
+      prompt:'A lawyer says: “The DNA proves the suspect was at the scene.” Evaluate this statement. (3 marks)',kind:'written',
       hints:['Consider both the failed negative control and what matching lengths can tell you about deposition.'],
-      criteria:'Identify the unexpected control band as possible contamination and a reason to investigate the run; distinguish compatibility from proof of identity or presence; suggest an independently collected reference and/or repeat with valid controls and more loci, plus other evidence.',
+      criteria:'<p>Mark points:</p><ul><li>For: four loci match, which makes a match by chance less likely.</li><li>The band in the negative control shows contamination, so the result may not be reliable / should be repeated.</li><li>Only four loci were tested; other people could share these lengths / more loci are needed.</li><li>DNA does not show when or how it got there, so it cannot prove the suspect was present.</li></ul><p>Any three.</p>',
       model:'Matching lengths at four loci are compatible with a shared source, but the negative control suggests possible contamination, so the run needs investigation. Even a valid profile cannot establish when or how DNA was deposited or prove presence. Repeat with valid controls, check the reference and use more loci and independent evidence.',next:null
     }
   };
