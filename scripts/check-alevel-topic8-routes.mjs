@@ -8,6 +8,27 @@ await checkTopic({
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],
     ['#practice-pct',/percentage change/i], ['#exam-regulation',/Regulate gene expression/i]]
 }, async (p,course) => {
+  await p.goto(course+'#catchup-a8-transfac');
+  const receptorFigure=p.getByRole('img',{name:/oestrogen diffuses.*activated receptor acts as a transcription factor/i});
+  const teaching=p.getByText(/activated receptor acts as a transcription factor/i).first();
+  await teaching.waitFor({state:'attached'});
+  if(!await teaching.isVisible()) await p.getByText('Review key knowledge',{exact:true}).press('Enter');
+  await teaching.waitFor();
+  await receptorFigure.waitFor();
+
+  const receptorQuestion=p.locator('#qf legend').filter({hasText:/activated receptor cannot bind to regulatory DNA/i});
+  await findQuestion(p,course+'#lesson-a8-transfac',receptorQuestion);
+  await p.getByRole('radio',{name:/transcription is unchanged because oestrogen still binds/i}).press('Space');
+  await p.locator('#act').press('Enter');
+  await p.locator('#fb').filter({hasText:/must also be able to act at the target gene/i}).waitFor();
+  await p.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+  await p.getByRole('radio',{name:/transcription is lower because the activated receptor cannot act/i}).press('Space');
+  await p.locator('#act').press('Enter');
+  await p.locator('#fb.good').filter({hasText:/hormone binding alone is insufficient/i}).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+  await p.locator('#fb.good').filter({hasText:/hormone binding alone is insufficient/i}).waitFor();
+
   await p.goto(course+'#catchup-a8-genome');
   await p.getByText(/DNA sequence gives its protein-coding potential/).waitFor();
   await p.getByText(/Liver and muscle cells in the same person generally share a genome/).waitFor();
