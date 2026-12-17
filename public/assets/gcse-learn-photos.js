@@ -5,6 +5,8 @@ export const gcseLearnPhotos = {
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
   "c2-giantcov": {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
     note: "Both are pure carbon. Graphite (left) is dark, shiny and soft. A diamond (right) is clear and very hard. The difference is in how the atoms are bonded."},
+  "b2-blood": {after: 2, id: "blood-film-neutrophil", title: "A white blood cell among red blood cells",
+    note: "A stained blood film. The white blood cell in the middle has a purple nucleus split into lobes. The paler pink red blood cells around it have no nucleus."},
   "b1-pro": {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
