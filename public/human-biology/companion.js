@@ -332,6 +332,7 @@ const focusedLessons={
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
+ "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
@@ -491,6 +492,7 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
    }
