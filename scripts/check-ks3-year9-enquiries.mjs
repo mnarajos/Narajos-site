@@ -76,7 +76,11 @@ try {
       assert.equal(await cards.first().locator('[aria-checked=true]').innerText(), selected, `${id}: checked response restored`);
       if (id === 'gas-exchange') assert.equal(await lesson.locator('[data-ks3-transfer]').getByLabel('Your answer').inputValue(), 'An independent explanation');
       if (id === 'cell-structures') assert.equal(await lesson.locator('.school-transfer textarea').first().inputValue(), 'Ribosomes make proteins.');
-      await page.locator('.school-breadcrumb').click(); await page.goBack();
+      const breadcrumb = page.locator('.school-breadcrumb');
+      await breadcrumb.evaluate(link => link.scrollIntoView({block: 'center', behavior: 'instant'}));
+      await breadcrumb.click();
+      await page.waitForURL(base + '/science-catch-up/?year=9');
+      await page.goBack();
       assert.equal(await cards.first().locator('[aria-checked=true]').innerText(), selected, `${id}: return retains response`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${id}: no page overflow at ${width}`);
     }
