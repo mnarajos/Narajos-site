@@ -565,7 +565,7 @@ understanding and does not demonstrate hands-on competence.
 |---|---|---|
 | 1 Enzyme rate | Learn/Revise, `/alevel/enzyme-rate/` and separate-model `/alevel/enzyme-rate/colorimeter/` | Challenge links the maintained inhibition dataset and the separate endpoint/initial-rate assignment. The standalone RP1 model has no populated Apply area; both that model and the colorimeter remain available. Assignment duration is unverified. |
 | 2 Root-tip squash | Learn/Revise/Challenge pilot and `/alevel/root-tip-mitosis/`, including pooled fields, Apply and sampling investigations | Preserve the existing work; check assignment suitability and learner timing before adding practice. |
-| 3 Plant tissue water potential | Full pilot and `/alevel/water-potential/` | Preserve dilution, signed change and fresh-tissue tasks; check assignment adequacy. |
+| 3 Plant tissue water potential | Full pilot and `/alevel/water-potential/` | Preserve dilution, signed change and fresh-tissue tasks; check assignment adequacy. In the simulated Apply spread question, the means bracket the estimated zero-change concentration. The standard-deviation bars describe variation among repeats and do not show whether any cylinder gained mass or whether the means differ significantly. |
 | 4 Membrane permeability | Challenge investigations and `/alevel/beetroot/` with temperature, ethanol and detergent | Preserve tonoplast/cell-surface membrane and absorbance limitations; assess assignment scope. |
 | 5 Dissection | Credited lamb-heart teaching, drawing, Revise, porcine-wall Challenge and separate dissection assignment (#295) | Retain the two dissection views and review drawing, observation and the limits of pressure inference separately. |
 | 6 Antimicrobials | Agar-plate photo, ruler/zone activity, controls and question bank | #243 added practical Challenge and assignable evidence practice; check other aseptic objectives separately. |
@@ -575,6 +575,17 @@ understanding and does not demonstrate hands-on competence.
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Challenge links the existing five-task Apply activity at `/alevel/choice-chamber/?activity=apply`: novel movement, a speed ratio, χ², handling effects and method design. The original model and Independent Practice remain. Assignment duration is unverified. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
+
+**RP1 and RP12 assignment access.** The practical audit at 390 CSS pixels found
+that the original Independent Practice links opened short on-screen questions.
+The maintained book-work was already reachable from Challenge. Both
+practicals now use Independent Practice for the existing standalone assignment
+and Worked practice for the original bookmark and checked activity. RP1
+book-work compares endpoint reciprocals and initial rates, with controls and
+evidence evaluation. RP12 book-work applies field sampling and interpretation
+to a different transect. Both return to the practical, keep all original
+questions and distinguish workbook review from checked online responses.
+Other practical assignments still need an objective and format review.
 
 **RP8 evidence and scope.** The [AQA §3.5.1 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only)
 requires investigation of a named factor affecting dehydrogenase activity in
@@ -1611,6 +1622,29 @@ genome figures and the separate teaching sequences remain available.
 
 Evidence: [AQA gene-expression specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
 and the [NHGRI genome definition](https://www.genome.gov/genetics-glossary/Genome).
+
+| AQA §3.8.3 objective | Evidence and decision |
+| --- | --- |
+| Sequencing breadth and automation | Learn names sequencing across organisms and automation. The existing Revise completion question retrieves these ideas. Preserve. |
+| Sequence and predicted proteins | Learn models coding DNA, mRNA and the genetic code, then states the potential application to antigen research. Revise contrasts typical bacterial and human genomes and includes a written application. The diagram now separates the stop signal from the predicted amino-acid sequence. |
+| Limits of predicting the proteome | Learn uses the same genome in two cells, then considers regulation and splicing. Revise includes independent written reasoning about why sequence alone is insufficient. Reuse the existing stem-cell assignment’s [different-proteins task](../public/alevel/independent-practice/stem-cell-evidence/index.html#different-proteins) for explanation in a new context. It does not independently test splicing or the compact-genome comparison. Keep these objectives visible for future upper-demand application. |
+
 The Topic 8 route regression now checks the corrected Learn wording, accepts
 the four intended pairings in the checked question and displays the new
 genome feedback. No new Challenge or assignment coverage is claimed.
+
+### Transcription-factor Challenge access
+
+**AQA §3.8.2.2.** Topic 8 Learn and Revise now lead directly to the two
+maintained transcription-factor tasks in Gene regulation Exam Skills. The
+first checks a prediction about reduced activation. The second removes the
+choice scaffold and asks the learner to explain the effect of reducing
+repression, with the necessary activators and RNA polymerase still available.
+The route retains the existing task indices, draft, checklist and feedback
+records and saves its own task position. Exam Skills retains its full sequence
+and position. The oestrogen model and passage remain alongside this work.
+
+Scientific scope: [AQA 7402 gene expression](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only).
+The focused route covers the direction and explanation of regulation. A longer
+independently assignable transcription-factor task and the remaining
+statement-level genome and gene-technology audit are separate coverage decisions.

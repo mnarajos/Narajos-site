@@ -38,7 +38,8 @@
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")}
+  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")},
+  genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
   active:{video:{id:"zn9ypKnhQZA",name:"Co-transport"},practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},

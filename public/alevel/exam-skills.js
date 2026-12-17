@@ -804,22 +804,26 @@
       return;
     }
     const saved = loadFamily(family);
-    const entryTask = options.entryTask;
-    const direct = Number.isInteger(entryTask);
+    const entryTasks = options.entryTasks || (Number.isInteger(options.entryTask) ? [options.entryTask] : null);
+    const direct = Boolean(entryTasks);
+    const entryIndex = options.entryTasks && entryTasks.includes(saved.challengeTask)
+      ? saved.challengeTask : entryTasks?.[0];
     const state = direct
-      ? { ...saved, phase: "practice", queue: [entryTask], index: entryTask, completed: false }
+      ? { ...saved, phase: "practice", queue: [...entryTasks], index: entryIndex, completed: false }
       : saved;
     const savedPractice = ["outcomes", "drafts", "hints", "responses", "reviews"].some(field => Object.keys(state[field]).length);
     state.phase ||= savedPractice || state.completed ? "practice" : family.scroll ? "model" : "idea";
     const persist = () => saveFamily(family, direct
-      ? { ...state, phase: saved.phase, modelIndex: saved.modelIndex, queue: saved.queue, index: saved.index, completed: saved.completed }
+      ? { ...state, ...(options.entryTasks ? { challengeTask: state.index } : {}),
+        phase: saved.phase, modelIndex: saved.modelIndex, queue: saved.queue, index: saved.index, completed: saved.completed }
       : state);
     const active = node("div", null, "al-journey-stage");
     const secondary = node("div", null, "al-journey-links");
     host.append(active, secondary);
 
     function pendingIndependent() {
-      if (direct) return state.reviews[entryTask]?.finished ? [] : [entryTask];
+      if (direct) return entryTasks.filter(i => !state.reviews[i]?.finished &&
+        !["accepted", "revealed"].includes(state.results[i]?.kind));
       return family.tasks.flatMap((q, i) => q.guided || state.reviews[i]?.finished ? [] : [i]);
     }
     function skipLabel() {
@@ -833,8 +837,7 @@
     }
     function practiseNow(moveFocus, independent = false) {
       if (direct) {
-        state.queue = [entryTask];
-        state.index = entryTask;
+        state.queue = [...entryTasks];
         state.completed = false;
       } else if (options.paper) {
         const pending = family.tasks.map((_, i) => i).filter(i => !state.reviews[i]?.finished);
@@ -1439,7 +1442,8 @@
         if (q.examPrompt) stimulus.append(node("p", q.examPrompt, "al-interpretation-exam-question"));
         question.append(stimulus);
         if (flow.paper) {
-          prompt = node("h3", q.prompt, "al-task-prompt");
+          const instruction = flow.paper.splitPrompt ? q.instruction : q.prompt;
+          prompt = node("h3", instruction, "al-task-prompt");
         } else {
           if (!flow.interpretation) question.append(node("h3", "Your task", "al-instruction-heading"));
           prompt = node("div", null, "al-task-prompt");
@@ -2778,6 +2782,16 @@
     model,
     practise,
     regulationEvidence(host, concept) {
+      if (concept === "transfac") {
+        host.classList.add("al-exam", "al-paper-practice");
+        const family = families.regulation;
+        const entryTasks = family.tasks.flatMap((task, index) => task.catchup === "a8-transfac" ? [index] : []);
+        journey(host, family, {
+          entryTasks,
+          paper: { stimulus: "Context", splitPrompt: true, back: ["Transcription factors and oestrogen", "#catchup-a8-transfac"], related: [] },
+        });
+        return;
+      }
       const family = window.ALevelPaperPractice.geneExpression;
       host.classList.add("al-exam", "al-paper-practice", "al-gene-expression");
       journey(host, family, {

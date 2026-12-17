@@ -106,6 +106,18 @@ try {
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
+  // Interpret the plotted means separately from the variability of repeats.
+  await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));for(const id of ['a1','a2','a3'])d.st.adv[id]=true;sessionStorage.setItem('rp3-hint-test-seed',JSON.stringify(d));});await page.reload();
+  const bars=page.locator('#task-a4');
+  await bars.getByRole('radio',{name:/At least one cylinder gained mass/}).check();
+  await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  assert.match(await bars.locator('.fb.bad').innerText(),/does not show the highest or lowest measured value/);
+  await bars.getByRole('button',{name:'Try this one again',exact:true}).press('Enter');
+  await bars.getByRole('radio',{name:/The mean changes sign/}).check();
+  await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  assert((await bars.locator('.fb.good').innerText()).includes('+0.7% at 0.2 and −0.9% at 0.3'));
+  assert.match(await bars.locator('.fb.good').innerText(),/does not show that any cylinder gained mass/);
+  await page.getByRole('img',{name:/standard deviation.*table gives the plotted values/i}).waitFor();
   // The written Apply hint preserves a draft through self-check and revision.
   await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));for(const id of ['a1','a2','a3','a4','a5','a6','a7'])d.st.adv[id]=true;sessionStorage.setItem('rp3-hint-test-seed',JSON.stringify(d));});await page.reload();
   await page.locator('#wr-a8').fill('Consider the size of the sample and variation.');

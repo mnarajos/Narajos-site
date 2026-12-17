@@ -29,6 +29,43 @@ await checkTopic({
   await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
   await p.locator('#fb.good').filter({hasText:/hormone binding alone is insufficient/i}).waitFor();
 
+  const regulationState = {phase:'model',modelIndex:1,index:0,queue:[0,1,2,3],completed:false};
+  await p.evaluate(state=>{
+    const key='keystone.alevel.exam-skills.v1';
+    localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),regulation:state}));
+  },regulationState);
+  const challengeLink=p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true});
+  await challengeLink.press('Enter');
+  await p.waitForURL('**/#challenge-a8-transfac');
+  const regulation=p.locator('#regulation-evidence');
+  await regulation.getByText(/Activator activity falls/).waitFor();
+  await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+  await p.locator('#fb.good').filter({hasText:/hormone binding alone is insufficient/i}).waitFor();
+  await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  await challengeLink.press('Enter');
+  await regulation.getByRole('radio',{name:/Transcription stays the same/}).press('Space');
+  await regulation.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  await regulation.getByRole('button',{name:'Try again',exact:true}).waitFor();
+  await regulation.getByRole('radio',{name:/Transcription rate can fall/}).press('Space');
+  await regulation.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+  await regulation.getByRole('status').filter({hasText:/Less activation can reduce initiation/}).waitFor();
+  await regulation.getByRole('button',{name:'Try a different question',exact:true}).press('Enter');
+  await regulation.getByText(/A repressor that normally binds/).waitFor();
+  const regulationDraft='Less repressor binds DNA, so inhibition falls and transcription can increase.';
+  await regulation.getByRole('textbox').fill(regulationDraft);
+  await regulation.getByRole('button',{name:'Work through an example',exact:true}).press('Enter');
+  await regulation.getByRole('button',{name:'Return to your response',exact:true}).first().press('Enter');
+  assert.equal(await regulation.getByRole('textbox').inputValue(),regulationDraft);
+  await p.reload();
+  await regulation.getByRole('textbox').waitFor();
+  assert.equal(await regulation.getByRole('textbox').inputValue(),regulationDraft);
+  await regulation.getByRole('button',{name:'Compare with the checklist',exact:true}).press('Enter');
+  await regulation.getByText('Less active repressor binds its regulatory site.',{exact:true}).waitFor();
+  const retainedRegulation=await p.evaluate(()=>JSON.parse(localStorage.getItem('keystone.alevel.exam-skills.v1')).regulation);
+  for(const key of Object.keys(regulationState)) assert.deepEqual(retainedRegulation[key],regulationState[key]);
+  assert.equal(retainedRegulation.drafts[3],regulationDraft);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+
   await p.goto(course+'#catchup-a8-genome');
   await p.getByText(/DNA sequence gives its protein-coding potential/).waitFor();
   await p.getByText(/Liver and muscle cells in the same person generally share a genome/).waitFor();
@@ -46,6 +83,21 @@ await checkTopic({
   }
   await p.locator('#fb.good').waitFor();
   assert.match(await p.locator('#fb').innerText(),/genes and other DNA/);
+
+  await p.goto(course+'#catchup-a8-genome');
+  const sequenceFigure=p.locator('figure').filter({has:p.getByRole('img',{name:/UAA ends translation and adds no amino acid/})});
+  await sequenceFigure.getByText('Methionine · alanine',{exact:true}).waitFor();
+  await sequenceFigure.getByText('UAA ends translation',{exact:true}).waitFor();
+  const assignment='independent-practice/stem-cell-evidence/#different-proteins';
+  await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
+  await p.waitForURL(course+assignment);
+  const explanation=p.locator('#different-proteins');
+  assert.equal(await explanation.locator('details').getAttribute('open'),null);
+  await explanation.getByLabel('Review answer to question 2').press('Enter');
+  assert.match(await explanation.locator('details').innerText(),/without changing the DNA/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  await explanation.getByRole('link',{name:'Using genome projects',exact:true}).press('Enter');
+  await p.waitForURL(course+'#catchup-a8-genome');
 
   const reteach = p.locator('#qf a:not([data-fallback])[href="#catchup-a8-epigen"]');
   const option = p.getByText('One with tumour suppressor genes silenced by methylation',{exact:true}).locator('..').locator('input');
