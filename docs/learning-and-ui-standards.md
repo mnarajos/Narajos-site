@@ -259,3 +259,11 @@ steps or attainment groups. Do not replace coherent Challenge provision merely
 to reuse a supplementary set.
 
 - **Shared builders.** The dot and cross builder lives in `public/gcse/dotx.js` and `dotx.css`. The course's Skills practice page and the Electronic structure lesson both use it; the lesson's small host is `public/assets/school-catchup-dotx.js`. Change the builder once, in the shared file.
+
+### Key idea and key points (decided 16 December 2026)
+
+- The key idea is one line that begins **Key idea:** (bold, with a colon) followed by the most important concept of the lesson. It is not a heading.
+- Anything a student must understand and think about carefully is written in bold and underlined, as a textbook does (class `key-point`). Use it sparingly, a few times a lesson. Glossary term links keep their own dotted style and are not key points.
+- Year 9 to 11 Learn lessons have no "Start here" line. A lesson that builds on another starts with a prior-learning check question, not a "Revisit an earlier idea" disclosure.
+- Every Year 9 to 11 lesson ends with Revise, Previous and Next buttons, where there is a previous or next lesson in the same topic.
+- On a question card, Hint is on the left and Reteach is on the same line, aligned right.

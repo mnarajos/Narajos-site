@@ -191,9 +191,8 @@ function efficiencyNote() {
     "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is 4 ÷ 10 = 0.4, or 40%.");
 }
 
-function maintainedGradient() {
-  const host = node("div");
-  host.append(picture("Keeping oxygen moving into blood", diagram(
+export function maintainedGradient() {
+  return picture("Keeping oxygen moving into blood", diagram(
     "Air in an air sac has more oxygen than incoming blood. Ventilation refreshes the air and blood flow carries oxygen away. A net oxygen arrow points across the wall into the blood.", `
     <rect x="24" y="34" width="272" height="61" rx="7" fill="#e6f3fa" stroke="${teal}" stroke-width="2"/>
     <rect x="24" y="100" width="272" height="48" rx="7" fill="#f8e2de" stroke="${rust}" stroke-width="2"/>
@@ -202,15 +201,27 @@ function maintainedGradient() {
     ${arrow(160,74,160,118,blue,3)}${arrow(195,124,270,124,rust,2.5)}
     ${text(160,22,"Air refreshed by breathing",blue,16)}${text(160,168,"Blood flows away",rust,16)}
     ${text(80,88,"More oxygen",ink,16)}${text(80,141,"Less oxygen",ink,16)}`,320,180),
-    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present."));
-  host.append(picture("Many small air spaces", diagram(
-    "A model compares one spherical air space with four smaller spherical air spaces of the same total volume. The four small spheres have a greater total surface area.", `
-    ${circle(70,90,39.685,"#e6f3fa",teal,2)}
-    ${[[190,62],[244,62],[190,116],[244,116]].map(([x,y])=>circle(x,y,25,"#e6f3fa",teal,2)).join("")}
-    ${text(70,29,"One space",ink,17)}${text(217,24,"Four smaller",ink,17)}
-    ${text(160,160,"Same total volume",ink,17)}${text(160,181,"in this model",ink,17)}`,320,200),
-    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres."));
-  return host;
+    "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present.");
+}
+
+export function alveoliSurface() {
+  const air = "#e6f3fa";
+  const ring = [0, 1, 2, 3, 4, 5].map(k => {
+    const angle = (-90 + 60 * k) * Math.PI / 180;
+    return [240 + 30 * Math.cos(angle), 128 + 30 * Math.sin(angle)];
+  });
+  const alveoli = [[240, 128], ...ring].map(([x, y]) => circle(x, y, 14.5, air, teal, 3)).join("");
+  const tube = x => `<rect x="${x - 9}" y="14" width="18" height="76" fill="${air}"/>${line(x - 9, 14, x - 9, 90, teal, 3)}${line(x + 9, 14, x + 9, 90, teal, 3)}`;
+  return picture("Alveoli give a large surface area", diagram(
+    "Two air spaces at the end of an airway, drawn in the same space. On the left, one large air space has a small boundary. On the right, seven small alveoli fill the same space and have a much larger total boundary.", `
+    ${circle(80,128,46,air,teal,3)}${tube(80)}
+    <rect x="72" y="76" width="16" height="12" fill="${air}"/>
+    <circle cx="240" cy="128" r="46" fill="none" stroke="#7b8a90" stroke-width="2" stroke-dasharray="5 5"/>
+    ${alveoli}${tube(240)}
+    <rect x="232" y="80" width="16" height="10" fill="${air}"/>
+    ${text(80,206,"One large air space",ink,15)}${text(80,227,"Small surface area",rust,15)}
+    ${text(240,206,"Many alveoli",ink,15)}${text(240,227,"Large surface area",teal,15)}`,320,236),
+    "Both drawings fill the same space at the end of an airway. The outline of each air space is the surface where gases cross. Many small alveoli have more outline than one large air space. Alveoli are drawn as simplified circles.");
 }
 
 export function year9OpeningSupplement(id) {
@@ -231,12 +242,12 @@ export function year9OpeningSupplement(id) {
     return photo("potassium-water", "Potassium reacting with water",
       "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
-  return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
+  return id === "energy-transfer" ? efficiencyNote() : null;
 }
 
 function gasExchange() {
   return steps("Gas exchange at the lung surface", [
-    ["Healthy air sac", () => airSac(true)],
+    ["Healthy alveolus", () => airSac(true)],
     ["Make the barrier thicker", () => airSac(true,true)]
   ]);
 }
@@ -344,25 +355,43 @@ function conduction() {
 }
 
 function melting() {
-  const fixed = [[83,53],[160,53],[237,53],[83,112],[160,112],[237,112]];
-  const moving = [[74,68],[148,48],[219,71],[112,112],[184,113],[254,117]];
-  function state(title, positions, liquid) {
-    const molecule = ([x,y],index) => `<g ${index===1 ? `transform="rotate(${liquid ? 24 : 0} ${x} ${y})"` : ""}>
-      ${line(x-14,y+12,x,y,blue,4)}${line(x,y,x+14,y+12,blue,4)}
-      ${circle(x,y,12,"#e3a48e",rust)}${circle(x-14,y+12,6,"white",blue)}${circle(x+14,y+12,6,"white",blue)}
-      ${index===1 ? `<ellipse cx="${x}" cy="${y+6}" rx="29" ry="24" fill="none" stroke="${teal}" stroke-width="2.5"/>` : ""}
-      </g>`;
-    return picture(title,diagram(liquid ?
-      "Six complete water molecules are still close together in the liquid. The circled molecule has moved and still has its two blue bonds." :
-      "Six complete water molecules occupy a fixed arrangement in ice. Dashed lines show attractions between molecules. Solid blue lines join atoms within each molecule.", `
-      ${line(positions[0][0]+18,positions[0][1]+14,positions[3][0]-8,positions[3][1]-9,violet,2,"4 4")}
-      ${line(positions[2][0],positions[2][1]+16,positions[5][0]-9,positions[5][1]-10,violet,2,"4 4")}
-      ${positions.map(molecule).join("")}
-      ${text(160,161,"Follow the circled molecule",teal,20)}`),liquid ? "The complete molecules can move past one another." : "Attractions hold molecules in a fixed arrangement overall.");
-  }
+  // Ice: two fused hexagonal rings, the pattern of an ice crystal drawn flat. Every molecule is
+  // joined to its neighbours by dashed attractions. Liquid: the same ten molecules, no pattern.
+  const R = 60, centres = [[84, 98], [84 + R * Math.sqrt(3), 98]];
+  const key = ([x, y]) => `${Math.round(x)},${Math.round(y)}`;
+  const vertices = new Map(), edges = new Map();
+  centres.forEach(([cx, cy], ring) => {
+    const ids = [-90, -30, 30, 90, 150, 210].map(angle => {
+      const point = [cx + R * Math.cos(angle * Math.PI / 180), cy + R * Math.sin(angle * Math.PI / 180)];
+      if (!vertices.has(key(point))) vertices.set(key(point), {point, outward: angle});
+      return key(point);
+    });
+    ids.forEach((id, i) => {
+      const other = ids[(i + 1) % 6], edge = [id, other].sort().join("|");
+      edges.set(edge, [id, other]);
+    });
+  });
+  const molecule = ([x, y], outward) => {
+    const hydrogen = [outward - 55, outward + 55].map(angle => [x + 27 * Math.cos(angle * Math.PI / 180), y + 27 * Math.sin(angle * Math.PI / 180)]);
+    return hydrogen.map(([hx, hy]) => line(x, y, hx, hy, blue, 4)).join("") +
+      circle(x, y, 12, "#e3a48e", rust) + hydrogen.map(([hx, hy]) => circle(hx, hy, 6, "white", blue)).join("");
+  };
+  const dash = ([x1, y1], [x2, y2]) => {
+    const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length;
+    return line(x1 + ux * 21, y1 + uy * 21, x2 - ux * 21, y2 - uy * 21, violet, 2.5, "5 4");
+  };
+  const ice = [...vertices.values()];
+  const iceSvg = [...edges.values()].map(([from, to]) => dash(vertices.get(from).point, vertices.get(to).point)).join("") +
+    ice.map(({point, outward}) => molecule(point, outward)).join("");
+  const liquid = [[52, 62, 20], [112, 44, 200], [170, 66, 100], [226, 50, 300], [78, 118, 60], [142, 112, 250], [198, 128, 140], [248, 104, 330], [38, 150, 10], [106, 168, 220]];
+  const liquidSvg = [[0, 1], [1, 2], [4, 5], [6, 7]].map(([i, j]) => dash([liquid[i][0], liquid[i][1]], [liquid[j][0], liquid[j][1]])).join("") +
+    liquid.map(([x, y, angle]) => molecule([x, y], angle)).join("");
+  const state = (title, description, body, caption) => picture(title, diagram(description, body, 280, 200), caption);
   const panel = node("div");
-  panel.append(compare(state("Ice",fixed,false),state("Liquid water",moving,true)),
-    node("p","Solid blue lines join atoms within a molecule. Dashed lines show some attractions between molecules.","catchup-molecule-legend"));
+  panel.append(compare(
+    state("Ice", "Ten water molecules in a regular pattern of hexagonal rings, as in an ice crystal. Dashed lines join every molecule to its neighbours. Solid blue lines join atoms within each molecule.", iceSvg, "Every molecule is held in place by attractions to its neighbours."),
+    state("Liquid water", "The same ten water molecules in the liquid, with no regular pattern. Only a few dashed lines remain. Each molecule still has its two blue bonds.", liquidSvg, "Some attractions are overcome. Whole molecules move past one another.")),
+    node("p", "Solid blue lines join atoms within a molecule. Dashed lines show attractions between molecules.", "catchup-molecule-legend"));
   return panel;
 }
 

@@ -47,25 +47,33 @@
       ['Estimate her carrier probability using the frequency of heterozygotes in the population.', 'How can you find the heterozygote frequency from p and q?'],
       'Approximating with the population carrier frequency gives 2pq = 0.0392, or 0.039 to 3 decimal places. For a randomly selected unaffected person, the exact conditional probability is 2pq ÷ (1 − q²), which rounds to the same value here.',
       'Is q an allele frequency or a genotype frequency? Which genotype describes a carrier?',
-      'Using the population frequency as an approximation gives 2pq = 0.0392, or 0.039 to 3 decimal places. The exact probability for a randomly selected unaffected person is 2pq ÷ (1 − q²).', 'challenge-offspring'),
-    'challenge-offspring': T('Step 5: Two carriers', 'number',
+      'Using the population frequency as an approximation gives 2pq = 0.0392, or 0.039 to 3 decimal places. The exact probability for a randomly selected unaffected person is 2pq ÷ (1 − q²).', 'challenge-child'),
+    'challenge-child': T('Exam question (c): probability for a child', 'number', stem,
+      'A male student is healthy. Both of his parents are heterozygous for the cystic fibrosis allele. His partner is also healthy, and there is no known family history of cystic fibrosis in her family. For this estimate, approximate her carrier probability by the population carrier frequency. Calculate the probability that their first child will have cystic fibrosis. Show your working on paper. Give your answer as a decimal to 2 significant figures. (4 marks)',
+      0.0065, 0.0003, 'probability',
+      ['Multiply three probabilities: he is a carrier, she is a carrier, and two carriers have an affected child. You found the first two in Steps 3 and 4; two carriers have an affected child with probability ¼.', 'How do you combine the three probabilities, and when should you round?'],
+      'He is a carrier with probability 2/3. Approximate her carrier probability by 2pq = 0.0392. Two carriers have an affected child with probability 1/4. 2/3 × 0.0392 × 1/4 = 0.0065, about 1 in 153.',
+      'Which three probabilities must be combined? Is the student certainly a carrier?',
+      'He is a carrier: 2/3. Approximate her carrier probability by 2pq = 0.0392. Two carriers have an affected child: 1/4. Probability = 2/3 × 0.0392 × 1/4 = 0.0065 (about 1 in 153).', 'challenge-assume'),
+    'challenge-assume': T('Exam question (d): the assumptions', 'written', stem + school,
+      'Suggest two reasons why the number of carriers in the school might be different from your estimate of 67. (2 marks)',
+      null, null, null,
+      ['The Hardy–Weinberg principle only applies if certain conditions are met. Is a school a random sample of the UK?'],
+      null, null,
+      'The school is not a random sample of the UK population, and carrier frequency varies between populations. The Hardy–Weinberg principle assumes a large population with random mating, no migration, no mutation and no selection, which may not all be true. The estimate is also an expected value, so chance affects the actual number.', null,
+      { criteria: '<p>Mark points:</p><ul><li>The school population may not be representative of the UK / carrier frequency differs between ethnic or regional groups.</li><li>The population may not meet Hardy–Weinberg conditions: non-random mating, migration, mutation or selection.</li><li>Chance: 67 is an expected value, so the actual number will vary.</li></ul><p>Any two.</p>' }),
+    'challenge-offspring': T('Extra practice: two carriers', 'number',
       '<p>Both parents of a child are heterozygous (Aa) for the cystic fibrosis allele.</p>',
       'What is the probability that their child has cystic fibrosis? Give your answer as a decimal.',
       0.25, 0, 'probability',
       ['The child needs to receive the recessive allele a from both parents.', 'What is the chance that each parent passes on a, and how do the chances combine?'],
       'The child must receive a from both parents: 1/2 × 1/2 = 1/4 = 0.25.',
       'Draw the Punnett square for Aa × Aa. One of the four outcomes is aa.',
-      'Aa × Aa gives AA, Aa, Aa, aa, so the probability of aa is 1/4 = 0.25.', 'challenge-child'),
-    'challenge-child': T('Exam question (c): probability for a child', 'number', stem,
-      'A male student is healthy. Both of his parents are heterozygous for the cystic fibrosis allele. His partner is also healthy, and there is no known family history of cystic fibrosis in her family. For this estimate, approximate her carrier probability by the population carrier frequency. Calculate the probability that their first child will have cystic fibrosis. Show your working on paper. Give your answer as a decimal to 2 significant figures. (4 marks)',
-      0.0065, 0.0003, 'probability',
-      ['Multiply three probabilities: he is a carrier, she is a carrier, and two carriers have an affected child. You found each one in Steps 3 to 5.', 'How do you combine the three probabilities, and when should you round?'],
-      'He is a carrier with probability 2/3. Approximate her carrier probability by 2pq = 0.0392. Two carriers have an affected child with probability 1/4. 2/3 × 0.0392 × 1/4 = 0.0065, about 1 in 153.',
-      'Which three probabilities must be combined? Is the student certainly a carrier?',
-      'He is a carrier: 2/3. Approximate her carrier probability by 2pq = 0.0392. Two carriers have an affected child: 1/4. Probability = 2/3 × 0.0392 × 1/4 = 0.0065 (about 1 in 153).', null)
+      'Aa × Aa gives AA, Aa, Aa, aa, so the probability of aa is 1/4 = 0.25.', 'challenge-child')
   };
   const order = Object.keys(tasks);
   const previous = Object.fromEntries(order.slice(1).map((id, i) => [id, order[i]]));
+  previous['challenge-offspring'] = 'challenge-partner';
   const teaching = {
     'challenge-decimal': '<p>A frequency is a fraction of the population written as a decimal. 1 in 2500 means 1 ÷ 2500. Only aa babies have cystic fibrosis, and the frequency of aa is q².</p>',
     'challenge-cases': '<p>To turn a frequency into a number of people, multiply the frequency by the number of people. A result below 1 is an expected value, so it can be rounded.</p>',

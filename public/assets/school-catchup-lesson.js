@@ -57,6 +57,14 @@ function routeHref(mode) {
   return target.pathname + target.search;
 }
 
+function keyIdea(text) {
+  const paragraph = document.createElement("p");
+  const label = document.createElement("strong");
+  label.textContent = "Key idea: ";
+  paragraph.append(label, text);
+  return paragraph;
+}
+
 function textElement(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -89,6 +97,40 @@ function gcseHubMore(routes) {
   if (html) routes.insertAdjacentHTML("afterend", html);
 }
 
+function enzymeTemperatureChallenge(panel) {
+  const table = document.createElement("table");
+  table.className = "data-table";
+  table.append(textElement("caption", "Mean rates from three repeats"));
+  const headings = table.createTHead().insertRow();
+  for (const label of ["Temp. (°C)", "Rate (arbitrary units)"]) {
+    const cell = textElement("th", label);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [temperature, rate] of [[20, 4], [35, 11], [45, 9], [65, 1]]) {
+    const row = body.insertRow();
+    row.insertCell().textContent = temperature;
+    row.insertCell().textContent = rate;
+  }
+
+  const explain = createWritingPractice("gcse.enzymes-challenge-pattern", [
+    "Explain the change in rate from 20 °C to 35 °C and from 35 °C to 65 °C. Use the results in your answer.",
+    "Compare the rates first. For each comparison, decide whether to explain changes in collisions or changes to the enzyme.",
+    "From 20 °C to 35 °C the mean rate rises from 4 to 11 units. The particles move faster, so successful collisions between enzyme and substrate occur more frequently. At 65 °C the mean rate is only 1 unit. The high temperature can denature the enzyme, changing the active site so fewer enzyme–substrate complexes form. The rates are consistent with these explanations."
+  ]);
+  explain.querySelector("h3").textContent = "Explain the pattern";
+  const evaluate = createWritingPractice("gcse.enzymes-challenge-test", [
+    "A student says 35 °C is the exact optimum and the enzyme can never recover after heating to 65 °C. Use the results to assess both claims. Suggest a test for the recovery claim.",
+    "Look at which temperatures were tested. For the recovery test, decide how to compare a heated sample with an untreated sample at the same temperature.",
+    "35 °C gave the highest mean rate of the temperatures tested. Testing at closer intervals around the peak could locate the optimum more closely. The rate at 65 °C does not show whether activity returns after cooling. Hold one enzyme sample at 65 °C and keep a control at 35 °C for the same time. Bring both to 35 °C, add the same concentration and volume of substrate, and compare initial rates at the same pH. If the heated sample has a lower rate, activity has not fully recovered under these conditions."
+  ]);
+  evaluate.querySelector("h3").textContent = "Evaluate the claims";
+  panel.append(textElement("h2", "Test an optimum temperature claim"),
+    textElement("p", "A food laboratory tests a starch-digesting enzyme. Each mixture has the same starting amounts of enzyme and starch and the same pH. Only the test temperature changes."),
+    table, explain, evaluate);
+}
+
 function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
@@ -97,6 +139,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const practical = params.get("practical");
   const practicalRevision = /^(?:[1-9]|1[0-9]|2[01])$/.test(practical || "") ? window.GcseTierJourney.courseHref("#practical-" + practical + "?route=revise") : null;
   const practicalChallenge = {"amylase-endpoint": 4, chromatography: 12, "current-potential-difference": 16}[id];
+  const enzymeChallenge = id === "enzymes";
   const revise = revisions.length === 1 ? revisionHref(revisions[0]) : !revisions.length && practicalRevision ? practicalRevision : routeHref("revise");
   const routes = document.createElement("nav");
   routes.className = "learning-routes";
@@ -104,7 +147,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   for (const [label, href, available] of [
     ["Learn", routeHref("learn"), true],
     ["Revise", revise, revisions.length > 0 || !!practicalRevision],
-    ["Challenge", practicalChallenge ? window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge") : routeHref("challenge"), !!practicalChallenge]
+    ["Challenge", practicalChallenge ? window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge") : routeHref("challenge"), !!practicalChallenge || enzymeChallenge]
   ]) {
     const link = routeLink(label, href);
     if (label === "Revise" && revisions.length === 1) link.setAttribute("aria-label", "Revise: " + revisions[0][1]);
@@ -132,6 +175,9 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
     panel.append(textElement("h2", "Choose a question set"), choices, back);
   } else if (mode === "revise" && practicalRevision) {
     panel.append(textElement("h2", "Revise the practical"), routeLink("Open Revise", practicalRevision), back);
+  } else if (mode === "challenge" && enzymeChallenge) {
+    enzymeTemperatureChallenge(panel);
+    panel.append(back);
   } else if (mode === "challenge" && practicalChallenge) {
     panel.append(textElement("h2", "Practical reasoning"), routeLink("Open Challenge", window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge")), back);
   } else {
@@ -366,14 +412,9 @@ function loadLesson() {
   const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting", "gas-exchange"];
   title.textContent = senior ? "Lesson notes" : lesson.hook;
   if (!senior) title.className = "school-opening-hook";
-  const notice = document.createElement("p");
-  notice.className = "ks3-instruction";
-  const noticeLabel = document.createElement("strong");
-  noticeLabel.textContent = "Start here: ";
-  notice.append(noticeLabel, lesson.notice);
   const idea = document.createElement("p");
   const label = document.createElement("strong");
-  label.textContent = "The key idea. ";
+  label.textContent = "Key idea: ";
   idea.append(label, lesson.idea);
   // A streamlined lesson (Enzymes is the sample) opens with the title and the
   // picture, then the key idea once. It has no "Start here" line and no Take
@@ -384,7 +425,7 @@ function loadLesson() {
   const sectioned = Boolean(lesson.sectioned);
   if (streamlined) model.append(title);
   else {
-    model.append(title, notice);
+    model.append(title);
     const takeHome = schoolTakeHomeBox(id);
     if (takeHome) model.append(takeHome);
     if (!senior) model.append(idea);
@@ -441,30 +482,6 @@ function loadLesson() {
   if (senior) model.append(idea);
   const supplemental = senior ? null : year9OpeningSupplement(id);
   if (supplemental) model.append(supplemental);
-  const earlier = lesson.earlier ? [lesson.earlier[0], "/science-catch-up/lesson/?topic=" + lesson.earlier[1]] : {
-    osmosis: ["States of matter", "/ks3/lesson/?topic=states-of-matter&guided=1"],
-    "active-transport": ["Osmosis and partially permeable membranes", "/science-catch-up/lesson/?topic=osmosis"],
-    "gas-exchange": ["How blood carries oxygen to the muscles", "/ks3/lesson/?topic=the-body&guided=1"],
-    "ionic-conduction": ["Atomic number, isotopes and ions", "/science-catch-up/lesson/?topic=atomic-number"]
-  }[id];
-  if (earlier) {
-    const prerequisite = document.createElement("details");
-    const summary = document.createElement("summary");
-    const link = document.createElement("a");
-    summary.textContent = "Revisit an earlier idea";
-    link.textContent = earlier[0];
-    const earlierUrl = new URL(earlier[1], location.origin);
-    // Keep the suspended GCSE question reachable in the outer dialog while
-    // moving between related catch-up lessons inside it.
-    if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
-      earlierUrl.searchParams.set("from", "gcse");
-      if (params.has("tier")) earlierUrl.searchParams.set("tier", params.get("tier"));
-      if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
-    }
-    link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
-    prerequisite.append(summary, link);
-    model.append(prerequisite);
-  }
   let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
@@ -519,6 +536,14 @@ function loadLesson() {
     revise.searchParams.set("route", "revise");
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
+  }
+  if (!questionReturn && !gcseContext) {
+    const siblings = Object.keys(year9).filter(key => year9[key].code === lesson.code);
+    const at = siblings.indexOf(id);
+    const link = (key, label) => ({label, href: "/science-catch-up/lesson/?topic=" + key});
+    completion = [...(completion || (lesson.code ? [{label: "Revise " + lesson.code, href: "/gcse/#topic-" + lesson.code.toLowerCase()}] : [])),
+      ...(at > 0 ? [link(siblings[at - 1], "Previous: " + year9[siblings[at - 1]].title)] : []),
+      ...(at >= 0 && at < siblings.length - 1 ? [link(siblings[at + 1], "Next: " + year9[siblings[at + 1]].title)] : [])];
   }
   addStepAnimations(lesson, id);
   const journey = {...lesson, id, completion};

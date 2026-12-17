@@ -44,10 +44,10 @@ function streakHTML(){let s=`<svg viewBox="0 0 300 300" role="img" aria-label="S
  const R=rng(9),zig=(cx,cy,ang,n,w,h)=>{const P=[];for(let i=0;i<=n;i++){const u=i/n*w-w/2,v=(i%2?1:-1)*h/2,ca=Math.cos(ang),sa=Math.sin(ang);P.push([cx+u*ca-v*sa,cy+u*sa+v*ca]);}return P;};
  const along=(P,step,fn)=>{for(let k=0;k<P.length-1;k++){const[x0,y0]=P[k],[x1,y1]=P[k+1],L=Math.hypot(x1-x0,y1-y0);for(let d=0;d<L;d+=step)fn(x0+(x1-x0)*d/L,y0+(y1-y0)*d/L);}};
  const S1=zig(92,96,.6,6,80,34),S2=zig(214,100,1.9,6,80,30),S3=zig(206,214,2.6,6,80,30),S4=zig(92,206,-1.9+3.14,5,80,34);
- s+=`<path d="M${S1.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")}" fill="none" stroke="#d2bd6c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
- along(S2,3,(x,y)=>s+=`<circle cx="${(x+(R()-.5)*3).toFixed(1)}" cy="${(y+(R()-.5)*3).toFixed(1)}" r="${(2.6+R()).toFixed(1)}" fill="#d7c47c"/>`);
- along(S3,9,(x,y)=>{if(R()<.8)s+=`<circle cx="${(x+(R()-.5)*4).toFixed(1)}" cy="${(y+(R()-.5)*4).toFixed(1)}" r="3" fill="#dccb85" stroke="#b9a458" stroke-width=".8"/>`;});
- along(S4,24,(x,y)=>{if(R()<.85)s+=`<circle cx="${(x+(R()-.5)*6).toFixed(1)}" cy="${(y+(R()-.5)*6).toFixed(1)}" r="4.2" fill="#e0cf8a" stroke="#b9a458" stroke-width=".8"/>`;});
+ s+=`<path d="M${S1.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")}" fill="none" stroke="#826b24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+ along(S2,3,(x,y)=>s+=`<circle cx="${(x+(R()-.5)*3).toFixed(1)}" cy="${(y+(R()-.5)*3).toFixed(1)}" r="${(2.6+R()).toFixed(1)}" fill="#826b24"/>`);
+ along(S3,9,(x,y)=>{if(R()<.8)s+=`<circle cx="${(x+(R()-.5)*4).toFixed(1)}" cy="${(y+(R()-.5)*4).toFixed(1)}" r="3" fill="#826b24" stroke="#826b24" stroke-width=".8"/>`;});
+ along(S4,24,(x,y)=>{if(R()<.85)s+=`<circle cx="${(x+(R()-.5)*6).toFixed(1)}" cy="${(y+(R()-.5)*6).toFixed(1)}" r="4.2" fill="#826b24" stroke="#826b24" stroke-width=".8"/>`;});
  [[86,64,"1"],[244,48,"2"],[262,226,"3"],[58,240,"4"]].forEach(([x,y,t])=>s+=`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#333"/><text x="${x}" y="${y+5}" text-anchor="middle" class="elab small dl">${t}</text>`);
  return`<div class="fig app"><h3 class="figh">A streak plate after incubation</h3>${s}</svg><p class="spec">The loop is flamed between each section, then drawn from the end of the last section into the next.</p></div>`;}
 const KOCH=[['<circle cx="20" cy="22" r="9"/><circle cx="42" cy="22" r="9"/><path d="M12 40 h38"/>',"The microorganism is found in every person with the disease, and not in healthy people"],
@@ -65,7 +65,7 @@ function milkHTML(){const X=t=>50+t/72*320,Y=v=>190-(v-2)/7*170;let s=`<svg view
 //@@ end
 function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg viewBox="0 0 ${opts.w||330} 220" role="img" aria-label="${esc(opts.aria||"Agar plate")}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#c9c9c9" stroke="#222" stroke-width="1.4"/>`;
 //@@ alevel
- zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"/>`;});
+ zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"${opts.outline?' stroke="#555" stroke-width="1.5"':""}/>`;});
 //@@ human
  zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"${opts.outline?' stroke="#555" stroke-width="1.5"':""}/>`;});
 //@@ end
@@ -73,9 +73,15 @@ function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg vi
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
 function diagHTML(k){
+//@@ alevel
  if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:14}];
   const cols=[[-21,13],[-4,27],[-18,27]];
-  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+  return`<div class="fig app res-paper"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+//@@ human
+ if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:18}];
+  const cols=[[-21,13],[-4,27],[-18,27]];
+  return`<div class="fig app res-paper"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+//@@ end
 //@@ alevel
  if(k==="stats"){const B=[24,26,22,25,23],H=[22,21,25,20,23];const row=(n,a)=>`<tr><th scope="row">${n}</th>${a.map(v=>`<td>${v}</td>`).join("")}</tr>`;
   return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Standard deviation describes the spread of the measured diameters.</p></div>`;}

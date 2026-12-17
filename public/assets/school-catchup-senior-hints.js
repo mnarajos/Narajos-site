@@ -6,50 +6,58 @@ export const seniorHints = {
     "Think about what a contracting muscle needs a steady supply of, and which structure releases it.",
     "Ask what a root hair cell does, and whether it would be in the light underground.",
     "Look for the label that points to the thick outer boundary. Chloroplasts are not the only sign of a plant cell."
-  ], retry: "Think about the job of a root hair cell, then ask what a longer extension gives it more of."},
+  ]},
   osmosis: {steps: [
-    "Reread the first paragraph on partially permeable membranes. Which particles can cross?",
+    "Think about where the particles start and where they end up. Is that from more crowded to less crowded?",
+    "Reread the first paragraph. Which particles can cross a partially permeable membrane?",
     "Find the more dilute side first. Water moves net towards the more concentrated side.",
-    "Which solution is more concentrated, the potato or the salt solution? Water moves towards that one.",
+    "Which is more concentrated, the potato cell contents or the salt solution? Water moves net towards that one.",
+    "If the amounts of water crossing each way are equal, is there a net movement?",
     "Compare the water outside with the cell contents. Which is more dilute?"
-  ], retry: "Pure water is more dilute than the potato cell contents. Water moves net towards the more concentrated side."},
+  ]},
   "active-transport": {steps: [
     "Compare the direction of movement with the concentration gradient. Is it down the gradient or against it?",
     "Active transport needs energy. Which option would cut the supply of that energy?",
     "Compare the concentration in the gut with the concentration inside the cells. Which direction is the nutrient moving?",
     "Ions move into the cell from lower to higher concentration. Which process can do that?"
-  ], retry: "Look for ions moving against the concentration gradient. Diffusion cannot do that."},
+  ]},
   mitosis: {steps: [
     "Each new cell needs a full set of DNA. What must happen to the DNA before it can be shared?",
     "Separate three events: copying the DNA, dividing the nucleus, and dividing the rest of the cell. Which one is mitosis itself?",
     "Put the steps in order: copy the DNA, separate the copies, then divide the cell.",
     "Each new cell must have a complete set of genetic information. What does separating the copies make possible?"
-  ], retry: "Without a copy, there would be only one set of DNA to share between two cells."},
+  ]},
   "atomic-number": {steps: [
     "Look for the number that is the same in all three nuclei.",
-    "Add +9 for the protons, then add −10 for the electrons.",
-    "Losing electrons takes away negative charge. Count the protons and the electrons that remain.",
-  ], retry: "Gaining electrons adds negative charge. Count how many extra negative charges there are."},
+    "Add +11 for the protons, then add −10 for the electrons.",
+    "Isotopes have the same number of protons. What is different about them?",
+    "Losing electrons takes away negative charge. Count the protons and the electrons that remain."
+  ]},
   "periodic-table": {steps: [
     "Find the marked electron in each outer shell. How many are there for each element?",
-    "Read the last number in 2, 8, 18, 8, 1. Which element has the same last number?",
-    "Compare the last number in each arrangement: 2, 7 and 2, 8, 7."
-  ], retry: "Group 1 elements have the same number of electrons in the outer shell."},
+    "Read the last number in 2, 8, 8, 1.",
+    "Compare the last number in each arrangement: 2, 7 and 2, 8, 7.",
+    "Read the last number in 2, 8, 18, 8, 1. Which element has the same last number?"
+  ]},
   "energy-stores": {steps: [
     "As the ball falls it gets faster. Which energy store depends on speed?",
     "At the end the ball has stopped. Where does the energy go during the impact?",
-    "Braking uses friction. Which store gains energy when surfaces rub together?"
-  ], retry: "Each bounce loses some energy. Where does it spread to?"},
+    "Braking uses friction. Which store gains energy when surfaces rub together?",
+    "Each bounce loses some energy. Where does it spread to?"
+  ]},
   "energy-transfer": {steps: [
     "Power is energy transferred each second. Compare the power values for A and B.",
-    "Efficiency = useful energy ÷ total input. Put 60 J on top and 150 J underneath.",
-    "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage."
-  ], retry: "Divide the useful energy by the energy supplied: 24 ÷ 60."},
+    "Energy = power × time. Work out the total for A and for B.",
+    "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage.",
+    "Divide the useful energy by the energy supplied: 24 ÷ 60."
+  ]},
   "gas-exchange": {steps: [
-    "Follow the arrows in the order the oxygen moves. Where does it first cross a barrier into the blood?",
-    "A folded surface has more places for molecules to cross. What does that do to the amount crossing each second?",
+    "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
+    "Each alveolus has its own boundary where gases cross. What happens to the total boundary when there are many alveoli?",
+    "A thin wall is a short distance for each oxygen molecule to travel. What does that do to the rate?",
+    "Diffusion is faster when the difference in concentration is bigger. What does blood flow do to the oxygen concentration in the blood?",
     "A thicker wall means a longer distance for each oxygen molecule to travel. What does that do to the rate?"
-  ], retry: "A thicker layer is a longer distance. What does that do to how fast oxygen diffuses across?"},
+  ]},
   enzymes: {steps: [
     "Enzymes are made from the same kind of molecule as muscle and hair. Which food group is that?",
     "The substrate fits the part of the enzyme that has a matching shape. What is that part called?",
@@ -61,15 +69,18 @@ export const seniorHints = {
     "Think about whether the substrate can still fit once the active site has a different shape."
   ]},
   "ionic-conduction": {steps: [
-    "A current is a flow of charge. Which particles in molten sodium chloride carry charge?",
-    "Compare the ions in the solid and the molten salt. What can the ions do in each state?",
-    "Name the charged particles in magnesium chloride. Are they free to move once dissolved?"
-  ], retry: "Think about whether the ions can still move once the compound is solid."},
+    "Name the charged particles in an ionic compound. Are they molecules or ions?",
+    "A current is a flow of charge. Can the ions in a solid move through it?",
+    "Which particles move in the liquid? Think about both positive and negative ions.",
+    "Name the charged particles in magnesium chloride. Are they free to move once dissolved?",
+    "Compare the solid and the liquid. What can the ions do in each state?"
+  ]},
   "molecular-melting": {steps: [
     "Covalent bonds hold atoms together. Look for the bonds between atoms inside one molecule.",
-    "Follow one whole iodine molecule when the solid melts. What moves past what?",
-    "Melting needs energy to overcome one kind of attraction. Is it the bonds inside molecules or the attractions between them?"
-  ], retry: "Covalent bonds hold atoms inside each molecule. Does boiling need to break them?"},
+    "Follow one whole water molecule when the ice melts. Does it stay a water molecule?",
+    "Melting needs energy to overcome one kind of attraction. Is it the bonds inside molecules or the attractions between them?",
+    "Covalent bonds hold atoms inside each molecule. Does boiling need to break them?"
+  ]},
   "vaccine-memory": {steps: [
     "Reread “Specific defences”. Which feature of a pathogen do antibodies bind to?",
     "Think about what the immune system has already done after a vaccine. How does that change its next response?",

@@ -432,6 +432,27 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .writing-card .writing-help p,.writing-card .writing-model p,.writing-order-feedback{font-size:1rem;line-height:1.55}
 
 .practice-page :is(textarea,input,select){scroll-margin-block:5rem 1rem}
+/* A-level Independent Practice: mark-scheme style points to tick, then the model answer. */
+.model-points-check{margin:.8rem 0;padding:0;border:0;min-width:0}
+.model-points-check legend{padding:0;font-weight:700}
+.model-points-check .model-points-guide{margin:.2rem 0 .5rem;font-size:.94rem;color:#4f5f67}
+.model-points-group{margin:.9rem 0 .3rem;font-weight:700}
+div.model-points ul{margin:.2rem 0 .6rem}
+.model-points-check label{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.35rem 0;padding:.5rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.5rem);background:#fff;font-weight:400;cursor:pointer}
+.model-points-check input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
+.model-points-check label small,div.model-points li small{display:block;margin-top:.15rem;font-size:.9rem;color:#4f5f67}
+.model-points-check label:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.model-points-check label:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
+.model-points-check .model-points-result:empty{display:none}
+.model-points-check .model-points-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
+:is(.model-points-check,div.model-points,.model-answer) u{text-decoration-thickness:2px;text-underline-offset:3px}
+/* The model answer is purple so it reads as the worked answer, apart from the question and the marking. */
+.model-answer{margin:1rem 0 0;padding:.7rem .9rem;border:1px solid #cdbce0;border-radius:var(--skin-radius-option,.5rem);background:#faf7fd;color:#4a2a70}
+.model-answer .model-answer-label{margin:0 0 .4rem;font-weight:700}
+.model-answer ul{margin:.3rem 0;padding-inline-start:1.2rem}
+.model-answer li{margin:.35rem 0}
+.model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
+.model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #cdbce0;line-height:1.75;font-variant-numeric:tabular-nums}
 
 .paragraph-board{grid-template-columns:minmax(0,1fr)}
 .paragraph-bank{display:block}
@@ -536,3 +557,5 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .ks3-big-message:empty,.ks3-big-result:empty{display:none}
 .ks3-big-message{margin:.4rem 0 0;font-weight:650}
 .ks3-big-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
+/* The same points inside a "Compare your answer" reveal ("Try it yourself"). */
+fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}

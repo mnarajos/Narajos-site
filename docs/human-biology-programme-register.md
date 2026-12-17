@@ -1,12 +1,54 @@
 # F170/F171 programme coordination register
 
-## Active coverage and navigation review · 16 December 2026
+## Learn provision for the six school units · 17 December 2026
+
+Coordinator owns integration and production checks. The unit ledgers retain the statement-level evidence. Baseline main `2d9a136e` has 84 registered lessons across the six units. The initial comparison covers 137 ledger sections. Each still needs a teaching judgement against the relevant OCR breadth and depth, including material taught in a neighbouring lesson.
+
+| Unit | Baseline lessons | Ledger sections | Learn batches and release evidence |
+| --- | ---: | ---: | --- |
+| F170 | 37 | 28 | #911 (mitochondrial ancestry) and #917 (heat balance and core temperature monitoring) are live. #933 compares glucose monitoring methods and the evidence needed for a low-glucose warning. #935 links hypo- and hyperglycaemia to symptoms and compares the longer-term implications of activity in type 1 and type 2 diabetes. #924 covers water regulation and interpretation of plasma and pressure readings. #928 uses a membrane-potential trace to interpret stages and recovery. |
+| F171 | 29 | 18 | #912 is live and develops study design, risk comparison and limits of causal inference. #921 gives confidentiality and third-party disclosure a focused lesson. #938 extends the movement lesson from individual effects to family time, transport and clinic resources. |
+| F172 Genetics | 4 | 21 | #910 is live. Students interpret chromosome number and structure from karyotype evidence. #932 compares the products and purposes of replication, transcription and translation. #943 distinguishes mRNA evidence from the activity of a protein already made. #918 teaches telomere protection and division history alongside DNA replication. |
+| F173 Biomedical techniques | 3 | 29 | #908 is live. Students calibrate eyepiece divisions against a stage micrometer and use the result to measure a cell. #920 develops fluorescence labelling and interpretation of optical sections. #929 teaches erythrocyte counts from a grid volume, dilution and mean. #936 adds specimen mount choice, observation errors and handling hazards required by OCR section 2.1. |
+| F174 Nutrition | 6 | 25 | #906 and #907 are live. Students explain nutritional disorders and appraise claims about complementary support. #913 is live. Students compare energy rates per kilogram per hour and evaluate what the figures show about activity. #927 separates drawing glucose and amino acids from the area overview. #941 compares nutrient retention after processing with a change in concentration per 100 g. |
+| F175 Reproduction | 5 | 16 | #909 is live and covers booking investigations and support. #915 separates contraceptive mechanisms and effectiveness from the conception overview. #926 develops cycle timing and interpretation of a progesterone result in the existing lessons. #940 corrects the gamete-fusion figure and maps the existing acrosome, cortical reaction and assisted fertilisation teaching. |
+
+Production verification at main `f2b14c87` covered both F174 releases. Each passed all 14 PR checks before merge. On Narajos.com, Chromium at 320 and 1280 pixels opened the updated sections, checked their three take-home messages and horizontal fit, and recovered a written draft after reload without page errors. The earlier F174 checks were followed by three further releases. On the four branches for #908, #911, #912 and #915, local Chromium also checked the three take-home messages on direct load across all 93 registered Learn routes, including the units outside this commission.
+
+The coordinator checked the [OCR specification, version 8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). OCR's public planning page provided a sample scheme for F177. The full schemes for the six school units require Teach Cambridge access. OCR lists 80 guided learning hours each for F170 and F171 and 50 each for F172–F175, including assessment time (pp. 132–134). These figures describe supervised time across a unit. No unit-specific OCR lesson count has been verified. Split where the new objective needs a distinct worked example and independent check. Keep tightly related steps together where learners can use the same example.
+
+Next, prioritise required ideas with no explicit teaching reference, then inspect long area overviews for changes of objective and missing independent application. For each reviewed section, record the existing teaching or the corrective batch in its unit ledger. Coursework lessons use fictional examples to teach underpinning knowledge. Production sign-off requires checking the released route, its practice and saved progress.
+
+#910 (F172 chromosome evidence), #909 (F175 antenatal investigations and support) and #913 (F174 energy rates) each passed all 14 PR checks before merge. Production checks at 320 and 1280 pixels on the released lessons covered the updated teaching, visible recaps and written-draft recovery for #909 and #910. For #913 they exercised the guided calculation, independent written self-review and draft recovery. The final merge in this group was `f42a6dec`. Detailed statement coverage and full assistive-technology testing remain open.
+
+Study design #912 passed all 14 hosted checks and merged as `1e5cdb91`. The production build succeeded. During rollout, the lesson and a desktop reload timed out on early attempts. A fresh visit at both 320 and 1280 pixels subsequently passed the teaching, recap, page fit and draft-recovery checks. The local combined sequence walkthrough passed before adding #929. With #929 included, sequence quality, the 808-row curriculum register and both focused F173 calculation routes passed locally. The remaining batches in the table still require their own release checks.
+
+Both F170 releases passed all 14 hosted PR checks. Production Chromium at 320 and 1280 pixels verified the teaching headings, three take-home messages, page fit and recovery of a written draft after reload for #917 (main `f87122a0`) and #911 (main `14730a64`). Early #911 probes still served the preceding deployment. The later direct-route checks passed at both widths.
+
+A combined local rehearsal passed the Catch-up checks across 106 routes, including saved drafts, session return and responsive layout. With the nutrition processing lesson included, all 107 registered Learn routes loaded their three take-home messages. The combined curriculum register checked 813 requirement rows across eight units and shared skills. These totals describe local integration and refer to different inventories. The release branches #926 and #927 required recalculation of aggregate totals even though Git merged their files without a textual conflict.
+
+The F173 graticule lesson merged as `2f11ef1b` after all 14 hosted checks. Cloudflare skipped the superseded build and deployed main `08f48a75`, which includes the lesson. Production Chromium at 320 and 1280 pixels verified the 24 µm guided answer, teaching recap, page fit and written-draft recovery. The combined local walkthrough also passed after its movement-disorder lesson fixture was updated to exercise both written responses.
+
+### Next teaching reviews in priority order
+
+| Priority | Owner | Section and review question |
+| --- | --- | --- |
+| 1 | F170 content | Review #924 and #933 alongside the existing glucose-tolerance lesson. Check #935 against 3.1.2-r04/r05 and retain its distinction between immediate symptoms and longer-term risk. |
+| 2 | F171 content | In 5.2 and 5.3, can students use feasibility, bias and proportionality to justify a decision without a checklist? Check the two submitted lessons and linked practice together after release. |
+| 3 | F173 content | In 2.1, can students choose wet or dry mounts, recognise limitations and interpret a mean erythrocyte count with dilution? Review #929 and #936 with the existing area overview. Preserve the distinction between knowledge practice and centre-assessed practical performance. |
+| 4 | F175 content | In 1.1, check whether students can move from recalling cycle hormones to interpreting a timed blood result and uncertainty about ovulation. |
+| 5 | F172 content | In 1.1, map the existing base-pairing, replication and expression teaching beside the new telomere check. Test whether a student can explain the different products of replication and transcription. |
+| 6 | F174 content | In 1.1, map the existing macronutrient lesson against required structures, sources and uses. Check whether students can generate a comparison beyond classifying a food. |
+
+The coordinator owns integration and release for all six units. Reconcile overlapping topic links and the combined totals in the curriculum register from the unit ledgers, including shared skills. These review questions identify what to check next. Individual statements still need evidence in their unit ledger.
+
+## Coverage and navigation review · 16 December 2026
 
 The user resumed the programme for a focused remaining-gap review, bounded batches and simpler navigation. This checkpoint supersedes the historical pause below. Reference tree: `9cd9f3764c9cbd2f035ded3f01468051e0e16bf4`. Preserve the existing statement ledgers and scientific-diagram audit; this is the coordination plan, not another audit. Current source checks confirm 186 F170 and 83 F171 cards. The loaded runtime confirms 563 F170 questions (38 warmup, 213 core, 245 apply, 67 stretch) and 357 F171 (36, 110, 137, 74 respectively). There are 79 F170 and 83 F171 written items; 334 and 178 single-choice items remain. These are overlapping route-eligible pools, not distinct objectives or evidence of coverage.
 
 **School scope:** F172 Genetics, F173 Biomedical techniques, F174 Nutrition and metabolism and F175 Human reproduction are taught. F176 The brain and F177 Drug development need a modest general-knowledge baseline only. All NEA resources remain separate from assessed coursework: no assignment answers, candidate work or research-proposal templates.
 
-### Ranked next batches and ownership
+### Ranked batches at the time of this review
 
 | Rank | Owner and bounded batch | Evidence and acceptance | Dependency / state |
 | --- | --- | --- | --- |
@@ -29,7 +71,9 @@ Dictionary PR #760 adds result pagination and active-view state without changing
 
 The current WHO-health model no longer infers wellbeing from participation; its stale ledger criticism is corrected in this batch. The peak-flow item is present with a qualified causal model and method limitations; its stale draft references are updated. Released culture maintenance tests medium refresh/crowding, not pluripotency inference: it does **not** close F170 1.1.1-r14 merely because both mention culture. Other legacy Review/Unresolved labels require semantic review and are not automatically cleared by a matching ID. This focused review identifies the next bounded work; it does not certify all statements or every accepted answer.
 
-## Historical release checkpoint · 15 December 2026
+Subsequent release: #763 merged on 16 December. Its F171 feedback now allows palliative care alongside disease-directed treatment and temporary dialysis during recovery. The 17 December Learn priorities above remain current.
+
+## Earlier coordination checkpoint · 15 December 2026
 
 Main release `116e80d8` is deployed and production-verified. This release round integrated fungi #240 (`520219cf`), epithelial support #251 (`3061ed8f`), physiologist roles #267 (`8ff33f25`) cardiac coordination #241 (`6d1192e3`) and cultures #262 (`116e80d8`). Each had all 11 hosted checks passed before merge. The cancelled cardiac WebKit job passed on targeted retry. Production checks at 320/1280px passed relevant figures, guided answer/reload where present, linked written drafts, models/self-review, page fit and absence of page errors. Live inventory: **186 F170 / 83 F171 cards; 563 F170 / 357 F171 bank questions**. All 150 F170 card IDs released before these batches remain, with no duplicates; new application IDs occur once. Counts are not distinct objectives.
 

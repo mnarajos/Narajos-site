@@ -407,7 +407,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome is the complete set of genes in a cell; the proteome is the full range of proteins a cell can produce.",
+"The genome includes genes and other DNA. The proteome concerns the proteins a cell can produce or contains under particular conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
 "tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
 "The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
@@ -754,7 +754,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-conserve": [
 "Conservation manages succession and habitats to maintain biodiversity, weighing ecological benefits against costs to people.",
 "Grazing or cutting can limit woody growth and maintain an open habitat needed by some species.",
-"Managing succession (for example by grazing) stops the habitat developing into woodland, so the open-habitat species survive."
+"On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
 "Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
@@ -843,8 +843,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Separated populations experience different selection pressures, so allele frequencies change until reproductive isolation prevents them breeding to produce fertile offspring."
 ],
 "a7-succession": [
-"In succession, each community changes the conditions, making them suitable for the next.",
-"Biodiversity usually increases until a climax community forms.",
+"During succession, organisms can change the conditions so other species can establish.",
+"Biodiversity often increases as new habitats develop. A community may become relatively stable under local conditions.",
 "Pioneer species colonise bare rock, and their activity and decomposition add organic matter and change conditions for later species."
 ],
 "a7-traps7": [
@@ -858,9 +858,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours grow slowly, are usually surrounded by a capsule and do not spread; malignant tumours grow rapidly, are not encapsulated and can spread to other tissues (metastasis).",
-"Tumour suppressor genes slow cell division and repair DNA; a mutation that stops them working, or abnormal increased methylation, can lead to uncontrolled cell division.",
-"Proto-oncogenes stimulate cell division; a mutation can turn one into a permanently activated oncogene, and abnormal decreased methylation can over-activate it. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
+"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
 "A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
 ],
 "a8-ctx8": [
@@ -886,10 +886,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
 ],
 "a8-genome": [
-"Sequencing projects have read the genomes of a wide range of organisms, including humans; in simpler organisms the genome allows the proteome to be determined, which can identify potential antigens for vaccines.",
-"In more complex organisms, non-coding DNA and regulatory genes mean the genome cannot easily be translated into the proteome; for example liver and muscle cells share a genome but express different genes.",
+"Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
+"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
 "Sequencing methods are continuously updated and have become automated.",
-"The genome is the complete set of genes in a cell, and the proteome is the full range of proteins the cell can produce."
+"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
 ],
 "a8-invivo": [
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
@@ -930,7 +930,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development they translate only part of their DNA, which leads to cell specialisation.",
+"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
 "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
 "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
 ],

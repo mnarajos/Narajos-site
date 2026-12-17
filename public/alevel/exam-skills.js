@@ -803,15 +803,27 @@
       interpretationJourney(host, options.back, options.catalogueHref);
       return;
     }
-    const state = loadFamily(family);
+    const saved = loadFamily(family);
+    const entryTasks = options.entryTasks || (Number.isInteger(options.entryTask) ? [options.entryTask] : null);
+    const direct = Boolean(entryTasks);
+    const entryIndex = options.entryTasks && entryTasks.includes(saved.challengeTask)
+      ? saved.challengeTask : entryTasks?.[0];
+    const state = direct
+      ? { ...saved, phase: "practice", queue: [...entryTasks], index: entryIndex, completed: false }
+      : saved;
     const savedPractice = ["outcomes", "drafts", "hints", "responses", "reviews"].some(field => Object.keys(state[field]).length);
     state.phase ||= savedPractice || state.completed ? "practice" : family.scroll ? "model" : "idea";
-    const persist = () => saveFamily(family, state);
+    const persist = () => saveFamily(family, direct
+      ? { ...state, ...(options.entryTasks ? { challengeTask: state.index } : {}),
+        phase: saved.phase, modelIndex: saved.modelIndex, queue: saved.queue, index: saved.index, completed: saved.completed }
+      : state);
     const active = node("div", null, "al-journey-stage");
     const secondary = node("div", null, "al-journey-links");
     host.append(active, secondary);
 
     function pendingIndependent() {
+      if (direct) return entryTasks.filter(i => !state.reviews[i]?.finished &&
+        !["accepted", "revealed"].includes(state.results[i]?.kind));
       return family.tasks.flatMap((q, i) => q.guided || state.reviews[i]?.finished ? [] : [i]);
     }
     function skipLabel() {
@@ -824,7 +836,10 @@
       show(true);
     }
     function practiseNow(moveFocus, independent = false) {
-      if (options.paper) {
+      if (direct) {
+        state.queue = [...entryTasks];
+        state.completed = false;
+      } else if (options.paper) {
         const pending = family.tasks.map((_, i) => i).filter(i => !state.reviews[i]?.finished);
         // Reserve a different context when a pupil leaves a question to get help.
         const unassisted = pending.filter(i => !family.tasks[i].guided && !state.modelAssists[i]);
@@ -920,7 +935,8 @@
         if (moveFocus) focus(heading);
       } else if (state.phase === "model") {
         const allReviewed = options.paper && family.tasks.every((_, i) => state.reviews[i]?.finished);
-        const content = model(active, family, state, persist, () => practiseNow(true), allReviewed ? "Return to your responses" : undefined, () => {
+        const content = model(active, family, state, persist, () => practiseNow(true), direct ? "Return to your response" : allReviewed ? "Return to your responses" : undefined, () => {
+          if (direct) return practiseNow(true);
           state.phase = "idea";
           persist();
           show(true);
@@ -929,6 +945,7 @@
       } else if (options.paper) {
         const content = practise(active, family, state, {
           paper: options.paper,
+          persist,
           openModel,
           independent: () => practiseNow(true, true),
           skipLabel,
@@ -1377,7 +1394,7 @@
       block.append(heading);
       if (flow.paper) heading.append(node("span", count, "al-task-count"));
       else if (!flow.interpretation) block.append(node("p", count, "al-task-count"));
-      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure;
+      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure || q.photo;
       let question = block;
       if (flow.paper && review.open) {
         question = node("details", null, "al-question-review");
@@ -1388,13 +1405,26 @@
       let prompt;
       if (hasStimulus) {
         const stimulus = node("div", null, "al-task-stimulus");
-        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : "Evidence to analyse";
+        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : q.photo ? "Micrograph" : "Evidence to analyse";
         stimulusHeading = node("h3", label, "al-stimulus-heading");
         stimulus.append(stimulusHeading);
         if (q.essayTitle) stimulus.append(node("p", q.essayTitle, "al-essay-title"));
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        // An optional real photograph or micrograph: { src, width, height, alt, credit }. The credit is shown beneath it.
+        if (q.photo) {
+          const figure = node("figure", null, "al-task-photo");
+          const image = node("img");
+          Object.assign(image, { src: q.photo.src, width: q.photo.width, height: q.photo.height, alt: q.photo.alt, loading: "lazy" });
+          image.style.maxWidth = "100%";
+          image.style.height = "auto";
+          const credit = node("figcaption", q.photo.credit);
+          figure.style.margin = "0";
+          Object.assign(credit.style, { fontSize: "0.85rem", fontWeight: "400", marginTop: "0.4rem" });
+          figure.append(image, credit);
+          stimulus.append(figure);
+        }
         if (q.guidedFigure && window.ALevelGuidedFigures) {
           const figure = node("div", null, "al-guided-visual");
           figure.innerHTML = window.ALevelGuidedFigures.render(...q.guidedFigure) || "";
@@ -1412,7 +1442,8 @@
         if (q.examPrompt) stimulus.append(node("p", q.examPrompt, "al-interpretation-exam-question"));
         question.append(stimulus);
         if (flow.paper) {
-          prompt = node("h3", q.prompt, "al-task-prompt");
+          const instruction = flow.paper.splitPrompt ? q.instruction : q.prompt;
+          prompt = node("h3", instruction, "al-task-prompt");
         } else {
           if (!flow.interpretation) question.append(node("h3", "Your task", "al-instruction-heading"));
           prompt = node("div", null, "al-task-prompt");
@@ -2750,6 +2781,24 @@
     families,
     model,
     practise,
+    regulationEvidence(host, concept) {
+      if (concept === "transfac") {
+        host.classList.add("al-exam", "al-paper-practice");
+        const family = families.regulation;
+        const entryTasks = family.tasks.flatMap((task, index) => task.catchup === "a8-transfac" ? [index] : []);
+        journey(host, family, {
+          entryTasks,
+          paper: { stimulus: "Context", splitPrompt: true, back: ["Transcription factors and oestrogen", "#catchup-a8-transfac"], related: [] },
+        });
+        return;
+      }
+      const family = window.ALevelPaperPractice.geneExpression;
+      host.classList.add("al-exam", "al-paper-practice", "al-gene-expression");
+      journey(host, family, {
+        entryTask: concept === "rnai" ? 1 : 2,
+        paper: { stimulus: "Investigation", back: ["Gene regulation Exam Skills", "#exam-regulation"], related: [] },
+      });
+    },
     hasCatchup(topic, concept) {
       return Boolean(catchupMap[topic + "-" + concept]);
     },

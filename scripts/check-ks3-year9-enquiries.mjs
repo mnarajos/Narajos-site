@@ -17,10 +17,15 @@ try {
     for (const id of ids) {
       await page.goto(`${base}/science-catch-up/lesson/?topic=${id}`);
       const lesson = page.locator('.ks3-lesson');
-      await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
-      const intro = lesson.locator('p').filter({hasText: year9[id].idea}).first();
-      assert(await intro.isVisible(), `${id}: key idea visible`);
-      assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
+      if (year9[id].sectioned) {
+        // Model layout: the page opens with its title only; the key idea comes with the sections.
+        await lesson.locator('[data-catchup-check]').first().waitFor();
+      } else {
+        await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
+        const intro = lesson.locator('p').filter({hasText: year9[id].idea}).first();
+        assert(await intro.isVisible(), `${id}: key idea visible`);
+        assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
+      }
       const cards = lesson.locator('[data-catchup-check]:not(details *)');
       assert.equal(await cards.count(), year9[id].steps.length, `${id}: checks retained`);
       for (const [index, card] of (await cards.all()).entries()) {
@@ -45,7 +50,7 @@ try {
         assert(await practice.isVisible());
         await practice.getByLabel('Your answer').fill('An independent explanation');
         assert.equal(await practice.locator('details').filter({hasText: 'Compare your explanation'}).evaluate(el => el.open), false);
-        const areaModel = lesson.getByText('Many small air spaces', {exact: true});
+        const areaModel = lesson.getByText('Alveoli give a large surface area', {exact: true});
         assert(await areaModel.evaluate(el => {
           const first = document.querySelector('#catchup-q1').closest('[data-catchup-check]');
           const second = document.querySelector('#catchup-q2').closest('[data-catchup-check]');
@@ -71,7 +76,11 @@ try {
       assert.equal(await cards.first().locator('[aria-checked=true]').innerText(), selected, `${id}: checked response restored`);
       if (id === 'gas-exchange') assert.equal(await lesson.locator('[data-ks3-transfer]').getByLabel('Your answer').inputValue(), 'An independent explanation');
       if (id === 'cell-structures') assert.equal(await lesson.locator('.school-transfer textarea').first().inputValue(), 'Ribosomes make proteins.');
-      await page.locator('.school-breadcrumb').click(); await page.goBack();
+      const breadcrumb = page.locator('.school-breadcrumb');
+      await breadcrumb.evaluate(link => link.scrollIntoView({block: 'center', behavior: 'instant'}));
+      await breadcrumb.click();
+      await page.waitForURL(base + '/science-catch-up/?year=9');
+      await page.goBack();
       assert.equal(await cards.first().locator('[aria-checked=true]').innerText(), selected, `${id}: return retains response`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${id}: no page overflow at ${width}`);
     }
