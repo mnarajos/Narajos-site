@@ -349,7 +349,7 @@ const focusedLessons={
 };
 function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
- const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
+ const area=key==="f173/2.1.calibration"?"a2":/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
   focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
@@ -493,6 +493,7 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
