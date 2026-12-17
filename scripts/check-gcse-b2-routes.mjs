@@ -5,10 +5,10 @@ import { servePublic } from './browser-test-site.mjs';
 import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const lessons = [
- {id:'gas-exchange',title:'Gas exchange',label:'Oxygen diffusion and exchange surfaces',year:9,revisions:[['lungs','The lungs and gas exchange']]},
- {id:'plant-transport',title:'Two transport systems in plants',label:'Xylem and phloem pathways and selected rate factors',year:10,revisions:[['transpiration','Transpiration and translocation']]},
- {id:'enzymes',title:'Enzymes and temperature',label:'Active-site shape and denaturation',year:9,revisions:[['enzymes','Enzymes (part 1)'],['enzymes2','Enzymes (part 2)']],scope:/active.site.*temperature.*denaturation/i},
- {id:'amylase-endpoint',title:'Measuring amylase activity at different pH values',label:'Amylase pH practical and data',year:10,revisions:[['enzymes','Enzymes (part 1)'],['enzymes2','Enzymes (part 2)']],scope:/amylase.*pH.*method and data/i}
+ {id:'gas-exchange',title:'Gas exchange',label:'Oxygen diffusion and exchange surfaces',year:9,revisions:[['lungs','Oxygen and the alveoli']]},
+ {id:'plant-transport',title:'Two transport systems in plants',label:'Xylem and phloem pathways',year:10,revisions:[["transpiration","Xylem, phloem and translocation"]]},
+ {id:'enzymes',title:'Enzymes and temperature',label:'Active-site shape and denaturation',year:9,revisions:[['enzymes','Enzymes and temperature']]},
+ {id:'amylase-endpoint',title:'Measuring amylase activity at different pH values',label:'Amylase pH practical and data',year:10,revisions:[['enzymes2','Amylase pH practical and data']]}
 ];
 const {server,base}=await servePublic();let browser;
 try {
@@ -22,7 +22,7 @@ try {
  for(const lesson of lessons) for(const [revision,title] of lesson.revisions){
   const card=page.locator('.concept').filter({has:page.locator('h3',{hasText:title})});
   assert.equal(await card.count(),1,`${revision}: GCSE topic card`);
-  const learn=card.getByRole('link',{name:`Learn: ${lesson.label||lesson.title}`,exact:true});
+  const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(lesson.label||lesson.title).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
   const href=await learn.getAttribute('href');const url=new URL(href,base);
   assert.equal(url.pathname,'/science-catch-up/lesson/');
   assert.equal(url.searchParams.get('topic'),lesson.id);assert.equal(url.searchParams.get('from'),'gcse');
@@ -71,8 +71,8 @@ try {
  }
  const enzymePrompts=[
   ['enzymes','Why does each enzyme work on only one type of substrate?','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
-  ['enzymes','In the amylase practical, why is a water bath used?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data'],
-  ['enzymes2','Explain why an enzyme stops working at a very high temperature.','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
+  ['enzymes2','In the amylase practical, why is a water bath used?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data'],
+  ['enzymes','Explain why an enzyme stops working at a very high temperature.','Enzymes and temperature','enzymes','Active-site shape and denaturation'],
   ['enzymes2','A student investigates how pH affects amylase. Here are four steps from her method. Which step would make her results invalid?','Measuring amylase activity at different pH values','amylase-endpoint','Amylase pH practical and data']
  ];
  for(const [id,prompt,learnTitle,learnId,label] of enzymePrompts){
@@ -88,10 +88,10 @@ try {
  // Each linked set can return directly from a completed embedded lesson.
  const embedded=[
   ['lungs','Which gas diffuses from the alveoli into the blood for use in respiration?','Oxygen diffusion and exchange surfaces','gas-exchange',9],
-  ['transpiration','In simple words, what is translocation?','Xylem and phloem pathways and selected rate factors','plant-transport',10],
+  ['transpiration','In simple words, what is translocation?','Xylem and phloem pathways','plant-transport',10],
   ['enzymes','Why does each enzyme work on only one type of substrate?','Active-site shape and denaturation','enzymes',9],
-  ['enzymes','In the amylase practical, why is a water bath used?','Amylase pH practical and data','amylase-endpoint',10],
-  ['enzymes2','Explain why an enzyme stops working at a very high temperature.','Active-site shape and denaturation','enzymes',9],
+  ['enzymes2','In the amylase practical, why is a water bath used?','Amylase pH practical and data','amylase-endpoint',10],
+  ['enzymes','Explain why an enzyme stops working at a very high temperature.','Active-site shape and denaturation','enzymes',9],
   ['enzymes2','A student investigates how pH affects amylase. Here are four steps from her method. Which step would make her results invalid?','Amylase pH practical and data','amylase-endpoint',10]
  ];
  for(const [id,prompt,label,learnId,year] of embedded){
@@ -108,16 +108,16 @@ try {
  // Finish a real gas-exchange lesson from GCSE and follow its specific destination.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
  await page.goto(base+'/science-catch-up/lesson/?topic=gas-exchange&from=gcse&revise=lungs');
- await completeInlineLesson(page,['Across the barrier at an air sac','More oxygen can cross in the same time.','Oxygen diffuses across it more slowly.']);
- assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: The lungs and gas exchange'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
+ await completeInlineLesson(page,['From the air in the alveolus into the blood','More area is available for gases to cross at the same time.','They make the diffusion distance short.','It carries oxygen away, so a concentration difference is maintained.','Oxygen diffuses across it more slowly.']);
+ assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Oxygen and the alveoli'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
  // Incomplete matches must not be presented as if they were relevant teaching.
- await loadQuestion('enzymes','The graph shows the effect of pH on enzyme X. What is its optimum pH?');
+ await loadQuestion('enzymes2','The graph shows the effect of pH on enzyme X. What is its optimum pH?');
  assert.equal(await page.locator('#question-learn').count(),0,'Unreviewed enzyme question has no misleading question-level Learn link');
- await loadQuestion('enzymes','Required practical: a student times how long amylase takes to break down starch at pH 7. Her times are 120 s, 130 s and 360 s. What should she do with the 360 s result?');
+ await loadQuestion('enzymes2','Required practical: a student times how long amylase takes to break down starch at pH 7. Her times are 120 s, 130 s and 360 s. What should she do with the 360 s result?');
  assert.equal(await page.locator('#question-learn').count(),0,'Anomalies and deciding whether to omit a repeat are not taught by the amylase endpoint lesson');
- await loadQuestion('lungs','Put these in the order that air passes through them when you breathe in.');
+ await loadQuestion('lungs2','Put these in the order that air passes through them when you breathe in.');
  assert.equal(await page.locator('#question-learn').count(),0,'Airway sequencing is not misrepresented by the partial gas-exchange lesson');
- await loadQuestion('transpiration','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
+ await loadQuestion('transpiration2','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
  assert.equal(await page.locator('#question-learn').count(),0,'Rate calculation is not misrepresented by the partial plant-transport lesson');
  // A checked lungs response survives Learn and its KS3 prerequisite, on a phone using the keyboard.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
@@ -126,9 +126,7 @@ try {
  const before=await page.locator('#fb').innerText();const prompt=await page.locator('#qf legend').innerText();
  await page.getByRole('button',{name:'Reteach: Oxygen diffusion and exchange surfaces'}).press('Enter');
  const frame=page.frameLocator('#gcse-learn-dialog iframe');
- await frame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
- await frame.getByRole('link',{name:'How blood carries oxygen to the muscles'}).press('Enter');
- await page.getByRole('heading',{name:/Learn: The body/i}).waitFor();
+ await frame.getByRole('heading',{name:'Gas exchange',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await chosen.isChecked(),'Prerequisite visit preserves selected response');

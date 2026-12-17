@@ -24,27 +24,27 @@ function status() {
 }
 
 const callouts = {
-  "skin-warm": [[118, 51], [430, 310], [454, 167]],
+  "skin-warm": [[118, 51], [440, 318], [454, 167]],
   "cycle-curves": [[400, 60], [130, 96], [498, 121]],
-  "screening-grid": [[159, 116], [504, 116], [159, 272], [504, 272]],
+  "screening-grid": [[150, 180], [508, 180], [150, 280], [508, 280]],
   "simple-distillation": [[64, 73], [377, 87], [525, 313]],
-  "glass-ray": [[100, 65], [407, 189], [494, 304], [156, 201]],
-  "synapse-rest": [[370, 70], [330, 190], [78, 303]],
+  "glass-ray": [[58, 104], [407, 189], [545, 282], [156, 201]],
+  "synapse-rest": [[530, 100], [530, 218], [530, 300]],
   "trolley-force": [[71, 55], [365, 55], [420, 270]],
   "inheritance-grid": [[252, 119], [416, 119], [252, 247], [416, 247]],
-  "breath-in": [[355, 47], [58, 218], [470, 310]],
+  "breath-in": [[355, 47], [58, 218], [432, 332]],
   airway: [[72, 48], [272, 65], [492, 275]],
   cuff: [[224, 47], [382, 126], [536, 316]],
   cast: [[220, 56], [309, 285], [475, 252]],
   antibody: [[84, 124], [222, 47], [388, 286]],
   filtration: [[154, 167], [420, 163], [425, 310]],
   "circuit-open": [[255, 140], [545, 192], [160, 190]],
-  "gas-syringe": [[513, 95], [59, 65], [276, 57]],
-  "iv-circuit": [[541, 134], [307, 122], [343, 322]],
+  "gas-syringe": [[513, 95], [34, 72], [276, 57]],
+  "iv-circuit": [[548, 112, "bare"], [300, 316, "bare"], [300, 124, "bare"]],
   electrolysis: [[154, 119], [460, 121], [326, 309]],
-  leaf: [[128, 64], [421, 177], [301, 332], [500, 54]],
+  leaf: [[128, 64], [421, 177], [420, 420, null, [320, 330]], [500, 54]],
   phloem: [[81, 190], [498, 161], [277, 233], [540, 309]],
-  nephron: [[70, 55], [56, 220], [322, 59], [553, 268]],
+  nephron: [[70, 55], [254, 50], [345, 52], [553, 268]],
   "sarcomere-long": [[97, 44], [67, 275], [329, 85]],
   insulation: [[80, 70], [535, 65], [535, 270]],
   quadrats: [[67, 174], [217, 314], [517, 32]]
@@ -59,23 +59,28 @@ function svgElement(name, attributes) {
 function draw(state, marks = [], tools = {}) {
   const figure = el("figure", "", "dp-figure");
   const stage = el("div", "", "dp-stage");
+  // Keep the 44px pore callout below the leaf without covering the tissue.
+  const height = state[0] === "leaf" ? 480 : 360;
   const image = el("img");
   image.src = "/assets/practice-diagrams/" + state[0] + ".svg";
   image.alt = state[3];
   image.loading = "lazy";
   image.width = 600;
-  image.height = 360;
+  image.height = height;
   stage.append(image);
-  const leaders = svgElement("svg", { viewBox: "0 0 600 360", "aria-hidden": "true", class: "dp-leaders" });
+  const leaders = svgElement("svg", { viewBox: "0 0 600 " + height, "aria-hidden": "true", class: "dp-leaders" });
   stage.append(leaders);
   for (const [key, part, node] of marks) {
-    const [x, preferredY] = callouts[state[0]][key.charCodeAt(0) - 65];
-    const y = Math.max(50, Math.min(310, preferredY));
-    leaders.append(svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
-    leaders.append(svgElement("circle", { cx:part.x, cy:part.y, r:4.5 }));
+    // Parts are keyed A, B, C… or, where letters would clash with circuit symbols, 1, 2, 3….
+    const [x, preferredY, bare, bend] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
+    const y = Math.max(50, Math.min(height - 25, preferredY));
+    // "bare" markers sit beside their part with no label line, e.g. in circuits, where a line could be mistaken for a wire.
+    if (bare !== "bare") leaders.append(bend
+      ? svgElement("path", { d: `M${x} ${y}L${bend[0]} ${bend[1]}L${part.x} ${part.y}` })
+      : svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
     node.classList.add("dp-marker");
     node.style.left = (x / 6) + "%";
-    node.style.top = (y / 3.6) + "%";
+    node.style.top = (y / (height / 100)) + "%";
     if (node.tagName === "BUTTON") {
       node.dataset.target = key;
       node.setAttribute("aria-label", key + ". " + part.cue);
@@ -114,6 +119,13 @@ function draw(state, marks = [], tools = {}) {
     dialog.showModal();
     region.focus();
   });
+  if (state[0] === "screening-grid") {
+    figure.classList.add("dp-screening");
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "region");
+    figure.setAttribute("aria-label", "Screening results diagram; scroll horizontally if needed");
+    figure.append(el("p", "Scroll across to view all columns if needed.", "dp-scroll-hint"));
+  }
   figure.append(stage, inspect);
   return figure;
 }

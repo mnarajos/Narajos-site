@@ -16,7 +16,7 @@ var P={
  pool:img("pool-exercise-class",640,"Four older women stand in a swimming pool, each holding a coloured foam pool noodle in front of her. An instructor crouches at the poolside and shows them the movement."),
  bp:img("blood-pressure-check",640,"A man sits with a dark blue cuff on his upper arm, attached to a small digital monitor held by a nurse."),
  peakFlow:img("peak-flow-meter",640,"A woman blows into a white handheld device with a marked scale. Lung charts hang on the wall behind her."),
- hiatus:img("hiatus-hernia-diagram",800,"A labelled diagram of the lower oesophagus, diaphragm and stomach. Part of the stomach has moved up through the opening in the diaphragm."),
+ hiatus:{src:"/human-biology/f171-hiatus-hernia.svg",width:360,height:360,alt:"Side view of the chest and abdomen, divided by the diaphragm. The oesophagus comes down through a wide opening in the diaphragm. The upper part of the stomach has slid up through the opening and sits in the chest cavity. The rest of the stomach stays below the diaphragm in the abdominal cavity."},
  tick:img("tick-on-skin",640,"A brown, eight-legged tick is attached to skin, with a small spot of blood at the bite."),
  polio:img("oral-polio-vaccine",640,"A health worker drops liquid from a dropper into the open mouth of a toddler held by his mother."),
  farmer:img("farmer-dog-lunch",640,"A muddy farmer sits beside a working dog with one hand on the dog and the other at his mouth. A packed lunch lies beside him and sheep graze behind."),

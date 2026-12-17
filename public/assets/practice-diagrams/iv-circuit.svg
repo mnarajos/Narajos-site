@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#26786e"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#aa4554"/></marker></defs>
 <rect width="600" height="360" fill="#fafcfb"/>
-<path d="M119 72H233M254 72H490V173M490 229V290H352M248 290H119V72M233 48V96M254 57V87" fill="none" stroke="#263d4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 290V178H271M331 178H407V290" fill="none" stroke="#263d4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="490" cy="201" rx="28" ry="28" fill="#dbeef4" stroke="#263d4e" stroke-width="3"/><text x="480" y="209" font-size="23" font-family="system-ui,sans-serif" font-weight="600" fill="#263d4e">A</text><ellipse cx="301" cy="178" rx="30" ry="30" fill="#c4e8de" stroke="#263d4e" stroke-width="3"/><text x="292" y="186" font-size="23" font-family="system-ui,sans-serif" font-weight="600" fill="#263d4e">V</text><rect x="248" y="274" width="104" height="32" rx="4" fill="#efd59b" stroke="#263d4e" stroke-width="3"/><ellipse cx="191" cy="290" rx="3" ry="3" fill="#263d4e" stroke="#263d4e" stroke-width="3"/><ellipse cx="407" cy="290" rx="3" ry="3" fill="#263d4e" stroke="#263d4e" stroke-width="3"/>
+<path d="M120 50H286M314 50H480V86M480 138V175H350M250 175H120V50" fill="none" stroke="#263d4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 175V255H274M326 255H410V175" fill="none" stroke="#263d4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="290" y1="20" x2="290" y2="80" stroke="#263d4e" stroke-width="3"/>
+<line x1="312" y1="35" x2="312" y2="65" stroke="#263d4e" stroke-width="10"/>
+<circle cx="480" cy="112" r="26" fill="#dbeef4" stroke="#263d4e" stroke-width="3"/>
+<text x="480" y="121" font-size="25" font-family="system-ui,sans-serif" font-weight="600" fill="#263d4e" text-anchor="middle">A</text>
+<rect x="250" y="161" width="100" height="28" rx="3" fill="#efd59b" stroke="#263d4e" stroke-width="3"/>
+<circle cx="300" cy="255" r="26" fill="#c4e8de" stroke="#263d4e" stroke-width="3"/>
+<text x="300" y="264" font-size="25" font-family="system-ui,sans-serif" font-weight="600" fill="#263d4e" text-anchor="middle">V</text>
+<circle cx="190" cy="175" r="5" fill="#263d4e"/><circle cx="410" cy="175" r="5" fill="#263d4e"/>
 </svg>

@@ -269,3 +269,41 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 .about-page .section-sm { padding-top: 16px; }
 .about-page .content-text h2:not(:first-child) { margin-top: 2rem; }
 .about-page .content-text li + li { margin-top: .6rem; }
+
+/* Refined visual direction (December 2026), piloted page by page.
+   Applies only where <body> carries .refine-v2, so other pages are unchanged.
+   Source Sans 3 is declared in home-link.css, which every page loads. */
+.refine-v2{--refine-font:'Source Sans 3','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--refine-radius-control:6px;--refine-radius-panel:8px;--refine-boundary:#85827a;font-family:var(--refine-font);font-size:17px;line-height:1.55}
+/* The narajos home control is left alone: it must look the same on every page. */
+.refine-v2 .site-nav summary,.refine-v2 .site-nav>a,.refine-v2 .btn{font-family:var(--refine-font)}
+.refine-v2 .site-nav summary,.refine-v2 .site-nav>a{font-size:15px;font-weight:600}
+.refine-v2 .site-dropdown a{font-size:15px}
+.refine-v2 .site-dropdown{border-radius:var(--refine-radius-panel);box-shadow:0 6px 20px rgba(24,38,47,.1)}
+.refine-v2 h1,.refine-v2 h2,.refine-v2 h3{letter-spacing:0;line-height:1.2}
+.refine-v2 .home-simple{padding:56px 0 72px}
+.refine-v2 .home-simple h1{font-size:clamp(30px,3.4vw,38px);font-weight:700;margin-bottom:8px}
+.refine-v2 .home-simple .lead{font-size:18px;line-height:1.5;margin-bottom:34px}
+.refine-v2 .home-simple h2{font-size:22px;font-weight:600}
+.refine-v2 .home-option h2{font-size:20px;margin-bottom:4px}
+.refine-v2 .home-option>p:not(.home-overline){font-size:17px;max-width:none;margin-bottom:8px}
+.refine-v2 .home-icon{width:auto;height:auto;border-radius:0;background:none;margin-bottom:10px;place-items:start}
+.refine-v2 .home-links a{font-size:17px;font-weight:600;justify-content:flex-start;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.refine-v2 .home-option .home-links a span[aria-hidden]{display:none}
+.refine-v2 .home-support{border-radius:var(--refine-radius-panel)}
+.refine-v2 .home-support h2{font-size:18px}
+.refine-v2 .home-support .btn{border-radius:var(--refine-radius-control);border-color:var(--refine-boundary);font-size:16px;font-weight:600}
+.refine-v2 .btn:hover{transform:none}
+.refine-v2 .home-philosophy{font-size:16px;line-height:1.55}
+.refine-v2 .footer-links a,.refine-v2 .site-copyright{font-size:15px}
+@media(max-width:600px){.refine-v2 .home-simple{padding:40px 0 56px}.refine-v2 .home-simple .lead{font-size:17px;margin-bottom:26px}}
+/* Non-course pages (About, Teaching, Support, Privacy, Terms, simulation catalogue, teaching article).
+   Their sizes were set in pixels for Poppins. Source Sans 3 looks smaller at the same size, so
+   font-size-adjust draws it about 6% larger, the same step the courses take with their 17px base. */
+.refine-v2.refine-pages{font-size-adjust:.516}
+/* Corners on the non-course pages match the homepage: 8px panels, 6px buttons and small tiles.
+   Pills and circles keep their shape. */
+.refine-pages :is(.card,.keystone-panel,.app-card,.nudge,.panel,.simulation-row,.support-callout,.support-confirmation fieldset){border-radius:var(--refine-radius-panel)}
+.refine-pages :is(.btn,.symbol,.sim-card-icon){border-radius:var(--refine-radius-control)}
+/* Tool pages: the same 8px panels and 6px fields. */
+.refine-pages main :is(.practice-card,.spo-intro,.writing-step,.writing-scaffold,.writing-purpose,.writing-sentence,.dp-stage,.dp-stage img,.dp-question,.tr-model,[class*="enzyme-choice"] > a,.practice-choices a){border-radius:var(--refine-radius-panel)}
+.refine-pages main textarea{border-radius:var(--refine-radius-control)}

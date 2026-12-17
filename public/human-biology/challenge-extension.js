@@ -51,8 +51,8 @@ var additions=[
     "options": [
       "It forms a physical barrier to pathogen entry",
       "It produces a unique antibody to each new infection",
-      "It stores all the body's memory B cells",
-      "It replaces the need for white blood cells"
+      "It makes memory B cells that remember each pathogen",
+      "It engulfs pathogens by phagocytosis"
     ],
     "correct": 0,
     "model": "It forms a physical barrier to pathogen entry.",
@@ -163,9 +163,9 @@ var additions=[
     "stem": "What happens in an autoimmune disease?",
     "options": [
       "An immune response targets the body's own tissues",
-      "The immune system stops recognising all microbes",
-      "The body acquires antibodies only through injection",
-      "The skin becomes completely impermeable to antigens"
+      "Harmless substances in the environment trigger an immune response",
+      "The body fails to make antibodies after an infection or vaccine",
+      "The body gains antibodies from its mother or from an injection"
     ],
     "correct": 0,
     "model": "The immune response mistakenly targets self tissues.",
@@ -281,9 +281,9 @@ var additions=[
     "stem": "What is the main role of mRNA delivered by an mRNA vaccine?",
     "options": [
       "It instructs some recipient cells to make a selected antigen",
-      "It directly supplies ready-made antibodies to every pathogen",
+      "It directly supplies ready-made antibodies to the recipient",
       "It acts as a living attenuated bacterium in the body",
-      "It replaces the recipient's chromosomal DNA"
+      "It inserts itself into the recipient's chromosomal DNA"
     ],
     "correct": 0,
     "model": "Instructions for making a selected antigen",
@@ -318,9 +318,9 @@ var additions=[
     "stem": "Which statement best describes the purpose of palliative care?",
     "options": [
       "Improve quality of life by relieving distressing symptoms",
-      "Guarantee a cure for the underlying disease",
-      "Replace all treatment immediately after diagnosis",
-      "Provide care only during the final hours of life"
+      "Slow the disease until it is cured",
+      "Treat the physical symptoms but not emotional needs",
+      "Provide care once all other treatments have failed"
     ],
     "correct": 0,
     "model": "Improve quality of life and relieve suffering.",
@@ -369,9 +369,9 @@ var additions=[
     "stem": "Why are measurements repeated under similar conditions when monitoring a chronic condition?",
     "options": [
       "To compare change over time more meaningfully",
-      "To guarantee the condition has been cured",
-      "To ensure every reading has exactly the same value",
-      "To remove the need to interpret symptoms"
+      "To check whether the condition has been cured",
+      "To find the single reading closest to the true value",
+      "To avoid asking the patient about symptoms"
     ],
     "correct": 0,
     "model": "To make changes over time more comparable.",
@@ -423,8 +423,8 @@ var additions=[
     "stem": "Why is routine vaccination primarily a preventative intervention?",
     "options": [
       "It prepares specific immune responses before a later infection",
-      "It removes all symptoms immediately after any infection",
-      "It replaces antibiotics in every bacterial illness",
+      "It treats the symptoms once an infection has started",
+      "It kills the pathogens already inside the body",
       "It restores organs already damaged by a disease"
     ],
     "correct": 0,
@@ -522,9 +522,9 @@ var additions=[
     "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
     "options": [
       "To recognise changes in control and inform care decisions",
-      "To guarantee identical results at every appointment",
-      "To establish that asthma can never change over time",
-      "To replace every discussion of symptoms with one number"
+      "To check that the readings are the same at each appointment",
+      "To show that the asthma has been cured",
+      "To avoid asking about symptoms and triggers"
     ],
     "correct": 0,
     "model": "Monitor changes and help guide care.",
@@ -1028,7 +1028,7 @@ additions.push(...[
     "type": "diagram",
     "options": [
       "Complementarity at its antigen-binding site",
-      "The length of its stem alone",
+      "The length of its stem",
       "The colour of the molecule in the diagram",
       "The antigen having the same mass as the antibody"
     ],
@@ -1265,7 +1265,7 @@ additions.push({
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
  stem:"Two small samples contain round intact cells and irregular fragments of similar volume. The aim is to estimate the concentration of the intact cells only. What approach provides the most useful evidence?",
- options:["Take a Coulter count and treat every pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in any area of an ordinary slide and report the total as cells per mL."],
+ options:["Take a Coulter count and treat each pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in one area of an ordinary slide and report the total as cells per mL."],
  correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
  optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
@@ -1285,7 +1285,7 @@ additions.push({
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
  stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
+ options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma mainly affects immunity, so the location of the nodes does not explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
@@ -1351,7 +1351,7 @@ additions.push({
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
  stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to all viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
+ options:["Keep the claim because ventilation reduces exposure to airborne viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation does not guarantee that nobody will become infected."],
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
@@ -1393,7 +1393,7 @@ additions.push({
 },{
  id:"f170-graft-recognition",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"Recipient immune cells respond strongly to donor cells but weakly to the recipient's own cells. Masking particular external donor HLA proteins reduces the response. Donor cells remain alive and still take up glucose. Which conclusion fits?",
- options:["Masking the donor cells blocked all membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
+ options:["Masking the donor cells blocked most membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
  model:"Recognition of the donor's surface antigens contributes to immune activation and can lead to tissue rejection.",
  explain:"The response falls when the donor markers are masked while uptake of glucose continues. The experiment supports a role for surface recognition, without measuring the eventual outcome of a transplant.",
  optionFeedback:["Glucose uptake continues, so general transport failure does not fit.","The evidence links the protein to recognition and provides no evidence that it carries glucose.","A reduced response in this experiment cannot predict every immune pathway in a recipient.",""],
@@ -1491,7 +1491,7 @@ additions.push({
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
  stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group, since the groups differ in exposure.","Smoking cannot affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent every case of COPD in future."],correct:0,
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the main cause of COPD in the first group, since the groups differ in exposure.","Smoking is unlikely to affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent most cases of COPD in future."],correct:0,
  model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
  explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
  optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
@@ -1499,7 +1499,7 @@ additions.push({
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal must have passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor is probably the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal probably passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
  model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
  optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
@@ -1520,6 +1520,183 @@ additions.push({
  explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
  optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
  misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
+});
+additions.push({
+ id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
+ stem:"Which identification is best supported by the shapes visible in this electron micrograph?",
+ figure:{src:"/assets/micrographs/hb-phage-tem.png",width:893,height:1214,
+  alt:"A grey electron micrograph shows several small particles. Many have a roughly polygonal head with a narrow tail-like extension. Two particles have numbered pointers; a scale bar is shown.",
+  credit:"Šimoliūnas and colleagues",licenceName:"CC BY 4.0",adaptation:"Unchanged Commons extract",
+  source:"https://commons.wikimedia.org/wiki/File:Viruses-07-02932-g002B-T4.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ options:["Tailed bacteriophages, because several particles have a head and a narrow tail","Bacterial cells, because each particle shows a cell wall surrounding cytoplasm","Mitochondria, because each particle shows folded inner membranes","Red blood cells, because each particle has a biconcave disc shape"],
+ correct:0,model:"The repeated head-and-tail shapes support identification as tailed bacteriophages.",
+ explain:"Several particles show a roughly polygonal head joined to a thin tail. This visible arrangement is consistent with a tailed bacteriophage. The image alone does not show the genetic material or prove how any particle interacts with a host.",
+ optionFeedback:[null,"A cell wall and cytoplasm cannot be distinguished in these particles; the repeated head-and-tail arrangement supports a different identification.","The image does not show the internal folded membranes used to recognise a mitochondrion.","The particles have narrow tail-like extensions, rather than the biconcave disc form of a red blood cell."],
+ misconception:"Identify structures from visible evidence; do not infer a feature that the image does not resolve.",
+ hintCue:"Compare the outline of several particles, including the extension attached to each head."
+},{
+ id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
+ stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
+ correct:15,answerUnit:"times",tolerance:0.001,
+ model:"15 times",
+ explain:"The bacterium spans 144 ÷ 24 = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: 1200 ÷ 80 = 15. This is a comparison of linear dimensions, not volumes.",
+ misconception:"Use the ratio between the bacterium and the scale bar in the same image; do not compare image units directly with nanometres.",
+ hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
+},{
+ id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ model:"No. The result could reflect less attachment, less delivery after attachment, or a change in the amount of detectable viral material after entry. Compare how many particles of each type bind to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would leave delivery and post-entry changes as possible explanations. Neither observation alone proves a unique cause.",
+ explain:"The evidence concerns material detected inside cells at a later time. Attachment, delivery and changes after entry are distinct possibilities, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
+ markPoints:["Less genetic material detected inside cells does not by itself establish less attachment to the surface.","Reduced delivery after attachment, or a change in detectable material after entry, could also explain the result.","A count of particles bound to bacterial surfaces under comparable conditions would test attachment more directly. Less binding would support that explanation; similar binding would leave delivery or post-entry changes possible. Neither result establishes a unique cause."],
+ misconception:"A result after several steps does not on its own identify which earlier step differed.",
+ hintCue:"Which step has actually been measured? What could be observed before genetic material enters?"
+});
+additions.push({
+  "id": "f170-organelle-export-evidence",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.3",
+  "catchup": "1.1.3",
+  "type": "written",
+  "level": "stretch",
+  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+  "markPoints": [
+    "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
+    "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
+    "The observations do not directly measure the individual transport steps. Another problem affecting Golgi processing or export could also contribute; further evidence would be needed."
+  ],
+  "model": "The protein is still made at the same rate, so the evidence does not support stopped ribosomes. A later step could be affected: for example, fewer transport vesicles could leave the Golgi, allowing protein to accumulate there while less reaches the surface for release. The measurements do not show each step or identify the cause, so a different problem in Golgi processing or export is also possible. Other biologically sound explanations consistent with the observations may be valid.",
+  "explain": "Use all the observations: synthesis is unchanged, more protein is found in the Golgi, and less is released. A plausible mechanism is not a proven cause.",
+  "misconception": "A failure to release a protein does not necessarily mean that its synthesis stopped.",
+  "hintCue": "Which observation concerns production, and which concerns what happens afterwards?",
+  "samAligned": false,
+  "markNotes": [
+    {
+      "accept": [
+        "Unchanged synthesis of this protein contradicts stopped synthesis as the explanation."
+      ],
+      "notEnough": [
+        "Ribosomes stopped making the protein."
+      ]
+    },
+    {
+      "accept": [
+        "A plausible processing or export defect after synthesis explains the changed distribution and lower release.",
+        "Another biologically sound mechanism consistent with all the observations."
+      ],
+      "notEnough": [
+        "The Golgi is faulty, without explaining the observed change."
+      ]
+    },
+    {
+      "accept": [
+        "The measurements do not directly observe each step; several mechanisms remain possible."
+      ],
+      "notEnough": [
+        "The observations prove vesicles cannot leave the Golgi."
+      ]
+    }
+  ]
+});
+additions.push({
+  "id": "case-f171-peak-flow-pattern",
+  "unit": "f171",
+  "area": 4,
+  "section": "4.2.2",
+  "type": "written",
+  "level": "stretch",
+  "marks": 6,
+  "caseTitle": "What do the readings show?",
+  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+  "evidenceTable": {
+    "caption": "Fictional peak-flow record",
+    "columns": [
+      "Day",
+      "Peak flow (L/min)",
+      "Note"
+    ],
+    "rows": [
+      [
+        "1",
+        "260",
+        "One attempt"
+      ],
+      [
+        "2",
+        "320",
+        "One attempt; did not breathe in fully first"
+      ],
+      [
+        "3",
+        "300",
+        "One attempt"
+      ]
+    ]
+  },
+  "markPoints": [
+    "The recorded peak flow is higher on day 3 than day 1, but it falls from day 2 to day 3; the three values do not show a steady rise.",
+    "The incomplete inhalation on day 2 and single attempts limit comparability; a technique effect cannot be quantified from these data.",
+    "The report of easier breathing is relevant but subjective; morning peak flow does not describe every point in the day.",
+    "An inhaler may improve airflow by reducing airway narrowing, but no comparison without the inhaler and no control of other influences is provided, so these observations alone do not establish cause.",
+    "At each measurement, use agreed, consistent technique: take three attempts and record the highest valid peak-flow reading.",
+    "Record inhaler timing alongside further readings and symptoms, so the clinician can compare measurements made under similar conditions."
+  ],
+  "markNotes": [
+    {
+      "accept": [
+        "Day 3 is 40 L/min higher than day 1, but lower than day 2"
+      ],
+      "notEnough": [
+        "Peak flow rises every day"
+      ]
+    },
+    {
+      "accept": [
+        "Only one attempt was made and day 2 used different technique, so readings may not be comparable"
+      ],
+      "notEnough": [
+        "Day 2 must be wrong"
+      ]
+    },
+    {
+      "accept": [
+        "Easier breathing is reported, but one morning reading cannot establish airflow throughout the day"
+      ],
+      "notEnough": [
+        "They felt better, so all readings are normal"
+      ]
+    },
+    {
+      "accept": [
+        "The inhaler might reduce airway narrowing, but other influences and unknown timing prevent a causal conclusion"
+      ],
+      "notEnough": [
+        "A later higher reading proves the inhaler worked"
+      ]
+    },
+    {
+      "accept": [
+        "Use consistent technique and record the highest of three valid attempts"
+      ],
+      "notEnough": [
+        "Take an average without considering technique"
+      ]
+    },
+    {
+      "accept": [
+        "Record inhaler timing with further readings and symptoms for comparison by the clinician"
+      ],
+      "notEnough": [
+        "Collect more numbers without making the conditions comparable"
+      ]
+    }
+  ],
+  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable. The inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it. Using the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
+  "explain": "Separate observations and reported symptoms from a causal explanation. Consider the timing, technique and what the measurements do not cover before suggesting comparable follow-up.",
+  "misconception": "A higher reading after a treatment does not by itself show that the treatment caused the difference or that function stayed improved all day.",
+  "hintCue": "What changed in the readings and how comparable are the attempts?",
+  "levelsNote": "These points illustrate possible lines of reasoning, rather than one required sentence per mark. Connect observations to their implications, qualify the causal claim and justify improved evidence. Other sound, well-linked analyses may be valid.",
+  "samAligned": false
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
