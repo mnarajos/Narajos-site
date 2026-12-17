@@ -36,6 +36,15 @@
       ["The number of transfers and the year of publication.","A transfer count still leaves out cycles that did not reach transfer."],
       ["Live-birth cycles and all starts for comparable follow-up.",""]
     ],"Match both the outcome and the denominator, and allow comparable time for outcomes to be recorded.",["What event goes on top and what group goes underneath?"],"Revisit the two rates calculated from the table.")},
+    {type:"input",key:"hfea-rates",heading:"Which HFEA figures answer the same question?",paragraphs:[
+      "In the HFEA’s Choose a fertility clinic guide, two measures are births per egg collection and births per embryo transferred. Read the unit carefully. If two embryos are placed in the uterus in one transfer procedure, that is two embryos but one procedure. The worked example above counted procedures.",
+      "For a fair comparison, select the same outcome, denominator, age group and reporting period. Look at how many cases contributed and the reliability range alongside the estimate. A small number of extra births can move a small clinic’s percentage considerably. Differences in the people treated can also affect the figures."
+    ]},
+    {type:"ask",id:"embryo-count",q:kit.choice("embryo-count","Interpret","In a fictional report, 18 procedures each transferred one embryo and 2 procedures each transferred two. Four births were recorded. What is the birth rate per embryo transferred, to the nearest whole percent?",1,[
+      ["20%","Four divided by 20 uses the number of procedures."],
+      ["18%",""],
+      ["22%","Four divided by 18 leaves out all the embryos transferred in the two remaining procedures."]
+    ],"The denominator is 18 + (2 × 2) = 22 embryos. Four births divided by 22 embryos gives about 18%. Per procedure, the same four births would give 4 ÷ 20 = 20%.",["Count embryos in both groups before you divide."],"Revisit the difference between an embryo and a transfer procedure.")},
     {type:"ask",id:"service-claim",heading:"Try it yourself",q:apply}
   ]);
 })();
