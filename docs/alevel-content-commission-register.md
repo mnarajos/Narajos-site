@@ -1253,6 +1253,19 @@ AQA 7402 §3.6.1.1: the existing tropism recap, diagrams and question bank remai
 
 AQA 7402 §3.7.4 and RP12: the existing fieldwork teaching, mark–recapture, passage practice and both RP12 models remain available. A new Challenge and distinct assignable activity use labelled simulated data to develop measurement, controls, replication and causal inference; the latter has not been timed with learners. The RP12 test-choice prompt now states that the test assumptions must be appropriate, including potential spatial dependence. A conservation question now treats its suggested mechanism as plausible rather than proved. Local browser checks cover calculations, support, course navigation and checked-answer restoration at 320/1280 CSS pixels, the existing Topic 7 routes and RP12 simulation; site validation passed. CI and production remain unverified.
 
+### Succession and conservation teaching precision · 17 December 2026
+
+The main question bank and diagrams already give conditional examples. The
+step lessons and take-home messages still implied that unmanaged habitats
+end in woodland. They now explain how soil formation and changes in available
+light can alter the community, with woodland as one possible outcome.
+Existing guided checks distinguish increases in habitat variety from
+competitive exclusion and ask how shrubs can affect light-demanding flowers.
+[AQA §3.7.4](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only)
+requires changes in biodiversity and the management of succession. Retain
+the separate transect assignment and the rabbit and squirrel contexts.
+A distinct sustained succession-evidence assignment remains unverified.
+
 ### Phage passage precision
 
 Topic 2 phage therapy passage: the displayed example now identifies its host range and burst as example-specific; receptor binding is described as one requirement for infection. Feedback distinguishes lack of ribosomes from absence of viral enzymes, and makes immune memory conditional. Existing question positions and numerical variants are retained. Focused local checks cover the key, feedback and desktop/narrow layout; CI and production remain unverified.

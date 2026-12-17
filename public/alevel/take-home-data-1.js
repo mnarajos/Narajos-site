@@ -754,7 +754,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-conserve": [
 "Conservation manages succession and habitats to maintain biodiversity, weighing ecological benefits against costs to people.",
 "Grazing or cutting can limit woody growth and maintain an open habitat needed by some species.",
-"Managing succession (for example by grazing) stops the habitat developing into woodland, so the open-habitat species survive."
+"On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
 "Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
@@ -843,8 +843,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Separated populations experience different selection pressures, so allele frequencies change until reproductive isolation prevents them breeding to produce fertile offspring."
 ],
 "a7-succession": [
-"In succession, each community changes the conditions, making them suitable for the next.",
-"Biodiversity usually increases until a climax community forms.",
+"During succession, organisms can change the conditions so other species can establish.",
+"Biodiversity often increases as new habitats develop. A community may become relatively stable under local conditions.",
 "Pioneer species colonise bare rock, and their activity and decomposition add organic matter and change conditions for later species."
 ],
 "a7-traps7": [
