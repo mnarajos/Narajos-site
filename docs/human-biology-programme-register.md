@@ -47,6 +47,8 @@ The F174 area overview already explains traffic-light colours. The additional te
 
 F175 #966 adds a separate §4.2 Learn lesson on interpreting fertility treatment outcomes. Students compare live births per started cycle and per transfer before judging what service rates can tell an individual. Mobile and desktop checks covered unit navigation and written-draft recovery. Interpreting a current local eligibility policy remains open.
 
+A second inventory counted the destinations students can actually open from all six unit pages. Production has **90 distinct Learn destinations** (40 F170, 31 F171, 4 Genetics, 4 Biomedical, 6 Nutrition, 5 Reproduction). The 89 registered lessons each have one unit-page link. F170 also links once to a short kidney-transplant diagram lesson rendered by the existing recap system. Its artery, vein and ureter prompts were present on the live route. The local rehearsal through #966 similarly has **113 destinations**, including that diagram lesson and all 112 registered lessons. These navigation counts do not establish statement-level teaching depth.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
