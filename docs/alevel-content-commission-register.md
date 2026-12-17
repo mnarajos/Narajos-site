@@ -546,11 +546,21 @@ understanding and does not demonstrate hands-on competence.
 | 5 Dissection | Credited lamb-heart teaching, drawing, Revise, porcine-wall Challenge and separate dissection assignment (#295) | Retain the two dissection views and review drawing, observation and the limits of pressure inference separately. |
 | 6 Antimicrobials | Agar-plate photo, ruler/zone activity, controls and question bank | #243 added practical Challenge and assignable evidence practice; check other aseptic objectives separately. |
 | 7 Chromatography | Three-route pilot and `/alevel/chromatography/` fresh Apply tasks; `#energy-practice?task=ip-pigments` compares two solvents within the energy assignment | Preserve these; check Apply assignability and duration before adding Rf questions. |
-| 8 Chloroplast dehydrogenase | `#practical-8-simulation` with controls and blank; shared energy assignment | The earlier theory `photo-dcpip` jump does not serve this objective. #874 adds RP8-specific evidence and design. Absorbance is used as a proxy in the model; the task cannot establish the rate of carbon fixation. Separate book-work suitability remains unresolved. |
+| 8 Chloroplast dehydrogenase | `#practical-8-simulation` teaches the DCPIP method using light, dark and no-extract comparisons; `#practical-8-practice` applies those controls and explores lamp heating | The prior theory task address `photo-dcpip` no longer opens a DCPIP item. `#practical-8?route=challenge` adds a coherent simulated dataset for mean rate, background correction and follow-up design. The existing model, question bank and practice remain. DCPIP is an electron-transfer proxy. Carbon fixation is not measured, and book-work suitability and learner timing remain unverified. |
 | 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | Check Apply assignability and duration. The respirometer cross-practice does not replace RP9's investigation of a named variable in a single-celled culture. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
+
+**RP8 evidence and scope.** The [AQA §3.5.1 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only)
+requires investigation of a named factor affecting dehydrogenase activity in
+chloroplast extracts. The new `challenge-rate`, `challenge-background` and
+`challenge-plateau` tasks use light intensity as the named factor. They
+distinguish a mean absorbance change, an assumption-dependent background
+correction and a test of a further explanation. Practical navigation passed at
+390 and 1280 CSS pixels, including retry, written self-review and reload.
+Direct entry, the data table and scoped accessibility scans also passed at
+320 and 1280. These are local browser checks and emulated widths.
 
 ## Implementation and quality-assurance log
 

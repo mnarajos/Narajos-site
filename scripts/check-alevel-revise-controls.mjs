@@ -34,7 +34,9 @@ async function hintAfterTenSeconds(page){
  assert(await page.locator('#idk').isHidden(),'Show answer is not offered at the start');
  await noVisibleTimer(page);
  await page.clock.fastForward(9000);assert(await hint.isDisabled(),'Hint still waits at 9 seconds');await noVisibleTimer(page);
- await page.clock.fastForward(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
+ // The control refreshes every 150 ms. Run those ticks across the deadline
+ // instead of jumping over them with fastForward.
+ await page.clock.runFor(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
 }
 
 try{
