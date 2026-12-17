@@ -67,8 +67,16 @@ await checkTopic({
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
 
   await p.goto(course+'#catchup-a8-genome');
-  await p.getByText(/DNA sequence gives its protein-coding potential/).waitFor();
-  await p.getByText(/Liver and muscle cells in the same person generally share a genome/).waitFor();
+  await p.getByRole('button',{name:'Start step by step',exact:true}).press('Enter');
+  const nextStep = p.getByRole('button',{name:'Next step',exact:true});
+  await nextStep.press('Enter');
+  await p.getByRole("paragraph").filter({hasText:/predict an amino acid sequence/}).waitFor();
+  const sequenceFigure=p.locator('figure').filter({has:p.getByRole('img',{name:/UAA ends translation and adds no amino acid/})});
+  await sequenceFigure.getByText('Methionine · alanine',{exact:true}).waitFor();
+  await sequenceFigure.getByText('UAA ends translation',{exact:true}).waitFor();
+  await nextStep.press('Enter');
+  await p.getByRole("paragraph").filter({hasText:/different cell types can make different proteins/}).waitFor();
+  await p.getByRole('img',{name:/Gene B is expressed and produces protein B/i}).waitFor();
   const genomePair=p.locator('#qf .ptile').filter({hasText:'All the genetic material in a cell'});
   await findQuestion(p,course+'#lesson-a8-genome',genomePair);
   const meanings=[
@@ -85,9 +93,6 @@ await checkTopic({
   assert.match(await p.locator('#fb').innerText(),/genes and other DNA/);
 
   await p.goto(course+'#catchup-a8-genome');
-  const sequenceFigure=p.locator('figure').filter({has:p.getByRole('img',{name:/UAA ends translation and adds no amino acid/})});
-  await sequenceFigure.getByText('Methionine · alanine',{exact:true}).waitFor();
-  await sequenceFigure.getByText('UAA ends translation',{exact:true}).waitFor();
   const assignment='independent-practice/stem-cell-evidence/#different-proteins';
   await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
   await p.waitForURL(course+assignment);
