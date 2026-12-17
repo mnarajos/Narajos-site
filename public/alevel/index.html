@@ -8817,7 +8817,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a3-absorption'&&/^challenge-a3-absorption(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-micro'&&/^challenge-a2-micro(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-fract'&&(/^(?:challenge-a2-fract)(?:\?|$)/.test(hash)||/^catchup-a2-fract\?from-fractionation=challenge-(?:transfer|enrichment|recovery|decision|design)$/.test(hash)))return true;
- if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-(?:feedback|response|interpret|gradient|design)$/.test(hash)))return true;
+ if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-[a-z]+$/.test(hash)))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines|hiv)$/.test(saved.lesson)&&new RegExp('^immunity-'+saved.lesson.slice('lesson-a2-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(saved.lesson)&&/^immunity-/.test(saved.teaching)&&hash==='catchup-a2-hiv')return true;
@@ -8937,12 +8937,12 @@ function route(focus){
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
  if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-(?:transfer|enrichment|recovery|decision|design))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
- if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
+ if((m=/^catchup-a6-adh\?from-adh=(challenge-[a-z]+)$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-(enzfactors|enzfactors2)\?from-enzyme=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a1',DATA.a1.byId[m[1]],null,focus,'challenge-a1-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-hiv\?from-hiv=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a2',DATA.a2.byId.hiv,null,focus,'challenge-a2-hiv?task='+m[1]);
  if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-(?:read|calculate|sample|decision))$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
- if((m=/^catchup-a6-glucose\?from-glucose=(glucose-(?:compare|response|limit|design))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
- if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
+ if((m=/^catchup-a6-glucose\?from-glucose=(glucose-[a-z]+)$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
+ if((m=/^catchup-a6-synapse\?from-neural=(challenge-[a-z]+)$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
  if((m=/^catchup-a7-(varsel|speciation)\?from-population=((?:vs|sp)-[a-z]+)$/.exec(h)))return showCatchup('a7',DATA.a7.byId[m[1]],null,focus,'challenge-a7-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a5-(productivity|farming)\?from-productivity=(challenge-(?:npp|consumer|denominator|predict|evaluate|design))$/.exec(h))){
