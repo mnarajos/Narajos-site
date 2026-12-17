@@ -36,6 +36,7 @@ try {
   await host.locator('.osm-teaching summary').press('Enter');
   assert.match(await host.locator('.osm-teaching').innerText(),/proton gradient/i);
   await host.locator('.learning-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  await page.locator('.learning-routes [aria-current="page"]').filter({hasText:'Learn'}).waitFor();
   await page.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
   host=page.locator('#energy-challenge');
   await host.getByRole('heading',{name:'Where are protons pumped?'}).waitFor();
