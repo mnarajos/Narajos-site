@@ -436,3 +436,18 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .self-review-point input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
 .self-review-point:has(input:checked){border-color:#175e59;background:#ebf5f4}
 .self-review-point:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
+
+/* Space between the parts of a catch-up lesson (15 December 2026).
+   Each idea is a unit: heading, picture, a few words, then its own question.
+   Generous space between units and a steady rhythm inside them reduce visual
+   crowding without removing anything. */
+.ks3-lesson .school-step-notes { margin-block: 2.25rem .9rem; padding-block: .2rem; }
+.ks3-lesson .school-step-notes > h3 { margin-block: 0 .65rem; }
+.ks3-lesson .school-step-notes > p { margin-block: .85rem; line-height: 1.6; }
+.ks3-lesson .school-step-notes > figure,
+.ks3-lesson .school-step-notes > .catchup-model,
+.ks3-lesson .school-step-notes > lesson-animation { margin-block: .9rem; }
+.ks3-lesson .school-worked-example { margin-block: 1.25rem 1.5rem; }
+.ks3-lesson .school-guided-prompt { margin-block: 1rem .75rem; }
+.ks3-lesson .school-take-home { margin-block: 2.25rem 1.5rem; }
+.ks3-lesson .school-completion { margin-block-start: 2.25rem; }
