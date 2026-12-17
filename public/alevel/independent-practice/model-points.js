@@ -1,36 +1,45 @@
 // Independent Practice: point-by-point self-review. Each "Review answer" holds its model
-// answer as a list of points (ul.model-points). This turns the list into tick boxes with a
-// count, so the student can record which points their written answer made. Nothing is
-// marked automatically. Without this script the points remain a plain list.
-const storeKey = "narajos-alevel-model-points-v1";
+// points (div.model-points: optional group titles, then lists of short points). This turns
+// each point into a tick box and reports one count per question, so the student can
+// self-mark quickly. Nothing is marked automatically. Without this script the points
+// remain plain lists.
+const storeKey = "narajos-alevel-model-points-v2";
 let all = {};
 try { all = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch { all = {}; }
 const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(all)); } catch { /* ticks stay on the open page */ } };
 
-for (const list of document.querySelectorAll("ul.model-points[data-model-points]")) {
-  const points = [...list.children].map(item => item.textContent);
-  const ticks = all[list.dataset.modelPoints] ||= points.map(() => false);
+for (const set of document.querySelectorAll("div.model-points[data-model-points]")) {
+  const items = [...set.querySelectorAll("li")];
+  const ticks = all[set.dataset.modelPoints] ||= items.map(() => false);
   const group = document.createElement("fieldset");
   group.className = "model-points-check";
   const legend = document.createElement("legend");
-  legend.textContent = "Compare your answer with the model points";
+  legend.textContent = "Mark your answer";
   const guide = document.createElement("p");
-  guide.textContent = "Tick each point that your answer makes. The same idea in different correct wording counts.";
+  guide.className = "model-points-guide";
+  guide.textContent = "Tick each point you made. Different correct wording counts. Underlined words are essential.";
   const result = document.createElement("p");
   result.className = "model-points-result";
   result.setAttribute("role", "status");
-  const show = () => { result.textContent = "You ticked " + ticks.filter(Boolean).length + " of " + points.length + " points. This is your own review; the site has not marked your writing."; };
+  const show = () => { result.textContent = "You ticked " + ticks.filter(Boolean).length + " of " + items.length + ". This is your own review; the site has not marked your writing."; };
   group.append(legend, guide);
-  points.forEach((point, index) => {
-    const row = document.createElement("label");
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = Boolean(ticks[index]);
-    box.onchange = () => { ticks[index] = box.checked; save(); show(); };
-    row.append(box, document.createTextNode(point));
-    group.append(row);
-  });
+  let index = 0;
+  for (const child of [...set.children]) {
+    if (child.matches("p.model-points-group")) { group.append(child); continue; }
+    for (const item of child.querySelectorAll("li")) {
+      const at = index++;
+      const row = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = Boolean(ticks[at]);
+      box.onchange = () => { ticks[at] = box.checked; save(); show(); };
+      const text = document.createElement("span");
+      text.append(...item.childNodes);
+      row.append(box, text);
+      group.append(row);
+    }
+  }
   group.append(result);
   if (ticks.some(Boolean)) show();
-  list.replaceWith(group);
+  set.replaceWith(group);
 }
