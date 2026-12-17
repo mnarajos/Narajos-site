@@ -182,6 +182,22 @@ try {
   await independent.close();
   for (const width of [320,1280]) {
     const p = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    const atp = base+'/alevel/#catchup-a1-atp';
+    const kidney = '/alevel/independent-practice/co-transport/#kidney';
+    await p.goto(atp);
+    await p.getByText(/sodium–potassium pump uses ATP directly/).waitFor();
+    await p.locator(`.lesson-more a[href="${kidney}"]`).press('Enter');
+    await p.waitForURL(base+kidney);
+    const practice = p.locator('#kidney');
+    const answer = practice.getByText(/hydrolyses ATP directly/);
+    assert.equal(await answer.isVisible(),false);
+    await practice.getByText('Check and improve · question 3, then continue to question 4',{exact:true}).press('Enter');
+    await practice.getByText('Check and improve · question 4',{exact:true}).press('Enter');
+    assert.match(await answer.innerText(),/pump hydrolyses ATP directly.*carrier.*does not/i);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await practice.getByRole('link',{name:'ATP Learn',exact:true}).press('Enter');
+    await p.waitForURL(atp);
+
     await p.goto(base+'/alevel/#lesson-a1-water');
     const choice = p.getByRole('radio',{name:/^Water\b/});
     await choice.press('Space');

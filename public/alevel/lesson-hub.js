@@ -14,6 +14,7 @@
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
   nucleic:{skill:sk("basefreq","Base frequencies in DNA")},tests:{skill:sk("dil","Dilution series")},
+  atp:{practice:{href:"/alevel/independent-practice/co-transport/#kidney",name:"ATP use in active transport"}},
   enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
  },a3:{
   sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
