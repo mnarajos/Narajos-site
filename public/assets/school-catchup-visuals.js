@@ -204,14 +204,24 @@ export function maintainedGradient() {
     "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present.");
 }
 
-export function smallerAirSpaces() {
-  return picture("Many small air spaces", diagram(
-    "A model compares one spherical air space with four smaller spherical air spaces of the same total volume. The four small spheres have a greater total surface area.", `
-    ${circle(70,90,39.685,"#e6f3fa",teal,2)}
-    ${[[190,62],[244,62],[190,116],[244,116]].map(([x,y])=>circle(x,y,25,"#e6f3fa",teal,2)).join("")}
-    ${text(70,29,"One space",ink,17)}${text(217,24,"Four smaller",ink,17)}
-    ${text(160,160,"Same total volume",ink,17)}${text(160,181,"in this model",ink,17)}`,320,200),
-    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres.");
+export function alveoliSurface() {
+  const air = "#e6f3fa";
+  const ring = [0, 1, 2, 3, 4, 5].map(k => {
+    const angle = (-90 + 60 * k) * Math.PI / 180;
+    return [240 + 30 * Math.cos(angle), 128 + 30 * Math.sin(angle)];
+  });
+  const alveoli = [[240, 128], ...ring].map(([x, y]) => circle(x, y, 14.5, air, teal, 3)).join("");
+  const tube = x => `<rect x="${x - 9}" y="14" width="18" height="76" fill="${air}"/>${line(x - 9, 14, x - 9, 90, teal, 3)}${line(x + 9, 14, x + 9, 90, teal, 3)}`;
+  return picture("Alveoli give a large surface area", diagram(
+    "Two air spaces at the end of an airway, drawn in the same space. On the left, one large air space has a small boundary. On the right, seven small alveoli fill the same space and have a much larger total boundary.", `
+    ${circle(80,128,46,air,teal,3)}${tube(80)}
+    <rect x="72" y="76" width="16" height="12" fill="${air}"/>
+    <circle cx="240" cy="128" r="46" fill="none" stroke="#7b8a90" stroke-width="2" stroke-dasharray="5 5"/>
+    ${alveoli}${tube(240)}
+    <rect x="232" y="80" width="16" height="10" fill="${air}"/>
+    ${text(80,206,"One large air space",ink,15)}${text(80,227,"Small surface area",rust,15)}
+    ${text(240,206,"Many alveoli",ink,15)}${text(240,227,"Large surface area",teal,15)}`,320,236),
+    "Both drawings fill the same space at the end of an airway. The outline of each air space is the surface where gases cross. Many small alveoli have more outline than one large air space. Alveoli are drawn as simplified circles.");
 }
 
 export function year9OpeningSupplement(id) {
@@ -237,7 +247,7 @@ export function year9OpeningSupplement(id) {
 
 function gasExchange() {
   return steps("Gas exchange at the lung surface", [
-    ["Healthy air sac", () => airSac(true)],
+    ["Healthy alveolus", () => airSac(true)],
     ["Make the barrier thicker", () => airSac(true,true)]
   ]);
 }
