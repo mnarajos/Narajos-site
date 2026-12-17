@@ -325,16 +325,16 @@ export function enzymeRateGraph() {
     const c2 = [x(p2[0]) - (x(p3[0]) - x(p1[0])) / 6, y(p2[1]) - (y(p3[1]) - y(p1[1])) / 6];
     path += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x(p2[0]).toFixed(1)} ${y(p2[1]).toFixed(1)}`;
   }
-  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 15)).join("");
+  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 18)).join("");
   const drawing = `
     ${line(left, base, right + 8, base, ink, 2)}${line(left, base, left, top - 8, ink, 2)}
     ${ticks}
     <path d="${path}" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round"/>
-    ${text(x(40), top - 14, "Highest rate", ink, 16)}
-    ${text((left + right) / 2, 216, "Temperature (°C)", ink, 16)}
-    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="16" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
+    ${text(x(40), top - 14, "Highest rate", ink, 18)}
+    ${text((left + right) / 2, 218, "Temperature (°C)", ink, 18)}
+    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="18" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
   return picture("Rate of reaction against temperature",
-    diagram("Graph of the rate of an enzyme-controlled reaction against temperature from 0 to 70 degrees Celsius. The rate rises as the temperature increases, reaches its highest value at 40 degrees Celsius, then falls steeply and reaches zero at about 60 degrees Celsius.", drawing, 320, 226),
+    diagram("Graph of reaction rate against temperature, with ticks every 10 °C from 0 to 70 °C. At 0 °C the curve is near the baseline. At 20 °C it is about a third of the way up the plot, at 40 °C it reaches the top, and at 60 °C it is back at the baseline.", drawing, 320, 226),
     "The rate rises, reaches a peak, then falls steeply. Rate is shown in arbitrary units.");
 }
 
