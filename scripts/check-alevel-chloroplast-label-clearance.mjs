@@ -7,7 +7,7 @@ const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium')
   ? { executablePath: '/usr/bin/chromium' } : {});
 try {
-  for (const width of [320,390,768,1280]) for(const colorScheme of ["light","dark"]) {
+  for (const width of [295,320,390,768,1280]) for(const colorScheme of ["light","dark"]) {
     const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion: 'reduce' });
     await page.clock.install();
     await page.route('**/alevel/', async route => {
@@ -64,7 +64,7 @@ try {
     }
     await page.close();
   }
-  console.log('Chloroplast label clearance and feedback passed:40 width/theme/state placements.');
+  console.log('Chloroplast label clearance and feedback passed:50 width/theme/state placements.');
 } finally {
   await browser.close();
   server.close();
