@@ -247,7 +247,7 @@ export function year9OpeningSupplement(id) {
 
 function gasExchange() {
   return steps("Gas exchange at the lung surface", [
-    ["Healthy air sac", () => airSac(true)],
+    ["Healthy alveolus", () => airSac(true)],
     ["Make the barrier thicker", () => airSac(true,true)]
   ]);
 }
