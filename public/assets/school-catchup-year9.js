@@ -1,7 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, exchangeSurface, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
-import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, alveoliSurface, maintainedGradient, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
 // A lesson animation placed after the written explanation of its section.
 const animationFigure = name => () => {
@@ -234,9 +234,9 @@ export const year9 = {
         q("In the lungs, which way does oxygen diffuse across the wall of an alveolus?", "From the air in the alveolus into the blood", "The concentration of oxygen is higher in the alveolus than in the blood, so oxygen diffuses into the blood.", ["From the blood into the air in the alveolus", "Carbon dioxide moves in this direction. Oxygen moves into the blood."], ["It is pumped across by active transport", "Oxygen crosses by diffusion, which does not need energy from the cell."])),
         after: animationFigure("gas-exchange-alveolus")},
       {...teach("Why a large surface area helps",
-        "A large surface area gives more places for gases to cross at the same time. The millions of alveoli give the lungs a very large surface area, so more oxygen can diffuse into the blood every second.",
-        q("Two exchange surfaces are the same overall width. How could the folds on B affect exchange?", "More area is available for gases to cross at the same time.", "Folding increases the total surface area available for diffusion, with other conditions unchanged.", ["Each oxygen molecule has to travel through thicker walls.", "Folds add surface. The walls can still be equally thin."], ["Diffusion no longer needs a concentration difference.", "Folding changes the area. Net diffusion still depends on a concentration difference."])),
-        after: figures(smallerAirSpaces, exchangeSurface)},
+        "A large surface area gives more places for gases to cross at the same time. Many small air spaces have a larger surface area than one large air space in the same space. The millions of alveoli give the lungs a very large surface area, so more oxygen can diffuse into the blood every second.",
+        q("A lung has many tiny alveoli instead of one large air space of the same size. How does this affect gas exchange?", "There is more surface area for gases to cross at the same time.", "More alveoli give more boundary, so more oxygen can cross each second.", ["Each oxygen molecule has to travel through thicker walls.", "The number of alveoli changes the area. The walls can still be thin."], ["Diffusion no longer needs a concentration difference.", "Many alveoli change the area. Net diffusion still depends on a concentration difference."])),
+        after: alveoliSurface},
       {...teach("Why thin walls help",
         "The walls of the alveoli and of the capillaries are very thin. This gives a short diffusion distance, so oxygen crosses into the blood faster. Look at what happens when the barrier is made thicker.",
         q("Why do thin walls help gas exchange?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
