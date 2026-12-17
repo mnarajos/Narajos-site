@@ -28,12 +28,16 @@ or assignment duration.
 | 7 | Variation and selection reaches the population evidence Challenge and assignment (#305); #312 provides a separate transect assignment. | Review #846 against that existing material to identify the distinct benefit of its lesson-specific entrants. Its performance check failed on the inspected head. |
 | 8 | Fingerprinting (#278) and probe screening (#248) Challenge and assignments render. Existing regulation practice and its figures warrant a separate walkthrough. | Stem-cell and cancer Learn render at both widths. Their direct Challenge routes show development notices. Compare the core Revise tasks with the broader regulation activity before assigning priority or writing new work. #280 is an existing draft; avoid duplicating it. |
 
-Shared checks: the #836 hosted Chromium interaction step failed. The downstream
-Chromium smoke result aggregates that failure. A local baseline interaction run reached the extension-based zoom check and
-then timed out waiting for the Chromium extension service worker. The hosted log download returned HTTP 403,
-so the hosted failure has not been attributed to the same cause. #844 failed
-its biochemical hints step in CI. The choice, format and numeric hint scripts
-passed on the same checkout locally. No CI check was weakened or rerun blindly.
+Shared checks: the hosted logs identify three distinct failures. #836's
+Chromium interaction test waited for the former F171 flashcard return label.
+The assertion was updated on #836 and final CI is pending. #844's biochemical
+choice-hint check failed a correct-feedback assertion; the choice, format and
+numeric scripts passed locally on its failing head. #852's initial-rate retry
+test captured a mismatched first hint. Its test now waits for the actual Hint
+control to become enabled after advancing the clock, then checks the same
+authored hint, draft and retry result. The full focused suite passed locally.
+The separate local shared-browser run timed out waiting for the zoom extension
+service worker. This is distinct from the hosted #836 failure.
 The workbook standards #832 are separate from the learner-visible #836.
 Neither appears as a merged release at this checkpoint.
 
