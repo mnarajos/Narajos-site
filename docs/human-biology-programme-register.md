@@ -59,6 +59,23 @@ The rehearsal through #985 contains 115 registered Learn lessons across the scho
 
 #988 extends the existing F171 treatment-choice lesson on both entry routes. Students apply the mechanism of cytotoxic treatment to tumour shrinkage, mouth soreness and difficulty eating, then independently compare local and systemic treatment. Both routes passed checked-response, phone/desktop fit and written-draft recovery checks. The navigation changes in #762 also passed cross-course learning navigation and transplant return checks alongside the pending six-unit lessons. Before adding #988, the full combined Catch-up browser suite passed all 123 registered routes across eight units, including feedback, draft recovery, session returns and responsive checks. Thirty-seven candidate branches were checked individually against main `e621939e` for clean merges, register totals, duplicate scripts and repeated groups of lesson links. Recheck after each release because several branches touch the same register or unit page.
 
+### Learn references by section following #990
+
+In the combined proposed provision, each section below is counted once. A direct Learn reference means a link in the teaching column of the unit ledger. Centre-only rows are excluded from this comparison. The checks cover the presence of references; review the linked teaching and independent response before judging sufficiency.
+
+| Unit | Every applicable row linked | Some linked | No rows linked |
+| --- | ---: | ---: | ---: |
+| F170 | 12 | 16 | 0 |
+| F171 | 11 | 7 | 0 |
+| F172 Genetics | 3 | 8 | 10 |
+| F173 Biomedical techniques | 6 | 6 | 17 |
+| F174 Nutrition | 8 | 8 | 9 |
+| F175 Reproduction | 5 | 6 | 5 |
+
+F173 has the largest group requiring source review. #990 teaches one propagation-of-uncertainty example in the existing microscopy lesson; the two endpoint readings are independently bounded and the calibration is treated as exact. Its new §5.1.1 row brings the combined register to 820. The F173 owner should next inspect existing quantitative-test teaching for §§3.1 and 3.3.2, then select an underlying data skill where an independent example is missing. Keep investigation planning and assessed report production with the centre.
+
+On #944 the hosted interactions job reached its 12-minute time limit during the A-level genetic crosses test. On the same commit that test passed locally at 375 and 1280 pixels, including drafts, feedback and returns. The coordinator owns rerunning failed hosted jobs after workflow 50106066200 finishes.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
