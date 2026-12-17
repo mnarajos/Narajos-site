@@ -7213,3 +7213,6 @@ GCSE rate-caption delivery saved as draft #923, head33cabdf96eefc372f2e30ef35270
 
 
 RP2 CVD continuation — all16 saved phone captures now individually inspected in bounded two-image batches (four composites ×achromatopsia/deuteranopia/protanopia/tritanopia). Letters and two-tone leader targets remain distinct in each, with adjacent task visible. This supersedes the earlier representative-only inspection limit; it does not certify the external photographs’ interpretation or all pixel contrast. #922 description updated; product head c1a6a881 unchanged, existing CI preserved.
+
+
+#481 release gates: entire browser50075409633 including chromium-smoke aggregate now success at7191865e. Fresh reviews/threads empty, actual mainf42a6dec merge-tree clean8d3d2d06, four own files39insertions/8deletions. Marked ready under existing authorisation; ready-event Guidance50083599094 queued, must pass before guarded merge. No source changes/restarts; #479 live dependency already fulfilled. New #922/#923 remain draft with their fresh gates in progress.
