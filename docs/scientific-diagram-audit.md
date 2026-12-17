@@ -7221,3 +7221,12 @@ RP2 CVD continuation — all16 saved phone captures now individually inspected i
 ### Scatter/rate merge — #481
 
 Exact7191865e merged through safeguards as76c8d36ec6d917d38a68bfb8ca44e9e0184f78b6. Full browser50075409633 including chromium-smoke and ready-event Guidance50083599094 pass; fresh reviews/threads empty, final main6ee54b13 merge-tree clean705c2054, four own files39insertions/8deletions. No admin/force/bypass. Automatic exact-merge buildca8acdd9-d3f9-4fb5-9c73-6049f9de9d7d observed queued. Production verification pending /workspace/check-scatter-rate-live-sequence.mjs; do not claim live yet. #922 production probe /workspace/check-rp2-marker-live.mjs prepared/syntax-checked only, not run before its own delivery.
+
+
+### Scatter/rate production verification — #481
+
+**Updated and verified, two sources/one assessment use each.** Exact merge76c8d36ec6d917d38a68bfb8ca44e9e0184f78b6 successful automatic buildca8acdd9-d3f9-4fb5-9c73-6049f9de9d7d mapped independently by version query to deployment877d9ab2-d4a8-46d4-8a6b-1f65420502db/versionec366725-7290-4f00-9aca-2fea601f4fb9 at100%. No manual older deployment. First version-query parser expected an array; inspected response keys and corrected to result.builds[version], confirming exact build/commit, no product change.
+
+/workspace/check-scatter-rate-live-sequence.mjs passes8 real normal-sequence production encounters, two graphs ×320/1280 ×light/dark, no substituted responses or injected queue. Exact served helpers match reviewed7191865e, supporting text minimum14.02px on phones, frame bounds/reflow and keyboard correct feedback pass; rate data table keyboard-opened in each rate encounter. Individually inspected live phone-light both sources, desktop-dark scatter and desktop-light rate contexts with original question/choices. Evidence scatter-rate-live-sequence-results.txt and scatter-rate-live-normal PNGs. Same points/data/units/alternatives/assessment demand.
+
+No production native zoom, physical-device or manual-screen-reader claim. Local both-source light native200%/400%, complete8CVD and contrast evidence remain above. Existing Paper3 Reteach/Back baseline P1 and dataset-provenance/subject-accessibility decisions remain separate and unfixed; normal no-detour passes do not close them. GIF No for fixed assessed associations/values. New #922 RP2 markers and #923 GCSE rate-axis captions remain draft pending their own hosted gates, not delivered by #481. Audit remains active and census incomplete.
