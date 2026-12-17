@@ -9,8 +9,8 @@ const {server,base}=await servePublic();let browser;
 try {
   const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
   browser=await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})});
-  for(const width of [320,1280]){
-    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  for(const width of [320,390,768,1280])for(const colorScheme of ['light','dark']){
+    const page=await browser.newPage({viewport:{width,height:900},colorScheme,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/alevel/',async route=>{
       const response=await route.fetch();let body=await response.text();
@@ -21,9 +21,26 @@ try {
     await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
     for(const [fig,index] of cases){
       const q=await page.evaluate(([fig,i])=>window.__auditEB(fig,i),[fig,index]);assert.equal(q.fig,fig);
-      const caption=page.locator('.rate-axis-caption');assert.equal(await caption.isVisible(),width===320);
+      const caption=page.locator('.rate-axis-caption');assert.equal(await caption.isVisible(),width<672);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      if(fig==='ebSeedlings'||fig==='ebStomata'){
+        const svg=page.locator('#qf > figure svg').first();
+        const labels=await svg.locator('text').evaluateAll(ns=>ns.map(n=>{
+          const r=n.getBoundingClientRect(),s=n.ownerSVGElement.getBoundingClientRect(),m=n.getScreenCTM();
+          return {text:n.textContent,size:parseFloat(getComputedStyle(n).fontSize)*Math.hypot(m.a,m.b),
+            inside:r.left>=s.left-.5&&r.right<=s.right+.5&&r.top>=s.top-.5&&r.bottom<=s.bottom+.5};
+        }));
+        assert.ok(labels.every(l=>l.size>=14),JSON.stringify(labels));
+        assert.ok(labels.every(l=>l.inside),'Graph labels must remain within their frame');
+        assert.equal(await svg.locator('tspan').count(),2,'Category labels wrap instead of shrinking');
+        assert.ok(labels.some(l=>l.text==='Bars show ± 2 standard deviations'));
+        if(width<672){
+          const graph=await svg.boundingBox(),cap=await caption.boundingBox();
+          assert.ok(cap.y>=graph.y+graph.height,'Caption must follow the graph');
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page overflow');
+      }
       if(fig==='ebStomata'){
         const label=await page.locator('#qf > figure svg').first().getAttribute('aria-label');
         assert.match(label,/Upper surface: 40, range 28 to 52/);
@@ -34,7 +51,7 @@ try {
         const svg=page.locator('#qf > figure svg').first();
         const label=svg.locator('text').filter({hasText:'r ='});
         assert.equal(await label.count(),1);
-        assert.equal(await label.evaluate(e=>getComputedStyle(e).fontSize),width===320?'18px':'12px');
+        assert.equal(await label.evaluate(e=>getComputedStyle(e).fontSize),width<672?'18px':'12px');
         const box=await label.boundingBox(), bounds=await svg.boundingBox();
         assert.ok(box.x>=bounds.x&&box.y>=bounds.y&&box.x+box.width<=bounds.x+bounds.width&&box.y+box.height<=bounds.y+bounds.height);
         for(const point of await svg.locator('circle').all()){
