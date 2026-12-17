@@ -16,7 +16,7 @@ Priority reflects the examined units first, together with specific high-value tr
 
 | Requirements | Rows | Verified | Taught | Practised | Represented | Gap | Review | Unresolved | Centre-only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [F170](human-biology-curriculum/f170.md) | 226 | 63 | 15 | 13 | 10 | 0 | 50 | 75 | 0 |
+| [F170](human-biology-curriculum/f170.md) | 226 | 63 | 15 | 13 | 10 | 0 | 52 | 73 | 0 |
 | [F171](human-biology-curriculum/f171.md) | 148 | 32 | 38 | 5 | 2 | 0 | 17 | 54 | 0 |
 | [F172](human-biology-curriculum/f172.md) | 67 | 2 | 1 | 1 | 1 | 0 | 16 | 46 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 88 | 5 | 1 | 1 | 1 | 0 | 6 | 68 | 6 |
