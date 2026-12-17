@@ -76,6 +76,20 @@ F173 has the largest group requiring source review. #990 teaches one propagation
 
 On #944 the hosted interactions job reached its 12-minute time limit during the A-level genetic crosses test. On the same commit that test passed locally at 375 and 1280 pixels, including drafts, feedback and returns. The coordinator owns rerunning failed hosted jobs after workflow 50106066200 finishes.
 
+### Course and topic navigation audit · 17 December 2026
+
+Production review with empty saved state, at 1280 px desktop and 390 px including touch emulation. Followed actual unit and topic links and compared destinations, rendered controls and the pending #762 implementation. This is a design recommendation. No learner testing or time-to-task measurement has been conducted.
+
+| Decision | Evidence on the live site | Recommended minimum |
+| --- | --- | --- |
+| Choose a unit | Overview, Units and Find a topic render the same course view. Units and Find move focus to different parts of it. Skills is also listed on the unit pages. | One course home with resume when available, search, examined units and a coursework group. Keep direct links and keyboard focus targets. Remove the separate Units navigation choice and course-level Skills directory. Keep one dictionary entry in the site header. |
+| Learn or practise across a unit | Live F170 and F171 each show nine practice entries alongside their topics. The unit Revise landing page asks students to choose topics again before or alongside starting a mixed set. Quick mix and ordinary unit Revise overlap in content but use different selection rules. | Topics first, then one clearly labelled mixed-revision action. Start or resume the existing unit queue directly. Group Challenge, exam-style and clinical practice under the relevant practice purpose. Reveal mistake review when there are mistakes to revisit. Keep older links and session recovery. |
+| Choose a lesson | F170 Human cells and tissues and F171 Causes and effects of disease each show 17 lesson titles. Each has a second Revise link on every row. On desktop the topic body has 55 links/buttons; on a touch phone there are 38. Counts include the back link and exclude noninteractive icons, search inputs and site navigation. | Use the existing specification headings, one title per lesson and one visible Start or Continue cue. Put applied lessons directly beneath the matching core lesson; keep them visible where they contain required content. One topic-wide revision action remains reachable. Open a specific lesson to choose its individual Revise or Challenge activity. |
+| Bypass a one-lesson menu | The live F175 conception topic leads to one lesson, plus practice and a simulation linked to that lesson. Some pending batches add a second lesson to a currently single-lesson topic. | On selecting a topic with exactly one published lesson, open it directly. Preserve access to topic practice and simulations there, along with the return to the originating unit. Determine this from the lesson data. |
+| Fix a misleading destination | Flashcards on the F170 topic pages open the general F170 card chooser. On the sampled F172–F177 topic pages the same shortcut opens that F170 chooser. | Only offer a shortcut for a relevant deck. Scope F170 to the chosen topic, retain topic-filtered F171 decks and omit the shortcut wherever a matching deck is absent. |
+
+#762 already puts secondary practice behind a disclosure and explains guided sequences. It leaves the repeated lesson-row choices and the intermediate unit Revise page. First test the revised lesson list on **F170 Human cells and tissues** and a single-lesson coursework topic. Amend the Human Biology-specific row convention in the UI standard alongside any agreed implementation. Check fresh and returning students can find the next lesson, revise a named topic, resume a mixed queue, use a relevant flashcard deck and return from a simulation on keyboard and touch. Keep the underlying lesson and practice routes throughout.
+
 ### Next teaching reviews in priority order
 
 | Priority | Owner | Section and review question |
