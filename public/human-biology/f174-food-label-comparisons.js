@@ -13,6 +13,8 @@
     ],
     explain: [
       "A balanced diet supplies energy and a range of nutrients. Dietary reference values help assess intakes in population groups. Energy needs can differ with activity. Age, sex and life stage also matter: growth requires nutrients to build new tissue, and milk production during lactation uses energy and nutrients.",
+      "Different life stages can change the amount of a particular nutrient needed. For example, iron is used to make haemoglobin, so regular menstrual blood loss affects iron requirements. Folate supports rapid cell division during early pregnancy. It does not follow that every reference value increases by the same proportion.",
+      "For some vitamins and minerals the evidence is too limited to set a reference nutrient intake. A safe intake is an amount judged sufficient for almost everyone without an appreciable risk of harm. More is not always better: excess vitamin A can accumulate and cause harm.",
       "First ask what the number represents. An intake intended to meet a group's nutrient needs has a different purpose from a recommended maximum. For salt, UK guidance gives a maximum of 5 g per day for children aged 7–10 and 6 g for adults. These are limits, not amounts someone should aim to eat.",
       "Compare those limits using the starting value: the adult limit is (6 − 5) ÷ 5 × 100 = 20% higher. In the reverse direction the child limit is (6 − 5) ÷ 6 × 100, about 17% lower. The difference is 1 g in both directions."
     ],
