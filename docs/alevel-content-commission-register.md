@@ -8,8 +8,9 @@ reviewed. Keep unfinished objectives visible until inspected.
 
 ## Production and practical access checkpoint · 17 December 2026
 
-Baseline for this checkpoint: main `b4edda51`. The eight-topic programme is
-active. Use this release record alongside the earlier objective entries.
+Baseline for this checkpoint: main `b4edda51`. The review sampled teaching
+and assessment across all eight topics. Use this release record alongside the
+earlier objective entries and the open priorities below.
 
 | Work | Release and representative evidence |
 | --- | --- |
@@ -41,6 +42,11 @@ active. Use this release record alongside the earlier objective entries.
 | RP3 means and spread | #894 merged as `a103d24a` after all 14 checks passed. The live simulation accepted the interpretation of the opposite-sign means, rejected the inference about an individual cylinder, and retained the checked response after reload. The graph and accessible table agreed at both widths. |
 | RP1 and RP12 workbook entrances | #893 merged as `946254a2` after all 14 checks passed. Direct entry, keyboard self-review, bookmark reload and return links worked live at both widths. The practicals retain their earlier in-page questions under Worked practice. |
 | Muscle fibre evidence | #890 merged as `a8f5b2ba` after all 14 checks passed. Live Learn explained that both fibre types use phosphocreatine. At both widths, all seven sections of the new assignment opened their model reviews by keyboard. The checked examples included the force loss and the percentage calculation. The return link opened fibre types Learn. |
+| ATP and second-messenger workbook entrances | #899 merged as `34a86dea` and #896 as `daf73f82` after 14 checks each. Live checks at 320/1280 CSS pixels verified the kidney workbook distinction between the ATP-driven pump and the co-transporter, and the three liver-cell signalling reviews. Both assignments returned to their respective Learn lessons. Scoped axe checks passed. |
+| Axon propagation | #897 merged as `44795d25` after 15 checks passed. Live checks at 320/1280 CSS pixels verified both answer parts, the explanation of local current and the refractory region, and checked-answer return from Learn. Setup questions were skipped in the test session. These three lesson changes deployed together in Cloudflare build `d465e301-3b98-4a9f-9149-bf310b5027b5`. |
+| Practical Challenge access from Topic 6 | #900 merged as `a916b099` after 14 checks passed. Cloudflare build `e9e8cc97-cc62-45bb-bd91-2c590474dede` succeeded. RP10 movement evidence and both RP11 activities open from Topic 6. Keyboard entry, previous bookmarks, return to Learn, and the retained RP11 draft and checked feedback were verified at 320/1280 CSS pixels. |
+| Succession and conservation | #901 merged as `a97541c2` after 14 checks passed. Cloudflare build `314a2ffb-d562-4ef2-be5f-ed20d7de74d7` succeeded. Both live worked examples and take-home messages passed at 320/1280 CSS pixels, including incorrect and corrected succession responses. The revised text describes conditional woodland development and competition for light. |
+| Practical Challenge access from Topics 3–5 | #905 merged as `4e845b5f` after 14 checks passed. Cloudflare build `a20fc160-cb4a-4dfa-9308-02164704eda4` succeeded. At 320/1280 CSS pixels, the five RP5–RP9 routes opened the intended evidence tasks, kept earlier bookmarks and returned to Learn. RP7 and RP8 Revise drafts survived route changes, and RP8 and RP9 correct numeric feedback survived reload. Topic-card entry and Learn return also passed with touch emulation at 390 CSS pixels for RP5–RP11. |
 
 **Baseline practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
 to RP12 against production at 390 CSS pixels. All 36 URLs returned their
@@ -66,16 +72,16 @@ practical competence were not measured.
 | Remaining decision | Evidence and current action |
 | --- | --- |
 | Practical assignment suitability · Refine access first | Standalone book-work is available from RP1, RP5, RP6 and RP12. RP11 calls its in-page activity Worked practice. The earlier 390 CSS-pixel scan found on-screen response fields in the other practical activities examined. Audit their purpose and depth before changing labels or proposing assignments. |
-| Topic 6 evidence · Extend selectively | #870 and #890 are verified in production as above. The muscle model Challenge still covers ATP, calcium, sarcomeres and neuromuscular reasoning. #896 connects second-messenger Learn to existing liver-cell evidence, and #897 corrects the local-current explanation of axon propagation. Check those final-head gates and live journeys before recording them as deployed. [AQA 3.6.3](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only) · [OpenStax fibre types](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers) |
+| Topic 6 evidence · Extend selectively | #870 and #890 are verified in production as above. The muscle model Challenge still covers ATP, calcium, sarcomeres and neuromuscular reasoning. #896 connects second-messenger Learn to existing liver-cell evidence, and #897 corrects the local-current explanation of axon propagation. Both changes are verified in production as above. [AQA 3.6.3](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only) · [OpenStax fibre types](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers) |
 | Topic 8 regulation and genome · Investigate | The combined #891/#892 live check confirmed access to the existing transcription-factor tasks and the same-DNA workbook. Independent evidence about splicing and compact-genome comparisons remains unverified. Preserve #280's existing scope and the released stem-cell, cancer, probe and fingerprint work. |
-| Topic-to-practical access · Refine | Live Topic 6 links to RP10 and RP11 show Challenge development notices at 320 and 1280 CSS pixels. The maintained practicals already offer RP10 movement-evidence Apply and RP11 calibration design and unfamiliar data. Reuse those activities, retaining earlier lesson and simulation addresses and RP11 saved-work returns. A 320 CSS-pixel scan also identified possible equivalent gaps for RP5, RP8 and RP9. Inspect those individually and preserve distinct theory where it serves a separate objective. |
+| Topic-to-practical access · Delivered | Topic entrances for RP5–RP11 now open the maintained practical Challenge tasks. The production checks above cover earlier bookmarks, return routes and representative draft and checked responses. Preserve those journeys and the separate theory, simulations and Independent Practice. |
 
 ## Open decisions by priority · 17 December 2026
 
 1. **P1 · Recombinant experimental evidence, §3.8.4.1.** Keep the published gene-technology corrections and the distinct screening and fingerprint work. The candidate Learn, Challenge and assignment in held #280 still need current-base reconciliation and review before release.
 2. **Investigate before assigning P2 · Evidence transfer and book-work.** Existing ecology, microscopy and RP11 tasks cover substantial parts of these objectives. Retain the verified microscopy Challenge and paper-drawing self-review. Check whether independent work spans habitats and succession and distinct calibration contexts before writing extra tasks. Completion time and accessibility with a live screen reader remain unmeasured.
-3. **P4 · Route alignment.** Connect existing practical evidence to the matching topic Challenge where a development notice currently intervenes. Prioritise RP10/11, then RP5/8/9. Maintain the theory and practical return paths, working simulator links and distinct Independent Practice.
-4. **Corrections and releases.** #896, #897 and #899–#901 are candidates pending final-head checks. Record exact production evidence after release. The revision to succession is a scientific clarification within existing Learn, alongside the retained population and transect assessment.
+3. **P4 · Route alignment delivered.** #900 and #905 connect RP5–RP11 to the existing practical Challenge tasks. Maintain the theory and practical return paths, working simulator links and distinct Independent Practice.
+4. **Verified corrections.** The changes to ATP, axon propagation, second-messenger access and succession are live. The succession correction is a scientific clarification within Learn, alongside the retained population and transect assessment.
 
 ## Current course route and assignment inventory · 17 December 2026
 
@@ -146,6 +152,13 @@ overflow. A Learn or Challenge page linked to a workbook for 55 catalogue
 rows. These counts measure catalogue access. The learning-objective register
 below records which teaching and assessment have been reviewed in depth.
 
+**Production recheck after #905.** All 143 Learn, 143 Revise and 62
+advertised Challenge entrances opened at 320 CSS pixels. The Challenge count
+rose from 57 after #900 to 62 by reusing RP5–RP9 evidence tasks. The scan found
+no development notice or page-wide horizontal overflow on the counted
+entrances with external fonts disabled. The targeted practical trials used
+normal font loading at 320 and 1280 CSS pixels. Both sets of checks used
+viewport emulation and bypassed the execution proxy certificate error.
 
 **Microscopy, §3.2.1.3.** #867 verified microscopy resolution, fractionation
 recovery and the distinct fractionation workbook. The seven-task Microscopy
