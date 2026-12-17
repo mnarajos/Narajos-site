@@ -3991,6 +3991,25 @@ Fixed white-letter/dark-badge contrast16.03:1 in all32 placements. Generated16 g
 
 
 
+### GCSE assessed electron choices — narrow-layout readability
+
+Canonical source: `public/gcse/dotx.js` drawings, reused by `public/gcse/index.html` diagram-choice wrapper. **Updated and verified locally**; delivery commit accompanies this entry, hosted checks/production pending. Same sources/options counted once, not once per width.
+
+| Authored question contexts | Instructional purpose | Finding / change |
+| --- | --- | --- |
+| c1/shells indices8–11: Na, Cl, O, Ca | Select the neutral atom with the correct occupied shells. | P1 small symbols; one narrow column/two desktop columns. |
+| c2/ionic indices7–9: Na⁺, Cl⁻, Mg²⁺ | Distinguish ion charge, brackets and occupied shells. | P1 phone Cl symbol9.882px/charge10.642px →19.323/20.810px in sampled choice. |
+| c2/ionic2 indices6–8: O²⁻, NaCl, MgO | Identify outer-shell ions and ionic pairs; read the stated model convention. | Same local layout repair, not electron-model change. |
+| c2/covalent2 indices2–7: H₂O, NH₃, CH₄, HCl, Cl₂, O₂ | Compare shared/lone pairs and distinguish deliberate distractors. | Same repair makes dot/cross marks and symbols readable. |
+
+Sixteen authored questions share the new `electron-choices` class only when every drawing is atom/ionic/cov. Two atomic-model questions retain existing layout. No new labels/cues, no changes to answer positions, alternatives, counts, shells, charges, SVGs, explanations, feedback or handlers; source isolation confirms only CSS/class gating differs. Keep existing larger feedback and particle-animation work. No competing current open GCSE index/dotx edits in renewed overlap scan.
+
+Verification: new `node scripts/check-gcse-electron-choice-readability.mjs` passes128 original-question fixture placements (16 ×320/390/768/1280 ×themes), displayed text≥14px, text/SVG bounds, columns, accessible descriptions, keyboard correct feedback and reflow; also16 unaffected atomic-model control placements. Retained ion-choice descriptions, covalent descriptions, GCSE selection and site checks pass (91 pages,27 inline scripts,637 links); diff check passes. Twelve **normal**, non-injected journeys (shells/ionic/covalent2 ×320/1280 ×themes) pass draft/checked teaching returns; preliminary tap-pair matching exercised through real keyboard controls/auto-check. These are separate from fixture counts.
+
+Inspected before/after phone choices, all six covalent phone diagrams, desktop ammonia, atomic/ionic normal states and ionic pair. Native light water at actual200%(ratio2,width590) and400%(ratio4,width295): one column, root scroll/client582/582 then291/291; upper/lower figure via vertical scrolling, visible focus, keyboard correct feedback, restored100%. Four representative Cl⁻/methane contrast placements: essential minimum7.304:1 light/8.023:1 dark, meeting text4.5 andgraphics3. Initial scratch contrast parser misread normalized `color(srgb ...)` as255-basedRGB; corrected and reran, no source contrast defect found. Methane achromatopsia/deuteranopia/protanopia/tritanopia captures each inspected; dots/crosses remain distinguishable by shape.
+
+Tradeoff: one-column phone choices require more vertical scrolling; this preserves legibility rather than shrinking assessed evidence. No manual screen-reader/physical-device or all-question native-zoom claim. Wider source/current-placement census incomplete; other consumers retain prior findings. GIF **No** for assessed static electron configurations: animating distractors would change the assessment; a separate transfer-mechanism teaching sequence needs its own review. Evidence/checkpoint details in cumulative audit on `audit/diagram-main-reconciliation`; no historical audit stack required to deliver this scoped fix.
+
 ### HIV identification label clearance — current-main local candidate
 
 Canonical `FIGS.hivFig` in public/alevel/index.html, one authored assessment `/alevel/#lesson-a2-hiv`. Purpose: identify attachment proteins, lipid envelope, capsid, RNA and reverse transcriptase by following distinct pointers; cell wall remains an unused distractor. **Deferred — final verification/release**, locally rendered improvement saved separately; original P1: filled reverse-transcriptase/capsid labels obscure particle boundary and make internal endpoints difficult to follow on phone. Existing palette fix#886 retained.

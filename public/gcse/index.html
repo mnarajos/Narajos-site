@@ -402,6 +402,11 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 .cssym{display:block;width:min(260px,75%);height:auto;margin:.4rem auto;color:var(--ink)}
 .dcopts .opt{min-height:120px;justify-content:center}.dcopts.wide{grid-template-columns:1fr}.dcopts.wide .dcsvg{max-height:130px}
 
+/* Keep electron choices readable without scaling them to viewport height. */
+.gopts.dcopts.electron-choices{grid-template-columns:1fr}
+.gopts.dcopts.electron-choices .dcsvg{max-height:220px}
+@media (min-width:700px){.gopts.dcopts.electron-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* dot and cross builder */
 .mixf fieldset{border:0;padding:0;margin:0 0 1rem}.mixf legend{font-weight:700;margin-bottom:.4rem}.mixt{display:flex;gap:.5rem;align-items:center;padding:.45rem .2rem;font-size:1.05rem}.mixt input{width:1.3rem;height:1.3rem}
 .hintic.wait{opacity:.45;cursor:default;position:relative}
@@ -7046,7 +7051,7 @@ function showQ(){
   var ord=q.graphs||q.dc?shuffle(q.opts.map(function(_,i){return i;})):optOrder(q.opts,q.fixed);
   body=(q.t==="multi"?'<p class="hint">Select '+q.n+'.</p>':'')+ord.map(function(oi){
    return '<label class="opt" data-i="'+oi+'"><input type="'+type+'" name="a" value="'+oi+'"><span class="otext">'+(q.graphs?gSvg(q,oi):q.dc?dcOptSvg(q,oi):fmt(q.opts[oi]))+'</span><span class="mark"></span></label>';}).join("");
-  if(q.graphs||q.dc)body='<div class="gopts'+(q.dc?' dcopts'+(q.dc[0].k==="ionic"?' wide':''):'')+'">'+body+'</div>';
+  if(q.graphs||q.dc)body='<div class="gopts'+(q.dc?' dcopts'+(q.dc[0].k==="ionic"?' wide':'')+(q.dc.every(function(sp){return ["atom","ionic","cov"].indexOf(sp.k)!==-1;})?' electron-choices':''):'')+'">'+body+'</div>';
  }else if(q.t==="num"){
   body='<label class="numlab" for="numin">Your answer</label><div class="numrow"><input id="numin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"'+(q.unit?' aria-describedby="numunit"':'')+'>'+(q.unit?'<span class="unit" id="numunit">'+esc(q.unit)+'</span>':'')+'</div><p class="hint">'+(q.unit?'Numbers only – units are optional.':'Type a number.')+'</p>';
  }else if(q.t==="order"){
