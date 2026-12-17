@@ -81,6 +81,11 @@ assert.match(speedPairs.decoys[0],/action potentials are regenerated along the w
 const quickSpeed=question(speed,'Why does myelination increase the speed?');
 assert.match(quickSpeed.opts[quickSpeed.a],/action potentials are regenerated at nodes.*local current/i);
 assert.match(quickSpeed.why,/local current spreads beneath myelin/i);
+const propagation=question(speed,'A question asks: “Explain why action potentials travel in one direction along an axon.” (2 marks) Which answer would score more marks?');
+assert.match(propagation.cards[propagation.a],/inactivated.*local current can spread in both directions/i);
+const myelinComparison=question(speed,'Explain why impulses travel faster along a myelinated axon than along a non-myelinated axon of the same diameter.');
+assert.match(myelinComparison.marks.join(' '),/current spreads beneath the myelin and depolarises the next node to threshold/i);
+assert.doesNotMatch(myelinComparison.marks.join(' '),/depolarisation cannot happen/i);
 for(const text of ['In multiple sclerosis, myelin is damaged. A patient’s reflexes are tested. What would you expect?','Same idea, new context: in multiple sclerosis, myelin is damaged. What happens to impulses in the affected neurones?']){
  const q=question(speed,text);assert.equal(q.a,0);assert.match(q.why,/may|can/i);assert.match(q.why,/slow/i);
 }
@@ -180,6 +185,18 @@ try {
    await page.goto(`${base}/alevel/#catchup-a6-heartrate`);
    assert.match(await page.locator('main').innerText(),/ventricles contract from the apex upwards/);
    assert.doesNotMatch(await page.locator('main').innerText(),/base \(apex\)/);
+   await seek(page,'speed',propagation.q);
+   const forward=await select(page,propagation.opts[propagation.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,propagation.opts2[propagation.a2]);
+   await page.locator('#act').press('Enter');
+   const propagationFeedback=page.locator('#fb.good');
+   await propagationFeedback.waitFor();
+   assert.match(await propagationFeedback.innerText(),/current can spread both ahead of and behind.*have not recovered/i);
+   await reflows(page);
+   await detourAndReturn(page,forward,await propagationFeedback.innerText(),false);
+   await page.screenshot({path:`/tmp/narajos-a6-propagation-${width}.png`});
    await seek(page,'fibres',fibrePrompt);
    await select(page,fibreComparison.opts[1]);await page.locator('#act').press('Enter');
    await page.locator('#p2').waitFor({state:'visible'});
