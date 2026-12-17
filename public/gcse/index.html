@@ -4221,7 +4221,13 @@ FIGS.ammeterLoop=function(){return svg("0 0 320 190","A single-loop series circu
 // The sampled points follow distance = time²; draw that smooth curve so a tangent exists.
 FIGS.dtCurve=function(){return lineChart({label:"Distance–time graph. The line is a curve that gets steeper as time goes on. A point on the curve at 4 seconds is marked.",
   pts:[[0,0],[1,1],[2,4],[3,9],[4,16],[5,25],[6,36]],x0:0,x1:6,xs:1,xm:1,xd:0,y0:0,y1:40,ys:10,ym:5,xt:"Time (s)",yt:"Distance (m)",marks:[[4,"t = 4 s"]],nojoin:false}).replace(/<polyline class="f-line" points="[^"]*"\/>/,'<path class="f-line" d="M52 204Q189 204 326 33"/>');};
-FIGS.gasCurve=function(){return lineChart({label:"Graph of the volume of gas made against time. The curve rises steeply at first, gets less steep, and levels off at 60 cubic centimetres from 3 minutes onwards.",
+// Both GCSE gas-volume assessments use the same narrow scale layout, with different time units.
+function gasVolumeChart(options){
+ var chart=lineChart({...options,scaleClass:"rate-graph-scale",bottomPadding:12});
+ var caption='<figcaption class="gcse-graph-caption"><span>Horizontal axis: '+esc(options.xt)+'</span><span>Vertical axis: '+esc(options.yt)+'</span></figcaption>';
+ return chart.replace("</svg>","</svg>"+caption);
+}
+FIGS.gasCurve=function(){return gasVolumeChart({label:"Graph of the volume of gas made against time. The curve rises steeply at first, gets less steep, and levels off at 60 cubic centimetres from 3 minutes onwards.",
   pts:[[0,0],[0.5,22],[1,38],[1.5,48],[2,55],[2.5,59],[3,60],[3.5,60],[4,60],[5,60]],x0:0,x1:5,xs:1,xm:0.5,xd:0,y0:0,y1:80,ys:20,ym:10,xt:"Time (minutes)",yt:"Volume of gas (cm³)"});};
 FIGS.twoLineGraph=function(){return lineChart({label:"Line graph of the rate of photosynthesis against light intensity at two carbon dioxide concentrations. At 0.04 percent the rate levels off at 40. At 0.1 percent the rate keeps rising and levels off higher, at 70.",
   series:[{name:"0.1% CO₂",pts:[[0,0],[2,20],[4,40],[6,60],[8,70],[10,70]]},{name:"0.04% CO₂",pts:[[0,0],[2,20],[4,35],[6,40],[8,40],[10,40]]}],x0:0,x1:10,xs:2,xm:1,xd:0,y0:0,y1:80,ys:20,ym:10,xt:"Light intensity (arbitrary units)",yt:"Rate of photosynthesis"});};
@@ -4257,8 +4263,8 @@ FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The react
   '<line class="f-zero" x1="120" y1="100" x2="315" y2="100"/>'+
   '<line class="f-thin" x1="180" y1="98" x2="180" y2="36"/><path class="f-ink" d="M175 44l5-8 5 8"/><text class="f-txt" x="188" y="74">A</text>'+
   '<line class="f-thin" x1="290" y1="102" x2="290" y2="156"/><path class="f-ink" d="M285 148l5 8 5-8"/><text class="f-txt" x="298" y="134">B</text>');};
-FIGS.rateGraph=function(){return lineChart({scaleClass:"rate-graph-scale",bottomPadding:12,label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
-  pts:[[0,0],[20,30],[40,48],[60,57],[80,60],[100,60]],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replace("</svg>",'</svg><figcaption class="gcse-graph-caption"><span>Horizontal axis: Time (s)</span><span>Vertical axis: Volume of gas (cm³)</span></figcaption>');};
+FIGS.rateGraph=function(){return gasVolumeChart({label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
+  pts:[[0,0],[20,30],[40,48],[60,57],[80,60],[100,60]],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"});};
 FIGS.rateTwo=function(){return lineChart({label:"Line graph of volume of gas against time for two experiments. Experiment 1 rises steeply and levels off at 60 cubic centimetres after 40 seconds. Experiment 2 rises less steeply and reaches 60 cubic centimetres after 100 seconds.",
   series:[{name:"Experiment 1",li:2,pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",li:2,labelDy:20,pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replaceAll('style="font-size:13px"','style="font-size:15px"');};
 FIGS.rfFig=function(){return svg("-12 0 312 240","A chromatogram. The solvent front is 10 centimetres above the start line. One spot is 6 centimetres above the start line.",

@@ -7,14 +7,14 @@ const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bi
 const browser=await chromium.launch(systemChromium?{executablePath:'/usr/bin/chromium'}:{});
 try{for(const width of [295,320,390,768,1280])for(const colorScheme of ['light','dark']){
 const p=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});await p.addInitScript(()=>window.name='kstest');await p.goto(base+'/gcse/');
-const count=await p.evaluate(()=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='rateGraph')found.push([t,c,q])})));found.length`));assert.equal(count,5);
+const count=await p.evaluate(()=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='rateGraph'||q.fig==='gasCurve')found.push([t,c,q])})));found.length`));assert.equal(count,7);
 for(let i=0;i<count;i++){
-const q=await p.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='rateGraph')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
-const caption=p.locator('.gcse-graph-caption');assert.equal(await caption.isVisible(),width<=390);assert.deepEqual(await caption.locator('span').allTextContents(),['Horizontal axis: Time (s)','Vertical axis: Volume of gas (cm³)']);
+const q=await p.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='rateGraph'||q.fig==='gasCurve')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
+const caption=p.locator('.gcse-graph-caption');assert.equal(await caption.isVisible(),width<=390);assert.deepEqual(await caption.locator('span').allTextContents(),[q.fig==='gasCurve'?'Horizontal axis: Time (minutes)':'Horizontal axis: Time (s)','Vertical axis: Volume of gas (cm³)']);
 const svg=p.locator('figure.fig svg');await svg.scrollIntoViewIfNeeded();
 const metrics=await svg.evaluate(s=>{const r=s.getBoundingClientRect();return {min:Math.min(...[...s.querySelectorAll('text')].map(t=>parseFloat(getComputedStyle(t).fontSize)*Math.hypot(t.getScreenCTM().a,t.getScreenCTM().b))),inside:[...s.querySelectorAll('text')].filter(t=>t.getClientRects().length).every(t=>{const b=t.getBoundingClientRect();return b.left>=r.left-.5&&b.right<=r.right+.5&&b.top>=r.top-.5&&b.bottom<=r.bottom+.5}),reflow:document.documentElement.scrollWidth<=innerWidth+2}});assert.ok(metrics.inside&&metrics.reflow,JSON.stringify({width,colorScheme,i,...metrics}));
 const scale=svg.locator('.rate-graph-scale text');
-assert.equal(await scale.count(),14);
+assert.equal(await scale.count(),q.fig==='gasCurve'?11:14);
 assert.ok(await scale.evaluateAll(labels=>labels.every(t=>parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().a>=14)), 'Readable numerical scales');
 if(width<=390){const readable=await caption.evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('span')].every(s=>{const b=s.getBoundingClientRect();return parseFloat(getComputedStyle(s).fontSize)>=14&&b.left>=r.left-.5&&b.right<=r.right+.5})});assert.ok(readable,'Axis captions readable and inside figure');}
 if(q.t==='tap'){
@@ -28,5 +28,5 @@ const targets=await p.locator('.tapwrap .tgt').evaluateAll(es=>es.map(e=>{const 
 }else if(q.t==='num')await p.locator('#numin').fill(String(q.a));else{await p.locator(`.opt[data-i="${q.a}"]`).focus();await p.keyboard.press('Space');}
 if(await p.locator('#act').isEnabled()){await p.locator('#act').focus();await p.keyboard.press('Enter');}assert.match(await p.locator('#fb').innerText(),/Correct/i);
 }await p.close();}
-console.log('GCSE rate graph: five assessment uses at five widths/two themes, readable scales and narrow captions, unchanged tap alignment and keyboard feedback passed.');
+console.log('GCSE rate graph: seven assessment uses at five widths/two themes, readable scales and narrow captions, unchanged tap alignment and keyboard feedback passed.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
