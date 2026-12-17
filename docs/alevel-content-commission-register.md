@@ -571,6 +571,17 @@ understanding and does not demonstrate hands-on competence.
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | The practical Challenge opens the existing three-task transect sequence on description, evaluation and investigation design. It shares the original standalone activity's question IDs and saved responses. Keep both models and the separate transect assignment. The sun-and-shade Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
 
+**RP1 and RP12 assignment access.** The practical audit at 390 CSS pixels found
+that the original Independent Practice links opened short on-screen questions.
+The maintained book-work was already reachable from Challenge. Both
+practicals now use Independent Practice for the existing standalone assignment
+and Worked practice for the original bookmark and checked activity. RP1
+book-work compares endpoint reciprocals and initial rates, with controls and
+evidence evaluation. RP12 book-work applies field sampling and interpretation
+to a different transect. Both return to the practical, keep all original
+questions and distinguish workbook review from checked online responses.
+Other practical assignments still need an objective and format review.
+
 **RP8 evidence and scope.** The [AQA §3.5.1 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only)
 requires investigation of a named factor affecting dehydrogenase activity in
 chloroplast extracts. The new `challenge-rate`, `challenge-background` and
