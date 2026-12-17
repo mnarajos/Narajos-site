@@ -55,7 +55,14 @@ try{
   assert.deepEqual(await page.locator('main h3.hub-group').allInnerTexts().then(list=>list.map(text=>text.toUpperCase())),['4.1 KEY FEATURES OF MICROBES']);
   assert.equal(await page.locator('main ul.hub-rows').count(),2);
   // A topic in a unit without numbered lessons still uses lesson boxes.
-  await page.goto(app+'#unit/f172/a1');await rows.first().waitFor();assert.equal(await page.locator('main nav[aria-label="Learning routes"]').count(),0);
+  await page.goto(app+'#unit/f172/a1');await lessons.first().waitFor();assert.equal(await page.locator('main nav[aria-label="Learning routes"]').count(),0);
+  const coursework=await page.evaluate(()=>window.KeystoneHumanCatchup.unitList.filter(u=>/^f17[2-7]$/.test(u.id)).flatMap(u=>u.areas.map(a=>[u.id,a.code])));
+  for(const [unit,area] of coursework){
+   await page.goto(app+'#unit/'+unit+'/'+area);await lessons.first().waitFor();
+   assert.equal(await page.locator('main .hub-topic-actions a[href*="cards"]').count(),0,'no examined-unit deck on coursework pages');
+   assert(await lessons.evaluateAll((links,unit)=>links.every(a=>a.hash.startsWith('#catchup/'+unit+'/')),unit));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Human Biology lesson hub: lesson boxes, section headings, icons, topic buttons, the More line and tab icons passed at 320, 390 and 1280 px.');
