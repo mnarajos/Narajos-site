@@ -36,6 +36,11 @@ active. Use this release record alongside the earlier objective entries.
 | Fish and heart book-work | #885 merged as `65f12b86` after all 14 checks passed. Both lessons opened the relevant part of the existing assignments. Keyboard self-review, return links and the heart photograph worked at both widths. |
 | Topics 7–8 genetics evidence | #871 merged as `3809c1dd` after all 14 checks passed. Live checks at both widths covered pedigree explanation, two-carrier probability, negative probe evidence, incomplete profiles and a negative-control band. Checked response and written drafts survived reload. |
 | Phloem tracer and pressure | #887 merged as `dd5dc613` after all 15 checks passed. Live checks at both widths covered all five restored aphid tracer bookmarks, the 10 cm h⁻¹ calculation, reload and the distinction between pressure near the cut and a measured source-to-sink difference. |
+| Topic 6 neural signalling, glucose and ADH | #870 merged as `9cd882f6` after all 14 final-head checks passed. Live checks at both widths covered the neural bypass explanation, glucose written review, ADH draft reload and checked return from Learn. The post-merge Hint job exposed a clock-test failure. #898 addresses that test separately. |
+| Topic 8 transcription and protein evidence | #891 merged as `60906385` and #892 as `86cf7b77`, with 15 and 14 checks respectively. Live at both widths, the existing transcription-factor tasks opened from Challenge, with checked feedback, written review and draft reload. The UAA rendering and the existing same-DNA workbook review and return also passed. |
+| RP3 means and spread | #894 merged as `a103d24a` after all 14 checks passed. The live simulation accepted the interpretation of the opposite-sign means, rejected the inference about an individual cylinder, and retained the checked response after reload. The graph and accessible table agreed at both widths. |
+| RP1 and RP12 workbook entrances | #893 merged as `946254a2` after all 14 checks passed. Direct entry, keyboard self-review, bookmark reload and return links worked live at both widths. The practicals retain their earlier in-page questions under Worked practice. |
+| Muscle fibre evidence | #890 merged as `a8f5b2ba` after all 14 checks passed. Live Learn explained that both fibre types use phosphocreatine. At both widths, all seven sections of the new assignment opened their model reviews by keyboard. The checked examples included the force loss and the percentage calculation. The return link opened fibre types Learn. |
 
 **Baseline practical access scan.** Opened Learn, Revise and Challenge entrances for RP1
 to RP12 against production at 390 CSS pixels. All 36 URLs returned their
@@ -60,10 +65,10 @@ practical competence were not measured.
 
 | Remaining decision | Evidence and current action |
 | --- | --- |
-| Practical assignment suitability · Refine access first | Live 390 CSS-pixel scan found standalone book-work at RP5 and RP6 and a labelled Worked practice entrance at RP11. Nine remaining Independent Practice links opened activities with on-screen response fields. #893 links RP1 and RP12 directly to book-work already reachable through Challenge. Its local tests passed and release is pending. Audit the purpose and depth of the other interactive tasks before changing labels or proposing assignments. |
-| Topic 6 evidence · Integrate and verify | #870 expands neural signalling, glucose and ADH reasoning using maintained pathways and response records. #890 corrects the phosphocreatine distinction and adds an assignment comparing force loss, mitochondrial density and phosphocreatine use with simulated data. Both remain release candidates. The existing muscle model Challenge stays available for ATP, calcium, sarcomere and neuromuscular reasoning. [AQA 3.6.3](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only) · [OpenStax fibre types](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers) |
-| Topic 8 regulation and genome · Refine and investigate | #872 and #884 are live. #891 connects transcription-factor Challenge to its existing Exam Skills tasks. #892 separates the stop codon from the predicted amino-acid sequence and connects the existing book-work on different proteins from the same DNA. Both await CI. Run the combined access check after integration. Independent evidence about splicing and compact-genome comparisons has yet to be established. Preserve #280's existing scope and the released stem-cell, cancer, probe and fingerprint work. |
-| RP3 spread · Correct | #894 clarifies that the means bracket estimated zero change and that the standard-deviation bars describe variability. The focused and full practical browser checks passed locally. Release is pending. |
+| Practical assignment suitability · Refine access first | Standalone book-work is available from RP1, RP5, RP6 and RP12. RP11 calls its in-page activity Worked practice. The earlier 390 CSS-pixel scan found on-screen response fields in the other practical activities examined. Audit their purpose and depth before changing labels or proposing assignments. |
+| Topic 6 evidence · Extend selectively | #870 and #890 are verified in production as above. The muscle model Challenge still covers ATP, calcium, sarcomeres and neuromuscular reasoning. #896 connects second-messenger Learn to existing liver-cell evidence, and #897 corrects the local-current explanation of axon propagation. Check those final-head gates and live journeys before recording them as deployed. [AQA 3.6.3](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only) · [OpenStax fibre types](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers) |
+| Topic 8 regulation and genome · Investigate | The combined #891/#892 live check confirmed access to the existing transcription-factor tasks and the same-DNA workbook. Independent evidence about splicing and compact-genome comparisons remains unverified. Preserve #280's existing scope and the released stem-cell, cancer, probe and fingerprint work. |
+| Topic-to-practical access · Refine | Live Topic 6 links to RP10 and RP11 show Challenge development notices at 320 and 1280 CSS pixels. The maintained practicals already offer RP10 movement-evidence Apply and RP11 calibration design and unfamiliar data. Reuse those activities, retaining earlier lesson and simulation addresses and RP11 saved-work returns. A 320 CSS-pixel scan also identified possible equivalent gaps for RP5, RP8 and RP9. Inspect those individually and preserve distinct theory where it serves a separate objective. |
 
 ## Current course route and assignment inventory · 17 December 2026
 
@@ -126,6 +131,13 @@ the three additional Topic 6 entrances to the existing muscle model. The scan
 included the model URL and found no development notice or page-wide overflow
 on those advertised routes. These are entry checks. The practical release
 record above covers RP8 and the separate RP1, RP9 and RP10 follow-up.
+
+**Recheck at `946254a2`.** All 143 Learn, 143 Revise and 55 advertised
+Challenge entrances rendered in Chromium at 320 CSS pixels. There were no
+development notices on the counted entrances and no observed page-wide
+overflow. A Learn or Challenge page linked to a workbook for 55 catalogue
+rows. These counts measure catalogue access. The learning-objective register
+below records which teaching and assessment have been reviewed in depth.
 
 | Scope | Reviewed provision and decision |
 | --- | --- |
