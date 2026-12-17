@@ -712,6 +712,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/polymer-specificity/learning.js"></script>
 <script src="/alevel/fractionation-evidence/learning.js"></script>
 <script src="/alevel/microscopy-evidence/learning.js"></script>
+<script src="/alevel/lesson-challenges/engine.js"></script>
+<script src="/alevel/lesson-challenges/topic1.js"></script>
 <script src="/alevel/lipid-evidence/learning.js"></script>
 <script src="/alevel/haemoglobin-evidence/learning.js"></script>
 <script src="/alevel/adh-evidence/learning.js"></script>
@@ -7138,6 +7140,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
+ if(window.ALevelLessonChallenges&&window.ALevelLessonChallenges.has(t,c.id))return true;
  if(t==="a1"&&c.id==="water")return true;
  if(t==="a6"&&(c.id==="pacinian"||c.id==="hrcontrol"))return true;
  if(t==="a8"&&["stemcells","cancer","transfac","epigen","rnai"].includes(c.id))return true;
@@ -8765,6 +8768,13 @@ function showLipidEvidence(params,focus){
  var host=$("#lipid-evidence");leaveOsmosisPilot=window.ALevelLipidEvidence.mount(host,{task:params.get("task")});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
+function showLessonChallenge(t,id,params,focus){
+ L=null;window._tc=t;
+ var c=DATA[t].byId[id],revise="#lesson-"+t+"-"+id,returning=suspendedA1Lesson&&"#"+suspendedA1Lesson.lesson===revise;
+ render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1 id="lesson-challenge-heading">'+esc(c.title)+'</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="'+revise+'">Return to your question</a></p>':'')+'<div id="lesson-challenge-pilot"></div>',focus);
+ var host=$("#lesson-challenge-pilot");leaveOsmosisPilot=window.ALevelLessonChallenges.mount(host,{t:t,id:id,task:params.get("task"),learnHref:subtopicHasLearn(t,c)?topicLearnHref(t,c):null});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
 function showMicroscopyEvidence(params,focus){
  L=null;window._tc="a2";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a2-micro";
@@ -8879,6 +8889,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isHaemoglobinConcept(lesson.t,lesson.c)&&/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash))return true;
  if(lesson.t==="a3"&&lesson.c.id==="absorption"&&/^challenge-a3-absorption(?:\?|$)/.test(hash))return true;
  if(lesson.t==="a2"&&lesson.c.id==="micro"&&/^challenge-a2-micro(?:\?|$)/.test(hash))return true;
+ if(window.ALevelLessonChallenges&&window.ALevelLessonChallenges.has(lesson.t,lesson.c.id)&&new RegExp('^challenge-'+lesson.t+'-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isFractionationConcept(lesson.t,lesson.c)&&/^challenge-a2-fract(?:\?|$)/.test(hash))return true;
  if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8924,6 +8935,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a8-cancer'&&/^challenge-a8-cancer(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a3-absorption'&&/^challenge-a3-absorption(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-micro'&&/^challenge-a2-micro(?:\?|$)/.test(hash))return true;
+ if(/^lesson-a[1-8]-[a-z0-9]+$/.test(saved.lesson)&&window.ALevelLessonChallenges&&window.ALevelLessonChallenges.has(saved.lesson.slice(7,9),saved.lesson.slice(10))&&new RegExp('^challenge-'+saved.lesson.slice(7)+'(?:\\?|$)').test(hash))return true;
  if(saved.lesson==='lesson-a2-fract'&&(/^(?:challenge-a2-fract)(?:\?|$)/.test(hash)||/^catchup-a2-fract\?from-fractionation=challenge-[a-z-]+$/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-[a-z]+$/.test(hash)))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
@@ -9105,6 +9117,7 @@ function route(focus){
  if((m=/^nutrient-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h)))return showNutrientCycles(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a5-(chemios|oxphos|lightdep|calvin)(?:\?(.*))?$/.exec(h)))return showEnergyChallenge(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^energy-practice(?:\?(.*))?$/.exec(h)))return showEnergyPractice(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-(a[1-8])-([a-z0-9]+)(?:\?(.*))?$/.exec(h))&&window.ALevelLessonChallenges&&window.ALevelLessonChallenges.has(m[1],m[2])&&DATA[m[1]]?.byId[m[2]])return showLessonChallenge(m[1],m[2],new URLSearchParams(m[3]||''),focus);
  if(!nextPractical&&(m=/^(challenge|learn)-(a[1-8])-([a-z0-9]+)$/.exec(h))&&DATA[m[2]]?.byId[m[3]]){
   var subtopic=DATA[m[2]].byId[m[3]];
   if(m[1]==="learn"&&subtopicHasLearn(m[2],subtopic))return showCatchup(m[2],subtopic,null,focus);
