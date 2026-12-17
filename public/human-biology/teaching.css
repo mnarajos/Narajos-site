@@ -138,6 +138,13 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
   min-height: 44px;
   padding-block: .6rem;
 }
+.hb-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: .5rem .75rem;
+  margin: .7rem 0;
+}
+.hb-photo-grid .hb-teach-photo { margin: 0; }
 .hb-teach-photo img {
   display: block;
   max-inline-size: min(100%, 40rem);

@@ -42,7 +42,7 @@ const callouts = {
   "gas-syringe": [[513, 95], [34, 72], [276, 57]],
   "iv-circuit": [[548, 112, "bare"], [300, 316, "bare"], [300, 124, "bare"]],
   electrolysis: [[154, 119], [460, 121], [326, 309]],
-  leaf: [[128, 64], [421, 177], [301, 332], [500, 54]],
+  leaf: [[128, 64], [421, 177], [420, 420, null, [320, 330]], [500, 54]],
   phloem: [[81, 190], [498, 161], [277, 233], [540, 309]],
   nephron: [[70, 55], [254, 50], [345, 52], [553, 268]],
   "sarcomere-long": [[97, 44], [67, 275], [329, 85]],
@@ -59,24 +59,28 @@ function svgElement(name, attributes) {
 function draw(state, marks = [], tools = {}) {
   const figure = el("figure", "", "dp-figure");
   const stage = el("div", "", "dp-stage");
+  // Keep the 44px pore callout below the leaf without covering the tissue.
+  const height = state[0] === "leaf" ? 480 : 360;
   const image = el("img");
   image.src = "/assets/practice-diagrams/" + state[0] + ".svg";
   image.alt = state[3];
   image.loading = "lazy";
   image.width = 600;
-  image.height = 360;
+  image.height = height;
   stage.append(image);
-  const leaders = svgElement("svg", { viewBox: "0 0 600 360", "aria-hidden": "true", class: "dp-leaders" });
+  const leaders = svgElement("svg", { viewBox: "0 0 600 " + height, "aria-hidden": "true", class: "dp-leaders" });
   stage.append(leaders);
   for (const [key, part, node] of marks) {
     // Parts are keyed A, B, C… or, where letters would clash with circuit symbols, 1, 2, 3….
-    const [x, preferredY, bare] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
-    const y = Math.max(50, Math.min(335, preferredY));
+    const [x, preferredY, bare, bend] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
+    const y = Math.max(50, Math.min(height - 25, preferredY));
     // "bare" markers sit beside their part with no label line, e.g. in circuits, where a line could be mistaken for a wire.
-    if (bare !== "bare") leaders.append(svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
+    if (bare !== "bare") leaders.append(bend
+      ? svgElement("path", { d: `M${x} ${y}L${bend[0]} ${bend[1]}L${part.x} ${part.y}` })
+      : svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
     node.classList.add("dp-marker");
     node.style.left = (x / 6) + "%";
-    node.style.top = (y / 3.6) + "%";
+    node.style.top = (y / (height / 100)) + "%";
     if (node.tagName === "BUTTON") {
       node.dataset.target = key;
       node.setAttribute("aria-label", key + ". " + part.cue);
