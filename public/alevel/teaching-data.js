@@ -906,12 +906,12 @@ window.ALevelTeachingFamilies = {
         kind: "choice",
         ...withStimulus(
           "An activator normally increases RNA polymerase binding at a promoter. Activator activity falls, with other requirements unchanged.",
-          "Predict the effect.",
+          "Predict the effect on the rate of transcription.",
         ),
         options: [
           "Transcription rate can fall because polymerase binding is reduced",
-          "Transcription must rise because regulation decreased",
-          "Translation immediately changes the gene base sequence",
+          "Transcription rises because less regulation always means less inhibition",
+          "Transcription stays the same because the DNA sequence is unchanged",
         ],
         answer: 0,
         why: "Follow the activator-to-polymerase interaction. Less activation can reduce initiation of transcription.",
@@ -922,7 +922,7 @@ window.ALevelTeachingFamilies = {
         hints: ["What was the repressor doing before it was removed?"],
         kind: "writing",
         ...withStimulus(
-          "A repressor is degraded.",
+          "A repressor that normally binds to regulatory DNA is degraded. The activators and RNA polymerase needed for transcription are still available.",
           "Explain why transcription can rise.",
         ),
         points: [
