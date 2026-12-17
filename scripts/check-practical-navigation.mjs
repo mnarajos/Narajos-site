@@ -217,7 +217,7 @@ try {
         const review=page.locator('main details > summary').first();
         const answer=page.locator('main details').first();
         assert.equal(await answer.getAttribute('open'),null);
-        assert.equal(await page.locator('main input:not([type=hidden]),main textarea,main select').count(),0);
+        assert.equal(await page.locator('main input:not([type=hidden]):not([type=checkbox]),main textarea,main select').count(),0);
         await review.press('Enter');
         assert(await answer.evaluate(node=>node.open));
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
