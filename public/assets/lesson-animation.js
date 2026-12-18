@@ -57,6 +57,24 @@
       caption: "A metal has delocalised electrons that move randomly between positive ions. With a potential difference, more electrons move towards the positive end. This flow of charge is an electric current.",
       description: "A close-up of a metal wire showing positive metal ions in a regular pattern with delocalised electrons moving randomly between them. First there is no potential difference, so there is no net flow. Then a potential difference is applied, and more electrons move towards the positive end, which is a net flow of charge. Then the potential difference is reversed and the net flow reverses."
     },
+    "ionic-solid": {
+      width: 800, height: 450,
+      title: "Solid salt between two electrodes",
+      caption: "The ions in a solid are held in a regular lattice. They vibrate about fixed positions and cannot move through the solid, so there is no flow of charge.",
+      description: "A solid ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions alternate in a regular lattice. Every ion vibrates a little about its own position and none moves across the crystal. A label says there is no current."
+    },
+    "ionic-molten": {
+      width: 800, height: 450,
+      title: "Molten salt between two electrodes",
+      caption: "In the liquid the ions are free to move. Positive ions move towards the negative electrode and negative ions towards the positive electrode. The moving ions carry the charge.",
+      description: "A molten ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions are spread through the liquid and jostle as they move. Overall, the positive ions move left towards the negative electrode and the negative ions move right towards the positive electrode. A label says this net flow of ions is a current."
+    },
+    "ice-melting": {
+      width: 800, height: 450,
+      title: "Ice melting",
+      caption: "In ice, molecules vibrate in fixed positions and attractions hold each one to its neighbours. On melting, some attractions are overcome and molecules move past one another. The bonds inside each molecule stay.",
+      description: "Ten water molecules, each an oxygen atom joined by two bonds to two hydrogen atoms. In ice they sit in a regular pattern of hexagons, joined to their neighbours by dashed lines that show attractions between molecules, and they vibrate in place. Energy is transferred in, the molecules vibrate more, and then the pattern breaks up. In the liquid the molecules move past one another and only a few dashed lines remain. Each molecule is still H2O. Cooling reverses the change and the molecules settle back into the pattern."
+    },
     "circuit-single": {
       width: 800, height: 450,
       title: "A simple circuit with a switch",
