@@ -268,6 +268,9 @@ try {
       await pilot.locator('textarea').fill('Memory cells divide rapidly into plasma cells.');
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.equal(await pilot.locator('.osm-feedback .osm-criteria li').count(),3,'mark points listed one at a time');
+      assert.equal(await pilot.locator('.lesson-challenge-figure svg[role=img]').count(),1,'antibody response graph is shown');
+      await page.goto(app+'#immunity-humoral?route=challenge&task=hu-ratio');
+      await pilot.getByRole('heading',{name:'Compare the responses'}).waitFor();
       await assertTable(page,'.immunity-table th,.immunity-table td');
 
       await page.goto(base+'/alevel/independent-practice/immunity-evidence/');
