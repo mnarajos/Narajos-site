@@ -298,6 +298,8 @@ jobs:
         run: node scripts/alevel-cras-profile.mjs --check
       - name: Test A-level Punnett, flow-diagram and table questions
         run: node scripts/check-alevel-new-formats.mjs
+      - name: Check figures fit the screen width with no sideways scroll or enlarge button
+        run: node scripts/check-figures-fit-phone.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation

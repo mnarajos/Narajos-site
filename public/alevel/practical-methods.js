@@ -26,11 +26,6 @@
     image.width = 460;
     image.height = {1: 184, 3: 184, 4: 200, 11: 190}[number];
     const description = node("figcaption", "Apparatus schematic. " + caption);
-    const enlargement = node("a", "Open full-size diagram (new tab)");
-    enlargement.href = image.src;
-    enlargement.target = "_blank";
-    enlargement.rel = "noopener";
-    description.append(node("br"), enlargement);
     figure.append(image, description);
     host.append(figure);
   }

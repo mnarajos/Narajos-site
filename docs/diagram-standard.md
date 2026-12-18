@@ -87,6 +87,15 @@ Draw organelles as AQA question papers do, so students meet the same shapes in e
 - Cell membrane: one thin line, close against the cell wall in plant cells. Cell wall: a pale band between two lines.
 - Colour: strong colour at KS3; soft colour at GCSE and A-level. Same shapes at every key stage.
 
+## Tubes, vessels and passages
+
+Where a figure shows a tube that carries something (a nephron, a blood vessel, the gut, an airway, a xylem vessel, an oviduct), draw it as one continuous tube (owner decision, Dr Narajos, 18 December 2026, site-wide, applied to figures as they are revised):
+
+- The inside of the tube (the lumen) is one connected fill. It runs from one part to the next with no gap, white break or wall line across it, except where a real valve, sphincter or membrane separates two spaces.
+- A tube that really is open at an end is drawn open at that end, with the wall lines stopping and the fill carrying on to the edge of the drawing or into the next structure.
+- Where a region matters (the proximal tubule against the distal tubule, or the cortex against the medulla), give it its own colour and let the fill fade smoothly from one colour to the next along the tube. Do not put a hard colour break where the structure itself has no boundary. Keep a label on each region that matters, so colour is never the only cue.
+- Keep the walls a single darker outline around the fill, and keep the fills soft at GCSE and A-level.
+
 ## 4. Arrows and symbols
 
 - Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
@@ -161,7 +170,8 @@ Dr Narajos decided that Challenge questions across the site should usually work 
 ## 10. Phones and accessibility
 
 - Check every figure at 320px, 390px, 768px and 1280px.
-- Fit the whole figure on a phone screen. Let a wide figure scroll inside its own labelled panel only when no comparison is lost by scrolling. If the point is to compare two sides, redraw it to fit.
+- **A figure fits the width of the screen. It never scrolls sideways, and it has no "Enlarge", "Magnify", "Zoom", "View full size" or similar button** (decided by Dr Narajos, 18 December 2026, site-wide; this replaces the earlier allowance for a wide figure to scroll inside its own panel). Students zoom the page with their fingers, so a figure that fits the width, with every label inside its frame, is enough. If a figure cannot be read at phone width, redraw it narrower or split it into two figures. This applies to diagrams, graphs, photographs, micrographs and simulation drawings. A data table may still scroll inside its own labelled area (see rule U12).
+- Do not add a caption such as "scroll sideways to see the whole diagram". If a figure needs one, redraw the figure.
 - Make sure zoom and reflow do not cut off labels.
 - Give every figure alt text or an equivalent text description. Make interactive or animated figures usable by keyboard and with reduced motion.
 

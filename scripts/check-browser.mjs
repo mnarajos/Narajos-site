@@ -750,12 +750,9 @@ try{
  }
  await mobile.goto(base+"/human-biology/#catchup/f175/a1/2",{waitUntil:"load"});
  await mobile.locator("#krp-model").waitFor({state:"visible"});
- assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"F175 diagram must scroll inside its container, not overflow the page");
- assert((await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth>el.clientWidth)),"F175 labelled diagram needs a scrollable phone viewport");
- await mobile.getByRole("button",{name:"Follow the current stage"}).click();
- assert.equal(await mobile.locator(".krp-diagram").getAttribute("viewBox"),"48 86 320 228");
- assert(await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth<=el.clientWidth+2),"The focused diagram should fit on a phone");
- await mobile.getByRole("button",{name:"Follow the current stage"}).click();
+ assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"F175 diagram must fit the page width");
+ assert((await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth<=el.clientWidth+2)),"F175 labelled diagram must fit the phone screen without scrolling sideways");
+ assert.equal(await mobile.getByRole("button",{name:/follow the current stage|enlarge|zoom/i}).count(),0,"F175 diagram has no zoom or enlarge control");
  assert.equal(await mobile.locator(".krp-diagram").getAttribute("viewBox"),"0 0 900 600");
  await screen(mobile,"human-f175-mobile");
  await mobile.goto(base+"/human-biology/#skills");

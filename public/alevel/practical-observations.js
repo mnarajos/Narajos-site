@@ -75,37 +75,8 @@
     credit.append(link(info.author, info.source), " · ", info.licence ? link(info.licenceName || "CC BY-SA 4.0", info.licence) : "Public domain", " · " + info.modifications);
     caption.append(credit);
 
-    const dialog = element("dialog", null, "al-figure-dialog");
-    dialog.setAttribute("aria-label", info.title);
-    const enlarge = element("button", "Enlarge " + info.title, "btn");
-    const close = element("button", "Close", "btn");
-    const view = element("div", null, "al-drawing-zoom");
-    view.tabIndex = 0;
-    view.setAttribute("role", "region");
-    view.setAttribute("aria-label", "Enlarged photograph. Scroll to inspect it.");
-    enlarge.type = close.type = "button";
-    dialog.append(element("h2", info.title), close, view);
-    enlarge.addEventListener("click", () => {
-      const enlarged = frame.cloneNode(true);
-      enlarged.style.width = `${Math.max(info.width, 740)}px`;
-      enlarged.style.maxWidth = "none";
-      enlarged.querySelector("img").loading = "eager";
-      const marks = enlarged.querySelector("svg");
-      if (marks) {
-        marks.style.minWidth = "0";
-        // Full-resolution photos already have enough space for the original badges.
-        marks.querySelectorAll("[data-rp2-marker-badge]").forEach(badge => badge.setAttribute("r", "24"));
-        marks.querySelectorAll("[data-rp2-marker-letter]").forEach(letter => letter.setAttribute("font-size", "28"));
-      }
-      view.replaceChildren(enlarged);
-      dialog.showModal();
-      view.scrollTo(0, 0);
-      close.focus();
-    });
-    close.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("close", () => enlarge.focus());
     figure.append(frame, caption);
-    host.append(figure, enlarge, dialog);
+    host.append(figure);
   }
 
   function squashDiagram() {

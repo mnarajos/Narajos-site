@@ -229,14 +229,10 @@ export async function checkPlantTransportPilot(browser, base) {
       await capture.goto(`${app}#plant-transport?route=learn&task=learn-tissues`);
       await host.getByRole("heading", { name: "Compare transport tissues" }).waitFor();
       assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: page overflow`);
-      const diagram = host.getByRole("region", { name: "Scrollable plant transport tissue diagram" });
+      const diagram = host.locator(".plant-figure").first();
       assert(await diagram.isVisible());
-      if (width < 500) {
-        assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), `${label}: the wide diagram should scroll locally`);
-        await diagram.focus();
-        await capture.keyboard.press("ArrowRight");
-        await capture.waitForFunction(el => el.scrollLeft > 0, await diagram.elementHandle(), { timeout: 3000 });
-      }
+      assert(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${label}: the diagram should fit the screen width without scrolling`);
+      assert.equal(await host.getByRole("region", { name: /Scrollable (plant|diagram)/ }).count(), 0, `${label}: figures are not scroll regions`);
       await capture.screenshot({ path: output("opening") });
       await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
       await host.locator(".osm-hints").evaluate(el => el.scrollIntoView({ block: "center" }));
@@ -257,7 +253,7 @@ export async function checkPlantTransportPilot(browser, base) {
       assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: challenge overflows`);
       await host.locator(".osm-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("challenge-review") });
-      await host.getByRole("region", { name: "Scrollable diagram of routes through a root" }).evaluate(el => el.scrollIntoView({ block: "center" }));
+      await host.locator(".plant-figure").filter({ has: capture.locator('img[src*="root-pathways"]') }).evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("root-diagram") });
       await capture.goto(`${app}#plant-transport?route=challenge&task=challenge-root-pressure-b`);
       await host.getByRole("heading", { name: "Root pressure and respiration · part b" }).waitFor();
