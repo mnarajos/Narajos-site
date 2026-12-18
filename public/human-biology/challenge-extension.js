@@ -1408,13 +1408,13 @@ additions.push({
 });
 additions.push({
  id:"f170-division-variation",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5.meiosis",type:"single",level:"apply",
- stem:"In a model germ cell, one homologue carries A and B together and the other carries a and b. After meiosis, one intact chromosome carries A and b. No mutations occurred. Which event explains this new combination?",
- options:["Independent orientation of intact homologues at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
+ stem:"In a cell that will form gametes, one chromosome of a homologous pair carries A and B together and its partner carries a and b. A gamete has a chromosome carrying A and b. No mutations occurred. Which event explains this new combination?",
+ options:["Independent orientation of intact homologous pairs at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
  model:"Crossing over between the loci can put A and b on the same chromatid.",
- explain:"Independent orientation changes which whole homologues from different pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between homologues can.",
+ explain:"Independent orientation changes which whole chromosomes from different homologous pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between the chromosomes of a homologous pair can.",
  optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
  safeOptionFeedback:[0],
- misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
+ misconception:"Recombination within a chromosome and assortment of entire homologous pairs can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
  id:"f170-blood-cell-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1",type:"match",level:"apply",
