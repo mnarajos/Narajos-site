@@ -4024,3 +4024,7 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
   - The glomerulus is a knot of capillary loops, with a wider afferent and a narrower efferent arteriole.
   - The tubule is thicker, and the collecting duct much thicker.
 - **Diabetes treatment:** redrawn with recognisable pictures: a pancreas, an insulin pen, a plate of food, a trainer and tablets, each with a plain label.
+- Follow-up (18 Dec 2026):
+  - **Enzyme–substrate complex:** the Substrate label sits under the substrate with no line; the Enzyme label is closer to the enzyme; and the Active site label sits above the opening, with a short line to the mouth edge.
+  - **Chloroplast:** light is a wavy yellow arrow.
+  - **SAN and AVN figures:** the atrioventricular valve flaps are removed.
