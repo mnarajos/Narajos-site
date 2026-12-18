@@ -339,6 +339,7 @@ const focusedLessons={
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
  ]},
+ "f170/3.1.2.water":{area:"a3",section:"3.1.2",title:"What can blood measurements tell us about water balance?",practice:"3.1.2",lines:["Compare the effects of water loss on plasma concentration and arterial pressure."]},
  "f171/1.2.1.pkd":{area:"a1",title:"Polycystic kidney disease and filtration",practice:"1.2.1",lines:[
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
   "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
