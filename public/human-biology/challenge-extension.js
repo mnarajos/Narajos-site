@@ -838,7 +838,7 @@ additions.push(...[
     "figure": "practice-breath-in"
   },
   {
-    "id": "visual-f170-quiet-expiration",
+    "id": "visual-f170-quiet-expiration","figure":"practice-breath-out",
     "hintCue": "Consider the state of the breathing muscles and how a change in chest volume affects pressure.",
     "unit": "f170",
     "area": 2,
@@ -1273,7 +1273,7 @@ additions.push({
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
- id:"f171-hiatus-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
+ id:"f171-hiatus-mechanism-transfer",figure:"practice-hiatus",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
  stem:"A fictional image shows the stomach junction above the diaphragm. After a meal, stomach contents are detected in the lower oesophagus and the person reports a sour taste. Which mechanism best connects the findings?",
  options:["The shifted junction increases acid secretion, which explains the findings even with an effective reflux barrier.","The findings are better explained by a sensitive oesophagus, with no change in the movement of stomach contents.","The raised junction establishes that slowed gastric emptying is driving reflux after meals.","Displacement can weaken the barrier to backflow, allowing stomach contents to reach the oesophagus."],
  correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
