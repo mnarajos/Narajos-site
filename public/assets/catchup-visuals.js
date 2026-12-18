@@ -236,9 +236,10 @@ var diagrams={
  reproduction:{
   label:"Female reproductive anatomy (schematic)",
   caption:"The oviducts open near the ovaries. The cervix is the lower part of the uterus, with a canal that opens into the vagina.",
-  image:svg("Frontal section. The uterus opens into the central cervical canal. The cervix projects into the upper vagina. An oviduct curves from either side of the uterus to an opening near an ovary.",
-   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#aa617e" stroke-width="13" stroke-linecap="round" fill="none"/>'+
-   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#fff3f7" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+  image:svg("Frontal section. The uterus opens into the central cervical canal. The cervix projects into the upper vagina. An oviduct curves from either side of the uterus as one continuous tube, open into the uterus at one end and ending in a fringed opening near an ovary at the other.",
+   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#aa617e" stroke-width="13" stroke-linecap="butt" fill="none"/>'+
+   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#fff3f7" stroke-width="5" stroke-linecap="butt" fill="none"/>'+
+   '<path d="M93 72L82 65M92 78L80 79M93 84L83 92M388 72L399 65M389 78L401 79M388 84L398 92" stroke="#aa617e" stroke-width="3.5" stroke-linecap="round" fill="none"/>'+
    '<ellipse cx="77" cy="105" rx="20" ry="14" fill="#e9adcb" stroke="#a85d7e" stroke-width="3"/><ellipse cx="403" cy="105" rx="20" ry="14" fill="#e9adcb" stroke="#a85d7e" stroke-width="3"/>'+
    '<path d="M216 183Q190 192 202 223L207 274H273L278 223Q290 192 264 183Z" fill="#edc4d5" stroke="#a35a78" stroke-width="3"/>'+
    '<path d="M220 197Q200 193 214 220Q222 244 223 274H257Q258 244 266 220Q280 193 260 197Z" fill="#fff9fc" stroke="#bf7b99" stroke-width="2"/>'+

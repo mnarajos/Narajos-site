@@ -1356,10 +1356,13 @@ function magnesiumOxideMass() {
 function magnesiumYield(){return grouped(molarRatio,magnesiumOxideMass);}
 export function plantPaths() {
   return fig('Water and sugar transport',
-    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink.',
+    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink. The stem is drawn as one continuous tube that carries on into the roots.',
     '<path d="M137 53 Q87 15 49 48 Q76 84 137 68 M183 53 Q233 15 271 48 Q244 84 183 68" fill="#d8eddb" stroke="'+teal+'" stroke-width="2"/>'+
-    '<rect x="137" y="47" width="46" height="131" fill="#e9efe0" stroke="'+teal+'" stroke-width="2"/><path d="M160 177 Q141 204 112 215 M160 177 Q179 204 208 215" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    arrow(149,166,149,65,blue,2)+arrow(171,72,171,167,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
+    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-sg)"/></mask>'+
+    '<linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="220"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-rg)"/></mask></defs>'+
+    '<g mask="url(#pp-sm)"><rect x="137" y="47" width="46" height="131" fill="#e9efe0"/><path d="M137 47V178M183 47V178" fill="none" stroke="'+teal+'" stroke-width="2"/></g>'+
+    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="butt"><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="'+teal+'" stroke-width="11"/><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="#e9efe0" stroke-width="7"/></g>'+
+    arrow(149,150,149,65,blue,2)+arrow(171,72,171,150,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
     text(84,100,'Xylem',blue,15)+text(84,132,'water up',blue,14)+text(239,98,'Phloem',rust,15)+text(239,130,'sugar to',rust,14)+text(239,162,'root sink',rust,14)+text(160,241,'Roots',ink,15),
     'Trace water up the xylem and sugar from the source leaf to a root sink. Phloem direction varies with source and sink.',255);
 }
@@ -1394,8 +1397,8 @@ function leafVapourPath() {
 }
 function hollowXylem() {
   return fig('A hollow xylem vessel',
-    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown.',
-    text(160,25,'Water + mineral ions',blue,15)+'<rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+
+    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown. The vessel is drawn as an open tube that fades at both ends where it carries on.',
+    text(160,25,'Water + mineral ions',blue,15)+'<defs><linearGradient id="gx-g" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="170"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff"/><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="gx-m" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#gx-g)"/></mask></defs><g mask="url(#gx-m)"><rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+'</g>'+
     arrow(160,154,160,55,blue,3)+text(160,205,'Hollow vessel',ink,15),
     'Follow water up the open channel. The thick side walls represent lignin strengthening; the vessel section is simplified.',225);
 }
