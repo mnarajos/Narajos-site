@@ -331,6 +331,7 @@ const focusedLessons={
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
+ "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
