@@ -53,13 +53,22 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 
 ## 3. Labels and label lines
 
+**Three layers that must be told apart (owner decision, 18 December 2026).** A figure has up to three kinds of mark, and a student must be able to tell at a glance which is which:
+
+1. **The drawing:** the object, structure or apparatus itself.
+2. **The process:** anything that is happening, such as motion, a force, a transfer or a flow, usually shown by arrows (including wavy arrows for radiation).
+3. **Labels and label lines:** the words that name things and the lines that connect a word to its part. A label line has a different job from an arrow and must never look like one.
+
+How the three are kept apart is decided **case by case**, not by a fixed colour rule. Black labels and thin straight label lines are the default below, and they suit most figures. A figure may depart from the default when that makes the layers clearer, for example by giving the value of a force the colour of its arrow so the number is read as belonging to the process. The test is always the same: drawing, process and labels are each distinct from the other two.
+
+
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
 - A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
 - Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.
 - Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
 - Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
-- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule.
 - Size boxes for the rendered text, not the number in the source. The GCSE step figures raise every label to at least 18 SVG units, so a label written as 13 draws about 40% wider. A label such as “Vaccine” or “Cu²⁺” inside a circle needs a circle wide enough for the 18-unit version, or the label goes beside or below the shape.
 - Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
 - Name every part the student needs. Do not label parts they do not need.
