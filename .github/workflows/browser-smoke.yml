@@ -59,6 +59,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check A-level, GCSE and KS3 skin contrast in dark and light
         run: node scripts/check-course-skins.mjs
+      # Owner decision, 18 December 2026: these three existed but were never run on pull requests.
+      # They share this job's browser install; together they take under two minutes.
+      - name: Check Year 9 to 11 lesson layout, controls and language
+        run: node scripts/check-senior-language.mjs
+      - name: Check Key Stage 3 lesson layout, labels and control names
+        run: node scripts/check-ks3-language.mjs
+      - name: Check contrast in device dark mode
+        run: node scripts/check-dark-mode.mjs
 
   chromium-checks:
     runs-on: ubuntu-24.04
