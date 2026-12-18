@@ -5,7 +5,7 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Key words", "A habitat is the place where an organism lives. A population is all the organisms of one species in a habitat. A community is all the populations of different species living in the same habitat. An ecosystem is the community together with the non-living parts of the environment."],
    ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species."],
-   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected."]
+   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The photo below shows a plant that depends on animals to spread its seeds."]
   ],
   watch: "A population is one species. A community is all the species in the habitat.",
   take: [
@@ -17,7 +17,7 @@ export const gcseLearnTextB7 = {
  "b7-factors": {
   idea: "Living things are affected by abiotic (non-living) factors and by biotic (living) factors.",
   parts: [
-   ["Abiotic factors", "Abiotic factors are non-living. They include light intensity, temperature, moisture level, soil pH and mineral content, wind intensity and direction, carbon dioxide level for plants, and oxygen level for aquatic animals."],
+   ["Abiotic factors", "Abiotic factors are non-living. They include light intensity, temperature, moisture level, soil pH and mineral content, wind intensity and direction, carbon dioxide level for plants, and oxygen level for aquatic animals. The photo below shows how light intensity at ground level can affect where plants grow."],
    ["Biotic factors", "Biotic factors come from other living things. They include the availability of food, new predators arriving and new pathogens. They also include one species outcompeting another, so that the numbers of the other species fall too low to breed."],
    ["Using the idea", "A change in an abiotic factor, such as a long dry period, can change the size of a population. A change in a biotic factor, such as a new predator, can do the same. Both can affect the distribution of organisms in a habitat."]
   ],
@@ -31,7 +31,7 @@ export const gcseLearnTextB7 = {
  "b7-adapt": {
   idea: "An adaptation is a feature that helps an organism to survive in its habitat. Adaptations can be structural, behavioural or functional.",
   parts: [
-   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water."],
+   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The photo below shows structural adaptations in the feet of two water birds."],
    ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions."],
    ["Why adaptations matter", "Organisms with adaptations that suit their habitat are more likely to survive and reproduce. Over many generations, the species becomes better adapted."]
   ],

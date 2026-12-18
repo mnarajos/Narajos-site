@@ -42,7 +42,7 @@ try {
       const ownPhoto = photoRegistrySource.includes('"' + gcseLearnPhotos[k].id + '": ["", "", "own"');
       if (!ownPhoto) {
         const credit = await figures.locator('figcaption small').innerText();
-        assert.match(credit, /Public domain|CC BY/, k + ' needs a licence credit');
+        assert.match(credit, /Public domain|CC BY|Author's own work/, k + ' needs a licence credit');
       }
       await figures.scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
       assert.ok(await figures.locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');

@@ -70,3 +70,20 @@ Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resi
 | `micrographs/wellcome-lettuce-stoma-sem.webp` (640 x 431) | [SEM of open stoma on lettuce leaf, Wellcome Collection](https://wellcomecollection.org/works/fdcy7brg) | Debbie Marshall | CC BY 4.0 | A-level Topic 3 leaves Challenge, closing stomata |
 | `micrographs/wellcome-lung-alveoli-sem.webp` (640 x 474) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | A-level Topic 3 human gas exchange Challenge, route of air |
 | `micrographs/wellcome-sturgeon-gill.webp` (480 x 640) | [Sturgeon gill, photograph, Wellcome Collection](https://wellcomecollection.org/works/j987ugjq) | Michael Frank, Royal College of Surgeons | CC BY 4.0 | A-level Topic 3 fish Challenge, gill surface area |
+
+## Dr Narajos' own photographs, batch 1 (18 December 2026)
+
+Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work; covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own work", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
+
+| Local file | Made from | Changes | Used in |
+| --- | --- | --- | --- |
+| `potato-cylinder-balance.webp` (720 × 746) | Potato piece on a laboratory balance | Cropped to the pan and display | GCSE B1, osmosis required practical (`b1-osmosis2`), after "The method" |
+| `leaf-starch-iodine.webp` (720 × 672) | Leaf after the iodine starch test | Cropped to the leaf | GCSE B4, uses of glucose (`b4-glucose`), after "Storage" |
+| `asexual-reproduction-plants.webp` (960 × 960) | Mother-of-thousands plantlets; basil cuttings in water; cactus side shoots | Composite, cropped; hand and background objects cropped out | GCSE B6, sexual and asexual reproduction (`b6-repro`), after "Asexual reproduction" |
+| `echinoderms-and-cnidarian.webp` (960 × 960) | Sea star (Philippines); crinoid limestone (Iowa City fossil beds, USA); sea anemone (still from a rock-pool video, County Clare, Ireland) | Composite, cropped | GCSE B6, classification (`b6-classify`), after "The groups" |
+| `conifer-mixed-woodland-light.webp` (720 × 540) | Woodland edge, conifers beside broadleaved trees | Resized only | GCSE B7, abiotic and biotic factors (`b7-factors`), after "Abiotic factors" |
+| `bird-feet-lobed-webbed.webp` (960 × 564) | Coot and greylag goose, Slimbridge Wetland Centre | Composite, cropped to the feet | GCSE B7, adaptations (`b7-adapt`), after "Three types" |
+| `hooked-fruits-dog-fur.webp` (960 × 960) | Wood avens plant, fruits on a palm, fruits in the owner's dog's fur | Composite, cropped | GCSE B7, communities (`b7-communities`), after "Interdependence" |
+| `bronze-lion-statue.webp` (560 × 793) | Bronze lion statue outside a museum | Cropped to the statue; an exhibition banner showing another artist's work was cropped out | GCSE C2, metallic bonding and alloys (`c2-metallic`), after "Alloys" |
+
+Limits: the leaf caption does not state why starch formed only in parts of the leaf (the plant's earlier conditions are not recorded). The woodland caption says the photo "suggests" light affects ground plants; it is one observation, not a measured comparison. The bronze caption gives the usual composition of bronze; the statue's own composition was not measured. No captions name places, except where noted in this table for the record only.
