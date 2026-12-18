@@ -23,7 +23,7 @@ Earlier records include the [Batch 24 specimen and licence register](alevel-draw
 
 ## What pupils now see
 
-The worked example opens with a Wright–Giemsa-stained tiger frog blood smear. Pupils inspect the whole cell, decide which internal boundaries they can defend, then reveal the drawing. Its nucleus is visibly enclosed and occupies about three tenths of the width of the cell. The paler region surrounding it is identified as cytoplasm. Gradual changes of stain have no separate contours. The model carries its own explanatory title, labels and calibrated 5 µm bar. The worked comparison and the assessment photographs can be enlarged and switched in place. [Worked example, source plate, annotated decisions and visual before/after](drawing-worked-source.md)
+The worked example opens with a Wright–Giemsa-stained tiger frog blood smear. Pupils inspect the whole cell, decide which internal boundaries they can defend, then reveal the drawing. Its nucleus is visibly enclosed and occupies about three tenths of the width of the cell. The paler region surrounding it is identified as cytoplasm. Gradual changes of stain have no separate contours. The model carries its own explanatory title, labels and calibrated 5 µm bar. The worked comparison and the assessment photographs can be enlarged and switched in place. [Worked example, source plate, annotated decisions and visual before/after](../drawing-worked-source.md)
 
 | Active specimen | Meaning of a successful judgement | Size evidence for the model |
 |---|---|---|
@@ -34,9 +34,9 @@ The worked example opens with a Wright–Giemsa-stained tiger frog blood smear. 
 | Human cheek epithelial cell | Complete for the cell outline and stained nucleus. The new single control cell replaces an overlapping pair and has its own source bar. | Batran and colleagues’ 198-unit bar represents 20 µm. The 10 µm bar on the drawing uses 99 units. |
 | Human erythrocyte | Complete for the resolved outer profile. The darker region inside has no distinct enclosing boundary. | The model uses 30.5 units for 5 µm, one quarter of the 122-unit, 20 µm source bar. |
 
-![Batch 26 and Batch 27 photomicrographs and accepted model drawings of the arterial wall and a cheek cell.](drawing-calibrated-before-after.webp)
+![Batch 26 and Batch 27 photomicrographs and accepted model drawings of the arterial wall and a cheek cell.](../drawing-calibrated-before-after.webp)
 
-Left panels adapted from *ArteryVeinCS* by FishtailBob, CC BY-SA 4.0, and *Cheekcells stained* by Mulletsrokk, CC BY-SA 3.0. Each adaptation retains its source licence. Right panels adapted from Brown et al. (2025), Figure 1A, and Batran et al. (2025), Figure 5a, each CC BY 4.0. Images have been cropped, converted and paired with the drawings rendered by the activity. The cheek source is a preprint. The activity uses its labelled control micrograph and scale. [Earlier photographs and licences](alevel-drawing-batch-24.md) · [Carotid photograph, crop, licence and trace](drawing-artery-source.md) · [Cheek photograph, licence, measurements and privet source investigation](drawing-calibration-search.md)
+Left panels adapted from *ArteryVeinCS* by FishtailBob, CC BY-SA 4.0, and *Cheekcells stained* by Mulletsrokk, CC BY-SA 3.0. Each adaptation retains its source licence. Right panels adapted from Brown et al. (2025), Figure 1A, and Batran et al. (2025), Figure 5a, each CC BY 4.0. Images have been cropped, converted and paired with the drawings rendered by the activity. The cheek source is a preprint. The activity uses its labelled control micrograph and scale. [Earlier photographs and licences](alevel-drawing-batch-24.md) · [Carotid photograph, crop, licence and trace](../drawing-artery-source.md) · [Cheek photograph, licence, measurements and privet source investigation](../drawing-calibration-search.md)
 
 The buttercup resizing question still asks for an independent numerical answer. The observed span is 246 / 123 × 0.31 mm = 0.62 mm. On a drawing where that span measures 36 mm, a 100 µm bar should measure 36 × 0.10 / 0.62 = **5.8 mm** to one decimal place. Magnification changes with the displayed length. An attached bar changes length with the specimen and continues to represent the same physical distance.
 
@@ -44,7 +44,7 @@ The paper task uses a different calibrated onion cell. Pupils draw before reveal
 
 ## Verification and limitations
 
-The [individual judgement register](biological-drawing-review-27.md) covers every accepted and rejected candidate, with separate reviews of the worked example and paper model. The authoring and review passes were conducted separately. Reviewers inspected the rendered drawings beside source photographs, traced entire label lines, checked outlines against photographic landmarks and checked feedback against the actual defect. External human biology-teacher moderation remains outstanding.
+The [individual judgement register](../biological-drawing-review-27.md) covers every accepted and rejected candidate, with separate reviews of the worked example and paper model. The authoring and review passes were conducted separately. Reviewers inspected the rendered drawings beside source photographs, traced entire label lines, checked outlines against photographic landmarks and checked feedback against the actual defect. External human biology-teacher moderation remains outstanding.
 
 The browser suites exercise all 18 verdicts, their defect categories, neutral accessible descriptions, keyboard focus, touch enlargement, historical score separation and the paper and calibration tasks. Mobile checks cover 320 px and 390 px portrait, short landscape, tablet and desktop widths, enlarged text and genuine browser zoom. The tests check that pupils can switch between corresponding views while enlarged. The detailed comparison is available on a phone without requiring a second device.
 

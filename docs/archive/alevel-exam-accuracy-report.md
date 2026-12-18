@@ -9,7 +9,7 @@
 
 ## Curriculum and contextual vocabulary
 
-The assessment review used official AQA June 2022–2025 papers, mark schemes and examiner reports across Papers 1–3, with older papers for targeted terminology. It distinguishes specification content, credit in individual questions, language pupils may need to interpret and optional enrichment. For example, AQA specifies **gluconeogenesis** and has assessed it directly. **Endothelium** appears in a credited structure–function explanation. **Troponin** helps explain muscle contraction and its role is explicitly outside the specification requirement. The evidence report records the seven requested terminology decisions and the question-specific evidence for accepting **GLUT4** or **carrier protein**. [Assessment and terminology evidence](ALEVEL_AQA_ASSESSMENT_EVIDENCE.md)
+The assessment review used official AQA June 2022–2025 papers, mark schemes and examiner reports across Papers 1–3, with older papers for targeted terminology. It distinguishes specification content, credit in individual questions, language pupils may need to interpret and optional enrichment. For example, AQA specifies **gluconeogenesis** and has assessed it directly. **Endothelium** appears in a credited structure–function explanation. **Troponin** helps explain muscle contraction and its role is explicitly outside the specification requirement. The evidence report records the seven requested terminology decisions and the question-specific evidence for accepting **GLUT4** or **carrier protein**. [Assessment and terminology evidence](../ALEVEL_AQA_ASSESSMENT_EVIDENCE.md)
 
 An authored term can open a short in-place definition from a shared vocabulary registry. The kidney worked example introduces **interstitial fluid** using the familiar term **tissue fluid**. A-level topic introductions also use the registry for **endothelium**, **oncotic pressure** and **gluconeogenesis**. The definition opens with a tap, click or keyboard, and closes with Escape, a close button or an outside click or tap. Only deliberately marked teaching text carries definitions. Independent response screens omit vocabulary cues and hints. The checklist and model become available after the student submits a draft for self-review.
 
@@ -46,6 +46,6 @@ Student improvement remains unmeasured. The most direct follow-up is to compare 
 
 ## Teaching interactions
 
-- [Desktop worked reasoning](alevel-question-interpretation-review/desktop-worked-reasoning.png)
-- [Mobile feedback for the gene-expression question](alevel-question-interpretation-review/mobile-gene-expression-feedback.png)
-- [Mobile contextual vocabulary](alevel-question-interpretation-review/mobile-contextual-vocabulary.png)
+- [Desktop worked reasoning](../alevel-question-interpretation-review/desktop-worked-reasoning.png)
+- [Mobile feedback for the gene-expression question](../alevel-question-interpretation-review/mobile-gene-expression-feedback.png)
+- [Mobile contextual vocabulary](../alevel-question-interpretation-review/mobile-contextual-vocabulary.png)
