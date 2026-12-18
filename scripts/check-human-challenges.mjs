@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync} from "node:fs";
 import vm from "node:vm";
 const read=path=>readFileSync("public/"+path,"utf8");
+const LONG_STEMS=["health-care-records","case-sharing-service-data","f170-fractionation-guided","f170-fractionation-transfer","f170-lung-diffusion-compare","f170-organelle-export-evidence","case-f171-peak-flow-pattern","f170-cardiac-delay-timing","case-cast-choice","case-treatment-spread","case-home-monitoring"];
 const data=new Map(),events={},mainEvents={};
 const main={innerHTML:"",focus(){},addEventListener(name,fn){mainEvents[name]=fn;},querySelector(sel){return null;},querySelectorAll(){return [];}};
 const elements={};
@@ -173,6 +174,29 @@ assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nin
    assert(n&&n.doNotCredit===list,"Do-not-credit point "+i+" must attach to "+id);
    assert(Array.isArray(list)&&list.length&&list.every(t=>typeof t==="string"&&t.trim().length>8),"Do-not-credit wordings must be real sentences: "+id);
    list.forEach(t=>{const c=clean(t);assert(![].concat(n.accept,n.notEnough).some(o=>clean(o)===c||clean(o).includes(c)||c.includes(clean(o))),"A do-not-credit wording must not repeat an accepted or not-enough wording: "+id+" / "+t);});});});}
+{/* Stem length guard (agreed 18 December 2026). Standard: 15 to 35 words for application questions and 8 to 20 for recall; longer only when
+    interpreting the passage is itself the assessed skill. Limits here: 45 words, or 25 for warm-up and core. Stems already above them are listed
+    so they stay as they are; do not add a question to the list, shorten its stem. Remove an entry once its stem is within the limit. */
+ const words=t=>String(t||"").trim().split(/\s+/).filter(Boolean).length;
+ const limit=q=>q.level==="warmup"||q.level==="core"?25:45;
+ const longStems=new Set(LONG_STEMS);
+ const over=db.questions.filter(q=>words(q.stem)>limit(q));
+ const unlisted=over.filter(q=>!longStems.has(q.id));
+ assert(!unlisted.length,"Question stems over the length limit (45 words, or 25 for warm-up and core). Shorten them: "+unlisted.map(q=>q.id+" ("+words(q.stem)+")").join(", "));
+ const stale=[...longStems].filter(id=>{const q=db.questions.find(x=>x.id===id);return !q||words(q.stem)<=limit(q);});
+ assert(!stale.length,"These stems are now within the limit; remove them from the long-stem list: "+stale.join(", "));
+ /* Learn lessons and some Revise sets build their questions in code, so scan the source text for their stems (limit 45, no exceptions). */
+ const sourceStems=[];
+ for(const f of readdirSync("public/human-biology").filter(n=>/^teaching-.*\.js$/.test(n)||n==="membrane-components-revise.js")){
+  const text=read("human-biology/"+f);
+  for(const m of text.matchAll(/\b(?:written|single|choice|mc|number|order|match)\s*\(\s*"((?:[^"\\]|\\.)*)"/g))sourceStems.push([f,m[1]]);
+  for(const m of text.matchAll(/\bprompt:\s*'((?:[^'\\]|\\.)*)'/g))sourceStems.push([f,m[1]]);
+ }
+ assert(sourceStems.length>800,"The Learn stem scan should find the lesson questions ("+sourceStems.length+" found)");
+ const longLearn=sourceStems.filter(([f,t])=>words(t)>45);
+ assert(!longLearn.length,"Learn or Revise question stems over 45 words. Shorten them: "+longLearn.map(([f,t])=>f+": "+t.slice(0,60)+" ("+words(t)+")").join("; "));
+ console.log("Stem lengths: "+db.questions.length+" bank questions checked ("+longStems.size+" listed as still long), "+sourceStems.length+" lesson stems within 45 words.");
+}
 assert(Object.keys(db.markNotes).every(id=>db.questions.find(q=>q.id===id).markNotes),"Every entry in the marking notes file must attach to its question (knowledge-unit questions included)");
 {const bare=db.questions.filter(q=>q.type==="written"&&Array.isArray(q.markPoints)&&q.markPoints.length&&!q.markNotes).map(q=>q.id);console.log(bare.length?"Written questions still without marking notes: "+bare.join(", "):"Every written question with mark points has marking notes ("+db.questions.filter(q=>q.type==="written"&&q.markPoints&&q.markPoints.length).length+").");}
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
