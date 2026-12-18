@@ -4028,3 +4028,6 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
   - **Enzyme–substrate complex:** the Substrate label sits under the substrate with no line; the Enzyme label is closer to the enzyme; and the Active site label sits above the opening, with a short line to the mouth edge.
   - **Chloroplast:** light is a wavy yellow arrow.
   - **SAN and AVN figures:** the atrioventricular valve flaps are removed.
+- Follow-up after a reference-image check in Chrome (18 Dec 2026):
+  - **SAN and AVN figures:** the conduction system is now yellow, as in standard diagrams. The SAN connects to the AVN; the bundle of His splits into left and right bundle branches down the septum; and Purkyne fibres run up both ventricle walls with small branches.
+  - **Enzyme–substrate complex:** a blue line lines the active site; the Active site label is blue, and its line ends in the opening without touching the enzyme.
