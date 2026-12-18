@@ -11,7 +11,7 @@
   const FIGS = {
     fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of one sperm, the cortical reaction that keeps other sperm out, and a zygote with 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
-    contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; an IUD stops fertilisation or implantation; emergency contraception mainly delays ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
+    contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; a copper IUD impairs sperm function; emergency pills delay ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
     causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
     compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus; gametes may meet in an oviduct. IVF: oocytes mixed with sperm in a dish; a suitable embryo may be transferred to the uterus. ICSI: one sperm injected per oocyte.", "The methods differ in where and how sperm and oocyte are brought together.")]
   };
@@ -52,7 +52,7 @@
       "If more than one sperm fused, the zygote would have too many chromosomes. The cortical reaction prevents this.",
       ["What would happen if a second sperm entered?"], "Read the paragraph on fertilisation.")),
     input("contraception", "Contraception", [
-      "Barrier methods, such as condoms, stop sperm reaching the oocyte; condoms also reduce the spread of sexually transmitted infections. Hormonal methods, such as the combined pill, mainly stop ovulation by reducing FSH and LH, and thicken cervical mucus. An intrauterine device (IUD) sits in the uterus and prevents fertilisation or implantation. Emergency contraception mainly delays ovulation. Sterilisation, by vasectomy or blocking the oviducts, is intended to be permanent. Natural methods avoid intercourse on the fertile days and are less reliable when cycles are irregular."
+      "Barrier methods, such as condoms, stop sperm reaching the oocyte; condoms also reduce the spread of sexually transmitted infections. Hormonal methods, such as the combined pill, mainly stop ovulation by reducing FSH and LH, and thicken cervical mucus. A copper intrauterine device (IUD) impairs sperm function and mainly prevents fertilisation. Emergency contraceptive pills delay ovulation. A copper IUD can also be used for emergency contraception. Sterilisation, by vasectomy or blocking the oviducts, is intended to be permanent. Natural methods avoid intercourse on the fertile days and are less reliable when cycles are irregular."
     ]),
     ask("x-pill", mc("x-pill", "Link", "How does the combined contraceptive pill mainly prevent pregnancy?", 1,
       "It reduces FSH and LH so ovulation does not happen.",
