@@ -1405,7 +1405,7 @@
       let prompt;
       if (hasStimulus) {
         const stimulus = node("div", null, "al-task-stimulus");
-        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : q.photo ? "Micrograph" : "Evidence to analyse";
+        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : q.photo ? (q.photo.label || "Micrograph") : "Evidence to analyse";
         stimulusHeading = node("h3", label, "al-stimulus-heading");
         stimulus.append(stimulusHeading);
         if (q.essayTitle) stimulus.append(node("p", q.essayTitle, "al-essay-title"));
@@ -1420,6 +1420,14 @@
           image.style.maxWidth = "100%";
           image.style.height = "auto";
           const credit = node("figcaption", q.photo.credit);
+          // Optional links after the credit text: [[text, href], ...]. A link to /terms/ is the author's own-work credit.
+          (q.photo.creditLinks || []).forEach(([text, href], index) => {
+            const anchor = node("a", text);
+            anchor.href = href;
+            Object.assign(anchor.style, { color: "inherit", textDecoration: "underline dotted", textUnderlineOffset: "0.2em" });
+            if (href.startsWith("http")) { anchor.target = "_blank"; anchor.rel = "noopener"; }
+            credit.append(credit.textContent || index ? " · " : "", anchor);
+          });
           figure.style.margin = "0";
           Object.assign(credit.style, { fontSize: "0.85rem", fontWeight: "400", marginTop: "0.4rem" });
           figure.append(image, credit);

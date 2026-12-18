@@ -87,3 +87,16 @@ Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licen
 | `bronze-lion-statue.webp` (560 × 793) | Bronze lion statue outside a museum | Cropped to the statue; an exhibition banner showing another artist's work was cropped out | GCSE C2, metallic bonding and alloys (`c2-metallic`), after "Alloys" |
 
 Limits: the leaf caption does not state why starch formed only in parts of the leaf (the plant's earlier conditions are not recorded). The woodland caption says the photo "suggests" light affects ground plants; it is one observation, not a measured comparison. The bronze caption gives the usual composition of bronze; the statue's own composition was not measured. No captions name places, except where noted in this table for the record only.
+
+## Photographs added 18 December 2026 (A-level Topic 7, Hardy–Weinberg photo tasks)
+
+Four photo-stimulus choice tasks in the `a7genepool` lesson (3.7.2), each asking which Hardy–Weinberg condition a described change would break. They use the A-level task `photo` field.
+
+| Asset | Source | Author | Licence and credit | Where used |
+|---|---|---|---|---|
+| `peppered-moth-morphs.webp` (500 x 309, already on the site) | [Lichte en zwarte versie berkenspanner crop.jpg](https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg) | Martinowsky; Chiswick Chap | CC BY-SA 4.0, credit and links shown | `a7genepool`, photo task on selection |
+| `snow-goose-colour-morphs.webp` (960 x 640) | [Snow goose (Anser caerulescens), white and blue morph.jpg](https://commons.wikimedia.org/wiki/File:Snow_goose_(Anser_caerulescens),_white_and_blue_morph.jpg) | Hobbyfotowiki | CC0, credit shown (licence read from the Commons API on 18 December 2026) | `a7genepool`, photo task on non-random mating |
+| `albino-muskrat.webp` (960 x 640) | [Albino Muskrat (14539550159).jpg](https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg) | USFWS Mountain-Prairie | Public domain, credit shown | `a7genepool`, photo task on mutation |
+| `own-photos/hooked-fruits-dog-fur.webp` (960 x 960, already on the site) | Author's own photograph | Dr Narajos | "Author's own photograph", linked to /terms/ | `a7genepool`, photo task on migration (gene flow) |
+
+Limits: each photograph only shows the organisms. The task text, not the photograph, states the scenario (predation, mate choice, a new allele, seeds carried between populations). The snow-goose scenario is that geese mostly pair with a goose of the same colour as their parents, which is documented in the literature (Cooke and others, Behavior Genetics 1976) but is not visible in the photograph. The photograph is of two geese feeding, not a pair-bond. The albino muskrat shows an albino animal, not the moment a mutation occurs. The wood avens photograph shows fruits caught in fur, not a dog moving them between populations.
