@@ -144,6 +144,7 @@ Dr Narajos decided that Challenge questions across the site should usually work 
 - Add a figure wherever a question can use it: to read a value, name a labelled part, follow a structure or pattern, or set a real context. Do not add one the question does not use.
 - **Label everything except what the question asks.** Where the question asks for a part's name, mark it with a letter such as X instead.
 - Prefer the AQA (or OCR for Human Biology) representation: a graph rather than a table where the paper would draw a graph, a structural formula where the paper would draw one.
+- Give a graph no visible title, as exam papers do. Put a sentence directly above it that says what it shows ("The graph shows the CO₂ released by a resting cockroach over 30 minutes."), so it cannot be mistaken for another graph. The SVG title still carries the full description for screen readers. (Dr Narajos, 18 December 2026.)
 - An external photograph or micrograph needs no explanatory caption. Give alt text and the source credit the licence requires (author, source, licence). Add a limit only if the image could mislead.
 - External images need no prior approval from Dr Narajos; they are reviewed in the pull request. Use public-domain or Creative Commons images only, record each new file in the asset sources document, and follow the reuse rule (no same image at nearby points within one course).
 - Generated images carry no credit line. Images from outside sources carry the credit their licence requires.
