@@ -448,6 +448,7 @@ window.KeystoneHumanLessons = {
     },
     "f170/2.1.3": {
       further: [
+        ["catchup/f170/1.1.1.muscle", "Explain weakness after muscle deterioration"],
         ["catchup/f170/2.1.3.cirrhosis", "Complete the missing links in cirrhosis"],
         ["challenge/f170/f170-lung-diffusion-compare", "Compare emphysema with pulmonary fibrosis"],
         ["challenge/f170/f170-septal-openings", "Identify heart defects from diagrams"]
