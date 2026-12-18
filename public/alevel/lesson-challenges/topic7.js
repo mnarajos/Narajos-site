@@ -5,6 +5,10 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
+  const deerFig = C.graph('ec-deer-fig', 'Graph of the number of deer in a population over 20 years. The population starts at 50, grows slowly at first, then quickly between about years 3 and 10, and then levels off at about 800 from year 14 onwards.', {
+    x: {label: 'Time / years', min: 0, max: 20, step: 5}, y: {label: 'Number of deer', min: 0, max: 1000, step: 200},
+    series: [{points: [[0, 50.0], [1, 75.7], [2, 112.7], [3, 163.6], [4, 229.9], [5, 310.0], [6, 398.4], [7, 487.0], [8, 567.4], [9, 634.2], [10, 685.7], [11, 723.2], [12, 749.2], [13, 766.9], [14, 778.6], [15, 786.2], [16, 791.1], [17, 794.3], [18, 796.4], [19, 797.7], [20, 798.5]], colour: '#8c6d46', marks: false}]
+  }, 'Simulated data.');
   const crit = table('Critical values of chi-squared', 'Critical values at p = 0.05', ['Degrees of freedom', 'Critical value'], [['1', '3.84'], ['2', '5.99'], ['3', '7.82']]);
 
   /* Codominance and multiple alleles */
@@ -215,7 +219,7 @@
         hints: ['Use the word niche.'],
         criteria: marks(['They mostly feed in different parts of the tree (A at the top, B at the bottom), so they have different niches.', 'This reduces (interspecific) competition for food.']),
         model: 'Species A feeds mostly at the top (70%) and B mostly at the bottom (60%), so they occupy different niches. This reduces competition for food, so both can live in the same trees.'},
-      {id: 'ec-capacity', title: 'Carrying capacity', intro: '<p>A deer population grows quickly, then levels off at about 800.</p>', prompt: 'What does the level of about 800 represent?', kind: 'choice',
+      {id: 'ec-capacity', title: 'Carrying capacity', intro: `<p>The graph shows the number of deer in a population over 20 years.</p>${deerFig}`, prompt: 'What does the level of about 800 deer represent?', kind: 'choice',
         choices: [['cc', 'The carrying capacity: the population the environment can sustain'], ['max', 'The maximum number of deer that could ever live there under any conditions'], ['birth', 'The number of births each year'], ['niche', 'The niche of the deer']], answer: 'cc',
         hints: ['The environment limits population size.'], correct: 'It is the carrying capacity under current conditions; it can change if resources change.', retry: 'Carrying capacity can change with conditions.', model: 'The carrying capacity.'},
       {id: 'ec-change', title: 'Change in carrying capacity', intro: '<p>A drought reduces the grass available to the deer.</p>', prompt: 'Explain the likely effect on the deer population. (2 marks)', kind: 'written',

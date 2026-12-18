@@ -5,6 +5,10 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
+  const dryFig = C.graph('bm-dry-fig', 'Graph of the mass of a grass sample dried in an oven, weighed each day. The mass falls from 12.4 g on day 1 to 9.1 g on day 2 and 8.6 g on day 3, then stays at 8.6 g on day 4.', {
+    x: {label: 'Time / days', min: 0, max: 5, step: 1}, y: {label: 'Mass / g', min: 0, max: 14, step: 2},
+    series: [{points: [[1, 12.4], [2, 9.1], [3, 8.6], [4, 8.6]], colour: '#4d7a1f'}]
+  }, 'Simulated data.');
 
   /* Limiting factors and agriculture */
   const lightFig = id => C.graph(id, 'Graph of rate of photosynthesis against light intensity at two carbon dioxide concentrations. Both lines rise together from 4 cm³ per hour at intensity 1 to 8 at intensity 2. At 0.04% CO₂ the rate reaches 12 at intensity 4 and stays at 12. At 0.10% CO₂ the rate rises to 16 at intensity 4 and 22 at intensity 6, then stays at 22.', {
@@ -160,7 +164,7 @@
       {id: 'bm-dry', title: 'Why dry mass?', intro: '<p>An ecologist measures the biomass of grass.</p>', prompt: 'Why is dry mass used rather than fresh mass?', kind: 'choice',
         choices: [['water', 'The water content varies, for example with rainfall, so fresh mass is unreliable'], ['light', 'Dry grass is lighter to carry'], ['energy', 'Water contains most of the energy'], ['fast', 'Drying makes the grass grow faster']], answer: 'water',
         hints: ['What changes from day to day in fresh plants?'], correct: 'The amount of water in plants varies, so dry mass gives a more reliable measure of biomass.', retry: 'Water contains no chemical energy.', model: 'Water content varies.'},
-      {id: 'bm-method', title: 'Drying to constant mass', intro: '<p>A sample is dried in an oven at 80 °C and weighed each day: 12.4 g, 9.1 g, 8.6 g, 8.6 g.</p>', prompt: 'Why is it heated until the mass stops changing?', kind: 'choice',
+      {id: 'bm-method', title: 'Drying to constant mass', intro: `<p>The graph shows the mass of a grass sample dried in an oven at 80 °C and weighed each day.</p>${dryFig}`, prompt: 'Why is it heated until the mass stops changing?', kind: 'choice',
         choices: [['all', 'To make sure all the water has evaporated'], ['burn', 'To burn the sample'], ['energy', 'To measure the energy'], ['kill', 'Only to kill bacteria']], answer: 'all',
         hints: ['What is lost on drying?'], correct: 'Constant mass shows that all the water has been removed.', retry: 'At 80 °C the sample does not burn.', model: 'All water has gone.'},
       {id: 'bm-calc', title: 'Calorimetry', intro: '<p>1.0 g of dry grass is burned under 200 g of water. The temperature rises from 20.0 °C to 38.5 °C. Energy (J) = mass of water × 4.2 × temperature rise.</p>', prompt: 'Calculate the energy in the grass, in kJ per gram. Give your answer to one decimal place.', kind: 'number', answer: 15.5, tolerance: 0.05, unitLabel: 'kJ g⁻¹',
