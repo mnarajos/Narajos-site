@@ -54,9 +54,9 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | A1 | The site marks only answers it can judge reliably; written answers are compared by the learner and never called marked. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
-| A2 | Every model answer sits in the light purple panel labelled "Model answer", and that purple is used for nothing else. | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) (pending merge) |
-| A3 | A-level Independent Practice shows tick-box marking points in mark-scheme shorthand first, grouped by part, then the model answer in bullets with marking points in bold and calculations set out as working. | Look; Script per page (for example `check-alevel-glucose-evidence.mjs`) | Same section (pending merge) |
-| A4 | A count of ticked points is the learner's own review and is never called a mark or grade. | Look | Same section (pending merge) |
+| A2 | Every model answer sits in the light purple panel labelled "Model answer", and that purple is used for nothing else. | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
+| A3 | A-level Independent Practice shows tick-box marking points in mark-scheme shorthand first, grouped by part, then the model answer in bullets with marking points in bold and calculations set out as working. | Look; Script per page (for example `check-alevel-glucose-evidence.mjs`) | Same section |
+| A4 | A count of ticked points is the learner's own review and is never called a mark or grade. | Look | Same section |
 | A5 | Each question states the expected response, units and precision where they matter. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
 | A6 | Wrong options are plausible, and the right one does not stand out by length, precision or grammar. | Owner; Script for option counts: `check-option-counts.mjs` | [Teaching content: how much is enough](teaching-content-standards.md#how-much-material-is-enough) |
 | A7 | Every hint is written for its own question and points to the first step without giving the answer. | Owner | [Instructional language §4](instructional-language-standard.md#4-hints-clues-and-feedback) |
@@ -126,7 +126,6 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 - It covers the nine core standards. Course plans, the Human Biology question-writing standard and the Keystone privacy guidance are not summarised here and still apply.
 - "Script: route checks" means the per-course route check scripts; the exact script depends on the course and topic and is not listed row by row.
 - The row-to-script links were written from script names and the standards' own text. Each "Script" entry should be confirmed by reading the script before this page is treated as agreed.
-- Rules A2 to A4 point to a section that is in an open pull request and is not yet on the published branch.
 
 ## Places where the standards disagreed
 
