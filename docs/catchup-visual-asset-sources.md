@@ -100,3 +100,19 @@ Four photo-stimulus choice tasks in the `a7genepool` lesson (3.7.2), each asking
 | `own-photos/hooked-fruits-dog-fur.webp` (960 x 960, already on the site) | Author's own photograph | Dr Narajos | "Author's own photograph", linked to /terms/ | `a7genepool`, photo task on migration (gene flow) |
 
 Limits: each photograph only shows the organisms. The task text, not the photograph, states the scenario (predation, mate choice, a new allele, seeds carried between populations). The snow-goose scenario is that geese mostly pair with a goose of the same colour as their parents, which is documented in the literature (Cooke and others, Behavior Genetics 1976) but is not visible in the photograph. The photograph is of two geese feeding, not a pair-bond. The albino muskrat shows an albino animal, not the moment a mutation occurs. The wood avens photograph shows fruits caught in fur, not a dog moving them between populations.
+
+## Photographs by Mr R. Meade, batch 1 (18 December 2026)
+
+Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Photograph: Mr R. Meade, used with permission", plain text. Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded: the permission should cover that.
+
+| File | Source images | GCSE Learn lesson |
+| --- | --- | --- |
+| `separating-mixtures-filter-evaporate-crystals.webp` (960 x 970) | filtering, evaporating dish, crystals | C1 Mixtures, after "Physical methods of separation" |
+| `paper-chromatography-setup-and-result.webp` (960 x 401) | strip in beaker, finished chromatogram | C8 Chromatography, after "How it works" |
+| `gas-syringe-rate-apparatus.webp` (960 x 720) | flask, tube, gas syringe, stop-clock | C6 Rate of reaction, after "The calculation" |
+| `disappearing-cross-clear-and-cloudy.webp` (960 x 585) | cross visible, cross hidden | C6 Factors affecting rate, after "Investigating" |
+| `universal-indicator-ph-tubes.webp` (720 x 960) | tubes at pH 2, 7, 10 with chart | C4 pH and neutralisation, after "Measuring pH" |
+| `electrolysis-copper-chloride-solution.webp` (720 x 960) | electrolysis cell and power supply | C4 Half equations, after "At the negative electrode" |
+| `melting-point-apparatus-panels.webp` (909 x 662) | crystals and apparatus, supplied as a four-panel image | C8 Pure substances, after "Melting and boiling points" |
+
+Not used: photographs with another school's name on equipment, a branded drink bottle, text overlays from a video, or people (quadrat fieldwork frames); duplicates of the same set-up; and images whose contents could not be identified from the photograph alone.
