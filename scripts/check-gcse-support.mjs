@@ -195,7 +195,7 @@ try {
   await checkChloroplastLookup(false);
 
   // Every lesson multiple-choice question uses the agreed pattern, with its general hint where it has no reviewed one.
-  const osmosisAnswer = 'Diffusion of water from a dilute to a concentrated solution through a partially permeable membrane';
+  const osmosisAnswer = 'Movement of water from a higher to a lower water concentration through a partially permeable membrane';
   await load('b1','osmosis','Which is the correct definition of osmosis?');
   assert.equal(await page.locator('#question-help').count(), 0, 'The "Hint and answer" fold-out is not used');
   assert.equal(await page.locator('#dk').count(), 0);
