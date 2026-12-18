@@ -936,3 +936,33 @@ modelLayout("carbon-cycling", {
     "Grass takes in carbon dioxide by photosynthesis, so carbon becomes part of glucose and other substances in the grass.",
     "A rabbit eats the grass, so carbon compounds pass into the rabbit.",
     "The rabbit respires and releases carbon dioxide into the air. When it dies, decomposers also release carbon dioxide by respiration."]}});
+modelLayout("reaction-rate", {
+  together: "A steeper curve means a faster rate. A curve that levels off shows that the reaction has finished and no more product is forming. The mean rate is the amount of product made divided by the time taken. A catalyst, a higher concentration or a higher temperature can make the reaction faster without changing the total amount of product.",
+  worked: {title: "Compare two trials", lines: [
+    "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
+    "Both make the same total volume, so the amount of reactant used up is the same.",
+    "Mean rate for A = 9 ÷ 3 = 3 cm³/s. Mean rate for B = 9 ÷ 5 = 1.8 cm³/s. Trial A is faster."]}});
+modelLayout("crude-oil", {
+  together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
+  worked: {title: "Crack a long hydrocarbon", lines: [
+    "Decane, C₁₀H₂₂, is heated with a catalyst and cracked.",
+    "One possible change is C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The carbon and hydrogen atoms balance on both sides.",
+    "C₂H₄ is ethene, an alkene, so it turns bromine water from orange to colourless. C₈H₁₈ is a shorter alkane."]}});
+modelLayout("chromatography", {
+  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = distance moved by the spot ÷ distance moved by the solvent front. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
+  worked: {title: "Calculate and use an Rf value", lines: [
+    "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
+    "Rf = 2.4 ÷ 8.0 = 0.30.",
+    "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
+modelLayout("greenhouse", {
+  together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
+  worked: {title: "Follow the energy", lines: [
+    "The Sun’s radiation warms the surface, and the warm surface emits infrared.",
+    "Carbon dioxide molecules in the atmosphere absorb some of this infrared and re-emit it in all directions.",
+    "Some of it returns to the surface. With more carbon dioxide, more is returned, so the average temperature rises."]}});
+modelLayout("potable-water", {
+  together: "Potable water is safe to drink but is not pure water: it can contain small amounts of dissolved substances. Choose the treatment to match the starting water. Filtration removes solids, sterilisation kills microbes, and desalination removes dissolved salts.",
+  worked: {title: "Choose a treatment", lines: [
+    "A reservoir contains fresh water with sand and microbes. Filter it to remove the sand, then sterilise it to kill the microbes.",
+    "Seawater also contains dissolved salts, which pass through a filter.",
+    "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
