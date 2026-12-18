@@ -666,6 +666,10 @@ const practiceFigures={
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
+ "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
+ "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
  "practice-chromatogram":["chromatogram","Three lanes share a baseline at 2 cm and a solvent front at 10 cm. Standard J has a spot at 4 cm, K at 8 cm. The unknown has spots at 6 cm and 8 cm."]
 };
 function figure(name,reveal){
