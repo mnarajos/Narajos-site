@@ -50,11 +50,6 @@
 
 .dp-move{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.2rem .5rem}
 .dp-figure>button{margin-top:.35rem}
-.dp-inspect{box-sizing:border-box;width:min(96vw,60rem);max-height:94vh;max-height:94dvh;margin:auto;padding:.65rem;border:1px solid #6f9392;border-radius:.6rem;background:#fff;color:#203643;overflow:auto;overscroll-behavior:contain}
-.dp-inspect::backdrop{background:#172833ad}
-.dp-inspect .dp-pan{margin:.45rem 0;max-height:55vh;max-height:55dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #6f9392}
-.dp-pan .dp-stage{box-sizing:border-box;width:max(100%,46rem);border:0}
-.dp-pan:focus-visible{outline:3px solid #b25313;outline-offset:2px}
 .dp-selection{display:none}
 .dp-chip[aria-pressed=true] .dp-selection{display:inline}
 .dp-practice .dp-marker[aria-pressed=true]{outline:3px double #203643;outline-offset:2px}
