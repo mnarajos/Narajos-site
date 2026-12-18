@@ -349,7 +349,7 @@ window.ALevelTeachingFamilies = {
       "A population is a group of one species, in one place at one time, that can interbreed. Its gene pool is all of its alleles. For one gene, we take both alleles from every person.",
       "An allele frequency is the share of the copies that are that allele: copies of the allele ÷ all copies of the gene. Write it as a decimal.",
       "Every copy of this gene is either A or a, so the two allele frequencies always add up to 1.",
-      "The Hardy–Weinberg principle predicts that allele frequencies stay the same from one generation to the next. This holds only if there is no mutation, no selection and no migration, mating is random and the population is large. Selection means that individuals with some genotypes survive or reproduce less well than others, which changes allele frequencies. The principle models a single gene, so it cannot predict a trait that is controlled by more than one gene or one that is affected by environmental factors. Do not mix these conditions up with the assumptions of mark–release–recapture, which are about the animals you mark and recapture.",
+      "The Hardy–Weinberg principle predicts that allele frequencies stay the same from one generation to the next. This holds only if there is no mutation, no selection and no migration, mating is random and the population is large. Selection means that individuals with some genotypes survive or reproduce less well than others, which changes allele frequencies. The principle models a single gene, so it cannot predict a trait that is controlled by more than one gene or one that is affected by environmental factors. If mates are chosen by phenotype, mating is not random, so observed genotype frequencies can differ from those predicted. In an exam question, give the limits that fit the scenario: do not say the population is small if the question says it is large, and do not write about births and deaths. Do not mix these conditions up with the assumptions of mark–release–recapture, which are about the animals you mark and recapture.",
       "Now count alleles in a real sample. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
@@ -401,6 +401,19 @@ window.ALevelTeachingFamilies = {
         answer: 0,
         hints: ["Two of these are conditions for the principle to apply. Which one breaks a condition?"],
         why: "Different reproductive success is selection, which can change allele frequencies. A large population and random mating are conditions of the principle.",
+      },
+      {
+        kind: "choice",
+        prompt: "In a large population of beetles, the observed genotype frequencies for a colour gene differ significantly from those predicted by the Hardy–Weinberg equation. Which is the best reason?",
+        options: [
+          "The population is too small for the principle to apply",
+          "More beetles are born than die each year",
+          "Beetles tend to mate with beetles of the same colour, so mating is not random",
+          "Crossing over during meiosis shuffles the alleles",
+        ],
+        answer: 2,
+        hints: ["Which answer breaks a condition of the principle and fits what the question tells you?"],
+        why: "Choosing mates by colour means mating is not random, which can make observed genotype frequencies differ from those predicted. The question says the population is large, so a small population does not fit. Births and deaths are not conditions of the principle, and crossing over does not change allele frequencies.",
       },
       {
         kind: "writing",
