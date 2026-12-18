@@ -304,6 +304,19 @@
     ]
   });
 
+  /* Simplified nephron: tubule in sand colour, blood vessels in soft red, black labels. */
+  const lab = (x1, y1, x2, y2, tx, ty, t, anchor) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1.1"/><text x="${tx}" y="${ty}" font-size="12" fill="#000" text-anchor="${anchor || 'start'}">${t}</text>`;
+  const nephronFig = C.figure('nephron-fig', 'Simplified diagram of a nephron. A wide afferent arteriole enters the glomerulus inside the Bowman’s capsule and a narrower efferent arteriole leaves it. From the capsule, the proximal convoluted tubule leads to the loop of Henle, then the distal convoluted tubule, which joins the collecting duct.', '0 0 360 300',
+    `<path d="M8 62C34 62 46 64 66 68" stroke="#e39a8f" stroke-width="9" fill="none" stroke-linecap="round"/>` +
+    `<path d="M66 80C46 84 34 88 8 90" stroke="#e39a8f" stroke-width="4.5" fill="none" stroke-linecap="round"/>` +
+    `<path d="M70 42A34 34 0 1 1 70 106" stroke="#d9b98c" stroke-width="7" fill="none"/>` +
+    `<path d="M68 70c6-16 26-18 30-6s-16 14-8 22 24 0 20-14-22-14-28-4 6 18 18 12" stroke="#c96f63" stroke-width="3" fill="none"/>` +
+    `<path d="M105 98C122 76 130 112 144 92S164 70 176 90S186 102 192 84V236Q192 250 204 250Q216 250 216 236V112C224 94 232 118 244 100S262 78 274 90S288 82 298 72V290" stroke="#d9b98c" stroke-width="7" fill="none" stroke-linejoin="round"/>` +
+    lab(24, 62, 24, 30, 6, 22, 'afferent arteriole') + lab(24, 89, 24, 124, 6, 138, 'efferent arteriole') +
+    lab(86, 56, 86, 16, 90, 14, 'glomerulus') + lab(112, 60, 170, 46, 174, 50, 'Bowman’s capsule') +
+    lab(146, 96, 128, 176, 128, 190, 'proximal convoluted tubule', 'middle') + lab(192, 210, 160, 222, 156, 226, 'loop of Henle', 'end') +
+    lab(262, 84, 300, 30, 354, 22, 'distal convoluted tubule', 'end') + lab(298, 246, 256, 246, 252, 250, 'collecting duct', 'end'),
+    'Arrows of flow are not shown. The diagram is not to scale.', '27rem');
   /* The nephron: ultrafiltration and selective reabsorption */
   const filtrate = table('Filtrate and urine', 'Concentration / g dm⁻³ (simulated)', ['Substance', 'Blood plasma', 'Filtrate in Bowman’s capsule', 'Urine'], [['Protein', '80', '0.05', '0'], ['Glucose', '1.0', '1.0', '0'], ['Urea', '0.3', '0.3', '20']]);
   C.add('a6', 'kidney', {
@@ -312,7 +325,7 @@
       {id: 'kd-protein', title: 'Protein in the filtrate', intro: filtrate, prompt: 'Why is there almost no protein in the filtrate?', kind: 'choice',
         choices: [['large', 'Proteins are too large to be filtered out of the glomerulus'], ['reab', 'All protein is reabsorbed in the proximal tubule'], ['used', 'Proteins are respired in the capsule'], ['urea', 'Proteins are turned into urea in the capsule']], answer: 'large',
         hints: ['Ultrafiltration depends on size.'], correct: 'Large proteins (and blood cells) stay in the blood during ultrafiltration.', retry: 'Look at the filtrate column, before any reabsorption.', model: 'They are too large to be filtered.'},
-      {id: 'kd-pressure', title: 'High pressure', intro: '<p>The afferent arteriole is wider than the efferent arteriole.</p>', prompt: 'Explain why this is important for ultrafiltration. (2 marks)', kind: 'written',
+      {id: 'kd-pressure', title: 'High pressure', intro: `${nephronFig}<p>The afferent arteriole is wider than the efferent arteriole.</p>`, prompt: 'Explain why this is important for ultrafiltration. (2 marks)', kind: 'written',
         hints: ['More blood enters than can leave easily.'],
         criteria: marks(['Blood enters more easily than it leaves, so hydrostatic pressure in the glomerulus is high.', 'This forces water and small molecules (glucose, ions, urea) out into the Bowman’s capsule.']),
         model: 'Because the vessel taking blood in is wider than the one taking blood out, hydrostatic pressure in the glomerulus is high. This forces water and small solutes out into the Bowman’s capsule.'},

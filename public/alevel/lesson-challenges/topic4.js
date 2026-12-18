@@ -120,18 +120,37 @@
     ]
   });
 
+  /* Crossing over: chromatids at a chiasma, then the recombinant chromatids. Soft colours for the drawing, black labels. */
+  const MB = '#9fc3e6', PO = '#f2c590';
+  const bar = (x1, x2, y, c) => `<path d="M${x1} ${y}H${x2}" stroke="${c}" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+  const allele = (x, y, t) => `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#000">${t}</text>`;
+  const panel = (oy, crossed) => {
+    const y = [34, 56, 92, 114].map(v => v + oy);
+    let d = bar(24, 326, y[0], MB) + bar(24, 326, y[3], PO);
+    if (crossed) d += `<path d="M24 ${y[1]}H170L206 ${y[2]}H326" stroke="${MB}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M24 ${y[2]}H170L206 ${y[1]}H326" stroke="${PO}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    else d += bar(24, 188, y[1], MB) + bar(188, 326, y[1], PO) + bar(24, 188, y[2], PO) + bar(188, 326, y[2], MB);
+    d += `<circle cx="64" cy="${(y[0] + y[1]) / 2}" r="5" fill="#4a5560"/><circle cx="64" cy="${(y[2] + y[3]) / 2}" r="5" fill="#4a5560"/>`;
+    d += allele(120, y[0], 'A') + allele(120, y[1], 'A') + allele(120, y[2], 'a') + allele(120, y[3], 'a');
+    d += allele(276, y[0], 'B') + allele(276, y[1], 'b') + allele(276, y[2], 'B') + allele(276, y[3], 'b');
+    return d;
+  };
+  const crossFigFor = (id, label) => C.figure(id, `Two diagrams of a pair of homologous chromosomes, each with two chromatids. Top: during meiosis I the inner two chromatids cross at a point labelled ${label} between gene A and gene B. Bottom: after crossing over, one chromatid carries A and b, and another carries a and B.`, '0 0 356 318',
+    `<text x="24" y="14" font-size="13" font-weight="700" fill="#000">During meiosis I</text>${panel(6, true)}<path d="M190 80H226" stroke="#000" stroke-width="1.2"/><text x="230" y="84" font-size="12" fill="#000">${label}</text>` +
+    `<text x="24" y="178" font-size="13" font-weight="700" fill="#000">After crossing over</text>${panel(170, false)}<path d="M336 226H346V262H336" stroke="#000" stroke-width="1.2" fill="none"/><path d="M346 244V300H334" stroke="#000" stroke-width="1.2" fill="none"/><text x="330" y="304" font-size="13" fill="#000" text-anchor="end">recombinant chromatids</text>`,
+    'Blue: chromatids of one homologous chromosome. Orange: chromatids of the other. The dots are centromeres.', '26rem');
+  const crossFig = crossFigFor('mv-fig', 'chiasma');
   /* How meiosis produces genetic variation */
   C.add('a4', 'meiosisvar', {
     teaching: '<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes get different combinations of maternal and paternal chromosomes. Crossing over: homologous chromosomes form chiasmata and exchange sections of chromatids, producing new combinations of alleles. Combinations from independent segregation = 2ⁿ, where n is the number of homologous pairs. Random fertilisation gives (2ⁿ)² combinations for a zygote, ignoring crossing over.</p>',
     tasks: [
-      {id: 'mv-chiasma', title: 'Name the structure', intro: '<p>In a micrograph of meiosis I, two homologous chromosomes are joined at a point where chromatids have crossed.</p>', prompt: 'What is the point called?', kind: 'choice',
+      {id: 'mv-chiasma', title: 'Name the structure', intro: `<p>The diagram shows a pair of homologous chromosomes during meiosis I. Gene A and gene B are on the same chromosome.</p>${crossFigFor('mv-fig-x', 'X')}`, prompt: 'What is the point labelled X called?', kind: 'choice',
         choices: [['chi', 'A chiasma'], ['cent', 'A centromere'], ['locus', 'A locus'], ['spindle', 'A spindle fibre']], answer: 'chi',
         hints: ['It is where crossing over happens.'], correct: 'Chromatids exchange sections at a chiasma (plural chiasmata).', retry: 'A centromere joins sister chromatids.', model: 'A chiasma.'},
       {id: 'mv-2n', title: 'Combinations', intro: '<p>A fruit fly has 4 pairs of homologous chromosomes.</p>', prompt: 'How many different combinations of chromosomes can its gametes have from independent segregation alone?', kind: 'number', answer: 16, tolerance: 0, unitLabel: 'combinations',
         hints: ['2ⁿ with n = 4.'], correct: '2⁴ = 16.', retry: 'Use 2 to the power of the number of pairs.', model: '16.'},
       {id: 'mv-zygote', title: 'Random fertilisation', intro: '<p>A fruit fly has 4 pairs of homologous chromosomes.</p>', prompt: 'How many combinations are possible in a zygote from two such parents, ignoring crossing over?', kind: 'number', answer: 256, tolerance: 0, unitLabel: 'combinations',
         hints: ['(2ⁿ)².'], correct: '(2⁴)² = 16² = 256.', retry: 'Square the number for one gamete.', model: '256.'},
-      {id: 'mv-explain', title: 'Explain crossing over', intro: '<p>A parent has alleles A and B on one chromosome, and a and b on its homologous chromosome.</p>', prompt: 'Explain how crossing over can produce a gamete with alleles A and b. (3 marks)', kind: 'written',
+      {id: 'mv-explain', title: 'Explain crossing over', intro: `<p>A parent has alleles A and B on one chromosome, and a and b on its homologous chromosome.</p>${crossFig}`, prompt: 'Explain how crossing over can produce a gamete with alleles A and b. (3 marks)', kind: 'written',
         hints: ['Where must the exchange happen?'],
         criteria: marks(['Homologous chromosomes pair in meiosis I.', 'Chromatids break and rejoin at a chiasma between the two loci, exchanging sections.', 'One chromatid now carries A and b, which goes into a gamete.']),
         model: 'In meiosis I the homologous chromosomes pair up. Non-sister chromatids cross over at a chiasma between the A/a and B/b loci and exchange sections, so one chromatid carries A with b. This chromatid ends up in a gamete.'},
