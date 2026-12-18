@@ -23,6 +23,8 @@ export const gcseLearnPhotos = {
     note: "Two clusters of breast cancer cells grown in a laboratory, seen with a scanning electron microscope. The colours are added by computer. Scientists use clusters like these as a model of a tumour."},
   "b6-dna": {after: 0, id: "dna-double-helix-model", title: "A computer model of DNA",
     note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
+  "c5-exoendo2": {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
+    note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
   "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
     note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
 };

@@ -28,6 +28,8 @@ Limits: a cloud chamber still shows tracks, not how alpha and beta differ in spe
 
 Also placed, with no credit (the site owner's own photos, from `assets/clinical-photos/`): vaccination by injection and oral polio drops in GCSE B3, Vaccination and the immune response, step "Treatment and prevention".
 
+Also placed, with no credit (a still from the site owner's own classroom video, `assets/clinical-photos/bunsen-burning-paper.webp`, 800 x 450): a paper towel burning in a Bunsen burner flame, in GCSE C5, Exothermic and endothermic reactions, after Exothermic reactions. The video shows the burner barrel but not its base.
+
 Rejected: `Industrial lifting magnet.jpg` (tagged public domain in the US only; not clearly free to use in the UK). `Naatriumi reaktsioon veega purustab klaasist anuma.jpg` (sodium shattering its beaker: contradicts the lesson's point that sodium is less vigorous than potassium). `Battery Series and Parallel Bulb.jpg` (a drawing, not a photo).
 | `nail-electromagnet.webp` (500 x 310) | [Homemade Electromagnet.jpg](https://commons.wikimedia.org/wiki/File:Homemade_Electromagnet.jpg) | Gina Clifford | CC BY-SA 3.0 (also GFDL), credit shown | GCSE P7, Magnetic fields from electric currents, step "Compare core materials" (added in `gcse-catchup-data.js` so the opening figure that reuses this step stays photo-free) |
 | `filter-beds-walthamstow.webp` (500 x 375) | [Filter Beds, Walthamstow - geograph.org.uk - 93320.jpg](https://commons.wikimedia.org/wiki/File:Filter_Beds,_Walthamstow_-_geograph.org.uk_-_93320.jpg) | John Davies | CC BY-SA 2.0, credit shown | GCSE C10, Potable water, step "Choose processes" |
