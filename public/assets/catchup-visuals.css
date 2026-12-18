@@ -51,3 +51,5 @@
 .num-table tbody th{font-weight:700}
 .num-table tfoot th,.num-table tfoot td{font-weight:700;background:#f3f6f4}
 .kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
+.sim-link{margin:.5rem 0 0;font-size:.92rem;line-height:1.6}
+.sim-link a{display:inline-block;padding:.35rem 0;font-weight:600}
