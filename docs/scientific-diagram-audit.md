@@ -4185,4 +4185,37 @@ Each A-level energy figure now has an "Open ... in the simulation" link to the m
 | A-level `a3/insects/0` Insect tracheal system | The spiracle opens into one trachea whose branches narrow to the tracheoles. |
 | A-level `a6/loop/0`, `a6/loop/1`, `a6/loop/2` Loop of Henle | Loops and collecting duct drawn as tubes; fill darkens with depth to show more concentrated filtrate. The captions say this is schematic colour. |
 
-Not yet redrawn, for later: artery, vein and valve sections, the heart and coronary figures, the xylem and phloem figures, and the GCSE hollow xylem and alveolus figures. Their tubes are already outlined or drawn as sections; they gain little from a fade.
+The vessel, valve, coronary, xylem, phloem, alveolus, oviduct, sperm-route and gut figures were redrawn in the second pass, below (rule V12 as applied in the "Second tube pass and teacher corrections" section).
+
+## Second tube pass and teacher corrections (18 Dec 2026)
+
+**Teacher corrections to three figures from the first tube pass**
+
+| Figure | Change |
+| --- | --- |
+| `human-biology/f174-villus-lacteal.svg` | Microvilli are now drawn as short perpendicular ticks all round the villus surface, fading at the base. Four wavy arrows, with filled triangle heads, run from the epithelium into the lacteal to show fatty acids and glycerol moving in. The "capillary" label line is longer and ends inside the capillary, not in the epithelium. The caption says the microvilli are drawn far larger than real and that the wavy arrows show the route of fatty acids and glycerol. |
+| A-level `a6/loop/2` Loop length and water conservation | The longer loop now has five water arrows leaving it and the shorter loop has two, so the figure shows more water leaving from the longer loop. The alt text and caption say so. |
+| A-level `a3/insects/0` Insect tracheal system | The small brown arrow at the trachea and the arrow at the top tracheole are removed. Each tracheole now ends blind, with a gap before the cell, so the air space is not drawn as continuous with the cytoplasm. Short diffusion arrows cross each gap to show gas exchange. |
+
+**Further continuous tubes** (open ends fade, regions that matter keep their own colour)
+
+| Figure | Change |
+| --- | --- |
+| A-level `vein valves` | One vein tube with faded ends and the valve leaflets inside it. |
+| A-level `vessels/2` Tissue fluid and lymph | Open blood capillary, faded at both ends; lymph capillary blind at one end and faded at the other. |
+| A-level `circulation/1` Coronary blood supply | The coronary arteries now start inside the aorta lumen, so the lumens are continuous. |
+| A-level named vessels (body and kidney routes) | One continuous system of vessels with a red-to-blue wall and lumen fade, and black label lines touching each named vessel. |
+| A-level xylem vessel, xylem column and mass flow | Open tubes faded at both ends. |
+| A-level spiracle and tracheole, capillary model, ADH collecting duct | Open tubes faded where they carry on. |
+| GCSE `airSac()` capillary, `hollowXylem`, `plantPaths` | Open, faded tubes; the root tubes meet the stem as one lumen. |
+| `human-biology/oviduct-obstruction.svg`, `f175-oocyte-route.svg`, `f175-blocked-gamete-routes.svg`, `f175-ivf-bypass.svg` | The oviduct is one tube open into the uterus and at the ovarian end; a solid plug marks a block instead of a cross; the IVF figure shows the uterus and oviducts as one passage. |
+| `human-biology/f170-sperm-route.svg` | Epididymis, vas deferens and urethra are one tube whose colour changes gently; the gland ducts join it and lead out of the glands. |
+| `human-biology/f171-sickle-vessel.svg`, `f171-aorta-local-widening.svg`, `aorta-comparison.svg`, `f170-pulmonary-valve.svg` | Vessel ends fade where the vessel carries on. |
+| `human-biology/f171-hiatus-position.svg`, `f171-hiatus-hernia.svg` | The oesophagus and stomach are one continuous tube with no line at the junction; the top of the oesophagus fades. |
+| `assets/catchup-visuals.js` Female reproductive anatomy | The oviducts end in a fringed opening near each ovary, matching the caption. |
+
+**Left as drawn on purpose.** The GCSE "Alveoli give a large surface area" figure keeps separate alveolus outlines, because separate sacs are the teaching point. The colon-water figure is a layered section, not a tube. The heart-chambers figure is a block diagram, not an outline.
+
+**Not covered.** This pass did not reach every figure. Remaining candidates include the cross-section vessel figures, the heart-chambers figures and KS3 figures.
+
+**Checks.** Rendered in Chromium and inspected. `check-figures-fit-phone` and the figure, diagram-clarity and description checks are listed in the pull request.
