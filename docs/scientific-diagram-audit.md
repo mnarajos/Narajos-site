@@ -4162,3 +4162,9 @@ Compared before and after at 320, 768 and 1280 px in both themes. Inspected the 
 The 19 wide A-level figures no longer scroll sideways on phones. They now shrink to fit the screen width, and phone users can pinch-zoom for detail. On teacher decision, there is no enlarge button. The ribosome (oval) and ATP synthase (block) stay as drawn.
 - **Link reaction:** the figure was text-only, so it was redrawn with particles. It now shows pyruvate as three carbons; one carbon leaving as a CO₂ molecule; NAD being reduced; and two carbons joining coenzyme A to form acetyl CoA.
 - **Krebs cycle:** the figure was text-only, so it was redrawn with carbon particles. Acetyl CoA (2C) joins a 4C compound to make 6C, which becomes 5C and then 4C as two CO₂ molecules leave; reduced NAD, reduced FAD and ATP are made.
+
+## Simulation links from A-level energy lessons (18 Dec 2026)
+
+Each A-level energy figure now has an "Open ... in the simulation" link to the matching section of the bioenergetics simulation.
+- **Deep links:** the simulation reads `#ldr`, `#calvin`, `#glycolysis`, `#link`, `#krebs`, `#oxphos`, `#anaer-animal` and `#anaer-plant` and opens that section. With no hash it opens on the light-dependent reaction as before. Choosing a section updates the address, so it can be copied.
+- **Placement:** link reaction and Krebs cycle each link to their own section. Light-dependent reactions, Calvin cycle and glycolysis link once, under the first figure. The ATP synthase figure links to both light-dependent reactions and oxidative phosphorylation. The anaerobic figures link to the animal and the plant and fungi sections.

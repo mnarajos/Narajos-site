@@ -7520,6 +7520,20 @@ function pilotContents(topic,concept){
  if(!entries)return '';
  return '<details class="companion-why" id="pilot-contents"><summary>Jump to</summary><div class="pilot-jumps">'+entries.map(function(entry){return '<button type="button" class="linkbtn" data-pilot-jump="'+entry[0]+'">'+entry[1]+'</button>';}).join('')+'</div></details>';
 }
+var SIM_BASE='/teaching/simulations/bioenergetics/#';
+var SIM_LINKS={
+ 'a5/lightdep/0':[['ldr','light-dependent reaction']],
+ 'a5/chemios/1':[['ldr','light-dependent reaction'],['oxphos','oxidative phosphorylation']],
+ 'a5/calvin/0':[['calvin','Calvin cycle']],
+ 'a5/glycolysis/0':[['glycolysis','glycolysis']],
+ 'a5/glycolysis/2':[['anaer-animal','anaerobic respiration in animals'],['anaer-plant','anaerobic respiration in plants and fungi']],
+ 'a5/anaerobic/0':[['anaer-animal','anaerobic respiration in animals'],['anaer-plant','anaerobic respiration in plants and fungi']],
+ 'a5/krebs/0':[['link','link reaction']],'a5/krebs/1':[['krebs','Krebs cycle']]
+};
+function simLink(topic,concept,group){
+ var l=SIM_LINKS[topic+'/'+concept+'/'+group]; if(!l)return '';
+ return '<p class="sim-link">'+l.map(function(x){return '<a href="'+SIM_BASE+x[0]+'">Open '+x[1]+' in the simulation →</a>';}).join(' <span aria-hidden="true">·</span> ')+'</p>';
+}
 function catchupChunks(notes,synapse,topic,concept){
  if(topic==='a6'&&concept==='sliding2'){
   var muscleFigure=function(group){return muscleCatchupFigures(topic,concept,group);};
@@ -7671,7 +7685,7 @@ function catchupChunks(notes,synapse,topic,concept){
    (window.ALevelVariationPool?window.ALevelVariationPool.render(topic,concept,i/2):'')+
    (window.ALevelAntigenBonds?window.ALevelAntigenBonds.render(topic,concept,i/2):'')+
    (window.ALevelEcologyRecap?window.ALevelEcologyRecap.render(topic,concept,i/2):'')+
-   (window.ALevelPaper1Wording?window.ALevelPaper1Wording.render(topic,concept,i/2):'')+'</div>';
+   (window.ALevelPaper1Wording?window.ALevelPaper1Wording.render(topic,concept,i/2):'')+simLink(topic,concept,i/2)+'</div>';
  }
  return h;
 }
