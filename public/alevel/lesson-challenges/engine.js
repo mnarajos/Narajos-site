@@ -20,7 +20,7 @@
     sets[key(t, id)] = {...set, ids, tasks, previousTask};
   }
   /* Line graph in AQA style: gridlines, axis labels, direct labels on each line (no key).
-     opts: {x: {label, min, max, step, fmt}, y: {...}, series: [{name, points: [[x, y]], colour, dash, labelAt: [x, y], marks}]} */
+     opts: {x: {label, min, max, step, fmt}, y: {..., zeroLine: true draws a black line at y = 0}, series: [{name, points: [[x, y]], colour, dash, labelAt: [x, y], marks}]} */
   function graph(id, title, opts, caption, maxWidth) {
     const W = 360, H = 260, L = 52, R = 14, T = 14, B = 46;
     const px = v => L + (v - opts.x.min) / (opts.x.max - opts.x.min) * (W - L - R);
@@ -31,6 +31,7 @@
     for (const v of ticks(opts.x)) body += `<path d="M${px(v)} ${T}V${H - B}" stroke="#e3e7e6"/><text x="${px(v)}" y="${H - B + 15}" font-size="11" text-anchor="middle" fill="#000">${fx(v)}</text>`;
     for (const v of ticks(opts.y)) body += `<path d="M${L} ${py(v)}H${W - R}" stroke="#e3e7e6"/><text x="${L - 5}" y="${py(v) + 4}" font-size="11" text-anchor="end" fill="#000">${fy(v)}</text>`;
     body += `<path d="M${L} ${T}V${H - B}H${W - R}" stroke="#000" fill="none" stroke-width="1.2"/>`;
+    if (opts.y.zeroLine) body += `<path d="M${L} ${py(0)}H${W - R}" stroke="#000" stroke-width="1.2"/>`;
     body += `<text x="${(L + W - R) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#000">${opts.x.label}</text>`;
     body += `<text transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#000">${opts.y.label}</text>`;
     for (const ser of opts.series) {
