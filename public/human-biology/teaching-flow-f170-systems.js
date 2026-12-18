@@ -487,7 +487,15 @@
       { type: "input", key: "menopause", review: [1], heading: "Menopause", paragraphs: [lesson.explain[0]], figures: FIGS["f170/3.3.3/0"] },
       { type: "ask", id: "lining", q: lining },
       { type: "set", id: "menopause", heading: "Explain the changes", reteachInput: "menopause", qs: set1 },
-      { type: "input", key: "therapy", review: [2], heading: "Hormone therapy", paragraphs: [lesson.explain[1]], figures: FIGS["f170/3.3.3/1"] },
+      { type: "input", key: "therapy", review: [2], heading: "Hormone therapy", paragraphs: [
+        lesson.explain[1],
+        "The ovaries supply ovarian hormones. If both ovaries are removed before natural menopause, ovarian hormone levels fall abruptly and symptoms can start soon after surgery. Hormone replacement may be considered to relieve symptoms. Removing the uterus while retaining functioning ovaries stops menstrual bleeding because there is no uterine lining to shed, but the ovaries can continue to produce hormones."
+      ], figures: FIGS["f170/3.3.3/1"] },
+      { type: "ask", id: "hormone-source", q: k.choice("hormone-source", "Explain", "After surgery a patient has no uterus, but her ovaries still release oestrogen. Why can menstrual bleeding stop while ovarian hormone production continues?", 2, [
+        ["The ovaries need a uterine lining to produce hormones.", "Functioning ovaries can still release hormones when the uterus is absent."],
+        ["Oestrogen can only be released during menstrual bleeding.", "Oestrogen secretion and bleeding are different processes."],
+        ["The lining that would shed is in the uterus.", ""]
+      ], "Bleeding depends on tissue in the uterus. Ovarian hormone production depends on functioning ovarian tissue. The absence of bleeding alone does not establish that ovarian function has ended.", ["Which organ produces oestrogen? Which tissue would normally shed?"], "Revisit the different effects of surgery on the ovaries and uterus.") },
       { type: "set", id: "therapy", heading: "Weigh up a therapy", reteachInput: "therapy", qs: set2 },
       { type: "input", key: "ageing", review: [3], heading: "The prostate and fertility with age", paragraphs: [lesson.explain[2]], figures: FIGS["f170/3.3.3/2"] },
       { type: "set", id: "ageing", heading: "Ageing in males and in pregnancy", reteachInput: "ageing", qs: set3 },
