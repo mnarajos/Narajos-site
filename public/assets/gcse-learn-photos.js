@@ -19,6 +19,10 @@ export const gcseLearnPhotos = {
     note: "Three human cells caught at different stages of mitosis. The chromosomes are stained blue and the spindle fibres red. From left to right, the chromosomes line up, are pulled apart, and end up in two separate groups."},
   "b7-land": {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
     note: "Rondônia in western Brazil in 1992. The dark areas are forest. The brown patches are cleared land, many of them in blocks beside roads and around the town."},
+  "b2-cancer": {after: 0, id: "breast-cancer-spheroid-sem", title: "Clusters of breast cancer cells grown in a laboratory",
+    note: "Two clusters of breast cancer cells grown in a laboratory, seen with a scanning electron microscope. The colours are added by computer. Scientists use clusters like these as a model of a tumour."},
+  "b6-dna": {after: 0, id: "dna-double-helix-model", title: "A computer model of DNA",
+    note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
   "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
     note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
 };

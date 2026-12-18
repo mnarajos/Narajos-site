@@ -2,7 +2,7 @@
 
 ## Baseline and review method
 
-The remote main baseline is `1277f889ccd3b19d49e4ba335dc81ee072e4d4aa`. On 23 November 2026 the [OCR qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/) still linked [Version 8.0, October 2026](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). The [Batch 14 handover](human-biology-batch-14.md) and [writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) govern the audit. The site starts with 49 guided routes and 569 fixed and rotating questions.
+The remote main baseline is `1277f889ccd3b19d49e4ba335dc81ee072e4d4aa`. On 23 November 2026 the [OCR qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/) still linked [Version 8.0, October 2026](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). The [Batch 14 handover](human-biology-batch-14.md) and [writing standard](../HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) govern the audit. The site starts with 49 guided routes and 569 fixed and rotating questions.
 
 The 807 statement-level rows include 226 F170 and 148 F171 entries. The baseline is 67 Verified, 13 Taught, 32 Practised, 10 Represented, 3 Gap, 187 Review, 485 Unresolved and 10 Centre-only. Review and Unresolved are evidence states.
 
@@ -12,7 +12,7 @@ After addressing the three gaps, audit the Critical rows and a selection of High
 
 ## Coverage decisions
 
-Reviewed **92 requirements** across F170 (48) and F171 (44). The [row-by-row decisions](human-biology-curriculum/batch-16-audit.md) record the previous and final classifications, the teaching and questions checked, and whether provision changed. Twenty-five rows moved to Verified, including all three established gaps. On other rows, narrower evidence was retained or an irrelevant candidate was removed. The figures count authored register rows.
+Reviewed **92 requirements** across F170 (48) and F171 (44). The [row-by-row decisions](../human-biology-curriculum/batch-16-audit.md) record the previous and final classifications, the teaching and questions checked, and whether provision changed. Twenty-five rows moved to Verified, including all three established gaps. On other rows, narrower evidence was retained or an irrelevant candidate was removed. The figures count authored register rows.
 
 | Evidence status | Before | After |
 | --- | ---: | ---: |

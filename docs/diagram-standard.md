@@ -53,13 +53,22 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 
 ## 3. Labels and label lines
 
+**Three layers that must be told apart (owner decision, 18 December 2026).** A figure has up to three kinds of mark, and a student must be able to tell at a glance which is which:
+
+1. **The drawing:** the object, structure or apparatus itself.
+2. **The process:** anything that is happening, such as motion, a force, a transfer or a flow, usually shown by arrows (including wavy arrows for radiation).
+3. **Labels and label lines:** the words that name things and the lines that connect a word to its part. A label line has a different job from an arrow and must never look like one.
+
+How the three are kept apart is decided **case by case**, not by a fixed colour rule. Black labels and thin straight label lines are the default below, and they suit most figures. A figure may depart from the default when that makes the layers clearer, for example by giving the value of a force the colour of its arrow so the number is read as belonging to the process. The test is always the same: drawing, process and labels are each distinct from the other two.
+
+
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
 - A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
 - Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.
 - Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
 - Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
-- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule.
 - Size boxes for the rendered text, not the number in the source. The GCSE step figures raise every label to at least 18 SVG units, so a label written as 13 draws about 40% wider. A label such as “Vaccine” or “Cu²⁺” inside a circle needs a circle wide enough for the 18-unit version, or the label goes beside or below the shape.
 - Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
 - Name every part the student needs. Do not label parts they do not need.
@@ -127,6 +136,16 @@ Ask of every figure: **what will a less secure student take from this that is wr
 - Check the detail. In a photograph of a set-up, check the connections, the orientation and the labelled equipment. In a generated image, also check any text, badges, screens and hands.
 - Do not use a realistic image as a model of correct practice unless the practice in it is correct.
 - Caption an image only when it is not self-explanatory, or when the caption states a limit or a link to the text. A caption restating what is plainly visible adds load.
+
+### Figures in questions (decided 18 December 2026, site-wide)
+
+Dr Narajos decided that Challenge questions across the site should usually work from a figure, because reading and using a diagram, graph, photograph or micrograph is what exam questions ask for and makes the task more engaging. Roll this out to every course's Challenges first, then Learn and Revise.
+
+- Add a figure wherever a question can use it: to read a value, name a labelled part, follow a structure or pattern, or set a real context. Do not add one the question does not use.
+- **Label everything except what the question asks.** Where the question asks for a part's name, mark it with a letter such as X instead.
+- Prefer the AQA (or OCR for Human Biology) representation: a graph rather than a table where the paper would draw a graph, a structural formula where the paper would draw one.
+- An external photograph or micrograph needs no explanatory caption. Give alt text and the source credit the licence requires (author, source, licence). Add a limit only if the image could mislead.
+- External images need no prior approval from Dr Narajos; they are reviewed in the pull request. Use public-domain or Creative Commons images only, record each new file in the asset sources document, and follow the reuse rule (no same image at nearby points within one course).
 - Generated images carry no credit line. Images from outside sources carry the credit their licence requires.
 - Write alt text that says what the image shows and why it is there, in one or two sentences.
 

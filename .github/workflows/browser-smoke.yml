@@ -143,6 +143,8 @@ jobs:
           node scripts/check-enzyme-integration.mjs
       - name: Test HIV intervention evidence
         run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Test data-driven lesson Challenges
+        run: node scripts/check-alevel-lesson-challenges.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision

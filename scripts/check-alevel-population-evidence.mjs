@@ -23,7 +23,7 @@ try {
         await review.locator('summary').focus();
         await page.keyboard.press('Enter');
         assert.notEqual(await review.getAttribute('open'),null);
-        assert.ok(await review.locator('div').isVisible());
+        assert.ok(await review.locator('div').first().isVisible());
         await page.keyboard.press('Enter');
         assert.equal(await review.getAttribute('open'),null);
       }

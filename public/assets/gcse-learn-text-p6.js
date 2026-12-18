@@ -95,7 +95,7 @@ export const gcseLearnTextP6 = {
    ["Higher tier: refraction", "This is Higher tier content. Refraction happens because waves change speed when they go from one material into another. The change of speed makes the wave change direction, unless it hits the boundary at 90 degrees. You can use wave front diagrams to show this."],
    ["Higher tier: radio waves", "This is Higher tier content. Radio waves can be made by oscillations in electrical circuits. When radio waves are absorbed, they can make an alternating current with the same frequency as the radio wave. So radio waves can produce oscillations in an electrical circuit."]
   ],
-  watch: "Refraction is a change of direction caused by a change of speed. A wave that hits the boundary at 90° does not change direction.",
+  watch: "Refraction is a change of direction caused by a change of speed. A wave that travels along the normal (at 90° to the boundary) does not change direction, even though its speed changes.",
   take: [
    "Waves can be reflected, absorbed or transmitted at a boundary.",
    "Higher tier: refraction happens because the speed of the wave changes in a different material.",

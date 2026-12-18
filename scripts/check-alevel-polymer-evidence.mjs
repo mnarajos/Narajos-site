@@ -192,7 +192,7 @@ try {
         assert.equal(await review.count(),1);
         await review.press('Enter');
         assert.equal(await page.locator('details.answer[open]').count(),1,'reviews open independently');
-        assert.match(await review.locator('..').innerText(),/Check:.*Model:/s);
+        assert.match(await review.locator('..').innerText(),/Mark your answer.*Model answer/s);
         await review.press('Enter');
       }
       await page.getByLabel('Review answer 4',{exact:true}).press('Enter');
