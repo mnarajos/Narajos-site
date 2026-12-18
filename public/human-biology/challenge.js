@@ -673,6 +673,7 @@ const practiceFigures={
  "practice-chromatogram":["chromatogram","Three lanes share a baseline at 2 cm and a solvent front at 10 cm. Standard J has a spot at 4 cm, K at 8 cm. The unknown has spots at 6 cm and 8 cm."]
 };
 function figure(name,reveal){
+ if(Array.isArray(name))return name.map(function(item){return figure(item,reveal);}).join("");
  if(typeof name==="object"){
   // Questions carry no caption. An image the owner generated shows only its linked credit.
   return '<figure class="k-figure k-question-photo"><img width="'+name.width+'" height="'+name.height+'" src="'+esc(name.src)+'" alt="'+esc(name.alt)+'">'+

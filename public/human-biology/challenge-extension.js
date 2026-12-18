@@ -1425,6 +1425,15 @@ additions.push({
  misconception:"All white cells do not handle a target in the same way.",correctionHint:"Locate the target, identify whether it is taken inside and look for evidence of a change of cell type.",hintCue:"Which observation follows a cell over time? Which follows material across its surface?"
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
+ figure:[
+  {src:"/assets/micrographs/hb-ptec-brush-border-tem.webp",width:632,height:586,
+   alt:"An electron micrograph of the surface of a kidney tubule cell. Many narrow, finger-like microvilli point upwards into a pale space, some branching or cut across. Below them the grey cytoplasm contains a few rounded profiles and thin membranes. A 1 micrometre scale bar is at the bottom right.",
+   credit:"Homan and colleagues, Scientific Reports 2016",licenceName:"CC BY 4.0",adaptation:"Example for K: human kidney tubule cells grown in the lab; one panel, cropped",
+   source:"https://www.nature.com/articles/srep34845",licence:"https://creativecommons.org/licenses/by/4.0/"},
+  {src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
+   alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
+   credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Example for L: normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+   source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"}],
  stem:"In kidney sample K, tubule cells keep their brush border but ATP supply and glucose recovery fall. In liver sample L, protein builds up in rough ER and less is released. Explain why intact microvilli in K and rough ER in L are insufficient evidence.",
  markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
  model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
