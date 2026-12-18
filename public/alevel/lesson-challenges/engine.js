@@ -40,6 +40,26 @@
     }
     return figure(id, title, `0 0 ${W} ${H}`, body, caption, maxWidth || '28rem');
   }
+  /* Bar chart in AQA style: gridlines, category labels under bars, optional ±1 SD error bars.
+     opts: {y: {label, min, max, step, fmt}, x: {label}, bars: [{label, value, err, colour}]} */
+  function bars(id, title, opts, caption, maxWidth) {
+    const W = 360, H = 260, L = 52, R = 14, T = 14, B = 46;
+    const py = v => H - B - (v - opts.y.min) / (opts.y.max - opts.y.min) * (H - T - B);
+    const fy = opts.y.fmt || (v => String(v));
+    let body = '';
+    for (let v = opts.y.min; v <= opts.y.max + 1e-9; v += opts.y.step) { const vv = +v.toFixed(6); body += `<path d="M${L} ${py(vv)}H${W - R}" stroke="#e3e7e6"/><text x="${L - 5}" y="${py(vv) + 4}" font-size="11" text-anchor="end" fill="#000">${fy(vv)}</text>`; }
+    const n = opts.bars.length, slot = (W - L - R) / n, bw = Math.min(56, slot * 0.5);
+    opts.bars.forEach((b, i) => {
+      const cx = L + slot * (i + 0.5);
+      body += `<rect x="${cx - bw / 2}" y="${py(b.value)}" width="${bw}" height="${py(opts.y.min) - py(b.value)}" fill="${b.colour || '#9fc3e6'}" stroke="#4d6f8f"/>`;
+      if (b.err) body += `<path d="M${cx} ${py(b.value + b.err)}V${py(b.value - b.err)}M${cx - 8} ${py(b.value + b.err)}H${cx + 8}M${cx - 8} ${py(b.value - b.err)}H${cx + 8}" stroke="#000" stroke-width="1.3"/>`;
+      body += `<text x="${cx}" y="${H - B + 15}" font-size="11" text-anchor="middle" fill="#000">${b.label}</text>`;
+    });
+    body += `<path d="M${L} ${T}V${H - B}H${W - R}" stroke="#000" fill="none" stroke-width="1.2"/>`;
+    if (opts.x && opts.x.label) body += `<text x="${(L + W - R) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#000">${opts.x.label}</text>`;
+    body += `<text transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#000">${opts.y.label}</text>`;
+    return figure(id, title, `0 0 ${W} ${H}`, body, caption, maxWidth || '26rem');
+  }
   /* External photograph or micrograph: alt text, then the source credit only. */
   const photo = (src, width, height, alt, credit, maxWidth) => `<figure class="osm-figure lesson-challenge-figure lesson-challenge-photo" style="margin:1rem 0;width:100%;max-width:${maxWidth || '30rem'}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy" style="display:block;width:100%;height:auto;border-radius:6px"><figcaption style="font-size:.8rem">${credit}</figcaption></figure>`;
   function pilotFor(t, id) {
@@ -57,7 +77,7 @@
     return pilots[k];
   }
   window.ALevelLessonChallenges = {
-    add, marks, table, figure, photo, graph,
+    add, marks, table, figure, photo, graph, bars,
     has: (t, id) => Boolean(sets[key(t, id)]),
     list: () => Object.keys(sets).map(k => [k.slice(0, 2), k.slice(3)]),
     set: (t, id) => sets[key(t, id)],

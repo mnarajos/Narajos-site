@@ -5,6 +5,7 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
+  const plasmidFig = C.figure('iv-fig', 'Diagram of a recombinant plasmid: a circle of DNA carrying a gene for ampicillin resistance on one side and the inserted human gene on the other.', '-60 0 420 220', '<circle cx="150" cy="110" r="70" stroke="#9fb6cf" stroke-width="6" fill="none"/><path d="M185.0 49.4A70 70 0 0 1 220.0 110.0" stroke="#f2c590" stroke-width="12" fill="none"/><path d="M96.4 155.0A70 70 0 0 1 84.2 86.1" stroke="#9fc3e6" stroke-width="12" fill="none"/><path d="M215 80L250 60" stroke="#000" stroke-width="1.1"/><text x="254" y="58" font-size="12" fill="#000" text-anchor="start">inserted</text><text x="254" y="72" font-size="12" fill="#000" text-anchor="start">human gene</text><path d="M85 90L50 60" stroke="#000" stroke-width="1.1"/><text x="46" y="58" font-size="12" fill="#000" text-anchor="end">ampicillin</text><text x="46" y="72" font-size="12" fill="#000" text-anchor="end">resistance gene</text><path d="M150 180L150 200" stroke="#000" stroke-width="1.1"/><text x="154" y="210" font-size="12" fill="#000" text-anchor="start">plasmid DNA</text>', 'Not to scale.', '24rem');
   const key = table('DNA triplet key', 'Coding-strand DNA triplets', ['Triplet', 'Amino acid'], [['GAG, GAA', 'Glutamate'], ['GTG, GTA', 'Valine'], ['AAG', 'Lysine'], ['TAG, TAA', 'Stop']]);
 
   /* Gene mutations and protein structure */
@@ -113,7 +114,7 @@
         hints: ['Each enzyme cuts at its own recognition sequence.'], correct: 'The same enzyme gives complementary sticky ends, so the gene can pair with the plasmid ends.', retry: 'Think about the sticky ends.', model: 'Complementary sticky ends.'},
       {id: 'iv-rate', title: 'Transformation efficiency', intro: '<p>1 µg of plasmid was added to bacteria. 2,400 transformed colonies grew. Only cells that took up the plasmid can grow on the antibiotic plate.</p>', prompt: 'If 100 million cells were treated, what percentage were transformed?', kind: 'number', answer: 0.0024, tolerance: 0.00001, unitLabel: '%',
         hints: ['2,400 ÷ 100,000,000 × 100.'], correct: '2,400 ÷ 100,000,000 × 100 = 0.0024%.', retry: 'Divide colonies by cells treated, then multiply by 100.', model: '0.0024%.'},
-      {id: 'iv-marker', title: 'Marker genes', intro: '<p>The plasmid carries a gene for resistance to ampicillin. After transformation, bacteria are grown on a plate containing ampicillin.</p>', prompt: 'Explain how this identifies bacteria that took up the plasmid. (2 marks)', kind: 'written',
+      {id: 'iv-marker', title: 'Marker genes', intro: `<p>The diagram shows the recombinant plasmid.</p>${plasmidFig}<p>After transformation, bacteria are grown on a plate containing ampicillin.</p>`, prompt: 'Explain how this identifies bacteria that took up the plasmid. (2 marks)', kind: 'written',
         hints: ['Which bacteria survive?'],
         criteria: marks(['Only bacteria that took up the plasmid have the ampicillin-resistance (marker) gene.', 'So only they survive / form colonies on ampicillin; untransformed bacteria are killed.']),
         model: 'Only bacteria that took up the plasmid carry the ampicillin-resistance marker gene, so only they can grow on the ampicillin plate; untransformed bacteria are killed.'},
