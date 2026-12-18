@@ -320,9 +320,82 @@
       }
     }
   };
+
+  /* Lesson-scoped Learn routes (17 December 2026): each lesson's Learn uses only that lesson and earlier ones. */
+  const lmarks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  Object.assign(tasks, {
+    'learn-cyto': {
+      route:'learn', title:'What helper T cells stimulate',
+      intro:'<p>An activated helper T cell divides by mitosis. Its clone stimulates other cells:</p><ul><li><strong>cytotoxic T cells</strong>, which kill body cells infected with a virus;</li><li><strong>B cells</strong>, which divide and form plasma cells that secrete antibodies;</li><li><strong>phagocytes</strong>, which engulf pathogens.</li></ul><p><strong>Worked example:</strong> a virus is inside a body cell, where antibodies cannot reach it. The infected cell presents viral antigen on its surface, so cytotoxic T cells with a complementary receptor can bind to it and kill the cell.</p>',
+      prompt:'Which cell kills a body cell that is infected with a virus?', kind:'choice',
+      choices:[['cyto','A cytotoxic T cell'],['plasma','A plasma cell'],['helper','A helper T cell'],['memory','A memory B cell']], answer:'cyto',
+      hints:['Which T cell kills, rather than stimulating other cells?'],
+      correct:'Cytotoxic T cells kill infected body cells. Helper T cells stimulate them; plasma cells secrete antibodies.',
+      retry:'Helper T cells stimulate other cells; they do not kill infected cells themselves.',
+      model:'A cytotoxic T cell.'
+    },
+    'learn-cm-apply': {
+      route:'learn', title:'Your turn: describe the response',
+      intro:'<p>A bacterium is engulfed by a phagocyte.</p>',
+      prompt:'Describe how this leads to the activation of cytotoxic T cells. (3 marks)', kind:'written',
+      hints:['Start with what the phagocyte does with the bacterium’s antigens.'],
+      criteria:lmarks(['The phagocyte presents the antigen on its surface (antigen-presenting cell).','A helper T cell with a complementary receptor binds to the antigen.','The helper T cell is stimulated to divide by mitosis and stimulates cytotoxic T cells.']),
+      model:'The phagocyte presents the bacterium’s antigen on its cell-surface membrane. A helper T cell with a complementary receptor binds to it and is stimulated to divide by mitosis. The helper T cells then stimulate cytotoxic T cells.'
+    },
+    'learn-antibody': {
+      route:'learn', title:'Antibody structure',
+      intro:`<p>An antibody is a protein made of four polypeptide chains. Each has a <strong>constant region</strong> and a <strong>variable region</strong>. The variable region forms the <strong>antigen-binding site</strong>, which has a shape complementary to one antigen.</p><p><strong>Worked example:</strong> each antibody has two binding sites, so one antibody can bind two bacteria. Many antibodies link many bacteria together: <strong>agglutination</strong>. The clumps are easier for phagocytes to engulf.</p>`,
+      prompt:'Why do antibodies made against one antigen not bind to a different antigen?', kind:'choice',
+      choices:[['variable','Their variable region has a binding site complementary only to the first antigen'],['constant','Their constant region is different for every antigen'],['chains','They have only two polypeptide chains'],['kill','They kill the first pathogen before meeting the second']], answer:'variable',
+      hints:['Which region forms the antigen-binding site?'],
+      correct:'The antigen-binding site is in the variable region; its shape is complementary to one particular antigen.',
+      retry:'The constant region is the same in many antibodies.',
+      model:'The variable region’s binding site is complementary only to its own antigen.'
+    },
+    'learn-vaccine': {
+      route:'learn', title:'How a vaccine works',
+      intro:'<p>A vaccine contains antigens, for example from dead or weakened pathogens.</p><p><strong>Worked example:</strong> a child receives a vaccine containing antigens from the measles virus. B cells with complementary antibodies are selected and form plasma cells and <strong>memory cells</strong>: a primary response. Years later, the child meets the measles virus. Memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts, and the child is unlikely to become ill.</p>',
+      prompt:'Why does the vaccinated child not become ill when they later meet the measles virus?', kind:'choice',
+      choices:[['memory','Memory cells produce a rapid secondary response before the virus causes symptoms'],['antibodies','Antibodies from the vaccine stay in the blood for life'],['dead','The vaccine kills every measles virus in the environment'],['passive','The vaccine gives passive immunity']], answer:'memory',
+      hints:['What was made during the response to the vaccine that lasts?'],
+      correct:'The vaccine causes memory cells to form. On later exposure, they produce a rapid, large secondary response.',
+      retry:'Antibodies made after vaccination are broken down over time; what lasts?',
+      model:'Memory cells give a rapid secondary response.'
+    },
+    'learn-passive': {
+      route:'learn', title:'Active or passive?',
+      intro:'<p><strong>Active immunity:</strong> the person makes their own antibodies, after infection or vaccination. Memory cells form, so it can last a long time.</p><p><strong>Passive immunity:</strong> antibodies are given, for example across the placenta, in breast milk or by injection. Protection is immediate but temporary: the antibodies are broken down and no memory cells form.</p>',
+      prompt:'A newborn baby receives antibodies in breast milk. Which statement is correct?', kind:'choice',
+      choices:[['passive','This is passive immunity; it is short-lived because no memory cells are made'],['active','This is active immunity; it lasts for life'],['vaccine','This is the same as being vaccinated'],['memory','The baby’s memory cells make these antibodies']], answer:'passive',
+      hints:['Did the baby make the antibodies?'],
+      correct:'The antibodies were made by the mother, so this is passive immunity. No memory cells form, so protection fades.',
+      retry:'Active immunity needs the person to make their own antibodies.',
+      model:'Passive immunity: short-lived, with no memory cells.'
+    },
+    'learn-herd': {
+      route:'learn', title:'Your turn: herd immunity',
+      intro:'<p>Some babies are too young to be vaccinated against measles. In a town, 95% of the other people are vaccinated.</p>',
+      prompt:'Explain how vaccinating most people in the town helps protect the unvaccinated babies. (2 marks)', kind:'written',
+      hints:['Think about how the virus spreads from person to person.'],
+      criteria:lmarks(['Most people are immune, so few people can catch and pass on the virus / transmission is reduced.','So the unvaccinated babies are less likely to come into contact with an infected person (herd immunity).']),
+      model:'Because most people are immune, few people can become infected and spread the virus, so transmission falls. The babies are therefore less likely to meet an infected person: this is herd immunity.'
+    },
+    'learn-hiv': {
+      route:'learn', title:'How HIV replicates',
+      intro:'<p>HIV has attachment proteins, a lipid envelope, a capsid, RNA and the enzyme reverse transcriptase.</p><p><strong>Worked example:</strong> HIV’s attachment proteins bind to a receptor on a helper T cell. Inside the cell, reverse transcriptase makes DNA from the viral RNA. This DNA is inserted into the helper T cell’s DNA, and the cell then makes new viral proteins and RNA.</p>',
+      prompt:'What does reverse transcriptase do?', kind:'choice',
+      choices:[['rna','Makes DNA from the viral RNA'],['attach','Binds HIV to the helper T cell'],['protein','Makes viral proteins from amino acids'],['wall','Breaks down the bacterial cell wall']], answer:'rna',
+      hints:['“Reverse” transcription goes the opposite way to transcription.'],
+      correct:'Reverse transcriptase uses viral RNA as a template to make DNA, which is then inserted into the host cell’s DNA.',
+      retry:'Attachment is done by the attachment proteins.',
+      model:'It makes DNA from viral RNA.'
+    }
+  });
   const challengeOrder = {cellmed:Object.keys(challengeSets.cellmed), humoral:Object.keys(challengeSets.humoral), vaccines:Object.keys(challengeSets.vaccines)};
+  const hivTeaching = '<p>HIV’s attachment proteins bind to a receptor on a helper T cell. Reverse transcriptase makes DNA from the viral RNA; the DNA is inserted into the host cell’s DNA. Antibiotics do not affect viruses, which have no murein cell wall or ribosomes of their own.</p>';
   const conceptTeaching = {cellmed:cellmedTeaching, humoral:humoralTeaching, vaccines:vaccinesTeaching};
-  const conceptLearn = {cellmed:'learn-recognition', humoral:'learn-clone', vaccines:'learn-memory'};
+  const conceptLearn = {cellmed:'learn-recognition', humoral:'learn-clone', vaccines:'learn-vaccine'};
+  const learnOrder = {cellmed:['learn-recognition','learn-cyto','learn-cm-apply'], humoral:['learn-clone','learn-antibody','learn-memory'], vaccines:['learn-vaccine','learn-passive','learn-herd'], hiv:['learn-hiv','learn-elisa','learn-transfer']};
 
   const previousTask = {
     'learn-clone':'learn-recognition','learn-memory':'learn-clone','learn-elisa':'learn-memory','learn-transfer':'learn-elisa',
@@ -331,29 +404,35 @@
   for (const ids of Object.values(challengeOrder)) ids.forEach((id, i) => { if (i) previousTask[id] = ids[i - 1]; });
   const modeMatches = {
     'learn-recognition':{challenge:'challenge-change'},'learn-clone':{challenge:'challenge-change'},
-    'learn-memory':{challenge:'challenge-vaccines'},'learn-elisa':{challenge:'challenge-control'},'learn-transfer':{challenge:'challenge-signal'},
-    'challenge-change':{learn:'learn-clone'},'challenge-control':{learn:'learn-elisa'},
-    'challenge-vaccines':{learn:'learn-memory'},'challenge-signal':{learn:'learn-elisa'}
+    'learn-memory':{challenge:'hu-variable'},'learn-elisa':{challenge:'challenge-control'},'learn-transfer':{challenge:'challenge-signal'},
+    'challenge-change':{learn:'learn-hiv'},'challenge-control':{learn:'learn-elisa'},
+    'challenge-vaccines':{learn:'learn-transfer'},'challenge-signal':{learn:'learn-elisa'}
   };
   for (const [concept, ids] of Object.entries(challengeOrder)) ids.forEach(id => { modeMatches[id] = {learn:conceptLearn[concept]}; });
+  for (const [concept, ids] of Object.entries(learnOrder)) ids.forEach(id => { if (concept !== 'hiv') modeMatches[id] = {challenge:challengeOrder[concept][0]}; });
   const entry = {
     cellmed:{learn:'learn-recognition',challenge:'cm-infected'},
-    humoral:{learn:'learn-recognition',challenge:'hu-variable'},
-    vaccines:{learn:'learn-memory',challenge:'va-antigen'},
-    hiv:{learn:'learn-elisa',challenge:'challenge-control'}
+    humoral:{learn:'learn-clone',challenge:'hu-variable'},
+    vaccines:{learn:'learn-vaccine',challenge:'va-antigen'},
+    hiv:{learn:'learn-hiv',challenge:'challenge-control'}
   };
   const learnTasks = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'learn'));
   const hivChallenge = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'challenge'));
-  const conceptTasks = concept => ({...learnTasks, ...(challengeSets[concept] || hivChallenge)});
+  const conceptTasks = concept => {
+    const own = {};
+    learnOrder[concept].forEach((id, i) => { own[id] = {...learnTasks[id], next:learnOrder[concept][i + 1] || null}; });
+    return {...own, ...(challengeSets[concept] || hivChallenge)};
+  };
+  const conceptPrevious = concept => { const prev = {...previousTask}; learnOrder[concept].forEach((id, i) => { delete prev[id]; if (i) prev[id] = learnOrder[concept][i - 1]; }); return prev; };
   const pilots = {};
   for (const concept of Object.keys(entry)) {
     const own = challengeSets[concept];
     pilots[concept] = window.NarajosLearningPilot.create({
       practicalId:`immunity-${concept}`,pageHeadingId:'immunity-heading',topicHref:'#topic-a2',showTopicLink:false,
-      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks:conceptTasks(concept),previousTask,modeMatches,singleReteach:true,
-      routeInfo:{learn:{title:'Learn',description:'Follow a specific response and interpret antibody evidence.',first:'learn-recognition'},challenge:{title:'Challenge',description:own ? 'Apply this lesson to unfamiliar contexts and data.' : 'Apply the mechanisms to unfamiliar evidence.',first:entry[concept].challenge}},
-      targetedTeaching:(_route,id) => own && own[id] ? conceptTeaching[concept] : id.includes('elisa') || id.includes('control') || id.includes('signal') ? elisa+evidence : id.includes('memory') || id.includes('vaccines') || id.includes('transfer') ? memory+evidence : roles+memory,
-      reteachTarget:(id) => own && own[id] ? conceptLearn[concept] : id.includes('elisa') || id.includes('control') || id.includes('signal') ? 'learn-elisa' : id.includes('memory') || id.includes('vaccines') || id.includes('transfer') ? 'learn-memory' : 'learn-clone'
+      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks:conceptTasks(concept),previousTask:conceptPrevious(concept),modeMatches,singleReteach:true,
+      routeInfo:{learn:{title:'Learn',description:'Worked examples for this lesson, then your turn.',first:entry[concept].learn},challenge:{title:'Challenge',description:own ? 'Apply this lesson to unfamiliar contexts and data.' : 'Apply the mechanisms to unfamiliar evidence.',first:entry[concept].challenge}},
+      targetedTeaching:(_route,id) => own && own[id] ? conceptTeaching[concept] : concept==='hiv' ? (id==='learn-hiv'||id==='challenge-change' ? hivTeaching : elisa+evidence) : concept==='vaccines' ? vaccinesTeaching : concept==='cellmed' ? cellmedTeaching : roles+memory,
+      reteachTarget:(id) => own && own[id] ? conceptLearn[concept] : concept==='hiv' ? (id.includes('elisa') || id.includes('control') || id.includes('signal') ? 'learn-elisa' : 'learn-hiv') : learnOrder[concept][0]
     });
   }
   window.ALevelImmunityLearning = {
