@@ -34,7 +34,7 @@ export const gcseLearnQuestionsC6 = {
    ["The dependent variable", "That is the variable that you measure."],
    ["The anomalous result", "That is a result that does not fit the pattern."]],
   parts: [
-   ["Which change will not increase the rate of a reaction between a metal and an acid?", "Using a larger lump of the metal", "A larger lump has a smaller surface area for its mass, so the reaction is slower.",
+   ["Which change would slow down the reaction between a metal and an acid?", "Using a larger lump of the metal", "A larger lump has a smaller surface area for its mass, so the reaction is slower.",
     ["Using a higher temperature", "A higher temperature increases the rate."],
     ["Using a more concentrated acid", "A higher concentration increases the rate."],
     ["Using the metal as a powder", "A powder has a larger surface area, so the rate increases."]],
