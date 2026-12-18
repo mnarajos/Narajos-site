@@ -25,6 +25,8 @@ export const gcseLearnPhotos = {
     note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
   "c5-exoendo2": {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
     note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
+  "b6-repro": {after: 0, id: "anemone-pollen-sem", title: "A pollen grain",
+    note: "A single pollen grain from a blue anemone flower, seen with a scanning electron microscope. The colours are added by computer. Pollen grains carry the male gamete."},
   "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
     note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
 };
