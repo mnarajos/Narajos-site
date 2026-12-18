@@ -4,7 +4,7 @@
 .kc-visual-heading{display:flex;align-items:center;gap:.55rem;font-size:1rem;line-height:1.45;margin-bottom:.65rem}
 .kc-visual-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#e9f1ff;color:#3b649b;font-size:18px;flex:none}
 .kc-visual-art{background:#fff;border-radius:10px;border:1px solid #e4e9e9;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
-.kc-visual-art svg{display:block;width:100%;height:auto;min-width:455px}
+.kc-visual-art svg{display:block;width:100%;height:auto;min-width:0}
 .kc-visual-art-compact svg{min-width:0;max-width:320px;margin:auto}
 /* The art panel is white in every theme, so diagram labels always use dark ink (beats the themed text colour in exam-skills.css). */
 .al-teaching .kc-visual-art svg text{fill:#233e4c}
