@@ -135,6 +135,7 @@ Single-choice questions with the photo above the stem, no caption, and the credi
 - F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
 - Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
 - Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
+- 18 December 2026 audit (see the photo-stimulus question standard and photo question audit in the project docs): the photo was removed from F174 counselling evidence (4.3.3), F174 endoscopy evidence (4.1.2) and F174 growth chart (4.2.1), because the stem alone gives the answer, the same image was used twice, or the image showed a different procedure from the question. Three F171 stems now say "image", not "photograph", because the images are generated. The other 17 photo questions are unchanged and are context photos or recognition tasks.
 
 ## Lessons shown as one-page flows
 
