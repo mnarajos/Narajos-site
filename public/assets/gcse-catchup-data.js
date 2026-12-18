@@ -1050,3 +1050,9 @@ modelLayout("respiration-exercise", {
     "During a sprint, a muscle cell uses glucose and oxygen for aerobic respiration, but demand for oxygen is greater than the supply.",
     "The muscle cell also respires anaerobically: glucose → lactic acid, transferring less energy per glucose molecule.",
     "Yeast in dough respires anaerobically too: glucose → ethanol + carbon dioxide. The carbon dioxide makes the bubbles."]}});
+modelLayout("photosynthesis-limits", {
+  together: "Photosynthesis uses carbon dioxide and water to make glucose and oxygen, using light absorbed by chlorophyll. A limiting factor is the factor in shortest supply, which holds the rate down. If increasing one factor no longer raises the rate, another factor is now limiting. To test a possible limiting factor, change only that factor and keep the others the same.",
+  worked: {title: "Find the limiting factor", lines: [
+    "Pondweed at high light produces 5 cm³ of oxygen per minute, the same as at medium light. The rate is positive but has stopped increasing, so light is no longer limiting.",
+    "The carbon dioxide supply is raised with light and temperature kept the same. The rate rises to 8 cm³ per minute.",
+    "Carbon dioxide was the limiting factor in the first trial."]}});
