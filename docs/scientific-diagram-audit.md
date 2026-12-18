@@ -3995,6 +3995,62 @@ Fixed white-letter/dark-badge contrast16.03:1 in all32 placements. Generated16 g
 
 **Deferred release/verification refresh:** candidate audit/rp2-marker-context-review in /workspace/Narajos-rp2-marker-context-review, initial commitbb9138f8 followed by the clone correction in this commit. Fresh open-PR file scan finds no overlapping practical-observations.js edit. Fresh hosted gates and production verification remain. Native evidence covers Field C/light only; no manual focus-trap-conformance, physical-device or screen-reader claim. Automated keyboard panning/focus-return/retention pass across32 placements. GIF No for letter markers on fixed assessment evidence; existing linked mitosis simulation is separate and unchanged. Remaining photo-stage ambiguity requires subject judgement; no reinterpretation attempted.
 
+## A-level topics 4 to 6 reference-image check (17 Dec 2026)
+
+All 197 figures in topics 4 to 6 were compared with standard reference images; topic 8 pages have no diagrams. Nine figures were redrawn:
+
+- **Transfer RNA:** now a cloverleaf, with the acceptor stem and amino acid on the 3′ end, base-paired stems, three loops, and the anticodon on the bottom loop.
+- **Antibodies bind antigens:** two heavy and two light chains, variable regions at the arm tips, and antigens on the pathogen surfaces.
+- **Enzyme–substrate complex:** the label lines are now straight and end on the active site and the substrate.
+- **Chloroplast:** a double membrane, stroma, and four grana linked by lamellae.
+- **Mitochondrion:** an outer membrane, plus an inner membrane folded into cristae.
+- **Crop energy paths and diabetes treatment:** stick figures replaced by a plain person shape and a trainer.
+- **SAN and AVN:** a front-view heart outline, with atria above larger ventricles and the apex to the heart's left. The SVC and aorta are shown, plus the SAN, AVN, non-conducting layer, bundle of His in the septum, and Purkyne tissue.
+- **Nephron:** the collecting duct is now a separate duct joined by the distal tubule, and every label line touches its part.
+
+Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as a block.
+
+### Teacher review of the topic 4 to 6 redraws (18 Dec 2026)
+
+- **Transfer RNA:** the anticodon bases are now vertical.
+- **Antibody:** split into two figures.
+  - *Antibody structure* labels the heavy and light chains, the disulfide bridges (between the heavy chains and between each light and heavy chain), the variable and constant regions, and the antigen-binding sites.
+  - *Antibodies bind antigens* is headed "Antibody agglutinating bacteria" and shows rod-shaped bacteria with antigens on their surfaces; each binding site holds one antigen. The Antigen label line points to a free antigen, and the Antibody label sits beside the constant region with no line.
+- **Enzyme–substrate complex:**
+  - Removed from the Paper 1 wording page.
+  - The topic 1 figure is redrawn as the standard "Pac-Man" lock-and-key model.
+- **Chloroplast:** the electron arrow leaving the granum was removed, because electrons pass along carriers in the thylakoid membrane rather than into the stroma.
+- **Mitochondrion:** more cristae, with deeper infoldings.
+- **SAN and AVN:** now a textbook front section of the heart.
+  - Muscular walls, with a thicker left ventricle wall.
+  - Blue right chambers and red left chambers, with atrioventricular valves.
+  - Vena cava and aorta.
+  - SAN in the right atrial wall and AVN at the base of the septum.
+  - Bundle of His down the septum and Purkyne fibres up the ventricle walls.
+- **Nephron:**
+  - Bowman's capsule is now a cup open to the arterioles.
+  - The glomerulus is a knot of capillary loops, with a wider afferent and a narrower efferent arteriole.
+  - The tubule is thicker, and the collecting duct much thicker.
+- **Diabetes treatment:** redrawn with recognisable pictures: a pancreas, an insulin pen, a plate of food, a trainer and tablets, each with a plain label.
+- Follow-up (18 Dec 2026):
+  - **Enzyme–substrate complex:** the Substrate label sits under the substrate with no line; the Enzyme label is closer to the enzyme; and the Active site label sits above the opening, with a short line to the mouth edge.
+  - **Chloroplast:** light is a wavy yellow arrow.
+  - **SAN and AVN figures:** the atrioventricular valve flaps are removed.
+- Follow-up after a reference-image check in Chrome (18 Dec 2026):
+  - **SAN and AVN figures:** the conduction system is now yellow, as in standard diagrams. The SAN connects to the AVN; the bundle of His splits into left and right bundle branches down the septum; and Purkyne fibres run up both ventricle walls with small branches.
+  - **Enzyme–substrate complex:** a blue line lines the active site; the Active site label is blue, and its line ends in the opening without touching the enzyme.
+- Follow-up (18 Dec 2026, afternoon):
+  - **Enzyme–substrate complex:** the footer now reads "Complementary shapes allow binding".
+  - **SAN figure:** three short purple arrows run from near the SAN across the right atrium, and three across the left atrium, pointing towards 4 to 5 o'clock. The AVN and the non-conducting tissue are now shown and labelled.
+  - **AVN figure:** the yellow SAN–AVN link is removed. Short purple arrows run down either side of the bundle of His towards the apex, and up the Purkyne tissue. The spelling "Purkyne tissue" follows the AQA specification.
+- Conduction figures redesigned into three stages from the teacher's sketches (18 Dec 2026):
+  - **All three stages:**
+    - The bundle of His and the Purkyne tissue are drawn in yellow, and the SAN and AVN are green blobs.
+    - SAN and AVN are labelled beside the blobs, on a semi-opaque background, with no label lines. The septum and apex are labelled.
+    - Purple arrows show the wave of depolarisation.
+  - **Stage 1, "The heartbeat starts in the SAN":** arrows from the SAN go down the right atrium, towards the AVN, and across into the left atrium.
+  - **Stage 2, "The AVN delays the signal":** arrows run down either side of the septum to the apex.
+  - **Stage 3, "Ventricles contract from the apex upwards":** a new panel shown with stage 2. Arrows run up the Purkyne tissue in both ventricle walls.
 
 
 ### GCSE assessed electron choices — narrow-layout readability
