@@ -26,7 +26,7 @@ function status() {
 const callouts = {
   "skin-warm": [[118, 51], [440, 318], [454, 167]],
   "cycle-curves": [[400, 60], [130, 96], [498, 121]],
-  "screening-grid": [[150, 180], [508, 180], [150, 280], [508, 280]],
+  "screening-grid": [[195, 180], [515, 180], [195, 330], [515, 330]],
   "simple-distillation": [[64, 73], [377, 87], [525, 313]],
   "glass-ray": [[58, 104], [407, 189], [545, 282], [156, 201]],
   "synapse-rest": [[530, 100], [530, 218], [530, 300]],
@@ -59,8 +59,8 @@ function svgElement(name, attributes) {
 function draw(state, marks = [], tools = {}) {
   const figure = el("figure", "", "dp-figure");
   const stage = el("div", "", "dp-stage");
-  // Keep the 44px pore callout below the leaf without covering the tissue.
-  const height = state[0] === "leaf" ? 480 : 360;
+  // Keep the 44px pore callout below the leaf without covering the tissue, and give the screening grid rows tall enough for four 44px markers on a phone.
+  const height = state[0] === "leaf" ? 480 : state[0] === "screening-grid" ? 440 : 360;
   const image = el("img");
   image.src = "/assets/practice-diagrams/" + state[0] + ".svg";
   image.alt = state[3];
@@ -89,13 +89,8 @@ function draw(state, marks = [], tools = {}) {
     }
     stage.append(node);
   }
-  if (state[0] === "screening-grid") {
-    figure.classList.add("dp-screening");
-    figure.tabIndex = 0;
-    figure.setAttribute("role", "region");
-    figure.setAttribute("aria-label", "Screening results diagram; scroll horizontally if needed");
-    figure.append(el("p", "Scroll across to view all columns if needed.", "dp-scroll-hint"));
-  }
+  // Every diagram fits the screen width. Phone users can pinch to zoom, so there is no enlarge control and no sideways scrolling.
+  if (state[0] === "screening-grid") figure.classList.add("dp-screening");
   figure.append(stage);
   return figure;
 }

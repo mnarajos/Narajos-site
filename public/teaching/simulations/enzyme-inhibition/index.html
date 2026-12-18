@@ -346,7 +346,7 @@ let W=800,H=500,DPR=1,VS=1,VOX=0,VOY=0;
 function sizeCanvas(){
   const r=chamber.parentElement.getBoundingClientRect();
   DPR=Math.min(window.devicePixelRatio||1,2);
-  W=Math.max(320,r.width); H=Math.max(220,r.height);
+  W=Math.max(200,r.width); H=Math.max(220,r.height);
   chamber.width=W*DPR; chamber.height=H*DPR;
   chamber.style.width=W+"px"; chamber.style.height=H+"px";
   ctx.setTransform(DPR,0,0,DPR,0,0);

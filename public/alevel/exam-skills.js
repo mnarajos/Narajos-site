@@ -102,25 +102,6 @@
     container.append(visibleCaption, node("p", "Scroll the table horizontally to see all columns.", "al-gene-scroll-hint"), wrap);
     return container;
   }
-  function enlargePlot(figure, name) {
-    const dialog = node("dialog", null, "al-figure-dialog");
-    dialog.setAttribute("aria-label", name);
-    const scroll = node("div", null, "al-plot-scroll");
-    scroll.setAttribute("role", "region");
-    scroll.setAttribute("aria-label", name);
-    scroll.tabIndex = 0;
-    const close = button("Close enlarged diagram", () => dialog.close());
-    const open = button("Enlarge diagram", () => {
-      const svg = figure.querySelector("svg");
-      scroll.replaceChildren(svg.cloneNode(true));
-      dialog.showModal();
-      close.focus();
-    });
-    open.classList.add("al-secondary");
-    dialog.append(node("h2", name), close, scroll);
-    figure.append(open, dialog);
-  }
-
   function pressureGraph(step) {
     const samples = [
       [0, 7, 5, 82], [.12, 10, 7, 78], [.20, 8, 35, 75], [.28, 7, 86, 74],
@@ -165,7 +146,6 @@
       '<text x="6" y="188">0</text><text x="6" y="71">100</text><text x="286" y="210">0.8</text></svg>';
     figure.append(node("figcaption", explanation),
       node("p", "Solid: ventricle · dashed: aorta · dotted: atrium", "al-figure-key"));
-    enlargePlot(figure, "Cardiac pressure graph");
     return figure;
   }
 
@@ -174,7 +154,6 @@
     figure.innerHTML =
       '<svg role="img" aria-label="Plant-tissue calibration. The best-fit line crosses zero percentage change in mass at minus 400 kPa." viewBox="0 0 360 245"><g fill="none" stroke="currentColor"><path d="M40 15V190H330"/><polyline stroke-width="2.5" points="55,164 115,130 175,96 235,62 295,28"/><path stroke-dasharray="4 4" d="M40 96H320M175 96V190"/></g><text x="43" y="208">−800</text><text x="156" y="208">−400</text><text x="290" y="208">0</text><text x="16" y="100">0</text><text x="8" y="168">−10</text><text x="12" y="31">10</text><text x="65" y="235">Solution water potential / kPa</text><text x="42" y="16">Change in mass / %</text></svg>';
     figure.append(node("figcaption", "Read across from zero change, then down to the water potential axis."));
-    enlargePlot(figure, "Water potential graph");
     return figure;
   }
 
@@ -1875,57 +1854,6 @@
     return credit;
   }
 
-  function drawingInspector() {
-    const dialog = node("dialog", null, "al-figure-dialog");
-    const title = node("h2");
-    const close = button("Close", dismiss);
-    close.setAttribute("aria-label", "Close enlarged image");
-    const views = node("div", null, "al-inspector-views");
-    views.setAttribute("role", "group");
-    views.setAttribute("aria-label", "Switch enlarged image");
-    views.hidden = true;
-    const preview = node("div", null, "al-drawing-zoom");
-    preview.tabIndex = 0;
-    preview.setAttribute("role", "region");
-    preview.setAttribute("aria-label", "Enlarged image. Use the arrow keys or swipe to move across it.");
-    let opener;
-    const controls = node("div", null, "al-inspector-tools");
-    controls.append(views, close);
-    dialog.append(title, controls, preview);
-    function dismiss() {
-      dialog.close();
-      opener?.focus();
-    }
-    dialog.addEventListener("cancel", event => {
-      event.preventDefault();
-      dismiss();
-    });
-    function add(label, picture, shortLabel = label) {
-      function display() {
-        title.textContent = label;
-        dialog.setAttribute("aria-label", label);
-        preview.replaceChildren(picture.firstElementChild.cloneNode(true));
-        for (const option of views.children)
-          option.setAttribute("aria-pressed", String(option === view));
-      }
-      const view = button(shortLabel, display);
-      view.setAttribute("aria-label", label);
-      views.append(view);
-      views.hidden = views.children.length < 2;
-      title.classList.toggle("sr-only", !views.hidden);
-      const enlarge = button("Enlarge " + label.toLowerCase(), () => {
-        opener = enlarge;
-        display();
-        dialog.showModal();
-        preview.scrollTo(0, 0);
-        close.focus();
-      });
-      enlarge.classList.add("al-secondary");
-      return enlarge;
-    }
-    return {dialog, add};
-  }
-
   function workedCredit(worked) {
     const credit = node("small", null, "al-drawing-credit");
     const source = node("a", worked.author), licence = node("a", worked.licence);
@@ -1942,14 +1870,13 @@
     const figures = node("div", null, "al-figures");
     const reference = node("figure"), photo = node("div");
     photo.innerHTML = worked.observationSvg();
-    const inspector = drawingInspector();
-    reference.append(node("figcaption", worked.name), photo, inspector.add("Observation", photo));
+    reference.append(node("figcaption", worked.name), photo);
     figures.append(reference);
     const reveal = button("Show the worked drawing", () => {
       const figure = node("figure", null, "al-worked-model");
       const title = node("figcaption", "Worked drawing"), model = node("div");
       model.innerHTML = worked.modelSvg();
-      figure.append(title, model, inspector.add("Worked drawing", model, "Drawing"));
+      figure.append(title, model);
       figures.append(figure);
       const steps = node("ol");
       worked.steps.forEach(step => steps.append(node("li", step)));
@@ -1957,7 +1884,7 @@
       currentStage(bar, "model");
       focus(title);
     });
-    panel.append(node("p", worked.observe), figures, node("p", worked.decide), reveal, workedCredit(worked), inspector.dialog);
+    panel.append(node("p", worked.observe), figures, node("p", worked.decide), reveal, workedCredit(worked));
     panel.ontoggle = () => {
       if (panel.open) currentStage(bar, figures.children.length === 1 ? "idea" : "model");
     };
@@ -1968,9 +1895,9 @@
     const item = drawing.paper, s = item.specimen, panel = node("details", null, "al-paper");
     panel.append(node("summary", "Draw a specimen on paper"));
     const prompt = node("section", null, "al-paper-prompt");
-    const picture = node("div"), inspector = drawingInspector();
+    const picture = node("div");
     picture.innerHTML = drawing.svg(item,true);
-    prompt.append(node("h3", s.name), node("p", s.task + " Use a sharp pencil. Add a short annotation explaining how you identified the nucleus."), picture, inspector.add("Paper observation", picture, "Observation"),
+    prompt.append(node("h3", s.name), node("p", s.task + " Use a sharp pencil. Add a short annotation explaining how you identified the nucleus."), picture,
       node("p", "Use the reference bar to set the length on your page. If you enlarge the cell, enlarge the bar in the same proportion."), drawingCredit(item));
     const print = button("Print observation and instructions", () => window.print());
     print.classList.add("al-secondary");
@@ -2020,10 +1947,10 @@
       response.value = state.improvement || "";
       response.oninput = () => update({improvement:response.value});
       note.append(response);
-      review.replaceChildren(heading, picture, inspector.add("Paper model", picture, "Model"), checks, note, node("p","Your checklist and improvement are saved on this device as self-review."));
+      review.replaceChildren(heading, picture, checks, note, node("p","Your checklist and improvement are saved on this device as self-review."));
       if (moveFocus) focus(heading);
     }
-    panel.append(reveal, review, inspector.dialog);
+    panel.append(reveal, review);
     panel.ontoggle = () => { if (panel.open) currentStage(bar, "review"); };
     if (getPaper().compared) showReview(false);
     return panel;
@@ -2035,7 +1962,6 @@
     switcher.setAttribute("role", "group");
     switcher.setAttribute("aria-label", "Drawing comparison");
     const figures = node("div", null, "al-figures");
-    const inspector = drawingInspector();
     const labels = [["reference", "Reference observation"], ["candidate", "Candidate drawing"]];
     function update() {
       root.dataset.active = session.view || "reference";
@@ -2055,7 +1981,7 @@
       figure.dataset.view = id;
       const image = node("div");
       image.innerHTML = drawing.svg(item, isReference, Boolean(session.outcome));
-      figure.append(node("figcaption", label), image, inspector.add(label, image, isReference ? "Reference" : "Candidate"));
+      figure.append(node("figcaption", label), image);
       if (item.specimen.id === "buttercup") {
         const detail = node("div", null, "al-vascular-detail");
         detail.innerHTML = drawing.vascularDetail(item, isReference);
@@ -2074,7 +2000,7 @@
     photo.src = "/assets/micrographs/" + item.specimen.image;
     photo.alt = "Full field before cropping. " + drawing.scaleText(item.specimen);
     full.append(photo, drawingCredit(item));
-    root.append(switcher, figures, descriptions, full, inspector.dialog);
+    root.append(switcher, figures, descriptions, full);
     update();
     return root;
   }
@@ -2089,14 +2015,13 @@
       ["Cell drawing · " + worked.name, worked.observationSvg(), "Trace the cell boundaries and the internal structures you can resolve. Preserve their positions and proportions.", workedCredit(worked)],
       ["Tissue plan · " + section.specimen.name, drawing.svg(section, true), "Follow the boundaries between the tissue regions. Compare their relative thickness and position. A plan shows the distribution of tissues and leaves out individual cells.", drawingCredit(section)]
     ];
-    const inspector = drawingInspector();
     for (const [title, svg, instruction, credit] of examples) {
       const figure = node("figure"), observation = node("div");
       observation.innerHTML = svg;
-      figure.append(node("figcaption", title), observation, inspector.add(title, observation, title.split(" · ")[0]), node("p", instruction), credit);
+      figure.append(node("figcaption", title), observation, node("p", instruction), credit);
       figures.append(figure);
     }
-    comparison.append(figures, node("p", "In a dissection, a body plan records the arrangement of the organs or other anatomical structures visible in the specimen."), inspector.dialog);
+    comparison.append(figures, node("p", "In a dissection, a body plan records the arrangement of the organs or other anatomical structures visible in the specimen."));
     return comparison;
   }
 

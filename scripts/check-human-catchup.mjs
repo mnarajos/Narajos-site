@@ -572,7 +572,6 @@ export async function checkHumanCatchup(browser, base) {
       assert.equal(await checkpoint.inputValue(), "transport");
       await guide.getByText("Review this stage", { exact: true }).press("Enter");
       await guide.getByText(/widest region of an oviduct, the ampulla/).first().waitFor();
-      await reproduction.getByRole("button", { name: "Follow the current stage" }).press("Enter");
       const reflow = await page.addStyleTag({ content: "html { zoom: 2; }" });
       assert(await widthFits(), "F175 diagram overflows at 200% zoom with viewport " + width);
       await reflow.evaluate(element => element.remove());
