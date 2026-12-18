@@ -69,10 +69,10 @@
         hints: ['What do the hairs trap?'],
         criteria: marks(['Hairs trap moist air next to the spiracles.', 'This reduces the water potential gradient / concentration gradient of water vapour, so less water evaporates.']),
         model: 'The hairs trap a layer of moist air around the spiracles. This reduces the water potential gradient between the tracheae and the outside air, so less water vapour diffuses out.'},
-      {id: 'in-evaluate', title: 'Evaluate the claim', intro: `<p>In a simulated study, the CO₂ released by a resting cockroach was measured over 30 minutes.</p>${co2Fig}`, prompt: 'A student says: “This proves the cockroach only breathes every 5 minutes because its spiracles open and close.” Evaluate this statement. (3 marks)', kind: 'written',
-        hints: ['What was measured, and what was assumed?'],
-        criteria: marks(['For: bursts are consistent with spiracles opening periodically, releasing CO₂ that built up.', 'Spiracles were not observed, so opening is inferred, not proved.', 'Respiration (and diffusion of O₂) continues all the time; only release of CO₂ was measured / one cockroach, at rest only.'], 'Any three.'),
-        model: 'The bursts are consistent with the spiracles opening every few minutes and releasing CO₂ that has built up. But the spiracles were not observed, so this is inferred. The cockroach respires all the time, not only every 5 minutes, and only one resting insect was studied.'}
+      {id: 'in-evaluate', title: 'Evaluate the claim', intro: `<p>In a simulated study, the CO₂ released by a resting cockroach was measured over 30 minutes.</p>${co2Fig}`, prompt: 'A student says: “This proves that the cockroach exchanges gases only once every 5 minutes, when its spiracles open.” Evaluate this statement. (3 marks)', kind: 'written',
+        hints: ['What was measured, what was not measured, and what was assumed?'],
+        criteria: marks(['For: the bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up in the tracheae.', 'Against: the spiracles were not observed, so their opening is inferred, not proved.', 'Against: only CO₂ release was measured, not oxygen uptake / a small amount of CO₂ is released between bursts, so some gas exchange continues.', 'Against: respiration produces CO₂ all the time; it is stored in the tracheae and released in bursts.', 'Against: one resting cockroach / simulated data, so it cannot be generalised.'], 'Any three, including at least one point against.'),
+        model: 'The bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up. But the spiracles were not observed, so this is inferred. Only CO₂ release was measured, and a small amount is released between bursts, so gas exchange does not stop completely. The cockroach respires all the time; the CO₂ is stored and released in bursts. Only one resting cockroach was studied.'}
     ]
   });
 
