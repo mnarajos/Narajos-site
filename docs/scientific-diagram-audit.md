@@ -4160,3 +4160,4 @@ Compared before and after at 320, 768 and 1280 px in both themes. Inspected the 
 ## Wide A-level figures on phones (18 Dec 2026)
 
 The 19 wide A-level figures no longer scroll sideways on phones. They now shrink to fit the screen width, and phone users can pinch-zoom for detail. On teacher decision, there is no enlarge button. The ribosome (oval) and ATP synthase (block) stay as drawn.
+- **Link reaction:** the figure was text-only, so it was redrawn with particles. It now shows pyruvate as three carbons; one carbon leaving as a CO₂ molecule; NAD being reduced; and two carbons joining coenzyme A to form acetyl CoA.
