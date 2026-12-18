@@ -33,9 +33,10 @@ try {
       }
       // Learn checks sit inline beside the teaching and are marked as questions.
       const inline = page.locator('.ks3-lesson [data-catchup-check]');
-      assert.equal(await inline.count(), 2, `${id}: two inline checks`);
+      // Forces has one extra check for its Big Picture Question.
+      assert.equal(await inline.count(), id === 'forces' ? 3 : 2, `${id}: inline checks`);
       const second = inline.nth(1);
-      assert.equal((await second.locator('.ks3-question-label').innerText()).trim(), 'Question 2 of 2');
+      assert.equal((await second.locator('.ks3-question-label').innerText()).trim(), 'Question');
       await second.locator('button[data-correct]').click();
       await second.getByRole('button', {name: 'Check', exact: true}).click();
       assert.equal(await second.locator('[data-learning-feedback=correct]').count(), 1, `${id}: inline answer checked`);
@@ -47,6 +48,20 @@ try {
         await followUp.getByRole('button', {name: 'Check', exact: true}).click();
         assert.match(await followUp.locator('.school-check-feedback').innerText(), /50 − 20 = 30/);
         await page.goto(url(id));
+        // Pilot: "Back to the big question" is a written answer with point-by-point self-review.
+        const plenary = page.locator('[data-ks3-big-question]');
+        await plenary.getByRole('button', {name: 'Compare with the model points', exact: true}).click();
+        assert.equal((await plenary.locator('.ks3-big-message').innerText()).trim(), 'Write your answer first.');
+        assert.equal(await plenary.locator('.ks3-big-point').count(), 0, 'model points stay hidden until an answer is written');
+        await plenary.getByLabel('Your answer').fill('The chair pushes up as hard as gravity pulls down.');
+        await plenary.getByRole('button', {name: 'Compare with the model points', exact: true}).click();
+        assert.equal(await plenary.locator('.ks3-big-point').count(), 3, 'three model points');
+        await plenary.getByRole('checkbox').nth(0).check();
+        await plenary.getByRole('button', {name: 'Finish self-review', exact: true}).click();
+        assert.match(await plenary.locator('.ks3-big-result').innerText(), /You ticked 1 of 3 points/);
+        await page.reload();
+        assert.equal(await page.locator('[data-ks3-big-question] textarea').inputValue(), 'The chair pushes up as hard as gravity pulls down.', 'the answer is kept on return');
+        assert.equal(await page.locator('[data-ks3-big-question] input:checked').count(), 1, 'the tick is kept on return');
       }
       await page.goto(url(id) + '&route=challenge');
       const writing = page.locator('[data-ks3-transfer]');
