@@ -540,6 +540,8 @@ try{
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
+ assert(await examFocus.isHidden(),"Secondary options start collapsed");
+ await desktop.locator("details.hb-more-practice > summary").click();
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
@@ -1147,7 +1149,7 @@ try{
  await screen(navPage,"cardiac-optional-ecg-mobile");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
- await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f170/p-']").count(),29);
  assert.equal(await navPage.locator(".k-progression-area").count(),4);
  const labelledLink=navPage.locator("[href^='#challenge/f170/p-']").first();
@@ -1190,7 +1192,7 @@ try{
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.setViewportSize({width:390,height:844});
  await navPage.goto(base+"/human-biology/#challenge/f171/build");
- await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f171/p-']").count(),21);
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Progression menu overflows phone width");
  await screen(navPage,"human-progressive-mobile");
@@ -1227,6 +1229,7 @@ try{
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
+ await navPage.locator("details.hb-more-practice > summary").click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");

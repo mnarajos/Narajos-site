@@ -36,7 +36,10 @@ export async function checkLearningNavigation(browser, base) {
       await main.getByRole("link", { name: "Mixed questions across this unit", exact: true }).waitFor();
       assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
       assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
-      const more = main.locator(".hb-more-practice");
+      const more = main.locator("details.hb-more-practice");
+      assert.equal(await more.getAttribute("open"), null, "Secondary options start collapsed");
+      assert.equal(await more.getByRole("link").count(), 0);
+      await more.locator("summary").press("Enter");
       assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
