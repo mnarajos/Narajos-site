@@ -26,18 +26,52 @@ try {
     await page.getByRole('heading', {name:'diffusion',exact:true}).waitFor();
     await page.getByRole('button', {name:'Vocabulary test'}).click();
     await page.getByRole('button', {name:'Reveal answer'}).click();
-    assert(await page.getByText('Answer: diffusion').count());
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /Answer: diffusion|^diffusion$/);
     await page.getByRole('button', {name:'Practise again'}).click();
-    await page.getByRole('button', {name:'Reveal answer'}).click();
-    await page.getByRole('button', {name:'Got it'}).click();
     await page.getByRole('heading', {name:'Review complete'}).waitFor();
     await page.getByRole('button', {name:'Return to flashcards'}).click();
     await page.reload(); await page.getByRole('button', {name:'My flashcards'}).click();
-    assert(await page.getByText('Reviewed',{exact:true}).count());
+    assert(await page.getByText('Practise again',{exact:true}).count());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.addScriptTag({content:axe.source});
     const results = await page.evaluate(() => window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa']}}));
     assert.deepEqual(results.violations.map(v => v.id), []);
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    await page.goto(base + '/dictionary/');
+    await page.locator('#search').fill('osmois');
+    await page.getByRole('button', {name:'osmosis',exact:true}).click();
+    const result = page.locator('article').filter({has:page.getByRole('heading',{name:'osmosis',exact:true})});
+    await result.getByText('Save by course', {exact:true}).click();
+    await result.getByRole('combobox', {name:'Course for osmosis'}).selectOption('gcse');
+    await result.getByRole('button', {name:'Add flashcard'}).click();
+    await result.getByRole('button', {name:'Remove flashcard'}).waitFor();
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    const ids = data.entries.filter(e => e.courses.includes('gcse')).slice(0, 6).map(e => e.id);
+    await page.addInitScript(ids => localStorage.setItem('narajos-dictionary-cards-v1', JSON.stringify({
+      version: 1, cards: ids.map(id => ({id, course: 'gcse'}))
+    })), ids);
+    await page.goto(base + '/dictionary/?course=gcse');
+    await page.locator('#notice').getByText(/Showing/).waitFor();
+    await page.getByRole('button', {name:'My flashcards'}).click();
+    await page.getByRole('button', {name:'Review 5 ready cards'}).click();
+    for (let i = 1; i <= 5; i++) {
+      await page.getByText('Card ' + i + ' of 5', {exact:true}).waitFor();
+      await page.getByRole('button', {name:'Reveal answer'}).click();
+      await page.getByRole('button', {name:i === 1 ? 'Practise again' : 'Got it'}).click();
+    }
+    await page.getByText('One more try', {exact:true}).waitFor();
+    await page.getByRole('button', {name:'Reveal answer'}).click();
+    await page.getByRole('button', {name:'Practise again'}).click();
+    await page.getByRole('heading', {name:'Review complete'}).waitFor();
+    await page.getByText(/1 card needs another try/).waitFor();
+    await page.getByRole('button', {name:'Return to flashcards'}).click();
+    await page.getByRole('button', {name:'Review 1 ready card'}).waitFor();
     await page.close();
   }
   // Two tabs and Glossary must update the same collection without replacing
@@ -58,7 +92,7 @@ try {
     const snapshot = () => first.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
     assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-0622']);
     await first.getByRole('button',{name:'My flashcards'}).click();
-    await first.getByRole('button',{name:'Review flashcards'}).click();
+    await first.getByRole('button',{name:/^Review \d ready cards?$/}).click();
     await first.getByRole('button',{name:'Reveal answer'}).click();
     await first.getByRole('button',{name:'Got it'}).click();
     await first.getByRole('heading',{name:'osmosis',exact:true}).waitFor();
@@ -78,10 +112,21 @@ try {
     await first.getByRole('button',{name:'Got it'}).click();
     await first.getByText('This flashcard was removed in another tab, so this review was not saved.').waitFor();
     assert(!(await snapshot()).some(c=>c.id==='SCI-0622'));
+    const makeDiffusionDue = (both = false) => lesson.evaluate(both => {
+      const key = 'narajos-dictionary-cards-v1';
+      const data = JSON.parse(localStorage.getItem(key));
+      data.cards.find(c => c.id === 'SCI-0253').review.due = 1;
+      if (both) {
+        const enzyme = data.cards.find(c => c.id === 'SCI-0323');
+        if (enzyme.review) enzyme.review.due = 2;
+      }
+      localStorage.setItem(key, JSON.stringify(data));
+    }, both);
+    await makeDiffusionDue();
     // A second review must advance the latest history, not the stale queued card.
     await second.locator('#search').fill('diffusion');
     await second.getByRole('button',{name:'My flashcards'}).click();
-    await second.getByRole('button',{name:'Review flashcards'}).click();
+    await second.getByRole('button',{name:/^Review \d ready cards?$/}).click();
     await second.getByRole('button',{name:'Reveal answer'}).click();
     await second.getByRole('button',{name:'Got it'}).click();
     await second.getByRole('heading',{name:'enzyme',exact:true}).waitFor();
@@ -89,10 +134,18 @@ try {
     assert.equal(saved.find(c=>c.id==='SCI-0253').review.seen,2);
     assert(saved.some(c=>c.id==='SCI-0323'));
     // Simultaneous reviews of the same card both count, even across tabs.
+    await second.reload();
+    await second.getByRole('button',{name:'My flashcards'}).click();
+    await second.getByRole('button',{name:'Continue review'}).click();
+    await second.getByRole('heading',{name:'enzyme',exact:true}).waitFor();
+    await second.getByRole('button',{name:'Reveal answer'}).click();
+    await second.getByRole('button',{name:'Got it'}).click();
+    await second.getByRole('button',{name:'Return to flashcards'}).click();
+    await makeDiffusionDue(true);
     for (const tab of [first,second]) {
       await tab.reload();
       await tab.getByRole('button',{name:'My flashcards'}).click();
-      await tab.getByRole('button',{name:'Review flashcards'}).click();
+      await tab.getByRole('button',{name:/^Review \d ready cards?$/}).click();
       await tab.getByRole('heading',{name:'diffusion',exact:true}).waitFor();
       await tab.getByRole('button',{name:'Reveal answer'}).click();
     }
