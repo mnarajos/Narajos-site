@@ -157,15 +157,23 @@
 
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
-      "The small intestine is lined with villi, finger-like folds covered in epithelial cells with microvilli. They give a large surface area, a thin barrier and a good blood supply. Glucose and amino acids enter the blood capillaries. Fatty acids and glycerol enter a lacteal, a lymph vessel in each villus. Assimilation is the use of absorbed molecules by cells, for example to build proteins."
-    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary; fatty acids and glycerol enter the lacteal.", "Simplified: microvilli are not shown.")] }),
-    ask("x-lacteal", mc("x-lacteal", "Link", "Into which vessel are the products of fat digestion mostly absorbed?", 3,
+      "A villus is a projection of the small-intestine lining. Its surface is one cell thick. Microvilli on the exposed surface of the epithelial cells add still more area for absorption. Capillaries carry absorbed glucose and amino acids away in the blood.",
+      "Most dietary fat takes a different route. After digestion, cells in the intestinal lining package much of the absorbed fat into small lipid-rich particles. These enter a lacteal, the lymph vessel inside the villus. Lymph later returns them to the blood.",
+      "Absorption moves nutrients across the intestinal lining into the body. Assimilation happens when cells incorporate or use absorbed nutrients. An amino acid entering the blood has been absorbed. Incorporating it into a new muscle protein is assimilation."
+    ], { figures: [fig("f174-villus-lacteal", 386, "One villus has an outer epithelial lining, a loop of blood capillaries and a central lacteal. Glucose and amino acids enter capillary blood. Particles carrying most dietary fat enter the lacteal.", "Trace the two transport routes. Microvilli and lipid particles are too small to show at this scale.")] }),
+    ask("x-lacteal", mc("x-lacteal", "Link", "Which vessel first carries particles containing most of the fat absorbed after a meal?", 3,
       "The lacteal, a lymph vessel in the villus.",
-      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter capillaries; fats enter the lacteal."],
-       ["The hepatic portal vein directly from the stomach.", "Fat products are absorbed in the small intestine, into lymph."],
-       ["The large intestine, which absorbs most fats.", "The large intestine mainly absorbs water."]],
-      "Fatty acids and glycerol pass into the lacteal and travel in the lymph before reaching the blood.",
+      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter the capillaries. Most absorbed fat travels first in lymph."],
+       ["The hepatic portal vein directly from the stomach.", "The particles leave the lining of the small intestine and first enter lymph."],
+       ["The large intestine, which absorbs most fats.", "The large intestine is an organ. The question asks for a vessel inside a villus."]],
+      "Lipid-rich particles leave intestinal epithelial cells and enter the lacteal. They travel in lymph before reaching the bloodstream.",
       ["Which vessel in a villus carries lymph?"], "Read the paragraph on villi.")),
+    ask("absorb-or-use", window.KeystoneHumanTeaching.written(
+      "After a meal, glucose from the intestine appears in the blood. Later, liver cells incorporate some of that glucose into glycogen. Identify where absorption ends in this example and explain which observation demonstrates assimilation.",
+      ["Link absorption to glucose crossing the intestinal lining and entering the blood.", "Explain that incorporation into glycogen shows the liver cells using absorbed glucose."],
+      "Glucose has been absorbed by the time it has crossed the intestinal lining into the blood. Transport to the liver moves that glucose around the body. Its incorporation into glycogen shows assimilation because the cells have used it to build a storage molecule.",
+      ["Which observation shows transport? Which shows the nutrient becoming part of a different molecule?"]
+    )),
     input("liver", "The liver in metabolism", [
       "The liver stores glucose as glycogen. When blood glucose falls, glucagon from the pancreas makes the liver break glycogen down and release glucose; insulin has the opposite effect. It stores fat-soluble vitamins (A, D, E and K) and iron. Excess amino acids are deaminated: the amino group is removed and turned into ammonia, then into urea, which the kidneys excrete. The liver makes bile, which is stored in the gall bladder and emulsifies fats in the small intestine. It also breaks down alcohol and many drugs.",
       "Hormones help control intake and balance. Ghrelin from the stomach increases hunger; leptin from fat tissue reduces appetite. When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."
