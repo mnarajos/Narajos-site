@@ -4031,3 +4031,7 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
 - Follow-up after a reference-image check in Chrome (18 Dec 2026):
   - **SAN and AVN figures:** the conduction system is now yellow, as in standard diagrams. The SAN connects to the AVN; the bundle of His splits into left and right bundle branches down the septum; and Purkyne fibres run up both ventricle walls with small branches.
   - **Enzyme–substrate complex:** a blue line lines the active site; the Active site label is blue, and its line ends in the opening without touching the enzyme.
+- Follow-up (18 Dec 2026, afternoon):
+  - **Enzyme–substrate complex:** the footer now reads "Complementary shapes allow binding".
+  - **SAN figure:** three short purple arrows run from near the SAN across the right atrium, and three across the left atrium, pointing towards 4 to 5 o'clock. The AVN and the non-conducting tissue are now shown and labelled.
+  - **AVN figure:** the yellow SAN–AVN link is removed. Short purple arrows run down either side of the bundle of His towards the apex, and up the Purkyne tissue. The spelling "Purkyne tissue" follows the AQA specification.
