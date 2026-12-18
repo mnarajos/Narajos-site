@@ -1417,6 +1417,12 @@ ADH/EPO recap review: the teaching diagram contrasts water reabsorption from the
 
 Action-potential ion review: visually inspected the teaching figure at 320, 768 and 1280 px. The two stages label outside and inside, identify the ions and use arrows in the correct directions; channels intersect the membrane intentionally. The caption and alternative describe the simplified mechanism. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
+## KS3 and Year 9 alveolar gas exchange poster
+
+**Updated and verified locally.** The existing `gas-exchange-alveolus` resource shares one poster and video across the Year 7 body and Year 9 gas-exchange lessons. Pupils need to distinguish oxygen diffusing into blood from carbon dioxide diffusing into the air space. At 320 px, the centred play mark obscured the gas-label area. A resource-specific rule in `public/assets/lesson-animation.css` puts a smaller mark in the upper-right white space. The whole picture is still the play/pause button.
+
+Inspected the still with its teaching caption at phone and desktop sizes. Rechecked both lessons at 320/390/768/1280 px in both themes. All 16 placements started paused, showed the mark clear of the science, played and paused with the keyboard, and fitted the viewport. Inspected native 200%/400% zoom. The gas labels, arrows and text equivalent are preserved. Some baked-in lettering is still small at default phone size; retain that limitation for a media-source review. The existing optional video shows movement and the caption gives both net directions. No additional GIF is needed.
+
 ## Confirmed diagrams: KS3 pollen models
 
 Original generated diagrams in `public/assets/ks3-catchup-models.js` and `public/assets/science-sequences.js`, encountered in `/ks3/lesson/?topic=reproduction`. They are static states within interactive teaching controls; inspect each state in context without changing behaviour. Reuse and additional model states elsewhere remain to be discovered.

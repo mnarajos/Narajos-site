@@ -15,6 +15,18 @@ lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
   max-width: 19rem;
 }
 
+/* Leave the gas labels and both diffusion arrows visible before playback. */
+lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge {
+  inset: .5rem .5rem auto auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: none;
+}
+
+lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge::before {
+  border-width: .55rem 0 .55rem .85rem;
+}
+
 /* The whole picture is the play and pause control. It keeps the video's own
    proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {
