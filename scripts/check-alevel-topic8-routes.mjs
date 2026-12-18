@@ -168,7 +168,7 @@ await checkTopic({
 
   await p.goto(course+'independent-practice/stem-cell-evidence/');
   await p.getByRole('heading',{name:'Evidence of cell specialisation'}).waitFor();
-  const answer = p.getByText(/48 ÷ 80 =|48 ÷ 80 × 100 = 60%/);
+  const answer = p.locator('.model-answer').first();
   assert.equal(await answer.isVisible(),false);
   await p.getByLabel('Review answer to question 1').press('Enter');
   assert.match(await answer.innerText(),/45%/);

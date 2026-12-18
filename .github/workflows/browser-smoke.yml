@@ -14,6 +14,12 @@ on:
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -137,6 +143,8 @@ jobs:
           node scripts/check-enzyme-integration.mjs
       - name: Test HIV intervention evidence
         run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Test data-driven lesson Challenges
+        run: node scripts/check-alevel-lesson-challenges.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision

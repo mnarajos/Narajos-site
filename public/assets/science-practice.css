@@ -7,7 +7,8 @@
 .practice-card table{border-collapse:collapse;max-width:100%;margin:.7rem 0;font-variant-numeric:tabular-nums}
 .practice-card th,.practice-card td{border:1px solid #a9b9b2;padding:.35rem .6rem;text-align:left}
 .practice-card table caption{text-align:left;font-weight:700;margin-bottom:.3rem}
-.practice-card .model{background:#f0f7f4;border-left:4px solid #367b70;padding:.6rem .9rem}
+/* Model writing uses the site-wide model answer colours (docs/visual-conventions.md). */
+.practice-card .model{background:#efe6fa;border:1px solid #b79ad8;border-radius:var(--skin-radius-option,.5rem);color:#1b1b1f;padding:.6rem .9rem}
 .practice-card label{display:block;font-weight:650;margin:.75rem 0 .22rem}
 .practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:var(--narajos-control-radius,.55rem);padding:.6rem;font:inherit;resize:vertical}
 .practice-card :is(a,summary,textarea):focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
@@ -118,7 +119,7 @@
 .ks3-diagram-box strong{display:block}
 .ks3-flow .ks3-diagram-box{flex:1 1 6rem}
 .ks3-flow-arrow,.ks3-force{font-weight:700;color:#20564f}
-@media (max-width:38rem){
+@media (max-width:54rem){
   .ks3-food-flow .ks3-flow{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
   .ks3-food-flow .ks3-diagram-box{flex:none}
   .ks3-food-flow .ks3-flow-arrow{align-self:center;line-height:1;transform:rotate(90deg)}
@@ -297,7 +298,7 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
  border-radius:.55rem;padding:.45rem .8rem .65rem;margin:.65rem 0
 }
 .writing-card .writing-step>summary[data-writing-cue="model"]{color:#234e72;--writing-cue-color:#3f6f95}
-.writing-card .writing-step:has(>summary[data-writing-cue="model"]) :is(.writing-example-plan>div,.model){background:#f8fbfe}
+.writing-card .writing-step:has(>summary[data-writing-cue="model"]) .writing-example-plan>div{background:#f8fbfe}
 .writing-sentence-model,.writing-outline-review .writing-report details:has(>summary){
  background:#eff6fc;border-inline-start:4px solid #3f6f95;padding-inline:.65rem;border-radius:.35rem
 }
@@ -445,14 +446,8 @@ div.model-points ul{margin:.2rem 0 .6rem}
 .model-points-check label:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
 .model-points-check .model-points-result:empty{display:none}
 .model-points-check .model-points-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
-:is(.model-points-check,div.model-points,.model-answer) u{text-decoration-thickness:2px;text-underline-offset:3px}
+:is(.model-points-check,div.model-points) u{text-decoration-thickness:2px;text-underline-offset:3px}
 /* The model answer is purple so it reads as the worked answer, apart from the question and the marking. */
-.model-answer{margin:1rem 0 0;padding:.7rem .9rem;border:1px solid #cdbce0;border-radius:var(--skin-radius-option,.5rem);background:#faf7fd;color:#4a2a70}
-.model-answer .model-answer-label{margin:0 0 .4rem;font-weight:700}
-.model-answer ul{margin:.3rem 0;padding-inline-start:1.2rem}
-.model-answer li{margin:.35rem 0}
-.model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
-.model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #cdbce0;line-height:1.75;font-variant-numeric:tabular-nums}
 
 .paragraph-board{grid-template-columns:minmax(0,1fr)}
 .paragraph-bank{display:block}
