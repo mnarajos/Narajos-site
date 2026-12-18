@@ -4857,7 +4857,7 @@ A new basename-only scan on main `ebb1b4a3`, before this entry, found **167 unma
 | `diffusion-gas` | GCSE Diffusion Learn development tab; gas dispersal | Not reviewed — context/source verification remains. |
 | `diffusion-solute` | Year 9 active-transport step 0; dissolved-particle diffusion before the fixed transport comparison | Not reviewed — context/source verification remains. |
 | `diffusion-oxygen-cell` | GCSE Diffusion Learn development tab; net oxygen loss from a lit plant cell | Not reviewed — context/source verification remains. |
-| `gas-exchange-alveolus` | KS3 the-body and Year 9 gas-exchange openings; opposing oxygen/carbon-dioxide exchange | Not reviewed — context/source verification remains. |
+| `gas-exchange-alveolus` | KS3 the-body and Year 9 gas-exchange openings; opposing oxygen/carbon-dioxide exchange | Updated and verified locally in #1021. The play mark now clears the labels. Small phone lettering remains for media-source review. |
 | `osmosis-utube` | Year 9 osmosis opening; two-way water movement and changing liquid levels | Not reviewed — context/source verification remains. |
 | `osmosis-red-blood-cells` | GCSE Osmosis part 2 Learn development tab; compare animal cells in three solutions | Not reviewed — context/source verification remains. |
 | `osmosis-plant-cells` | Year 9 osmosis step 2; compare plant cells in three solutions | Not reviewed — context/source verification remains. |
@@ -7666,3 +7666,12 @@ Compared the actual question and graph before and after at 320/390/768/1280 px i
 Exercised nine graph steps at four widths (320/390/768/1280) in both themes, 72 enlarged placements. The enlarged SVG matched the displayed question's current SVG in every placement. Checked bounds, font size, scroll access to both ends, close/focus and page reflow. Compared initial lesson and enlarged phone renders. Checked native 200% and 400% zoom with keyboard feedback. Compared focused Check before and after on a short phone and in landscape. Opening and enlarged-dialog axe checks passed. The retained ten-step test covers feedback, direct entry, saved progress and all three assigned tubes. The narrow overview retains small text and the enlarged view requires panning. The instrument picture in step 2 is separate; its small default labels remain deferred. Manual screen-reader and physical-device use remain unverified.
 
 The current #554 head is `8f63743e`. Its local checks passed and fresh hosted checks are pending.
+## KS3 and Year 9 alveolar gas exchange poster
+
+**Updated and verified locally.** The existing `gas-exchange-alveolus` resource shares one poster and video across the Year 7 body and Year 9 gas-exchange lessons. Pupils need to distinguish oxygen diffusing into blood from carbon dioxide diffusing into the air space. At 320 px, the centred play mark obscured the gas-label area. A resource-specific rule in `public/assets/lesson-animation.css` puts a smaller mark in the upper-right white space. The whole picture is still the play/pause button.
+
+Inspected the still with its teaching caption at phone and desktop sizes. Rechecked both lessons at 320/390/768/1280 px in both themes. All 16 placements started paused, showed the mark clear of the science, played and paused with the keyboard, and fitted the viewport. Inspected native 200%/400% zoom. The gas labels, arrows and text equivalent are preserved. Some baked-in lettering is still small at default phone size; retain that limitation for a media-source review. The existing optional video shows movement and the caption gives both net directions. No additional GIF is needed.
+
+#1021, `4a4f2623`, passed the lesson-animation suite and site check. Its scoped CSS merges cleanly with #1019 in a merge-tree check. Production verification awaits the hosted gates.
+
+#541 release checkpoint: the browser job on `5e622808` timed out at the F170 glucose-teaching return test (line 35 after the line 81 call). The pressure-receptor PR has no Human Biology product or route-test changes. The same test passed locally on the exact PR head. The failed hosted jobs of workflow 50180854691 were requeued once. Merge remains gated on the new results.
