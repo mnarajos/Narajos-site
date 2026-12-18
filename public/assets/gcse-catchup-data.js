@@ -854,3 +854,55 @@ for (const lesson of Object.values(gcseCatchup)) for (const step of lesson.steps
 }
 
 applyNotices(gcseCatchup);
+
+// Vaccination is the first Year 10 lesson trialled in the Year 9 to 11 model layout.
+gcseCatchup["vaccine-memory"].streamlined = true;
+gcseCatchup["vaccine-memory"].sectioned = true;
+// The antibody-level graph sits in the vaccination section, where it is the evidence for a faster response.
+const vaccination = gcseCatchup["vaccine-memory"];
+const vaccineResponseEvidence = originalOpeningFigures["vaccine-memory"];
+vaccination.steps[1].visual = () => readableGcseFigure(() => gcseVisual(vaccineResponseEvidence));
+// The last section puts the ideas together with an open worked example. The separate optional question is removed.
+Object.assign(vaccination.steps[3], {
+  teach: ["Put it together", "A vaccine prepares a specific immune response. If the same pathogen is met later, the white blood cells make the correct antibodies more quickly. A different pathogen carries different antigens, so those antibodies do not bind to it."],
+  worked: {title: "Decide whether a vaccine will help", lines: [
+    "A person is vaccinated against the measles virus. Later they are infected with the measles virus.",
+    "The antibodies bind to the antigens on the measles virus, and the white blood cells make more of them more quickly.",
+    "The response is faster, so the person is less likely to become ill."]}});
+delete vaccination.retry;
+
+// Ordinary Year 10 and 11 lessons moved to the Year 9 to 11 model layout: one picture and one question per
+// section, a "Put it together" worked example before the last question, and no separate optional question.
+// The optional question stays in the lesson data (kept as retiredRetry) so it can be reused.
+function modelLayout(id, {together, worked}) {
+  const item = gcseCatchup[id];
+  item.streamlined = true;
+  item.sectioned = true;
+  Object.assign(item.steps[item.steps.length - 1], {teach: ["Put it together", together], worked});
+  item.retiredRetry = item.retry;
+  delete item.retry;
+}
+modelLayout("latent-heat", {
+  together: "On a heating curve, a sloping line means the temperature is changing, so the average kinetic energy of the particles is changing. A flat line during a change of state means the transferred energy is changing the arrangement of the particles, so their potential energy increases.",
+  worked: {title: "Decide what the energy does", lines: [
+    "Ice at 0 °C is heated and its temperature stays at 0 °C while it melts.",
+    "The heater is still transferring energy, so the internal energy of the ice and water increases.",
+    "The temperature is steady, so the average kinetic energy is steady. The particles are moving apart, so their potential energy increases."]}});
+modelLayout("parallel-circuits", {
+  together: "Each parallel branch has its own complete path and the same potential difference. The total current is the sum of the currents in the complete branches. If one branch opens, its current drops to zero and the total current falls.",
+  worked: {title: "Find the total current after a branch opens", lines: [
+    "Two parallel branches carry 0.5 A and 0.3 A, so the supply current is 0.5 + 0.3 = 0.8 A.",
+    "The 0.3 A branch opens. The 0.5 A branch still has a complete path, so its current stays at 0.5 A.",
+    "The total current is now 0.5 A."]}});
+modelLayout("mass-conservation", {
+  together: "To account for mass, list every substance in the system before and after the reaction, including any gas that enters or leaves. Mass is conserved when every substance is counted.",
+  worked: {title: "Account for the missing mass", lines: [
+    "10.0 g of calcium carbonate is heated in an open tube. The solid left behind has a mass of 5.6 g.",
+    "Carbon dioxide gas was made and escaped from the open tube, so the balance no longer includes it.",
+    "The missing mass is 10.0 − 5.6 = 4.4 g. This is the mass of the carbon dioxide that escaped, so mass is conserved."]}});
+modelLayout("glucose-control", {
+  together: "After a meal, blood glucose rises and the pancreas releases insulin. Insulin lowers blood glucose by increasing glucose uptake by cells and the conversion of glucose to glycogen. The response reverses the change, which is negative feedback.",
+  worked: {title: "Decide what happens without enough insulin", lines: [
+    "A person with Type 1 diabetes eats a meal and their blood glucose rises.",
+    "Their pancreas produces too little insulin, so less glucose is taken up by cells and less is converted to glycogen.",
+    "The blood glucose stays high, so the person may need an insulin injection."]}});

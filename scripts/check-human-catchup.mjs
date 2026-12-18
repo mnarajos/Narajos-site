@@ -10,6 +10,16 @@ export async function checkHumanCatchup(browser, base) {
   page.on("pageerror", error => errors.push(error.message));
   let visits = 0;
   const open = route => page.goto(base + "/human-biology/?check=" + (++visits) + "#" + route);
+  // Show answer needs one checked attempt as well as Hint.
+  const wrongAttempt = async () => {
+    const correct = await page.evaluate(() => {
+      const task = document.querySelector(".k-question-view h1").textContent.trim();
+      return window.KeystoneHumanChallenges.questions.find(q => q.stem.includes(task)).correct;
+    });
+    await page.locator(`input[name="kchoice"]:not([value="${correct}"])`).first().check();
+    await page.getByRole("button", { name: "Check", exact: true }).click();
+    await page.getByRole("button", { name: "Try again", exact: true }).click();
+  };
   const stage = name => page.locator('[data-hb-stage="' + name + '"]');
   const feedback = (loc, kind) => loc.locator('[data-learning-feedback="' + kind + '"]');
   async function help(loc) {
@@ -64,7 +74,9 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
+    for (const area of await areas.all()) {
+      assert.equal(await area.getByRole("heading", {name: "Focused lessons", exact: true}).count(), 1);
+    }
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
@@ -231,10 +243,10 @@ export async function checkHumanCatchup(browser, base) {
 
     for (const [route, questionId, wrongAnswer, diagnosis] of [
       ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
-      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to all viruses/, /Viral classification does not imply a shared route/],
+      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to airborne viruses/, /Viral classification does not imply a shared route/],
       ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
       ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /effective reflux barrier/, /Increased secretion was not measured/],
-      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /only affect immunity/, /local effect on another structure/]
+      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /mainly affects immunity/, /local effect on another structure/]
     ]) {
       await open("catchup/" + route);
       if (route.endsWith(".hiatus")) {
@@ -320,8 +332,9 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
 
+    await wrongAttempt();
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: "Show answer", exact: true }).click({timeout: 15000});
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     // Reteach returns to the one-page lesson, which offers the way back to the question set.
@@ -336,8 +349,9 @@ export async function checkHumanCatchup(browser, base) {
     const build = await saved(buildKey);
     assert.equal(build.queue.length, 4);
     assert.equal(build.returnTo, "catchup/f171/4.2.1");
+    await wrongAttempt();
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: "Show answer", exact: true }).click({timeout: 15000});
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
@@ -525,7 +539,7 @@ export async function checkHumanCatchup(browser, base) {
     assert(await page.getByText(/Random allocation reduces systematic differences/).first().isVisible());
     assert.equal(await page.locator('a[href="#' + f177Route + '"]').count(), 1, "Show just one return to the same question");
     await page.getByRole("link", { name: "Resume question set" }).press("Enter");
-    await page.getByRole("heading", { name: "Not yet" }).waitFor();
+    await page.getByRole("heading", { name: "Not quite." }).waitFor();
     assert.equal((await saved(f177Key)).outcomes[0], "incorrect");
 
     for (const width of [320, 390, 768, 1280]) {
@@ -749,7 +763,7 @@ export async function checkHumanCatchup(browser, base) {
         ]) {
           const paragraph = explanation.locator("p").filter({hasText: phrase});
           assert.equal(await paragraph.count(), 1, phrase);
-          assert(await paragraph.locator(`xpath=following-sibling::*[1]`).locator(`img[src$="/${image}"]`).isVisible(), image + " stays with its explanation");
+          assert(await paragraph.locator(`xpath=following-sibling::*[not(self::p)][1]`).locator(`img[src$="/${image}"]`).isVisible(), image + " stays with its explanation");
         }
         continue;
       }
@@ -797,7 +811,7 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f170/1.1.1");
     const cellEvidence = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section =>
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src"))));
-    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"]]);
+    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/assets/micrographs/hb-wbc-neutrophil.webp", "/assets/micrographs/hb-wbc-monocyte.webp", "/assets/micrographs/hb-wbc-lymphocyte.webp"], [], ["/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"], [], []]);
 
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [
@@ -1145,17 +1159,30 @@ export async function checkHumanCatchup(browser, base) {
     // Microscopy and fractionation: each figure sits in the teaching section it supports, and licensed micrographs keep their credit links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.2");
-    assert.deepEqual(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
+    const microscopyGroups = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
       section.querySelector("h2").textContent,
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src").split("/").pop())
-    ])), [
+    ]));
+    const requiredMicroscopyGroups = [
       ["Scale bars", ["f170-scale-bar-ratio.svg"]],
       ["Magnification and resolution", ["f170-magnification-resolution.svg"]],
       ["Preparing specimens for light microscopy", ["f170-wet-mount.svg", "f170-section-stain.svg"]],
       ["Light and electron micrographs", ["red-cell-section.svg", "hb-skeletal-striated.webp", "hb-blood-cells-sem.webp", "hb-lung-mitochondrion-tem.webp"]],
       ["Cell fractionation", ["f170-fractionation-prep.svg"]],
       ["Separating components by centrifugation", ["f170-fractionation-spins.svg"]]
-    ]);
+    ];
+    // Retain each baseline figure placement and its teaching order while allowing
+    // additional instrument teaching. All images, including additions, are checked below.
+    const microscopyHeadings = microscopyGroups.map(group => group[0]);
+    assert(microscopyHeadings.every(Boolean), "Microscopy teaching groups need headings");
+    assert.equal(new Set(microscopyHeadings).size, microscopyHeadings.length, "Microscopy headings must be unique");
+    let previousMicroscopyIndex = -1;
+    for (const requiredGroup of requiredMicroscopyGroups) {
+      const index = microscopyHeadings.indexOf(requiredGroup[0]);
+      assert(index > previousMicroscopyIndex, "Retain microscopy baseline teaching order: " + requiredGroup[0]);
+      assert.deepEqual(microscopyGroups[index], requiredGroup, "Retain microscopy figure placement: " + requiredGroup[0]);
+      previousMicroscopyIndex = index;
+    }
     const representationData = await page.evaluate(() => window.KeystoneHumanLessons["f170/1.1.2"].compare.rows);
     const representationTable = page.locator(".hb-seq-input").filter({ hasText: "What kind of representation am I reading?" });
     assert.deepEqual(await representationTable.locator("tbody tr").evaluateAll(rows => rows.map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))),
@@ -1241,6 +1268,7 @@ export async function checkHumanCatchup(browser, base) {
     // deliberately scrolled before the review alignment can run.
     for (const mode of ["focus", "scroll"]) {
       const guardPage = await browser.newPage({viewport: {width: 320, height: 800}});
+      await guardPage.emulateMedia({reducedMotion: "reduce"});
       await guardPage.addInitScript(() => {
         const held = new Promise(resolve => { window.__releaseReviewFonts = resolve; });
         Object.defineProperty(document.fonts, "ready", {get: () => held, configurable: true});

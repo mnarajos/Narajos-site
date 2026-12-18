@@ -77,7 +77,7 @@ try{
  assert.equal(await siteMenus.count(),2);
  await siteMenus.nth(1).press("Enter");
  const teacherLinks=siteNavigation.locator(".teacher-menu a");
- assert.deepEqual(await teacherLinks.allTextContents(),["Focused Questions","Focused Writing"]);
+ assert.deepEqual(await teacherLinks.allTextContents(),["Retrieval questions","Science writing practice"]);
  await pilotPage.keyboard.press("Escape");
  assert(!(await teacherLinks.first().isVisible()));
  for(const width of [320,390]){
@@ -90,7 +90,8 @@ try{
  const selectedYear=yearNavigation.locator('[aria-current="page"]');
  assert.equal(await selectedYear.textContent(),"Year 7");
  const selectedStyle=await selectedYear.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el,"::before").content]);
- assert.equal(selectedStyle[0],"rgb(23, 84, 102)");
+ // Year 7 takes the KS3 course accent (docs/course-skin-standard.md).
+ assert.equal(selectedStyle[0],"rgb(11, 122, 117)");
  assert.match(selectedStyle[1],/✓/);
  await selectedYear.press("Tab");
  await pilotPage.keyboard.press("Shift+Tab");
@@ -100,7 +101,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"What’s the best way to set up a science experiment?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
@@ -159,7 +160,8 @@ try{
  for(const [path] of conceptLinks){
   await pilotPage.goto(path);
   await pilotPage.locator("[data-catchup-check]").first().waitFor();
-  assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
+  // Year 9 to 11 lessons have no "Start here" box.
+  assert.equal(await pilotPage.getByText("Start here:",{exact:false}).count(),0,path);
   const openingEvidence=pilotPage.locator("#catchup-evidence");
   if(path.endsWith("topic=cell-structures")){
    const comparison=openingEvidence.locator(".school-cell-comparison img");
@@ -219,22 +221,22 @@ try{
   await card.getByRole("button",{name:"Check",exact:true}).click();
   await card.locator(".ks3-feedback").filter({hasText:expected}).waitFor();
  };
- assert(await osmosisCards.nth(0).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
- assert.equal(await osmosisCards.nth(0).getByRole("textbox").count(),0);
- await pick(osmosisCards.nth(0),"Dissolved sugar",/Not quite/);
+ await pick(osmosisCards.nth(0),"The dilute solution",/\S/);
+ assert(await osmosisCards.nth(1).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
+ assert.equal(await osmosisCards.nth(1).getByRole("textbox").count(),0);
+ await pick(osmosisCards.nth(1),"Dissolved sugar",/Not quite/);
  await screen(pilotPage,"year-9-catch-up-check-mobile");
- await pick(osmosisCards.nth(0),"Water molecules",/\S/);
- assert(await pilotPage.getByRole("heading",{name:"Movement in both directions",exact:true}).first().isVisible());
- assert(await osmosisCards.nth(1).locator("summary",{hasText:"Hint"}).first().isVisible());
+ await pick(osmosisCards.nth(1),"Water molecules",/\S/);
+ assert(await pilotPage.getByRole("heading",{name:"Which way water moves",exact:true}).first().isVisible());
+ assert(await osmosisCards.nth(2).locator("summary",{hasText:"Hint"}).first().isVisible());
  assert(await pilotPage.getByRole("img",{name:/Side A is more dilute/}).first().isVisible());
- assert((await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("Partially permeable membrane"));
- assert(!(await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("A → B"));
- await pick(osmosisCards.nth(1),"From B to A",/B is the more concentrated side\./);
- await pick(osmosisCards.nth(1),"From A to B",/\S/);
- await pick(osmosisCards.nth(2),"Salt leaves the potato by osmosis.",/Not quite/);
- await pick(osmosisCards.nth(2),"Water moves out by osmosis.",/\S/);
- await pick(osmosisCards.nth(3),"From the cells into the water",/Not quite/);
- await pick(osmosisCards.nth(3),"From the water into the leaf cells",/\S/);
+ await pick(osmosisCards.nth(2),"From B to A",/B is the more concentrated side\./);
+ await pick(osmosisCards.nth(2),"From A to B",/\S/);
+ await pick(osmosisCards.nth(3),"Salt leaves the potato by osmosis.",/Not quite/);
+ await pick(osmosisCards.nth(3),"Water moves out by osmosis.",/\S/);
+ await pick(osmosisCards.nth(4),"The solution had the same concentration as the potato cell contents.",/\S/);
+ await pick(osmosisCards.nth(5),"From the cells into the water",/Not quite/);
+ await pick(osmosisCards.nth(5),"From the water into the leaf cells",/\S/);
  assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).getAttribute("href"),"/gcse/#lesson-b1-osmosis");
  assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:/Choose another Year/}).count(),0);
  await pilotPage.reload();
@@ -246,7 +248,8 @@ try{
   await catalogueWithoutGroupBy.goto(base+"/science-catch-up/?year="+year);
   const yearCurrent=catalogueWithoutGroupBy.locator(".school-years [aria-current=page]");
   assert.equal(await yearCurrent.textContent(),"Year "+year);
-  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 84, 102)");
+  // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
+  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
@@ -336,9 +339,7 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.locator("details.gcse-teaching > summary").click();
- await pilotPage.locator("details.gcse-teaching")
-  .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
+ await pilotPage.locator('li.hub-row[data-lesson="b3-vaccination"] a.hub-row-title').click();
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
@@ -428,10 +429,10 @@ try{
  assert(await menus.nth(0).locator("summary").evaluate(el=>document.activeElement===el),"Escape did not return focus to menu summary");
  const teacherMenu=desktop.locator(".site-nav .teacher-menu");
  await teacherMenu.locator("summary").click();
- assert(await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).isVisible());
- assert(await teacherMenu.getByRole("link",{name:"Focused Questions",exact:true}).isVisible());
- await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).click();
- await desktop.getByRole("heading",{name:"Focused Writing",exact:true,level:1}).waitFor();
+ assert(await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).isVisible());
+ assert(await teacherMenu.getByRole("link",{name:"Retrieval questions",exact:true}).isVisible());
+ await teacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
+ await desktop.getByRole("heading",{name:"Science writing practice",exact:true,level:1}).waitFor();
  assert.equal(await desktop.locator("main textarea").count(),0,"The chooser should contain links to activities");
  for (const thumbnail of await desktop.locator(".writing-choices img").all()) {
   await thumbnail.scrollIntoViewIfNeeded();
@@ -547,6 +548,17 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
+ // Make a guaranteed wrong attempt: option order is shuffled, so the last option
+ // can be correct and repeated guesses can advance into a numeric-only level.
+ const unitsTask=await desktop.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));
+  const g=s.generated[s.index];return window.KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+ });
+ assert.equal(unitsTask.type,"single");
+ const wrongUnitsChoice=(unitsTask.correct+1)%unitsTask.options.length;
+ await desktop.locator('input[name="kchoice"][value="'+wrongUnitsChoice+'"]').check();
+ await desktop.getByRole("button",{name:"Check",exact:true}).click();
+ await desktop.getByRole("button",{name:"Try again",exact:true}).click();
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");
@@ -842,7 +854,7 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)"]);
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Quiz length"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
@@ -858,7 +870,7 @@ try{
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
  assert(await understanding.locator("svg").isVisible());
- await setup.getByText("Advanced settings",{exact:true}).click();
+ await setup.getByText("Do Now settings",{exact:true}).click();
  await setup.getByRole("button",{name:"Securing basics",exact:true}).click();
  assert.equal(await setup.getByRole("button",{name:"Securing basics",exact:true}).getAttribute("aria-pressed"),"true");
  const challenge=setup.getByRole("button",{name:"+ 1 Challenge question",exact:true});
@@ -959,7 +971,7 @@ try{
    return [...document.body.querySelectorAll("*")].filter(el=>el.getBoundingClientRect().right>innerWidth+3)
     .slice(0,8).map(el=>[el.tagName,el.className,Math.round(el.getBoundingClientRect().right)]);
   });
-  assert.deepEqual(fqOverflow,[],"Focused Questions overflows at "+width);
+  assert.deepEqual(fqOverflow,[],"Retrieval questions overflows at "+width);
   const bar=fq.locator("#sumbar");
   await bar.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+200,behavior:"instant"}));
   assert((await bar.boundingBox()).y>=-1,"The question actions should stay visible while scrolling");
@@ -1189,13 +1201,13 @@ try{
  await navPage.getByRole("radio",{name:"Foundation only",exact:true}).check();
  const query=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await query.fill("osmosis");
- const exactOsmosis=navPage.getByRole("link",{name:"Practise questions: Osmosis (part 1)",exact:true});
+ const exactOsmosis=navPage.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true});
  await exactOsmosis.click();
  await navPage.waitForURL("**/#lesson-b1-osmosis");
  await navPage.locator(".ltop").waitFor();
  await navPage.goto(base+"/gcse/");
  await query.fill("amylase");
- const biologyResult=navPage.getByRole("link",{name:"Learn and practise: Organisation",exact:true});
+ const biologyResult=navPage.getByRole("link",{name:"Browse topic: Organisation",exact:true});
  await biologyResult.click();
  await navPage.getByRole("heading",{name:/Organisation/,level:1}).waitFor();
  await navPage.goto(base+"/gcse/");
@@ -1205,13 +1217,13 @@ try{
  await navPage.goto(base+"/alevel/");
  const advancedSearch=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await advancedSearch.fill("osmosis");
- const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#catchup-a2-osmosis"]');
+ const advancedOsmosis=navPage.locator('[data-topic-finder] a[href="#theory-a2-osmosis"]');
  await advancedOsmosis.click();
  await navPage.getByRole("heading",{name:/^Osmosis and water potential/,level:1}).waitFor();
  await navPage.goto(base+"/human-biology/");
- await navPage.getByLabel("Subject or unit").selectOption("f171");
  await navPage.getByRole("searchbox",{name:"Topic or keyword"}).fill("casts");
- const castQuestion=navPage.getByRole("link",{name:/Practise: Compare plaster/});
+ await navPage.locator('[data-finder-chips] [data-group="f171"]').click();
+ const castQuestion=navPage.getByRole("link",{name:/Challenge: Compare plaster/});
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
@@ -1243,14 +1255,14 @@ try{
  await navPage.getByRole("link",{name:"Practise monitoring",exact:true}).click();
  await navPage.getByRole("button",{name:"Reveal answer"}).click();
  await navPage.getByText("Expected answer",{exact:true}).waitFor();
- await navPage.getByRole("link",{name:"← Flashcards",exact:true}).click();
+ await navPage.getByRole("link",{name:"← F171 flashcards",exact:true}).click();
  await navPage.getByRole("heading",{name:"F171 flashcards",exact:true}).waitFor();
  await navPage.goto(base+"/");
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");
  await phoneTeacherMenu.locator("summary").click();
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Teacher Tools dropdown overflows the phone viewport");
- assert(await phoneTeacherMenu.getByRole("link",{name:"Focused Questions",exact:true}).isVisible());
- await phoneTeacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).click();
+ assert(await phoneTeacherMenu.getByRole("link",{name:"Retrieval questions",exact:true}).isVisible());
+ await phoneTeacherMenu.getByRole("link",{name:"Science writing practice",exact:true}).click();
  const yearIntroLinks = await navPage.locator('.spo-year-links a').evaluateAll(links=>links.map(link=>link.href));
  assert.equal(yearIntroLinks.length,7);
  for(const path of yearIntroLinks){
@@ -1325,7 +1337,7 @@ try{
  await potatoTransfer.locator("textarea").fill("Dilute solution: +5%, concentrated solution: −6%.");
  await potatoTransfer.getByRole("button",{name:"Check my sentence",exact:true}).click();
  await potatoTransfer.getByRole("status").filter({hasText:"2 of 2 data results matched."}).waitFor();
- await checkReadingSpacing(navPage,"Focused Writing short answers");
+ await checkReadingSpacing(navPage,"Science writing practice short answers");
  await navPage.getByText("Plan your paragraph",{exact:true}).click();
  const outlineCheck=navPage.getByRole("button",{name:"Check my outline",exact:true});
  const outlineReview=navPage.locator(".writing-outline-review");
@@ -1565,7 +1577,8 @@ try{
   const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  // Forces and Types of Reaction each have one extra check for their Big Picture Question.
+  const pilotCount={"fair-tests":4,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
@@ -1983,11 +1996,11 @@ try{
  await screen(navPage,"diagram-practice-mobile");
 
  await desktop.goto(base+"/diagram-practice/#iv-circuit");
- await desktop.waitForURL(/\/gcse\/\?activity=iv-circuit#topic-p2/);
+ await desktop.waitForURL(/\/science-catch-up\/lesson\/\?topic=current-potential-difference&from=gcse#activity-iv-circuit/);
  const circuit=desktop.locator('diagram-practice[topic="iv-circuit"] .dp-question').first();
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
- const target=circuit.getByRole("button",{name:/^A\./});
+ const target=circuit.getByRole("button",{name:/^1\./});
  await desktop.evaluate(()=>document.fonts.ready);
  await chip.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const ch=await chip.boundingBox(), to=await target.boundingBox();
@@ -1996,11 +2009,11 @@ try{
  await desktop.mouse.down();
  await desktop.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
  await desktop.mouse.up();
- assert.match(await circuit.locator(".dp-placements").innerText(),/A · Ammeter/);
+ assert.match(await circuit.locator(".dp-placements").innerText(),/1 · Ammeter/);
 
  const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await touch.goto(base+"/diagram-practice/#electrolysis");
- await touch.waitForURL(/\/gcse\/\?activity=electrolysis#topic-c4/);
+ await touch.waitForURL(/\/science-catch-up\/lesson\/\?topic=salt-electrolysis&from=gcse#activity-electrolysis/);
  const touchLabels=touch.locator('diagram-practice[topic="electrolysis"] .dp-question').first();
  await touchLabels.locator("summary").tap();
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
@@ -2030,8 +2043,8 @@ try{
  await breath.getByRole("button",{name:"Breathing in",exact:true}).click();
  assert.equal(await breath.getByRole("button",{name:"Breathing in",exact:true}).getAttribute("aria-pressed"),"true");
 
- await navPage.goto(base+"/gcse/#topic-b6");
- await navPage.getByText("Inheritance grids · Diagram and questions",{exact:true}).click();
+ await navPage.goto(base+"/science-catch-up/lesson/?topic=inheritance-cross&from=gcse");
+ await navPage.locator('diagram-practice[topic="inheritance"]').waitFor();
  const grid=navPage.locator('diagram-practice[topic="inheritance"]');
  await grid.getByText("Match each description to its homozygous outcome.",{exact:true}).click();
  const gridQuestion=grid.locator(".dp-question[open]");

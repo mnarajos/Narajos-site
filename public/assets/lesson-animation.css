@@ -10,6 +10,11 @@ lesson-animation .lesson-animation {
   margin: 0;
 }
 
+/* The lock-and-key clip is tall and narrow, so it is kept to a modest width. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
+  max-width: 19rem;
+}
+
 /* The whole picture is the play and pause control. It keeps the video's own
    proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {

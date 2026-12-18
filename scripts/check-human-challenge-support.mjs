@@ -22,6 +22,13 @@ try {
    assert(await page.getByRole('link',{name:'Reteach'}).isVisible());
    const radios=page.locator('input[name="kchoice"]');
    const correct=radios.locator(`xpath=self::input[@value="${q.correct}"]`);
+   // Show answer needs one checked attempt as well as Hint.
+   await page.locator(`input[name="kchoice"]:not([value="${q.correct}"])`).first().check();
+   await page.getByRole('button',{name:'Check',exact:true}).click();
+   assert.equal(await page.getByRole('heading',{name:'Not quite.'}).count(),1);
+   assert.equal(await page.locator('.k-foot-actions [data-k-action="next"]').count(),0,'a wrong answer does not offer Continue');
+   assert(await page.locator('.k-foot-actions').getByRole('link',{name:'Reteach'}).isVisible(),'Reteach sits in the action row');
+   await page.getByRole('button',{name:'Try again',exact:true}).click();
    await correct.check();
    await hint.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-hint-content]').isVisible());
@@ -128,7 +135,7 @@ try {
    assert.equal(await fallbackPage.locator('input[name="kchoice"]:enabled').count(),choiceCount,'fallback must not eliminate choices');
    assert(!/rule[ds]? out|eliminat/i.test(await fallbackPage.locator('[data-hint-content]').innerText()));
    await fallbackPage.clock.fastForward(10010);
-   assert(await fallbackPage.locator('[data-k-action="help"]').isVisible(),'Help remains available for the fallback');
+   assert(await fallbackPage.locator('[data-k-action="help"]').isHidden(),'Show answer still needs a checked attempt after the fallback notice');
    const correct=await fallbackPage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells').correct);
    await fallbackPage.locator(`input[name="kchoice"][value="${correct}"]`).check();
    await fallbackPage.getByRole('button',{name:'Check',exact:true}).click();
@@ -177,6 +184,11 @@ try {
    await casePage.addInitScript(id=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:[id,'warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})),id);
    await casePage.goto(base+'/human-biology/#challenge/f170/a1');
    if(id==='warm-f170-cells'){
+    // Show answer needs one checked attempt as well as Hint.
+    const right=await casePage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells').correct);
+    await casePage.locator(`input[name="kchoice"]:not([value="${right}"])`).first().check();
+    await casePage.getByRole('button',{name:'Check',exact:true}).click();
+    await casePage.getByRole('button',{name:'Try again',exact:true}).click();
     await casePage.getByRole('button',{name:'Hint',exact:true}).click();
     await casePage.clock.fastForward(10010);
     await casePage.locator('[data-k-action="help"]').click();
