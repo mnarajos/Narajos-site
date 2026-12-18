@@ -143,7 +143,7 @@ export function photo(id, title, note, tile = false) {
     return figure;
   }
   if (licence === "meade") {
-    const credit = node("small", "Photograph: Mr R. Meade, used with permission");
+    const credit = node("small", "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;

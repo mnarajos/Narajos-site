@@ -103,7 +103,7 @@ Limits: each photograph only shows the organisms. The task text, not the photogr
 
 ## Photographs by Mr R. Meade, batch 1 (18 December 2026)
 
-Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Photograph: Mr R. Meade, used with permission", plain text. Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded: the permission should cover that.
+Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Mr R Meade, with permission", plain text (wording chosen by Dr Narajos, 18 December 2026). Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded: the permission should cover that.
 
 | File | Source images | GCSE Learn lesson |
 | --- | --- | --- |
