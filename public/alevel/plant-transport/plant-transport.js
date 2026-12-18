@@ -78,8 +78,33 @@
      contexts in questions.json are optional extras after the xylem sequence. */
   const marks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
   const dataTable = (caption, headers, rows) => `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const trunkTable = dataTable("Simulated diameter of one tree trunk on a sunny day", ["Time", "Diameter / mm"], [["06:00", "812.40"], ["14:00", "812.15"], ["22:00", "812.35"]]);
-  const potometerInfo = `<p>A leafy shoot was set up in a potometer. An air bubble in the capillary tube moved 48 mm in 4 minutes. The radius of the capillary tube was 0.5 mm. Volume of a cylinder = πr²l.</p>`;
+  const C = window.ALevelLessonChallenges;
+  const trunkFig = id => C.graph(id, 'Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.', {x: {label: 'Time of day', min: 6, max: 22, step: 2, fmt: h => String(h).padStart(2, '0') + ':00'}, y: {label: 'Trunk diameter / mm', min: 812.10, max: 812.45, step: 0.05, fmt: v => v.toFixed(2)}, series: [{points: [[6, 812.40], [8, 812.38], [10, 812.30], [12, 812.20], [14, 812.15], [16, 812.18], [18, 812.25], [20, 812.31], [22, 812.35]], colour: '#c8553d'}]}, 'Simulated data.');
+  const trunkTable = id => `<p>The graph shows the diameter of one tree trunk through a sunny day.</p>` + trunkFig(id);
+  const potometerFig = C.figure('pt-potometer-fig', 'Diagram of a potometer. A leafy shoot is fixed into a water-filled tube that leads to a horizontal capillary tube. An air bubble in the capillary tube is shown at the start, at 6 mm on a scale in millimetres, and after 4 minutes, at 54 mm. The scale runs from 0 to 60 mm.', '0 0 360 220',
+    `<g stroke="#6b8f5e" stroke-width="1.6" fill="#cfe3c4"><ellipse cx="34" cy="38" rx="20" ry="8" transform="rotate(-20 34 38)"/><ellipse cx="68" cy="34" rx="20" ry="8" transform="rotate(20 68 34)"/><ellipse cx="50" cy="20" rx="8" ry="16"/></g><path d="M50 58V112" stroke="#6b8f5e" stroke-width="5" stroke-linecap="round"/>`
+    + `<path d="M50 104V150H312" fill="none" stroke="#4d6f8f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 100V150H312" fill="none" stroke="#dbe8f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<rect x="38" y="96" width="24" height="10" rx="2" fill="#d9c9a8" stroke="#a47a3a" stroke-width="1.2"/>`
+    + `<rect x="111" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2"/>`
+    + `<rect x="279" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2" stroke-dasharray="3 2"/>`
+    + `<path d="M90 168H300" stroke="#8a6d3b" stroke-width="1.6"/>` + [0,10,20,30,40,50,60].map(v => `<path d="M${90 + v * 3.5} 168V176" stroke="#8a6d3b" stroke-width="1.2"/><text x="${90 + v * 3.5}" y="190" font-size="11" text-anchor="middle" fill="#000">${v}</text>`).join('')
+    + `<text x="195" y="208" font-size="12" text-anchor="middle" fill="#000">Scale / mm</text>`
+    + `<path d="M118 145V118" stroke="#000" stroke-width="1"/><text x="118" y="112" font-size="12" text-anchor="middle" fill="#000">Bubble at start</text>`
+    + `<path d="M286 145V94" stroke="#000" stroke-width="1"/><text x="286" y="88" font-size="12" text-anchor="end" fill="#000">Bubble after 4 minutes</text>`
+    + `<path d="M54 84L96 84" stroke="#000" stroke-width="1"/><text x="100" y="88" font-size="12" fill="#000">Leafy shoot</text>`
+    + `<path d="M200 143V132" stroke="#000" stroke-width="1"/><text x="200" y="126" font-size="12" text-anchor="middle" fill="#000">Capillary tube</text>`,
+    '', '26rem');
+  const ringFig = C.figure('pt-ring-fig', 'Diagram of a tree. The crown of leaves is at the top. A band of bark has been removed all the way round the trunk, leaving pale wood. The trunk is swollen just above the band and normal below it, with roots at the base.', '0 0 300 250',
+    `<ellipse cx="110" cy="46" rx="62" ry="38" fill="#cfe3c4" stroke="#6b8f5e" stroke-width="1.6"/>`
+    + `<path d="M98 84V126Q98 136 90 142Q84 150 98 158V178H122V158Q136 150 130 142Q122 136 122 126V84Z" fill="#c9a679" stroke="#8a6d3b" stroke-width="1.6" stroke-linejoin="round"/>`
+    + `<path d="M98 158H122V172H98Z" fill="#ecdcb8" stroke="#8a6d3b" stroke-width="1.4"/>`
+    + `<path d="M98 178L82 214M110 178V218M122 178L138 214" stroke="#8a6d3b" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M134 142L188 112" stroke="#000" stroke-width="1"/><text x="192" y="116" font-size="12" fill="#000">Swelling</text>`
+    + `<path d="M124 165L188 165" stroke="#000" stroke-width="1"/><text x="192" y="162" font-size="12" fill="#000">Ring of bark and</text><text x="192" y="176" font-size="12" fill="#000">phloem removed</text>`
+    + `<path d="M150 40L192 40" stroke="#000" stroke-width="1"/><text x="196" y="44" font-size="12" fill="#000">Leaves</text>`
+    + `<path d="M132 212L192 212" stroke="#000" stroke-width="1"/><text x="196" y="216" font-size="12" fill="#000">Roots</text>`,
+    '', '22rem');
+  const potometerInfo = `<p>A leafy shoot was set up in a potometer. The diagram shows the position of the air bubble in the capillary tube at the start and after 4 minutes. The radius of the capillary tube was 0.5 mm. Volume of a cylinder = πr²l.</p>` + potometerFig;
   const tracerTable = dataTable("Simulated arrival of radioactivity in the stem below a labelled leaf", ["Point", "Distance from leaf / cm", "Time of peak"], [["A", "10", "10:00"], ["B", "70", "10:45"]]);
   const lessonSets = {
     xylem: {
@@ -94,7 +119,7 @@
       },
       "challenge-xy-trunk": {
         route: "challenge", title: "A shrinking trunk",
-        intro: `<p>A sensor recorded the diameter of a tree trunk through one sunny day.</p>${trunkTable}`,
+        intro: trunkTable('pt-trunk-fig'),
         prompt: "Why was the trunk narrowest in the early afternoon?", kind: "choice",
         choices: [["tension", "Transpiration was fastest, so tension in the xylem pulled the vessel walls inwards"], ["growth", "The tree grows more slowly in the afternoon"], ["sugar", "Sugars were removed from the trunk for respiration"], ["root", "Root pressure was highest, squeezing the trunk"]], answer: "tension",
         hints: ["When is transpiration fastest? What does it do to the water in the xylem?"],
@@ -103,7 +128,7 @@
       },
       "challenge-xy-change": {
         route: "challenge", title: "Convert the units",
-        intro: trunkTable,
+        intro: trunkTable('pt-change-fig'),
         prompt: "Calculate the decrease in diameter between 06:00 and 14:00. Give your answer in micrometres (µm).", unitLabel: "µm", kind: "number", answer: 250, tolerance: 0.5,
         hints: ["Subtract, then multiply by 1000 (1 mm = 1000 µm)."],
         correct: "812.40 − 812.15 = 0.25 mm = 250 µm.", retry: "Find the difference in mm first, then convert: 1 mm = 1000 µm.",
@@ -111,7 +136,7 @@
       },
       "challenge-xy-explain": {
         route: "challenge", title: "Explain the change",
-        intro: trunkTable,
+        intro: trunkTable('pt-explain-fig'),
         prompt: "Use the cohesion-tension theory to explain why the trunk diameter decreased during the day. (4 marks)", kind: "written",
         hints: ["Start at the leaves: what happens to water there? Then what happens in the xylem?"],
         criteria: marks(["Water evaporates from the leaves / transpiration through stomata (increases in the day).", "This lowers the water potential of the mesophyll cells, so water moves out of the xylem into them.", "Water is pulled up the xylem as a continuous column because of cohesion / hydrogen bonds between water molecules.", "This creates tension in the xylem, pulling the walls inwards, so the diameter decreases."]),
@@ -130,7 +155,7 @@
         route: "challenge", title: "Calculate the rate",
         intro: potometerInfo,
         prompt: "Calculate the rate of water uptake in mm³ min⁻¹. Give your answer to one decimal place.", unitLabel: "mm³ min⁻¹", kind: "number", answer: 9.4, tolerance: 0.05,
-        hints: ["Volume = π × 0.5² × 48. Then divide by 4."],
+        hints: ["Use the scale to find how far the bubble moved. Volume = πr²l, then divide by the time."],
         correct: "π × 0.5² × 48 = 37.7 mm³; 37.7 ÷ 4 = 9.4 mm³ min⁻¹.", retry: "Work out the volume with πr²l, then divide by the time.",
         model: "9.4 mm³ min⁻¹ (π × 0.25 × 48 = 37.7 mm³ in 4 minutes).", next: "challenge-xy-humid"
       },
@@ -144,7 +169,7 @@
       },
       "challenge-xy-evaluate": {
         route: "challenge", title: "Evaluate the claim",
-        intro: `${trunkTable}<p>A student claims: “Water rises in the xylem mainly because the roots push it up.”</p>`,
+        intro: `${trunkTable('pt-evaluate-fig')}<p>A student claims: “Water rises in the xylem mainly because the roots push it up.”</p>`,
         prompt: "Use the evidence in this Challenge to evaluate this claim. (3 marks)", kind: "written",
         hints: ["Did the potometer shoot have roots? When did the trunk shrink?"],
         criteria: marks(["Against: the cut shoot in the potometer took up water with no roots.", "Against: the trunk was narrowest when transpiration was fastest, showing water is under tension (pulled), not pushed.", "Against: this fits cohesion-tension: water is pulled up from the leaves.", "Limitation: simulated data / one tree / one day."]) + "<p>Any three.</p>",
@@ -188,7 +213,7 @@
       },
       "challenge-ph-ring": {
         route: "challenge", title: "A ringed tree",
-        intro: `<p>A ring of bark, including the phloem, was removed all the way round a tree trunk. The xylem was left intact. After some weeks, the trunk swelled just above the ring.</p>`,
+        intro: `<p>A ring of bark, including the phloem, was removed all the way round a tree trunk. The xylem was left intact. The diagram shows the trunk after some weeks.</p>` + ringFig,
         prompt: "Which explanation fits the swelling?", kind: "choice",
         choices: [["sugar", "Sugars from the leaves could not pass the ring, so they built up above it"], ["water", "Water could not move up past the ring"], ["roots", "Sugars from the roots built up above the ring"], ["xylem", "The xylem was blocked, so water collected above the ring"]], answer: "sugar",
         hints: ["Which tissue was removed, and which way do sugars move from the leaves?"],
