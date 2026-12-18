@@ -56,9 +56,7 @@ export function bigQuestionReview(lessonId, points, model) {
       box.onchange = () => { ticks[index] = box.checked; save(); if (record.done) showResult(); };
       row.append(box, document.createTextNode(point));
     });
-    const modelText = add(review, "p", "", "model");
-    add(modelText, "strong", "Model answer. ");
-    modelText.append(model);
+    review.append(modelAnswerBox(model));
     const result = add(review, "p", "", "ks3-big-result");
     result.setAttribute("role", "status");
     result.tabIndex = -1;
@@ -124,4 +122,20 @@ export function modelPointTicks(key, points) {
   group.append(result);
   if (ticks.some(Boolean)) show();
   return group;
+}
+
+// The shared model answer panel: a "Model answer" label, then the text. Every model
+// answer a pupil compares their own writing with uses it (docs/learning-and-ui-standards.md).
+export function modelAnswerBox(...content) {
+  const box = document.createElement("div");
+  box.className = "model-answer";
+  const label = document.createElement("p");
+  label.className = "model-answer-label";
+  label.textContent = "Model answer";
+  box.append(label);
+  content.forEach(item => {
+    if (typeof item === "string") { const p = document.createElement("p"); p.textContent = item; box.append(p); }
+    else box.append(item);
+  });
+  return box;
 }

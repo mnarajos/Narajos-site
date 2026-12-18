@@ -118,7 +118,14 @@ export function appendTransfer(host, id, state, save, evidence) {
         row.append(box, document.createTextNode(point));
         group.append(row);
       });
-      add("p","Model explanation. " + task[2]);
+      const modelBox = add("div","");
+      modelBox.className = "model-answer";
+      const modelLabel = document.createElement("p");
+      modelLabel.className = "model-answer-label";
+      modelLabel.textContent = "Model answer";
+      const modelText = document.createElement("p");
+      modelText.textContent = task[2];
+      modelBox.append(modelLabel, modelText);
       const revisionLabel = add("label","Your revised explanation (optional)");
       const revision = add("textarea","");
       revision.id = revisionLabel.htmlFor = "catchup-transfer-revision";

@@ -9,6 +9,12 @@ a.narajos-home span{display:inline;letter-spacing:0;text-transform:lowercase}
 a.narajos-home:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3;text-decoration:none}
 a.narajos-home:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
 header.brand>a.narajos-home{margin-left:auto}
+/* Course return control in plain-page headers, beside the Narajos home control. */
+.narajos-header-start{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+a.narajos-course{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:8px 12px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#24313b;text-decoration:none;white-space:nowrap;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+a.narajos-course:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3;text-decoration:none}
+a.narajos-course:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
+@media print{a.narajos-course{display:none}}
 
 /* Match the site header accent without affecting the simulation controls. */
 header.top:has(> .top-inner > a.narajos-home),
