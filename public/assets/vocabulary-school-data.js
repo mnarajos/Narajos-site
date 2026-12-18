@@ -2366,7 +2366,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-decomposer","term":"Decomposer","variants":["decomposers"],"subjects":["biology"],"topics":["b7"],"meaning":"A living thing, such as a fungus or bacterium, that breaks down dead material and returns nutrients to the soil."},
     {"id":"gcse-magnetic-flux","term":"Magnetic flux","subjects":["physics"],"topics":["p7"],"meaning":"A measure of the amount of magnetic field passing through an area.","tiers":["FH"]},
     {"id":"gcse-diabetes","term":"Diabetes","subjects":["biology"],"topics":["b1","b2","b6"],"meaning":"A disease where the body cannot control the level of glucose in the blood properly. Blood glucose levels are often too high."},
-    {"id":"gcse-red-blood-cell","term":"Red blood cell","variants":["red blood cells"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood cell that carries oxygen around the body using haemoglobin."},
+    {"id":"gcse-red-blood-cell","term":"Red blood cell","variants":["red blood cells"],"subjects":["biology"],"topics":["b2"],"meaning":"The most common cell found in blood, which uses haemoglobin to transport oxygen around the body."},
     {"id":"gcse-unsaturated","term":"Unsaturated","variants":["unsaturateds"],"subjects":["chemistry"],"topics":["c7"],"meaning":"Containing at least one carbon–carbon double bond."},
     {"id":"gcse-mobile-phase","term":"Mobile phase","subjects":["chemistry"],"topics":["c8"],"meaning":"The liquid that moves through the paper or column and carries the substances with it in chromatography."},
     {"id":"gcse-desalination","term":"Desalination","subjects":["chemistry"],"topics":["c10"],"meaning":"Removing the salt from seawater to make drinking water."},
@@ -2431,7 +2431,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-kinetic-energy","term":"Kinetic energy","subjects":["physics"],"topics":["p1","p5"],"meaning":"Energy held by a moving object, calculated as half its mass times speed squared."},
     {"id":"gcse-delocalised-electron","term":"Delocalised electron","variants":["delocalised electrons"],"subjects":["chemistry"],"topics":["c2"],"meaning":"An electron that is not attached to just one atom or bond and can move through a structure."},
     {"id":"gcse-diamond","term":"Diamond","variants":["diamonds"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A form of carbon where each atom bonds to four others in a rigid giant structure."},
-    {"id":"gcse-white-blood-cell","term":"White blood cell","variants":["white blood cells"],"subjects":["biology"],"topics":["b2","b3"],"meaning":"A blood cell that helps defend the body against pathogens."},
+    {"id":"gcse-white-blood-cell","term":"White blood cell","variants":["white blood cells"],"subjects":["biology"],"topics":["b2","b3"],"meaning":"A cell found in blood that helps defend the body against pathogens."},
     {"id":"gcse-communicable-disease","term":"Communicable disease","variants":["communicable diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease that can spread from one organism to another by infection."},
     {"id":"gcse-closed-system","term":"Closed system","variants":["closed systems"],"subjects":["chemistry"],"topics":["c6"],"meaning":"A system that does not exchange matter with its surroundings.","tiers":["FH"]},
     {"id":"gcse-force","term":"Force","variants":["forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"An interaction that can change an object's motion or shape.","match":{"cue":"push|pull|object|newton|resultant|motion|gravity|weight"}},
@@ -2450,12 +2450,12 @@ window.SiteVocabularyData.push({
     {"id":"gcse-solution","term":"Solution","variants":["solutions"],"subjects":["chemistry"],"topics":["c1","c10","c3","c4","c5","c6","c8"],"meaning":"A mixture formed when a solute dissolves in a solvent.","match":{"cue":"dissolv|solvent|solute|water"}},
     {"id":"gcse-atmosphere","term":"Atmosphere","subjects":["chemistry"],"topics":["c9"],"meaning":"The layer of gases surrounding Earth."},
     {"id":"gcse-solenoid","term":"Solenoid","variants":["solenoids"],"subjects":["physics"],"topics":["p7"],"meaning":"A coil of wire that makes a magnetic field when current flows through it."},
-    {"id":"gcse-platelet","term":"Platelet","variants":["platelets"],"subjects":["biology"],"topics":["b2"],"meaning":"A small cell fragment involved in blood clotting."},
-    {"id":"gcse-stent","term":"Stent","variants":["stents"],"subjects":["biology"],"topics":["b2"],"meaning":"A small mesh tube used to hold open a narrowed blood vessel."},
+    {"id":"gcse-platelet","term":"Platelet","variants":["platelets"],"subjects":["biology"],"topics":["b2"],"meaning":"A small cell fragment found in blood involved in blood clotting."},
+    {"id":"gcse-stent","term":"Stent","variants":["stents"],"subjects":["biology"],"topics":["b2"],"meaning":"A small mesh tube used to hold open a narrowed coronary artery, usually after a heart attack."},
     {"id":"gcse-distance","term":"Distance","subjects":["physics"],"topics":["p1","p4","p5","p6"],"meaning":"How far an object travels along its route.","match":{"cue":"speed|time|travel|metre|journey|stopping|braking"}},
     {"id":"gcse-cell-division","term":"Cell division","subjects":["biology"],"topics":["b1","b6"],"meaning":"The process by which one cell splits to produce two new daughter cells."},
     {"id":"gcse-artery","term":"Artery","variants":["arteries"],"subjects":["biology"],"topics":["b2"],"meaning":"A thick-walled blood vessel that carries blood away from the heart."},
-    {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A blood vessel that carries blood towards the heart."},
+    {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A thin-walled blood vessel that carries blood towards the heart."},
     {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell belonging to a eukaryote, so its DNA is contained in a nucleus."}
   ];
   for (const word of added) {
