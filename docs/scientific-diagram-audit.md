@@ -4007,7 +4007,7 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
 - **Transfer RNA:** the anticodon bases are now vertical.
 - **Antibody:** split into two figures.
   - *Antibody structure* labels the heavy and light chains, the disulfide bridges (between the heavy chains and between each light and heavy chain), the variable and constant regions, and the antigen-binding sites.
-  - *Antibodies bind antigens* shows rod-shaped bacteria with antigens on their surfaces; each binding site holds one antigen.
+  - *Antibodies bind antigens* is headed "Antibody agglutinating bacteria" and shows rod-shaped bacteria with antigens on their surfaces; each binding site holds one antigen. The Antigen label line points to a free antigen, and the Antibody label sits beside the constant region with no line.
 - **Enzyme–substrate complex:**
   - Removed from the Paper 1 wording page.
   - The topic 1 figure is redrawn as the standard "Pac-Man" lock-and-key model.
