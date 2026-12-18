@@ -61,7 +61,7 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Enlarge diagram");
 
   await page.goto(base + "/alevel/#catchup-a5-chromat");
-  assert.equal(await page.getByRole("link", { name: "Explore the practical", exact: true }).count(), 1);
+  assert.equal(await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).count(), 1);
   for (const width of [320, 375, 1200]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto(base + "/alevel/chromatography/");

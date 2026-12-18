@@ -6,6 +6,10 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f170-phage-entry-evidence":[
+ [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
+ [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
+ [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
@@ -444,7 +448,7 @@ var notes={
  [["faster or cheaper than whole-animal tests", "human cells may respond more like the human body", "fewer animals are used"],["it is better", "it is easier (with no reason)"]],
  [["cultured cells have no blood supply or other organs", "the drug's effect on the whole body cannot be seen"],["it might not work", "it is not real life"]]],
 "var3-f170-skin-blood-flow":[
- [["blood vessels in the skin widen (vasodilation)", "the skin arterioles dilate"],["the blood vessels move closer to the skin"]],
+ [["blood vessels in the skin widen (vasodilation)", "the skin arterioles dilate"],["the blood vessels change (with no mention of the skin or of widening)"]],
  [["more blood flows through the skin", "more blood is close to the surface"],["blood moves faster (with no mention of the skin)"]],
  [["more heat is lost to the surroundings", "more heat is radiated from the skin"],["the person feels cooler"]]],
 "var3-f170-ultrasound-evaluate":[
@@ -468,8 +472,8 @@ var notes={
  [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
- [["the kidneys stay damaged", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
- [["it has to be repeated regularly", "waste builds up again between sessions"],["it takes a long time"]]],
+ [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
+ [["it must be repeated while kidney function remains inadequate", "waste builds up again between sessions while the kidneys cannot remove enough"],["it takes a long time", "every patient needs dialysis for life"]]],
 "var3-f171-screening-vaccination":[
  [["both are used before symptoms appear", "both aim to reduce harm from disease"],["both help people"]],
  [["vaccination prevents an infection", "screening finds disease early so treatment can start sooner"],["they work in different ways"]]],
@@ -484,7 +488,7 @@ var notes={
 /* ---------- Written questions from the first varied-format batch ---------- */
 "var-f171-who-apply":[
  [["health means physical, mental and social wellbeing", "it is more than the absence of disease"],["health means being well"]],
- [["working full time and playing in a band suggest social wellbeing", "enjoying a band suggests mental wellbeing"],["Sam is busy"]],
+ [["work and a band show social participation but do not establish wellbeing", "ask about Sam's experiences and feelings before judging mental or social wellbeing"],["Sam is busy", "working and playing in a band prove good mental health"]],
  [["type 1 diabetes is a physical condition that needs ongoing management", "Sam has to control blood glucose"],["Sam is ill"]],
  [["Sam can have good wellbeing in some aspects while living with a condition", "health is not just having or lacking a disease"],["Sam is both healthy and unhealthy (with no aspects named)"]]],
 "var-f171-copd-impact":[
@@ -497,7 +501,7 @@ var notes={
  [["spores in soil or bird or bat droppings are breathed in"],["it is in the air"]],
  [["prevention reduces exposure, such as wearing a mask or damping down dust", "avoiding disturbing droppings or contaminated soil"],["be careful outdoors"]]],
 "var-f171-fasciolosis-evidence":[
- [["the enlarged liver is the sign because the doctor finds it on examination", "pain and nausea are symptoms the patient reports"],["the pain is the sign"]],
+ [["the enlarged liver is the sign because the doctor finds it on examination", "pain and nausea are symptoms the patient reports"],["the enlarged liver (with no reason it is a sign)"]],
  [["an enlarged liver can have other causes", "it is not specific to fasciolosis"],["the test is unreliable"]],
  [["eating wild watercress shows possible exposure only", "it does not prove infection"],["the watercress caused it"]],
  [["eggs in a faeces sample would confirm it", "a blood test for the infection would help confirm it"],["do more tests"]]],
@@ -518,12 +522,54 @@ var notes={
 "var-f170-microbiota-mechanism":[
  [["the resident bacterium uses up nutrients that Salmonella needs", "competition for nutrients or space"],["they fight"]],
  [["the resident bacterium releases a substance, such as an acid or toxin, that inhibits Salmonella"],["the resident bacterium kills Salmonella (with no mechanism)"]],
- [["grow the resident bacterium in liquid, remove the bacteria, then add fresh nutrients and Salmonella"],["grow them together again"]],
- [["if Salmonella is still slowed, an inhibitory substance is more likely", "if it grows normally, competition for nutrients is more likely"],["repeat the test"]]]
+ [["compare replenished cell-free growth liquid with fresh medium, matching pH, temperature and starting Salmonella numbers"],["grow them together again", "use growth liquid without a matched control"]],
+ [["reduced growth supports a retained inhibitor", "normal growth is consistent with nutrient competition but an inhibitor may have been lost or inactivated"],["repeat the test", "either result proves a unique cause"]]]
 };
+/* Wordings that must not be credited because they state a wrong idea (point number -> wordings, in the same order as markPoints). */
+var doNotCredit={
+ "case-follow-up-response":{"1":["reminders improved attendance by 10% (the gap is 10 percentage points)", "the reminders caused the difference (the figures cannot show cause)"]},
+ "var2-f171-second-infection":{"0":["the pathogen is weaker the second time (it is the same pathogen)", "one infection makes a person immune to every pathogen"]},
+ "var2-f170-type1-written":{"0":["blood glucose falls after the meal (it rises)"],"2":["glucose is not converted to glucagon (glucagon is a hormone; glycogen is the store)"]},
+ "var2-f170-emphysema-explain":{"0":["the alveoli fill with mucus (that is not how emphysema damages the lungs)", "the alveoli shrink (the walls break down and the air spaces get bigger)"]},
+ "var2-f170-thyroxine-written":{"1":["feeling hot, losing weight or a fast heart rate (these come from too much thyroxine)"]},
+ "var2-f170-periodic-continuous":{"1":["an FSH surge causes ovulation (it is a surge of LH)"]},
+ "p-endo-repro-hormones-challenge":{"1":["FSH triggers ovulation (the trigger is the LH surge)", "the egg is released as soon as the follicle looks mature"]},
+ "var2-f171-bmi-limit":{"0":["BMI measures body fat (it uses only mass and height)"],"2":["muscle is lighter than fat (muscle is denser)"]},
+ "var3-f170-neurone-structure":{"1":["dendrites carry impulses away to other cells (they receive signals)"],"2":["myelin conducts the impulse (it insulates the axon)"]},
+ "var3-f170-skin-blood-flow":{"0":["the blood vessels move closer to the skin (they widen; they do not move)"]},
+ "var3-f170-ultrasound-evaluate":{"0":["ultrasound uses X-rays or ionising radiation (it uses sound waves)"],"1":["ultrasound shows bone more clearly than an X-ray (it is poor through bone)"]},
+ "var3-f170-feno-limit":{"0":["FeNO measures how much air the lungs can blow out (that is peak flow or spirometry)", "FeNO measures nitrogen in the breath (it measures nitric oxide)"]},
+ "var3-f171-dialysis-management":{"1":["dialysis repairs the kidneys", "dialysis makes the kidneys work again"]},
+ "var3-f171-screening-vaccination":{"1":["screening prevents the disease from happening (it finds disease early)", "vaccination finds the disease early (it prevents infection)"]},
+ "var3-f171-booster-written":{"0":["the first dose contains antibodies (it triggers the person to make memory cells)"],"2":["the booster gives the person antibodies directly (the person makes their own)"]},
+ "var3-f171-trend-decision":{"0":["the readings prove the treatment is working (three readings suggest, they do not prove)"],"2":["stop the treatment now because the pressure has fallen"]},
+ "health-screening":{"0":["a positive screening result is a diagnosis (it needs follow-up tests)", "screening tests are always accurate"]},
+ "phys-ecg-explanation":{"0":["an ECG measures blood pressure or blood flow", "an ECG records the sounds of the heart"]},
+ "f171-vaccine-live":{"0":["a live attenuated vaccine contains a dead pathogen (attenuated means weakened, not killed)"]},
+ "f171-malaria-anaemia":{"0":["malaria is caused by a virus or a bacterium (it is a parasite)", "the parasite uses up the oxygen in the blood"]},
+ "p-health-sign-symptom-challenge":{"0":["the oxygen reading is a symptom (it is a measured sign)", "the patient must be wrong because the reading is normal"]},
+ "var-f171-fasciolosis-evidence":{"0":["the pain is the sign (pain is a symptom)", "nausea is the sign (nausea is a symptom)"]},
+ "p-micro-gram-challenge":{"0":["Gram-negative bacteria have no cell wall (they have a thin wall and an outer membrane)", "the Gram stain shows which antibiotic will work"]},
+ "cell-stem-benefits-v3":{"0":["a patient's own cells have no antigens (they have the patient's own antigens, so they are not rejected)", "there is no risk at all"]},
+ "visual-f171-antibody-change":{"0":["the antibody changes shape to fit the new antigen (antibody shape does not change to fit)"]},
+ "f171-antigen-antibody-complex-v3":{"1":["antibodies can bind any antigen", "the antibody changes shape to fit"]},
+ "health-antibiotic-control-v3":{"1":["the solvent-only disc shows that the antibiotic works"]},
+ "p-f171-research-designs-challenge":{"0":["the supplement caused the better health (the evidence does not show cause)"]},
+ "p-endo-insulin-loop-challenge":{"1":["insulin raises blood glucose (it lowers it)", "this is positive feedback because the glucose rises first"]},
+ "p-endo-type1-challenge":{"0":["insulin cures type 1 diabetes (it replaces what is missing)"]},
+ "micro-virus-v3":{"0":["viruses have very small ribosomes of their own", "viruses use bacterial ribosomes"]},
+ "var3-f171-chemo-written":{"2":["chemotherapy only attacks cancer cells, so healthy cells are never harmed"]},
+ "var2-f170-kidney-failure":{"0":["the kidneys make too much urea (urea is made in the liver; failing kidneys do not remove it)"]},
+ "var-f170-atp-secretion":{"1":["insulin leaves the cell by diffusion, so it needs no ATP (it leaves by exocytosis)", "mitochondria make insulin"]},
+ "var-f171-fungal-prevention":{"0":["Candida is breathed in from soil (it already lives on the body)"],"2":["histoplasmosis spreads from person to person (spores come from the environment)"]},
+ "var-f171-who-apply":{"0":["health is the absence of disease"],"3":["Sam is unhealthy because he has diabetes"]}
+};
+db.doNotCredit=doNotCredit;
 db.markNotes=notes;
 db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledge.questions)||[]).forEach(function(q){
  var n=notes[q.id];
  if(n)q.markNotes=n.map(function(e){return {accept:e[0],notEnough:e[1]};});
+ var d=doNotCredit[q.id];
+ if(d&&q.markNotes)Object.keys(d).forEach(function(i){if(q.markNotes[i])q.markNotes[i].doNotCredit=d[i];});
 });
 })();

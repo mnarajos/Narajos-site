@@ -20,7 +20,8 @@ window.KeystoneHumanLessons = {
       options: [
         ["Less epithelial membrane is available for absorption.", ""],
         ["The muscles of the stomach can no longer contract.", "Follow the affected tissue first. Microvilli are projections of the absorptive epithelial surface."],
-        ["The liver stops making all digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."]
+        ["The liver stops making most digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."],
+        ["The small intestine can no longer move food along.", "Microvilli enlarge the absorptive surface. Muscle in the gut wall moves food along."]
       ], answer: 0, hints: ["Identify the normal role of the surface facing the gut contents.", "Microvilli enlarge its membrane surface area."],
       explanation: "Less surface area for transport can reduce the rate at which the small intestine absorbs digested nutrients."
     },
@@ -152,6 +153,90 @@ window.KeystoneHumanLessons = {
         [["Protein production or entry into the RER.", ""], ["Fusion of Golgi-derived vesicles at the surface.", "A late fault cannot explain a missing protein at the start."], ["Secretion into the space outside the cell.", "Use the first missing compartment."]],
         "Check production or the earliest delivery step before investigating later transport.")
     },
+    "f170/4.1.2": {
+      revision: 1,
+      goal: "Relate fungal structures and feeding to their functions and distinguish fungal lifestyles.",
+      activate: ["What is a fungus?", "Fungi are eukaryotes. Moulds are filamentous fungi; yeasts are commonly single-celled."],
+      explain: [
+        "A hypha is a fungal filament. Hyphae extend and branch through a substrate, the material from which the fungus obtains resources. A network of branching hyphae is a mycelium. The fungal cell wall contains chitin and helps support and protect the cell. Cytoplasm is the material inside the cell where many reactions occur; cell contents and the wall contribute to shape.",
+        "In many fungi, cross-walls called septa divide a hypha into compartments. A septum may have a pore through which substances, including molecules and ions, can move. In some fungi a pore can be closed when a compartment is damaged, helping to isolate it. Not all fungi have the same septa or hyphal organisation. Spores can reproduce and disperse the fungus; the detailed process of spore formation is not needed here.",
+        "A hypha releases hydrolytic enzymes outside the fungus. These break large food molecules into smaller soluble molecules, which the fungus can absorb. Branching hyphae increase contact with the substrate, helping the fungus access more material. Digestion occurs outside the hypha; absorption takes the products in.",
+        "A saprotroph obtains nutrients from non-living organic material. A parasite obtains resources from a living host and can harm it. An ectoparasite lives on the outside of its host; an endoparasite lives inside it. The terms describe a relationship or location, rather than a promise that every encounter causes disease.",
+        "Aspergillosis, caused by Aspergillus species, can affect the lungs and cause coughing or breathing difficulties; its effects vary. Candida can be present without disease, but overgrowth can contribute to vaginal candidiasis, which can involve itching and discharge. Athlete's foot is tinea pedis, an infection of foot skin that can cause itching and scaling. Dermatophyte fungi such as Trichophyton commonly cause it. Tinea names the infection, not a fungal genus. These features alone do not diagnose a disease in an individual."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-fungal-hyphae.svg",width:280,height:390,compact:true,alt:"A schematic branching mycelium extends through a substrate. An enlarged hypha shows its chitin-containing wall and cross-walls, or septa, found in some fungi.",caption:"Follow one hypha into the branching network. This simplified enlargement does not show septal pores and is not to scale."}],
+        2: [{src:"/human-biology/f170-fungal-digestion.svg",width:280,height:425,compact:true,alt:"A schematic hypha releases enzymes outside itself. Large food molecules are broken into smaller soluble products, which are absorbed.",caption:"Trace enzyme release, breakdown outside the hypha and absorption. The drawing is a model, not a procedure."}],
+        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:465,compact:true,alt:"Selected fungal disease examples show lungs for aspergillosis, mouth for Candida-associated thrush and foot skin for tinea pedis.",caption:"Candida can affect other sites too, including the vagina. These are examples, not diagnostic signs or the only sites affected."}]
+      },
+      compare:{caption:"Where does the fungus obtain resources?",head:["Lifestyle","Source or position"],rows:[
+        ["Saprotrophic","Nutrients from non-living organic material"],
+        ["Ectoparasitic","Resources from a living host while on its surface"],
+        ["Endoparasitic","Resources from a living host while inside it"]
+      ]},
+      modelTitle:"Follow a hypha through feeding",
+      nodes:["Reach material", "Digest outside", "Absorb products"],
+      model:[
+        "A network of hyphae spreads through a food source, increasing the area in contact with it.",
+        "The hyphae release hydrolytic enzymes into that material. Large molecules are broken down outside the fungus into smaller soluble products.",
+        "The smaller products can be absorbed into the hyphae. Branching increases access; the enzymes do the external breakdown."
+      ],
+      guided: choice("A student describes a septum as a branch of the mycelium. Which correction is accurate?",1,
+        [["A septum is a whole fungal network.","The network of hyphae is the mycelium."],["A septum is a cross-wall within some hyphae; its pore can allow substances to pass.",""],["A septum is an enzyme released to digest the substrate.","Enzymes act on food; a septum is a structural cross-wall."]],
+        "Distinguish the cross-wall inside a filament from the branching network of filaments."),
+      apply: written("In a filamentous fungus, a pore in a septum closes after the compartment on one side is damaged. Explain one possible benefit of closing the pore and one effect on transport between the compartments.",
+        ["Closing the pore can help isolate the damaged compartment and limit the spread of damage.","Movement of substances such as molecules or ions through that pore is reduced or prevented."],
+        "Closing the pore can limit movement between the affected and neighbouring compartments, helping to isolate damage. It also prevents substances using that pore to pass between them. The outcome depends on the fungus and the damage; other routes or compartments may still function.",
+        ["Think separately about isolation and the movement that an open pore permits."]),
+      followup: choice("Three hyphal compartments lie in a line: A–B–C. The pore between A and B is closed, while the pore between B and C is open. Which movement is still possible through one of these pores?",1,
+        [["From A to B through their closed pore.","A closed pore blocks passage through that connection."],["Between B and C through their open pore.",""],["From A to C through both pores without passing B.","The compartments are in a line, and the A–B pore is closed."]],
+        "The open pore connects B and C. Closing the A–B pore does not mean that every other pore has closed."),
+      further:[["challenge/f170/p-micro-hypha","Practise fungal structure and nutrition"]]
+    },
+    "f170/1.2.3": {
+      revision: 1,
+      goal: "Explain how human cells are cultured and evaluate what different models can show.",
+      activate: ["What does in vitro mean?", "It describes work carried out outside a living body, under controlled laboratory conditions."],
+      explain: [
+        "A human tissue sample can provide cells for a primary culture. Cells may be separated from the tissue, or small pieces may be placed in a suitable vessel. A nutrient medium supplies materials the cells need. Different cell types need different conditions, and not all cells readily divide in culture.",
+        "Aseptic handling reduces the chance of contamination by unwanted microorganisms. The laboratory controls conditions such as temperature and pH, checks the cells and replaces medium as needed. If a culture contains cells that can multiply, some may be transferred to a fresh vessel to give them space and nutrients. Aseptic care reduces contamination; it does not guarantee that contamination is impossible.",
+        "Stem cells can be grown and encouraged to develop into specialised cell types for research. Researchers can use them to study development, model disease mechanisms or investigate how cells respond to candidate substances. Under suitable conditions, some form organoids: three-dimensional structures that organise themselves and reproduce selected tissue features. An organoid is not a complete miniature person or necessarily a complete organ; different organoids have different structures.",
+        "Human cultures can reveal responses in human cells and may reduce animal use. They do not reproduce every interaction among circulation, immunity and other organs. An animal model can show interactions in a whole living body, but its biology may differ from a human's and its use has welfare implications. Neither model alone establishes a treatment's effects in patients."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/cell-culture-vessel.svg",width:280,height:365,compact:true,
+          alt:"A schematic covered vessel contains cells and medium. Labels indicate that temperature and medium pH are controlled to suit the culture.",
+          caption:"Locate the cells and medium. Suitable conditions and aseptic handling help maintain a culture; the setup is simplified."}],
+        2: [{src:"/human-biology/organoid-structure.svg",width:280,height:280,compact:true,
+          alt:"A schematic section through one three-dimensional organoid shows a layer of cells around a lumen. Other organoids have different structures.",
+          caption:"This section shows one organised cell layer around a lumen. Not every organoid has this shape."}],
+        3: [{src:"/human-biology/organoid-context.svg",width:280,height:290,compact:true,
+          alt:"A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.",
+          caption:"Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces an entire body's physiology."}]
+      },
+      compare: {caption:"Choose evidence for the question",head:["Model","What it can add and what it misses"],rows:[
+        ["Human cell culture", "Can show responses of human cells under controlled conditions. A simple culture omits many interactions with other tissues."],
+        ["Human organoid", "Can reproduce selected three-dimensional tissue features. It still omits some whole-body interactions."],
+        ["Animal model", "Can provide evidence about interacting organs in a living body. Species differences and animal welfare must be considered."]
+      ]},
+      modelTitle: "Choose evidence about a substance",
+      model: [
+        "A laboratory wants to see how human intestinal cells respond to a substance. Human cells provide relevant cell-level evidence, and the concentration and conditions can be controlled.",
+        "An intestinal organoid may reproduce selected three-dimensional features of the lining. It does not by itself show all effects in other organs or a complete immune response.",
+        "An animal model can add evidence about interactions in a whole body, but a different species may respond differently. Further evidence is needed before predicting what happens in patients."
+      ],
+      guided: choice("Cells in a culture have too little available nutrient because the medium was not refreshed. The temperature and pH are suitable. Which change most directly addresses the stated problem?", 0,
+        [["Replace the depleted medium with suitable fresh medium.", ""], ["Raise the temperature above the cells' suitable range.", "The stated problem is nutrient availability. Unsuitable temperature can harm cells."], ["Leave the vessel open for longer during handling.", "Opening a vessel does not replace depleted nutrients and can increase contamination risk."]],
+        "Suitable fresh medium replenishes materials the cells need. The other controlled conditions should still be maintained.", ["Which condition has been identified as the problem?"]),
+      apply: written("Two cultures start with the same number of cells from one donor. After a week, culture B has fewer living cells. Both had the same temperature and starting medium, but B's medium was replaced less often. A learner concludes that B's cells must be genetically different. Explain why this is not established and suggest one condition to standardise in a repeat comparison.",
+        ["The different medium-replacement schedule is a possible non-genetic explanation for the difference.", "Less frequent replacement can change nutrient availability or allow waste products to accumulate.", "Use the same replacement schedule in both cultures; another relevant controlled condition may also be valid."],
+        "The cultures experienced different maintenance: less frequent medium replacement could alter nutrients or waste products. The observation alone does not establish a genetic difference. A repeat could use the same medium-replacement schedule in both vessels while keeping other relevant conditions comparable.",
+        ["Compare the cultures' maintenance before deciding what caused the result."]),
+      followup: choice("Two vessels use the same type of cells, medium and temperature. One becomes cloudy after handling without aseptic care. What is a reasonable next step?", 1,
+        [["Conclude that the cells must have acquired a genetic change.", "Cloudiness does not establish a genetic cause."], ["Investigate possible microbial contamination; cloudiness alone does not prove it.", ""], ["Assume contamination cannot occur in a vessel used for cell culture.", "Unwanted microorganisms can enter during handling."]],
+        "Handling can introduce microorganisms, but cloudiness is not by itself proof of contamination. Further checking is needed."),
+      further: [["catchup/f170/1.2.3/1", "Review organoid structure"], ["catchup/f170/1.2.3/2", "Review model limitations"], ["cards/1.2.3", "Recall culture and organoid ideas"]]
+    },
     "f170/4.1.1": {
       goal: "Use the arrangement of cell-envelope layers to distinguish Gram-positive and Gram-negative bacteria.",
       activate: ["What is a cell envelope?", "It is the set of layers surrounding the cell contents. Compare the layers from inside to outside."],
@@ -244,12 +329,14 @@ window.KeystoneHumanLessons = {
       revision: 1,
       explanationTargets: ["comparison", "fractionation"],
       further: [["challenge/f170/cell-microscope-method", "Choose a microscopy method"], ["challenge/f170/f170-microscopy-preparation-transfer", "Choose a preparation for living cells"], ["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
-      goal: "Use microscopy measurements and explain how cell components can be separated into fractions.",
+      goal: "Use light microscopy and measurements, and explain how cell components can be separated into fractions.",
       activate: ["Quick check: how many µm are in 1 mm?", "1 mm = 1,000 µm and 1 µm = 1,000 nm. Convert to the same unit before dividing two lengths."],
       explain: [
         "A scale bar labels a known actual length. The structure and bar are measured on the same image, so resizing both together preserves their ratio.",
         "Magnification is image size ÷ actual size. Resolution is the ability to distinguish two nearby points. Enlarging a blurred image spreads out the same information.",
-        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion."
+        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion.",
+        "In a compound light microscope, the stage supports the slide and light passes through the specimen. The objective lens near the specimen makes an enlarged image; the eyepiece magnifies it further. Focus controls adjust the relative distance between the slide and objective. Coarse focus makes larger adjustments, while fine focus makes smaller ones.",
+        "Start with the lowest-power objective to find and centre the specimen in a wider field of view. If more magnification is needed, select a higher-power objective and use fine focus to sharpen the image without an abrupt large movement towards the slide. More magnification does not necessarily reveal more detail. Total lens magnification is objective magnification × eyepiece magnification. A ×20 objective with a ×10 eyepiece gives ×200."
       ],
       afterComparison: {
         heading: "Cell fractionation",
@@ -326,9 +413,24 @@ window.KeystoneHumanLessons = {
     "f170/2.1.2": {
       revision: 1,
       explanationTargets: ["septum"],
-      goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
+      goal: "Use chamber pressure to explain blood flow, trace oxygen delivery and explain how a heartbeat is coordinated.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: [
+        "The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.",
+        "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood.",
+        "The heart has specialised cells that normally generate and conduct their own electrical signals. The sinoatrial (SA) node in the right atrium normally starts each heartbeat. The signal spreads through the atria, causing them to contract and help fill the ventricles.",
+        "The signal reaches the atrioventricular (AV) node near the junction of the atria and ventricles, where it is briefly delayed. It then travels through the bundle of His and Purkinje fibres to the ventricular muscle, which contracts. The delay helps atrial contraction occur before ventricular contraction. The conduction pathway carries an electrical signal; valves respond to pressure differences and control blood flow.",
+        "The autonomic nervous system adjusts the heart's rate. Sympathetic activity tends to increase the rate; parasympathetic activity tends to decrease it. These nerves change the rate of the heart's own pacemaker rather than supplying every initiating signal."
+      ],
+      compare: {caption: "Follow the electrical signal in a normal heartbeat", head: ["Where", "What happens"], rows: [
+        ["SA node", "Normally starts the electrical signal."],
+        ["Atria", "The signal spreads and the atria contract."],
+        ["AV node", "Conduction is briefly delayed before reaching the ventricles."],
+        ["Bundle of His and Purkinje fibres", "The signal reaches ventricular muscle, which contracts."]
+      ]},
+      afterComparison: {heading: "What if the signal is delayed?", lines: [
+        "Suppose the signal still passes through the AV node but takes longer there. If the other intervals stay the same, ventricular contraction follows atrial contraction after a longer interval. The change is in electrical timing, not necessarily in the direction of blood flow."
+      ]},
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
@@ -799,7 +901,8 @@ window.KeystoneHumanLessons = {
       revision: 1,
       goal: "Distinguish copying DNA from separating chromosomes and trace the chromatids in a model.",
       activate: ["What changes during interphase?", "Cells grow, make proteins and copy their DNA during S (synthesis) phase. They continue preparing for division in G2. Individual chromosomes are usually too diffuse to distinguish in an ordinary light micrograph of interphase."],
-      explain: ["One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
+      prior: ["f170/1.1.5.dna", "Learn how DNA carries and copies information"],
+      explain: ["DNA has two complementary strands: A pairs with T and C with G. During S phase each existing strand can guide the construction of a new strand. One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
         "In prophase, chromosomes condense and the spindle begins to form. Once the nuclear envelope breaks down, spindle fibres attach at the centromere regions. In metaphase the chromosomes align at the equator. In anaphase sister chromatids separate. Each is now a daughter chromosome. In telophase nuclei re-form around the two sets.",
         "Mitosis divides the nucleus. Cytokinesis divides the cytoplasm and can overlap the end of mitosis. An animal cell forms a cleavage furrow. A plant cell forms a cell plate. Early erythroblasts in marrow can divide. Mature human erythrocytes have lost their nucleus and cannot enter another mitosis."],
       modelTitle: "Count one replicated chromosome in a model",
@@ -815,7 +918,40 @@ window.KeystoneHumanLessons = {
         ["Use the positions of the stained structures. Which claim would require tracking DNA synthesis?"]),
         photo: {src:"/assets/micrographs/hb-root-field.webp",width:840,height:630,alt:"Light micrograph of onion-root cells. Above the centre and slightly to the right, dark short curved rods cluster across one cell. Several neighbouring cells have rounded nuclei with a diffuse, speckled interior.",source:commons+"Mitosis_in_Onion_Root_various_stages_(Metaphase).jpg",credit:"Natalierussell77",licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}
       },
-      further: [["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+      further: [["catchup/f170/1.1.5.dna","Learn how DNA carries and copies information"],["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+    },
+    "f170/1.1.5.dna": {
+      revision: 1, title: "How does DNA carry and copy information?",
+      goal: "Use complementary base pairing to explain how DNA information can be copied before cell division.",
+      activate: ["What is copied before a cell divides?", "During S phase the cell copies its DNA. Each resulting chromatid contains a DNA molecule."],
+      explain: [
+        "DNA is a long molecule made from repeating units called nucleotides. Each nucleotide contains a deoxyribose sugar, a phosphate group and one base. Two nucleotide strands coil into a double helix. Their sugar–phosphate backbones lie on the outside and the paired bases face inwards.",
+        "There are four DNA bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A pairs with T, and C pairs with G. Hydrogen bonds link the paired bases between the two strands. This is complementary base pairing: the order of bases on one strand determines the partners on the other.",
+        "A gene is a sequence of DNA that contains information for a functional product, such as a protein. The base sequence carries that information. A genome is the complete set of an organism's DNA, including genes and other DNA.",
+        "Before cell division the strands separate. Each existing strand acts as a template: complementary bases are used to make a new strand alongside it. Each resulting DNA molecule contains an existing strand and a new strand, allowing genetic information to be passed to new cells and, through gametes, to the next generation.",
+        "The Human Genome Project produced a reference human DNA sequence for research. Comparing DNA with a reference helps scientists investigate genes associated with conditions and can support the development of tests or treatments. A reference does not mean every person has an identical genome or that DNA alone predicts every aspect of health."
+      ],
+      explainDiagrams: {1:[{src:"/human-biology/f170-dna-pairing.svg",width:360,height:260,compact:true,
+        alt:"Flattened DNA model: sugar–phosphate backbones are on the outside. The paired bases from top to bottom are A opposite T, C opposite G, T opposite A, and G opposite C. Dotted links represent hydrogen bonds without showing their number. Twist and strand directions are omitted.",
+        caption:"Read across the model to compare each pair. The backbone line stands for repeating sugar and phosphate units. Dotted links represent hydrogen bonds without showing their number. The helix and strand directions are omitted."}]},
+      modelTitle: "Use one strand as a template",
+      model: [
+        "Imagine three bases on one strand, read from top to bottom: A, G, T.",
+        "A pairs with T, G with C and T with A. Read in the same top-to-bottom direction, the partners are T, C, A.",
+        "The pairing rule selects a complementary partner for each position. During copying, each original strand can guide the construction of a new complementary strand."
+      ],
+      guided: choice("One DNA strand has the bases T, C, A from top to bottom. Which partners pair with them in that same order?", 1,
+        [["T, G, A", "C pairs with G, but check the partner of each A and T as well."], ["A, G, T", ""], ["A, C, T", "A pairs with T, but C pairs with G rather than C."], ["T, C, A", "Repeating the existing strand does not give its complementary partner. Match each base across."]],
+        "T pairs with A, C with G and A with T. Match each position in the order shown.", ["Match one base at a time across the two strands."]),
+      apply: written("Before a cell divides, its two DNA strands separate. Explain how complementary base pairing helps genetic information to be copied into two DNA molecules.",
+        ["Each existing strand acts as a template.", "A pairs with T and C pairs with G, determining the order of bases in a new strand.", "A complementary new strand is made alongside each original strand, so the information can be passed to the new cells."],
+        "Each original strand guides the order of its new partner: A pairs with T and C with G. The two resulting DNA molecules each contain an original strand and a new complementary strand, allowing the information to be passed to daughter cells.",
+        ["What determines the base added opposite each position on an existing strand?"]),
+      followup: choice("After DNA has been copied, which describes each resulting molecule?", 0,
+        [["One original strand and one new complementary strand.", ""], ["Two original strands, with no newly made strands.", "The original strands separate and each guides a new strand."], ["Two new strands, with both original strands discarded.", "Each original strand remains in one of the resulting molecules."], ["One strand only, because the original molecule has split in two.", "A new complementary strand is built alongside each existing strand, restoring two strands per molecule."]],
+        "Each original strand acts as a template for a new partner; the original strands are not discarded."),
+      practice: false,
+      further: [["cards/1.1.5","Recall DNA and cell-division ideas"],["catchup/f170/1.1.5","Trace chromosomes through mitosis"]]
     },
     "f170/1.1.5.meiosis": {
       revision: 1, title: "Follow homologues and sister chromatids through meiosis",
@@ -851,6 +987,27 @@ window.KeystoneHumanLessons = {
   const lesson = window.KeystoneHumanLessons["f170/1.1.1"];
   lesson.explainPhotos = {0:[lesson.explanationPhoto]};
   lesson.explainDiagrams = {0:[lesson.teachingDiagram], 1:[lesson.comparisonDiagram, ...lesson.comparisonDiagrams]};
+  // Real stained blood films for the white-cell recognition step (the same set, so the stain matches).
+  lesson.whiteCellPhotos = [
+    {src:"/assets/micrographs/hb-wbc-neutrophil.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a neutrophil in a stained blood film. Its purple nucleus is split into several lobes, in a pale pink cell among pink red cells.",
+      caption:"Neutrophil: the nucleus has several lobes.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-monocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a monocyte in a stained blood film. Its purple nucleus is indented and curved like a horseshoe, in a large pale cell among pink red cells.",
+      caption:"Monocyte: the nucleus is indented.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-monocyte.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-lymphocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a lymphocyte in a stained blood film. A large round purple nucleus fills most of a small cell, among pale pink red cells.",
+      caption:"Lymphocyte: a large, round nucleus fills most of the cell.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-lymphocyte1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"}
+  ];
   lesson.teachingDiagramModelOnly = true;
   delete lesson.explanationPhoto;
   delete lesson.comparisonDiagram;
@@ -869,3 +1026,4 @@ window.KeystoneHumanLessons = {
   lesson.explainDiagrams = {0:[reflex], 1:[myelin]};
   lesson.modelDiagrams = {0:reflex, 1:reflex, 2:reflex};
 })();
+

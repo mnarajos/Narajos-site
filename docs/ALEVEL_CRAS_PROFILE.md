@@ -19,7 +19,7 @@ Rules in brief:
 | a4 Genetic information, variation, and relationships between organisms | 325 | 1.5 / 1.3 / 2.0 / 1.6 | 10% | 40% | 59 | none |
 | a5 Energy transfers in and between organisms | 296 | 1.6 / 1.3 / 1.9 / 1.6 | 11% | 41% | 55 | none |
 | a6 Organisms respond to changes in their internal and external environments | 347 | 1.5 / 1.2 / 1.9 / 1.6 | 8% | 44% | 70 | none |
-| a7 Genetics, populations, evolution, and ecosystems | 250 | 1.5 / 1.4 / 2.0 / 1.6 | 19% | 44% | 45 | none |
+| a7 Genetics, populations, evolution, and ecosystems | 262 | 1.5 / 1.3 / 2.0 / 1.6 | 18% | 44% | 49 | none |
 | a8 The control of gene expression | 183 | 1.5 / 1.3 / 2.2 / 1.5 | 16% | 44% | 38 | none |
 | p3s Practical and maths skills | 90 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
 | p3e Evaluating evidence | 93 | 1.6 / 1.3 / 1.7 / 1.7 | 9% | 35% | 17 | none |

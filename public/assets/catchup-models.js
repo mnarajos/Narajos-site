@@ -24,7 +24,10 @@ export function arrow(x1, y1, x2, y2, color = teal, width = 2.5) {
   const y = y2 - size * Math.sin(angle);
   const dx = size * .45 * Math.sin(angle);
   const dy = size * .45 * Math.cos(angle);
-  return line(x1, y1, x2, y2, color, width) +
+  // The shaft stops at the base of the head, so the arrow ends in a clean point.
+  // A very short arrow is drawn as its head alone, so the shaft never points backwards.
+  const shaft = Math.hypot(x2 - x1, y2 - y1) > size ? line(x1, y1, x, y, color, width) : "";
+  return shaft +
     `<path d="M${x2} ${y2} L${x + dx} ${y - dy} L${x - dx} ${y + dy} Z" fill="${color}"/>`;
 }
 
@@ -83,23 +86,31 @@ export function steps(label, stages, initialIndex = 0) {
 }
 
 export function airSac(detailed = false, thick = false) {
-  const offset = thick ? 17 : 0;
+  // The capillary sits below the air space. The gap between the two walls is the barrier
+  // that oxygen crosses; it is filled and gets deeper in the thicker version.
+  const offset = thick ? 30 : 8;
+  const top = 165 + offset;
+  const tip = top - 6;
+  const waves = Math.floor((tip - 12 - 128) / 8);
+  const wavy = `M160 128 q6 4 0 8${" t0 8".repeat(waves - 1)}`;
   const drawing = `
+    <rect x="119" y="147" width="71" height="${top - 147}" fill="#efe6cf"/>
     <path d="M144 22V47 C104 36 67 61 64 96 C59 130 88 152 124 149 H196 C233 149 260 125 256 93 C252 62 219 38 176 47 V22"
       fill="#e2f3f6" stroke="${teal}" stroke-width="3"/>
-    <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${165 + offset} H190 Q249 ${165 + offset} 288 ${116 + offset}
+    <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${top} H190 Q249 ${top} 288 ${116 + offset}
       L301 ${134 + offset} Q254 ${189 + offset} 194 ${190 + offset} H117 Q58 ${190 + offset} 17 ${136 + offset} Z"
       fill="#f8e2de" stroke="${rust}" stroke-width="2.5"/>
-    ${text(160, 88, "Air in the air sac", ink, 20)}
+    ${text(160, 88, detailed ? "Air in the alveolus" : "Air in the air sac", ink, 20)}
     ${text(160, 120, "Oxygen", blue, 20)}
-    ${arrow(160, 128, 160, 174 + offset, blue, 3)}
+    <path d="${wavy}" fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160 ${tip} L152 ${tip - 14} H168 Z" fill="${blue}"/>
     ${text(160, 250 + offset, "Blood in the capillary", rust, 20)}
     ${detailed ? arrow(187, 179 + offset, 236, 169 + offset, rust) + text(255, 215 + offset, "Blood flow", rust, 20) : ""}`;
-  return picture(thick ? "Thicker barrier" : "An air sac and its capillary",
-    diagram(thick ? "Oxygen crosses a longer path from the air sac to the capillary because the barrier is thicker."
-      : "An oxygen arrow crosses from air inside one alveolus, through its wall and the capillary wall, into blood.", drawing, 320, 270 + offset),
-    thick ? "The longer diffusion distance slows gas exchange."
-      : detailed ? "Oxygen diffuses into the blood across a thin barrier. Many small sacs provide a large total surface."
+  return picture(thick ? "Thicker barrier" : detailed ? "An alveolus and its capillary" : "An air sac and its capillary",
+    diagram(thick ? "Oxygen crosses a longer path from the alveolus to the capillary because the barrier between their walls is thicker. A wavy arrow shows oxygen crossing the shaded barrier."
+      : "A wavy oxygen arrow crosses from air inside one alveolus, through the shaded barrier between the alveolus wall and the capillary wall, towards blood in the capillary.", drawing, 320, 270 + offset),
+    thick ? "The shaded barrier is thicker. The longer diffusion distance slows gas exchange."
+      : detailed ? "Oxygen diffuses into the blood across a thin barrier, shown shaded. Many small sacs provide a large total surface."
         : "Oxygen passes from air in the lung into the nearby blood.");
 }
 
