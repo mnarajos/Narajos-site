@@ -41,7 +41,7 @@ try{
     meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
     spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
-  assert.equal(data.length,18,'Topic 2 lists its 15 lessons, two mixed revision sets and one exam technique set');
+  assert.equal(data.length,19,'Topic 2 lists its 16 lessons, two mixed revision sets and one exam technique set');
   for(const row of data){
    assert.equal(row.links,/^Read the passage/.test(row.title)?1:2,`${row.title}: a title and one shortcut`);
    assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
@@ -59,7 +59,10 @@ try{
   assert.equal(by('Eukaryotic cell structure').also,'Challenge');
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
-  assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
+  assert.deepEqual(by('HIV and immune deficiency').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
+  assert.equal(by('HIV and immune deficiency').titleHref,'#immunity-hiv-core?route=learn');
+  assert.equal(by('Antibodies in medicine').titleHref,'#immunity-medicine?route=learn');
+  assert.equal(by('Antibodies in medicine').secondHref,'#lesson-a2-medicine');
   assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units, Challenge');
   assert.equal(by('Microscopes and magnification').iconLinks.filter(x=>x.startsWith('challenge>')).length,1);
   assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice, Challenge activity: Cholera and oral rehydration');
@@ -91,8 +94,8 @@ try{
   assert.equal(await page.locator('main a[href="#cards-a2"]').count(),1);
   // Lessons run in specification order under headings for parts of the topic.
   assert.deepEqual(await page.locator('main > section.stage > h2').allInnerTexts().then(list=>list.map(x=>x.toUpperCase())),['2A CELL STRUCTURE AND DIVISION','2B CELL MEMBRANES','2C CELLS AND THE IMMUNE SYSTEM','MIXED REVISION','TOPIC CHALLENGE ACTIVITIES']);
-  const order=data.filter(row=>row.spec).slice(0,15).map(row=>row.spec.text);
-  assert.deepEqual(order,['2.1.1','2.1.2','2.1.3','2.1.3','2.2','2.2','2.3','2.3','2.3','2.3','2.4','2.4','2.4','2.4','2.4']);
+  const order=data.filter(row=>row.spec).slice(0,16).map(row=>row.spec.text);
+  assert.deepEqual(order,['2.1.1','2.1.2','2.1.3','2.1.3','2.2','2.2','2.3','2.3','2.3','2.3','2.4','2.4','2.4','2.4','2.4','2.4']);
   // Topic header and the whole-topic sections under the lessons.
   assert.equal((await page.locator('main p.spec').innerText()).trim(),'Paper 1');
   const more=page.locator('main section.topic-more');
@@ -111,7 +114,7 @@ try{
    return {list:[...document.querySelectorAll('main ul.concepts')].indexOf(li.parentElement),height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
-  assert.equal(geometry.length,17);
+  assert.equal(geometry.length,18);
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
   for(const list of new Set(geometry.map(g=>g.list)))assert.equal(new Set(geometry.filter(g=>g.list===list).map(g=>g.height)).size,1,'lesson boxes in one list share one height');
   // With the site's own font loaded, every list has the same box height from 360 px wide.

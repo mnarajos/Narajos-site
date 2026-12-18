@@ -99,6 +99,78 @@
       model:'X produces more retained signal under these conditions, supporting greater antibody binding to the fixed antigen. Without appropriate calibration the exact antibody concentration is not known, and the result alone does not establish which person is less likely to become ill or transmit infection. Binding characteristics can also influence the signal.',next:null
     }
   };
+  const hivStructure = window.ALevelGuidedFigures?.render('hiv', 0) || '';
+  const hivCycle = window.ALevelGuidedFigures?.render('hiv', 1) || '';
+  const indirectFigure = window.ALevelGuidedFigures?.render('hiv', 2) || '';
+  const drugFigure = window.ALevelAntibodyDrug?.render('a2', 'hiv', 2) || '';
+  const medicineTasks = {
+    'learn-specificity': {
+      route:'learn', title:'How can an antibody find its target?',
+      intro:'<p>Monoclonal antibodies have the same antigen-binding sites because they come from one clone. A site binds a complementary region of an antigen. In a pregnancy test, antibodies bind the hormone hCG. A visible test line indicates hCG was detected if the control shows that the test ran.</p>',
+      prompt:'Why can the test detect hCG among other molecules in urine?',kind:'choice',
+      choices:[['shape','Its antibody binding sites are complementary to part of hCG'],['size','Its antibodies separate hCG from other molecules by size'],['enzyme','Its antibodies break hCG down to produce the line']],
+      answer:'shape',hints:['Which property lets antibodies distinguish two molecules of similar size?'],
+      correct:'The test depends on specific binding between hCG and a complementary antibody binding site.',
+      retry:'Distinguish detecting a molecule by binding from separating it by size or breaking it down.',
+      model:'The binding sites are complementary to a region of hCG.',next:'learn-targeting'
+    },
+    'learn-targeting': {
+      route:'learn',title:'Target a drug to a cell',
+      intro:`<p>A drug can be attached to an antibody whose binding site is complementary to an antigen on target cells. The antibody carries the drug towards cells displaying that antigen. If healthy cells also display it, they may be affected.</p>${drugFigure}<p><strong>Worked example:</strong> cell type A has antigen X on its surface. Cell type B lacks X. An antibody that recognises X can bind to A and carry its attached drug there.</p>`,
+      prompt:'A trial drug is attached to an antibody for antigen Y. Both tumour cells and some healthy cells display Y. Explain why these healthy cells could be affected.',kind:'written',
+      hints:['Trace where the carrier can bind before considering where the drug can act.'],
+      criteria:'Link the antigen on healthy cells to complementary binding and possible drug delivery.',
+      model:'The antibody can bind antigen Y on these healthy cells as well as on tumour cells. It can therefore deliver the attached drug to both types of cell.',next:'learn-elisa'
+    },
+    'learn-elisa': {...tasks['learn-elisa'],
+      intro:`<p>In this indirect ELISA, <strong>patient antibodies</strong> are the target. A known antigen is fixed to a well. Matching patient antibodies bind it. After a wash, an enzyme-linked second antibody binds the retained patient antibodies. After another wash, retained enzyme converts substrate into a coloured product.</p>${indirectFigure}<p><strong>Worked example:</strong> a known positive control gives colour and a negative control without matching antibody stays colourless. Colour in a patient well then supports antibody binding under the assay conditions.</p><p>A <a href="#catchup-a2-hiv">sandwich ELISA example</a> uses a different arrangement to detect antigen.</p>`,
+      next:'learn-controls'
+    },
+    'learn-controls': {
+      route:'learn', title:'Compare the controls and sample',
+      intro:'<p>A simulated indirect ELISA gives colour in the patient well and in the known positive control. The negative control, which contains no matching antibody, also gives colour.</p>',
+      prompt:'Can this run establish that the patient sample contains matching antibody? Explain your reasoning and give one possible cause of the control result.',kind:'written',
+      hints:['Which well should stay colourless if colour requires the antibody being tested for?'],
+      criteria:'Use the negative control to judge the patient result and give a plausible cause of unwanted signal.',
+      model:'The run cannot distinguish a specific patient signal from unwanted signal. The negative control shows colour can develop without matching antibody. For example, unbound enzyme-linked antibody left after an incomplete wash could produce colour.',next:'learn-ethics'
+    },
+    'learn-ethics': {
+      route:'learn', title:'Weigh the benefits and risks',
+      intro:'<p>Some methods used to develop monoclonal antibodies involve immunising animals. This raises animal-welfare questions, including whether alternatives could replace or reduce animal use. Before testing a treatment in people, researchers also need evidence on likely benefit and risk, independent ethical review and informed consent.</p><p>Specific binding can make diagnosis or treatment more targeted. Evidence about test errors, side effects and effectiveness is still needed.</p>',
+      prompt:'Researchers plan to test an antibody-linked treatment. What evidence would help an ethics committee weigh the case for a trial? Give one potential benefit and one risk linked to this treatment.',kind:'written',
+      hints:['Connect a possible benefit and a possible harm to where the antibody binds or where the drug acts.'],
+      criteria:'Connect a potential benefit and a plausible risk to the proposed treatment. State evidence that could inform the decision.',
+      model:'Delivery to cells with the target antigen could concentrate the drug in a tumour. Binding could also deliver drug to healthy cells displaying the antigen. Evidence about where the antigen occurs and which cells are damaged could help the committee weigh benefit against risk.',next:null
+    }
+  };
+  const hivCoreTasks = {
+    'learn-hiv-structure': {
+      route:'learn',title:'How does HIV enter and copy itself?',
+      intro:`<p>HIV carries RNA and reverse transcriptase inside a protein capsid. Attachment proteins project from its lipid envelope. Their shape allows them to bind to receptors on helper T cells. The genetic material and enzymes then enter the cell.</p>${hivStructure}<p>Reverse transcriptase makes DNA using viral RNA as a template. The DNA joins the host cell’s DNA. The host makes viral RNA and proteins, which assemble into new virus particles.</p>`,
+      prompt:'A change prevents an HIV attachment protein binding the helper T cell. Which event is affected first?',kind:'choice',
+      choices:[['entry','Entry of viral material into the cell'],['copy','Copying viral RNA into DNA after entry'],['assembly','Assembly of new particles after proteins are made']],
+      answer:'entry',hints:['Locate the attachment proteins in the diagram and trace the first event that needs them.'],
+      correct:'Binding happens before entry. Without attachment, viral material is less likely to enter this cell.',
+      retry:'Trace the events in order. Copying and assembly take place after entry.',
+      model:'Attachment is needed before viral contents can enter the helper T cell.',next:'learn-hiv-drug'
+    },
+    'learn-hiv-drug': {
+      route:'learn',title:'Distinguish viruses from bacteria',
+      intro:`<p>HIV has no murein cell wall or ribosomes of its own. A drug that interferes with murein wall formation can affect certain bacteria, but HIV has no such target. Antiviral treatments can interfere with steps in a virus’s replication instead.</p>${hivCycle}<p><strong>Worked example:</strong> if reverse transcriptase is inhibited after entry, less viral DNA is made. Less viral DNA can join the host’s DNA, so fewer new virus particles are likely to be made.</p>`,
+      prompt:'Would an antibiotic that binds bacterial ribosomes be expected to prevent HIV copying itself? Explain.',kind:'written',
+      hints:['Trace which structures belong to bacteria, the virus and its host cell.'],
+      criteria:'Identify the drug target and explain why HIV has no such target of its own.',
+      model:'No. The antibiotic targets bacterial ribosomes. HIV has no ribosomes of its own and relies on the host cell’s machinery to make proteins.',next:'learn-hiv-immunity'
+    },
+    'learn-hiv-immunity': {
+      route:'learn',title:'Explain the loss of immune protection',
+      intro:'<p>HIV infection and AIDS describe different things. HIV can be present before severe immune damage develops. Without effective treatment, the loss of helper T cells can outpace their replacement. With fewer signals from these cells, B-cell and cytotoxic T-cell responses can weaken. In advanced HIV infection, severe immune suppression raises the risk of opportunistic infections and some cancers.</p><p>In one fictional case, a person’s HIV tests remain positive, but during treatment their helper T-cell count rises. A second person with advanced HIV infection has a much lower count.</p>',
+      prompt:'Explain why the second person may be more vulnerable to other infections. Why is an HIV-positive result alone insufficient to tell which person has advanced immune damage?',kind:'written',
+      hints:['Separate the presence of the virus from its effects on the cells that coordinate immune responses.'],
+      criteria:'Connect helper T-cell loss to weaker immune responses and distinguish infection from its stage.',
+      model:'With fewer helper T cells, fewer B cells and cytotoxic T cells may be stimulated. The resulting weaker responses make other infections more likely. A positive HIV result shows infection in this example, but it does not measure helper T-cell loss or establish the stage of infection.',next:null
+    }
+  };
   /* Lesson-scoped Challenge sequences (16 December 2026). Each uses only its own
      lesson, earlier Topic 2 lessons and GCSE knowledge: T lymphocytes has no
      antibodies, memory cells or ELISA; B lymphocytes has no vaccines; Vaccines may
@@ -399,6 +471,8 @@
 
   const previousTask = {
     'learn-clone':'learn-recognition','learn-memory':'learn-clone','learn-elisa':'learn-memory','learn-transfer':'learn-elisa',
+    'learn-targeting':'learn-specificity','learn-controls':'learn-elisa','learn-ethics':'learn-controls',
+    'learn-hiv-drug':'learn-hiv-structure','learn-hiv-immunity':'learn-hiv-drug',
     'challenge-control':'challenge-change','challenge-vaccines':'challenge-control','challenge-signal':'challenge-vaccines'
   };
   for (const ids of Object.values(challengeOrder)) ids.forEach((id, i) => { if (i) previousTask[id] = ids[i - 1]; });
@@ -414,38 +488,73 @@
     cellmed:{learn:'learn-recognition',challenge:'cm-infected'},
     humoral:{learn:'learn-clone',challenge:'hu-variable'},
     vaccines:{learn:'learn-vaccine',challenge:'va-antigen'},
-    hiv:{learn:'learn-hiv',challenge:'challenge-control'}
+    hiv:{learn:'learn-hiv',challenge:'challenge-control'},
+    'hiv-core':{learn:'learn-hiv-structure'},
+    medicine:{learn:'learn-specificity',challenge:'challenge-control'}
   };
   const learnTasks = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'learn'));
   const hivChallenge = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'challenge'));
+  const medicineChallenge = {
+    'challenge-control': {...tasks['challenge-control'],next:'challenge-signal'},
+    'challenge-signal': tasks['challenge-signal']
+  };
   const conceptTasks = concept => {
+    if (concept === 'medicine') return {...medicineTasks,...medicineChallenge};
+    if (concept === 'hiv-core') return hivCoreTasks;
     const own = {};
     learnOrder[concept].forEach((id, i) => { own[id] = {...learnTasks[id], next:learnOrder[concept][i + 1] || null}; });
     return {...own, ...(challengeSets[concept] || hivChallenge)};
   };
-  const conceptPrevious = concept => { const prev = {...previousTask}; learnOrder[concept].forEach((id, i) => { delete prev[id]; if (i) prev[id] = learnOrder[concept][i - 1]; }); return prev; };
+  const conceptPrevious = concept => {
+    const prev = {...previousTask};
+    learnOrder[concept]?.forEach((id, i) => { delete prev[id]; if (i) prev[id] = learnOrder[concept][i - 1]; });
+    return prev;
+  };
   const pilots = {};
   for (const concept of Object.keys(entry)) {
     const own = challengeSets[concept];
+    const scoped = conceptTasks(concept);
+    const back = concept === 'medicine' ? {...previousTask,'learn-elisa':'learn-targeting','challenge-control':null,'challenge-signal':'challenge-control'} : conceptPrevious(concept);
+    const newLesson = concept === 'medicine' || concept === 'hiv-core';
+    const routeInfo = {learn:{title:'Learn',description:newLesson ? '' : 'Worked examples for this lesson, then your turn.',first:entry[concept].learn}};
+    if (entry[concept].challenge) routeInfo.challenge = {title:'Challenge',description:own ? 'Apply this lesson to unfamiliar contexts and data.' : 'Apply the mechanisms to unfamiliar evidence.',first:entry[concept].challenge};
     pilots[concept] = window.NarajosLearningPilot.create({
       practicalId:`immunity-${concept}`,pageHeadingId:'immunity-heading',topicHref:'#topic-a2',showTopicLink:false,
-      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks:conceptTasks(concept),previousTask:conceptPrevious(concept),modeMatches,singleReteach:true,
-      routeInfo:{learn:{title:'Learn',description:'Worked examples for this lesson, then your turn.',first:entry[concept].learn},challenge:{title:'Challenge',description:own ? 'Apply this lesson to unfamiliar contexts and data.' : 'Apply the mechanisms to unfamiliar evidence.',first:entry[concept].challenge}},
-      targetedTeaching:(_route,id) => own && own[id] ? conceptTeaching[concept] : concept==='hiv' ? (id==='learn-hiv'||id==='challenge-change' ? hivTeaching : elisa+evidence) : concept==='vaccines' ? vaccinesTeaching : concept==='cellmed' ? cellmedTeaching : roles+memory,
-      reteachTarget:(id) => own && own[id] ? conceptLearn[concept] : concept==='hiv' ? (id.includes('elisa') || id.includes('control') || id.includes('signal') ? 'learn-elisa' : 'learn-hiv') : learnOrder[concept][0]
+      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks:scoped,previousTask:back,modeMatches,singleReteach:true,routeInfo,
+      allowPaperResponses:newLesson,
+      targetedTeaching:(_route,id) => {
+        if (newLesson && scoped[id]?.route === 'learn') return scoped[id].intro;
+        if (concept === 'medicine') return elisa+evidence;
+        if (own && own[id]) return conceptTeaching[concept];
+        if (concept === 'hiv') return id === 'learn-hiv' || id === 'challenge-change' ? hivTeaching : elisa+evidence;
+        if (concept === 'vaccines') return vaccinesTeaching;
+        return concept === 'cellmed' ? cellmedTeaching : roles+memory;
+      },
+      reteachTarget:(id) => {
+        if (newLesson) return scoped[id]?.route === 'learn' ? id : 'learn-elisa';
+        if (own && own[id]) return conceptLearn[concept];
+        if (concept === 'hiv' && /elisa|control|signal/.test(id)) return 'learn-elisa';
+        return learnOrder[concept][0];
+      }
     });
   }
   window.ALevelImmunityLearning = {
     tasks, challengeSets,
     mount(host, options = {}) {
       const concept = Object.hasOwn(pilots,options.concept) ? options.concept : 'humoral';
-      const route = options.route === 'challenge' ? 'challenge' : 'learn';
+      const route = options.route === 'challenge' && entry[concept].challenge ? 'challenge' : 'learn';
       const own = conceptTasks(concept);
       const id = own[options.task]?.route === route ? options.task : entry[concept][route];
       host.classList.add('immunity-pilot');
       const unmount = pilots[concept].mount(host,{...options,route,task:id});
-      const revise = document.createElement('a'); revise.href=`#lesson-a2-${concept}`; revise.textContent='Revise';
+      const revise = document.createElement('a'); revise.href=`#lesson-a2-${concept === 'hiv-core' ? 'hiv' : concept}`; revise.textContent='Revise';
       host.querySelector('.osm-routes a').after(revise);
+      if (concept === 'hiv-core') {
+        const challenge = document.createElement('a');
+        challenge.href = '#challenge-a2-hiv';
+        challenge.textContent = 'Challenge';
+        revise.after(challenge);
+      }
       return unmount;
     }
   };
