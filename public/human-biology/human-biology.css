@@ -242,7 +242,6 @@ main[tabindex="-1"]:focus{outline:none}
 .k-skill-table-scroll:focus-visible{outline:3px solid #175466;outline-offset:2px}
 .k-skill-graph table{border-collapse:collapse;width:100%;font-size:1rem}
 .k-skill-graph th,.k-skill-graph td{border:1px solid #ccd5d3;padding:.55rem;text-align:left}
-.hb-transplant-skill-links{margin-block-start:1rem}
 .hb-transplant-case [data-transplant-step]{margin-block-start:1.5rem}
 .hb-transplant-case .k-question-meta{margin-block-end:.45rem}
 .hb-transplant-form{display:grid;gap:1rem}

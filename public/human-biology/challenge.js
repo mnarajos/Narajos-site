@@ -571,8 +571,6 @@ function skillsMenu(unit){
    var saved=old&&old.skillId===s.id?old:restore(contextualKey(s.id));
    h+='<article class="paper k-skill-card"><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p>'+(p.checked?'<p class="k-source">'+p.independent+' of '+p.checked+' checked responses answered independently</p>':'')+'<a class="button primary" href="#'+(saved?esc(saved.route):'skills/'+u+'/'+s.id)+'">'+(saved?'Resume':'Practise')+'<span class="sr-only"> '+esc(s.name)+'</span></a></article>';
   });h+='</div>';
-  if(u==="f170"&&transplantActivities)h+='<ul class="hb-link-list hb-transplant-skill-links">'+
-   transplantRows("skills/f170",["kidney-evidence"])+unitRow("catchup/f170/2.1.4.graft","Trace a transplanted kidney’s connections")+'</ul>';
  });
  h+='<p class="k-source">Calculations vary numbers and, where appropriate, the unknown quantity. Reasoning questions rotate through authored contexts. Repeats are possible. These skills support F170/F171; they are not complete knowledge coverage.</p>'+source()+'</div>';show(h);
 }

@@ -452,8 +452,7 @@ function relatedLinks(unit,id,origin,practice,label,back){
   '<a href="#challenge/f170/'+activity.id+'?from=catchup/f170/2.1.4">'+esc(activity.title)+'</a>').join(""):"";
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
- if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>'+
-  '<a href="#catchup/f170/2.1.4.graft">Trace a transplanted kidney’s connections</a>';
+ if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
