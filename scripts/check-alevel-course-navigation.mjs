@@ -201,11 +201,11 @@ try {
     await answer.check();
     const learningRoutes=main.getByRole('navigation',{name:'Learning routes'});
     await activate(learningRoutes.getByRole('link',{name:/Challenge/}));
-    await main.getByRole('heading',{name:'Site in development',exact:true}).waitFor();
-    assert.equal(await link('Support on Ko-fi').getAttribute('href'),'/support/');
+    await main.locator('#lesson-challenge-heading').waitFor();
+    assert.equal(await main.locator('#lesson-challenge-heading').innerText(),'Monomers, polymers, condensation, and hydrolysis');
     await activate(link('Return to your question'));
     await answer.waitFor();
-    assert(await answer.isChecked(),'returning from the development screen preserves the response');
+    assert(await answer.isChecked(),'returning from the lesson Challenge preserves the response');
 
     const bookmarked=await browser.newPage({viewport:{width,height}});
     await bookmarked.goto(base+'/alevel/#cards-p1');
