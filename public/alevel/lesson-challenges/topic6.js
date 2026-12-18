@@ -5,6 +5,7 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
+  const lab = (x1, y1, x2, y2, tx, ty, t, anchor) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1.1"/><text x="${tx}" y="${ty}" font-size="12" fill="#000" text-anchor="${anchor || 'start'}">${t}</text>`;
 
   /* Reflex arcs */
   C.add('a6', 'reflex', {
@@ -64,6 +65,20 @@
     ]
   });
 
+  /* Conducting tissue of the heart: walls soft red, conducting tissue soft blue, black labels. */
+  const heartFig = (id) => C.figure(id, 'Simplified front view of the heart. The SAN is in the wall of the right atrium. A band of non-conducting tissue separates the atria from the ventricles. The AVN sits at the base of the septum between the atria, the bundle of His runs down the septum, and the Purkyne tissue spreads from the apex up the ventricle walls.', '0 0 400 296',
+    `<path d="M110 40Q110 20 140 20H260Q290 20 290 40V120Q290 200 200 280Q110 200 110 120Z" fill="#f6dcd6" stroke="#c96f63" stroke-width="3"/>` +
+    `<path d="M200 22V252" stroke="#c96f63" stroke-width="3"/>` +
+    `<rect x="112" y="112" width="176" height="8" fill="#b8b8b8"/>` +
+    `<ellipse cx="136" cy="42" rx="8" ry="5.5" fill="#5b8fd0"/><ellipse cx="194" cy="104" rx="7" ry="5" fill="#5b8fd0"/>` +
+    `<path d="M194 108L199 124V255" stroke="#5b8fd0" stroke-width="4" fill="none"/>` +
+    `<path d="M199 255Q160 240 146 196M199 255Q240 240 254 196" stroke="#5b8fd0" stroke-width="2.5" fill="none"/>` +
+    lab(128, 42, 104, 42, 100, 46, 'SAN', 'end') + lab(201, 104, 296, 92, 300, 96, 'AVN') +
+    lab(288, 116, 296, 116, 300, 120, 'non-conducting') + `<text x="300" y="134" font-size="12" fill="#000">tissue</text>` +
+    lab(201, 170, 296, 170, 300, 174, 'bundle of His') + lab(252, 206, 296, 222, 300, 226, 'Purkyne tissue') +
+    lab(120, 70, 104, 70, 100, 74, 'right atrium', 'end') + lab(126, 160, 104, 160, 100, 164, 'right', 'end') + `<text x="100" y="178" font-size="12" fill="#000" text-anchor="end">ventricle</text>`,
+    'The right side of the heart is on the left of the diagram. Not to scale.', '27rem');
+
   /* Myogenic stimulation of the heart */
   C.add('a6', 'heartrate', {
     teaching: '<p>Cardiac muscle is myogenic: it contracts without nervous stimulation. The sinoatrial node (SAN) in the right atrium wall sends a wave of electrical activity across the atria, which contract. Non-conducting tissue stops it passing straight to the ventricles; the atrioventricular node (AVN) delays it so the atria finish contracting. The wave passes down the bundle of His and the Purkyne tissue, so the ventricles contract from the apex upwards.</p>',
@@ -71,14 +86,14 @@
       {id: 'hr-san', title: 'The pacemaker', intro: '<p>A heart transplanted into a patient keeps beating, even though its nerves were cut.</p>', prompt: 'Why?', kind: 'choice',
         choices: [['myo', 'Cardiac muscle is myogenic: the SAN starts each beat'], ['brain', 'The brain sends impulses through the blood'], ['valves', 'The valves make it beat'], ['avn', 'The AVN is controlled by the spinal cord']], answer: 'myo',
         hints: ['Does cardiac muscle need nerves to contract?'], correct: 'Cardiac muscle is myogenic; the SAN generates each wave of excitation.', retry: 'Nerves only change the rate.', model: 'It is myogenic.'},
-      {id: 'hr-order', title: 'Order of excitation', intro: '<p>A wave of electrical activity passes through the heart.</p>', prompt: 'Which is the correct order?', kind: 'choice',
+      {id: 'hr-order', title: 'Order of excitation', intro: `${heartFig('hr-fig')}<p>A wave of electrical activity passes through the heart.</p>`, prompt: 'Which is the correct order?', kind: 'choice',
         choices: [['right', 'SAN → atria → AVN → bundle of His → Purkyne tissue'], ['w1', 'AVN → SAN → atria → Purkyne tissue'], ['w2', 'SAN → bundle of His → atria → AVN'], ['w3', 'Purkyne tissue → bundle of His → AVN → SAN']], answer: 'right',
         hints: ['It starts in the right atrium.'], correct: 'SAN, across the atria, delayed at the AVN, down the bundle of His and through the Purkyne tissue.', retry: 'The AVN comes after the atria.', model: 'SAN → atria → AVN → bundle of His → Purkyne tissue.'},
       {id: 'hr-delay', title: 'Why the delay?', intro: '<p>The AVN delays the wave by about 0.1 s.</p>', prompt: 'Explain why this delay is important. (2 marks)', kind: 'written',
         hints: ['What must happen before the ventricles contract?'],
         criteria: marks(['The atria finish contracting / emptying blood into the ventricles.', 'Before the ventricles contract, so the ventricles are full.']),
         model: 'The delay lets the atria finish contracting and emptying blood into the ventricles before the ventricles contract, so the ventricles are filled first.'},
-      {id: 'hr-apex', title: 'From the apex', intro: '<p>The Purkyne tissue carries the wave to the apex (base) of the ventricles first.</p>', prompt: 'Why is it useful that the ventricles contract from the apex upwards?', kind: 'choice',
+      {id: 'hr-apex', title: 'From the apex', intro: `${heartFig('hr-fig-apex')}<p>The Purkyne tissue carries the wave to the apex of the ventricles first.</p>`, prompt: 'Why is it useful that the ventricles contract from the apex upwards?', kind: 'choice',
         choices: [['squeeze', 'Blood is squeezed upwards towards the arteries'], ['valves', 'It opens the AV valves'], ['atria', 'It pushes blood back into the atria'], ['none', 'It makes no difference']], answer: 'squeeze',
         hints: ['Where do the arteries leave the ventricles?'], correct: 'Contracting from the bottom up pushes blood up and out into the aorta and pulmonary artery.', retry: 'The arteries leave at the top.', model: 'It squeezes blood up into the arteries.'},
       {id: 'hr-ecg', title: 'Time from SAN to ventricles', intro: '<p>On an ECG trace, the wave starts at the SAN at 0.00 s, reaches the AVN at 0.08 s, and the ventricles begin contracting at 0.20 s.</p>', prompt: 'How long, in seconds, is the wave between the AVN and the start of ventricular contraction?', kind: 'number', answer: 0.12, tolerance: 0.001, unitLabel: 's',
@@ -124,19 +139,22 @@
   });
 
   /* Action potentials */
-  const trace = table('Membrane potential during an action potential', 'Potential / mV (simulated)', ['Time / ms', 'Potential'], [['0.0', '−70'], ['0.5', '−55'], ['1.0', '+40'], ['2.0', '−75'], ['3.0', '−70']]);
+  const traceFig = id => C.graph(id, 'Graph of membrane potential against time during one action potential. The potential is −70 mV at 0 ms, rises to −55 mV at 0.5 ms, then rises steeply to +40 mV at 1.0 ms. It falls steeply to −75 mV at 2.0 ms and returns to −70 mV by 3.0 ms.', {
+    x: {label: 'Time / ms', min: 0, max: 3, step: 0.5, fmt: v => v.toFixed(1)}, y: {label: 'Membrane potential / mV', min: -80, max: 50, step: 10},
+    series: [{points: [[0, -70], [0.25, -67], [0.5, -55], [0.75, -5], [1.0, 40], [1.25, 5], [1.5, -45], [2.0, -75], [2.5, -72], [3.0, -70]], colour: '#3b6fb6', marks: false}]
+  }, 'Simulated data.');
   C.add('a6', 'actionpot', {
     teaching: '<p>A stimulus opens some sodium channels; Na⁺ diffuses in and the membrane depolarises. If threshold (about −55 mV) is reached, voltage-gated sodium channels open and the inside reaches about +40 mV. Sodium channels close and voltage-gated potassium channels open; K⁺ diffuses out (repolarisation), briefly hyperpolarising the membrane. Action potentials are all-or-nothing: a stronger stimulus produces more frequent action potentials, not bigger ones.</p>',
     tasks: [
-      {id: 'ap-threshold', title: 'Threshold', intro: trace, prompt: 'At which time does the membrane reach threshold?', kind: 'choice',
+      {id: 'ap-threshold', title: 'Threshold', intro: traceFig('ap-threshold-fig'), prompt: 'At which time does the membrane reach threshold?', kind: 'choice',
         choices: [['05', '0.5 ms'], ['10', '1.0 ms'], ['20', '2.0 ms'], ['00', '0.0 ms']], answer: '05',
-        hints: ['Threshold is about −55 mV.'], correct: 'At 0.5 ms the potential is −55 mV, the threshold.', retry: 'Find −55 mV in the table.', model: '0.5 ms.'},
-      {id: 'ap-change', title: 'Size of the change', intro: trace, prompt: 'By how many millivolts does the potential change from threshold to the peak?', kind: 'number', answer: 95, tolerance: 0, unitLabel: 'mV',
+        hints: ['Threshold is about −55 mV.'], correct: 'At 0.5 ms the potential is −55 mV, the threshold.', retry: 'Find −55 mV on the graph.', model: '0.5 ms.'},
+      {id: 'ap-change', title: 'Size of the change', intro: traceFig('ap-change-fig'), prompt: 'By how many millivolts does the potential change from threshold to the peak?', kind: 'number', answer: 95, tolerance: 0, unitLabel: 'mV',
         hints: ['From −55 to +40.'], correct: '40 − (−55) = 95 mV.', retry: 'Subtracting a negative number adds.', model: '95 mV.'},
-      {id: 'ap-hyper', title: 'Hyperpolarisation', intro: trace, prompt: 'Why is the potential −75 mV at 2.0 ms?', kind: 'choice',
+      {id: 'ap-hyper', title: 'Hyperpolarisation', intro: traceFig('ap-hyper-fig'), prompt: 'Why is the potential −75 mV at 2.0 ms?', kind: 'choice',
         choices: [['k', 'Potassium channels are slow to close, so too many K⁺ ions diffuse out'], ['na', 'Too many Na⁺ ions diffuse in'], ['pump', 'The sodium–potassium pump has stopped'], ['thresh', 'The threshold has been reached again']], answer: 'k',
         hints: ['Which ion is still leaving?'], correct: 'Continued K⁺ movement out briefly makes the inside more negative than resting: hyperpolarisation.', retry: 'Na⁺ entry makes the inside positive.', model: 'Extra K⁺ diffuses out.'},
-      {id: 'ap-explain', title: 'Explain depolarisation', intro: trace, prompt: 'Explain the change in potential between 0.5 ms and 1.0 ms. (2 marks)', kind: 'written',
+      {id: 'ap-explain', title: 'Explain depolarisation', intro: traceFig('ap-explain-fig'), prompt: 'Explain the change in potential between 0.5 ms and 1.0 ms. (2 marks)', kind: 'written',
         hints: ['What opens at threshold?'],
         criteria: marks(['At threshold, voltage-gated sodium channels open.', 'Na⁺ diffuses in rapidly, so the inside becomes positive (to +40 mV).']),
         model: 'At threshold, many voltage-gated sodium channels open. Na⁺ floods into the axon by diffusion, so the inside becomes positive, reaching +40 mV.'},
@@ -305,7 +323,6 @@
   });
 
   /* Simplified nephron: tubule in sand colour, blood vessels in soft red, black labels. */
-  const lab = (x1, y1, x2, y2, tx, ty, t, anchor) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1.1"/><text x="${tx}" y="${ty}" font-size="12" fill="#000" text-anchor="${anchor || 'start'}">${t}</text>`;
   const nephronFig = C.figure('nephron-fig', 'Simplified diagram of a nephron. A wide afferent arteriole enters the glomerulus inside the Bowman’s capsule and a narrower efferent arteriole leaves it. From the capsule, the proximal convoluted tubule leads to the loop of Henle, then the distal convoluted tubule, which joins the collecting duct.', '0 0 360 300',
     `<path d="M8 62C34 62 46 64 66 68" stroke="#e39a8f" stroke-width="9" fill="none" stroke-linecap="round"/>` +
     `<path d="M66 80C46 84 34 88 8 90" stroke="#e39a8f" stroke-width="4.5" fill="none" stroke-linecap="round"/>` +

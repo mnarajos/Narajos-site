@@ -7,19 +7,24 @@
   const {marks, table} = C;
 
   /* Limiting factors and agriculture */
-  const light = table('Rate of photosynthesis at two CO₂ concentrations', 'Oxygen released / cm³ per hour (simulated)', ['Light intensity / arbitrary units', '0.04% CO₂', '0.10% CO₂'], [['1', '4', '4'], ['2', '8', '8'], ['4', '12', '16'], ['6', '12', '22'], ['8', '12', '22']]);
+  const lightFig = id => C.graph(id, 'Graph of rate of photosynthesis against light intensity at two carbon dioxide concentrations. Both lines rise together from 4 cm³ per hour at intensity 1 to 8 at intensity 2. At 0.04% CO₂ the rate reaches 12 at intensity 4 and stays at 12. At 0.10% CO₂ the rate rises to 16 at intensity 4 and 22 at intensity 6, then stays at 22.', {
+    x: {label: 'Light intensity / arbitrary units', min: 0, max: 8, step: 1}, y: {label: 'Oxygen released / cm³ per hour', min: 0, max: 24, step: 4},
+    series: [
+      {name: '0.10% CO₂', points: [[1, 4], [2, 8], [4, 16], [6, 22], [8, 22]], colour: '#3b6fb6', labelAt: [7.9, 20.2], anchor: 'end'},
+      {name: '0.04% CO₂', points: [[1, 4], [2, 8], [4, 12], [6, 12], [8, 12]], colour: '#c8553d', labelAt: [7.9, 10.2], anchor: 'end'}
+    ]}, 'Simulated data.');
   C.add('a5', 'limiting', {
     teaching: '<p>The rate of photosynthesis is limited by the factor in shortest supply: light intensity, carbon dioxide concentration or temperature. While a line on a graph is rising, the factor on the x-axis is limiting; where it levels off, another factor is limiting. Growers add light, carbon dioxide or heat in glasshouses to raise yield, but only if the extra yield is worth the cost.</p>',
     tasks: [
-      {id: 'lf-read', title: 'What is limiting?', intro: light, prompt: 'At 0.04% CO₂, what limits the rate between light intensity 4 and 8?', kind: 'choice',
+      {id: 'lf-read', title: 'What is limiting?', intro: lightFig('lf-read-fig'), prompt: 'At 0.04% CO₂, what limits the rate between light intensity 4 and 8?', kind: 'choice',
         choices: [['co2', 'Carbon dioxide concentration (or another factor), not light'], ['light', 'Light intensity'], ['none', 'Nothing is limiting'], ['water', 'The amount of oxygen']], answer: 'co2',
         hints: ['The rate stays at 12 as light increases.'], correct: 'The rate does not rise as light increases, so light is not limiting; raising CO₂ increases the rate, so CO₂ is limiting.', retry: 'If light were limiting, more light would raise the rate.', model: 'CO₂ concentration.'},
-      {id: 'lf-low', title: 'Low light', intro: light, prompt: 'At light intensity 2, why is the rate the same at both CO₂ concentrations?', kind: 'choice',
+      {id: 'lf-low', title: 'Low light', intro: lightFig('lf-low-fig'), prompt: 'At light intensity 2, why is the rate the same at both CO₂ concentrations?', kind: 'choice',
         choices: [['light', 'Light intensity is limiting, so extra CO₂ has no effect'], ['co2', 'CO₂ is limiting'], ['temp', 'Temperature is too high'], ['equal', 'The CO₂ concentrations are really the same']], answer: 'light',
         hints: ['What happens to the rate as light increases at low intensity?'], correct: 'At low light the rate rises with light, so light is limiting; adding CO₂ does not help.', retry: 'Compare the rate at intensities 1 and 2.', model: 'Light is limiting.'},
-      {id: 'lf-percent', title: 'Effect of extra CO₂', intro: light, prompt: 'At light intensity 8, calculate the percentage increase in rate when CO₂ is raised from 0.04% to 0.10%. Give your answer to the nearest whole number.', kind: 'number', answer: 83, tolerance: 0.5, unitLabel: '%',
+      {id: 'lf-percent', title: 'Effect of extra CO₂', intro: lightFig('lf-percent-fig'), prompt: 'At light intensity 8, calculate the percentage increase in rate when CO₂ is raised from 0.04% to 0.10%. Give your answer to the nearest whole number.', kind: 'number', answer: 83, tolerance: 0.5, unitLabel: '%',
         hints: ['(22 − 12) ÷ 12 × 100.'], correct: '10 ÷ 12 × 100 = 83.3%, so 83%.', retry: 'Divide the increase by the 0.04% value.', model: '83%.'},
-      {id: 'lf-explain', title: 'Explain the plateau', intro: light, prompt: 'Explain why, at 0.10% CO₂, the rate levels off above light intensity 6. (2 marks)', kind: 'written',
+      {id: 'lf-explain', title: 'Explain the plateau', intro: lightFig('lf-explain-fig'), prompt: 'Explain why, at 0.10% CO₂, the rate levels off above light intensity 6. (2 marks)', kind: 'written',
         hints: ['Light is no longer limiting.'],
         criteria: marks(['Light is no longer the limiting factor.', 'Another factor, such as temperature or CO₂ concentration (or the amount of enzyme, e.g. rubisco), now limits the rate.']),
         model: 'Above intensity 6, increasing light no longer increases the rate, so light is not limiting. Another factor, such as temperature or CO₂ concentration, limits the rate instead.'},
@@ -28,7 +33,7 @@
         hints: ['What does burning a fuel release?'], correct: 'Burning paraffin releases heat and CO₂, raising two possible limiting factors.', retry: 'Burning produces carbon dioxide and heat.', model: 'It raises temperature and CO₂.'},
       {id: 'lf-cost', title: 'Is it worth it?', intro: '<p>Adding CO₂ to a glasshouse costs £300 per week and increases yield by 80 kg of tomatoes per week. Tomatoes sell for £3 per kg.</p>', prompt: 'Calculate the extra profit per week.', kind: 'number', answer: -60, tolerance: 0, unitLabel: '£', signed: true,
         hints: ['Extra income − cost.'], correct: '80 × £3 = £240 extra income; £240 − £300 = −£60, so it loses money.', retry: 'Find the extra income first, then subtract the cost.', model: '−£60 (a loss).'},
-      {id: 'lf-evaluate', title: 'Evaluate the advice', intro: light, prompt: 'A grower says: “I should always add extra light, because light increases photosynthesis.” Evaluate this advice using the data. (3 marks)', kind: 'written',
+      {id: 'lf-evaluate', title: 'Evaluate the advice', intro: lightFig('lf-evaluate-fig'), prompt: 'A grower says: “I should always add extra light, because light increases photosynthesis.” Evaluate this advice using the data. (3 marks)', kind: 'written',
         hints: ['Does light always increase the rate?'],
         criteria: marks(['For: at low light (1–2), extra light does increase the rate.', 'Against: above intensity 4 (0.04% CO₂) or 6 (0.10% CO₂), more light has no effect because another factor is limiting.', 'Extra light costs money, so it is only worth adding if it raises yield enough; raising CO₂ may be more useful.'], 'Any three.'),
         model: 'Extra light helps only while light is limiting, below about intensity 4 at 0.04% CO₂. Above that the rate stays at 12, so more light is wasted money; raising CO₂ would help more. The advice is only true at low light, and the cost must be weighed against the extra yield.'}
@@ -95,7 +100,7 @@
   C.add('a5', 'krebs', {
     teaching: '<p>Pyruvate enters the mitochondrial matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂; acetate combines with coenzyme A to form acetylcoenzyme A. Krebs cycle: acetylcoenzyme A reacts with a four-carbon molecule, releasing coenzyme A and making a six-carbon molecule. Oxidation–reduction reactions regenerate the four-carbon molecule, producing reduced coenzymes, ATP (substrate-level phosphorylation) and CO₂.</p>',
     tasks: [
-      {id: 'kr-where', title: 'Where?', intro: '<p>The link reaction and Krebs cycle take place inside mitochondria.</p>', prompt: 'In which part?', kind: 'choice',
+      {id: 'kr-where', title: 'Where?', intro: `${C.photo('/assets/micrographs/hb-lung-mitochondrion-tem.webp', 640, 480, 'Transmission electron micrograph of a mitochondrion in a lung cell, showing a double outer membrane and many folded inner membranes crossing a granular interior. Scale bar 50 nm.', 'Louisa Howard, Dartmouth Electron Microscope Facility. Public domain.')}<p>The link reaction and Krebs cycle take place inside mitochondria like this one.</p>`, prompt: 'In which part?', kind: 'choice',
         choices: [['matrix', 'The matrix'], ['ims', 'The intermembrane space'], ['outer', 'The outer membrane'], ['cyto', 'The cytoplasm']], answer: 'matrix',
         hints: ['Pyruvate is transported into it.'], correct: 'Both take place in the mitochondrial matrix.', retry: 'Glycolysis is in the cytoplasm.', model: 'The matrix.'},
       {id: 'kr-link', title: 'The link reaction', intro: '<p>One pyruvate molecule enters the link reaction.</p>', prompt: 'Which products are formed?', kind: 'choice',

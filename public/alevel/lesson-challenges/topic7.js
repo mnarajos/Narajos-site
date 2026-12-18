@@ -230,19 +230,24 @@
   });
 
   /* Competition and predation */
-  const lynx = table('Hare and lynx numbers', 'Thousands of animals (simulated)', ['Year', 'Hares', 'Lynx'], [['1', '20', '10'], ['3', '80', '15'], ['5', '40', '45'], ['7', '15', '20'], ['9', '60', '10']]);
+  const lynxFig = id => C.graph(id, 'Graph of hare and lynx numbers over nine years. Hares rise from 20 thousand in year 1 to a peak of 80 thousand in year 3, fall to 40 in year 5 and 15 in year 7, then rise to 60 in year 9. Lynx rise from 10 thousand in year 1 to 15 in year 3 and peak at 45 in year 5, then fall to 20 in year 7 and 10 in year 9.', {
+    x: {label: 'Year', min: 0, max: 10, step: 1}, y: {label: 'Number of animals / thousands', min: 0, max: 90, step: 10},
+    series: [
+      {name: 'hares', points: [[1, 20], [3, 80], [5, 40], [7, 15], [9, 60]], colour: '#c8553d', labelAt: [3.3, 83]},
+      {name: 'lynx', points: [[1, 10], [3, 15], [5, 45], [7, 20], [9, 10]], colour: '#3b6fb6', dash: true, labelAt: [5.3, 49]}
+    ]}, 'Simulated data.');
   C.add('a7', 'interact', {
     teaching: '<p>Intraspecific competition is between members of the same species; interspecific competition is between different species. Organisms compete for food, water, light, mineral ions, space and mates. In a simplified predator–prey model, populations may cycle: more prey supports more predators; more predation reduces prey, leaving less food for predators. Predator peaks lag behind prey peaks. Real populations need not cycle regularly.</p>',
     tasks: [
       {id: 'ic-type', title: 'Which competition?', intro: '<p>Oak seedlings growing close together compete for light.</p>', prompt: 'What type of competition is this?', kind: 'choice',
         choices: [['intra', 'Intraspecific'], ['inter', 'Interspecific'], ['pred', 'Predation'], ['none', 'Not competition']], answer: 'intra',
         hints: ['All the seedlings are the same species.'], correct: 'Competition between members of one species is intraspecific.', retry: 'Interspecific is between different species.', model: 'Intraspecific.'},
-      {id: 'ic-lag', title: 'Predator lag', intro: lynx, prompt: 'In which year do lynx numbers peak?', kind: 'choice',
+      {id: 'ic-lag', title: 'Predator lag', intro: lynxFig('ic-lag-fig'), prompt: 'In which year do lynx numbers peak?', kind: 'choice',
         choices: [['5', 'Year 5'], ['3', 'Year 3'], ['1', 'Year 1'], ['9', 'Year 9']], answer: '5',
         hints: ['Find the largest lynx value.'], correct: 'Lynx peak at 45 thousand in year 5, two years after the hare peak.', retry: 'Look at the lynx column.', model: 'Year 5.'},
-      {id: 'ic-fall', title: 'Hare decline', intro: lynx, prompt: 'Calculate the percentage decrease in hares from year 3 to year 7. Give your answer to the nearest whole number.', kind: 'number', answer: 81, tolerance: 0.5, unitLabel: '%',
+      {id: 'ic-fall', title: 'Hare decline', intro: lynxFig('ic-fall-fig'), prompt: 'Calculate the percentage decrease in hares from year 3 to year 7. Give your answer to the nearest whole number.', kind: 'number', answer: 81, tolerance: 0.5, unitLabel: '%',
         hints: ['(80 − 15) ÷ 80 × 100.'], correct: '65 ÷ 80 × 100 = 81.25%, so 81%.', retry: 'Divide the decrease by the year 3 value.', model: '81%.'},
-      {id: 'ic-explain', title: 'Explain the cycle', intro: lynx, prompt: 'Explain the changes in lynx numbers between years 3 and 7. (3 marks)', kind: 'written',
+      {id: 'ic-explain', title: 'Explain the cycle', intro: lynxFig('ic-explain-fig'), prompt: 'Explain the changes in lynx numbers between years 3 and 7. (3 marks)', kind: 'written',
         hints: ['Link lynx numbers to food.'],
         criteria: marks(['More hares (year 3) means more food, so more lynx survive and reproduce: lynx rise to year 5.', 'More lynx eat more hares, so hare numbers fall.', 'With fewer hares, there is less food, so lynx numbers fall by year 7.']),
         model: 'In year 3 there are many hares, so lynx have plenty of food and their numbers rise to a peak in year 5. More lynx eat more hares, so hare numbers fall. With less food, lynx numbers fall again by year 7.'},
@@ -250,9 +255,9 @@
         hints: ['Link nitrate to a process.'],
         criteria: marks(['Less nitrate is available to the crop.', 'Nitrate is needed to make proteins (and DNA), so less protein is made and the crop grows less.']),
         model: 'Weeds compete for nitrate, leaving less for the crop. Nitrate is needed to make proteins and DNA, so the crop makes less protein and grows less.'},
-      {id: 'ic-ratio', title: 'Prey per predator', intro: lynx, prompt: 'How many hares are there per lynx in year 3? Give your answer to one decimal place.', kind: 'number', answer: 5.3, tolerance: 0.05, unitLabel: 'hares per lynx',
+      {id: 'ic-ratio', title: 'Prey per predator', intro: lynxFig('ic-ratio-fig'), prompt: 'How many hares are there per lynx in year 3? Give your answer to one decimal place.', kind: 'number', answer: 5.3, tolerance: 0.05, unitLabel: 'hares per lynx',
         hints: ['80 ÷ 15.'], correct: '80 ÷ 15 = 5.3 hares per lynx.', retry: 'Divide hares by lynx.', model: '5.3.'},
-      {id: 'ic-evaluate', title: 'Evaluate the claim', intro: lynx, prompt: 'A student concludes: “The hare population falls only because lynx eat them.” Evaluate this conclusion. (3 marks)', kind: 'written',
+      {id: 'ic-evaluate', title: 'Evaluate the claim', intro: lynxFig('ic-evaluate-fig'), prompt: 'A student concludes: “The hare population falls only because lynx eat them.” Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['What else might limit hares?'],
         criteria: marks(['For: hares fall after lynx increase, consistent with predation.', 'Against: hares also compete for food (intraspecific competition); at high numbers food may run out.', 'Other factors (disease, weather) could contribute; the data show a pattern, not the cause / simulated / one area.'], 'Any three.'),
         model: 'Hares do fall after lynx numbers rise, which fits predation. But at 80 thousand, hares may also run short of food through intraspecific competition, and disease or weather could play a part. The data show a pattern, not that predation is the only cause.'}

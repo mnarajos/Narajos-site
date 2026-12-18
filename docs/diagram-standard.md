@@ -136,6 +136,16 @@ Ask of every figure: **what will a less secure student take from this that is wr
 - Check the detail. In a photograph of a set-up, check the connections, the orientation and the labelled equipment. In a generated image, also check any text, badges, screens and hands.
 - Do not use a realistic image as a model of correct practice unless the practice in it is correct.
 - Caption an image only when it is not self-explanatory, or when the caption states a limit or a link to the text. A caption restating what is plainly visible adds load.
+
+### Figures in questions (decided 18 December 2026, site-wide)
+
+Dr Narajos decided that Challenge questions across the site should usually work from a figure, because reading and using a diagram, graph, photograph or micrograph is what exam questions ask for and makes the task more engaging. Roll this out to every course's Challenges first, then Learn and Revise.
+
+- Add a figure wherever a question can use it: to read a value, name a labelled part, follow a structure or pattern, or set a real context. Do not add one the question does not use.
+- **Label everything except what the question asks.** Where the question asks for a part's name, mark it with a letter such as X instead.
+- Prefer the AQA (or OCR for Human Biology) representation: a graph rather than a table where the paper would draw a graph, a structural formula where the paper would draw one.
+- An external photograph or micrograph needs no explanatory caption. Give alt text and the source credit the licence requires (author, source, licence). Add a limit only if the image could mislead.
+- External images need no prior approval from Dr Narajos; they are reviewed in the pull request. Use public-domain or Creative Commons images only, record each new file in the asset sources document, and follow the reuse rule (no same image at nearby points within one course).
 - Generated images carry no credit line. Images from outside sources carry the credit their licence requires.
 - Write alt text that says what the image shows and why it is there, in one or two sentences.
 
