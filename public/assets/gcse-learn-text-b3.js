@@ -59,7 +59,7 @@ export const gcseLearnTextB3 = {
  "b6-repro": {
   idea: "Sexual reproduction joins two gametes, so the offspring vary. Asexual reproduction involves one parent, so the offspring are clones.",
   parts: [
-   ["Sexual reproduction", "In sexual reproduction, a male gamete fuses with a female gamete. This is fertilisation. In animals, the gametes are sperm and egg cells. In flowering plants, they are the pollen nucleus and the egg cell in the ovule. Gametes carry genes from each parent, so the offspring have a mixture of genes and show variation."],
+   ["Sexual reproduction", "In sexual reproduction, a male gamete fuses with a female gamete. This is fertilisation. In animals, the gametes are sperm and egg cells. In flowering plants, they are the pollen nucleus and the egg cell in the ovule. Gametes carry genes from each parent, so the offspring have a mixture of genes and show variation. The photo below shows a pollen grain from a flowering plant. Pollen grains carry the male gamete."],
    ["Asexual reproduction", "In asexual reproduction, only one parent is needed and there are no gametes. The cells divide by mitosis. The offspring are genetically identical to the parent, so they are clones. There is no mixing of genetic information."],
    ["Comparing the two", "Asexual reproduction is faster and uses less energy, and it produces identical offspring that suit the same conditions. Sexual reproduction makes variation, so some offspring may survive when conditions change. Some organisms use both. Strawberry plants make seeds and runners. Malarial parasites reproduce asexually in the human host and sexually in the mosquito."]
   ],

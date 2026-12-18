@@ -56,6 +56,7 @@ Registered in `public/assets/catchup-photos.js` and placed by `public/assets/gcs
 | `iron-filings-magnet.webp` (640 x 352) | [Bar-magnet-iron-filings max.jpg](https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg) | MikeRun and Vera Wurmsdobler | CC BY-SA 4.0 | GCSE P7, Magnetic fields, after Field lines |
 | `breast-cancer-spheroid-sem.webp` (640 x 516) | [Breast cancer cell spheroid, SEM, Wellcome Collection](https://wellcomecollection.org/works/bx4777dc) | Izzat Suffian, David McCarthy and Khuloud T. Al-Jamal | CC BY 4.0 | GCSE B2, Cancer, after Tumours |
 | `dna-double-helix-model.webp` (640 x 495) | [DNA double helix, Wellcome Collection](https://wellcomecollection.org/works/xqjw3c8q) | Peter Artymiuk | CC BY 4.0 | GCSE B6, DNA, after Structure |
+| `anemone-pollen-sem.webp` (640 x 480) | [Blue anemone flower pollen grain, SEM, Wellcome Collection](https://wellcomecollection.org/works/zxzeufhn) | Kevin Mackenzie, University of Aberdeen | CC BY 4.0 | GCSE B6, Reproduction, after Sexual reproduction |
 
 Limits: the diamond is a single octahedral crystal, not a cut stone. The micrograph shows one cell taking in another, so the caption says "another cell" and does not name a pathogen. The wind farm photo shows turbines, not the electricity they make.
 
