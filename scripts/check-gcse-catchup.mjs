@@ -578,7 +578,7 @@ export async function checkGCSECatchup(browser, base) {
     await page.goto(lessonURL("spring-evidence", 11));
     const first = page.getByRole("textbox").first();
     await first.fill("Unloading evidence is missing.");
-    assert.equal(await page.getByText(/Model explanation[.] Proportional/).count(), 0);
+    assert.equal(await page.locator(".model-answer").filter({hasText:/Proportional/}).count(), 0);
     await page.getByRole("button", {name:"Show model answer"}).press("Enter");
     await page.getByLabel("Your revised explanation (optional)", {exact:true}).fill("Unload the spring and compare its length with the original.");
     await page.reload();
