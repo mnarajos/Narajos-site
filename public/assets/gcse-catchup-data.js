@@ -996,3 +996,33 @@ modelLayout("density-and-gas-pressure", {
     "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
     "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
     "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
+modelLayout("salts-and-reactivity", {
+  together: "To make a soluble salt from an acid and an insoluble base, add the base to the warm acid until no more reacts, filter off the excess base, then evaporate some of the water and leave the solution to cool so crystals form. A more reactive metal displaces a less reactive metal from a solution of its compound.",
+  worked: {title: "Make copper sulfate crystals", lines: [
+    "Add copper oxide to warm sulfuric acid until some solid is left over. CuO + H₂SO₄ → CuSO₄ + H₂O. The leftover solid shows the acid has all been used up.",
+    "Filter off the excess copper oxide. The dissolved copper sulfate passes through the filter paper.",
+    "Evaporate some of the water, then leave the solution to cool. Crystals of copper sulfate form."]}});
+modelLayout("selection-and-variation", {
+  together: "Natural selection works on inherited variation. Individuals with a feature that helps them survive are more likely to reproduce and pass on the alleles for it, so over many generations the feature becomes more common in the population. Individual organisms do not change their alleles to suit their environment.",
+  worked: {title: "Explain a change in a population", lines: [
+    "Insects vary in colour. On dark bark, birds see pale insects more easily and eat more of them.",
+    "More dark insects survive and reproduce, so they pass on the alleles for dark colour.",
+    "Over generations the proportion of dark insects rises, here from 40% to 75%. No individual insect changed colour."]}});
+modelLayout("radiation-types", {
+  together: "Alpha particles are helium nuclei, beta-minus particles are electrons from the nucleus, and gamma rays are electromagnetic radiation. Alpha is stopped by paper, beta by a few millimetres of aluminium, and gamma is reduced by thick lead or concrete. In alpha decay the mass number falls by 4 and the atomic number falls by 2. Gamma emission changes neither.",
+  worked: {title: "Complete an alpha decay", lines: [
+    "Uranium-238 has mass number 238 and atomic number 92. It emits an alpha particle.",
+    "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
+    "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
+modelLayout("circuit-resistance", {
+  together: "Resistance = potential difference ÷ current. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  worked: {title: "Use the filament lamp graph", lines: [
+    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is 1 ÷ 2 = 0.5 Ω.",
+    "At 4 V the current is 4.2 A, so the resistance is 4 ÷ 4.2 ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
+    "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
+modelLayout("electromagnetic-spectrum", {
+  together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",
+  worked: {title: "Compare two bands", lines: [
+    "Compare microwaves and X-rays. X-rays are further along the spectrum towards short wavelength, so they have the shorter wavelength and the higher frequency.",
+    "Both travel at the same speed in a vacuum.",
+    "X-rays are ionising and can damage cells, so unnecessary exposure is avoided."]}});
