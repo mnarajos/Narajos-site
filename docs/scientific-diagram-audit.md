@@ -2731,6 +2731,12 @@ Compared rendered phone before/after views of the photosynthesis question and th
 
 Opened the actual worked example on the PR #198 branch and used Chromium's browser control to reach 200% zoom in a 1200 px-wide browser window. The graph labels and −400 kPa intercept were enlarged and readable; vertical scrolling was needed to see the whole graph and adjacent explanation. This does not establish phone zoom, other graph states, colour-vision or manual screen-reader behaviour. The broader Exam Skills discovery and the separately documented mobile causal-pathway wrapping remain open. See PRs #198 and #230.
 
+## Year 9 reading an enzyme rate–temperature graph
+
+**Updated and verified locally in #1020.** `enzymeRateGraph()` in `public/assets/school-catchup-visuals.js` supplies the graph in “Reading the graph” in the Year 9 Enzymes and temperature lesson. The adjacent question asks pupils to identify the temperature at the highest rate. P2: phone ticks measured 12.41–12.46 CSS px. All graph labels now measure at least 14.89 px at 320 px. P1 assessment equivalence: the accessible description previously stated the answer. It now gives axis scale and approximate curve heights so pupils can compare the plotted positions. Checked those heights against the authored arbitrary-scale data. The curve, options and feedback are preserved. A GIF would make it harder to compare fixed positions.
+
+Compared the actual question and graph before and after at 320/390/768/1280 px in both themes. All labels fit, with no document overflow. The keyboard answer gave correct feedback in all eight journeys per version. Inspected desktop, phone and native 200%/400% renders. Year 9 structure, visual integrity and site checks passed. Manual screen-reader use and physical devices remain untested.
+
 ## Year 9 sodium diagrams: worked-example reuse
 
 | Shared source and context | Follow-up outcome |
