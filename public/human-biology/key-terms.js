@@ -174,7 +174,7 @@ window.KeystoneHumanKeyTermData = [
   ["A condition in which the organs that filter the blood stop working properly","kidney failure",["renal failure"],2],
   ["Fatty deposits in artery walls that narrow the lumen","plaque",["atheroma","atherosclerotic plaque"],3],
   ["The uncontrolled division of cells that forms a tumour","cancer",[],1],
-  ["The congenital hole in the wall between the two lower chambers of the heart", "ventral septal defect", ["VSD", "ventricular septal defect"], 4],
+  ["The congenital hole in the wall between the two lower chambers of the heart", "ventricular septal defect", ["VSD", "ventral septal defect"], 4],
   ["The hole between the two upper chambers of the heart", "atrial septal defect", ["ASD"], 4],
   ["The hardening and narrowing of arteries by fatty deposits", "atherosclerosis", [], 3],
   ["The bulge in a weakened blood vessel wall", "aneurysm", ["aneurism"], 3],
