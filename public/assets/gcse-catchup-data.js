@@ -966,3 +966,33 @@ modelLayout("potable-water", {
     "A reservoir contains fresh water with sand and microbes. Filter it to remove the sand, then sterilise it to kill the microbes.",
     "Seawater also contains dissolved salts, which pass through a filter.",
     "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
+modelLayout("forces-motion", {
+  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = resultant force ÷ mass.",
+  worked: {title: "Resultant force and acceleration", lines: [
+    "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
+    "The cyclist stops pedalling and the resultant becomes 20 N left.",
+    "a = 20 ÷ 80 = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+modelLayout("wave-motion", {
+  together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
+  worked: {title: "Calculate a wave speed", lines: [
+    "A wave on a rope has a frequency of 5 Hz and a wavelength of 0.4 m.",
+    "Wave speed = 5 × 0.4 = 2 m/s.",
+    "A marker on the rope oscillates up and down five times each second but stays at the same place along the rope. Only the energy travels at 2 m/s."]}});
+modelLayout("electromagnet-switch", {
+  together: "A current in a wire produces a magnetic field. A coil makes the field stronger, a larger current makes it stronger still, and a soft iron core strengthens it further. Reversing the current reverses the field. Soft iron loses most of its magnetism when the current is switched off.",
+  worked: {title: "Follow a scrapyard electromagnet", lines: [
+    "The current is switched on. The coil with a soft iron core produces a strong magnetic field and lifts a steel car body.",
+    "The current is increased, so the field is stronger and the electromagnet can lift a heavier load.",
+    "The current is switched off. The soft iron loses most of its magnetism, so the car body is released."]}});
+modelLayout("inheritance-cross", {
+  together: "Each parent passes on one allele in a gamete, and each offspring gets one allele from each parent. A recessive characteristic is shown only when both alleles are recessive. Draw a Punnett square to find the possible genotypes and the probability of each.",
+  worked: {title: "Cross a heterozygous parent with a recessive parent", lines: [
+    "One parent is Aa and the other is aa. The Aa parent produces gametes with A or a. The aa parent produces gametes with only a.",
+    "The possible offspring are Aa, Aa, aa and aa.",
+    "The probability of aa is 2 in 4, which is 1 in 2. The probability is the same for every child."]}});
+modelLayout("density-and-gas-pressure", {
+  together: "Density = mass ÷ volume. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
+  worked: {title: "Calculate a density and explain a pressure change", lines: [
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
+    "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
+    "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
