@@ -416,6 +416,62 @@ window.ALevelTeachingFamilies = {
         why: "Choosing mates by colour means mating is not random, which can make observed genotype frequencies differ from those predicted. The question says the population is large, so a small population does not fit. Births and deaths are not conditions of the principle, and crossing over does not change allele frequencies.",
       },
       {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/peppered-moth-morphs.webp", width: 500, height: 309, label: "Photograph", alt: "Two peppered moths on a pale, lichen-covered birch trunk. The dark moth stands out clearly. The pale speckled moth below it is hard to see against the bark.", credit: "Light and dark peppered moths. Martinowsky; Chiswick Chap", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg"], ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]]},
+        prompt: "The photograph shows a pale and a dark form of the same moth species on pale birch bark. Suppose birds eat more of the moths that are easier to see. Which condition of the Hardy–Weinberg principle does this break?",
+        options: [
+          "Mating is random",
+          "There is no selection",
+          "There is no migration",
+          "The population is large"
+        ],
+        answer: 1,
+        hints: ["Which condition is about some genotypes surviving or reproducing less well than others?"],
+        why: "Birds eat more of the moths that stand out, so those moths are less likely to survive and reproduce. Allele frequencies change. This is selection. The other conditions are not affected by what the birds eat.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/snow-goose-colour-morphs.webp", width: 960, height: 640, label: "Photograph", alt: "Two snow geese feeding side by side on short grass. The one on the left has a dark grey-brown body and a white head. The one on the right is completely white.", credit: "Blue and white colour forms of the snow goose. Hobbyfotowiki", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Snow_goose_(Anser_caerulescens),_white_and_blue_morph.jpg"], ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"]]},
+        prompt: "The photograph shows a blue form and a white form of the snow goose. In the wild, snow geese mostly pair with a goose of the same colour as their parents. Which condition of the Hardy–Weinberg principle does this break?",
+        options: [
+          "There is no mutation",
+          "There is no selection",
+          "Mating is random",
+          "The population is large"
+        ],
+        answer: 2,
+        hints: ["Do geese pair up by chance, or according to their colour?"],
+        why: "Pairing by colour means mixed pairs are rarer than chance would predict, so mating is not random. The genotype frequencies in the next generation then differ from those the principle predicts.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/albino-muskrat.webp", width: 960, height: 640, label: "Photograph", alt: "A completely white muskrat with red eyes stands on ice in the foreground. Behind it a normally coloured, brown muskrat sits with its reflection below it.", credit: "An albino muskrat and a normally coloured muskrat. USFWS Mountain-Prairie (US Fish and Wildlife Service)", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"], ["Public domain", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"]]},
+        prompt: "The photograph shows an albino muskrat beside a normally coloured one. An albino has no pigment because of a changed allele. Suppose a new allele like this first appears when a gene changes in one gamete. Which condition of the Hardy–Weinberg principle does this break?",
+        options: [
+          "There is no mutation",
+          "Mating is random",
+          "There is no migration",
+          "There is no selection"
+        ],
+        answer: 0,
+        hints: ["What is the name for a random change in a gene that creates a new allele?"],
+        why: "A random change in a gene that makes a new allele is a mutation. Mutation adds a new allele to the gene pool, so allele frequencies are no longer fixed.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/own-photos/hooked-fruits-dog-fur.webp", width: 960, height: 960, label: "Photograph", alt: "Three photographs. A: a wood avens plant with spiky round seed heads. B: two small green hooked fruits on a palm. C: several green fruits caught in a dog's pale fur.", credit: "Hooked fruits of wood avens, caught in a dog's fur (panel C)", creditLinks: [["Author's own photograph", "/terms/"]]},
+        prompt: "Panel C shows fruits of wood avens caught in a dog’s fur. Suppose a dog carries fruits from one population of wood avens to another population several kilometres away, and the seeds grow there. Which condition of the Hardy–Weinberg principle does this break?",
+        options: [
+          "Mating is random",
+          "There is no selection",
+          "The population is large",
+          "There is no migration"
+        ],
+        answer: 3,
+        hints: ["Seeds that move between populations carry alleles with them."],
+        why: "Seeds carried between populations move alleles from one gene pool to another. This is migration, also called gene flow, even though the plants themselves do not move.",
+      },
+      {
         kind: "writing",
         hints: ["Is the principle a prediction under stated conditions, or a description of what always happens?"],
         prompt: "A student says: ‘The Hardy–Weinberg principle shows that allele frequencies never change in real populations.’ Explain what is wrong with this statement.",
