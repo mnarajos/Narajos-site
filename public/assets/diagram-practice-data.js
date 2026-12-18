@@ -15,9 +15,9 @@ export const topics = {
   "kidney-graft": {
     group: "Human Biology F170", title: "Trace the connections to a transplanted kidney",
     cue: "Follow the arrows to distinguish blood entering, blood leaving and urine leaving. Each question can also be answered using the written routes.",
-    states: [["kidney-graft", "A donor kidney in the lower abdomen",
+    states: [["kidney-graft", "A donor kidney and its three connections",
       "Blood enters the donor kidney through its renal artery and returns to the recipient’s circulation through its renal vein. The donor ureter carries urine to the bladder.",
-      "Simplified lower abdomen with a donor kidney, bladder and three labelled tubes: donor renal artery, donor renal vein and donor ureter."]],
+      "The recipient’s circulation at the top, a donor kidney in the middle and the bladder below. The donor renal artery carries blood in, the donor renal vein carries blood out and the donor ureter carries urine out."]],
     parts: {},
     questions: [
       trace("Which route brings blood into the donor kidney?", [

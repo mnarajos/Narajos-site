@@ -35,12 +35,6 @@ try {
         const box = await target.boundingBox();
         assert.ok(box.width >= 44 && box.height >= 44);
       }
-      await question.getByRole('button', { name: 'Enlarge diagram', exact: true }).press('Enter');
-      const dialog = page.getByRole('dialog', { name: 'Enlarged diagram · Fictional results' });
-      await dialog.waitFor({ state: 'visible' });
-      await dialog.getByRole('button', { name: 'Close enlarged diagram' }).press('Enter');
-      await dialog.waitFor({ state: 'detached' });
-      assert.equal(await question.getByRole('button', { name: 'Enlarge diagram' }).evaluate(el => document.activeElement === el), true);
       const point = host.locator('.dp-question').nth(1);
       await point.locator('summary').click();
       await point.locator('[data-target=C]').press('Enter');

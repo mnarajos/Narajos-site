@@ -89,36 +89,6 @@ function draw(state, marks = [], tools = {}) {
     }
     stage.append(node);
   }
-  const inspect = button("Enlarge diagram", () => {
-    const dialog = el("dialog", "", "dp-inspect");
-    dialog.setAttribute("aria-label", "Enlarged diagram · " + state[1]);
-    const close = button("Close enlarged diagram", () => dialog.close());
-    const region = el("div", "", "dp-pan");
-    region.tabIndex = 0;
-    region.setAttribute("role","region");
-    region.setAttribute("aria-label","Diagram detail. Swipe or use arrow keys to pan.");
-    dialog.append(close, region);
-    figure.append(dialog);
-    const moved = [];
-    function move(node, target) {
-      if (!node) return;
-      const placeholder = document.createComment("diagram position");
-      node.before(placeholder);
-      moved.push([node,placeholder]);
-      target.append(node);
-    }
-    move(stage, region);
-    move(tools.bank, dialog);
-    move(tools.check, dialog);
-    move(tools.report, dialog);
-    dialog.addEventListener("close", () => {
-      for (const [node,placeholder] of moved) placeholder.replaceWith(node);
-      dialog.remove();
-      inspect.focus();
-    }, {once:true});
-    dialog.showModal();
-    region.focus();
-  });
   if (state[0] === "screening-grid") {
     figure.classList.add("dp-screening");
     figure.tabIndex = 0;
@@ -126,7 +96,7 @@ function draw(state, marks = [], tools = {}) {
     figure.setAttribute("aria-label", "Screening results diagram; scroll horizontally if needed");
     figure.append(el("p", "Scroll across to view all columns if needed.", "dp-scroll-hint"));
   }
-  figure.append(stage, inspect);
+  figure.append(stage);
   return figure;
 }
 
