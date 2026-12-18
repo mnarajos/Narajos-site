@@ -1038,3 +1038,15 @@ modelLayout("reproductive-hormones", {
     "The pituitary gland releases FSH. It travels in the blood to the ovary, where an egg matures in a follicle.",
     "A rise in LH triggers ovulation, which is the release of the egg from the ovary.",
     "Progesterone helps maintain the uterus lining after ovulation, ready for a fertilised egg."]}});
+modelLayout("salt-electrolysis", {
+  together: "In electrolysis the positive ions move to the negative electrode and the negative ions move to the positive electrode. A molten compound contains only its own ions. A solution also contains hydrogen ions and hydroxide ions from water. At the negative electrode, hydrogen forms instead of a metal that is more reactive than hydrogen.",
+  worked: {title: "Compare molten and dissolved sodium chloride", lines: [
+    "Molten sodium chloride contains only Na⁺ and Cl⁻ ions. Sodium forms at the negative electrode and chlorine forms at the positive electrode.",
+    "Sodium chloride solution also contains H⁺ ions from water. Sodium is more reactive than hydrogen, so hydrogen forms at the negative electrode instead.",
+    "Chlorine still forms at the positive electrode in concentrated sodium chloride solution."]}});
+modelLayout("respiration-exercise", {
+  together: "Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. If oxygen cannot be supplied fast enough, cells respire anaerobically. Muscle cells make lactic acid, yeast makes ethanol and carbon dioxide, and less energy is transferred per glucose molecule than in aerobic respiration.",
+  worked: {title: "Compare a sprinter and bread dough", lines: [
+    "During a sprint, a muscle cell uses glucose and oxygen for aerobic respiration, but demand for oxygen is greater than the supply.",
+    "The muscle cell also respires anaerobically: glucose → lactic acid, transferring less energy per glucose molecule.",
+    "Yeast in dough respires anaerobically too: glucose → ethanol + carbon dioxide. The carbon dioxide makes the bubbles."]}});
