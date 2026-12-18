@@ -68,6 +68,12 @@ lesson-animation .lesson-animation-badge {
   pointer-events: none;
 }
 
+/* Keep the active site and the approaching substrate visible on the still. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation-badge {
+  inset: auto .75rem .75rem auto;
+  transform: none;
+}
+
 lesson-animation .lesson-animation-badge::before {
   content: "";
   position: absolute;
