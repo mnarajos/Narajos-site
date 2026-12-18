@@ -25,10 +25,15 @@ try {
 
   // The tube tracks a running experiment through its endpoint.
   await page.locator('input[name="mbspeed"][value="fast"]').check({ force: true });
+  // Record every colour the tube takes from before the click, so a slow runner cannot miss the early blue stage.
+  await page.evaluate(() => {
+    const el = document.querySelector("#mbsvg #mbliq");
+    window.__mbFills = new Set([el.getAttribute("fill")]);
+    new MutationObserver(() => window.__mbFills.add(el.getAttribute("fill"))).observe(el, { attributes: true, attributeFilter: ["fill"] });
+  });
   await page.locator("#mbrun").click();
-  const startFill = await page.locator("#mbsvg #mbliq").getAttribute("fill");
   await page.waitForFunction(() => document.querySelector("#mbstate").textContent === "End point", null, { timeout: 8000 });
-  assert.notEqual(await page.locator("#mbsvg #mbliq").getAttribute("fill"), startFill);
+  assert.ok((await page.evaluate(() => window.__mbFills.size)) > 1, "the tube colour changes during the run");
 
   // The respirometer follows the marker.
   await page.locator('#ptabs [data-p="gas"]').click();
