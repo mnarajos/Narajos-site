@@ -254,8 +254,8 @@ export async function checkGCSECatchup(browser, base) {
     const decayId = "decay-half-life";
     const decayKey = `narajos.catchup.v1.10.${decayId}`;
     await page.goto(lessonURL(decayId, 10));
-    const decayOpening = page.locator("#catchup-evidence");
-    assert(await decayOpening.locator('svg[aria-label*="Six model nuclei"]').count(), "decay opening lacks its random-nucleus model");
+    const decayOpening = page.locator("main");
+    // Model layout: the random-nucleus model is off the page (kept in code); the activity unit and halving bars each sit in their own section.
     assert((await decayOpening.textContent()).includes("80 Bq"), "decay opening lacks its halving evidence");
     await figureOnce("eighty becquerels", "decay activity");
     assert((await page.locator(".ks3-lesson").first().textContent() + await page.locator(".school-step-notes").allTextContents()).includes("40 Bq"), "decay halving stage lacks the original bars");
