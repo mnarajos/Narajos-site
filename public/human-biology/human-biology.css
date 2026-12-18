@@ -619,3 +619,4 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 
 /* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
 body.course-human-biology{line-height:1.55}
+.kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }

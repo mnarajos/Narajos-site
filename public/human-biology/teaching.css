@@ -369,3 +369,4 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 .hb-teaching .hb-take-home h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 .hb-teaching .hb-take-home ul { margin: 0; padding-left: 1.25em; }
 .hb-teaching .hb-take-home li + li { margin-top: 0.35em; }
+.kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }

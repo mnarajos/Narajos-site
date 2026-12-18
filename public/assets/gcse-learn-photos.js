@@ -26,5 +26,21 @@ export const gcseLearnPhotos = {
   "c5-exoendo2": {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
     note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
   "p7-fields": {after: 0, id: "iron-filings-magnet", title: "Iron filings around a bar magnet",
-    note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."}
+    note: "Iron filings sprinkled around a bar magnet line up along its field. They crowd closest together at the two ends, the poles, where the field is strongest. The letters S and N are on the original photo."},
+  "b1-osmosis2": {after: 0, id: "potato-cylinder-balance", title: "Weighing a piece of potato",
+    note: "The balance reads to two decimal places, 6.70 g here, so it can detect small changes in mass. Weigh each piece before and after it has been in the solution."},
+  "b4-glucose": {after: 2, id: "leaf-starch-iodine", title: "A leaf tested for starch",
+    note: "The green colour has been removed so that the iodine colour shows. Blue-black areas contain starch. The yellow-brown areas contain little or no starch."},
+  "b6-repro": {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
+    note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
+  "b6-classify": {after: 0, id: "echinoderms-and-cnidarian", title: "Same phylum or different?",
+    note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
+  "b7-factors": {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
+    note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
+  "b7-adapt": {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
+    note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
+  "b7-communities": {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
+    note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
+  "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
+    note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."}
 };
