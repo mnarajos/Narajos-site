@@ -4035,3 +4035,11 @@ Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as
   - **Enzyme–substrate complex:** the footer now reads "Complementary shapes allow binding".
   - **SAN figure:** three short purple arrows run from near the SAN across the right atrium, and three across the left atrium, pointing towards 4 to 5 o'clock. The AVN and the non-conducting tissue are now shown and labelled.
   - **AVN figure:** the yellow SAN–AVN link is removed. Short purple arrows run down either side of the bundle of His towards the apex, and up the Purkyne tissue. The spelling "Purkyne tissue" follows the AQA specification.
+- Conduction figures redesigned into three stages from the teacher's sketches (18 Dec 2026):
+  - **All three stages:**
+    - The bundle of His and the Purkyne tissue are drawn in yellow, and the SAN and AVN are green blobs.
+    - SAN and AVN are labelled beside the blobs, on a semi-opaque background, with no label lines. The septum and apex are labelled.
+    - Purple arrows show the wave of depolarisation.
+  - **Stage 1, "The heartbeat starts in the SAN":** arrows from the SAN go down the right atrium, towards the AVN, and across into the left atrium.
+  - **Stage 2, "The AVN delays the signal":** arrows run down either side of the septum to the apex.
+  - **Stage 3, "Ventricles contract from the apex upwards":** a new panel shown with stage 2. Arrows run up the Purkyne tissue in both ventricle walls.
