@@ -34,7 +34,7 @@ try {
         await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
         await page.keyboard.press('Enter');
       }
-      assert.ok(await page.locator('.al-model .al-step-heading').filter({ hasText: 'Linked genes' }).isVisible());
+      assert.ok(await page.locator('.al-model .al-step-heading').filter({ hasText: 'Where genes are' }).isVisible());
       assert.deepEqual(errors, []);
       await page.close();
     }

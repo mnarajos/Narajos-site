@@ -1,4 +1,4 @@
-import { mountInlineJourney } from "./school-catchup-inline.js";
+import { keyedParagraph, mountInlineJourney } from "./school-catchup-inline.js";
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { mountElectrolysisRevise } from "./school-catchup-electrolysis.js";
@@ -300,7 +300,7 @@ export function mountJourney(host, model, lesson) {
         const teaching = element("div", "", "school-step-notes");
         teaching.append(element("h4", title));
         if (step.visual) teaching.append(step.visual());
-        teaching.append(element("p", text));
+        teaching.append(keyedParagraph(text));
         stage.append(teaching);
       }
       if (guided && step.worked) {

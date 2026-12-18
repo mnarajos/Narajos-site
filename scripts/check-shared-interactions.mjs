@@ -162,13 +162,19 @@ export async function checkStudentJourney(page, base, touch = false) {
   const written = page.locator("#catchup-transfer-answer");
   const firstClaim = "The final point proves permanent deformation.";
   await written.fill(firstClaim);
-  assert.equal(await page.getByText(/^Model explanation[.]/).count(),0);
+  assert.equal(await page.locator(".model-answer").count(),0);
   await activate(page.getByRole("button",{name:"Show model answer"}));
-  await page.getByText(/^Model explanation[.].*12 mm/).waitFor();
+  await page.locator(".model-answer").filter({hasText:/Model answer[\s\S]*12 mm/}).waitFor();
   assert(await written.evaluate(node=>node.readOnly));
+  // Point-by-point self-review: the model points carry tick boxes and the result reports the ticks.
+  const reviewPoints = page.locator(".self-review-point");
+  assert.equal(await reviewPoints.count(),3,"three model points for the spring task");
+  await reviewPoints.nth(0).getByRole("checkbox").check();
   await page.getByLabel("Your revised explanation (optional)").fill("The proportional prediction was 12 mm. Unload the spring and compare its length with its original length.");
   await activate(page.getByRole("button",{name:"Finish self-review"}));
+  await page.getByText(/You ticked 1 of 3 points/).waitFor();
   await page.reload();
+  assert.equal(await page.locator(".self-review-point input:checked").count(),1,"the tick is kept on return");
   assert.equal(await written.inputValue(),firstClaim);
   assert.match(await page.getByLabel("Your revised explanation (optional)").inputValue(),/Unload the spring/);
   await page.getByText("Written response self-reviewed",{exact:true}).waitFor();

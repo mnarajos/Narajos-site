@@ -281,10 +281,30 @@ function routeNav(unit,current,area,choices={}){
    const target=choices[mode]?.route||learningLocation(unit,mode,area);
    const reteach=choices[mode]?.reteach?(' data-reteach-to="'+esc(target)+'"'):"";
    const development=mode==="challenge"&&!filter(unit,area?area+"-challenge":"stretch").length;
-   return '<a href="#'+esc(target)+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
+   return '<a href="#'+esc(target)+'" data-route-icon="'+mode+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
     (development?'<small>In development</small>':"")+'</a>';
   }).join("")+'</nav>';
 }
+function topicActions(unit,area){
+ const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const revise=icon('<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>');
+ const star=icon('<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>');
+ const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
+ const development=!filter(unit,area+"-challenge").length;
+ const topicNumber=/^a([1-5])$/.exec(area)?.[1];
+ const flashcards=unit==="f171"
+  ? ((window.KeystoneF171Recall||[]).some(([section,,items])=>section.startsWith(topicNumber+".")&&items.length)
+    ? "cards/f171-"+area : "flashcards/f171")
+  : "flashcards";
+ // Short names, in this order, so the three sit on one line even on a phone.
+ return '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+
+  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a>'+
+  '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'" aria-label="Revise the whole topic">'+revise+'Revise</a>'+
+  '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'" aria-label="Challenge the whole topic'+(development?' (in development)':'')+'">'+star+'Challenge'+(development?'<small>In development</small>':'')+'</a></nav>';
+}
+document.addEventListener("click",event=>{
+ if(event.target.closest(".hb-topic-jump"))document.querySelector(".hb-topic-practice h2")?.focus();
+});
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
@@ -298,6 +318,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
+ const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
@@ -311,8 +332,14 @@ function intro(unit,mode="learn",areaCode){
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
-  (area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
- if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note"><strong>Work down the list.</strong> Each lesson opens on Learn. The tabs above practise the whole topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
+  (compactTopic?"":area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(compactTopic){
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2><button type="button" class="hb-topic-jump">Jump to practice</button></div>'+
+   companion.areaRows(unit,area,true)+'</section><section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2><p>Use Revise to check what you remember and apply it to exam questions.</p>'+
+   '<nav class="hub-topic-actions" aria-label="Practise the whole topic"><a class="button primary" href="#'+esc(learningLocation(unit,"revise",area.code))+'" aria-label="Revise the whole topic">Revise</a>'+
+   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area.code))+'" aria-label="Challenge the whole topic">Challenge</a><a class="button secondary" href="#cards/area-1">Flashcards</a></nav></section>';
+ }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
@@ -720,13 +747,15 @@ function hintFor(q){
  if(Array.isArray(q.hints))return q.hints.find(function(h){return typeof h==="string"&&h.trim()&&!/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i.test(h);})||null;
  return null;
 }
+/* Show answer needs a Hint, the wait after it, and one checked attempt. */
+function helpReady(state){return !!state.openedAt&&!!state.attempted&&Date.now()-state.openedAt>=HINT_DELAY;}
 function updateHintButton(){
- if(!session||!visible||session.phase!=="ask")return;
- var b=main.querySelector('[data-k-action="help"]'),state=supportState();
+ if(!session||!visible)return;
+ var b=main.querySelector('[data-k-action="help"],[data-k-action="help-reveal"]'),state=supportState();
  if(b){
-  var ready=!!state.openedAt&&Date.now()-state.openedAt>=HINT_DELAY;
+  var ready=helpReady(state);
   var wasHidden=b.hidden;b.hidden=!ready;
-  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Help is now available.";
+  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Show answer is now available.";
  }
 }
 function startHintTimer(){
@@ -746,7 +775,7 @@ function showNextHint(){
 }
 function showHelp(){
  if(!session||session.phase!=="ask")return;
- var state=supportState();if(!state.openedAt||Date.now()-state.openedAt<HINT_DELAY)return;
+ var state=supportState();if(!helpReady(state))return;
  readForm();state.help=true;session.hintsUsed[current().id]=1;save();drawQuestion();
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
@@ -784,10 +813,11 @@ function writtenReview(q,a){
  var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
   var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
-  if(note&&((note.accept||[]).length||(note.notEnough||[]).length)){
+  if(note&&((note.accept||[]).length||(note.notEnough||[]).length||(note.doNotCredit||[]).length)){
    noteHtml='<details class="k-mark-note"><summary>What counts for this point</summary>'+
     ((note.accept||[]).length?'<p><strong>Accept:</strong> '+note.accept.map(esc).join('; ')+'</p>':'')+
-    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+'</details>';
+    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+
+    ((note.doNotCredit||[]).length?'<p class="k-do-not-credit"><strong>Do not credit:</strong> '+note.doNotCredit.map(esc).join('; ')+'</p>':'')+'</details>';
   }
   return '<div class="k-point"><label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="partly"'+(value==="partly"?' selected':'')+'>Partly included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>'+noteHtml+'</div>';
  }).join("");
@@ -909,7 +939,7 @@ function drawQuestion(animateFeedback=false){
   h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
  }
  else if(session.lastResult===false&&!session.wasSkipped){
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not yet')+'</h2>'+
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not quite.')+'</h2>'+
    (q.type==="short"?'<p>Your wording did not match the accepted terms. Try another term or use support to compare your answer.</p>':'<p>Review your response and try again.</p>')+
    (safeRetryFeedback(q,a)||(hint?'<p>'+esc(hint)+'</p>':'<p>Review the relevant teaching and reconsider the question.</p>'))+'</div>';
  }
@@ -917,7 +947,7 @@ function drawQuestion(animateFeedback=false){
   var correct=session.lastResult===true,subjective=!session.wasSkipped&&(session.lastResult===null||q.type==="written");
   var unknown=!!session.wasSkipped;
   var neutral=unknown||subjective;
-  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not yet";
+  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not quite.";
   if(correct){
    const outcome=session.outcomes[session.index];
    const earlierIndex=session.queue.slice(0,session.index).lastIndexOf(q.id);
@@ -948,22 +978,22 @@ function drawQuestion(animateFeedback=false){
  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
  // The grouped Learn link remains available after success. Avoid a second
  // teaching prompt there, while retaining targeted Reteach during support and retry.
- if(catchup&&!((tissue||learning)&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
+ var reteachButton=catchup&&!((tissue||learning)&&showing&&session.lastResult===true)?'<a class="button secondary k-reteach-button" href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a>':'';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Show answer the answer</button>':'')+'</div>';
- else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
- else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
- else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
- else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button>'+reteachButton+'</div>';
+ else if(session.lastResult===false&&!session.wasSkipped)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint-retry">Hint</button>':'')+reteachButton+(state.openedAt?'<button class="button secondary" type="button" data-k-action="help-reveal"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button>'+reteachButton+'</div>';
+ else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button>'+reteachButton+'</div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button>'+reteachButton+'</div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
  // Assessed terms remain restricted, including in the glossary search.
  var paper=main.querySelector('.k-question-paper');
  if(paper&&window.SiteVocabulary)window.SiteVocabulary.setAssessment(paper,{incidental:state.openedAt&&q.wordHelp&&Array.isArray(q.wordHelp.incidental)?q.wordHelp.incidental:[]});
- if(!showing&&state.openedAt&&!state.help)startHintTimer();
+ if(state.openedAt&&!state.help&&(!showing||(session.lastResult===false&&!session.wasSkipped)))startHintTimer();
 }
 function norm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ");}
 function validateAnswer(q,a){
@@ -1076,6 +1106,7 @@ function check(skip){
  var a=readForm()||{},v=validateAnswer(q,a);
  if(!skip&&!v.ready){if(v.incompatibleUnit){a.unitCorrection ||= a.text;save();}var msg=main.querySelector(".k-error");if(!msg){msg=document.createElement("p");msg.className="k-error";msg.setAttribute("role","alert");main.querySelector(".k-foot-actions").prepend(msg);}msg.textContent=v.msg||"Choose an answer before checking.";return;}
  session.lastResult=skip?false:v.correct;
+ if(!skip&&v.correct===false)supportState().attempted=true;
  session.wasSkipped=!!skip;
  session.phase="feedback";
  if(skip)record(q,"revealed");
@@ -1251,6 +1282,12 @@ main.addEventListener("click",function(e){
   session.phase="feedback";session.lastResult=false;session.wasSkipped=true;record(current(),"revealed");next();return;
  }
  if(btn.dataset.kAction==="retry"){delete session.outcomes[session.index];session.phase="ask";save();drawQuestion();}
+ // Hint after a wrong answer: return to the question with its hint open.
+ if(btn.dataset.kAction==="hint-retry"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped){delete session.outcomes[session.index];session.phase="ask";save();showNextHint();return;}
+ // Show answer after a wrong answer: reveal it, record it as revealed, and let the question return later.
+ if(btn.dataset.kAction==="help-reveal"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped&&helpReady(supportState())){
+  delete session.outcomes[session.index];session.wasSkipped=true;session.hintsUsed[current().id]=1;record(current(),"revealed");save();drawQuestion();focusFeedback();return;
+ }
  if(btn.dataset.kAction==="check")check(false);
  if(btn.dataset.kAction==="reveal")check(false);
 

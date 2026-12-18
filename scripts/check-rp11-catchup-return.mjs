@@ -11,7 +11,7 @@ let browser;
 
 async function catchup(page) {
   await page.getByRole("link", { name: "Review key ideas", exact: true }).click();
-  await page.getByRole("link", { name: "Explore the practical", exact: true }).waitFor();
+  await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().waitFor();
 }
 async function back(page) {
   await page.goBack();
@@ -54,7 +54,7 @@ try {
       assert.equal(await first.getByRole("status").getAttribute("data-outcome"), "supported");
       const feedback = await first.getByRole("status").innerText();
       await catchup(page);
-      await page.getByRole("link", { name: "Explore the practical", exact: true }).click();
+      await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
       await first.getByRole("status").waitFor();
       assert.equal(await first.getByRole("status").innerText(), feedback);
       assert.equal(await first.getByRole("status").getAttribute("data-outcome"), "supported");
