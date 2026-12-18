@@ -53,6 +53,15 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 
 ## 3. Labels and label lines
 
+**Three layers that must be told apart (owner decision, 18 December 2026).** A figure has up to three kinds of mark, and a student must be able to tell at a glance which is which:
+
+1. **The drawing:** the object, structure or apparatus itself.
+2. **The process:** anything that is happening, such as motion, a force, a transfer or a flow, usually shown by arrows (including wavy arrows for radiation).
+3. **Labels and label lines:** the words that name things and the lines that connect a word to its part. A label line has a different job from an arrow and must never look like one.
+
+How the three are kept apart is decided **case by case**, not by a fixed colour rule. Black labels and thin straight label lines are the default below, and they suit most figures. A figure may depart from the default when that makes the layers clearer, for example by giving the value of a force the colour of its arrow so the number is read as belonging to the process. The test is always the same: drawing, process and labels are each distinct from the other two.
+
+
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
 - A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
 - Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.

@@ -1,6 +1,6 @@
 # Assessable rules: the short list
 
-Status: **draft for owner review, 17 December 2026.** Commissioned by the owner to make work quicker to assess. It is an index of rules that already exist; it creates none. Each rule is one sentence, says how it is checked, and links to the standard that owns it. **Where this page and its source differ, the source governs**, and this page is corrected. Rules marked "A-level only", "Years 9 to 11" and so on keep that scope.
+Status: **agreed by the owner after a sample review, 18 December 2026** (five rules sampled, three corrected; not read line by line). Commissioned by the owner to make work quicker to assess. It is an index of rules that already exist; it creates none. Each rule is one sentence, says how it is checked, and links to the standard that owns it. **Where this page and its source differ, the source governs**, and this page is corrected. Rules marked "A-level only", "Years 9 to 11" and so on keep that scope.
 
 How to use it: pick the rule codes that apply to the change (the [editing checklist](editing-checklist.md) says which), then answer each row yes or no. A "no" needs either a fix or a line under "Exceptions and limits" in the pull request.
 
@@ -20,6 +20,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | D4 | The pull request has Standards applied, Verification (naming QA-01) and Exceptions and limits, each with real content. | Script: `check-guidance-contract.mjs` | [Editing checklist](editing-checklist.md#pr-evidence-format) |
 | D5 | Verification names the checks actually run, the widths actually viewed and what was not tested. | Look | [Editing checklist](editing-checklist.md) |
 | D6 | Nothing merges with a failed or unfinished check. | Look (check results) | Owner instruction; [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
+| D6a | The owner is shown a small sample to review (screenshots for looks, direct links for anything clickable), not the whole list. | Look | [Editing guide §6](editing-guide.md#how-the-owner-reviews-work-owner-decision-18-december-2026) |
 | D7 | The whole site still passes its page and link check. | Script: `check-site.mjs` | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
 
 ## Science (SCI-01)
@@ -69,7 +70,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | U1 | Controls use the shared names with their shared meanings in every course: Check, Hint, Show answer (never "Help"), Show an example, Review answer, Reteach, Try again, Back, Continue. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
-| U2 | Hint becomes available 10 seconds after the question appears, greyed out until then, with no countdown shown. | Script: route checks (for example `check-gcse-lesson-reteach.mjs`); Look | Same table |
+| U2 | In Revise, Hint becomes available 10 seconds after the question appears, greyed out until then, with no countdown shown; on a Learn lesson page Hint is available straight away. | Script: route checks (for example `check-gcse-lesson-reteach.mjs`); Look | Same table |
 | U3 | Show answer becomes available 10 seconds after Hint is opened; in Revise and Challenge a multiple-choice question also needs two wrong attempts. | Script: route checks; Look | Same table |
 | U4 | Reteach is available from the start, without a wrong answer first, and returns to the same question with the response kept. | Script: route checks; Look | Same table |
 | U5 | There is one filled button on the screen, for the next thing to do; other actions are outlined or links. | Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
@@ -102,7 +103,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | V1 | Each figure has one job, and its title or caption states that point. | Owner | [Diagram standard §1](diagram-standard.md#1-one-diagram-one-job) |
-| V2 | Labels and leader lines are black; a leader line is thin and straight, ends on the part and has no dot or arrowhead. | Script: `check-diagram-clarity.mjs`; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V2 | The drawing, the process being shown (arrows for motion, forces, transfers) and the labels with their label lines can each be told apart; how is decided case by case, with black labels and thin straight label lines as the default. | Owner; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V3 | No text sits on a line, edge, shading or another label, and labels are readable on a phone (at least 14 px as shown). | Script: `check-diagram-clarity.mjs`; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V4 | Axes carry the quantity and unit, and arrows say what they mean. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V5 | The figure uses the words the lesson uses and introduces no new term. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |

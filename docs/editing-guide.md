@@ -128,6 +128,17 @@ before making a new empirical claim or turning a recommendation into a rule.
 
 ## 6. Efficient editing and handover
 
+### How the owner reviews work (owner decision, 18 December 2026)
+
+The owner does not check every item. Each session makes review quick:
+
+- **Offer a small sample**, about three to five items, chosen to cover the different kinds of change and to include anything the session is unsure about. Do not send the whole list.
+- **For how something looks, send a screenshot** of the real page at phone width, with one line saying what to look for.
+- **For anything that involves clicking or interaction, give a direct link** to the exact page, as close to the item as the site allows, with one line saying what to do and what should happen.
+- **If the sample is fine, the session may treat the rest as approved** and say so. Bring more to the owner only where the sample shows a problem or the session is unsure.
+- **Say what the owner has not seen.** A sample is not a line-by-line review; record it as "sampled by owner", not "reviewed".
+- This does not replace the automated checks or the pull request evidence. It replaces asking the owner to read everything.
+
 - Inspect current main, recent merges, active PRs and ownership before editing.
   A summary from another chat may be stale. Keep concurrent shared-file work small.
 - Resolve a confirmed local problem with the smallest coherent change. A task to
