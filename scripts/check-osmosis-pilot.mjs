@@ -336,16 +336,24 @@ export async function checkOsmosisPilot(browser, base) {
     await words.goto(app + "#practical-3?route=learn&task=learn-water");
     const host = words.locator("#osmosis-pilot");
     const panel = words.locator("dialog.vocabulary-panel[open]");
-    assert.equal(await words.getByRole("button", { name: "Word help", exact: true }).isVisible(), false);
+    assert.equal(await words.getByRole("button", { name: "Glossary", exact: true }).isVisible(), false);
     assert.equal(await host.locator('.osm-hints [data-vocabulary-term]').count(), 0);
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     const term = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="sucrose"]');
     await term.press("Enter");
     assert(await panel.locator(".vocabulary-meaning").isVisible());
-    assert.equal(await panel.getByRole("button", { name: "Look up another word" }).isVisible(), false);
+    assert.equal(await panel.getByRole("link", { name: "Dictionary" }).isVisible(), false);
     await words.keyboard.press("Escape");
     assert(await term.evaluate(el => el === document.activeElement), "closing a definition returns focus to its trigger");
     assert.equal(await host.locator('.osm-hints [data-vocabulary-term="water-potential"], .osm-hints [data-vocabulary-term="osmosis"]').count(), 0);
+    await words.evaluate(() => { location.hash = "#practical-3?route=learn&task=learn-results"; });
+    await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    const sucrose = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="sucrose"]');
+    await sucrose.press("Enter");
+    assert(await panel.locator(".vocabulary-meaning").isVisible());
+    await panel.getByRole("button", { name: "Close word help" }).press("Enter");
+    assert(await sucrose.evaluate(el => el === document.activeElement));
     await words.evaluate(() => { location.hash = "#practical-3?route=challenge&task=challenge-interpret"; });
     await host.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -356,7 +364,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert(await estimate.evaluate(el => el === document.activeElement));
     await words.goto(app + "#practical-10");
     await words.getByRole("heading", { name: "Follow an animal’s track" }).waitFor();
-    assert(await words.getByRole("button", { name: "Word help", exact: true }).isVisible());
+    assert(await words.getByRole("button", { name: "Glossary", exact: true }).isVisible());
   } finally {
     await words.close();
   }

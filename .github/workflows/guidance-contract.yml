@@ -1,0 +1,29 @@
+name: Guidance contract
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  guidance-contract:
+    name: Guidance contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the evidence gate
+        run: node scripts/check-guidance-contract-test.mjs
+      - name: Check entry points and PR evidence
+        run: node scripts/check-guidance-contract.mjs

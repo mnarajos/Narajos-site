@@ -30,73 +30,66 @@ try{
   try{
    await page.goto(app+'#topic-a2');
    const card=page.locator('.concept').filter({has:page.locator('h3 a[href="#catchup-a2-fract"]')});
-   assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),'#challenge-a2-fract');
-   assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fractionation-evidence/');
+   // Lesson hub: the row names what else the lesson has; the links are on the lesson page.
+   assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a2-fract');
+   {const hints=await card.locator('.lesson-icon .sr-only').allTextContents();assert(hints.includes('Independent Practice')&&hints.at(-1)==='Challenge');}
    await page.goto(app+'#catchup-a2-fract');
+   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/fractionation-evidence/');
    assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).getAttribute('href'),'#challenge-a2-fract');
    assert(!/in development/i.test(await page.getByRole('navigation',{name:'Learning routes'}).innerText()));
-   assert(await page.getByRole('link',{name:/Independent Practice/}).isVisible());
+   assert(await page.getByRole('link',{name:/Independent Practice/}).first().isVisible());
    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
-   await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
+   await pilot.getByRole('heading',{name:'Why ice-cold?'}).waitFor();
    assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Challenge');
+   assert.match(await pilot.innerText(),/Challenge · 1 of 12/);
    const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>({text:x.textContent.trim(),height:x.getBoundingClientRect().height,clipped:x.scrollWidth>x.clientWidth+1})));
    assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);assert(routes.every(x=>x.height>=44&&!x.clipped));
-   await audit(page,'#fractionation-pilot',`Challenge transfer ${width}`);
+   await audit(page,'#fractionation-pilot',`Challenge first ${width}`);
    await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
    assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
    await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
-   assert.match(await pilot.locator('.osm-hints').innerText(),/first supernatant/i);
+   assert.match(await pilot.locator('.osm-hints').innerText(),/enzyme activity/i);
    assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
-   await select(page,'The same material is tested because the pellet and supernatant are identical');
-   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite.*different fractions/i);
+   await select(page,'To stop water entering the organelles by osmosis');
+   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite.*isotonic/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');
-   await select(page,'The material still in the first supernatant is not included in the second spin');
-   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not sedimented.*leaves that material out/is);
-   await pilot.getByRole('link',{name:/Continue: Compare enrichment/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Compare enrichment'}).waitFor();
-   const values=await pilot.locator('table tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent))));
-   assert.deepEqual(values,[[4,8],[12,8],[1,1.5]]);
-   assert.deepEqual([values[0][0]*values[1][0],values[0][1]*values[1][1]],[48,64]);
-   assert.match(await pilot.innerText(),/Each marker is compared across samples using its own validated, blank-corrected assay/is);
-   assert.match(await pilot.innerText(),/without fraction-specific inhibition; activity could still change during preparation/i);
+   await select(page,'To reduce the activity of enzymes that would break down the organelles');
+   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not digested/i);
+   await page.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-rat-transfer');
+   await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
+   await select(page,'The mitochondria, still in the supernatant, are not spun again');
+   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not yet sedimented/i);
+   await pilot.getByRole('link',{name:/Continue: Where are the mitochondria/}).press('Enter');
+   await pilot.getByRole('heading',{name:'Where are the mitochondria?'}).waitFor();
+   const values=await pilot.locator('table tbody tr').evaluateAll(rows=>rows.map(r=>Number(r.querySelector('td').textContent)));
+   assert.deepEqual(values,[12,156,20,12]);assert.equal(values.reduce((a,b)=>a+b),200);
    await verifyTableFits(page,'#fractionation-pilot .fraction-table-scroll',`Challenge ${width}`);
    await audit(page,'#fractionation-pilot',`Challenge table ${width}`);
-   await pilot.getByRole('radio',{name:'Pellet B'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/A is 12.*B is 8/is);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.getByRole('radio',{name:'Pellet A'}).check();await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/12 U mg⁻¹.*8 U mg⁻¹.*does not establish purity/is);
+   await pilot.locator('#osmosis-answer').fill('156');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+   assert.match(await pilot.locator('.osm-feedback').innerText(),/total of all fractions/i);
+   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156 ÷ 200/);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
-   await pilot.locator('.fraction-table-scroll').scrollIntoViewIfNeeded();
-   await page.screenshot({path:`/tmp/narajos-fractionation-challenge-viewport-${width}.png`});
-   await pilot.getByRole('link',{name:/Continue: Calculate recovered activity/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Calculate recovered activity'}).waitFor();
-   await pilot.locator('#osmosis-answer').fill('8');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/8 U mg⁻¹.*8 mg/is);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('64');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/64 U.*48 U/is);
-   await pilot.getByRole('link',{name:/Back: Compare enrichment/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Compare enrichment'}).waitFor();
-   assert(await pilot.getByRole('radio',{name:'Pellet A'}).isChecked());assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
-   await pilot.getByRole('link',{name:/Continue: Calculate recovered activity/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Calculate recovered activity'}).waitFor();
-   assert.equal(await pilot.locator('#osmosis-answer').inputValue(),'64');assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
-   await pilot.getByRole('link',{name:/Continue: Choose for a purpose/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Choose for a purpose'}).waitFor();
-   const draft='A for enrichment and B for recovery; activity is not proof of purity.';
+   await pilot.getByRole('link',{name:/Continue: Explain the supernatant/}).press('Enter');
+   await pilot.getByRole('heading',{name:'Explain the supernatant'}).waitFor();await pilot.locator('textarea').fill('Some mitochondria broke.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/homogenisation/i);
+   await pilot.getByRole('link',{name:/Continue: Evaluate the claim/}).press('Enter');
+   await pilot.getByRole('heading',{name:'Evaluate the claim'}).waitFor();
+   const draft='Most activity is in pellet 2, but other organelles may be there too.';
    await pilot.locator('textarea').fill(draft);
    for(const reviewed of [false,true]){
-    if(reviewed){await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/48 U.*48%.*64 U.*64%.*lysosomal marker is 1\.0 U mg⁻¹ in A and 1\.5 U mg⁻¹ in B.*released enzyme/is);}
+    if(reviewed){await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/78%.*lysosomes.*electron microscope/is);}
     await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await page.getByRole('link',{name:'Return to your Challenge question'}).press('Enter');
     assert.equal(await pilot.locator('textarea').inputValue(),draft);
     assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),reviewed?'review':null);
    }
-   await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');
-   await page.getByRole('link',{name:'Return to your Challenge question'}).waitFor();
-   await page.goBack();await pilot.getByRole('heading',{name:'Choose for a purpose'}).waitFor();
-   assert.equal(await pilot.locator('textarea').inputValue(),draft);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
-   await pilot.getByRole('link',{name:/Continue: Test the interpretation/}).press('Enter');
-   await pilot.getByRole('heading',{name:'Test the interpretation'}).waitFor();
-   await pilot.locator('textarea').fill('Compare methods and use independent markers and microscopy.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/different components may sediment together.*independent biological samples.*matched aliquots.*independent markers and microscopy.*neither alone establishes normal function/is);
+   await pilot.getByRole('link',{name:'Continue: Follow the material',exact:true}).press('Enter');
+   await pilot.getByRole('radio',{name:'The material still in the first supernatant is not included in the second spin',exact:true}).waitFor();
+   await page.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-recovery');
+   await pilot.getByRole('textbox').fill('64');
+   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+   assert.match(await pilot.locator('.osm-feedback').innerText(),/64 U/);
+   await page.reload();
+   assert.equal(await pilot.getByRole('textbox').inputValue(),'64');
    await page.goto(ip);
    assert.match(await page.locator('main').innerText(),/25–45 minutes.*simulated/is);
    assert.equal(await page.locator('details.answer').count(),10);assert.equal(await page.locator('details.answer[open]').count(),0);
@@ -126,7 +119,7 @@ try{
    for(let i=1;i<=10;i++){
     const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);
     await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);
-    const text=await review.locator('..').innerText();assert.match(text,/Check:.*Model:/s);assert.match(text,models[i-1]);await review.press('Enter');
+    const text=await review.locator('..').innerText();assert.match(text,/Mark your answer.*Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
    }
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/106 U.*14 U/is);
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');
@@ -146,10 +139,10 @@ try{
     answer:async()=>{await answer.focus();await page.keyboard.press('Space');},readAnswer:()=>answer.isChecked(),
     detours:[async()=>{
      await page.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
-     const pilot=page.locator('#fractionation-pilot');await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
+     const pilot=page.locator('#fractionation-pilot');await pilot.getByRole('heading',{name:'Why ice-cold?'}).waitFor();
      await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');
      await page.getByRole('link',{name:'Return to your Challenge question'}).press('Enter');
-     await pilot.getByRole('heading',{name:'Follow the material'}).waitFor();
+     await pilot.getByRole('heading',{name:'Why ice-cold?'}).waitFor();
      await page.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     }]
    });
@@ -173,7 +166,16 @@ try{
      const reason=page.locator('#qf input[name="b"][value="0"]');await reason.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
     }
     const feedback=await page.locator('#fb').innerText();
-    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);assert.match(feedback,/swell and may burst/i);
+    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);
+    if(correct||hash==='fract')assert.match(feedback,/swell and may burst/i);
+    else{
+     // A wrong multiple-choice answer conceals the correct option; the explanation follows a corrected attempt.
+     assert.doesNotMatch(feedback,/swell and may burst/i);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+     await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+     assert(await first.isChecked(),'Try again keeps the earlier choice');
+     const second=page.locator('#qf input[name="a"][value="0"]');await second.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
+     assert.match(await page.locator('#fb').innerText(),/swell and may burst/i);
+    }
     if(correct){
      const last=page.locator('#qf label.opt:visible').last();await last.scrollIntoViewIfNeeded();
      assert(await last.evaluate(el=>{const r=el.getBoundingClientRect(),y=Math.max(0,Math.min(innerHeight-1,r.top+r.height/2));return el.contains(document.elementFromPoint(r.left+r.width/2,y));}),`${hash}: checked choice is not covered`);
@@ -186,7 +188,7 @@ try{
  const blocked=await browser.newPage({viewport:{width:320,height:850}});
  try{
   await blocked.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError');}})});
-  await blocked.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-decision');
+  await blocked.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-pure');
   const pilot=blocked.locator('#fractionation-pilot');assert.match(await pilot.locator('.osm-storage').innerText(),/kept on this page only/i);
   await pilot.locator('textarea').fill('Draft without storage');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
   await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await blocked.getByRole('link',{name:'Return to your Challenge question'}).press('Enter');
@@ -195,7 +197,7 @@ try{
  }finally{await blocked.close();}
  const dark=await browser.newPage({viewport:{width:320,height:850},colorScheme:'dark',reducedMotion:'reduce'});
  try{
-  await dark.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-enrichment');
+  await dark.goto(app+'#challenge-a2-fract?route=challenge&task=challenge-percent');
   await audit(dark,'#fractionation-pilot','dark Challenge');
   await dark.screenshot({path:'/tmp/narajos-fractionation-challenge-dark-320.png',fullPage:true});
   await dark.goto(ip);await audit(dark,'main','dark Independent Practice');
@@ -204,7 +206,7 @@ try{
  const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  try{
   await enlarged.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
-  for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-enrichment','.fraction-table-scroll','Challenge'],[ip,'.table-scroll','Independent Practice']]){
+  for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-percent','.fraction-table-scroll','Challenge'],[ip,'.table-scroll','Independent Practice']]){
    await enlarged.goto(url);await enlarged.addStyleTag({content:'html{font-size:150%}body{font-size:24px !important}'});
    const region=enlarged.locator(selector);await region.waitFor();
    assert(parseFloat(await region.locator('table').evaluate(el=>getComputedStyle(el).fontSize))>=24,`${label}: enlarged table text`);
@@ -228,5 +230,5 @@ try{
   }
  }finally{await enlarged.close();}
  assert.deepEqual(errors,[],'no browser runtime errors');
- console.log('Fractionation evidence: calculations, controls, five Challenge tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
+ console.log('Fractionation evidence: calculations, controls, rat-liver and original protocol tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
