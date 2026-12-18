@@ -68,7 +68,9 @@ export async function checkStudentJourney(page, base, touch = false) {
 
   const labels=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await activate(labels.locator("summary"));
-  assert.equal(await labels.getByRole("button",{name:"Enlarge diagram"}).count(),0,"No enlarge button; the diagram fits the page");
+  // The labelled diagram fits the screen and has no enlarge control, so the question is answered in place.
+  assert.equal(await labels.getByRole("button",{name:/enlarge/i}).count(),0);
+  assert(await labels.locator(".dp-stage").evaluate(stage=>stage.getBoundingClientRect().right<=innerWidth+1),"Diagram fits the screen width");
   const aligned=await labels.locator(".dp-stage").evaluate(stage=>{
     const lines=[...stage.querySelectorAll("line")], markers=[...stage.querySelectorAll(".dp-marker")];
     return lines.length===markers.length && markers.every((node,i)=>{

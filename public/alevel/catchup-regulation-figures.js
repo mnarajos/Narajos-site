@@ -46,9 +46,9 @@
   },
   "a6/loop/2": {
    title:"Loop length and water conservation",
-   alt:"Two schematic loops of Henle are compared at the same drawing scale. One extends further into the medulla than the other. A longer loop can contribute to a steeper medullary gradient and greater water reabsorption, which can support survival in dry habitats.",
-   caption:"Compare how far the loops extend into the medulla. A longer loop can help establish a steeper gradient and support water conservation; the shapes are schematic and other adaptations also matter.",
-   art:`<text x="150" y="25" text-anchor="middle">Cortex</text><path d="M22 43h256" stroke="#9aabaa" stroke-width="2"/><path d="M65 65v77q0 26 25 26t25-26V65M178 65v143q0 26 25 26t25-26V65" stroke="#537a94" stroke-width="8" fill="none"/><text x="90" y="207" text-anchor="middle">Shorter loop</text><text x="203" y="258" text-anchor="middle">Longer loop</text><text x="25" y="281">Medulla ↓</text>`
+   alt:"Two schematic loops of Henle are compared at the same drawing scale. One extends further into the medulla than the other. A longer loop can contribute to a steeper medullary gradient and greater water reabsorption, which can support survival in dry habitats. Each loop is drawn as one continuous tube whose fill darkens with depth.",
+   caption:"Compare how far the loops extend into the medulla. A longer loop can help establish a steeper gradient and support water conservation; the shapes are schematic and other adaptations also matter. The fill darkens with depth to show more concentrated filtrate (schematic colour).",
+   art:`<defs><linearGradient id="lp-conc2" gradientUnits="userSpaceOnUse" x1="0" y1="65" x2="0" y2="240"><stop offset="0" stop-color="#e2f0f0"/><stop offset="1" stop-color="#8fbfd1"/></linearGradient></defs><g fill="#111"><text x="150" y="25" text-anchor="middle">Cortex</text></g><path d="M22 43h256" stroke="#9aabaa" stroke-width="2"/><path d="M65 65V142Q65 168 90 168T115 142V65M178 65V208Q178 234 203 234T228 208V65" fill="none" stroke="#4a7f8c" stroke-width="16" stroke-linejoin="round"/><path d="M65 65V142Q65 168 90 168T115 142V65M178 65V208Q178 234 203 234T228 208V65" fill="none" stroke="url(#lp-conc2)" stroke-width="10" stroke-linejoin="round"/><g fill="#111"><text x="90" y="207" text-anchor="middle">Shorter loop</text><text x="203" y="274" text-anchor="middle">Longer loop</text><text x="25" y="281">Medulla ↓</text></g>`
   }
  };
  window.ALevelRegulationFigures={render(topic,id,group){
