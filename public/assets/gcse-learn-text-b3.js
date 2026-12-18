@@ -87,7 +87,7 @@ export const gcseLearnTextB3 = {
  "b6-dna": {
   idea: "DNA carries the genetic code. A gene is a section of DNA that codes for one protein, and the genome is all of an organism's genetic material.",
   parts: [
-   ["Structure", "DNA is a polymer. It is made of two strands that form a double helix. Each strand is a chain of nucleotides. A nucleotide has a sugar, a phosphate group and one of four bases: A, C, G or T."],
+   ["Structure", "DNA is a polymer. It is made of two strands that form a double helix. Each strand is a chain of nucleotides. A nucleotide has a sugar, a phosphate group and one of four bases: A, C, G or T. The picture below is a computer model of a short piece of DNA."],
    ["The code", "A gene is a section of DNA on a chromosome. A sequence of three bases codes for one amino acid. The order of the bases decides the order of the amino acids, and this decides which protein is made. Proteins carry out many jobs in the body, such as enzymes, hormones and structural proteins."],
    ["The genome", "The genome of an organism is the entire genetic material of that organism. The Human Genome Project mapped the whole human genome. This helps scientists to search for genes linked to diseases, to understand inherited disorders and to trace the migration of people."],
    ["Higher tier: making a protein", "Proteins are made on ribosomes. Carrier molecules bring specific amino acids in the order that the gene codes for. The chain of amino acids then folds to form the protein."]
