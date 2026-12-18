@@ -15,7 +15,7 @@ The qualified follow-up comparison, sign/symptom distinction, microscope matchin
 - F171 expanded from 16 to 42 spaced-review cards, distributed **6, 15, 10, 7 and 4** across its five topic areas. Existing card IDs retain their review history. Learners can type an answer or indicate that they recalled it mentally before revealing. A blank reveal leads to another retrieval attempt.
 - Six mixed-method questions use the existing Skills Practice entry point and exam engine. Learners choose a comparison, apply a baseline percentage, take a rate from a cumulative heartbeat graph, rearrange a mean, handle a missing reading, and interpret repeatability against a checked reference. The mixed set has its own saved session and uses authored values. The existing 14 generated families retain their original structure.
 - The fixed bank now contains 561 items including rotating variants. Three are new independent transfers and six form the mixed-method activity. The 49 Build Understanding sequences, Quick Mix and 44 guided routes continue to use the existing teaching and assessment flow.
-- The [question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) now documents explicit Check answer submission, option-specific diagnosis, authored numerical error feedback, written self-review, progress classifications and accessibility checks.
+- The [question-writing standard](../HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) now documents explicit Check answer submission, option-specific diagnosis, authored numerical error feedback, written self-review, progress classifications and accessibility checks.
 
 ## Before and after
 

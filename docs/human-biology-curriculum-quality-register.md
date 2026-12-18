@@ -1,8 +1,8 @@
 # Human Biology curriculum quality register
 
-The governing source is the [October 2026 OCR Version 8 specification](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), confirmed on the [qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/). The unit tables below extend the topic-level evidence already in this register. See the [Batch 14 report](human-biology-batch-14.md), [question coverage](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md).
+The governing source is the [October 2026 OCR Version 8 specification](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), confirmed on the [qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/). The unit tables below extend the topic-level evidence already in this register. See the [Batch 14 report](archive/human-biology-batch-14.md), [question coverage](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md).
 
-[Batch 16 implementation report](human-biology-batch-16.md) and [evidence decisions](human-biology-curriculum/batch-16-audit.md) record the examined-unit review.
+[Batch 16 implementation report](archive/human-biology-batch-16.md) and [evidence decisions](human-biology-curriculum/batch-16-audit.md) record the examined-unit review.
 
 ## Statement-level register
 

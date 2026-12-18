@@ -6,7 +6,7 @@ Baseline is GitHub main at `32debbe` after [Batch 10](human-biology-batch-10.md)
 
 Each guided sequence was read in order. The audit checked the objective, prerequisite, scientific explanation, reasoning model and worked example, supported task, independent transfer, error feedback, onward links, navigation and reading demand. The existing common stage navigation is brief, but it gives accordions similar prominence, makes prerequisites easy to miss and initially offers generic links after some errors. The judgements below apply to the stated goal of the lesson. A guided lesson can be effective for its goal while covering only part of the OCR section.
 
-Curriculum reference is [Cambridge OCR Human Biology v8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). The [question writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md), [question coverage](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [quality register](human-biology-curriculum-quality-register.md) describe the linked practice and wider audit limits.
+Curriculum reference is [Cambridge OCR Human Biology v8](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf). The [question writing standard](../HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md), [question coverage](../HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [quality register](../human-biology-curriculum-quality-register.md) describe the linked practice and wider audit limits.
 
 ## Guided routes before editing
 
