@@ -60,11 +60,12 @@ jobs:
       - name: Check A-level, GCSE and KS3 skin contrast in dark and light
         run: node scripts/check-course-skins.mjs
 
-  chromium-checks:
+  chromium-checks-1:
     runs-on: ubuntu-24.04
-    # The full route suite and fresh browser installation can exceed 18 minutes.
-    # The complete cross-course suite exceeds 35 minutes on hosted runners.
-    timeout-minutes: 45
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -167,6 +168,32 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-1-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-2:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
       - name: Test replication evidence practice
@@ -206,6 +233,32 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP3 water potential simulation
         run: node scripts/check-rp3-simulation.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-2-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-3:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test RP4 membrane permeability revision
         run: |
           node scripts/check-membrane-pilot.mjs
@@ -255,6 +308,32 @@ jobs:
           node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-3-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-4:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test RP5 heart-dissection evidence
         run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation
@@ -378,7 +457,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chromium-checks-screenshots
+          name: chromium-checks-4-screenshots
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
@@ -506,16 +585,19 @@ jobs:
 
   chromium-smoke:
     if: ${{ always() }}
-    needs: [chromium-checks, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
+    needs: [chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - name: Require all Chromium jobs to succeed
         env:
-          CHECKS_RESULT: ${{ needs.chromium-checks.result }}
+          CHECKS_1: ${{ needs.chromium-checks-1.result }}
+          CHECKS_2: ${{ needs.chromium-checks-2.result }}
+          CHECKS_3: ${{ needs.chromium-checks-3.result }}
+          CHECKS_4: ${{ needs.chromium-checks-4.result }}
           INTERACTIONS_RESULT: ${{ needs.chromium-interactions.result }}
           HINTS_RESULT: ${{ needs.alevel-hint-interactions.result }}
           LESSON_SUPPORT_RESULT: ${{ needs.chromium-lesson-support.result }}
-        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success && test "$HINTS_RESULT" = success && test "$LESSON_SUPPORT_RESULT" = success
+        run: test "$CHECKS_1" = success && test "$CHECKS_2" = success && test "$CHECKS_3" = success && test "$CHECKS_4" = success && test "$INTERACTIONS_RESULT" = success && test "$HINTS_RESULT" = success && test "$LESSON_SUPPORT_RESULT" = success
 
 
   additional-browser-smoke:
