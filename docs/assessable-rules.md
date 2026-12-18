@@ -28,7 +28,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | S1 | Every scientific statement, calculation and answer is correct for the course's specification. | Owner | [Teaching content: scientific explanations](teaching-content-standards.md#scientific-explanations) |
-| S2 | Wording follows the exam board's specification, mark schemes and examiners' reports, not informal phrases a student might repeat in an exam. | Owner | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
+| S2 | Wording follows the exam board's specification, mark schemes and examiners' reports, not informal phrases a student might repeat in an exam. | Owner (a script cannot judge exam wording) | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
 | S3 | No causal step is removed to make text shorter. | Owner | [Instructional language §6](instructional-language-standard.md#6-what-not-to-do) |
 | S4 | A Challenge uses only that lesson, earlier lessons and the course's stated prior knowledge. | Owner | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
 | S5 | Simulated or invented data is labelled as simulated. | Look | [Teaching content: sufficient provision](teaching-content-standards.md#sufficient-provision-decide-by-objective-not-resource-count) |
@@ -40,7 +40,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | --- | --- | --- | --- |
 | L1 | A teaching Learn lesson opens with a Big Picture Question and returns to it at the end (practice and consolidation activities are exempt). | Look | [Big Picture Question standard](big-picture-question-standard.md) |
 | L2 | The Big Picture Question is one question, uses no term the lesson is about to teach, and is resolved by what the lesson teaches. | Owner | [Big Picture Question standard](big-picture-question-standard.md#the-seven-tests) |
-| L3 | Teaching and questions alternate: an explanation, then its question. | Look | [Instructional language §3](instructional-language-standard.md#lesson-structure) |
+| L3 | Teaching and questions alternate: an explanation, then its question. | Script (Key Stage 3 and Years 9 to 11, teaching and labelled questions alternate): `check-ks3-language.mjs`, `check-senior-language.mjs`; Look elsewhere | [Instructional language §3](instructional-language-standard.md#lesson-structure) |
 | L4 | A question, hint or diagram exercise does not test a term or idea the lesson has not taught. | Owner | [Instructional language §3](instructional-language-standard.md#lesson-structure) |
 | L5 | A worked example uses a different case or values from the question it prepares for, so the answer is not on the page. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
 | L6 | In Learn, nothing a learner needs is hidden in a closed fold-out; only Hint, the answer or working, and term definitions start closed. | Look | [Learning and UI: Years 9 to 11 Learn page](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026) |
@@ -69,7 +69,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
-| U1 | Controls use the shared names with their shared meanings in every course: Check, Hint, Show answer (never "Help"), Show an example, Review answer, Reteach, Try again, Back, Continue. | Look | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
+| U1 | Controls use the shared names with their shared meanings in every course: Check, Hint, Show answer (never "Help"), Show an example, Review answer, Reteach, Try again, Back, Continue. | Script (Key Stage 3 control names; Years 9 to 11 questions each have Check, Hint, Show answer and Reteach): `check-ks3-language.mjs`, `check-senior-language.mjs`; Look elsewhere | [Learning and UI: control table](learning-and-ui-standards.md#teaching-and-questions) |
 | U2 | In Revise, Hint becomes available 10 seconds after the question appears, greyed out until then, with no countdown shown; on a Learn lesson page Hint is available straight away. | Script (A-level Revise, real 10-second wait and no visible timer): `check-alevel-revise-controls.mjs`; Look in other courses | Same table |
 | U3 | Show answer becomes available 10 seconds after Hint is opened; in Revise and Challenge a multiple-choice question also needs two wrong attempts. | Script (A-level Revise): `check-alevel-revise-controls.mjs`; Look in other courses | Same table |
 | U4 | Reteach is available from the start, without a wrong answer first, and returns to the same question with the response kept. | Script (GCSE Revise, Reteach on the question and return to the same question): `check-gcse-lesson-reteach.mjs`; Look in other courses | Same table |
@@ -78,11 +78,11 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | U7 | Praise after a checked correct answer comes from the shared feedback component, with no "correct with support" wording. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
 | U8 | "Question n of N" appears only where questions are shown one at a time, never on questions spread down a page. | Look | [Course skin standard: skeleton](course-skin-standard.md#the-skeleton-identical-in-every-course) |
 | U9 | Each course uses its own skin (colours, corners, heading font) and no page restyles it locally. | Look; Script confirms only that no text is lost in light or dark: `check-course-skins.mjs`, `check-human-biology-skin.mjs` | [Course skin standard](course-skin-standard.md) |
-| U10 | Text and buttons reach 4.5:1 contrast in light and dark. | Script (automated contrast test on a sample of pages in light and dark, before and after Check, Hint, Reteach and Show answer): `check-course-skins.mjs`, `check-human-biology-skin.mjs` | [Course skin standard: dark skins](course-skin-standard.md#dark-skins) |
+| U10 | Text and buttons reach 4.5:1 contrast in light and dark. | Script (automated contrast test on a sample of pages in light and dark, before and after Check, Hint, Reteach and Show answer, and on 91 pages in device dark mode): `check-course-skins.mjs`, `check-human-biology-skin.mjs`, `check-dark-mode.mjs` | [Course skin standard: dark skins](course-skin-standard.md#dark-skins) |
 | U11 | After a Learn stylesheet colour changes, the generated dark stylesheet is rebuilt. | Script (regenerates the stylesheet and compares): `check-course-skins.mjs` | [Course skin standard](course-skin-standard.md) |
 | U12 | The page does not scroll sideways at 320 px; a wide table or diagram scrolls inside its own area. | Script: most page checks; Look | [Learning and UI: progress, simulations and accessibility](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
 | U13 | Every control works by keyboard, shows a visible focus outline and is at least 44 px to touch. | Script (representative pages and touch journeys): `check-visual.mjs`; Look | [Visual conventions](visual-conventions.md) |
-| U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Look | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
+| U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Look (the Key Stage 3 script checks labels and layout, not sentence length) | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
 | U15 | The key idea is one line beginning "Key idea:", and bold underlined key points are used only a few times a lesson. | Look | [Learning and UI: key idea and key points](learning-and-ui-standards.md#key-idea-and-key-points-decided-16-december-2026) |
 
 ## Navigation and saved work (NAV-01)
@@ -126,7 +126,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 
 - It covers the nine core standards. Course plans, the Human Biology question-writing standard and the Keystone privacy guidance are not summarised here and still apply.
 - The "Script" entries were confirmed on 18 December 2026 by opening each named script. Each entry now says what the script covers; anything it does not cover is marked Look.
-- Three scripts exist but are **not run automatically** on pull requests, so they are not listed as evidence above: `check-senior-language.mjs` (Years 9 to 11 lesson layout and controls), `check-ks3-language.mjs` (Key Stage 3 lesson layout and labels) and `check-dark-mode.mjs` (contrast in device dark mode). They can be run by hand.
+- `check-senior-language.mjs`, `check-ks3-language.mjs` and `check-dark-mode.mjs` have run on every pull request since 18 December 2026 (owner decision); before that they existed but were not run.
 - No script checks label colour, label lines or overlapping text on diagrams in general; `check-diagram-clarity.mjs` tests particular diagram activities for keyboard use and accessibility.
 - Some standards were read more closely than others when this list was written. The visual conventions, diagram standard, course skin standard and Big Picture Question standard were skimmed, so a rule may be missing or slightly off there.
 
