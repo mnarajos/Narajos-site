@@ -906,3 +906,33 @@ modelLayout("glucose-control", {
     "A person with Type 1 diabetes eats a meal and their blood glucose rises.",
     "Their pancreas produces too little insulin, so less glucose is taken up by cells and less is converted to glycogen.",
     "The blood glucose stays high, so the person may need an insulin injection."]}});
+modelLayout("decay-half-life", {
+  together: "Halve the activity once for each half-life. Count how many halvings take the activity from its starting value to its final value. The time taken divided by the number of half-lives is the half-life.",
+  worked: {title: "Find a half-life from two readings", lines: [
+    "A source falls from 80 Bq to 20 Bq in 6 hours.",
+    "80 → 40 → 20 is two halvings, so two half-lives have passed.",
+    "The half-life is 6 hours ÷ 2 = 3 hours."]}});
+modelLayout("reaction-profiles", {
+  together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
+  worked: {title: "Classify a reaction from its profile", lines: [
+    "A profile starts at 40, rises to a peak at 65 and ends at 10.",
+    "The products (10) are lower than the reactants (40), so energy is transferred to the surroundings. The reaction is exothermic.",
+    "The activation energy is 65 − 40 = 25 units."]}});
+modelLayout("reflex-response", {
+  together: "A reflex arc follows the same order every time: receptor, sensory neurone, relay neurone in the central nervous system, motor neurone, effector. The sensory neurone carries the impulse into the central nervous system and the motor neurone carries it out to the effector.",
+  worked: {title: "Trace a reflex", lines: [
+    "A bare foot steps on a sharp pin. Receptors in the skin detect the stimulus.",
+    "A sensory neurone carries the impulse to the spinal cord, where a relay neurone passes it on to a motor neurone.",
+    "The motor neurone carries the impulse to a muscle in the leg, the effector, which contracts and pulls the foot away."]}});
+modelLayout("food-web-change", {
+  together: "Species richness is the number of different species in a community, not the total number of organisms. To compare communities, count the different species in each.",
+  worked: {title: "Compare two sites", lines: [
+    "Site A has 30 snails, all one species. Site B has 8 snails, 6 worms and 5 beetles, which is three species.",
+    "Site A has one species. Site B has three species.",
+    "Site B has the greater species richness, even though Site A has more individuals."]}});
+modelLayout("carbon-cycling", {
+  together: "Photosynthesis removes carbon dioxide from the air. Respiration by plants, animals and decomposers returns it, and combustion releases it from fuels. A change in the number of plants changes how much carbon dioxide is removed.",
+  worked: {title: "Follow the carbon through a rabbit", lines: [
+    "Grass takes in carbon dioxide by photosynthesis, so carbon becomes part of glucose and other substances in the grass.",
+    "A rabbit eats the grass, so carbon compounds pass into the rabbit.",
+    "The rabbit respires and releases carbon dioxide into the air. When it dies, decomposers also release carbon dioxide by respiration."]}});
