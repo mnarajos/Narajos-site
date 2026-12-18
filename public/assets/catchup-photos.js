@@ -74,6 +74,8 @@ const photos = {
   "dna-double-helix-model": ["DNA double helix", "Peter Artymiuk", "by/4.0", 640, 495,
     "A computer model of a short piece of DNA lying sideways on a black background, made of many round balls packed tightly together in white, red, blue and purple. The two strands twist around each other along the length of the model.",
     {url: "https://wellcomecollection.org/works/xqjw3c8q", label: "DNA double helix, Wellcome Collection"}],
+  "bunsen-burning-paper": ["", "", "own", 800, 450,
+    "A hand holds a purple paper towel in a tall orange-yellow Bunsen burner flame. The paper is catching fire and flames are rising above it. The metal barrel of the burner and its orange gas tube stand on a blue-grey bench."],
   "blood-film-neutrophil": ["Blood-neutrophil1.jpg", "Echinaceapallida", "by-sa/4.0", 300, 300,
     "A stained blood film. A large pale cell in the middle has a purple nucleus split into four lobes. Paler pink red blood cells, with lighter centres, surround it and have no purple nucleus."],
   "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,
