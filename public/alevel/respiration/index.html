@@ -94,6 +94,9 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
 .fig td.n{text-align:right;font-variant-numeric:tabular-nums}
 .f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.syringe-diagram .f-sm{font-size:15px}
+.syringe-diagram .a-cap,.syringe-diagram .a-bore{stroke-linecap:butt}
+.syringe-leader{stroke:color-mix(in srgb,var(--focus) 45%,var(--ink));stroke-width:1.5}
 .f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
 .f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
 .f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
@@ -671,12 +674,12 @@ const DIAG={
   return`<svg viewBox="0 0 350 240" role="img" aria-label="A boiling tube with woodlice on gauze above chemical X, closed with a bung. A capillary tube with a scale and a drop of coloured liquid leads from the bung, with a syringe on a side arm.">${g}</svg>`;},
  syringe:(air=false)=>{let g=`<rect class="a-water" x="10" y="120" width="150" height="104" rx="8"/><path class="a-glass" d="M62 54 V96 L26 196 Q24 206 34 206 H136 Q146 206 144 196 L108 96 V54"/>`;
   g+=`<path class="a-susp" d="M36 168 H134 L142 194 Q144 204 134 204 H36 Q26 204 28 194 Z"/>`+(air?"":`<path class="a-oil" d="M40 160 H130 L134 168 H36 Z"/>`);
-  g+=`<rect class="a-bung" x="56" y="44" width="58" height="14" rx="3"/><path class="a-cap" d="M85 44 V24 H190"/><path class="a-bore" d="M85 44 V24 H190"/>`;
-  g+=`<rect class="a-glass" x="190" y="14" width="120" height="20" rx="3"/><rect class="a-plunger" x="232" y="16" width="78" height="16"/><line class="f-ink" x1="310" y1="24" x2="340" y2="24"/><rect class="a-bung" x="338" y="14" width="6" height="20"/>`;
+  g+=`<rect class="a-bung" x="56" y="44" width="58" height="14" rx="3"/>`;
+  g+=`<rect class="a-glass" x="190" y="14" width="120" height="20" rx="3"/><path class="a-cap" d="M85 74 V24 H193"/><path class="a-bore" d="M85 74 V24 H193"/><rect class="a-plunger" x="232" y="16" width="78" height="16"/><line class="f-ink" x1="310" y1="24" x2="340" y2="24"/><rect class="a-bung" x="338" y="14" width="6" height="20"/>`;
   for(let i=0;i<=10;i++)g+=`<line class="f-thin" x1="${194+i*11}" y1="34" x2="${194+i*11}" y2="${i%5?39:43}"/>`;
-  g+=`<text class="f-sm" x="196" y="62">gas syringe (cm³)</text><line class="f-thin" x1="140" y1="186" x2="178" y2="176"/>`+(air?`<text class="f-sm" x="182" y="164">living yeast in</text><text class="f-sm" x="182" y="186">glucose solution</text>`:`<text class="f-sm" x="182" y="164">living yeast added</text><text class="f-sm" x="182" y="186">after glucose was</text><text class="f-sm" x="182" y="208">boiled and cooled</text>`);
-  g+=air?`<text class="f-sm" x="182" y="96">air above mixture</text><text class="f-sm" x="182" y="140">no oil layer</text><line class="f-thin" x1="108" y1="110" x2="178" y2="106"/>`:`<line class="f-thin" x1="132" y1="163" x2="178" y2="140"/><text class="f-sm" x="182" y="140">oil layer</text><text class="f-sm" x="182" y="96">air above replaced</text><text class="f-sm" x="182" y="118">with nitrogen</text><line class="f-thin" x1="108" y1="110" x2="178" y2="106"/>`;
-  return`<svg viewBox="0 0 350 230" role="img" aria-label="${air?"A conical flask containing living yeast in glucose solution, with air above and no oil layer.":"A conical flask containing living yeast added after the glucose solution was boiled and cooled, under a layer of oil, with nitrogen above."} The flask is in a water bath and a delivery tube leads to a gas syringe with a scale in cubic centimetres.">${g.replace(/class="f-sm"/g,'class="f-sm" style="font-size:15px"')}</svg>`;},
+  g+=`<text class="f-sm" x="196" y="62">gas syringe (cm³)</text><line class="syringe-leader" x1="119" y1="186" x2="178" y2="176"/>`+(air?`<text class="f-sm" x="182" y="164">living yeast in</text><text class="f-sm" x="182" y="186">glucose solution</text>`:`<text class="f-sm" x="182" y="164">living yeast added</text><text class="f-sm" x="182" y="186">after glucose was</text><text class="f-sm" x="182" y="208">boiled and cooled</text>`);
+  g+=air?`<text class="f-sm" x="182" y="111">air above mixture</text><text class="f-sm" x="182" y="140">no oil layer</text><line class="syringe-leader" x1="92" y1="110" x2="178" y2="106"/>`:`<line class="syringe-leader" x1="115" y1="164" x2="178" y2="140"/><text class="f-sm" x="182" y="140">oil layer</text><text class="f-sm" x="182" y="96">air above replaced</text><text class="f-sm" x="182" y="118">with nitrogen</text><line class="syringe-leader" x1="92" y1="110" x2="178" y2="106"/>`;
+  return`<svg class="syringe-diagram" viewBox="0 0 350 230" role="img" aria-label="${air?"A conical flask containing living yeast in glucose solution, with air above and no oil layer.":"A conical flask containing living yeast added after the glucose solution was boiled and cooled, under a layer of oil, with nitrogen above."} The flask is in a water bath and a delivery tube leads to a gas syringe with a scale in cubic centimetres.">${g}</svg>`;},
  btb:()=>{let g=`<path d="M48 70 V170 A14 14 0 0 0 76 170 V70 Z" fill="rgb(58,120,190)"/><path class="a-tube" d="${tubePath(62,30,186,16)}"/>`;
   const C=[[42,92,190],[60,140,130],[150,175,60],[214,196,40]];C.forEach((c,i)=>g+=`<rect x="${130+i*48}" y="80" width="46" height="30" fill="rgb(${c})" stroke="currentColor" stroke-opacity=".3"/>`);
   g+=`<text class="f-sm" x="130" y="128">pH 7.6+</text><text class="f-sm" x="274" y="128" text-anchor="middle">pH 6.0 and below</text><text class="f-sm" x="130" y="70">bromothymol blue colour chart</text>`;
