@@ -177,6 +177,25 @@ another assignment. Learner timing and further transfer needs remain open.
 | Energy transfers · 3.5.1–3.5.2 | `#energy-practice` has independent written questions spanning photosynthetic evidence, respiration rates, pigment identification and comparing chemiosmosis. The browser suite verified paper self-review, reflow and accessible task interaction at 320/1280 CSS pixels. Keep this alongside the practical routes. |
 | Inheritance · 3.7.1 | The existing genetic-crosses assignment's 19 steps passed at 375/1280 CSS pixels, including symbolic and written review, support, alternate teaching entrances and return with drafts. It covers progressive crosses and linked application without requiring another general inheritance assignment. |
 
+## Learn development · Topics 1, 4, 5 and 6
+
+The AQA schemes of work group teaching by learning outcome and offer suggested
+contact time. The learner-facing sequence uses a new page when the required
+reasoning changes substantially. Existing Revise, Challenge and workbook
+addresses remain in place. [AS scheme of work](https://cdn.sanity.io/files/p28bar15/green/d6b61fa0bfba2893c7a18e86c9925f6724ef08d3.docx) · [Year 2 scheme of work](https://cdn.sanity.io/files/p28bar15/green/fbe98de2e867ab3d5d2ce5a8aebb3910fd37e4ca.docx)
+
+| Scope | Learn decision |
+| --- | --- |
+| 1 · §3.1.7–3.1.8 | Extend `#catchup-a1-water` as five steps. The AS scheme distinguishes two short blocks. Preserve that distinction within the page by teaching three water-property stages and two ion stages. Follow water's properties into a fresh evaporation explanation and use the sodium example to bridge to ileum co-transport. |
+| 4 · §3.4.7 | Extend `#catchup-a4-investdiv` in four steps. Start with phenotype and environment, model comparison of corresponding sequences, then ask students to qualify evidence from one region. Link the separate sampling and standard deviation lesson for quantitative variation. |
+| 5 · §3.5.2 | Extend `#catchup-a5-glycolysis` in four steps. Keep glycolysis separate from anaerobic pathways and mitochondrial stages. Teach ATP investment, oxidation, gross and net ATP, and the need to regenerate NAD. |
+| 6 · §3.6.4.1 | Extend `#catchup-a6-homeo` in four steps. The scheme distinguishes why conditions must stay within limits and how negative feedback maintains them. Teach both on the same page before the existing blood glucose and water balance lessons. Compare correction in both directions and distinguish amplification. |
+
+The opening questions use the cases the learner later explains: sweating
+and temperature, phenotypic variation, ATP investment and opposite responses
+to heat and cold. Broader coverage in these four topics remains to be audited
+at individual teaching-objective level.
+
 ## Topics 1–8 resumption · 17 December 2026
 
 Baseline `9ba5eaa3`. The new programme includes Topic 8 and supersedes the
