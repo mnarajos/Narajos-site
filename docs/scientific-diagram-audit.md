@@ -4001,3 +4001,26 @@ All 197 figures in topics 4 to 6 were compared with standard reference images; t
 - **Nephron:** the collecting duct is now a separate duct joined by the distal tubule, and every label line touches its part.
 
 Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as a block.
+
+### Teacher review of the topic 4 to 6 redraws (18 Dec 2026)
+
+- **Transfer RNA:** the anticodon bases are now vertical.
+- **Antibody:** split into two figures.
+  - *Antibody structure* labels the heavy and light chains, the disulfide bridges (between the heavy chains and between each light and heavy chain), the variable and constant regions, and the antigen-binding sites.
+  - *Antibodies bind antigens* shows rod-shaped bacteria with antigens on their surfaces; each binding site holds one antigen.
+- **Enzyme–substrate complex:**
+  - Removed from the Paper 1 wording page.
+  - The topic 1 figure is redrawn as the standard "Pac-Man" lock-and-key model.
+- **Chloroplast:** the electron arrow leaving the granum was removed, because electrons pass along carriers in the thylakoid membrane rather than into the stroma.
+- **Mitochondrion:** more cristae, with deeper infoldings.
+- **SAN and AVN:** now a textbook front section of the heart.
+  - Muscular walls, with a thicker left ventricle wall.
+  - Blue right chambers and red left chambers, with atrioventricular valves.
+  - Vena cava and aorta.
+  - SAN in the right atrial wall and AVN at the base of the septum.
+  - Bundle of His down the septum and Purkyne fibres up the ventricle walls.
+- **Nephron:**
+  - Bowman's capsule is now a cup open to the arterioles.
+  - The glomerulus is a knot of capillary loops, with a wider afferent and a narrower efferent arteriole.
+  - The tubule is thicker, and the collecting duct much thicker.
+- **Diabetes treatment:** redrawn with recognisable pictures: a pancreas, an insulin pen, a plate of food, a trainer and tablets, each with a plain label.
