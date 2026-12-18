@@ -21,7 +21,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | DNA replication (`replication`) | 5 | Mapped; placement and relevance need review | No |
 | ATP (`atp`) | 4 | No shared figure mapped | No |
 | Water and inorganic ions (`water`) | 4 | No shared figure mapped | No |
-| Exam traps: Topic 1 (`traps1`) | 5 | No shared figure mapped | No |
+| Common exam traps in Topic 1 (`traps1`) | 5 | No shared figure mapped | No |
 | Unfamiliar contexts: biological molecules (`ctx1`) | 6 | No shared figure mapped | No |
 | Read the passage: lactose intolerance (`pass1`) | 3 | No shared figure mapped | No |
 | Read the passage 2: spider silk (`pass1b`) | 3 | No shared figure mapped | No |
@@ -45,7 +45,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | B lymphocytes and antibodies (`humoral`) | 5 | No shared figure mapped | No |
 | Vaccines and immunity (`vaccines`) | 5 | Mapped; placement and relevance need review | No |
 | HIV and monoclonal antibodies (`hiv`) | 6 | No shared figure mapped | No |
-| Exam traps: Topic 2 (`traps2`) | 6 | No shared figure mapped | No |
+| Common exam traps in Topic 2 (`traps2`) | 6 | No shared figure mapped | No |
 | Unfamiliar contexts: cells (`ctx2`) | 5 | No shared figure mapped | No |
 | Read the passage: cholera and oral rehydration (`pass2`) | 3 | No shared figure mapped | No |
 | Read the passage 2: phage therapy (`pass2b`) | 3 | No shared figure mapped | No |
@@ -73,7 +73,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | Cardiovascular disease: risk factors and data (`cvd`) | 4 | No shared figure mapped | No |
 | Xylem and the cohesion-tension theory (`xylem`) | 4 | No shared figure mapped | No |
 | Phloem and the mass flow hypothesis (`phloem`) | 4 | No shared figure mapped | No |
-| Exam traps: Topic 3 (`traps3`) | 6 | No shared figure mapped | No |
+| Common exam traps in Topic 3 (`traps3`) | 6 | No shared figure mapped | No |
 | Unfamiliar contexts: exchange and transport (`ctx3`) | 5 | No shared figure mapped | No |
 | Read the passage: geese over the Himalayas (`pass3`) | 3 | No shared figure mapped | No |
 | Read the passage 2: aphids and phloem (`pass3b`) | 3 | No shared figure mapped | No |
@@ -100,7 +100,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | Biodiversity and the index of diversity (`biodiv`) | 4 | No shared figure mapped | No |
 | Investigating genetic diversity (`investdiv`) | 3 | No shared figure mapped | No |
 | Variation within a species: sampling and standard deviation (`sampling`) | 3 | No shared figure mapped | No |
-| Exam traps: Topic 4 (`traps4`) | 7 | No shared figure mapped | No |
+| Common exam traps in Topic 4 (`traps4`) | 7 | No shared figure mapped | No |
 | Linking ideas across Paper 1 (`linkp1`) | 4 | No shared figure mapped | No |
 | Exam wording: Paper 1 (`wordp1`) | 4 | No shared figure mapped | No |
 | Unfamiliar contexts: genetic information and variation (`ctx4`) | 5 | No shared figure mapped | No |
@@ -129,7 +129,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | The nitrogen cycle (`nitrogen`) | 5 | No shared figure mapped | No |
 | The phosphorus cycle and mycorrhizae (`phosphorus`) | 4 | No shared figure mapped | No |
 | Fertilisers, leaching, and eutrophication (`fertil`) | 4 | No shared figure mapped | No |
-| Exam traps: Topic 5 (`traps5`) | 7 | No shared figure mapped | No |
+| Common exam traps in Topic 5 (`traps5`) | 7 | No shared figure mapped | No |
 | Unfamiliar contexts: energy transfers (`ctx5`) | 5 | No shared figure mapped | No |
 | Read the passage: less ATP, more oxygen (`pass5`) | 3 | No shared figure mapped | No |
 | Read the passage 2: coral bleaching (`pass5b`) | 3 | No shared figure mapped | No |
@@ -162,7 +162,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | The nephron: ultrafiltration and selective reabsorption (`kidney`) | 4 | No shared figure mapped | No |
 | The loop of Henle and the collecting duct (`loop`) | 5 | No shared figure mapped | No |
 | ADH and the control of blood water potential (`adh`) | 4 | No shared figure mapped | No |
-| Exam traps: Topic 6 (`traps6`) | 7 | No shared figure mapped | No |
+| Common exam traps in Topic 6 (`traps6`) | 7 | No shared figure mapped | No |
 | Unfamiliar contexts: responding to change (`ctx6`) | 5 | No shared figure mapped | No |
 | Read the passage: botulinum toxin (`pass6`) | 3 | No shared figure mapped | No |
 | Read the passage 2: the Venus flytrap (`pass6b`) | 3 | No shared figure mapped | No |
@@ -187,7 +187,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | Mark–release–recapture (`mrrc`) | 5 | No shared figure mapped | No |
 | Succession (`succession`) | 5 | No shared figure mapped | No |
 | Conservation (`conserve`) | 5 | No shared figure mapped | No |
-| Exam traps: Topic 7 (`traps7`) | 7 | No shared figure mapped | No |
+| Common exam traps in Topic 7 (`traps7`) | 7 | No shared figure mapped | No |
 | Unfamiliar contexts: genetics, populations, and ecosystems (`ctx7`) | 5 | No shared figure mapped | No |
 | Read the passage: red and grey squirrels (`pass7`) | 3 | No shared figure mapped | No |
 | Read the passage 2: rabbits and myxomatosis (`pass7b`) | 3 | No shared figure mapped | No |
@@ -208,7 +208,7 @@ Counts list concept entries on the catch-up index, including synoptic and passag
 | Vectors and in vivo cloning (`invivo`) | 5 | No shared figure mapped | No |
 | DNA probes and genetic screening (`probes`) | 4 | No shared figure mapped | No |
 | Genetic fingerprinting (`fingerprint`) | 5 | No shared figure mapped | No |
-| Exam traps: Topic 8 (`traps8`) | 5 | No shared figure mapped | No |
+| Common exam traps in Topic 8 (`traps8`) | 5 | No shared figure mapped | No |
 | Linking ideas across Paper 2 (`linkp2`) | 4 | No shared figure mapped | No |
 | Exam wording: Paper 2 (`wordp2`) | 4 | No shared figure mapped | No |
 | Unfamiliar contexts: control of gene expression (`ctx8`) | 5 | No shared figure mapped | No |

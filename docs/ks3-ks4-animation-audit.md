@@ -27,6 +27,9 @@ Thirteen slow, looping MP4 animations (800 px wide, 15 to 33 seconds each) were 
 | Year 10 Current in series and parallel | Third teaching step (compare potential difference) | Parallel and series potential difference diagrams | `circuit-series` | **Added** above the still. |
 | Year 11 Greenhouse gases (`topic=greenhouse&year=11`) | Opening of the lesson notes | Two-row table of energy transfers | `greenhouse-compare` | **Added.** It answers the lesson's opening question: why is Earth warmer than with no greenhouse effect? |
 | Year 11 Greenhouse gases | First teaching step (distinguish the radiation) | Radiation and greenhouse gases diagram | `greenhouse-steps` | **Replaced.** The animation follows the same sequence in six steps that use the AQA wording. |
+| Year 9 Ionic compounds (`topic=ionic-conduction`) | Second teaching step (why a solid does not conduct) | Solid and molten salt comparison | `ionic-solid` | **Replaced** in this step (16 December 2026). The ions vibrate about fixed positions between two electrodes. The first step and the worked example keep the still comparison, with the negative electrode on the left as in the site's electrolysis figures. |
+| Year 9 Ionic compounds | Third teaching step (why a molten salt conducts) | None | `ionic-molten` | **Added.** The ions move freely, with a net flow of each kind to the opposite electrode. |
+| Year 9 Melting molecular substances (`topic=molecular-melting`) | Second teaching step (what happens when it melts) | Ice and liquid water figure | `ice-melting` | **Replaced** in this step. Ice is two hexagonal rings that vibrate, are heated, melt and refreeze. Covalent bonds stay in each molecule. The first step and the worked example keep the still figure. |
 
 The GCSE Learn routes for Osmosis, Active transport, lungs and gas exchange, and series and parallel circuits open the Year 9 and Year 10 lessons above, so the animations reach GCSE learners through those lessons.
 
@@ -84,6 +87,8 @@ Still to build (each would sit beside its static diagram): carrier protein, simp
 - Changed: `public/assets/ks3-catalogue.js` (the two KS3 placements), `public/assets/school-catchup-lesson.js` (loads the placements), `public/gcse/index.html` (loads the player and holds `GCSE_LEARN_ANIMATIONS`), the heads of `public/ks3/lesson/index.html` and `public/science-catch-up/lesson/index.html`, `scripts/browser-test-site.mjs` (serves `.mp4`) and `.github/workflows/browser-smoke.yml` (runs the new check).
 
 ## Adding another animation
+
+The three particle animations (`ionic-solid`, `ionic-molten`, `ice-melting`) are drawn by `scripts/make-particle-animations.py` (needs cairocffi, scipy and ffmpeg). Run it to regenerate them.
 
 1. Put `name.mp4` and `name-poster.png` in `public/assets/animations/`.
 2. Add its width, height, title, caption and description to the `animations` object in `lesson-animation.js`.

@@ -14,6 +14,8 @@ function T(anchor,statement,cue,foundation,diagnostic,challenge){
  var id="p-"+anchor,stages=["foundation","diagnostic","challenge"],levels=["warmup","core","stretch"],newIds=[];
  [foundation,diagnostic,challenge].forEach(function(q,i){
   Object.assign(q,{id:id+"-"+stages[i],unit:a.unit,area:a.area,section:a.section,point:id,stage:stages[i],level:levels[i],objective:statement,misconception:diagnostic.explain,hintCue:cue});
+  // These final sequence tasks are ordinary application; keep their stage and IDs.
+  if(i===2&&["cell-protein-route","f171-monitoring-repeats"].includes(anchor)){q.level="apply";q.catchup=a.section;}
   if(i===0){q.warmup=true;q.onRamp=true;}
   db.questions.push(q);byId[q.id]=q;newIds.push(q.id);
  });

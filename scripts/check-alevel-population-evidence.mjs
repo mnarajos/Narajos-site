@@ -23,7 +23,7 @@ try {
         await review.locator('summary').focus();
         await page.keyboard.press('Enter');
         assert.notEqual(await review.getAttribute('open'),null);
-        assert.ok(await review.locator('div').isVisible());
+        assert.ok(await review.locator('div').first().isVisible());
         await page.keyboard.press('Enter');
         assert.equal(await review.getAttribute('open'),null);
       }
@@ -45,49 +45,46 @@ try {
     await page.goto(course + '#topic-a7');
     assert.equal(await page.locator('a[href="#challenge-a7-varsel"]').count(), 1);
     assert.equal(await page.locator('a[href="#challenge-a7-speciation"]').count(), 1);
+    // Each lesson has its own Challenge: choice first, mixed formats, no later content in selection.
+    const sets=await page.evaluate(()=>Object.fromEntries(Object.entries(window.ALevelPopulationEvidence.sets).map(([c,t])=>[c,Object.values(t).map(x=>({title:x.title,kind:x.kind,text:[x.title,x.intro,x.prompt,(x.choices||[]).map(y=>y[1]).join(' '),x.model].join(' ')}))])));
+    for(const [c,t] of Object.entries(sets)){assert(t.length>=7,c);assert.equal(t[0].kind,'choice',c);assert(t.some(x=>x.kind==='number')&&t.some(x=>x.kind==='written'),c);}
+    assert(sets.varsel.every(x=>!/gene flow|drift|speciation|allopatric|sympatric|isolat/i.test(x.text)),'selection Challenge uses no speciation content');
     for (const concept of ['varsel','speciation']) {
+      const first=sets[concept][0].title, second=sets[concept][1].title, ids=await page.evaluate(c=>Object.keys(window.ALevelPopulationEvidence.sets[c]),concept);
       await page.goto(course + '#challenge-a7-' + concept);
       await page.getByRole('heading',{name:'Population evidence',exact:true}).waitFor();
       assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).getAttribute('aria-current'),'page');
       const pilot=page.locator('#population-evidence-pilot');
-      await pilot.getByRole('heading',{name:'Read the evidence'}).waitFor();
-      const answer=pilot.getByLabel(/Calculate the change in frequency/);
-      await answer.fill('The frequencies differ; selection and drift are both possible.');
+      await pilot.getByRole('heading',{name:first}).waitFor();
+      assert.equal(await pilot.locator('.osm-eyebrow').innerText(),`Challenge · 1 of ${sets[concept].length}`);
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
       assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
-      assert.match(await pilot.locator('.osm-hints').innerText(),/0.10/);
+      await pilot.getByRole('button',{name:/Show answer/}).waitFor();
+      await pilot.getByText('Reteach',{exact:true}).first().press('Enter');
+      assert.match(await pilot.locator('.osm-teaching').innerText(),concept==='varsel'?/differential survival/i:/gene flow/i);
+      const numberTask=concept==='varsel'?['vs-hw','0.78']:['sp-drift','0.25'];
+      await page.goto(course + `#challenge-a7-${concept}?task=${numberTask[0]}`);
+      await pilot.locator('#osmosis-answer').fill(numberTask[1]);
+      await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+      assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
+      if(await pilot.locator('.osm-table-wrap').count())assert(await pilot.locator('.osm-table-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'table fits');
+      const written=concept==='varsel'?'vs-explain':'sp-explain';
+      await page.goto(course + `#challenge-a7-${concept}?task=${written}`);
+      await pilot.getByRole('textbox').fill('Mutation and selection change allele frequencies.');
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
-      await pilot.getByText('Reteach',{exact:true}).first().press('Enter');
-      assert.match(await pilot.locator('.osm-teaching').innerText(),/drift is chance/i);
-      await pilot.getByRole('link',{name:/Continue: Evaluate a claim/}).press('Enter');
-      await pilot.getByRole('heading',{name:'Evaluate a claim'}).waitFor();
-      await pilot.getByText('Reteach',{exact:true}).first().press('Enter');
-      assert.match(await pilot.locator('.osm-teaching').innerText(),/sampling.*migration/is);
-      await pilot.getByLabel(/student concludes/).fill('Sampling variation and migration may contribute.');
-      await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-      await pilot.getByRole('link',{name:/Continue: Choose evidence/}).press('Enter');
-      await pilot.getByRole('heading',{name:'Choose evidence'}).waitFor();
-      await pilot.getByText('Reteach',{exact:true}).first().press('Enter');
-      assert.match(await pilot.locator('.osm-teaching').innerText(),/independent replicates/i);
-      await pilot.getByRole('link',{name:/Back: Evaluate a claim/}).press('Enter');
-      assert.match(await pilot.getByLabel(/student concludes/).inputValue(),/migration/);
-      await pilot.getByRole('link',{name:/Back: Read the evidence/}).press('Enter');
-      assert.match(await answer.inputValue(),/selection and drift/);
-      assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
+      assert.equal(await pilot.locator('.osm-feedback .osm-criteria li').count(),4,'mark points listed');
       await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');
       await page.getByRole('link',{name:/Return to your question/}).first().press('Enter');
-      await pilot.getByRole('heading',{name:'Read the evidence'}).waitFor();
-      assert.match(await answer.inputValue(),/selection and drift/);
-      assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
+      await pilot.getByRole('heading',{name:sets[concept][ids.indexOf(written)].title}).waitFor();
+      assert.match(await pilot.getByRole('textbox').inputValue(),/allele frequencies/,'draft survives the Learn round trip');
       if (concept === 'varsel') {
         await page.addScriptTag({content:axe.source});
         const violations = await page.evaluate(async()=> (await window.axe.run('#population-evidence-pilot',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id));
         assert.deepEqual(violations,[]);
+        await page.screenshot({path:`/tmp/population-integrated-${width}.png`,fullPage:true});
       }
-      if (concept === 'varsel') await page.screenshot({path:`/tmp/population-integrated-${width}.png`,fullPage:true});
       await page.goto(course + '#topic-a7');
       await page.evaluate(()=>sessionStorage.clear());
       await page.reload();
@@ -99,13 +96,9 @@ try {
         detours:[async()=>{
           await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).click();
           await page.getByRole('heading',{name:'Population evidence',exact:true}).waitFor();
-          await pilot.getByLabel(/Calculate the change in frequency/).fill('Population evidence can have multiple explanations.');
-          await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-          await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');
-          await page.locator('a[href=\"#challenge-a7-' + concept + '?task=challenge-pattern\"]').first().press('Enter');
-          await pilot.getByRole('heading',{name:'Read the evidence'}).waitFor();
-          assert.match(await pilot.getByLabel(/Calculate the change in frequency/).inputValue(),/multiple explanations/);
-          await pilot.getByRole('link',{name:/Continue: Evaluate a claim/}).press('Enter');
+          await pilot.getByRole('heading',{name:first}).waitFor();
+          await pilot.getByRole('radio').first().check();
+          await pilot.getByRole('link',{name:new RegExp('Continue: '+second)}).press('Enter').catch(()=>{});
           await page.getByRole('link',{name:'Return to your question',exact:true}).click();
           await page.waitForURL('**/#lesson-a7-' + concept);
         }]
