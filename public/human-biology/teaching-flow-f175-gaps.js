@@ -30,8 +30,10 @@
 
   // ------------------------------------------------------------ a1 conception and pregnancy
   add("f175/a1", mc => [
-    input("cycle", "Oestrogen and progesterone in the cycle", [
-      "The growing follicle releases oestrogen, which makes the uterine lining (endometrium) thicken. A surge of LH triggers ovulation. The empty follicle becomes the corpus luteum, which releases progesterone to keep the lining thick. If there is no pregnancy, the corpus luteum breaks down, progesterone falls and the lining is shed in menstruation. Irregular ovulation makes the fertile days harder to predict."
+    input("cycle", "How does the cycle create a fertile window?", [
+      "Day 1 is the first day of menstrual bleeding. In the follicular phase, FSH supports follicle development. Oestrogen from the growing follicle helps rebuild the lining of the uterus after menstruation. A surge of LH triggers ovulation, the release of an oocyte.",
+      "In the luteal phase, the remains of the follicle form the corpus luteum. Its progesterone maintains the uterine lining. If pregnancy does not occur, the corpus luteum breaks down, progesterone and oestrogen fall, and the lining is shed. Menstruation overlaps the start of the next follicular phase.",
+      "The fertile window includes the days leading up to ovulation. Sperm can remain capable of fertilising an oocyte for up to about five days, while the released oocyte normally remains viable for about a day. Calendar dates are estimates because the day of ovulation varies. When ovulation is irregular the window is harder to predict. In a cycle without ovulation there is no released oocyte to fertilise."
     ]),
     ask("x-progesterone", mc("x-progesterone", "Link", "What happens to the uterine lining if the corpus luteum breaks down?", 2,
       "Progesterone falls, so the lining is shed.",
@@ -40,6 +42,13 @@
        ["The lining becomes the placenta.", "The placenta forms only after implantation of an embryo."]],
       "Progesterone from the corpus luteum keeps the lining thick. When it falls, the lining is shed.",
       ["Which hormone does the corpus luteum release?"], "Read the paragraph on the cycle.")),
+    ask("fertile-window", mc("fertile-window", "Apply", "Intercourse takes place three days before ovulation, with no further intercourse that cycle. Why is fertilisation still possible?", 0,
+      "Viable sperm may still be present when the oocyte is released.",
+      [["The oocyte usually remains viable throughout the follicular phase.", "The oocyte is released at ovulation. Its short survival after release does not explain this example."],
+       ["Progesterone keeps the released oocyte alive until menstruation.", "Progesterone supports the uterine lining. It does not preserve the oocyte for the rest of the cycle."],
+       ["Ovulation always occurs three days earlier than the estimated date.", "Timing varies, but an earlier release is unnecessary to explain the overlap."]],
+      "The sperm and oocyte need to be viable at the same time. Sperm survival can bridge the days between intercourse and ovulation.",
+      ["Which gamete is already present before ovulation?"], "Review how long the gametes remain viable.")),
     input("fusion", "Fertilisation and early development", [
       "When a sperm reaches the oocyte, its acrosome releases enzymes that digest a path through the outer layer (the zona pellucida). After one sperm fuses with the oocyte, a cortical reaction changes the outer layer so further sperm cannot enter. The fertilised cell is a zygote. It divides by mitosis (cleavage) as it travels down the oviduct and becomes a hollow ball of cells, the blastocyst, which implants in the endometrium.",
       "Until about eight weeks after fertilisation the developing human is called an embryo, and the main organs form. After that it is called a foetus, and it mostly grows and matures."
@@ -92,15 +101,24 @@
   add("f175/a3", mc => [
     input("causes", "Causes and investigations", [
       "Infertility can arise at any step. In males, sperm may be few, poorly moving or abnormally shaped. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
-      "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything."
+      "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything.",
+      "After ovulation, progesterone rises as the corpus luteum develops. Sampling about a week before the expected next period aims to capture that rise. For example, for a regular 35-day cycle this means about day 28. A sample taken on day 21 could miss the rise if ovulation occurs later. One low result, especially in an irregular cycle, cannot establish persistent anovulation.",
+      "Where anovulation is the problem, a fertility medicine may stimulate follicle development and ovulation. This can make an oocyte available for fertilisation. It does not remove a blockage that prevents sperm and oocyte from meeting."
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",
       [["The oviducts must be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
        ["The sperm count is low.", "A woman's progesterone gives no information about sperm."],
        ["She is certainly pregnant.", "Pregnancy keeps progesterone high, not low."]],
-      "After ovulation the corpus luteum releases progesterone. Low progesterone suggests no ovulation in that cycle.",
-      ["What releases progesterone after ovulation?"], "Read the paragraph on investigations."))
+      "A low value can suggest ovulation has not occurred. If the expected period date was wrong, the sample may have missed the rise. Timing and cycle history matter.",
+      ["What releases progesterone after ovulation?"], "Read the paragraph on investigations.")),
+    ask("progesterone-timing", mc("progesterone-timing", "Interpret", "A patient with irregular cycles has low progesterone on day 21. Her next period begins on day 38. Which interpretation is supported?", 1,
+      "The sample may have been taken before the usual progesterone rise.",
+      [["Day 21 is the best sampling day regardless of cycle length.", "The aim is to sample about a week before the next period. Here, day 21 was 17 days before it."],
+       ["The low value shows that the corpus luteum cannot make progesterone.", "A measurement taken before a corpus luteum has formed cannot test how well it will function."],
+       ["The result establishes that future cycles will also lack ovulation.", "One sample cannot predict future cycles or establish that ovulation was absent in this one."]],
+      "Day 21 was 17 days before the period. A later ovulation could give a low day-21 value followed by a progesterone rise. The result alone cannot establish whether ovulation occurred in that cycle.",
+      ["Count back from the next period. When would the sample ideally have been taken?"], "Review how cycle length changes the sampling day."))
   ]);
 
   // ------------------------------------------------------------ a4 assisted reproduction
