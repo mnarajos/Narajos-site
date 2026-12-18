@@ -38,7 +38,7 @@ const photos = {
     "Copper wire wound many times around a large iron nail, with both ends of the wire held against a 9 volt battery. A small nail lies on the table beside it."],
   "filter-beds-walthamstow": ["Filter Beds, Walthamstow - geograph.org.uk - 93320.jpg", "John Davies", "by-sa/2.0", 500, 375,
     "Long rectangular filter beds of water stretching into the distance at a water treatment works, with grass banks in front and a city skyline on the horizon."],
-  // The site owner's own photographs: no visible credit. Files are in /assets/clinical-photos/.
+  // Images the site owner generated with Canva AI: no visible credit (diagram standard, generated images). Files are in /assets/clinical-photos/.
   "vaccination-injection": ["", "", "own", 640, 640,
     "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."],
   "oral-polio-vaccine": ["", "", "own", 640, 640,
