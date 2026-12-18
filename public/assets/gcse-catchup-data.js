@@ -1026,3 +1026,15 @@ modelLayout("electromagnetic-spectrum", {
     "Compare microwaves and X-rays. X-rays are further along the spectrum towards short wavelength, so they have the shorter wavelength and the higher frequency.",
     "Both travel at the same speed in a vacuum.",
     "X-rays are ionising and can damage cells, so unnecessary exposure is avoided."]}});
+modelLayout("prevention-and-medicines", {
+  together: "Match the prevention to the way the pathogen spreads. Painkillers relieve symptoms but do not kill pathogens, and antibiotics act only against bacteria. New medicines are tested for safety, dose and effectiveness, using a comparison group in clinical trials.",
+  worked: {title: "Match prevention to transmission", lines: [
+    "Measles spreads in droplets from an infected person, so vaccination lowers the risk of developing it. Antibiotics do not work, because measles is caused by a virus.",
+    "Malaria is caused by a protist carried by mosquitoes, so mosquito nets reduce the bites that pass it on.",
+    "Salmonella bacteria spread in contaminated food, so cooking food thoroughly and washing hands reduce transmission."]}});
+modelLayout("reproductive-hormones", {
+  together: "FSH and LH are released by the pituitary gland and travel in the blood to the ovary. FSH helps an egg mature in a follicle, and a rise in LH triggers ovulation. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it. Hormonal contraceptives can prevent ovulation, and a condom is a barrier to sperm.",
+  worked: {title: "Follow the hormones through one cycle", lines: [
+    "The pituitary gland releases FSH. It travels in the blood to the ovary, where an egg matures in a follicle.",
+    "A rise in LH triggers ovulation, which is the release of the egg from the ovary.",
+    "Progesterone helps maintain the uterus lining after ovulation, ready for a fertilised egg."]}});
