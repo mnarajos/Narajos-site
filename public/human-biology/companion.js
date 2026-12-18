@@ -343,6 +343,7 @@ const focusedLessons={
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
   "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
  ]},
+ "f174/1.1":{area:"a1",section:"1.1",title:"How do you draw glucose and an amino acid?",practice:"a1",lines:["Draw the units that form starch and proteins."]},
  "f171/1.2.1.hodgkin":{area:"a1",title:"Hodgkin lymphoma and lymph nodes",practice:"f171-hodgkin-mechanism-transfer",lines:[
   "Hodgkin lymphoma is a cancer of lymphatic tissue. Affected nodes may enlarge as tumour tissue and surrounding inflammatory cells accumulate.",
   "The effects depend on the sites involved. A swollen node or a report of night sweats alone cannot establish the diagnosis."
@@ -511,6 +512,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
+   if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
    }
