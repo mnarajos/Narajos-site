@@ -60,3 +60,13 @@ Registered in `public/assets/catchup-photos.js` and placed by `public/assets/gcs
 Limits: the diamond is a single octahedral crystal, not a cut stone. The micrograph shows one cell taking in another, so the caption says "another cell" and does not name a pathogen. The wind farm photo shows turbines, not the electricity they make.
 
 Sources tried: Wikimedia Commons, Geograph and Wellcome Collection. Rejected: "Magnetic field of bar magnets repelling.png" (public domain in the United States only, may not be free in the UK); Wellcome images licensed CC BY-NC (not used, because the site is public). The ammonite was added later on 14 December 2026 after Wikimedia stopped rate-limiting the download. The caption does not name the mineral that preserves the shell, because the file page text was not checked for it.
+
+## Micrographs added 18 December 2026 (A-level lesson Challenges, Topic 3)
+
+Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resized and converted to WebP; no other changes.
+
+| File | Source | Creator | Licence | Used in |
+|---|---|---|---|---|
+| `micrographs/wellcome-lettuce-stoma-sem.webp` (640 x 431) | [SEM of open stoma on lettuce leaf, Wellcome Collection](https://wellcomecollection.org/works/fdcy7brg) | Debbie Marshall | CC BY 4.0 | A-level Topic 3 leaves Challenge, closing stomata |
+| `micrographs/wellcome-lung-alveoli-sem.webp` (640 x 474) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | A-level Topic 3 human gas exchange Challenge, route of air |
+| `micrographs/wellcome-sturgeon-gill.webp` (480 x 640) | [Sturgeon gill, photograph, Wellcome Collection](https://wellcomecollection.org/works/j987ugjq) | Michael Frank, Royal College of Surgeons | CC BY 4.0 | A-level Topic 3 fish Challenge, gill surface area |
