@@ -2349,7 +2349,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-toxin","term":"Toxin","variants":["toxins"],"subjects":["biology"],"topics":["b3"],"meaning":"A poison made by a living organism, such as a bacterium."},
     {"id":"gcse-carbon-cycle","term":"Carbon cycle","subjects":["biology"],"topics":["b7"],"meaning":"The way carbon moves between living things, the air, the oceans and rocks."},
     {"id":"gcse-finite-resource","term":"Finite resource","variants":["finite resources"],"subjects":["chemistry"],"topics":["c10","c7"],"meaning":"A resource that will run out because it cannot be replaced quickly enough."},
-    {"id":"gcse-electron-microscope","term":"Electron microscope","variants":["electron microscopes"],"subjects":["biology"],"topics":["b1"],"meaning":"A microscope that uses a beam of electrons, so it can show much smaller details than a light microscope."},
+    {"id":"gcse-electron-microscope","term":"Electron microscope","variants":["electron microscopes"],"subjects":["biology"],"topics":["b1"],"meaning":"Also known as EM. It is a higher resolution microscope that uses a beam of electrons, so it can show much smaller details than a light microscope."},
     {"id":"gcse-cell-differentiation","term":"Cell differentiation","subjects":["biology"],"topics":["b1"],"meaning":"How a body cell changes to become specialised for a particular function."},
     {"id":"gcse-genome","term":"Genome","subjects":["biology"],"topics":["b6"],"meaning":"All of the genetic material of an organism."},
     {"id":"gcse-boiling-point","term":"Boiling point","variants":["boiling points"],"subjects":["chemistry"],"topics":["c1","c2","c7","c8"],"meaning":"The temperature at which a liquid boils and turns into a gas."},
@@ -2436,7 +2436,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-closed-system","term":"Closed system","variants":["closed systems"],"subjects":["chemistry"],"topics":["c6"],"meaning":"A system that does not exchange matter with its surroundings.","tiers":["FH"]},
     {"id":"gcse-force","term":"Force","variants":["forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"An interaction that can change an object's motion or shape.","match":{"cue":"push|pull|object|newton|resultant|motion|gravity|weight"}},
     {"id":"gcse-scalar","term":"Scalar","subjects":["physics"],"topics":["p5"],"meaning":"A quantity with magnitude only, such as mass or speed."},
-    {"id":"gcse-prokaryotic-cell","term":"Prokaryotic cell","variants":["prokaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell without a nucleus; its DNA is not enclosed by a nuclear membrane."},
+    {"id":"gcse-prokaryotic-cell","term":"Prokaryotic cell","variants":["prokaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell belonging to a prokaryote, so its DNA is found in the cytoplasm, not a nucleus."},
     {"id":"gcse-digestive-system","term":"Digestive system","variants":["digestive systems"],"subjects":["biology"],"topics":["b2"],"meaning":"Organs that break down food and absorb nutrients into the body."},
     {"id":"gcse-terminal-velocity","term":"Terminal velocity","variants":["terminal velocities"],"subjects":["physics"],"topics":["p5"],"meaning":"A constant speed reached when resistive forces balance the driving force."},
     {"id":"gcse-braking-distance","term":"Braking distance","subjects":["physics"],"topics":["p5"],"meaning":"The distance travelled while brakes slow a vehicle to a stop."},
@@ -2456,7 +2456,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-cell-division","term":"Cell division","subjects":["biology"],"topics":["b1","b6"],"meaning":"The process by which one cell splits to produce two new daughter cells."},
     {"id":"gcse-artery","term":"Artery","variants":["arteries"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood vessel that carries blood away from the heart."},
     {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A blood vessel that carries blood towards the heart."},
-    {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell whose DNA is enclosed in a nucleus."}
+    {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell belonging to a eukaryote, so its DNA is contained in a nucleus."}
   ];
   for (const word of added) {
     entries.push({
