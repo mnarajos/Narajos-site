@@ -127,6 +127,12 @@ All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: th
 
 The figure is a separate source, now visually identical to the reviewed KS3 ramp illustration. Inspected the worked-example figure at 320, 768 and 1280 px; the two labelled heights and same car are clear, with an equivalent text alternative. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source change. See Git history for this review.
 
+## RP1 colorimeter graph detail, PR #554
+
+**Updated and verified locally.** `graph()` in `public/alevel/enzyme-rate/colorimeter/index.html` supplies the warm progress curve (step 1), marked tangent (3–4), fixed endpoint (5–6), hot comparison (7–8) and assigned new tube (9–10). The hot tangent key and 40 °C curve label were repaired earlier. At 320 px the plotted text in the overview can be as small as 6.37 CSS px. All nine graph steps now offer the current graph in an enlarged, keyboard-scrollable dialog. The smallest enlarged labels measured 15.27 CSS px at 320. Escape or Close returns focus to Enlarge graph. On short single-column viewports the figure scrolls with the page so that it cannot cover the focused question controls. Keep the graphs static for reading coordinates and comparing slopes.
+
+Exercised nine graph steps at four widths (320/390/768/1280) in both themes, 72 enlarged placements. The enlarged SVG matched the displayed question's current SVG in every placement. Checked bounds, font size, scroll access to both ends, close/focus and page reflow. Compared initial lesson and enlarged phone renders. Checked native 200% and 400% zoom with keyboard feedback. Compared focused Check before and after on a short phone and in landscape. Opening and enlarged-dialog axe checks passed. The retained ten-step test covers feedback, direct entry, saved progress and all three assigned tubes. The narrow overview retains small text and the enlarged view requires panning. The instrument picture in step 2 is separate; its small default labels remain deferred. Manual screen-reader and physical-device use remain unverified.
+
 ## Confirmed diagrams: A-level required practicals
 
 These site-authored schematics were added in `942b2c9`; the TLC provenance is also documented in `docs/required-practicals-chromatography.md`. Each asset is listed once with known uses; further references should still be checked. The static diagrams are distinct from simulation behaviour.
