@@ -282,6 +282,8 @@ Where it applies: any written answer the site does not mark. Where the site chec
 - When a question asks for more than one thing, group the points under a short heading for each part (for example "Calculation" and "Interpretation"), so the student can see which part each point belongs to. Write "any two" in the heading when only some of the listed points are needed.
 - One creditable idea per point. Do not put a "Look for:" or "Check:" sentence above the points; the points are the criteria.
 - Use the wording of the specification and of AQA mark schemes for the same idea. Different correct wording by the student still counts, and the instruction beside the points says so.
+- Write each point as what the student's own page would show (for example "0.0250"), never as the name of a skill (for example "3 significant figures"), so that a student can see exactly what to tick. (Owner decision, 19 December 2026.)
+- Underline only what must be present for the point to earn its mark. In a calculation, do not underline a rounded result when the unrounded value also earns the mark (for example 0.01666… for 1 ÷ 60): give both, separated by "/", and make the required precision its own point. A student who writes 0.016 recurring has done the calculation correctly. (Owner decision, 19 December 2026.)
 
 **Model answer**
 
@@ -291,6 +293,7 @@ Where it applies: any written answer the site does not mark. Where the site chec
 - Write it as bullet points, one step of reasoning per bullet, in the order a good answer would give them. Bullet points are encouraged in students' own answers too.
 - Put each marking point in **bold** where it appears in the model, and underline the crucial word or qualifier (for example <u>not</u>, <u>net</u>, a unit or a direction).
 - Set out any calculation as working, as a student should write it: what is being calculated, one step per line, the substitution shown, and the final answer in bold with its unit. Do not write a calculation as one line of prose.
+- **Division is written as a stacked fraction, as a student writes it by hand, in marking points and in working** (owner decision, 19 December 2026). Do not use "÷" or a slash for division; keep "/" only for acceptable alternatives. Use the shared `frac` class from `site.css`: `<span class="frac" role="math" aria-label="1 over 60"><span aria-hidden="true">1</span><span aria-hidden="true">60</span></span>`. The `aria-label` is the fraction read aloud ("90 minus 72 over 72"). Put the working on lines of its own (`<span class="step">`) so that no line has to wrap at 320 px, and check the page at 320 and 390 px.
 - Keep the science of the model complete. Shorter sentences are the aim; missing causal steps, units or limits of the evidence are not.
 
 **Limits**

@@ -73,6 +73,7 @@ jobs:
           node scripts/check-human-skills.mjs
           node scripts/check-catchup-visual-integrity.mjs
           node scripts/check-alevel-catchup-figures.mjs
+          node scripts/check-alevel-fractions.mjs
           node scripts/check-alevel-molecules-figures.mjs
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
