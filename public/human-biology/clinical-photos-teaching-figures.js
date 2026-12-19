@@ -14,8 +14,8 @@
  const photo = (file, alt, caption) => ({ src: base + file + '.webp', width: 640, height: 640, compact: true, alt, caption });
  const photos = {
   kidneyCut: { src: '/assets/own-photos/kidney-cut-open-labelled.webp', width: 830, height: 790, compact: true,
-   alt: 'An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer edge; the red-brown kidney tissue, which contains the cortex and medulla; and the pale renal pelvis in the centre.',
-   caption: 'A kidney cut open lengthways. The nephrons are in the red-brown tissue; urine drains into the pale renal pelvis.' },
+   alt: 'An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.',
+   caption: 'A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis.' },
   peas: photo800('pea-flowers-purple-white',
    'Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.',
    'Two flower colours in garden peas: two phenotypes of one characteristic.'),
