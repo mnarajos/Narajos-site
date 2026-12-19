@@ -417,17 +417,17 @@ window.ALevelTeachingFamilies = {
       },
       {
         kind: "choice",
-        photo: {src: "/assets/catchup-photos/peppered-moth-morphs.webp", width: 500, height: 309, label: "Photograph", alt: "Two peppered moths on a pale, lichen-covered birch trunk. The dark moth stands out clearly. The pale speckled moth below it is hard to see against the bark.", credit: "Light and dark peppered moths. Martinowsky; Chiswick Chap", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg"], ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]]},
-        prompt: "The photograph shows a pale and a dark form of the same moth species on pale birch bark. Suppose birds eat more of the moths that are easier to see. Which condition of the Hardy–Weinberg principle does this break?",
+        photo: {src: "/assets/catchup-photos/peppered-moth-morphs.webp", width: 500, height: 309, label: "Photograph", alt: "Two peppered moths on a pale, lichen-covered birch trunk: a dark moth above and a pale, speckled moth below. The dark moth contrasts strongly with the pale bark. The speckled pattern of the pale moth is close in colour to the bark.", credit: "Light and dark peppered moths. Martinowsky; Chiswick Chap", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg"], ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]]},
+        prompt: "The photograph shows a dark and a pale form of the same moth species on pale birch bark. A bird that hunts by sight searches this trunk. Which moth is it more likely to eat, and which condition of the Hardy–Weinberg principle does this break?",
         options: [
-          "Mating is random",
-          "There is no selection",
-          "There is no migration",
-          "The population is large"
+          "The dark moth, because it stands out on the pale bark. This breaks the condition that there is no selection",
+          "The pale moth, because it is lighter in colour. This breaks the condition that there is no selection",
+          "The dark moth, because it stands out on the pale bark. This breaks the condition that mating is random",
+          "Both equally, because birds do not choose by colour. This breaks none of the conditions"
         ],
-        answer: 1,
-        hints: ["Which condition is about some genotypes surviving or reproducing less well than others?"],
-        why: "Birds eat more of the moths that stand out, so those moths are less likely to survive and reproduce. Allele frequencies change. This is selection. The other conditions are not affected by what the birds eat.",
+        answer: 0,
+        hints: ["First compare how well each moth matches the bark. Then ask which condition is about some genotypes surviving or reproducing less well than others."],
+        why: "The dark moth contrasts with the pale bark, so a bird hunting by sight finds it more easily. Moths that are eaten are less likely to survive and reproduce, so allele frequencies change. This is selection. Predation does not decide which moths mate with which, so mating can stay random.",
       },
       {
         kind: "choice",
