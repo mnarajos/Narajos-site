@@ -167,6 +167,7 @@
     return false;
   }
   function render(tn) {
+    if (!tn.parentNode) return;
     var parts = allParts(tn.nodeValue);
     if (!parts) return;
     var f = document.createDocumentFragment();
