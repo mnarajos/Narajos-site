@@ -89,6 +89,7 @@ try {
   }
 
   await open("/teacher/");
+  await page.locator('#modes [data-v="donow"]').click();
   await page.getByRole("button", { name: "Start Do Now" }).click();
   await contrast("Teacher presentation");
   // A page-level choice must win over the device preference in either direction.

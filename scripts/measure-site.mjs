@@ -9,7 +9,8 @@ const routes = [
   ["/gcse/", 'input[type="search"]', 'input[type="search"]', null],
   ["/alevel/", 'input[type="search"]', 'input[type="search"]', null],
   ["/human-biology/", ".k-home-unit", ".k-home-unit", "main h1"],
-  ["/teacher/", "#lesson option", "#newset", "#qlist .q"]
+  // The teacher tool opens on the MWB quiz; switching to Do Now regenerates the question list.
+  ["/teacher/", "#lesson option", '#modes [data-v="donow"]', "#qlist .q"]
 ];
 const device = [
   { label: "desktop", width: 1280, height: 850, cpu: 1, bandwidth: 1000000, latency: 25 },
