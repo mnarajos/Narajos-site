@@ -73,6 +73,12 @@ After every render, look for each of these and fix any you find:
 - **Draw structures from simple shapes, then check they read.** A femur drawn as a shaft, neck, head and two knobs, with a stroke pass under a fill pass, reads as a bone while staying diagrammatic.
 - **Send a render and expect a second round.** The first render usually shows label and line problems the plan did not. Check every figure at about 360 px, fix, and send again.
 
+### Figures with lettered markers
+
+- Do not put a letter on a part that the figure already names in text. The phloem figure had a lettered "sink" beside the words "Sink", which asked students to name something already named.
+- Show every structure the lesson's explanation relies on. The phloem lesson explains loading through companion cells, so the figure now draws a companion cell with a nucleus, and a lettered marker asks students to name it.
+- Keep markers clear of the parts and of each other: leave about 66 units between the centres of neighbouring markers in a 600-unit-wide figure, and end each marker's line on its part.
+
 ### Label placing, from the redrawn X-ray, ionising radiation and synapse figures
 
 1. Put each label next to its part first. Add a line only when the label cannot sit beside the part.
