@@ -4656,10 +4656,24 @@ var GENERAL_MCQ_HINT="Before you look at the options, say the answer to yourself
    choice, select-one-of-two, pick, select-multiple, matching, ordering and gap-fill. Number, written and the remaining
    types still use the Hint and answer fold-out until their hints are written. */
 var GENERAL_ROW_HINT="Before you check, say your answer to yourself in your own words. Then compare it with what you chose.";
-function rowType(q){return q.t==="mcq"||q.t==="two"||q.t==="pick"||q.t==="multi"||(q.t==="match"&&!q.tp)||q.t==="order"||q.t==="cloze";}
-/* A question you can try again must be answered wrongly twice before Show answer is offered; two and pick have no retry. */
+/* Stage 2 (19 December 2026): the remaining answer types join the row, each with a hint that shows the method and never part of the answer. */
+var ROW_MORE={num:1,short:1,sort:1,tap:1,build:1,tick:1,square:1,balance:1,ions:1};
+function rowType(q){return q.t==="mcq"||q.t==="two"||q.t==="pick"||q.t==="multi"||(q.t==="match"&&!q.tp)||q.t==="order"||q.t==="cloze"||!!ROW_MORE[q.t];}
+/* Choosing questions that can be tried again must be answered wrongly twice before Show answer is offered (guessing). Number, written, sort, tap, build, tick and square follow the existing rule: Hint, then ten seconds. */
 function needsTwoWrong(q){return q.t==="mcq"||q.t==="multi"||(q.t==="match"&&!q.tp)||q.t==="order"||q.t==="cloze";}
-function rowGeneralHint(q){return q.t==="match"||q.t==="order"||q.t==="cloze"?GENERAL_ROW_HINT:GENERAL_MCQ_HINT;}
+function rowGeneralHint(q){
+ if(q.t==="match"||q.t==="order"||q.t==="cloze")return GENERAL_ROW_HINT;
+ if(q.t==="num")return "Read the question again: what exactly is it asking for? Find the numbers you need in the question"+(q.fig?", the graph or the table":"")+", and show each step.";
+ if(q.t==="short"){var n=(q.marks||[]).length;return "There "+(n===1?"is 1 mark":"are "+n+" marks")+", so make "+(n===1?"1 clear point":n+" separate points")+". Use the words from the question in your answer.";}
+ if(q.t==="sort")return "Take one item at a time. Decide which group it belongs in, and place the ones you are sure of first.";
+ if(q.t==="tap")return q.mode==="spot"?"Read the axis labels first. Then find the part of the diagram the question describes.":"Read each label, then find that part on the diagram. Start with the one you are surest of.";
+ if(q.t==="build")return "Say the whole answer to yourself first. Then choose the tiles in order, starting with the words you are sure of.";
+ if(q.t==="tick")return "Take one row at a time. Read the row, then tick every column that describes it.";
+ if(q.t==="square")return "Do one box at a time. Take one allele from the gamete at the top of its column and one from the gamete at the side of its row. Write the capital letter first.";
+ if(q.t==="balance")return "Count the atoms of each element on both sides. Change one number at a time.";
+ if(q.t==="ions")return "The total positive charge must equal the total negative charge.";
+ return GENERAL_MCQ_HINT;
+}
 function standardHint(q){
  var own=specificHint(q);if(own)return own;
  return L&&L.c&&rowType(q)?(q.hint||rowGeneralHint(q)):"";

@@ -1,11 +1,11 @@
-/* GCSE button row, stage 1: choosing question types share the multiple-choice row (Check, Hint, Show answer). */
+/* GCSE button row, stages 1 and 2: every Revise question type shares the multiple-choice row (Check, Hint, Show answer). */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const site = await servePublic();
 const browser = await chromium.launch();
 const TWO_WRONG = new Set(['mcq', 'multi', 'match', 'order', 'cloze']);
-const ROW = ['two', 'pick', 'multi', 'match', 'order', 'cloze'];
+const ROW = ['two', 'pick', 'multi', 'match', 'order', 'cloze', 'num', 'short', 'sort', 'tap', 'build', 'tick', 'square'];
 try {
   const context = await browser.newContext({viewport: {width: 390, height: 844}});
   const page = await context.newPage();
@@ -50,5 +50,5 @@ try {
     assert(await page.locator('#continue-help').isVisible(), type + ': Continue shown after Show answer');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, type + ': no sideways scroll');
   }
-  console.log('GCSE button row stage 1: ' + ROW.join(', ') + ' share Check, Hint and Show answer.');
+  console.log('GCSE button row: ' + ROW.join(', ') + ' share Check, Hint and Show answer.');
 } finally { await browser.close(); site.server.close(); }
