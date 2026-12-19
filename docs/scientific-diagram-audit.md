@@ -4243,3 +4243,21 @@ Two Year 10 and 11 Learn sections asked about something the text had not taught.
 - **Wave properties, "Measure a wave":** the text now states wave speed = frequency × wavelength before the question that applies it (4 Hz and 0.5 m).
 - **Inheritance, first section:** the text now defines heterozygous and homozygous genotypes, using the alleles B and b so the example does not give away the answer (Aa) to the question.
 - The take-home lines and one hint were updated to match.
+## Six GCSE Learn sections split so each teaches one idea (19 Dec 2026)
+
+Each section below taught two or three ideas under one question, and in four cases the question tested something the text had not taught. Each is now two sections with one figure and one question. Revise already has material on both halves of each.
+- **Rates, collisions and reversible reactions:** "Explain the rate" (new question on warming; figure "Temperature and collision energy") and "Use a catalyst" (the existing question; figure "Read activation energy"). The catalyst is now taught before its question.
+- **Crude oil:** "Change the molecules" (new question on cracking; figure "A cracking example") and "Test for an alkene" (existing question; figure "Testing for an alkene").
+- **Greenhouse gases:** "Carbon monoxide" (existing question; figure "Pollutants from combustion") and "Acid rain" (new question on sulfur dioxide; the carbon monoxide figure above also shows sulfur dioxide and nitrogen oxides, so no second figure).
+- **Electromagnetic spectrum:** "Use infrared and X-rays" (new question on bone and soft tissue; figure "X-rays and body tissue") and "Ionising radiation" (existing question; figure "Ionising electromagnetic radiation"). Sections 1 and 2 each now show their own figure, where section 1 showed two and section 2 showed none.
+- **Hormones and the menstrual cycle:** "Mature and release the egg" (existing question) and "Rebuild the uterus lining" (new question on oestrogen). The figure in the first of these also covers the lining, so the second has none.
+- **Reflexes:** "Follow the neurones" (existing question; the sensory, relay and motor neurones are now taught before it; the pathway figure is the one above it) and "Reflex or conscious action" (new question; figure "Across a synapse").
+
+## Three figures redrawn in the same GCSE Learn lessons (19 Dec 2026)
+
+Redrawn from the teacher's whiteboard sketches, with label placing set by the diagram rules.
+- **X-rays and body tissue:** a taller figure with a tall source and detector and a limb containing a femur-shaped bone. X-rays that pass through soft tissue only run from the source to the detector and end in an arrowhead. X-rays that meet the bone end in a dot on the bone, and nothing continues behind the bone. Black labels with straight lines name the source, soft tissue, bone and detector.
+- **Ionising electromagnetic radiation:** an ionising photon comes in from above and hits the atom where the electron was, shown as a dashed circle. The electron leaves and the atom is labelled as a positive ion. Labels are black, with lines that touch the part.
+- **Across a synapse:** an axon widening into a swollen end with vesicles, two releasing neurotransmitters through the membrane, neurotransmitters spread across the gap, receptors on the next neurone, and a brace and label for the synapse. The teaching text and take-home line now name the chemical as a neurotransmitter. The reflex lesson uses this figure on its own, without the pathway figure repeated.
+- **Second round, from the teacher's review:** the bone now has a break, with one X-ray passing through the gap and one passing below the bone, both reaching the detector. The bone label sits in the clear soft tissue beside the lower bone, so its line crosses no X-ray. In the ionising figure the radiation label is blue, to match its wavy arrow, with no label line; the electron label sits next to the electron with no line; and the ion label has no line. In the synapse figure the neurotransmitter line ends on the lowest dot, clear of the other parts, and the receptors label starts under its line.
+- Checked at 360 px, in the clipped-label check with the fallback and Poppins fonts, and the GCSE catch-up check, whose synapse expectations were updated to the new figure.
