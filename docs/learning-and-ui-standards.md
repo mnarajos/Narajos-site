@@ -137,6 +137,14 @@ Link to full simulations directly. Different routes may use the same model with 
 
 Use concise text, restrained colour and functional icons with dependable meanings and text or accessible names. Use semantic headings and controls, visible keyboard focus, sufficient contrast, logical focus order and touch-friendly controls. Reflow the page on mobile and at zoom. A wide diagram or data panel may scroll locally when necessary, with equivalent accessible text or data; the page itself should not require horizontal scrolling. Use existing styles and tokens where suitable. About pages and teacher utilities retain purpose-appropriate layouts while sharing the site's visual language.
 
+### Written maths and hints
+
+Show every division as a stacked fraction. A divide sign or a slash in running text is hard to read and reflows differently on each device, and "mass/volume" can look like "mass or volume". Write the division in the source text as "A ÷ B" or "m/V"; the shared script `public/assets/fractions.js`, loaded on every page, turns it into a fraction on the page, including text the apps write later such as hints and feedback. The original text stays in the page for copying and screen readers. A new page loads the script. Units (m/s, g/dm³, N/kg) and alternatives (a/an, and/or) are not fractions. Add `data-no-frac` to an element only when plain text is needed.
+
+In a gap-fill hint, each blanked word is one unbreakable group, padded with an em space on both sides, so two neighbouring blanked words (for example "permanent vacuole") cannot read as one word and a word cannot split across a line.
+
+Test any rule that rewrites learner-facing text against the real content, not a made-up sample, and at 320 px with enlarged text. Pages built by a generator (for example the bacteria simulation) change in the generator, not in the committed page.
+
 Consistent across courses: route meanings, honest control and progress semantics, support access, navigation, privacy and accessibility. Vocabulary, scientific depth, visible scaffolding, sequence, visual and response type may vary by age, course and activity.
 
 ## Representative layouts and states
@@ -227,6 +235,7 @@ Two existing resources are **design checks**, not verified implementations of th
 - Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does a checked correct answer make the appropriate next action prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
 - Are diagrams scientifically precise, useful, readable and accessible? Are questions and models reviewed for the intended course and exam board?
 - Are useful direct links and the no-account, no-personal-data approach preserved? Are save and progress descriptions truthful?
+- Is every division shown as a fraction, are blanked hint words whole and padded, and was any new text rule tested on real content at 320 px?
 - Have desktop, mobile, keyboard and relevant assistive technology been checked alongside the applicable course plan and existing conventions?
 
 ## Course plans and implementation sequence
