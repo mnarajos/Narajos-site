@@ -864,6 +864,7 @@ try{
  await topic.selectOption({index:2});
  const remember=setup.getByRole("button",{name:"Remember",exact:true});
  const understanding=setup.getByRole("button",{name:"Check understanding",exact:true});
+ if(await understanding.getAttribute("aria-pressed")==="true") await understanding.click();
  await understanding.click();
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");

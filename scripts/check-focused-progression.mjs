@@ -11,7 +11,11 @@ try{
  assert(await page.locator('#lesson-step').isHidden());
  assert(await page.locator('#source-list input[value="fq-bond"]').isChecked());
  assert((await page.evaluate(()=>sugg.map(q=>q.l))).every(k=>k==='fq-bond'));
+ const original=await page.locator('#qlist .txt').allTextContents();
  await page.selectOption('#quiz-count','10');
+ const extended=await page.locator('#qlist .txt').allTextContents();assert(original.every(q=>extended.includes(q)));
+ await page.locator('#qlist input').first().uncheck();await page.selectOption('#quiz-count','15');assert(!(await page.locator('#qlist input').first().isChecked()));
+ await page.locator('#qlist input').first().check();await page.selectOption('#quiz-count','10');
  await page.check('#include-related');
  assert((await page.evaluate(()=>sugg.map(q=>q.l))).includes('c1'));
  assert.match(await page.locator('#related-help').textContent(),/Atomic structure/);
@@ -20,6 +24,12 @@ try{
  await page.locator('#source-list input[value="c1"]').check();
  assert.deepEqual([...new Set(await page.evaluate(()=>sugg.map(q=>q.l)))].sort(),['c1','fq-bond']);
  await page.reload();assert(await page.locator('#source-list input[value="c1"]').isChecked());
+ await page.locator('#saved-sets summary').click();await page.fill('#set-name','Mixed quiz');await page.click('#save-set');
+ const saved=await page.locator('#saved-set').inputValue();assert(saved);
+ await page.getByRole('button',{name:'KS3',exact:true}).click();
+ await page.selectOption('#saved-set',saved);await page.click('#load-set');assert(await page.locator('#source-list input[value="c1"]').isChecked());
+ await page.click('#start');assert.equal(await page.evaluate(()=>R.timer),null);await page.click('#close');
+
  await page.getByRole('button',{name:'A-level Biology',exact:true}).click();
  assert(await page.locator('#source-list input[value="fq-a1"]').count());assert(await page.locator('#source-list input[value="fq-a8"]').count());
  await page.locator('#source-list input[value="fq-a8"]').check();
