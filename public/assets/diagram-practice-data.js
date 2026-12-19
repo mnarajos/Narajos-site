@@ -198,11 +198,11 @@ export const topics = {
   phloem: {
     group: "A-level Biology", title: "The mass flow hypothesis",
     cue: "Follow sucrose into the sieve tube at the source, noting the cell that helps to load it. Compare movement of water near the source and near the sink.",
-    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube, with a companion cell beside it. Blue wavy arrows show water moving by osmosis. Orange arrows show sucrose moving from the source, into the companion cell and the sieve tube, and out to the sink.", "Two adjacent tubes run from source to sink, with a small cell with a nucleus beside the green tube. Blue wavy arrows show water moving from the blue tube into the green tube at the source and back near the sink. Orange arrows show sucrose loaded through the small cell near the source, moving down the green tube and leaving towards the sink."]],
-    parts: { A: part(132, 190, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
-      B: part(298, 176, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
-      C: part(310, 238, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
-      D: part(396, 104, "Small cell with a nucleus beside the green column", "Companion cell", "Helps load sucrose into the sieve tube at the source.") },
+    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube, with a companion cell beside it at the source and another at the sink. Blue wavy arrows show water moving by osmosis. Orange arrows show sucrose moving from the source through a companion cell into the sieve tube, down the tube, and out through a companion cell to the sink.", "Two adjacent tubes run from source to sink, with a small cell with a nucleus beside the green tube at the source and another at the sink. Blue wavy arrows show water moving from the blue tube into the green tube at the source and back near the sink. Orange arrows show sucrose loaded through the upper small cell, moving down the green tube and leaving through the lower small cell to the sink."]],
+    parts: { A: part(85, 185, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
+      B: part(245, 185, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
+      C: part(270, 230, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
+      D: part(326, 122, "Small cell with a nucleus between the green column and the source", "Companion cell", "Helps load sucrose into the sieve tube at the source.") },
     questions: [
       label(["A", "B", "C", "D"], "Follow the direction of sucrose movement and find the route water takes between the vessels."),
       point("Which structure lets sap pass from one sieve tube element to the next?", "C", "Pores through the sieve plate connect neighbouring sieve tube elements."),

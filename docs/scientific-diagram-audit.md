@@ -4285,4 +4285,9 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 - The markers moved off the drawing: A beside the xylem, B, C and D in the clear space to the right. None covers a part, an arrow or the Source and Sink labels at 360 px.
 - The practice text names the companion cell, the caption and alternative text describe the two colours, and a new multiple-choice question asks what the companion cell does at the source.
 - Checked at 360 px in the real practice view, with the diagram clarity, lesson activities, Topic 3 routes and A-level catch-up figure checks. The separate A-level catch-up phloem figures were not changed.
+- **Second round, from the teacher's sketch:** the layout now follows the sketch: two companion cells, one between the sieve tube and the source and one between the sieve tube and the sink, with Source and Sink drawn as boxes beside them. Sieve plates are dashed lines across the tube. Markers A and B sit inside the xylem and the sieve tube with no line. C's line meets the sieve plate at a clear angle, so it no longer runs along the plate, and D sits lower, in the clear space between source and sink. Checked at 360 px in the real practice view.
+
+## I–V circuit practice markers made smaller (19 Dec 2026)
+
+`public/assets/practice-diagrams/iv-circuit.svg` in the GCSE current and potential difference lesson. The earlier finding that markers covered circuit parts no longer holds at 320 px. On the teacher's request, the numbered circuit markers are now drawn smaller than the ammeter and voltmeter symbols (about 18 to 19 px across, against about 23 px for the meters), so they cannot be read as components. Question buttons keep a 44 px tap area around the smaller circle. The change applies to unlined markers in circuit figures only.
 

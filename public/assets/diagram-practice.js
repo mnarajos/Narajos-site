@@ -43,7 +43,7 @@ const callouts = {
   "iv-circuit": [[548, 112, "bare"], [300, 316, "bare"], [300, 124, "bare"]],
   electrolysis: [[154, 119], [460, 121], [326, 309]],
   leaf: [[128, 64], [421, 177], [420, 420, null, [320, 330]], [500, 54]],
-  phloem: [[38, 190], [440, 176], [440, 242], [440, 110]],
+  phloem: [[85, 185, "bare"], [245, 185, "bare"], [335, 182], [448, 186]],
   nephron: [[70, 55], [254, 50], [345, 52], [553, 268]],
   "sarcomere-long": [[97, 44], [67, 275], [329, 85]],
   insulation: [[80, 70], [535, 65], [535, 270]],
@@ -75,6 +75,8 @@ function draw(state, marks = [], tools = {}) {
     const [x, preferredY, bare, bend] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
     const y = Math.max(50, Math.min(height - 25, preferredY));
     // "bare" markers sit beside their part with no label line, e.g. in circuits, where a line could be mistaken for a wire.
+    // Bare markers in circuits are drawn smaller than the meter symbols, so they cannot be mistaken for components.
+    if (bare === "bare" && /circuit/.test(state[0])) node.classList.add("dp-marker-small");
     if (bare !== "bare") leaders.append(bend
       ? svgElement("path", { d: `M${x} ${y}L${bend[0]} ${bend[1]}L${part.x} ${part.y}` })
       : svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
