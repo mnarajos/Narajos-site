@@ -103,7 +103,7 @@ Limits: each photograph only shows the organisms. The task text, not the photogr
 
 ## Photographs by Mr R. Meade, batch 1 (18 December 2026)
 
-Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Mr R Meade, with permission", plain text (wording chosen by Dr Narajos, 18 December 2026). Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded; Dr Narajos confirmed on 18 December 2026 that downloading from the public site is allowed.
+Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site, and on 19 December 2026 that he approved use of all the images in any way Dr Narajos chooses, including appearing in a photograph (reported to Claude in chat; no written permission is on file). Credit shown with each figure: "Mr R Meade, with permission", plain text (wording chosen by Dr Narajos, 18 December 2026). Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded; Dr Narajos confirmed on 18 December 2026 that downloading from the public site is allowed.
 
 | File | Source images | GCSE Learn lesson |
 | --- | --- | --- |
@@ -128,3 +128,7 @@ Source: a second set of 70 practical-equipment photographs from Mr Meade, suppli
 | `ripple-tank-and-string-waves.webp` (960 x 1292) | ripple tank bar and motor, vibrating string | P6 Waves practical, after "Waves on a string" |
 
 Not used: photographs of circuits and meters without a Learn lesson that shows the whole set-up, hand-drawn graphs and tables, a circuit diagram, an unlabelled prism and glass block, and near-duplicates of the spring photographs. These may suit later Physics lessons or question photos.
+
+## Photograph bank (19 December 2026)
+
+Cleaned copies of Mr Meade's photographs that are not yet used on any page are kept in `public/assets/contributed-photos/bank/`, listed in [meade-photo-bank.md](meade-photo-bank.md) with the rules for using them. Dr Narajos asked on 19 December 2026 that they be committed so any chat can pick from them. Each use still carries the credit "Mr R Meade, with permission" and a licence `meade` registry entry.
