@@ -4277,6 +4277,7 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 - **Thin-layer chromatography** (`public/assets/required-practicals/rp7-tlc.svg`): a very faint wet band and front line now rise from the solvent, still below the pencil baseline so the spots are not washed into the solvent. Labels are unchanged. The alternative text in both lessons that use the figure mentions the faint line.
 - Checked at 360 px in the real lessons. Passed locally: A-level practicals, chromatography pilot, chromatogram, Topic 2 routes and diagram clarity checks.
 - **Second round, from the teacher's review:** the beetroot cell is smaller, its vacuole is irregular and fills most of the cell, and the small nucleus sits in one corner, so the panel reads as pigment leaking from a vacuole rather than as a large nucleus. In the chromatography figure the rising solvent is now the same colour as the solvent, fainter, with a gentle front below the baseline, so the two read as one liquid. The "Solvent level" line now meets the surface at an angle from below and no longer runs along it.
+
 ## Phloem practice figure redrawn with a companion cell (19 Dec 2026)
 
 `public/assets/practice-diagrams/phloem.svg`, used in the A-level mass flow practice (`/alevel/#catchup-a3-phloem`), redrawn from the teacher's sketch.
