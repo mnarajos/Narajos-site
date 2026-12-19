@@ -48,7 +48,7 @@
       choice("no-channel", "Predict", "A polar solute normally diffuses through channel proteins. A cell lacks those channels. The solute is more concentrated outside. Which outcome is most likely?", 0,
         [["Net inward movement is much slower, but its direction is unchanged.", ""],
          ["Net movement reverses and the solute leaves the cell.", "The gradient still favours inward movement. The channels set the rate."],
-         ["Net movement continues at the same rate through the bilayer.", "A polar solute crosses the hydrophobic core poorly without a protein."],
+         ["Net movement continues at the same rate through the bilayer.", "A polar solute crosses the water-repelling core poorly without a protein."],
          ["The cell begins pumping the solute in using energy.", "Losing a channel does not create an energy-coupled mechanism."]],
         "A channel changes how quickly the solute can cross, not which way the gradient points. Without channels, net inward movement is much slower.",
         ["Does a channel set the direction or the rate?"], "Go back to the paragraph on diffusion through membrane proteins.")
@@ -125,12 +125,12 @@
       "The membrane is a phospholipid bilayer, with proteins and other molecules embedded in or attached to it.",
       ["Think about the two layers of molecules."], lesson.prior?.[1] || "Review the basic membrane structure.");
 
-    const bilayer = choice("bilayer", "Recall", "Why can a small nonpolar molecule cross the membrane core while a charged ion cannot?", 1,
-      [["The core is hydrophilic, so it attracts nonpolar molecules.", "The core is formed by hydrophobic tails."],
-       ["The hydrophobic core is passable to nonpolar molecules but not to charged particles.", ""],
+    const bilayer = choice("bilayer", "Recall", "Why can a small nonpolar molecule (no charged ends, such as oxygen) cross the membrane core while a charged ion cannot?", 1,
+      [["The core is water-loving, so it attracts nonpolar molecules.", "The core is formed by water-repelling tails."],
+       ["The water-repelling core is passable to nonpolar molecules but not to charged particles.", ""],
        ["Nonpolar molecules are always transported by carrier proteins.", "Small nonpolar molecules can diffuse directly through the core."],
        ["Ions are too large to enter any part of the membrane.", "Charged particles are excluded by their charge, not only their size."]],
-      "The hydrophobic core lets small nonpolar molecules diffuse through. Charged particles need a suitable transport protein.",
+      "The water-repelling core lets small nonpolar molecules diffuse through. Charged particles need a suitable transport protein.",
       ["What are the tails like, and what is a charged particle like?"], "Read the paragraph on the fluid mosaic model.");
 
     const set1 = [
@@ -138,7 +138,7 @@
         [["Small polar molecules leak less and tails move less.", "Less cholesterol would reduce that restraint on movement of the tails."],
          ["The membrane stops being a bilayer.", "Phospholipids still form a bilayer when cholesterol is reduced."],
          ["Tails move more freely and small polar molecules may leak more.", ""],
-         ["Cholesterol is replaced by hydrophilic tails in the core.", "The tails in the core stay hydrophobic. Their movement is what changes."]],
+         ["Cholesterol is replaced by water-loving tails in the core.", "The tails in the core stay water-repelling. Their movement is what changes."]],
         "Cholesterol restrains the movement of nearby tails and can reduce leakage. With less of it, the tails move more freely and leakage of small polar molecules may rise.",
         ["What does cholesterol do to the tails at body temperature?"], "Go back to the paragraph on cholesterol."),
       choice("cost", "Evaluate", "A student says more cholesterol always makes a membrane better. Which response is best?", 3,
@@ -184,12 +184,12 @@
         ["What does the immune system recognise on a cell?"], "Read the paragraph on glycoproteins.")
     ];
 
-    const vesicle = choice("vesicle", "Link", "Large cargo leaves a cell without crossing the hydrophobic core. Which process fits?", 2,
+    const vesicle = choice("vesicle", "Link", "Large cargo leaves a cell without crossing the water-repelling core. Which process fits?", 2,
       [["Diffusion through an open channel protein.", "A channel allows small particles through. Large cargo does not use it."],
        ["Osmosis of water through the lipid bilayer.", "Osmosis moves water, not large cargo."],
        ["Exocytosis, with a vesicle fusing at the surface.", ""],
        ["Facilitated diffusion by a carrier protein.", "A carrier moves a solute down its gradient and does not release large cargo."]],
-      "In exocytosis a vesicle fuses with the surface and releases its contents. The cargo never crosses the hydrophobic core.",
+      "In exocytosis a vesicle fuses with the surface and releases its contents. The cargo never crosses the water-repelling core.",
       ["Which process uses a vesicle?"], "Read the paragraph on endocytosis and exocytosis.");
 
     k.finish([
