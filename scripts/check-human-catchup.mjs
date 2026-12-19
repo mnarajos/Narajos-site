@@ -131,11 +131,11 @@ export async function checkHumanCatchup(browser, base) {
       }
       await expand(stage("guided"));
       if (key === "f171/1.2.1.aorta") {
-        await stage("guided").getByRole("radio").nth(1 - lesson.guided.answer).check();
+        await stage("guided").locator(`input[type="radio"][value="${1 - lesson.guided.answer}"]`).check();
         await stage("guided").getByRole("button", {name: "Check", exact: true}).click();
         await stage("guided").getByText(/pressure reading does not show vessel shape/).waitFor();
       }
-      await stage("guided").getByRole("radio").nth(lesson.guided.answer).check();
+      await stage("guided").locator(`input[type="radio"][value="${lesson.guided.answer}"]`).check();
       await stage("guided").getByRole("button", { name: "Check", exact: true }).click();
       assert(await feedback(stage("guided"), key === "f171/1.2.1.aorta" ? "corrected" : "correct").isVisible(), key);
       await expand(stage("independent"));
@@ -145,7 +145,7 @@ export async function checkHumanCatchup(browser, base) {
         assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));
       }
       if (lesson.apply.options) {
-        await stage("independent").getByRole("radio").nth(lesson.apply.answer).check();
+        await stage("independent").locator(`input[type="radio"][value="${lesson.apply.answer}"]`).check();
         await stage("independent").getByRole("button", { name: "Check", exact: true }).click();
         assert(await feedback(stage("independent"), "correct").isVisible(), key);
       } else {

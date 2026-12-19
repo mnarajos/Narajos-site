@@ -168,3 +168,11 @@ site regression scans standalone HTML consumers to prevent missing dependencies.
 Guided Exam Skills check options also preserve original indices under the shared
 permutation. Gene-expression Learn's complete direct-entry journey passed at
 320/1280px, including guided feedback, keyboard continuation and recovered writing.
+
+The wider test-selector review found remaining authored-index assumptions in
+A-level guided Exam Skills/calculation lessons and Human Biology teaching, plus
+string-ID assumptions in microscopy/lipid Challenge checks. These tests now select
+the intended original value rather than its current visible position. Their expected
+scientific feedback is unchanged. Microscopy (seven tasks plus axe), lipid (eight
+Challenge tasks and book-work reviews), calculation lessons, transect integration,
+haemoglobin evidence and gene-expression Challenge passed at phone/desktop widths.
