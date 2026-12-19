@@ -10,7 +10,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Captions** describe only what is visible. The one-line subjects below are descriptions, not identifications; species that are not named were not confirmed. Check the image before relying on a label.
 - **Edits already made in the bank.** Faces of other people are blurred (nos. 3, 54, 56, 71). Barcodes and meter serial numbers are blurred (nos. 35, 52, 77, 80, 94); the readings are left visible. The reflected photographer in no. 15 is Dr Narajos himself. Check any new image for faces, school names and serial numbers before use, and blur them.
 - **Handling.** Files are WebP, long edge at most 1280 px, with all metadata removed. Names are `own-<number>.webp`; the number is the image's position when the uploads were sorted by original file name, after leaving out two screenshots that were not photographs.
-- **Not in the bank.** Videos and their poster frames are separate. Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request) are not duplicated here.
+- **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request) are not duplicated here.
 
 ## Files (110)
 
