@@ -87,6 +87,7 @@ ${body}
 <script>
 ${js}
 </script>
+<script src="/assets/fractions.js" defer></script>
 </body>
 </html>
 `;

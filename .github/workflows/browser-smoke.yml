@@ -94,6 +94,8 @@ jobs:
         run: node scripts/check-diagram-clarity.mjs
       - name: Check instructional layouts
         run: node scripts/check-instructional-layout.mjs
+      - name: Check mathematical fractions
+        run: node scripts/check-fractions.mjs
       - name: Check practical table layouts
         run: node scripts/check-practical-table-layout.mjs
       - name: Check revision table layouts

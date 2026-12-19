@@ -1,4 +1,5 @@
-/* Shows every written division ("A ÷ B") as a stacked fraction.
+/* Shows clearly delimited written division ("A ÷ B") as a stacked fraction.
+   Ambiguous prose operands stay inline rather than changing their grouping.
    Runs on the finished page text, so it covers static text and text a script writes later
    (hints, feedback, lesson steps, Revise questions). The ÷ stays in the page text for
    screen readers, copying and searching; only the look changes. */
@@ -8,7 +9,7 @@
     "which that from for with using use divide divided dividing equals equal as than not get gets find calculate " +
     "calculating work answer rearrange rearranged so, then,").split(" "));
   var ARTICLES = new Set(["the", "a", "an"]);
-  var OPS = new Set(["=", "+", "−", "-", "≈", "<", ">", "≤", "≥", "→", "÷", "×", "·"]);
+  var OPS = new Set(["=", "+", "−", "-", "≈", "<", ">", "≤", "≥", "→", "÷", "×", "·", "*"]);
   var LEFT_MAX = 6, RIGHT_MAX = 5;
 
   function lex(text) {
@@ -32,10 +33,13 @@
     for (;;) {
       var s = t[j].s;
       if (parts.length === 0 && /^[.,;:!?]/.test(s)) return null;
-      if (s === "×") { /* include "× operand" in the numerator */
+      if (s === "×" || s === "*") { /* include "× operand" in the numerator */
         var p = prevW(t, j); if (p < floor || p < 0 || stopper(t[p].s)) return null;
         j = p; words++; if (words > LEFT_MAX) return null; start = j; continue;
       }
+      // These can belong to the operand itself ("work done", "energy or work").
+      // Do not turn only the last word into a numerator when the phrase is ambiguous.
+      if (bare(s) === "work" || bare(s) === "or") return null;
       if (stopper(s)) break;
       if (/[,;:.!?]$/.test(s) && j !== e) break;           /* previous clause ended */
       if (/[=]$/.test(s)) break;
@@ -71,8 +75,8 @@
     var from = j, trail = "";
     for (;;) {
       var s = t[j].s;
-      if (!first && (stopper(s) || s === "×" || /^[(]/.test(s) && false)) break;
-      if (first && (stopper(s) || s === "×")) return null;
+      if (!first && (stopper(s) || s === "×" || s === "*" || /^[(]/.test(s) && false)) break;
+      if (first && (stopper(s) || s === "×" || s === "*")) return null;
       if (!first && /^\(/.test(s)) break;
       if (first && depth(s) > 0) {                         /* "(" group : read to its ")" */
         var need = depth(s), k = j;
