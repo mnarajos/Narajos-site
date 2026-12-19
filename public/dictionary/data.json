@@ -6359,7 +6359,7 @@
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
+      "note": "A change in the DNA base sequence of a gene can produce a new allele of that gene.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
@@ -16756,6 +16756,62 @@
       ],
       "note": "",
       "source": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-1F/MS/June%202019%20MS.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1144",
+      "term": "gene pool",
+      "sense": "population genetics",
+      "definition": "All the alleles present in a population.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/4235e1401b041bcb3c191eace986e79c5415a11b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1145",
+      "term": "non-coding DNA",
+      "sense": "gene expression",
+      "definition": "DNA sequences that do not code for a polypeptide or an amino acid sequence.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Some non-coding sequences are transcribed into functional RNA.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1146",
+      "term": "aqueous (aq)",
+      "sense": "chemical state symbols",
+      "definition": "Dissolved in water. The state symbol (aq) shows that a substance is in aqueous solution.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1147",
+      "term": "vaporisation",
+      "sense": "changes of state",
+      "definition": "The change of state from liquid to gas.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Boiling and evaporation are both forms of vaporisation.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf",
       "aliases": [],
       "links": []
     }

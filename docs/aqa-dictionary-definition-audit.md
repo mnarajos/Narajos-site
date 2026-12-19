@@ -4,16 +4,16 @@ This pass covers AQA AS Biology (7401), A-level Biology (7402), Combined Science
 
 | Qualification | Paired papers screened | Earliest summer series with at least one pair |
 | --- | ---: | --- |
-| AS Biology (7401) | 9 | JUN22 |
-| A-level Biology (7402) | 23 | JUN17 |
-| GCSE Trilogy (Foundation and Higher) (8464) | 58 | JUN22 |
-| GCSE Separate Biology (Foundation and Higher) (8461) | 28 | JUN18 |
-| GCSE Separate Chemistry (Foundation and Higher) (8462) | 26 | JUN18 |
-| GCSE Separate Physics (Foundation and Higher) (8463) | 28 | JUN18 |
+| AS Biology (7401) | 15 | JUN16 |
+| A-level Biology (7402) | 27 | JUN17 |
+| GCSE Trilogy (Foundation and Higher) (8464) | 86 | JUN18 |
+| GCSE Separate Biology (Foundation and Higher) (8461) | 32 | JUN18 |
+| GCSE Separate Chemistry (Foundation and Higher) (8462) | 32 | JUN18 |
+| GCSE Separate Physics (Foundation and Higher) (8463) | 32 | JUN18 |
 
 Question papers were screened from extracted PDF text for definition commands and close equivalents, including questions that ask what a term means. The edits below were checked against the matching mark schemes. Definition wording is written in our own words and preserves the credited scientific ideas. A contextual example or additional explanation mark is only included when it helps capture the assessed sense. A wording difference alone is not grounds for editing.
 
-This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were used where their cover pages matched the paper code. Specimen materials, separately published resits beyond the listed series and restricted papers were not verified. Blank URLs mean a public AQA PDF was not located in this pass, not that the paper does not exist.
+This is a first pass. The screen can miss prompts split across lines, image-only material, and definitions embedded in longer questions. Earlier papers frequently lack a public paired scheme in the sources checked. The AQA assessment resource indexes were searched first. Public mirror copies were checked against their paper codes. The June 2018 Separate Chemistry Foundation Paper 2 was image-only, so it was screened using OCR. The second pass also paired AQA files named `W-MS` with their question papers and screened adjacent lines for split definition prompts. Specimen materials, separately published resits beyond the listed series and restricted papers were not verified. The inventory has 224 screened pairs and 44 outstanding slots. Of those, 15 are from before 2026 and 29 are from June 2026. Blank URLs identify gaps in this audit.
 
 The dictionary currently groups AS content in the A-level Biology filter and uses a shared GCSE science filter. Course-specific notes distinguish assessment conventions where needed. No lesson or assessment answers were changed. The mechanics entry for *closed system* has its own ID so the existing chemistry card keeps its intended meaning.
 
@@ -57,6 +57,11 @@ The dictionary currently groups AS content in the A-level Biology filter and use
 | homologous chromosomes `SCI-1141` | 74021 JUN18 Q01.5 ([paper](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/QP/June%202018%20QP.pdf) · [scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf)) | Added missing assessed sense |
 | system `SCI-1142` | 84632F JUN18 Q10.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/8b94336dbf0036551bfebf0b71b651de40b09ef7.pdf) · [scheme](https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-2F/MS/June%202018%20MS.pdf)) | Added missing assessed sense |
 | power input `SCI-1143` | 84631F JUN19 Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/06ecda03a98a51575bcc6d3d6fb664eee228e946.pdf) · [scheme](https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-1F/MS/June%202019%20MS.pdf)) | Added missing assessed sense |
+| gene pool `SCI-1144` | 74022 JUN17 Q09.1 ([paper](https://cdn.sanity.io/files/p28bar15/green/88aa5e4eed79366261e07c862c3d70d800c98e69.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/4235e1401b041bcb3c191eace986e79c5415a11b.pdf)) | Added missing assessed sense |
+| non-coding DNA `SCI-1145` | 74021 NOV20 Q08.2 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Added missing assessed sense |
+| aqueous (aq) `SCI-1146` | 8464C1F JUN18 Q03.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/4cd959a9001fdc1920b5539abe77c019f4f8c5d2.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf)) | Added missing assessed sense |
+| vaporisation `SCI-1147` | 8464P1F NOV20 Q04.7 ([paper](https://cdn.sanity.io/files/p28bar15/green/2282a969b76d3c5797cbff5158399016df070696.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf)) | Added missing assessed sense |
+| gene mutation `SCI-1038` | 74021 NOV20 Q10.3 ([paper](https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf) · [scheme](https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf)) | Wording aligned |
 
 ## Examples kept after comparison
 
