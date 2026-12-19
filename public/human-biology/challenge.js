@@ -291,12 +291,20 @@ function topicActions(unit,area){
  const star=icon('<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>');
  const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
  const development=!filter(unit,area+"-challenge").length;
+ const topicNumber=/^a([1-5])$/.exec(area)?.[1];
+ const flashcards=unit==="f171"
+  ? ((window.KeystoneF171Recall||[]).some(([section,,items])=>section.startsWith(topicNumber+".")&&items.length)
+    ? "cards/f171-"+area : "flashcards/f171")
+  : "flashcards";
  // Short names, in this order, so the three sit on one line even on a phone.
  return '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+
-  '<a class="button secondary" href="#flashcards">'+cards+'Flashcards</a>'+
+  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a>'+
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'" aria-label="Revise the whole topic">'+revise+'Revise</a>'+
   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'" aria-label="Challenge the whole topic'+(development?' (in development)':'')+'">'+star+'Challenge'+(development?'<small>In development</small>':'')+'</a></nav>';
 }
+document.addEventListener("click",event=>{
+ if(event.target.closest(".hb-topic-jump"))document.querySelector(".hb-topic-practice h2")?.focus();
+});
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
@@ -310,6 +318,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
+ const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
@@ -324,8 +333,13 @@ function intro(unit,mode="learn",areaCode){
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
-  (area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
- if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  (compactTopic?"":area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(compactTopic){
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2><button type="button" class="hb-topic-jump">Jump to practice</button></div>'+
+   companion.areaRows(unit,area,true)+'</section><section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2><p>Use Revise to check what you remember and apply it to exam questions.</p>'+
+   '<nav class="hub-topic-actions" aria-label="Practise the whole topic"><a class="button primary" href="#'+esc(learningLocation(unit,"revise",area.code))+'" aria-label="Revise the whole topic">Revise</a>'+
+   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area.code))+'" aria-label="Challenge the whole topic">Challenge</a><a class="button secondary" href="#cards/area-1">Flashcards</a></nav></section>';
+ }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
@@ -557,8 +571,6 @@ function skillsMenu(unit){
    var saved=old&&old.skillId===s.id?old:restore(contextualKey(s.id));
    h+='<article class="paper k-skill-card"><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p>'+(p.checked?'<p class="k-source">'+p.independent+' of '+p.checked+' checked responses answered independently</p>':'')+'<a class="button primary" href="#'+(saved?esc(saved.route):'skills/'+u+'/'+s.id)+'">'+(saved?'Resume':'Practise')+'<span class="sr-only"> '+esc(s.name)+'</span></a></article>';
   });h+='</div>';
-  if(u==="f170"&&transplantActivities)h+='<ul class="hb-link-list hb-transplant-skill-links">'+
-   transplantRows("skills/f170",["kidney-evidence"])+unitRow("catchup/f170/2.1.4.graft","Trace a transplanted kidney’s connections")+'</ul>';
  });
  h+='<p class="k-source">Calculations vary numbers and, where appropriate, the unknown quantity. Reasoning questions rotate through authored contexts. Repeats are possible. These skills support F170/F171; they are not complete knowledge coverage.</p>'+source()+'</div>';show(h);
 }
@@ -654,13 +666,18 @@ const practiceFigures={
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
+ "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
+ "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
  "practice-chromatogram":["chromatogram","Three lanes share a baseline at 2 cm and a solvent front at 10 cm. Standard J has a spot at 4 cm, K at 8 cm. The unknown has spots at 6 cm and 8 cm."]
 };
 function figure(name,reveal){
  if(typeof name==="object"){
-  // A photograph without a credit shows the picture only: no caption in questions.
+  // Questions carry no caption. An image the owner generated shows only its linked credit.
   return '<figure class="k-figure k-question-photo"><img width="'+name.width+'" height="'+name.height+'" src="'+esc(name.src)+'" alt="'+esc(name.alt)+'">'+
-   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':'')+'</figure>';
+   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':
+   (/^\/assets\/clinical-photos\//.test(name.src)?'<figcaption><a class="own-work-credit" href="/terms/">Image generated by author</a></figcaption>':''))+'</figure>';
  }
  var art=practiceFigures[name];
  if(art)return '<figure class="k-figure"><img width="600" height="360" style="width:100%;height:auto;max-width:600px" src="/assets/practice-diagrams/'+art[0]+'.svg" alt="'+esc(art[1])+'"></figure>';

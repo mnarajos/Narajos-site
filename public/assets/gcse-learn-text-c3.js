@@ -3,15 +3,15 @@ export const gcseLearnTextC3 = {
  "c3-measure": {
   idea: "Every measurement has an uncertainty, and repeating a measurement helps you to judge how reliable it is.",
   parts: [
-   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Ignore any anomalous result, which is a result that does not fit the pattern."],
-   ["Range and uncertainty", "The range is the largest value minus the smallest value. The uncertainty in the mean is about half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
+   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why."],
+   ["Range and uncertainty", "The range is the largest value minus the smallest value. On this course, the uncertainty in the mean is taken as half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
    ["Accuracy and precision", "A result is accurate if it is close to the true value. Results are precise if they are close to each other. A small range shows that the repeat results are precise. Results can be precise but still not accurate."],
-   ["Using the idea", "When you compare two results, check whether the difference is bigger than the uncertainty. If it is smaller, you cannot be sure that there is a real difference."]
+   ["Using the uncertainty", "The uncertainty shows how far the readings spread either side of the mean. A smaller uncertainty means the results are more precise. For example, 18.4 ± 0.1 cm³ is more precise than 18.4 ± 0.3 cm³. It does not show that either mean is accurate."]
   ],
-  watch: "Do not average anomalous results. Check and decide whether to leave them out first.",
+  watch: "Do not average an anomalous result without checking it. Repeat it if you can, and say why you left it out.",
   take: [
    "Mean = total of readings ÷ number of readings, and range = largest − smallest.",
-   "The uncertainty in a mean is about half the range, and you write it as mean ± uncertainty.",
+   "On this course, the uncertainty in a mean is taken as half the range, and you write it as mean ± uncertainty.",
    "Accurate means close to the true value. Precise means that repeat results are close to each other."
   ]
  },
@@ -138,7 +138,7 @@ export const gcseLearnTextC3 = {
   idea: "The pH scale measures how acidic or alkaline a solution is, and neutralisation happens when acid and alkali react to make a salt and water.",
   parts: [
    ["Acids and alkalis", "Acids produce hydrogen ions, H⁺, when they dissolve in water. Alkalis produce hydroxide ions, OH⁻. The pH scale runs from 0 to 14. A solution with a pH below 7 is acidic, 7 is neutral, and above 7 is alkaline."],
-   ["Measuring pH", "Universal indicator changes colour with pH, and it gives a rough value. A pH probe gives a more precise reading."],
+   ["Measuring pH", "Universal indicator changes colour with pH, and it gives a rough value. A pH probe gives a more precise reading. In the photograph, three tubes labelled pH 2, pH 7 and pH 10 hold solutions of different colours, with a printed colour chart below them."],
    ["Neutralisation", "In neutralisation, an acid reacts with an alkali or base to make a salt and water. The hydrogen ions and hydroxide ions combine to form water: H⁺ + OH⁻ → H₂O. An acid also reacts with a metal carbonate to make a salt, water and carbon dioxide."],
    ["Result", "When the right amounts are mixed, the pH of the solution becomes 7."]
   ],
@@ -181,7 +181,7 @@ export const gcseLearnTextC3 = {
  "c4-halfeq": {
   idea: "A half equation shows what happens at one electrode, with electrons included. This is Higher tier content.",
   parts: [
-   ["At the negative electrode", "Positive ions are attracted to the negative electrode. They gain electrons, so they are reduced. For example, Al³⁺ + 3e⁻ → Al, and 2H⁺ + 2e⁻ → H₂."],
+   ["At the negative electrode", "Positive ions are attracted to the negative electrode. They gain electrons, so they are reduced. For example, Al³⁺ + 3e⁻ → Al, and 2H⁺ + 2e⁻ → H₂. In the photograph, leads join a power supply to two electrodes that dip into a blue solution."],
    ["At the positive electrode", "Negative ions are attracted to the positive electrode. They lose electrons, so they are oxidised. For example, 2Cl⁻ → Cl₂ + 2e⁻, and 2O²⁻ → O₂ + 4e⁻."],
    ["Balancing", "A half equation must balance in atoms and in charge. Write the electrons on the side where they are needed to balance the charge. The total charge on the left must equal the total charge on the right."],
    ["Remember", "Reduction happens at the negative electrode, and oxidation happens at the positive electrode. OIL RIG: Oxidation Is Loss, Reduction Is Gain."]

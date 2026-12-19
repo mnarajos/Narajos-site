@@ -102,25 +102,6 @@
     container.append(visibleCaption, node("p", "Scroll the table horizontally to see all columns.", "al-gene-scroll-hint"), wrap);
     return container;
   }
-  function enlargePlot(figure, name) {
-    const dialog = node("dialog", null, "al-figure-dialog");
-    dialog.setAttribute("aria-label", name);
-    const scroll = node("div", null, "al-plot-scroll");
-    scroll.setAttribute("role", "region");
-    scroll.setAttribute("aria-label", name);
-    scroll.tabIndex = 0;
-    const close = button("Close enlarged diagram", () => dialog.close());
-    const open = button("Enlarge diagram", () => {
-      const svg = figure.querySelector("svg");
-      scroll.replaceChildren(svg.cloneNode(true));
-      dialog.showModal();
-      close.focus();
-    });
-    open.classList.add("al-secondary");
-    dialog.append(node("h2", name), close, scroll);
-    figure.append(open, dialog);
-  }
-
   function pressureGraph(step) {
     const samples = [
       [0, 7, 5, 82], [.12, 10, 7, 78], [.20, 8, 35, 75], [.28, 7, 86, 74],
@@ -165,7 +146,6 @@
       '<text x="6" y="188">0</text><text x="6" y="71">100</text><text x="286" y="210">0.8</text></svg>';
     figure.append(node("figcaption", explanation),
       node("p", "Solid: ventricle · dashed: aorta · dotted: atrium", "al-figure-key"));
-    enlargePlot(figure, "Cardiac pressure graph");
     return figure;
   }
 
@@ -174,7 +154,6 @@
     figure.innerHTML =
       '<svg role="img" aria-label="Plant-tissue calibration. The best-fit line crosses zero percentage change in mass at minus 400 kPa." viewBox="0 0 360 245"><g fill="none" stroke="currentColor"><path d="M40 15V190H330"/><polyline stroke-width="2.5" points="55,164 115,130 175,96 235,62 295,28"/><path stroke-dasharray="4 4" d="M40 96H320M175 96V190"/></g><text x="43" y="208">−800</text><text x="156" y="208">−400</text><text x="290" y="208">0</text><text x="16" y="100">0</text><text x="8" y="168">−10</text><text x="12" y="31">10</text><text x="65" y="235">Solution water potential / kPa</text><text x="42" y="16">Change in mass / %</text></svg>';
     figure.append(node("figcaption", "Read across from zero change, then down to the water potential axis."));
-    enlargePlot(figure, "Water potential graph");
     return figure;
   }
 
@@ -483,8 +462,8 @@
       block.replaceChildren(heading, context, node("h3", family.modelQuestion, "al-task-prompt"), panel, announcement, controls);
     }
     host.append(block);
-    function renderCheck(i) {
-      checkHost.replaceChildren();
+    function renderCheck(i, target = checkHost, redraw = update) {
+      target.replaceChildren();
       const c = checks[i];
       if (!c) return true;
       const saved = state.stepChecks[i] ||= {};
@@ -525,6 +504,18 @@
         label.append(input);
         form.append(label);
       }
+      function retainStepDraft() {
+        if (done) return;
+        if (c.kind === "choice") {
+          const selected = form.querySelector('input[name="step-answer"]:checked');
+          if (selected) saved.response = +selected.value;
+        } else if (form.elements.number) {
+          saved.response = form.elements.number.value;
+        } else return;
+        persist();
+      }
+      form.addEventListener("input", retainStepDraft);
+      form.addEventListener("change", retainStepDraft);
       const status = node("div", null, "al-feedback");
       status.setAttribute("role", "status");
       status.setAttribute("aria-atomic", "true");
@@ -539,6 +530,8 @@
         const message = node("span");
         message.innerHTML = KeystoneFeedback.markup("correct", { key: family.id + "-step-" + i, animate: false });
         message.append(" " + c.why);
+        // On the one-page lesson, tell the learner that the next section has appeared below.
+        if (family.scroll && i < family.model.length - 1) message.append(" The next section is below.");
         status.dataset.kind = "correct";
         status.append(message);
       } else if (saved.revealed) announce("Answer: " + c.why, "explained");
@@ -553,11 +546,12 @@
         buttons.append(submit);
         if (c.hints?.length && !saved.hint) {
           const hint = button("", () => {
+            retainStepDraft();
             saved.hint = true;
             saved.hintAt = Date.now();
             persist();
-            update();
-            focus(checkHost.querySelector('[role="status"]'));
+            redraw();
+            focus(target.querySelector('[role="status"]'));
           });
           hint.replaceChildren(icon("bulb"), node("span", "Hint"));
           hint.classList.add("al-secondary");
@@ -568,8 +562,8 @@
           const reveal = button("Show answer", () => {
             saved.revealed = true;
             persist();
-            update();
-            focus(checkHost.querySelector('[role="status"]'));
+            redraw();
+            focus(target.querySelector('[role="status"]'));
           });
           reveal.classList.add("al-secondary");
           const remaining = Math.max(0, 10000 - (Date.now() - (saved.hintAt || 0)));
@@ -613,16 +607,30 @@
         if (correct) { saved.correct = true; delete saved.wrong; }
         else saved.wrong = feedback || c.retry || "Look again at the text and the diagram above, then try again.";
         persist();
-        update();
-        focus(checkHost.querySelector('[role="status"]'));
+        redraw();
+        focus(target.querySelector('[role="status"]'));
       };
       box.append(prompt, form);
-      // A posed question can carry its worked example. It stays closed for
-      // learners who can already solve it, and opens after an incorrect
-      // attempt or Show answer, using the site's "Show an example" control.
+      // A posed question can carry an open worked example that uses different values.
+      // It sits above the question card because a learner who is catching up needs
+      // to read how the method works before trying it. It never contains this
+      // question's own answer (that is the closed "Show the working" below).
+      if (c.example?.steps?.length) {
+        const example = node("section", null, "al-step-example");
+        example.setAttribute("aria-label", "Worked example");
+        example.append(node("h4", "Worked example", "al-step-example-title"), node("p", c.example.prompt, "al-step-example-question"));
+        const steps = node("ol", null, "al-model-steps");
+        c.example.steps.forEach(line => steps.append(node("li", line)));
+        example.append(steps);
+        box.prepend(example);
+      }
+      // A posed question can carry its own working. It is the answer to this very
+      // question, so it stays closed until the learner has tried, and opens after an
+      // incorrect attempt or Show answer. It is called "Show the working" because it
+      // is not an example of a different question (that is the stepped model).
       if (c.worked?.length) {
         const example = node("details", null, "al-step-worked");
-        example.append(node("summary", "Show an example"));
+        example.append(node("summary", "Show the working"));
         const list = node("ol", null, "al-model-steps");
         c.worked.forEach(line => list.append(node("li", line)));
         example.append(list);
@@ -630,7 +638,7 @@
         example.addEventListener("toggle", () => { saved.exampleOpen = example.open; persist(); });
         box.append(example);
       }
-      checkHost.append(box);
+      target.append(box);
       return done;
     }
     function update() {
@@ -696,6 +704,74 @@
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
       next.textContent = index < last ? "Next step" : finishLabel;
     }
+    if (family.scroll && checks) {
+      // One long page: the big idea, then each short section with its figure and its
+      // own question directly underneath. There is no Next, Previous or Skip, so the
+      // only control in a question is Check. A learner who is catching up can scroll
+      // back to any section, and the space between sections keeps one idea per screen.
+      block.classList.add("al-scroll-lesson");
+      // Saved answers are stored by question number. When a lesson's questions are
+      // reordered, old answers would land on the wrong questions, so start them afresh.
+      if (family.scrollLayout && state.stepLayout !== family.scrollLayout) {
+        state.stepChecks = {};
+        state.stepLayout = family.scrollLayout;
+        persist();
+      }
+      block.replaceChildren(node("h2", family.scrollHeading || "Learn it step by step"));
+      const sections = [];
+      // A section is shown once every earlier question has been answered, had its
+      // answer shown, or been skipped, so the learner works through them in order.
+      function reveal(moveTo) {
+        let open = true;
+        let opened = null;
+        sections.forEach(entry => {
+          const wasHidden = entry.section.hidden;
+          entry.section.hidden = !open;
+          if (open && wasHidden && entry.shown !== undefined) opened ||= entry.section;
+          entry.shown = open;
+          const saved = state.stepChecks[entry.i] || {};
+          const done = !checks[entry.i] || saved.correct || saved.revealed || saved.skipped;
+          entry.skip.hidden = Boolean(done);
+          if (open && !done) open = false;
+        });
+        go.hidden = sections.some(entry => entry.section.hidden);
+        if (moveTo && opened) {
+          const heading = opened.querySelector(".al-step-heading, .al-step-check-label");
+          if (heading) { heading.tabIndex = -1; focus(heading); }
+        }
+      }
+      family.model.forEach((text, i) => {
+        const section = node("section", null, "al-scroll-section");
+        if (text) {
+          section.append(node("h3", family.stepHeadings?.[i] || "", "al-step-heading"), node("p", text));
+          const figure = workedStepVisual(family, i);
+          if (figure) {
+            const title = figure.querySelector(".kc-visual-heading");
+            if (title && title.textContent.trim() === family.stepHeadings?.[i]) title.remove();
+            section.append(figure);
+          }
+        }
+        const target = node("div", null, "al-step-check-host");
+        section.append(target);
+        // A learner who only wants to look at a later section can skip this question.
+        const skip = button("Skip this question", () => {
+          (state.stepChecks[i] ||= {}).skipped = true;
+          persist();
+          reveal(true);
+        });
+        skip.classList.add("al-secondary", "al-scroll-skip");
+        section.append(skip);
+        const redraw = () => { renderCheck(i, target, redraw); reveal(true); };
+        renderCheck(i, target, redraw);
+        sections.push({ section, i, skip });
+        block.append(section);
+      });
+      const go = button(family.scrollFinish || finishLabel, finish);
+      go.classList.add("primary", "al-scroll-finish");
+      block.append(go);
+      reveal(false);
+      return block;
+    }
     update();
     return block;
   }
@@ -706,15 +782,27 @@
       interpretationJourney(host, options.back, options.catalogueHref);
       return;
     }
-    const state = loadFamily(family);
+    const saved = loadFamily(family);
+    const entryTasks = options.entryTasks || (Number.isInteger(options.entryTask) ? [options.entryTask] : null);
+    const direct = Boolean(entryTasks);
+    const entryIndex = options.entryTasks && entryTasks.includes(saved.challengeTask)
+      ? saved.challengeTask : entryTasks?.[0];
+    const state = direct
+      ? { ...saved, phase: "practice", queue: [...entryTasks], index: entryIndex, completed: false }
+      : saved;
     const savedPractice = ["outcomes", "drafts", "hints", "responses", "reviews"].some(field => Object.keys(state[field]).length);
-    state.phase ||= savedPractice || state.completed ? "practice" : "idea";
-    const persist = () => saveFamily(family, state);
+    state.phase ||= savedPractice || state.completed ? "practice" : family.scroll ? "model" : "idea";
+    const persist = () => saveFamily(family, direct
+      ? { ...state, ...(options.entryTasks ? { challengeTask: state.index } : {}),
+        phase: saved.phase, modelIndex: saved.modelIndex, queue: saved.queue, index: saved.index, completed: saved.completed }
+      : state);
     const active = node("div", null, "al-journey-stage");
     const secondary = node("div", null, "al-journey-links");
     host.append(active, secondary);
 
     function pendingIndependent() {
+      if (direct) return entryTasks.filter(i => !state.reviews[i]?.finished &&
+        !["accepted", "revealed"].includes(state.results[i]?.kind));
       return family.tasks.flatMap((q, i) => q.guided || state.reviews[i]?.finished ? [] : [i]);
     }
     function skipLabel() {
@@ -727,7 +815,10 @@
       show(true);
     }
     function practiseNow(moveFocus, independent = false) {
-      if (options.paper) {
+      if (direct) {
+        state.queue = [...entryTasks];
+        state.completed = false;
+      } else if (options.paper) {
         const pending = family.tasks.map((_, i) => i).filter(i => !state.reviews[i]?.finished);
         // Reserve a different context when a pupil leaves a question to get help.
         const unassisted = pending.filter(i => !family.tasks[i].guided && !state.modelAssists[i]);
@@ -811,13 +902,20 @@
           guide.append(node("summary", family.guideLabel || "Common command words"), entries);
           panel.append(guide);
         }
+        // An optional pointer to another lesson (`relatedLesson: [label, href, sentence]` in the lesson data).
+        if (family.relatedLesson) {
+          const related = node("p", family.relatedLesson[2] ? family.relatedLesson[2] + " " : "", "al-related-lesson");
+          related.append(quietLink(family.relatedLesson[0], family.relatedLesson[1]));
+          panel.append(related);
+        }
         panel.append(start);
         if (options.notes) panel.append(options.notes);
         active.append(panel);
         if (moveFocus) focus(heading);
       } else if (state.phase === "model") {
         const allReviewed = options.paper && family.tasks.every((_, i) => state.reviews[i]?.finished);
-        const content = model(active, family, state, persist, () => practiseNow(true), allReviewed ? "Return to your responses" : undefined, () => {
+        const content = model(active, family, state, persist, () => practiseNow(true), direct ? "Return to your response" : allReviewed ? "Return to your responses" : undefined, () => {
+          if (direct) return practiseNow(true);
           state.phase = "idea";
           persist();
           show(true);
@@ -826,6 +924,7 @@
       } else if (options.paper) {
         const content = practise(active, family, state, {
           paper: options.paper,
+          persist,
           openModel,
           independent: () => practiseNow(true, true),
           skipLabel,
@@ -868,8 +967,8 @@
         };
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
-      if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : "Go straight to questions", () => practiseNow(true, true));
+      if (state.phase !== "practice" && !family.scroll && (!options.paper || pendingIndependent().length)) {
+        const skip = button(options.paper ? skipLabel() : "Skip the worked example", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
@@ -877,7 +976,7 @@
       // A step lesson can always be reopened from its questions, so the earlier steps
       // (and the information in them) are never lost.
       if (state.phase === "practice" && family.checks) {
-        const back = button("Back to the steps", () => {
+        const back = button(family.scroll ? "Back to the lesson" : "Back to the steps", () => {
           state.phase = "model";
           state.modelIndex = family.model.length - 1;
           persist();
@@ -1274,7 +1373,7 @@
       block.append(heading);
       if (flow.paper) heading.append(node("span", count, "al-task-count"));
       else if (!flow.interpretation) block.append(node("p", count, "al-task-count"));
-      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure;
+      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure || q.photo;
       let question = block;
       if (flow.paper && review.open) {
         question = node("details", null, "al-question-review");
@@ -1285,13 +1384,34 @@
       let prompt;
       if (hasStimulus) {
         const stimulus = node("div", null, "al-task-stimulus");
-        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : "Evidence to analyse";
+        const label = flow.interpretation ? "Question context" : flow.paper ? flow.paper.stimulus : q.examQuestion ? "Exam-style question to analyse" : q.passage?.length ? "Passage to analyse" : q.photo ? (q.photo.label || "Micrograph") : "Evidence to analyse";
         stimulusHeading = node("h3", label, "al-stimulus-heading");
         stimulus.append(stimulusHeading);
         if (q.essayTitle) stimulus.append(node("p", q.essayTitle, "al-essay-title"));
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        // An optional real photograph or micrograph: { src, width, height, alt, credit }. The credit is shown beneath it.
+        if (q.photo) {
+          const figure = node("figure", null, "al-task-photo");
+          const image = node("img");
+          Object.assign(image, { src: q.photo.src, width: q.photo.width, height: q.photo.height, alt: q.photo.alt, loading: "lazy" });
+          image.style.maxWidth = "100%";
+          image.style.height = "auto";
+          const credit = node("figcaption", q.photo.credit);
+          // Optional links after the credit text: [[text, href], ...]. A link to /terms/ is the author's own-work credit.
+          (q.photo.creditLinks || []).forEach(([text, href], index) => {
+            const anchor = node("a", text);
+            anchor.href = href;
+            Object.assign(anchor.style, { color: "inherit", textDecoration: "underline dotted", textUnderlineOffset: "0.2em" });
+            if (href.startsWith("http")) { anchor.target = "_blank"; anchor.rel = "noopener"; }
+            credit.append(credit.textContent || index ? " · " : "", anchor);
+          });
+          figure.style.margin = "0";
+          Object.assign(credit.style, { fontSize: "0.85rem", fontWeight: "400", marginTop: "0.4rem" });
+          figure.append(image, credit);
+          stimulus.append(figure);
+        }
         if (q.guidedFigure && window.ALevelGuidedFigures) {
           const figure = node("div", null, "al-guided-visual");
           figure.innerHTML = window.ALevelGuidedFigures.render(...q.guidedFigure) || "";
@@ -1309,7 +1429,8 @@
         if (q.examPrompt) stimulus.append(node("p", q.examPrompt, "al-interpretation-exam-question"));
         question.append(stimulus);
         if (flow.paper) {
-          prompt = node("h3", q.prompt, "al-task-prompt");
+          const instruction = flow.paper.splitPrompt ? q.instruction : q.prompt;
+          prompt = node("h3", instruction, "al-task-prompt");
         } else {
           if (!flow.interpretation) question.append(node("h3", "Your task", "al-instruction-heading"));
           prompt = node("div", null, "al-task-prompt");
@@ -1733,57 +1854,6 @@
     return credit;
   }
 
-  function drawingInspector() {
-    const dialog = node("dialog", null, "al-figure-dialog");
-    const title = node("h2");
-    const close = button("Close", dismiss);
-    close.setAttribute("aria-label", "Close enlarged image");
-    const views = node("div", null, "al-inspector-views");
-    views.setAttribute("role", "group");
-    views.setAttribute("aria-label", "Switch enlarged image");
-    views.hidden = true;
-    const preview = node("div", null, "al-drawing-zoom");
-    preview.tabIndex = 0;
-    preview.setAttribute("role", "region");
-    preview.setAttribute("aria-label", "Enlarged image. Use the arrow keys or swipe to move across it.");
-    let opener;
-    const controls = node("div", null, "al-inspector-tools");
-    controls.append(views, close);
-    dialog.append(title, controls, preview);
-    function dismiss() {
-      dialog.close();
-      opener?.focus();
-    }
-    dialog.addEventListener("cancel", event => {
-      event.preventDefault();
-      dismiss();
-    });
-    function add(label, picture, shortLabel = label) {
-      function display() {
-        title.textContent = label;
-        dialog.setAttribute("aria-label", label);
-        preview.replaceChildren(picture.firstElementChild.cloneNode(true));
-        for (const option of views.children)
-          option.setAttribute("aria-pressed", String(option === view));
-      }
-      const view = button(shortLabel, display);
-      view.setAttribute("aria-label", label);
-      views.append(view);
-      views.hidden = views.children.length < 2;
-      title.classList.toggle("sr-only", !views.hidden);
-      const enlarge = button("Enlarge " + label.toLowerCase(), () => {
-        opener = enlarge;
-        display();
-        dialog.showModal();
-        preview.scrollTo(0, 0);
-        close.focus();
-      });
-      enlarge.classList.add("al-secondary");
-      return enlarge;
-    }
-    return {dialog, add};
-  }
-
   function workedCredit(worked) {
     const credit = node("small", null, "al-drawing-credit");
     const source = node("a", worked.author), licence = node("a", worked.licence);
@@ -1800,14 +1870,13 @@
     const figures = node("div", null, "al-figures");
     const reference = node("figure"), photo = node("div");
     photo.innerHTML = worked.observationSvg();
-    const inspector = drawingInspector();
-    reference.append(node("figcaption", worked.name), photo, inspector.add("Observation", photo));
+    reference.append(node("figcaption", worked.name), photo);
     figures.append(reference);
     const reveal = button("Show the worked drawing", () => {
       const figure = node("figure", null, "al-worked-model");
       const title = node("figcaption", "Worked drawing"), model = node("div");
       model.innerHTML = worked.modelSvg();
-      figure.append(title, model, inspector.add("Worked drawing", model, "Drawing"));
+      figure.append(title, model);
       figures.append(figure);
       const steps = node("ol");
       worked.steps.forEach(step => steps.append(node("li", step)));
@@ -1815,7 +1884,7 @@
       currentStage(bar, "model");
       focus(title);
     });
-    panel.append(node("p", worked.observe), figures, node("p", worked.decide), reveal, workedCredit(worked), inspector.dialog);
+    panel.append(node("p", worked.observe), figures, node("p", worked.decide), reveal, workedCredit(worked));
     panel.ontoggle = () => {
       if (panel.open) currentStage(bar, figures.children.length === 1 ? "idea" : "model");
     };
@@ -1826,9 +1895,9 @@
     const item = drawing.paper, s = item.specimen, panel = node("details", null, "al-paper");
     panel.append(node("summary", "Draw a specimen on paper"));
     const prompt = node("section", null, "al-paper-prompt");
-    const picture = node("div"), inspector = drawingInspector();
+    const picture = node("div");
     picture.innerHTML = drawing.svg(item,true);
-    prompt.append(node("h3", s.name), node("p", s.task + " Use a sharp pencil. Add a short annotation explaining how you identified the nucleus."), picture, inspector.add("Paper observation", picture, "Observation"),
+    prompt.append(node("h3", s.name), node("p", s.task + " Use a sharp pencil. Add a short annotation explaining how you identified the nucleus."), picture,
       node("p", "Use the reference bar to set the length on your page. If you enlarge the cell, enlarge the bar in the same proportion."), drawingCredit(item));
     const print = button("Print observation and instructions", () => window.print());
     print.classList.add("al-secondary");
@@ -1878,10 +1947,10 @@
       response.value = state.improvement || "";
       response.oninput = () => update({improvement:response.value});
       note.append(response);
-      review.replaceChildren(heading, picture, inspector.add("Paper model", picture, "Model"), checks, note, node("p","Your checklist and improvement are saved on this device as self-review."));
+      review.replaceChildren(heading, picture, checks, note, node("p","Your checklist and improvement are saved on this device as self-review."));
       if (moveFocus) focus(heading);
     }
-    panel.append(reveal, review, inspector.dialog);
+    panel.append(reveal, review);
     panel.ontoggle = () => { if (panel.open) currentStage(bar, "review"); };
     if (getPaper().compared) showReview(false);
     return panel;
@@ -1893,7 +1962,6 @@
     switcher.setAttribute("role", "group");
     switcher.setAttribute("aria-label", "Drawing comparison");
     const figures = node("div", null, "al-figures");
-    const inspector = drawingInspector();
     const labels = [["reference", "Reference observation"], ["candidate", "Candidate drawing"]];
     function update() {
       root.dataset.active = session.view || "reference";
@@ -1913,7 +1981,7 @@
       figure.dataset.view = id;
       const image = node("div");
       image.innerHTML = drawing.svg(item, isReference, Boolean(session.outcome));
-      figure.append(node("figcaption", label), image, inspector.add(label, image, isReference ? "Reference" : "Candidate"));
+      figure.append(node("figcaption", label), image);
       if (item.specimen.id === "buttercup") {
         const detail = node("div", null, "al-vascular-detail");
         detail.innerHTML = drawing.vascularDetail(item, isReference);
@@ -1932,7 +2000,7 @@
     photo.src = "/assets/micrographs/" + item.specimen.image;
     photo.alt = "Full field before cropping. " + drawing.scaleText(item.specimen);
     full.append(photo, drawingCredit(item));
-    root.append(switcher, figures, descriptions, full, inspector.dialog);
+    root.append(switcher, figures, descriptions, full);
     update();
     return root;
   }
@@ -1947,14 +2015,13 @@
       ["Cell drawing · " + worked.name, worked.observationSvg(), "Trace the cell boundaries and the internal structures you can resolve. Preserve their positions and proportions.", workedCredit(worked)],
       ["Tissue plan · " + section.specimen.name, drawing.svg(section, true), "Follow the boundaries between the tissue regions. Compare their relative thickness and position. A plan shows the distribution of tissues and leaves out individual cells.", drawingCredit(section)]
     ];
-    const inspector = drawingInspector();
     for (const [title, svg, instruction, credit] of examples) {
       const figure = node("figure"), observation = node("div");
       observation.innerHTML = svg;
-      figure.append(node("figcaption", title), observation, inspector.add(title, observation, title.split(" · ")[0]), node("p", instruction), credit);
+      figure.append(node("figcaption", title), observation, node("p", instruction), credit);
       figures.append(figure);
     }
-    comparison.append(figures, node("p", "In a dissection, a body plan records the arrangement of the organs or other anatomical structures visible in the specimen."), inspector.dialog);
+    comparison.append(figures, node("p", "In a dissection, a body plan records the arrangement of the organs or other anatomical structures visible in the specimen."));
     return comparison;
   }
 
@@ -2521,6 +2588,8 @@
     "a7-epistasis": "Review epistasis",
     "a7-chisq": "Review chi-squared",
     "a7-ecosys": "Review populations and niches",
+    "a7-niche": "Review niche overlap and coexistence",
+    "a7-capacity": "Review carrying capacity and population size",
     "a7-interact": "Review competition and predation",
     "a7-conserve": "Review conservation",
     "a8-epigen": "Review epigenetic control",
@@ -2581,6 +2650,8 @@
     "a7-epistasis": "a7epistasis",
     "a7-chisq": "a7chisq",
     "a7-ecosys": "a7ecosystem",
+    "a7-niche": "a7niche",
+    "a7-capacity": "a7capacity",
     "a7-interact": "a7interact",
     "a7-conserve": "a7conserve",
     "a8-epigen": "regulation",
@@ -2647,6 +2718,24 @@
     families,
     model,
     practise,
+    regulationEvidence(host, concept) {
+      if (concept === "transfac") {
+        host.classList.add("al-exam", "al-paper-practice");
+        const family = families.regulation;
+        const entryTasks = family.tasks.flatMap((task, index) => task.catchup === "a8-transfac" ? [index] : []);
+        journey(host, family, {
+          entryTasks,
+          paper: { stimulus: "Context", splitPrompt: true, back: ["Transcription factors and oestrogen", "#catchup-a8-transfac"], related: [] },
+        });
+        return;
+      }
+      const family = window.ALevelPaperPractice.geneExpression;
+      host.classList.add("al-exam", "al-paper-practice", "al-gene-expression");
+      journey(host, family, {
+        entryTask: concept === "rnai" ? 1 : 2,
+        paper: { stimulus: "Investigation", back: ["Gene regulation Exam Skills", "#exam-regulation"], related: [] },
+      });
+    },
     hasCatchup(topic, concept) {
       return Boolean(catchupMap[topic + "-" + concept]);
     },

@@ -82,11 +82,20 @@ try {
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/longest fragment.*shortest/is);
   await pilot.getByRole('link',{name:/Continue: When two candidates fit/}).press('Enter');
-  data=await rows(page,'Two candidates: fragment lengths (bp)');
+  // The three-locus gel picture (three gels stacked, one per locus) replaces the table. Read every band position back to a length and compare it with the SVG title.
+  const gel=pilot.locator('.lesson-challenge-figure svg').first();await gel.waitFor();
+  const titleText=await gel.locator('title').textContent();
+  const drawn=await gel.evaluate(svg=>[...svg.querySelectorAll('rect[fill="#2f4a66"]')].map(r=>{const x=+r.getAttribute('x'),y=+r.getAttribute('y')+2,panel=Math.floor((y-100)/96),lane=Math.round((x+12-58)/44),top=[180,280,380][panel],oy=[108,204,300][panel];return {panel,lane,len:Math.round(top-(y-oy-8)/0.85)};}));
+  const fromTitle={};for(const m of titleText.matchAll(/Locus ([ABC]): known parent (\d+) and (\d+), offspring (\d+) and (\d+), P (\d+) and (\d+), Q (\d+) and (\d+)/g))fromTitle[m[1]]=[[m[2],m[3]],[m[4],m[5]],[m[6],m[7]],[m[8],m[9]]].map(l=>l.map(Number));
+  assert.equal(Object.keys(fromTitle).length,3);assert.equal(drawn.length,24);
+  ['A','B','C'].forEach((locus,panel)=>fromTitle[locus].forEach((lens,lane)=>assert.deepEqual(drawn.filter(b=>b.panel===panel&&b.lane===lane).map(b=>b.len).sort((a,b)=>a-b),lens,`gel bands at locus ${locus}, lane ${lane}`)));
+  data=['A','B','C'].map(l=>[l,...fromTitle[l].map(x=>x.join(', '))]);
   assert(data.every(r=>parentFits(nums(r[1]),nums(r[2]),nums(r[3]))&&parentFits(nums(r[1]),nums(r[2]),nums(r[4]))));
   await pilot.getByRole('radio',{name:'Both are compatible at these loci'}).check();
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   await pilot.getByRole('link',{name:/Continue: Interpret a model mixture/}).press('Enter');
+  await pilot.getByRole('heading',{name:'Interpret a model mixture',exact:true}).waitFor();
+  assert.match(await pilot.innerText(),/exactly two people contributed DNA and all their alleles .* were detected/i);
   data=await rows(page,'Possible contributors at the same locus (bp)');
   const union=a=>[...new Set(a)].sort((a,b)=>a-b);
   assert.deepEqual(union([100,140,...nums(data[0][1])]),[100,140,160]);
@@ -96,7 +105,7 @@ try {
   await pilot.getByRole('link',{name:/Continue: A missing band/}).press('Enter');
   const incompleteData=await rows(page,'Trace and reference: fragment lengths (bp)');
   assert.equal(incompleteData[1][1],'200 detected; completeness unknown');
-  assert.match(await pilot.innerText(),/B sample control failed, so whether the B profile is complete is unknown/i);
+  assert.match(await pilot.innerText(),/control for locus B failed, so some B fragments may not have been detected/i);
   await pilot.locator('textarea').fill('The B profile may be incomplete; repeat with a valid control.');
   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
   assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
@@ -111,7 +120,7 @@ try {
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
   const incompleteReview=await pilot.locator('.osm-feedback').innerText();
   assert.match(incompleteReview,/not marked your writing/i);
-  assert.match(incompleteReview,/may be incomplete.*cannot exclude R/i);
+  assert.match(incompleteReview,/may be present but not detected; R cannot be excluded/i);
   assert.match(incompleteReview,/allele could have been missed.*whether the B profile is complete is unknown/i);
   assert.match(incompleteReview,/repeat B/i);
   assert.doesNotMatch(incompleteReview,/(?:known to be incomplete|profile is incomplete|trace is incomplete)/i);
@@ -119,10 +128,12 @@ try {
   await page.screenshot({path:`/tmp/fingerprint-challenge-${width}.png`,fullPage:true});
   await pilot.getByRole('link',{name:/Continue: Evaluate a reported match/}).press('Enter');
   await pilot.getByRole('heading',{name:'Evaluate a reported match'}).waitFor();
-  assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA/i);
+  assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA also produced a band/i);
   await pilot.locator('textarea').fill('The control needs investigation and a match cannot establish presence.');
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await pilot.locator('.osm-feedback').innerText(),/possible contamination/i);
+  const controlCriteria=await pilot.locator('.osm-criteria').innerText();
+  assert.match(controlCriteria,/suggests possible contamination or another problem/i);
+  assert.match(controlCriteria,/does not show when or how DNA was deposited/i);
   // The old question remains intact through both checked and unchecked detours.
   for(const checked of [false,true]){
     await page.goto(course+'#lesson-a8-fingerprint');
@@ -204,7 +215,7 @@ try {
    await page.goto(at('learn','learn-guided'));
    if(mode==='poppins') await page.addStyleTag({content:fontCSS});
    await page.evaluate(()=>document.fonts.ready);
-   if(mode==='poppins') assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')));
+   if(mode==='poppins') assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')));
    const links=await page.locator('#fingerprint-pilot .osm-routes a').evaluateAll(els=>els.map(el=>{const r=document.createRange();r.selectNodeContents(el);return {lines:r.getClientRects().length,clipped:el.scrollWidth>el.clientWidth+1,width:el.getBoundingClientRect().width};}));
    assert(links.every(x=>x.lines===1&&!x.clipped));
    assert(Math.max(...links.map(x=>x.width))-Math.min(...links.map(x=>x.width))<2);

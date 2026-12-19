@@ -49,7 +49,7 @@ export const gcseLearnTextB1 = {
   idea: "Specialised cells have a structure that suits their job, so each type of cell does its job well.",
   parts: [
    ["Structure matches function", "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."],
-   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction."],
+   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell."],
    ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells."]
   ],
   watch: "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
@@ -132,7 +132,7 @@ export const gcseLearnTextB1 = {
  "b1-osmosis2": {
   idea: "You can find the concentration inside plant tissue by measuring the percentage change in mass in solutions of different concentrations.",
   parts: [
-   ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again."],
+   ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again. The photo below shows a piece of potato being weighed."],
    ["The calculation", "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
    ["Reading the graph", "Plot the percentage change against the concentration of the solution. The line crosses zero where there is no change in mass. At that concentration, the solution has the same concentration as the inside of the potato cells, so there is no net movement of water."],
    ["Keeping it fair", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]

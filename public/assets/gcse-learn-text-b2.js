@@ -47,7 +47,7 @@ export const gcseLearnTextB2 = {
   parts: [
    ["Plasma", "Plasma is the liquid part of the blood. It carries carbon dioxide from the organs to the lungs. It carries soluble food molecules from the small intestine to the other organs. It also carries urea from the liver to the kidneys. It also carries hormones."],
    ["Red blood cells", "Red blood cells carry oxygen from the lungs to the body. They contain haemoglobin, which binds to oxygen to form oxyhaemoglobin. They have no nucleus, so there is more room for haemoglobin. They are a biconcave disc shape, which gives a large surface area for absorbing oxygen."],
-   ["White blood cells and platelets", "White blood cells defend the body against pathogens. Some engulf pathogens (phagocytosis). Others make antibodies or antitoxins. Platelets are small fragments of cells. They help the blood to clot at a wound, which stops blood loss and keeps pathogens out."]
+   ["White blood cells and platelets", "White blood cells defend the body against pathogens. Some engulf pathogens (phagocytosis). Others make antibodies or antitoxins. Platelets are small fragments of cells. They help the blood to clot at a wound, which stops blood loss and keeps pathogens out. In the photograph, the white blood cell has a nucleus and the red blood cells around it do not."]
   ],
   watch: "Red blood cells have no nucleus. White blood cells do have one.",
   take: [
@@ -88,7 +88,7 @@ export const gcseLearnTextB2 = {
  "b2-cancer": {
   idea: "Cancer is the result of changes in cells that lead to uncontrolled growth and division.",
   parts: [
-   ["Tumours", "A tumour is a mass of abnormal cells. A benign tumour stays in one place, often inside a membrane, and does not spread to other parts of the body. A malignant tumour is cancer. Its cells invade nearby tissues and spread to other parts of the body in the blood, where they form secondary tumours."],
+   ["Tumours", "A tumour is a mass of abnormal cells. A benign tumour stays in one place, often inside a membrane, and does not spread to other parts of the body. A malignant tumour is cancer. Its cells invade nearby tissues and spread to other parts of the body in the blood, where they form secondary tumours. The photo below shows clusters of cancer cells grown in a laboratory, as a model of a tumour."],
    ["Risk factors", "Some risk factors for cancer are lifestyle factors. Smoking is linked to lung cancer. Obesity is linked to some types of cancer. UV exposure is linked to skin cancer. Some viruses can trigger cancer, for example the human papillomavirus (HPV) with cervical cancer. There are also genetic risk factors, which are passed on in families."],
    ["What this means", "Knowing the risk factors helps people to lower their risk, for example by not smoking and by protecting the skin from UV light. Treatment is easier when cancer is found early."]
   ],

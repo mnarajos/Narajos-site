@@ -477,7 +477,7 @@ window.KeystoneHumanData={
           "title": "Tissue structure and function",
           "summary": "The organisation of epithelia, muscle, connective tissues, and blood explains their different roles.",
           "points": [
-            "A thin squamous epithelium gives substances a short path for exchange. Where a surface faces abrasion, multiple epithelial layers can protect underlying tissues as surface cells are lost. Ciliated epithelium moves surface materials; cuboidal epithelium is common in secretion and absorption.",
+            "A thin squamous epithelium gives substances a short path for exchange. Simple squamous means one layer of flat cells; multiple layers can protect against abrasion. Ciliated epithelium moves material along surfaces; cuboidal cells often absorb or secrete. The basement membrane is a non-cellular layer between epithelium and connective tissue that helps anchor the sheet. After superficial injury, some surviving epithelial cells can spread and divide over an intact membrane to replace lost cells; the membrane itself does not divide. Repair varies with the injury.",
             "Skeletal muscle is typically voluntary and striated; cardiac muscle is striated and interconnected; smooth muscle occurs in hollow organs.",
             "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets."
           ],
@@ -489,7 +489,7 @@ window.KeystoneHumanData={
               "aliases": [
                 "Simple squamous epithelium"
               ],
-              "explain": ""
+              "explain": "Squamous describes flattened cells. A simple squamous epithelium has one layer; some squamous epithelia have several layers."
             },
             {
               "id": "1.2.2-02",
@@ -512,7 +512,42 @@ window.KeystoneHumanData={
               "q": "Membrane supporting epithelial cells and helping tissue repair",
               "a": "Basement membrane",
               "aliases": [],
-              "explain": ""
+              "explain": "This non-cellular layer helps anchor the epithelium. Surviving epithelial cells, rather than the membrane, divide to replace cells; repair depends on the injury."
+            },
+            {
+              "id": "1.2.2-05",
+              "q": "Give the precise name for an epithelium with one layer of flattened cells.",
+              "a": "Simple squamous epithelium",
+              "aliases": ["Simple squamous"],
+              "explain": "Simple means one layer; squamous describes the flattened shape. Squamous alone does not specify how many layers there are."
+            },
+            {
+              "id": "1.2.2-06",
+              "q": "Where is the basement membrane in relation to an epithelium and its underlying connective tissue?",
+              "a": "Between the basal surface of the epithelium and the connective tissue",
+              "aliases": ["Between the epithelium and connective tissue"],
+              "explain": "The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
+            },
+            {
+              "id": "1.2.2-07",
+              "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
+              "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
+              "aliases": [],
+              "explain": "The basement membrane helps anchor the epithelial sheet; it does not produce replacement cells by dividing. Easy detachment alone does not establish which component is affected."
+            },
+            {
+              "id": "1.2.2-08",
+              "q": "Name one site where simple cuboidal epithelial cells contribute to absorption or secretion.",
+              "a": "Kidney tubules, such as the proximal tubule",
+              "aliases": ["Kidney tubules", "Kidney tubule", "Renal tubules", "Renal tubule", "Proximal tubule", "Proximal renal tubule", "Small gland ducts", "Small ducts of glands", "Thyroid follicles", "Thyroid follicle"],
+              "explain": "Some cuboidal cells in kidney tubules absorb and secrete substances. Other valid sites can include small gland ducts and thyroid follicles; shape alone does not establish the exact function of a cell."
+            },
+            {
+              "id": "1.2.2-09",
+              "q": "Describe the arrangement and shape of cells in simple cuboidal epithelium as seen in a section.",
+              "a": "One layer of cells that are roughly as tall as they are wide",
+              "aliases": ["A single layer of roughly cube-shaped cells"],
+              "explain": "Simple refers to the number of layers. Cuboidal describes the approximate cell shape; the appearance can vary with the plane of section."
             }
           ],
           "scenario": {
@@ -562,7 +597,77 @@ window.KeystoneHumanData={
               "aliases": [
                 "Reduced animal use"
               ],
-              "explain": ""
+              "explain": "Human cells can provide relevant evidence about cell responses and may reduce animal use. They do not reproduce all whole-body effects."
+            },
+            {
+              "id": "1.2.3-05",
+              "q": "How can a primary human cell culture be started from a tissue sample?",
+              "a": "Place small tissue pieces or cells separated from the sample in a suitable vessel with nutrient medium.",
+              "aliases": [],
+              "explain": "Conditions depend on the cell type. A primary culture starts from material obtained from a tissue; not every cell type divides readily."
+            },
+            {
+              "id": "1.2.3-06",
+              "q": "Why is culture medium replaced when maintaining suitable cells in vitro?",
+              "a": "Fresh medium replenishes nutrients and helps remove accumulated waste products.",
+              "aliases": [],
+              "explain": "Cells use materials from their surroundings and release waste. Replacement needs to suit the cell type and the culture."
+            },
+            {
+              "id": "1.2.3-07",
+              "q": "Why is aseptic handling important when maintaining a human tissue culture?",
+              "a": "It reduces contamination by unwanted microorganisms that could damage the culture or affect results.",
+              "aliases": [],
+              "explain": "Aseptic handling reduces the chance of contamination; it does not prove a culture is contamination-free."
+            },
+            {
+              "id": "1.2.3-08",
+              "q": "Name two environmental conditions that must be suitable for a human cell culture.",
+              "a": "Temperature and pH",
+              "aliases": ["pH and temperature"],
+              "explain": "Cells need appropriate conditions for their type. Depending on the culture, suitable oxygen or carbon dioxide levels and nutrient supply are also valid examples."
+            },
+            {
+              "id": "1.2.3-09",
+              "q": "How can a stem-cell culture supply specialised human cells for research?",
+              "a": "Stem cells can multiply and be encouraged to differentiate into specialised cell types.",
+              "aliases": [],
+              "explain": "Differentiation produces cells with specialised features. The cell types obtainable depend on the stem cells and conditions used."
+            },
+            {
+              "id": "1.2.3-10",
+              "q": "Besides being three-dimensional, what feature helps distinguish an organoid from an arbitrary clump of cells?",
+              "a": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ.",
+              "aliases": [],
+              "explain": "Three-dimensional shape alone does not establish that a model reproduces organised tissue features. Organoids vary."
+            },
+            {
+              "id": "1.2.3-11",
+              "q": "Give one possible advantage of a human cell culture over an animal model, and one limitation when predicting patient outcomes.",
+              "a": "Human cells can provide relevant evidence about human-cell responses and may reduce animal use; a culture omits some whole-body interactions.",
+              "aliases": [],
+              "explain": "An animal model can show interactions in a living body but may respond differently from humans. Neither model alone establishes patient outcomes."
+            },
+            {
+              "id": "1.2.3-12",
+              "q": "Why might cells that can multiply in culture be moved to a fresh vessel?",
+              "a": "To provide more space and suitable fresh medium for continued growth.",
+              "aliases": [],
+              "explain": "This transfer is called subculturing or passaging. It applies to cells that can multiply under the chosen conditions, not to every cell type."
+            },
+            {
+              "id": "1.2.3-13",
+              "q": "Name two research uses of stem-cell cultures or their specialised descendants.",
+              "a": "Study cell development, model disease mechanisms or test cellular responses to candidate substances: any two.",
+              "aliases": [],
+              "explain": "A cultured model can provide evidence about cells or selected tissue features. It does not by itself establish what will happen in a patient."
+            },
+            {
+              "id": "1.2.3-14",
+              "q": "A treated cell culture grows more slowly than an untreated culture. The treated culture was also kept at a different temperature. Explain why the result does not establish that the treatment caused the difference, and suggest an improvement.",
+              "a": "Temperature could also affect growth, so it is an alternative explanation. Keep temperature and other relevant conditions the same and vary the treatment.",
+              "aliases": [],
+              "explain": "A fair comparison controls other relevant conditions. A difference in growth is an observation; its cause needs evidence."
             }
           ],
           "scenario": {
@@ -582,11 +687,14 @@ window.KeystoneHumanData={
         {
           "id": "2.1.1",
           "title": "What physiologists study",
-          "summary": "Human physiology studies the functions of organs and organ systems in health, exercise, and disease.",
+          "summary": "Human physiology is the applied study of how organs and organ systems function in health, activity and disease.",
           "points": [
-            "Anatomy describes structure; physiology investigates function and regulation.",
-            "Physiologists use measurements to characterise responses to exercise, illness, treatment, or ageing.",
-            "Measurements need context: a result may change with activity, hydration, or time of day."
+            "Anatomy describes structure; physiology investigates function and regulation. For example, locating the heart valves is anatomy; measuring blood flow through them investigates function.",
+            "A physiologist applies knowledge of body systems by measuring function and interpreting results in context. For example, pulse rate may differ at rest and after activity.",
+            "Measurements need context: pulse rate may change with activity, hydration or time of day. Record the conditions and compare readings taken under suitable conditions.",
+            "In health and social care, physiologists can measure heart or lung function and share findings with the care team to support assessment or monitor change. Results can help staff plan support for a person's activities; roles depend on the service and the practitioner's training.",
+            "In a general wellbeing clinic, an exercise physiologist might assess fitness and use the findings and the person's circumstances to help plan suitable physical activity. In sport, a physiologist might monitor responses to training and discuss adjustments with the athlete and coach.",
+            "The same type of measurement can serve different purposes. A heart-rate response could help guide activity for wellbeing or help a sports team review training. One reading alone does not explain every cause or provide a complete assessment."
           ],
           "cards": [
             {
@@ -621,6 +729,41 @@ window.KeystoneHumanData={
                 "To improve reliability"
               ],
               "explain": ""
+            },
+            {
+              "id": "2.1.1-05",
+              "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
+              "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
+              "aliases": [],
+              "explain": "Name a relevant measurement and its use. Other suitable examples include heart rate or blood pressure. A result contributes evidence to the team; it does not by itself explain every possible cause."
+            },
+            {
+              "id": "2.1.1-06",
+              "q": "How could an exercise physiologist contribute to a general wellbeing clinic?",
+              "a": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity.",
+              "aliases": [],
+              "explain": "For example, they might measure a response to exercise or review changes over time. The aim is suitable support for that person, not a claim that one exercise plan fits everyone."
+            },
+            {
+              "id": "2.1.1-07",
+              "q": "How might a sports physiologist use measurements to support training?",
+              "a": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach.",
+              "aliases": [],
+              "explain": "Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
+            },
+            {
+              "id": "2.1.1-08",
+              "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
+              "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
+              "aliases": [],
+              "explain": "The measurement can be similar while the immediate purpose differs. Other sensible examples that distinguish health support from training support are valid; the settings can also overlap."
+            },
+            {
+              "id": "2.1.1-09",
+              "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
+              "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
+              "aliases": [],
+              "explain": "A trend is evidence of a change, not proof of its cause. Consider whether the tests were comparable as well as what other information the team needs."
             }
           ],
           "scenario": {
@@ -668,6 +811,48 @@ window.KeystoneHumanData={
               "a": "Pancreas",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "2.1.2-05",
+              "q": "Which structure normally starts the heartbeat's electrical signal?",
+              "a": "Sinoatrial node",
+              "aliases": ["SA node", "SAN", "Sino-atrial node", "Natural pacemaker", "Pacemaker"],
+              "explain": "The SA node is normally the heart's pacemaker; autonomic nerves adjust its rate."
+            },
+            {
+              "id": "2.1.2-06",
+              "q": "What does the AV node do before the signal reaches the ventricles?",
+              "a": "It briefly delays conduction, helping the atria contract before the ventricles.",
+              "aliases": [],
+              "explain": "The AV node conducts an electrical signal. It is not an atrioventricular valve."
+            },
+            {
+              "id": "2.1.2-07",
+              "q": "Name the conducting pathway from the AV node into ventricular muscle.",
+              "a": "Bundle of His, then Purkinje fibres",
+              "aliases": ["Bundle of His and Purkinje fibres", "AV bundle and Purkinje fibres", "Bundle of His and Purkyne fibres"],
+              "explain": "These specialised fibres distribute electrical activity to the ventricles; they are not blood vessels."
+            },
+            {
+              "id": "2.1.2-08",
+              "q": "Which chambers normally contract first after the SA node fires?",
+              "a": "The atria",
+              "aliases": ["Atria", "Both atria", "Right and left atria", "Left and right atria"],
+              "explain": "The signal spreads through the atria before ventricular contraction."
+            },
+            {
+              "id": "2.1.2-09",
+              "q": "Compare sympathetic and parasympathetic effects on heart rate.",
+              "a": "Sympathetic activity tends to increase heart rate; parasympathetic activity tends to decrease it.",
+              "aliases": [],
+              "explain": "These autonomic signals adjust the rate of the heart's own pacemaker."
+            },
+            {
+              "id": "2.1.2-10",
+              "q": "The atria receive an electrical signal, but it cannot travel through the bundle of His. Explain how atrial and ventricular activation may differ.",
+              "a": "The atria can still be activated, but their usual signal cannot reach the ventricular fibres through that pathway; normal ventricular timing may be disrupted.",
+              "aliases": [],
+              "explain": "Atria can still receive the original signal. Other pacemaker activity or a different route may activate ventricles, so the observation alone does not prove they stop."
             }
           ],
           "scenario": {
@@ -1376,10 +1561,78 @@ window.KeystoneHumanData={
               "id": "4.1.2-04",
               "q": "Medical term for athlete's foot",
               "a": "Tinea pedis",
-              "aliases": [
-                "Athlete's foot"
-              ],
-              "explain": ""
+              "aliases": [],
+              "explain": "Tinea pedis names the infection; tinea is not the name of the fungal genus."
+            },
+            {
+              "id": "4.1.2-05",
+              "q": "Give one role of fungal cytoplasm and explain how cell contents help maintain shape.",
+              "a": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape.",
+              "aliases": [],
+              "explain": "Reactions and support are distinct roles. Cell contents act together with the wall; cytoplasm alone does not determine shape."
+            },
+            {
+              "id": "4.1.2-06",
+              "q": "Give two functions of the chitin-containing fungal cell wall.",
+              "a": "It helps support the cell's shape and protects it.",
+              "aliases": [],
+              "explain": "The wall contains chitin as well as other components; it is outside the cell membrane."
+            },
+            {
+              "id": "4.1.2-07",
+              "q": "What is a fungal septum, and what can pass through its pore?",
+              "a": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore.",
+              "aliases": [],
+              "explain": "Septa and their pores vary between fungi; a septum is not an entire hyphal branch."
+            },
+            {
+              "id": "4.1.2-08",
+              "q": "How can closing a septal pore help when a hyphal compartment is damaged?",
+              "a": "It can help isolate the damaged compartment from its neighbours.",
+              "aliases": [],
+              "explain": "This can limit spread of damage, while also limiting movement through that pore."
+            },
+            {
+              "id": "4.1.2-09",
+              "q": "What are two roles of fungal spores?",
+              "a": "Reproduction and dispersal",
+              "aliases": ["Dispersal and reproduction", "Reproduction and spread"],
+              "explain": "Spores can help a fungus reproduce and spread; detailed spore formation is not required here."
+            },
+            {
+              "id": "4.1.2-10",
+              "q": "What term describes obtaining nutrients from non-living organic material?",
+              "a": "Saprotrophic nutrition",
+              "aliases": ["Saprotrophic", "Saprophytic", "Saprotroph", "Saprophyte"],
+              "explain": "A saprotroph digests non-living organic material externally and absorbs soluble products."
+            },
+            {
+              "id": "4.1.2-11",
+              "q": "How do ectoparasitic and endoparasitic lifestyles differ?",
+              "a": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host.",
+              "aliases": [],
+              "explain": "Both obtain resources from a living host; the terms distinguish position."
+            },
+            {
+              "id": "4.1.2-12",
+              "q": "Which fungal genus can cause aspergillosis?",
+              "a": "Aspergillus",
+              "aliases": ["Aspergillus species", "Aspergillus sp"],
+              "explain": "Aspergillosis can affect the lungs; effects vary with the individual and form of disease."
+            },
+            {
+              "id": "4.1.2-13",
+              "q": "Which fungal genus can cause vaginal candidiasis?",
+              "a": "Candida",
+              "aliases": ["Candida species", "Candida sp"],
+              "explain": "Candida-associated infection can affect other sites too."
+            },
+            {
+              "id": "4.1.2-14",
+              "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
+              "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
+              "aliases": [],
+              "explain": "Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
             }
           ],
           "scenario": {
@@ -1699,3 +1952,4 @@ window.KeystoneHumanData={
     }
   ]
 };
+

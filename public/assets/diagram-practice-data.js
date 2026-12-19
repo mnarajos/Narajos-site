@@ -15,9 +15,9 @@ export const topics = {
   "kidney-graft": {
     group: "Human Biology F170", title: "Trace the connections to a transplanted kidney",
     cue: "Follow the arrows to distinguish blood entering, blood leaving and urine leaving. Each question can also be answered using the written routes.",
-    states: [["kidney-graft", "A donor kidney in the lower abdomen",
+    states: [["kidney-graft", "A donor kidney and its three connections",
       "Blood enters the donor kidney through its renal artery and returns to the recipient’s circulation through its renal vein. The donor ureter carries urine to the bladder.",
-      "Simplified lower abdomen with a donor kidney, bladder and three labelled tubes: donor renal artery, donor renal vein and donor ureter."]],
+      "The recipient’s circulation at the top, a donor kidney in the middle and the bladder below. The donor renal artery carries blood in, the donor renal vein carries blood out and the donor ureter carries urine out."]],
     parts: {},
     questions: [
       trace("Which route brings blood into the donor kidney?", [
@@ -56,7 +56,7 @@ export const topics = {
     parts: {
       A: part(300, 82, "Upper central airway", "Trachea", "Carries air towards the two bronchi."),
       B: part(155, 157, "Curved bar outside a lung", "Rib cage", "Moves up and out during inhalation."),
-      C: part(301, 282, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
+      C: part(382, 289, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
     },
     questions: [
       label(["A", "B", "C"], "Use each leader line to distinguish an airway, bones and the muscle below the lungs."),
@@ -173,7 +173,7 @@ export const topics = {
     cue: "Follow the piston as it moves towards the sealed end. Think about what happens to the same gas particles.",
     states: [["gas-syringe", "A sealed syringe", "The arrow shows the direction of the applied push. This model assumes the gas stays at the same temperature.", "A capped syringe with gas particles trapped to the left of a piston. An arrow points from the handle towards the gas."]],
     parts: { A: part(460, 169, "Moving rectangle attached to the handle", "Piston", "Changes the volume of the trapped gas."),
-      B: part(72, 176, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
+      B: part(56, 177, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
       C: part(276, 169, "Region containing the green dots", "Trapped gas", "Its particle number stays fixed.") },
     questions: [
       point("What moves to reduce the volume?", "A", "The piston moves into the gas space."),
@@ -185,13 +185,13 @@ export const topics = {
   "iv-circuit": {
     group: "GCSE Combined Science", title: "Measuring current and potential difference",
     cue: "Trace the main loop and the branch across the resistor. See which meter sits in each.",
-    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch joining the two sides of the resistor."]],
-    parts: { A: part(490, 202, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
-      B: part(300, 176, "Meter on the branch", "Voltmeter", "Measures potential difference across the resistor."),
-      C: part(298, 287, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
+    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch below the resistor, joining its two sides."]],
+    parts: { 1: part(480, 112, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
+      2: part(300, 255, "Meter on the branch below the resistor", "Voltmeter", "Measures potential difference across the resistor."),
+      3: part(300, 175, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
     questions: [
-      label(["A", "B", "C"], "Ammeter in series. Voltmeter across the component."),
-      point("Where is the meter that measures charge passing through the component each second?", "A", "Charge per second is current, measured by the ammeter."),
+      label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
+      point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
       number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])
@@ -249,7 +249,7 @@ export const topics = {
   nephron: {
     group: "A-level Biology", title: "The nephron and selective reabsorption",
     cue: "Trace the filtrate from the cup around the capillary knot to the collecting duct.",
-    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
+    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct: one continuous tube that opens out of the capsule, with its fill fading from pale blue to yellow as filtrate becomes urine, and an open end where it carries on. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
     parts: { A: part(158, 124, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
       B: part(188, 89, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
       C: part(237, 150, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
@@ -281,7 +281,7 @@ export const topics = {
     ]
   },
   insulation: {
-    group: "Focused Writing", title: "Explain a difference in cooling",
+    group: "Science writing practice", title: "Explain a difference in cooling",
     cue: "Compare the two cans. Find the one thing the experiment changes.",
     states: [["insulation", "Two cooling setups", "Each can starts at 60 °C. After ten minutes the bare can reads 47 °C and the felt-wrapped can reads 53 °C.", "Two metal cans each holding water and a thermometer. Only the right-hand can has a layer around its sides. Heat transfer is shown by arrows."]],
     parts: { A: part(219, 146, "Probe dipping into the first can", "Thermometer", "Measures the water temperature."),
@@ -295,7 +295,7 @@ export const topics = {
     ]
   },
   quadrats: {
-    group: "Focused Writing", title: "Evaluate a claim about mowing",
+    group: "Science writing practice", title: "Evaluate a claim about mowing",
     cue: "Compare the two patches and the size and spread of the squares used to sample them.",
     states: [["quadrats", "Sampling two meadow patches", "Each drawn grid is one quadrat of the same area. The drawing shows sampling positions. Use the supplied counts, rather than counting drawing marks.", "Two adjacent meadow patches. Six equal square grids sample locations in each patch."]],
     parts: { A: part(120, 123, "Square grid in the left patch", "Quadrat", "Defines a standard area to sample."),

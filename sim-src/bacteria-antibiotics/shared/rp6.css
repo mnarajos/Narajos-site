@@ -22,7 +22,8 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 .dt th{background:var(--grey-soft);font-weight:600}.dt input{width:4.4rem;font:inherit;text-align:center;border:1.5px solid var(--acc);border-radius:6px;padding:.2rem;background:var(--card);color:var(--ink)}
 .dt .ok{color:var(--good);font-weight:700}
 #bench,#psvg,#msvg,#csvg{max-width:none!important;width:100%;height:auto;display:block;border-radius:12px;touch-action:none}
-.rcode{font:700 11px system-ui,sans-serif;fill:#3f3a2b}.rcode.big{font-size:16px}.ecode{font:700 13px system-ui,sans-serif;fill:#111}
+.rcode{font:700 11px system-ui,sans-serif;fill:#3f3a2b}.rcode.big{font-size:16px}.ecode{font:700 18px system-ui,sans-serif;fill:#111}
+.res-paper svg{background:#fff;border-radius:8px}
 .elab{font:500 14px Arial,sans-serif;fill:#111}.elab.small{font-size:12px}.hand{font:italic 15px 'Segoe Print','Comic Sans MS',cursive;fill:#1d2a6b}
 .lcd{font:700 9px ui-monospace,monospace;fill:#8ef0a4}.rnum{font:600 11px system-ui,sans-serif;fill:#222}
 .mol{fill:#2f6f9f;opacity:.8}.cell{fill:#cfae55;stroke:#8a6d24;stroke-width:.7}.dead{fill:none;stroke:#a8916a;stroke-dasharray:2 2}
@@ -86,6 +87,8 @@ html,body{overflow-x:hidden}
 @media(max-width:560px){.ptabs.n5{flex-wrap:wrap;overflow:visible}.ptabs.n5 .chip{flex:1 1 auto;justify-content:center}}
 /*@@ human */
 .dgm.bact .elab.small{font-size:19px}
+.dgm.shapes .elab{font-size:26px}
+.ecode{font-size:18px}
 /*@@ end */
 /* scene labels sit on fixed, light-coloured drawings: fixed dark ink plus a light halo, in both themes */
 #bench .lab-t,#bench .lab-s,#csvg .lab-t,#csvg .lab-s,.gsv .lab-s,.wsvg .lab-s{fill:#1f2a33!important;paint-order:stroke;stroke:#f6f3ea;stroke-width:3.5px;stroke-linejoin:round}

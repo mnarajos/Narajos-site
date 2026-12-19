@@ -20,7 +20,8 @@ window.KeystoneHumanLessons = {
       options: [
         ["Less epithelial membrane is available for absorption.", ""],
         ["The muscles of the stomach can no longer contract.", "Follow the affected tissue first. Microvilli are projections of the absorptive epithelial surface."],
-        ["The liver stops making all digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."]
+        ["The liver stops making most digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."],
+        ["The small intestine can no longer move food along.", "Microvilli enlarge the absorptive surface. Muscle in the gut wall moves food along."]
       ], answer: 0, hints: ["Identify the normal role of the surface facing the gut contents.", "Microvilli enlarge its membrane surface area."],
       explanation: "Less surface area for transport can reduce the rate at which the small intestine absorbs digested nutrients."
     },
@@ -151,6 +152,90 @@ window.KeystoneHumanLessons = {
       followup: choice("A new secreted protein is absent even in the RER. Where should the investigation start?", 0,
         [["Protein production or entry into the RER.", ""], ["Fusion of Golgi-derived vesicles at the surface.", "A late fault cannot explain a missing protein at the start."], ["Secretion into the space outside the cell.", "Use the first missing compartment."]],
         "Check production or the earliest delivery step before investigating later transport.")
+    },
+    "f170/4.1.2": {
+      revision: 1,
+      goal: "Relate fungal structures and feeding to their functions and distinguish fungal lifestyles.",
+      activate: ["What is a fungus?", "Fungi are eukaryotes. Moulds are filamentous fungi; yeasts are commonly single-celled."],
+      explain: [
+        "A hypha is a fungal filament. Hyphae extend and branch through a substrate, the material from which the fungus obtains resources. A network of branching hyphae is a mycelium. The fungal cell wall contains chitin and helps support and protect the cell. Cytoplasm is the material inside the cell where many reactions occur; cell contents and the wall contribute to shape.",
+        "In many fungi, cross-walls called septa divide a hypha into compartments. A septum may have a pore through which substances, including molecules and ions, can move. In some fungi a pore can be closed when a compartment is damaged, helping to isolate it. Not all fungi have the same septa or hyphal organisation. Spores can reproduce and disperse the fungus; the detailed process of spore formation is not needed here.",
+        "A hypha releases hydrolytic enzymes outside the fungus. These break large food molecules into smaller soluble molecules, which the fungus can absorb. Branching hyphae increase contact with the substrate, helping the fungus access more material. Digestion occurs outside the hypha; absorption takes the products in.",
+        "A saprotroph obtains nutrients from non-living organic material. A parasite obtains resources from a living host and can harm it. An ectoparasite lives on the outside of its host; an endoparasite lives inside it. The terms describe a relationship or location, rather than a promise that every encounter causes disease.",
+        "Aspergillosis, caused by Aspergillus species, can affect the lungs and cause coughing or breathing difficulties; its effects vary. Candida can be present without disease, but overgrowth can contribute to vaginal candidiasis, which can involve itching and discharge. Athlete's foot is tinea pedis, an infection of foot skin that can cause itching and scaling. Dermatophyte fungi such as Trichophyton commonly cause it. Tinea names the infection, not a fungal genus. These features alone do not diagnose a disease in an individual."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-fungal-hyphae.svg",width:280,height:390,compact:true,alt:"A schematic branching mycelium extends through a substrate. An enlarged hypha shows its chitin-containing wall and cross-walls, or septa, found in some fungi.",caption:"Follow one hypha into the branching network. This simplified enlargement does not show septal pores and is not to scale."}],
+        2: [{src:"/human-biology/f170-fungal-digestion.svg",width:280,height:425,compact:true,alt:"A schematic hypha releases enzymes outside itself. Large food molecules are broken into smaller soluble products, which are absorbed.",caption:"Trace enzyme release, breakdown outside the hypha and absorption. The drawing is a model, not a procedure."}],
+        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:465,compact:true,alt:"Selected fungal disease examples show lungs for aspergillosis, mouth for Candida-associated thrush and foot skin for tinea pedis.",caption:"Candida can affect other sites too, including the vagina. These are examples, not diagnostic signs or the only sites affected."}]
+      },
+      compare:{caption:"Where does the fungus obtain resources?",head:["Lifestyle","Source or position"],rows:[
+        ["Saprotrophic","Nutrients from non-living organic material"],
+        ["Ectoparasitic","Resources from a living host while on its surface"],
+        ["Endoparasitic","Resources from a living host while inside it"]
+      ]},
+      modelTitle:"Follow a hypha through feeding",
+      nodes:["Reach material", "Digest outside", "Absorb products"],
+      model:[
+        "A network of hyphae spreads through a food source, increasing the area in contact with it.",
+        "The hyphae release hydrolytic enzymes into that material. Large molecules are broken down outside the fungus into smaller soluble products.",
+        "The smaller products can be absorbed into the hyphae. Branching increases access; the enzymes do the external breakdown."
+      ],
+      guided: choice("A student describes a septum as a branch of the mycelium. Which correction is accurate?",1,
+        [["A septum is a whole fungal network.","The network of hyphae is the mycelium."],["A septum is a cross-wall within some hyphae; its pore can allow substances to pass.",""],["A septum is an enzyme released to digest the substrate.","Enzymes act on food; a septum is a structural cross-wall."]],
+        "Distinguish the cross-wall inside a filament from the branching network of filaments."),
+      apply: written("In a filamentous fungus, a pore in a septum closes after the compartment on one side is damaged. Explain one possible benefit of closing the pore and one effect on transport between the compartments.",
+        ["Closing the pore can help isolate the damaged compartment and limit the spread of damage.","Movement of substances such as molecules or ions through that pore is reduced or prevented."],
+        "Closing the pore can limit movement between the affected and neighbouring compartments, helping to isolate damage. It also prevents substances using that pore to pass between them. The outcome depends on the fungus and the damage; other routes or compartments may still function.",
+        ["Think separately about isolation and the movement that an open pore permits."]),
+      followup: choice("Three hyphal compartments lie in a line: A–B–C. The pore between A and B is closed, while the pore between B and C is open. Which movement is still possible through one of these pores?",1,
+        [["From A to B through their closed pore.","A closed pore blocks passage through that connection."],["Between B and C through their open pore.",""],["From A to C through both pores without passing B.","The compartments are in a line, and the A–B pore is closed."]],
+        "The open pore connects B and C. Closing the A–B pore does not mean that every other pore has closed."),
+      further:[["challenge/f170/p-micro-hypha","Practise fungal structure and nutrition"]]
+    },
+    "f170/1.2.3": {
+      revision: 1,
+      goal: "Explain how human cells are cultured and evaluate what different models can show.",
+      activate: ["What does in vitro mean?", "It describes work carried out outside a living body, under controlled laboratory conditions."],
+      explain: [
+        "A human tissue sample can provide cells for a primary culture. Cells may be separated from the tissue, or small pieces may be placed in a suitable vessel. A nutrient medium supplies materials the cells need. Different cell types need different conditions, and not all cells readily divide in culture.",
+        "Aseptic handling reduces the chance of contamination by unwanted microorganisms. The laboratory controls conditions such as temperature and pH, checks the cells and replaces medium as needed. If a culture contains cells that can multiply, some may be transferred to a fresh vessel to give them space and nutrients. Aseptic care reduces contamination; it does not guarantee that contamination is impossible.",
+        "Stem cells can be grown and encouraged to develop into specialised cell types for research. Researchers can use them to study development, model disease mechanisms or investigate how cells respond to candidate substances. Under suitable conditions, some form organoids: three-dimensional structures that organise themselves and reproduce selected tissue features. An organoid is not a complete miniature person or necessarily a complete organ; different organoids have different structures.",
+        "Human cultures can reveal responses in human cells and may reduce animal use. They do not reproduce every interaction among circulation, immunity and other organs. An animal model can show interactions in a whole living body, but its biology may differ from a human's and its use has welfare implications. Neither model alone establishes a treatment's effects in patients."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/cell-culture-vessel.svg",width:280,height:365,compact:true,
+          alt:"A schematic covered vessel contains cells and medium. Labels indicate that temperature and medium pH are controlled to suit the culture.",
+          caption:"Locate the cells and medium. Suitable conditions and aseptic handling help maintain a culture; the setup is simplified."}],
+        2: [{src:"/human-biology/organoid-structure.svg",width:280,height:280,compact:true,
+          alt:"A schematic section through one three-dimensional organoid shows a layer of cells around a lumen. Other organoids have different structures.",
+          caption:"This section shows one organised cell layer around a lumen. Not every organoid has this shape."}],
+        3: [{src:"/human-biology/organoid-context.svg",width:280,height:290,compact:true,
+          alt:"A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.",
+          caption:"Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces an entire body's physiology."}]
+      },
+      compare: {caption:"Choose evidence for the question",head:["Model","What it can add and what it misses"],rows:[
+        ["Human cell culture", "Can show responses of human cells under controlled conditions. A simple culture omits many interactions with other tissues."],
+        ["Human organoid", "Can reproduce selected three-dimensional tissue features. It still omits some whole-body interactions."],
+        ["Animal model", "Can provide evidence about interacting organs in a living body. Species differences and animal welfare must be considered."]
+      ]},
+      modelTitle: "Choose evidence about a substance",
+      model: [
+        "A laboratory wants to see how human intestinal cells respond to a substance. Human cells provide relevant cell-level evidence, and the concentration and conditions can be controlled.",
+        "An intestinal organoid may reproduce selected three-dimensional features of the lining. It does not by itself show all effects in other organs or a complete immune response.",
+        "An animal model can add evidence about interactions in a whole body, but a different species may respond differently. Further evidence is needed before predicting what happens in patients."
+      ],
+      guided: choice("Cells in a culture have too little available nutrient because the medium was not refreshed. The temperature and pH are suitable. Which change most directly addresses the stated problem?", 0,
+        [["Replace the depleted medium with suitable fresh medium.", ""], ["Raise the temperature above the cells' suitable range.", "The stated problem is nutrient availability. Unsuitable temperature can harm cells."], ["Leave the vessel open for longer during handling.", "Opening a vessel does not replace depleted nutrients and can increase contamination risk."]],
+        "Suitable fresh medium replenishes materials the cells need. The other controlled conditions should still be maintained.", ["Which condition has been identified as the problem?"]),
+      apply: written("Two cultures start with equal numbers of cells from one donor. After a week, culture B has fewer living cells; its medium was replaced less often. A learner says B's cells must differ genetically. Explain why this is not established; suggest one condition to standardise.",
+        ["The different medium-replacement schedule is a possible non-genetic explanation for the difference.", "Less frequent replacement can change nutrient availability or allow waste products to accumulate.", "Use the same replacement schedule in both cultures; another relevant controlled condition may also be valid."],
+        "The cultures experienced different maintenance: less frequent medium replacement could alter nutrients or waste products. The observation alone does not establish a genetic difference. A repeat could use the same medium-replacement schedule in both vessels while keeping other relevant conditions comparable.",
+        ["Compare the cultures' maintenance before deciding what caused the result."]),
+      followup: choice("Two vessels use the same type of cells, medium and temperature. One becomes cloudy after handling without aseptic care. What is a reasonable next step?", 1,
+        [["Conclude that the cells must have acquired a genetic change.", "Cloudiness does not establish a genetic cause."], ["Investigate possible microbial contamination; cloudiness alone does not prove it.", ""], ["Assume contamination cannot occur in a vessel used for cell culture.", "Unwanted microorganisms can enter during handling."]],
+        "Handling can introduce microorganisms, but cloudiness is not by itself proof of contamination. Further checking is needed."),
+      further: [["catchup/f170/1.2.3/1", "Review organoid structure"], ["catchup/f170/1.2.3/2", "Review model limitations"], ["cards/1.2.3", "Recall culture and organoid ideas"]]
     },
     "f170/4.1.1": {
       goal: "Use the arrangement of cell-envelope layers to distinguish Gram-positive and Gram-negative bacteria.",
@@ -328,9 +413,24 @@ window.KeystoneHumanLessons = {
     "f170/2.1.2": {
       revision: 1,
       explanationTargets: ["septum"],
-      goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
+      goal: "Use chamber pressure to explain blood flow, trace oxygen delivery and explain how a heartbeat is coordinated.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: [
+        "The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.",
+        "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood.",
+        "The heart has specialised cells that normally generate and conduct their own electrical signals. The sinoatrial (SA) node in the right atrium normally starts each heartbeat. The signal spreads through the atria, causing them to contract and help fill the ventricles.",
+        "The signal reaches the atrioventricular (AV) node near the junction of the atria and ventricles, where it is briefly delayed. It then travels through the bundle of His and Purkinje fibres to the ventricular muscle, which contracts. The delay helps atrial contraction occur before ventricular contraction. The conduction pathway carries an electrical signal; valves respond to pressure differences and control blood flow.",
+        "The autonomic nervous system adjusts the heart's rate. Sympathetic activity tends to increase the rate; parasympathetic activity tends to decrease it. These nerves change the rate of the heart's own pacemaker rather than supplying every initiating signal."
+      ],
+      compare: {caption: "Follow the electrical signal in a normal heartbeat", head: ["Where", "What happens"], rows: [
+        ["SA node", "Normally starts the electrical signal."],
+        ["Atria", "The signal spreads and the atria contract."],
+        ["AV node", "Conduction is briefly delayed before reaching the ventricles."],
+        ["Bundle of His and Purkinje fibres", "The signal reaches ventricular muscle, which contracts."]
+      ]},
+      afterComparison: {heading: "What if the signal is delayed?", lines: [
+        "Suppose the signal still passes through the AV node but takes longer there. If the other intervals stay the same, ventricular contraction follows atrial contraction after a longer interval. The change is in electrical timing, not necessarily in the direction of blood flow."
+      ]},
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
@@ -688,7 +788,7 @@ window.KeystoneHumanLessons = {
       guided: choice("A branching cell connects two neurones entirely inside the spinal cord. Which evidence supports a relay role?", 0,
         [["Its connections link the input pathway to another neurone within the CNS.", ""], ["Its branches prove that it detects light.", "Branches indicate possible connections. Light detection needs visual pigments."], ["Every neurone with branches directly activates muscle.", "Follow the destination. This cell ends on another neurone."]],
         "Use the connections to infer the role.", ["Follow where the output goes."]),
-      apply: written("In a vision study a person detects faint white lights as well as the comparison group. In bright light they struggle to distinguish two colours that the group can separate. Which receptor pathway would you investigate first? Relate one adaptation to the findings and state a limit of your conclusion.",
+      apply: written("A person detects faint white lights as well as the comparison group but, in bright light, cannot separate two colours that the group can. Which receptor pathway would you investigate first? Relate one adaptation to the findings and state a limit of your conclusion.",
         ["Cone types contain pigments with different wavelength sensitivities. Comparing their signals supports colour discrimination.", "Preserved faint-light detection is consistent with functioning rod pathways.", "These results cannot locate the change to the receptor itself or prove one particular diagnosis."],
         "Investigate cone pathways first. Their different pigments respond best to different wavelengths, so comparing signals supports colour discrimination. Faint-light detection can remain effective through rods. A later change in the visual pathway could also affect the colour task.",
         ["Which condition depends on comparing wavelength sensitivities?"]),
@@ -779,7 +879,7 @@ window.KeystoneHumanLessons = {
       guided: choice("An external signal no longer binds to its receptor. A separate glucose carrier still moves glucose down its gradient. Which account fits?", 2,
         [["Glucose must enter by active transport because a protein is present.", "Facilitated diffusion uses a protein and can proceed down a gradient."], ["The signal must cross the bilayer to act.", "A signal can bind outside and trigger an intracellular response."], ["The accessible binding site for the signal may have changed while the carrier still functions.", ""]],
         "Recognition and transport rely on different interactions. A signal can cause a response without entering the cell.", ["Separate what binds from what crosses."]),
-      apply: {...written("Two models of the blood-facing membrane of an endothelial cell use the same relevant ingredients, with cholesterol content varied. They are tested under the same conditions at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.",
+      apply: {...written("Two models of the blood-facing membrane of an endothelial cell differ in cholesterol content and are tested at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.",
         ["Lower tracer leakage supports a stronger barrier to this small polar tracer.", "Lower lateral mobility indicates more restricted movement within the membrane.", "This can limit flexibility or rearrangement. The experiment measures membrane properties, not a person's artery narrowing."],
         "The higher-cholesterol model leaks less tracer, which could help maintain a barrier. Its lipids also move laterally more slowly, consistent with greater ordering that could limit membrane flexibility. These findings concern cholesterol in the cell membrane.",
         ["Read the direction of each change separately."]),
@@ -812,7 +912,7 @@ window.KeystoneHumanLessons = {
       guided: choice("A marrow cell's DNA content doubles. Later, two nuclei form inside a single outer cell boundary. What has happened at this point?", 1,
         [["DNA replication alone made the two nuclei.", "S phase copies DNA. The two sets must subsequently separate to form nuclei."], ["DNA has been replicated and nuclear division has occurred. Cytokinesis is still incomplete.", ""], ["Two daughter cells already exist because two nuclei are visible.", "Check whether there are two separate cell boundaries."]],
         "Count nuclei and cell boundaries separately. DNA copying precedes division.", ["Which evidence concerns DNA, a nucleus or a whole cell?"]),
-      apply: {...written("In the onion-root field, compare the cell just right of centre in the upper part with a neighbouring cell that has a round, evenly outlined nucleus. Which visible evidence supports mitosis in the first cell? Can this photograph show that DNA is being copied in its neighbour?",
+      apply: {...written("In the onion-root field, compare the cell just right of centre in the upper part with a neighbour that has a round, evenly outlined nucleus. Which visible evidence supports mitosis in the first cell? Can the photograph show DNA being copied in the neighbour?",
         ["The upper cell contains distinct condensed rods concentrated across a central region.", "There are no two clearly separated groups at opposite ends. The arrangement is consistent with an alignment stage of mitosis.", "A single image of a diffuse nucleus cannot establish S phase or active DNA synthesis."],
         "The dark chromosome profiles are individually visible and gathered near the middle. That supports mitosis, with an arrangement consistent with metaphase. The neighbouring intact nucleus could be in interphase, but its appearance does not distinguish G1, S and G2. A convincing description of the visible evidence is more important here than a precise stage label.",
         ["Use the positions of the stained structures. Which claim would require tracking DNA synthesis?"]),
@@ -887,6 +987,27 @@ window.KeystoneHumanLessons = {
   const lesson = window.KeystoneHumanLessons["f170/1.1.1"];
   lesson.explainPhotos = {0:[lesson.explanationPhoto]};
   lesson.explainDiagrams = {0:[lesson.teachingDiagram], 1:[lesson.comparisonDiagram, ...lesson.comparisonDiagrams]};
+  // Real stained blood films for the white-cell recognition step (the same set, so the stain matches).
+  lesson.whiteCellPhotos = [
+    {src:"/assets/micrographs/hb-wbc-neutrophil.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a neutrophil in a stained blood film. Its purple nucleus is split into several lobes, in a pale pink cell among pink red cells.",
+      caption:"Neutrophil: the nucleus has several lobes.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-monocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a monocyte in a stained blood film. Its purple nucleus is indented and curved like a horseshoe, in a large pale cell among pink red cells.",
+      caption:"Monocyte: the nucleus is indented.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-monocyte.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-lymphocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a lymphocyte in a stained blood film. A large round purple nucleus fills most of a small cell, among pale pink red cells.",
+      caption:"Lymphocyte: a large, round nucleus fills most of the cell.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-lymphocyte1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"}
+  ];
   lesson.teachingDiagramModelOnly = true;
   delete lesson.explanationPhoto;
   delete lesson.comparisonDiagram;
@@ -905,3 +1026,4 @@ window.KeystoneHumanLessons = {
   lesson.explainDiagrams = {0:[reflex], 1:[myelin]};
   lesson.modelDiagrams = {0:reflex, 1:reflex, 2:reflex};
 })();
+

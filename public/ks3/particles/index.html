@@ -42,6 +42,7 @@
  <script type="module" src="/assets/ks3-words.js"></script>
  <script type="module" src="/assets/ks3-connections.js"></script>
  <script type="module" src="/assets/school-catchup-ks3.js"></script>
+ <script type="module" src="/assets/ks3-big-question-pages.js"></script>
  <link rel="stylesheet" href="/assets/school-catchup.css">
  <script defer src="/assets/site-nav.js"></script>
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
@@ -55,7 +56,7 @@
 <body class="course-ks3" data-skin-learn data-skin-dark>
  <a class="skip" href="#main">Skip to main content</a>
  <header class="topbar"><div class="wrap topbar-inner">
-  <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  <div class="narajos-header-start"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><a class="narajos-course" href="/ks3/">KS3 Science</a></div>
  </div></header>
  <main data-school-catchup-topic="particles" id="main" class="wrap practice-page">
   <div class="page-hero">
@@ -66,7 +67,6 @@
   </div>
   <section class="practice-card ks3-lesson" aria-labelledby="catchup-lesson">
    <h2 id="catchup-lesson">Gas pressure model</h2>
-   <section class="ks3-take-home"><h3>Take home messages</h3><ul><li>In a gas, the particles are always moving, and pressure is caused by particles colliding with the walls and pushing on them.</li><li>Squeezing a gas into a smaller space (compression) means the particles reach the walls more often, so the pressure rises; this is why a blocked bicycle pump is harder to push.</li><li>Warming the gas makes the particles move faster on average, and adding more particles gives more collisions; both make the pressure rise.</li></ul></section>
    <div data-ks3-recall="particles"></div>
    <p class="ks3-instruction"><strong>Start here:</strong> Blocking the outlet traps air inside. Use the model to find out what happens when the air is squeezed.</p>
    <figure class="gas-pump-diagram">
@@ -199,6 +199,13 @@
     <h3>Try it yourself</h3>
     <p>A syringe contains air. Its tip is sealed. Explain why it gets harder to push the plunger in.</p>
     <details><summary>Compare your explanation</summary><p>The air is compressed into a smaller space. Its particles hit the walls and plunger more often, increasing the pressure. The greater pressure pushes back on the plunger.</p></details>
+   </article>
+   <section class="ks3-take-home"><h3>Take home messages</h3><ul><li>In a gas, the particles are always moving, and pressure is caused by particles colliding with the walls and pushing on them.</li><li>Squeezing a gas into a smaller space (compression) means the particles reach the walls more often, so the pressure rises; this is why a blocked bicycle pump is harder to push.</li><li>Warming the gas makes the particles move faster on average, and adding more particles gives more collisions; both make the pressure rise.</li></ul></section>
+   <!-- The lesson ends by returning to its opening question. See docs/big-picture-question-standard.md. -->
+   <article class="practice-card" data-ks3-big-question data-ks3-big-page="particles">
+    <h3>Back to the big question</h3>
+    <p><strong>Why is a blocked bicycle pump harder to push?</strong></p>
+    <details><summary>Compare your answer</summary><p>Pushing the pump squeezes the gas into a smaller space. The particles hit the walls more often, so the pressure rises and pushes back harder on the pump.</p></details>
    </article>
    <details data-gas-diagram-practice>
     <summary>More practice (optional)</summary>

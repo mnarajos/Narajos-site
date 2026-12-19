@@ -698,7 +698,14 @@ function renderNav(){$("#nav").innerHTML=AREAS.filter(([a])=>inArea(a).length).m
   const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
-function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+function goArea(a){
+ if(a!=="apply"&&new URLSearchParams(location.search).get("activity")==="apply"){
+  const url=new URL(location.href);
+  url.searchParams.delete("activity");
+  history.replaceState(history.state,"",url);
+ }
+ ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);
+}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
  return`<p class="need">${help?`Set-up: ${esc(d)}. `:""}${ok?`<span class="ok">Ready in the Practical tab.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
@@ -877,7 +884,7 @@ const GL=[['<circle cx="30" cy="22" r="19"/><path d="M30 3 V41"/><g class="icl">
  ['<circle cx="30" cy="24" r="17"/><path d="M30 7 V41"/><circle cx="30" cy="24" r="4"/><path d="M30 2 v8 M26 6 l4 4 4 -4"/>',"10 woodlice in through the centre hole; lid on"],
  ['<circle cx="30" cy="22" r="15"/><path d="M30 22 V12 M30 22 l7 4"/>',"Leave 10 minutes, evenly lit"],
  ['<path d="M8 10 h10 M8 22 h10 M8 34 h10 M26 10 h26 M26 22 h26 M26 34 h26"/>',"Count each side, by where each head is"],
- ['<path d="M10 16 h36 l-6 -6 M50 30 h-36 l6 6"/>',"Repeat 5 times, swapping the damp side"]];
+ ['<path d="M10 16 h36 l-6 -6 M50 30 h-36 l6 6"/>',"Do 5 trials in total, swapping the damp side"]];
 const GLANCE=`<ol class="strip">${GL.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol>`;
 const ALL5={ev:"all5"};
 const runAll=()=>latestRun("x",ALL5);
@@ -1046,7 +1053,15 @@ const SECTIONS=[
 window.__rp10={latestRun,find,goArea,cApply,doStep,cStep,nextRep,rng,newLice,liceStep,countAll,SCEN,st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,setPanel,renderTasks,at:()=>activeTask(),tr:()=>tr,TP,chiOf};
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);if(panel==="track")trStep(dt);requestAnimationFrame(frame);}
-cNew();renderTasks();cSync();requestAnimationFrame(frame);
+cNew();
+const applyEntry=new URLSearchParams(location.search).get("activity")==="apply";
+if(applyEntry){ST.area="apply";ST.sec=secIdx("apply");}
+renderTasks();cSync();requestAnimationFrame(frame);
+if(applyEntry){
+ const title=$("#tasks .sechead h2");
+ title.tabIndex=-1;
+ title.focus();
+}
 }
 
 </script>

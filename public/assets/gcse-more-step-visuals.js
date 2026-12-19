@@ -484,15 +484,31 @@ export function ionsInElectrolytes() {
     'Compare the ion types. In aqueous solutions, ions from water can also contribute to electrode products. The symbols do not show relative amounts.', 345);
 }
 function rulerControls() {
-  const trial=x=>circle(x,56,10,'#f2d4c3',rust)+line(x,67,x,97,ink,2)+line(x,77,x+28,91,ink,2)+
-    line(x+28,87,x+34,87,ink,2)+line(x+28,95,x+34,95,ink,2)+line(x-10,100,x+10,100,ink,2)+line(x,97,x+16,111,ink,2)+
-    '<rect x="'+(x+37)+'" y="53" width="14" height="58" fill="#fff4d9" stroke="'+ink+'" stroke-width="2"/>'+line(x+37,91,x+45,91,ink,2);
-  const clock=(x,second)=>circle(x,171,17,'#edf4f2',teal,2)+line(x,171,x,158,teal,2)+line(x,171,x+(second?10:5),171+(second?6:-8),teal,2);
+  // Each trial shows a plain seated pupil (not a stick figure) with the forearm resting on a desk beside the ruler,
+  // so posture and hand position are visibly the same. The hand is held level with the ruler's zero mark.
+  const top='#9bb7d4', topLine='#5f7fa3', legs='#5c6577', skin='#e3b58f', skinLine='#b8885f', hair='#4a3426', wood='#e6d7bb', woodLine='#9c8357';
+  const pupil=
+    '<path d="M4 96H32M6 96V58M8 96V122M30 96V122" fill="none" stroke="#8d969c" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M16 92H40V120" fill="none" stroke="'+legs+'" stroke-width="9" stroke-linejoin="round"/><path d="M35 121h11" stroke="#2f2f33" stroke-width="5" stroke-linecap="round"/>'+
+    '<rect x="38" y="84" width="34" height="5" rx="1" fill="'+wood+'" stroke="'+woodLine+'" stroke-width="1.5"/>'+line(66,89,66,122,woodLine,3)+
+    '<rect x="10" y="58" width="18" height="36" rx="7" fill="'+top+'" stroke="'+topLine+'" stroke-width="1.6"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+topLine+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+top+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M55 80H66" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
+    '<rect x="16" y="49" width="7" height="10" fill="'+skin+'"/>'+
+    '<circle cx="20" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
+    '<path d="M10 42C9 30 28 28 30 40C24 34 16 35 13 46Z" fill="'+hair+'"/>'+
+    '<rect x="72" y="34" width="10" height="78" fill="#fff4d9" stroke="'+ink+'" stroke-width="1.6"/>'+
+    line(72,80,78,80,ink,1.8)+line(72,66,76,66,ink,1.2)+line(72,52,76,52,ink,1.2)+line(72,38,76,38,ink,1.2);
+  // The zero label is drawn outside the scaled group so label checks measure it where it appears.
+  const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>'+text(x+111,113,'0',ink,14);
   return fig('Keep the ruler-drop start comparable',
-    'Two schematic trials show the same seated posture, hand position and gap beside the ruler zero. Clock hands differ to represent varying the delay before release, rather than releasing at a predictable count. The clocks do not show measured times.',
-    text(70,25,'Trial 1',ink,15)+text(225,25,'Trial 2',ink,15)+trial(50)+trial(205)+
-    text(160,135,'Same starting position',ink,15)+clock(120,false)+clock(200,true)+text(160,222,'Vary release delay',teal,15),
-    'Compare posture and the starting gap, then vary the release delay so the catcher cannot anticipate it. Use practice trials before collecting results.',240);
+    'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the hand is held level with the ruler’s zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
+    text(78,20,'Trial 1',ink,15)+text(240,20,'Trial 2',ink,15)+trial(22)+trial(184)+
+    text(160,192,'Same starting position',ink,15)+
+    text(78,222,'Release after',teal,15)+text(78,250,'2 s',teal,15)+text(240,222,'Release after',teal,15)+text(240,250,'5 s',teal,15)+
+    text(160,286,'Vary the delay before release',ink,15),
+    'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',298);
 }
 function circuitMeters() {
   return fig('Measuring a component',
@@ -588,11 +604,17 @@ function emissions() {
     'Compare the composition of each emission. The sketches are not to scale.',175);
 }
 function temperaturePractical() {
+  // A simple bulb thermometer: glass tube with a red liquid column rising from the bulb.
+  const glass='#7d8f99';
   return fig('Measure a temperature change',
-    'A thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
+    'A bulb thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
     '<path d="M54 66 L67 155 H155 L168 66 Z" fill="#e2f0ee" stroke="'+teal+'" stroke-width="3"/>'+
-    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+line(115,19,115,120,rust,5)+circle(115,121,7,rust,rust)+
-    text(228,25,'Thermometer',ink,14)+line(125,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(170,89,189,89,ink,1.5)+
+    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+
+    '<rect x="109" y="12" width="12" height="108" rx="6" fill="#fff" stroke="'+glass+'" stroke-width="2"/>'+
+    '<circle cx="115" cy="127" r="10" fill="#c0392b" stroke="'+glass+'" stroke-width="2"/>'+
+    '<rect x="112.5" y="58" width="5" height="66" fill="#c0392b"/>'+
+    [30,44,58,72,86].map(y=>line(109,y,113,y,glass,1.2)).join('')+
+    text(228,25,'Thermometer',ink,14)+line(122,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(165,89,182,89,ink,1.5)+
     text(160,190,'Stir and record',ink,14)+text(160,222,'peak or minimum',ink,14),
     'Compare the starting temperature with the peak or minimum. Insulation reduces energy transfer to the surroundings.',240);
 }
@@ -1334,21 +1356,36 @@ function magnesiumOxideMass() {
 function magnesiumYield(){return grouped(molarRatio,magnesiumOxideMass);}
 export function plantPaths() {
   return fig('Water and sugar transport',
-    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink.',
+    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink. The stem is drawn as one continuous tube that carries on into the roots.',
     '<path d="M137 53 Q87 15 49 48 Q76 84 137 68 M183 53 Q233 15 271 48 Q244 84 183 68" fill="#d8eddb" stroke="'+teal+'" stroke-width="2"/>'+
-    '<rect x="137" y="47" width="46" height="131" fill="#e9efe0" stroke="'+teal+'" stroke-width="2"/><path d="M160 177 Q141 204 112 215 M160 177 Q179 204 208 215" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    arrow(149,166,149,65,blue,2)+arrow(171,72,171,167,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
+    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-sg)"/></mask>'+
+    '<linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="220"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-rg)"/></mask></defs>'+
+    '<g mask="url(#pp-sm)"><rect x="137" y="47" width="46" height="131" fill="#e9efe0"/><path d="M137 47V178M183 47V178" fill="none" stroke="'+teal+'" stroke-width="2"/></g>'+
+    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="butt"><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="'+teal+'" stroke-width="11"/><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="#e9efe0" stroke-width="7"/></g>'+
+    arrow(149,150,149,65,blue,2)+arrow(171,72,171,150,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
     text(84,100,'Xylem',blue,15)+text(84,132,'water up',blue,14)+text(239,98,'Phloem',rust,15)+text(239,130,'sugar to',rust,14)+text(239,162,'root sink',rust,14)+text(160,241,'Roots',ink,15),
     'Trace water up the xylem and sugar from the source leaf to a root sink. Phloem direction varies with source and sink.',255);
 }
 function rootHairOsmosis() {
+  // Cell drawn as on AQA papers: pale wall band, membrane close against it, pale cytoplasm,
+  // white irregular vacuole, solid nucleus in the body only. Labels and label lines are black.
+  const k = '#000', water = '#3f78b5';
+  const lab = (x,y,t,anchor) => text(x,y,t,k,18,anchor);
+  const lead = (x1,y1,x2,y2) => line(x1,y1,x2,y2,k,1.3);
   return fig('Water entering a root hair cell',
-    'A root hair cell extends into the soil. When the soil solution is more dilute than the cell contents, water enters the cell by osmosis through its partially permeable membrane. The outer boundary is the cell wall and the inner boundary is the membrane.',
-    text(75,25,'Soil solution',blue,15)+text(230,25,'Root hair cell',teal,15)+
-    '<path d="M145 44 H277 V128 H145 V100 H64 Q38 100 38 86 Q38 72 64 72 H145 Z" fill="#e4f2df" stroke="'+teal+'" stroke-width="3"/>'+
-    '<path d="M151 51 H270 V121 H151 V94 H64 Q45 94 45 86 Q45 78 64 78 H151 Z" fill="none" stroke="'+ink+'" stroke-width="1.5"/>'+arrow(15,86,115,86,blue,3)+
-    text(160,159,'Water enters',blue,15)+text(160,191,'by osmosis',blue,15),
-    'Follow water across the wall and the inner cell membrane. Net osmosis occurs when the soil solution is more dilute than the cell contents.',210);
+    'A root hair cell with a tall body and a long thin extension pointing right. The cell has a wall, a cell membrane close against the wall, cytoplasm, a white vacuole and a nucleus in the body. A wavy arrow shows water from the soil crossing the wall and membrane into the root hair. Water enters by osmosis when the soil solution is more dilute than the cell contents.',
+    '<g transform="translate(24 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H244 A24 24 0 0 1 244 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
+    '<path d="M121 37 H163 Q169 37 169 43 V103 H244 A17 17 0 0 1 244 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
+    '<path d="M126 100 Q134 86 150 90 Q164 96 160 116 Q164 140 152 156 Q138 170 128 154 Q120 128 126 100 Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.4"/>'+
+    '<ellipse cx="142" cy="62" rx="15" ry="12" fill="#9a86b8" stroke="#6e5a91" stroke-width="1.4"/></g>'+
+    photon(256,76,256,120,water,2.2,14,2.6)+
+    lab(256,66,'Water','middle')+
+    lab(204,40,'Cell wall','start')+lead(214,46,214,96)+
+    lab(312,236,'Cell membrane','end')+lead(255,218,255,137)+
+    lab(118,52,'Nucleus','end')+lead(123,48,151,58)+
+    lab(118,124,'Vacuole','end')+lead(123,120,150,118)+
+    lab(118,190,'Cytoplasm','end')+lead(123,186,156,186),
+    'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',250);
 }
 function leafVapourPath() {
   return fig('Water vapour leaves a leaf',
@@ -1360,8 +1397,8 @@ function leafVapourPath() {
 }
 function hollowXylem() {
   return fig('A hollow xylem vessel',
-    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown.',
-    text(160,25,'Water + mineral ions',blue,15)+'<rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+
+    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown. The vessel is drawn as an open tube that fades at both ends where it carries on.',
+    text(160,25,'Water + mineral ions',blue,15)+'<defs><linearGradient id="gx-g" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="170"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff"/><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="gx-m" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#gx-g)"/></mask></defs><g mask="url(#gx-m)"><rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+'</g>'+
     arrow(160,154,160,55,blue,3)+text(160,205,'Hollow vessel',ink,15),
     'Follow water up the open channel. The thick side walls represent lignin strengthening; the vessel section is simplified.',225);
 }
@@ -1832,13 +1869,18 @@ function rfWorked() {
 }
 function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),rfWorked);}
 export function activationBarrier() {
+  // Reactant and product energy levels are colour-coded, and each label matches its level's colour and sits under it.
+  const reactCol = blue, prodCol = '#2f7d4f';
   return fig('Read activation energy',
-    'A reaction energy profile starts at a reactant energy level, rises to a peak, then falls to a lower product energy level. Activation energy is the vertical energy difference between the reactants and the peak.',
-    line(45,148,286,148)+line(45,148,45,35)+text(45,25,'Energy (arbitrary units)',ink,15,'start')+text(160,198,'Progress of reaction',ink,15)+
-    '<path d="M55 125 H100 C132 125 135 55 164 55 S202 136 247 136 H277" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    line(75,125,75,55,rust,2)+line(68,125,82,125,rust,2)+line(68,55,82,55,rust,2)+text(160,225,'Activation energy: red marker',rust,15)+
-    text(89,172,'Reactants',ink,14)+text(243,172,'Products',ink,14),
-    'Measure the energy difference from the reactant level to the peak. This example has lower-energy products.',246);
+    'An energy profile for a reaction plotted as energy against time. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
+    line(80,170,312,170,ink,2)+line(80,170,80,22,ink,2)+
+    text(74,72,'Energy',ink,15,'end')+text(196,196,'Time',ink,15)+
+    '<path d="M152 88C175 88 175 38 197 38S220 128 246 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
+    line(94,88,152,88,reactCol,4)+line(246,128,308,128,prodCol,4)+
+    text(123,110,'Reactants',reactCol,14)+text(274,150,'Products',prodCol,14)+
+    line(128,88,128,38,rust,2)+line(121,88,135,88,rust,2)+line(121,38,135,38,rust,2)+line(137,38,191,38,rust,1.5,'4 4')+
+    text(90,28,'Activation energy',rust,14,'start'),
+    'Measure the energy difference from the reactant level to the peak. The products have less energy than the reactants.',214);
 }
 function wireField() {
   return fig('Field around a straight wire',
@@ -1898,15 +1940,13 @@ export const moreGcseStepVisuals = {
   'salt-electrolysis': {2:brine},
   'reflex-response': {0:neuron,1:reflexWithSynapse,2:reflexMeasure},
   'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration},
-  'vaccine-memory': {0:barriersAndAntibodies,1:vaccineMemory,2:() => grouped(vaccineAndAntibiotics,
-    () => photo('vaccination-injection', 'A vaccine given by injection', 'The vaccine carries antigens from the pathogen, or instructions to make them, into the body.'),
-    () => photo('oral-polio-vaccine', 'A vaccine given as drops', 'Some vaccines, such as one polio vaccine, are swallowed instead of injected.'))},
+  'vaccine-memory': {0:gcseStepVisuals['vaccine-memory'][0],1:vaccineMemory,2:antibioticTargets},
   'selection-and-variation': {0:selectionAndInheritance,1:selectionAndInheritance,2:() => grouped(selectiveBreeding,naturalSelection,predationAndInheritance,
     () => photo('peppered-moth-morphs', 'Light and dark peppered moths', 'On pale, unpolluted bark the light moth is camouflaged and the dark one is easy for a bird to spot. Where bark is darkened by soot, the advantage is reversed.'))},
   'inheritance-cross': {0:genotypeAndPhenotype,2:selectionAndInheritance},
   'chromatography': {0:() => grouped(chromatographyPhases,
     () => photo('black-ink-chromatography', 'Black ink separated on paper', 'The water carries the ink up the paper. The ink is a mixture: its dyes travel different distances, so they separate into coloured bands.')),1:rfDistance,2:gasTests},
-  'latent-heat': {0:storedEnergy,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
+  'latent-heat': {0:heatParticles,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
   'parallel-circuits': {2:parallelAndSeries},
   'reaction-profiles': {0:activationBarrier,2:temperatureAndDirection},
   'mass-conservation': {2:concentrationExample},

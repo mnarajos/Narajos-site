@@ -7,7 +7,21 @@ export async function returnToHumanQuestion(page, returnPath) {
   const returnHref = await dedicated.getAttribute("href");
   assert.equal(await page.locator(`a[href="${returnHref}"]`).count(), 1, "Learn offers one direct return to the unfinished question");
   if (returnPath === "dedicated") {
+    // This step has timed out intermittently in CI with no detail. If the key press does not
+    // navigate, say so here with the page state, so the next failure shows what happened.
+    const before = page.url();
     await dedicated.press("Enter");
+    try {
+      await page.waitForFunction(url => location.href !== url, before, {timeout: 15000});
+    } catch {
+      const state = await page.evaluate(() => ({
+        url: location.href,
+        resumeLinks: document.querySelectorAll("[data-hb-resume]").length,
+        focused: document.activeElement ? document.activeElement.tagName + (document.activeElement.hasAttribute("data-hb-resume") ? "[data-hb-resume]" : "") : "none",
+        view: document.querySelector("main [class^=k-]")?.className || "unknown"
+      }));
+      throw new Error("Return link did not navigate within 15 s: " + JSON.stringify(state));
+    }
     return;
   }
 

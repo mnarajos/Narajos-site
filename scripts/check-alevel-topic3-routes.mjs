@@ -78,7 +78,7 @@ try {
     await p.locator('main h1').filter({hasText:/surface area/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-    const answer=p.getByText('Diffusion through their outer surface would be too slow',{exact:true}).locator('..').locator('input');
+    const answer=p.getByText('They have a small surface area to volume ratio',{exact:true}).locator('..').locator('input');
     await answer.focus();await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -92,6 +92,47 @@ try {
     assert(await answer.isChecked(),'Back restores response');
     assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+
+    for(const [id, path, section, review, feedback, returnLabel] of [
+      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/Each gradient is 3 kPa/,'Gas exchange in fish'],
+      ['heart','heart-dissection-evidence','function','Review answer 5',/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
+    ]){
+      await p.goto(app+'#catchup-a3-'+id);
+      const target=app+'independent-practice/'+path+'/#'+section;
+      await p.locator('.lesson-more a[href="/alevel/independent-practice/'+path+'/#'+section+'"]').press('Enter');
+      await p.waitForURL(target);
+      const practice=p.locator('article#'+section);
+      const answer=practice.getByLabel(review,{exact:true});
+      await answer.waitFor();
+      await p.waitForFunction(id=>{
+        const heading=document.getElementById(id)?.querySelector('h2');
+        if(!heading)return false;
+        const bounds=heading.getBoundingClientRect();
+        return bounds.top>=0&&bounds.bottom<=innerHeight;
+      },section);
+      await answer.press('Enter');
+      await practice.getByText(feedback).waitFor();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Linked assignment reflows');
+      await p.screenshot({path:`/tmp/narajos-exchange-bookwork-${id}-${await p.evaluate(()=>innerWidth)}.png`});
+      await practice.getByRole('link',{name:returnLabel,exact:true}).press('Enter');
+      await p.waitForURL(app+'#catchup-a3-'+id);
+    }
+
+    await p.goto(app+'#lesson-a3-circulation?task=ventricle-pressure');
+    await p.locator('#qf legend').filter({hasText:'pressure is higher in the left ventricle'}).waitFor();
+    const reverse=p.getByRole('radio',{name:'Some blood flows from the right ventricle to the left ventricle',exact:true});
+    await reverse.press('Space');
+    await p.locator('#act').press('Enter');
+    assert.match(await p.locator('#fb').innerText(),/flow through the opening is from left to right/);
+    await p.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    const downGradient=p.getByRole('radio',{name:'Some blood flows from the left ventricle to the right ventricle',exact:true});
+    await downGradient.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb.good').waitFor();
+    assert.match(await p.locator('#fb').innerText(),/extra blood through the lungs/);
+    await p.goto(app+'#catchup-a3-circulation');
+    await p.getByText(/from the higher-pressure ventricle to the lower-pressure one/).waitFor();
+
     // Both legacy plant banks open their matching Learn pilot task and preserve the draft.
     for(const id of ['xylem','phloem']){
       await p.goto(app+`#lesson-a3-${id}`);

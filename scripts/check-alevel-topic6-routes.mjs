@@ -70,6 +70,7 @@ try {
   assert.equal(await page.locator('a.lesson-icon[href="#lesson-a6-pass6b"]').count(),1,'flytrap is a named summation Challenge activity');
   await page.goto(course+'#lesson-a6-pass6b');
   assert.match(await page.locator('#psg summary').innerText(),/Venus flytrap/i,'old passage URL opens maintained content');
+  assert.match(await page.locator('#psg').textContent(), /0\.1 seconds as the lobes snap/, 'flytrap timing remains and the passage describes the snap');
   for (const [hash, evidence] of [
     ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
     ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],
@@ -89,19 +90,81 @@ try {
   }
   await page.close();
 
+  for (const width of [320,1280]) {
+    const p = await openPage(width);
+    for (const [id, number, title, activity] of [
+      ['taxes', 10, 'Animal responses', '/alevel/choice-chamber/?activity=apply'],
+      ['glucal', 11, 'Glucose calibration', '/alevel/glucose-calibration/?activity=apply']
+    ]) {
+      const learn = '#catchup-a6-' + id;
+      const challenge = '#practical-' + number + '?route=challenge';
+      const routes = p.getByRole('navigation',{name:'Learning routes'});
+      const useChallenge = routes.getByRole('link',{name:'Challenge',exact:true});
+      const expectChallenge = async () => {
+        await p.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
+        await p.locator('main a[href="' + activity + '"]').waitFor();
+        assert.equal(await useChallenge.getAttribute('aria-current'),'page');
+        assert.equal(await p.getByRole('heading',{name:'Site in development'}).count(),0);
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
+      };
+      await p.goto(topic);
+      const card = p.locator('.concept').filter({has:p.locator('h3 a[href="' + learn + '"]')});
+      await card.locator('a.lesson-icon[href="' + challenge + '"]').press('Enter');
+      await expectChallenge();
+      assert.equal(new URL(p.url()).hash,challenge);
+      await p.goto(course + learn);
+      await useChallenge.press('Enter');
+      await expectChallenge();
+      await p.getByRole('link',{name:'Back to Learn'}).press('Enter');
+      await p.waitForURL(course + learn);
+      await p.goto(course + '#challenge-a6-' + id);
+      await expectChallenge();
+    }
+    await p.close();
+  }
+
   for (const width of [375,1280]) {
     const p = await openPage(width);
+    await p.goto(course+'#catchup-a6-secondmsg');
+    const assignment='independent-practice/glucose-evidence/#liver';
+    await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
+    await p.waitForURL(course+assignment);
+    const signalling=p.locator('section[aria-labelledby="liver"]');
+    const review=signalling.getByLabel('Review answer to question 5',{exact:true});
+    assert.equal(await review.evaluate(node=>node.parentElement.open),false);
+    await review.press('Enter');
+    assert(await review.evaluate(node=>node.parentElement.open));
+    assert.match(await signalling.innerText(),/do not prove.*blocks the glucagon receptor/i);
+    await signalling.getByRole('link',{name:'The second messenger model',exact:true}).press('Enter');
+    await p.waitForURL(course+'#catchup-a6-secondmsg');
+
     const inverse = p.getByRole('link',{name:'Reteach: finding the stock volume', exact:true});
     await findQuestion(p, 'glucal', inverse);
     const legend = p.locator('#qf legend'), input = p.locator('#numin'), feedback = p.locator('#fb');
     const question = await legend.innerText();
     assert.match(question, /What volume of stock solution is needed/);
     const answer = question.includes('needs 10 cm³') ? '0.5' : '2';
+    const visitChallenge = async () => {
+      const routes = p.getByRole('navigation',{name:'Learning routes'});
+      await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:'Challenge activities',exact:true}).waitFor();
+      assert.equal(new URL(p.url()).hash, '#practical-11?route=challenge');
+      await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+      await p.locator('#rp-learn:not([hidden])').waitFor();
+      await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+      await p.waitForURL(course + '#lesson-a6-glucal');
+      await legend.waitFor();
+      assert.equal(await legend.innerText(),question);
+      assert.equal(await input.inputValue(),answer);
+    };
     await input.fill(answer);
+    await visitChallenge();
     await p.locator('#act').press('Enter');
     await feedback.waitFor({state:'visible'});
     const checked = await feedback.innerText();
     assert.match(checked, /Correct/);
+    await visitChallenge();
+    assert.equal(await feedback.innerText(),checked);
     const learn = p.getByRole('link',{name:'Learn', exact:true});
     for (const [link, viaTeaching] of [[inverse, false], [inverse, true], [learn, false]]) {
       await link.press('Enter');
@@ -131,6 +194,27 @@ try {
     await p.getByRole('link',{name:'Return to your topic question', exact:true}).click();
     assert.equal(await legend.innerText(), original);
     assert.equal(await input.inputValue(), '47');
+    for (const [concept, heading, next, model] of [
+      ['pacinian', 'Predict the action potential', 'Explain the difference', /below the 12 mV threshold/],
+      ['hrcontrol', 'Trace the pressure response', 'Evaluate the pulse reading', /Greater parasympathetic influence/]
+    ]) {
+      await p.goto(course+'#catchup-a6-'+concept);
+      await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+      await p.getByRole('heading',{name:heading,exact:true}).waitFor();
+      const draft = p.locator('#osmosis-answer');
+      await draft.fill('Compare the measured evidence with the mechanism.');
+      await p.reload();
+      assert.equal(await draft.inputValue(),'Compare the measured evidence with the mechanism.');
+      await p.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+      assert.match(await p.locator('.osm-feedback').innerText(),model);
+      await p.getByRole('link',{name:'Continue: '+next}).press('Enter');
+      await p.getByRole('heading',{name:next,exact:true}).waitFor();
+    }
+    await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
+    await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
+    await p.getByLabel('Review answer to question 4').press('Enter');
+    await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }
   assert.deepEqual(errors, []);

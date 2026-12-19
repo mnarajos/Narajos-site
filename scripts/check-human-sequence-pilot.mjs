@@ -15,8 +15,9 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
     const headings = await page.locator(".hb-sequence h2").allInnerTexts();
-    assert.equal(headings[0], "Take home messages", "take home messages come first");
-    assert.deepEqual(headings.slice(1, 4), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
+    // The prior-understanding check comes first; Take home messages follow the final practice (learning-and-ui-standards.md, Opening and End).
+    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "Recognise a white blood cell"]);
+    assert(headings.indexOf("Take home messages") > headings.indexOf("Try it yourself"), "take home messages come after the final practice");
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
     for (const name of ["Check", "Hint"]) assert.equal(await first.getByRole("button", { name, exact: true }).count(), 1, name);
@@ -68,8 +69,10 @@ export async function checkHumanSequenceSavedAnswers(browser, base) {
     await page.goto(`${base}/human-biology/#catchup/f170/1.1.1`);
     await page.locator(".hb-sequence").waitFor();
     const visible = set => set.locator("[data-hb-seq-card]:not([hidden])");
-    const white = page.locator("[data-hb-seq-set]").filter({ hasText: "too large for any white cell" });
-    assert.match(await visible(white).innerText(), /too large for any white cell/, "the replaced white cell question starts unanswered");
+    const white = page.locator('[data-hb-seq-card="white-large"]');
+    assert.match(await white.innerText(), /too large for any white cell/, "the replaced white cell question starts unanswered");
+    assert.equal(await white.locator('[data-learning-feedback="correct"]').count(), 0, "the replaced white cell question shows no inherited result");
+    assert.equal(await page.locator('[data-hb-seq-card="q4-0"] [data-learning-feedback="correct"]').count(), 1, "the kept nucleus-shape answer still shows");
     const oxygen = page.locator("[data-hb-seq-set]").filter({ hasText: "Apply what you know about red cells" });
     assert.equal(await visible(oxygen).count(), 1);
     assert.match(await visible(oxygen).innerText(), /spherical instead of biconcave/i, "an old answer does not attach to the new first oxygen question");
@@ -78,7 +81,8 @@ export async function checkHumanSequenceSavedAnswers(browser, base) {
     assert.equal(await written.locator("textarea").inputValue(), "My saved written response");
     assert.equal(await written.getByText("Compare with the model").count(), 1, "the saved written response still shows");
     const recap = page.locator("[data-hb-seq-set]").filter({ hasText: "Check the lesson" });
-    assert.match(await visible(recap).innerText(), /monocyte rather than a neutrophil/i, "the recap resumes after its kept, saved answer");
+    assert.match(await visible(recap).innerText(), /cannot divide once they are mature/i, "the recap resumes after its kept, saved answers");
+    assert.equal(await page.locator('[data-hb-seq-card="recap-monocyte"] [data-learning-feedback="correct"]').count(), 0, "the monocyte question, now beside the white cell table, starts unanswered");
     assert.equal(await page.locator('[data-hb-seq-card="stem-quiescent"]:not([hidden])').count(), 1, "stem cell questions start unanswered");
     const back = await oxygen.locator("a[data-hb-seq-back]").first().getAttribute("href");
     assert.equal(back, "#hb-seq-input-red", "oxygen Reteach returns to Red blood cells");
@@ -227,7 +231,9 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
       assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
       const writtenSteps = plan.filter(step => step.written);
-      assert.equal(writtenSteps.length, key === "f171/2.2" ? 2 : 1, `${key}: expected written applications`);
+      const expectedWritten = ["f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
+      assert.equal(writtenSteps.length, expectedWritten, `${key}: expected written applications`);
+      if (key === "f175/2.1") assert(writtenSteps.some(step => step.id === "booking-support-reason"), "Keep the booking follow-up explanation");
       if (key === "f171/2.2") assert(writtenSteps.some(step => step.id === "crohn-care-episode"), "Keep the independent care-episode application");
       assert(plan.at(-1).written, `${key}: the written question is last`);
       assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, `${key}: no question counter`);

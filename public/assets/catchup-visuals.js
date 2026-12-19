@@ -19,7 +19,7 @@ function arrow(x1,y1,x2,y2,color){
 var diagrams={
  hiatus:{
   label:"Sliding hiatus hernia",
-  caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm. On narrow screens, scroll sideways to compare both views.",
+  caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm.",
   image:svg("Two simplified side views. In the left view the oesophagus passes through the diaphragm and joins the stomach below it. In the right view the junction and the upper part of the stomach have slid above the diaphragm. The stomach still communicates with the oesophagus.",
    text(118,22,"Usual position",17,700)+text(356,22,"Sliding hiatus hernia",17,700)+
    '<path d="M240 36V222" stroke="#9aabba" stroke-width="1.5"/>'+
@@ -35,7 +35,7 @@ var diagrams={
 
  osmosis:{
   label:"Osmosis and water potential",
-  caption:"At equal pressure, the solution with more dissolved solute has a lower water potential. Water moves in both directions; the net movement is towards the lower water potential. On narrow screens, scroll sideways to see both solutions.",
+  caption:"At equal pressure, the solution with more dissolved solute has a lower water potential. Water moves in both directions; the net movement is towards the lower water potential.",
   image:svg("Two solutions at equal pressure separated by a partially permeable membrane; the left has fewer solute particles and higher water potential. Net water movement is left to right, towards lower water potential.",
    box(12,48,215,118,"#eaf5fb")+box(253,48,215,118,"#f8eaf4")+
    '<path d="M240 35V173" stroke="#45677c" stroke-width="7" stroke-dasharray="9 9"/>'+
@@ -49,7 +49,7 @@ var diagrams={
  },
  chemiosmosis:{
   label:"Proton gradient and ATP synthase",
-  caption:"H⁺ moves down its electrochemical gradient through ATP synthase, providing energy to make ATP from ADP and phosphate. On narrow screens, scroll sideways to see the full diagram.",
+  caption:"H⁺ moves down its electrochemical gradient through ATP synthase, providing energy to make ATP from ADP and phosphate.",
   image:svg("A membrane separates a high proton concentration from a lower proton concentration. Protons move through ATP synthase; ADP and inorganic phosphate are converted to ATP.",
    box(16,13,448,78,"#e7f3fc")+box(16,137,448,79,"#edf6e8")+
    '<path d="M17 116H210M275 116H463" stroke="#a5aab3" stroke-width="10" stroke-linecap="round"/>'+
@@ -78,7 +78,7 @@ var diagrams={
  },
  organisation:{
   label:"Levels of biological organisation",
-  caption:"Cells form tissues; different tissues together form an organ. Organs cooperate in organ systems. On narrow screens, scroll sideways to see all four levels.",
+  caption:"Cells form tissues; different tissues together form an organ. Organs cooperate in organ systems.",
   image:svg("Four levels of organisation in increasing order: cell, tissue, organ, organ system.",
    [14,134,254,374].map(function(x,i){return box(x,60,92,67,["#e5f3ec","#e9f1fc","#fff0df","#eee9f9"][i]);}).join("")+
    ["Cell","Tissue","Organ","System"].map(function(t,i){return text(60+120*i,99,t,16,700);}).join("")+
@@ -88,7 +88,7 @@ var diagrams={
  },
  condensation:{
   label:"Condensation and hydrolysis",
-  caption:"Condensation forms a covalent link and releases water; hydrolysis uses water to break that link. On narrow screens, scroll sideways to see each complete equation.",
+  caption:"Condensation forms a covalent link and releases water; hydrolysis uses water to break that link.",
   image:svg("Condensation: A-OH and H-B form A-B and water. Hydrolysis reverses the reaction.",
    box(18,20,444,76,"#e4f2ed")+text(240,42,"CONDENSATION",15,800,palettes.teal)+text(240,76,"A–OH + H–B   →   A–B + H₂O",20,700)+
    box(18,109,444,76,"#fff0e0")+text(240,131,"HYDROLYSIS",15,800,palettes.orange)+text(240,165,"A–B + H₂O   →   A–OH + H–B",20,700),
@@ -96,7 +96,7 @@ var diagrams={
  },
  enzyme:{
   label:"Substrate concentration and enzyme activity",
-  caption:"At fixed enzyme concentration, the initial rate eventually levels off as enzyme active sites become saturated. On narrow screens, scroll sideways to see the full graph.",
+  caption:"At fixed enzyme concentration, the initial rate eventually levels off as enzyme active sites become saturated.",
   image:svg("Graph of initial reaction rate against substrate concentration. The curve begins at the origin: zero substrate gives zero reaction rate. The rate increases then approaches a plateau at high substrate concentration.",
    '<path d="M65 22V185H455" stroke="#344958" stroke-width="3" fill="none"/>'+
    '<path d="M65 185C118 112 168 76 217 62S335 46 436 45" stroke="'+palettes.teal+'" stroke-width="5" stroke-linecap="round" fill="none"/>'+
@@ -124,7 +124,7 @@ var diagrams={
  },
  expression:{
   label:"Gene expression in eukaryotes",
-  caption:"A DNA template is transcribed into pre-mRNA, introns are removed to make mature mRNA, and ribosomes translate its codons. On narrow screens, scroll sideways to see the full sequence.",
+  caption:"A DNA template is transcribed into pre-mRNA, introns are removed to make mature mRNA, and ribosomes translate its codons.",
   image:svg("Eukaryotic gene expression: DNA is transcribed to pre-mRNA, which is spliced to mRNA, which is translated to a polypeptide.",
    box(10,55,102,57,"#e9effb")+box(135,55,102,57,"#e7f5ee")+box(260,55,102,57,"#f8ebf8")+box(385,55,85,57,"#fff0df")+
    text(61,89,"DNA",19,800)+text(186,89,"pre-mRNA",15,700)+text(311,89,"mRNA",19,800)+text(427,89,"Protein",16,700)+
@@ -135,7 +135,7 @@ var diagrams={
  },
  photosynthesis:{
   label:"Two stages of photosynthesis",
-  caption:"Light-dependent reactions generate ATP and reduced NADP; these support carbon fixation in the Calvin cycle. On narrow screens, scroll sideways to see both stages.",
+  caption:"Light-dependent reactions generate ATP and reduced NADP; these support carbon fixation in the Calvin cycle.",
   image:svg("Light and water support light-dependent reactions in the thylakoid membranes, generating oxygen, ATP, and reduced NADP. ATP and reduced NADP support the Calvin cycle in the stroma where carbon dioxide is fixed.",
    box(16,65,198,88,"#e4f1fa")+box(266,65,198,88,"#e9f4e4")+
    text(115,90,"Light-dependent",18,700)+text(115,113,"reactions",18,700)+text(115,138,"Thylakoid membranes",15,500)+
@@ -147,7 +147,7 @@ var diagrams={
  },
  respiration:{
   label:"Stages of aerobic respiration",
-  caption:"Glycolysis occurs in the cytoplasm. The link reaction and Krebs cycle occur in the mitochondrial matrix; oxidative phosphorylation takes place at the inner membrane. On narrow screens, scroll sideways to see all stages.",
+  caption:"Glycolysis occurs in the cytoplasm. The link reaction and Krebs cycle occur in the mitochondrial matrix; oxidative phosphorylation takes place at the inner membrane.",
   image:svg("Simplified sequence: glycolysis in cytoplasm, then link reaction and Krebs cycle in mitochondrial matrix, then oxidative phosphorylation at inner mitochondrial membrane.",
    box(11,55,141,91,"#eef3ff")+box(169,55,141,91,"#e7f5ee")+box(327,55,141,91,"#fff0df")+
    text(81,83,"Glycolysis",17,700)+text(81,110,"Cytoplasm",15,500)+
@@ -159,7 +159,7 @@ var diagrams={
  },
  heart:{
   label:"The cardiac cycle",
-  caption:"Atrial systole tops up ventricular filling; ventricular systole ejects blood. Ventricular diastole allows the ventricles to relax and fill. Atrial and ventricular relaxation overlap. On narrow screens, scroll sideways to see all three stages.",
+  caption:"Atrial systole tops up ventricular filling; ventricular systole ejects blood. Ventricular diastole allows the ventricles to relax and fill. Atrial and ventricular relaxation overlap.",
   image:svg("Simplified cardiac-cycle sequence: atrial systole tops up ventricular filling; ventricular systole ejects blood; ventricular diastole allows ventricles to relax and fill. Atria and ventricles do not share identical contraction phases.",
    box(8,54,148,95,"#e6f3f0")+box(166,54,148,95,"#fce8eb")+box(324,54,148,95,"#ecedfa")+
    text(82,77,"Atrial",17,700)+text(82,97,"systole",17,700)+text(82,123,"Atria contract",15,500)+
@@ -170,7 +170,7 @@ var diagrams={
  },
  heartAnatomy:{
   label:"Heart chambers and septum",
-  caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall. On narrow screens, scroll sideways to see both sides.",
+  caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall.",
   image:svg("Simplified frontal heart-chamber diagram: the anatomical right side is shown on the left of the image. A right atrium sits above a right ventricle, and a left atrium sits above a left ventricle. Arrows show blood passing from each atrium to its corresponding ventricle, and a vertical septum separates the ventricles.",
    text(240,24,"Front view (anatomical right appears on left)",15,600)+
    box(23,40,204,65,"#e4f1fc")+box(252,40,204,65,"#fae8eb")+
@@ -185,7 +185,7 @@ var diagrams={
  },
  systems:{
   label:"Organ systems work together",
-  caption:"Respiratory exchange, digestive absorption and renal regulation are linked through blood circulation. This is a systems overview, not an anatomical illustration. On narrow screens, scroll sideways to see all the systems.",
+  caption:"Respiratory exchange, digestive absorption and renal regulation are linked through blood circulation. This is a systems overview, not an anatomical illustration.",
   image:svg("Three organ systems are shown at the top: respiratory system exchanging oxygen and carbon dioxide, digestive system absorbing digested nutrients, and kidneys controlling water, ions, and waste. Lines connect each to the circulatory system below because blood transport links their functions.",
    box(9,33,146,89,"#e5f1fc")+box(167,33,146,89,"#f0ebf9")+box(325,33,146,89,"#e9f3ea")+
    text(82,59,"Respiratory",16,700)+text(82,79,"O₂ in / CO₂ out",15,500)+
@@ -198,7 +198,7 @@ var diagrams={
  },
  alveolus:{
   label:"From an alveolus to the blood",
-  caption:"At the gas exchange surface, oxygen moves from alveolar air into the blood and carbon dioxide moves the other way. The diagram shows one alveolus and one nearby capillary. On narrow screens, scroll sideways to see both gases.",
+  caption:"At the gas exchange surface, oxygen moves from alveolar air into the blood and carbon dioxide moves the other way. The diagram shows one alveolus and one nearby capillary.",
   image:svg("An alveolar air space lies beside a blood capillary. The gas exchange barrier is thin. Oxygen moves from air into blood and carbon dioxide moves from blood into air.",
    '<rect x="28" y="22" width="424" height="113" rx="22" fill="#e1f2f8" stroke="#5691a7" stroke-width="2"/>'+
    '<rect x="28" y="152" width="424" height="79" rx="22" fill="#fbe3e4" stroke="#ac6672" stroke-width="2"/>'+
@@ -210,7 +210,7 @@ var diagrams={
  },
  reflex:{
   label:"Reflex arc",
-  caption:"A reflex response follows a defined pathway from receptor to effector. Sensory and motor neurones communicate through the CNS. On narrow screens, scroll sideways to see the full pathway.",
+  caption:"A reflex response follows a defined pathway from receptor to effector. Sensory and motor neurones communicate through the CNS.",
   image:svg("Reflex arc: stimulus detected by receptor; sensory neurone sends impulses into CNS where synaptic processing occurs; motor neurone carries impulses to effector.",
    box(12,52,100,76,"#edf3ff")+box(135,52,100,76,"#e7f4ef")+box(258,52,100,76,"#f2eafa")+box(381,52,87,76,"#fff0df")+
    text(62,81,"Receptor",16,700)+text(62,104,"detects",15,500)+
@@ -223,7 +223,7 @@ var diagrams={
  },
  vaccines:{
   label:"Vaccination and immune memory",
-  caption:"Different vaccines present antigens or instructions for producing them. The ensuing adaptive immune response can form memory cells. On narrow screens, scroll sideways to see the full sequence.",
+  caption:"Different vaccines present antigens or instructions for producing them. The ensuing adaptive immune response can form memory cells.",
   image:svg("Vaccine antigen or genetic instructions lead to specific immune activation and memory B and T cells; later exposure may provoke a faster response.",
    box(12,55,137,83,"#e9f1fd")+box(171,55,137,83,"#e6f4ee")+box(330,55,138,83,"#f1ebfa")+
    text(80,81,"Vaccine",18,700)+text(80,105,"antigen /",15,500)+text(80,125,"instructions",15,500)+
@@ -235,10 +235,11 @@ var diagrams={
  },
  reproduction:{
   label:"Female reproductive anatomy (schematic)",
-  caption:"The oviducts open near the ovaries. The cervix is the lower part of the uterus, with a canal that opens into the vagina. On narrow screens, scroll sideways to see the full diagram.",
-  image:svg("Frontal section. The uterus opens into the central cervical canal. The cervix projects into the upper vagina. An oviduct curves from either side of the uterus to an opening near an ovary.",
-   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#aa617e" stroke-width="13" stroke-linecap="round" fill="none"/>'+
-   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#fff3f7" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+  caption:"The oviducts open near the ovaries. The cervix is the lower part of the uterus, with a canal that opens into the vagina.",
+  image:svg("Frontal section. The uterus opens into the central cervical canal. The cervix projects into the upper vagina. An oviduct curves from either side of the uterus as one continuous tube, open into the uterus at one end and ending in a fringed opening near an ovary at the other.",
+   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#aa617e" stroke-width="13" stroke-linecap="butt" fill="none"/>'+
+   '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#fff3f7" stroke-width="5" stroke-linecap="butt" fill="none"/>'+
+   '<path d="M93 72L82 65M92 78L80 79M93 84L83 92M388 72L399 65M389 78L401 79M388 84L398 92" stroke="#aa617e" stroke-width="3.5" stroke-linecap="round" fill="none"/>'+
    '<ellipse cx="77" cy="105" rx="20" ry="14" fill="#e9adcb" stroke="#a85d7e" stroke-width="3"/><ellipse cx="403" cy="105" rx="20" ry="14" fill="#e9adcb" stroke="#a85d7e" stroke-width="3"/>'+
    '<path d="M216 183Q190 192 202 223L207 274H273L278 223Q290 192 264 183Z" fill="#edc4d5" stroke="#a35a78" stroke-width="3"/>'+
    '<path d="M220 197Q200 193 214 220Q222 244 223 274H257Q258 244 266 220Q280 193 260 197Z" fill="#fff9fc" stroke="#bf7b99" stroke-width="2"/>'+
@@ -432,7 +433,7 @@ function render(course,id,worked){
  var html='<aside class="kc-catchup-extra" aria-label="Visual explanations and related practice">';
  if(item.diagram){
   var d=diagrams[item.diagram];
-  html+='<figure class="kc-visual"'+(course==="f170"&&item.diagram==="glucose"?' data-hb-assessment-sensitive':'')+'><div class="kc-visual-heading"><span class="kc-visual-icon" aria-hidden="true">◈</span><strong>'+d.label+'</strong></div><div class="kc-visual-art'+(d.compact?' kc-visual-art-compact':'')+'"'+(d.compact?'':' tabindex="0" role="region" aria-label="Scrollable science diagram"')+'>'+d.image+'</div><figcaption>'+d.caption+'</figcaption></figure>';
+  html+='<figure class="kc-visual"'+(course==="f170"&&item.diagram==="glucose"?' data-hb-assessment-sensitive':'')+'><div class="kc-visual-heading"><span class="kc-visual-icon" aria-hidden="true">◈</span><strong>'+d.label+'</strong></div><div class="kc-visual-art'+(d.compact?' kc-visual-art-compact':'')+'"'+'>'+d.image+'</div><figcaption>'+d.caption+'</figcaption></figure>';
  }
  if(item.sequence==="reflex")html+=reflexSequence;
  if(item.microscope)html+=worked?microscopeFigure(true):microscopePractice;

@@ -66,9 +66,9 @@ try {
     await checkAccessibility();
     const shortcutLinks=shortcuts.getByRole('link');
     assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
-      ['Topics','#topics'],['Required practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
+      ['Topics','#topics'],['Practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
     ]);
-    const dictionary=page.getByRole('banner').getByRole('link',{name:'Science Dictionary',exact:true});
+    const dictionary=page.getByRole('banner').getByRole('link',{name:'Dictionary and flashcards',exact:true});
     assert.equal(await dictionary.getAttribute('href'),'/dictionary/?course=alevel-biology');
     if(!touch) {
       await shortcutLinks.first().focus();
@@ -175,8 +175,8 @@ try {
       await heading('By paper');
     }
     await home();
-    await activate(courseTabs.getByRole('link',{name:'Required practicals',exact:true}));
-    await courseTabs.locator('[aria-current="page"]').getByText('Required practicals',{exact:true}).waitFor();
+    await activate(courseTabs.getByRole('link',{name:'Practicals',exact:true}));
+    await courseTabs.locator('[aria-current="page"]').getByText('Practicals',{exact:true}).waitFor();
     assert.equal(await main.locator('.rp-entry').count(),12);
     await capture('practicals');
     await activate(link(/Glucose calibration/));
@@ -201,11 +201,11 @@ try {
     await answer.check();
     const learningRoutes=main.getByRole('navigation',{name:'Learning routes'});
     await activate(learningRoutes.getByRole('link',{name:/Challenge/}));
-    await main.getByRole('heading',{name:'Site in development',exact:true}).waitFor();
-    assert.equal(await link('Support on Ko-fi').getAttribute('href'),'/support/');
+    await main.locator('#lesson-challenge-heading').waitFor();
+    assert.equal(await main.locator('#lesson-challenge-heading').innerText(),'Monomers, polymers, condensation, and hydrolysis');
     await activate(link('Return to your question'));
     await answer.waitFor();
-    assert(await answer.isChecked(),'returning from the development screen preserves the response');
+    assert(await answer.isChecked(),'returning from the lesson Challenge preserves the response');
 
     const bookmarked=await browser.newPage({viewport:{width,height}});
     await bookmarked.goto(base+'/alevel/#cards-p1');

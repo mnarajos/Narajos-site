@@ -10,6 +10,11 @@ lesson-animation .lesson-animation {
   margin: 0;
 }
 
+/* The lock-and-key clip is tall and narrow, so it is kept to a modest width. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
+  max-width: 19rem;
+}
+
 /* The whole picture is the play and pause control. It keeps the video's own
    proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {
@@ -61,6 +66,12 @@ lesson-animation .lesson-animation-badge {
   background: rgba(16, 38, 32, .84);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
   pointer-events: none;
+}
+
+/* Keep the active site and the approaching substrate visible on the still. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation-badge {
+  inset: auto .75rem .75rem auto;
+  transform: none;
 }
 
 lesson-animation .lesson-animation-badge::before {

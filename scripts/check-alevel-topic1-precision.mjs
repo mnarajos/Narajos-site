@@ -107,8 +107,8 @@ try {
     await page.route(/^https:\/\/fonts\.gstatic\.com\//, route => route.abort());
     try {
       await seek(page, 'lipids', lipid.q);
-      await page.evaluate(async () => { await document.fonts.load('700 16px Poppins'); await document.fonts.ready; });
-      assert(await page.evaluate(() => [...document.fonts].some(f => f.family === 'Poppins' && f.weight === '700' && f.status === 'loaded')), 'Poppins fixture loaded');
+      await page.evaluate(async () => { await document.fonts.load('700 16px "Source Sans 3"'); await document.fonts.ready; });
+      assert(await page.evaluate(() => [...document.fonts].some(f => /Source Sans 3/.test(f.family) && f.weight === '700' && f.status === 'loaded')), 'Poppins fixture loaded');
       const lipidWrong = await select(page, lipid.opts[2]);
       let feedback = await check(page);
       assert.match(feedback, /insoluble.*water potential/i);

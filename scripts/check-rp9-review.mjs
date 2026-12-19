@@ -20,33 +20,30 @@ try {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  // The magnified tube must track a running experiment through its endpoint.
-  await page.locator('input[name="mbspeed"][value="fast"]').check({ force: true });
-  await page.locator("#mbrun").click();
-  await page.locator("#mbsvg + .diagram-zoom").click();
-  const dialog = page.locator("#zoom-dialog");
-  assert.equal(await dialog.evaluate(el => el.open), true);
-  const startFill = await page.locator("#zoom-content #mbliq-zoom").getAttribute("fill");
-  await page.waitForFunction(() => document.querySelector("#mbstate").textContent === "End point", null, { timeout: 8000 });
-  await page.waitForFunction(() => document.querySelector("#zoom-content #mbliq-zoom")?.getAttribute("fill") === document.querySelector("#mbsvg #mbliq")?.getAttribute("fill"));
-  const endFill = await page.locator("#zoom-content #mbliq-zoom").getAttribute("fill");
-  assert.notEqual(endFill, startFill);
-  assert.equal(await dialog.evaluate(el => el.open), true);
-  await page.keyboard.press("Escape");
-  assert.equal(await dialog.evaluate(el => el.open), false);
+  // The diagrams fit the screen and carry no enlarge or magnify control.
+  assert.equal(await page.getByRole("button", { name: /magnify|enlarge|zoom/i }).count(), 0);
 
-  // The live respirometer copy also follows the marker and retains local SVG references.
+  // The tube tracks a running experiment through its endpoint.
+  await page.locator('input[name="mbspeed"][value="fast"]').check({ force: true });
+  // Record every colour the tube takes from before the click, so a slow runner cannot miss the early blue stage.
+  await page.evaluate(() => {
+    const el = document.querySelector("#mbsvg #mbliq");
+    window.__mbFills = new Set([el.getAttribute("fill")]);
+    new MutationObserver(() => window.__mbFills.add(el.getAttribute("fill"))).observe(el, { attributes: true, attributeFilter: ["fill"] });
+  });
+  await page.locator("#mbrun").click();
+  await page.waitForFunction(() => document.querySelector("#mbstate").textContent === "End point", null, { timeout: 8000 });
+  assert.ok((await page.evaluate(() => window.__mbFills.size)) > 1, "the tube colour changes during the run");
+
+  // The respirometer follows the marker.
   await page.locator('#ptabs [data-p="gas"]').click();
   await page.locator("#bgas").click();
   await page.locator('input[name="speed"][value="fast"]').check({ force: true });
   await page.locator("#brun").click();
-  await page.locator("#appsvg + .diagram-zoom").click();
-  const startPosition = await page.locator("#zoom-content #dye-zoom").getAttribute("x1");
-  assert(await page.locator('#zoom-content use[href="#o2-zoom"]').count() > 0);
+  const startPosition = await page.locator("#appsvg #dye").getAttribute("x1");
   await page.waitForFunction(() => document.querySelector("#rstate").textContent === "Finished", null, { timeout: 10000 });
-  await page.waitForFunction(() => document.querySelector("#zoom-content #dye-zoom")?.getAttribute("x1") === document.querySelector("#appsvg #dye")?.getAttribute("x1"));
-  assert.notEqual(await page.locator("#zoom-content #dye-zoom").getAttribute("x1"), startPosition);
-  await page.keyboard.press("Escape");
+  assert.notEqual(await page.locator("#appsvg #dye").getAttribute("x1"), startPosition);
+  assert.equal(await page.getByRole("button", { name: /magnify|enlarge|zoom/i }).count(), 0);
 
   async function loadApply(advance) {
     const seed = await page.evaluate(() => JSON.parse(localStorage.getItem("kst-rp9-v3")));

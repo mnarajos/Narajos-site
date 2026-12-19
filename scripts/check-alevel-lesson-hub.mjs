@@ -56,7 +56,7 @@ try{
   assert.deepEqual([by('Eukaryotic cell structure').titleHref,by('Eukaryotic cell structure').secondHref],['#catchup-a2-euk','#lesson-a2-euk']);
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
-  assert.equal(by('Eukaryotic cell structure').also,'');
+  assert.equal(by('Eukaryotic cell structure').also,'Challenge');
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
@@ -115,7 +115,7 @@ try{
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
   for(const list of new Set(geometry.map(g=>g.list)))assert.equal(new Set(geometry.filter(g=>g.list===list).map(g=>g.height)).size,1,'lesson boxes in one list share one height');
   // With the site's own font loaded, every list has the same box height from 360 px wide.
-  if(width>=360&&await page.evaluate(()=>document.fonts.check('16px Poppins')))assert(new Set(geometry.map(g=>g.height)).size<=2,'lists share a box height unless a title needs an extra line');
+  if(width>=360&&await page.evaluate(()=>document.fonts.check('16px "Source Sans 3"')))assert(new Set(geometry.map(g=>g.height)).size<=2,'lists share a box height unless a title needs an extra line');
   assert.equal(new Set(geometry.map(g=>g.titleTop+':'+g.titleLeft)).size,1,'titles start in the same place');
   assert(geometry.every(g=>g.reviseOffset<2),'Revise is centred vertically in the box');
   assert(geometry.every(g=>g.places===Object.keys(g.icons).length&&g.names),'no blank icon places, and each icon carries its name');

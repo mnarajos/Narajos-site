@@ -15,6 +15,18 @@ function element(tag, text, className) {
   return node;
 }
 
+// A paragraph in which text between ** marks is a key point: bold and underlined,
+// as in a textbook (docs/learning-and-ui-standards.md, "Key idea and key points").
+export function keyedParagraph(text) {
+  const paragraph = document.createElement("p");
+  text.split("**").forEach((part, index) => {
+    if (!part) return;
+    if (index % 2) paragraph.append(element("strong", part, "key-point"));
+    else paragraph.append(part);
+  });
+  return paragraph;
+}
+
 // Teaching text may hold several paragraphs (separated by a blank line). A line that starts "EQ: " is an equation or
 // calculation line and is laid out on its own, so a minus sign is never mistaken for a dash in a sentence.
 function appendRich(parent, text) {
@@ -24,7 +36,7 @@ function appendRich(parent, text) {
       const block = element("p", "", "school-equation");
       lines.forEach(line => block.append(element("span", line.slice(4))));
       parent.append(block);
-    } else parent.append(element("p", chunk));
+    } else parent.append(keyedParagraph(chunk));
   });
 }
 
@@ -113,11 +125,13 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
     opened = true;
     setTimeout(() => { answerBox.hidden = false; status.textContent = "Show answer is available."; }, 10000);
   });
-  card.append(hint);
+  const help = element("div", "", "catchup-help");
+  help.append(hint);
   const reteach = element("a", "Reteach");
   reteach.href = "#" + teachHeadingId;
   reteach.setAttribute("aria-label", "Reteach: go back to the teaching for this question");
-  card.append(reteach);
+  help.append(reteach);
+  card.append(help);
   return card;
 }
 
@@ -133,7 +147,7 @@ export function mountInlineJourney(host, model, lesson) {
   const hints = seniorHints[id] || {};
   const insertBefore = model.querySelector(".school-higher-tier");
   const add = node => insertBefore ? insertBefore.before(node) : model.append(node);
-  const notesHeading = model.querySelector("h2");
+  const notesHeading = model.querySelector("h2") || model.firstElementChild;
   notesHeading.id ||= "lesson-notes-" + id;
   let lastTeachId = notesHeading.id;
   const cards = [];
@@ -151,7 +165,9 @@ export function mountInlineJourney(host, model, lesson) {
       add(teaching);
     }
     if (step.worked) add(workedExample(step.worked));
-    if (step.guide) add(labelled("Do this first", step.guide, "school-guided-prompt"));
+    // A "Do this first" prompt belongs to its own question, so inside a frame it moves into that question's card.
+    const guide = step.guide ? labelled("Do this first", step.guide, "school-guided-prompt") : null;
+    if (guide && !(step.frame && cards.length)) add(guide);
     const hintText = hints.steps?.[index] || step.clue || step.hint;
     const card = questionCard(step, hintText, index + 1, "Question", id, lastTeachId);
     // A question with no teaching before it joins the question before it, in one frame that shows one question at a time.
@@ -165,6 +181,7 @@ export function mountInlineJourney(host, model, lesson) {
         frame.append(before);
       }
       card.hidden = true;
+      if (guide) card.querySelector(".ks3-question-label")?.after(guide);
       frame.append(card);
     } else add(card);
     cards.push(card);

@@ -14,10 +14,12 @@
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
   nucleic:{skill:sk("basefreq","Base frequencies in DNA")},tests:{skill:sk("dil","Dilution series")},
+  atp:{practice:{href:"/alevel/independent-practice/co-transport/#kidney",name:"ATP use in active transport"}},
   enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
  },a3:{
   sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
-  fish:{exam:ex("countercurrent","Countercurrent exchange")},heart:{exam:ex("pressures","Explain cardiac valve movements")}
+  fish:{exam:ex("countercurrent","Countercurrent exchange"),practice:{href:"/alevel/independent-practice/haemoglobin-evidence/#fish-exchange",name:"fish-gill gradients and flow"}},
+  heart:{exam:ex("pressures","Explain cardiac valve movements"),practice:{href:"/alevel/independent-practice/heart-dissection-evidence/#function",name:"pressure and heart valves"}}
  },a4:{
   meiosis:{skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
   aseptic:{skills:[sk("zone","Area of a clear zone"),sk("logs","Logarithms")]},investdiv:{skill:sk("stats","Choosing and using a statistical test")},
@@ -27,17 +29,20 @@
   productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{exam:ex("calvin","Follow the Calvin cycle")}
  },a6:{
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
+  secondmsg:{practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
-  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE}
+  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE},
+  fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle fibre evidence"}}
  },a7:{
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
   hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")}
+  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")},
+  genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
   active:{video:{id:"zn9ypKnhQZA",name:"Co-transport"},practice:{href:"/alevel/independent-practice/co-transport/",name:"co-transport",time:"approximately 20–25 minutes"}},
@@ -134,7 +139,9 @@
  function icon(kind,label,href,title){
   label=label||ICONS[kind][0];
   var inside=iconDrawing(kind)+'<span class="sr-only">'+esc(label)+'</span>';
-  if(href)return '<a class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'" href="'+esc(href)+'" aria-label="'+esc(label+": "+title)+'">'+inside+'</a>';
+  var muscle=/^\/alevel\/muscle-contraction\//.test(href||'');
+  if(muscle){label+=' (opens in a new tab)';inside=iconDrawing(kind)+'<span class="sr-only">'+esc(label)+'</span>';}
+  if(href)return '<a'+(muscle?' target="_blank" rel="noopener noreferrer"':'')+' class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'" href="'+esc(href)+'" aria-label="'+esc(label+": "+title)+'">'+inside+'</a>';
   return '<span class="lesson-icon" data-icon="'+kind+'" data-tip="'+esc(label)+'">'+inside+'</span>';
  }
  /* "3.2.1.1" is shown as "2.1.1" and opens that section of the specification on the AQA website. */
@@ -224,7 +231,7 @@
  }
 
  /* A practical's own simulation opens in the same tab; a model or an outside simulation opens in a new one, as before. */
- function sameTab(href){return /^\/alevel\//.test(href)&&href!==MUSCLE;}
+ function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE;}
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};

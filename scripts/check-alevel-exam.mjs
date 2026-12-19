@@ -102,6 +102,27 @@ export async function checkALevelExam(browser, base) {
     assert.equal(new Set(bank.map((x) => x.id)).size, 18);
     const beginGuided = async family => {
       const scope = family.id === "regulation" ? page.locator(".al-regulation-original") : page;
+      if (family.scroll) {
+        // A one-page lesson has no key-idea screen, stepper or skip: every section is on the
+        // page and appears once the question above is answered or skipped.
+        assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.scrollHeading);
+        for (const name of ["Key idea", "Next step", "Previous step", "Skip the worked example", "Start step by step"])
+          assert.equal(await scope.getByRole("button", { name, exact: true }).count(), 0, name + " is not on a one-page lesson");
+        assert.equal(await scope.locator(".al-scroll-section").count(), family.model.length);
+        assert.equal(await scope.locator(".al-scroll-finish:visible").count(), 0, "the way on waits for the last section");
+        while (!(await scope.locator(".al-scroll-finish").isVisible())) await scope.locator(".al-scroll-skip:visible").first().click();
+        assert.equal(await scope.locator(".al-scroll-section:visible .al-step-check").count(), family.checks.filter(Boolean).length);
+        if (family.id === "dihybrid") {
+          assert.match(await scope.locator(".al-scroll-section").nth(1).getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
+          // The full 16-box square is not drawn for the learner: the check is the build-it square.
+          assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
+          assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);
+          const testCross = scope.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
+          assert(await testCross.isVisible());
+          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /1 to 1 to 1 to 1/);
+        }
+        await scope.getByRole("button", { name: family.scrollFinish, exact: true }).press("Enter");
+      } else {
       assert.equal(await scope.locator(".al-journey-stage > .al-key > h2").innerText(), "Key idea");
       assert.equal(await scope.locator(".al-journey-stage .al-stages").count(), 0);
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
@@ -109,7 +130,7 @@ export async function checkALevelExam(browser, base) {
       await scope.getByRole("button", { name: family.checks ? "Start step by step" : "See worked example", exact: true }).press("Enter");
       assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.checks ? "Step by step" : "Worked example");
       assert(await scope.getByRole("button", { name: "Key idea", exact: true }).isVisible());
-      assert(await scope.getByRole("button", { name: "Go straight to questions", exact: true }).isVisible());
+      assert(await scope.getByRole("button", { name: "Skip the worked example", exact: true }).isVisible());
       const art = scope.locator(".al-model-visual");
       // Step-by-step lessons open with a check of earlier learning that has no figure.
       const figureCount = i => family.stepFigures && family.stepFigures[i] == null ? 0 : 1;
@@ -150,7 +171,6 @@ export async function checkALevelExam(browser, base) {
         const access = art.locator("figure.kc-visual").filter({hasText: "Access and transcription"});
         assert.match(await access.getByRole("img").getAttribute("aria-label"), /packed chromatin.*factor.*polymerase.*RNA/i);
       }
-      if (family.id === "dihybrid") assert.equal(await art.locator("figure").count(), 0);
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
         if (["regulation", "calvin", "hardy"].includes(family.id))
@@ -161,19 +181,6 @@ export async function checkALevelExam(browser, base) {
           if (chosen === 0 || chosen === 1) assert(await art.locator("figure.kc-visual").count() >= 1);
           if (chosen >= 2) assert.equal(await art.locator("figure.al-science-plot").count(), 1);
           if (chosen == null) assert.equal(await art.locator("figure").count(), 0);
-        }
-        if (family.id === "dihybrid" && i === 1)
-          assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
-        // The full 16-box square is no longer drawn for the learner: this step has no figure and the check is the build-it square.
-        if (family.id === "dihybrid" && i === 4) {
-          assert.equal(await art.locator("figure").count(), 0);
-          assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
-          assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);
-        }
-        if (family.id === "dihybrid" && i === 6) {
-          const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
-          assert(await testCross.isVisible());
-          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /1 to 1 to 1 to 1/);
         }
         if (family.id === "pressures" && [1, 3, 4, 5].includes(i)) {
           const crossover = {1:"B", 3:"C", 4:"D", 5:"E"}[i];
@@ -190,6 +197,7 @@ export async function checkALevelExam(browser, base) {
           assert(await art.getByText("Postsynaptic neurone", {exact:true}).first().isVisible());
       }
       await scope.getByRole("button", { name: "Try with support", exact: true }).press("Enter");
+      }
       assert.equal(await scope.locator(".al-journey-stage > .al-practice > h2").innerText(), "With support");
       assert.equal(await scope.locator(".al-practice .al-controls .primary:visible").count(), 1);
       assert.equal(await scope.locator(".al-practice-help").getAttribute("open"), null);
@@ -398,7 +406,10 @@ export async function checkALevelExam(browser, base) {
     await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key)); delete state.dihybrid; localStorage.setItem(key, JSON.stringify(state)); }, key);
     await page.goto(base + "/alevel/#catchup-a7-dihybrid");
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
-    await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
+    // The one-page lesson has no skip, so open the independent questions from saved progress.
+    await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key) || "{}"); state.dihybrid = { phase: "practice", queue: [1, 2], index: 1 }; localStorage.setItem(key, JSON.stringify(state)); }, key);
+    await page.reload();
+    await page.locator(".al-journey-stage > .al-practice > h2").waitFor();
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
     assert.match(await page.locator(".al-practice").innerText(), /In a test cross AaBb × aabb, what proportion of the offspring is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
@@ -406,7 +417,9 @@ export async function checkALevelExam(browser, base) {
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
-    for (let i = 0; i < 6; i++) await crossReview.getByRole("button", {name: "Next step", exact: true}).click();
+    // The review shows the same one-page lesson: skip questions until the test cross appears.
+    while (!(await crossReview.getByRole("heading", { name: "One more cross", exact: true }).isVisible()))
+      await crossReview.locator(".al-scroll-skip:visible").first().click();
     const reviewTestCross = crossReview.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
     assert(await reviewTestCross.isVisible());
     await crossReview.locator(":scope > summary").press("Enter");
@@ -417,7 +430,7 @@ export async function checkALevelExam(browser, base) {
     // but is not exposed in the independent question unless the learner opens it.
     await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key)); delete state.calvin; localStorage.setItem(key, JSON.stringify(state)); }, key);
     await page.goto(base + "/alevel/#catchup-a5-calvin");
-    await page.getByRole("button", {name: "Go straight to questions", exact: true}).click();
+    await page.getByRole("button", {name: "Skip the worked example", exact: true}).click();
     const calvinReview = page.locator(".al-review-example");
     assert.equal(await calvinReview.locator(".al-model-visual").count(), 0);
     await page.locator(".al-practice-help > summary").click();
@@ -436,7 +449,7 @@ export async function checkALevelExam(browser, base) {
     assert(await calvinArt.locator("figure.kc-visual").isVisible());
     await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key)); delete state.regulation; localStorage.setItem(key, JSON.stringify(state)); }, key);
     await page.goto(base + "/alevel/#catchup-a8-epigen");
-    await page.getByRole("button", {name: "Go straight to questions", exact: true}).click();
+    await page.getByRole("button", {name: "Skip the worked example", exact: true}).click();
     const regulationReview = page.locator(".al-review-example");
     assert.equal(await regulationReview.locator(".al-model-visual").count(), 0);
     await page.locator(".al-practice-help > summary").click();
@@ -478,11 +491,9 @@ export async function checkALevelExam(browser, base) {
       if (round === 0) {
         assert.equal(await comparison.locator("figure:visible").count(), 1);
         await comparison.getByRole("button", { name: "Candidate drawing", exact: true }).press("Enter");
-        const enlarge = comparison.getByRole("button", { name: "Enlarge candidate drawing", exact: true });
-        await enlarge.press("Enter");
-        await page.getByRole("dialog", { name: "Candidate drawing" }).waitFor();
-        await page.keyboard.press("Escape");
-        assert(await enlarge.evaluate(el => el === document.activeElement));
+        // Drawings fit the screen and are zoomed by the student: there is no enlarge control.
+        assert.equal(await comparison.getByRole("button", { name: /enlarge/i }).count(), 0);
+        assert(await comparison.locator("svg:visible").first().evaluate(svg => svg.getBoundingClientRect().right <= innerWidth + 1), "Drawing should fit the screen width");
       }
       assert.equal(await comparison.locator("[data-defect-overlay]").count(), 0);
       const focused=item.scope==="focused";
@@ -578,16 +589,11 @@ export async function checkALevelExam(browser, base) {
     await page.getByRole("button", { name: "See worked example" }).press("Enter");
     // The opening step now explains valve mechanics; the graph begins at step two.
     await page.getByRole("button", { name: "Next step", exact: true }).press("Enter");
-    const enlarge = page.getByRole("button", { name: "Enlarge diagram", exact: true });
     const fontSize = await page.locator(".al-model-visual svg text").first().evaluate(label =>
       label.getScreenCTM().a * parseFloat(getComputedStyle(label).fontSize));
     assert(fontSize >= 14, "Graph text is too small at 320px");
-    await enlarge.press("Enter");
-    const plot = page.getByRole("dialog", { name: "Cardiac pressure graph" });
-    await plot.waitFor();
-    assert(await plot.getByRole("region").evaluate(region => region.scrollWidth > region.clientWidth));
-    await page.keyboard.press("Escape");
-    assert(await enlarge.evaluate(el => el === document.activeElement));
+    assert.equal(await page.getByRole("button", { name: /enlarge/i }).count(), 0, "Graphs have no enlarge control");
+    assert(await page.locator(".al-model-visual svg").first().evaluate(svg => svg.getBoundingClientRect().right <= innerWidth + 1), "Graph should fit the screen width");
     await page.addScriptTag({ content: axe.source });
     assert.deepEqual(await page.evaluate(async () => (await window.axe.run({
       runOnly: ["color-contrast", "aria-valid-attr-value"]
@@ -654,7 +660,7 @@ export async function checkALevelExam(browser, base) {
     const feedback = page.locator(".al-practice [role=status]");
 
     await page.goto(base + "/alevel/#exam-evidence");
-    await page.getByRole("button", { name: "Go straight to questions" }).click();
+    await page.getByRole("button", { name: "Skip the worked example" }).click();
     await page.getByRole("textbox", { name: "Your answer (%)" }).fill("33.3");
     await page.getByRole("button", { name: "Check" }).click();
     assert.match(await feedback.innerText(), /wrong denominator/);

@@ -20,14 +20,14 @@
   const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const FIGS = {
     dna: [fig("f172-base-pairing", 330, "DNA strands A T G C and T A C G pair base by base. Messenger RNA copied from the bottom strand reads A U G C.", "A pairs with T and C pairs with G. In transcription the template strand is copied into mRNA, with U in place of T.")],
-    patterns: [fig("f172-x-linked-cross", 340, "A Punnett square of a carrier mother and an unaffected father. One of the two sons, the one receiving the recessive X, is affected.", "Sons receive their X from their mother, so half of this couple's sons are expected to be affected.")],
-    mutation: [fig("f172-substitution-insertion", 350, "TAC CGA TTG becomes TAC CTA TTG after a substitution, changing one codon, and TAC GCG ATT G after an insertion, changing every later codon.", "A substitution changes one codon at most. An insertion or deletion shifts the reading frame.")],
-    variation: [fig("f172-crossing-over", 358, "Homologous chromosomes A B and a b swap matching sections, giving A b and a B. Each pair also lines up independently, so 23 pairs give over 8 million kinds of gamete.", "Crossing over and independent assortment make each gamete different.")],
+    patterns: [fig("f172-x-linked-cross", 340, "A Punnett square of a carrier mother and an unaffected father. The two possible son genotypes are unaffected or affected; each son has a 1 in 2 chance of being affected.", "Sons receive their X from their mother, so half of this couple's sons are expected to be affected.")],
+    mutation: [fig("f172-substitution-insertion", 350, "TAC CGA TTG becomes TAC CTA TTG after a substitution, changing one codon, and TAC GCG ATT G after an insertion, changing every later codon.", "A substitution changes one codon at most. Inserting or deleting one base shifts the reading frame.")],
+    variation: [fig("f172-crossing-over", 358, "Homologous chromosomes A B and a b swap matching sections, giving A b and a B. Each pair also lines up independently, so 23 pairs give over 8 million kinds of gamete.", "Crossing over and independent assortment produce genetic variation in gametes.")],
     pedigree: [fig("f172-pedigree-patterns", 480, "Two pedigrees. Unaffected parents with an affected daughter fit recessive inheritance. An affected father whose affected children each have an affected parent fits dominant inheritance.", "Use several clues together: one family can fit more than one pattern.")],
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
   const PHOTOS = {
-    mutation: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
+    chromosomes: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
     expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
@@ -46,6 +46,18 @@
        ["TCGA", "Pair the bases one by one in order: G with C, A with T, T with A, C with G."]],
       "G pairs with C, A with T, T with A and C with G, giving CTAG.",
       ["Pair each base with its partner in turn."], "Read the first paragraph on base pairing.")),
+    input("telomeres", "Why do the ends of chromosomes need protection?", [
+      "A human nuclear chromosome is a linear DNA molecule. At each end is a telomere, a stretch of repeated DNA associated with protective proteins. The protected end is kept distinct from a broken DNA strand. This helps prevent chromosomes joining end to end.",
+      "When DNA is copied, the very ends can be difficult to copy completely. In many body cells the telomeres shorten over successive divisions. Losing some repeated DNA initially leaves neighbouring genes intact. If the telomeres become too short to protect the ends, the cell may stop dividing.",
+      "Telomeres often shorten with age in dividing tissues. Cells in different tissues have different division histories, so a single telomere length cannot give someone's exact age."
+    ]),
+    ask("telomere-ends", mc("telomere-ends", "Interpret", "Two samples from one person have different average telomere lengths. What could explain the difference?", 1,
+      "The cells have undergone different numbers of divisions.",
+      [["The shorter ends show that the cells have fewer chromosomes.", "An end can shorten while the number of chromosomes stays the same."],
+       ["The longer ends show that every chromosome carries extra genes.", "Telomere length can vary through the number of DNA repeats at the ends."],
+       ["The shorter ends show that all the nearby genes have been lost.", "Loss of some telomere repeats can leave the neighbouring genes intact."]],
+      "Different histories of cell division could account for different lengths. The lengths alone do not establish how often either cell population divided.",
+      ["What happens to the ends of chromosomes in many dividing body cells?"], "Review how repeated DNA protects chromosome ends.")),
     input("expression", "Gene expression and environment", [
       "Almost every body cell contains the same genes, but different cell types switch on different genes. A gene is expressed when it is transcribed and translated into its product. Which genes are expressed, and how much, decides what a specialised cell makes.",
       "Phenotype depends on genotype and environment together. Identical twins share the same alleles, yet differences in diet, activity or exposure can make their phenotypes differ.",
@@ -59,15 +71,15 @@
       "The gene is present but switched off. Specialised cells differ in which genes are expressed.",
       ["Does the cell lack the gene, or not use it?"], "Read the paragraph on gene expression.")),
     input("variation", "How meiosis creates variation", [
-      "In meiosis I, homologous chromosomes pair up and can exchange sections. This crossing over makes new combinations of alleles on a chromosome. Each pair then lines up and separates independently of the other pairs, so each gamete receives a different mixture of chromosomes from the mother and the father. This is independent assortment.",
+      "In meiosis I, homologous chromosomes pair up and can exchange sections. This crossing over makes new combinations of alleles on a chromosome. Each pair then lines up and separates independently of the other pairs, so gametes can receive different mixtures of chromosomes from the mother and the father. This is independent assortment.",
       "Random fertilisation then joins any one sperm with any one egg, adding further variation between siblings."
     ]),
     ask("variation", mc("variation", "Link", "Why can two children of the same parents carry different combinations of alleles?", 0,
-      "Crossing over and independent assortment make each gamete different.",
+      "Crossing over and independent assortment produce genetic variation in gametes.",
       [["Mitosis in the parents shuffles the alleles in every body cell.", "Mitosis gives identical cells. The shuffling happens when gametes form by meiosis."],
        ["Each child receives every allele carried by both parents.", "Each gamete carries one allele of each gene, so children receive half of each parent's alleles."],
        ["Alleles change at random every time a child is born.", "Variation comes mainly from recombining existing alleles, not from new changes each birth."]],
-      "Crossing over and independent assortment in meiosis make each gamete's alleles different, and random fertilisation combines them.",
+      "Crossing over and independent assortment in meiosis produce different combinations of alleles in gametes, and random fertilisation combines them.",
       ["Which events in meiosis I mix the alleles?"], "Read the paragraph on meiosis and variation."))
   ]);
 
@@ -86,19 +98,31 @@
       ["Which parent gives a son his X chromosome?"], "Read the paragraph on sex linkage.")),
     input("pedigree", "Reading a pedigree", [
       "A pedigree is a family tree showing who has a condition. In autosomal dominant inheritance, affected people usually have an affected parent, and the condition appears in every generation. In autosomal recessive inheritance, two unaffected carriers can have an affected child, so the condition can skip a generation.",
-      "One feature alone rarely proves the pattern. Look at several generations and check whether a pattern fits all of them."
+      "Look at several generations and test whether a pattern fits all of them. In a simple pedigree model, a dominant disorder allele shows its effect in everyone who inherits it. A new mutation can also explain a real case with no affected parent."
     ]),
-    ask("pedigree", mc("pedigree", "Interpret", "Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
+    ask("pedigree", mc("pedigree", "Interpret", "Assume everyone with a dominant disorder allele shows the condition and no new mutation has occurred. Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
       "Autosomal dominant inheritance.",
       [["Autosomal recessive inheritance.", "Two unaffected carriers can have an affected child, so recessive inheritance fits."],
        ["Any inherited cause at all.", "The observation fits recessive inheritance, so an inherited cause is still possible."],
        ["Inheritance on an autosome.", "Autosomal recessive inheritance fits the observation, so autosomes are not ruled out."]],
-      "In dominant inheritance an affected child usually has an affected parent. Unaffected parents with an affected child point to a recessive allele.",
-      ["Can an unaffected parent carry a dominant allele?"], "Read the paragraph on pedigrees.")),
+      "Under the assumptions given, an affected child with an autosomal dominant allele must have inherited it from an affected parent. Two unaffected carriers can each pass on a recessive allele.",
+      ["Under the stated assumptions, who would show the dominant condition?"], "Read the paragraph on pedigrees.")),
     input("mutation", "Mutations and chromosome changes", [
       "A gene mutation changes the base sequence. In a substitution one base is replaced by another; it may change one amino acid or none. A deletion or insertion of one base shifts the reading frame, so every later codon is read differently and the protein is usually badly affected. Other changes include duplication and inversion of a section.",
-      "Whole chromosomes can also change. An extra or missing chromosome is a change in number, such as three copies of chromosome 21 in Down syndrome. A karyotype, an ordered picture of a cell's chromosomes, shows these changes. Many common conditions, such as type 2 diabetes, are complex: many genes and the environment each contribute, so they do not follow single-gene ratios."
+      "Many common conditions, including type 2 diabetes, involve several genes and environmental influences. A person can inherit an increased risk without necessarily developing the condition. A single-gene Punnett square cannot predict that outcome."
     ]),
+    input("chromosomes", "How do you read a chromosome picture?", [
+      "A karyotype arranges chromosomes by size and banding pattern. First check the number in each labelled group. In the image, group 21 contains three chromosomes while group 22 contains two. The extra copy of chromosome 21 is evidence of trisomy 21, associated with Down syndrome.",
+      "One way an extra copy arises is when chromosomes fail to separate during meiosis. A gamete may then carry two copies of chromosome 21. If the other gamete contributes one copy, the fertilised egg has three. A change in number can also involve sex chromosomes. For example, 47,XXY is associated with Klinefelter syndrome and 45,X with Turner syndrome.",
+      "Next compare the band patterns. If a chromosome breaks and a segment is lost, one copy may be shorter than its partner. If a segment reattaches to another chromosome, its bands can appear in a different group. Either change can occur in a cell that still contains 46 chromosomes. Small changes to a DNA sequence can be too small to see in a karyotype."
+    ]),
+    ask("chromosome-bands", mc("chromosome-bands", "Interpret", "A cell has 46 chromosomes. Part of the band pattern normally seen on chromosome 4 is attached to chromosome 8. Which observation supports a change in structure?", 1,
+      "Bands from one chromosome occur on another chromosome.",
+      [["There are three whole copies of chromosome 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
+       ["There are 46 chromosomes in total.", "A count alone cannot locate the segment."],
+       ["One DNA base has been replaced by another.", "Individual bases cannot be resolved in this picture."]],
+      "A change in location of a chromosome segment is a translocation. The band positions supply the evidence, even when the total chromosome count is unchanged.",
+      ["Compare the positions as well as the number of chromosomes."], "Revisit the paragraph about band patterns.")),
     ask("frameshift", mc("frameshift", "Link", "Why does deleting one base usually change a protein more than substituting one base?", 2,
       "It shifts the reading frame, so all later codons change.",
       [["A deletion always removes the whole gene from the chromosome.", "One base is lost, not the gene. The effect comes from the shifted reading frame."],

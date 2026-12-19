@@ -854,3 +854,205 @@ for (const lesson of Object.values(gcseCatchup)) for (const step of lesson.steps
 }
 
 applyNotices(gcseCatchup);
+
+// Vaccination is the first Year 10 lesson trialled in the Year 9 to 11 model layout.
+gcseCatchup["vaccine-memory"].streamlined = true;
+gcseCatchup["vaccine-memory"].sectioned = true;
+// The antibody-level graph sits in the vaccination section, where it is the evidence for a faster response.
+const vaccination = gcseCatchup["vaccine-memory"];
+const vaccineResponseEvidence = originalOpeningFigures["vaccine-memory"];
+vaccination.steps[1].visual = () => readableGcseFigure(() => gcseVisual(vaccineResponseEvidence));
+// The last section puts the ideas together with an open worked example. The separate optional question is removed.
+Object.assign(vaccination.steps[3], {
+  teach: ["Put it together", "A vaccine prepares a specific immune response. If the same pathogen is met later, the white blood cells make the correct antibodies more quickly. A different pathogen carries different antigens, so those antibodies do not bind to it."],
+  worked: {title: "Decide whether a vaccine will help", lines: [
+    "A person is vaccinated against the measles virus. Later they are infected with the measles virus.",
+    "The antibodies bind to the antigens on the measles virus, and the white blood cells make more of them more quickly.",
+    "The response is faster, so the person is less likely to become ill."]}});
+delete vaccination.retry;
+
+// Ordinary Year 10 and 11 lessons moved to the Year 9 to 11 model layout: one picture and one question per
+// section, a "Put it together" worked example before the last question, and no separate optional question.
+// The optional question stays in the lesson data (kept as retiredRetry) so it can be reused.
+function modelLayout(id, {together, worked}) {
+  const item = gcseCatchup[id];
+  item.streamlined = true;
+  item.sectioned = true;
+  Object.assign(item.steps[item.steps.length - 1], {teach: ["Put it together", together], worked});
+  item.retiredRetry = item.retry;
+  delete item.retry;
+}
+modelLayout("latent-heat", {
+  together: "On a heating curve, a sloping line means the temperature is changing, so the average kinetic energy of the particles is changing. A flat line during a change of state means the transferred energy is changing the arrangement of the particles, so their potential energy increases.",
+  worked: {title: "Decide what the energy does", lines: [
+    "Ice at 0 °C is heated and its temperature stays at 0 °C while it melts.",
+    "The heater is still transferring energy, so the internal energy of the ice and water increases.",
+    "The temperature is steady, so the average kinetic energy is steady. The particles are moving apart, so their potential energy increases."]}});
+modelLayout("parallel-circuits", {
+  together: "Each parallel branch has its own complete path and the same potential difference. The total current is the sum of the currents in the complete branches. If one branch opens, its current drops to zero and the total current falls.",
+  worked: {title: "Find the total current after a branch opens", lines: [
+    "Two parallel branches carry 0.5 A and 0.3 A, so the supply current is 0.5 + 0.3 = 0.8 A.",
+    "The 0.3 A branch opens. The 0.5 A branch still has a complete path, so its current stays at 0.5 A.",
+    "The total current is now 0.5 A."]}});
+modelLayout("mass-conservation", {
+  together: "To account for mass, list every substance in the system before and after the reaction, including any gas that enters or leaves. Mass is conserved when every substance is counted.",
+  worked: {title: "Account for the missing mass", lines: [
+    "10.0 g of calcium carbonate is heated in an open tube. The solid left behind has a mass of 5.6 g.",
+    "Carbon dioxide gas was made and escaped from the open tube, so the balance no longer includes it.",
+    "The missing mass is 10.0 − 5.6 = 4.4 g. This is the mass of the carbon dioxide that escaped, so mass is conserved."]}});
+modelLayout("glucose-control", {
+  together: "After a meal, blood glucose rises and the pancreas releases insulin. Insulin lowers blood glucose by increasing glucose uptake by cells and the conversion of glucose to glycogen. The response reverses the change, which is negative feedback.",
+  worked: {title: "Decide what happens without enough insulin", lines: [
+    "A person with Type 1 diabetes eats a meal and their blood glucose rises.",
+    "Their pancreas produces too little insulin, so less glucose is taken up by cells and less is converted to glycogen.",
+    "The blood glucose stays high, so the person may need an insulin injection."]}});
+modelLayout("decay-half-life", {
+  together: "Halve the activity once for each half-life. Count how many halvings take the activity from its starting value to its final value. The time taken divided by the number of half-lives is the half-life.",
+  worked: {title: "Find a half-life from two readings", lines: [
+    "A source falls from 80 Bq to 20 Bq in 6 hours.",
+    "80 → 40 → 20 is two halvings, so two half-lives have passed.",
+    "The half-life is 6 hours ÷ 2 = 3 hours."]}});
+modelLayout("reaction-profiles", {
+  together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
+  worked: {title: "Classify a reaction from its profile", lines: [
+    "A profile starts at 40, rises to a peak at 65 and ends at 10.",
+    "The products (10) are lower than the reactants (40), so energy is transferred to the surroundings. The reaction is exothermic.",
+    "The activation energy is 65 − 40 = 25 units."]}});
+modelLayout("reflex-response", {
+  together: "A reflex arc follows the same order every time: receptor, sensory neurone, relay neurone in the central nervous system, motor neurone, effector. The sensory neurone carries the impulse into the central nervous system and the motor neurone carries it out to the effector.",
+  worked: {title: "Trace a reflex", lines: [
+    "A bare foot steps on a sharp pin. Receptors in the skin detect the stimulus.",
+    "A sensory neurone carries the impulse to the spinal cord, where a relay neurone passes it on to a motor neurone.",
+    "The motor neurone carries the impulse to a muscle in the leg, the effector, which contracts and pulls the foot away."]}});
+modelLayout("food-web-change", {
+  together: "Species richness is the number of different species in a community, not the total number of organisms. To compare communities, count the different species in each.",
+  worked: {title: "Compare two sites", lines: [
+    "Site A has 30 snails, all one species. Site B has 8 snails, 6 worms and 5 beetles, which is three species.",
+    "Site A has one species. Site B has three species.",
+    "Site B has the greater species richness, even though Site A has more individuals."]}});
+modelLayout("carbon-cycling", {
+  together: "Photosynthesis removes carbon dioxide from the air. Respiration by plants, animals and decomposers returns it, and combustion releases it from fuels. A change in the number of plants changes how much carbon dioxide is removed.",
+  worked: {title: "Follow the carbon through a rabbit", lines: [
+    "Grass takes in carbon dioxide by photosynthesis, so carbon becomes part of glucose and other substances in the grass.",
+    "A rabbit eats the grass, so carbon compounds pass into the rabbit.",
+    "The rabbit respires and releases carbon dioxide into the air. When it dies, decomposers also release carbon dioxide by respiration."]}});
+modelLayout("reaction-rate", {
+  together: "A steeper curve means a faster rate. A curve that levels off shows that the reaction has finished and no more product is forming. The mean rate is the amount of product made divided by the time taken. A catalyst, a higher concentration or a higher temperature can make the reaction faster without changing the total amount of product.",
+  worked: {title: "Compare two trials", lines: [
+    "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
+    "Both make the same total volume, so the amount of reactant used up is the same.",
+    "Mean rate for A = 9 ÷ 3 = 3 cm³/s. Mean rate for B = 9 ÷ 5 = 1.8 cm³/s. Trial A is faster."]}});
+modelLayout("crude-oil", {
+  together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
+  worked: {title: "Crack a long hydrocarbon", lines: [
+    "Decane, C₁₀H₂₂, is heated with a catalyst and cracked.",
+    "One possible change is C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The carbon and hydrogen atoms balance on both sides.",
+    "C₂H₄ is ethene, an alkene, so it turns bromine water from orange to colourless. C₈H₁₈ is a shorter alkane."]}});
+modelLayout("chromatography", {
+  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = distance moved by the spot ÷ distance moved by the solvent front. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
+  worked: {title: "Calculate and use an Rf value", lines: [
+    "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
+    "Rf = 2.4 ÷ 8.0 = 0.30.",
+    "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
+modelLayout("greenhouse", {
+  together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
+  worked: {title: "Follow the energy", lines: [
+    "The Sun’s radiation warms the surface, and the warm surface emits infrared.",
+    "Carbon dioxide molecules in the atmosphere absorb some of this infrared and re-emit it in all directions.",
+    "Some of it returns to the surface. With more carbon dioxide, more is returned, so the average temperature rises."]}});
+modelLayout("potable-water", {
+  together: "Potable water is safe to drink but is not pure water: it can contain small amounts of dissolved substances. Choose the treatment to match the starting water. Filtration removes solids, sterilisation kills microbes, and desalination removes dissolved salts.",
+  worked: {title: "Choose a treatment", lines: [
+    "A reservoir contains fresh water with sand and microbes. Filter it to remove the sand, then sterilise it to kill the microbes.",
+    "Seawater also contains dissolved salts, which pass through a filter.",
+    "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
+modelLayout("forces-motion", {
+  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = resultant force ÷ mass.",
+  worked: {title: "Resultant force and acceleration", lines: [
+    "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
+    "The cyclist stops pedalling and the resultant becomes 20 N left.",
+    "a = 20 ÷ 80 = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+modelLayout("wave-motion", {
+  together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
+  worked: {title: "Calculate a wave speed", lines: [
+    "A wave on a rope has a frequency of 5 Hz and a wavelength of 0.4 m.",
+    "Wave speed = 5 × 0.4 = 2 m/s.",
+    "A marker on the rope oscillates up and down five times each second but stays at the same place along the rope. Only the energy travels at 2 m/s."]}});
+modelLayout("electromagnet-switch", {
+  together: "A current in a wire produces a magnetic field. A coil makes the field stronger, a larger current makes it stronger still, and a soft iron core strengthens it further. Reversing the current reverses the field. Soft iron loses most of its magnetism when the current is switched off.",
+  worked: {title: "Follow a scrapyard electromagnet", lines: [
+    "The current is switched on. The coil with a soft iron core produces a strong magnetic field and lifts a steel car body.",
+    "The current is increased, so the field is stronger and the electromagnet can lift a heavier load.",
+    "The current is switched off. The soft iron loses most of its magnetism, so the car body is released."]}});
+modelLayout("inheritance-cross", {
+  together: "Each parent passes on one allele in a gamete, and each offspring gets one allele from each parent. A recessive characteristic is shown only when both alleles are recessive. Draw a Punnett square to find the possible genotypes and the probability of each.",
+  worked: {title: "Cross a heterozygous parent with a recessive parent", lines: [
+    "One parent is Aa and the other is aa. The Aa parent produces gametes with A or a. The aa parent produces gametes with only a.",
+    "The possible offspring are Aa, Aa, aa and aa.",
+    "The probability of aa is 2 in 4, which is 1 in 2. The probability is the same for every child."]}});
+modelLayout("density-and-gas-pressure", {
+  together: "Density = mass ÷ volume. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
+  worked: {title: "Calculate a density and explain a pressure change", lines: [
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
+    "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
+    "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
+modelLayout("salts-and-reactivity", {
+  together: "To make a soluble salt from an acid and an insoluble base, add the base to the warm acid until no more reacts, filter off the excess base, then evaporate some of the water and leave the solution to cool so crystals form. A more reactive metal displaces a less reactive metal from a solution of its compound.",
+  worked: {title: "Make copper sulfate crystals", lines: [
+    "Add copper oxide to warm sulfuric acid until some solid is left over. CuO + H₂SO₄ → CuSO₄ + H₂O. The leftover solid shows the acid has all been used up.",
+    "Filter off the excess copper oxide. The dissolved copper sulfate passes through the filter paper.",
+    "Evaporate some of the water, then leave the solution to cool. Crystals of copper sulfate form."]}});
+modelLayout("selection-and-variation", {
+  together: "Natural selection works on inherited variation. Individuals with a feature that helps them survive are more likely to reproduce and pass on the alleles for it, so over many generations the feature becomes more common in the population. Individual organisms do not change their alleles to suit their environment.",
+  worked: {title: "Explain a change in a population", lines: [
+    "Insects vary in colour. On dark bark, birds see pale insects more easily and eat more of them.",
+    "More dark insects survive and reproduce, so they pass on the alleles for dark colour.",
+    "Over generations the proportion of dark insects rises, here from 40% to 75%. No individual insect changed colour."]}});
+modelLayout("radiation-types", {
+  together: "Alpha particles are helium nuclei, beta-minus particles are electrons from the nucleus, and gamma rays are electromagnetic radiation. Alpha is stopped by paper, beta by a few millimetres of aluminium, and gamma is reduced by thick lead or concrete. In alpha decay the mass number falls by 4 and the atomic number falls by 2. Gamma emission changes neither.",
+  worked: {title: "Complete an alpha decay", lines: [
+    "Uranium-238 has mass number 238 and atomic number 92. It emits an alpha particle.",
+    "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
+    "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
+modelLayout("circuit-resistance", {
+  together: "Resistance = potential difference ÷ current. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  worked: {title: "Use the filament lamp graph", lines: [
+    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is 1 ÷ 2 = 0.5 Ω.",
+    "At 4 V the current is 4.2 A, so the resistance is 4 ÷ 4.2 ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
+    "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
+modelLayout("electromagnetic-spectrum", {
+  together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",
+  worked: {title: "Compare two bands", lines: [
+    "Compare microwaves and X-rays. X-rays are further along the spectrum towards short wavelength, so they have the shorter wavelength and the higher frequency.",
+    "Both travel at the same speed in a vacuum.",
+    "X-rays are ionising and can damage cells, so unnecessary exposure is avoided."]}});
+modelLayout("prevention-and-medicines", {
+  together: "Match the prevention to the way the pathogen spreads. Painkillers relieve symptoms but do not kill pathogens, and antibiotics act only against bacteria. New medicines are tested for safety, dose and effectiveness, using a comparison group in clinical trials.",
+  worked: {title: "Match prevention to transmission", lines: [
+    "Measles spreads in droplets from an infected person, so vaccination lowers the risk of developing it. Antibiotics do not work, because measles is caused by a virus.",
+    "Malaria is caused by a protist carried by mosquitoes, so mosquito nets reduce the bites that pass it on.",
+    "Salmonella bacteria spread in contaminated food, so cooking food thoroughly and washing hands reduce transmission."]}});
+modelLayout("reproductive-hormones", {
+  together: "FSH and LH are released by the pituitary gland and travel in the blood to the ovary. FSH helps an egg mature in a follicle, and a rise in LH triggers ovulation. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it. Hormonal contraceptives can prevent ovulation, and a condom is a barrier to sperm.",
+  worked: {title: "Follow the hormones through one cycle", lines: [
+    "The pituitary gland releases FSH. It travels in the blood to the ovary, where an egg matures in a follicle.",
+    "A rise in LH triggers ovulation, which is the release of the egg from the ovary.",
+    "Progesterone helps maintain the uterus lining after ovulation, ready for a fertilised egg."]}});
+modelLayout("salt-electrolysis", {
+  together: "In electrolysis the positive ions move to the negative electrode and the negative ions move to the positive electrode. A molten compound contains only its own ions. A solution also contains hydrogen ions and hydroxide ions from water. At the negative electrode, hydrogen forms instead of a metal that is more reactive than hydrogen.",
+  worked: {title: "Compare molten and dissolved sodium chloride", lines: [
+    "Molten sodium chloride contains only Na⁺ and Cl⁻ ions. Sodium forms at the negative electrode and chlorine forms at the positive electrode.",
+    "Sodium chloride solution also contains H⁺ ions from water. Sodium is more reactive than hydrogen, so hydrogen forms at the negative electrode instead.",
+    "Chlorine still forms at the positive electrode in concentrated sodium chloride solution."]}});
+modelLayout("respiration-exercise", {
+  together: "Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. If oxygen cannot be supplied fast enough, cells respire anaerobically. Muscle cells make lactic acid, yeast makes ethanol and carbon dioxide, and less energy is transferred per glucose molecule than in aerobic respiration.",
+  worked: {title: "Compare a sprinter and bread dough", lines: [
+    "During a sprint, a muscle cell uses glucose and oxygen for aerobic respiration, but demand for oxygen is greater than the supply.",
+    "The muscle cell also respires anaerobically: glucose → lactic acid, transferring less energy per glucose molecule.",
+    "Yeast in dough respires anaerobically too: glucose → ethanol + carbon dioxide. The carbon dioxide makes the bubbles."]}});
+modelLayout("photosynthesis-limits", {
+  together: "Photosynthesis uses carbon dioxide and water to make glucose and oxygen, using light absorbed by chlorophyll. A limiting factor is the factor in shortest supply, which holds the rate down. If increasing one factor no longer raises the rate, another factor is now limiting. To test a possible limiting factor, change only that factor and keep the others the same.",
+  worked: {title: "Find the limiting factor", lines: [
+    "Pondweed at high light produces 5 cm³ of oxygen per minute, the same as at medium light. The rate is positive but has stopped increasing, so light is no longer limiting.",
+    "The carbon dioxide supply is raised with light and temperature kept the same. The rate rises to 8 cm³ per minute.",
+    "Carbon dioxide was the limiting factor in the first trial."]}});

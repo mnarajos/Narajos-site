@@ -325,13 +325,16 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
+ "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
@@ -347,7 +350,7 @@ const focusedLessons={
 };
 function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
- const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
+ const area=key==="f173/2.1.calibration"?"a2":/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
   focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
@@ -449,8 +452,7 @@ function relatedLinks(unit,id,origin,practice,label,back){
   '<a href="#challenge/f170/'+activity.id+'?from=catchup/f170/2.1.4">'+esc(activity.title)+'</a>').join(""):"";
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
- if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>'+
-  '<a href="#catchup/f170/2.1.4.graft">Trace a transplanted kidney’s connections</a>';
+ if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -472,9 +474,9 @@ function showHome(render){
  h+='</div><p class="k-small-note">Guided lessons and short recaps cover selected content. NEA units use general examples for independent learning.</p></div>';
  render(h);
 }
-function focusedLessonLinks(unit,area){
+function focusedLessonLinks(unit,area,includeHeading=true){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+ return (includeHeading&&links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
   esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
@@ -491,8 +493,9 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
@@ -504,6 +507,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
@@ -623,7 +627,7 @@ const SECTION_TITLES={
  f171:{"1.1":"Definitions of health and disease","1.2":"The nature of physiological disorders/diseases","1.3":"The nature of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies",
   "3.1":"The immune system","3.2":"Immune dysfunction and clinical immunology","4.1":"Diagnostic techniques","4.2":"Monitoring techniques"}
 };
-function areaRows(unit,a){
+function areaRows(unit,a,compact=false){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
@@ -653,6 +657,15 @@ function areaRows(unit,a){
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
+  if(compact){
+   const prefix=sub?'Lesson':label;
+   const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
+   out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
+    (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
+    (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
+    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+'</li>';
+   return;
+  }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
@@ -728,7 +741,7 @@ const nutritionRecap = function(file, alt, caption, height) { return {
 const recapFigureMap = {
  "f171/3.2.1/2": [["f171/3.2.1", "modelDiagrams", 0]],
  "f171/3.2.1/3": [["f171/3.2.1", "modelDiagrams", 1]],
- "f170/2.2.1/1": [["f174/a3", "teachingDiagram"], nutritionRecap("f170-nephron-overview", "Blood reaches a glomerulus, where fluid is filtered into the nephron. Some water and ions return from the tubule to blood; remaining fluid and wastes continue as urine. The pathway is simplified.", "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine; this overview omits secretion and detailed tubule regions.", 425)],
+ "f170/2.2.1/1": [["f174/a3", "teachingDiagram"], nutritionRecap("f170-nephron-overview", "Blood reaches a glomerulus inside the capsule, where fluid is filtered into the nephron. The capsule opens into one continuous tubule that ends in the collecting duct, with its fill fading from pale filtrate to yellow urine. Some water and ions return from the tubule to a blood capillary; remaining fluid and wastes continue as urine. The pathway is simplified.", "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine. The tube is one continuous passage, and its colour fades from pale filtrate to yellow urine (schematic colour). This overview omits secretion and detailed tubule regions.", 425)],
  "f170/3.2.1/2": [nutritionRecap("f170-autonomic-cns-pns", "The brain and spinal cord regulate autonomic pathways. A schematic signal leaves the central nervous system, passes through an autonomic ganglion in the peripheral nervous system and can influence effectors such as cardiac muscle, smooth muscle or glands. The illustration simplifies many distinct circuits.", "Follow a simplified autonomic motor pathway from the CNS through a peripheral ganglion. Different pathways can influence cardiac muscle, smooth muscle or glands; feedback and circuit differences are omitted.", 390)],
  "f170/4.1.1/2": [nutritionRecap("f170-mesosome-artefact", "A conceptual bacterial membrane is shown before and after a possible alteration during chemical fixation. A membrane infolding is a possible preparation artefact; the drawing is not an actual observation and not every preparation causes it.", "Compare the membrane outlines: chemical fixation can create an infolding that was historically called a mesosome. This is a schematic possibility, not proof that all infoldings or preparations are artefacts.", 365)],
  "f175/2.1/1": [["f175/2.1", "explainDiagrams", 1]],

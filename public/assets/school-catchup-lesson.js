@@ -7,6 +7,7 @@ import { gcseCatchup } from "./gcse-catchup-data.js";
 import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseLearnText } from "./gcse-learn-text.js";
 import { gcseLearnPhotos } from "./gcse-learn-photos.js";
+import { gcseLearnFigures } from "./gcse-learn-figures.js";
 import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
@@ -36,10 +37,10 @@ const gcsePairs = {
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
   osmosis: {topic: "b1", revisions: [["osmosis", "Osmosis (part 1)"]]},
   "active-transport": {topic: "b1", revisions: [["active", "Active transport"]]},
-  "gas-exchange": {topic: "b2", revisions: [["lungs", "The lungs and gas exchange"]]},
-  "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
-  enzymes: {topic: "b2", scope: "This lesson focuses on active-site shape, temperature and denaturation. The revision sets also cover other enzyme ideas and the amylase practical.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
-  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
+  "gas-exchange": {topic: "b2", revisions: [["lungs", "Oxygen and the alveoli"]]},
+  "plant-transport": {topic: "b2", revisions: [["transpiration", "Xylem, phloem and translocation"]]},
+  enzymes: {topic: "b2", revisions: [["enzymes", "Enzymes and temperature"]]},
+  "amylase-endpoint": {topic: "b2", revisions: [["enzymes2", "Amylase pH practical and data"]]},
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
   "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
@@ -47,13 +48,21 @@ const gcsePairs = {
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"], ["resist", "Resistant bacteria", "b6"]]}
 };
-const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy", b7: "Ecology", c3: "Quantitative chemistry", c4: "Chemical changes", c5: "Energy changes", c6: "The rate and extent of chemical change", c9: "Chemistry of the atmosphere", p5: "Forces", p6: "Waves"};
 
 function routeHref(mode) {
   const target = new URL(location.href);
   target.searchParams.set("route", mode);
   target.searchParams.delete("task");
   return target.pathname + target.search;
+}
+
+function keyIdea(text) {
+  const paragraph = document.createElement("p");
+  const label = document.createElement("strong");
+  label.textContent = "Key idea: ";
+  paragraph.append(label, text);
+  return paragraph;
 }
 
 function textElement(tag, text) {
@@ -88,6 +97,40 @@ function gcseHubMore(routes) {
   if (html) routes.insertAdjacentHTML("afterend", html);
 }
 
+function enzymeTemperatureChallenge(panel) {
+  const table = document.createElement("table");
+  table.className = "data-table";
+  table.append(textElement("caption", "Mean rates from three repeats"));
+  const headings = table.createTHead().insertRow();
+  for (const label of ["Temp. (°C)", "Rate (arbitrary units)"]) {
+    const cell = textElement("th", label);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [temperature, rate] of [[20, 4], [35, 11], [45, 9], [65, 1]]) {
+    const row = body.insertRow();
+    row.insertCell().textContent = temperature;
+    row.insertCell().textContent = rate;
+  }
+
+  const explain = createWritingPractice("gcse.enzymes-challenge-pattern", [
+    "Explain the change in rate from 20 °C to 35 °C and from 35 °C to 65 °C. Use the results in your answer.",
+    "Compare the rates first. For each comparison, decide whether to explain changes in collisions or changes to the enzyme.",
+    "From 20 °C to 35 °C the mean rate rises from 4 to 11 units. The particles move faster, so successful collisions between enzyme and substrate occur more frequently. At 65 °C the mean rate is only 1 unit. The high temperature can denature the enzyme, changing the active site so fewer enzyme–substrate complexes form. The rates are consistent with these explanations."
+  ]);
+  explain.querySelector("h3").textContent = "Explain the pattern";
+  const evaluate = createWritingPractice("gcse.enzymes-challenge-test", [
+    "A student says 35 °C is the exact optimum and the enzyme can never recover after heating to 65 °C. Use the results to assess both claims. Suggest a test for the recovery claim.",
+    "Look at which temperatures were tested. For the recovery test, decide how to compare a heated sample with an untreated sample at the same temperature.",
+    "35 °C gave the highest mean rate of the temperatures tested. Testing at closer intervals around the peak could locate the optimum more closely. The rate at 65 °C does not show whether activity returns after cooling. Hold one enzyme sample at 65 °C and keep a control at 35 °C for the same time. Bring both to 35 °C, add the same concentration and volume of substrate, and compare initial rates at the same pH. If the heated sample has a lower rate, activity has not fully recovered under these conditions."
+  ]);
+  evaluate.querySelector("h3").textContent = "Evaluate the claims";
+  panel.append(textElement("h2", "Test an optimum temperature claim"),
+    textElement("p", "A food laboratory tests a starch-digesting enzyme. Each mixture has the same starting amounts of enzyme and starch and the same pH. Only the test temperature changes."),
+    table, explain, evaluate);
+}
+
 function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
@@ -96,6 +139,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const practical = params.get("practical");
   const practicalRevision = /^(?:[1-9]|1[0-9]|2[01])$/.test(practical || "") ? window.GcseTierJourney.courseHref("#practical-" + practical + "?route=revise") : null;
   const practicalChallenge = {"amylase-endpoint": 4, chromatography: 12, "current-potential-difference": 16}[id];
+  const enzymeChallenge = id === "enzymes";
   const revise = revisions.length === 1 ? revisionHref(revisions[0]) : !revisions.length && practicalRevision ? practicalRevision : routeHref("revise");
   const routes = document.createElement("nav");
   routes.className = "learning-routes";
@@ -103,7 +147,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   for (const [label, href, available] of [
     ["Learn", routeHref("learn"), true],
     ["Revise", revise, revisions.length > 0 || !!practicalRevision],
-    ["Challenge", practicalChallenge ? window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge") : routeHref("challenge"), !!practicalChallenge]
+    ["Challenge", practicalChallenge ? window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge") : routeHref("challenge"), !!practicalChallenge || enzymeChallenge]
   ]) {
     const link = routeLink(label, href);
     if (label === "Revise" && revisions.length === 1) link.setAttribute("aria-label", "Revise: " + revisions[0][1]);
@@ -131,6 +175,9 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
     panel.append(textElement("h2", "Choose a question set"), choices, back);
   } else if (mode === "revise" && practicalRevision) {
     panel.append(textElement("h2", "Revise the practical"), routeLink("Open Revise", practicalRevision), back);
+  } else if (mode === "challenge" && enzymeChallenge) {
+    enzymeTemperatureChallenge(panel);
+    panel.append(back);
   } else if (mode === "challenge" && practicalChallenge) {
     panel.append(textElement("h2", "Practical reasoning"), routeLink("Open Challenge", window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge")), back);
   } else {
@@ -155,6 +202,23 @@ function mountGenericLearn() {
   heading.textContent = title;
   document.title = code + " · " + title + " | Narajos";
   document.querySelector("[data-lesson-breadcrumb]").textContent = title;
+  // Generic Learn lessons belong to a GCSE topic, so the trail leads back to the GCSE course, not Year 9.
+  {
+    const topicKey = id.split("-")[0];
+    const inDialog = params.get("returnToQuestion") === "1" && window.parent !== window;
+    const crumb = (text, hash) => {
+      const item = document.createElement(inDialog ? "span" : "a");
+      if (!inDialog) item.href = window.GcseTierJourney.courseHref(hash);
+      item.textContent = text;
+      return item;
+    };
+    const separator = () => { const span = document.createElement("span"); span.setAttribute("aria-hidden", "true"); span.textContent = "›"; return span; };
+    const current = document.createElement("span");
+    current.setAttribute("data-lesson-breadcrumb", ""); current.setAttribute("aria-current", "page"); current.textContent = title;
+    // The lesson title is the page heading directly below, so the trail stops at the topic.
+    const lastSeparator = separator(); lastSeparator.hidden = true; current.hidden = true;
+    document.querySelector(".resource-breadcrumb").replaceChildren(crumb("GCSE Science", ""), separator(), crumb(gcseTopicTitles[topicKey] || topicKey.toUpperCase(), "#topic-" + topicKey), lastSeparator, current);
+  }
   const host = document.querySelector("[data-catchup-lesson]");
   host.replaceChildren();
   const routes = document.createElement("nav"); routes.className = "learning-routes"; routes.setAttribute("aria-label", "Learning routes");
@@ -173,27 +237,28 @@ function mountGenericLearn() {
     // Written text for this lesson. Diagrams and checks are still to be added.
     // The glossary reads the topic from the school code, such as B1 or P5.
     const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
-    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : null;
+    const picture = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : Object.hasOwn(gcseLearnFigures, id) ? gcseLearnFigures[id] : null;
+    const pictureBuilder = picture ? (picture.build ? picture.build : () => photo(picture.id, picture.title, picture.note)) : null;
     const bank = Object.hasOwn(gcseLearnQuestions, id) ? gcseLearnQuestions[id] : null;
     if (bank) {
       // Teaching and questions alternate on one page, like the other GCSE Learn lessons.
       const model = document.createElement("section"); model.className = "practice-card ks3-lesson"; model.id = "catchup-evidence";
+      // No "Learn" label here: the selected Learn tab above already says which route this is.
       // The tier is shown once, as a circled H at the top, instead of a sentence repeated in the text.
       const higherSentence = /\s*This is Higher tier content\.\s*/;
       const isHigher = higherSentence.test(written.idea) || written.parts.some(part => higherSentence.test(part[1]));
       if (isHigher) {
         written.idea = written.idea.replace(higherSentence, " ").trim();
         written.parts = written.parts.map(part => [part[0], part[1].replace(higherSentence, " ").trim()]);
-      }
-      const status = textElement("p", "Learn"); status.className = "route-status";
-      if (isHigher) {
+        const status = textElement("p", ""); status.className = "route-status";
         const badge = textElement("span", "H"); badge.className = "tier-badge";
         badge.setAttribute("role", "img"); badge.setAttribute("aria-label", "Higher tier content"); badge.title = "Higher tier content";
-        status.append(" ", badge);
+        status.append(badge);
+        model.append(status);
       }
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
-      model.append(status, textElement("h2", "Key idea"), idea);
-      const steps = learnSteps(id, written, bank, picture ? () => photo(picture.id, picture.title, picture.note) : null, picture ? picture.after : -1);
+      model.append(textElement("h2", "Key idea"), idea);
+      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");
@@ -202,11 +267,11 @@ function mountGenericLearn() {
       if (takeHome) end.before(takeHome);
       return true;
     }
-    card.append(textElement("p", "Learn · text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
+    card.append(textElement("p", "Text only"), textElement("h2", "Key idea"), textElement("p", written.idea));
     card.firstChild.className = "route-status";
     written.parts.forEach(([heading, paragraph], index) => {
       card.append(textElement("h2", heading), textElement("p", paragraph));
-      if (picture && picture.after === index) { const figure = photo(picture.id, picture.title, picture.note); figure.style.marginBottom = "1.5rem"; card.append(figure); }
+      if (picture && picture.after === index) { const figure = pictureBuilder(); figure.style.marginBottom = "1.5rem"; card.append(figure); }
     });
     if (written.watch) card.append(textElement("h2", "Watch out"), textElement("p", written.watch));
     const takeHome = schoolTakeHomeBox("__generic__:" + id, written.take);
@@ -217,7 +282,7 @@ function mountGenericLearn() {
     host.append(card);
     return true;
   }
-  card.innerHTML = '<p class="route-status">Learn · unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
+  card.innerHTML = '<p class="route-status">Unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
   const takeHome = schoolTakeHomeBox("__generic__", [
     "This is an unfinished Learn draft for the GCSE specification area shown above.",
     "Use the lesson title and the matching Revise route to identify the required terms, relationships and examples.",
@@ -328,7 +393,9 @@ function loadLesson() {
     const current = document.createElement("span");
     current.setAttribute("aria-current", "page");
     current.textContent = lesson.title;
-    trail.replaceChildren(course, separator(), topic, separator(), current);
+    // The lesson title is the page heading directly below, so the trail stops at the topic.
+    const lastSeparator = separator(); lastSeparator.hidden = true; current.hidden = true;
+    trail.replaceChildren(course, separator(), topic, lastSeparator, current);
     const practicalNumber = params.get("practical");
     if (!questionReturn && /^(?:[1-9]|1[0-9]|2[01])$/.test(practicalNumber || "")) {
       const practical = document.createElement("a");
@@ -357,21 +424,26 @@ function loadLesson() {
   const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting", "gas-exchange"];
   title.textContent = senior ? "Lesson notes" : lesson.hook;
   if (!senior) title.className = "school-opening-hook";
-  const notice = document.createElement("p");
-  notice.className = "ks3-instruction";
-  const noticeLabel = document.createElement("strong");
-  noticeLabel.textContent = "Start here: ";
-  notice.append(noticeLabel, lesson.notice);
   const idea = document.createElement("p");
   const label = document.createElement("strong");
-  label.textContent = "The key idea. ";
+  label.textContent = "Key idea: ";
   idea.append(label, lesson.idea);
-  model.append(title, notice);
-  const takeHome = schoolTakeHomeBox(id);
-  if (takeHome) model.append(takeHome);
-  if (!senior) model.append(idea);
+  // A streamlined lesson (Enzymes is the sample) opens with the title and the
+  // picture, then the key idea once. It has no "Start here" line and no Take
+  // home box above the questions; the Take home messages come after them.
+  const streamlined = Boolean(lesson.streamlined);
+  // A sectioned lesson shows only its title here: every picture and the few
+  // words that go with it sit in the section that teaches them.
+  const sectioned = Boolean(lesson.sectioned);
+  if (streamlined) model.append(title);
+  else {
+    model.append(title);
+    const takeHome = schoolTakeHomeBox(id);
+    if (takeHome) model.append(takeHome);
+    if (!senior) model.append(idea);
+  }
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
-  model.append(...openingAnimations(id));
+  if (!sectioned) model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (!senior && id === "periodic-table") {
     // The full table is useful reference, but the opening task concerns the
@@ -386,8 +458,9 @@ function loadLesson() {
       visual.firstElementChild.append(reference);
     }
   }
-  if (visual) model.append(visual);
-  if (!senior && lesson.visual) {
+  if (visual && !sectioned) model.append(visual);
+  if (streamlined && !senior && !sectioned) model.append(idea);
+  if (!senior && lesson.visual && !sectioned) {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
     box.className = "writing-data";
@@ -421,30 +494,6 @@ function loadLesson() {
   if (senior) model.append(idea);
   const supplemental = senior ? null : year9OpeningSupplement(id);
   if (supplemental) model.append(supplemental);
-  const earlier = lesson.earlier ? [lesson.earlier[0], "/science-catch-up/lesson/?topic=" + lesson.earlier[1]] : {
-    osmosis: ["States of matter", "/ks3/lesson/?topic=states-of-matter&guided=1"],
-    "active-transport": ["Osmosis and partially permeable membranes", "/science-catch-up/lesson/?topic=osmosis"],
-    "gas-exchange": ["How blood carries oxygen to the muscles", "/ks3/lesson/?topic=the-body&guided=1"],
-    "ionic-conduction": ["Atomic number, isotopes and ions", "/science-catch-up/lesson/?topic=atomic-number"]
-  }[id];
-  if (earlier) {
-    const prerequisite = document.createElement("details");
-    const summary = document.createElement("summary");
-    const link = document.createElement("a");
-    summary.textContent = "Revisit an earlier idea";
-    link.textContent = earlier[0];
-    const earlierUrl = new URL(earlier[1], location.origin);
-    // Keep the suspended GCSE question reachable in the outer dialog while
-    // moving between related catch-up lessons inside it.
-    if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
-      earlierUrl.searchParams.set("from", "gcse");
-      if (params.has("tier")) earlierUrl.searchParams.set("tier", params.get("tier"));
-      if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
-    }
-    link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
-    prerequisite.append(summary, link);
-    model.append(prerequisite);
-  }
   let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
@@ -500,6 +549,14 @@ function loadLesson() {
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
   }
+  if (!questionReturn && !gcseContext) {
+    const siblings = Object.keys(year9).filter(key => year9[key].code === lesson.code);
+    const at = siblings.indexOf(id);
+    const link = (key, label) => ({label, href: "/science-catch-up/lesson/?topic=" + key});
+    completion = [...(completion || (lesson.code ? [{label: "Revise " + lesson.code, href: "/gcse/#topic-" + lesson.code.toLowerCase()}] : [])),
+      ...(at > 0 ? [link(siblings[at - 1], "Previous: " + year9[siblings[at - 1]].title)] : []),
+      ...(at >= 0 && at < siblings.length - 1 ? [link(siblings[at + 1], "Next: " + year9[siblings[at + 1]].title)] : [])];
+  }
   addStepAnimations(lesson, id);
   const journey = {...lesson, id, completion};
   // The pilot and the two native-route lessons keep their own flows.
@@ -514,6 +571,11 @@ function loadLesson() {
   // draft and model use the same keys and reveal as the former disclosure.
   if (!senior && inlineWritingLessons.includes(id)) {
     model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
+  if (streamlined) {
+    const recap = schoolTakeHomeBox(id);
+    const finish = model.querySelector(".school-completion");
+    if (recap && finish) finish.before(recap);
   }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.

@@ -40,7 +40,10 @@
     const parts = [];
     (item.paragraphs || []).forEach(text => window.KeystoneSplitParagraph(text).forEach(part => parts.push('<p>' + esc(part) + '</p>')));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
-    (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
+    const itemPhotos = (typeof item.photos === "function" ? item.photos() : item.photos || []).map(photo => T().renderPhoto(photo));
+    // `photoGrid: true` sets a short run of single-cell photographs side by side.
+    if (itemPhotos.length && item.photoNote) parts.push('<p>' + esc(item.photoNote) + '</p>');
+    if (itemPhotos.length) parts.push(item.photoGrid ? '<div class="hb-photo-grid">' + itemPhotos.join("") + '</div>' : itemPhotos.join(""));
     (item.explain || []).forEach(index => {
       window.KeystoneSplitParagraph(lesson.explain[index]).forEach(part => parts.push('<p>' + esc(part) + '</p>'));
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
@@ -108,8 +111,10 @@
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
         item.qs.map((q, i) => card(q, q.id || base + "-" + i, back, i > 0)).join("") + '</section>';
     }).join("");
-    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + window.KeystoneTakeHome(lesson, esc) + body +
-      (context.method || "") + (context.related || "") + '</div>';
+    // Lessons that set takeHomeAtEnd show the Take home messages after the final practice, so they do not answer the opening check early.
+    const takeHome = window.KeystoneTakeHome(lesson, esc);
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + (lesson.takeHomeAtEnd ? "" : takeHome) + body +
+      (lesson.takeHomeAtEnd ? takeHome : "") + (context.method || "") + (context.related || "") + '</div>';
   }
 
   function mount(root, key, lesson, review) {

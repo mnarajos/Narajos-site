@@ -20,6 +20,8 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   pull_request:
@@ -40,9 +42,17 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   workflow_dispatch:
+
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -66,4 +76,5 @@ jobs:
           node scripts/check-alevel-molecules-figures.mjs
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
+          node scripts/check-option-counts.mjs
 
