@@ -38,9 +38,22 @@ load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
+load("human-biology/scaffolds-f170-f171.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
+// Graded support: every written apply and stretch question in F170 and F171 has at least two hints and a sentence frame, none repeating a mark point.
+{
+  const scaffolds=window.KeystoneHumanScaffolds||{},byId=new Map(db.questions.map(q=>[q.id,q]));
+  for(const id of Object.keys(scaffolds))assert(byId.has(id),"Scaffold for a question that does not exist: "+id);
+  for(const q of db.questions.filter(q=>["f170","f171"].includes(q.unit)&&["apply","stretch"].includes(q.level)&&q.type==="written")){
+    const extra=scaffolds[q.id]||{},hints=[q.hintCue,...(q.hints||[]),...(extra.hints||[])].filter((h,i,a)=>typeof h==="string"&&h.trim()&&a.indexOf(h)===i);
+    assert(hints.length>=2,q.id+" needs at least two hints");
+    assert(Array.isArray(extra.frame)&&extra.frame.length>=2&&extra.frame.every(f=>/…/.test(f)),q.id+" needs a sentence frame with a gap in each line");
+    const points=(q.markPoints||[]).map(p=>p.toLowerCase());
+    for(const h of [...hints,...extra.frame])assert(!points.includes(h.toLowerCase()),q.id+" support repeats a mark point");
+  }
+}
 assert(companion,"Human Biology companion not available");
 assert.equal(companion.count().units,8,"Both examined and six knowledge-only units need catch-up entry points");
 for(const u of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
