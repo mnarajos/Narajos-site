@@ -220,7 +220,7 @@ Thirty-three more hand-written glossary entries and one extension (respiration t
 
 ## Questions on written Learn pages (14 Dec 2026)
 
-A written Learn page that has an entry in `public/assets/gcse-learn-questions*.js` now uses the standard inline Learn layout: a "Check of earlier learning" question first, one question straight after each teaching section, and a final "Try it yourself" question, each with Check, Hint, Show answer and Reteach. Pages with no entry stay text only. Each entry is `{prior, parts, apply}`; `parts` has one question per text part, and a question is `[prompt, answer, explanation, [wrong, why] x3]`. `scripts/check-gcse-learn-questions.mjs` enforces the question-writing rules (four options, feedback on every wrong option, no negative stems, correct answer not the longest) and checks every page in the browser at 320 and 1100 px.
+A written Learn page that has an entry in `public/assets/gcse-learn-questions*.js` now uses the standard inline Learn layout: a "Prior learning check" question first, one question straight after each teaching section, and a final "Try it yourself" question, each with Check, Hint, Show answer and Reteach. Pages with no entry stay text only. Each entry is `{prior, parts, apply}`; `parts` has one question per text part, and a question is `[prompt, answer, explanation, [wrong, why] x3]`. `scripts/check-gcse-learn-questions.mjs` enforces the question-writing rules (four options, feedback on every wrong option, no negative stems, correct answer not the longest) and checks every page in the browser at 320 and 1100 px.
 
 All 129 written Learn pages now have questions: B1 to B7, C1 to C10, P1, P4, P5, P6 and P7.
 

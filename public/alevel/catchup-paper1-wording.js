@@ -10,7 +10,7 @@
   if(topic!=='a4' || id!=='wordp1')return '';
   if(group===0)return draw('ALevelCatchupFigures','a3','digestion',0)
     +draw('ALevelCatchupFigures','a2','micro',0);
-  if(group===1)return select(draw('ALevelBiomoleculeExtraFigures','a1','enzymes',0),'An enzyme–substrate complex')
+  if(group===1)return select(draw('ALevelCellReuseFigures','a2','traps2',2),'Antibody structure')
     +select(draw('ALevelCellReuseFigures','a2','traps2',2),'Antibodies bind antigens');
   return '';
  }};

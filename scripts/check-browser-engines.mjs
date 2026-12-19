@@ -80,7 +80,7 @@ try {
   const rateGraph = page.getByRole("img", {name: /Graph of initial reaction rate against substrate concentration/});
   const diagram = page.locator(".kc-visual-art").filter({has: rateGraph});
   await rateGraph.waitFor({ state: "visible" });
-  assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), "A large diagram should scroll inside its panel");
+  assert(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "A large diagram should shrink to fit its panel, not scroll sideways");
   assert(await page.locator(".kc-simulation-link").count() > 0);
   await fits();
 

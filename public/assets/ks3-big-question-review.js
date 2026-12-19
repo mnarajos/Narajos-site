@@ -56,9 +56,7 @@ export function bigQuestionReview(lessonId, points, model) {
       box.onchange = () => { ticks[index] = box.checked; save(); if (record.done) showResult(); };
       row.append(box, document.createTextNode(point));
     });
-    const modelText = add(review, "p", "", "model");
-    add(modelText, "strong", "Model answer. ");
-    modelText.append(model);
+    review.append(modelAnswerBox(model));
     const result = add(review, "p", "", "ks3-big-result");
     result.setAttribute("role", "status");
     result.tabIndex = -1;
@@ -91,4 +89,53 @@ export function bigQuestionReview(lessonId, points, model) {
   };
   if (record.answer !== undefined) showReview(false);
   return form;
+}
+
+// For a task that already has its own answer box and "Compare your answer" reveal
+// ("Try it yourself"): the model points with tick boxes, to sit above the model answer.
+// The count updates as the pupil ticks; nothing is marked automatically.
+export function modelPointTicks(key, points) {
+  const all = read();
+  const record = all[key] ||= {};
+  const ticks = record.ticks ||= points.map(() => false);
+  const group = document.createElement("fieldset");
+  group.className = "ks3-big-review ks3-big-points";
+  const legend = document.createElement("legend");
+  legend.textContent = "Compare your answer with the model points";
+  const guide = document.createElement("p");
+  guide.textContent = "Go through the points one at a time. Tick each point that your answer makes.";
+  const result = document.createElement("p");
+  result.className = "ks3-big-result";
+  result.setAttribute("role", "status");
+  const show = () => { result.textContent = "You ticked " + ticks.filter(Boolean).length + " of " + points.length + " points."; };
+  group.append(legend, guide);
+  points.forEach((point, index) => {
+    const row = document.createElement("label");
+    row.className = "ks3-big-point";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = Boolean(ticks[index]);
+    box.onchange = () => { ticks[index] = box.checked; write(all); show(); };
+    row.append(box, document.createTextNode(point));
+    group.append(row);
+  });
+  group.append(result);
+  if (ticks.some(Boolean)) show();
+  return group;
+}
+
+// The shared model answer panel: a "Model answer" label, then the text. Every model
+// answer a pupil compares their own writing with uses it (docs/learning-and-ui-standards.md).
+export function modelAnswerBox(...content) {
+  const box = document.createElement("div");
+  box.className = "model-answer";
+  const label = document.createElement("p");
+  label.className = "model-answer-label";
+  label.textContent = "Model answer";
+  box.append(label);
+  content.forEach(item => {
+    if (typeof item === "string") { const p = document.createElement("p"); p.textContent = item; box.append(p); }
+    else box.append(item);
+  });
+  return box;
 }

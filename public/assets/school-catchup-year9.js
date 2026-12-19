@@ -1,7 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
-import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, exchangeSurface, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
+import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
-import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, maintainedGradient, osmosisQuestionDiagram, smallerAirSpaces, year9Visual } from "./school-catchup-visuals.js";
+import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, alveoliSurface, maintainedGradient, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
 // A lesson animation placed after the written explanation of its section.
 const animationFigure = name => () => {
@@ -46,7 +46,7 @@ export const year9 = {
       ["Ribosomes", "Make proteins"], ["Chloroplasts in green plant cells", "Absorb light for photosynthesis"]]],
     [
       teach("Inside a cell", "The nucleus holds DNA. Ribosomes are tiny structures that build proteins. A diagram may show them as dots.", q("Which structure makes proteins?", "Ribosomes", "Ribosomes assemble proteins.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Ribosomes make proteins."], ["The cell wall", "The cell wall supports the cell. Ribosomes make proteins."])),
-      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration takes place in mitochondria. Both plant and animal cells have them.",
+      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration **takes place in mitochondria**. Both plant and animal cells have them.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
       teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell, not a plant cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Every plant cell must contain chloroplasts.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
       teach("Put it together", "To decide what kind of cell you are looking at, use the structures you can see. A cell wall suggests a plant cell. Chloroplasts are not the only sign, because many plant cells have none.",
@@ -57,17 +57,17 @@ export const year9 = {
   osmosis: lesson("B1", "Osmosis",
     "Why might a piece of potato gain mass in water?",
     "Trace the arrows through the membrane. Which way do more water molecules cross?",
-    "Osmosis is the net movement of water molecules through a partially permeable membrane from a more dilute to a more concentrated solution. In pure water, net water movement into potato cells can increase the potato’s mass.",
+    "Osmosis is the movement of water molecules through a partially permeable membrane from a higher water concentration (a more dilute solution) to a lower water concentration (a more concentrated solution). In pure water, net water movement into potato cells can increase the potato’s mass.",
     ["A simple membrane model", ["Side A", "Partially permeable membrane", "Side B"], [
       ["More dilute solution", "Water can cross in both directions", "More concentrated solution"],
       ["Net movement starts here", "Net water movement →", "Net movement is towards this side"]]],
     [
       teach("Check what you know first",
-        "Osmosis is a special case of diffusion, which you meet before this lesson in cells and their membranes. Answer this first, so that you can build on it.",
-        q("What is diffusion?", "The net movement of particles from a region of higher concentration to a region of lower concentration.", "Diffusion is the net movement of particles down a concentration gradient.", ["The movement of particles from a region of lower concentration to a region of higher concentration.", "That is movement against the concentration gradient, which needs energy."], ["The movement of water only", "Diffusion applies to many substances, not only water."])),
+        "Osmosis is the movement of water, so first check what dilute and concentrated mean for the water in a solution. Answer this first, so that you can build on it.",
+        q("A dilute sugar solution and a concentrated sugar solution have the same volume. Which has the higher water concentration?", "The dilute solution", "A dilute solution has less dissolved sugar, so more water molecules in the same volume.", ["The concentrated solution", "A concentrated solution has more dissolved sugar, so fewer water molecules in the same volume."], ["They have the same water concentration", "The amount of dissolved sugar is different, so the water concentration is different."])),
       teach("What osmosis is",
-        "Osmosis is the diffusion of water from a dilute solution to a concentrated solution through a partially permeable membrane. The membrane lets small water molecules through, but not the larger dissolved particles.",
-        q("What moves through the membrane by osmosis?", "Water molecules", "Osmosis is the diffusion of water through a partially permeable membrane.", ["Dissolved sugar", "Osmosis describes the movement of water, not of the dissolved substance."], "All particles in the solution")),
+        "Osmosis is the movement of water through a partially permeable membrane **from a higher water concentration to a lower water concentration**. A dilute solution has a higher water concentration than a concentrated solution. The membrane lets small water molecules through, but not the larger dissolved particles.",
+        q("What moves through the membrane by osmosis?", "Water molecules", "Osmosis is the movement of water through a partially permeable membrane.", ["Dissolved sugar", "Osmosis describes the movement of water, not of the dissolved substance."], "All particles in the solution")),
       {...teach("Which way water moves",
         "A dilute solution has more water molecules and fewer dissolved particles in the same volume. Water molecules cross the membrane in both directions, but more cross from the dilute side to the concentrated side. The overall difference is the net movement of water.",
         q("Which way is the net movement of water across the membrane in the diagram?", "From A to B", "Side A is more dilute, so more water molecules cross from A to B than from B to A.", ["From B to A", "B is the more concentrated side. The net movement of water is towards B."], ["There is no movement in either direction", "Water crosses both ways. The net direction shows which way more molecules cross."])),
@@ -80,7 +80,7 @@ export const year9 = {
         "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same.",
         q("A potato piece has the same mass before and after time in a sugar solution. What does this suggest?", "The solution had the same concentration as the potato cell contents.", "There was no net movement of water, so the mass did not change.", ["The membrane stopped water moving.", "Water still crosses in both directions. The amounts are equal."], ["The solution was pure water.", "In pure water the potato would gain mass."])),
       {...teach("Put it together",
-        "To decide the direction, compare the solution outside the cells with the contents inside. Water moves net from the more dilute side to the more concentrated side. Then say what this does to the mass or the shape of the cell.",
+        "To decide the direction, compare the solution outside the cells with the contents inside. Water moves net **from a higher to a lower water concentration**, which is from the more dilute side to the more concentrated side. Then say what this does to the mass or the shape of the cell.",
         q("A wilted leaf is put into pure water. Its cells gain water. Which way is the net movement?", "From the water into the leaf cells", "The water outside is more dilute than the cell contents, so water moves into the cells by osmosis.", "From the cells into the water", "There is no net movement")),
         worked: {title: "Decide the direction from the concentrations", lines: [
           "A potato piece is put into pure water. Pure water is more dilute than the cell contents.",
@@ -103,7 +103,7 @@ export const year9 = {
         ...q("Cells in the gut take up a dissolved nutrient when its concentration is lower in the gut than inside the cells. What is needed?", "Active transport using energy", "There is net movement against a concentration gradient.", "Diffusion down the gradient", "Water moving by osmosis"),
         image: ["/assets/ks3-diagrams/gut-transport-check.svg", "A dissolved nutrient moves from the gut, where its concentration is lower, into a gut cell, where its concentration is higher."]
       }),
-      teach("Put it together", "To decide whether a substance is moving by active transport, compare the direction of movement with the concentration gradient. Movement from lower to higher concentration needs energy from respiration.",
+      teach("Put it together", "To decide whether a substance is moving by active transport, compare the direction of movement with the concentration gradient. Movement from lower to higher concentration **needs energy from respiration**.",
         q("An aquatic plant takes up ions when their concentration is lower outside its cells. Which process allows this?", "Active transport", "The ions move against their concentration gradient. This requires energy.", "Diffusion", "Osmosis"))
     ]),
 
@@ -120,7 +120,7 @@ export const year9 = {
       teach("Copy, separate, divide", "The cell copies its DNA first. During mitosis the chromosome copies separate into two nuclei. The cell then divides.",
         guided("Find the step where the chromosome copies separate.", q("Which step is mitosis itself?", "Division of the nucleus", "During mitosis the chromosome copies are separated to form two nuclei.", "Absorption of water", "The cell growing larger"))),
       teach("Mitosis in living things", "Skin makes new cells to replace damaged ones. Plants make new cells as they grow. Each new cell needs the same genetic information as the original.", q("A plant makes new cells at a root tip. How do those cells normally receive the same genetic information as the original cell?", "DNA is copied, then copies separate before the cell divides.", "The copied DNA supplies a complete set of information to each nucleus.", "Each new cell receives half the genes.", "The new cells make different genes during growth.")),
-      teach("Put it together", "Each new cell needs a full set of DNA. So the DNA is copied first, then the copies separate into two nuclei, and then the cell divides.",
+      teach("Put it together", "Each new cell **needs a full set of DNA**. So the DNA is copied first, then the copies separate into two nuclei, and then the cell divides.",
   q("A skin cell copies its DNA before dividing as a cut heals. Why must the chromosome copies separate into two nuclei?", "So each new cell gets a full set of genetic information.", "Copying makes two sets. Separating puts one set in each nucleus.", "So each new nucleus gets only half of the genes.", "So the new cells no longer contain any DNA."))
     ]),
 
@@ -132,7 +132,7 @@ export const year9 = {
       ["Sodium atom", "11", "12", "11"], ["Sodium ion", "11", "12", "10"], ["Different sodium isotope", "11", "13", "11"]]],
     [
       {...teach("Protons identify the element",
-        "An atom has a nucleus made of protons and neutrons, with electrons around it. The number of protons is the atomic number. It identifies the element: every sodium atom has 11 protons.",
+        "An atom has a nucleus made of protons and neutrons, with electrons around it. The **number of protons is the atomic number**. It identifies the element: every sodium atom has 11 protons.",
         q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons")),
         after: () => year9Visual("atomic-number")},
       teach("Ions and charge",
@@ -159,7 +159,7 @@ export const year9 = {
       ["Lithium", "2, 1", "1"], ["Sodium", "2, 8, 1", "1"], ["Potassium", "2, 8, 8, 1", "1"]]],
     [
       {...teach("Outer electrons decide the group",
-        "The electrons in an atom are arranged in shells. The last number in an electron arrangement is the number of electrons in the outer shell. Elements in the same group have the same number of electrons in their outer shell.",
+        "The electrons in an atom are arranged in shells. The last number in an electron arrangement is the number of electrons in the outer shell. Elements in the same group have **the same number of electrons in their outer shell**.",
         q("What do lithium and sodium have in common in the model?", "One outer-shell electron", "Their other shells differ. Both end with one electron in the outer shell.", "The same total number of electrons", "The same number of shells")),
         after: periodicTableFigure},
       teach("Reading an electron arrangement",
@@ -189,7 +189,7 @@ export const year9 = {
       teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
         q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
       teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It is transferred to the brakes’ gravitational potential store.")),
-      teach("Put it together", "Energy is conserved, but each transfer spreads some of it to the thermal stores of the surroundings, where less of it is useful. To explain a loss, name the stores the energy moved to.",
+      teach("Put it together", "**Energy is conserved**, but each transfer spreads some of it to the thermal stores of the surroundings, where less of it is useful. To explain a loss, name the stores the energy moved to.",
         q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Some energy is used up and lost at each bounce.", "Its weight falls after each bounce."))
     ]),
 
@@ -201,7 +201,7 @@ export const year9 = {
       ["A", "100 W", "2 s", "200 J"], ["B", "50 W", "10 s", "500 J"]]],
     [
       {...teach("Power",
-        "Power is the rate at which energy is transferred. It is measured in watts. One watt is one joule transferred each second.",
+        "Power is **the rate at which energy is transferred**. It is measured in watts. One watt is one joule transferred each second.",
         q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate.")),
         after: () => year9Visual("energy-transfer")},
       teach("Total energy transferred",
@@ -234,15 +234,15 @@ export const year9 = {
         q("In the lungs, which way does oxygen diffuse across the wall of an alveolus?", "From the air in the alveolus into the blood", "The concentration of oxygen is higher in the alveolus than in the blood, so oxygen diffuses into the blood.", ["From the blood into the air in the alveolus", "Carbon dioxide moves in this direction. Oxygen moves into the blood."], ["It is pumped across by active transport", "Oxygen crosses by diffusion, which does not need energy from the cell."])),
         after: animationFigure("gas-exchange-alveolus")},
       {...teach("Why a large surface area helps",
-        "A large surface area gives more places for gases to cross at the same time. The millions of alveoli give the lungs a very large surface area, so more oxygen can diffuse into the blood every second.",
-        q("Two exchange surfaces are the same overall width. How could the folds on B affect exchange?", "More area is available for gases to cross at the same time.", "Folding increases the total surface area available for diffusion, with other conditions unchanged.", ["Each oxygen molecule has to travel through thicker walls.", "Folds add surface. The walls can still be equally thin."], ["Diffusion no longer needs a concentration difference.", "Folding changes the area. Net diffusion still depends on a concentration difference."])),
-        after: figures(smallerAirSpaces, exchangeSurface)},
+        "A large surface area gives more places for gases to cross at the same time. Many small air spaces have a larger surface area than one large air space in the same space. The millions of alveoli give the lungs a very large surface area, so more oxygen can diffuse into the blood every second.",
+        q("A lung has many tiny alveoli instead of one large air space of the same size. How does this affect gas exchange?", "There is more surface area for gases to cross at the same time.", "More alveoli give more boundary, so more oxygen can cross each second.", ["Each oxygen molecule has to travel through thicker walls.", "The number of alveoli changes the area. The walls can still be thin."], ["Diffusion no longer needs a concentration difference.", "Many alveoli change the area. Net diffusion still depends on a concentration difference."])),
+        after: alveoliSurface},
       {...teach("Why thin walls help",
         "The walls of the alveoli and of the capillaries are very thin. This gives a short diffusion distance, so oxygen crosses into the blood faster. Look at what happens when the barrier is made thicker.",
         q("Why do thin walls help gas exchange?", "They make the diffusion distance short.", "Substances have less distance to travel.", "They turn oxygen into carbon dioxide.", "They stop all gases escaping.")),
         after: () => year9Visual("gas-exchange")},
       {...teach("Why blood flow and breathing help",
-        "Diffusion is faster when there is a bigger difference in concentration. Breathing keeps the concentration of oxygen in the alveolus high. A good blood supply carries oxygen away, so the concentration in the blood stays lower.",
+        "Diffusion is faster when there is **a bigger difference in concentration**. Breathing keeps the concentration of oxygen in the alveolus high. A good blood supply carries oxygen away, so the concentration in the blood stays lower.",
         q("Why does a good blood supply help gas exchange?", "It carries oxygen away, so a concentration difference is maintained.", "A steep concentration difference makes diffusion faster.", "It makes the walls of the alveoli thicker.", "It means oxygen no longer needs to diffuse.")),
         after: maintainedGradient},
       {...teach("Put it together",
@@ -270,7 +270,7 @@ export const year9 = {
         q("In the lock and key model, which part of the enzyme does the substrate fit into?", "The active site", "The substrate fits where the shapes are complementary.", "Any part of the enzyme", "The outside of the enzyme")),
         after: figures(enzymeMechanism, lockAndKeyAnimation)},
       {...teach("Why each enzyme works on only one substrate",
-        "The shape of an active site is specific to one shape of substrate. A substrate with a different shape is not complementary, so it cannot fit and the enzyme cannot catalyse that reaction. For example, amylase breaks down starch but it cannot break down protein.",
+        "The shape of an active site is **specific to one shape of substrate**. A substrate with a different shape is not complementary, so it cannot fit and the enzyme cannot catalyse that reaction. For example, amylase breaks down starch but it cannot break down protein.",
         q("Why can amylase not break down protein?", "The shape of protein molecules is not complementary to the active site of amylase.", "Only a substrate that fits the active site can bind to the enzyme.",
           ["Protein molecules are too warm to be broken down.", "Temperature is not the reason. The shape of the substrate decides whether it can bind."],
           ["The amylase has been used up on the starch.", "An enzyme is not used up. It can be used again."])),
@@ -282,7 +282,7 @@ export const year9 = {
           ["The enzyme has already denatured and stopped working.", "Denaturation changes the active site and can reduce binding. Here the substrate still fits."],
           ["Warming gives each enzyme extra active sites.", "Increasing the temperature changes the number of successful collisions. It does not add active sites."])),
       {...teach("Why a high temperature stops the reaction",
-        "A protein is held in its shape by bonds. Above the optimum temperature these bonds break and the enzyme changes shape, including its active site. The substrate no longer fits, so the enzyme is denatured. This is permanent. The enzyme has not been killed, because enzymes are not alive.",
+        "A protein is held in its shape by bonds. Heating well above the optimum can disrupt interactions that hold the enzyme in shape. **The active site changes shape**, so fewer substrates bind successfully. This is denaturation. Cooling may not restore the original shape or activity. The enzyme has not been killed, because enzymes are not alive.",
         q("Why does the rate fall at a temperature above the optimum?", "The active site changes shape and the substrate no longer fits.", "This change is called denaturation.", "The enzyme is used up as it reacts with the substrate.", "The heat makes more substrate for the enzyme.")),
         after: enzymeHeated},
       {...q("A digestive enzyme is heated until denatured, then cooled. Why can it stay inactive?", "Cooling need not restore the original active-site shape.", "If the shape remains changed, the substrate may still be unable to bind.", "Enzymes are alive and cannot come back to life.", "Cooling always restores every enzyme."), frame: true},
@@ -316,16 +316,17 @@ export const year9 = {
       {...teach("Why a solid does not conduct",
         "An electric current is a flow of charge. In a solid ionic compound the ions are charged, but they are held in fixed positions and can only vibrate. They cannot move through the solid, so it does not conduct.",
         q("Why does solid sodium chloride not conduct electricity?", "Its ions are held in fixed positions.", "A flow of charge needs charged particles that are free to move.", "Its ions have no charge while solid.", "The solid contains no particles.")),
-        after: () => year9Visual("ionic-conduction")},
+        after: animationFigure("ionic-solid")},
       {...teach("Why a molten salt conducts",
-        "When an ionic compound melts, the lattice breaks down. The ions are free to move through the liquid. Positive ions move towards the negative electrode and negative ions move towards the positive electrode. The moving ions carry the charge, so the molten compound conducts.",
-        q("Which particles carry charge in molten sodium chloride?", "Moving ions", "Both positive and negative ions can move through the liquid.", "Uncharged salt molecules", "Only loose protons"))},
+        "When an ionic compound melts, the lattice breaks down. The ions are free to move through the liquid. Positive ions move towards the negative electrode and negative ions move towards the positive electrode. **The moving ions carry the charge**, so the molten compound conducts.",
+        q("Which particles carry charge in molten sodium chloride?", "Moving ions", "Both positive and negative ions can move through the liquid.", "Uncharged salt molecules", "Only loose protons")),
+        after: animationFigure("ionic-molten")},
       {...teach("Why a solution conducts",
         "When an ionic compound dissolves in water, its ions separate and spread through the solution. These ions are free to move, so the solution conducts too.",
         q("Magnesium chloride dissolves in water. Why can its solution conduct?", "Its ions are free to move in the solution.", "Mobile positive and negative ions can carry charge.", "It becomes a metal.", "All the ions lose their charge.")),
         after: dissolvedIons},
       {...teach("Put it together",
-        "To explain conduction, say whether the ions are free to move. Then link that to the flow of charge. An ionic compound conducts when it is molten or dissolved, but not when it is solid.",
+        "To explain conduction, say whether the ions are free to move. Then link that to the flow of charge. An ionic compound **conducts when it is molten or dissolved, but not when it is solid**.",
         q("A molten ionic compound solidifies. What explains the fall in conductivity?", "Its ions are now held in position in the lattice.", "The charges are still present, but they can no longer move through the solid.", "The liquid ions turn into neutral atoms.", "The electrons in each ion are all lost.")),
         worked: {title: "Explain why a molten salt conducts but a solid does not", lines: [
           "In both states the compound contains positive and negative ions.",
@@ -347,9 +348,9 @@ export const year9 = {
         q("Where are the covalent bonds in this model?", "Between atoms within one molecule", "Covalent bonds join atoms. Weaker attractions act between separate molecules.", "Only between whole molecules", "Only at the outside edge of the solid")),
         after: () => year9Visual("molecular-melting")},
       {...teach("What happens when it melts",
-        "When a simple molecular substance melts, the attractions between its molecules are partly overcome. The molecules can then move past one another. The covalent bonds inside each molecule do not break, so each molecule stays the same.",
+        "When a simple molecular substance melts, the attractions between its molecules are partly overcome. The molecules can then move past one another. **The covalent bonds inside each molecule do not break**, so each molecule stays the same.",
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
-        after: () => year9Visual("molecular-melting")},
+        after: animationFigure("ice-melting")},
       {...teach("Why the melting point is low",
         "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points.",
         q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All the covalent bonds in their molecules are weak.", "Their molecules contain no particles to hold together."))},

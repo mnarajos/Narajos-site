@@ -68,12 +68,10 @@ export async function checkStudentJourney(page, base, touch = false) {
 
   const labels=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await activate(labels.locator("summary"));
-  const inspect=labels.getByRole("button",{name:"Enlarge diagram"});
-  await activate(inspect);
-  const dialog=labels.getByRole("dialog");
-  const pane=dialog.getByRole("region");
-  assert(await pane.evaluate(el=>el===document.activeElement));
-  const aligned=await dialog.locator(".dp-stage").evaluate(stage=>{
+  // The labelled diagram fits the screen and has no enlarge control, so the question is answered in place.
+  assert.equal(await labels.getByRole("button",{name:/enlarge/i}).count(),0);
+  assert(await labels.locator(".dp-stage").evaluate(stage=>stage.getBoundingClientRect().right<=innerWidth+1),"Diagram fits the screen width");
+  const aligned=await labels.locator(".dp-stage").evaluate(stage=>{
     const lines=[...stage.querySelectorAll("line")], markers=[...stage.querySelectorAll(".dp-marker")];
     return lines.length===markers.length && markers.every((node,i)=>{
       const rect=node.getBoundingClientRect(), line=lines[i];
@@ -82,21 +80,15 @@ export async function checkStudentJourney(page, base, touch = false) {
     });
   });
   assert(aligned,"Marker centres must still meet their leader lines");
-  if (await pane.evaluate(el=>el.scrollWidth>el.clientWidth+3)) {
-    await pane.press("ArrowRight");
-    await page.waitForFunction(()=>document.querySelector(".dp-pan").scrollLeft>0);
-  }
   const place=async(scope,name,key)=>{
     await activate(scope.getByRole("button",{name,exact:true}));
     await activate(scope.getByRole("button",{name:new RegExp("^"+key+"[.]")}));
   };
-  await place(dialog,"Residue","A");
-  await place(dialog,"Filter paper","B");
-  await place(dialog,"Filtrate","C");
-  await activate(dialog.getByRole("button",{name:"Check answer"}));
-  assert.match(await dialog.getByRole("status").innerText(),/1 of 3 correct.*A, B.*Residue/);
-  await activate(dialog.getByRole("button",{name:"Close enlarged diagram"}));
-  assert(await inspect.evaluate(el=>el===document.activeElement));
+  await place(labels,"Residue","A");
+  await place(labels,"Filter paper","B");
+  await place(labels,"Filtrate","C");
+  await activate(labels.getByRole("button",{name:"Check answer"}));
+  assert.match(await labels.getByRole("status").innerText(),/1 of 3 correct.*A, B.*Residue/);
   await page.reload();
   await activate(page.getByText("More practice (optional)",{exact:true}));
   await activate(labels.locator("summary"));
@@ -162,9 +154,9 @@ export async function checkStudentJourney(page, base, touch = false) {
   const written = page.locator("#catchup-transfer-answer");
   const firstClaim = "The final point proves permanent deformation.";
   await written.fill(firstClaim);
-  assert.equal(await page.getByText(/^Model explanation[.]/).count(),0);
+  assert.equal(await page.locator(".model-answer").count(),0);
   await activate(page.getByRole("button",{name:"Show model answer"}));
-  await page.getByText(/^Model explanation[.].*12 mm/).waitFor();
+  await page.locator(".model-answer").filter({hasText:/Model answer[\s\S]*12 mm/}).waitFor();
   assert(await written.evaluate(node=>node.readOnly));
   // Point-by-point self-review: the model points carry tick boxes and the result reports the ticks.
   const reviewPoints = page.locator(".self-review-point");

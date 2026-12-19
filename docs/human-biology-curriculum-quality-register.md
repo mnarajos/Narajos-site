@@ -1,8 +1,8 @@
 # Human Biology curriculum quality register
 
-The governing source is the [October 2026 OCR Version 8 specification](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), confirmed on the [qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/). The unit tables below extend the topic-level evidence already in this register. See the [Batch 14 report](human-biology-batch-14.md), [question coverage](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md).
+The governing source is the [October 2026 OCR Version 8 specification](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), confirmed on the [qualification page](https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/). The unit tables below extend the topic-level evidence already in this register. See the [Batch 14 report](archive/human-biology-batch-14.md), [question coverage](HUMAN_BIOLOGY_QUESTION_COVERAGE.md) and [question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md).
 
-[Batch 16 implementation report](human-biology-batch-16.md) and [evidence decisions](human-biology-curriculum/batch-16-audit.md) record the examined-unit review.
+[Batch 16 implementation report](archive/human-biology-batch-16.md) and [evidence decisions](human-biology-curriculum/batch-16-audit.md) record the examined-unit review.
 
 ## Statement-level register
 
@@ -16,16 +16,16 @@ Priority reflects the examined units first, together with specific high-value tr
 
 | Requirements | Rows | Verified | Taught | Practised | Represented | Gap | Review | Unresolved | Centre-only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [F170](human-biology-curriculum/f170.md) | 226 | 63 | 15 | 13 | 10 | 0 | 50 | 75 | 0 |
+| [F170](human-biology-curriculum/f170.md) | 226 | 63 | 15 | 13 | 10 | 0 | 52 | 73 | 0 |
 | [F171](human-biology-curriculum/f171.md) | 148 | 32 | 38 | 5 | 2 | 0 | 17 | 54 | 0 |
-| [F172](human-biology-curriculum/f172.md) | 67 | 2 | 1 | 1 | 1 | 0 | 16 | 46 | 0 |
+| [F172](human-biology-curriculum/f172.md) | 67 | 2 | 1 | 1 | 1 | 0 | 17 | 45 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 88 | 5 | 1 | 1 | 1 | 0 | 6 | 68 | 6 |
 | [F174](human-biology-curriculum/f174.md) | 66 | 3 | 0 | 1 | 1 | 0 | 12 | 49 | 0 |
 | [F175](human-biology-curriculum/f175.md) | 57 | 8 | 3 | 0 | 0 | 0 | 6 | 38 | 2 |
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
 | [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 0 | 0 | 0 | 0 | 20 | 26 | 0 |
-| **All rows** | **807** | **126** | **61** | **23** | **15** | **0** | **146** | **426** | **10** |
+| **All rows** | **807** | **126** | **61** | **23** | **15** | **0** | **149** | **423** | **10** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 
@@ -95,7 +95,7 @@ The rows locate general knowledge support by OCR topic area. Question tags are a
 
 | OCR area | Existing lesson and question evidence | Visual or model | Remaining review |
 | --- | --- | --- | --- |
-| F172 area 1 | Trace homologues and sister chromatids through two kinds of division · 5 tagged questions | Allele schematic and highlighted chromosome tracker | Audit gene expression and the origins of genetic variation. |
+| F172 area 1 | Trace homologous chromosomes and sister chromatids through two kinds of division · 5 tagged questions | Allele schematic and highlighted chromosome tracker | Audit gene expression and the origins of genetic variation. |
 | F172 area 2 | Choose a conditional denominator for different crosses · 4 tagged questions | Highlighted Punnett square | Extend practice across inheritance patterns, mutations and selected disorders. |
 | F172 area 3 | Scope of a fictional genetic test · 2 tagged questions | Worked test interpretation | Audit counselling, privacy and test limitations. |
 | F172 area 4 | Gene therapy in a fictional condition · 2 tagged questions | Cause–effect example | Review how well general knowledge distinguishes gene therapy and genetic engineering. |

@@ -516,7 +516,7 @@ window.KeystoneHumanChallenges={
       "hintCue": "Consider what reaches the liver immediately after nutrients have crossed the intestinal wall."
     },
     {
-      "id": "phys-ecg-explanation",
+      "id": "phys-ecg-explanation","figure":"practice-ecg",
       "unit": "f170",
       "area": 2,
       "section": "2.2.3",
@@ -1575,7 +1575,7 @@ window.KeystoneHumanChallenges={
       "hintCue": "Consider whether identifying information is essential and who needs permission to view it."
     },
     {
-      "id": "health-review-charts",
+      "id": "health-review-charts","figure":"practice-bar-axis",
       "unit": "f171",
       "area": 5,
       "section": "5.2",
@@ -1960,7 +1960,7 @@ window.KeystoneHumanChallenges={
       "options": [
         "Growth was inhibited under test conditions; treating a patient needs more evidence.",
         "The antibiotic will cure infections caused by other strains of that species.",
-        "The largest zone proves that the disc contains the greatest dose of drug.",
+        "The largest zone shows that the disc contains the greatest dose of drug.",
         "The zone confirms the exact antibiotic dose needed for a patient."
       ],
       "correct": 0,

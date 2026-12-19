@@ -15,6 +15,18 @@ function element(tag, text, className) {
   return node;
 }
 
+// A paragraph in which text between ** marks is a key point: bold and underlined,
+// as in a textbook (docs/learning-and-ui-standards.md, "Key idea and key points").
+export function keyedParagraph(text) {
+  const paragraph = document.createElement("p");
+  text.split("**").forEach((part, index) => {
+    if (!part) return;
+    if (index % 2) paragraph.append(element("strong", part, "key-point"));
+    else paragraph.append(part);
+  });
+  return paragraph;
+}
+
 function labelled(label, text, className) {
   const node = element("p", "", className);
   node.append(element("strong", label + ": "), text);
@@ -132,11 +144,11 @@ export function mountInlineJourney(host, model, lesson) {
       lastTeachId = title.id;
       teaching.append(title);
       if (step.visual) teaching.append(step.visual());
-      teaching.append(element("p", step.teach[1]));
+      teaching.append(keyedParagraph(step.teach[1]));
       if (step.after) teaching.append(step.after());
       add(teaching);
     }
-    if (step.worked) add(workedExample(step.worked));
+    if (step.worked && !(lesson.sectioned && step.hideWorkedInLearn)) add(workedExample(step.worked));
     // A "Do this first" prompt belongs to its own question, so inside a frame it moves into that question's card.
     const guide = step.guide ? labelled("Do this first", step.guide, "school-guided-prompt") : null;
     if (guide && !(step.frame && cards.length)) add(guide);

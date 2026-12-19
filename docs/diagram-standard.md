@@ -53,13 +53,26 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 
 ## 3. Labels and label lines
 
+**Three layers that must be told apart (owner decision, 18 December 2026).** A figure has up to three kinds of mark, and a student must be able to tell at a glance which is which:
+
+1. **The drawing:** the object, structure or apparatus itself.
+2. **The process:** anything that is happening, such as motion, a force, a transfer or a flow, usually shown by arrows (including wavy arrows for radiation).
+3. **Labels and label lines:** the words that name things and the lines that connect a word to its part. A label line has a different job from an arrow and must never look like one.
+
+How the three are kept apart is decided **case by case**, not by a fixed colour rule. Black labels and thin straight label lines are the default below, and they suit most figures. A figure may depart from the default when that makes the layers clearer, for example by giving the value of a force the colour of its arrow so the number is read as belonging to the process. The test is always the same: drawing, process and labels are each distinct from the other two.
+
+
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
 - A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
 - Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.
 - Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
-- Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
+- Leader lines must not cross each other, or cross other parts, where they can be avoided.
+- A leader line must never look like part of the drawing. In diagrams made of lines (neurones, vessels, tubes, connections), draw structures thick and coloured, put labels beside the part with no leader line where possible, and make any leader line thin, black and dotted, ending at the part. (Dr Narajos, 18 December 2026, after a reflex arc whose label lines read as extra neurones.) Fan them out.
+- When a label names one of several similar items (a set of dots, vesicles or receptors), the line ends on the item with the clearest path from the label, such as the lowest dot in a group, so the line crosses none of the others. Where the label sits under its line, start the text at the line's x position so the line clearly belongs to the first letter.
+- A name that fits directly beside the thing it names, such as a knocked-off electron or a resulting ion, needs no leader line. Leave the line out rather than add one that could be mistaken for part of the drawing.
+- If the only route from a margin label to a part would cross a ray, arrow or other part, put the label in a clear space inside the larger shape instead, with a very short line to the part, and note it in the audit entry.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
-- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule. For A-level Challenge figures the minimum is checked on every figure by `scripts/check-alevel-challenge-figure-text.mjs`, which also fails on clipped or overlapping labels and on a figure wider than the phone column; draw those figures on a canvas about 300 units wide so a 14-unit label is 14px.
 - Size boxes for the rendered text, not the number in the source. The GCSE step figures raise every label to at least 18 SVG units, so a label written as 13 draws about 40% wider. A label such as “Vaccine” or “Cu²⁺” inside a circle needs a circle wide enough for the 18-unit version, or the label goes beside or below the shape.
 - Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
 - Name every part the student needs. Do not label parts they do not need.
@@ -77,6 +90,15 @@ Draw organelles as AQA question papers do, so students meet the same shapes in e
 - Cell membrane: one thin line, close against the cell wall in plant cells. Cell wall: a pale band between two lines.
 - Colour: strong colour at KS3; soft colour at GCSE and A-level. Same shapes at every key stage.
 
+## Tubes, vessels and passages
+
+Where a figure shows a tube that carries something (a nephron, a blood vessel, the gut, an airway, a xylem vessel, an oviduct), draw it as one continuous tube (owner decision, Dr Narajos, 18 December 2026, site-wide, applied to figures as they are revised):
+
+- The inside of the tube (the lumen) is one connected fill. It runs from one part to the next with no gap, white break or wall line across it, except where a real valve, sphincter or membrane separates two spaces.
+- A tube that really is open at an end is drawn open at that end, with the wall lines stopping and the fill carrying on to the edge of the drawing or into the next structure.
+- Where a region matters (the proximal tubule against the distal tubule, or the cortex against the medulla), give it its own colour and let the fill fade smoothly from one colour to the next along the tube. Do not put a hard colour break where the structure itself has no boundary. Keep a label on each region that matters, so colour is never the only cue.
+- Keep the walls a single darker outline around the fill, and keep the fills soft at GCSE and A-level.
+
 ## 4. Arrows and symbols
 
 - Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
@@ -84,6 +106,8 @@ Draw organelles as AQA question papers do, so students meet the same shapes in e
 - Arrows that run next to each other are hard to tell apart. Separate them and label them, or use different styles for different meanings.
 - Direction must be unambiguous. Arrowheads must be clearly visible at phone size.
 - Draw arrows from the start of the process to the end.
+- **Rays and radiation that are absorbed or pass through (Dr Narajos, 19 December 2026, X-ray figure).** A ray that carries on ends in an arrowhead. A ray that is stopped, absorbed or blocked ends in a dot on the part that stops it, and nothing is drawn beyond that dot, so no dashed line continues past it. Show every case the diagram exists to teach: an X-ray figure needs rays that pass through soft tissue, rays stopped by bone, rays through a break in the bone and a ray that misses the bone, because finding a fracture is the use of the image.
+- **A process label may take its arrow's colour.** A short name for a process, such as "Ionising radiation" on a wavy arrow, is written in the arrow's colour, placed at the start of the arrow, and has no leader line. This is the case-by-case choice described in section 3, and it keeps the process layer separate from the black labels.
 - Draw thickness or length to scale when they carry meaning, such as larger net movement, and say so.
 - Keep symbols consistent across the site, including polarity, charges and the symbols for the same particle or structure.
 
@@ -127,7 +151,18 @@ Ask of every figure: **what will a less secure student take from this that is wr
 - Check the detail. In a photograph of a set-up, check the connections, the orientation and the labelled equipment. In a generated image, also check any text, badges, screens and hands.
 - Do not use a realistic image as a model of correct practice unless the practice in it is correct.
 - Caption an image only when it is not self-explanatory, or when the caption states a limit or a link to the text. A caption restating what is plainly visible adds load.
-- Generated images carry no credit line. Images from outside sources carry the credit their licence requires.
+
+### Figures in questions (decided 18 December 2026, site-wide)
+
+Dr Narajos decided that Challenge questions across the site should usually work from a figure, because reading and using a diagram, graph, photograph or micrograph is what exam questions ask for and makes the task more engaging. Roll this out to every course's Challenges first, then Learn and Revise.
+
+- Add a figure wherever a question can use it: to read a value, name a labelled part, follow a structure or pattern, or set a real context. Do not add one the question does not use.
+- **Label everything except what the question asks.** Where the question asks for a part's name, mark it with a letter such as X instead.
+- Prefer the AQA (or OCR for Human Biology) representation: a graph rather than a table where the paper would draw a graph, a structural formula where the paper would draw one.
+- Give a graph no visible title, as exam papers do. Put a sentence directly above it that says what it shows ("The graph shows the CO₂ released by a resting cockroach over 30 minutes."), so it cannot be mistaken for another graph. The SVG title still carries the full description for screen readers. (Dr Narajos, 18 December 2026.)
+- An external photograph or micrograph needs no explanatory caption. Give alt text and the source credit the licence requires (author, source, licence). Add a limit only if the image could mislead.
+- External images need no prior approval from Dr Narajos; they are reviewed in the pull request. Use public-domain or Creative Commons images only, record each new file in the asset sources document, and follow the reuse rule (no same image at nearby points within one course).
+- Credit every photograph and generated image (Dr Narajos, 18 December 2026). An image the site owner generated with Canva AI carries the credit "Image generated by author". A photograph the owner took carries "Author's own photograph". Both are linked to the [terms of use](../public/terms/index.html) (`/terms/`) and drawn with a faint dotted underline that is always visible; a hover-only link fails on touch screens, keyboards and screen readers. A photograph taken by someone else who gave permission carries the photographer's name and "with permission" (for example "Mr R Meade, with permission", a school science technician, wording chosen by Dr Narajos on 18 December 2026); record the permission in the asset sources document. Images from outside sources carry the credit their licence requires. Diagrams drawn for the site (SVG, charts, schematics) carry no credit line.
 - Write alt text that says what the image shows and why it is there, in one or two sentences.
 
 ## 9. Text around the figure
@@ -140,7 +175,8 @@ Ask of every figure: **what will a less secure student take from this that is wr
 ## 10. Phones and accessibility
 
 - Check every figure at 320px, 390px, 768px and 1280px.
-- Fit the whole figure on a phone screen. Let a wide figure scroll inside its own labelled panel only when no comparison is lost by scrolling. If the point is to compare two sides, redraw it to fit.
+- **A figure fits the width of the screen. It never scrolls sideways, and it has no "Enlarge", "Magnify", "Zoom", "View full size" or similar button** (decided by Dr Narajos, 18 December 2026, site-wide; this replaces the earlier allowance for a wide figure to scroll inside its own panel). Students zoom the page with their fingers, so a figure that fits the width, with every label inside its frame, is enough. If a figure cannot be read at phone width, redraw it narrower or split it into two figures. This applies to diagrams, graphs, photographs, micrographs and simulation drawings. A data table may still scroll inside its own labelled area (see rule U12).
+- Do not add a caption such as "scroll sideways to see the whole diagram". If a figure needs one, redraw the figure.
 - Make sure zoom and reflow do not cut off labels.
 - Give every figure alt text or an equivalent text description. Make interactive or animated figures usable by keyboard and with reduced motion.
 
