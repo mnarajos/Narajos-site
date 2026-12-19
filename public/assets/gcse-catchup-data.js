@@ -765,7 +765,7 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   const quadratVisual = quadratStep.visual;
   quadratStep.visual = () => {
     const group = document.createElement("div");
-    group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    group.append(quadratVisual(), photo("quadrat-sampling", "Recording plants in a sampling area", "A group records the plants they find in each sample. A quadrat marks out the same area each time, so the counts can be compared when it moves to the next position."));
     return group;
   };
 }
