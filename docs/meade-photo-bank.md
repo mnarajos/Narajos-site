@@ -7,7 +7,7 @@ Read this before using any photo in `public/assets/contributed-photos/bank/`. Th
 - **Not on any page.** A bank file is not registered in `public/assets/catchup-photos.js` and appears on no page. To use one, edit a copy for the lesson (crop, add corner letters A, B, C, combine panels, blur, as needed), save the result under `public/assets/contributed-photos/` with a descriptive file name, and register it with licence `meade`. Leave the bank original in place so it stays available for other uses.
 - **Credit.** Every use is credited "Mr R Meade, with permission", as plain text (see `docs/catchup-visual-asset-sources.md`). Permission was reported by Dr Narajos in chat on 18 and 19 December 2026; no written permission is on file.
 - **Captions** describe only what is visible. The one-line subjects below are descriptions, not claims about which practical or method is shown; check the image before relying on a label.
-- **What was left out.** Photographs showing people, a school name, or product packaging (food, drink, mouthwash, disinfectant, medicines, yeast) were not added: 13 images from the first two zips and 6 from the third. Outdoor quadrat video frames with people or text overlays are also excluded.
+- **Edits already made in the bank (Dr Narajos, 19 December 2026: product packaging is fine; blur faces and the school name instead of leaving images out).** `meade-b1-014` has the school sticker and a small plate on the balance blurred. `meade-b2-014` has the person in the background blurred (if that is Mr Meade, who is happy to appear, the original can be used instead). The outdoor quadrat frames (b1-023, 029, 030, 043, 051, 063, 064, 119, 127) show a person whose head is cropped out or turned away, so no face is visible; they keep their video captions. Product packaging (milk tin, mouthwash, disinfectant, tablets, yeast, cola) is left as photographed. Check any new image for faces and school names before use, and blur them.
 - **Handling.** Files are WebP, long edge at most 1280 px, with all metadata removed. Names are `meade-<zip>-<number>.webp`: b1 = first zip, b2 = second zip, b3 = third zip. The number is the image's position in the zip, sorted by original file name.
 - **Spot-check before use.** Look for connections, orientation and labels in the image itself before using it as a model of good practice. Some images are screenshots of tables or graphs from a worksheet and carry their own small text.
 
@@ -15,7 +15,7 @@ Read this before using any photo in `public/assets/contributed-photos/bank/`. Th
 
 First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is unused so far.
 
-## Files
+## Files (331)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-011.webp` | 750 x 1000 | large bottle with hazard label and a measuring cylinder |
 | `meade-b1-012.webp` | 750 x 1000 | test tubes with coloured solutions in a wire rack, polystyrene sheet behind |
 | `meade-b1-013.webp` | 1000 x 716 | chromatography kit: ruler, pencil, paper strip, beaker, stop-clock |
+| `meade-b1-014.webp` | 750 x 1000 | black powder in a weighing boat on a balance (a school sticker on the balance is blurred) |
 | `meade-b1-015.webp` | 750 x 1000 | two electrodes in a clear solution in a beaker |
 | `meade-b1-016.webp` | 750 x 1000 | pink solution in a conical flask on a white tile |
 | `meade-b1-017.webp` | 948 x 401 | two panels: hands with a tube; spatula and white powder bottle |
@@ -40,11 +41,14 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-020.webp` | 750 x 1000 | tall measuring cylinder, scale readable, lab behind |
 | `meade-b1-021.webp` | 423 x 1000 | test tube in a rack holding a clear liquid and a dark strip |
 | `meade-b1-022.webp` | 548 x 620 | hydrochloric acid bottle with hazard labels, burette behind |
+| `meade-b1-023.webp` | 916 x 410 | person holding a quadrat frame on grass, tape measure on the ground (face not visible) |
 | `meade-b1-024.webp` | 1000 x 750 | stop-clock above a clear dish on a white tile |
 | `meade-b1-025.webp` | 1000 x 750 | stop-clock above a clear dish on a white tile |
 | `meade-b1-026.webp` | 750 x 1000 | blue solution in a funnel above a flask on a gauze |
 | `meade-b1-027.webp` | 750 x 1000 | burette and flask apparatus with a bottle of white solid |
 | `meade-b1-028.webp` | 1000 x 750 | stop-clock above a clear dish on a white tile |
+| `meade-b1-029.webp` | 900 x 777 | two panels: person with a quadrat frame, orange strip marking a transect (head cropped) |
+| `meade-b1-030.webp` | 980 x 715 | hand pointing into a quadrat frame on grass, with a video caption (Step 3: count individuals) |
 | `meade-b1-031.webp` | 950 x 385 | two panels: white solid weighed on a balance; measuring cylinder in a rack beside a bottle |
 | `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate |
 | `meade-b1-033.webp` | 750 x 1000 | gas collected over water in a measuring cylinder, stop-clock beside it |
@@ -57,12 +61,15 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-040.webp` | 1000 x 735 | four panels: kettle, flask of cloudy mixture, ice tray, filtering |
 | `meade-b1-041.webp` | 306 x 259 | burning ribbon held in tongs beside a clamped tube |
 | `meade-b1-042.webp` | 750 x 1000 | two electrodes in a colourless solution, bottle labelled NaCl |
+| `meade-b1-043.webp` | 1000 x 762 | tape measures laid on grass, with a video caption (Step 1: lay 2 tape measures at right angles) |
 | `meade-b1-044.webp` | 904 x 662 | four panels: gas apparatus and crystals on a balance |
 | `meade-b1-045.webp` | 750 x 1000 | empty conical flask on a tile held by a hand |
 | `meade-b1-046.webp` | 1000 x 766 | dropper over a cloudy white mixture in a flask, bottle with hazard label |
 | `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it |
 | `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate |
+| `meade-b1-049.webp` | 1000 x 572 | balance, weighing boat, mortar and boxes of tablets |
 | `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart |
+| `meade-b1-051.webp` | 946 x 388 | person crouching by a quadrat frame, tape measure on grass (head cropped) |
 | `meade-b1-052.webp` | 1000 x 751 | four panels: bottle, measuring cylinder, tubes in a rack, white powder |
 | `meade-b1-053.webp` | 913 x 661 | four panels: balance, flask, dropper bottle, white powder in a flask |
 | `meade-b1-054.webp` | 750 x 1000 | tubes with blue solution in a wire rack, polystyrene behind |
@@ -74,6 +81,8 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-060.webp` | 1000 x 750 | two electrodes in a beaker, power pack in a yellow tray |
 | `meade-b1-061.webp` | 563 x 751 | long thermometer or glass tube against a dark bench |
 | `meade-b1-062.webp` | 465 x 620 | pH paper strip dipped in a beaker of liquid |
+| `meade-b1-063.webp` | 775 x 416 | person crouching by a quadrat frame, tape measure on grass (head cropped) |
+| `meade-b1-064.webp` | 849 x 733 | person crouching with a light meter beside a quadrat frame, with a video caption (Step 4) |
 | `meade-b1-065.webp` | 1000 x 750 | two crocodile-clip leads over a clear dish on a yellow tray |
 | `meade-b1-066.webp` | 1000 x 707 | four panels: bottle of brown liquid and test tubes in a wooden rack |
 | `meade-b1-067.webp` | 1000 x 750 | chromatography kit laid out with ink bottles, ruler and pencil |
@@ -99,6 +108,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-087.webp` | 563 x 751 | thermometer through the lid of an insulated cup |
 | `meade-b1-088.webp` | 421 x 699 | three tubes Q, R, S with yellow, blue and cream solutions |
 | `meade-b1-089.webp` | 899 x 657 | four panels: weighing, bottle, beaker mixing |
+| `meade-b1-090.webp` | 1000 x 750 | heating mantle apparatus on a bench with a bottle of cola and a brown bottle |
 | `meade-b1-091.webp` | 610 x 1000 | Bunsen burner with a yellow safety flame |
 | `meade-b1-092.webp` | 1000 x 734 | four panels: kettle, measuring cylinders, flask |
 | `meade-b1-093.webp` | 448 x 687 | three tubes Q, R, S with precipitates |
@@ -127,6 +137,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-116.webp` | 750 x 1000 | spatula adding white solid to an evaporating basin on a balance |
 | `meade-b1-117.webp` | 909 x 662 | four panels: crystals, watch glass, melting point apparatus |
 | `meade-b1-118.webp` | 1000 x 750 | bench with tubes in a rack, beakers and a colorimeter |
+| `meade-b1-119.webp` | 1000 x 681 | quadrat on grass with a distant person and tape measures, with a video caption (Step 2: random coordinates) |
 | `meade-b1-120.webp` | 750 x 1000 | blue solution in a basin on a gauze |
 | `meade-b1-121.webp` | 750 x 1000 | tall measuring cylinder in a laboratory |
 | `meade-b1-122.webp` | 1000 x 415 | two panels: rack with bottle and syringe; empty glass beaker |
@@ -134,6 +145,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-124.webp` | 563 x 751 | electrodes in blue solution, hazard label behind |
 | `meade-b1-125.webp` | 750 x 1000 | water bath with a tube rack, stop-clock beside |
 | `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup |
+| `meade-b1-127.webp` | 863 x 514 | person holding a quadrat frame, orange strip on grass (head cropped) |
 | `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming |
 | `meade-b2-001.webp` | 750 x 1000 | dropper over a metal block in an insulating wrap, red power supply |
 | `meade-b2-002.webp` | 1000 x 750 | black plastic ray box on a blue sheet |
@@ -148,6 +160,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-011.webp` | 1000 x 750 | hand-drawn ray tracing around a glass block, rays labelled |
 | `meade-b2-012.webp` | 1000 x 874 | hand holding a crocodile clip against a metre rule |
 | `meade-b2-013.webp` | 1000 x 294 | circuit board with two meters and a wire along a rule |
+| `meade-b2-014.webp` | 750 x 1000 | ripple tank on a bench with a white screen, laboratory behind (a person in the background is blurred) |
 | `meade-b2-015.webp` | 572 x 394 | circuit diagram: cell, variable resistor, ammeter, lamp, voltmeter |
 | `meade-b2-016.webp` | 1000 x 750 | string vibrating between a vibration generator and a support |
 | `meade-b2-017.webp` | 750 x 1000 | translucent screen with stripes of light |
@@ -212,6 +225,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-006.webp` | 1000 x 750 | water bath set to 35 C with a tube rack |
 | `meade-b3-007.webp` | 750 x 1000 | opened heart showing valve cords, gloved hands |
 | `meade-b3-008.webp` | 750 x 1000 | heart held in gloved hands, vessel opening visible |
+| `meade-b3-009.webp` | 1000 x 750 | three tubes of white liquid marked X, a tin of dried milk and a syringe |
 | `meade-b3-010.webp` | 1000 x 750 | six tubes in a rack, three marked X with white liquid, thermometer probe |
 | `meade-b3-011.webp` | 1000 x 750 | petri dish divided into three with a marker pen |
 | `meade-b3-012.webp` | 994 x 682 | two views of an antibiotic disc ring on agar with clear zones, ruler |
@@ -259,6 +273,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-054.webp` | 1000 x 750 | colorimeter with green suspension and stop-clock |
 | `meade-b3-055.webp` | 1000 x 750 | two tubes, bottles including ammonium hydroxide, syringes |
 | `meade-b3-056.webp` | 750 x 1000 | six tubes numbered 0 to 10 with blue solutions |
+| `meade-b3-057.webp` | 1000 x 750 | divided petri dish with forceps and paper discs, mouthwash and other bottles behind |
 | `meade-b3-058.webp` | 1000 x 750 | three tubes of green, blue and green liquid in a rack |
 | `meade-b3-059.webp` | 1000 x 750 | opened heart chamber, gloved hands |
 | `meade-b3-060.webp` | 1000 x 750 | glass slide with toluidine blue bottle and a dissecting needle |
@@ -269,6 +284,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-065.webp` | 959 x 708 | two hand-drawn graphs on graph paper |
 | `meade-b3-066.webp` | 1000 x 750 | colorimeter with green suspension, stop-clock beside |
 | `meade-b3-067.webp` | 750 x 739 | pale strip in a weighing boat on a balance |
+| `meade-b3-068.webp` | 1000 x 750 | bottles of mouthwash and disinfectant and a box of antiseptic cream, with three petri dishes |
 | `meade-b3-069.webp` | 1000 x 750 | tube with white liquid, stop-clock and thermometer |
 | `meade-b3-070.webp` | 1000 x 750 | container of sodium hydrogen carbonate and a tube in a rack |
 | `meade-b3-071.webp` | 1000 x 750 | petri dish with three sectors and paper discs, roll of tape |
@@ -288,6 +304,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-085.webp` | 1000 x 750 | petri dish with a dated disc ring |
 | `meade-b3-086.webp` | 600 x 829 | two panels: tube in a water bath with thermometer; stop-clock beside tubes |
 | `meade-b3-087.webp` | 1000 x 628 | screenshot of an absorbance table and graph |
+| `meade-b3-088.webp` | 1000 x 717 | four panels: tubes in a rack, tin of dried milk, dropper bottles |
 | `meade-b3-089.webp` | 750 x 1000 | blue liquid poured into a beaker beside two bottles |
 | `meade-b3-090.webp` | 750 x 1000 | hand using a syringe over tubes; colorimeter beside |
 | `meade-b3-091.webp` | 611 x 837 | two panels: syringe with a tube; bottle with pink liquid |
@@ -315,6 +332,8 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-113.webp` | 578 x 882 | pale cube on a ruler |
 | `meade-b3-114.webp` | 1000 x 750 | dot-grid set-up with beaker |
 | `meade-b3-115.webp` | 1000 x 750 | six tubes, three marked X, stop-clock beside |
+| `meade-b3-116.webp` | 1000 x 750 | boxes and tubs of yeast and chemicals, beaker of cloudy mixture, tubes behind |
+| `meade-b3-117.webp` | 1000 x 750 | divided petri dish with forceps and discs, mouthwash bottles behind |
 | `meade-b3-118.webp` | 750 x 1000 | water bath at 90 C with a tube rack |
 | `meade-b3-119.webp` | 750 x 1000 | hand with a pipette over a beaker; colorimeter beside |
 | `meade-b3-120.webp` | 1000 x 750 | dot-grid set-up |
