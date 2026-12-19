@@ -599,13 +599,24 @@ const HUB_ICONS={
  simulation:["Simulation",'<rect x="3.5" y="5" width="17" height="14" rx="2" fill="var(--hub-paper)"/><path d="M7 10h10M7 14.5h10"/><circle cx="10" cy="10" r="1.9" fill="#3b82c4"/><circle cx="14.500" cy="14.500" r="1.9" fill="#3b82c4"/>'],
  challenge:["Challenge",'<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>'],
  revise:["Revise",'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'],
+ practical:["Required practical",'<path d="M9.200 3h5.600M10 3v5.800L5.200 18.300A1.800 1.800 0 0 0 6.800 21h10.400a1.800 1.800 0 0 0 1.600-2.700L14 8.800V3z" fill="var(--hub-paper)"/><path d="M7.900 14.500h8.200l1.900 3.700a.9.9 0 0 1-.8 1.300H6.800a.9.9 0 0 1-.8-1.300z" fill="#2fa7a0" stroke="none"/>'],
+ practice:["Independent Practice",'<path d="M3.500 21h9"/><path d="M19.600 3.600a2 2 0 0 1 1.900 3.300L10 19.500l-4.600 1.400 1.200-4.700z" fill="#8a63d2"/><path d="M16.200 6.200l3 3"/>'],
+ exam:["Exam skill",'<rect x="5" y="4.500" width="14" height="16" rx="2" fill="var(--hub-paper)"/><rect x="9" y="2.800" width="6" height="3.400" rx="1.200" fill="#e0a526"/><path d="M8.500 13.200l2.400 2.400 4.600-5.200" stroke="#2f9e5b" stroke-width="2.200"/>'],
+ video:["Video",'<rect x="2.500" y="4.500" width="19" height="15" rx="3" fill="var(--hub-paper)"/><path d="M10 8.800l5.200 3.200-5.200 3.200z" fill="#d94f4f"/>'],
  cards:["Flashcards",'<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>']
 };
 function hubIcon(kind){return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+HUB_ICONS[kind][1]+'</svg>';}
 function hubFinePointer(){return !!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);}
-/* What else a lesson has, always in this order: simulation, maths skills, Challenge last. */
+/* What else a lesson has, always in this order: video, Independent Practice, required practical, simulation, maths skills, exam skill, Challenge last; Revise is the button at the far right. */
 function lessonExtras(unit,id){
  const out=[],library=window.KeystoneHumanSkills;
+ /* A required practical shows only when the lesson has one: set practical:{href,name} on the lesson. None exist for Human Biology yet. */
+ const lesson=lessonFor(unit,id)||{},prac=lesson.practical;
+ /* Same rule for the other A-level kinds: each shows only when the lesson sets it. video:{href,name}, practice:{href,name}, exam:{href,name}. None exist for Human Biology yet. */
+ if(lesson.video?.href)out.push({kind:"video",label:"Video: "+(lesson.video.name||"this lesson"),text:"Video",href:lesson.video.href,newTab:true});
+ if(lesson.practice&&lesson.practice.href)out.push({kind:"practice",label:"Independent Practice: "+(lesson.practice.name||"this lesson"),text:"Independent Practice",href:lesson.practice.href});
+ if(prac?.href)out.push({kind:"practical",label:"Required practical: "+(prac.name||"this lesson"),text:"Required practical",href:prac.href});
+ if(lesson.exam?.href)out.push({kind:"exam",label:"Exam skill: "+(lesson.exam.name||"this lesson"),text:"Exam skill",href:lesson.exam.href});
  if((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2"))out.push({kind:"simulation",label:"Simulation: bacteria and antibiotics",text:"Simulation",href:"/human-biology/bacteria-antibiotics/",newTab:true});
  (lessonFor(unit,id)?.skills||[]).map(k=>library?.get(k)).filter(Boolean).forEach(skill=>out.push({kind:"skill",label:"Maths skill: "+skill.name,text:skill.name,href:"#skills/"+skill.unit+"/"+skill.id}));
  const t=lessonRouteTargets(unit,id);
@@ -660,7 +671,8 @@ function areaRows(unit,a,compact=false){
    out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
     (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
     (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
-    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+'</li>';
+    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+
+    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
    return;
   }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+

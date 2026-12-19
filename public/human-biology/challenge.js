@@ -286,25 +286,17 @@ function routeNav(unit,current,area,choices={}){
   }).join("")+'</nav>';
 }
 function topicActions(unit,area){
+ // Lesson-level Revise and Challenge live on each lesson row and its tabs (as in A-level); the topic header only offers Flashcards.
  const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
- const revise=icon('<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>');
- const star=icon('<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>');
  const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
- const development=!filter(unit,area+"-challenge").length;
  const topicNumber=/^a([1-5])$/.exec(area)?.[1];
  const flashcards=unit==="f171"
   ? ((window.KeystoneF171Recall||[]).some(([section,,items])=>section.startsWith(topicNumber+".")&&items.length)
     ? "cards/f171-"+area : "flashcards/f171")
-  : "flashcards";
- // Short names, in this order, so the three sit on one line even on a phone.
- return '<nav class="hub-topic-actions" aria-label="Practise the whole topic">'+
-  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a>'+
-  '<a class="button secondary" href="#'+esc(learningLocation(unit,"revise",area))+'" aria-label="Revise the whole topic">'+revise+'Revise</a>'+
-  '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area))+'" aria-label="Challenge the whole topic'+(development?' (in development)':'')+'">'+star+'Challenge'+(development?'<small>In development</small>':'')+'</a></nav>';
+  : (topicNumber?"cards/area-"+topicNumber:"flashcards");
+ return '<nav class="hub-topic-actions" aria-label="Topic practice">'+
+  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a></nav>';
 }
-document.addEventListener("click",event=>{
- if(event.target.closest(".hb-topic-jump"))document.querySelector(".hb-topic-practice h2")?.focus();
-});
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
@@ -319,28 +311,25 @@ function intro(unit,mode="learn",areaCode){
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
  const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
- // One practice list per unit: Revise gets Explain the biology and, only when the pupil has mistakes, a link to them;
- // Challenge gets Build Understanding. Quick mix, Fix mistakes and Exam-style focus are no longer separate buttons.
+ // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
+ // A short quiet list keeps the few other entries: mistakes (only when there are some), Explain the biology (F170),
+ // Clinical case questions (F171) and Build Understanding.
  const weakCount=unitStats(unit).weak;
- const shortcuts=mode==="revise"?[
+ const shortcuts=[
   ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
   ...(f170&&!knowledge?[["practice","Explain the biology"]]:[]),
-  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[])
- ]:mode==="challenge"?[
+  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[]),
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
- ]:[];
+ ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
-  (compactTopic?"":area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
  if(compactTopic){
-  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2><button type="button" class="hb-topic-jump">Jump to practice</button></div>'+
-   companion.areaRows(unit,area,true)+'</section><section class="hb-topic-practice"><h2 tabindex="-1">Practise this topic</h2><p>Use Revise to check what you remember and apply it to exam questions.</p>'+
-   '<nav class="hub-topic-actions" aria-label="Practise the whole topic"><a class="button primary" href="#'+esc(learningLocation(unit,"revise",area.code))+'" aria-label="Revise the whole topic">Revise</a>'+
-   '<a class="button secondary" href="#'+esc(learningLocation(unit,"challenge",area.code))+'" aria-label="Challenge the whole topic">Challenge</a><a class="button secondary" href="#cards/area-1">Flashcards</a></nav></section>';
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2></div>'+companion.areaRows(unit,area,true)+'</section>';
  }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
@@ -368,12 +357,12 @@ function intro(unit,mode="learn",areaCode){
  if(!area&&mode==="learn"){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
-   pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
+   pill(prefix+(knowledge?"all":"unit-revise"),"Mixed questions","layers")+
    (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+(mode==="revise"?"More ways to revise":"More ways to challenge yourself")+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+"More ways to practise"+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
   // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
