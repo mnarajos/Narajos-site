@@ -53,12 +53,14 @@ export const schoolTakeHome = {
  "reaction-rate": [
   "Rate is the amount of reactant used or product made per unit time; a steeper curve means a faster rate, and the final volume shows how much product was made overall.",
   "Higher concentration means more frequent collisions, and higher temperature means more frequent collisions and a greater proportion of collisions with enough energy.",
+  "A catalyst speeds up a reaction without being used up, by providing a different pathway with a lower activation energy.",
   "In a reversible reaction in a closed system at equilibrium, the forward and reverse reactions have equal rates."
  ],
  "crude-oil": [
   "Hydrocarbons contain carbon and hydrogen only; crude oil is a mixture of hydrocarbons, many of which are alkanes.",
   "In fractional distillation the bottom of the column is hotter: larger molecules with higher boiling points condense lower down and shorter molecules rise higher.",
-  "Cracking breaks long hydrocarbons into shorter alkanes and alkenes; alkenes turn bromine water from orange to colourless."
+  "Cracking breaks long hydrocarbons into shorter alkanes and alkenes.",
+  "Alkenes turn bromine water from orange to colourless; alkanes do not change its colour."
  ],
  "chromatography": [
   "In paper chromatography the solvent is the mobile phase and the paper is the stationary phase; substances move different distances because they distribute differently between the phases.",
@@ -68,7 +70,8 @@ export const schoolTakeHome = {
  "greenhouse": [
   "The warmed Earth's surface emits infrared radiation, and greenhouse gases such as carbon dioxide and methane absorb some of it and re-emit it in different directions.",
   "Burning fossil fuels adds carbon dioxide, and livestock farming can add methane.",
-  "Incomplete combustion can make carbon monoxide; sulfur dioxide and nitrogen oxides can contribute to acid rain."
+  "Incomplete combustion can make carbon monoxide, a toxic gas that binds to haemoglobin and reduces the blood’s ability to carry oxygen.",
+  "Sulfur dioxide and nitrogen oxides can dissolve in water in the air and contribute to acid rain."
  ],
  "potable-water": [
   "Potable water is safe to drink: it has acceptably low levels of harmful substances and microbes, but it is not pure water.",
@@ -112,13 +115,15 @@ export const schoolTakeHome = {
  ],
  "reflex-response": [
   "A reflex is a rapid automatic response: stimulus → receptor → neurones carrying impulses through the CNS → effector (such as a muscle) → response.",
-  "At a synapse, a chemical carries the signal across a small gap; a withdrawal reflex can be coordinated in the spinal cord without a conscious decision.",
+  "A sensory neurone carries impulses to the central nervous system, a relay neurone passes them on inside it, and a motor neurone carries them to an effector.",
+  "A withdrawal reflex is automatic and rapid and can be coordinated in the spinal cord without a conscious decision; at a synapse, a chemical carries the signal across a small gap.",
   "In the ruler-drop test, a longer distance fallen means a longer reaction time, if the starting set-up is the same."
  ],
  "electromagnetic-spectrum": [
   "All electromagnetic waves are transverse and travel at the same speed in a vacuum.",
   "From long to short wavelength: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma.",
-  "Infrared cameras detect radiation emitted by warm surfaces; X-rays pass through soft tissue more easily than bone; X-rays and gamma rays are ionising."
+  "Infrared cameras detect radiation emitted by warm surfaces; X-rays pass through soft tissue more easily than bone, so bone absorbs more and shows up on the image.",
+  "X-rays and gamma rays are ionising: they can remove electrons from atoms, so exposure is limited."
  ],
  "selection-and-variation": [
   "Individuals have different inherited features; if birds spot one colour less often, individuals with that colour are more likely to survive and reproduce.",
@@ -143,7 +148,8 @@ export const schoolTakeHome = {
  ],
  "reproductive-hormones": [
   "Endocrine glands release hormones into the blood and they act on target tissues; FSH and LH are released by the pituitary gland.",
-  "FSH helps a follicle and its egg mature; LH triggers release of the egg (ovulation); oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+  "FSH helps a follicle and its egg mature; LH triggers release of the egg (ovulation).",
+  "Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
   "Hormonal contraceptives can prevent ovulation; a condom is a barrier that helps prevent sperm reaching the egg."
  ],
  "carbon-cycling": [

@@ -4243,3 +4243,12 @@ Two Year 10 and 11 Learn sections asked about something the text had not taught.
 - **Wave properties, "Measure a wave":** the text now states wave speed = frequency × wavelength before the question that applies it (4 Hz and 0.5 m).
 - **Inheritance, first section:** the text now defines heterozygous and homozygous genotypes, using the alleles B and b so the example does not give away the answer (Aa) to the question.
 - The take-home lines and one hint were updated to match.
+## Six GCSE Learn sections split so each teaches one idea (19 Dec 2026)
+
+Each section below taught two or three ideas under one question, and in four cases the question tested something the text had not taught. Each is now two sections with one figure and one question. Revise already has material on both halves of each.
+- **Rates, collisions and reversible reactions:** "Explain the rate" (new question on warming; figure "Temperature and collision energy") and "Use a catalyst" (the existing question; figure "Read activation energy"). The catalyst is now taught before its question.
+- **Crude oil:** "Change the molecules" (new question on cracking; figure "A cracking example") and "Test for an alkene" (existing question; figure "Testing for an alkene").
+- **Greenhouse gases:** "Carbon monoxide" (existing question; figure "Pollutants from combustion") and "Acid rain" (new question on sulfur dioxide; the carbon monoxide figure above also shows sulfur dioxide and nitrogen oxides, so no second figure).
+- **Electromagnetic spectrum:** "Use infrared and X-rays" (new question on bone and soft tissue; figure "X-rays and body tissue") and "Ionising radiation" (existing question; figure "Ionising electromagnetic radiation"). Sections 1 and 2 each now show their own figure, where section 1 showed two and section 2 showed none.
+- **Hormones and the menstrual cycle:** "Mature and release the egg" (existing question) and "Rebuild the uterus lining" (new question on oestrogen). The figure in the first of these also covers the lining, so the second has none.
+- **Reflexes:** "Follow the neurones" (existing question; the sensory, relay and motor neurones are now taught before it; the pathway figure is the one above it) and "Reflex or conscious action" (new question; figure "Across a synapse").

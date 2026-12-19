@@ -201,6 +201,8 @@ export const year11Catchup = {
       ["Use the slope","A steeper product–time curve means more product forms in each interval. The final volume tells you how much gas was made overall.",
         "What does the flat part of a finished gas-producing trial show?","The total gas volume is no longer increasing.","A horizontal product curve shows zero further production.","The trial is now reaction fastest.","The volume has fallen to zero."],
       ["Explain the rate","More concentrated reactants can have more frequent collisions. Higher temperature also increases the proportion of collisions with enough energy.",
+        "Why does warming a reaction mixture increase the rate?","A greater proportion of collisions have enough energy to react.","Hotter particles have more energy, so more of the collisions are successful.",["The reactants become more concentrated.","Warming does not change the amount of reactant in the same volume."],["The activation energy is removed.","Warming does not remove the activation energy. A greater proportion of collisions can reach it."]],
+      ["Use a catalyst","A catalyst speeds up a reaction without being used up. It provides a different pathway that needs less energy. The minimum energy that particles need to react is the activation energy.",
         "What does a catalyst reduce?","The activation energy","A catalyst provides a route with a lower activation energy.","The total amount of reactants","The energy of every product molecule"],
       ["Reversible reactions","The reverse reaction can turn products back into reactants. In a closed system at equilibrium, the forward and reverse reactions have equal rates.",
         "Do both reactions stop at equilibrium?","No. Both continue at equal rates.","The equal rates keep concentrations steady overall.","Yes. Neither can occur.","Only the reverse reaction continues."]
@@ -219,8 +221,10 @@ export const year11Catchup = {
         "Which formula can be a hydrocarbon?","C₄H₁₀","The compound contains carbon and hydrogen only.","C₂H₆O","CO₂"],
       ["Separate the mixture","The bottom of the column is hotter. Larger molecules with higher boiling points condense lower down, while shorter molecules rise higher.",
         "Where do lower-boiling hydrocarbons leave?","Higher up the column","They travel farther as vapour before condensing.","Only at the bottom","Randomly, because boiling point has no effect"],
-      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
-        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."]
+      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Shorter hydrocarbons are in higher demand as fuels.",
+        "What does cracking do to a long hydrocarbon?","It breaks it into shorter molecules.","Cracking changes long molecules into shorter alkanes and alkenes.",["It separates it by boiling point.","That describes fractional distillation, which separates molecules without changing them."],["It joins it to another long molecule.","Cracking breaks molecules apart. It does not join them."]],
+      ["Test for an alkene","Alkenes turn bromine water from orange to colourless. Alkanes do not change its colour.",
+        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."],
     ],
     ["A refinery separates a fraction and later cracks it. In which process do the molecules change identity?","Cracking","Chemical bonds are changed in cracking. Distillation separates the existing molecules.","Fractional distillation only","Both processes change every molecule."],
     ["Why do larger hydrocarbons condense lower in the column?","They have higher boiling points.","They condense where the column is warmer.","They expand into bigger molecules.","They all have the same boiling point as small molecules."]),
@@ -253,8 +257,10 @@ export const year11Catchup = {
         "Which radiation do greenhouse gases absorb in this model?","Outgoing infrared","The key transfer is infrared emitted by the warm Earth.","Only incoming visible light","Sound waves leaving Earth"],
       ["Know where gases come from","Combustion of fossil fuels adds carbon dioxide. Activities such as livestock farming can add methane.",
         "Which action can increase atmospheric carbon dioxide?","Burning more fossil fuels.","Their carbon can react with oxygen and be released as carbon dioxide.","Increasing wind generation in place of fossil fuels.","Reducing fuel use without another change."],
-      ["Distinguish air pollutants","Incomplete combustion can make carbon monoxide. Sulfur dioxide and nitrogen oxides can contribute to acid rain.",
-        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."]
+      ["Carbon monoxide","Incomplete combustion can make carbon monoxide, a toxic gas with no colour or smell. It binds to haemoglobin in red blood cells.",
+        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."],
+      ["Acid rain","Burning fuels that contain sulfur makes sulfur dioxide. At high temperatures, nitrogen and oxygen in air can make nitrogen oxides. Both gases can dissolve in water in the air and contribute to acid rain.",
+        "Which gas can contribute to acid rain?","Sulfur dioxide","Sulfur dioxide can dissolve in water in the air and make the rain acidic.",["Carbon monoxide","Carbon monoxide is toxic, but it does not make rain acidic."],["Oxygen","Oxygen is part of clean air and does not cause acid rain."]],
     ],
     ["Why does more atmospheric carbon dioxide affect the transfer of energy from Earth to space?","More outgoing infrared can be absorbed and re-emitted by the atmosphere.","This changes the energy balance and can warm the surface.","Carbon dioxide blocks all incoming daylight.","Carbon dioxide produces energy continuously."],
     ["Which gas can act as a greenhouse gas?","Methane","Methane absorbs some infrared radiation.","Nitrogen gas","Oxygen gas"]),
@@ -408,8 +414,10 @@ const complementary = {
     [
       ["Identify the parts","A stimulus is a change. The receptor detects it. Neurones carry impulses, and an effector such as a muscle carries out a response.",
         "Which part detects the hot object?","A receptor","A receptor detects the stimulus.","The motor neurone","An effector muscle"],
-      ["Compare reflexes and conscious actions","At a synapse, a chemical carries the signal across a small gap. A withdrawal reflex can be coordinated in the spinal cord without first making a conscious decision.",
+      ["Follow the neurones","A sensory neurone carries impulses from a receptor to the central nervous system (CNS). A relay neurone passes them on inside the CNS. A motor neurone carries them from the CNS to an effector.",
         "Which neurone carries an impulse from the CNS to the muscle?","Motor neurone","The motor neurone connects to the effector.","Sensory neurone","A receptor"],
+      ["Reflex or conscious action","A withdrawal reflex is automatic and rapid. It can be coordinated in the spinal cord without first making a conscious decision. At a synapse, a chemical carries the signal across a small gap.",
+        "Why can a withdrawal reflex happen before you decide to move?","The signal is coordinated in the spinal cord without a conscious decision.","The reflex does not wait for a conscious decision.",["The signal travels in the blood as a hormone.","Hormones act more slowly than nerve impulses."],["The muscle contracts before any signal is sent.","A signal must still pass through the nervous system."]],
       ["Measure a response","A ruler-drop test measures the distance a ruler falls before the pupil catches it. A longer distance indicates a longer reaction time, if the starting setup is the same.",
         "How can you improve a comparison of two conditions in this test?","Repeat each condition with the same starting position.","Repeats help estimate variation and a fair starting position controls the release.","Move the ruler higher for only one condition.","Use just the best result in each condition."]
     ],
@@ -428,8 +436,10 @@ const complementary = {
         "Which travels faster in a vacuum, radio, or X-rays?","They travel at the same speed.","The speed of electromagnetic waves in a vacuum is the same for both.","Radio waves","X-rays"],
       ["Know the order","From long to short wavelength, the bands are radio, microwaves, infrared, visible, ultraviolet, X-rays, and gamma.",
         "Which band sits between infrared and ultraviolet?","Visible light","Visible light is next to both in the spectrum.","Microwaves","Gamma rays"],
-      ["Select a use or precaution","Infrared cameras detect radiation emitted by warm surfaces. X-rays can pass through soft tissue more easily than bone. X-rays and gamma rays are ionising.",
-        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."]
+      ["Use infrared and X-rays","Infrared cameras detect radiation emitted by warm surfaces. X-rays pass through soft tissue more easily than they pass through bone.",
+        "Why do X-ray images show bones more clearly than soft tissue?","Bone absorbs more X-rays, so fewer reach the detector.","Fewer X-rays pass through bone, so it shows up on the image.","Bone gives out X-rays of its own.","Soft tissue absorbs all of the X-rays."],
+      ["Ionising radiation","X-rays and gamma rays are ionising. Ionising radiation can remove electrons from atoms.",
+        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."],
     ],
     ["A warm object is viewed in darkness with a thermal camera. What is the camera detecting?","Infrared emitted by the object.","Warm objects emit infrared radiation.","A stream of hot particles.","Ultraviolet from a room lamp that is switched off."],
     ["Which has the shorter wavelength, radio, or ultraviolet?","Ultraviolet","It is nearer the short-wavelength end of the spectrum.","Radio","They are always the same length."]),
@@ -519,8 +529,10 @@ const furtherCatchup = {
     [
       ["Find source and target","Endocrine glands release hormones into the blood. They act on target tissues. FSH and LH are released by the pituitary gland.",
         "Which gland releases FSH and LH?","Pituitary gland","These hormones travel in the blood to act on the ovary.","Pancreas","Thyroid gland"],
-      ["Separate the events","FSH helps a follicle and its egg mature. LH triggers release of the egg. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+      ["Mature and release the egg","FSH helps a follicle and its egg mature. LH triggers release of the egg.",
         "Which hormone triggers ovulation?","LH","A rise in LH triggers the release of the egg.","Insulin","Progesterone"],
+      ["Rebuild the uterus lining","Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+        "Which hormone helps rebuild the uterus lining?","Oestrogen","Oestrogen helps rebuild the lining.",["LH","LH triggers release of the egg."],["FSH","FSH helps an egg mature in a follicle."]],
       ["Compare contraception","Hormonal contraceptives can prevent ovulation. A condom is a barrier that helps prevent sperm reaching the egg.",
         "How does a condom help prevent pregnancy?","It acts as a barrier to sperm.","It reduces the chance of sperm reaching the egg.","It increases the release of eggs.","It is a source of FSH."]
     ],

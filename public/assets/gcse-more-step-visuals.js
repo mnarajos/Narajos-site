@@ -1935,7 +1935,13 @@ export const gcseLearnSingleFigures = {
   'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(antibioticTargets), 2: () => grouped(resistanceSelection), 3: () => grouped(clinicalTrials)},
   'electromagnet-switch': {0: () => grouped(coilWithCurrent), 1: () => grouped(reverseCoil), 2: () => grouped(ironCore)},
   'inheritance-cross': {2: () => grouped(naturalSelection)},
-  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)}
+  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)},
+  'reaction-rate': {1: () => grouped(energyDistribution), 2: () => grouped(activationBarrier), 3: () => grouped(dynamicEquilibrium)},
+  'reflex-response': {1: () => grouped(neuron), 2: () => grouped(reflexWithSynapse), 3: () => grouped(reflexMeasure)},
+  'reproductive-hormones': {1: () => grouped(ovulationAndLining), 2: () => grouped(ovulationAndLining), 3: () => grouped(contraception)},
+  'electromagnetic-spectrum': {0: () => grouped(electromagneticWaves), 1: () => grouped(emSpectrum), 2: () => grouped(xray), 3: () => grouped(ionisingRadiation)},
+  'greenhouse': {2: () => grouped(pollutants), 3: () => grouped(pollutants)},
+  'crude-oil': {2: () => grouped(alkene), 3: () => grouped(bromineTest)}
 };
 export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
