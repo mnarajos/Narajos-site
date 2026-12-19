@@ -302,7 +302,7 @@
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
     ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
-    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
+    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologous chromosome goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
   // 1.2.1 tissues, organs and systems

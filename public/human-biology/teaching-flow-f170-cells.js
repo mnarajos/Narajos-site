@@ -336,7 +336,7 @@
     const pre = mc("pre", "", "What are homologous chromosomes?", 1,
       "A pair that carry the same genes, one from each parent.",
       [["Two identical copies joined at the centromere.", "Those are sister chromatids, made by copying one chromosome."],
-       ["Any two chromosomes in the same nucleus.", "Homologues carry the same genes in the same positions."],
+       ["Any two chromosomes in the same nucleus.", "Homologous chromosomes carry the same genes in the same positions."],
        ["The chromosomes found only in gametes.", "Homologous pairs are found in diploid cells before meiosis."]],
       "Homologous chromosomes carry the same genes at corresponding positions, one inherited from each parent, and can carry different alleles.",
       ["Think about where each member of a pair comes from."], lesson.prior?.[1] || "Review chromosomes and copying.");
@@ -345,8 +345,8 @@
       "Corresponding DNA segments between non-sister chromatids.",
       [["Whole chromosomes between two different cells.", "Crossing over exchanges segments, not whole chromosomes."],
        ["Identical DNA segments between sister chromatids.", "Sister chromatids are identical copies. Crossing over involves non-sister chromatids."],
-       ["Alleles between two unrelated chromosomes.", "Crossing over occurs between homologues."]],
-      "In prophase I, homologues pair and non-sister chromatids can exchange corresponding DNA segments, so chromatids can carry new combinations of alleles.",
+       ["Alleles between two unrelated chromosomes.", "Crossing over occurs between homologous chromosomes."]],
+      "In prophase I, homologous chromosomes pair and non-sister chromatids can exchange corresponding DNA segments, so chromatids can carry new combinations of alleles.",
       ["Which chromatids take part, and what moves?"], "Read the paragraph on prophase I and the diagram.");
 
     const set1 = [
@@ -359,7 +359,7 @@
         ["How many chromatids does a duplicated chromosome have?"], "Go back to the table of chromosome and DNA counts."),
       mc("orientation", "Link", "Why does independent orientation of homologous pairs increase variation in gametes?", 1,
         "Each pair can face either way, so combinations differ.",
-        [["Homologues swap whole chromosomes at the equator.", "Homologues line up. They do not swap whole chromosomes."],
+        [["Homologous chromosomes swap whole chromosomes at the equator.", "Homologous chromosomes line up. They do not swap whole chromosomes."],
          ["Each pair must face the same way as the others.", "Each pair can face either way independently of the others."],
          ["Sister chromatids separate in division I.", "Sisters stay joined in division I and separate in division II."]],
         "Each pair faces either way independently, so maternal and paternal chromosomes can combine in many ways in the products.",
@@ -372,32 +372,32 @@
         [["4 chromosomes and 8 DNA molecules.", "Division I halves the number of chromosomes in each nucleus."],
          ["2 chromosomes and 2 DNA molecules.", "Each chromosome is still duplicated after division I."],
          ["4 chromosomes and 4 DNA molecules.", "The chromosome number is halved, and the chromosomes are still duplicated."]],
-        "Homologues separate in division I, so each nucleus has half the chromosomes. They are still duplicated, so there are 2 chromosomes and 4 DNA molecules.",
+        "Homologous chromosomes separate in division I, so each nucleus has half the chromosomes. They are still duplicated, so there are 2 chromosomes and 4 DNA molecules.",
         ["What separates in division I, and are the chromosomes still duplicated?"], "Go back to the table of counts."),
       mc("oocyte", "Link", "Why is cytokinesis unequal when a human oocyte forms?", 0,
         "Most of the cytoplasm stays in one cell, a large secondary oocyte.",
         [["The nucleus divides unequally, so one cell has more DNA.", "Each nucleus receives the same amount of DNA. The cytoplasm is divided unequally."],
          ["Sister chromatids separate unequally in division I.", "Sister chromatids separate in division II."],
-         ["One cell receives all of the homologues.", "Homologues are shared between the two nuclei."]],
+         ["One cell receives all of the homologous chromosomes.", "Homologous chromosomes are shared between the two nuclei."]],
         "Cytokinesis can be unequal. In oocyte formation one cell keeps most of the cytoplasm and the other is much smaller.",
         ["Is it the nuclei or the cytoplasm that is shared unequally?"], "Go back to the paragraph on division II and the diagram.")
     ];
 
     const recap = [
       mc("which-separate", "Evaluate", "A student says sister chromatids separate in anaphase I. Which response is best?", 2,
-        "Disagree: homologues separate in anaphase I and sisters in anaphase II.",
-        [["Agree: sisters and homologues separate together in anaphase I.", "Sisters stay joined until anaphase II."],
-         ["Agree: sisters separate in anaphase I, and homologues in anaphase II.", "The two events happen in the other order."],
+        "Disagree: homologous chromosomes separate in anaphase I and sisters in anaphase II.",
+        [["Agree: sisters and homologous chromosomes separate together in anaphase I.", "Sisters stay joined until anaphase II."],
+         ["Agree: sisters separate in anaphase I, and homologous chromosomes in anaphase II.", "The two events happen in the other order."],
          ["Disagree: neither pairs nor sisters separate in meiosis.", "Both separate, in different divisions."]],
-        "In anaphase I the homologues move apart while sisters stay joined. Sisters separate in anaphase II.",
+        "In anaphase I the homologous chromosomes move apart while sisters stay joined. Sisters separate in anaphase II.",
         ["What is still joined at the end of division I?"], "Go back to the worked example of the two divisions.")
     ];
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "homologues", heading: "Homologues and crossing over", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "homologues", heading: "Homologous chromosomes and crossing over", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "crossing", q: crossing },
-      { type: "input", key: "division1", heading: "Division I separates homologues", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]).concat(flat(lesson.modelDiagrams, [0])) },
+      { type: "input", key: "division1", heading: "Division I separates homologous chromosomes", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]).concat(flat(lesson.modelDiagrams, [0])) },
       { type: "set", id: "division1", heading: "Count and compare", reteachInput: "division1", qs: set1 },
       { type: "input", key: "division2", heading: "Division II separates sister chromatids", paragraphs: [lesson.explain[2], lesson.model[2]], figures: () => fig(lesson.explainDiagrams, 2).concat(flat(lesson.modelDiagrams, [2])) },
       { type: "set", id: "division2", heading: "Follow the chromosomes", reteachInput: "division2", qs: set2 },

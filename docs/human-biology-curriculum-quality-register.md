@@ -95,7 +95,7 @@ The rows locate general knowledge support by OCR topic area. Question tags are a
 
 | OCR area | Existing lesson and question evidence | Visual or model | Remaining review |
 | --- | --- | --- | --- |
-| F172 area 1 | Trace homologues and sister chromatids through two kinds of division · 5 tagged questions | Allele schematic and highlighted chromosome tracker | Audit gene expression and the origins of genetic variation. |
+| F172 area 1 | Trace homologous chromosomes and sister chromatids through two kinds of division · 5 tagged questions | Allele schematic and highlighted chromosome tracker | Audit gene expression and the origins of genetic variation. |
 | F172 area 2 | Choose a conditional denominator for different crosses · 4 tagged questions | Highlighted Punnett square | Extend practice across inheritance patterns, mutations and selected disorders. |
 | F172 area 3 | Scope of a fictional genetic test · 2 tagged questions | Worked test interpretation | Audit counselling, privacy and test limitations. |
 | F172 area 4 | Gene therapy in a fictional condition · 2 tagged questions | Cause–effect example | Review how well general knowledge distinguishes gene therapy and genetic engineering. |

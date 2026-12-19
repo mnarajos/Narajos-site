@@ -377,7 +377,7 @@ window.KeystoneHumanLessons = {
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. An ion's electrochemical gradient combines the effects of concentration and electrical potential. Some solutes diffuse through membrane proteins.",
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
         "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
@@ -386,7 +386,7 @@ window.KeystoneHumanLessons = {
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Against its electrochemical gradient", "A transporter and an energy source"]
+          ["Ion in active uptake", "Against its concentration gradient", "A transporter and an energy source"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -396,16 +396,16 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. The ion's electrochemical gradient opposes uptake. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their electrochemical gradient.", "The stated electrochemical gradient opposes uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion's electrochemical gradient opposes uptake, so moving it into the cell requires an energy-coupled mechanism.", ["Compare the ion concentrations and check what the electrochemical gradient tells you about uptake.", "Which process can move that particle uphill?"],
-        {supportTeaching: "An electrochemical gradient combines the effects of concentration and electrical potential on an ion. Facilitated diffusion through a protein moves an ion down that gradient; active transport can use energy to move it against the gradient."}),
+      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+        {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
         "Water moves in both directions, with net movement out into the lower-water-potential solution. The cell loses water and shrinks.", ["Track water and compare water potential."]),
         supportTeaching: "Osmosis is the net movement of water through a partially permeable membrane from higher to lower water potential. Water can cross the membrane in both directions at the same time."
       },
-      followup: choice("A membrane channel opens when the concentration of a permeant, uncharged solute is equal on both sides. What happens?", 1,
+      followup: choice("A membrane channel opens when the concentration of an uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."], ["Crossings occur in both directions with no net movement.", ""], ["The channel automatically pumps solute inward.", "Opening a channel does not supply energy to pump solute."]],
         "At equal concentrations, the rates of crossing balance.", ["Consider whether particles stop moving when the concentrations match."],
         {supportTeaching: "Particles keep moving randomly. Net movement depends on comparing the rates of crossing in the two directions."})
@@ -954,25 +954,25 @@ window.KeystoneHumanLessons = {
       further: [["cards/1.1.5","Recall DNA and cell-division ideas"],["catchup/f170/1.1.5","Trace chromosomes through mitosis"]]
     },
     "f170/1.1.5.meiosis": {
-      revision: 1, title: "Follow homologues and sister chromatids through meiosis",
+      revision: 1, title: "Follow homologous chromosomes and sister chromatids through meiosis",
       goal: "Identify what separates in each division and predict what each resulting nucleus contains.",
       prior: ["f170/1.1.5","Trace one replicated chromosome"],
-      explain: ["Homologous chromosomes carry the same genes at corresponding positions. They can carry different alleles. In prophase I homologues pair and non-sister chromatids can exchange corresponding DNA segments (crossing over).",
-        "In metaphase I homologous pairs line up. Each pair can face either way independently of the other pairs. In anaphase I the homologues move apart while sisters stay joined. By telophase I each pole has one chromosome of each pair.",
+      explain: ["Homologous chromosomes carry the same genes at corresponding positions. They can carry different alleles. In prophase I homologous chromosomes pair and non-sister chromatids can exchange corresponding DNA segments (crossing over).",
+        "In metaphase I homologous pairs line up. Each pair can face either way independently of the other pairs. In anaphase I the homologous chromosomes move apart while sisters stay joined. By telophase I each pole has one chromosome of each pair.",
         "There is no new S phase between divisions. In prophase II new spindles form. In metaphase II individual duplicated chromosomes align. In anaphase II sisters separate. By telophase II each new nucleus has a single set of unduplicated chromosomes. Cytokinesis can be unequal, as in human oocyte formation."],
       table: {caption:"A model cell starts with two homologous pairs",head:["Moment","Chromosomes per nucleus","DNA molecules per nucleus"],rows:[
         ["Before S phase","4","4"],["After S phase","4","8"],["After division I","2","4"],["After division II","2","2"]
       ]},
       focusCells:[["0:0","1:0","0:1","1:1"],["2:0","2:1"],["3:0","3:1"]],
       modelTitle: "Follow one long pair and one short pair",
-      model: ["Call the two homologues of each pair maternal and paternal. Copying them makes sisters. The cell still has two long homologues and two short homologues.",
-        "In division I, each pole receives one long and one short chromosome, each still duplicated. Independent orientation allows either long homologue to travel with either short one.",
+      model: ["Call the two homologous chromosomes of each pair maternal and paternal. Copying them makes sisters. The cell still has two long homologous chromosomes and two short homologous chromosomes.",
+        "In division I, each pole receives one long and one short chromosome, each still duplicated. Independent orientation allows either long homologous chromosome to travel with either short one.",
         "In division II the sisters separate. Each product has one long and one short chromosome, each containing one DNA molecule. Crossing over can give a chromatid a new combination of alleles."],
       guided: choice("In a different model, a nucleus just after meiosis I has three chromosomes. Each is still duplicated. How many DNA molecules are present?", 2,
         [["Three, because a chromosome always contains one DNA molecule.", "Each duplicated chromosome here still has two chromatids."], ["Twelve, because DNA is copied again before meiosis II.", "There is no second S phase before meiosis II."], ["Six, one in each of the two chromatids of each chromosome.", ""]],
         "Three duplicated chromosomes each have two DNA molecules.", ["Track a single duplicated chromosome before multiplying."]),
       apply:{...written("Fields A and B are from different cells in one meiotic preparation with two homologous pairs. Arrows show movement. Identify the division in each field. Explain your decision and predict the chromosome and DNA-molecule counts at one pole in A.",
-        ["In A, doubled structures move apart with sisters joined. Homologues separate in anaphase I.", "In B, the moving structures are single. Sisters have separated in anaphase II.", "One pole in A contains two duplicated chromosomes, so it has four DNA molecules."],
+        ["In A, doubled structures move apart with sisters joined. Homologous chromosomes separate in anaphase I.", "In B, the moving structures are single. Sisters have separated in anaphase II.", "One pole in A contains two duplicated chromosomes, so it has four DNA molecules."],
         "A fits anaphase I because each moving chromosome retains two attached chromatids. At one pole the long and the short chromosome together carry four DNA molecules. B fits anaphase II because the moving chromosomes are single former chromatids. Count what travels to one pole, not everything in the cell.",
         ["Trace the long structure in each field. How many lengths remain attached?"]),
         illustration:{src:"/human-biology/division-fields.svg",width:360,height:298,alt:"Two unlabelled stages. A has a long and a short doubled structure moving towards each end. B has a long and a short single structure moving towards each end."}

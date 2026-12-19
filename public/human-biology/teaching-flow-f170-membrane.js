@@ -31,14 +31,14 @@
       ["Compare how many particles cross each way."], "Read the paragraph on random movement and the diagram of the channel.");
 
     const set1 = [
-      choice("ion-uptake", "Apply", "An animal cell takes up a mineral ion even though its concentration is already higher inside. The ion's electrochemical gradient opposes uptake. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their electrochemical gradient.", "The stated electrochemical gradient opposes uptake."],
+      choice("ion-uptake", "Apply", "An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."],
          ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."],
          ["A membrane transporter uses energy to move the ion against its gradient.", ""],
          ["The ion passes through the lipid bilayer because the ion is small.", "Charged particles need a suitable transport protein, whatever their size."]],
-        "The ion's electrochemical gradient opposes uptake, so moving it into the cell requires an energy-coupled mechanism.",
-        ["Compare the ion concentrations and check what the electrochemical gradient tells you about uptake.", "Which process can move that particle uphill?"], lesson.guided.supportTeaching),
-      choice("equal", "Predict", "A membrane channel opens when the concentration of a permeant, uncharged solute is equal on both sides. What happens?", 1,
+        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).",
+        ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"], lesson.guided.supportTeaching),
+      choice("equal", "Predict", "A membrane channel opens when the concentration of an uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."],
          ["Crossings occur in both directions with no net movement.", ""],
          ["The channel automatically pumps solute inward.", "Opening a channel does not supply energy to pump solute."],
@@ -65,7 +65,7 @@
         ["Which is higher: −300 or −500?"], "Read the paragraph on osmosis."),
       choice("poison", "Predict", "A poison stops a cell from making ATP. Which movement is most directly reduced?", 1,
         [["Oxygen diffusing in through the bilayer.", "Diffusion down a gradient does not require energy from ATP."],
-         ["Uptake of an ion against its electrochemical gradient.", ""],
+         ["Uptake of an ion against its concentration gradient.", ""],
          ["Water movement through a partially permeable membrane.", "Osmosis follows a water potential gradient without ATP."],
          ["A solute diffusing down its gradient through a channel.", "Movement through a channel is down a gradient and does not use ATP."]],
         "Active transport uses energy from respiration, so it is reduced when ATP supply stops. Diffusion and osmosis continue down their gradients.",
