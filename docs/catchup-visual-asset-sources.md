@@ -132,3 +132,9 @@ Not used: photographs of circuits and meters without a Learn lesson that shows t
 ## Photograph bank (19 December 2026)
 
 Cleaned copies of Mr Meade's photographs that are not yet used on any page are kept in `public/assets/contributed-photos/bank/`, listed in [meade-photo-bank.md](meade-photo-bank.md) with the rules for using them. Dr Narajos asked on 19 December 2026 that they be committed so any chat can pick from them. Each use still carries the credit "Mr R Meade, with permission" and a licence `meade` registry entry.
+
+## Dr Narajos' own photograph bank
+
+Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
+
+His own video clips (silent, trimmed where needed, with poster frames) are kept in `public/assets/own-photos/video-bank/`, listed in [own-video-bank.md](own-video-bank.md). No clip is on a page yet; the credit wording for a playing clip is not yet agreed.
