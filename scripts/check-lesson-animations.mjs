@@ -12,6 +12,8 @@ const pages = [
   ["GCSE Diffusion Learn", "/gcse/?tier=foundation#subtopic-b1-diffusion?route=learn", ["diffusion-gas", "diffusion-oxygen-cell"]],
   ["GCSE Osmosis part 2 Learn", "/gcse/?tier=foundation#subtopic-b1-osmosis2?route=learn", ["osmosis-red-blood-cells"]],
   ["GCSE Metallic bonding Learn", "/gcse/?tier=foundation#subtopic-c2-metallic?route=learn", ["current-metal-wire"]],
+  ["KS3 Forces (own clip)", "/ks3/lesson/?topic=forces&guided=1", ["own-slinky-drop"]],
+  ["KS3 Reproduction (own clip)", "/ks3/lesson/?topic=reproduction&guided=1", ["own-bumblebee-on-blossom"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
   ["Year 9 Osmosis", "/science-catch-up/lesson/?topic=osmosis&year=9", ["osmosis-utube"]],
   // A-level and Human Biology: each animation is stacked directly above the still

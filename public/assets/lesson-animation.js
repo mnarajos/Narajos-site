@@ -38,6 +38,34 @@
       caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
       description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
     },
+    "own-drone-hovering-and-descending": {
+      own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
+      width: 720, height: 1280,
+      title: "A drone hovering and descending",
+      caption: "A drone hovers above a person, then comes down towards their raised hands. While it hovers, its weight and the upward force from its propellers are equal. To start descending, the upward force has to become smaller for a while.",
+      description: "A small drone hovers in an evening sky above a field. A person seen from behind stands below with both arms raised. The drone stays at one height and then comes down towards the raised hands."
+    },
+    "own-bumblebee-on-blossom": {
+      own: true, file: "/assets/own-photos/video-bank/own-bumblebee-on-blossom.mp4", poster: "/assets/own-photos/video-bank/own-bumblebee-on-blossom-poster.webp",
+      width: 720, height: 1280,
+      title: "A bumblebee on blossom",
+      caption: "A bumblebee moves over clusters of white blossom. Insects that visit flowers can carry pollen from one flower to another, which is pollination.",
+      description: "A large dark bumblebee crawls and hovers around clusters of small white flowers on a branch against a cloudy sky."
+    },
+    "own-combustion-wood-stove": {
+      own: true, file: "/assets/own-photos/video-bank/own-combustion-wood-stove.mp4", poster: "/assets/own-photos/video-bank/own-combustion-wood-stove-poster.webp",
+      width: 720, height: 1280,
+      title: "Logs burning in a stove",
+      caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
+      description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
+    },
+    "own-slinky-drop": {
+      own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
+      width: 720, height: 1280,
+      title: "A Slinky let go from a balcony",
+      caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
+      description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",

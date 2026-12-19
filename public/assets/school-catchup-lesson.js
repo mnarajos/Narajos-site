@@ -240,7 +240,9 @@ function mountGenericLearn() {
     // A lesson can have one photograph or figure, or a list of photographs (each with its own "after" part).
     const pictureEntry = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : Object.hasOwn(gcseLearnFigures, id) ? gcseLearnFigures[id] : null;
     const pictureList = pictureEntry ? [].concat(pictureEntry) : [];
-    const buildFor = entry => entry.build ? entry.build : () => photo(entry.id, entry.title, entry.note);
+    const buildFor = entry => entry.build ? entry.build
+      : entry.animation ? () => { const node = document.createElement("lesson-animation"); node.setAttribute("resource", entry.animation); return node; }
+      : () => photo(entry.id, entry.title, entry.note);
     const pictures = pictureList.map(entry => ({after: entry.after, build: buildFor(entry)}));
     const picture = pictureList[0] || null;
     const pictureBuilder = picture ? buildFor(picture) : null;
@@ -251,7 +253,7 @@ function mountGenericLearn() {
       // No "Learn" label here: the selected Learn tab above already says which route this is.
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
       model.append(textElement("h2", "Key idea"), idea);
-      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 ? pictures : []);
+      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 || (picture && picture.animation) ? pictures : []);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");
