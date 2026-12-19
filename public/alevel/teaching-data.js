@@ -2609,7 +2609,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The nucleus contains chromosomes: long, linear DNA wound around proteins (histones). A nucleolus makes ribosomes. The nuclear envelope has pores that let mRNA out.",
       "Mitochondria are the site of aerobic respiration, which makes ATP. Chloroplasts, in plants and algae, are the site of photosynthesis.",
       "Ribosomes make proteins. Rough ER is covered in ribosomes and processes the proteins they make. Smooth ER has no ribosomes and makes and processes lipids.",
-      "The Golgi apparatus modifies proteins and lipids and packages them into vesicles. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
+      "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
       "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant and algal cells also have a cellulose cell wall outside the membrane, and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
       "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system.",
     ],
