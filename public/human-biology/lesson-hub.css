@@ -1,9 +1,9 @@
 /* Lesson hub (docs/learning-and-ui-standards.md): lesson boxes, icons, topic buttons and the "More:" line. */
 body.course-human-biology{--hub-paper:color-mix(in srgb,var(--ink,#1c2b39) 7%,#fff)}
 .hub-topic-actions{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 4px}
-.hub-topic-actions .button{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;font-size:.95rem;white-space:nowrap}
+.hub-topic-actions .button{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:5px 12px;font-size:.88rem;white-space:nowrap}
 /* On a phone the three share the width equally, with smaller icons, so they stay on one line. */
-@media (max-width:480px){.hub-topic-actions{gap:6px}.hub-topic-actions .button{flex:1 1 0;gap:5px;padding:8px 6px;font-size:.88rem}.hub-topic-actions .hub-icon-svg{width:18px;height:18px}}
+@media (max-width:480px){.hub-topic-actions{gap:6px}.hub-topic-actions .button{flex:0 1 auto;gap:5px;padding:5px 10px;font-size:.85rem}.hub-topic-actions .hub-icon-svg{width:18px;height:18px}}
 @media (max-width:350px){.hub-topic-actions .hub-icon-svg{display:none}}
 .hub-topic-actions small{display:block;font-size:.7rem;font-weight:600;color:var(--muted)}
 .hub-icon-svg{flex:none;width:24px;height:24px;color:var(--ink,#1c2b39)}
@@ -20,9 +20,9 @@ body.course-human-biology{--hub-paper:color-mix(in srgb,var(--ink,#1c2b39) 7%,#f
 .hub-row-revise{grid-column:3;grid-row:1;align-self:center;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1.500px solid var(--brand);border-radius:8px;background:var(--paper,#fff);color:var(--brand);font-weight:700;text-decoration:none}
 .hub-row-revise:hover,.hub-row-revise:focus-visible{background:var(--brandlight)}
 /* Icons sit beside Revise, in the middle of the box's height, so a short lesson is one line tall. */
-.hub-row-icons{grid-column:2;grid-row:1;align-self:center;display:grid;grid-auto-flow:column;grid-auto-columns:30px;justify-content:end;margin:0!important;padding:0}
+.hub-row-icons{grid-column:2;grid-row:1;align-self:center;display:grid;grid-auto-flow:column;grid-auto-columns:26px;justify-content:end;margin:0!important;padding:0}
 .hub-row-icons:empty{display:none}
-.hub-row-icon{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px}
+.hub-row-icon{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:26px;height:30px;border-radius:6px}
 a.hub-row-icon:hover,a.hub-row-icon:focus-visible{background:var(--brandlight)}
 .hub-row-icon[data-tip]:hover::after,a.hub-row-icon[data-tip]:focus-visible::after,.hub-more a[data-tip]:hover::after,.hub-more a[data-tip]:focus-visible::after{content:attr(data-tip);content:attr(data-tip) / "";position:absolute;z-index:5;left:0;top:calc(100% + 4px);padding:.2rem .5rem;border-radius:.35rem;background:#1c2b39;color:#fff;border:1px solid #5b6b7c;font-size:.82rem;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none}
 /* A box's icons are on its right, so their names open leftwards and stay on the screen. */
@@ -60,7 +60,8 @@ a.hub-row-icon:hover,a.hub-row-icon:focus-visible{background:var(--brandlight)}
 .hb-topic-row small,.hb-topic-state{font-size:.8rem;color:var(--muted)}
 .hb-topic-related strong{font-weight:500}
 .hb-topic-state{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 5px}
-.hb-topic-row .hub-row-icon{flex:0 0 44px;width:44px;height:44px}
+.hb-topic-row .hub-row-icon{flex:0 0 32px;width:32px;height:44px}
+.hb-topic-row .hub-row-revise{flex:0 0 auto;min-height:40px;padding:6px 12px;margin-left:4px}
 .hb-topic-row a:focus-visible,.hb-topic-jump:focus-visible{outline:3px solid var(--brand);outline-offset:-2px}
 @media(hover:hover){.hb-topic-row .hub-row-title:hover strong{text-decoration:underline}}
 .hb-topic-practice{margin-block:24px;padding:16px;border:1px solid var(--line);border-radius:10px}
