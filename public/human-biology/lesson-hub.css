@@ -2,8 +2,8 @@
 body.course-human-biology{--hub-paper:color-mix(in srgb,var(--ink,#1c2b39) 7%,#fff)}
 .hub-topic-actions{display:flex;flex-wrap:nowrap;gap:8px;margin:12px 0 4px}
 .hub-topic-actions .button{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 18px;font-size:1rem;font-weight:700;white-space:nowrap}
-.hub-topic-actions .button.secondary{background:#f2c94c;border-color:#d9a91c;color:#3a2b00}
-.hub-topic-actions .button.secondary:hover,.hub-topic-actions .button.secondary:focus-visible{background:#f7d86f}
+.hub-topic-actions a.button.secondary{background:#f2c94c!important;border-color:#d9a91c!important;color:#3a2b00!important}
+.hub-topic-actions a.button.secondary:hover,.hub-topic-actions a.button.secondary:focus-visible{background:#f7d86f!important}
 /* On a phone the three share the width equally, with smaller icons, so they stay on one line. */
 @media (max-width:480px){.hub-topic-actions{gap:6px}.hub-topic-actions .button{flex:0 1 auto;gap:6px;padding:8px 16px;font-size:.95rem}.hub-topic-actions .hub-icon-svg{width:22px;height:22px}}
 @media (max-width:350px){.hub-topic-actions .hub-icon-svg{display:none}}
