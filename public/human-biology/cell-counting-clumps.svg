@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" role="img" aria-labelledby="title description">
 <title id="title">Separated cells and a clump</title>
-<desc id="description">Two separated cells pass an aperture one after another, producing two events. Two cells joined together may pass as one clump and produce one event. Electrical impedance alone does not identify viable cells.</desc>
+<desc id="description">Two separated cells pass an aperture one after another, producing two events. Two cells joined together may pass as one clump and produce one event. The electrical count alone does not identify viable cells.</desc>
 <rect width="280" height="300" rx="12" fill="#f5faf9"/>
 <g font-family="system-ui,sans-serif" font-size="16.5" fill="#263e4a" text-anchor="middle">
 <text x="140" y="25" font-weight="700">Separated cells</text>
