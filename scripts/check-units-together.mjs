@@ -98,8 +98,26 @@ try{
   for(const value of expected)assert(found.includes(value),id+' should show "'+value+'" joined; found '+JSON.stringify(found));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' should not scroll sideways at 390 px');
  }
+ // 4. Safety valve: a pair that cannot fit must not make the page scroll sideways, and a box that scrolls by itself keeps its pairs joined.
+ await page.setViewportSize({width:110,height:600});
+ await page.goto(site.base+'/');
+ await page.waitForFunction(()=>window.NarajosUnitsTogether);
+ await page.evaluate(()=>{
+  document.body.innerHTML='<main style="font:16px sans-serif"><button id="tight" style="padding:0 28px;margin:0">Value 190 µmol/L</button>'+
+   '<div id="scroller" style="overflow-x:auto;width:70px"><p style="margin:0">Range 60–110 µmol/L</p></div></main>';
+ });
+ await page.waitForFunction(()=>document.querySelectorAll('span.units-together').length===2);
+ await page.waitForFunction(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,null,{timeout:4000});
+ const valve=await page.evaluate(()=>({
+  tight:document.querySelector('#tight span.units-together').hasAttribute('data-units-relaxed'),
+  scroller:document.querySelector('#scroller span.units-together').hasAttribute('data-units-relaxed')
+ }));
+ assert.equal(valve.tight,true,'A pair that makes the page scroll sideways should be allowed to wrap');
+ assert.equal(valve.scroller,false,'A pair inside a box that scrolls by itself stays joined');
+ await page.setViewportSize({width:390,height:600});
+ await page.waitForFunction(()=>!document.querySelector('[data-units-relaxed]'),null,{timeout:4000});
  assert.deepEqual(errors,[],'No script errors');
- console.log('Number-and-unit checks passed: '+cases.length+' wording cases, skipped areas, late content, '+widths.length+' narrow widths against a control ('+split.controlSplits+' splits without the script, 0 with it), two real questions.');
+ console.log('Number-and-unit checks passed: '+cases.length+' wording cases, skipped areas, late content, '+widths.length+' narrow widths against a control ('+split.controlSplits+' splits without the script, 0 with it), two real questions, and the overflow safety valve.');
 }finally{
  await browser.close();
  await site.server.close();

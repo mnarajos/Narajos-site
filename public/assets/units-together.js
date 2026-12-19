@@ -5,7 +5,8 @@
    searching and scripts that read the text see exactly what was written, and an ordinary space is fine in
    the source. Content added later (lessons, questions, feedback) is wrapped as it appears.
    A number and unit in different elements cannot be joined; put them in one text node or add white-space:nowrap yourself.
-   Opt out for a block with data-units-together="off". Checked by scripts/check-units-together.mjs. */
+   Opt out for a block with data-units-together="off". Checked by scripts/check-units-together.mjs.
+   Safety valve: if the page would scroll sideways because of a pair (very narrow phone, enlarged text), that pair may wrap. */
 (function(){
 "use strict";
 if(typeof document==="undefined"||window.NarajosUnitsTogether)return;
@@ -60,11 +61,48 @@ function walk(root){
  texts.forEach(wrapText);
 }
 
+/* Safety valve. A pair that cannot fit would make the whole page scroll sideways, which is worse than a split
+   value. Only when the page does scroll sideways, pairs in (or inside) a box that reaches past the right edge of
+   the screen, and not inside a box that scrolls by itself, are allowed to wrap. They are made unbreakable again
+   whenever the layout changes. */
+var RELAXED="data-units-relaxed",relaxTimer=0,relaxing=false;
+function scrolls(el){
+ for(var p=el.parentElement;p&&p!==document.documentElement;p=p.parentElement){
+  var o=window.getComputedStyle(p).overflowX;
+  if(o==="auto"||o==="scroll")return true;
+ }
+ return false;
+}
+function relax(){
+ relaxTimer=0;relaxing=true;
+ var spans=document.getElementsByClassName(CLASS),i,el,over=[];
+ for(i=0;i<spans.length;i++){el=spans[i];if(el.hasAttribute(RELAXED)){el.removeAttribute(RELAXED);el.style.whiteSpace="nowrap";}}
+ var limit=document.documentElement.clientWidth;
+ if(document.documentElement.scrollWidth>limit+1){
+  // The page scrolls sideways: find pairs that sit in (or are) a box reaching past the right edge.
+  for(i=0;i<spans.length;i++){
+   var box=spans[i],depth=0;
+   while(box&&box!==document.body&&depth<4){
+    var r=box.getBoundingClientRect();
+    if(r.width>0&&r.right>limit+1){over.push(spans[i]);break;}
+    box=box.parentElement;depth++;
+   }
+  }
+ }
+ over.forEach(function(e){if(!scrolls(e)){e.setAttribute(RELAXED,"");e.style.whiteSpace="normal";}});
+ relaxing=false;
+}
+function relaxLater(){
+ if(relaxTimer)return;
+ relaxTimer=window.requestAnimationFrame?window.requestAnimationFrame(relax):setTimeout(relax,0);
+}
+
 var queue=[],timer=0;
 function flush(){
  timer=0;
  var batch=queue;queue=[];
  batch.forEach(function(n){if(n.isConnected!==false)walk(n);});
+ relaxLater();
 }
 function later(n){
  queue.push(n);
@@ -72,14 +110,21 @@ function later(n){
 }
 function start(){
  walk(document.body);
+ relaxLater();
+ window.addEventListener("resize",relaxLater);
+ window.addEventListener("load",relaxLater);
+ document.addEventListener("toggle",relaxLater,true);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relaxLater);
+ if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){if(!relaxing)relaxLater();}).observe(document.documentElement);
  if(typeof MutationObserver==="undefined")return;
  new MutationObserver(function(records){
   records.forEach(function(r){
-   if(r.type==="characterData"){
+   if(r.type==="attributes")relaxLater();
+   else if(r.type==="characterData"){
     if(r.target.parentNode&&!r.target.parentNode.classList?.contains(CLASS))later(r.target);
    }else r.addedNodes.forEach(function(n){if(n.nodeType===3||n.nodeType===1)later(n);});
   });
- }).observe(document.body,{childList:true,subtree:true,characterData:true});
+ }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","open","aria-hidden"]});
 }
 window.NarajosUnitsTogether={process:walk,className:CLASS};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
