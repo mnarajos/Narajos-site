@@ -104,7 +104,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Causes of variation", "Differences between individuals in a population are called variation. They may be due to the genes that they inherited. They may be due to the conditions in which they developed, such as diet or sunlight. Many characteristics are due to both."],
    ["Mutation", "A mutation is a change in the sequence of bases in DNA. Mutations happen continuously. Ionising radiation and some chemicals make them more likely. Most mutations have no effect on the protein, or only a small effect, so the characteristics do not change."],
-   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species."]
+   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."]
   ],
   watch: "Mutations are not caused by the organism needing to change. They are random, and the environment then 'selects' the ones that help.",
   take: [
@@ -116,7 +116,7 @@ export const gcseLearnTextB3 = {
  "b6-geneng": {
   idea: "In genetic engineering, a gene from one organism is transferred into the cells of another organism to give it a useful characteristic.",
   parts: [
-   ["The process", "A gene is 'cut out' from the chromosome of one organism and transferred to the cells of another organism, often at an early stage of development. The organism then develops with the new characteristic. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."],
+   ["The process", "A gene is 'cut out' from the chromosome of one organism and transferred to the cells of another organism, often at an early stage of development. The organism then develops with the new characteristic."],
    ["Higher tier: the details", "Enzymes are used to isolate the gene. The gene is inserted into a vector, which is usually a bacterial plasmid or a virus. The vector carries the gene into the target cells."],
    ["Uses", "Bacterial cells have been engineered to make human insulin for people with diabetes. Crops have been engineered to be resistant to insects, to herbicides or to disease, or to produce bigger fruit. These crops are called genetically modified (GM) crops, and they can give a higher yield."],
    ["Concerns", "Some people worry that GM crops may harm insects and wild flowers, or may affect human health. Scientists test GM crops for these risks."]
