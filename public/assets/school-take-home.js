@@ -82,7 +82,7 @@ export const schoolTakeHome = {
  ],
  "wave-motion": [
   "A wave transfers energy; a marked point on the rope oscillates around its position as the wave passes, and the point itself does not travel along the rope.",
-  "Wavelength is the distance between adjacent points in the same part of the cycle; frequency is the number of cycles per second.",
+  "Wavelength is the distance between adjacent points in the same part of the cycle; frequency is the number of cycles per second; wave speed = frequency × wavelength.",
   "In a longitudinal wave the oscillations are parallel to the direction of travel; sound in air is longitudinal."
  ],
  "electromagnet-switch": [
@@ -91,7 +91,7 @@ export const schoolTakeHome = {
   "A soft iron core strengthens the field while current flows, and it mostly loses its magnetisation when the current is switched off."
  ],
  "inheritance-cross": [
-  "Alleles are different versions of a gene; the genotype shows which alleles are present and the phenotype is the observable characteristic.",
+  "Alleles are different versions of a gene; the genotype shows which alleles are present and the phenotype is the observable characteristic; two different alleles make a heterozygous genotype and two identical alleles make a homozygous genotype.",
   "For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa, so the recessive phenotype appears in one of the four boxes.",
   "Where a heritable trait helps organisms survive and reproduce, they pass on the alleles for it, so that trait becomes more common over generations."
  ],

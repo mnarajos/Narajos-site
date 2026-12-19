@@ -167,7 +167,7 @@ export const seniorHints = {
   ], retry: "The resultant force acts against the motion. What does that do to the speed?"},
   "wave-motion": {steps: [
     "Follow the marked point on the rope. Does it travel along the rope, or move around one place?",
-    "Wave speed = frequency × wavelength. Multiply 4 Hz by 0.5 m.",
+    "Use the wave speed equation from this section. Which two values are you given?",
     "In a longitudinal wave the oscillations are parallel to the direction of travel. Which particles oscillate in sound?",
     "The marker goes up and down but stays in the same place. What does the ripple carry across the water?"
   ], retry: "Wavelength is the distance between adjacent points in the same part of the cycle."},
