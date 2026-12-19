@@ -532,7 +532,7 @@ export async function checkHumanCatchup(browser, base) {
       localStorage.setItem(key, JSON.stringify(run));
     }, f177Key);
     await page.reload();
-    await page.getByRole("radio", { name: "Guarantee the treatment works" }).check();
+    await page.getByRole("radio", { name: "Make the treatment more effective" }).check();
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
