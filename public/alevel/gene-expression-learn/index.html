@@ -22,4 +22,5 @@
 <footer class="footer"><div class="wrap footer-inner"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><a href="/privacy/">Privacy</a></div></footer>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('gene-learn');let stop;function show(moving=false){if(stop)stop();const hash=location.hash.slice(1), query=hash.startsWith('gene-expression-learn?')?hash.split('?')[1]:'';const params=new URLSearchParams(query);stop=window.ALevelGeneExpressionLearn.mount(host,{task:params.get('task')||undefined});if(moving)host.querySelector('#osm-task-heading')?.focus();}window.addEventListener('hashchange',()=>show(true));show();});
-</script></body></html>
+</script><script src="/assets/fractions.js" defer></script>
+</body></html>
