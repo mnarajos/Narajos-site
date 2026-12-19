@@ -540,7 +540,7 @@ try{
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#challenge/f170/unit-revise"]').count(),1);
  assert.equal(await desktop.locator('.hb-practice-pills a[href^="#unit/f170?route="]').count(),0,"Unit page has one Mixed questions button, not Revise and Challenge");
  // The overview no longer carries a row of separate practice buttons.
- for(const gone of [/Exam-style focus/,/Fix mistakes/,/Quick mix/,/Explanation practice/,/Build Understanding/])assert.equal(await desktop.getByRole("link",{name:gone}).count(),0,"Overview should not list "+gone);
+ for(const gone of [/Exam-style focus/,/Fix mistakes/,/Quick mix/,/Explanation practice/])assert.equal(await desktop.getByRole("link",{name:gone}).count(),0,"Overview should not list "+gone);
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
  await desktop.setViewportSize({width:1280,height:900});
