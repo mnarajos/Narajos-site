@@ -17,11 +17,10 @@ try{
   await lessons.first().waitFor();
   const hrefs=await lessons.evaluateAll(links=>links.map(link=>link.hash));
   assert(hrefs.length>=17&&new Set(hrefs).size===hrefs.length);
-  const practice=page.getByRole('navigation',{name:'Practise the whole topic'});
-  assert.deepEqual(await practice.locator('a').evaluateAll(links=>links.map(link=>[link.textContent,link.hash])),
-   [['Revise','#unit/f170/a1?route=revise'],['Challenge','#unit/f170/a1?route=challenge'],['Flashcards','#cards/area-1']]);
-  await page.getByRole('button',{name:'Jump to practice'}).press('Enter');
-  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Practise this topic');
+  // Lesson-level Revise and Challenge sit on each row; the topic header offers Flashcards only.
+  const practice=page.getByRole('navigation',{name:'Topic practice'});
+  assert.deepEqual(await practice.locator('a').evaluateAll(links=>links.map(link=>[link.textContent,link.hash])),[['Flashcards','#cards/area-1']]);
+  assert.equal(await page.getByRole('button',{name:'Jump to practice'}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   const activate=link=>width<500?link.tap():link.press('Enter');
   const membrane=page.locator('.hb-topic-row').filter({has:page.locator('a[href="#catchup/f170/1.1.4.surface"]')});
@@ -59,7 +58,7 @@ try{
   const coursework=await page.evaluate(()=>window.KeystoneHumanCatchup.unitList.filter(u=>/^f17[2-7]$/.test(u.id)).flatMap(u=>u.areas.map(a=>[u.id,a.code])));
   for(const [unit,area] of coursework){
    await page.goto(app+'#unit/'+unit+'/'+area);await lessons.first().waitFor();
-   assert.equal(await page.locator('main .hub-topic-actions a[href*="cards"]').count(),0,'no examined-unit deck on coursework pages');
+   assert.equal(await page.locator('main a[href^="#cards/"]').count(),0,'no examined-unit deck on coursework pages');
    assert(await lessons.evaluateAll((links,unit)=>links.every(a=>a.hash.startsWith('#catchup/'+unit+'/')),unit));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }

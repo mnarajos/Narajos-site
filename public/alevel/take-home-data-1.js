@@ -407,7 +407,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome includes genes and other DNA. The proteome concerns the proteins a cell can produce or contains under particular conditions.",
+"The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
 "tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
 "The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
@@ -879,6 +879,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
 "DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
 ],
+"a8-endtx": [
+"Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
+"In bacteria, RNA polymerase comes off the DNA at a terminator sequence just after the gene.",
+"In human cells, the polymerase continues past the gene end. The transcript is cut at a signal sequence and a poly(A) tail is added to the mRNA.",
+"A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
+],
 "a8-fragments": [
 "DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
@@ -895,7 +901,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
 "The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
 "Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals."
+"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
@@ -905,7 +911,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
 "Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
 "A substitution does not cause a frame shift; an addition or deletion does."
 ],
 "a8-pass8": [

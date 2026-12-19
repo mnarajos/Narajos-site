@@ -96,7 +96,8 @@ export async function checkPilotTransfer(browser, base) {
     await theory.locator("#osmosis-answer").fill("0.34");
     await theory.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await theory.locator(".osm-feedback").getAttribute("data-outcome"), "correct");
-    assert(await theory.locator(".osm-table-wrap").evaluate(el => el.scrollWidth <= el.clientWidth + 2), "potato table fits");
+    assert(await theory.locator(".lesson-challenge-figure").evaluate(el => el.scrollWidth <= el.clientWidth + 2), "potato graph fits");
+    assert.equal(await theory.locator(".lesson-challenge-figure svg[role=img]").count(), 1, "potato results are shown as a graph");
     await go("theory-a2-osmosis?route=challenge&task=challenge-explain");
     await theory.getByRole("textbox").fill("Water enters by osmosis in pure water.");
     await theory.getByRole("button", { name: "Review answer" }).press("Enter");

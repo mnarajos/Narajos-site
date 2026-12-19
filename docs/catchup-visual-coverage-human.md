@@ -40,7 +40,7 @@ This route inventory was generated from the companion search index and teaching 
 | F170 | How muscle cells produce force together (`f170/1.1.1.muscle`) | Yes | No mapping | Needs step review |
 | F170 | What organelle evidence can tell us (`f170/1.1.3.evidence`) | Yes | No mapping | Needs step review |
 | F170 | How a membrane's components work together (`f170/1.1.4.surface`) | Yes | No mapping | Needs step review |
-| F170 | Follow homologues and sister chromatids through meiosis (`f170/1.1.5.meiosis`) | Yes | No mapping | Needs step review |
+| F170 | Follow homologous chromosomes and sister chromatids through meiosis (`f170/1.1.5.meiosis`) | Yes | No mapping | Needs step review |
 | F171 | How airway and alveolar damage affect breathing (`f171/1.2.1`) | Yes | No mapping | Needs step review |
 | F171 | Choosing a physiological measurement (`f171/4.1`) | Yes | No mapping | Needs step review |
 | F171 | Choosing a treatment (`f171/2.1`) | Yes | No mapping | Needs step review |

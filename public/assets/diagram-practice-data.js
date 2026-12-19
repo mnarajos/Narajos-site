@@ -12,40 +12,6 @@ const number = (prompt, answer, unit, feedback) => ({ type: "number", prompt, an
 const written = (prompt, points) => ({ type: "written", prompt, points });
 
 export const topics = {
-  "kidney-graft": {
-    group: "Human Biology F170", title: "Trace the connections to a transplanted kidney",
-    cue: "Follow the arrows to distinguish blood entering, blood leaving and urine leaving. Each question can also be answered using the written routes.",
-    states: [["kidney-graft", "A donor kidney in the lower abdomen",
-      "Blood enters the donor kidney through its renal artery and returns to the recipient’s circulation through its renal vein. The donor ureter carries urine to the bladder.",
-      "Simplified lower abdomen with a donor kidney, bladder and three labelled tubes: donor renal artery, donor renal vein and donor ureter."]],
-    parts: {},
-    questions: [
-      trace("Which route brings blood into the donor kidney?", [
-        "Recipient’s circulation → donor renal vein → donor kidney",
-        "Recipient’s circulation → donor renal artery → donor kidney",
-        "Bladder → donor ureter → donor kidney"
-      ], 1, "Blood enters the donor kidney from the recipient’s circulation through the donor renal artery.", [
-        "The renal vein carries blood away from the kidney. Which blood vessel supplies it?", null,
-        "The ureter connects to the bladder. Which fluid does it carry?"
-      ]),
-      trace("Which route takes blood away from the donor kidney?", [
-        "Donor kidney → donor renal artery → recipient’s circulation",
-        "Donor kidney → donor ureter → bladder",
-        "Donor kidney → donor renal vein → recipient’s circulation"
-      ], 2, "Blood leaves the donor kidney through the donor renal vein and returns to the recipient’s circulation.", [
-        "The renal artery is the blood supply into the kidney. Follow the other blood vessel away from the kidney.",
-        "The ureter leads to the bladder. Which fluid travels along that tube?", null
-      ]),
-      trace("Which route carries urine from the donor kidney to the bladder?", [
-        "Donor kidney → donor ureter → bladder",
-        "Donor kidney → donor renal vein → bladder",
-        "Donor kidney → donor renal artery → bladder"
-      ], 0, "Urine leaves the donor kidney through the donor ureter and enters the bladder.", [
-        null, "Which fluid does the renal vein carry? Follow the separate tube that ends at the bladder.",
-        "The renal artery brings blood into the kidney. Which connection leads away from the kidney to the bladder?"
-      ])
-    ]
-  },
   breathing: {
     group: "Human Biology F170", title: "Breathing in and out",
     cue: "Compare the ribs and diaphragm in the two positions. Follow the change in chest volume.",
@@ -69,14 +35,14 @@ export const topics = {
   airway: {
     group: "Human Biology F170", title: "The lining of an airway",
     cue: "Look at the surface facing the air. Follow the trapped particles towards the throat.",
-    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections, a cup-shaped cell, a layer above the cells and dots in that layer."]],
+    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections on each cell, a layer above the cells and dots in that layer."]],
     parts: {
       A: part(118, 113, "Layer containing small dots", "Mucus", "Traps particles carried in inhaled air."),
       B: part(260, 139, "Hair-like projections on the cell surface", "Cilia", "Beat to move the mucus towards the throat."),
-      C: part(349, 191, "Cup-shaped cell between cells with projections", "Goblet cell", "Secretes mucus into the airway.")
+      C: part(512, 185, "Cell that carries the hair-like projections", "Ciliated epithelial cell", "Lines the airway. Its cilia beat to move the mucus.")
     },
     questions: [
-      label(["A", "B", "C"], "The goblet cell makes the mucus. The cilia move it."),
+      label(["A", "B", "C"], "The ciliated cell lines the airway. Its cilia move the mucus."),
       point("Which structure provides the movement that carries trapped dust towards the throat?", "B", "Cilia beat. Dust is carried in the mucus they move."),
       order("Put the steps in order from inhaling dusty air to clearing the dust.", ["Air containing dust enters the airway", "Dust sticks to the mucus", "Cilia move the mucus towards the throat"], "Dust sticks to mucus before the mucus is moved."),
       choose("A tissue section shows thin, flat cells and no cilia. Which job does this structure suit best?", ["Moving mucus towards the throat", "Providing a short diffusion distance", "Contracting to change airway diameter"], 1, "Thin, flat cells provide a short diffusion distance. This suits gas exchange at an alveolus."),
@@ -249,7 +215,7 @@ export const topics = {
   nephron: {
     group: "A-level Biology", title: "The nephron and selective reabsorption",
     cue: "Trace the filtrate from the cup around the capillary knot to the collecting duct.",
-    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
+    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct: one continuous tube that opens out of the capsule, with its fill fading from pale blue to yellow as filtrate becomes urine, and an open end where it carries on. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
     parts: { A: part(158, 124, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
       B: part(188, 89, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
       C: part(237, 150, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),

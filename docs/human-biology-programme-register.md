@@ -206,6 +206,6 @@ The earlier V1–V3 question batches and self-review #401 are now on main. Inspe
 
 ## Topic navigation rollout for F171 and coursework
 
-The coordinator extended the F170 cells and tissues layout to the five F171 topics and all 23 coursework topics. F172–F175 are the school's four coursework units. F176–F177 use the same navigation for their existing baseline lessons. The coursework practice links cover underpinning biology and omit the unrelated F170 flashcard deck.
+The coordinator extended the F170 cells and tissues layout to the five F171 topics and all 23 coursework topics. F172–F175 are the school's four coursework units. F176–F177 use the same navigation for their existing baseline lessons. Lesson rows retain the current lesson-level Revise and activity links, and the unit overview retains Mixed questions. Coursework topics omit the unrelated F170 flashcard deck.
 
 A browser comparison against the pilot branch matched all 31 F171 and 27 coursework lesson links, their 40 and 36 special activity links respectively, and the lesson destinations of the displaced Revise shortcuts. F175 retains its direct reproduction simulation link. See the rollout PR for integration status.

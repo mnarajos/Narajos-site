@@ -112,7 +112,6 @@ body.course-human-biology[data-skin-dark] .hb-done-btn[aria-pressed="true"]{back
 /* from human-biology/teaching.css */
 body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-route-current{border-block-end:1px solid var(--line, var(--line))}
 body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-hints:not([hidden]){border-inline-start:4px solid var(--line, var(--line));background:var(--grey-soft, var(--paper))}
-body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-pilot-scroll-cue{color:var(--muted, var(--muted))}
 body.course-human-biology[data-skin-dark] .hb-teach-option{border:1px solid var(--line, var(--line))}
 body.course-human-biology[data-skin-dark] .hb-teach-table th,body.course-human-biology[data-skin-dark] .hb-teach-table td{border:1px solid var(--line, var(--line))}
 body.course-human-biology[data-skin-dark] .hb-compare-group{border-block-start:1px solid var(--line, var(--line))}

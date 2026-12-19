@@ -81,7 +81,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-interpret/);
     assert.equal(await interpolation.inputValue(), "0.3");
     await go("practical-3?route=challenge&task=challenge-loss");
-    await pilot.getByRole("radio", { name: /−1% at 0.30/ }).check();
+    await pilot.getByRole("radio", { name: /The result at 0\.30/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await pilot.locator(".osm-feedback").innerText(), /water loss/i);
     assert.equal(await pilot.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1);
@@ -89,7 +89,7 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Identify water loss" }).press("Enter");
     await pilot.getByRole("heading", { name: "Identify water loss" }).waitFor();
-    assert(await pilot.getByRole("radio", { name: /−1% at 0.30/ }).isChecked());
+    assert(await pilot.getByRole("radio", { name: /The result at 0\.30/ }).isChecked());
     await page.evaluate(() => sessionStorage.removeItem("narajos.osmosis-rp3.pilot.v1.revise-mass"));
     await page.reload(); // Clear the module's in-memory fallback for this fresh timing scenario.
     await go("practical-3?route=revise&task=revise-mass");

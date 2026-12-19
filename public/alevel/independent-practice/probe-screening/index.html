@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <link rel="stylesheet" href="/assets/science-practice.css">
-<script defer src="/assets/site-nav.js"></script>
+<script type="module" src="/alevel/independent-practice/model-points.js"></script><script defer src="/assets/site-nav.js"></script>
 <style>
 .homework{max-width:960px}.homework .practice-card{margin:1.5rem 0}.homework h2{margin-top:0}.homework li{margin:.55rem 0}.homework details{margin:1rem 0}.homework summary{cursor:pointer;min-height:44px;padding:.65rem;font-weight:700}.homework summary:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}.table-scroll{max-width:100%;overflow-x:auto}.data{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}.data caption{text-align:left;font-weight:700;padding:.4rem}.data th,.data td{padding:.4rem .3rem;border:1px solid var(--line,#cbd7d3);text-align:left;overflow-wrap:anywhere}.data thead{background:var(--surface-soft,#eaf2ef)}.homework .time{font-size:.9rem}.homework .answer{border-left:3px solid var(--accent,#14766f);padding-left:.75rem}
 </style>
@@ -45,15 +45,9 @@
 <p>A selected target strand contains this short fragment: <strong>5′–GACT–3′</strong>. A full probe would need sufficient specificity.</p>
 <ol>
 <li>Write the complementary part of the probe directly opposite this fragment. Label its 3′ and 5′ ends.
-<details class="answer"><summary aria-label="Review answer 1">Review answer</summary>
-<p><strong>Check:</strong> Pair every base with its complement and show the opposite strand direction.</p>
-<p><strong>Model:</strong> The probe fragment is <strong>3′–CTGA–5′</strong> when written directly below the stated target. The opposing base pairs are G–C, A–T, C–G and T–A. An equivalent way to write the same fragment 5′ to 3′ is <strong>5′–AGTC–3′</strong>.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 1">Review answer</summary><div class="model-points" data-model-points="probe-screening-1"><ul><li>3′–CTGA–5′ (or 5′–AGTC–3′)</li><li>Bases complementary: G–C, A–T, C–G, T–A</li><li>Strands antiparallel / ends labelled in the opposite direction</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><p class="working-title">Target and probe</p><p class="working">target: 5′–GACT–3′<br>probe: 3′–CTGA–5′</p><ul><li>Each base is paired with its <strong>complementary base</strong>: G–C, A–T, C–G and T–A.</li><li>The probe runs in the <strong>opposite direction</strong> (antiparallel).</li><li>Written 5′ to 3′, the same fragment is <strong>5′–AGTC–3′</strong>.</li></ul></div></details></li>
 <li>Explain why the sample DNA is separated into single strands before the probe is added, and why the probe needs a detectable label.
-<details class="answer"><summary aria-label="Review answer 2">Review answer</summary>
-<p><strong>Check:</strong> Link separation to complementary binding, then state what the label makes detectable.</p>
-<p><strong>Model:</strong> Separating the strands exposes bases on the target so a complementary probe can hybridise with it. A detectable label helps reveal where the probe remains bound after washing. The label does not itself make the probe complementary.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 2">Review answer</summary><div class="model-points" data-model-points="probe-screening-2"><p class="model-points-group">Single strands</p><ul><li>Exposes the bases of the target</li><li>So the probe can bind by <u>complementary</u> base pairing / hybridise</li></ul><p class="model-points-group">Label</p><ul><li>Shows where the probe is bound (after washing)</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>Separating the strands <strong>exposes the bases</strong> of the target.</li><li>The probe can then <strong>bind by complementary base pairing</strong>: it hybridises.</li><li>The label <strong>shows where the probe remains bound</strong> after washing.</li><li>The label does <u>not</u> make the probe complementary.</li></ul></div></details></li>
 </ol></article>
 <article class="practice-card" id="reading">
 <h2>2 · Reading an assay</h2><p class="time">About 7 minutes, including review</p>
@@ -61,30 +55,18 @@
 <div class="table-scroll" role="region" tabindex="0" aria-label="Simulated assay readings"><table class="data"><caption>Simulated results</caption><thead><tr><th scope="col">Sample</th><th scope="col">Variant R probe / units</th><th scope="col">DNA control</th></tr></thead><tbody><tr><th scope="row">R control</th><td>8.2</td><td>Present</td></tr><tr><th scope="row">No-R control</th><td>0.6</td><td>Present</td></tr><tr><th scope="row">Sample X</th><td>2.3</td><td>Present</td></tr><tr><th scope="row">Sample Y</th><td>1.4</td><td>Absent</td></tr></tbody></table></div>
 <ol start="3">
 <li>Classify the variant-R readings for X and Y using the stated threshold. Do the two reference readings behave as expected?
-<details class="answer"><summary aria-label="Review answer 3">Review answer</summary>
-<p><strong>Check:</strong> Compare each R-probe reading with 2.0 units; then compare each reference with its known status.</p>
-<p><strong>Model:</strong> X is above the threshold and gives an R-probe signal. Y is below the threshold. The known-R reference gives a signal and the known no-R reference does not, as expected.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 3">Review answer</summary><div class="model-points" data-model-points="probe-screening-3"><ul><li>X: 2.3 is above 2.0 → signal</li><li>Y: 1.4 is below 2.0 → no signal</li><li>Controls as expected: R control gives a signal (8.2) AND no-R control does not (0.6)</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li><strong>X is above the threshold</strong> (2.3 units), so it gives an R-probe signal.</li><li><strong>Y is below the threshold</strong> (1.4 units).</li><li>The references behave <strong>as expected</strong>: the R control gives a signal (8.2) and the no-R control does not (0.6).</li></ul></div></details></li>
 <li>Explain why Y’s result needs investigation before it is reported as no R detected.
-<details class="answer"><summary aria-label="Review answer 4">Review answer</summary>
-<p><strong>Check:</strong> Identify Y’s sample-specific control, then explain the limit it places on the conclusion.</p>
-<p><strong>Model:</strong> Y’s common-DNA signal is absent. This could reflect a problem with the sample or processing, so a lack of R signal cannot confidently distinguish no target from a failed sample. Recheck and repeat with an appropriate sample control.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 4">Review answer</summary><div class="model-points" data-model-points="probe-screening-4"><ul><li>Y's DNA control is absent</li><li>Sample / processing may have failed</li><li>Cannot tell “no R” from a failed test</li><li>Repeat with a working sample control</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>Y's <strong>common-DNA signal is absent</strong>.</li><li>There may be a <strong>problem with the sample or its processing</strong>.</li><li>So no R signal <strong>cannot distinguish “no R” from a failed sample</strong>.</li><li><strong>Repeat</strong> with an appropriate sample control.</li></ul></div></details></li>
 </ol></article>
 <article class="practice-card" id="result">
 <h2>3 · Beyond a signal</h2><p class="time">About 6 minutes, including review</p>
 <p>Suppose a confirmed test identifies variant R in a person. The variant is associated with increased risk of a condition, but people with R do not all develop it.</p>
 <ol start="5">
 <li>Explain why the finding does not show that the person definitely has, or will develop, the condition.
-<details class="answer"><summary aria-label="Review answer 5">Review answer</summary>
-<p><strong>Check:</strong> Distinguish identifying a risk-associated variant from establishing the condition.</p>
-<p><strong>Model:</strong> R is associated with increased risk in this scenario; the result identifies the variant, not a definite present or future condition. Other genetic and environmental influences can matter.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 5">Review answer</summary><div class="model-points" data-model-points="probe-screening-5"><ul><li>Test identifies the variant, not the condition</li><li>R increases risk / not everyone with R develops it</li><li>Other genes / environmental factors also affect it</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>The test <strong>identifies the variant</strong>, not the condition.</li><li>R is associated with <strong>increased risk</strong>: people with R do not all develop the condition.</li><li><strong>Other genetic and environmental factors</strong> also matter.</li></ul></div></details></li>
 <li>Another person has a valid negative test for R only. Explain why this does not show that their risk from all variants and other causes is zero.
-<details class="answer"><summary aria-label="Review answer 6">Review answer</summary>
-<p><strong>Check:</strong> State what was tested and name what the result leaves open.</p>
-<p><strong>Model:</strong> The test only looks for R. Other variants and other causes have not been excluded, and no test result alone establishes that all risk is absent.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 6">Review answer</summary><div class="model-points" data-model-points="probe-screening-6"><ul><li>Only R was tested</li><li>Other variants / alleles not excluded</li><li>Other (e.g. environmental) causes not excluded</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>The test <strong>only looks for R</strong>.</li><li><strong>Other variants</strong> have not been excluded.</li><li><strong>Other causes</strong>, such as environmental factors, have not been excluded either, so the risk is <u>not</u> zero.</li></ul></div></details></li>
 </ol></article>
 <article class="practice-card" id="validation">
 <h2>4 · Validation data</h2><p class="time">About 8 minutes, including review</p>
@@ -92,29 +74,17 @@
 <div class="table-scroll" role="region" tabindex="0" aria-label="Simulated validation data"><table class="data"><caption>Probe results compared with the independent method</caption><thead><tr><th scope="col">Known result</th><th scope="col">Probe signal</th><th scope="col">No probe signal</th></tr></thead><tbody><tr><th scope="row">R present</th><td>12</td><td>3</td></tr><tr><th scope="row">R absent</th><td>4</td><td>56</td></tr></tbody></table></div>
 <ol start="7">
 <li>Calculate the percentage of samples known to contain R that did <em>not</em> give a probe signal.
-<details class="answer"><summary aria-label="Review answer 7">Review answer</summary>
-<p><strong>Check:</strong> Use all samples known to contain R as the denominator, including those with no signal.</p>
-<p><strong>Model:</strong> There were 12 + 3 = 15 known R-containing samples. Three had no signal: 3 ÷ 15 × 100 = <strong>20%</strong>.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 7">Review answer</summary><div class="model-points" data-model-points="probe-screening-7"><ul><li>12 + 3 = <u>15</u> with R</li><li>3 ÷ 15 × 100</li><li><u>20%</u></li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><p class="working-title">Samples known to contain R</p><p class="working">12 + 3 = 15</p><p class="working-title">Percentage with no signal</p><p class="working">3 ÷ 15 × 100<br>= <strong>20%</strong></p></div></details></li>
 <li>Calculate the percentage of probe-positive results that were from samples known to contain R. Show your working.
-<details class="answer"><summary aria-label="Review answer 8">Review answer</summary>
-<p><strong>Check:</strong> Use all probe-positive results as the denominator, including those without R.</p>
-<p><strong>Model:</strong> There were 12 + 4 = 16 probe-positive results. Twelve came from R-containing samples: 12 ÷ 16 × 100 = <strong>75%</strong>.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 8">Review answer</summary><div class="model-points" data-model-points="probe-screening-8"><ul><li>12 + 4 = <u>16</u> probe-positive</li><li>12 ÷ 16 × 100</li><li><u>75%</u></li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><p class="working-title">Probe-positive results</p><p class="working">12 + 4 = 16</p><p class="working-title">Percentage from samples with R</p><p class="working">12 ÷ 16 × 100<br>= <strong>75%</strong></p></div></details></li>
 </ol></article>
 <article class="practice-card" id="decisions">
 <h2>5 · Decisions and limits</h2><p class="time">About 7 minutes, including review</p>
 <ol start="9">
 <li>A different population has a much lower frequency of R. Explain why the 75% figure from this validation set cannot simply be assumed for its probe-positive results.
-<details class="answer"><summary aria-label="Review answer 9">Review answer</summary>
-<p><strong>Check:</strong> Explain how the makeup of the tested population can affect the proportion among positive results.</p>
-<p><strong>Model:</strong> The fraction of positive results that are true positives depends on the frequency of R in the tested population as well as test performance. A lower frequency can change that fraction. The 75 simulated samples do not establish the result for a new population.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 9">Review answer</summary><div class="model-points" data-model-points="probe-screening-9"><ul><li>Depends on how common R is in the population tested</li><li>Lower frequency → fewer true positives, so false positives are a bigger share</li><li>75 samples from one set do not apply to a new population</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>The fraction of positive results that are true positives <strong>depends on the frequency of R</strong> in the population tested, as well as on the test.</li><li>With a <strong>lower frequency</strong>, there are fewer true positives, so false positives make up a larger share.</li><li>The 75 simulated samples do <u>not</u> establish the figure for a new population.</li></ul></div></details></li>
 <li>A team wants to use a probe screen to inform genetic counselling. Suggest two safeguards or further checks, and explain what each contributes.
-<details class="answer"><summary aria-label="Review answer 10">Review answer</summary>
-<p><strong>Check:</strong> Give two distinct checks and explain the purpose of each.</p>
-<p><strong>Model:</strong> A known-target positive control checks that the assay can produce the expected signal; a no-target negative control helps reveal contamination or unwanted binding. A sample-specific common-DNA control checks for a problem with that sample. Confirmatory testing and professional interpretation can help clarify an unexpected or consequential result. Other scientifically justified checks may also be suitable.</p>
-</details></li>
+<details class="answer"><summary aria-label="Review answer 10">Review answer</summary><div class="model-points" data-model-points="probe-screening-10"><p class="model-points-group">Any two, each with its purpose</p><ul><li>Positive control (known R) → shows the test can give a signal</li><li>Negative control (no R) → shows contamination / unwanted binding</li><li>Common-DNA control for each sample → shows a failed sample</li><li>Confirm with a second test / professional interpretation → checks an unexpected or important result</li></ul></div><div class="model-answer"><p class="model-answer-label">Model answer</p><ul><li>A <strong>positive control</strong> with known R checks that the assay <strong>can give the expected signal</strong>.</li><li>A <strong>negative control</strong> with no R reveals <strong>contamination or unwanted binding</strong>.</li><li>A <strong>common-DNA control for each sample</strong> reveals a problem with that sample.</li><li><strong>Confirmatory testing and professional interpretation</strong> help with an unexpected or important result.</li><li>Other scientifically justified checks are also acceptable.</li></ul></div></details></li>
 </ol>
 <p>Afterwards, improve at least one response in your book.</p>
 <p><a href="#main">Back to the start</a> · <a href="/alevel/#topic-a8">Return to Topic 8</a></p>
