@@ -7,8 +7,8 @@
  const photos = {
   "kidney-cut": {
    dir: "own-photos", file: "kidney-cut-open-labelled", width: 830, height: 790, own: true,
-   alt: "An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer edge; the red-brown kidney tissue, which contains the cortex and medulla; and the pale renal pelvis in the centre.",
-   caption: "A kidney cut open lengthways. The nephrons lie in the red-brown tissue; urine drains into the pale renal pelvis."
+   alt: "An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.",
+   caption: "A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis."
   },
   "streak-plate": {
    file: "streak-plate-aseptic", width: 800, height: 800,
