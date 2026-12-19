@@ -12,7 +12,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 - **Posters.** Each clip has a poster frame, `own-<name>-poster.webp`, taken 30 percent of the way through the clip.
 - **Size.** About 57 MB in total.
 
-## Files (35)
+## Files (36)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -51,3 +51,4 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-seedlings-turning-timelapse.mp4` | 720 x 1280 | 11.0 s | time-lapse of seedlings growing and turning toward the light |
 | `own-slinky-drop.mp4` | 720 x 1280 | 8.7 s | man on a balcony dropping a Slinky down the wall (he agreed to appear; not blurred) |
 | `own-thermal-imaging-camera.mp4` | 720 x 1280 | 5.6 s | screen showing two people as a thermal image in heat colours |
+| `own-microscope-small-organisms-moving-by-needle.mp4` | 1080 x 1920 | 54.4 s | microscope field with a dissecting needle and small pale, elongated objects drifting across; no people |
