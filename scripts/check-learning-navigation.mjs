@@ -37,7 +37,10 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
       assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
       const more = main.locator(".hb-more-practice");
-      assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
+      // Revise lists only Explain the biology (F170), Clinical case questions (F171) and, with saved mistakes, a link to them.
+      const moreLinks = await more.getByRole("link").count();
+      assert(exam ? moreLinks >= 1 : moreLinks === 0, unit + " Revise practice list");
+      for (const gone of ["Quick mix", "Fix mistakes", "Exam-style focus", "Explanation practice"]) assert.equal(await main.getByRole("link", { name: gone, exact: true }).count(), 0, gone);
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
         const skills = main.getByRole("link", { name: "Skills Practice", exact: true });
