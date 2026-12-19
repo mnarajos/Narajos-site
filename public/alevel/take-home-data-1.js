@@ -84,11 +84,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
 "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
 ],
-"a1-traps1": [
-"Name the right bond: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand) and hydrogen (between DNA strands and in protein shape).",
-"Enzymes lower activation energy by forming enzyme–substrate complexes; they are denatured, not killed, and are not used up.",
-"Energy is released or transferred, never 'made' or 'produced'. A control gives a comparison; a control variable is kept the same."
-],
 "a1-water": [
 "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
 "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
@@ -186,12 +181,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
 "They have a murein cell wall and circular DNA, and may have plasmids and flagella.",
 "Viruses are not cells."
-],
-"a2-traps2": [
-"Viruses are acellular and non-living: they have genetic material, a capsid and attachment proteins, and they do not divide.",
-"DNA replicates in interphase, not in mitosis; mitosis separates sister chromatids, not homologous chromosomes.",
-"Facilitated diffusion is passive; the sodium–potassium pump uses ATP directly and sodium–glucose co-transport depends on ATP indirectly through the sodium gradient.",
-"Magnification is how much bigger the image is; resolution is how much detail can be seen. Antibodies bind to antigens; they do not kill, engulf or digest."
 ],
 "a2-vaccines": [
 "A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
@@ -304,12 +293,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
 "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
 "Compare surface area to volume ratios, not total surface areas."
-],
-"a3-traps3": [
-"For a Topic 3 explanation, link the feature to its effect, such as a change in diffusion rate, pressure or water potential.",
-"Water moves by osmosis down a water potential gradient; do not write 'water concentration', and do not say tissue fluid or ions move by osmosis.",
-"Bile salts emulsify and lipase hydrolyses; villi are folds of the gut wall and microvilli are folds of one cell's membrane. Arteries do not pump: elastic tissue stretches and recoils.",
-"Xylem: water is pulled up by tension. Phloem: sugars move by mass flow down a pressure gradient, not by diffusion."
 ],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
@@ -444,12 +427,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
 "Translation continues until a stop codon is reached."
 ],
-"a4-traps4": [
-"Say allele, not gene: selection changes allele frequencies. A base is not a nucleotide, and a DNA triplet is transcribed into an mRNA codon.",
-"Mutations are random: an antibiotic or environmental change does not cause them, and not every mutation changes the protein because the code is degenerate.",
-"Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids. Living species share common ancestors; one living species did not evolve from another.",
-"Species richness is the number of species; an index of diversity also uses the number of individuals of each."
-],
 "a4-wordp1": [
 "One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
 "Use the precise word: resolution (not magnification) explains finer detail; allele frequency (not gene frequency) changes in selection; ATP hydrolysis releases energy (never 'produces' it); a mutation changes the base sequence.",
@@ -574,12 +551,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
 "Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
 "Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
-],
-"a5-traps5": [
-"NADP is used in photosynthesis; NAD in respiration. In the light-independent reaction, reduced NADP gives hydrogen and ATP gives energy to reduce GP to triose phosphate; ATP also regenerates RuBP.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the matrix; oxidative phosphorylation is at the inner mitochondrial membrane.",
-"Anaerobic respiration regenerates NAD so glycolysis can continue, but that step makes no ATP. Energy is transferred or released, never produced; ATP is produced.",
-"NPP = GPP − R. Faeces are egested, not excreted."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -729,12 +700,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
-"a6-traps6": [
-"Topic 6 is chains of events, and marks are lost by leaving out a link: say that sodium ions diffuse in and the membrane is depolarised, not just that channels open.",
-"Action potentials are all-or-nothing: a stronger stimulus gives a higher frequency, not bigger impulses. Hormones are not enzymes: glucagon binds to receptors and activates enzymes.",
-"Myosin heads bind to binding sites on actin, not active sites, and filaments slide; they do not shorten.",
-"ADH is made in the hypothalamus but released from the posterior pituitary, and water leaves the collecting duct by osmosis. The SAN starts the beat and the AVN delays it."
-],
 "a6-tropisms": [
 "Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
 "Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
@@ -847,11 +812,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Biodiversity often increases as new habitats develop. A community may become relatively stable under local conditions.",
 "Pioneer species colonise bare rock, and their activity and decomposition add organic matter and change conditions for later species."
 ],
-"a7-traps7": [
-"Linked genes tend to be inherited together and crossing over can produce recombinants, so gamete frequencies need not match independent assortment. For X-linked inheritance, write the allele on the X chromosome and state the sex of each offspring.",
-"Hardy–Weinberg: q² is the frequency of the homozygous recessive genotype and 2pq is the frequency of heterozygotes; dominance alone does not make an allele more common.",
-"Mutations are random and selection changes allele frequencies; speciation needs gene pools to change until populations cannot interbreed to produce fertile offspring. Genetic drift is chance and matters most in small populations; succession is a change in a community over time, not selection or speciation."
-],
 "a7-varsel": [
 "Individuals with alleles that help them survive and reproduce pass those alleles on more often, so the allele frequency rises over generations.",
 "Mutation can introduce a new allele; in meiosis alleles already present are separated, and at fertilisation one sperm fuses with one egg, restoring two copies.",
@@ -944,11 +904,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
 "Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
 "A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
-],
-"a8-traps8": [
-"Keep four ideas apart: mutation (the base sequence changes), epigenetic change (expression changes, bases do not), control of transcription (transcription factors, methylation, acetylation) and control of translation (RNA interference).",
-"Methylation up means transcription down; acetylation down means transcription down. Say what is prevented, not 'switched off'.",
-"Restriction endonucleases cut and ligase joins; a probe is single-stranded and labelled; primers start PCR; marker genes identify transformed cells; in electrophoresis shorter fragments move further, towards the positive electrode."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",
