@@ -39,6 +39,8 @@ const photos = {
     "A woodland edge. On the right, rows of dark conifer trees stand over bare brown ground. On the left, lighter broadleaved trees stand over a thick layer of green ground plants."],
   "bird-feet-lobed-webbed": ["", "", "author", 960, 564,
     "Two photos labelled A and B. A: a dark grey coot standing on a metal step, showing long grey toes with flat lobes along each toe. B: a greylag goose standing on concrete, showing pink feet with skin joining the toes."],
+  "sheep-resting-in-shade": ["", "", "author", 960, 720,
+    "A group of shorn ewes and lambs on dry grass beside a wire fence and a thick hedge. Most are lying down in the shade and a few are standing. Sunlight falls on the grass in the foreground. Some lambs have yellow or blue ear tags and blue marks on their backs."],
   "hooked-fruits-dog-fur": ["", "", "author", 960, 960,
     "Three photos labelled A to C. A: wood avens plants with round, spiky fruit heads. B: two small green fruits on a palm, each with a long hooked tip. C: several of the same fruits caught in a dog's pale fur."],
   "bronze-lion-statue": ["", "", "author", 560, 793,

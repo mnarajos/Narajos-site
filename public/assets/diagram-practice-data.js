@@ -35,14 +35,14 @@ export const topics = {
   airway: {
     group: "Human Biology F170", title: "The lining of an airway",
     cue: "Look at the surface facing the air. Follow the trapped particles towards the throat.",
-    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections, a cup-shaped cell, a layer above the cells and dots in that layer."]],
+    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections on each cell, a layer above the cells and dots in that layer."]],
     parts: {
       A: part(118, 113, "Layer containing small dots", "Mucus", "Traps particles carried in inhaled air."),
       B: part(260, 139, "Hair-like projections on the cell surface", "Cilia", "Beat to move the mucus towards the throat."),
-      C: part(349, 191, "Cup-shaped cell between cells with projections", "Goblet cell", "Secretes mucus into the airway.")
+      C: part(512, 185, "Cell that carries the hair-like projections", "Ciliated epithelial cell", "Lines the airway. Its cilia beat to move the mucus.")
     },
     questions: [
-      label(["A", "B", "C"], "The goblet cell makes the mucus. The cilia move it."),
+      label(["A", "B", "C"], "The ciliated cell lines the airway. Its cilia move the mucus."),
       point("Which structure provides the movement that carries trapped dust towards the throat?", "B", "Cilia beat. Dust is carried in the mucus they move."),
       order("Put the steps in order from inhaling dusty air to clearing the dust.", ["Air containing dust enters the airway", "Dust sticks to the mucus", "Cilia move the mucus towards the throat"], "Dust sticks to mucus before the mucus is moved."),
       choose("A tissue section shows thin, flat cells and no cilia. Which job does this structure suit best?", ["Moving mucus towards the throat", "Providing a short diffusion distance", "Contracting to change airway diameter"], 1, "Thin, flat cells provide a short diffusion distance. This suits gas exchange at an alveolus."),
