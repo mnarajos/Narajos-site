@@ -176,3 +176,14 @@ the intended original value rather than its current visible position. Their expe
 scientific feedback is unchanged. Microscopy (seven tasks plus axe), lipid (eight
 Challenge tasks and book-work reviews), calculation lessons, transect integration,
 haemoglobin evidence and gene-expression Challenge passed at phone/desktop widths.
+
+Hosted follow-up found two test-integration issues and one pre-existing Retrieval
+setup assumption. Isolated enzyme/auxin/probe harnesses now load the new shared
+ordering dependency, matching production; all three journeys passed locally.
+Performance and representative cross-browser flows now explicitly choose Do Now
+before using its controls: #1130 changed the initial mode to quiz, which hides the
+regenerate and year controls. The teacher performance interaction passed on both
+baseline and candidate in desktop/slower-mobile profiles. A full local timing run
+also encountered external-font/navigation timeouts on A-level in both revisions;
+no performance-budget pass is claimed from that interrupted run. Hosted checks
+remain the release gate.

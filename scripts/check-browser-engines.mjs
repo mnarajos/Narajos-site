@@ -169,6 +169,7 @@ try {
   await fits();
 
   await open("/teacher/");
+  await page.locator('#modes [data-v="donow"]').click();
   await page.getByRole("button", { name: "Year 9", exact: true }).click();
   const topic = page.locator("#lesson");
   await topic.selectOption({ index: 2 });
