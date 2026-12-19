@@ -597,8 +597,8 @@ function synapseGap() {
     text(165,34,'Synapse',ink,18)+
     text(50,52,'Electrical',blue,18)+text(50,78,'impulse',blue,18)+
     text(276,202,'New',teal,18)+text(276,228,'impulse',teal,18)+
-    text(4,262,'Neurotransmitters',ink,18,'start')+line(110,244,158,176,ink,1.3)+
-    text(258,262,'Receptors',ink,18)+line(196,244,202,197,ink,1.3),
+    text(4,262,'Neurotransmitters',ink,18,'start')+line(120,244,174,199,ink,1.3)+
+    text(200,262,'Receptors',ink,18,'start')+line(204,244,204,198,ink,1.3),
     'Neurotransmitters leave the vesicles, diffuse across the synapse and bind to receptors on the next neurone. The wavy arrows show their direction.',290);
 }
 function reflexWithSynapse() {
@@ -1098,7 +1098,8 @@ function xray() {
   const pass = y => arrow(26,y,286,y,blue,2.5);
   const bonePart = (stroke) => {
     const st = stroke ? ' stroke="'+ink+'" stroke-width="4"' : '';
-    return '<rect x="160" y="190" width="22" height="100" rx="8" fill="#f7f4e8"'+st+'/>'+
+    return '<polygon points="160,190 182,190 182,243 160,238" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
+      '<polygon points="160,254 182,259 182,290 160,290" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
       '<polygon points="162,192 170,172 190,150 206,164 182,194" fill="#f7f4e8"'+st+'/>'+
       '<circle cx="200" cy="158" r="16" fill="#f7f4e8"'+st+'/>'+
       '<ellipse cx="158" cy="186" rx="10" ry="13" fill="#f7f4e8"'+st+'/>'+
@@ -1106,17 +1107,17 @@ function xray() {
       '<ellipse cx="180" cy="290" rx="12" ry="12" fill="#f7f4e8"'+st+'/>';
   };
   return fig('X-rays and body tissue',
-    'X-rays from a source pass through a limb that contains a bone and reach a detector. X-rays that pass through soft tissue only reach the detector. X-rays that meet the bone are absorbed by it and stop there, so fewer X-rays reach the detector behind bone. X-rays are ionising radiation.',
-    '<rect x="4" y="62" width="18" height="260" fill="#cfd8dc" stroke="'+ink+'" stroke-width="1.5"/>'+
-    '<rect x="108" y="62" width="142" height="260" rx="12" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/>'+
+    'X-rays from a source pass through a limb that contains a bone and reach a detector. X-rays that pass through soft tissue only reach the detector. X-rays that meet the bone are absorbed by it and stop there. The bone has a break, and X-rays also pass through the gap in the bone and below the bone, so they reach the detector. X-rays are ionising radiation.',
+    '<rect x="4" y="62" width="18" height="272" fill="#cfd8dc" stroke="'+ink+'" stroke-width="1.5"/>'+
+    '<rect x="108" y="62" width="154" height="272" rx="12" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/>'+
     bonePart(true)+bonePart(false)+
-    pass(74)+pass(102)+pass(130)+hit(158,183)+hit(194,150)+hit(230,160)+hit(266,160)+
-    '<rect x="290" y="62" width="18" height="260" fill="#9aaeb6" stroke="'+ink+'" stroke-width="1.5"/>'+
+    pass(74)+pass(102)+pass(130)+pass(248)+pass(313)+hit(158,183)+hit(194,150)+hit(230,160)+hit(266,160)+
+    '<rect x="290" y="62" width="18" height="272" fill="#9aaeb6" stroke="'+ink+'" stroke-width="1.5"/>'+
     text(150,24,'Soft tissue',ink,18)+line(150,32,150,67,ink,1.3)+
     text(268,24,'Detector',ink,18)+line(299,32,299,62,ink,1.3)+
-    text(4,372,'X-ray source',ink,18,'start')+line(13,352,13,322,ink,1.3)+
-    text(230,372,'Bone',ink,18)+line(222,354,181,301,ink,1.3),
-    'Arrows that reach the detector are X-rays that pass through soft tissue. Rays that end in a dot are absorbed by bone. This is an illustrative model, not a radiograph.',386);
+    text(4,372,'X-ray source',ink,18,'start')+line(13,352,13,334,ink,1.3)+
+    text(206,286,'Bone',ink,18,'start')+line(204,282,194,287,ink,1.3),
+    'Arrows that reach the detector are X-rays that pass through soft tissue. Rays that end in a dot are absorbed by bone. Rays through the break in the bone, and below it, reach the detector. This is an illustrative model, not a radiograph.',386);
 }
 function transmission() {
   return fig('Different infection routes',
@@ -1846,15 +1847,15 @@ function infraredCamera() {
 function ionisingRadiation() {
   return fig('Ionising electromagnetic radiation',
     'An ionising photon, such as an X-ray or gamma ray, hits an atom and knocks an electron off it. A dashed circle shows where the electron was. The atom has lost an electron, so it becomes a positive ion.',
-    photon(112,40,177,95,blue,5,18,2.5)+
+    photon(118,44,177,95,blue,5,18,2.5)+
     '<circle cx="160" cy="150" r="52" fill="#eef3f3" stroke="'+ink+'" stroke-width="1.5"/>'+
     circle(160,150,9,rust,rust,1.5)+circle(123,187,5,'#c9def1',blue,1.5)+circle(210,163,5,'#c9def1',blue,1.5)+
     '<circle cx="190" cy="107" r="6" fill="none" stroke="'+ink+'" stroke-width="1.3" stroke-dasharray="2 2"/>'+
     arrow(199,111,246,101,ink,1.5)+circle(256,99,5,'#c9def1',blue,1.5)+
-    text(64,20,'Ionising',ink,18)+text(64,46,'radiation',ink,18)+line(96,52,127,56,ink,1.3)+
-    text(250,20,'Electron',ink,18)+text(250,46,'knocked off',ink,18)+line(254,54,257,93,ink,1.3)+
-    text(160,258,'Atom becomes',ink,18)+text(160,284,'a positive ion',ink,18)+line(160,238,160,202,ink,1.3),
-    'Follow the radiation to the atom and the electron it knocks off. The atom is left as a positive ion. This model is not to scale.',298);
+    text(62,20,'Ionising',blue,18)+text(62,46,'radiation',blue,18)+
+    text(252,52,'Electron',ink,18)+text(252,78,'knocked off',ink,18)+
+    text(160,238,'Atom becomes',ink,18)+text(160,264,'a positive ion',ink,18),
+    'Follow the radiation to the atom and the electron it knocks off. The atom is left as a positive ion. This model is not to scale.',278);
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
 function clinicalTrials() {
