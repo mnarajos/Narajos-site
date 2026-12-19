@@ -77,7 +77,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-057.webp` | 960 x 1280 | digital thermometer and hygrometer showing about 21 C and 67 percent humidity |
 | `own-058.webp` | 960 x 1280 | bunch of bananas, one with a dark rotten tip |
 | `own-059.webp` | 960 x 1280 | yellow orchid flower in a pot with pebbles, on a windowsill |
-| `own-060.webp` | 960 x 1280 | blood pressure monitor display showing 126 over 79 and pulse 74 |
+| `own-060.webp` | 960 x 1280 | blood pressure monitor display showing 126 over 79 and pulse 74. Not placed: the Human Biology blood pressure lesson (f171/4.1) already has a drawn figure and a generated photograph of the same reading |
 | `own-061.webp` | 960 x 1280 | dog lying in long grass, wildflower seed heads in the foreground |
 | `own-062.webp` | 1280 x 960 | round fossil with radiating ridges in grey rock |
 | `own-063.webp` | 960 x 1280 | pale dog fur with small green seeds caught in it |
@@ -169,7 +169,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-149.webp` | 960 x 1280 | close view through a microscope of the front of a pale orange woodlouse-like animal, showing its segmented body plates, jointed legs and a dark eye, on a bright round field |
 | `own-150.webp` | 960 x 1280 | two small pale woodlouse-like animals on rough dark bark, blurred background |
 | `own-151.webp` | 960 x 1280 | low-power view through a microscope of a longitudinal section of plant tissue: a bundle of small orange-brown round cells with a thin wavy outline inside paler vacuolated tissue, a dissecting needle at the right |
-| `own-152.webp` | 960 x 1280 | high-power view of rows of cells in a stained root tip, with dark-blue nuclei and some cells showing chromosomes at different stages of division (the same field as no. 153) |
+| `own-152.webp` | 960 x 1280 | high-power view of rows of cells in a stained root tip, with dark-blue nuclei and some cells showing chromosomes at different stages of division (the same field as no. 153). Used as `root-tip-cells-mitosis-stages.webp` in the A-level mitotic index lesson |
 | `own-153.webp` | 960 x 1280 | high-power view of rows of cells in a stained root tip, with dark-blue nuclei and some cells showing chromosomes at different stages of division (the same field as no. 152, shifted) |
 | `own-154.webp` | 960 x 1280 | stained smear seen through a microscope: many small orange-red round cells, two larger yellow cells each with an orange-red nucleus, a pale torn fragment above and a dissecting needle at the right |
 | `own-155.webp` | 960 x 1280 | stained section of tissue at the edge of a specimen: large pale polygonal cells with small purple-red nuclei, and a darker layer of smaller purple cells along the curved outer edge, on a yellow background |
@@ -184,7 +184,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-164.webp` | 960 x 1280 | close-up of a yellow composite flower head with many narrow yellow petals and short curled styles in the centre, green blurred background |
 | `own-165.webp` | 960 x 1280 | single water drop on a red-edged serrated leaf with a visible network of veins |
 | `own-166.webp` | 1280 x 960 | green leaf with many small yellow-orange spots and a small brown insect near the toothed edge, grey background. Possible use: a challenge question on plant disease symptoms (spots on leaves, reduced photosynthesis), or the plant-disease lesson if one is added (rose black spot, tobacco mosaic virus). Likely a rust, which is a fungal pathogen (from the photograph alone; the species is not identified) |
-| `own-167.webp` | 960 x 1280 | light-microscope view of parallel dark bands with two oval stomata, each with a slit between two guard cells, in a pale background |
+| `own-167.webp` | 960 x 1280 | light-microscope view of parallel dark bands with two oval stomata, each with a slit between two guard cells, in a pale background. Used as `stomata-guard-cells-light-microscope.webp` in the A-level gas exchange in leaves lesson (the parallel bands suggest a monocot leaf; the caption names no species) |
 | `own-168.webp` | 960 x 1280 | zebra finch perched on a large green banana-like leaf, blurred leaves around it |
 | `own-169.webp` | 960 x 1280 | back of a red box of Calpol SixPlus sugar free paracetamol suspension held in a hand, with label text and braille dots (product packaging, nothing personal) |
 | `own-170.webp` | 960 x 1280 | box of lymecycline 408 mg capsules with two pharmacy labels (dose instructions visible; patient name, dates, pharmacy branch and phone number and one signature blurred); a foot and floor at the bottom |
