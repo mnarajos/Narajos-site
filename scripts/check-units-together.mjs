@@ -61,6 +61,21 @@ try{
  assert.equal(flex.items,1,'The text in a flex row stays one item');
  assert(Math.abs(flex.treated-flex.control)<0.5,'A flex row must lay out the same with and without the script ('+flex.treated+' against '+flex.control+')');
 
+ // 1c. Exponents the page draws as <sup> elements ("mol dm^-3" becomes "mol dm<sup>−3</sup>"): the number, the units and the
+ // exponent are joined across the element. In a flex or grid box that is not done (it would split the row into items).
+ const sups=[
+  ['<p>A 10 mmol dm<sup>−3</sup> glucose solution and 4 mol dm<sup>-3</sup> s<sup>-1</sup> too.</p>',['10 mmol dm−3','4 mol dm-3 s-1']],
+  ['<p>Radius 1 × 10<sup>−10</sup> m, and 1 nm = 10<sup>−9</sup> m, rate 5 m<sup>2</sup>.</p>',['1 × 10−10 m','1 nm','10−9 m','5 m2']],
+  ['<p>Left alone: Mg<sup>2+</sup>, vitamin B<sup>12</sup>, 3 groups<sup>2</sup> and 10<sup>3</sup> cells.</p>',[]],
+  ['<label style="display:flex">Mass 10 mmol dm<sup>−3</sup> end</label>',['10 mmol']]
+ ];
+ const supRows=await page.evaluate(async sups=>{
+  const boxes=sups.map(([html])=>{const d=document.createElement('div');d.innerHTML=html;document.body.append(d);return d;});
+  await new Promise(done=>setTimeout(done,150));
+  return boxes.map(d=>({text:d.textContent,spans:[...d.querySelectorAll('span.units-together')].map(s=>s.textContent)}));
+ },sups);
+ supRows.forEach((row,i)=>assert.deepEqual(row.spans,sups[i][1],'Joined values differ for: '+sups[i][0]));
+
  // 2. Content added after load (lessons, questions and feedback are drawn by script) and text changed in place.
  const later=await page.evaluate(async()=>{
   const box=document.createElement('div');document.body.append(box);
@@ -135,7 +150,7 @@ try{
  await page.setViewportSize({width:390,height:600});
  await page.waitForFunction(()=>!document.querySelector('[data-units-relaxed]'),null,{timeout:4000});
  assert.deepEqual(errors,[],'No script errors');
- console.log('Number-and-unit checks passed: '+cases.length+' wording cases, skipped areas, late content, '+widths.length+' narrow widths against a control ('+split.controlSplits+' splits without the script, 0 with it), two real questions, and the overflow safety valve.');
+ console.log('Number-and-unit checks passed: '+cases.length+' wording cases, skipped areas, a flex row, exponents in sup tags, late content, '+widths.length+' narrow widths against a control ('+split.controlSplits+' splits without the script, 0 with it), two real questions, and the overflow safety valve.');
 }finally{
  await browser.close();
  await site.server.close();

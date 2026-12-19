@@ -13,7 +13,7 @@ if(typeof document==="undefined"||window.NarajosUnitsTogether)return;
 var CLASS="units-together",HOST="units-together-host",
  // Units a value is joined to. Built from small parts so that compound units ("m/s²", "kJ/mol", "mol dm⁻³",
  // "µL g⁻¹ min⁻¹") and spelled-out units ("24 centimetres", "0 degrees Celsius") are joined whole.
- pattern=buildPattern(),
+ GRAMMAR=buildPattern(),pattern=GRAMMAR.pattern,EXPONENT=/^[−-]?\d+$/,
  SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,SELECT:1,CODE:1,PRE:1,TITLE:1,SVG:1,MATH:1},
  XHTML="http://www.w3.org/1999/xhtml";
 
@@ -44,7 +44,17 @@ function buildPattern(){
   UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
   BASE="\\d+(?:[.,]\\d+)*",
   NUMBER="[+\\u2212-]?"+BASE+"(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?"+BASE+")?(?:\\s?±\\s?"+BASE+")?(?:\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?";
- return new RegExp("(^|[^\\p{L}\\d.,])("+NUMBER+"[ \\u00a0\\u202f]"+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu");
+ var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]";
+ return {
+  pattern:new RegExp(PRE+"("+NUMBER+JOIN+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  // The page turns "mol dm^-3" into "mol dm<sup>−3</sup>" and "10^-9 m" into "10<sup>−9</sup> m", so the exponent sits in
+  // another element. These match the text before it (a number, then units whose last exponent is in the <sup>) ...
+  unitBeforeSup:new RegExp(PRE+"("+NUMBER+JOIN+TERM+"(?:[ ](?:"+ATOMS+")(?:"+SUP+")?)*)$","u"),
+  tenBeforeSup:new RegExp(PRE+"((?:"+NUMBER+"\\s?[×x]\\s?)?10)$","u"),
+  // ... the text after it, and the " s" between two exponents.
+  unitAfterSup:new RegExp("^"+JOIN+"(?:"+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","u"),
+  unitBetweenSups:new RegExp("^[ ](?:"+ATOMS+")$","u")
+ };
 }
 function skipped(node){
  for(var el=node.parentNode;el&&el.nodeType===1;el=el.parentNode){
@@ -53,9 +63,39 @@ function skipped(node){
  }
  return false;
 }
+/* "10 mmol dm<sup>−3</sup> glucose" and "1 × 10<sup>−10</sup> m": the exponent is its own element, so the pair is joined by
+   moving the end of the text, the <sup> and the units after it into one span. Not done inside a flex or grid box,
+   where the loose pieces would become separate items (the number still stays with the first part of the unit there). */
+function joinAcrossSup(node){
+ var sup=node.nextSibling;
+ if(!sup||sup.nodeType!==1||sup.nodeName!=="SUP"||sup.namespaceURI!==XHTML||!EXPONENT.test(sup.textContent))return;
+ var parent=node.parentNode,m,start,end=sup,endNode=null,endOffset=0;
+ if(!parent||/flex|grid/.test(window.getComputedStyle(parent).display))return;
+ if((m=GRAMMAR.unitBeforeSup.exec(node.nodeValue))){
+  start=m.index+m[1].length;
+  for(;;){
+   var gap=end.nextSibling,again=gap&&gap.nextSibling;
+   if(gap&&gap.nodeType===3&&GRAMMAR.unitBetweenSups.test(gap.nodeValue)&&again&&again.nodeName==="SUP"&&EXPONENT.test(again.textContent))end=again;
+   else break;
+  }
+ }else if((m=GRAMMAR.tenBeforeSup.exec(node.nodeValue))){
+  var after=sup.nextSibling,u=after&&after.nodeType===3?GRAMMAR.unitAfterSup.exec(after.nodeValue):null;
+  if(!u)return;
+  start=m.index+m[1].length;endNode=after;endOffset=u[0].length;
+ }else return;
+ var range=document.createRange(),span=document.createElement("span");
+ range.setStart(node,start);
+ if(endNode)range.setEnd(endNode,endOffset);else range.setEndAfter(end);
+ span.className=CLASS;span.style.whiteSpace="nowrap";
+ span.appendChild(range.extractContents());
+ range.insertNode(span);
+}
 function wrapText(node){
  var text=node.nodeValue;
  if(!text||text.length<3||skipped(node))return;
+ joinAcrossSup(node);
+ text=node.nodeValue;
+ if(!text||text.length<3)return;
  pattern.lastIndex=0;
  var found=null,m,last=0,host=null;
  while((m=pattern.exec(text))){
