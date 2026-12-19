@@ -59,7 +59,7 @@ Plus one clarification of our own: a line under the tabs says the topic-wide Rev
 
 ## Clarity pass (10 December)
 
-- Unit overview: no Learn/Revise/Challenge tabs. Step 1 "Start with a topic" (numbered topic cards with "x of y lessons done"); step 2 "Then practise the whole unit" (Revise, Challenge, Flashcards, Skills practice as icon buttons); "Other ways to practise" as a quieter list.
+- Unit overview: no Learn/Revise/Challenge tabs. Step 1 "Start with a topic" (numbered topic cards with "x of y lessons done"); step 2 "Then practise the whole unit" (Revise, Challenge, Flashcards, Skills practice as icon buttons); the former "Other ways to practise" list was removed on 19 December 2026: Quick mix, Fix mistakes, Exam-style focus and Explanation practice are no longer separate buttons. The Revise tab shows "Explain the biology" and, only when a pupil has mistakes, a link to practise them; the Challenge tab shows Build Understanding. Questions keep their exam-style note in the footer.
 - Topic page: one-line instruction ("Work down the list. Each lesson opens on Learn. The tabs above practise the whole topic."). The first lesson not marked done is highlighted "Up next"; done lessons show a green "Done" chip.
 - Lesson Next steps: "Mark lesson as done" toggle (saved on this device only, key `narajos-hb-lessons-done`), then Revise this lesson, then previous/next.
 - Typography aligned with A-level Learn pages: body 16px, line-height 1.62, paragraph gap 0.55em; lesson section headings 19px / 1.3; lists indented 1.25em. Fonts, colours and graphics may differ by course; these sizes and spacings may not.

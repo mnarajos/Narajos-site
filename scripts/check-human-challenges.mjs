@@ -273,7 +273,7 @@ app.discard();
 data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
 data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
 route("challenge/f170");
-assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
+assert(!main.innerHTML.includes("Exam-style focus")&&!main.innerHTML.includes("Fix mistakes")&&!main.innerHTML.includes("Quick mix"),"F170 overview should not list separate practice buttons");
 route("challenge/f170/all");
 const mixed=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.equal(mixed.queue.length,8,"Mixed set should have eight questions");

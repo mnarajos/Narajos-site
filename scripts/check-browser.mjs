@@ -539,8 +539,8 @@ try{
  assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
  assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
- const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
- assert(await examFocus.isVisible());
+ // The overview no longer carries a row of separate practice buttons.
+ for(const gone of [/Exam-style focus/,/Fix mistakes/,/Quick mix/,/Explanation practice/,/Build Understanding/])assert.equal(await desktop.getByRole("link",{name:gone}).count(),0,"Overview should not list "+gone);
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
  await desktop.setViewportSize({width:1280,height:900});
