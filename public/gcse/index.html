@@ -4648,14 +4648,22 @@ function legacyShowHint(){
    the correct option hidden and offers Try again, and the question returns at the end. A question without its own reviewed
    hint (specificHint) uses the general hints it already had. */
 var GENERAL_MCQ_HINT="Before you look at the options, say the answer to yourself in your own words. Then find the option that matches it.";
+/* One button row for choosing questions (stage 1, 19 December 2026): Check, then Hint, Reteach and Show answer, on multiple
+   choice, select-one-of-two, pick, select-multiple, matching, ordering and gap-fill. Number, written and the remaining
+   types still use the Hint and answer fold-out until their hints are written. */
+var GENERAL_ROW_HINT="Before you check, say your answer to yourself in your own words. Then compare it with what you chose.";
+function rowType(q){return q.t==="mcq"||q.t==="two"||q.t==="pick"||q.t==="multi"||(q.t==="match"&&!q.tp)||q.t==="order"||q.t==="cloze";}
+/* A question you can try again must be answered wrongly twice before Show answer is offered; two and pick have no retry. */
+function needsTwoWrong(q){return q.t==="mcq"||q.t==="multi"||(q.t==="match"&&!q.tp)||q.t==="order"||q.t==="cloze";}
+function rowGeneralHint(q){return q.t==="match"||q.t==="order"||q.t==="cloze"?GENERAL_ROW_HINT:GENERAL_MCQ_HINT;}
 function standardHint(q){
  var own=specificHint(q);if(own)return own;
- return L&&L.c&&q.t==="mcq"?(q.hint||GENERAL_MCQ_HINT):"";
+ return L&&L.c&&rowType(q)?(q.hint||rowGeneralHint(q)):"";
 }
-function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:GENERAL_MCQ_HINT];if(q.hint)parts.push(q.hint);return parts;}
+function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:rowGeneralHint(q)];if(q.hint)parts.push(q.hint);return parts;}
 /* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs two wrong attempts. */
 function offerAnswer(cur){
- if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!((cur.wrongs||0)>=2)))return;
+ if(!cur||!cur.hintAt||cur.answerRevealed||(needsTwoWrong(cur.q)&&!((cur.wrongs||0)>=2)))return;
  clearTimeout(window.__hintT);
  window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&!cur.answerRevealed&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},window.__ksNoSupportWait?0:Math.max(0,10000-(Date.now()-cur.hintAt)));
 }
@@ -7547,6 +7555,7 @@ function check(){
   L.qc&&L.queue[L.i+1]===L.qc?"Try a quick check":L.i+1<L.queue.length?"Continue":"See results";
  if(L.rvMode)$("#act").textContent=rvAtEnd()?"Back to where I was":"Next";
  if(L.cur.tryAgain&&q.t==="mcq"&&!L.rvMode){$("#act").textContent="Try again";offerAnswer(L.cur);}
+ else if(L.cur.supportStandard&&needsTwoWrong(q)&&L.cur.lastIncorrect)offerAnswer(L.cur);
  var fbt=$("#fast");if(fbt)fbt.onclick=fastFinish;var bbt=$("#back");if(bbt)bbt.onclick=backFinish;
  $("h2",fb).focus({preventScroll:true});
  var top=fb.getBoundingClientRect().top+window.scrollY-80;
