@@ -61,7 +61,7 @@ try {
         if(await start.isVisible())await start.press('Enter');
         const answer=page.locator('#qf').getByRole('radio',{name:/^G(?:\s|$)/});
         await answer.check();
-        if(checked){try{await page.locator('#qf').getByRole('button',{name:'Check',exact:true}).press('Enter',{timeout:15000});}catch(e){console.error('DIAG probe Check button missing:',JSON.stringify({url:page.url(),qf:(await page.locator('#qf').innerText()).slice(0,400),buttons:await page.locator('#qf').getByRole('button').allInnerTexts(),checked:await answer.isChecked(),iteration:checked}));throw e;}}
+        if(checked) await page.locator('#qf').getByRole('button',{name:'Check',exact:true}).press('Enter');
         const feedback=checked ? await page.locator('#fb').innerText() : null;
         const question=await page.locator('#qf').innerText();
         await page.locator('.learning-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
