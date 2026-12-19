@@ -10,9 +10,9 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Captions** describe only what is visible. The one-line subjects below are descriptions, not identifications; species that are not named were not confirmed. Check the image before relying on a label.
 - **Edits already made in the bank.** Faces of other people are blurred (nos. 3, 54, 56, 71). Nos. 122 and 130 were cropped so that the photographer's reflection and a person walking a dog are not in the picture. Barcodes and meter serial numbers are blurred (nos. 35, 52, 77, 80, 94); the readings are left visible. The reflected photographer in no. 15 is Dr Narajos himself. No. 148 (an ECG print) has the handwritten name and date of birth, the surgery name and the date and time stamp blurred; the trace and the machine measurements are left visible. Check any new image for faces, school names and serial numbers before use, and blur them.
 - **Handling.** Files are WebP, long edge at most 1280 px, with all metadata removed. Names are `own-<number>.webp`; the number is the image's position when the uploads were sorted by original file name, after leaving out two screenshots that were not photographs.
-- **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and nine used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section and worn path through dry grass) are not duplicated here.
+- **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and nine used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section and worn path through dry grass) are not duplicated here.
 
-## Files (148)
+## Files (168)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -164,3 +164,23 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-146.webp` | 960 x 1280 | high-power view of xylem cells with thick red-stained walls among small blue-green cells, some with a dark nucleus |
 | `own-147.webp` | 960 x 1280 | two blood collection tubes with yellow caps lying on brown paper; one has a label with empty name, address, ward and hospital number fields |
 | `own-148.webp` | 1280 x 966 | photograph of a 12-lead ECG print on red grid paper with a rhythm strip and the machine's measurements (name, date of birth, surgery name and date stamp blurred) |
+| `own-149.webp` | 960 x 1280 | close view through a microscope of the front of a pale orange woodlouse-like animal, showing its segmented body plates, jointed legs and a dark eye, on a bright round field |
+| `own-150.webp` | 960 x 1280 | two small pale woodlouse-like animals on rough dark bark, blurred background |
+| `own-151.webp` | 960 x 1280 | low-power view through a microscope of a longitudinal section of plant tissue: a bundle of small orange-brown round cells with a thin wavy outline inside paler vacuolated tissue, a dissecting needle at the right |
+| `own-152.webp` | 960 x 1280 | high-power view of rows of cells in a stained root tip, with dark-blue nuclei and some cells showing chromosomes at different stages of division (the same field as no. 153) |
+| `own-153.webp` | 960 x 1280 | high-power view of rows of cells in a stained root tip, with dark-blue nuclei and some cells showing chromosomes at different stages of division (the same field as no. 152, shifted) |
+| `own-154.webp` | 960 x 1280 | stained smear seen through a microscope: many small orange-red round cells, two larger yellow cells each with an orange-red nucleus, a pale torn fragment above and a dissecting needle at the right |
+| `own-155.webp` | 960 x 1280 | stained section of tissue at the edge of a specimen: large pale polygonal cells with small purple-red nuclei, and a darker layer of smaller purple cells along the curved outer edge, on a yellow background |
+| `own-156.webp` | 960 x 1280 | high-power view of the outer layer of the same purple-stained tissue: cells with granular contents and dark nuclei beside large pale cells |
+| `own-157.webp` | 960 x 1280 | microscope view of a plant section: a row of cells with thick green-stained walls above larger thin-walled cells containing small green chloroplast-like bodies and one red-stained nucleus |
+| `own-158.webp` | 960 x 1280 | microscope view of thin-walled plant cells with small green chloroplast-like bodies lining the cell walls and three red-stained nuclei, a thick green wall at the top (blurred edges) |
+| `own-159.webp` | 960 x 1280 | microscope view of plant cells with thick green-stained walls above thin-walled cells with green bodies at the edge and one red-stained nucleus |
+| `own-160.webp` | 1280 x 960 | drawer of pinned moths in rows, with handwritten labels, some pale yellow-brown and some dark with orange hindwings, one large dark moth with yellow bands at the right |
+| `own-161.webp` | 960 x 1280 | blue water lily flower and bud on long stems among floating lily pads in a glasshouse pool, with a large round leaf behind |
+| `own-162.webp` | 1280 x 853 | glasshouse pool of floating lily pads and giant circular leaves with raised rims, a pot plant and a white lily (cropped to remove visitors) |
+| `own-163.webp` | 1280 x 853 | glasshouse pool with large circular leaves, patterned green and yellow-orange lily pads and white lily flowers on stems (cropped to remove visitors) |
+| `own-164.webp` | 960 x 1280 | close-up of a yellow composite flower head with many narrow yellow petals and short curled styles in the centre, green blurred background |
+| `own-165.webp` | 960 x 1280 | single water drop on a red-edged serrated leaf with a visible network of veins |
+| `own-166.webp` | 1280 x 960 | green leaf with many small yellow-orange spots and a small brown insect near the toothed edge, grey background |
+| `own-167.webp` | 960 x 1280 | light-microscope view of parallel dark bands with two oval stomata, each with a slit between two guard cells, in a pale background |
+| `own-168.webp` | 960 x 1280 | zebra finch perched on a large green banana-like leaf, blurred leaves around it |
