@@ -1932,7 +1932,7 @@ export const gcseHigherVisuals = {
 // The other figures stay above in this file, for the routes that still use them.
 export const gcseLearnSingleFigures = {
   'chromatography': {0: () => grouped(paperPhases)},
-  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(resistanceSelection), 2: () => grouped(clinicalTrials)},
+  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(antibioticTargets), 2: () => grouped(resistanceSelection), 3: () => grouped(clinicalTrials)},
   'electromagnet-switch': {0: () => grouped(coilWithCurrent), 1: () => grouped(reverseCoil), 2: () => grouped(ironCore)},
   'inheritance-cross': {2: () => grouped(naturalSelection)},
   'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)}

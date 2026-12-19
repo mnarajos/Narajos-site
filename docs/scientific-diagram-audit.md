@@ -4229,3 +4229,10 @@ Chromatography, Preventing disease, Inheritance, Electromagnets, Respiration and
 - **Electromagnets:** the coil with its switch; "Reversing an electromagnet"; "Soft iron in an electromagnet" (current on and off). The straight-wire grip-rule figure, the current-strength comparison, the core comparison and the nail photograph are not shown in Learn.
 - **Photosynthesis:** "Inputs and products of photosynthesis" and "Compare two carbon dioxide supplies".
 - **Early worked examples:** Chromatography, Inheritance, Respiration and Photosynthesis each had a worked example before the first question that repeated a later section or taught a different idea. Learn no longer shows them. The Respiration one traced oxygen from the lungs to a muscle with seven figures. The data is kept.
+
+## Preventing transmission and testing medicines: section 2 split (19 Dec 2026)
+
+Section 2 of the Year 10 lesson taught three ideas (painkillers, antibiotics against viruses, resistance) under one question. It is now two sections, so the lesson has four teaching sections.
+- **Match the medicine to the pathogen:** the figure "Why antibiotics do not treat viruses"; question "Which statement about antibiotics is correct?". The teaching text also says that painkillers relieve symptoms but do not kill pathogens, which the final question applies.
+- **Resistance to antibiotics:** the figure "Antibiotic resistance and selection"; the existing question about susceptible and resistant bacteria.
+- **Not shown in Learn:** the "Pain relief and infection" figure. The lesson's final question about a painkiller and a bacterial infection still tests that idea.

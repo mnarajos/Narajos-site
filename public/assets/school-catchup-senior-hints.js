@@ -213,6 +213,7 @@ export const seniorHints = {
   ], retry: "Two things must be true: the feature is passed on, and it helps survival or reproduction."},
   "prevention-and-medicines": {steps: [
     "Malaria is carried by mosquitoes. Which option stops the route?",
+    "Penicillin acts on bacteria. Are measles and colds caused by bacteria or viruses?",
     "Susceptible bacteria die and resistant ones survive. What can the survivors do next?",
     "A comparison group shows what happens without the drug. What does that help you separate?",
     "A painkiller relieves symptoms. Does that show the bacteria have been killed?"
