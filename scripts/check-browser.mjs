@@ -537,8 +537,8 @@ try{
  // Unit overview: step 1 topics, step 2 whole-unit Revise/Challenge links (no competing route tabs).
  assert.equal(await desktop.getByRole("navigation",{name:"Learning routes"}).count(),0);
  assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
- assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
- assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#challenge/f170/unit-revise"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href^="#unit/f170?route="]').count(),0,"Unit page has one Mixed questions button, not Revise and Challenge");
  // The overview no longer carries a row of separate practice buttons.
  for(const gone of [/Exam-style focus/,/Fix mistakes/,/Quick mix/,/Explanation practice/,/Build Understanding/])assert.equal(await desktop.getByRole("link",{name:gone}).count(),0,"Overview should not list "+gone);
  await desktop.setViewportSize({width:320,height:800});
@@ -1224,7 +1224,6 @@ try{
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
- await navPage.locator('.hb-practice-pills a[href="#unit/f171?route=revise"]').click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");

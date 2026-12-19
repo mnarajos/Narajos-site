@@ -660,6 +660,7 @@ function areaRows(unit,a,compact=false){
    out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
     (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
     (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
+    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
     more.extras.map(x=>hubRowIcon(x,title,true)).join('')+'</li>';
    return;
   }
