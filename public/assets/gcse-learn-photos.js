@@ -73,4 +73,12 @@ export const gcseLearnPhotos = {
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
   "b6-variation": {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
     note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
+  "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
+    note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
+  "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
+    note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
+  "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",
+    note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."},
+  "b7-chains2": {after: 2, id: "worn-path-through-dry-grass", title: "A path through dry grass",
+    note: "A bare path runs through tall, dry grass. Conditions change from the path to the long grass on either side."},
 };
