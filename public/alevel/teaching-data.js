@@ -419,6 +419,7 @@ window.ALevelTeachingFamilies = {
         kind: "choice",
         photo: {src: "/assets/catchup-photos/peppered-moth-morphs.webp", width: 500, height: 309, label: "Photograph", alt: "Two peppered moths on a pale, lichen-covered birch trunk: a dark moth above and a pale, speckled moth below. The dark moth contrasts strongly with the pale bark. The speckled pattern of the pale moth is close in colour to the bark.", credit: "Light and dark peppered moths. Martinowsky; Chiswick Chap", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg"], ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]]},
         prompt: "The photograph shows a dark and a pale form of the same moth species on pale birch bark. A bird that hunts by sight searches this trunk. Which moth is it more likely to eat, and which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows a dark and a pale form of the same moth species on pale birch bark. A bird that hunts by sight searches this trunk.", "Which moth is it more likely to eat, and which condition of the Hardy–Weinberg principle does this break?"],
         options: [
           "The dark moth, because it stands out on the pale bark. This breaks the condition that there is no selection",
           "The pale moth, because it is lighter in colour. This breaks the condition that there is no selection",
@@ -427,12 +428,13 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         hints: ["First compare how well each moth matches the bark. Then ask which condition is about some genotypes surviving or reproducing less well than others."],
-        why: "The dark moth contrasts with the pale bark, so a bird hunting by sight finds it more easily. Moths that are eaten are less likely to survive and reproduce, so allele frequencies change. This is selection. Predation does not decide which moths mate with which, so mating can stay random.",
+        why: "The dark moth contrasts with the pale bark, so a bird hunting by sight finds it more easily. Predation is a selection pressure: moths that are eaten are less likely to survive and reproduce, so their alleles are less likely to be passed on and allele frequencies change. This is selection. Predation does not decide which moths mate with which, so mating can stay random.",
       },
       {
         kind: "choice",
         photo: {src: "/assets/catchup-photos/snow-goose-colour-morphs.webp", width: 960, height: 640, label: "Photograph", alt: "Two snow geese feeding side by side on short grass. The one on the left has a dark grey-brown body and a white head. The one on the right is completely white.", credit: "Blue and white colour forms of the snow goose. Hobbyfotowiki", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Snow_goose_(Anser_caerulescens),_white_and_blue_morph.jpg"], ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"]]},
         prompt: "The photograph shows a blue form and a white form of the snow goose. In the wild, snow geese mostly pair with a goose of the same colour as their parents. Which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows a blue form and a white form of the snow goose. In the wild, snow geese mostly pair with a goose of the same colour as their parents.", "Which condition of the Hardy–Weinberg principle does this break?"],
         options: [
           "There is no mutation",
           "There is no selection",
@@ -447,6 +449,7 @@ window.ALevelTeachingFamilies = {
         kind: "choice",
         photo: {src: "/assets/catchup-photos/albino-muskrat.webp", width: 960, height: 640, label: "Photograph", alt: "A completely white muskrat with red eyes stands on ice in the foreground. Behind it a normally coloured, brown muskrat sits with its reflection below it.", credit: "An albino muskrat and a normally coloured muskrat. USFWS Mountain-Prairie (US Fish and Wildlife Service)", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"], ["Public domain", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"]]},
         prompt: "The photograph shows an albino muskrat beside a normally coloured one. An albino has no pigment because of a changed allele. Suppose a new allele like this first appears when a gene changes in one gamete. Which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows an albino muskrat beside a normally coloured one. An albino has no pigment because of a changed allele. Suppose a new allele like this first appears when a gene changes in one gamete.", "Which condition of the Hardy–Weinberg principle does this break?"],
         options: [
           "There is no mutation",
           "Mating is random",
