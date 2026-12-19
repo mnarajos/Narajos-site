@@ -237,7 +237,7 @@ function filter(unit,scope){
  else if(scope==="unit-revise")list=list.filter(function(q){return ["warmup","core","apply"].includes(q.level);});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
- else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
+ else if(scope==="f175-transport"||byId[scope]?.unit===unit||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;

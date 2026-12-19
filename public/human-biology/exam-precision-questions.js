@@ -249,7 +249,7 @@ var additions=[
  misconception:"Vague actions do not earn credit.",
  hintCue:"Choose the answers that say exactly what is done."},
 {id:"xp-f171-compare-range",unit:"f171",area:4,section:"4.2.1",type:"single",level:"apply",
- stem:"A patient\u2019s blood level of the waste substance creatinine (normally removed by the kidneys) was 190\u00a0µmol/L. Another patient\u2019s was 95\u00a0µmol/L. The lab\u2019s reference range is 60\u2013\u2060110\u00a0µmol/L.\n\nWhich answer best justifies which patient is more likely to have reduced kidney function?",
+ stem:"A patient\u2019s blood level of the waste substance creatinine (normally removed by the kidneys) was 190\u00a0µmol/L.\n\nAnother patient\u2019s was 95\u00a0µmol/L.\n\nThe lab\u2019s reference range is 60\u2013\u2060110\u00a0µmol/L.\n\nWhich answer best justifies which patient is more likely to have reduced kidney function?",
  options:["The first patient, because 190\u00a0µmol/L is above the upper limit of 110\u00a0µmol/L, while the second patient\u2019s 95\u00a0µmol/L is within the reference range.","The first patient, because their creatinine is higher than the other patient\u2019s, and higher values are worse.","The first patient has creatinine of 190\u00a0µmol/L, which is exactly twice the 95\u00a0µmol/L of the second patient.","The second patient, because 95\u00a0µmol/L is close to the upper limit of the reference range of 60\u2013\u2060110\u00a0µmol/L."],correct:0,
  model:"Compare each value with the reference range and with each other, using the numbers.",
  explain:"A justification is comparative: it says higher or lower than what, with the values. Describing one patient\u2019s result alone is not a comparison.",

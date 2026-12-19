@@ -20,7 +20,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | D4 | The pull request has Standards applied, Verification (naming QA-01) and Exceptions and limits, each with real content. | Script: `check-guidance-contract.mjs` | [Editing checklist](editing-checklist.md#pr-evidence-format) |
 | D5 | Verification names the checks actually run, the widths actually viewed and what was not tested. | Look | [Editing checklist](editing-checklist.md) |
 | D6 | Nothing merges with a failed or unfinished check. | Look (check results) | Owner instruction; [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
-| D6a | The owner is shown a small sample to review (screenshots for looks, direct links for anything clickable), not the whole list. | Look | [Editing guide §6](editing-guide.md#how-the-owner-reviews-work-owner-decision-18-december-2026) |
+| D6a | The owner is shown a small sample to review (screenshots for looks, an exact direct link to the item itself for anything clickable), not the whole list. | Look | [Editing guide §6](editing-guide.md#how-the-owner-reviews-work-owner-decision-18-december-2026) |
 | D7 | The whole site still passes its page and link check. | Script: `check-site.mjs` | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
 
 ## Science (SCI-01)
