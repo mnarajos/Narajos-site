@@ -128,3 +128,7 @@ Source: a second set of 70 practical-equipment photographs from Mr Meade, suppli
 | `ripple-tank-and-string-waves.webp` (960 x 1292) | ripple tank bar and motor, vibrating string | P6 Waves practical, after "Waves on a string" |
 
 Not used: photographs of circuits and meters without a Learn lesson that shows the whole set-up, hand-drawn graphs and tables, a circuit diagram, an unlabelled prism and glass block, and near-duplicates of the spring photographs. These may suit later Physics lessons or question photos.
+
+## Photograph bank (19 December 2026)
+
+Cleaned copies of Mr Meade's photographs that are not yet used on any page are kept in `public/assets/contributed-photos/bank/`, listed in [meade-photo-bank.md](meade-photo-bank.md) with the rules for using them. Dr Narajos asked on 19 December 2026 that they be committed so any chat can pick from them. Each use still carries the credit "Mr R Meade, with permission" and a licence `meade` registry entry.
