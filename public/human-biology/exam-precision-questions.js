@@ -249,7 +249,7 @@ var additions=[
  misconception:"Vague actions do not earn credit.",
  hintCue:"Choose the answers that say exactly what is done."},
 {id:"xp-f171-compare-range",unit:"f171",area:4,section:"4.2.1",type:"single",level:"apply",
- stem:"A fictional patient's blood creatinine is 190 µmol/L. Another patient's is 95 µmol/L. The laboratory's normal range is 60–110 µmol/L. Which answer best justifies which patient is more likely to have reduced kidney function?",
+ stem:"A fictional patient's blood creatinine (a waste substance removed by the kidneys) is 190 µmol/L. Another patient's is 95 µmol/L. The laboratory's normal range is 60–110 µmol/L. Which answer best justifies which patient is more likely to have reduced kidney function?",
  options:["The first patient, because 190 µmol/L is above the upper limit of 110 µmol/L, while the second patient's 95 µmol/L is within the range.","The first patient, because their creatinine is higher than the other patient's, and higher values are worse.","The first patient has creatinine of 190 µmol/L, which is exactly twice the 95 µmol/L of the second patient.","The second patient, because 95 µmol/L is close to the upper limit of the normal range of 60–110 µmol/L."],correct:0,
  model:"Compare each value with the range and with each other, using the numbers.",
  explain:"A justification is comparative: it says higher or lower than what, with the values. Describing one patient's result alone is not a comparison.",

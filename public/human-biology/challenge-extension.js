@@ -748,10 +748,10 @@ additions.push(...[
     "samAligned": false,
     "type": "diagram",
     "options": [
-      "Goblet cell",
-      "Squamous epithelial cell",
-      "Red blood cell",
-      "Fibroblast"
+      "Goblet cell (a cell that makes mucus)",
+      "Squamous epithelial cell (a thin, flat lining cell)",
+      "Red blood cell (carries oxygen around the body)",
+      "Fibroblast (makes fibres in connective tissue)"
     ],
     "correct": 0,
     "figure": "practice-airway"
@@ -1331,7 +1331,7 @@ additions.push({
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign changes from malignant cells within that specific patch. Which test gives evidence directly relevant to that decision?",
+ stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
  options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
  correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
  explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
