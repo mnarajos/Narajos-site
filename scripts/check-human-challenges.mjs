@@ -297,6 +297,22 @@ assert.deepEqual(paused.queue,mixed.queue,"Leaving an unfinished set must preser
 route("challenge/f170/all");
 const resumed=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(resumed.queue,mixed.queue,"Resume must restore the same shuffled questions");
+// A pre-change saved display order and selected authored index must survive the new sorter.
+const numericLegacy = db.questions.find(q => q.unit === "f170" && q.type === "single" && q.options && c.NarajosOptionOrder.natural(q.options));
+assert(numericLegacy, "Need a real numerical bank question for legacy-answer coverage");
+const legacyState = JSON.parse(JSON.stringify(mixed));
+legacyState.queue = [numericLegacy.id]; legacyState.index = 0; legacyState.phase = "ask";
+const legacyOrder = Array.from(numericLegacy.options, (_, i) => i).reverse();
+legacyState.answers = {[numericLegacy.id]:{optionOrder:legacyOrder, selected:[0]}};
+app.pause();
+data.set("narajos-human-challenge-v2-session", JSON.stringify(legacyState));
+route("challenge/f170/all");
+const legacyRestored = JSON.parse(data.get("narajos-human-challenge-v2-session"));
+assert.deepEqual(legacyRestored.answers[numericLegacy.id].optionOrder, legacyOrder);
+assert.deepEqual(legacyRestored.answers[numericLegacy.id].selected, [0]);
+assert(main.innerHTML.includes('value="0" checked'), "Saved authored choice must remain checked after reload");
+assert(main.innerHTML.includes(numericLegacy.options[0].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")), "Saved option label must still be present");
+
 // Each exam unit should begin safely over many random selections, not only one seed.
 for(const unit of ["f170","f171"]){
  for(let i=0;i<25;i++){

@@ -155,3 +155,8 @@ its changes are retained and do not alter the ordering helper.
 The focused browser check also captured actual GCSE cells and A-level DNA
 replication Revise questions at 320/1280px (`*-live-*.png`), separately from its
 quantity fixtures. These sample unordered alternatives and the retained course UI.
+
+A direct legacy-storage regression additionally restores a real numerical Human
+Biology bank question with a reversed pre-change `optionOrder` and selected authored
+index 0, then verifies both saved fields and the checked original input survive the
+new renderer. This exercises the app's actual restore path, not only the utility.
