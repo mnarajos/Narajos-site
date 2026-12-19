@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {year9} from '../public/assets/school-catchup-year9.js';
+import {openReadFirstQuestions, QUESTION_CARDS} from './read-first-helpers.mjs';
 
 const ids = ['enzymes', 'ionic-conduction', 'molecular-melting'];
 const {server, base} = await servePublic();
@@ -19,7 +20,8 @@ try {
       await page.goto(`${base}/science-catch-up/lesson/?topic=${id}`);
       const lesson = page.locator('.ks3-lesson');
       await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
-      const cards = lesson.locator('[data-catchup-check]:not(details *)');
+      await openReadFirstQuestions(page);
+      const cards = lesson.locator(QUESTION_CARDS);
       assert.equal(await cards.count(), year9[id].steps.length, `${id}: guided checks retained`);
       const practice = lesson.locator('[data-ks3-transfer]');
       assert.equal(await practice.count(), 1);
@@ -59,7 +61,7 @@ try {
       }
       const savedAnswer = await cards.first().locator('[role=radio][aria-checked=true]').innerText();
       await page.reload();
-      assert.equal(await lesson.locator('[data-catchup-check]:not(details *)').first().locator('[role=radio][aria-checked=true]').innerText(), savedAnswer, `${id}: check restored`);
+      assert.equal(await lesson.locator(QUESTION_CARDS).first().locator('[role=radio][aria-checked=true]').innerText(), savedAnswer, `${id}: check restored`);
       assert.equal(await practice.getByLabel('Your answer').inputValue(), draft, `${id}: draft restored`);
       assert.equal(await compare.evaluate(el => el.open), false, `${id}: model remains concealed after reload`);
       await page.locator('.school-breadcrumb').click();

@@ -1,4 +1,4 @@
-/* Years 10 and 11 Learn lessons read first: Read cards, and questions that wait behind one button. */
+/* Years 9 to 11 Learn lessons read first: Read cards, and questions that wait behind one button. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
@@ -31,9 +31,9 @@ try{
   assert.equal(await cards.first().isVisible(),true,'an answered question stays open');
   await page.close();
  }
- // Phase: Years 7 to 9 are unchanged.
- const young=await browser.newPage({viewport:{width:390,height:900}});
- await young.goto(site.base+'/science-catch-up/lesson/?topic=cells&year=9');await young.waitForTimeout(1500);
- assert.equal(await young.locator('.school-open-question').count(),0,'younger lessons keep questions open');
- console.log('Reading first: Read cards and closed questions in Years 10 and 11 at 320, 390 and 1280 px; answered questions stay open; younger lessons unchanged.');
+ // Phase: Year 9 (GCSE) reads first like Years 10 and 11. Years 7 and 8 do not use this journey (their lessons live under KS3), so there is nothing to test there.
+ const y9=await browser.newPage({viewport:{width:390,height:900}});
+ await y9.goto(site.base+'/science-catch-up/lesson/?topic=osmosis&year=9');await y9.waitForTimeout(1500);
+ assert(await y9.locator('.school-reading-first').count()>=1,'Year 9 reads first');
+ console.log('Reading first: Read cards and closed questions in Years 10 and 11 at 320, 390 and 1280 px and in Year 9; answered questions stay open; Years 7 and 8 untouched.');
 }finally{await browser.close();site.server.close();}

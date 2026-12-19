@@ -260,7 +260,7 @@ to reuse a supplementary set.
 
 - **Shared builders.** The dot and cross builder lives in `public/gcse/dotx.js` and `dotx.css`. The course's Skills practice page and the Electronic structure lesson both use it; the lesson's small host is `public/assets/school-catchup-dotx.js`. Change the builder once, in the shared file.
 
-- **Reading first (guidance, not a fixed rule).** In Years 10 and 11 Learn lessons each teaching block is a labelled "Read" card with the same card weight as a question, and a question after a passage (or the opening check of earlier learning) waits behind one button. A step with a figure, photo, worked example or guide keeps its question open beside it. Years 7 to 9 are unchanged until the pilot is reviewed. Lesson authors may depart from this and say why in the lesson's notes.
+- **Reading first (guidance, not a fixed rule).** In Years 9 to 11 (GCSE) Learn lessons each teaching block is a labelled "Read" card with the same card weight as a question, and a question after a passage (or the opening check of earlier learning) waits behind one button. A step with a figure, photo, worked example or guide keeps its question open beside it. Years 7 and 8 keep the lighter layout (owner decision, 19 December 2026: GCSE, which includes Year 9, gets the Year 10 and 11 layout). Lesson authors may depart from this and say why in the lesson's notes.
 
 ### Key idea and key points (decided 16 December 2026)
 

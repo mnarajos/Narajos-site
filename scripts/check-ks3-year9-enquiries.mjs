@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {year9} from '../public/assets/school-catchup-year9.js';
+import {openReadFirstQuestions, QUESTION_CARDS} from './read-first-helpers.mjs';
 
 const ids = ['cell-structures', 'osmosis', 'active-transport', 'mitosis', 'atomic-number', 'periodic-table', 'energy-stores', 'energy-transfer', 'gas-exchange'];
 const {server, base} = await servePublic();
@@ -19,19 +20,20 @@ try {
       const lesson = page.locator('.ks3-lesson');
       if (year9[id].sectioned) {
         // Model layout: the page opens with its title only; the key idea comes with the sections.
-        await lesson.locator('[data-catchup-check]').first().waitFor();
+        await lesson.locator('[data-catchup-check]').first().waitFor({state: 'attached'});
       } else {
         await lesson.getByRole('heading', {name: year9[id].hook, exact: true}).waitFor();
         const intro = lesson.locator('p').filter({hasText: year9[id].idea}).first();
         assert(await intro.isVisible(), `${id}: key idea visible`);
         assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
       }
+      await openReadFirstQuestions(page);
       // Key points (text between ** in the lesson data) show as bold, underlined text, never as asterisks.
       const wanted = year9[id].steps.filter(step => step.teach?.[1].includes('**')).length;
       if (wanted) assert((await lesson.locator('strong.key-point').count()) >= wanted, `${id}: key points shown`);
       assert.equal(await lesson.evaluate(el => el.textContent.includes('**')), false, `${id}: no stray asterisks`);
       assert.equal(await lesson.locator('strong.key-point').first().evaluate(el => getComputedStyle(el).textDecorationLine).catch(() => 'underline'), 'underline', `${id}: key point underlined`);
-      const cards = lesson.locator('[data-catchup-check]:not(details *)');
+      const cards = lesson.locator(QUESTION_CARDS);
       assert.equal(await cards.count(), year9[id].steps.length, `${id}: checks retained`);
       for (const [index, card] of (await cards.all()).entries()) {
         await card.locator('button[data-feedback]:not([data-correct])').first().focus(); await page.keyboard.press('Enter');

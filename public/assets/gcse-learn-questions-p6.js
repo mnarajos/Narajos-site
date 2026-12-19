@@ -185,10 +185,10 @@ export const gcseLearnQuestionsP6 = {
    ["It turns back on itself", "That is reflection."]]
  },
  "p6-hazards": {
-  prior: ["What does ionising radiation do?", "It can damage cells", "Ionising radiation can damage the genes in cells.",
-   ["It makes everything hot", "It damages cells in other ways."],
-   ["It makes things magnetic", "It does not do that."],
-   ["It makes metals shiny", "It does not do that."]],
+  prior: ["If an electron is knocked off an atom, what does the atom become?", "An ion", "An atom that loses an electron has an overall positive charge, so it is an ion.",
+   ["Another atom", "The atom is no longer neutral, so it is not an atom of the same kind."],
+   ["A molecule", "A molecule is two or more atoms joined together."],
+   ["A compound", "A compound has different elements joined together."]],
   parts: [
    ["Which radiation can cause skin cancer?", "Ultraviolet", "Ultraviolet can damage skin and increase the risk of cancer.",
     ["Radio waves", "Radio waves are not ionising."],

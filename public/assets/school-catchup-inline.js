@@ -139,8 +139,8 @@ export function mountInlineJourney(host, model, lesson) {
   if (!host || !model || !lesson?.steps?.length || host.dataset.journeyMounted) return;
   host.dataset.journeyMounted = "true";
   const {id, year, steps, retry, code} = lesson;
-  // Phase: Years 10 and 11 read first and answer second. Younger pupils keep every question open beside its teaching.
-  const readingFirst = Number(year) >= 10;
+  // Phase: Years 9, 10 and 11 (GCSE) read first and answer second. Younger pupils keep every question open beside its teaching.
+  const readingFirst = Number(year) >= 9;
   if (readingFirst) host.classList.add("school-reading-first");
   const progressKey = year + "." + id;
   const state = readCatchup(progressKey);

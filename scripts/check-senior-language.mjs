@@ -13,6 +13,7 @@ import { servePublic } from './browser-test-site.mjs';
 import { year9 } from '../public/assets/school-catchup-year9.js';
 import { gcseCatchup } from '../public/assets/gcse-catchup-data.js';
 import { seniorHints } from '../public/assets/school-catchup-senior-hints.js';
+import {openReadFirstQuestions} from './read-first-helpers.mjs';
 
 const native = new Set(['photosynthesis-limits', 'salt-electrolysis', 'respiration-exercise']);
 const oldControls = /Need a clue|I don’t know — explain it|Pause check|Save and pause|Resume check|Try the extra check|Lesson notes<\/button>|Help \(/;
@@ -33,10 +34,11 @@ try {
     const url = lesson.year === 9 ? `/science-catch-up/lesson/?topic=${id}` : `/science-catch-up/lesson/?topic=${id}&year=${lesson.year}`;
     await page.goto(base + url);
     const model = page.locator('.ks3-lesson');
-    await model.locator('[data-catchup-check]').first().waitFor();
+    await model.locator('[data-catchup-check]').first().waitFor({state: 'attached'});
+    await openReadFirstQuestions(page);
     const report = await model.evaluate((root, selector) => {
       const visible = element => element.getClientRects().length > 0;
-      const checks = [...root.querySelectorAll('[data-catchup-check]')].filter(card => !card.closest('details'));
+      const checks = [...root.querySelectorAll('[data-catchup-check]')].filter(card => !card.closest('details:not(.school-prior-check)'));
       const sign = figure => {
         const copy = figure.cloneNode(true);
         copy.querySelectorAll('button, [role=status], .ks3-model-report, .ks3-model-controls').forEach(node => node.remove());
