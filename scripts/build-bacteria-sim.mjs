@@ -62,7 +62,7 @@ export function assemble(course) {
 export function rawPage(course) {
   const {css, js, body, config: c} = assemble(course);
   return '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'
-    + c.rawTitle + '</title>\n<style>' + css + '</style>\n</head>\n' + body + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n';
+    + c.rawTitle + '</title>\n<style>' + css + '</style>\n</head>\n' + body + '\n<script>\n' + js + '\n</script>\n<script src="/assets/fractions.js" defer></script>\n</body>\n</html>\n';
 }
 
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

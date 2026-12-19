@@ -2994,8 +2994,7 @@ function printSheet(kind){
  if(!items.length){toast("Choose some questions first.");return;}
  const title=heading()+" — "+{questions:"Question sheet",answers:"Answer sheet",both:"Questions + answers"}[kind];
  const sections=(kind!=="answers"?sheetSection(items,false):"")+(kind!=="questions"?sheetSection(items,true):"");
- const doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:820px;margin:25mm auto;color:#17252b}h1{font-size:21px;margin-bottom:16px}ol{padding-left:26px}ol>li{margin:0 0 17px;break-inside:avoid}.note{font-size:13px;color:#45555f;margin:4px 0}.answer{margin-top:5px;font-size:14px}.extension{border-top:1px solid #bbb;margin-top:22px;padding-top:12px}@page{size:A4;margin:18mm}@media print{body{margin:0}.question-sheet+.answer-sheet{break-before:page}}</style></head><body>'+sections+'<script src="/assets/fractions.js" defer></script>
-</body></html>';
+ const doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:820px;margin:25mm auto;color:#17252b}h1{font-size:21px;margin-bottom:16px}ol{padding-left:26px}ol>li{margin:0 0 17px;break-inside:avoid}.note{font-size:13px;color:#45555f;margin:4px 0}.answer{margin-top:5px;font-size:14px}.extension{border-top:1px solid #bbb;margin-top:22px;padding-top:12px}@page{size:A4;margin:18mm}@media print{body{margin:0}.question-sheet+.answer-sheet{break-before:page}}</style></head><body>'+sections+'</body></html>';
  const w=window.open("","_blank");if(!w){toast("Allow pop-ups to print the sheet.");return;}
  w.document.write(doc);w.document.close();w.focus();
  w.setTimeout(()=>{if(!w.closed)w.print();},0);
@@ -3237,6 +3236,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#stage").classLi
 if(!recovered)sugg=generate(); render();
 </script>
 <script src="/teacher/saved-sets.js"></script>
+<script src="/assets/fractions.js" defer></script>
 </body>
 </html>
 
