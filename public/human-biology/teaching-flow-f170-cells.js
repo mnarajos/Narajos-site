@@ -32,13 +32,13 @@
       ["Equal area removes one possible explanation. What is left?"], "Read the sentence about a single thin layer.");
 
     const set1 = [
-      mc("pump-block", "Predict", "A drug blocks the sodium pumps on the blood-facing side of a proximal tubule cell. The brush border is unchanged. What is most likely for glucose uptake from the filtrate?", 0,
-        "It falls, because the gradient supporting uptake is not maintained.",
-        [["It is unchanged, because the brush border still gives area.", "Area alone does not maintain the gradient that some uptake relies on."],
-         ["It rises, because sodium builds up and drives glucose in.", "Without the pumps the gradient that supports uptake is lost."],
-         ["It stops only if the mitochondria are removed as well.", "Blocking the pumps already prevents the gradient being maintained."]],
-        "The pumps use ATP to maintain a sodium gradient, and uptake of some solutes from the filtrate depends on that gradient. Blocking the pumps reduces uptake even with the brush border intact.",
-        ["What do the pumps maintain, and what depends on it?"], "Go back to the table row for the proximal renal tubule."),
+      mc("pump-block", "Predict", "A drug stops the mitochondria in a renal tubule cell releasing energy. The microvilli are unchanged. What is most likely to happen to glucose reabsorption?", 0,
+        "It falls, because active transport no longer has the energy it needs.",
+        [["It is unchanged, because the microvilli still give surface area.", "Surface area alone does not supply energy for active transport."],
+         ["It rises, because the cell has more energy to spare.", "The drug stops energy being released, so there is less energy, not more."],
+         ["It stops only if the microvilli are removed as well.", "Active transport already stops when the energy is lost. The microvilli are not the reason."]],
+        "Reabsorbing glucose uses active transport, which needs energy released by mitochondria. Without that energy, less glucose is reabsorbed even though the microvilli are unchanged.",
+        ["What does active transport need, and which organelle releases it?"], "Go back to the table row for the renal tubule."),
       mc("secretory", "Link", "A cell makes large amounts of protein for export. Which feature would you expect to be well developed?", 3,
         "Extensive rough ER with ribosomes attached.",
         [["Many cilia on its exposed surface.", "Cilia move material along a surface. They are not where proteins are made."],
@@ -56,13 +56,13 @@
     ];
 
     const recap = [
-      mc("limits", "Evaluate", "Tubule cell A has a reduced brush border but normal ATP. Tubule cell B has a full brush border but little ATP. Which statement is best supported?", 2,
-        "Either cell can take up less, for a different reason.",
-        [["Only A is limited, because area controls all uptake.", "B is also limited: without ATP the pumps cannot maintain the gradient."],
-         ["Only B is limited, because ATP controls all uptake.", "A is also limited: less membrane carries fewer transporters."],
-         ["Neither is limited, because each has one useful feature.", "Each has lost one of the two features that uptake depends on."]],
-        "Uptake needs membrane area and an energy supply. A lacks area and B lacks ATP, so both can take up less, for different reasons.",
-        ["What does uptake rely on, and which cell lacks what?"], "Go back to the worked steps on the proximal tubule."),
+      mc("limits", "Evaluate", "Renal tubule cell A has few microvilli but normal energy release. Cell B has many microvilli but its mitochondria release little energy. Which statement is best supported?", 2,
+        "Either cell can reabsorb less, for a different reason.",
+        [["Only A is limited, because surface area controls all reabsorption.", "B is also limited: with little energy, active transport slows."],
+         ["Only B is limited, because energy controls all reabsorption.", "A is also limited: less membrane surface area means less reabsorption."],
+         ["Neither is limited, because each has one useful feature.", "Each has lost one of the two features that reabsorption depends on."]],
+        "Reabsorption needs surface area and a supply of energy. A lacks surface area and B lacks energy, so both can reabsorb less, for different reasons.",
+        ["What does reabsorption rely on, and which cell lacks what?"], "Go back to the worked steps on the renal tubule."),
       mc("not-all", "Evaluate", "A student says every surface feature of a cell exists to increase absorption. Which example shows this is wrong?", 0,
         "Cilia move material along a surface; they do not absorb.",
         [["Microvilli add membrane area for transport.", "Microvilli do increase absorption, so they do not contradict the claim."],
