@@ -22,8 +22,30 @@ for (const dir of readdirSync(root, { withFileTypes: true })) {
     }
   }
 }
+// Worked solutions in the course apps use the marker ⟦numerator|denominator⟧, which assets/fractions.js
+// turns into the same stacked fraction. Check the markers are well formed, that every page that has one
+// loads the script, and that the script's fallback CSS is the same as the .frac rules in site.css.
+const publicDir = new URL('../public/', import.meta.url).pathname;
+let markers = 0;
+const appFiles = ['alevel/index.html', 'gcse/index.html', 'alevel/teaching-data.js'];
+for (const rel of appFiles) {
+  const text = readFileSync(join(publicDir, rel), 'utf8');
+  for (const m of text.matchAll(/⟦([^⟧]*)⟧/g)) {
+    markers++;
+    const parts = m[1].split('|');
+    if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim() || /[<>^]/.test(m[1])) problems.push(`${rel}: malformed fraction marker ⟦${m[1]}⟧`);
+  }
+}
+for (const page of ['alevel/index.html', 'gcse/index.html']) {
+  if (!readFileSync(join(publicDir, page), 'utf8').includes('/assets/fractions.js')) problems.push(`${page}: has fraction markers but does not load /assets/fractions.js`);
+}
+const siteCss = readFileSync(join(publicDir, 'assets/site.css'), 'utf8');
+const script = readFileSync(join(publicDir, 'assets/fractions.js'), 'utf8');
+for (const rule of [...script.matchAll(/'(\.frac[^']*)'/g)].map((m) => m[1])) {
+  if (!siteCss.includes(rule)) problems.push(`fractions.js fallback CSS differs from site.css: ${rule}`);
+}
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`Fractions OK: ${fractions} stacked fractions, none written with ÷ or a bare slash.`);
+console.log(`Fractions OK: ${fractions} stacked fractions on practice pages, ${markers} fraction markers in the apps, none written with ÷ or a bare slash on practice pages.`);
