@@ -162,7 +162,7 @@
     const apply = lesson.apply;
     apply.reteach = "Separate what the single cell can do from what the junctions do. Then say what a weaker spread of excitation means for how many cells contract together.";
 
-    const pre = mc("pre", "", "What do contractile filaments help a muscle cell do?", 2,
+    const pre = mc("pre", "", "What do contractile filaments (protein threads inside the cell) help a muscle cell do?", 2,
       "Help the cell shorten and generate force.",
       [["Store the energy for contraction.", "Energy comes from respiration. The filaments produce movement."],
        ["Carry impulses along the cell membrane.", "Impulses travel along membranes, not along the filaments."],

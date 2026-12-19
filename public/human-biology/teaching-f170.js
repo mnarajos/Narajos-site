@@ -101,7 +101,7 @@ window.KeystoneHumanLessons = {
       prior: ["f170/1.1.2", "Review light microscopy and measurement"],
       explain: [
         "A haemocytometer is a ruled counting chamber of known depth. Under a light microscope, the area counted and the chamber depth give the sampled volume. Apply a consistent boundary rule and account for dilution. Mix the suspension so the small sample is representative. Dilution can make an overcrowded field countable.",
-        "A Coulter counter passes particles suspended in a conducting liquid through a narrow aperture. Each particle blocks some of the electric current for a moment, so a brief change in the electrical signal is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
+        "A Coulter counter passes cells, and any other particles, suspended in a conducting liquid such as a salt solution through a narrow aperture. As each one passes, it briefly blocks some of the electric current, so the electrical impedance (the resistance to the current) rises for a moment and is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
       ],
       table: {caption: "What each method records", head: ["Method", "Readout", "Trade-off"], rows: [
         ["Haemocytometer", "Visible cells in a known volume", "Can inspect cell appearance; slower and dependent on the observer and sampling"],
@@ -499,8 +499,8 @@ window.KeystoneHumanLessons = {
         "Damaged hepatocytes can process less bilirubin. Bilirubin can then accumulate, causing the yellow colour of jaundice.",
         ["What does the healthy liver normally help remove?"]),
       apply: written("A person with cirrhosis produces less albumin and develops ascites, a build-up of fluid in the abdomen. Explain the missing link between reduced albumin production and the fluid build-up.",
-        ["Less albumin means less pull on water, because plasma proteins such as albumin help hold water in the blood.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
-        "Less albumin means less pull on water, so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
+        ["Less albumin reduces plasma oncotic pressure, the pull that plasma proteins such as albumin exert on water to hold it in the blood.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
+        "Less albumin lowers plasma oncotic pressure (the blood's pull on water), so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
         ["What does albumin normally help keep in the circulation?", "Trace what happens to fluid when plasma has less albumin."]),
       practice: "f170-cirrhosis-missing-links"
     },
@@ -798,7 +798,7 @@ window.KeystoneHumanLessons = {
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
       goal: "Use cell shape and connections to explain how three muscle tissues produce movement.",
-      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
+      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments (protein threads inside the cell that slide past each other to shorten it) gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
       compare: {caption: "Three arrangements of contractile cells", head: ["Muscle", "Structure and consequence"], rows: [
         ["Skeletal", "Long, multinucleate striated fibres contain parallel myofibrils. Shortening along the fibres pulls on a tendon."],
         ["Cardiac", "Branched, striated cells meet end to end at joins called intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
@@ -870,7 +870,7 @@ window.KeystoneHumanLessons = {
       explain: ["In the fluid mosaic model, hydrophilic (water-loving) phospholipid heads face water on both sides. Hydrophobic (water-repelling) tails point inwards. Many lipids and proteins move laterally. Small nonpolar molecules (molecules with no charged ends, such as oxygen) can diffuse through the core. Charged particles need a suitable transport protein.",
         "Intrinsic proteins are embedded in the bilayer and some span it. Extrinsic (peripheral) proteins attach at a surface; some on the outer surface act as receptor sites. A receptor must have an accessible binding site of the right shape for its signal. A surface-associated receptor can work with a separate spanning partner to relay a signal; other receptors span the membrane themselves. Binding can change activity inside the cell.",
         "Glycoproteins have carbohydrate chains on the extracellular side. Cell-surface antigens, including HLA proteins, allow immune recognition. Recognition of a donor's different antigens can trigger a response that damages a graft.",
-        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the water-repelling core."],
+        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic (water-repelling) core."],
       illustration: {src:"/human-biology/membrane-section.svg",width:384,height:232,alt:"Membrane cross-section. 1 points to a head at the fluid boundary, 2 to a small molecule among the tails, 3 to a chain on an outward-facing spanning protein and 4 to a protein on the cytoplasmic surface."},
       modelTitle: "Read from the water into the membrane",
       model: ["At 1, polar heads face the fluid. Between the two head layers is the oily core. Cholesterol (2) sits among the tails with its small polar end close to the heads.",
