@@ -14,13 +14,13 @@
     if (shape === 'ci') return `<circle cx="${x}" cy="${y}" r="14" fill="${f}" ${st}/>`;
     return `<path d="M${x} ${y - 17}L${x + 17} ${y}L${x} ${y + 17}L${x - 17} ${y}Z" fill="${f}" ${st}/>`;
   };
-  const pt = (x, y, text) => `<text x="${x}" y="${y}" font-size="12.5" text-anchor="middle" fill="#000">${text}</text>`;
+  const pt = (x, y, text) => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" fill="#000">${text}</text>`;
   const pl = d => `<path d="${d}" stroke="#333" stroke-width="1.6" fill="none"/>`;
-  const pedigreeFig = C.figure('pedigree-cf-fig', 'Pedigree of one family. Generation I: a healthy man I-1 and a healthy woman I-2. Generation II: their daughter II-1, who has cystic fibrosis, and their son II-2, who is healthy. II-2 and his partner, who has no family history of cystic fibrosis, have a child III-1.', '0 0 330 245',
+  const pedigreeFig = C.figure('pedigree-cf-fig', 'Pedigree of one family. Generation I: a healthy man I-1 and a healthy woman I-2. Generation II: their daughter II-1, who has cystic fibrosis, and their son II-2, who is healthy. II-2 and his partner, who has no family history of cystic fibrosis, have a child III-1.', '35 0 300 245',
     pl('M124 40H176') + pl('M150 40V80M100 80H200M100 80V96M200 80V96') + pl('M214 110H256') + pl('M235 110V178')
     + sym('sq', 110, 40) + sym('ci', 190, 40) + sym('ci', 100, 110, true) + sym('sq', 200, 110) + sym('ci', 270, 110) + sym('di', 235, 195)
     + pt(110, 68, 'I-1') + pt(190, 68, 'I-2') + pt(100, 138, 'II-1') + pt(200, 138, 'II-2') + pt(270, 138, 'Partner') + pt(235, 228, 'III-1'),
-    '', '22rem');
+    '', '20rem');
 
   const sets = {
     genterms: {

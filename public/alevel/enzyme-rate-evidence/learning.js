@@ -27,22 +27,22 @@
  const minus=(x,y)=>`<text x="${x}" y="${y+5}" font-size="14" font-weight="600" text-anchor="middle" fill="${atomC}">O<tspan font-size="10" dy="-6">−</tspan></text>`;
  /* carboxylate group on a carbon at (cx,cy); dirs are the offsets of the =O and O⁻ atoms */
  const carbox=(cx,cy,dO,dM)=>dbl(cx,cy,cx+dO[0],cy+dO[1],0,8)+ln(cx,cy,cx+dM[0],cy+dM[1],0,8)+atom(cx+dO[0],cy+dO[1],'O')+minus(cx+dM[0],cy+dM[1]);
- const succMal=C.figure('enz-succ-mal-fig','Skeletal formulae of succinate and malonate. Succinate is a chain of four carbon atoms with a carboxylate group (C with =O and O⁻) at each end and two CH₂ groups between them. Malonate is a chain of three carbon atoms with a carboxylate group at each end and one CH₂ group between them.','0 0 330 130',
+ const succMal=C.figure('enz-succ-mal-fig','Skeletal formulae of succinate and malonate. Succinate is a chain of four carbon atoms with a carboxylate group (C with =O and O⁻) at each end and two CH₂ groups between them. Malonate is a chain of three carbon atoms with a carboxylate group at each end and one CH₂ group between them.','0 0 300 130',
   ln(34,66,56.5,53,0,0)+ln(56.5,53,79,66,0,0)+ln(79,66,101.5,53,0,0)+carbox(34,66,[-22.5,-13],[0,26])+carbox(101.5,53,[0,-26],[22.5,13])
   +`<text x="68" y="118" font-size="14" text-anchor="middle" fill="#000">Succinate</text>`
   +ln(214,66,236.5,53,0,0)+ln(236.5,53,259,66,0,0)+carbox(214,66,[-22.5,-13],[0,26])+carbox(259,66,[22.5,-13],[0,26])
   +`<text x="236" y="118" font-size="14" text-anchor="middle" fill="#000">Malonate</text>`,
-  '',  '24rem');
- const leadFig=C.figure('enz-lead-fig','Diagram of an enzyme molecule with a pocket-shaped active site on its right side. A substrate molecule of matching shape is shown outside the pocket. A lead ion, Pb²⁺, is bound to the surface of the enzyme on the opposite side, far from the active site.','0 0 340 200',
+  '',  '20rem');
+ const leadFig=C.figure('enz-lead-fig','Diagram of an enzyme molecule with a pocket-shaped active site on its right side. A substrate molecule of matching shape is shown outside the pocket. A lead ion, Pb²⁺, is bound to the surface of the enzyme on the opposite side, far from the active site.','0 0 300 200',
   `<path d="M150.1 60.4A62 62 0 1 0 150.1 149.6L132 128Q120 105 132 82Z" fill="#cfe0f0" stroke="${bondC}" stroke-width="2" stroke-linejoin="round"/>`
   +`<path d="M232 84L214 90Q204 105 214 120L232 126Q244 105 232 84Z" fill="#f2d4a8" stroke="#a47a3a" stroke-width="2" stroke-linejoin="round"/>`
-  +`<circle cx="64" cy="58" r="11" fill="#c0553f" stroke="#8c3a29" stroke-width="1.5"/>`
-  +`<text x="64" y="62" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">Pb</text>`
-  +`<path d="M64 47L46 24" stroke="#000" stroke-width="1"/><text x="44" y="18" font-size="13" text-anchor="end" fill="#000">Pb²⁺</text>`
-  +`<path d="M98 164L98 184" stroke="#000" stroke-width="1"/><text x="98" y="197" font-size="13" text-anchor="middle" fill="#000">Enzyme</text>`
-  +`<path d="M126 105L172 64" stroke="#000" stroke-width="1"/><text x="174" y="62" font-size="13" fill="#000">Active site</text>`
-  +`<path d="M228 126L246 160" stroke="#000" stroke-width="1"/><text x="246" y="176" font-size="13" text-anchor="middle" fill="#000">Substrate</text>`,
-  '', '24rem');
+  +`<circle cx="64" cy="58" r="14" fill="#c0553f" stroke="#8c3a29" stroke-width="1.5"/>`
+  +`<text x="64" y="63" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Pb</text>`
+  +`<path d="M64 44L46 24" stroke="#000" stroke-width="1"/><text x="44" y="18" font-size="14" text-anchor="end" fill="#000">Pb²⁺</text>`
+  +`<path d="M98 164L98 184" stroke="#000" stroke-width="1"/><text x="98" y="197" font-size="14" text-anchor="middle" fill="#000">Enzyme</text>`
+  +`<path d="M126 105L172 64" stroke="#000" stroke-width="1"/><text x="174" y="62" font-size="14" fill="#000">Active site</text>`
+  +`<path d="M228 126L246 160" stroke="#000" stroke-width="1"/><text x="246" y="176" font-size="14" text-anchor="middle" fill="#000">Substrate</text>`,
+  '', '20rem');
  const part1={
  'challenge-optimum':{route:'challenge',title:'Read the graph',intro:lactaseTemp,prompt:'At which temperature in the graph was the rate highest?',kind:'choice',choices:[['50','50 °C'],['40','40 °C'],['60','60 °C'],['70','70 °C']],answer:'50',hints:['Find the highest point on the graph.'],correct:'The highest point is at 50 °C. The true optimum could lie between 40 and 60 °C.',retry:'Look for the highest point on the line.',model:'50 °C.'},
  'challenge-denature':{route:'challenge',title:'Explain the fall',intro:lactaseTemp,prompt:'Explain why the rate falls between 50 °C and 70 °C. (3 marks)',kind:'written',hints:['What happens to the bonds holding the tertiary structure?'],criteria:marks(['Hydrogen bonds / ionic bonds (in the tertiary structure) break.','The active site changes shape / the enzyme is denatured.','Lactose no longer fits / fewer enzyme–substrate complexes form.']),model:'Above 50 °C, hydrogen and ionic bonds in the tertiary structure break. The active site changes shape, so the enzyme is denatured and fewer enzyme–substrate complexes form.'},

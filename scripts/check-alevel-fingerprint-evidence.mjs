@@ -82,10 +82,10 @@ try {
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/longest fragment.*shortest/is);
   await pilot.getByRole('link',{name:/Continue: When two candidates fit/}).press('Enter');
-  // The three-locus gel picture replaces the table. Read every band position back to a length and compare it with the SVG title.
+  // The three-locus gel picture (three gels stacked, one per locus) replaces the table. Read every band position back to a length and compare it with the SVG title.
   const gel=pilot.locator('.lesson-challenge-figure svg').first();await gel.waitFor();
   const titleText=await gel.locator('title').textContent();
-  const drawn=await gel.evaluate(svg=>[...svg.querySelectorAll('rect[fill="#2f4a66"]')].map(r=>{const x=+r.getAttribute('x'),y=+r.getAttribute('y')+2.5,panel=Math.floor((x+10)/140),lane=Math.round((x+10-(panel*140+44))/26),top=[180,280,380][panel];return {panel,lane,len:Math.round(top-(y-100)/1.2)};}));
+  const drawn=await gel.evaluate(svg=>[...svg.querySelectorAll('rect[fill="#2f4a66"]')].map(r=>{const x=+r.getAttribute('x'),y=+r.getAttribute('y')+2,panel=Math.floor((y-100)/96),lane=Math.round((x+12-58)/44),top=[180,280,380][panel],oy=[108,204,300][panel];return {panel,lane,len:Math.round(top-(y-oy-8)/0.85)};}));
   const fromTitle={};for(const m of titleText.matchAll(/Locus ([ABC]): known parent (\d+) and (\d+), offspring (\d+) and (\d+), P (\d+) and (\d+), Q (\d+) and (\d+)/g))fromTitle[m[1]]=[[m[2],m[3]],[m[4],m[5]],[m[6],m[7]],[m[8],m[9]]].map(l=>l.map(Number));
   assert.equal(Object.keys(fromTitle).length,3);assert.equal(drawn.length,24);
   ['A','B','C'].forEach((locus,panel)=>fromTitle[locus].forEach((lens,lane)=>assert.deepEqual(drawn.filter(b=>b.panel===panel&&b.lane===lane).map(b=>b.len).sort((a,b)=>a-b),lens,`gel bands at locus ${locus}, lane ${lane}`)));

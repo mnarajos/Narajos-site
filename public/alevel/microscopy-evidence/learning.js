@@ -3,17 +3,18 @@
 'use strict';
 const teaching=`<p>An eyepiece graticule has arbitrary divisions. Calibrate it against a stage micrometer at the objective used: real length ÷ matching graticule divisions gives µm per division. Recalibrate after changing the objective.</p><p>A scale bar resizes with its image. Compare lengths in the same image units, then multiply the ratio by the bar's real length. Enlarging an image cannot recover detail that was not resolved.</p><p>Magnification = size of image ÷ size of real object. Resolution is the minimum distance apart that two objects can be for them to appear as separate items. A smaller value means finer detail can be seen. Electron microscopy can show finer structure, but preparation may introduce artefacts and conventional electron microscopy does not show living cells.</p>`;
 const C=window.ALevelLessonChallenges;
-const gx=d=>20+d*15;
+const gx=d=>12+d*13.6;
 const gTicks=(y,dir)=>Array.from({length:21},(_,d)=>`<path d="M${gx(d)} ${y}V${y+dir*(d%5?5:9)}" stroke="#4d6f8f" stroke-width="1.2"/>`).join('')+`<path d="M${gx(0)} ${y}H${gx(20)}" stroke="#4d6f8f" stroke-width="1.6"/>`;
-const gNums=y=>[0,5,10,15,20].map(d=>`<text x="${gx(d)}" y="${y}" font-size="11" text-anchor="middle" fill="#000">${d}</text>`).join('');
-const calibFig=C.figure('micro-calib-fig','Two diagrams. The first shows an eyepiece graticule numbered 0 to 20 lined up above a stage micrometer scale numbered 0 to 50 micrometres, with the 0 marks together and the 20 mark of the graticule level with the 50 micrometre mark. The second shows a cell above the same graticule, from division 1 to division 19.','0 0 340 214',
- `<text x="20" y="14" font-size="12" fill="#000">Eyepiece graticule, lined up with a stage micrometer</text>`+gNums(30)+gTicks(40,-1)
- +`<path d="M${gx(0)} 52H${gx(20)}" stroke="#8a6d3b" stroke-width="1.6"/>`+[0,10,20,30,40,50].map(v=>`<path d="M${gx(v*0.4)} 52V60" stroke="#8a6d3b" stroke-width="1.2"/><text x="${gx(v*0.4)}" y="73" font-size="11" text-anchor="middle" fill="#000">${v}</text>`).join('')
- +`<text x="20" y="89" font-size="12" fill="#000">Stage micrometer / µm</text>`
- +`<text x="20" y="124" font-size="12" fill="#000">The same graticule, used to measure a cell</text>`
- +`<ellipse cx="${(gx(1)+gx(19))/2}" cy="148" rx="${(gx(19)-gx(1))/2}" ry="15" fill="#e3efdc" stroke="#6b8f5e" stroke-width="1.6"/><circle cx="${(gx(1)+gx(19))/2+18}" cy="148" r="7" fill="#c9d9e8" stroke="#4d6f8f" stroke-width="1.2"/>`
- +gTicks(176,-1)+`<text x="${gx(0)}" y="196" font-size="11" text-anchor="middle" fill="#000">0</text>`+[5,10,15,20].map(d=>`<text x="${gx(d)}" y="196" font-size="11" text-anchor="middle" fill="#000">${d}</text>`).join(''),
- '','24rem');
+const gNums=y=>[0,5,10,15,20].map(d=>`<text x="${gx(d)}" y="${y}" font-size="14" text-anchor="middle" fill="#000">${d}</text>`).join('');
+const calT=(x,y,t)=>`<text x="${x}" y="${y}" font-size="14" fill="#000">${t}</text>`;
+const calibFig=C.figure('micro-calib-fig','Two diagrams. The first shows an eyepiece graticule numbered 0 to 20 lined up above a stage micrometer scale numbered 0 to 50 micrometres, with the 0 marks together and the 20 mark of the graticule level with the 50 micrometre mark. The second shows a cell above the same graticule, from division 1 to division 19.','0 0 300 262',
+ calT(14,16,'Eyepiece graticule, lined up')+calT(14,32,'with a stage micrometer')+gNums(52)+gTicks(66,-1)
+ +`<path d="M${gx(0)} 78H${gx(20)}" stroke="#8a6d3b" stroke-width="1.6"/>`+[0,10,20,30,40,50].map(v=>`<path d="M${gx(v*0.4)} 78V86" stroke="#8a6d3b" stroke-width="1.2"/><text x="${gx(v*0.4)}" y="102" font-size="14" text-anchor="middle" fill="#000">${v}</text>`).join('')
+ +calT(14,124,'Stage micrometer / µm')
+ +calT(14,158,'The same graticule, used to')+calT(14,174,'measure a cell')
+ +`<ellipse cx="${(gx(1)+gx(19))/2}" cy="198" rx="${(gx(19)-gx(1))/2}" ry="15" fill="#e3efdc" stroke="#6b8f5e" stroke-width="1.6"/><circle cx="${(gx(1)+gx(19))/2+16}" cy="198" r="7" fill="#c9d9e8" stroke="#4d6f8f" stroke-width="1.2"/>`
+ +gTicks(232,-1)+gNums(254),
+ '','20rem');
 const calibration=`<p>These measurements are simulated. The first diagram shows the eyepiece graticule and a stage micrometer at objective A. The second shows a cell measured with the same objective and eyepiece.</p>`+calibFig;
 const scale=`<figure class="osm-figure"><svg viewBox="0 0 360 150" role="img" aria-labelledby="micro-scale-title micro-scale-desc" style="display:block;width:100%;height:auto;color:var(--ink,#24323e)"><title id="micro-scale-title">Cell image and scale bar</title><desc id="micro-scale-desc">A simplified cell outline spans 225 image pixels. The scale bar below spans 100 image pixels and represents 12 micrometres. Both are resized together.</desc><rect x="45" y="20" width="225" height="55" rx="27" fill="none" stroke="currentColor" stroke-width="2"/><path d="M45 103h100m-100-5v10m100-10v10" fill="none" stroke="currentColor" stroke-width="3"/><text x="95" y="134" text-anchor="middle" fill="currentColor" font-size="17">12 µm</text></svg><figcaption>Schematic cell image. In the original image, cell length = 225 pixels and bar length = 100 pixels. The bar represents 12 µm. These measurements do not depend on your screen size.</figcaption></figure>`;
 const limits=`<p>Two structures in a cell are 0.08 µm apart. Under the stated imaging conditions, microscope L has a resolution limit of 0.20 µm and microscope E a limit of 0.02 µm. Assume adequate contrast.</p>`;

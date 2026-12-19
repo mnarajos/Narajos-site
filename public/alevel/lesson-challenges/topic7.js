@@ -238,7 +238,7 @@
     x: {label: 'Year', min: 0, max: 10, step: 1}, y: {label: 'Number of animals / thousands', min: 0, max: 90, step: 10},
     series: [
       {name: 'hares', points: [[1, 20], [3, 80], [5, 40], [7, 15], [9, 60]], colour: '#c8553d', labelAt: [3.3, 83]},
-      {name: 'lynx', points: [[1, 10], [3, 15], [5, 45], [7, 20], [9, 10]], colour: '#3b6fb6', dash: true, labelAt: [5.3, 49]}
+      {name: 'lynx', points: [[1, 10], [3, 15], [5, 45], [7, 20], [9, 10]], colour: '#3b6fb6', dash: true, labelAt: [5.6, 51]}
     ]}, 'Simulated data.');
   C.add('a7', 'interact', {
     teaching: '<p>Intraspecific competition is between members of the same species; interspecific competition is between different species. Organisms compete for food, water, light, mineral ions, space and mates. In a simplified predator–prey model, populations may cycle: more prey supports more predators; more predation reduces prey, leaving less food for predators. Predator peaks lag behind prey peaks. Real populations need not cycle regularly.</p>',
