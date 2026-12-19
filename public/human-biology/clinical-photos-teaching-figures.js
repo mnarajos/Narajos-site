@@ -13,6 +13,9 @@
  const photo800 = (file, alt, caption) => ({ src: base + file + '.webp', width: 800, height: 800, compact: true, alt, caption });
  const photo = (file, alt, caption) => ({ src: base + file + '.webp', width: 640, height: 640, compact: true, alt, caption });
  const photos = {
+  kidneyCut: { src: '/assets/own-photos/kidney-cut-open-labelled.webp', width: 830, height: 790, compact: true,
+   alt: 'An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer edge; the red-brown kidney tissue, which contains the cortex and medulla; and the pale renal pelvis in the centre.',
+   caption: 'A kidney cut open lengthways. The nephrons are in the red-brown tissue; urine drains into the pale renal pelvis.' },
   peas: photo800('pea-flowers-purple-white',
    'Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.',
    'Two flower colours in garden peas: two phenotypes of one characteristic.'),
@@ -257,6 +260,7 @@ place('f171/4.2.2', 0, photos.daily);
  place('f171/1.2.1.hiatus', 0, photos.hiatus);
  place('f171/1.3.1.fungi', 0, photos.candida);
  // F170 Tissue cultures and organoids: cultures are kept at a controlled temperature; organoids in a culture plate.
+ place('f170/2.2.1', 1, photos.kidneyCut);
  place('f170/1.2.3', 0, photos.incubator);
  place('f170/1.2.3', 1, photos.organoids);
  place('f171/1.3.1.bacteria', 0, photos.tick);
