@@ -5,10 +5,25 @@
 (function () {
  "use strict";
  const photos = {
+  "root-tip-mitosis": {
+   dir: "own-photos", file: "root-tip-cells-mitosis-stages", width: 960, height: 1280, own: true,
+   alt: "A high-power microscope view of rows of cells in a stained root tip. Each cell has a dark-blue nucleus, and a few cells show dark chromosomes at different stages of mitosis instead of a round nucleus.",
+   caption: "A stained root tip squash. Cells with a round nucleus are not dividing; cells with visible chromosomes are in mitosis."
+  },
+  "stomata-guard-cells": {
+   dir: "own-photos", file: "stomata-guard-cells-light-microscope", width: 960, height: 1280, own: true,
+   alt: "A light-microscope view of a leaf surface with parallel dark bands. Two oval stomata can be seen, each a slit between two guard cells.",
+   caption: "Two stomata on a leaf surface. Each is a pore between two guard cells."
+  },
   "kidney-cut": {
    dir: "own-photos", file: "kidney-cut-open-labelled", width: 830, height: 790, own: true,
    alt: "An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.",
    caption: "A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis."
+  },
+   "lateral-flow": {
+   dir: "own-photos", file: "lateral-flow-test-control-line-only", width: 960, height: 1280, own: true,
+   alt: "A white plastic rapid test cassette lying on a wooden surface. Near the top is a small window with a single dark line beside the letter C. The space beside the letter T is empty. At the bottom is a round well marked S.",
+   caption: "A lateral flow test, like a pregnancy test, uses antibodies to detect a target molecule. The control line (C) shows that the test worked. There is no line at T, so the target was not detected."
   },
   "streak-plate": {
    file: "streak-plate-aseptic", width: 800, height: 800,
@@ -41,7 +56,10 @@
  };
  const placements = {
   "a4/aseptic/0": ["streak-plate"],
+  "a2/hiv/2": ["lateral-flow"],
   "a6/kidney/0": ["kidney-cut"],
+  "a2/mitindex/1": ["root-tip-mitosis"],
+  "a3/leafgas/0": ["stomata-guard-cells"],
   "a2/vaccines/0": ["vaccination-injection", "oral-polio"],
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],

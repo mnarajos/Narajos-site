@@ -20,7 +20,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | D4 | The pull request has Standards applied, Verification (naming QA-01) and Exceptions and limits, each with real content. | Script: `check-guidance-contract.mjs` | [Editing checklist](editing-checklist.md#pr-evidence-format) |
 | D5 | Verification names the checks actually run, the widths actually viewed and what was not tested. | Look | [Editing checklist](editing-checklist.md) |
 | D6 | Nothing merges with a failed or unfinished check. | Look (check results) | Owner instruction; [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
-| D6a | The owner is shown a small sample to review (screenshots for looks, direct links for anything clickable), not the whole list. | Look | [Editing guide §6](editing-guide.md#how-the-owner-reviews-work-owner-decision-18-december-2026) |
+| D6a | The owner is shown a small sample to review (screenshots for looks, an exact direct link to the item itself for anything clickable), not the whole list. | Look | [Editing guide §6](editing-guide.md#how-the-owner-reviews-work-owner-decision-18-december-2026) |
 | D7 | The whole site still passes its page and link check. | Script: `check-site.mjs` | [Editing guide §6](editing-guide.md#6-efficient-editing-and-handover) |
 
 ## Science (SCI-01)
@@ -84,6 +84,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | U13 | Every control works by keyboard, shows a visible focus outline and is at least 44 px to touch. | Script (representative pages and touch journeys): `check-visual.mjs`; Look | [Visual conventions](visual-conventions.md) |
 | U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Look (the Key Stage 3 script checks labels and layout, not sentence length) | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
 | U15 | The key idea is one line beginning "Key idea:", and bold underlined key points are used only a few times a lesson. | Look | [Learning and UI: key idea and key points](learning-and-ui-standards.md#key-idea-and-key-points-decided-16-december-2026) |
+| U16 | A number and its unit never split across two lines. The shared script does this on every page, so write an ordinary space and add any new unit to its list. | Script: `check-site.mjs` (script on every page); `check-units-together.mjs` (values joined, content added later, narrow widths, two real questions) | [Visual conventions: numbers and units](visual-conventions.md#numbers-and-units) |
 
 ## Navigation and saved work (NAV-01)
 

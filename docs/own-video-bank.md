@@ -10,9 +10,9 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 - **Captions** describe only what is visible. Species not named were not confirmed.
 - **Edits already made.** All clips are silent (no audio track), H.264 MP4, original frame size, with all metadata removed. Faces are blurred in `own-flammable-gas-bubbles-demo.mp4` (two people in a laboratory; tell Dr Narajos if either agreed to appear and the blur can be removed). The man in the Slinky clip agreed to appear and is not blurred. The pudding clip shows hands and torsos only. Four clips were trimmed to remove unusable parts: the deer herd (last 3 s were empty trees), the pudding (static end), the goldfinch clip (bird left the frame) and the hermit crab enclosure (exposure goes black). No other clip was cropped or changed.
 - **Posters.** Each clip has a poster frame, `own-<name>-poster.webp`, taken 30 percent of the way through the clip.
-- **Size.** About 57 MB in total.
+- **Size.** About 70 MB in total (with posters).
 
-## Files (36)
+## Files (43)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -52,7 +52,13 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-slinky-drop.mp4` | 720 x 1280 | 8.7 s | man on a balcony dropping a Slinky down the wall (he agreed to appear; not blurred) |
 | `own-thermal-imaging-camera.mp4` | 720 x 1280 | 5.6 s | screen showing two people as a thermal image in heat colours |
 | `own-microscope-small-organisms-moving-by-needle.mp4` | 1080 x 1920 | 54.4 s | microscope field with a dissecting needle and small pale, elongated objects drifting across; no people |
-
+| `own-white-rhino-under-trees.mp4` | 960 x 540 | 15.1 s | a rhinoceros standing in tree shade on grass, a second dark animal behind, trees and a distant fence (captive park; no place) |
+| `own-cartesian-diver-bottle.mp4` | 720 x 1280 | 11.8 s | a hand squeezes a large clear plastic bottle of water; a small red sauce sachet inside sinks when squeezed and rises when released (a Cartesian diver; hand only) |
+| `own-drone-hovering-and-descending.mp4` | 720 x 1280 | 4.1 s | a drone hovering in the sky above a person seen from behind who raises both hands towards it, in a field at dusk (trimmed so no face is visible) |
+| `own-drone-hovering-over-field.mp4` | 720 x 736 | 3.6 s | a drone hovering over a grass field at dusk (cropped to remove the person on the left) |
+| `own-pony-grazing-by-hedge.mp4` | 720 x 1280 | 9.8 s | a brown pony with a dark mane grazing grass beside a bramble hedge, woodland behind |
+| `own-mosquito-larvae-at-water-surface.mp4` | 720 x 1280 | 15.1 s | many small, thin, elongated larvae hanging at the surface of dark water in a container, some wriggling; probably mosquito larvae, not confirmed |
+| `own-chicks-under-heat-lamp.mp4` | 960 x 540 | 7.2 s | young chicks on wood shavings under a heat lamp in a blue-walled enclosure, with a feeder |
 
 ## Clips placed on lessons
 

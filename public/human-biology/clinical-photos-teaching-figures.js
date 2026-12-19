@@ -16,6 +16,9 @@
   kidneyCut: { src: '/assets/own-photos/kidney-cut-open-labelled.webp', width: 830, height: 790, compact: true,
    alt: 'An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.',
    caption: 'A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis.' },
+  earThermometer: { src: '/assets/own-photos/ear-thermometer-reading.webp', width: 720, height: 960, compact: true,
+   alt: 'A hand holds a white and silver digital ear thermometer. Its screen shows a reading of 37.9 degrees Celsius, with age-range symbols below it.',
+   caption: 'An ear thermometer. It measures the heat given off by the eardrum, which is close to core temperature.' },
   peas: photo800('pea-flowers-purple-white',
    'Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.',
    'Two flower colours in garden peas: two phenotypes of one characteristic.'),
@@ -261,6 +264,7 @@ place('f171/4.2.2', 0, photos.daily);
  place('f171/1.3.1.fungi', 0, photos.candida);
  // F170 Tissue cultures and organoids: cultures are kept at a controlled temperature; organoids in a culture plate.
  place('f170/2.2.1', 1, photos.kidneyCut);
+ place('f170/3.1.2.temperature', 0, photos.earThermometer, 'cold');
  place('f170/1.2.3', 0, photos.incubator);
  place('f170/1.2.3', 1, photos.organoids);
  place('f171/1.3.1.bacteria', 0, photos.tick);

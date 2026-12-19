@@ -31,7 +31,7 @@ export const gcseLearnTextB7 = {
  "b7-adapt": {
   idea: "An adaptation is a feature that helps an organism to survive in its habitat. Adaptations can be structural, behavioural or functional.",
   parts: [
-   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The photo below shows structural adaptations in the feet of two water birds."],
+   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place or animals resting in the shade to avoid overheating. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The first photo below shows structural adaptations in the feet of two water birds. The second photo shows sheep resting in the shade, which is a behavioural adaptation."],
    ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions."],
    ["Why adaptations matter", "Organisms with adaptations that suit their habitat are more likely to survive and reproduce. Over many generations, the species becomes better adapted."]
   ],
