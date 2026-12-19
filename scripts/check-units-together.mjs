@@ -49,6 +49,18 @@ try{
  });
  assert.equal(joined.skipped,0,'Text areas, code, opted-out blocks and SVG text must be left alone');
 
+ // 1b. Inside a flex row (answer options are laid out that way) the sentence must lay out exactly as it does without the
+ // script: loose text next to the joined span would become separate items, with the row's gap and a lost space.
+ const flex=await page.evaluate(async()=>{
+  const make=off=>{const l=document.createElement('label');l.style.cssText='display:inline-flex;gap:12px;font:17px sans-serif';if(off)l.setAttribute('data-units-together','off');l.textContent='It stays at 5 cm³ per minute.';document.body.append(l);return l;};
+  const treated=make(false),control=make(true);
+  await new Promise(done=>setTimeout(done,150));
+  return {treated:treated.getBoundingClientRect().width,control:control.getBoundingClientRect().width,spans:treated.querySelectorAll('span.units-together').length,items:treated.childNodes.length};
+ });
+ assert.equal(flex.spans,1,'The pair in a flex row is joined');
+ assert.equal(flex.items,1,'The text in a flex row stays one item');
+ assert(Math.abs(flex.treated-flex.control)<0.5,'A flex row must lay out the same with and without the script ('+flex.treated+' against '+flex.control+')');
+
  // 2. Content added after load (lessons, questions and feedback are drawn by script) and text changed in place.
  const later=await page.evaluate(async()=>{
   const box=document.createElement('div');document.body.append(box);

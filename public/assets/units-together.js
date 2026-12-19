@@ -10,7 +10,7 @@
 (function(){
 "use strict";
 if(typeof document==="undefined"||window.NarajosUnitsTogether)return;
-var CLASS="units-together",
+var CLASS="units-together",HOST="units-together-host",
  // Units a value is joined to. Built from small parts so that compound units ("m/s²", "kJ/mol", "mol dm⁻³",
  // "µL g⁻¹ min⁻¹") and spelled-out units ("24 centimetres", "0 degrees Celsius") are joined whole.
  pattern=buildPattern(),
@@ -57,20 +57,23 @@ function wrapText(node){
  var text=node.nodeValue;
  if(!text||text.length<3||skipped(node))return;
  pattern.lastIndex=0;
- var found=null,m,last=0,frag=null;
+ var found=null,m,last=0,host=null;
  while((m=pattern.exec(text))){
   var start=m.index+m[1].length,end=start+m[2].length;
-  if(!frag)frag=document.createDocumentFragment();
-  if(start>last)frag.appendChild(document.createTextNode(text.slice(last,start)));
+  // The whole text node is replaced by one host span that holds the text and the joined pairs. Inside a flex or grid
+  // box (an answer option laid out as a row, say) each loose text run becomes its own item, with the gap between
+  // items and its trailing space trimmed; one host keeps the original single item, so the layout does not change.
+  if(!host){host=document.createElement("span");host.className=HOST;}
+  if(start>last)host.appendChild(document.createTextNode(text.slice(last,start)));
   var span=document.createElement("span");
   span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=m[2];
-  frag.appendChild(span);
+  host.appendChild(span);
   last=end;found=true;
   pattern.lastIndex=end;
  }
  if(!found)return;
- if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
- node.parentNode.replaceChild(frag,node);
+ if(last<text.length)host.appendChild(document.createTextNode(text.slice(last)));
+ node.parentNode.replaceChild(host,node);
 }
 function walk(root){
  if(!root||!root.parentNode&&root!==document.body)return;
