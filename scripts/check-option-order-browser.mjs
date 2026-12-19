@@ -30,11 +30,11 @@ try {
    const accessible=await page.locator('#order-fixture').ariaSnapshot();
    assert(accessible.includes('radio')&&accessible.includes('500'));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await page.screenshot({path:`docs/reviews/mcq-presentation/${course}-${width}.png`});
+   await page.screenshot({animations:"disabled",path:`docs/reviews/mcq-presentation/${course}-${width}.png`});
    await page.goto(base+'/'+course+'/#lesson-'+(course==='gcse'?'b1-cells':'a1-replication'));
    await page.locator('#qf input[type=radio]').first().waitFor();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await page.screenshot({path:`docs/reviews/mcq-presentation/${course}-live-${width}.png`});
+   await page.screenshot({animations:"disabled",path:`docs/reviews/mcq-presentation/${course}-live-${width}.png`});
   }
   await page.goto(base+'/human-biology/');
   assert.equal(await page.evaluate(()=>typeof NarajosOptionOrder.natural),'function');

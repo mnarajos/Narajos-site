@@ -151,3 +151,7 @@ All 12 A-level required-practical routes passed at 320/1200px, including theory
 round trips, supported/independent feedback and progress isolation. The final
 main refresh brought in #1125 (`25551595`), confined to practical figures/captions;
 its changes are retained and do not alter the ordering helper.
+
+The focused browser check also captured actual GCSE cells and A-level DNA
+replication Revise questions at 320/1280px (`*-live-*.png`), separately from its
+quantity fixtures. These sample unordered alternatives and the retained course UI.
