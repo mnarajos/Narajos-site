@@ -116,7 +116,7 @@ export const schoolTakeHome = {
  "reflex-response": [
   "A reflex is a rapid automatic response: stimulus → receptor → neurones carrying impulses through the CNS → effector (such as a muscle) → response.",
   "A sensory neurone carries impulses to the central nervous system, a relay neurone passes them on inside it, and a motor neurone carries them to an effector.",
-  "A withdrawal reflex is automatic and rapid and can be coordinated in the spinal cord without a conscious decision; at a synapse, a chemical carries the signal across a small gap.",
+  "A withdrawal reflex is automatic and rapid and can be coordinated in the spinal cord without a conscious decision; at a synapse, a chemical (a neurotransmitter) carries the signal across a small gap.",
   "In the ruler-drop test, a longer distance fallen means a longer reaction time, if the starting set-up is the same."
  ],
  "electromagnetic-spectrum": [

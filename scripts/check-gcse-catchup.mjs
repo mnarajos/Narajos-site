@@ -126,9 +126,9 @@ export async function checkGCSECatchup(browser, base) {
           const pathway = scope.locator('svg[aria-label*="flow diagram shows a receptor"]');
           assert.equal(await pathway.count(), 1, "reflex stages must show the receptor-to-muscle pathway");
           assert.match(await pathway.textContent(), /Receptor in skin.*Sensory neurone.*Relay neurone in spinal cord.*Motor neurone.*Muscle contracts/s);
-          const synapse = scope.locator('svg[aria-label*="transmitter molecules diffuse across the gap"]');
+          const synapse = scope.locator('svg[aria-label*="neurotransmitters, which diffuse across the synapse"]');
           assert.equal(await synapse.count(), 1, "synapse must appear with its own explanation");
-          if (index === 1) assert.match(await synapse.textContent(), /Vesicle.*Receptor.*Transmitter.*Synaptic gap/s);
+          if (index === 1) assert.match(await synapse.textContent(), /Synapse.*Electrical.*New.*Neurotransmitters.*Receptors/s);
         }
         for (const svg of await notes.locator("svg[role=img]").all()) {
           assert((await svg.getAttribute("aria-label"))?.trim(), `${id} step ${index + 1}: missing diagram description`);
