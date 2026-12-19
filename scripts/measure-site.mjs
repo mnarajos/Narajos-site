@@ -9,7 +9,7 @@ const routes = [
   ["/gcse/", 'input[type="search"]', 'input[type="search"]', null],
   ["/alevel/", 'input[type="search"]', 'input[type="search"]', null],
   ["/human-biology/", ".k-home-unit", ".k-home-unit", "main h1"],
-  ["/teacher/", "#lesson option", "#newset", "#qlist .q"]
+  ["/teacher/", "#lesson option", "button:text-is(\"Do Now\")", "#newset"]
 ];
 const device = [
   { label: "desktop", width: 1280, height: 850, cpu: 1, bandwidth: 1000000, latency: 25 },

@@ -169,6 +169,8 @@ try {
   await fits();
 
   await open("/teacher/");
+  // Quizzes are topic-first: the year, topic and activity controls belong to the Do Now setup.
+  await page.getByRole("button", { name: "Do Now", exact: true }).click();
   await page.getByRole("button", { name: "Year 9", exact: true }).click();
   const topic = page.locator("#lesson");
   await topic.selectOption({ index: 2 });
