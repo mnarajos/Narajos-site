@@ -4219,3 +4219,13 @@ The vessel, valve, coronary, xylem, phloem, alveolus, oviduct, sperm-route and g
 **Not covered.** This pass did not reach every figure. Remaining candidates include the cross-section vessel figures, the heart-chambers figures and KS3 figures.
 
 **Checks.** Rendered in Chromium and inspected. `check-figures-fit-phone` and the figure, diagram-clarity and description checks are listed in the pull request.
+
+## One figure per section in five GCSE lessons (19 Dec 2026)
+
+Chromatography, Preventing disease, Inheritance, Electromagnets, Respiration and Photosynthesis no longer stack several figures in one section of Learn. Each section keeps the figure its question depends on.
+- **Chromatography:** "Paper and solvent during chromatography" (spots moving different distances). The phase-distribution diagram and the black ink photograph are not shown in Learn.
+- **Preventing disease:** "Interrupting infection routes"; "Antibiotic resistance and selection"; "Clinical trials progress in stages".
+- **Inheritance:** the Punnett square stays in the second section. "Variation and natural selection" (dark symbols becoming more common) is the only figure in the third.
+- **Electromagnets:** the coil with its switch; "Reversing an electromagnet"; "Soft iron in an electromagnet" (current on and off). The straight-wire grip-rule figure, the current-strength comparison, the core comparison and the nail photograph are not shown in Learn.
+- **Photosynthesis:** "Inputs and products of photosynthesis" and "Compare two carbon dioxide supplies".
+- **Early worked examples:** Chromatography, Inheritance, Respiration and Photosynthesis each had a worked example before the first question that repeated a later section or taught a different idea. Learn no longer shows them. The Respiration one traced oxygen from the lungs to a muscle with seven figures. The data is kept.

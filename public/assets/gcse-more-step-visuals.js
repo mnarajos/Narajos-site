@@ -1928,6 +1928,15 @@ export const gcseHigherVisuals = {
   'national-grid': transformerComparison,
   'electrode-evidence': halfEquations
 };
+// Model-layout lessons show one figure per section: the figure that the section's question depends on.
+// The other figures stay above in this file, for the routes that still use them.
+export const gcseLearnSingleFigures = {
+  'chromatography': {0: () => grouped(paperPhases)},
+  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(resistanceSelection), 2: () => grouped(clinicalTrials)},
+  'electromagnet-switch': {0: () => grouped(coilWithCurrent), 1: () => grouped(reverseCoil), 2: () => grouped(ironCore)},
+  'inheritance-cross': {2: () => grouped(naturalSelection)},
+  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)}
+};
 export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
   'wave-motion': {1:waveMeasures,2:waveCompare},
