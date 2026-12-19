@@ -154,6 +154,8 @@ jobs:
         run: node scripts/check-alevel-hiv-evidence.mjs
       - name: Test data-driven lesson Challenges
         run: node scripts/check-alevel-lesson-challenges.mjs
+      - name: Check Challenge figure text is legible on a phone
+        run: node scripts/check-alevel-challenge-figure-text.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision

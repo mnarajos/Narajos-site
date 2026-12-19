@@ -14,8 +14,8 @@
   const lightFig = id => C.graph(id, 'Graph of rate of photosynthesis against light intensity at two carbon dioxide concentrations. Both lines rise together from 4 cm³ per hour at intensity 1 to 8 at intensity 2. At 0.04% CO₂ the rate reaches 12 at intensity 4 and stays at 12. At 0.10% CO₂ the rate rises to 16 at intensity 4 and 22 at intensity 6, then stays at 22.', {
     x: {label: 'Light intensity / arbitrary units', min: 0, max: 8, step: 1}, y: {label: 'Oxygen released / cm³ per hour', min: 0, max: 24, step: 4},
     series: [
-      {name: '0.10% CO₂', points: [[1, 4], [2, 8], [4, 16], [6, 22], [8, 22]], colour: '#3b6fb6', labelAt: [7.9, 20.2], anchor: 'end'},
-      {name: '0.04% CO₂', points: [[1, 4], [2, 8], [4, 12], [6, 12], [8, 12]], colour: '#c8553d', labelAt: [7.9, 10.2], anchor: 'end'}
+      {name: '0.10% CO₂', points: [[1, 4], [2, 8], [4, 16], [6, 22], [8, 22]], colour: '#3b6fb6', labelAt: [7.9, 22.8], anchor: 'end'},
+      {name: '0.04% CO₂', points: [[1, 4], [2, 8], [4, 12], [6, 12], [8, 12]], colour: '#c8553d', labelAt: [7.9, 12.9], anchor: 'end'}
     ]}, 'Simulated data.');
   C.add('a5', 'limiting', {
     teaching: '<p>The rate of photosynthesis is limited by the factor in shortest supply: light intensity, carbon dioxide concentration or temperature. While a line on a graph is rising, the factor on the x-axis is limiting; where it levels off, another factor is limiting. Growers add light, carbon dioxide or heat in glasshouses to raise yield, but only if the extra yield is worth the cost.</p>',

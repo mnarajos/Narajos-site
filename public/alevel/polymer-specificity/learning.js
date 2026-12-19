@@ -23,7 +23,7 @@
       const a = -Math.PI / 2 + i * 2 * Math.PI / u.sides;
       pts.push((x + R * Math.cos(a)).toFixed(1) + ',' + (y + R * Math.sin(a)).toFixed(1));
     }
-    return `<polygon points="${pts.join(' ')}" fill="${u.fill}" stroke="${u.stroke}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="${type === 'Ga' ? 11 : 13}" font-weight="700" fill="#1d1d1d">${type}</text>`;
+    return `<polygon points="${pts.join(' ')}" fill="${u.fill}" stroke="${u.stroke}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1d">${type}</text>`;
   }
   function molecule(nodes, edges) {
     const bonds = edges.map(([a, b]) => `<line x1="${nodes[a][1]}" y1="${nodes[a][2]}" x2="${nodes[b][1]}" y2="${nodes[b][2]}" stroke="#6b6b6b" stroke-width="2.5"/>`).join('');
@@ -54,19 +54,20 @@
     'Raffinose: galactose, glucose and fructose joined in a row by two glycosidic bonds. Stachyose: galactose, galactose, glucose and fructose joined in a row by three glycosidic bonds.');
 
   // Learn (polysaccharides): unbranched and branched glucose polymers.
-  const yNodes = row(['G', 'G', 'G', 'G', 'G'], 150, 110, 38).concat(row(['G', 'G', 'G'], 226, 158, 38));
-  const figBranch = figure('Two polysaccharides made of glucose. Each shape is one glucose unit. Molecule Y is branched.', 380, ['G'], 180,
-    title('Molecule X', 12, 38) + title('Molecule Y', 12, 114) + '<g transform="translate(-35 0)">' + molecule(row(['G', 'G', 'G', 'G', 'G', 'G', 'G'], 150, 34, 38), chainEdges(7)) +
-    molecule(yNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [6, 7]]) +
-    label('branch point', 255, 80, 226, 95) + label('chain end', 345, 114, 317, 110) + '</g>',
+  // Drawn on a 300-unit canvas so the 14-unit labels are 14 px or more on a phone.
+  const yNodes = row(['G', 'G', 'G', 'G', 'G'], 112, 146, 40).concat(row(['G', 'G', 'G'], 192, 194, 40));
+  const figBranch = figure('Two polysaccharides made of glucose. Each shape is one glucose unit. Molecule Y is branched.', 300, ['G'], 222,
+    title('Molecule X', 12, 20) + molecule(row(['G', 'G', 'G', 'G', 'G', 'G', 'G'], 22, 50, 40), chainEdges(7)) +
+    title('Molecule Y', 12, 104) + molecule(yNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [6, 7]]) +
+    label('branch point', 106, 190, 180, 154, 'end') + label('chain end', 292, 116, 274, 132, 'end'),
     'Molecule X: seven glucose units in one unbranched chain, with two chain ends. Molecule Y: a chain of five glucose units with a branch of three glucose units joined to the middle unit, so it has three chain ends.');
 
   // Challenge (polysaccharides): inulin and agavins.
-  const agNodes = [['F', 70, 130], ['F', 114, 130], ['F', 158, 130], ['F', 202, 130], ['F', 246, 130], ['F', 290, 130],
-    ['F', 158, 172], ['F', 202, 172], ['F', 246, 172], ['F', 290, 172], ['F', 246, 88], ['F', 290, 88]];
-  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 375, ['G', 'F'], 192,
-    title('Inulin', 12, 18) + molecule([['G', 70, 40]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 114, 40)), chainEdges(7)) + '<text x="352" y="45" font-size="16" fill="#000">…</text>' +
-    title('Agavin', 12, 74) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
+  const agNodes = [['F', 24, 174], ['F', 64, 174], ['F', 104, 174], ['F', 144, 174], ['F', 184, 174], ['F', 224, 174],
+    ['F', 104, 216], ['F', 144, 216], ['F', 184, 216], ['F', 224, 216], ['F', 184, 132], ['F', 224, 132]];
+  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 300, ['G', 'F'], 240,
+    title('Inulin', 12, 20) + molecule([['G', 24, 50]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 64, 50, 40)), chainEdges(7)) + '<text x="284" y="56" font-size="16" fill="#000">…</text>' +
+    title('Agavin', 12, 98) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
     '',
     'Inulin: one glucose unit followed by a long single chain of fructose units. Agavin: fructose units arranged as a main chain with two side chains joined to it part-way along.');
 
@@ -77,9 +78,9 @@
     'Sucrose: glucose joined to fructose by one glycosidic bond. Lactose: galactose joined to glucose by one glycosidic bond.');
 
   // Challenge (enzymes): sucrose and the end of an inulin chain.
-  const figInvertase = figure('Sucrose and part of an inulin molecule. In both, a fructose unit at the end of the molecule is joined to the next unit by a glycosidic bond.', 370, ['G', 'F'], 164,
-    title('Sucrose', 12, 44) + molecule(row(['G', 'F'], 120, 40), [[0, 1]]) + label('fructose unit at the end', 205, 30, 178, 36) +
-    title('Inulin', 12, 114) + molecule([['G', 120, 110]].concat(row(['F', 'F', 'F', 'F'], 164, 110)), chainEdges(5)) + label('fructose unit at the end', 290, 156, 296, 122, 'end'),
+  const figInvertase = figure('Sucrose and part of an inulin molecule. In both, a fructose unit at the end of the molecule is joined to the next unit by a glycosidic bond.', 300, ['G', 'F'], 200,
+    title('Sucrose', 12, 20) + molecule(row(['G', 'F'], 30, 54), [[0, 1]]) + label('fructose unit at the end', 108, 46, 88, 50) +
+    title('Inulin', 12, 104) + molecule([['G', 30, 138]].concat(row(['F', 'F', 'F', 'F'], 74, 138)), chainEdges(5)) + label('fructose unit at the end', 206, 194, 206, 153, 'middle'),
     'Sucrose: glucose joined to fructose. Inulin: glucose joined to a chain of fructose units; the last fructose unit is at the end of the chain.');
 
   /* ---------- Tables ---------- */

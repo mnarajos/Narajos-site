@@ -26,18 +26,18 @@
     oxphos: `<p>Oxidative phosphorylation happens on the <b>inner mitochondrial membrane</b> (cristae). Reduced coenzymes such as reduced NAD deliver electrons to the electron transfer chain; energy from the electrons is used to pump protons into the <b>intermembrane space</b>. Protons diffuse back through <b>ATP synthase</b> into the matrix, producing ATP. <b>Oxygen is the final electron acceptor</b>, combining with electrons and protons to form water.</p>`
   };
   const C = window.ALevelLessonChallenges;
-  const ft = (x, y, text, anchor) => `<text x="${x}" y="${y}" font-size="12.5" text-anchor="${anchor || "middle"}" fill="#000">${text}</text>`;
+  const ft = (x, y, text, anchor) => `<text x="${x}" y="${y}" font-size="14" text-anchor="${anchor || "middle"}" fill="#000">${text}</text>`;
   const fl = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1" fill="none"/>`;
   // Thylakoid soaked at one pH and moved to another (Jagendorf experiment). The proton direction is left for the learner.
-  const vesicle = (cx, inner, label1, label2, withLabel) => `<rect x="${cx - 99}" y="44" width="198" height="165" rx="8" fill="#e8f0f7"/>`
+  const vesicle = (cx, inner, label1, label2, withLabel) => `<rect x="${cx - 138}" y="44" width="276" height="165" rx="8" fill="#e8f0f7"/>`
     + ft(cx, 16, label1) + ft(cx, 32, label2)
     + `<ellipse cx="${cx}" cy="112" rx="60" ry="44" fill="#d8eacb" stroke="#6b8f5e" stroke-width="3"/>`
     + `<rect x="${cx - 4}" y="148" width="8" height="12" fill="#b9a0c9" stroke="#7d6590" stroke-width="1"/>`
     + `<circle cx="${cx}" cy="164" r="8" fill="#b9a0c9" stroke="#7d6590" stroke-width="1"/>`
     + ft(cx, 116, `Inside: pH ${inner}`) + ft(cx + 8, 62, "Outside: pH 8", "start")
     + (withLabel ? fl(cx - 45, 192, cx - 6.6, 168.6) + ft(cx - 95, 203, "ATP synthase", "start") : "");
-  const jagendorfFig = C.figure("energy-jagendorf-fig", "Two thylakoids in the dark. The first was soaked at pH 4 and moved to a solution at pH 8, so the pH is 4 inside and 8 outside. The control was soaked at pH 8 and moved to pH 8, so the pH is 8 both inside and outside. Each thylakoid has ATP synthase in its membrane.", "0 0 420 215",
-    vesicle(105, 4, "Soaked at pH 4,", "moved to pH 8", true) + vesicle(315, 8, "Soaked at pH 8,", "moved to pH 8", false), "", "30rem");
+  const jagendorfFig = C.figure("energy-jagendorf-fig", "Two thylakoids in the dark. The first was soaked at pH 4 and moved to a solution at pH 8, so the pH is 4 inside and 8 outside. The control was soaked at pH 8 and moved to pH 8, so the pH is 8 both inside and outside. Each thylakoid has ATP synthase in its membrane.", "0 0 300 434",
+    vesicle(150, 4, "Soaked at pH 4,", "moved to pH 8", true) + `<g transform="translate(0 222)">${vesicle(150, 8, "Soaked at pH 8,", "moved to pH 8", false)}</g>`, "", "20rem");
   const bubbleTable = table("Simulated oxygen bubbles released by pondweed in bright light", ["Treatment", "Bubbles per minute"], [["No herbicide", "48"], ["Herbicide", "12"]]);
   const jagendorfTable = table("Simulated ATP made by thylakoids in the dark / arbitrary units", ["Thylakoids soaked at", "Then moved to", "ATP made"], [["pH 4", "pH 8", "100"], ["pH 8", "pH 8", "2"]]);
   const calvinTable = table("Simulated amounts in arbitrary units", ["Substance", "Before", "After"], [["GP", "40", "72"], ["RuBP", "65", "28"]]);

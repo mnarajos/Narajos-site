@@ -5,7 +5,14 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
-  const plasmidFig = C.figure('iv-fig', 'Diagram of a recombinant plasmid: a circle of DNA carrying a gene for ampicillin resistance on one side and the inserted human gene on the other.', '-60 0 420 220', '<circle cx="150" cy="110" r="70" stroke="#9fb6cf" stroke-width="6" fill="none"/><path d="M185.0 49.4A70 70 0 0 1 220.0 110.0" stroke="#f2c590" stroke-width="12" fill="none"/><path d="M96.4 155.0A70 70 0 0 1 84.2 86.1" stroke="#9fc3e6" stroke-width="12" fill="none"/><path d="M215 80L250 60" stroke="#000" stroke-width="1.1"/><text x="254" y="58" font-size="12" fill="#000" text-anchor="start">inserted</text><text x="254" y="72" font-size="12" fill="#000" text-anchor="start">human gene</text><path d="M85 90L50 60" stroke="#000" stroke-width="1.1"/><text x="46" y="58" font-size="12" fill="#000" text-anchor="end">ampicillin</text><text x="46" y="72" font-size="12" fill="#000" text-anchor="end">resistance gene</text><path d="M150 180L150 200" stroke="#000" stroke-width="1.1"/><text x="154" y="210" font-size="12" fill="#000" text-anchor="start">plasmid DNA</text>', 'Not to scale.', '24rem');
+  const plasmidFig = C.figure('iv-fig', 'Diagram of a recombinant plasmid: a circle of DNA carrying a gene for ampicillin resistance on one side and the inserted human gene on the other.', '0 0 300 204',
+    '<circle cx="190" cy="100" r="56" stroke="#9fb6cf" stroke-width="6" fill="none"/>' +
+    '<path d="M218.0 51.5A56 56 0 0 1 246.0 100.0" stroke="#f2c590" stroke-width="12" fill="none"/>' +
+    '<path d="M147.1 136.0A56 56 0 0 1 137.4 80.8" stroke="#9fc3e6" stroke-width="12" fill="none"/>' +
+    '<path d="M238.5 72.0L262 42" stroke="#000" stroke-width="1.1"/><text x="296" y="18" font-size="14" fill="#000" text-anchor="end">inserted</text><text x="296" y="34" font-size="14" fill="#000" text-anchor="end">human gene</text>' +
+    '<path d="M134.9 109.7L124 106" stroke="#000" stroke-width="1.1"/><text x="120" y="98" font-size="14" fill="#000" text-anchor="end">ampicillin</text><text x="120" y="114" font-size="14" fill="#000" text-anchor="end">resistance gene</text>' +
+    '<path d="M190 159V180"stroke="#000" stroke-width="1.1"/><text x="190" y="196" font-size="14" fill="#000" text-anchor="middle">plasmid DNA</text>',
+    'Not to scale.', '20rem');
   const key = table('DNA triplet key', 'Coding-strand DNA triplets', ['Triplet', 'Amino acid'], [['GAG, GAA', 'Glutamate'], ['GTG, GTA', 'Valine'], ['AAG', 'Lysine'], ['TAG, TAA', 'Stop']]);
 
   /* Gene mutations and protein structure */
@@ -65,15 +72,18 @@
   });
 
   /* PCR temperature profile for two cycles: 95 °C 30 s, 55 °C 30 s, 72 °C 60 s. */
-  const tx = t => 50 + t * 1.25, ty = c => 190 - (c - 40) * 2.6;
+  const tx = t => 56 + t * 0.958, ty = c => 176 - (c - 40) * 2.58;
   const seg = [[0, 95], [30, 95], [30, 55], [60, 55], [60, 72], [120, 72], [120, 95], [150, 95], [150, 55], [180, 55], [180, 72], [240, 72]];
   const pcrLine = 'M' + seg.map(([t, c]) => `${tx(t).toFixed(1)} ${ty(c).toFixed(1)}`).join('L');
-  const pcrFig = C.figure('pcr-fig', 'Graph of temperature against time for two PCR cycles. Each cycle: 95 °C for 30 seconds, then 55 °C for 30 seconds, then 72 °C for 60 seconds.', '0 0 370 232',
-    `<g stroke="#000" stroke-width="1.3" fill="none"><path d="M50 30V190H356"/>${[40, 55, 72, 95].map(c => `<path d="M45 ${ty(c)}H50"/>`).join('')}${[0, 60, 120, 180, 240].map(t => `<path d="M${tx(t)} 190V195"/>`).join('')}</g>` +
-    `<g font-size="12" fill="#000">${[40, 55, 72, 95].map(c => `<text x="41" y="${ty(c) + 4}" text-anchor="end">${c}</text>`).join('')}${[0, 60, 120, 180, 240].map(t => `<text x="${tx(t)}" y="209" text-anchor="middle">${t}</text>`).join('')}<text x="203" y="226" text-anchor="middle">Time / s</text><text x="12" y="110" text-anchor="middle" transform="rotate(-90 12 110)">Temperature / °C</text></g>` +
+  const pcrText = (x, y, t, a, extra) => `<text x="${x}" y="${y}" font-size="14" fill="#000" text-anchor="${a}"${extra || ''}>${t}</text>`;
+  const pcrFig = C.figure('pcr-fig', 'Graph of temperature against time for two PCR cycles. Each cycle: 95 °C for 30 seconds, then 55 °C for 30 seconds, then 72 °C for 60 seconds.', '0 0 300 222',
+    `<g stroke="#000" stroke-width="1.3" fill="none"><path d="M56 28V176H290"/>${[40, 55, 72, 95].map(c => `<path d="M51 ${ty(c).toFixed(1)}H56"/>`).join('')}${[0, 60, 120, 180, 240].map(t => `<path d="M${tx(t).toFixed(1)} 176V181"/>`).join('')}</g>` +
+    [40, 55, 72, 95].map(c => pcrText(48, (ty(c) + 5).toFixed(1), c, 'end')).join('') +
+    [0, 60, 120, 180, 240].map(t => pcrText(tx(t).toFixed(1), 197, t, 'middle')).join('') +
+    pcrText(173, 216, 'Time / s', 'middle') + pcrText(14, 102, 'Temperature / °C', 'middle', ' transform="rotate(-90 14 102)"') +
     `<path d="${pcrLine}" stroke="#c8553d" stroke-width="2.5" fill="none" stroke-linejoin="round"/>` +
-    `<g font-size="12" fill="#000"><text x="${tx(15)}" y="${ty(95) - 8}" text-anchor="middle">P</text><text x="${tx(45)}" y="${ty(55) + 18}" text-anchor="middle">Q</text><text x="${tx(90)}" y="${ty(72) - 8}" text-anchor="middle">R</text></g>`,
-    'P, Q and R mark the three stages of the first cycle.', '26rem');
+    pcrText(tx(15).toFixed(1), (ty(95) - 8).toFixed(1), 'P', 'middle') + pcrText(tx(45).toFixed(1), (ty(55) + 20).toFixed(1), 'Q', 'middle') + pcrText(tx(90).toFixed(1), (ty(72) - 8).toFixed(1), 'R', 'middle'),
+    'P, Q and R mark the three stages of the first cycle.', '20rem');
   /* Making DNA fragments and PCR */
   C.add('a8', 'fragments', {
     teaching: '<p>DNA fragments can be made by reverse transcriptase (cDNA from mRNA), by restriction endonucleases cutting at specific, often palindromic, recognition sequences (often leaving sticky ends), or by a gene machine from a known sequence. Promoter and terminator regions may be added so the fragment can be transcribed. PCR copies a fragment in vitro: 95 °C separates strands; about 55 °C lets primers bind; about 72 °C lets DNA polymerase extend the primers. In an ideal model, copies = starting copies × 2ⁿ.</p>',

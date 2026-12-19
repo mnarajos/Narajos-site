@@ -6,21 +6,23 @@
   const C = window.ALevelLessonChallenges;
   /* Gel picture for three loci: lanes are known parent, offspring, candidate P and candidate Q. Longer fragments sit nearer the wells. */
   const gelLanes = ['Known parent', 'Offspring', 'Candidate P', 'Candidate Q'];
-  const gelPanel = (x0, locus, top, lanes) => {
-    const y = len => 100 + (top - len) * 1.2;
-    let out = `<rect x="${x0 + 28}" y="92" width="108" height="112" fill="#e7edf3" stroke="#8a97a6" stroke-width="1"/>`;
-    for (let v = top - 80; v <= top; v += 20) out += `<path d="M${x0 + 25} ${y(v)}h3" stroke="#000" stroke-width="1"/><text x="${x0 + 23}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#000">${v}</text>`;
+  const gelPanel = (oy, locus, top, lanes, withLabels) => {
+    const y = len => oy + 8 + (top - len) * 0.85;
+    const lx = k => 58 + 44 * k;
+    let out = `<rect x="36" y="${oy}" width="176" height="84" fill="#e7edf3" stroke="#8a97a6" stroke-width="1"/>`;
+    for (let v = top - 80; v <= top; v += 20) out += `<path d="M32 ${y(v)}h4" stroke="#000" stroke-width="1"/><text x="29" y="${y(v) + 5}" font-size="14" text-anchor="end" fill="#000">${v}</text>`;
     lanes.forEach((bands, k) => {
-      const cx = x0 + 44 + 26 * k;
-      out += `<rect x="${cx - 10}" y="84" width="20" height="5" fill="#8a97a6"/><text transform="translate(${cx + 4} 78) rotate(-90)" font-size="11.5" fill="#000">${gelLanes[k]}</text>`;
-      bands.forEach(b => { out += `<rect x="${cx - 10}" y="${y(b) - 2.5}" width="20" height="5" fill="#2f4a66"/>`; });
+      const cx = lx(k);
+      out += `<rect x="${cx - 12}" y="${oy - 7}" width="24" height="5" fill="#8a97a6"/>`;
+      if (withLabels) out += `<text transform="translate(${cx + 5} ${oy - 12}) rotate(-90)" font-size="14" fill="#000">${gelLanes[k]}</text>`;
+      bands.forEach(b => { out += `<rect x="${cx - 12}" y="${y(b) - 2}" width="24" height="4" fill="#2f4a66"/>`; });
     });
-    return out + `<text x="${x0 + 82}" y="222" font-size="12.5" text-anchor="middle" fill="#000">Locus ${locus}</text>`;
+    return out + `<text x="220" y="${oy + 47}" font-size="14" fill="#000">Locus ${locus}</text>`;
   };
-  const gelFig = C.figure('fingerprint-parents-gel-fig', 'Fragment lengths in base pairs at three loci for the known parent, the offspring, candidate P and candidate Q. Locus A: known parent 110 and 130, offspring 110 and 150, P 150 and 170, Q 120 and 150. Locus B: known parent 210 and 230, offspring 230 and 250, P 250 and 270, Q 220 and 250. Locus C: known parent 310 and 330, offspring 330 and 350, P 340 and 350, Q 350 and 370.', '0 0 420 232',
-    gelPanel(0, 'A', 180, [[110, 130], [110, 150], [150, 170], [120, 150]])
-    + gelPanel(140, 'B', 280, [[210, 230], [230, 250], [250, 270], [220, 250]])
-    + gelPanel(280, 'C', 380, [[310, 330], [330, 350], [340, 350], [350, 370]]), '', '30rem');
+  const gelFig = C.figure('fingerprint-parents-gel-fig', 'Fragment lengths in base pairs at three loci for the known parent, the offspring, candidate P and candidate Q. Locus A: known parent 110 and 130, offspring 110 and 150, P 150 and 170, Q 120 and 150. Locus B: known parent 210 and 230, offspring 230 and 250, P 250 and 270, Q 220 and 250. Locus C: known parent 310 and 330, offspring 330 and 350, P 340 and 350, Q 350 and 370.', '0 0 300 392',
+    gelPanel(108, 'A', 180, [[110, 130], [110, 150], [150, 170], [120, 150]], true)
+    + gelPanel(204, 'B', 280, [[210, 230], [230, 250], [250, 270], [220, 250]])
+    + gelPanel(300, 'C', 380, [[310, 330], [330, 350], [340, 350], [350, 370]]), '', '20rem');
   const assumptions = '<p>All profiles here are <strong>simulated</strong>. Each locus is an autosomal VNTR location in a diploid organism. Numbers are the lengths of the detected fragments in base pairs (bp), including the same flanking sequence at that locus. Each locus is analysed separately with the same method for all samples, and a suitable size marker is used. Compare lengths <em>within the same locus</em>. Unless a task says otherwise, samples are single-source, the fragments at each locus are resolved and both alleles are detected. One band at a locus can represent two alleles of the same length. In this model, equal lengths at the same locus represent the same allele; real fragments of the same length can have different sequences.</p>';
   const interpretation = '<p>Each offspring normally inherits one allele at each autosomal locus from each biological parent. Compare both alleles within each locus; a length absent from the known parent normally has to be supplied by the other parent. A rare mutation, a poor or mixed sample, or a laboratory error can make an apparent mismatch need investigation.</p><p>A compatible profile supports a possible relationship or source at the tested loci. A few matching lengths cannot establish unique identity, a parentage probability, or how or when DNA was deposited. Consider reference quality, additional loci and independent evidence.</p>';
   const travel = '<p>Negatively charged DNA moves towards the positive electrode. Under the same gel conditions, shorter fragments travel further from the wells. A size marker with known fragments helps estimate length; a band position is not itself a length unless it is compared with a suitable marker.</p>';

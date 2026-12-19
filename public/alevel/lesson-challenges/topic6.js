@@ -5,10 +5,61 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
-  const arcFig = C.figure('rf-fig', 'Diagram of a withdrawal reflex arc. A candle flame (stimulus) is near a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone, with its cell body on a side branch, runs into the spinal cord and meets a short relay neurone at a synapse. The relay neurone meets a motor neurone at a second synapse. The motor neurone runs out of the spinal cord to a muscle, the effector.', '-34 0 484 242', '<rect x="290" y="22" width="96" height="190" fill="#f3eef7"/><path d="M290 22V212M386 22V212" stroke="#a58bb8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="338" y="16" font-size="12" fill="#000" text-anchor="middle">spinal cord</text><path d="M128 98L52 126Q34 136 50 148L128 166" stroke="#555" stroke-width="2" fill="none"/><path d="M70 120Q84 112 98 116" stroke="#555" stroke-width="1.5" fill="none"/><circle cx="46" cy="137" r="4" fill="#3b6fb6"/><rect x="36" y="178" width="18" height="44" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M45 178V170" stroke="#555" stroke-width="1.5"/><path d="M45 152Q52 162 45 170Q38 162 45 152Z" fill="#f2a65a" stroke="#c0392b"/><path d="M50 135Q150 64 250 62H322Q330 62 330 72V82" stroke="#3b6fb6" stroke-width="2.6" fill="none"/><path d="M220 62V44" stroke="#3b6fb6" stroke-width="2.2"/><circle cx="220" cy="38" r="7" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/><circle cx="220" cy="38" r="2" fill="#3b6fb6"/><circle cx="330" cy="84" r="3.2" fill="#3b6fb6"/><circle cx="330" cy="98" r="6" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M330 104V146" stroke="#7d5ba6" stroke-width="2.6"/><circle cx="330" cy="148" r="3.2" fill="#7d5ba6"/><circle cx="330" cy="162" r="7" fill="#f6dcd6" stroke="#c0392b" stroke-width="2"/><path d="M323 163Q260 172 220 166Q182 160 178 186" stroke="#c0392b" stroke-width="2.6" fill="none"/><circle cx="178" cy="188" r="3.2" fill="#c0392b"/><ellipse cx="168" cy="202" rx="58" ry="12" fill="#e7b5ad" stroke="#c96f63" stroke-width="2"/><path d="M120 198H214M118 204H216" stroke="#c96f63" stroke-width="1"/><text x="40" y="124" font-size="12" fill="#000" text-anchor="end">receptor</text><text x="60" y="168" font-size="12" fill="#000" text-anchor="start">stimulus</text><text x="118" y="74" font-size="12" fill="#000" text-anchor="end">sensory neurone</text><text x="342" y="102" font-size="12" fill="#000" text-anchor="start">relay</text><text x="342" y="116" font-size="12" fill="#000" text-anchor="start">neurone</text><text x="392" y="88" font-size="12" fill="#000" text-anchor="start">synapse</text><text x="392" y="152" font-size="12" fill="#000" text-anchor="start">synapse</text><path d="M388 85H336" stroke="#000" stroke-width="1" stroke-dasharray="2 2"/><path d="M388 149H336" stroke="#000" stroke-width="1" stroke-dasharray="2 2"/><text x="250" y="186" font-size="12" fill="#000" text-anchor="middle">motor neurone</text><text x="168" y="232" font-size="12" fill="#000" text-anchor="middle">muscle (effector)</text>', 'Simplified. Not to scale.', '28rem');
-  const retinaFig = id => C.figure(id, 'Diagram comparing connections in the retina. On the left, four rods all connect to a single bipolar neurone, which sends one fibre to the optic nerve. On the right, each of three cones connects to its own bipolar neurone, so there are three fibres to the optic nerve.', '0 0 400 220', '<rect x="34" y="28" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/><path d="M40 80L84 120" stroke="#7d5ba6" stroke-width="2"/><rect x="58" y="28" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/><path d="M64 80L84 120" stroke="#7d5ba6" stroke-width="2"/><rect x="82" y="28" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/><path d="M88 80L84 120" stroke="#7d5ba6" stroke-width="2"/><rect x="106" y="28" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/><path d="M112 80L84 120" stroke="#7d5ba6" stroke-width="2"/><circle cx="84" cy="128" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M84 137V178" stroke="#7d5ba6" stroke-width="2.4"/><path d="M244 80L251 28L258 80Z" fill="#f2c590" stroke="#b07d3a"/><path d="M251 80V119" stroke="#7d5ba6" stroke-width="2"/><circle cx="251" cy="128" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M251 137V178" stroke="#7d5ba6" stroke-width="2.4"/><path d="M290 80L297 28L304 80Z" fill="#f2c590" stroke="#b07d3a"/><path d="M297 80V119" stroke="#7d5ba6" stroke-width="2"/><circle cx="297" cy="128" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M297 137V178" stroke="#7d5ba6" stroke-width="2.4"/><path d="M336 80L343 28L350 80Z" fill="#f2c590" stroke="#b07d3a"/><path d="M343 80V119" stroke="#7d5ba6" stroke-width="2"/><circle cx="343" cy="128" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M343 137V178" stroke="#7d5ba6" stroke-width="2.4"/><text x="84" y="18" font-size="13" fill="#000" text-anchor="middle">rods</text><text x="298" y="18" font-size="13" fill="#000" text-anchor="middle">cones</text><text x="100" y="132" font-size="12" fill="#000" text-anchor="start">bipolar neurone</text><text x="84" y="196" font-size="12" fill="#000" text-anchor="middle">one fibre to</text><text x="84" y="210" font-size="12" fill="#000" text-anchor="middle">the optic nerve</text><text x="298" y="196" font-size="12" fill="#000" text-anchor="middle">three fibres to</text><text x="298" y="210" font-size="12" fill="#000" text-anchor="middle">the optic nerve</text>', 'Simplified: in the retina many more rods share one bipolar neurone.', '26rem');
-  const loopFig = C.figure('lp-fig', 'Diagram of a loop of Henle passing from the cortex down into the medulla. Water leaves the descending limb. Sodium ions are moved out of the ascending limb into the medulla.', '-60 0 360 240', '<rect x="0" y="0" width="300" height="60" fill="#f7f1e3"/><rect x="0" y="60" width="300" height="180" fill="#efe1c2"/><path d="M110 10V200Q110 225 135 225Q160 225 160 200V10" stroke="#b39c6e" stroke-width="10" fill="none"/><path d="M118 100H84" stroke="#3b6fb6" stroke-width="2" marker-end="url(#lp-arr-b)"/><path d="M118 160H84" stroke="#3b6fb6" stroke-width="2" marker-end="url(#lp-arr-b)"/><path d="M152 100H186" stroke="#c0392b" stroke-width="2" marker-end="url(#lp-arr-r)"/><path d="M152 160H186" stroke="#c0392b" stroke-width="2" marker-end="url(#lp-arr-r)"/><defs><marker id="lp-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3b6fb6"/></marker><marker id="lp-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c0392b"/></marker></defs><text x="78" y="104" font-size="12" fill="#000" text-anchor="end">water</text><text x="78" y="164" font-size="12" fill="#000" text-anchor="end">water</text><text x="192" y="104" font-size="12" fill="#000" text-anchor="start">Na⁺</text><text x="192" y="164" font-size="12" fill="#000" text-anchor="start">Na⁺</text><text x="292" y="54" font-size="12" fill="#000" text-anchor="end">cortex</text><text x="292" y="232" font-size="12" fill="#000" text-anchor="end">medulla</text><path d="M105 40L70 30" stroke="#000" stroke-width="1.1"/><text x="66" y="34" font-size="12" fill="#000" text-anchor="end">descending limb</text><path d="M165 40L200 30" stroke="#000" stroke-width="1.1"/><text x="204" y="34" font-size="12" fill="#000" text-anchor="start">ascending limb</text>', 'Simplified. Not to scale.', '22rem');
-  const lab = (x1, y1, x2, y2, tx, ty, t, anchor) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1.1"/><text x="${tx}" y="${ty}" font-size="12" fill="#000" text-anchor="${anchor || 'start'}">${t}</text>`;
+  const arcFig = C.figure('rf-fig', 'Diagram of a withdrawal reflex arc. A candle flame (stimulus) is near a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone, with its cell body on a side branch, runs into the spinal cord and meets a short relay neurone at a synapse. The relay neurone meets a motor neurone at a second synapse. The motor neurone runs out of the spinal cord to a muscle, the effector.', '0 0 300 292',
+    '<rect x="130" y="26" width="84" height="146" fill="#f3eef7"/><path d="M130 26V172M214 26V172" stroke="#a58bb8" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+    '<text x="172" y="18" font-size="14" fill="#000" text-anchor="middle">spinal cord</text>' +
+    '<rect x="14" y="34" width="28" height="76" rx="14" fill="#fff" stroke="#555" stroke-width="1.5"/>' +
+    '<path d="M28 114Q36 124 28 134Q20 124 28 114Z" fill="#f2a65a" stroke="#c0392b"/>' +
+    '<rect x="21" y="138" width="14" height="34" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M28 134V138" stroke="#555" stroke-width="1.5"/>' +
+    '<path d="M28 98V64H176V76" stroke="#3b6fb6" stroke-width="2.6" fill="none"/>' +
+    '<path d="M84 64V76" stroke="#3b6fb6" stroke-width="2"/><circle cx="84" cy="81" r="6" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/><circle cx="84" cy="81" r="2" fill="#3b6fb6"/>' +
+    '<circle cx="28" cy="98" r="4" fill="#3b6fb6"/><circle cx="176" cy="79" r="3.2" fill="#3b6fb6"/>' +
+    '<circle cx="186" cy="92" r="6" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M186 98V134" stroke="#7d5ba6" stroke-width="2.6"/><circle cx="186" cy="136" r="3.2" fill="#7d5ba6"/>' +
+    '<circle cx="186" cy="152" r="7" fill="#f6dcd6" stroke="#c0392b" stroke-width="2"/>' +
+    '<path d="M179 152H132Q116 152 116 168V220" stroke="#c0392b" stroke-width="2.6" fill="none"/><circle cx="116" cy="222" r="3.2" fill="#c0392b"/>' +
+    '<ellipse cx="96" cy="238" rx="60" ry="14" fill="#e7b5ad" stroke="#c96f63" stroke-width="2"/><path d="M52 234H142M50 240H144" stroke="#c96f63" stroke-width="1"/>' +
+    '<path d="M31 98L47 102" stroke="#000" stroke-width="1.1"/><text x="50" y="106" font-size="14" fill="#000" text-anchor="start">receptor</text>' +
+    '<path d="M33 126L47 128" stroke="#000" stroke-width="1.1"/><text x="50" y="132" font-size="14" fill="#000" text-anchor="start">stimulus</text>' +
+    '<text x="80" y="34" font-size="14" fill="#000" text-anchor="middle">sensory</text><text x="80" y="50" font-size="14" fill="#000" text-anchor="middle">neurone</text><path d="M80 54V63" stroke="#000" stroke-width="1.1"/>' +
+    '<path d="M183 84L217 80" stroke="#000" stroke-width="1.1"/><text x="222" y="85" font-size="14" fill="#000" text-anchor="start">synapse</text>' +
+    '<path d="M192 94L217 100" stroke="#000" stroke-width="1.1"/><text x="222" y="104" font-size="14" fill="#000" text-anchor="start">relay</text><text x="222" y="120" font-size="14" fill="#000" text-anchor="start">neurone</text>' +
+    '<path d="M186 141L217 142" stroke="#000" stroke-width="1.1"/><text x="222" y="146" font-size="14" fill="#000" text-anchor="start">synapse</text>' +
+    '<path d="M116 196L106 196" stroke="#000" stroke-width="1.1"/><text x="102" y="200" font-size="14" fill="#000" text-anchor="end">motor</text><text x="102" y="216" font-size="14" fill="#000" text-anchor="end">neurone</text>' +
+    '<text x="96" y="284" font-size="14" fill="#000" text-anchor="middle">muscle (effector)</text>',
+    'Simplified. Not to scale.', '20rem');
+  const retinaFig = id => C.figure(id, 'Diagram comparing connections in the retina. On the left, four rods all connect to a single bipolar neurone, which sends one fibre to the optic nerve. On the right, each of three cones connects to its own bipolar neurone, so there are three fibres to the optic nerve.', '0 0 300 224',
+    '<path d="M37 78L70 113" stroke="#7d5ba6" stroke-width="2"/><rect x="31" y="26" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/>' +
+    '<path d="M59 78L70 113" stroke="#7d5ba6" stroke-width="2"/><rect x="53" y="26" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/>' +
+    '<path d="M81 78L70 113" stroke="#7d5ba6" stroke-width="2"/><rect x="75" y="26" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/>' +
+    '<path d="M103 78L70 113" stroke="#7d5ba6" stroke-width="2"/><rect x="97" y="26" width="12" height="52" rx="6" fill="#9fc3e6" stroke="#4d6f8f"/>' +
+    '<circle cx="70" cy="122" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M70 131V176" stroke="#7d5ba6" stroke-width="2.4"/>' +
+    '<path d="M165 78L172 28L179 78Z" fill="#f2c590" stroke="#b07d3a"/><path d="M172 78V113" stroke="#7d5ba6" stroke-width="2"/><circle cx="172" cy="122" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M172 131V176" stroke="#7d5ba6" stroke-width="2.4"/>' +
+    '<path d="M210 78L217 28L224 78Z" fill="#f2c590" stroke="#b07d3a"/><path d="M217 78V113" stroke="#7d5ba6" stroke-width="2"/><circle cx="217" cy="122" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M217 131V176" stroke="#7d5ba6" stroke-width="2.4"/>' +
+    '<path d="M255 78L262 28L269 78Z" fill="#f2c590" stroke="#b07d3a"/><path d="M262 78V113" stroke="#7d5ba6" stroke-width="2"/><circle cx="262" cy="122" r="9" fill="#ece3f5" stroke="#7d5ba6" stroke-width="2"/><path d="M262 131V176" stroke="#7d5ba6" stroke-width="2.4"/>' +
+    '<text x="70" y="16" font-size="14" fill="#000" text-anchor="middle">rods</text>' +
+    '<text x="217" y="16" font-size="14" fill="#000" text-anchor="middle">cones</text>' +
+    '<text x="84" y="118" font-size="14" fill="#000" text-anchor="start">bipolar</text>' +
+    '<text x="84" y="134" font-size="14" fill="#000" text-anchor="start">neurone</text>' +
+    '<text x="70" y="196" font-size="14" fill="#000" text-anchor="middle">one fibre to</text>' +
+    '<text x="70" y="212" font-size="14" fill="#000" text-anchor="middle">the optic nerve</text>' +
+    '<text x="217" y="196" font-size="14" fill="#000" text-anchor="middle">three fibres to</text>' +
+    '<text x="217" y="212" font-size="14" fill="#000" text-anchor="middle">the optic nerve</text>',
+    'Simplified: in the retina many more rods share one bipolar neurone.', '20rem');
+  const loopFig = C.figure('lp-fig', 'Diagram of a loop of Henle passing from the cortex down into the medulla. Water leaves the descending limb. Sodium ions are moved out of the ascending limb into the medulla.', '0 0 300 250',
+    '<rect x="0" y="0" width="300" height="74" fill="#f7f1e3"/><rect x="0" y="74" width="300" height="176" fill="#efe1c2"/>' +
+    '<path d="M104 10V195Q104 222 129 222Q154 222 154 195V10" stroke="#b39c6e" stroke-width="10" fill="none"/>' +
+    '<path d="M96 116H58" stroke="#3b6fb6" stroke-width="2" marker-end="url(#lp-arr-b)"/><path d="M96 166H58" stroke="#3b6fb6" stroke-width="2" marker-end="url(#lp-arr-b)"/>' +
+    '<path d="M162 116H200" stroke="#c0392b" stroke-width="2" marker-end="url(#lp-arr-r)"/><path d="M162 166H200" stroke="#c0392b" stroke-width="2" marker-end="url(#lp-arr-r)"/>' +
+    '<defs><marker id="lp-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3b6fb6"/></marker><marker id="lp-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c0392b"/></marker></defs>' +
+    '<text x="52" y="121" font-size="14" fill="#000" text-anchor="end">water</text>' +
+    '<text x="52" y="171" font-size="14" fill="#000" text-anchor="end">water</text>' +
+    '<text x="206" y="121" font-size="14" fill="#000" text-anchor="start">Na⁺</text>' +
+    '<text x="206" y="171" font-size="14" fill="#000" text-anchor="start">Na⁺</text>' +
+    '<text x="294" y="64" font-size="14" fill="#000" text-anchor="end">cortex</text>' +
+    '<text x="294" y="242" font-size="14" fill="#000" text-anchor="end">medulla</text>' +
+    '<path d="M100 32L90 32" stroke="#000" stroke-width="1.1"/><text x="86" y="22" font-size="14" fill="#000" text-anchor="end">descending</text><text x="86" y="38" font-size="14" fill="#000" text-anchor="end">limb</text>' +
+    '<path d="M158 32L168 32" stroke="#000" stroke-width="1.1"/><text x="172" y="22" font-size="14" fill="#000" text-anchor="start">ascending</text><text x="172" y="38" font-size="14" fill="#000" text-anchor="start">limb</text>',
+    'Simplified. Not to scale.', '20rem');
 
   /* Reflex arcs */
   C.add('a6', 'reflex', {
@@ -69,18 +120,23 @@
   });
 
   /* Conducting tissue of the heart: walls soft red, conducting tissue soft blue, black labels. */
-  const heartFig = (id) => C.figure(id, 'Simplified front view of the heart. The SAN is in the wall of the right atrium. A band of non-conducting tissue separates the atria from the ventricles. The AVN sits at the base of the septum between the atria, the bundle of His runs down the septum, and the Purkyne tissue spreads from the apex up the ventricle walls.', '0 0 400 296',
-    `<path d="M110 40Q110 20 140 20H260Q290 20 290 40V120Q290 200 200 280Q110 200 110 120Z" fill="#f6dcd6" stroke="#c96f63" stroke-width="3"/>` +
-    `<path d="M200 22V252" stroke="#c96f63" stroke-width="3"/>` +
-    `<rect x="112" y="112" width="176" height="8" fill="#b8b8b8"/>` +
-    `<ellipse cx="136" cy="42" rx="8" ry="5.5" fill="#5b8fd0"/><ellipse cx="194" cy="104" rx="7" ry="5" fill="#5b8fd0"/>` +
-    `<path d="M194 108L199 124V255" stroke="#5b8fd0" stroke-width="4" fill="none"/>` +
-    `<path d="M199 255Q160 240 146 196M199 255Q240 240 254 196" stroke="#5b8fd0" stroke-width="2.5" fill="none"/>` +
-    lab(128, 42, 104, 42, 100, 46, 'SAN', 'end') + lab(201, 104, 296, 92, 300, 96, 'AVN') +
-    lab(288, 116, 296, 116, 300, 120, 'non-conducting') + `<text x="300" y="134" font-size="12" fill="#000">tissue</text>` +
-    lab(201, 170, 296, 170, 300, 174, 'bundle of His') + lab(252, 206, 296, 222, 300, 226, 'Purkyne tissue') +
-    lab(120, 70, 104, 70, 100, 74, 'right atrium', 'end') + lab(126, 160, 104, 160, 100, 164, 'right', 'end') + `<text x="100" y="178" font-size="12" fill="#000" text-anchor="end">ventricle</text>`,
-    'The right side of the heart is on the left of the diagram. Not to scale.', '27rem');
+  const heartFig = (id) => C.figure(id, 'Simplified front view of the heart. The SAN is in the wall of the right atrium. A band of non-conducting tissue separates the atria from the ventricles. The AVN sits at the base of the septum between the atria, the bundle of His runs down the septum, and the Purkyne tissue spreads from the apex up the ventricle walls.', '0 0 300 200',
+    '<g transform="translate(76 22) scale(0.667) translate(-110 -20)">' +
+    '<path d="M110 40Q110 20 140 20H260Q290 20 290 40V120Q290 200 200 280Q110 200 110 120Z" fill="#f6dcd6" stroke="#c96f63" stroke-width="4"/>' +
+    '<path d="M200 22V252" stroke="#c96f63" stroke-width="4"/>' +
+    '<rect x="112" y="112" width="176" height="9" fill="#b8b8b8"/>' +
+    '<ellipse cx="136" cy="42" rx="10" ry="7" fill="#5b8fd0"/><ellipse cx="194" cy="104" rx="9" ry="6.5" fill="#5b8fd0"/>' +
+    '<path d="M194 108L199 124V255" stroke="#5b8fd0" stroke-width="5.5" fill="none"/>' +
+    '<path d="M199 255Q160 240 146 196M199 255Q240 240 254 196" stroke="#5b8fd0" stroke-width="3.8" fill="none"/>' +
+    '</g>' +
+    '<path d="M88 37L72 37" stroke="#000" stroke-width="1.1"/><text x="68" y="42" font-size="14" fill="#000" text-anchor="end">SAN</text>' +
+    '<path d="M80 70L72 70" stroke="#000" stroke-width="1.1"/><text x="68" y="66" font-size="14" fill="#000" text-anchor="end">right</text><text x="68" y="82" font-size="14" fill="#000" text-anchor="end">atrium</text>' +
+    '<path d="M82 123L72 123" stroke="#000" stroke-width="1.1"/><text x="68" y="119" font-size="14" fill="#000" text-anchor="end">right</text><text x="68" y="135" font-size="14" fill="#000" text-anchor="end">ventricle</text>' +
+    '<path d="M137 76L200 66" stroke="#000" stroke-width="1.1"/><text x="204" y="71" font-size="14" fill="#000" text-anchor="start">AVN</text>' +
+    '<path d="M194 86L200 86" stroke="#000" stroke-width="1.1"/><text x="204" y="91" font-size="14" fill="#000" text-anchor="start">non-conducting</text><text x="204" y="107" font-size="14" fill="#000" text-anchor="start">tissue</text>' +
+    '<path d="M137 130L200 130" stroke="#000" stroke-width="1.1"/><text x="204" y="135" font-size="14" fill="#000" text-anchor="start">bundle of His</text>' +
+    '<path d="M171 147L200 160" stroke="#000" stroke-width="1.1"/><text x="204" y="165" font-size="14" fill="#000" text-anchor="start">Purkyne tissue</text>',
+    'The right side of the heart is on the left of the diagram. Not to scale.', '20rem');
 
   /* Myogenic stimulation of the heart */
   C.add('a6', 'heartrate', {
@@ -326,17 +382,21 @@
   });
 
   /* Simplified nephron: tubule in sand colour, blood vessels in soft red, black labels. */
-  const nephronFig = C.figure('nephron-fig', 'Simplified diagram of a nephron. A wide afferent arteriole enters the glomerulus inside the Bowman’s capsule and a narrower efferent arteriole leaves it. From the capsule, the proximal convoluted tubule leads to the loop of Henle, then the distal convoluted tubule, which joins the collecting duct.', '0 0 360 300',
-    `<path d="M8 62C34 62 46 64 66 68" stroke="#e39a8f" stroke-width="9" fill="none" stroke-linecap="round"/>` +
-    `<path d="M66 80C46 84 34 88 8 90" stroke="#e39a8f" stroke-width="4.5" fill="none" stroke-linecap="round"/>` +
-    `<path d="M70 42A34 34 0 1 1 70 106" stroke="#d9b98c" stroke-width="7" fill="none"/>` +
-    `<path d="M68 70c6-16 26-18 30-6s-16 14-8 22 24 0 20-14-22-14-28-4 6 18 18 12" stroke="#c96f63" stroke-width="3" fill="none"/>` +
-    `<path d="M105 98C122 76 130 112 144 92S164 70 176 90S186 102 192 84V236Q192 250 204 250Q216 250 216 236V112C224 94 232 118 244 100S262 78 274 90S288 82 298 72V290" stroke="#d9b98c" stroke-width="7" fill="none" stroke-linejoin="round"/>` +
-    lab(24, 62, 24, 30, 6, 22, 'afferent arteriole') + lab(24, 89, 24, 124, 6, 138, 'efferent arteriole') +
-    lab(86, 56, 86, 16, 90, 14, 'glomerulus') + lab(112, 60, 170, 46, 174, 50, 'Bowman’s capsule') +
-    lab(146, 96, 128, 176, 128, 190, 'proximal convoluted tubule', 'middle') + lab(192, 210, 160, 222, 156, 226, 'loop of Henle', 'end') +
-    lab(262, 84, 300, 30, 354, 22, 'distal convoluted tubule', 'end') + lab(298, 246, 256, 246, 252, 250, 'collecting duct', 'end'),
-    'Arrows of flow are not shown. The diagram is not to scale.', '27rem');
+  const nephronFig = C.figure('nephron-fig', 'Simplified diagram of a nephron. A wide afferent arteriole enters the glomerulus inside the Bowman’s capsule and a narrower efferent arteriole leaves it. From the capsule, the proximal convoluted tubule leads to the loop of Henle, then the distal convoluted tubule, which joins the collecting duct.', '0 0 300 340',
+    '<path d="M2 98C28 98 50 100 66 104" stroke="#e39a8f" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+    '<path d="M70 118C50 122 28 124 2 124" stroke="#e39a8f" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M80 80A30 30 0 1 1 80 140" stroke="#d9b98c" stroke-width="7" fill="none"/>' +
+    '<g transform="translate(84 110) scale(0.75) translate(-89.3 -72.7)"><path d="M68 70c6-16 26-18 30-6s-16 14-8 22 24 0 20-14-22-14-28-4 6 18 18 12" stroke="#c96f63" stroke-width="3.4" fill="none"/></g>' +
+    '<path d="M103 129C112 118 118 150 130 134S148 116 158 134S166 146 168 128V300Q168 314 179 314Q190 314 190 300V150C196 132 206 158 218 140S236 118 248 130S264 138 284 128V334" stroke="#d9b98c" stroke-width="7" fill="none" stroke-linejoin="round"/>' +
+    '<text x="4" y="56" font-size="14" fill="#000" text-anchor="start">afferent</text><text x="4" y="72" font-size="14" fill="#000" text-anchor="start">arteriole</text><path d="M30 76V93" stroke="#000" stroke-width="1.1"/>' +
+    '<text x="4" y="158" font-size="14" fill="#000" text-anchor="start">efferent</text><text x="4" y="174" font-size="14" fill="#000" text-anchor="start">arteriole</text><path d="M30 127V143" stroke="#000" stroke-width="1.1"/>' +
+    '<text x="84" y="34" font-size="14" fill="#000" text-anchor="middle">glomerulus</text><path d="M84 40V108" stroke="#000" stroke-width="1.1"/>' +
+    '<path d="M100 88L134 70" stroke="#000" stroke-width="1.1"/><text x="138" y="74" font-size="14" fill="#000" text-anchor="start">Bowman’s</text><text x="138" y="90" font-size="14" fill="#000" text-anchor="start">capsule</text>' +
+    '<text x="296" y="22" font-size="14" fill="#000" text-anchor="end">distal convoluted</text><text x="296" y="38" font-size="14" fill="#000" text-anchor="end">tubule</text><path d="M270 42L256 124" stroke="#000" stroke-width="1.1"/>' +
+    '<path d="M62 194L120 139" stroke="#000" stroke-width="1.1"/><text x="4" y="200" font-size="14" fill="#000" text-anchor="start">proximal</text><text x="4" y="216" font-size="14" fill="#000" text-anchor="start">convoluted</text><text x="4" y="232" font-size="14" fill="#000" text-anchor="start">tubule</text>' +
+    '<path d="M165 262L150 262" stroke="#000" stroke-width="1.1"/><text x="146" y="267" font-size="14" fill="#000" text-anchor="end">loop of Henle</text>' +
+    '<path d="M281 246L272 246" stroke="#000" stroke-width="1.1"/><text x="268" y="251" font-size="14" fill="#000" text-anchor="end">collecting</text><text x="268" y="267" font-size="14" fill="#000" text-anchor="end">duct</text>',
+    'Arrows of flow are not shown. The diagram is not to scale.', '20rem');
   /* The nephron: ultrafiltration and selective reabsorption */
   const filtrate = table('Filtrate and urine', 'Concentration / g dm⁻³ (simulated)', ['Substance', 'Blood plasma', 'Filtrate in Bowman’s capsule', 'Urine'], [['Protein', '80', '0.05', '0'], ['Glucose', '1.0', '1.0', '0'], ['Urea', '0.3', '0.3', '20']]);
   C.add('a6', 'kidney', {

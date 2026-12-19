@@ -81,29 +81,29 @@
   const C = window.ALevelLessonChallenges;
   const trunkFig = id => C.graph(id, 'Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.', {x: {label: 'Time of day', min: 6, max: 22, step: 2, fmt: h => String(h).padStart(2, '0') + ':00'}, y: {label: 'Trunk diameter / mm', min: 812.10, max: 812.45, step: 0.05, fmt: v => v.toFixed(2)}, series: [{points: [[6, 812.40], [8, 812.38], [10, 812.30], [12, 812.20], [14, 812.15], [16, 812.18], [18, 812.25], [20, 812.31], [22, 812.35]], colour: '#c8553d'}]}, 'Simulated data.');
   const trunkTable = id => `<p>The graph shows the diameter of one tree trunk through a sunny day.</p>` + trunkFig(id);
-  const potometerFig = C.figure('pt-potometer-fig', 'Diagram of a potometer. A leafy shoot is fixed into a water-filled tube that leads to a horizontal capillary tube. An air bubble in the capillary tube is shown at the start, at 6 mm on a scale in millimetres, and after 4 minutes, at 54 mm. The scale runs from 0 to 60 mm.', '0 0 360 220',
-    `<g stroke="#6b8f5e" stroke-width="1.6" fill="#cfe3c4"><ellipse cx="34" cy="38" rx="20" ry="8" transform="rotate(-20 34 38)"/><ellipse cx="68" cy="34" rx="20" ry="8" transform="rotate(20 68 34)"/><ellipse cx="50" cy="20" rx="8" ry="16"/></g><path d="M50 58V112" stroke="#6b8f5e" stroke-width="5" stroke-linecap="round"/>`
-    + `<path d="M50 104V150H312" fill="none" stroke="#4d6f8f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 100V150H312" fill="none" stroke="#dbe8f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`
-    + `<rect x="38" y="96" width="24" height="10" rx="2" fill="#d9c9a8" stroke="#a47a3a" stroke-width="1.2"/>`
-    + `<rect x="111" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2"/>`
-    + `<rect x="279" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2" stroke-dasharray="3 2"/>`
-    + `<path d="M90 168H300" stroke="#8a6d3b" stroke-width="1.6"/>` + [0,10,20,30,40,50,60].map(v => `<path d="M${90 + v * 3.5} 168V176" stroke="#8a6d3b" stroke-width="1.2"/><text x="${90 + v * 3.5}" y="190" font-size="11" text-anchor="middle" fill="#000">${v}</text>`).join('')
-    + `<text x="195" y="208" font-size="12" text-anchor="middle" fill="#000">Scale / mm</text>`
-    + `<path d="M118 145V118" stroke="#000" stroke-width="1"/><text x="118" y="112" font-size="12" text-anchor="middle" fill="#000">Bubble at start</text>`
-    + `<path d="M286 145V94" stroke="#000" stroke-width="1"/><text x="286" y="88" font-size="12" text-anchor="end" fill="#000">Bubble after 4 minutes</text>`
-    + `<path d="M54 84L96 84" stroke="#000" stroke-width="1"/><text x="100" y="88" font-size="12" fill="#000">Leafy shoot</text>`
-    + `<path d="M200 143V132" stroke="#000" stroke-width="1"/><text x="200" y="126" font-size="12" text-anchor="middle" fill="#000">Capillary tube</text>`,
-    '', '26rem');
+  const potometerFig = C.figure('pt-potometer-fig', 'Diagram of a potometer. A leafy shoot is fixed into a water-filled tube that leads to a horizontal capillary tube. An air bubble in the capillary tube is shown at the start, at 6 mm on a scale in millimetres, and after 4 minutes, at 54 mm. The scale runs from 0 to 60 mm.', '0 0 300 222',
+    `<g stroke="#6b8f5e" stroke-width="1.6" fill="#cfe3c4"><ellipse cx="22" cy="38" rx="20" ry="8" transform="rotate(-20 22 38)"/><ellipse cx="56" cy="34" rx="20" ry="8" transform="rotate(20 56 34)"/><ellipse cx="38" cy="20" rx="8" ry="16"/></g><path d="M38 58V112" stroke="#6b8f5e" stroke-width="5" stroke-linecap="round"/>`
+    + `<path d="M38 104V150H282" fill="none" stroke="#4d6f8f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 100V150H282" fill="none" stroke="#dbe8f3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<rect x="26" y="96" width="24" height="10" rx="2" fill="#d9c9a8" stroke="#a47a3a" stroke-width="1.2"/>`
+    + `<rect x="${60 + 6 * 3.6 - 7}" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2"/>`
+    + `<rect x="${60 + 54 * 3.6 - 7}" y="146" width="14" height="8" rx="4" fill="#fff" stroke="#4d6f8f" stroke-width="1.2" stroke-dasharray="3 2"/>`
+    + `<path d="M60 168H276" stroke="#8a6d3b" stroke-width="1.6"/>` + [0,10,20,30,40,50,60].map(v => `<path d="M${60 + v * 3.6} 168V176" stroke="#8a6d3b" stroke-width="1.2"/><text x="${60 + v * 3.6}" y="193" font-size="14" text-anchor="middle" fill="#000">${v}</text>`).join('')
+    + `<text x="168" y="214" font-size="14" text-anchor="middle" fill="#000">Scale / mm</text>`
+    + `<path d="M82 145V102" stroke="#000" stroke-width="1"/><text x="64" y="96" font-size="14" fill="#000">Bubble at start</text>`
+    + `<path d="M254 145V80" stroke="#000" stroke-width="1"/><text x="290" y="74" font-size="14" text-anchor="end" fill="#000">Bubble after 4 minutes</text>`
+    + `<path d="M74 32L96 32" stroke="#000" stroke-width="1"/><text x="100" y="37" font-size="14" fill="#000">Leafy shoot</text>`
+    + `<path d="M175 143V132" stroke="#000" stroke-width="1"/><text x="175" y="126" font-size="14" text-anchor="middle" fill="#000">Capillary tube</text>`,
+    '', '20rem');
   const ringFig = C.figure('pt-ring-fig', 'Diagram of a tree. The crown of leaves is at the top. A band of bark has been removed all the way round the trunk, leaving pale wood. The trunk is swollen just above the band and normal below it, with roots at the base.', '0 0 300 250',
-    `<ellipse cx="110" cy="46" rx="62" ry="38" fill="#cfe3c4" stroke="#6b8f5e" stroke-width="1.6"/>`
-    + `<path d="M98 84V126Q98 136 90 142Q84 150 98 158V178H122V158Q136 150 130 142Q122 136 122 126V84Z" fill="#c9a679" stroke="#8a6d3b" stroke-width="1.6" stroke-linejoin="round"/>`
-    + `<path d="M98 158H122V172H98Z" fill="#ecdcb8" stroke="#8a6d3b" stroke-width="1.4"/>`
-    + `<path d="M98 178L82 214M110 178V218M122 178L138 214" stroke="#8a6d3b" stroke-width="3" stroke-linecap="round"/>`
-    + `<path d="M134 142L188 112" stroke="#000" stroke-width="1"/><text x="192" y="116" font-size="12" fill="#000">Swelling</text>`
-    + `<path d="M124 165L188 165" stroke="#000" stroke-width="1"/><text x="192" y="162" font-size="12" fill="#000">Ring of bark and</text><text x="192" y="176" font-size="12" fill="#000">phloem removed</text>`
-    + `<path d="M150 40L192 40" stroke="#000" stroke-width="1"/><text x="196" y="44" font-size="12" fill="#000">Leaves</text>`
-    + `<path d="M132 212L192 212" stroke="#000" stroke-width="1"/><text x="196" y="216" font-size="12" fill="#000">Roots</text>`,
-    '', '22rem');
+    `<ellipse cx="90" cy="46" rx="62" ry="38" fill="#cfe3c4" stroke="#6b8f5e" stroke-width="1.6"/>`
+    + `<path d="M78 84V126Q78 136 70 142Q64 150 78 158V178H102V158Q116 150 110 142Q102 136 102 126V84Z" fill="#c9a679" stroke="#8a6d3b" stroke-width="1.6" stroke-linejoin="round"/>`
+    + `<path d="M78 158H102V172H78Z" fill="#ecdcb8" stroke="#8a6d3b" stroke-width="1.4"/>`
+    + `<path d="M78 178L62 214M90 178V218M102 178L118 214" stroke="#8a6d3b" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M114 142L168 112" stroke="#000" stroke-width="1"/><text x="172" y="117" font-size="14" fill="#000">Swelling</text>`
+    + `<path d="M104 165L168 165" stroke="#000" stroke-width="1"/><text x="172" y="161" font-size="14" fill="#000">Ring of bark and</text><text x="172" y="177" font-size="14" fill="#000">phloem removed</text>`
+    + `<path d="M130 40L168 40" stroke="#000" stroke-width="1"/><text x="172" y="45" font-size="14" fill="#000">Leaves</text>`
+    + `<path d="M112 212L168 212" stroke="#000" stroke-width="1"/><text x="172" y="217" font-size="14" fill="#000">Roots</text>`,
+    '', '20rem');
   const potometerInfo = `<p>A leafy shoot was set up in a potometer. The diagram shows the position of the air bubble in the capillary tube at the start and after 4 minutes. The radius of the capillary tube was 0.5 mm. Volume of a cylinder = πr²l.</p>` + potometerFig;
   const tracerTable = dataTable("Simulated arrival of radioactivity in the stem below a labelled leaf", ["Point", "Distance from leaf / cm", "Time of peak"], [["A", "10", "10:00"], ["B", "70", "10:45"]]);
   const lessonSets = {

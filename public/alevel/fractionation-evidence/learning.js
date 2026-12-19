@@ -5,14 +5,18 @@
   const C = window.ALevelLessonChallenges;
   /* Differential centrifugation as a row of tubes: drawing in soft colour, labels in black beside the parts. */
   const tube = (cx, fill, pellet) => `<path d="M${cx - 17} 40V92A17 17 0 0 0 ${cx + 17} 92V40Z" fill="${fill}" stroke="#4d6f8f" stroke-width="1.8"/>` + (pellet ? `<path d="M${cx - 16.3} ${109 - pellet}H${cx + 16.3}A17 17 0 0 1 ${cx} 109A17 17 0 0 1 ${cx - 16.3} ${109 - pellet}Z" fill="#b08a62"/>` : '') + `<path d="M${cx - 21} 40H${cx + 21}" stroke="#4d6f8f" stroke-width="2.2" stroke-linecap="round"/>`;
-  const arrow = (x, label) => `<path d="M${x} 78H${x + 46}" stroke="#555" stroke-width="1.4"/><path d="M${x + 46} 78l-6-3.5v7z" fill="#555"/><text x="${x + 23}" y="68" font-size="12.5" text-anchor="middle" fill="#000">Spin at</text><text x="${x + 23}" y="96" font-size="12.5" text-anchor="middle" fill="#000">${label}</text>`;
-  const spinFig = C.figure('fract-spin-fig', 'Diagram of four centrifuge tubes in a row. The first holds the filtered homogenate. After a spin at 600 g the second tube has pellet 1 at the bottom and a supernatant above it. The supernatant is moved to a new tube and spun at 10 000 g, giving pellet 2 and a supernatant. That supernatant is spun at 100 000 g, giving pellet 3 and the final supernatant.', '0 0 412 150',
-    tube(36, '#e8dfcc', 0) + arrow(64, '600 g') + tube(146, '#dbe8f3', 14) + arrow(174, '10 000 g') + tube(256, '#dbe8f3', 9) + arrow(284, '100 000 g') + tube(366, '#dbe8f3', 6)
-    + `<text x="36" y="132" font-size="12.5" text-anchor="middle" fill="#000">Filtered</text><text x="36" y="145" font-size="12.5" text-anchor="middle" fill="#000">homogenate</text>`
-    + `<text x="146" y="132" font-size="12.5" text-anchor="middle" fill="#000">Pellet 1</text><text x="146" y="30" font-size="12.5" text-anchor="middle" fill="#000">Supernatant</text>`
-    + `<text x="256" y="132" font-size="12.5" text-anchor="middle" fill="#000">Pellet 2</text><text x="256" y="30" font-size="12.5" text-anchor="middle" fill="#000">Supernatant</text>`
-    + `<text x="366" y="132" font-size="12.5" text-anchor="middle" fill="#000">Pellet 3</text><text x="366" y="19" font-size="12.5" text-anchor="middle" fill="#000">Final</text><text x="366" y="30" font-size="12.5" text-anchor="middle" fill="#000">supernatant</text>`,
-    '', '30rem');
+  /* Drawn as a column on a phone-width canvas, so every label can be 14 px. */
+  const tubeAt = (y0, fill, pellet) => `<g transform="translate(44 ${y0 - 32}) scale(0.8)">${tube(0, fill, pellet)}</g>`;
+  const tl = (y, text, x) => `<text x="${x || 84}" y="${y + 5}" font-size="14" fill="#000">${text}</text>`;
+  const ll = (x1, y, x2) => `<path d="M${x1} ${y}H${x2}" stroke="#000" stroke-width="1.1"/>`;
+  const spinArrow = (y0, label) => `<path d="M44 ${y0 + 59}V${y0 + 90}" stroke="#555" stroke-width="1.4"/><path d="M44 ${y0 + 94}l-3.5-6h7z" fill="#555"/><text x="58" y="${y0 + 80}" font-size="14" fill="#000">Spin at ${label}</text>`;
+  const row = (y0, fill, pellet, n, sup) => tubeAt(y0, fill, pellet) + (sup ? ll(60, y0 + 16, 78) + tl(y0 + 16, sup) : '') + ll(60, +(y0 - 32 + 0.8 * (109 - pellet / 2)).toFixed(1), 78) + tl(+(y0 - 32 + 0.8 * (109 - pellet / 2)).toFixed(1), n);
+  const spinFig = C.figure('fract-spin-fig', 'Diagram of four centrifuge tubes in a row. The first holds the filtered homogenate. After a spin at 600 g the second tube has pellet 1 at the bottom and a supernatant above it. The supernatant is moved to a new tube and spun at 10 000 g, giving pellet 2 and a supernatant. That supernatant is spun at 100 000 g, giving pellet 3 and the final supernatant.', '0 0 300 360',
+    tubeAt(8, '#e8dfcc', 0) + tl(24, 'Filtered', 72) + tl(40, 'homogenate', 72) + spinArrow(8, '600 g')
+    + row(103, '#dbe8f3', 14, 'Pellet 1', 'Supernatant') + spinArrow(103, '10 000 g')
+    + row(198, '#dbe8f3', 9, 'Pellet 2', 'Supernatant') + spinArrow(198, '100 000 g')
+    + row(293, '#dbe8f3', 6, 'Pellet 3', 'Final supernatant'),
+    '', '20rem');
 
   const setup = `<p>Researchers want to isolate mitochondria from rat liver. They cut the liver into small pieces and homogenise it in an ice-cold, isotonic, buffered solution. They filter the homogenate, then centrifuge it at increasing speeds. After each spin, they keep the pellet and spin the supernatant again.</p>`;
   const marker = `<p>In this rat-liver preparation, succinate dehydrogenase activity is used as a marker for mitochondrial material. The results are simulated.</p>`;
