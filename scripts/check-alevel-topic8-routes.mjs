@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 
 await checkTopic({
-  topic:'a8', concepts:'mut8 stemcells transfac epigen rnai cancer genome fragments invivo probes fingerprint'.split(' '),
+  topic:'a8', concepts:'mut8 stemcells transfac epigen rnai cancer genome fragments invivo probes fingerprint endtx'.split(' '),
   learnOverrides:{probes:'#theory-a8-probes?route=learn',fingerprint:'#theory-a8-fingerprint?route=learn'},
   mixed:['traps8','ctx8'],passages:['pass8','pass8b'],
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],

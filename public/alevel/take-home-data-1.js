@@ -879,6 +879,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
 "DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
 ],
+"a8-endtx": [
+"Beyond the specification: the exam answer is that a terminator region ends transcription, and AQA credits that word for a construct going into goat cells.",
+"In bacteria, a terminator is a DNA sequence. The RNA folds into a hairpin followed by uracils (intrinsic), or Rho helicase pulls the polymerase off.",
+"In human protein-coding genes, the polymerase continues past the gene end. The transcript is cut at a signal (AAUAAA), a poly(A) tail is added, and the polymerase comes off later.",
+"Constructs for mammalian cells carry a poly(A) signal that does the job of a terminator."
+],
 "a8-fragments": [
 "DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
