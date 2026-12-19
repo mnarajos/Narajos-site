@@ -4447,14 +4447,18 @@ function keyGapHint(q){if(isSk()||!L.c||!L.c.key)return "";var bi=bestKey(q);if(
   /* a word of the right answer is always blanked; if the question names it (e.g. "lithium or potassium?") it gets no first letter */
   var lw=tk.toLowerCase(),inAns=ans[n]||Object.keys(ans).some(function(a){return a.length>=5&&lw.indexOf(a)>=0;});
   var blank=inAns||!inQ[n]&&bold&&tk.length>=3&&!KG_STOP[n];
-  if(!blank){out+=tk;rev+=tk;return;}gaps++;var bl=/^\d/.test(tk)?"?":inQ[n]?tk.replace(/[A-Za-z0-9]/g,"_ ").trim():letterPat(tk);out+=bl;rev+="{{"+tk+"}}";});
+  if(!blank){out+=tk;rev+=tk;return;}gaps++;var bl=/^\d/.test(tk)?"?":inQ[n]?blankPat(tk):letterPat(tk);out+=bl;rev+="{{"+tk+"}}";});
  if(!gaps){/* no key words to blank: blank the three longest words that are not in the question */
   var ws=(out.match(/[A-Za-z][A-Za-z-]{4,}/g)||[]).filter(function(w){return !inQ[kgNorm(w)]&&!KG_STOP[kgNorm(w)];}).sort(function(a,b){return b.length-a.length;}).slice(0,3);
   ws.forEach(function(w){out=out.replace(new RegExp("\\b"+w+"\\b"),letterPat(w));rev=rev.replace(new RegExp("\\b"+w+"\\b"),"{{"+w+"}}");});}
  /* second press (teacher, 18 November, evening): every blank is filled in, including the answer – it takes two presses and two waits */
- out=out.replace(/\s+/g," ").trim();rev=rev.replace(/\s+/g," ").trim();
+ out=out.replace(/[ \t\r\n]+/g," ").replace(/\u2003([.,;:!?)])/g,"$1").replace(/\(\u2003/g,"(").trim();rev=rev.replace(/[ \t\r\n]+/g," ").trim();
  return {t:"Recall the key idea, then answer:¶"+out,r:rev!==out&&/\{\{/.test(rev)?rev:""};}
-function letterPat(w){return w.split(" ").map(function(x){return (x.charAt(0)+" "+x.slice(1).replace(/[A-Za-z]/g,"_ ")).trim();}).join("   ");}
+/* Hint patterns. A word is one unbreakable group: no-break spaces between its letters, so it never splits across a line.
+   Each blanked word is padded with an em space either side, so neighbouring words ("permanent vacuole") cannot run together. */
+var PAT_SEP="\u00a0",PAT_PAD="\u2003";
+function letterPat(w){return w.split(" ").map(function(x){return PAT_PAD+(x.charAt(0)+PAT_SEP+x.slice(1).replace(/[A-Za-z]/g,"_"+PAT_SEP)).trim()+PAT_PAD;}).join(" ");}
+function blankPat(w){return PAT_PAD+w.replace(/[A-Za-z0-9]/g,"_"+PAT_SEP).trim()+PAT_PAD;}
 /* ---------- Reteach after a wrong answer, then a quick check ---------- */
 function stemSet(t){var o={};(plain(String(t||"")).match(/[A-Za-z][A-Za-z\-’']*/g)||[]).forEach(function(w){if(kwOk(w))o[kwStem(w)]=1;});return o;}
 function overlap(a,b){var n=0;for(var k in a)if(b[k])n++;return n;}
