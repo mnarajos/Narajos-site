@@ -4236,3 +4236,10 @@ Section 2 of the Year 10 lesson taught three ideas (painkillers, antibiotics aga
 - **Match the medicine to the pathogen:** the figure "Why antibiotics do not treat viruses"; question "Which statement about antibiotics is correct?". The teaching text also says that painkillers relieve symptoms but do not kill pathogens, which the final question applies.
 - **Resistance to antibiotics:** the figure "Antibiotic resistance and selection"; the existing question about susceptible and resistant bacteria.
 - **Not shown in Learn:** the "Pain relief and infection" figure. The lesson's final question about a painkiller and a bacterial infection still tests that idea.
+
+## Waves and inheritance: teaching added before the question (19 Dec 2026)
+
+Two Year 10 and 11 Learn sections asked about something the text had not taught. No figure changed.
+- **Wave properties, "Measure a wave":** the text now states wave speed = frequency × wavelength before the question that applies it (4 Hz and 0.5 m).
+- **Inheritance, first section:** the text now defines heterozygous and homozygous genotypes, using the alleles B and b so the example does not give away the answer (Aa) to the question.
+- The take-home lines and one hint were updated to match.

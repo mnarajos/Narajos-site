@@ -304,7 +304,7 @@ export const year11Catchup = {
     [
       ["Notice what travels","A wave transfers energy. A marked point on the rope oscillates around its position as a transverse wave travels along the rope.",
         "What does the marked point do?","Moves up and down around its rest position.","The point oscillates perpendicular to the direction of travel.",["Travels to the far end with the wave.","The wave moves along the rope. The marked point oscillates around its own position."],["Stays completely still.","The marker does move. It moves up and down as the wave passes."]],
-      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second.",
+      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second. Wave speed = frequency × wavelength.",
         "A wave of frequency 4 Hz has a wavelength of 0.5 m. What is its speed?","2 m/s","Wave speed = frequency × wavelength.","8 m/s","0.125 m/s"],
       ["Compare waves","In a longitudinal wave the oscillations are parallel to the wave’s direction of travel. Sound in air is longitudinal.",
         "What moves back and forth in a sound wave in air?","Air particles","They oscillate along the direction the wave travels.",["Only sound particles","Sound is a wave. Air particles are the particles that vibrate in this example."],["All the air moves along the room at the speed of sound.","Nearby air particles vibrate back and forth. The wave travels through the room without carrying that air with it."]]
@@ -335,7 +335,7 @@ export const year11Catchup = {
     "An offspring inherits one allele from each parent. For this example, the recessive phenotype appears only when both copies are recessive.",
     ["punnett"],
     [
-      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic.",
+      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic. Two different alleles, such as Bb, make a heterozygous genotype. Two identical alleles, such as BB or bb, make a homozygous genotype.",
         "Which notation shows a heterozygous genotype?","Aa","The two alleles are different.","AA","aa"],
       ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes. The expected dominant-to-recessive phenotype ratio is 3:1.",
         "What is the chance of an aa child in this cross?","1 in 4","One of four equally likely boxes is aa.","1 in 2","1 in 3"],
