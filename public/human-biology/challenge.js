@@ -319,14 +319,16 @@ function intro(unit,mode="learn",areaCode){
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
  const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
- const shortcuts=knowledge?[
-  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
- ]:[
-  ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
-  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
-  ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
-  [prefix+"sam","Exam-style focus"]
- ];
+ // One practice list per unit: Revise gets Explain the biology and, only when the pupil has mistakes, a link to them;
+ // Challenge gets Build Understanding. Quick mix, Fix mistakes and Exam-style focus are no longer separate buttons.
+ const weakCount=unitStats(unit).weak;
+ const shortcuts=mode==="revise"?[
+  ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
+  ...(f170&&!knowledge?[["practice","Explain the biology"]]:[]),
+  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[])
+ ]:mode==="challenge"?[
+  ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
+ ]:[];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
@@ -371,7 +373,7 @@ function intro(unit,mode="learn",areaCode){
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">Other ways to practise</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+(mode==="revise"?"More ways to revise":"More ways to challenge yourself")+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
   // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
