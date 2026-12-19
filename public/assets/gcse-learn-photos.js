@@ -43,8 +43,12 @@ export const gcseLearnPhotos = {
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
   "b7-factors": {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
-  "b7-adapt": {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
-    note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
+  "b7-adapt": [
+    {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
+      note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
+    {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
+      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
+  ],
   "b7-communities": {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
   "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
