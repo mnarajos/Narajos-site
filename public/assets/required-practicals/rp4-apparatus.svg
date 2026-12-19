@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240">
   <title>Beetroot membrane permeability investigation</title>
-  <desc>Equal beetroot discs in solvent at 20 and 60 degrees Celsius. In a plant cell, pigment moves out from the vacuole across the tonoplast, the cell-surface membrane and the cell wall. The liquid alone is measured in a colorimeter at 530 nanometres.</desc>
+  <desc>Equal beetroot discs in solvent at 20 and 60 degrees Celsius. In a plant cell, pigment moves out from the vacuole across the tonoplast, the cell-surface membrane and the cell wall. The vacuole is irregular and fills most of the cell; the small nucleus sits in one corner. The liquid alone is measured in a colorimeter at 530 nanometres.</desc>
   <defs><marker id="pig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8e315e"/></marker></defs>
   <rect x="1" y="1" width="458" height="238" rx="14" fill="#f1f6f8" stroke="#bdcdd5"/>
   <g transform="translate(-21.35 33.65) scale(1.15)" stroke="#233c4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -10,14 +10,14 @@
     <path d="M42 81V49h26v32m32 0V49h26v32"/>
     <path fill="#8e315e" d="M45 113h20v6H45zm58 0h20v6h-20z"/>
   </g>
-  <rect x="176" y="84" width="128" height="116" rx="16" fill="#eef0d6" stroke="#6b7d3a" stroke-width="5"/>
-  <rect x="184" y="92" width="112" height="100" rx="11" fill="#f9faf0" stroke="#4c6070" stroke-width="2"/>
-  <rect x="196" y="104" width="66" height="76" rx="28" fill="#de91b1" stroke="#763753" stroke-width="2"/>
-  <circle cx="210" cy="118" r="3" fill="#8e315e"/><circle cx="248" cy="118" r="3" fill="#8e315e"/><circle cx="210" cy="166" r="3" fill="#8e315e"/><circle cx="248" cy="166" r="3" fill="#8e315e"/><circle cx="244" cy="142" r="3" fill="#8e315e"/>
-  <circle cx="279" cy="142" r="11" fill="#d3d9ee" stroke="#596b9a" stroke-width="2"/><circle cx="282" cy="139" r="3" fill="#596b9a"/>
-  <path d="M216 142 Q209.0 152.0 202.0 142.0 Q195.0 132.0 188.0 142.0 Q181.0 152.0 174.0 142.0 Q167.0 132.0 160.0 142.0 L152 142" fill="none" stroke="#8e315e" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
-  <path d="M229 128 Q219.0 121.2 229.0 114.5 Q239.0 107.8 229.0 101.0 Q219.0 94.2 229.0 87.5 Q239.0 80.8 229.0 74.0 L229 66" fill="none" stroke="#8e315e" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
-  <path d="M229 156 Q239.0 163.2 229.0 170.5 Q219.0 177.8 229.0 185.0 Q239.0 192.2 229.0 199.5 Q219.0 206.8 229.0 214.0 L229 222" fill="none" stroke="#8e315e" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
+  <rect x="196" y="104" width="92" height="84" rx="12" fill="#eef0d6" stroke="#6b7d3a" stroke-width="4"/>
+  <rect x="202" y="110" width="80" height="72" rx="8" fill="#f9faf0" stroke="#4c6070" stroke-width="1.8"/>
+  <path d="M214 124 C224 114 240 120 250 126 C260 132 256 142 262 152 C268 164 252 172 240 168 C230 165 222 176 212 168 C204 160 210 150 208 142 C206 134 208 128 214 124 Z" fill="#de91b1" stroke="#763753" stroke-width="1.8"/>
+  <circle cx="222" cy="138" r="2.4" fill="#8e315e"/><circle cx="236" cy="150" r="2.4" fill="#8e315e"/><circle cx="222" cy="160" r="2.4" fill="#8e315e"/><circle cx="244" cy="134" r="2.4" fill="#8e315e"/>
+  <circle cx="270" cy="168" r="7" fill="#d3d9ee" stroke="#596b9a" stroke-width="1.8"/><circle cx="272" cy="166" r="2" fill="#596b9a"/>
+  <path d="M212 150 Q207.1 158.0 202.2 150.0 Q197.4 142.0 192.5 150.0 Q187.6 158.0 182.8 150.0 Q177.9 142.0 173.0 150.0 L166 150" fill="none" stroke="#8e315e" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
+  <path d="M234 124 Q226.0 118.9 234.0 113.8 Q242.0 108.6 234.0 103.5 Q226.0 98.4 234.0 93.2 Q242.0 88.1 234.0 83.0 L234 76" fill="none" stroke="#8e315e" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
+  <path d="M254 142 Q255.6 132.9 262.7 138.9 Q269.7 144.8 271.4 135.7 Q273.0 126.7 280.0 132.6 Q287.1 138.6 288.7 129.5 Q290.4 120.4 297.4 126.4 L304 124" fill="none" stroke="#8e315e" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#pig)"/>
   <g transform="translate(0 44.5)" stroke="#233c4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <rect x="326" y="78" width="116" height="57" rx="7" fill="#dce6eb"/>
     <rect x="376" y="91" width="55" height="25" rx="3" fill="#fff"/>
