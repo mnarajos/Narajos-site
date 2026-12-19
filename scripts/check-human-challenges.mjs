@@ -365,6 +365,20 @@ function forcedQuestion(id){
  app.route(state.route,html=>{main.innerHTML=html;});return q;
 }
 const clickAction=name=>mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:name}}:null;}}});
+
+// Any question id opens that one question in its own unit, so a reviewer can be given an exact link (owner decision, 19 December 2026).
+for(const id of ["visual-f170-airway-goblet","xp-f171-compare-range","f170-cirrhosis-missing-links"]){
+ const target=db.questions.find(x=>x.id===id);assert(target,"Unknown exact-link test item: "+id);
+ app.pause();data.delete("narajos-human-challenge-v2-session");
+ app.route("challenge/"+target.unit+"/"+id,html=>{main.innerHTML=html;});
+ const opened=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+ assert.deepEqual(opened.queue,[id],"The route #challenge/"+target.unit+"/"+id+" should open only that question");
+ const other=target.unit==="f170"?"f171":"f170";
+ app.pause();data.delete("narajos-human-challenge-v2-session");
+ app.route("challenge/"+other+"/"+id,html=>{main.innerHTML=html;});
+ const wrong=data.get("narajos-human-challenge-v2-session");
+ assert(!wrong||JSON.parse(wrong).queue.length!==1,"A question id must not open under another unit's route");
+}
 const best=forcedQuestion("best-f170-magnification");
 assert(main.innerHTML.includes("Choose the scientifically accurate explanation")&&main.innerHTML.includes("Which scientific reason supports"),"Two-step reasoning must present both choices");
 main.querySelector=selector=>selector==='input[name="kbest"]:checked'?{value:String(best.correct)}:selector==='input[name="kreason"]:checked'?{value:String(best.reasonCorrect)}:null;
