@@ -652,7 +652,8 @@ function evidenceTable(table,reveal){
   }).join("")+'</tbody></table></div>';
 }
 const practiceFigures={
- "practice-airway":["airway","Airway lining showing cilia and a mucus layer with trapped particles."],
+ "practice-airway":["airway","Airway lining: cells with cilia, a layer of mucus above them with dots in it, and a brown arrow showing the direction the mucus moves."],
+ "practice-airway-labelled":["airway-labelled","Airway lining: cells with cilia, a layer of mucus above them, and a brown arrow showing the direction the mucus moves. A black line from the label dust or pathogens trapped points to a dot in the mucus."],
  "practice-breath-in":["breath-in","Chest cavity in inspiration with a flattened diaphragm, expanded lungs, and outward rib movement."],
  "practice-cuff":["cuff","A cuff is wrapped around the upper arm, connected to a display reading 124 over 78."],
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],

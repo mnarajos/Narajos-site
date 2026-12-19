@@ -736,25 +736,25 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
-    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
+    "hintCue": "Which of these cell types has cilia on its surface?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
-    "stem": "Which cell made the layer above the cells with cilia?",
-    "model": "Goblet cell",
-    "explain": "Goblet cells secrete mucus, which forms the layer facing the airway.",
-    "misconception": "Cilia move the layer. They do not secrete it.",
+    "stem": "The mucus in this airway traps dust and pathogens. The cells below it move the mucus in the direction of the arrow, towards the throat.\n\nWhich type of cell lines this airway?",
+    "model": "Ciliated epithelial cell",
+    "explain": "Ciliated epithelial cells line the airway. Their cilia beat to move the mucus, with the trapped dust and pathogens, towards the throat.",
+    "misconception": "A lining cell that moves mucus has cilia. Flat and cube-shaped cells do not.",
     "level": "apply",
     "samAligned": false,
     "type": "diagram",
     "options": [
-      "Goblet cell (a cell that makes mucus)",
-      "Squamous epithelial cell (a thin, flat lining cell)",
-      "Red blood cell (carries oxygen around the body)",
-      "Fibroblast (makes fibres in connective tissue)"
+      "Ciliated epithelial cell",
+      "Squamous epithelial cell",
+      "Cuboidal epithelial cell",
+      "Smooth muscle cell"
     ],
     "correct": 0,
-    "figure": "practice-airway"
+    "figure": "practice-airway-labelled"
   },
   {
     "id": "visual-f170-airway-alveolus",
