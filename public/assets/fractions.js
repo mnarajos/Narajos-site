@@ -191,8 +191,8 @@
 
   function addStyle() {
     var st = document.createElement("style");
-    st.textContent = ".frac{display:inline-block;width:min-content;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;white-space:normal}" +
-      ".frac-n,.frac-d{display:inline-block;min-width:100%;box-sizing:border-box;padding:0 .25em;white-space:nowrap;overflow-wrap:normal;vertical-align:top}" +
+    st.textContent = ".frac{display:inline-block;width:min-content;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;white-space:normal}" +
+      ".frac-n,.frac-d{display:inline-block;min-width:100%;box-sizing:border-box;padding:0 .25em;white-space:nowrap;vertical-align:top}" +
       ".frac-n{border-bottom:1.5px solid currentColor}" +
       ".frac-sr{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:top;white-space:pre}";
     document.head.appendChild(st);
