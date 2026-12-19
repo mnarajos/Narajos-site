@@ -580,19 +580,28 @@ function neuron() {
       (i<4?arrow(160,93+i*64,160,109+i*64,ink,2):'')).join(''),
     'A receptor detects the hot object. Follow the arrows through the spinal cord to the muscle; signals can also reach the brain without delaying the reflex for a conscious decision.',370);
 }
-function reflexWithSynapse() {
-  const group = node('div');
-  group.append(neuron(), fig('Across a synapse',
-    'An electrical impulse reaches the end of the first neurone. A chemical transmitter crosses the synaptic gap and binds to receptors on the next neurone, triggering a new electrical impulse. The circles represent transmitter molecules; arrows show the direction of the signal.',
-    text(160,25,'Transmitter crosses gap',rust,18)+
+function synapseGap() {
+  const vesicle = (x,y) => circle(x,y,9,'#f3d9cc',rust,1.5)+circle(x-3,y-2,1.8,rust,rust,1)+circle(x+3,y+2,1.8,rust,rust,1);
+  const receptor = y => '<path d="M196 '+(y-9)+' H209 V'+(y+9)+' H196 Q203 '+y+' 196 '+(y-9)+' Z" fill="#fff" stroke="'+teal+'" stroke-width="2"/>';
+  return fig('Across a synapse',
+    'An electrical impulse reaches the end of the first neurone. Vesicles in the end of that neurone release transmitter molecules into the synaptic gap. The transmitter molecules diffuse across the gap and bind to receptors on the next neurone, which triggers a new impulse.',
     '<path d="M14 63 H103 Q117 63 117 77 V157 Q117 171 103 171 H14 Z" fill="#dce9f8" stroke="'+blue+'" stroke-width="2"/>'+
     '<path d="M219 63 H306 V171 H219 Q203 171 203 157 V77 Q203 63 219 63 Z" fill="#d8eee6" stroke="'+teal+'" stroke-width="2"/>'+
-    text(65,89,'Impulse',blue,18)+arrow(28,110,101,110,blue,2)+
-    arrow(125,54,195,54,rust,2)+circle(137,105,4,rust,rust)+circle(159,120,4,rust,rust)+circle(181,105,4,rust,rust)+circle(191,145,4,rust,rust)+
-    '<path d="M203 137 l-8 8 l8 8" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
-    text(255,89,'Impulse',teal,18)+arrow(218,110,291,110,teal,2)+
-    text(160,199,'Receptor on next neurone',ink,18)+line(230,181,203,153,ink,1.5)+circle(203,153,3,'#fff',ink,1)+text(160,228,'Synaptic gap',ink,18),
-    'The circles represent transmitter molecules. The arrow above the gap shows their direction; they bind to receptors on the next neurone.',246));
+    text(50,88,'Impulse',blue,18)+arrow(24,108,74,108,blue,2)+
+    vesicle(98,84)+vesicle(98,110)+vesicle(98,136)+
+    receptor(84)+receptor(110)+receptor(136)+
+    text(262,88,'Impulse',teal,18)+arrow(232,108,290,108,teal,2)+
+    photon(126,68,194,68,ink,3,16,1.5)+
+    circle(136,96,3.5,rust,rust,1)+circle(158,114,3.5,rust,rust,1)+circle(180,92,3.5,rust,rust,1)+circle(150,138,3.5,rust,rust,1)+circle(176,126,3.5,rust,rust,1)+
+    text(72,32,'Vesicle',ink,18)+line(86,38,98,74,ink,1.3)+
+    text(262,32,'Receptor',ink,18)+line(240,38,206,75,ink,1.3)+
+    text(80,216,'Transmitter',ink,18)+line(118,200,151,142,ink,1.3)+
+    text(250,216,'Synaptic gap',ink,18)+line(215,200,165,160,ink,1.3),
+    'Transmitter molecules leave the vesicles, diffuse across the synaptic gap and bind to receptors on the next neurone. The wavy arrow shows their direction.',232);
+}
+function reflexWithSynapse() {
+  const group = node('div');
+  group.append(neuron(), synapseGap());
   return group;
 }
 function emissions() {
@@ -1083,12 +1092,20 @@ function sulfateSalt() {
     'Match copper from copper oxide and sulfate from sulfuric acid to the name of the soluble salt.',200);
 }
 function xray() {
+  const strong = y => arrow(198,y,256,y,blue,2.5), weak = y => line(198,y,246,y,blue,1.5,'5 4');
   return fig('X-rays and body tissue',
-    'X-rays passing through the body are absorbed by different amounts in different tissues. Bone absorbs more X-rays than soft tissue, so fewer X-rays reach the detector behind bone. X-rays are ionising radiation.',
-    text(66,22,'X-ray source',ink,14)+arrow(38,49,137,49,blue,2)+arrow(38,68,137,68,blue,2)+arrow(38,82,137,82,blue,2)+arrow(38,101,137,101,blue,2)+
-    '<rect x="140" y="33" width="55" height="90" rx="14" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/><rect x="157" y="43" width="18" height="70" rx="8" fill="#f7f4e8" stroke="'+ink+'" stroke-width="2"/>'+
-    arrow(196,49,250,49,blue,2)+arrow(196,68,250,68,blue,2)+arrow(196,101,250,101,blue,2)+'<rect x="257" y="33" width="15" height="90" fill="#9aaeb6"/>'+text(168,145,'Bone within tissue',ink,14)+text(264,175,'Detector',ink,13),
-    'Compare the X-rays reaching the detector where bone and soft tissue lie. This is an illustrative model, not a radiograph.',195);
+    'X-rays pass through the body and reach a detector. Bone absorbs more X-rays than soft tissue, so fewer X-rays reach the detector behind bone. X-rays are ionising radiation.',
+    '<rect x="6" y="52" width="18" height="120" fill="#cfd8dc" stroke="'+ink+'" stroke-width="1.5"/>'+
+    arrow(26,58,116,58,blue,2.5)+arrow(26,84,116,84,blue,2.5)+arrow(26,111,116,111,blue,2.5)+arrow(26,138,116,138,blue,2.5)+arrow(26,166,116,166,blue,2.5)+
+    '<rect x="120" y="46" width="76" height="130" rx="10" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/>'+
+    '<rect x="142" y="70" width="32" height="82" rx="10" fill="#f7f4e8" stroke="'+ink+'" stroke-width="2"/>'+
+    strong(58)+weak(84)+weak(111)+weak(138)+strong(166)+
+    '<rect x="262" y="52" width="14" height="120" fill="#9aaeb6" stroke="'+ink+'" stroke-width="1.5"/>'+
+    text(74,22,'X-ray source',ink,18)+line(36,28,15,52,ink,1.3)+
+    text(250,22,'Soft tissue',ink,18)+line(226,28,188,56,ink,1.3)+
+    text(158,216,'Bone',ink,18)+line(158,200,158,152,ink,1.3)+
+    text(262,216,'Detector',ink,18)+line(269,200,269,172,ink,1.3),
+    'Solid arrows show X-rays that pass through the tissue. Dashed lines show the smaller number that pass through bone. This is an illustrative model, not a radiograph.',232);
 }
 function transmission() {
   return fig('Different infection routes',
@@ -1816,13 +1833,18 @@ function infraredCamera() {
     'Follow infrared emitted by the warm object to the detector. The diagram is a model, not a thermal photograph.',180);
 }
 function ionisingRadiation() {
+  const ring = '<circle cx="150" cy="112" r="44" fill="#eef3f3" stroke="'+ink+'" stroke-width="1.5"/>';
   return fig('Ionising electromagnetic radiation',
-    'An X-ray or gamma photon can transfer energy to an atom and remove an electron. The atom becomes a positive ion. Such ionisation can damage living cells.',
-    '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(68,70,98,70,blue,2)+
-    circle(130,70,31,'#e8efef',ink)+text(130,76,'Atom',ink,14)+arrow(165,70,195,70,rust,2)+
-    circle(225,70,25,'#e8efef',ink)+text(225,76,'+',ink,18)+arrow(251,57,271,48,blue,1.5)+circle(279,46,5,'#c9def1',blue)+text(279,29,'e⁻',blue,16)+
-    text(12,25,'X-ray / gamma',blue,14,'start')+text(225,125,'Positive ion',rust,15),
-    'Follow the radiation to the atom and the electron removed. This ionisation model is not to scale.',145);
+    'An X-ray or gamma ray photon transfers energy to an electron in an atom and removes it from the atom. The atom is left with a positive charge, so it is a positive ion.',
+    photon(14,112,92,112,blue,5,18,2.5)+ring+
+    '<circle cx="106" cy="112" r="5" fill="none" stroke="'+ink+'" stroke-width="1.2" stroke-dasharray="2 2"/>'+
+    circle(150,112,9,'#e7b2a3',rust,1.5)+circle(150,68,5,'#c9def1',blue,1.5)+circle(150,156,5,'#c9def1',blue,1.5)+
+    arrow(114,104,236,82,ink,1.5)+circle(246,80,5,'#c9def1',blue,1.5)+
+    circle(190,150,9,'#fff',rust,1.5)+text(190,156,'+',rust,18)+
+    text(60,20,'X-ray or',ink,18)+text(60,46,'gamma ray',ink,18)+line(46,54,46,112,ink,1.3)+
+    text(262,20,'Electron',ink,18)+text(262,46,'removed',ink,18)+line(262,54,249,75,ink,1.3)+
+    text(150,216,'Positive ion',ink,18)+line(128,200,128,151,ink,1.3),
+    'Follow the photon to the atom and the electron it removes. The atom is left with a positive charge. This ionisation model is not to scale.',232);
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
 function clinicalTrials() {
@@ -1937,7 +1959,7 @@ export const gcseLearnSingleFigures = {
   'inheritance-cross': {2: () => grouped(naturalSelection)},
   'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)},
   'reaction-rate': {1: () => grouped(energyDistribution), 2: () => grouped(activationBarrier), 3: () => grouped(dynamicEquilibrium)},
-  'reflex-response': {1: () => grouped(neuron), 2: () => grouped(reflexWithSynapse), 3: () => grouped(reflexMeasure)},
+  'reflex-response': {1: () => grouped(neuron), 2: () => grouped(synapseGap), 3: () => grouped(reflexMeasure)},
   'reproductive-hormones': {1: () => grouped(ovulationAndLining), 2: () => grouped(ovulationAndLining), 3: () => grouped(contraception)},
   'electromagnetic-spectrum': {0: () => grouped(electromagneticWaves), 1: () => grouped(emSpectrum), 2: () => grouped(xray), 3: () => grouped(ionisingRadiation)},
   'greenhouse': {2: () => grouped(pollutants), 3: () => grouped(pollutants)},
