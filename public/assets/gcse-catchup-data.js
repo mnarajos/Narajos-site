@@ -3,7 +3,7 @@ import { investigations } from "./gcse-investigations.js";
 import { question } from "./school-catchup-journey.js";
 import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcse-catchup-priority.js";
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
-import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
+import { moreGcseStepVisuals, gcseLearnSingleFigures, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { photo } from "./catchup-photos.js";
 
@@ -337,7 +337,7 @@ export const year11Catchup = {
     [
       ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic.",
         "Which notation shows a heterozygous genotype?","Aa","The two alleles are different.","AA","aa"],
-      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes.",
+      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes. The expected dominant-to-recessive phenotype ratio is 3:1.",
         "What is the chance of an aa child in this cross?","1 in 4","One of four equally likely boxes is aa.","1 in 2","1 in 3"],
       ["Connect variation and selection","Variation creates differences between individuals. Where a heritable trait helps organisms survive and reproduce, that trait can become more common over generations.",
         "What changes in a population over generations?","The proportion of individuals with particular inherited traits.","Natural selection can shift how common traits are.","An individual chooses which alleles to inherit.","Every allele becomes dominant."]
@@ -1056,3 +1056,13 @@ modelLayout("photosynthesis-limits", {
     "Pondweed at high light produces 5 cm³ of oxygen per minute, the same as at medium light. The rate is positive but has stopped increasing, so light is no longer limiting.",
     "The carbon dioxide supply is raised with light and temperature kept the same. The rate rises to 8 cm³ per minute.",
     "Carbon dioxide was the limiting factor in the first trial."]}});
+
+// One figure per section in these lessons: the one the section's question depends on. An earlier worked example
+// that came before the first question repeated a later section or belonged to another idea, so Learn no longer
+// shows it. It stays in the lesson data for the routes that use it.
+for (const [id, visuals] of Object.entries(gcseLearnSingleFigures)) {
+  for (const [index, render] of Object.entries(visuals)) gcseCatchup[id].steps[index].visual = render;
+}
+for (const id of ["chromatography", "inheritance-cross", "respiration-exercise", "photosynthesis-limits"]) {
+  gcseCatchup[id].steps[0].hideWorkedInLearn = true;
+}

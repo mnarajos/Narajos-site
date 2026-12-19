@@ -162,7 +162,7 @@ export async function checkGCSECatchup(browser, base) {
     // The review is populated only when requested and pauses the active check.
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 820});
-      for (const id of ["photosynthesis-limits", "national-grid", "reacting-masses"]) {
+      for (const id of ["national-grid", "reacting-masses"]) {
         const lesson = gcseCatchup[id];
         const key = `narajos.catchup.v1.${lesson.year}.${id}`;
         await page.goto(lessonURL(id, lesson.year));
@@ -444,7 +444,8 @@ export async function checkGCSECatchup(browser, base) {
           assert(!stageLabels.includes(alternative), `${id}: Higher Tier figure leaked into assessment stage`);
         }
       }
-      if (lesson.steps[0]?.worked?.visual) {
+      // Learn no longer shows an earlier worked example that repeated a later section or came before the first question.
+      if (lesson.steps[0]?.worked?.visual && !(lesson.sectioned && lesson.steps[0].hideWorkedInLearn)) {
         await page.goto(teachingURL(id, lesson.year));
         const example = oldJourney.has(id) ? page.locator(".school-current-stage .school-worked-example") : page.locator(".ks3-lesson section.school-worked-example").first();
         assert(await example.locator("figure, table, .ks3-figure-ref").count(), `${id}: missing worked-example figure`);
@@ -607,7 +608,7 @@ export async function checkGCSECatchup(browser, base) {
     for (const width of [320, 768, 1280]) {
       await page.setViewportSize({width, height: 860});
       await page.goto(lessonURL("chromatography", 11));
-      await page.locator("#catchup-evidence").getByRole("img", {name: /shallow layer of solvent/}).waitFor();
+      await page.locator(".ks3-lesson figure").first().waitFor();
       await page.addStyleTag({content: "html {font-size: 125%} p, h1, h2, h3, label {line-height: 1.6; letter-spacing: .055em}"});
       await page.evaluate(() => document.fonts.ready);
       const overflow = await page.evaluate(() => {
