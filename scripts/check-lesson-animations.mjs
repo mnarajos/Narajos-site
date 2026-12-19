@@ -14,6 +14,7 @@ const pages = [
   ["GCSE Metallic bonding Learn", "/gcse/?tier=foundation#subtopic-c2-metallic?route=learn", ["current-metal-wire"]],
   ["KS3 Forces (own clip)", "/ks3/lesson/?topic=forces&guided=1", ["own-slinky-drop"]],
   ["KS3 Reproduction (own clip)", "/ks3/lesson/?topic=reproduction&guided=1", ["own-bumblebee-on-blossom"]],
+  ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
   ["Year 9 Osmosis", "/science-catch-up/lesson/?topic=osmosis&year=9", ["osmosis-utube"]],
   // A-level and Human Biology: each animation is stacked directly above the still

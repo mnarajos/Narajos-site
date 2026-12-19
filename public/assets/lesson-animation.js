@@ -59,6 +59,13 @@
       caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
       description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
     },
+    "own-marmore-falls-rainbow-valley": {
+      own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
+      width: 960, height: 540,
+      title: "A rainbow in the spray of a waterfall",
+      caption: "A rainbow in the spray at the foot of a waterfall. Sunlight is refracted and reflected inside tiny water droplets, and the colours spread out.",
+      description: "A wide view of a tall waterfall falling down a wooded hillside above a valley. In the mist beside the waterfall a faint arc shows the colours of a rainbow, from red on the outside to violet on the inside."
+    },
     "own-slinky-drop": {
       own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
       width: 720, height: 1280,
@@ -221,6 +228,7 @@
       if (this.firstElementChild) return;
       const name = this.getAttribute("resource");
       const info = animations[name];
+      if (info && info.own && info.height > info.width) this.setAttribute("data-portrait", "");
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
       const file = info.file || base + name + ".mp4";

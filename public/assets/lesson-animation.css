@@ -16,7 +16,7 @@ lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
 }
 
 /* The author's own portrait clips are kept to a phone-sized width. */
-lesson-animation[resource^="own-"] .lesson-animation {
+lesson-animation[data-portrait] .lesson-animation {
   max-width: 22rem;
 }
 
