@@ -29,7 +29,8 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 - Write an ordinary space between the number and the unit. Do not add non-breaking characters by hand (one Human Biology question has them from an earlier pilot; they do no harm).
 - Safety valve: if a pair would make the whole page scroll sideways (a very narrow screen, or text enlarged a long way), the script lets that pair wrap, and joins it again when the layout allows. A sideways-scrolling page is worse than a split value.
 - A number and a unit in different elements cannot be joined. Keep them in one text node, or set `white-space: nowrap` on both together.
-- A unit that is not on the script's list is not joined. Add it to the list in the script and add a case to the check.
+- What is joined (updated 19 December 2026 after an audit of all four courses): a number, then a symbol or spelled-out unit. This includes compound units written with a slash (`m/s²`, `N/kg`, `kJ/mol`, `g/cm³`, `mL/min/1.73 m²`), units with exponents (`mol dm⁻³`, `cm³ s⁻¹`, `µL g⁻¹ min⁻¹`, `U mg⁻¹`), spelled-out units (`24 centimetres`, `0 degrees Celsius`, `75 beats per minute`, `50 percentage points`, `20 arbitrary units`), "per" forms (`1 mm per hour`), values with `±` and `× 10⁶`. The pattern is built from short lists inside `buildPattern()` in the script.
+- A unit that is not on those lists is not joined. Add it to the list in `buildPattern()` and add a case to the check.
 - Opt a block out with `data-units-together="off"`. Text areas, code, dropdown lists and SVG text are left alone.
 - Every page must load the script, including generated pages: put it in the generator's template. `scripts/check-site.mjs` fails a page without it, and `scripts/check-units-together.mjs` tests the joining, content added later, narrow widths against a control, and two real Human Biology questions.
 

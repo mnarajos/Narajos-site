@@ -11,21 +11,41 @@
 "use strict";
 if(typeof document==="undefined"||window.NarajosUnitsTogether)return;
 var CLASS="units-together",
- // Units a value is joined to. Longest first, so "mmol/L" wins over "mmol" and "min" over "m".
- UNITS=[
-  "mL/min/1.73 m²","µmol/L","μmol/L","mmol/L","nmol/L","pmol/L","mol/dm³","mol/L","mg/dL","mg/mL","mg/L","µg/mL","μg/mL","µg/L","μg/L","ng/mL","pg/mL","g/dm³","g/dL","g/L","IU/L","U/L",
-  "mL/min","mL/s","cm³/min","cm³/s","dm³/min","L/min","L/s","km/h","m/s","cm/s","mm/s","breaths per minute","beats per minute",
-  "mmHg","kPa","MPa","Pa","bpm","rpm","ppm","kcal","kJ","kDa","kHz","MHz","Hz","mmol","µmol","μmol","nmol","pmol","mol",
-  "mg","µg","μg","kg","ng","pg","mL","ml","dm³","cm³","mm³","m³","cm²","mm²","m²","µm","μm","nm","mm","cm","km","mV","mA","ms",
-  "minutes","minute","min","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
-  "°C","°F","%","Da","g","L","m","s","h","V","A","W","J","N"
- ].sort(function(a,b){return b.length-a.length;}),
- NUMBER="[+\\u2212-]?\\d+(?:[.,]\\d+)*(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?\\d+(?:[.,]\\d+)*)?",
- JOIN="[ \\u00a0\\u202f]",
- pattern=new RegExp("(^|[^\\p{L}\\d.,])("+NUMBER+JOIN+"(?:"+UNITS.map(function(u){return u.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}).join("|")+"))(?![\\p{L}\\d²³])","gu"),
+ // Units a value is joined to. Built from small parts so that compound units ("m/s²", "kJ/mol", "mol dm⁻³",
+ // "µL g⁻¹ min⁻¹") and spelled-out units ("24 centimetres", "0 degrees Celsius") are joined whole.
+ pattern=buildPattern(),
  SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,SELECT:1,CODE:1,PRE:1,TITLE:1,SVG:1,MATH:1},
  XHTML="http://www.w3.org/1999/xhtml";
 
+function buildPattern(){
+ function esc(u){return u.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}
+ function longestFirst(list){return list.slice().sort(function(a,b){return b.length-a.length;}).map(esc).join("|");}
+ // Symbols that follow a number. A compound is a symbol plus "/symbol" or " symbol⁻¹" parts.
+ var ATOMS=longestFirst([
+  "mol","mmol","µmol","μmol","nmol","pmol","kmol","g","kg","mg","µg","μg","ng","pg","Da","kDa",
+  "L","mL","ml","µL","μL","dm³","cm³","mm³","m³","m","cm","mm","µm","μm","nm","km","dm","cm²","mm²","m²",
+  "s","ms","min","h","Pa","kPa","MPa","mmHg","Hz","kHz","MHz","J","kJ","MJ","N","kN","W","kW","MW","V","mV","kV","A","mA",
+  "Bq","kBq","bp","kbp","bpm","rpm","ppm","kcal","cal","IU","AU","M","mM","°C","°F","%","dL","U","Ω","kΩ","MΩ","lux","beats","breaths"
+ ]),
+  SUP="[⁻−]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\\^[-−]?\\d",
+  TERM="(?:"+ATOMS+")(?:"+SUP+")?",
+  TERMEXP="(?:"+ATOMS+")(?:"+SUP+")",
+  PER=" per (?:minute|second|hour|day|week|month|year|min|s|h|100 g|100 mL|100 cells|cm³|dm³|m²|cm²|kg|litre)",
+  COMPOUND="(?:/"+TERM+"|[ ]"+TERMEXP+")*",
+  WORDS=longestFirst([
+   "metres","metre","centimetres","centimetre","millimetres","millimetre","micrometres","micrometre","nanometres","nanometre","kilometres","kilometre",
+   "grams","gram","kilograms","kilogram","milligrams","milligram","micrograms","microgram","litres","litre","millilitres","millilitre",
+   "newtons","newton","joules","joule","kilojoules","kilojoule","watts","watt","kilowatts","kilowatt","volts","volt","amperes","ampere","amps","amp","ohms","ohm",
+   "moles","mole","hertz","pascals","pascal","kilopascals","kilopascal","degrees Celsius","cubic centimetres","cubic centimetre","cubic decimetres",
+   "arbitrary units","percentage points","per cent","percent",
+   "minutes","minute","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
+   "pixels","pixel","degrees","degree","breaths per minute","beats per minute"
+  ]),
+  UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
+  BASE="\\d+(?:[.,]\\d+)*",
+  NUMBER="[+\\u2212-]?"+BASE+"(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?"+BASE+")?(?:\\s?±\\s?"+BASE+")?(?:\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?";
+ return new RegExp("(^|[^\\p{L}\\d.,])("+NUMBER+"[ \\u00a0\\u202f]"+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu");
+}
 function skipped(node){
  for(var el=node.parentNode;el&&el.nodeType===1;el=el.parentNode){
   if(el.namespaceURI!==XHTML||SKIP[el.nodeName]||el.classList.contains(CLASS))return true;

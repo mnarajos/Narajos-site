@@ -24,7 +24,13 @@ try{
   ['It took 2 hours and 15 min, and 95 % of the cells survived.',['2 hours','15 min','95 %']],
   ['Kidney function was 90 mL/min/1.73 m² or higher, from 1,190 µmol/L.',['90 mL/min/1.73 m²','1,190 µmol/L']],
   ['Already joined: 190\u00a0µmol/L and 60–\u2060110\u00a0µmol/L.',['190\u00a0µmol/L','60–\u2060110\u00a0µmol/L']],
-  ['Left alone: 10 men, 3 samples, 2 groups, version 2 of the form, room 12, 5 mgs and H2O.',[]]
+  // Compound units, units with exponents and spelled-out units are joined whole (GCSE, A-level and catch-up wording).
+  ['Gravity is 9.8 N/kg or 9.8 m/s², density 2 g/cm³, latent heat 334,000 J/kg and energy 20 kJ/mol.',['9.8 N/kg','9.8 m/s²','2 g/cm³','334,000 J/kg','20 kJ/mol']],
+  ['It made 3 cm³ s⁻¹ at 0.5 mol dm⁻³, or 4.2 µL g⁻¹ min⁻¹, or 3 U mg⁻¹, or 10 U/L.',['3 cm³ s⁻¹','0.5 mol dm⁻³','4.2 µL g⁻¹ min⁻¹','3 U mg⁻¹','10 U/L']],
+  ['It was 24 centimetres, 3 grams, 5 newtons, 0 degrees Celsius, 75 beats per minute and 50 percentage points.',['24 centimetres','3 grams','5 newtons','0 degrees Celsius','75 beats per minute','50 percentage points']],
+  ['The band was 70 bp (2.5 × 10⁶ bp), the reading 5.2 ± 0.3 mm, 48 Bq, 1 mm per hour and 20 arbitrary units.',['70 bp','2.5 × 10⁶ bp','5.2 ± 0.3 mm','48 Bq','1 mm per hour','20 arbitrary units']],
+  ['A 30 Ω resistor, 500 lux, 18 breaths/min, 20 pixels and an angle of 45 degrees.',['30 Ω','500 lux','18 breaths/min','20 pixels','45 degrees']],
+  ['Left alone: 10 men, 3 samples, 2 groups, version 2 of the form, room 12, 5 mgs, 3 Unit tests, Level 3 and H2O.',[]]
  ];
  const joined=await page.evaluate(async cases=>{
   const boxes=cases.map(([text])=>{const p=document.createElement('p');p.textContent=text;document.body.append(p);return p;});
@@ -58,11 +64,11 @@ try{
  // 3. At narrow widths a value never splits, while the same text with the script switched off does (so the test can fail).
  const widths=[];for(let w=110;w<=400;w+=7)widths.push(w);
  const split=await page.evaluate(async widths=>{
-  const sentence='The level was 190 µmol/L in one patient, 95 µmol/L in another and 60–110 µmol/L in the lab range, with 37 °C, 430 L/min and 165/100 mmHg.';
+  const sentence='The level was 190 µmol/L in one patient, 95 µmol/L in another and 60–110 µmol/L in the lab range, with 37 °C, 430 L/min and 165/100 mmHg, then 9.8 m/s², 3 cm³ s⁻¹, 0 degrees Celsius and 20 kJ/mol.';
   const make=off=>{const d=document.createElement('div');if(off)d.setAttribute('data-units-together','off');d.style.cssText='font:17px sans-serif';d.textContent=sentence;document.body.append(d);return d;};
   const treated=make(false),control=make(true);
   await new Promise(done=>setTimeout(done,150));
-  const values=['190 µmol/L','95 µmol/L','60–110 µmol/L','37 °C','430 L/min','165/100 mmHg'];
+  const values=['190 µmol/L','95 µmol/L','60–110 µmol/L','37 °C','430 L/min','165/100 mmHg','9.8 m/s²','3 cm³ s⁻¹','0 degrees Celsius','20 kJ/mol'];
   const lineBreaks=(box,value)=>{ // true when the value starts on one line and ends on another
    const walker=document.createTreeWalker(box,4);let node,offset=0,found=false;
    const nodes=[];while((node=walker.nextNode()))nodes.push(node);
