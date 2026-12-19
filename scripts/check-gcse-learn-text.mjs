@@ -33,19 +33,20 @@ try {
     const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k);
     const wantsFigure = Object.hasOwn(gcseLearnFigures, k);
     const figures = page.locator('figure.catchup-picture');
-    assert.equal(await figures.count(), wantsPhoto || wantsFigure ? 1 : 0, k + ' figure count');
+    const expectedFigures = wantsPhoto ? [].concat(gcseLearnPhotos[k]).length : wantsFigure ? 1 : 0;
+    assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure) {
       assert.ok(await figures.locator('svg[role="img"]').evaluate(s => (s.getAttribute('aria-label') || '').length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.
-      const ownPhoto = photoRegistrySource.includes('"' + gcseLearnPhotos[k].id + '": ["", "", "own"');
+      const ownPhoto = [].concat(gcseLearnPhotos[k]).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
       if (!ownPhoto) {
-        const credit = await figures.locator('figcaption small').innerText();
+        const credit = await figures.first().locator('figcaption small').innerText();
         assert.match(credit, /Public domain|CC BY|Author's own photograph|Mr R Meade, with permission/, k + ' needs a licence credit');
       }
-      await figures.scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
-      assert.ok(await figures.locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
+      await figures.first().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
+      assert.ok(await figures.first().locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');
     }
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(over <= 0, k + ' overflows by ' + over);
