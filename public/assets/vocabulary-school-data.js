@@ -2305,7 +2305,7 @@ window.SiteVocabularyData.push({
   const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
   const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
   const added = [
-    {"id":"gcse-genetic-engineering","term":"Genetic engineering","subjects":["biology"],"topics":["b6"],"meaning":"Changing the genes of an organism by moving a gene from one organism into another."},
+    {"id":"gcse-genetic-engineering","term":"Genetic engineering","subjects":["biology"],"topics":["b6"],"meaning":"Changing the genome of an organism by transferring a gene from one organism into another of a different species."},
     {"id":"gcse-gamma-ray","term":"Gamma ray","variants":["gamma rays"],"subjects":["physics"],"topics":["p6"],"meaning":"A very high-energy wave that comes from the nucleus of an unstable atom."},
     {"id":"gcse-biotic-factor","term":"Biotic factor","variants":["biotic factors"],"subjects":["biology"],"topics":["b7"],"meaning":"A living thing that affects other organisms, such as a predator or a competitor."},
     {"id":"gcse-alkane","term":"Alkane","variants":["alkanes"],"subjects":["chemistry"],"topics":["c7"],"meaning":"A hydrocarbon with only single bonds between its carbon atoms."},
@@ -2314,7 +2314,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-classification","term":"Classification","subjects":["biology"],"topics":["b6"],"meaning":"Grouping living things based on other organisms they are related to and features they have in common."},
     {"id":"gcse-species","term":"Species","subjects":["biology"],"topics":["b6","b7"],"meaning":"A group of living things that can breed together to produce fertile offspring."},
     {"id":"gcse-virus","term":"Virus","variants":["viruses"],"subjects":["biology"],"topics":["b1","b2","b6"],"meaning":"A tiny biological entity, often described as a microorganism, that is not made of cells, is non-living, but can reproduce inside the cells of a living thing."},
-    {"id":"gcse-evolution","term":"Evolution","subjects":["biology"],"topics":["b6"],"meaning":"A slow change in the features of a species over many generations."},
+    {"id":"gcse-evolution","term":"Evolution","subjects":["biology"],"topics":["b6"],"meaning":"The change in the features of a population over many generations."},
     {"id":"gcse-periodic-table","term":"Periodic table","subjects":["chemistry"],"topics":["c1"],"meaning":"A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column."},
     {"id":"gcse-renewable-resource","term":"Renewable resource","variants":["renewable resources"],"subjects":["chemistry"],"topics":["c10"],"meaning":"A resource that is replaced as fast as we use it, so it will not run out."},
     {"id":"gcse-gravitational-potential-energy","term":"Gravitational potential energy","subjects":["physics"],"topics":["p1"],"meaning":"The energy an object has because of its height above the ground."},
@@ -2328,7 +2328,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-surface-area-to-volume-ratio","term":"Surface area to volume ratio","subjects":["biology"],"topics":["b1"],"meaning":"The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units."},
     {"id":"gcse-random-sampling","term":"Random sampling","subjects":["biology"],"topics":["b7"],"meaning":"Choosing where to take samples by chance, so that every place has an equal chance of being picked."},
     {"id":"gcse-combustion","term":"Combustion","subjects":["chemistry"],"topics":["c5","c7","c9"],"meaning":"Burning. A substance reacts with oxygen and transfers energy to the surroundings."},
-    {"id":"gcse-meiosis","term":"Meiosis","variants":["meiosises"],"subjects":["biology"],"topics":["b6"],"meaning":"A type of cell division that makes sex cells (gametes) with half the usual number of chromosomes."},
+    {"id":"gcse-meiosis","term":"Meiosis","variants":["meiosises"],"subjects":["biology"],"topics":["b6"],"meaning":"A form of cell division that makes gametes (sex cells like egg and sperm) with half the usual number of chromosomes that are found in the body's cells."},
     {"id":"gcse-abiotic-factor","term":"Abiotic factor","variants":["abiotic factors"],"subjects":["biology"],"topics":["b7"],"meaning":"A non-living factor that affects organisms, such as light, temperature or water."},
     {"id":"gcse-climate-change","term":"Climate change","subjects":["chemistry"],"topics":["c9"],"meaning":"A long-term change in the weather patterns of the Earth, such as rising average temperatures."},
     {"id":"gcse-magnetic-field-line","term":"Magnetic field line","variants":["magnetic field lines"],"subjects":["physics"],"topics":["p7"],"meaning":"A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field."},
@@ -2351,7 +2351,7 @@ window.SiteVocabularyData.push({
     {"id":"gcse-finite-resource","term":"Finite resource","variants":["finite resources"],"subjects":["chemistry"],"topics":["c10","c7"],"meaning":"A resource that will run out because it cannot be replaced quickly enough."},
     {"id":"gcse-electron-microscope","term":"Electron microscope","variants":["electron microscopes"],"subjects":["biology"],"topics":["b1"],"meaning":"Also known as EM. It is a higher resolution microscope that uses a beam of electrons, so it can show much smaller details than a light microscope."},
     {"id":"gcse-cell-differentiation","term":"Cell differentiation","subjects":["biology"],"topics":["b1"],"meaning":"How a body cell changes to become specialised for a particular function."},
-    {"id":"gcse-genome","term":"Genome","subjects":["biology"],"topics":["b6"],"meaning":"All of the genetic material of an organism."},
+    {"id":"gcse-genome","term":"Genome","subjects":["biology"],"topics":["b6"],"meaning":"All of the genes that an organism has in their cells."},
     {"id":"gcse-boiling-point","term":"Boiling point","variants":["boiling points"],"subjects":["chemistry"],"topics":["c1","c2","c7","c8"],"meaning":"The temperature at which a liquid boils and turns into a gas."},
     {"id":"gcse-electrode","term":"Electrode","variants":["electrodes"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A solid conductor that carries current into or out of an electrolyte."},
     {"id":"gcse-greenhouse-effect","term":"Greenhouse effect","subjects":["chemistry"],"topics":["c9"],"meaning":"Warming of the Earth because gases such as carbon dioxide trap heat in the atmosphere."},
