@@ -179,6 +179,10 @@
       var b = document.createElement("span"); b.className = "frac-d"; b.textContent = p.d;
       w.appendChild(a); w.appendChild(s); w.appendChild(b); f.appendChild(w);
     });
+    var pd = root.getComputedStyle(tn.parentNode).display;
+    if (/flex|grid/.test(pd)) { /* keep one flex/grid item, so the layout and the text order do not change */
+      var run = document.createElement("span"); run.className = "frac-run"; run.appendChild(f); f = run;
+    }
     tn.parentNode.replaceChild(f, tn);
   }
   function scan(node) {
@@ -192,23 +196,38 @@
 
   function addStyle() {
     var st = document.createElement("style");
-    st.textContent = ".frac{display:inline-block;width:min-content;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;white-space:normal}" +
+    st.textContent = ".frac{display:inline-block;width:min-content;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25;white-space:normal}" +
       ".frac-n,.frac-d{display:inline-block;min-width:100%;box-sizing:border-box;padding:0 .25em;white-space:nowrap;vertical-align:top}" +
       ".frac-n{border-bottom:1.5px solid currentColor}" +
+      ".frac.frac-wrap{display:inline-flex;flex-direction:column;width:auto;max-width:100%}.frac-wrap .frac-n,.frac-wrap .frac-d{white-space:normal;overflow-wrap:anywhere;min-width:0}" +
       ".frac-sr{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:top;white-space:pre}";
     document.head.appendChild(st);
   }
+  /* A fraction wider than its line (very narrow screen, or enlarged text) wraps inside itself instead of widening the page. */
+  function fit() {
+    document.querySelectorAll(".frac").forEach(function (f) {
+      f.classList.remove("frac-wrap");
+      var box = f.parentElement;
+      while (box && box !== document.body && root.getComputedStyle(box).display.indexOf("inline") === 0) box = box.parentElement;
+      if (!box) return;
+      var r = f.getBoundingClientRect(), c = box.getBoundingClientRect();
+      if (r.width > 0 && r.right > c.right + 1) f.classList.add("frac-wrap");
+    });
+  }
+  var fitSoon = 0;
+  function scheduleFit() { if (fitSoon) return; fitSoon = 1; (root.requestAnimationFrame || setTimeout)(function () { fitSoon = 0; fit(); }); }
   var queue = [], pending = false;
-  function flush() { pending = false; var q = queue; queue = []; q.forEach(scan); }
+  function flush() { pending = false; var q = queue; queue = []; q.forEach(scan); scheduleFit(); }
   function start() {
     addStyle();
-    scan(document.body);
+    scan(document.body); scheduleFit(); root.addEventListener("resize", scheduleFit);
+    if (root.ResizeObserver) new root.ResizeObserver(scheduleFit).observe(document.body);
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
         if (m.type === "characterData") queue.push(m.target);
         else m.addedNodes.forEach(function (n) { queue.push(n); });
       });
-      if (queue.length && !pending) { pending = true; (root.requestAnimationFrame || setTimeout)(flush); }
+      if (queue.length) flush();
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
