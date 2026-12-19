@@ -127,7 +127,8 @@ export const schoolTakeHome = {
  ],
  "prevention-and-medicines": [
   "Match prevention to how the pathogen spreads: malaria (a protist) is carried by mosquitoes, salmonella bacteria spread through contaminated food, and measles spreads in droplets.",
-  "Painkillers relieve symptoms; antibiotics act against susceptible bacteria, and their use selects for resistant bacteria.",
+  "Antibiotics kill bacteria but cannot kill viruses; painkillers relieve symptoms but do not kill pathogens.",
+  "Antibiotic use selects for resistant bacteria: the non-resistant bacteria are killed, and the resistant ones survive and reproduce.",
   "Potential medicines are first tested in cells, tissues and animals where appropriate; clinical trials then check safety and dose before larger comparisons of effectiveness, often using controls."
  ],
  "radiation-types": [
