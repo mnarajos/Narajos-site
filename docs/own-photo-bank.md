@@ -185,4 +185,4 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-167.webp` | 960 x 1280 | light-microscope view of parallel dark bands with two oval stomata, each with a slit between two guard cells, in a pale background |
 | `own-168.webp` | 960 x 1280 | zebra finch perched on a large green banana-like leaf, blurred leaves around it |
 | `own-169.webp` | 960 x 1280 | back of a red box of Calpol SixPlus sugar free paracetamol suspension held in a hand, with label text and braille dots (product packaging, nothing personal) |
-| `own-170.webp` | 960 x 1280 | box of lymecycline 408 mg capsules with two pharmacy labels (dose instructions visible; patient name, dates, pharmacy details and signatures blurred); a foot and floor at the bottom |
+| `own-170.webp` | 960 x 1280 | box of lymecycline 408 mg capsules with two pharmacy labels (dose instructions visible; patient name, dates, pharmacy branch and phone number and one signature blurred); a foot and floor at the bottom |
