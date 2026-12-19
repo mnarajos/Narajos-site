@@ -755,16 +755,16 @@ window.KeystoneHumanLessons = {
       goal: "Use the surface facing a space to explain how a cell absorbs, moves or secretes material.",
       explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance."],
       compare: {caption: "Match the structure to the movement", head: ["Cell and site", "How the feature helps"], rows: [
-        ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria supply ATP for ion pumps. The gradients these pumps maintain also support glucose reabsorption."],
+        ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria release energy for active transport, so glucose is reabsorbed into the blood."],
         ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER contains enzymes that help process lipids and some drugs. Glycogen granules store a supply of glucose units."],
         ["Trachea and oviduct", "Tracheal cilia move mucus and trapped particles towards the throat. Cilia in the oviduct help move the oocyte towards the uterus, alongside muscular contractions."],
         ["Alveolus", "A thin, flattened squamous cell forms part of a very short path between air and blood for oxygen and carbon dioxide."],
         ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."]
       ]},
-      modelTitle: "Explain reabsorption at two surfaces of a tubule cell",
-      model: ["Start at the filtrate. The brush border provides room for more transporters per cell.",
-        "At the blood-facing side, sodium pumps use ATP to maintain an ion gradient. Uptake of some solutes from the filtrate depends on this gradient.",
-        "Losing brush-border area can limit uptake even when ATP is available. Losing ATP can impair uptake even with the brush border intact."],
+      modelTitle: "Explain reabsorption in a renal tubule cell",
+      model: ["Start at the filtrate. Microvilli give the cell a large surface area, so more glucose can be reabsorbed.",
+        "Reabsorbing glucose uses active transport, which needs energy. Mitochondria release this energy.",
+        "Fewer microvilli means less surface area for reabsorption. Fewer working mitochondria means less energy for active transport."],
       guided: choice("Two linings have equal area. Oxygen crosses one flattened cell layer faster than several layers. Which feature explains this?", 2,
         [["More cilia beat oxygen into blood.", "Cilia move material along a surface. Alveolar gases diffuse across the barrier."], ["A longer path lets more oxygen enter per second.", "Increasing diffusion distance slows exchange when other conditions match."], ["There is a shorter diffusion path across the single layer.", ""]],
         "Use the direction of movement. The gas crosses the lining.", ["Is the substance travelling along or across the lining?"]),
@@ -772,7 +772,7 @@ window.KeystoneHumanLessons = {
         ["A loses part of the mechanism moving the oocyte along the oviduct.", "B can make mucus but releases less onto the stomach surface.", "Reduced mucus weakens protection against acid or digestive enzymes."],
         "In A, ciliary transport is impaired even though muscle may still move the oocyte. In B, mucus can remain inside vesicles. Less reaches the surface, weakening the protective layer.",
         ["Trace where movement or delivery stops in each lining."]),
-      practice: "f170-tubule-liver-evidence",
+      practice: "f170-tubule-microvilli-id",
       further: [["challenge/f170/f170-microvilli-transfer","Compare two absorptive surfaces"]]
     },
     "f170/1.1.1.signals": {

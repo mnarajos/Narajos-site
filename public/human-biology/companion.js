@@ -1154,7 +1154,10 @@ function reteachFor(q,answer){
  const foundationReview={
   "f170-gamete-contributions":[0,"Compare what the sperm and oocyte contribute"],
   "f170-blood-cell-evidence":[0,"Revisit blood-cell structures and functions"],
-  "f170-tubule-liver-evidence":[1,"Revisit the steps in reabsorption"],
+  "f170-tubule-microvilli-id":[1,"Revisit microvilli and reabsorption"],
+  "f170-tubule-liver-evidence":[1,"Revisit mitochondria and active transport"],
+  "f170-hepatocyte-rer-id":[1,"Revisit rough endoplasmic reticulum in liver cells"],
+  "f170-hepatocyte-rer-function":[1,"Revisit rough endoplasmic reticulum in liver cells"],
   "f170-ribosome-fractions":[0,"Revisit ribosome type and location"],
   "f170-nucleolus-export":[0,"Revisit assembly in the nucleolus and export"],
   "f170-lysosome-evidence":[2,"Revisit delivery and the conditions for digestion"],

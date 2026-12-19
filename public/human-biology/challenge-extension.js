@@ -1424,21 +1424,44 @@ additions.push({
  explain:"Use the process as well as the outline. A lobed nucleus alone would not tell you where granule contents acted. Detecting a macrophage in a tissue does not by itself establish its origin.",
  misconception:"All white cells do not handle a target in the same way.",correctionHint:"Locate the target, identify whether it is taken inside and look for evidence of a change of cell type.",hintCue:"Which observation follows a cell over time? Which follows material across its surface?"
 },{
- id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
- figure:[
-  {src:"/assets/micrographs/hb-ptec-brush-border-tem.webp",width:632,height:586,
-   alt:"An electron micrograph of the surface of a kidney tubule cell. Many narrow, finger-like microvilli point upwards into a pale space, some branching or cut across. Below them the grey cytoplasm contains a few rounded profiles and thin membranes. A 1 micrometre scale bar is at the bottom right.",
-   credit:"Homan and colleagues, Scientific Reports 2016",licenceName:"CC BY 4.0",adaptation:"Example for K: human kidney tubule cells grown in the lab; one panel, cropped",
-   source:"https://www.nature.com/articles/srep34845",licence:"https://creativecommons.org/licenses/by/4.0/"},
-  {src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
-   alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
-   credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Example for L: normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
-   source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"}],
- stem:"In kidney sample K, tubule cells keep their brush border but ATP supply and glucose recovery fall. In liver sample L, protein builds up in rough ER and less is released. Explain why intact microvilli in K and rough ER in L are insufficient evidence.",
- markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
- model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
- explain:"Use the readout of solute recovery or protein release. The abundance of a structure cannot establish the rate of a process that needs several steps.",
- misconception:"Seeing the expected structures cannot establish that their whole pathway works.",hintCue:"After identifying each structure, ask which other step is needed for the measured output."
+ id:"f170-tubule-microvilli-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-ptec-microvilli-tem.webp",width:632,height:586,
+  alt:"An electron micrograph of the top surface of a kidney tubule cell. Many narrow, finger-like projections point upwards into a pale space, some branching or cut across. Below them the grey cytoplasm contains a few rounded profiles and thin membranes. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Homan and colleagues, Scientific Reports 2016",licenceName:"CC BY 4.0",adaptation:"Human kidney tubule cells grown in the lab; one panel, cropped",
+  source:"https://www.nature.com/articles/srep34845",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows a cell from a renal tubule. Its top surface faces the filtrate. Which feature gives extra surface area for reabsorption?",
+ options:["Microvilli","Cilia","Vesicles","Mitochondria"],correct:0,
+ model:"Microvilli are tiny finger-like folds of the cell surface membrane. They increase the surface area for reabsorption.",
+ explain:"Microvilli are short folds of the cell surface membrane. More membrane area means more substances can be reabsorbed from the filtrate.",
+ optionFeedback:["","Cilia are longer and beat to move material along a surface. The short finger-like folds here add membrane area.","Vesicles are small sacs inside the cytoplasm, so they cannot add surface area to the outside of the cell.","Mitochondria are inside the cell and release energy. They do not add surface area."],
+ misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
+},{
+ id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
+ stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
+ model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
+ explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
+ misconception:"Mitochondria release energy; they do not make it, and they do not move substances themselves.",hintCue:"Which organelle releases energy, and which process in the stem needs it?"
+},{
+ id:"f170-hepatocyte-rer-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
+  alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+  source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows part of a liver cell. The pale branching membranes have small dark dots, which are ribosomes. Which organelle is this?",
+ options:["Rough endoplasmic reticulum","Smooth endoplasmic reticulum","Golgi body","Mitochondrion"],correct:0,
+ model:"Membranes with ribosomes attached are rough endoplasmic reticulum.",
+ explain:"Rough endoplasmic reticulum has ribosomes on its surface, which look like small dark dots on the membranes. Smooth endoplasmic reticulum has none.",
+ optionFeedback:["","Smooth endoplasmic reticulum has no ribosomes attached to its membranes.","A Golgi body is a stack of flattened sacs. Ribosomes are not attached to it.","A mitochondrion has a double membrane and releases energy. Ribosomes are not attached to its outer surface."],
+ misconception:"Ribosomes on the membranes make it rough; smooth endoplasmic reticulum has no ribosomes attached.",hintCue:"What is attached to the membranes, and what does that make them?"
+},{
+ id:"f170-hepatocyte-rer-function",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ stem:"Liver cells make many proteins that are released into the blood. Why do they contain a lot of rough endoplasmic reticulum?",
+ options:["Ribosomes on it make proteins that the cell releases.","It releases the energy needed for active transport.","It makes the lipids used in the cell surface membrane.","It breaks down proteins the cell no longer needs."],correct:0,
+ model:"Ribosomes on rough endoplasmic reticulum make proteins. A cell that releases many proteins has a lot of it.",
+ explain:"The amount of an organelle matches the job of the cell. Ribosomes on rough endoplasmic reticulum make proteins, so a liver cell releasing many proteins has a lot of it.",
+ optionFeedback:["","Mitochondria release energy. Energy release is not the job of the rough endoplasmic reticulum.","Lipids are made on smooth endoplasmic reticulum, which has no ribosomes attached.","Lysosomes break down unwanted material."],
+ misconception:"Rough endoplasmic reticulum is linked to making proteins; smooth endoplasmic reticulum is linked to lipids.",hintCue:"What do the ribosomes on this organelle make?"
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
