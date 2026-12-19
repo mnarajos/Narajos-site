@@ -1116,7 +1116,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.5.meiosis");
-    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologues"});
+    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologous chromosomes"});
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-first-division.svg"]').count(), 1);
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-orientation.svg"]').count(), 1);
     assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f170-meiosis-orientation.svg"]').count(), 0);

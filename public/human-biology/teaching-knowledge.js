@@ -7,7 +7,7 @@
     goal: "Relate chromosomes, genes and alleles to the outcomes of mitosis and meiosis.",
     activate: ["Where is most DNA found in a human cell?", "In the nucleus, organised into chromosomes. A small amount is also in mitochondria."],
     explain: ["A gene is a region of DNA with a functional product. Alleles are versions of a gene. Homologous chromosomes carry the same genes in corresponding positions and can carry different alleles."],
-    table: {caption: "Trace a homologous chromosome pair. Each letter represents one chromatid.", head: ["Stage", "Chromosome carrying R", "Homologue carrying r"], rows: [
+    table: {caption: "Trace a homologous chromosome pair. Each letter represents one chromatid.", head: ["Stage", "Chromosome carrying R", "Homologous chromosome carrying r"], rows: [
       ["Before replication", "R", "r"], ["After replication", "R and R joined", "r and r joined"],
       ["After meiosis I", "Joined R sisters in one cell", "Joined r sisters in the other cell"],
       ["After meiosis II", "An R chromatid in each of two cells", "An r chromatid in each of two cells"]
@@ -15,15 +15,15 @@
     focusCells: [["0:0", "0:1", "1:0", "1:1"], ["2:0", "2:1", "3:0", "3:1"], ["1:0", "1:1"]],
     model: [
       "Track one homologous pair. The two chromosomes carry the same gene, but one carries R and the other r. DNA replication copies each chromosome into a joined pair of sister chromatids.",
-      "In meiosis I the homologues move apart, taking their joined sisters with them. In meiosis II the sisters separate. This simplified example tracks a locus unaffected by crossing over.",
-      "In mitosis the two homologues do not pair up and separate as a pair. The sisters of each replicated chromosome separate so each daughter nucleus receives both R and r chromosomes."
+      "In meiosis I the homologous chromosomes move apart, taking their joined sisters with them. In meiosis II the sisters separate. This simplified example tracks a locus unaffected by crossing over.",
+      "In mitosis the two homologous chromosomes do not pair up and separate as a pair. The sisters of each replicated chromosome separate so each daughter nucleus receives both R and r chromosomes."
     ],
     guided: choice("In the model, one cell receives the chromosome carrying R at the end of meiosis I. What is it made of?", 1,
-      [["One R chromatid.", "Sister chromatids are still joined immediately after meiosis I."], ["Two joined R sister chromatids.", ""], ["An R chromatid joined to an r chromatid.", "The r was on the homologue that moved to the other cell."]],
+      [["One R chromatid.", "Sister chromatids are still joined immediately after meiosis I."], ["Two joined R sister chromatids.", ""], ["An R chromatid joined to an r chromatid.", "The r was on the homologous chromosome that moved to the other cell."]],
       "Meiosis I separates homologous chromosomes. The sister chromatids still share one centromere.", ["Which pair separates in this division?"]),
-    apply: choice("A starting cell has one homologue carrying E and one carrying e. An imaging sequence shows sister chromatids separating and each of two daughter nuclei receives both E and e. Which division fits?", 0,
-      [["Mitosis.", ""], ["Meiosis I.", "Meiosis I separates the E and e homologues before their sisters separate."], ["Meiosis II after normal meiosis I.", "The E and e homologues would already be in separate cells."]],
-      "Receiving both homologues while their sisters separate produces daughter nuclei with the original chromosome number, as in mitosis.")
+    apply: choice("A starting cell has one homologous chromosome carrying E and one carrying e. An imaging sequence shows sister chromatids separating and each of two daughter nuclei receives both E and e. Which division fits?", 0,
+      [["Mitosis.", ""], ["Meiosis I.", "Meiosis I separates the E and e homologous chromosomes before their sisters separate."], ["Meiosis II after normal meiosis I.", "The E and e homologous chromosomes would already be in separate cells."]],
+      "Receiving both homologous chromosomes while their sisters separate produces daughter nuclei with the original chromosome number, as in mitosis.")
   };
 
   window.KeystoneHumanLessons["f172/a2"] = {
@@ -451,7 +451,7 @@
 // Compact original diagrams for the named explanation and worked-example blocks.
 (function () {
   const figures = {
-    "f172/a1": {src:"/human-biology/meiosis.svg", alt:"One pair of homologous chromosomes carries alleles R and r. After DNA replication each homologue consists of two joined sister chromatids carrying the same allele.", caption:"Compare homologues carrying R and r, then follow replication to joined sisters. The table in the worked example follows their separation in meiosis.", compact:true},
+    "f172/a1": {src:"/human-biology/meiosis.svg", alt:"One pair of homologous chromosomes carries alleles R and r. After DNA replication each homologous chromosome consists of two joined sister chromatids carrying the same allele.", caption:"Compare homologous chromosomes carrying R and r, then follow replication to joined sisters. The table in the worked example follows their separation in meiosis.", compact:true},
     "f172/a2": {src:"/human-biology/punnett-cross.svg", alt:"Punnett square for Rr crossed with Rr. Both parents can produce R or r gametes. The four equally likely combinations are RR, Rr, Rr and rr.", caption:"Combine one gamete from each parent in each cell. In this fictional trait R is dominant; among the three dominant-phenotype cells, two are Rr.", compact:true},
     "f172/a3": {src:"/human-biology/genetic-test.svg", alt:"A schematic DNA region marks the sites of possible variants A and B. A test checks for variant A, while B is outside its scope. A is not detected; whether B is present remains unknown.", caption:"The dots mark possible variant sites, not results. The test checks for A; the result does not establish whether B is present.", compact:true},
     "f173/a3": {src:"/human-biology/chromatography.svg", alt:"Chromatography paper has a pencil baseline and solvent front. An arrow shows the solvent moving up the stationary paper. Standard X and one unknown spot travelled the same distance; standard Y and a second unknown spot travelled different distances.", caption:"Follow the solvent up the stationary paper, then compare the spots. A matching position in the same run is consistent with, but does not prove, identity.", compact:true},
