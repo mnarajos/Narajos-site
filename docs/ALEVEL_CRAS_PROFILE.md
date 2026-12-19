@@ -20,7 +20,7 @@ Rules in brief:
 | a5 Energy transfers in and between organisms | 297 | 1.6 / 1.3 / 1.9 / 1.6 | 11% | 41% | 56 | none |
 | a6 Organisms respond to changes in their internal and external environments | 347 | 1.5 / 1.2 / 1.9 / 1.6 | 8% | 44% | 70 | none |
 | a7 Genetics, populations, evolution, and ecosystems | 262 | 1.5 / 1.3 / 2.0 / 1.6 | 18% | 44% | 49 | none |
-| a8 The control of gene expression | 184 | 1.5 / 1.3 / 2.2 / 1.5 | 16% | 44% | 38 | none |
+| a8 The control of gene expression | 185 | 1.5 / 1.3 / 2.2 / 1.5 | 16% | 44% | 38 | none |
 | p3s Practical and maths skills | 90 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
 | p3e Evaluating evidence | 93 | 1.6 / 1.3 / 1.7 / 1.7 | 9% | 35% | 17 | none |
 | p3w Essay | 150 | 1.8 / 1.4 / 1.8 / 1.6 | 23% | 38% | 32 | echecks, efix1, efix2, erel, ewhw |
