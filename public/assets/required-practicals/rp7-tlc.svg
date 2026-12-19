@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="300" viewBox="0 0 540 300" role="img" aria-labelledby="title desc">
   <title id="title">Thin-layer chromatography apparatus</title>
-  <desc id="desc">A lid covers a chamber with a small amount of solvent. An upright silica-coated plate has two spots on a pencil baseline above the solvent. The solvent moves up the plate while the pigments separate.</desc>
+  <desc id="desc">A lid covers a chamber with a small amount of solvent. An upright silica-coated plate has two spots on a pencil baseline above the solvent. A faint wet line has started to rise up the plate from the solvent but is still below the baseline. The solvent moves up the plate while the pigments separate.</desc>
   <rect x="1" y="1" width="538" height="298" rx="15" fill="#f7fbfe" stroke="#bbcad5" stroke-width="2"/>
   <path d="M64 66V249Q64 261 76 261H235Q247 261 247 249V66" fill="#eef5f8" stroke="#365266" stroke-width="4"/>
   <path d="M66 226H245V249Q245 259 235 259H76Q66 259 66 249Z" fill="#9ad7e8"/>
   <path d="M66 226H245" stroke="#327286" stroke-width="2"/>
   <rect x="99" y="79" width="107" height="164" rx="2" fill="#fffaf0" fill-opacity=".92" stroke="#826a51" stroke-width="2"/>
+  <rect x="100" y="212" width="105" height="31" fill="#6fb6cf" opacity=".28"/>
+  <path d="M100 212H205" stroke="#327286" stroke-width="1.6" opacity=".5"/>
   <path d="M100 197H205" stroke="#354a5b" stroke-width="2" stroke-dasharray="5 4"/>
   <circle cx="125" cy="197" r="7" fill="#418160" stroke="#173b35" stroke-width="2"/>
   <circle cx="179" cy="197" r="7" fill="#b54972" stroke="#712045" stroke-width="2"/>
