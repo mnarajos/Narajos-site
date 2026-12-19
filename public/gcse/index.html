@@ -4799,9 +4799,11 @@ function showGcsePractical(r,route,focus) {
   var path="#practical-"+number;
   var revision=DATA[topic].byId[practical.revise||concept];
   var learn=practical.learn;
-  route=route||(learn?"learn":"revise");
+  // A practical with no catch-up lesson opens the course's own written Learn page for its lesson, where there is one.
+  var courseLearn=!learn&&gcseWrittenLearn(topic,concept);
+  route=route||(learn||courseLearn?"learn":"revise");
   var available=["revise"];
-  if(learn)available.push("learn");
+  if(learn||courseLearn)available.push("learn");
   if(practical.challenge)available.push("challenge");
   var h='<p class="crumb"><a href="#">GCSE Science</a> · <a href="#practicals-'+topic.charAt(0)+'">Required practicals</a></p>'+
     '<h1>'+esc(title)+'</h1><p class="spec">AQA Combined Science: Trilogy · Practical '+number+'</p>'+
@@ -4811,7 +4813,7 @@ function showGcsePractical(r,route,focus) {
   } else if(route==="learn") {
     h+='<section class="gcse-route-development"><h2>Learn the practical</h2>'+
       '<p>Use the explanation and worked example to prepare for practical questions.</p>'+
-      '<p><a class="learning-primary" href="'+esc(gcseLearnHref({id:learn[0],year:learn[1],route:"learn"})+'&practical='+number)+'">Open lesson</a></p></section>';
+      '<p><a class="learning-primary" href="'+(learn?esc(gcseLearnHref({id:learn[0],year:learn[1],route:"learn"})+'&practical='+number):'#subtopic-'+topic+'-'+concept+'?route=learn')+'">Open lesson</a></p></section>';
   } else if(route==="revise") {
     h+='<section class="gcse-route-development"><h2>Revise the practical</h2>'+
       '<p><a class="learning-primary" href="#lesson-'+topic+'-'+revision.id+'">Open questions</a></p>'+
