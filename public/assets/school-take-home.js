@@ -190,6 +190,11 @@ export const schoolTakeHome = {
   "A buffer sets the pH, and a water bath keeps the temperature constant.",
   "Keep the volumes and concentrations of amylase and starch the same, and change only the pH."
  ],
+ "resistance-wire-length": [
+  "Connect the ammeter in series with the wire and the voltmeter in parallel with the wire.",
+  "Resistance = potential difference ÷ current. Doubling the length of the wire doubles its resistance, so resistance is directly proportional to length.",
+  "Keep the temperature constant by using a low current and opening the switch between readings."
+ ],
  "ruler-drop": [
   "A ruler falls further during a longer reaction time.",
   "Repeat the catch under consistent conditions, with the same start position and the same person dropping the ruler, and calculate a mean.",

@@ -537,6 +537,7 @@ export async function checkGCSECatchup(browser, base) {
       await completeInlineLesson(page);
       const completionLinks = async () => {
         const paired = {
+          "resistance-wire-length": [["Revise: Potential difference and resistance", "/gcse/#lesson-p2-resistance"]],
           "ruler-drop": [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]],
           "amylase-endpoint": [["Revise: Amylase pH practical and data", "/gcse/#lesson-b2-enzymes2"]],
           "plant-transport": [["Revise: Xylem, phloem and translocation", "/gcse/#lesson-b2-transpiration"]],
