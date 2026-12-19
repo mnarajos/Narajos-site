@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Antibiotics on agar (RP6) – Narajos Keystone"><meta property="og:description" content="Grow a simulated lawn of E. coli with aseptic technique and compare antibiotics by their clear zones. AQA A-level Biology required practical 6."><meta property="og:url" content="https://narajos.com/alevel/antimicrobial-agar/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Antibiotics on agar (RP6) – Narajos Keystone"><meta name="twitter:description" content="Grow a simulated lawn of E. coli with aseptic technique and compare antibiotics by their clear zones. AQA A-level Biology required practical 6."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/option-order.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -942,7 +943,7 @@ function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();rende
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
  return`<p class="need">${help?`Set-up: ${esc(d)}. `:""}${ok?`<span class="ok">Ready in the ${t.need&&WKEV[t.need.ev]?"Activity":"Practical"} tab.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
-function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=NarajosOptionOrder.order(opts.map(o=>o.t),()=>shuffled(opts.length,hash(seed)));
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
@@ -981,7 +982,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
    return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
   return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
-  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
   return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}

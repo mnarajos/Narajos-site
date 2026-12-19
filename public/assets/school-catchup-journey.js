@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { keyedParagraph, mountInlineJourney } from "./school-catchup-inline.js";
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
@@ -479,7 +480,7 @@ export function mountJourney(host, model, lesson) {
     const options = [...q.options];
     const shift = [...id].reduce((n, letter) => n + letter.charCodeAt(0), 0);
     options.splice((shift + shownIndex + (state.repeating ? 1 : 0)) % (options.length + 1), 0, {label: q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = element("label");
       const input = document.createElement("input");
       input.type = "radio";

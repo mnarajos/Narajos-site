@@ -61,3 +61,93 @@ No OCR questions or diagrams are reproduced. The new route supports examined-uni
 `check-human-skills.mjs` checks 22,400 seeded tasks across all 14 families and four steps: deterministic regeneration, numeric answers/choice validity, selected independent arithmetic checks, accessible graph tables, progression/easing, guided versus independent results, ten-question completion, exact reload/feedback restoration and bounded separate skill history. These software checks do not establish item-by-item scientific review or complete mathematical coverage.
 
 The browser suite exercises a complete generated session, reload, leaving/cancelling, resume, repeat practice, and desktop/390px mobile layouts and graph tables, alongside the existing site checks.
+
+## Multiple-choice presentation review — 19 December 2026
+
+Started from current main `66885658` on `codex/mcq-presentation`. This is a
+renderer/source review, not a scientific sign-off of every item. The owner's
+current instruction specifically requires preservation of saved answers.
+
+### Sources and implementation
+
+| Course/source inspected | Previous ordering and answer identity | Change / retained behaviour |
+| --- | --- | --- |
+| KS3 `ks3-learning-routes.js`, `school-catchup-inline.js`, `school-catchup-journey.js`; banks in `ks3-lessons.js`, `ks3-practice-data.js`, KS3 scaffolds | Guided-route answers always first; other checks insert the answer at a rotating position. Saved responses use the label. | Quantity choices sort by value. Guided alternatives use a repeatable prompt/lesson-keyed permutation. Labels and attached feedback move together. Other checks retain rotation for unordered choices. |
+| GCSE `index.html` fixed topic banks and generated `gen` tasks; `gcse-learn-questions*.js` through shared school check renderers | Main renderer shuffles unordered options, pins neutral/combined choices, sorts matching labels and numbers with identical unit suffixes; `fixed` bypasses ordering. Inputs store authored indices. | Shared quantity comparison handles signed numbers, scientific notation, fractions and supported mixed units before fixed-order handling. Label sorting, fixed qualitative order and shuffling remain. Removed the permissive numeric-prefix fallback. |
+| A-level `index.html` fixed/generated banks and maths skills; `exam-skills.js`, `learning-pilot.js`, `required-practicals.js` and pilot checks | Main renderer sorts leading numbers even across incompatible units or qualified statements; otherwise label sorting/shuffling. Some guided checks preserve authored order. Practical choice reader uses displayed array position. | Conservative quantity comparison replaces prefix sorting. Stable permutations in guided checks retain original values or string choice IDs. Practical reader now uses the selected input's authored value, not its displayed array position. Exam Skills rotation stays for unordered choices. |
+| Human Biology `challenge.js`, `challenge-bank.js`, extension/knowledge banks, `question-families.js`, `skills.js`; `teaching.js` | Challenge choices shuffle and persist `optionOrder`; selected/choice/reason values refer to authored indices. Generated family/task IDs and seeds are saved separately. Teaching options preserve authored order. | Only newly created challenge orders use natural quantities; existing saved permutations stay untouched. Teaching uses prompt-keyed permutations with authored input values. Reasons, matching targets and sequencing tasks retain their existing behaviour. |
+| A-level beetroot, choice chamber, chromatography, enzyme rate, glucose calibration, muscle contraction, respiration, root-tip mitosis, species distribution, water potential; Human Biology/A-level agar simulation | Seeded permutations; `ST.pick` stores authored indices. Colorimeter's options are authored order and its `ST.ans` stores authored indices. | Numeric choices use shared quantity ordering, with existing seeded permutation as fallback. Colorimeter uses a repeatable task-keyed permutation. Agar edited in `sim-src/bacteria-antibiotics/shared/engine.js` and rebuilt through its generator, including dependency loading in both raw/hosted templates. |
+| Flashcard apps, Human Biology `app.js`, teacher retrieval and teaching simulations | Shuffling decks/contexts or simulation particles is separate from MC option order. | Retained. No progress keys or bank IDs changed. |
+
+`public/assets/option-order.js` returns indices, never reordered banks. It recognises
+whole quantity labels, exact number/ordinal words, numbered stages/days/weeks/years
+and increasing magnification. Exact interphase/mitosis phase names follow their taught sequence. Supported unit conversion is deliberately limited to
+length, mass and time. Other identical unit strings compare numerically; incompatible
+units, compound/multiword labels, qualified statements and ranges fall back to the
+existing renderer policy. Equivalent values preserve authored relative order.
+“All/none of the above” stays last. No correctness flag is passed into the sorter.
+
+### Coordination and mathematical review
+
+Open PR scope was checked before editing. #1102 owns the pending shared fraction
+formatter and page/generator hooks; #1126 owns explicit A-level fraction working;
+#1107 owns mathematical/hint standards. #1129 also touches A-level `index.html`;
+#1108 touches Human Biology challenge/index/standards/checks. This branch makes
+small separate renderer/dependency changes; it neither replaces those heads nor
+claims their formatting work. Reconcile these exact locations and rerun both sets
+of checks when sequencing merges. Older content/diagram PRs retain their own scope.
+
+Main has no maintained shared fraction renderer yet. Existing GCSE/A-level `fmt`
+already renders authored caret powers as superscripts; it remains in use, including
+in the narrow-width specimen. The pending #1102 converter was source-reviewed
+along with its tests. Its automatic prose operand inference and broad rollout need
+separate review; this branch does not approve or deploy it. Fraction rendering,
+ratios, compound units and a complete item-by-item equation audit remain outstanding
+under the existing mathematical PRs, rather than a competing formatter here.
+
+### Verification and limits
+
+- `check-option-order.mjs`: negative numbers, mixed length units, scientific notation
+  in caret/superscript/HTML forms, fractions/equivalent decimals, magnifications,
+  numbered stages, ordinal words, pin-last wording, incompatible/qualified labels,
+  stable permutations across reload keys and all four first-answer positions.
+  A saved authored index still selects the same label and distractor feedback.
+  Imported by the existing site check so CI runs it.
+- Required site, flashcard, Human Biology banks/skills/key-terms, Topic 1 key terms,
+  visual-integrity/figure checks and option-count checks passed. The Human Biology
+  suite checks 1,176 bank questions, 972 lesson stems, exact resume and 35,200 seeded
+  skill tasks. Shared agar build check passed.
+- `check-option-order-browser.mjs`: actual GCSE/A-level renderer functions exposed
+  through test-only response instrumentation; 320/1280px fixtures verify DOM order,
+  original input values, Space selection, accessible names and no horizontal overflow.
+  Screenshots in `docs/reviews/mcq-presentation/` were visually inspected. These are
+  renderer specimens, not newly authored bank items or screenshots of every question.
+- Existing lesson-resume checks passed for GCSE/A-level; KS3 shared-writing checks
+  passed across all 25 Year 7–8 routes at 390/1280px, including keyboard review,
+  Reteach/return and saved drafts. Co-transport routes passed.
+- No physical-device or screen-reader user test, empirical learning-effect claim,
+  complete scientific/pedagogical review of mixed options/ranges, all-generated-seed
+  visual sweep, or complete historical-browser-storage migration audit is claimed.
+  Generic scientific sequences are not inferred automatically. Existing saved Human
+  Biology display orders intentionally remain shuffled until a new attempt.
+
+A specific pedagogical issue remains in A-level `logReadQ()` (`index.html`): for its
+current tick choices m=2…5, the authored alternatives are all greater than the key
+(after duplicate removal). Natural ordering therefore places the answer first in
+that generated subfamily. This predates the change: the existing leading-number
+sort already does it. Fixing it requires changing distractor values/feedback or
+using a typed/diagram response, rather than changing display order. It is recorded
+for teacher judgement and coordination with the existing logarithm work (#529/#530);
+this branch preserves those generated variants as requested. No claim is made that
+all answer-position cues across the entire site have been eliminated.
+
+Additional affected-renderer browser checks: pedagogical pilots, Human Biology
+sequence pilot and all ten colorimeter tasks passed. Colorimeter checks now select
+authored input values rather than displayed positions and verify the same selected
+label/value after reload. The practical simulation test's positional radio selectors
+were likewise replaced with original values, retaining wrong/correct expectations.
+
+All 12 A-level required-practical routes passed at 320/1200px, including theory
+round trips, supported/independent feedback and progress isolation. The final
+main refresh brought in #1125 (`25551595`), confined to practical figures/captions;
+its changes are retained and do not alter the ordering helper.

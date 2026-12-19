@@ -21,7 +21,7 @@ Within a concept lesson, keep linked questions together. In Quick Mix, begin wit
 
 ## 3. Options, alternatives and distractors
 
-- Aim for four plausible answers in ordinary choice questions. Write each as a distinct scientific claim. Use a different response format when further options would add weak distractors. The app shuffles choice options and persists that order for the attempt.
+- Aim for four plausible answers in ordinary choice questions. Write each as a distinct scientific claim. Use a different response format when further options would add weak distractors. The app shuffles unordered choice options and persists that order for the attempt. Meaningful numerical order takes precedence for new attempts; retain saved permutations and original answer indices (owner instruction, 19 December 2026; see the shared learning and UI standard).
 - Each wrong option must represent a plausible **alternative conception**, often a genuine student or exam mistake (e.g., FSH versus LH, sign versus symptom, scanning versus transmission electron microscopy, treatment versus prevention, assisted reproduction versus tubal repair).
 - Avoid nonsense distractors, identical alternatives, two defensible answers, clues from answer length, awkwardly distinct grammatical structures, or making the correct answer consistently the most detailed.
 - Preserve correct science and exact terminology in the *answer*. Correct a flawed option by rewriting a distractor, not by weakening a technically necessary definition.

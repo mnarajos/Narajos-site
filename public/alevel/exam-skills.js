@@ -1449,7 +1449,8 @@
         field.append(node("legend", q.kind === "multi" ? "Select every applicable answer" : "Choose one answer"));
         const order = q.options.map((option, j) => ({ option, j }));
         const rotation = i + family.id.length;
-        order.sort((a, b) => ((a.j + rotation) % order.length) - ((b.j + rotation) % order.length));
+        const natural = NarajosOptionOrder.natural(q.options);
+        order.sort((a, b) => natural ? natural.indexOf(a.j) - natural.indexOf(b.j) : ((a.j + rotation) % order.length) - ((b.j + rotation) % order.length));
         for (const { option, j } of order) {
           const label = node("label", null, "al-choice");
           const input = node("input");

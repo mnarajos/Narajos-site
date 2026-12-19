@@ -15,6 +15,7 @@ const window={addEventListener(name,fn){events[name]=fn;},scrollTo(){}};
 const store={get length(){return data.size;},key(i){return [...data.keys()][i]||null;},getItem(k){return data.get(k)||null;},setItem(k,v){data.set(k,String(v));},removeItem(k){data.delete(k);}};
 const c=vm.createContext({window,document,location,localStorage:store,Date,Math,console,setTimeout:fn=>fn()});
 function load(p){vm.runInContext(read(p),c,{filename:p});}
+load("assets/option-order.js");
 load("assets/science-answer.js");
 load("assets/spaced-review.js");
 load("assets/learning-feedback.js");

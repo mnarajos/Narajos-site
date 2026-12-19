@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const context = vm.createContext({});
+vm.runInContext(readFileSync('public/assets/option-order.js','utf8'), context);
+const {natural, order} = context.NarajosOptionOrder;
+const sorted = labels => Array.from(natural(labels) || []);
+assert.deepEqual(sorted(['×400','×40','×100']),[1,2,0]);
+assert.deepEqual(sorted(['Stage 10','Stage 2','Stage 1']),[2,1,0]);
+assert.deepEqual(sorted(['third','first','second']),[1,2,0]);
+assert.deepEqual(sorted(['10', '-2', '0', '1']), [1,2,3,0]);
+assert.deepEqual(sorted(['2 × 10^-3 m','1 mm','0.01 m','500 µm']), [3,1,0,2]);
+assert.deepEqual(sorted(['1/2','0.25','1/4','2e-1']), [3,1,2,0]);
+assert.deepEqual(sorted(['2 × 10³','5 × 10²','1 × 10<sup>4</sup>']), [1,0,2]);
+for(const labels of [['2 g','1 m'],['2 cells divide','1 cell dies'],['1–3','4–6'],['1/0','2'],['A','B']]) assert.equal(natural(labels),null);
+const labels=['3 mm','1 cm','2 mm'], feedback=['three','ten','two'];
+const saved={selected:[1],optionOrder:[1,0,2]};
+const before=JSON.stringify(saved), indices=Array.from(order(labels));
+assert.deepEqual(indices,[2,0,1]);
+assert.equal(labels[indices.find(i=>saved.selected.includes(i))],'1 cm');
+assert.equal(feedback[indices.find(i=>saved.selected.includes(i))],'ten');
+assert.equal(JSON.stringify(saved),before);
+assert.deepEqual(Array.from(order(['yes','no'],()=>[1,0])),[1,0]);
+console.log('Option order: signed values, units, equivalent fractions, scientific notation, fallback and original-index identity passed.');
+
+const stable=context.NarajosOptionOrder.stable;
+const positions=new Set();
+for(let i=0;i<100;i++) {
+ const labels=['correct claim','alternative claim','another claim','fourth claim'];
+ const a=Array.from(stable(labels,'prompt '+i));
+ assert.deepEqual(a,Array.from(stable(labels,'prompt '+i)));
+ positions.add(a.indexOf(0));
+}
+assert.equal(positions.size,4,'The authored first answer must not always display first');
+
+assert.deepEqual(sorted(['3','1','2','All of the above']),[1,2,0,3]);
+assert.deepEqual(Array.from(order(['yes','All of the above','no'],()=>[1,2,0])),[2,0,1]);
+
+assert.deepEqual(sorted(['10 000','2 000','500']),[2,1,0]);
+assert.deepEqual(sorted(['10^3','2 × 10^2','500']),[1,2,0]);
+
+assert.deepEqual(sorted(['Anaphase','Interphase','Metaphase','Prophase']),[1,3,2,0]);

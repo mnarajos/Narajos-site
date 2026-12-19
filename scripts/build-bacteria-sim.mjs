@@ -62,7 +62,7 @@ export function assemble(course) {
 export function rawPage(course) {
   const {css, js, body, config: c} = assemble(course);
   return '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'
-    + c.rawTitle + '</title>\n<style>' + css + '</style>\n</head>\n' + body + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n';
+    + c.rawTitle + '</title>\n<script src="/assets/option-order.js"></script>\n<style>' + css + '</style>\n</head>\n' + body + '\n<script>\n' + js + '\n</script>\n</body>\n</html>\n';
 }
 
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -81,6 +81,7 @@ export function sitePage(course) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="${esc(c.ogTitle)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${c.canonical}"><meta property="og:image" content="${c.ogImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="${esc(c.ogImageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(c.ogTitle)}"><meta name="twitter:description" content="${esc(c.description)}"><meta name="twitter:image" content="${c.ogImage}"><meta name="twitter:image:alt" content="${esc(c.ogImageAlt)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/option-order.js"></script>
 <style>${css}</style>
 </head>
 ${body}
