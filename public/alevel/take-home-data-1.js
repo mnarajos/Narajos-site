@@ -880,10 +880,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
 ],
 "a8-endtx": [
-"Beyond the specification: the exam answer is that a terminator region ends transcription, and AQA credits that word for a construct going into goat cells.",
-"In bacteria, a terminator is a DNA sequence. The RNA folds into a hairpin followed by uracils (intrinsic), or Rho helicase pulls the polymerase off.",
-"In human protein-coding genes, the polymerase continues past the gene end. The transcript is cut at a signal (AAUAAA), a poly(A) tail is added, and the polymerase comes off later.",
-"Constructs for mammalian cells carry a poly(A) signal that does the job of a terminator."
+"Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
+"In bacteria, RNA polymerase comes off the DNA at a terminator sequence just after the gene.",
+"In human cells, the polymerase continues past the gene end. The transcript is cut at a signal sequence and a poly(A) tail is added to the mRNA.",
+"A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
 ],
 "a8-fragments": [
 "DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
