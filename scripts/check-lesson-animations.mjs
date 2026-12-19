@@ -25,7 +25,11 @@ const pages = [
   ["Year 9 Ionic compounds", "/science-catch-up/lesson/?topic=ionic-conduction&year=9", ["ionic-solid", "ionic-molten"]],
   ["Year 9 Melting molecular substances", "/science-catch-up/lesson/?topic=molecular-melting&year=9", ["ice-melting"]],
   ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-lock-and-key"]],
-  ["A-level Enzymes catch-up", "/alevel/#catchup-a1-enzymes", ["enzyme-binding"]]
+  ["A-level Enzymes catch-up", "/alevel/#catchup-a1-enzymes", ["enzyme-binding"]],
+  ["A-level Tropisms catch-up (own clip)", "/alevel/#catchup-a6-tropisms", ["own-seedlings-turning-timelapse"]],
+  ["A-level Species catch-up (own clip)", "/alevel/#catchup-a4-species", ["own-fallow-deer-rut-new-forest"]],
+  ["A-level Homeostasis catch-up (own clip)", "/alevel/#catchup-a6-homeo", ["own-thermal-imaging-camera"]],
+  ["A-level Insect gas exchange catch-up (own clip)", "/alevel/#catchup-a3-insects", ["own-locust-on-glass-underside"]]
 ];
 const state = animation => animation.locator("video").first().evaluate(video => ({
   paused: video.paused, loop: video.loop, muted: video.muted, src: video.getAttribute("src"), time: video.currentTime
@@ -73,7 +77,7 @@ try {
       assert.equal(before.src, null, `${label}: video not loaded yet`);
       assert.equal(before.loop, true, `${label}: loops`);
       assert.equal(before.muted, true, `${label}: silent`);
-      assert.match(await first.locator("video").getAttribute("poster"), /-poster\.png$/);
+      assert.match(await first.locator("video").getAttribute("poster"), /-poster\.(png|webp)$/);
       assert((await first.locator("figcaption").textContent()).length > 40, `${label}: has a caption`);
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /, `${label}: named for screen readers`);
       assert.equal((await first.locator("#" + await picture.getAttribute("aria-describedby")).textContent()).length > 60, true, `${label}: text equivalent`);

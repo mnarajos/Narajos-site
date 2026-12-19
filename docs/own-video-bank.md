@@ -52,3 +52,8 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-slinky-drop.mp4` | 720 x 1280 | 8.7 s | man on a balcony dropping a Slinky down the wall (he agreed to appear; not blurred) |
 | `own-thermal-imaging-camera.mp4` | 720 x 1280 | 5.6 s | screen showing two people as a thermal image in heat colours |
 | `own-microscope-small-organisms-moving-by-needle.mp4` | 1080 x 1920 | 54.4 s | microscope field with a dissecting needle and small pale, elongated objects drifting across; no people |
+
+
+## Clips placed on lessons
+
+Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.

@@ -9,6 +9,35 @@
 
   // width and height match the video, so the page does not jump as it loads.
   const animations = {
+    // Clips filmed by the author (files in the own-photos video bank). They carry the credit "Author's own video".
+    "own-seedlings-turning-timelapse": {
+      own: true, file: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse.mp4", poster: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse-poster.webp",
+      width: 720, height: 1280,
+      title: "Seedlings turning in a time-lapse",
+      caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
+      description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
+    },
+    "own-thermal-imaging-camera": {
+      own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
+      width: 720, height: 1280,
+      title: "A thermal imaging camera at work",
+      caption: "A thermal imaging camera shows surface temperature in colour. The face and hands are warmer than the cooler surroundings, because a mammal keeps its core temperature above that of the air.",
+      description: "A screen showing a thermal image of two people. Their faces and hands show as red, orange and yellow, and the background is blue. They wave, and the warm colours move with them."
+    },
+    "own-locust-on-glass-underside": {
+      own: true, file: "/assets/own-photos/video-bank/own-locust-on-glass-underside.mp4", poster: "/assets/own-photos/video-bank/own-locust-on-glass-underside-poster.webp",
+      width: 720, height: 1280,
+      title: "A locust on glass, seen from below",
+      caption: "A locust seen from below as it clings to glass. Its abdomen can be seen moving, which helps to move air through its tracheae.",
+      description: "A yellow-green locust clings upright to a pane of glass, filmed from the underside. Its legs shift and its body moves slightly as it breathes."
+    },
+    "own-fallow-deer-rut-new-forest": {
+      own: true, file: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest.mp4", poster: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest-poster.webp",
+      width: 960, height: 540,
+      title: "Fallow deer in the autumn rut",
+      caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
+      description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",
@@ -166,7 +195,7 @@
       const info = animations[name];
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
-      const file = base + name + ".mp4";
+      const file = info.file || base + name + ".mp4";
 
       const figure = make("figure", "lesson-animation");
 
@@ -185,7 +214,7 @@
       video.preload = "none";
       video.width = info.width;
       video.height = info.height;
-      video.poster = base + name + "-poster.png";
+      video.poster = info.poster || base + name + "-poster.png";
       video.setAttribute("aria-hidden", "true");
       video.disablePictureInPicture = true;
       video.disableRemotePlayback = true;
@@ -199,6 +228,13 @@
       description.id = id + "-description";
       description.hidden = true;
       const caption = make("figcaption", "", info.caption);
+      if (info.own) {
+        const credit = make("small", "own-work-credit-line");
+        const link = make("a", "own-work-credit", "Author\u2019s own video");
+        link.href = "/terms/";
+        credit.append(" ", link);
+        caption.append(credit);
+      }
       figure.append(picture, description, caption);
       this.append(figure);
 
