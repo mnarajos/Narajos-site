@@ -2001,7 +2001,7 @@ export const moreGcseStepVisuals = {
   'crude-oil': {0:methaneStructure,2:() => grouped(alkene,bromineTest)},
   'greenhouse': {0:greenhouse,1:emissionsSources,2:pollutants},
   'potable-water': {0:waterForDrinking,1:() => grouped(filtration,waterRoutes,
-    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
+    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'The flat rectangles in the middle distance are filter beds. Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
   'electromagnet-switch': {0:wireAndCoil,1:currentMagnitudeAndDirection,2:ironCoreEffects},
   'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
