@@ -18,6 +18,13 @@ const photos = {
     "A beaker of blue solution stands on a white tile with two electrodes dipping in. A red lead and a black lead join the electrodes to a red power supply. A bottle behind is labelled copper(II) chloride."],
   "melting-point-apparatus-panels": ["", "", "meade", 909, 662,
     "Four photos in a grid. The top two show white crystals on a watch glass on a heat mat. The bottom left shows a melting point apparatus, a blue metal box with a dial and a long thermometer. The bottom right shows a hand holding the thermometer against the open apparatus."],
+  // Second batch from Mr Meade, 19 December 2026 (GCSE Physics required practicals).
+  "specific-heat-capacity-block-and-heater": ["", "", "meade", 960, 960,
+    "Three photos labelled A to C. A: a metal cylinder with two holes in its top stands on a black balance. B: a hand holds a dropper over the smaller hole of the cylinder, which sits in a thick brown insulating wrap. C: the cylinder in its wrap with a rod in the larger hole and a thermometer in the smaller one, with wires leading to a red power supply, a voltmeter, an ammeter and a digital stop-clock."],
+  "spring-extension-apparatus-and-masses": ["", "", "meade", 960, 618,
+    "Two photos labelled A and B. A: a spring hangs from a stand with a wooden splint pointer, beside a tall wooden rule held upright in a base. A small hooked mass stands on the bench. B: close view of the spring with a stack of slotted masses hanging from it, and the red tip of the splint level with a mark on the rule."],
+  "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
+    "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
   // Files are in /assets/own-photos/. Location tags were removed; composites are labelled A, B and C in the corner of each panel.
   "potato-cylinder-balance": ["", "", "author", 720, 746,

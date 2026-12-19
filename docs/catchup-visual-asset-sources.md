@@ -103,7 +103,7 @@ Limits: each photograph only shows the organisms. The task text, not the photogr
 
 ## Photographs by Mr R. Meade, batch 1 (18 December 2026)
 
-Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Mr R Meade, with permission", plain text (wording chosen by Dr Narajos, 18 December 2026). Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded: the permission should cover that.
+Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a school science technician who worked with Dr Narajos. Dr Narajos reports that Mr Meade is happy for the photographs to be used on the site (reported to Claude in chat on 18 December 2026; no written permission is on file). Credit shown with each figure: "Mr R Meade, with permission", plain text (wording chosen by Dr Narajos, 18 December 2026). Registered in `public/assets/catchup-photos.js` with licence `meade`; files in `public/assets/contributed-photos/`. The 128 files were converted to WebP, which removes metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text. The repository is public, so the files can be downloaded; Dr Narajos confirmed on 18 December 2026 that downloading from the public site is allowed.
 
 | File | Source images | GCSE Learn lesson |
 | --- | --- | --- |
@@ -116,3 +116,15 @@ Source: practical-equipment photographs taken by Mr Robert ("Bob") Meade, a scho
 | `melting-point-apparatus-panels.webp` (909 x 662) | crystals and apparatus, supplied as a four-panel image | C8 Pure substances, after "Melting and boiling points" |
 
 Not used: photographs with another school's name on equipment, a branded drink bottle, text overlays from a video, or people (quadrat fieldwork frames); duplicates of the same set-up; and images whose contents could not be identified from the photograph alone.
+
+## Photographs by Mr R. Meade, batch 2 (19 December 2026)
+
+Source: a second set of 70 practical-equipment photographs from Mr Meade, supplied by Dr Narajos with the same permission, credit wording and handling as batch 1. Most show GCSE Physics required practicals (resistance, I-V characteristics, refraction, density, springs, waves). Three composites are used; each panel has a letter in the corner and no other added text.
+
+| File | Source images | GCSE Learn lesson |
+| --- | --- | --- |
+| `specific-heat-capacity-block-and-heater.webp` (960 x 960) | block on balance, dropper over block, block with rod, thermometer and meters | P1 Specific heat capacity, after "Required practical" |
+| `spring-extension-apparatus-and-masses.webp` (960 x 618) | whole apparatus, close view with masses | P5 Springs, after "Required practical" |
+| `ripple-tank-and-string-waves.webp` (960 x 1292) | ripple tank bar and motor, vibrating string | P6 Waves practical, after "Waves on a string" |
+
+Not used: photographs of circuits and meters without a Learn lesson that shows the whole set-up, hand-drawn graphs and tables, a circuit diagram, an unlabelled prism and glass block, and near-duplicates of the spring photographs. These may suit later Physics lessons or question photos.

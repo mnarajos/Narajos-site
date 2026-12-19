@@ -48,7 +48,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Ripple tank", "A motor makes waves in the water. Use a lamp to project the wave shadows on to a screen. Measure the distance between several waves and divide by the number of waves to find the wavelength. Measure the frequency by counting the waves passing in a set time."],
    ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean to improve reliability."],
-   ["Waves on a string", "Use a vibration generator to make waves on a string. Measure the wavelength between several nodes and use the known frequency from the generator."],
+   ["Waves on a string", "Use a vibration generator to make waves on a string. Measure the wavelength between several nodes and use the known frequency from the generator. The photographs show a ripple tank with a motor fixed to a bar over the water (A) and a string vibrating in loops (B)."],
    ["Improving accuracy", "Measure across many waves, and not just one, to reduce the effect of reading errors. Use a strobe light to make the waves appear to stand still."]
   ],
   watch: "Measure across several wavelengths and divide, to reduce the percentage uncertainty.",
