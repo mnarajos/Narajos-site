@@ -19,7 +19,7 @@ export const gcseLearnTextB1 = {
  "b1-micro": {
   idea: "A microscope makes a small object look bigger, so you can see structures that your eyes cannot see alone.",
   parts: [
-   ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail."],
+   ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail. The photo below was taken through a light microscope. It shows stained cells, and a round, darker nucleus can be seen in each one."],
    ["Magnification and resolution", "Magnification is how many times bigger the image is than the real object. Resolution (resolving power) is the smallest distance between two points that you can still see as two separate points. A higher resolution gives a sharper, more detailed image."],
    ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."]
   ],
@@ -63,7 +63,7 @@ export const gcseLearnTextB1 = {
   idea: "Differentiation is the process by which a cell changes to become specialised for its job.",
   parts: [
    ["What happens", "As an organism develops, cells differentiate. The cell gains the sub-cellular structures it needs for its job, such as the contractile fibres in a muscle cell. This changes the cell so that it is adapted to its function."],
-   ["Animals and plants differ", "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell."],
+   ["Animals and plants differ", "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."],
    ["Why it matters", "Differentiation makes tissues and organs possible. Cells of the same type group together as a tissue, and tissues work together as an organ."]
   ],
   watch: "Specialised cells in most animals usually cannot change into another type. Plant cells can keep differentiating through life.",

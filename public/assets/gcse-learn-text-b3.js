@@ -116,7 +116,7 @@ export const gcseLearnTextB3 = {
  "b6-geneng": {
   idea: "In genetic engineering, a gene from one organism is transferred into the cells of another organism to give it a useful characteristic.",
   parts: [
-   ["The process", "A gene is 'cut out' from the chromosome of one organism and transferred to the cells of another organism, often at an early stage of development. The organism then develops with the new characteristic."],
+   ["The process", "A gene is 'cut out' from the chromosome of one organism and transferred to the cells of another organism, often at an early stage of development. The organism then develops with the new characteristic. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."],
    ["Higher tier: the details", "Enzymes are used to isolate the gene. The gene is inserted into a vector, which is usually a bacterial plasmid or a virus. The vector carries the gene into the target cells."],
    ["Uses", "Bacterial cells have been engineered to make human insulin for people with diabetes. Crops have been engineered to be resistant to insects, to herbicides or to disease, or to produce bigger fruit. These crops are called genetically modified (GM) crops, and they can give a higher yield."],
    ["Concerns", "Some people worry that GM crops may harm insects and wild flowers, or may affect human health. Scientists test GM crops for these risks."]
