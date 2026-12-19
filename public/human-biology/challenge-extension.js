@@ -1377,10 +1377,10 @@ additions.push({
  misconception:"A low amount at the destination can reflect delivery even when assembly continues.",hintCue:"Where was the newly assembled material actually found?"
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytosolic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
+ stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytoplasmic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
  options:["Protein synthesis falls in X, while Y remains active.","Protein synthesis falls in Y, because attachment to human rough ER produces 70S particles.","Both peaks stop working because all ribosomes have the same sedimentation behaviour.","X loses the ability to make lipids, while Y can still assemble proteins."],correct:0,
- model:"The bacterial 70S preparation is affected. The human cytosolic 80S preparation remains active.",
- explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytosolic ribosome to ER does not make it 70S.",
+ model:"The bacterial 70S preparation is affected. The human cytoplasmic 80S preparation remains active.",
+ explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
  optionFeedback:["","This reverses the two preparations and confuses location with type.","A shared function does not make the two particles structurally identical.","Ribosomes join amino acids to make polypeptides."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
@@ -1401,8 +1401,8 @@ additions.push({
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
  stem:"In film A, a protein particle outside a cell becomes enclosed as the surface pinches inward. In film B, a sac of protein inside joins the surface and its contents appear outside. Explain how each protein changes location without passing through lipid tails.",
- markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic interior of the bilayer; the membrane bends or fuses instead."],
- model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic interior.",
+ markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the water-repelling interior of the bilayer; the membrane bends or fuses instead."],
+ model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the water-repelling interior.",
  explain:"Describe the direction, the membrane event and where the cargo ends up. A receptor may help select cargo, but binding alone cannot explain the movement.",
  misconception:"A macromolecule in a vesicle need not cross the phospholipid core.",hintCue:"Track the membrane around the cargo in each film."
 });
@@ -1433,8 +1433,8 @@ additions.push({
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
- stem:"A filtered cell homogenate is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
- options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
+ stem:"A filtered mixture of broken cells is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
+ options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered mixture, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
  optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
@@ -1442,7 +1442,7 @@ additions.push({
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
- stem:"A laboratory spins a filtered homogenate. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ stem:"A laboratory spins a filtered mixture of broken cells. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
@@ -1450,12 +1450,12 @@ additions.push({
 });
 additions.push({
  id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",
- stem:"A student says that a build-up of bilirubin explains both jaundice and ascites in a person with cirrhosis. Choose the best correction and the reason for it.",
+ stem:"A student says that a build-up of bilirubin explains both jaundice and ascites (fluid in the abdomen) in a person with cirrhosis. Albumin is a blood protein that holds water in the blood. Choose the best correction and the reason for it.",
  options:["Bilirubin accumulation can explain jaundice. Reduced albumin production can help explain ascites.","Reduced albumin directly causes yellowing. Bilirubin accumulation makes fluid collect in the abdomen.","Liver damage explains both symptoms on its own. The changes in the blood are irrelevant.","Bilirubin accumulation can explain jaundice. Increased albumin production can help explain ascites."],
  correct:0,
- reasons:["When plasma contains less albumin, its lower oncotic pressure can reduce the return of fluid to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin increases plasma oncotic pressure, forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
+ reasons:["When plasma contains less albumin, it holds less water in the blood, so less fluid returns to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin makes the blood hold more water, forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
  reasonCorrect:0,
- model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production can lower plasma oncotic pressure and contribute to fluid accumulation in the abdomen.",
+ model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production means the blood holds less water, which can contribute to fluid accumulation in the abdomen.",
  explain:"Identify the two different jobs of hepatocytes. Poor bilirubin processing can cause jaundice. Reduced albumin production can contribute to ascites through a change in fluid movement.",
  misconception:"Naming cirrhosis or liver damage leaves out the change in function between the damage and each symptom.",
  correctionHint:"Which substance causes the yellow colour? Which protein helps draw water into blood vessels?",
