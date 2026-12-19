@@ -139,11 +139,25 @@ await checkTopic({
   assert(await p.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
   await p.goto(course + '#topic-a8');
   const model = p.getByRole('link',{name:'Molecular biology model',exact:true});
-  assert.equal(await model.getAttribute('href'),'/teaching/simulations/molecular-biology/');
+  assert.equal(await model.getAttribute('href'),'/teaching/simulations/molecular-biology/?tab=genex');
   await model.click();
-  assert.equal(await p.locator('#tabs .on').innerText(), 'DNA replication');
-  await p.getByRole('button',{name:'Gene expression',exact:true}).click();
-  assert.equal(await p.locator('#tabs .on').innerText(), 'Gene expression');
+  assert.equal(await p.locator('#tabs .on').innerText(), 'Gene expression','Topic 8 page link opens on Gene expression');
+  assert.equal(await p.locator('#sel-view').inputValue(),'1','and on the overview');
+  const model8 = '/teaching/simulations/molecular-biology/', base = new URL(course).origin;
+  for (const [id,view,value] of [['transfac','tf','3'],['epigen','epi','2'],['rnai','si','5']]) {
+    await p.goto(course + '#catchup-a8-' + id);
+    const sim = p.locator('.al-quiet-link', {hasText:'Simulation'}).first();
+    assert.equal(await sim.getAttribute('href'), model8 + '?tab=genex&view=' + view, id + ' lesson links to its gene expression view');
+    await p.goto(base + model8 + '?tab=genex&view=' + view);
+    assert.equal(await p.locator('#tabs .on').innerText(), 'Gene expression');
+    assert.equal(await p.locator('#sel-view').inputValue(), value, id + ' opens on the matching view');
+  }
+  await p.goto(base + model8 + '?tab=genex&view=nonsense');
+  assert.equal(await p.locator('#sel-view').inputValue(), '1', 'an unknown view opens the overview');
+  await p.goto(base + model8 + '?tab=nonsense');
+  assert.equal(await p.locator('#tabs .on').innerText(), 'DNA replication', 'an unknown tab opens DNA replication');
+  await p.goto(base + model8);
+  assert.equal(await p.locator('#tabs .on').innerText(), 'DNA replication', 'the plain address is unchanged');
   const uncertain = p.locator('#qf legend').filter({hasText:/carrot root/});
   await findQuestion(p,course + '#lesson-a8-stemcells',uncertain);
   await p.locator('#idk').press('Enter');

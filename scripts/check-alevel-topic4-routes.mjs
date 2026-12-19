@@ -48,10 +48,14 @@ try {
     await page.goto(app+`#lesson-a4-${id}`);
     assert(await page.locator('#qf, #go').count(),`${id}: question bank opens`);
   }
-  for(const id of ['transcription','translation']){
+  for(const [id,tabs] of [['transcription',['transcription','splicing']],['translation',['translation']]]){
     await page.goto(app+`#catchup-a4-${id}`);
-    const sim=page.getByRole('link',{name:/Molecular biology simulation \(opens on DNA replication; select a process\)/});
-    assert.equal(await sim.getAttribute('href'),'/teaching/simulations/molecular-biology/');
+    const hrefs=await page.locator('a.kc-simulation-link').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+    assert.deepEqual(hrefs,tabs.map(t=>`/teaching/simulations/molecular-biology/?tab=${t}`),`${id}: simulation links open on the matching tab`);
+    for(const t of tabs){
+      await page.goto(base+`/teaching/simulations/molecular-biology/?tab=${t}`);
+      assert.equal((await page.locator('.tab.on').innerText()).trim().toLowerCase(),t,`${id}: ${t} link opens on the ${t} tab`);
+    }
   }
   await page.goto(base+'/teaching/simulations/molecular-biology/');
   assert.equal((await page.locator('.tab.on').innerText()).trim(),'DNA replication','simulation opens on the stated process');
@@ -172,7 +176,7 @@ try {
 
     // Question-specific teaching can cross topics while retaining the checked answer.
     await p.goto(app+'#lesson-a4-sampling');
-    const mean=p.getByText('5 cm',{exact:true}).locator('..').locator('input');
+    const mean=p.locator('label',{has:p.getByText('5 cm',{exact:true})}).locator('input');
     await mean.focus();await p.keyboard.press('Space');
     await p.locator('#act').press('Enter');
     await p.locator('#fb').waitFor({state:'visible'});

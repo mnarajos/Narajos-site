@@ -131,6 +131,7 @@ export const seniorHints = {
   ], retry: "A fair estimate needs samples taken in places chosen by chance, not by you."},
   "reaction-rate": {steps: [
     "A flat line means the volume is no longer changing. What does that tell you about the reaction?",
+    "Hotter particles have more energy. What does that do to the proportion of collisions that can react?",
     "A catalyst makes a reaction faster by giving it an easier route. Which quantity does that route lower?",
     "At equilibrium the forward and reverse reactions are both still happening. Are their rates different or equal?",
     "A catalyst changes how fast the product forms, not how much can form. Which part of the curve changes?"
@@ -138,6 +139,7 @@ export const seniorHints = {
   "crude-oil": {steps: [
     "A hydrocarbon has only carbon and hydrogen. Check each formula for any other element.",
     "Lower-boiling molecules stay as a gas for longer as they rise. Where do they leave the column?",
+    "Reread “Change the molecules”. Does cracking join molecules, or break them apart?",
     "Alkenes react with bromine water. What colour change does that produce?",
     "One process separates by boiling point and the other changes the molecules. Which one changes their identity?"
   ], retry: "Larger molecules have higher boiling points. Where in the column is it hotter?"},
@@ -151,6 +153,7 @@ export const seniorHints = {
     "The warm surface gives out one kind of radiation. Which kind do greenhouse gases absorb?",
     "Reread “Know where gases come from”. Which action adds carbon dioxide?",
     "Think about what carbon monoxide does once it is in the blood.",
+    "Reread “Acid rain”. Which gas does burning a fuel that contains sulfur make?",
     "More greenhouse gas absorbs more of the radiation leaving Earth. What happens to that energy next?"
   ], retry: "Methane and carbon dioxide are both named in the teaching. Which option is one of them?"},
   "potable-water": {steps: [
@@ -196,12 +199,14 @@ export const seniorHints = {
   "reflex-response": {steps: [
     "Reread “Identify the parts”. Which part detects the stimulus?",
     "Motor neurones carry impulses to a muscle. Sensory neurones carry them the other way. Which direction does this question describe?",
+    "Think about where a reflex is coordinated, and whether a decision comes first.",
     "Keep the starting position the same each time. What else would make the comparison fairer?",
     "Follow the signal from detection to withdrawal. The CNS is in the middle."
   ], retry: "Which part of the arc carries out the response?"},
   "electromagnetic-spectrum": {steps: [
     "Reread “Compare what stays the same”. What do all the bands share in a vacuum?",
     "Use the order in the teaching. Which band comes after infrared?",
+    "Look at which tissue absorbs more X-rays. What reaches the detector behind it?",
     "X-rays and gamma rays are ionising. What can ionising radiation do to cells?",
     "Warm objects emit one kind of radiation that a thermal camera can detect. Which kind?"
   ], retry: "Order the bands from long to short wavelength. Which of the two is further along?"},
@@ -233,6 +238,7 @@ export const seniorHints = {
   "reproductive-hormones": {steps: [
     "Reread “Find source and target”. Which gland releases FSH and LH?",
     "FSH matures the egg. Which hormone triggers its release?",
+    "Reread “Rebuild the uterus lining”. Which hormone rebuilds it, and which maintains it?",
     "A condom is a barrier method. What does it stop from reaching the egg?",
     "Egg maturation happens first. What is the next event that did not happen?"
   ], retry: "Oestrogen rebuilds the lining. Which hormone helps maintain it?"},

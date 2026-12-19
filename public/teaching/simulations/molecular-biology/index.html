@@ -88,7 +88,7 @@ ul.facts li{margin-bottom:5px}
 @media(max-width:600px){.wrap{padding:14px 10px 24px}.tab{padding:7px 10px}.card{padding:10px}.ctrl{min-width:115px}}
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2176,7 +2176,18 @@ function frame(now){
   renderTally();
   requestAnimationFrame(frame);
 }
-select("replication");
+/* A lesson can open the model on one section, for example ?tab=genex&view=tf. Without a valid choice it opens on DNA replication, as before. */
+(function(){
+  let tab="replication",view=1;
+  try{
+    const q=new URLSearchParams(location.search);
+    if(ORDER.indexOf(q.get("tab"))>-1) tab=q.get("tab");
+    const v=["over","epi","tf","oest","si"].indexOf(q.get("view"));
+    if(tab==="genex"&&v>-1) view=v+1;
+  }catch(e){}
+  S.gxView=view;
+  select(tab);
+})();
 size();
 requestAnimationFrame(frame);
 </script>

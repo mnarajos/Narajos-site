@@ -21,6 +21,18 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 
 - **Model answers are purple (owner decision, 17 December 2026).** Every model answer a learner compares their own writing with, in every course, uses the shared `model-answer` panel: light purple fill `#efe6fa`, border `#b79ad8`, near-black text `#1b1b1f` and a purple "Model answer" label `#4a2a70`. This is a defining visual feature of the site. Model sentences and paragraphs in the Science writing practice tools use the same fill and text colours (class `model`), inside that tool's blue worked-example step. Keep this fill for model answers only. The rule and what goes inside the panel are in the [learning and UI standard](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026).
 
+## Numbers and units
+
+**Agreed requirement (owner decision, 19 December 2026).** A number and its unit never split across two lines, anywhere on the site: `190 µmol/L`, `60–110 µmol/L`, `37 °C`, `120/80 mmHg`, `2 hours`. A value on one line and its unit on the next makes a learner reread, which is avoidable reading load.
+
+- The shared script `public/assets/units-together.js` does this on every page as it draws, including lessons, questions and feedback added after the page loads. It wraps the value and unit in a span that cannot break. It does not change the wording, so copying, searching and scripts that read the text see what was written.
+- Write an ordinary space between the number and the unit. Do not add non-breaking characters by hand (one Human Biology question has them from an earlier pilot; they do no harm).
+- Safety valve: if a pair would make the whole page scroll sideways (a very narrow screen, or text enlarged a long way), the script lets that pair wrap, and joins it again when the layout allows. A sideways-scrolling page is worse than a split value.
+- A number and a unit in different elements cannot be joined. Keep them in one text node, or set `white-space: nowrap` on both together.
+- A unit that is not on the script's list is not joined. Add it to the list in the script and add a case to the check.
+- Opt a block out with `data-units-together="off"`. Text areas, code, dropdown lists and SVG text are left alone.
+- Every page must load the script, including generated pages: put it in the generator's template. `scripts/check-site.mjs` fails a page without it, and `scripts/check-units-together.mjs` tests the joining, content added later, narrow widths against a control, and two real Human Biology questions.
+
 ## Science figure conventions
 
 These conventions are settled so that a student meets the same drawing in every lesson. The [diagram standard](diagram-standard.md) explains why, and the [diagram audit checklist](diagram-audit-checklist.md) checks figures against it.

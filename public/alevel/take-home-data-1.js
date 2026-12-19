@@ -901,7 +901,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
 "The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
 "Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals."
+"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
@@ -911,7 +911,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
 "Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
 "A substitution does not cause a frame shift; an addition or deletion does."
 ],
 "a8-pass8": [

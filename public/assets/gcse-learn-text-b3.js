@@ -104,7 +104,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Causes of variation", "Differences between individuals in a population are called variation. They may be due to the genes that they inherited. They may be due to the conditions in which they developed, such as diet or sunlight. Many characteristics are due to both."],
    ["Mutation", "A mutation is a change in the sequence of bases in DNA. Mutations happen continuously. Ionising radiation and some chemicals make them more likely. Most mutations have no effect on the protein, or only a small effect, so the characteristics do not change."],
-   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species."]
+   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."]
   ],
   watch: "Mutations are not caused by the organism needing to change. They are random, and the environment then 'selects' the ones that help.",
   take: [

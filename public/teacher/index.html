@@ -246,7 +246,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 </head>
 <body>
 <header class="brand">
@@ -257,11 +257,11 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 
 <main>
   <section class="panel" aria-label="Set up">
-    <div class="step">
+    <div class="step" id="year-step">
       <h2 id="year-heading"><span class="step-number">1</span> Year</h2>
       <div class="pills" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
-    <div class="step">
+    <div class="step" id="lesson-step">
       <h2><label for="lesson"><span class="step-number">2</span> Topic</label></h2>
       <select id="lesson" aria-describedby="coverage"></select>
       <div class="hint" id="coverage" aria-live="polite"></div>
@@ -286,15 +286,17 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
       <p class="hint" id="purpose-help">Select one or more. Restricting purposes may shorten the sequence.</p>
     </div>
     </details>
+    <div class="step" id="course-step" hidden><h2 id="course-heading">Course</h2><div class="pills" id="courses" role="group" aria-labelledby="course-heading"></div></div>
     <div class="step" id="quiz-settings" hidden>
       <h2><label for="quiz-count">Quiz length</label></h2>
       <select id="quiz-count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select>
-      <details id="quiz-sources"><summary>Question sources <span id="source-count"></span></summary>
-        <p class="hint">Tick the topics or lessons this quiz may use. Changing the main topic or year resets this choice.</p>
+      <div id="quiz-sources"><h2>Choose topics <span id="source-count"></span></h2>
+        <p class="hint">Choose one or more topics or lessons. Only the selected topics are used unless you choose related questions below.</p>
         <label for="source-search">Find a source</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
         <fieldset id="source-list"><legend>Potential question sources</legend></fieldset>
-        <button type="button" class="btn" id="reset-sources">Use selected lesson only</button>
-      </details>
+        <label><input type="checkbox" id="include-related"> Include related prerequisite questions where available</label>
+        <p class="hint" id="related-help"></p>
+      </div>
       <p class="hint" id="sequence-help"></p>
       <details><summary>Presentation timing</summary><label><input type="checkbox" id="quiz-timed"> Use automatic countdowns</label><p class="hint">Off by default: move on when your class is ready.</p></details>
       <p class="hint" id="quiz-availability" role="status"></p>
@@ -2666,7 +2668,7 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={sources:null,timed:false,count:5,year:10,lesson:null,mode:"donow",types:["R"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
@@ -2674,7 +2676,7 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>SEQ[S.year].includes(k)):null;
+  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -2691,7 +2693,7 @@ const lessonName=L=>L.name.replace(/^\d+\.\s*/,"");
 const needSpec=()=> (NEEDS[S.lesson]||[]).map(x=>{const [l,card]=x.split(":");return {l,card};});
 const needsOf=()=> [...new Set(needSpec().map(n=>n.l))];
 const needRank=q=>{if(q.l===S.lesson) return -1; return needSpec().findIndex(n=>n.l===q.l&&(!n.card||(q.gen?RT_GEN[q.gen]:(reteachFor(q)||{}).k)===n.card));};
-const isNeed=q=>needRank(q)>=0;
+const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 
 // ---------- set-up ----------
 function initYears(){
@@ -2948,6 +2950,8 @@ function render(){
   $("#empty").hidden=sugg.length>0; $("#sumbar").hidden=!sugg.length;
   syncChallenge();
   $("#quiz-settings").hidden=S.mode!=="quiz";
+  $("#year-step").hidden=S.mode==="quiz";$("#lesson-step").hidden=S.mode==="quiz";$("#course-step").hidden=S.mode!=="quiz";
+  renderCourses();
   $("#quiz-count").value=S.count;
   $("#quiz-timed").checked=S.timed;
   $("#donow-settings").hidden=S.mode==="quiz";
@@ -3003,7 +3007,7 @@ function printSheet(kind){
 
 // ---------- copy ----------
 function dateStr(){return new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
-function heading(){return (S.mode==="quiz"?"MWB quiz":"Do Now")+" – Year "+S.year+" – "+dateStr();}
+function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(S.year)+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
 function qText(){
   const c=chosen(); const L=[heading()];
   c.forEach((q,i)=>{L.push(`${i+1}. ${q.q}`); if(q.o) q.o.forEach((o,k)=>L.push(`${"ABCD"[k]} ${o}`));});
@@ -3193,7 +3197,7 @@ function syncMode(){
   $("#purpose-settings").open=S.mode!=="quiz";
   if(S.mode==="quiz"){S.types=["R","P","C","A"];document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed","true"));}
   S.seq=S.mode==="quiz"?"build":"ind"; // Do Now: separate questions; quiz: builds to a challenge
-  regen();
+  initYears();initLessons();regen();
 }
 const recovered=restoreDraft();
 initYears(); initLessons(); bindTypes();
@@ -3203,7 +3207,7 @@ $("#wrongs").checked=S.errors;
 bindPills("modes","mode",syncMode);
 $("#purpose-settings").open=S.mode!=="quiz";
 $("#source-search").addEventListener("input",filterSources);
-$("#reset-sources").addEventListener("click",()=>{S.sources=null;regen();});
+$("#include-related").addEventListener("change",e=>{S.related=e.target.checked;regen();});
 $("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;saveDraft();});
 $("#quiz-count").addEventListener("change",e=>{
  const previous=new Map(sugg.map(q=>[q.id,q.on]));
