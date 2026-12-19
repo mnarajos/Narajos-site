@@ -604,9 +604,10 @@ function bestForm(q,answer){
  answer=answer||{};
  if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
- var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation')+'</legend><div class="k-options">';
+ var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
+ var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
  h+=answer.optionOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kbest" value="'+i+'"'+(answer.choice===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.options[i])+'</span></label>';}).join("");
- h+='</div></fieldset><fieldset'+(q.classification?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> Which scientific reason supports your choice?</legend><div class="k-options">';
+ h+='</div></fieldset><fieldset'+(staged?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> '+esc(legends[1]||'Which scientific reason supports your choice?')+'</legend><div class="k-options">';
  h+=answer.reasonOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kreason" value="'+i+'"'+(answer.reason===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.reasons[i])+'</span></label>';}).join("");
  return h+'</div></fieldset></div>';
 }
@@ -774,6 +775,14 @@ function showHelp(){
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
 function questionPrompt(q){
+ // A stem written with blank lines between paragraphs shows each paragraph on its own line:
+ // the context first, then the task as the heading.
+ if(String(q.stem).indexOf("\n\n")!==-1){
+  var parts=String(q.stem).split(/\n{2,}/).map(function(t){return t.trim();}).filter(Boolean);
+  var task=parts.pop();
+  return '<div id="f170-prompt" class="k-reading-prompt">'+parts.map(function(t){return '<p class="reading-copy k-reading-context">'+esc(t)+'</p>';}).join("")+
+   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
+ }
  if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
  // a question follows a complete context sentence. Decimal points are untouched.
