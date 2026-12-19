@@ -337,7 +337,7 @@ export const year11Catchup = {
     [
       ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic.",
         "Which notation shows a heterozygous genotype?","Aa","The two alleles are different.","AA","aa"],
-      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes.",
+      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes. The expected dominant-to-recessive phenotype ratio is 3:1.",
         "What is the chance of an aa child in this cross?","1 in 4","One of four equally likely boxes is aa.","1 in 2","1 in 3"],
       ["Connect variation and selection","Variation creates differences between individuals. Where a heritable trait helps organisms survive and reproduce, that trait can become more common over generations.",
         "What changes in a population over generations?","The proportion of individuals with particular inherited traits.","Natural selection can shift how common traits are.","An individual chooses which alleles to inherit.","Every allele becomes dominant."]
