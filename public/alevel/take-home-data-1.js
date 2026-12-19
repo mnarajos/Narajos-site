@@ -911,7 +911,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
 "Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
 "A substitution does not cause a frame shift; an addition or deletion does."
 ],
 "a8-pass8": [
