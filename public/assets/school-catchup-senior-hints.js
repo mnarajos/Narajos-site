@@ -307,6 +307,11 @@ export const seniorHints = {
     "If the reactants start at different temperatures, what else could change the reading when they mix?",
     "The peak happens quickly. How could you be sure to record it?"
   ], retry: "After the lowest point the cup warms up again. How does that affect the fall you record?"},
+  "resistance-wire-length": {steps: [
+    "Resistance = potential difference ÷ current. Use the row for 40 cm.",
+    "Think about which meter goes in series and which goes across the component.",
+    "A wire that heats up changes its resistance. What would stop that happening between readings?"
+  ], retry: "Which two meters are needed, and how is each connected to the wire?"},
   "spring-evidence": {steps: [
     "Extension = length at 3 N minus the length with no load. Use the table.",
     "Your eye position changes how the pointer lines up with the scale. What is that error called?",

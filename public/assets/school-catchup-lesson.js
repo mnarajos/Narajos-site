@@ -32,6 +32,7 @@ const gcsePairs = {
   "reproductive-hormones": {topic: "b5", revisions: [["repro", "Hormones in human reproduction"], ["endocrine", "The endocrine system"], ["contra", "Contraception"], ["fertility", "Treating infertility"], ["traps", "Exam traps: Homeostasis and response"]]},
   "glucose-control": {topic: "b5", revisions: [["glucose", "Control of blood glucose"], ["traps", "Exam traps: Homeostasis and response"]]},
   "reflex-response": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"], ["homeo", "Homeostasis"], ["traps", "Exam traps: Homeostasis and response"]]},
+  "resistance-wire-length": {topic: "p2", revisions: [["resistance", "Potential difference and resistance"]]},
   "ruler-drop": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"]]},
   "cell-structures": {topic: "b1", revisions: [["cells", "Animal and plant cells"]]},
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
