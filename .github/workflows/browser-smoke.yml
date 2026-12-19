@@ -67,6 +67,9 @@ jobs:
         run: node scripts/check-ks3-language.mjs
       - name: Check contrast in device dark mode
         run: node scripts/check-dark-mode.mjs
+      # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
+      - name: Check numbers stay with their units
+        run: node scripts/check-units-together.mjs
 
   chromium-checks-1:
     runs-on: ubuntu-24.04

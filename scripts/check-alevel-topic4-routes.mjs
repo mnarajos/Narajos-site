@@ -176,7 +176,7 @@ try {
 
     // Question-specific teaching can cross topics while retaining the checked answer.
     await p.goto(app+'#lesson-a4-sampling');
-    const mean=p.getByText('5 cm',{exact:true}).locator('..').locator('input');
+    const mean=p.locator('label',{has:p.getByText('5 cm',{exact:true})}).locator('input');
     await mean.focus();await p.keyboard.press('Space');
     await p.locator('#act').press('Enter');
     await p.locator('#fb').waitFor({state:'visible'});
