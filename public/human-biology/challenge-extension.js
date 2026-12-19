@@ -1481,17 +1481,18 @@ additions.push({
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
 });
 additions.push({
- id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",
- stem:"A student says that a build-up of bilirubin explains both jaundice and ascites (fluid in the abdomen) in a person with cirrhosis. Albumin is a blood protein that holds water in the blood. Choose the best correction and the reason for it.",
- options:["Bilirubin accumulation can explain jaundice. Reduced albumin production can help explain ascites.","Reduced albumin directly causes yellowing. Bilirubin accumulation makes fluid collect in the abdomen.","Liver damage explains both symptoms on its own. The changes in the blood are irrelevant.","Bilirubin accumulation can explain jaundice. Increased albumin production can help explain ascites."],
+ id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",stagedReasons:true,
+ stem:"A healthy liver breaks down bilirubin, a natural yellow pigment in the body. A healthy liver also makes albumin, a protein in the blood. Albumin helps stop water leaving blood vessels by osmosis.\n\nA student says that in a person with cirrhosis, jaundice (yellowing of the skin) and ascites (fluid moving from the blood into the abdomen) can both be explained by a build-up of bilirubin.\n\nChoose the best correction and the reason for it.",
+ stepLegends:["Choose the best correction","Which scientific reason supports your correction?"],
+ options:["Bilirubin explains the jaundice but not the ascites.","Bilirubin explains the ascites but not the jaundice.","Bilirubin explains both symptoms, so the student is correct.","Albumin explains the jaundice but not the ascites."],
  correct:0,
- reasons:["When plasma contains less albumin, its lower oncotic pressure (weaker pull on water) can reduce the return of fluid to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin increases plasma oncotic pressure (the pull on water), forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
+ reasons:["Bilirubin is a pigment, so it does not affect osmosis. Less albumin lets more water leave the blood vessels.","Bilirubin is a protein in the blood, so it would stop water leaving the blood vessels by osmosis.","Albumin is a yellow pigment, so a build-up of it would explain the colour of the skin in jaundice.","Both substances are made by the liver, so damage to the liver must change them in the same way."],
  reasonCorrect:0,
- model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production can lower plasma oncotic pressure (the blood's pull on water) and contribute to fluid accumulation in the abdomen.",
- explain:"Identify the two different jobs of hepatocytes. Poor bilirubin processing can cause jaundice. Reduced albumin production can contribute to ascites through a change in fluid movement.",
- misconception:"Naming cirrhosis or liver damage leaves out the change in function between the damage and each symptom.",
- correctionHint:"Which substance causes the yellow colour? Which protein helps draw water into blood vessels?",
- hintCue:"Link each symptom to a specific function that damaged hepatocytes carry out less effectively."
+ model:"Bilirubin is a yellow pigment, so a build-up explains the yellow skin of jaundice. It does not affect osmosis, so it cannot explain the ascites. Less albumin lets more water leave the blood vessels by osmosis, which can help explain fluid collecting in the abdomen.",
+ explain:"Match each symptom to the substance that can explain it. The yellow colour comes from a pigment, bilirubin. Fluid leaving the blood depends on albumin, which helps keep water in the vessels by osmosis.",
+ misconception:"Using one substance to explain both symptoms misses that bilirubin is a pigment, while albumin is the protein that affects how water moves by osmosis.",
+ correctionHint:"Which substance is a yellow pigment? Which substance affects how much water leaves the blood vessels?",
+ hintCue:"Match each symptom to the one substance that can explain it."
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",

@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
 import vm from "node:vm";
 const read=path=>readFileSync("public/"+path,"utf8");
-const LONG_STEMS=["health-care-records","case-sharing-service-data","f170-fractionation-guided","f170-fractionation-transfer","f170-lung-diffusion-compare","f170-organelle-export-evidence","case-f171-peak-flow-pattern","f170-cardiac-delay-timing","case-cast-choice","case-treatment-spread","case-home-monitoring"];
+/* f170-cirrhosis-missing-links: owner-directed wording of 19 December 2026. All the facts the question needs are given in its stem (CRAS Resources),
+   split into three short paragraphs, so the stem is longer than 45 words. */
+const LONG_STEMS=["f170-cirrhosis-missing-links","health-care-records","case-sharing-service-data","f170-fractionation-guided","f170-fractionation-transfer","f170-lung-diffusion-compare","f170-organelle-export-evidence","case-f171-peak-flow-pattern","f170-cardiac-delay-timing","case-cast-choice","case-treatment-spread","case-home-monitoring"];
 const data=new Map(),events={},mainEvents={};
 const main={innerHTML:"",focus(){},addEventListener(name,fn){mainEvents[name]=fn;},querySelector(sel){return null;},querySelectorAll(){return [];}};
 const elements={};
@@ -370,6 +372,11 @@ clickAction("check");
 assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/,"Two-step answer should require both correct components");
 assert(main.innerHTML.includes("Expected answer"));
 assert(JSON.parse(data.get("narajos-human-challenge-v2-progress"))[best.id].independent===1,"Correct independent reasoning should be counted");
+const staged=forcedQuestion("f170-cirrhosis-missing-links");
+assert(staged.stagedReasons&&/\n\n/.test(staged.stem),"The cirrhosis question should use paragraph breaks and staged reasons");
+assert(main.innerHTML.includes("Choose the best correction")&&main.innerHTML.includes("Which scientific reason supports your correction?"),"A staged question should use its own step headings");
+assert.equal((main.innerHTML.match(/class="reading-copy k-reading-context"/g)||[]).length,2,"Context paragraphs should each have their own block");
+assert(/<fieldset data-k-classification-reasons hidden>/.test(main.innerHTML),"Step 2 should stay hidden until step 1 is answered");
 const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
 clickAction("reveal");
