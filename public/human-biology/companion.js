@@ -331,9 +331,6 @@ const focusedLessons={
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
- "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
-  "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
- ]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
@@ -535,7 +532,7 @@ const specTitles={
 const contextTitles={
  "f170/1.1.1.surfaces":"Cell surfaces","f170/1.1.1.signals":"Rod cells","f170/1.1.1.muscle":"Muscle cells","f170/1.1.2.counting":"Counting cells",
  "f170/1.1.3.evidence":"Organelle evidence","f170/1.1.4.surface":"Membrane components","f170/1.1.5.meiosis":"Chromosomes in meiosis",
- "f170/2.1.3.cirrhosis":"Cirrhosis","f170/2.1.4.graft":"Kidney transplant",
+ "f170/2.1.3.cirrhosis":"Cirrhosis",
  "f171/1.2.1.hiatus":"Reflux","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
  "f171/1.2.1.movement":"Motor neurone disease and Parkinson’s","f171/1.2.1.aorta":"Aortic aneurysm and hypertension","f171/1.2.1.airways":"Asthma and COPD",
  "f171/1.2.1.digestive":"Crohn’s disease and hiatus hernia","f171/1.2.1.renal":"Nephritis and polycystic kidney disease","f171/1.2.1.oxygen":"Cystic fibrosis and anaemia",
