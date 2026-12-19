@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://narajos.com/alevel/water-potential/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Water potential of potato tissue – Narajos Keystone"><meta name="twitter:description" content="Explore osmosis and water potential using a guided potato practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
@@ -938,7 +938,7 @@ const DIAG={
  interp:{t:"Part of the reference table",cap:"Water potential of sucrose solutions.",head:["Sucrose / mol dm⁻³","Water potential / kPa"],rows:[["0.20","−540"],["0.25","−680"],["0.30","−860"],["0.35","−970"]]}};
 (()=>{const d=DIAG.bars;d.rows=runStats(d.run).map(s=>[s.c.toFixed(1),sgn1(s.mean),f1(s.sd)]);})();
 function diagHTML(k){const d=DIAG[k];if(!d)return"";let h=`<div class="fig app"><h3 class="figh">${d.t}</h3>`;
- if(d.run)h+=`<div class="gsvg">${pctSVG(d.run,{eb:"sd",reps:false,aria:"Mean percentage change in mass against sucrose concentration, 0 to 0.5 mol dm⁻³, with error bars of plus or minus one standard deviation. The means fall from about +4% to about −6%, crossing zero between 0.2 and 0.3."})}</div>`;
+ if(d.run)h+=`<div class="gsvg">${pctSVG(d.run,{eb:"sd",reps:false,aria:"Mean percentage change in mass against sucrose concentration, 0 to 0.5 mol dm⁻³, with error bars of plus or minus one standard deviation. The table gives the plotted values."})}</div>`;
  h+=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${d.cap}</caption><thead><tr>${d.head.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(d.note)h+=`<p class="spec">${d.note}</p>`;return h+`<p class="spec">Illustrative data, made up for these questions.</p></div>`;}
 
@@ -1111,9 +1111,9 @@ const SECTIONS=[
   hint:"Find the mean first. How can you use the differences from it to calculate spread?",
   v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = 3.0 ÷ 5 = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum 1.06. ÷ 4 = 0.265. √0.265 = 0.5%."}]},
  {id:"a4",type:"mcq",panel:{diag:"bars"},title:"Reading error bars",skill:"Interpret standard deviation error bars",
-  hint:"Compare each error bar with the zero-change line. What does the spread tell you about the crossing point?",
-  v:[{q:"Look at the means at 0.2 and 0.3 mol dm⁻³ and their bars. What can you conclude?",opts:[K("At 0.2 the gain is clear, but at 0.3 the bar includes zero, so the crossing point is close to 0.3 and uncertain there"),O("Both bars lie wholly above zero, so the crossing point is above 0.3","At 0.3, does the full error bar stay on one side of the zero line?"),O("The bars overlap, so the results at 0.2 and 0.3 are the same","They do not overlap here; and overlap alone does not show that two means are equal."),O("Error bars show the mistakes in each measurement","They show how much the repeats vary.")],
-    why:"At 0.2 the whole bar is above zero: the cylinders gained mass. At 0.3 the mean is just below zero, but the bar reaches zero, so a small gain cannot be ruled out. The line crosses zero between 0.2 and 0.3, nearer 0.3."}]},
+  hint:"Compare the two mean points with zero. What do the bars measure about the repeats?",
+  v:[{q:"Look at the means at 0.2 and 0.3 mol dm⁻³ and their bars. What can you conclude?",opts:[K("The mean changes sign between 0.2 and 0.3. The bars show the spread of the measurements."),O("At least one cylinder gained mass at 0.3 because its bar reaches zero","A standard deviation bar does not show the highest or lowest measured value."),O("Whether the bars overlap tells us whether the means are significantly different","Standard deviation describes spread among measurements. Bar overlap alone does not test for a difference in means."),O("Error bars show the mistakes in each measurement","They show how much the repeats vary.")],
+    why:"Mean mass change is +0.7% at 0.2 and −0.9% at 0.3 mol dm⁻³. The opposite signs bracket an estimated zero-change concentration. The bars show one standard deviation on either side of each mean; the bar at 0.3 reaching zero does not show that any cylinder gained mass."}]},
  {id:"a5",type:"num",panel:{diag:"two"},title:"Mean of the old potatoes",skill:"Calculate a mean from grouped data",unit:"mol dm⁻³",tol:.0051,
   hint:"Which values belong to the old, soft potatoes, and how can you combine them into a mean?",
   v:[{q:"Calculate the mean crossing point for the old, soft potatoes. 2 decimal places.",ans:()=>.3,errs:()=>[[.23,"That is the stored potatoes' mean."],[1.5,"That is the total. Divide by 5."]],why:()=>"(0.30 + 0.28 + 0.32 + 0.29 + 0.31) ÷ 5 = 1.50 ÷ 5 = 0.30 mol dm⁻³."}]},

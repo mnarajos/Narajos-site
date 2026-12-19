@@ -39,7 +39,7 @@ window.ALevelTeachingFamilies = {
       "Use the same idea without the graph.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In diffusion, which way is the net movement of particles?", "options": [["From high to low concentration", ""], ["From low to high concentration", "That needs energy: active transport."], ["There is no net movement", "There is net movement while a concentration gradient exists."]], "answer": 0, "why": "Net movement is down the concentration gradient, from high to low.", "hints": ["Think of a drop of ink spreading."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "In diffusion, which way is the net movement of particles?", "options": [["From high to low concentration", ""], ["From low to high concentration", "That needs energy: active transport."], ["There is no net movement", "There is net movement while a concentration gradient exists."]], "answer": 0, "why": "Net movement is down the concentration gradient, from high to low.", "hints": ["Think of a drop of ink spreading."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which has the highest water potential?", "options": [["A strong sugar solution", "More solute means a lower (more negative) water potential."], ["Pure water", ""], ["A weak sugar solution", "Any solute makes the water potential lower than pure water."]], "answer": 1, "why": "Pure water is 0 kPa, the highest possible.", "hints": ["Which has no solute?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which water potential is higher?", "options": [["−900 kPa", "−900 is further from zero, so it is lower."], ["−350 kPa", ""], ["They are equal", "They are different values."]], "answer": 1, "why": "−350 kPa is closer to zero, so it is higher.", "hints": ["Which is closer to zero?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A cell is at −700 kPa. The solution around it is at −300 kPa. Which way is the net movement of water?", "options": [["Into the cell", ""], ["Out of the cell", "Water moves to the lower (more negative) water potential: the cell, at −700 kPa."], ["No net movement", "The two water potentials are different, so there is net movement."]], "answer": 0, "why": "−300 is higher than −700, so water moves from the solution into the cell.", "hints": ["Which is closer to zero?"]},
@@ -270,7 +270,7 @@ window.ALevelTeachingFamilies = {
       "Crossing RrYy with rryy is a test cross. rryy makes only ry gametes, so each offspring shows which gamete came from the other parent: 1 : 1 : 1 : 1.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In a monohybrid cross Tt × Tt, what fraction of the offspring are tt?", "options": [["½", "½ of the gametes from one parent are t. Both gametes must be t: ½ × ½."], ["¼", ""], ["¾", "¾ show the dominant phenotype (TT or Tt)."], ["0", "Both parents carry t, so tt is possible."]], "answer": 1, "why": "½ × ½ = ¼, the 1 in a 3 : 1 ratio.", "hints": ["Draw the 2 × 2 Punnett square."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "In a monohybrid cross Tt × Tt, what fraction of the offspring are tt?", "options": [["½", "½ of the gametes from one parent are t. Both gametes must be t: ½ × ½."], ["¼", ""], ["¾", "¾ show the dominant phenotype (TT or Tt)."], ["0", "Both parents carry t, so tt is possible."]], "answer": 1, "why": "½ × ½ = ¼, the 1 in a 3 : 1 ratio.", "hints": ["Draw the 2 × 2 Punnett square."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a dihybrid genotype?", "options": [["RY", "That is a gamete: one allele of each gene."], ["Rr", "That shows only one gene."], ["RrYy", ""], ["RrY", "Each gene needs two alleles."]], "answer": 2, "why": "RrYy: two alleles of the shape gene and two of the colour gene.", "hints": ["Count the alleles for each gene."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which of these is a possible gamete from RrYy?", "options": [["Rr", "Rr has two alleles of the same gene and none of the colour gene."], ["RrYy", "RrYy is the whole genotype. A gamete has only one allele of each gene."], ["RY", ""], ["YY", "YY has two alleles of the colour gene and none of the shape gene."]], "answer": 2, "why": "RY has one allele of each gene: R for seed shape and Y for seed colour. A gamete has one allele of each gene.", "hints": ["A gamete needs one letter for shape and one for colour."]},
       {"label": "Quick check", "kind": "number", "prompt": "What proportion of the gametes produced by an individual with genotype RrYy will be ry? Give your answer as a decimal.", "answer": 0.25, "why": "Four equally likely gametes, so each is ¼ = 0.25.", "hints": ["There are four gamete types, all equally likely."], "unit": "decimal", "numberFeedback": {"0.5": "There are four gamete types, not two. Each is ¼."}},
@@ -334,7 +334,7 @@ window.ALevelTeachingFamilies = {
     keyFigure: 1,
     stepFigures: [null, 1, 2, 3, 3, null, null, null],
     stepHeadings: [
-      "Check of earlier learning",
+      "Prior learning check",
       "Two alleles each",
       "The gene pool",
       "Allele frequency",
@@ -349,12 +349,12 @@ window.ALevelTeachingFamilies = {
       "A population is a group of one species, in one place at one time, that can interbreed. Its gene pool is all of its alleles. For one gene, we take both alleles from every person.",
       "An allele frequency is the share of the copies that are that allele: copies of the allele ÷ all copies of the gene. Write it as a decimal.",
       "Every copy of this gene is either A or a, so the two allele frequencies always add up to 1.",
-      "The Hardy–Weinberg principle predicts that allele frequencies stay the same from one generation to the next. This holds only if there is no mutation, no selection and no migration, mating is random and the population is large.",
+      "The Hardy–Weinberg principle predicts that allele frequencies stay the same from one generation to the next. This holds only if there is no mutation, no selection and no migration, mating is random and the population is large. Selection means that individuals with some genotypes survive or reproduce less well than others, which changes allele frequencies. The principle models a single gene, so it cannot predict a trait that is controlled by more than one gene or one that is affected by environmental factors. If mates are chosen by phenotype, mating is not random, so observed genotype frequencies can differ from those predicted. In an exam question, give the limits that fit the scenario: do not say the population is small if the question says it is large, and do not write about births and deaths. Do not mix these conditions up with the assumptions of mark–release–recapture, which are about the animals you mark and recapture.",
       "Now count alleles in a real sample. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is an allele?", "options": [["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."], ["A version of a gene", ""], ["A characteristic, such as eye colour", "That is the characteristic. Alleles are versions of the gene that affects it."], ["Two genes that are always inherited together", "That describes linked genes. An allele is one version of a gene."]], "answer": 1, "why": "An allele is a version of a gene. For example, a gene for flower colour can have a purple allele and a white allele.", "hints": ["Think of a gene with a dominant form and a recessive form."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is an allele?", "options": [["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."], ["A version of a gene", ""], ["A characteristic, such as eye colour", "That is the characteristic. Alleles are versions of the gene that affects it."], ["Two genes that are always inherited together", "That describes linked genes. An allele is one version of a gene."]], "answer": 1, "why": "An allele is a version of a gene. For example, a gene for flower colour can have a purple allele and a white allele.", "hints": ["Think of a gene with a dominant form and a recessive form."]},
       {"label": "Quick check", "kind": "choice", "prompt": "How many alleles of this gene does each person in the diagram carry?", "options": [["One", "Look under one person in the diagram: there are two circles, one from each parent."], ["Two", ""], ["Four", "Four would be two people's alleles. Each person has one from each parent."]], "answer": 1, "why": "Two: one from their mother and one from their father.", "hints": ["Count the circles under one person."]},
       {"label": "Quick check", "kind": "number", "prompt": "Five people each carry two alleles of the gene. How many copies of the gene are in the gene pool?", "answer": 10, "unit": "copies", "why": "5 × 2 = 10 copies. Count alleles, not people.", "hints": ["Each person adds two copies."], "numberFeedback": {"5": "That counts people. Each person carries two copies of the gene."}},
       {"label": "Quick check", "kind": "number", "prompt": "What is the frequency of allele a in this gene pool? Give a decimal.", "answer": 0.3, "unit": "frequency", "why": "3 ÷ 10 = 0.3.", "hints": ["Copies of a ÷ all 10 copies."], "numberFeedback": {"3": "That is the number of copies. Divide by all 10 copies.", "0.6": "That divides by the 5 people. Divide by the 10 copies instead."}},
@@ -403,6 +403,78 @@ window.ALevelTeachingFamilies = {
         why: "Different reproductive success is selection, which can change allele frequencies. A large population and random mating are conditions of the principle.",
       },
       {
+        kind: "choice",
+        prompt: "In a large population of beetles, the observed genotype frequencies for a colour gene differ significantly from those predicted by the Hardy–Weinberg equation. Which is the best reason?",
+        options: [
+          "The population is too small for the principle to apply",
+          "More beetles are born than die each year",
+          "Beetles tend to mate with beetles of the same colour, so mating is not random",
+          "Crossing over during meiosis shuffles the alleles",
+        ],
+        answer: 2,
+        hints: ["Which answer breaks a condition of the principle and fits what the question tells you?"],
+        why: "Choosing mates by colour means mating is not random, which can make observed genotype frequencies differ from those predicted. The question says the population is large, so a small population does not fit. Births and deaths are not conditions of the principle, and crossing over does not change allele frequencies.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/peppered-moth-morphs.webp", width: 500, height: 309, label: "Photograph", alt: "Two peppered moths on a pale, lichen-covered birch trunk: a dark moth above and a pale, speckled moth below. The dark moth contrasts strongly with the pale bark. The speckled pattern of the pale moth is close in colour to the bark.", credit: "Light and dark peppered moths. Martinowsky; Chiswick Chap", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Lichte_en_zwarte_versie_berkenspanner_crop.jpg"], ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]]},
+        prompt: "The photograph shows a dark and a pale form of the same moth species on pale birch bark. A bird that hunts by sight searches this trunk. Which moth is it more likely to eat, and which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows a dark and a pale form of the same moth species on pale birch bark. A bird that hunts by sight searches this trunk.", "Which moth is it more likely to eat, and which condition of the Hardy–Weinberg principle does this break?"],
+        options: [
+          "The dark moth, because it stands out on the pale bark. This breaks the condition that there is no selection",
+          "The pale moth, because it is lighter in colour. This breaks the condition that there is no selection",
+          "The dark moth, because it stands out on the pale bark. This breaks the condition that mating is random",
+          "Both equally, because birds do not choose by colour. This breaks none of the conditions"
+        ],
+        answer: 0,
+        hints: ["First compare how well each moth matches the bark. Then ask which condition is about some genotypes surviving or reproducing less well than others."],
+        why: "The dark moth contrasts with the pale bark, so a bird hunting by sight finds it more easily. Predation is a selection pressure: moths that are eaten are less likely to survive and reproduce, so their alleles are less likely to be passed on and allele frequencies change. This is selection. Predation does not decide which moths mate with which, so mating can stay random.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/snow-goose-colour-morphs.webp", width: 960, height: 640, label: "Photograph", alt: "Two snow geese feeding side by side on short grass. The one on the left has a dark grey-brown body and a white head. The one on the right is completely white.", credit: "Blue and white colour forms of the snow goose. Hobbyfotowiki", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Snow_goose_(Anser_caerulescens),_white_and_blue_morph.jpg"], ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"]]},
+        prompt: "The photograph shows a blue form and a white form of the snow goose. In the wild, snow geese mostly pair with a goose of the same colour as their parents. Which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows a blue form and a white form of the snow goose. In the wild, snow geese mostly pair with a goose of the same colour as their parents.", "Which condition of the Hardy–Weinberg principle does this break?"],
+        options: [
+          "There is no mutation",
+          "There is no selection",
+          "Mating is random",
+          "The population is large"
+        ],
+        answer: 2,
+        hints: ["Do geese pair up by chance, or according to their colour?"],
+        why: "Pairing by colour means mixed pairs are rarer than chance would predict, so mating is not random. The genotype frequencies in the next generation then differ from those the principle predicts.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/catchup-photos/albino-muskrat.webp", width: 960, height: 640, label: "Photograph", alt: "A completely white muskrat with red eyes stands on ice in the foreground. Behind it a normally coloured, brown muskrat sits with its reflection below it.", credit: "An albino muskrat and a normally coloured muskrat. USFWS Mountain-Prairie (US Fish and Wildlife Service)", creditLinks: [["Source", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"], ["Public domain", "https://commons.wikimedia.org/wiki/File:Albino_Muskrat_(14539550159).jpg"]]},
+        prompt: "The photograph shows an albino muskrat beside a normally coloured one. An albino has no pigment because of a changed allele. Suppose a new allele like this first appears when a gene changes in one gamete. Which condition of the Hardy–Weinberg principle does this break?",
+        instruction: ["The photograph shows an albino muskrat beside a normally coloured one. An albino has no pigment because of a changed allele. Suppose a new allele like this first appears when a gene changes in one gamete.", "Which condition of the Hardy–Weinberg principle does this break?"],
+        options: [
+          "There is no mutation",
+          "Mating is random",
+          "There is no migration",
+          "There is no selection"
+        ],
+        answer: 0,
+        hints: ["What is the name for a random change in a gene that creates a new allele?"],
+        why: "A random change in a gene that makes a new allele is a mutation. Mutation adds a new allele to the gene pool, so allele frequencies are no longer fixed.",
+      },
+      {
+        kind: "choice",
+        photo: {src: "/assets/own-photos/hooked-fruits-dog-fur.webp", width: 960, height: 960, label: "Photograph", alt: "Three photographs. A: a wood avens plant with spiky round seed heads. B: two small green hooked fruits on a palm. C: several green fruits caught in a dog's pale fur.", credit: "Hooked fruits of wood avens, caught in a dog's fur (panel C)", creditLinks: [["Author's own photograph", "/terms/"]]},
+        prompt: "Panel C shows fruits of wood avens caught in a dog’s fur. Suppose a dog carries fruits from one population of wood avens to another population several kilometres away, and the seeds grow there. Which condition of the Hardy–Weinberg principle does this break?",
+        options: [
+          "Mating is random",
+          "There is no selection",
+          "The population is large",
+          "There is no migration"
+        ],
+        answer: 3,
+        hints: ["Seeds that move between populations carry alleles with them."],
+        why: "Seeds carried between populations move alleles from one gene pool to another. This is migration, also called gene flow, even though the plants themselves do not move.",
+      },
+      {
         kind: "writing",
         hints: ["Is the principle a prediction under stated conditions, or a description of what always happens?"],
         prompt: "A student says: ‘The Hardy–Weinberg principle shows that allele frequencies never change in real populations.’ Explain what is wrong with this statement.",
@@ -410,6 +482,28 @@ window.ALevelTeachingFamilies = {
           "The principle is a model that predicts frequencies stay the same only if its conditions are met: no selection, mutation or migration, random mating and a large population.",
           "Real populations often break one or more of these conditions, so their allele frequencies can change.",
           "The model gives an expected value to compare with observations; it does not say that frequencies cannot change.",
+        ],
+      },
+      {
+        kind: "choice",
+        prompt: "In a population of mice, an allele causes a disease that stops most affected mice surviving to reproduce. Does the Hardy–Weinberg principle hold for this allele?",
+        options: [
+          "No, because mice with the disease survive and reproduce less, so the allele frequency changes",
+          "Yes, because the principle always holds whenever a population is large enough",
+          "Yes, because a disease allele is not passed on, so its frequency stays the same",
+          "No, because the disease changes the number of births and deaths in the population",
+        ],
+        answer: 0,
+        hints: ["Think about survival and reproduction of mice with and without the allele."],
+        why: "Mice with the disease are less likely to survive or reproduce, so the allele is passed on less often and its frequency changes. This is selection, so a condition of the principle is not met.",
+      },
+      {
+        kind: "writing",
+        hints: ["The principle models one gene. Name what else could affect the trait."],
+        prompt: "A trait is controlled by several genes and is also affected by diet. Explain why the Hardy–Weinberg equation cannot be used to predict how common the trait will be.",
+        points: [
+          "The Hardy–Weinberg principle models a single gene, but this trait is controlled by more than one gene.",
+          "The equation cannot predict the effect of environmental factors such as diet on the trait.",
         ],
       },
     ],
@@ -430,7 +524,7 @@ window.ALevelTeachingFamilies = {
     keyFigure: 1,
     stepFigures: [null, 1, 0, 2, 3, 4, 5, 11, 6],
     stepHeadings: [
-      "Check of earlier learning",
+      "Prior learning check",
       "Two equations",
       "p and q",
       "p + q = 1",
@@ -452,7 +546,7 @@ window.ALevelTeachingFamilies = {
       "p and q are allele frequencies. p², 2pq and q² are genotype frequencies: they describe individuals. Mixing them up is the most common mistake.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "number", "prompt": "A gene pool has 20 copies of a gene. 5 of them are allele a. What is the frequency of a? Give a decimal.", "answer": 0.25, "unit": "frequency", "why": "5 ÷ 20 = 0.25.", "hints": ["Copies of a ÷ all copies."], "numberFeedback": {"5": "That is the number of copies. Divide by all 20 copies.", "4": "That is 20 ÷ 5. Divide the other way: copies of a ÷ all copies."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "A gene pool has 20 copies of a gene. 5 of them are allele a. What is the frequency of a? Give a decimal.", "answer": 0.25, "unit": "frequency", "why": "5 ÷ 20 = 0.25.", "hints": ["Copies of a ÷ all copies."], "numberFeedback": {"5": "That is the number of copies. Divide by all 20 copies.", "4": "That is 20 ÷ 5. Divide the other way: copies of a ÷ all copies."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Which equation is about genotypes?", "options": [["p + q = 1", "That one is about the alleles in the gene pool."], ["p² + 2pq + q² = 1", ""], ["Both of them", "Only one is about genotypes. p + q = 1 is about alleles."]], "answer": 1, "why": "p² + 2pq + q² = 1 is about genotypes. p + q = 1 is about alleles.", "hints": ["Which equation has a term for each genotype (AA, Aa, aa)?"]},
       {"label": "Quick check", "kind": "number", "prompt": "What is p in this gene pool? Give a decimal.", "answer": 0.7, "unit": "frequency", "why": "7 ÷ 10 = 0.7, so p = 0.7.", "hints": ["p is the frequency of A: copies of A ÷ all copies."], "numberFeedback": {"0.3": "That is q, the frequency of the recessive allele a. p is for A.", "7": "That is the number of A copies. Divide by all 10 copies."}},
       {"label": "Quick check", "kind": "number", "prompt": "q = 0.3. What is p?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7.", "hints": ["p + q = 1"], "numberFeedback": {"1.3": "p + q = 1, so take q away from 1: 1 − 0.3."}},
@@ -503,7 +597,7 @@ window.ALevelTeachingFamilies = {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = image size ÷ magnification.", "hints": ["Start with magnification = image size ÷ actual size. How can you rearrange it?"]},
       {"label": "Quick check", "kind": "number", "prompt": "Convert 2.5 mm into µm.", "answer": 2500, "why": "2.5 × 1000 = 2500 µm.", "hints": ["µm is the smaller unit, so multiply by 1000."], "unit": "µm", "numberFeedback": {"0.0025": "Going to a smaller unit, multiply by 1000.", "250": "Multiply by 1000, not 100."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."], ["Their lenses are made of better glass", "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
@@ -552,7 +646,7 @@ window.ALevelTeachingFamilies = {
       "Use the same reasoning on a different result.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What do helper T cells do in the immune response?", "options": [["Stimulate B cells, phagocytes and cytotoxic T cells", ""], ["Secrete antibodies", "Plasma cells secrete antibodies."], ["Kill infected cells with perforin", "That is cytotoxic T cells."], ["Engulf pathogens by phagocytosis", "Phagocytes engulf pathogens. Helper T cells release signals that stimulate other cells."]], "answer": 0, "why": "Helper T cells stimulate other immune cells.", "hints": ["They help other cells."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What do helper T cells do in the immune response?", "options": [["Stimulate B cells, phagocytes and cytotoxic T cells", ""], ["Secrete antibodies", "Plasma cells secrete antibodies."], ["Kill infected cells with perforin", "That is cytotoxic T cells."], ["Engulf pathogens by phagocytosis", "Phagocytes engulf pathogens. Helper T cells release signals that stimulate other cells."]], "answer": 0, "why": "Helper T cells stimulate other immune cells.", "hints": ["They help other cells."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which enzyme in HIV makes DNA from RNA?", "options": [["DNA polymerase", "DNA polymerase copies DNA. HIV's own enzyme makes DNA from RNA."], ["Reverse transcriptase", ""], ["Lysozyme", "Lysozyme is in phagocytes."], ["Protease", "Protease cuts proteins. The enzyme that makes DNA from RNA is reverse transcriptase."]], "answer": 1, "why": "Reverse transcriptase copies RNA into DNA.", "hints": ["How does the direction of ordinary transcription compare with making DNA from viral RNA?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why does HIV infect helper T cells in particular?", "options": [["Its attachment proteins bind CD4 receptors on them", ""], ["Helper T cells have no cell membrane", "All cells have a membrane."], ["It is engulfed by them", "Phagocytes engulf; HIV binds to receptors."], ["They are the most common cells in the blood", "HIV targets helper T cells because they carry CD4 receptors, not because they are the most numerous."]], "answer": 0, "why": "HIV attachment proteins are complementary to CD4 receptors on helper T cells.", "hints": ["What needs to match between a viral attachment protein and a host cell for binding?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do people with AIDS get many infections?", "options": [["Too few helper T cells to stimulate the immune response", ""], ["HIV makes other pathogens stronger", "The pathogens do not change; the immune system is weakened."], ["Antibodies attack the body's own cells", "That is not how HIV causes AIDS."], ["The body makes too many antibodies and uses up its resources", "Too few helper T cells means the immune response is not stimulated. Antibody production does not rise."]], "answer": 0, "why": "Without helper T cells, B cells and cytotoxic T cells are not activated.", "hints": ["Which cells does HIV destroy?"]},
@@ -602,7 +696,7 @@ window.ALevelTeachingFamilies = {
       "The co-transporter does not use ATP. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In facilitated diffusion, which way do molecules move?", "options": [["Down their concentration gradient", ""], ["Against their concentration gradient", "That needs energy: active transport."], ["Only through the phospholipid bilayer", "Facilitated diffusion uses channel or carrier proteins."]], "answer": 0, "why": "From high to low concentration, through channel or carrier proteins, with no ATP.", "hints": ["Is energy from ATP used?"]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "In facilitated diffusion, which way do molecules move?", "options": [["Down their concentration gradient", ""], ["Against their concentration gradient", "That needs energy: active transport."], ["Only through the phospholipid bilayer", "Facilitated diffusion uses channel or carrier proteins."]], "answer": 0, "why": "From high to low concentration, through channel or carrier proteins, with no ATP.", "hints": ["Is energy from ATP used?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is needed for active transport but not for facilitated diffusion?", "options": [["A carrier protein", "Facilitated diffusion can also use carrier proteins."], ["ATP", ""], ["A concentration gradient", "Facilitated diffusion relies on a concentration gradient too."]], "answer": 1, "why": "Only active transport uses energy from ATP.", "hints": ["Which process needs an energy input to move particles against their gradient?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "What makes the carrier protein change shape?", "options": [["Hydrolysis of ATP", ""], ["Water moving by osmosis", "Osmosis is water movement; it does not drive the carrier."], ["The molecule diffusing through", "The molecule moves against its gradient, so it cannot diffuse."], ["A change in the pH of the cytoplasm", "In active transport the carrier protein changes shape when ATP is hydrolysed, not because of pH."]], "answer": 0, "why": "Energy from ATP hydrolysis changes the shape of the carrier.", "hints": ["What reaction transfers energy from the cell’s immediate energy source to the carrier?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "In co-transport, what drives glucose against its concentration gradient?", "options": [["ATP binding to the co-transporter", "The co-transporter does not use ATP directly."], ["Sodium ions moving down their concentration gradient", ""], ["Glucose diffusing into the cell", "Glucose is moving against its gradient, so this is not diffusion."], ["Water moving by osmosis", "Osmosis moves water, not glucose. The sodium ion gradient drives glucose uptake."]], "answer": 1, "why": "Sodium ions moving down their gradient carry glucose with them.", "hints": ["Which substance moves down its gradient?"]},
@@ -647,7 +741,7 @@ window.ALevelTeachingFamilies = {
       "The cloned helper T cells stimulate phagocytes to engulf more pathogens, and stimulate B cells, which divide and become plasma cells that secrete antibodies. They also activate cytotoxic T cells, which kill infected body cells using perforin.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is an antigen?", "options": [["A molecule, often a protein, that triggers an immune response", ""], ["A protein made by B cells to destroy pathogens", "That describes an antibody."], ["A white blood cell that engulfs pathogens", "That describes a phagocyte."]], "answer": 0, "why": "Antigens are molecules, often proteins on cell surfaces, that cause an immune response.", "hints": ["Antigens are found on the surface of cells and pathogens."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is an antigen?", "options": [["A molecule, often a protein, that triggers an immune response", ""], ["A protein made by B cells to destroy pathogens", "That describes an antibody."], ["A white blood cell that engulfs pathogens", "That describes a phagocyte."]], "answer": 0, "why": "Antigens are molecules, often proteins on cell surfaces, that cause an immune response.", "hints": ["Antigens are found on the surface of cells and pathogens."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What does an antigen-presenting cell display?", "options": [["Antibodies", "Antibodies are made by plasma cells."], ["The pathogen's antigens", ""], ["Its own receptor for T cells", "It displays antigens; T cells have the receptors."]], "answer": 1, "why": "It displays antigens from the pathogen it engulfed.", "hints": ["What did it take from the pathogen?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is only one type of helper T cell activated?", "options": [["Only its receptor is complementary to the antigen", ""], ["It is the only T cell in the blood", "There are millions of T cells with different receptors."], ["It has engulfed the pathogen", "Phagocytes engulf pathogens; T cells do not."], ["Its receptors change shape to fit every antigen", "Each helper T cell has one receptor shape. Only the cell with a complementary receptor is activated."]], "answer": 0, "why": "Binding needs a receptor that is complementary to that antigen.", "hints": ["Think about shape."]},
       {"label": "Quick check", "kind": "choice", "prompt": "By which process does the activated T cell divide?", "options": [["Meiosis", "Meiosis makes gametes. A clone needs identical cells."], ["Mitosis", ""], ["Binary fission", "Binary fission is how bacteria divide."]], "answer": 1, "why": "Mitosis makes genetically identical cells, so the clone shares the receptor.", "hints": ["The new cells are identical."]},
@@ -690,7 +784,7 @@ window.ALevelTeachingFamilies = {
       "The first time an antigen is met, the response is slow: the primary response. Memory cells stay in the body. Next time, they divide quickly, so the secondary response is faster and larger.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which cells stimulate a selected B cell to divide?", "options": [["Helper T cells", ""], ["Red blood cells", "Red blood cells are not part of the immune response."], ["Cytotoxic T cells", "Cytotoxic T cells kill infected cells."]], "answer": 0, "why": "Activated helper T cells stimulate the selected B cell.", "hints": ["Think back to the cellular response."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which cells stimulate a selected B cell to divide?", "options": [["Helper T cells", ""], ["Red blood cells", "Red blood cells are not part of the immune response."], ["Cytotoxic T cells", "Cytotoxic T cells kill infected cells."]], "answer": 0, "why": "Activated helper T cells stimulate the selected B cell.", "hints": ["Think back to the cellular response."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is only one B cell selected?", "options": [["Only its antibodies are complementary to the antigen", ""], ["It is the largest B cell", "Size does not matter; shape does."], ["It has engulfed the pathogen", "B cells are selected by binding, not by engulfing."], ["It is the first B cell to meet the antigen", "Selection depends on a complementary receptor, not on which cell arrives first."]], "answer": 0, "why": "The B cell with complementary antibodies binds the antigen and is selected.", "hints": ["Which antibody shape fits?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which cells secrete antibodies?", "options": [["Memory cells", "Memory cells stay in the body for a later infection."], ["Plasma cells", ""], ["Helper T cells", "Helper T cells stimulate B cells; they do not make antibodies."]], "answer": 1, "why": "Plasma cells secrete antibodies, all of the same shape.", "hints": ["Compare the roles of the cell types produced after the B cell divides."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which part of an antibody differs between antibodies?", "options": [["The constant region", "The constant region is the same in different antibodies."], ["The variable region", ""], ["The number of polypeptide chains", "All antibodies have four polypeptide chains."]], "answer": 1, "why": "The variable region has a different shape in each antibody, so it binds a different antigen.", "hints": ["Which part forms the binding sites?"]},
@@ -718,7 +812,7 @@ window.ALevelTeachingFamilies = {
     keyFigure: 7,
     stepFigures: [null, 7, 8, 2, 9, 10, null, null, 12, null],
     stepHeadings: [
-      "Check of earlier learning",
+      "Prior learning check",
       "Start from the recessive phenotype",
       "From q² to q",
       "From q to p",
@@ -742,7 +836,7 @@ window.ALevelTeachingFamilies = {
       "The calculation only works if the population is in Hardy–Weinberg equilibrium: a large population, random mating, and no selection, mutation or migration. It also assumes that only aa individuals show the recessive phenotype."
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which term is the frequency of homozygous recessive individuals (aa)?", "options": [["q", "q is the frequency of the recessive allele, not of aa individuals."], ["q²", ""], ["2pq", "2pq is the frequency of heterozygotes (Aa)."], ["p²", "p² is the frequency of homozygous dominant individuals (AA)."]], "answer": 1, "why": "q² is the frequency of aa individuals.", "hints": ["Homozygous recessive means two recessive alleles."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which term is the frequency of homozygous recessive individuals (aa)?", "options": [["q", "q is the frequency of the recessive allele, not of aa individuals."], ["q²", ""], ["2pq", "2pq is the frequency of heterozygotes (Aa)."], ["p²", "p² is the frequency of homozygous dominant individuals (AA)."]], "answer": 1, "why": "q² is the frequency of aa individuals.", "hints": ["Homozygous recessive means two recessive alleles."]},
       {"label": "Quick check", "kind": "choice", "prompt": "9% of a population show the recessive phenotype. Which is correct?", "options": [["q = 0.09", "9% is the share of aa individuals, a genotype frequency. q is an allele frequency."], ["q² = 0.09", ""], ["p² = 0.09", "p² is AA, which shows the dominant phenotype."], ["2pq = 0.09", "2pq is Aa, which shows the dominant phenotype."]], "answer": 1, "why": "Only aa shows the recessive phenotype, and aa = q². 9% = 0.09, so q² = 0.09.", "hints": ["Which genotype shows the recessive phenotype?"]},
       {"label": "Quick check", "kind": "number", "prompt": "q² = 0.09. What is q?", "answer": 0.3, "unit": "frequency", "why": "√0.09 = 0.3, because 0.3 × 0.3 = 0.09.", "hints": ["Which number multiplied by itself gives 0.09?"], "numberFeedback": {"0.045": "That halves 0.09. Take the square root instead.", "0.0081": "That squares 0.09. Take the square root instead."}},
       {"label": "Quick check", "kind": "number", "prompt": "q = 0.3. What is p?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7.", "hints": ["p + q = 1"], "numberFeedback": {"1.3": "p + q = 1, so take q away from 1: 1 − 0.3."}},
@@ -906,12 +1000,12 @@ window.ALevelTeachingFamilies = {
         kind: "choice",
         ...withStimulus(
           "An activator normally increases RNA polymerase binding at a promoter. Activator activity falls, with other requirements unchanged.",
-          "Predict the effect.",
+          "Predict the effect on the rate of transcription.",
         ),
         options: [
           "Transcription rate can fall because polymerase binding is reduced",
-          "Transcription must rise because regulation decreased",
-          "Translation immediately changes the gene base sequence",
+          "Transcription rises because less regulation always means less inhibition",
+          "Transcription stays the same because the DNA sequence is unchanged",
         ],
         answer: 0,
         why: "Follow the activator-to-polymerase interaction. Less activation can reduce initiation of transcription.",
@@ -922,7 +1016,7 @@ window.ALevelTeachingFamilies = {
         hints: ["What was the repressor doing before it was removed?"],
         kind: "writing",
         ...withStimulus(
-          "A repressor is degraded.",
+          "A repressor that normally binds to regulatory DNA is degraded. The activators and RNA polymerase needed for transcription are still available.",
           "Explain why transcription can rise.",
         ),
         points: [
@@ -1870,7 +1964,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, a different question.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In a family tree, what does a shaded square usually show?", "options": [["An affected male", ""], ["An unaffected female", "Circles are females; shading shows affected."], ["A carrier female", "Carriers are not usually shaded as affected."]], "answer": 0, "why": "Squares are males, circles females; shaded means affected.", "hints": ["Square = male."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "In a family tree, what does a shaded square usually show?", "options": [["An affected male", ""], ["An unaffected female", "Circles are females; shading shows affected."], ["A carrier female", "Carriers are not usually shaded as affected."]], "answer": 0, "why": "Squares are males, circles females; shaded means affected.", "hints": ["Square = male."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Two unshaded parents have a shaded daughter. What does this show?", "options": [["Two unaffected parents have an affected daughter", ""], ["Both parents are affected", "The parents are unshaded, so unaffected."], ["The daughter is unaffected", "She is shaded, so affected."]], "answer": 0, "why": "Unshaded parents are unaffected; the shaded daughter is affected.", "hints": ["Shaded means affected."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Two unaffected parents have an affected child. What are the parents' genotypes?", "options": [["Both Aa", ""], ["Both AA", "AA parents could not pass on a."], ["Both aa", "aa parents would be affected."]], "answer": 0, "why": "Each must carry a hidden recessive allele: Aa.", "hints": ["Unaffected but can pass on a."]},
       {"label": "Try this question", "kind": "number", "prompt": "Two carrier parents (Aa) have another child. What is the probability the child is affected? Give your answer as a decimal.", "answer": 0.25, "why": "Aa × Aa gives aa with chance ¼.", "hints": ["Draw the Punnett square for Aa × Aa."], "unit": "decimal", "numberFeedback": {"0.5": "That is the chance of passing on a from one parent. Both must pass it: ½ × ½.", "0.75": "That is the chance of being unaffected."}, "worked": ["Both parents are Aa, so each makes A and a gametes equally.", "Aa × Aa gives AA, Aa, Aa and aa.", "Only aa is affected: 1 of 4.", "Probability = 0.25."]},
@@ -1910,7 +2004,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Now the child is known to be a son.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Hh × Hh. What fraction of the offspring are hh?", "options": [["½", "Both gametes must carry h: ½ × ½."], ["¼", ""], ["¾", "¾ have at least one H."]], "answer": 1, "why": "½ × ½ = ¼.", "hints": ["Draw a 2 × 2 Punnett square."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Hh × Hh. What fraction of the offspring are hh?", "options": [["½", "Both gametes must carry h: ½ × ½."], ["¼", ""], ["¾", "¾ have at least one H."]], "answer": 1, "why": "½ × ½ = ¼.", "hints": ["Draw a 2 × 2 Punnett square."]},
       {"label": "Quick check", "kind": "choice", "prompt": "How many alleles of an X-linked gene does a male have?", "options": [["One", ""], ["Two", "Males have one X. The Y does not carry this gene."], ["None", "Males have one X, so one allele."]], "answer": 0, "why": "One, on his single X chromosome.", "hints": ["Count the X chromosomes in a male."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which genotype is a carrier female?", "options": [["XᴴXᴴ", "She has no recessive allele."], ["XᴴXʰ", ""], ["XʰXʰ", "She would be affected."]], "answer": 1, "why": "XᴴXʰ: one recessive allele, masked by Xᴴ.", "hints": ["A carrier has one recessive allele but is not affected."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why are X-linked recessive conditions more common in males?", "options": [["Males need only one recessive allele to be affected", ""], ["The Y chromosome carries the recessive allele", "The allele is on the X chromosome."], ["Males inherit two X chromosomes", "Males have one X."], ["Recessive alleles are more common on the Y chromosome", "X-linked alleles are on the X chromosome, not the Y chromosome."]], "answer": 0, "why": "With one X, a single recessive allele is not masked.", "hints": ["How many X chromosomes does a male have?"]},
@@ -1946,7 +2040,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "In stabilising selection, the middle phenotype has the advantage, so extremes are lost. The average stays the same but the range narrows. Human birth mass is an example.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What causes variation between individuals of the same species?", "options": [["Genetic differences and the environment", ""], ["Mutations in body cells that are passed to offspring", "Mutations in body cells are not passed on to offspring."], ["Learned behaviour passed on through the genes", "Learned behaviour is not inherited through genes."], ["The age of the organism", "Age can change appearance, but it is not the cause of variation between individuals."]], "answer": 0, "why": "Variation comes from differences in alleles (from mutation, meiosis and random fertilisation) and from the environment.", "hints": ["Think of identical twins growing up differently."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What causes variation between individuals of the same species?", "options": [["Genetic differences and the environment", ""], ["Mutations in body cells that are passed to offspring", "Mutations in body cells are not passed on to offspring."], ["Learned behaviour passed on through the genes", "Learned behaviour is not inherited through genes."], ["The age of the organism", "Age can change appearance, but it is not the cause of variation between individuals."]], "answer": 0, "why": "Variation comes from differences in alleles (from mutation, meiosis and random fertilisation) and from the environment.", "hints": ["Think of identical twins growing up differently."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which process creates new alleles?", "options": [["Mutation", ""], ["Meiosis", "Meiosis shuffles existing alleles; it does not create new ones."], ["Selection", "Selection changes how common alleles are; it does not create them."], ["Crossing over", "Crossing over creates new combinations of existing alleles, not new alleles."]], "answer": 0, "why": "Only mutation makes a new allele.", "hints": ["Which process changes the DNA base sequence?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "An insecticide is used for years. Why does the resistance allele become more common?", "options": [["Resistant insects survive and reproduce more, passing the allele on", ""], ["The insecticide causes the resistance mutation", "Mutations are random; the insecticide selects existing resistant insects."], ["Insects learn to resist", "Resistance is inherited, not learned."], ["Resistant insects pass on resistance they gained during their lives", "Characteristics gained during a lifetime are not inherited. The resistance allele was already present."]], "answer": 0, "why": "Selection: resistant insects survive and pass on the allele.", "hints": ["Who survives to reproduce?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which change shows directional selection?", "options": [["The average beak depth increases over generations", ""], ["The range of beak depths narrows around the middle", "That is stabilising selection."], ["Beak depth stays the same over generations", "Directional selection shifts the average in one direction."], ["The two extremes of beak depth become more common", "That shows disruptive selection, where both extremes are favoured."]], "answer": 0, "why": "A shift in the average towards one extreme is directional selection.", "hints": ["Look at the top graph."]},
@@ -1981,7 +2075,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "number", "prompt": "A quadrat is 0.5 m by 0.5 m. What is its area in m²?", "answer": 0.25, "why": "0.5 × 0.5 = 0.25 m².", "hints": ["Area = length × width."], "unit": "m²", "numberFeedback": {"1": "Multiply, don't add: 0.5 × 0.5.", "0.5": "Multiply both sides: 0.5 × 0.5."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "A quadrat is 0.5 m by 0.5 m. What is its area in m²?", "answer": 0.25, "why": "0.5 × 0.5 = 0.25 m².", "hints": ["Area = length × width."], "unit": "m²", "numberFeedback": {"1": "Multiply, don't add: 0.5 × 0.5.", "0.5": "Multiply both sides: 0.5 × 0.5."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why are quadrats placed at random coordinates?", "options": [["To avoid bias, so the sample represents the habitat", ""], ["To find the most plants", "Choosing places with most plants is biased."], ["To save time", "The reason is a fair sample."], ["To make sure the quadrats cover the whole habitat", "Random placement avoids bias. It does not make the quadrats cover the whole habitat."]], "answer": 0, "why": "Random placement avoids choosing places on purpose.", "hints": ["What would happen if you chose where to put them?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "When is a transect better than random quadrats?", "options": [["When conditions change across the habitat", ""], ["When the habitat is the same everywhere", "Then random sampling is better."], ["When counting animals that move", "Moving animals need mark–release–recapture."], ["When the species is rare", "Rarity does not decide this. A transect suits conditions that change along a line."]], "answer": 0, "why": "A transect shows how the distribution changes along a gradient.", "hints": ["Think about a gradient."]},
       {"label": "Quick check", "kind": "number", "prompt": "A 0.5 m² quadrat has a mean of 3 plants. What is the density per m²?", "answer": 6, "why": "3 ÷ 0.5 = 6 plants per m².", "hints": ["Divide by the quadrat area."], "unit": "plants", "numberFeedback": {"1.5": "Divide by the area, don't multiply: 3 ÷ 0.5."}},
@@ -2011,13 +2105,13 @@ Object.assign(window.ALevelTeachingFamilies, {
     model: [
       "",
       "Quadrats suit plants and slow animals. For animals that move, catch a sample, mark them, release them, and catch a second sample later.",
-      "Once marked animals mix back in, the fraction marked in the second sample should match the fraction marked in the whole population.",
-      "Population = (number marked first × number caught second) ÷ number marked in second sample.",
+      "Once marked animals mix back in, the fraction marked in the second sample should match the fraction marked in the whole population. So leave enough time between release and the second sample for the marked animals to disperse and mix with the rest of the population. The method also assumes that marking does not affect survival, does not make the animals easier for predators to see, and does not wear off or get lost, and that there is no significant migration, birth or death between the samples.",
+      "Population = (number marked first × number caught second) ÷ number marked in second sample. Check each number: the first is the animals marked and released, the second is the total number caught in the second sample (marked and unmarked), and the third is only the marked animals among them.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "number", "prompt": "12 out of 60 animals are marked. What proportion is marked? Give your answer as a decimal.", "answer": 0.2, "why": "12 ÷ 60 = 0.2.", "hints": ["Divide the marked number by the total."], "unit": "decimal", "numberFeedback": {"5": "That is 60 ÷ 12. Divide the other way."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "12 out of 60 animals are marked. What proportion is marked? Give your answer as a decimal.", "answer": 0.2, "why": "12 ÷ 60 = 0.2.", "hints": ["Divide the marked number by the total."], "unit": "decimal", "numberFeedback": {"5": "That is 60 ÷ 12. Divide the other way."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can't quadrats be used to count fish in a lake?", "options": [["Fish move, so they would be missed or counted twice", ""], ["Fish are too large", "Size is not the issue."], ["Quadrats only work in water", "Quadrats are used on land and in shallow water."]], "answer": 0, "why": "Moving animals do not stay in one place to be counted.", "hints": ["Do fish stay still?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "80 animals are marked. In the second sample, ¼ are marked. Roughly how big is the population?", "options": [["320", ""], ["80", "That is just the marked number."], ["20", "That is ¼ of 80."]], "answer": 0, "why": "If 80 is ¼ of the population, the population is 80 × 4 = 320.", "hints": ["80 is what fraction of the population?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which assumption does the method need?", "options": [["Marks do not affect survival and are not lost", ""], ["The population changes a lot between samples", "It must stay about the same."], ["Marked animals stay in one place", "They must mix back into the population."], ["Every animal in the population has been marked", "Only a sample is marked. The method does not need every animal marked."]], "answer": 0, "why": "Marks must not change survival or fall off, and there must be no big births, deaths or migration.", "hints": ["What could make the marked fraction wrong?"]},
@@ -2027,7 +2121,9 @@ Object.assign(window.ALevelTeachingFamilies, {
     tasks:[
       {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What proportion of the sample is marked? Give your answer as a decimal.", answer:0.2, unit: "decimal", hints:["Divide the number marked by the total caught in the second sample."], why:"12 ÷ 60 = 0.2."},
       {kind:"number", prompt:"Researchers mark and release 80 animals. Later they catch 60, of which 12 are marked. Estimate the population size.", answer:400, unit:"animals", hints:["Use the marked fraction in the second sample to estimate the population fraction."], why:"N ≈ 80 × 60 ÷ 12 = 400 animals, assuming the sample's marked fraction represents the population."},
-      {kind:"choice", prompt:"Some marks fall off before the second sample, but the animals are otherwise equally likely to be caught. What effect does this have on the estimate?", options:["It tends to be too high because fewer recaptured animals are recognised as marked", "It tends to be too low because the first sample becomes smaller", "It is unchanged because the second sample size is unchanged"], answer:0, hints:["What happens to the divisor when some marked animals are recorded as unmarked?"], why:"The number recognised as marked is too low, so dividing by it inflates the estimated population."}
+      {kind:"choice", prompt:"Some marks fall off before the second sample, but the animals are otherwise equally likely to be caught. What effect does this have on the estimate?", options:["It tends to be too high because fewer recaptured animals are recognised as marked", "It tends to be too low because the first sample becomes smaller", "It is unchanged because the second sample size is unchanged"], answer:0, hints:["What happens to the divisor when some marked animals are recorded as unmarked?"], why:"The number recognised as marked is too low, so dividing by it inflates the estimated population."},
+      {kind:"writing", hints:["Think about the proportion of marked animals in the second sample and what it is meant to represent."], prompt:"Fish in a lake are caught, marked and released. A student takes the second sample the next day. Suggest why it would be better to leave more time between the release and the second sample.", points:["Time allows the marked fish to disperse or mix with the rest of the population.","So the proportion marked in the second sample represents the proportion marked in the whole population."]},
+      {kind:"writing", hints:["Name what the mark must not do to the fish."], prompt:"Suggest two features of a marking method that keep the population estimate valid.", points:["The mark does not affect the survival of the animals, for example by harming them.","The mark does not make the animals easier for predators to see, or does not wear off or get lost."]}
     ], catchup:"a7-mrrc", specification:"3.7.4", schemaVersion:1
   }
 });
@@ -2056,7 +2152,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with a different cross.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "A plant is Tt, and T is dominant. Which allele shows in its phenotype?", "options": [["T only", ""], ["t only", "t is recessive, so it is masked by T."], ["Both", "With complete dominance, only the dominant allele shows."]], "answer": 0, "why": "With complete dominance, only T is expressed in Tt.", "hints": ["Which allele is dominant?"]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "A plant is Tt, and T is dominant. Which allele shows in its phenotype?", "options": [["T only", ""], ["t only", "t is recessive, so it is masked by T."], ["Both", "With complete dominance, only the dominant allele shows."]], "answer": 0, "why": "With complete dominance, only T is expressed in Tt.", "hints": ["Which allele is dominant?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "What colour is a CᴿCᵂ cow?", "options": [["Red", "Both alleles are expressed, not just Cᴿ."], ["Roan (red and white hairs)", ""], ["White", "Both alleles are expressed, not just Cᵂ."]], "answer": 1, "why": "Codominant alleles are both expressed, so the cow has red and white hairs.", "hints": ["Codominant: both show."]},
       {"label": "Quick check", "kind": "choice", "prompt": "How many ABO alleles does one person have?", "options": [["One", "Each person has two, one from each parent."], ["Two", ""], ["Three", "There are three in the population, but each person has two."]], "answer": 1, "why": "Two: one from each parent, even though three exist.", "hints": ["Think about homologous chromosomes."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What blood group is IᴮIᴼ?", "options": [["B", ""], ["O", "Iᴼ is recessive, so it is masked by Iᴮ."], ["AB", "AB needs both Iᴬ and Iᴮ."]], "answer": 0, "why": "Iᴮ is dominant to Iᴼ, so the person is group B.", "hints": ["Which allele is recessive?"]},
@@ -2101,7 +2197,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "RrYy × rryy, with the genes on different chromosomes. What phenotype ratio do you expect?", "options": [["1 : 1 : 1 : 1", ""], ["9 : 3 : 3 : 1", "That is for RrYy × RrYy."], ["3 : 1", "That is a monohybrid ratio."]], "answer": 0, "why": "A test cross of a double heterozygote gives 1 : 1 : 1 : 1 when the genes assort independently.", "hints": ["rryy only makes ry gametes."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "RrYy × rryy, with the genes on different chromosomes. What phenotype ratio do you expect?", "options": [["1 : 1 : 1 : 1", ""], ["9 : 3 : 3 : 1", "That is for RrYy × RrYy."], ["3 : 1", "That is a monohybrid ratio."]], "answer": 0, "why": "A test cross of a double heterozygote gives 1 : 1 : 1 : 1 when the genes assort independently.", "hints": ["rryy only makes ry gametes."]},
       {"label": "Quick check", "kind": "choice", "prompt": "In a dihybrid cross, why were the four types of gamete equally likely?", "options": [["The two genes were on different chromosome pairs, which separate independently in meiosis I", ""], ["Both genes had a dominant allele", "Dominance does not decide which gametes are made."], ["Crossing over always happened between the two genes", "Independent assortment does not need crossing over."]], "answer": 0, "why": "The two genes were on different chromosome pairs. Each pair separates independently in meiosis I, so all four combinations of alleles were equally likely.", "hints": ["Think about which chromosomes the two genes were on."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What is autosomal linkage?", "options": [["Two genes on the same autosome", ""], ["A gene on the X chromosome", "That is sex linkage."], ["Two genes on different chromosomes", "Those genes assort independently."], ["Two alleles of one gene", "That describes a heterozygote, not linkage."]], "answer": 0, "why": "Linked genes are on the same chromosome, and an autosome is a chromosome that is not a sex chromosome.", "hints": ["Where are the loci of the two genes?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A parent is AaBb. A and B are on one chromosome, and a and b are on the homologous chromosome. Which gametes are non-recombinant?", "options": [["Ab and aB", "Those mix alleles from the two chromosomes: they are recombinants."], ["AB and ab", ""], ["All four, equally", "That would happen if the genes were on different chromosomes."]], "answer": 1, "why": "AB and ab keep the allele combinations of the parent's two chromosomes.", "hints": ["Which gametes carry a whole chromosome unchanged?"]},
@@ -2139,7 +2235,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "In small populations, allele frequencies can change by chance: genetic drift. Some alleles may be lost or become common regardless of any advantage.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a species?", "options": [["Organisms that can interbreed to produce fertile offspring", ""], ["All the organisms in one habitat", "That is a community."], ["Organisms that look similar", "Looking similar is not enough."], ["Organisms that can interbreed to produce offspring", "Producing offspring is not enough. The offspring must also be able to breed."]], "answer": 0, "why": "Members of a species can interbreed to produce fertile offspring.", "hints": ["Think about fertile offspring."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is a species?", "options": [["Organisms that can interbreed to produce fertile offspring", ""], ["All the organisms in one habitat", "That is a community."], ["Organisms that look similar", "Looking similar is not enough."], ["Organisms that can interbreed to produce offspring", "Producing offspring is not enough. The offspring must also be able to breed."]], "answer": 0, "why": "Members of a species can interbreed to produce fertile offspring.", "hints": ["Think about fertile offspring."]},
       {"label": "Quick check", "kind": "choice", "prompt": "A river splits a population in two. What is directly reduced?", "options": [["Gene flow between the two groups", ""], ["Mutation", "Mutation still happens in each group."], ["The number of species", "Splitting does not instantly make a new species."]], "answer": 0, "why": "The groups can no longer interbreed, so alleles no longer mix between them.", "hints": ["What can the groups no longer do?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do separated populations become genetically different?", "options": [["Different mutations and different selection pressures in each place", ""], ["They both experience the same selection", "Different places usually mean different selection pressures."], ["They stop reproducing", "They keep reproducing, but separately."], ["They mutate in the same way in both places", "Mutations are random, so the two populations gain different alleles."]], "answer": 0, "why": "Separate mutations and different selection change allele frequencies differently.", "hints": ["Are the two environments the same?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which could cause sympatric speciation?", "options": [["Two groups start mating in different seasons", ""], ["A mountain range separates two groups", "A geographical barrier gives allopatric speciation."], ["The population grows larger", "Size alone does not stop interbreeding."]], "answer": 0, "why": "Breeding at different times stops gene flow without any physical barrier.", "hints": ["Same place, no barrier."]},
@@ -2154,7 +2250,7 @@ Object.assign(window.ALevelTeachingFamilies, {
   a7succession: {
     id:"a7succession", title:"Succession", topics:["a7"], papers:["p2","p3"],
     principle:
-      "In succession, each community changes the conditions, making them suitable for the next. Biodiversity usually increases until a climax community forms.",
+      "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
     stepFigures: [null, 0, 0, 1, null],
     stepHeadings: [
@@ -2167,16 +2263,16 @@ Object.assign(window.ALevelTeachingFamilies, {
     model: [
       "",
       "Succession on bare rock starts with pioneer species, such as lichens. They can survive harsh conditions with no soil.",
-      "When pioneers die and decompose, they form a thin soil. This holds water and minerals, so new species can grow. Each stage changes the conditions for the next.",
-      "As soil deepens, larger plants out-compete smaller ones. Biodiversity usually increases. The final, stable community is the climax community, such as woodland in the UK.",
-      "Grazing, mowing or burning can stop succession at an earlier stage. Managers do this to keep a habitat, such as heathland or grassland.",
+      "As pioneers die and decompose, organic material mixes with weathered rock. The developing soil retains water and mineral ions, allowing other plants to establish.",
+      "As soil deepens, taller plants may establish and shade smaller plants. A relatively stable community can develop under the local conditions. Woodland is one possible outcome.",
+      "Grazing, mowing or burning can limit the establishment of taller plants. Managers can use these methods to maintain a habitat, such as heathland or grassland.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is an abiotic factor?", "options": [["Soil depth", ""], ["Competition", "Competition involves organisms, so it is biotic."], ["Grazing", "Grazing involves animals, so it is biotic."]], "answer": 0, "why": "Soil depth is a non-living condition.", "hints": ["Abiotic means non-living."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which is an abiotic factor?", "options": [["Soil depth", ""], ["Competition", "Competition involves organisms, so it is biotic."], ["Grazing", "Grazing involves animals, so it is biotic."]], "answer": 0, "why": "Soil depth is a non-living condition.", "hints": ["Abiotic means non-living."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can lichens grow on bare rock when trees cannot?", "options": [["They survive with no soil and little water", ""], ["They need deep soil", "Bare rock has no soil."], ["They have deep roots", "Lichens have no roots."]], "answer": 0, "why": "Pioneers are adapted to harsh conditions.", "hints": ["What is missing on bare rock?"]},
-      {"label": "Quick check", "kind": "choice", "prompt": "How do pioneer species allow larger plants to grow?", "options": [["Their remains form soil that holds water and minerals", ""], ["They provide shade for seeds", "Shade is not the key change on bare rock."], ["They eat competitors", "Pioneers are mostly lichens and algae."]], "answer": 0, "why": "Decomposing pioneers build soil.", "hints": ["What forms when they die?"]},
-      {"label": "Quick check", "kind": "choice", "prompt": "What usually happens to biodiversity during succession?", "options": [["It increases", ""], ["It decreases", "More habitats and niches usually appear."], ["It stays the same", "Conditions change, so species change."]], "answer": 0, "why": "Deeper soil and more structure give more niches.", "hints": ["More niches, more species."]},
-      {"label": "Quick check", "kind": "choice", "prompt": "A manager cuts shrubs from grassland each year. What is the aim?", "options": [["To stop succession so the grassland remains", ""], ["To speed up succession to woodland", "Cutting shrubs holds succession back."], ["To increase soil depth", "Cutting shrubs does not deepen soil."]], "answer": 0, "why": "Removing shrubs stops the next stage taking over.", "hints": ["What would shrubs become?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "How can pioneer species help larger plants establish?", "options": [["Their remains add organic matter to the developing soil", ""], ["They provide shade for seeds", "On bare rock, the key change in this example is soil formation."], ["They eat competitors", "Here, the pioneers help change the growing conditions."]], "answer": 0, "why": "Organic matter mixes with weathered rock. The developing soil retains water and mineral ions.", "hints": ["What do pioneers add to the surface when they decompose?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What can allow biodiversity to increase as a bare-rock site develops?", "options": [["The site develops a wider range of habitats", ""], ["One species out-competes all the others", "If only one species remains, species richness falls."], ["The site loses all the resources used by earlier species", "Losing resources can prevent the species that depend on them from surviving."]], "answer": 0, "why": "Developing soil and varied vegetation can provide resources for more species. The outcome depends on the site.", "hints": ["Think about what different species need to survive."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A manager cuts shrubs from grassland each year. What is the aim?", "options": [["To limit woody growth and maintain grassland", ""], ["To speed up succession to woodland", "Cutting shrubs holds succession back."], ["To increase soil depth", "Cutting shrubs does not deepen soil."]], "answer": 0, "why": "Removing shrubs can maintain the open conditions that grassland species need.", "hints": ["How could taller shrubs affect plant growth near the ground?"]},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"Which change could allow larger plants to establish on previously bare rock?", options:["Developing soil retains more water and mineral ions", "Pioneers remove all water from the rock", "Every pioneer evolves directly into a larger plant"], answer:0, hints:["What resources do roots need from the substrate?"], why:"Developing soil can retain water and mineral ions, making the habitat suitable for additional species."},
@@ -2220,7 +2316,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a gene?", "options": [["A section of DNA that codes for a polypeptide", ""], ["A whole chromosome", "A chromosome carries many genes."], ["A characteristic, such as height", "That is a phenotype."], ["A section of RNA that codes for a protein", "A gene is a section of DNA, not RNA."]], "answer": 0, "why": "A gene is a base sequence of DNA that codes for a polypeptide (or functional RNA).", "hints": ["Think DNA and proteins."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is a gene?", "options": [["A section of DNA that codes for a polypeptide", ""], ["A whole chromosome", "A chromosome carries many genes."], ["A characteristic, such as height", "That is a phenotype."], ["A section of RNA that codes for a protein", "A gene is a section of DNA, not RNA."]], "answer": 0, "why": "A gene is a base sequence of DNA that codes for a polypeptide (or functional RNA).", "hints": ["Think DNA and proteins."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What are alleles?", "options": [["Different versions of the same gene", ""], ["Two different genes", "Alleles are versions of one gene."], ["The two chromosomes of a pair", "Those are homologous chromosomes."]], "answer": 0, "why": "Alleles are different versions of one gene, at the same locus.", "hints": ["Look at T and t in the diagram."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a phenotype?", "options": [["Tt", "That is a genotype."], ["Tall", ""], ["T", "That is an allele."]], "answer": 1, "why": "Tall is a characteristic, so it is a phenotype.", "hints": ["A phenotype is something you can observe."]},
       {"label": "Quick check", "kind": "choice", "prompt": "A plant is Tt. Which describes it?", "options": [["Homozygous dominant", "That would be TT."], ["Heterozygous and tall", ""], ["Homozygous recessive and dwarf", "That would be tt."]], "answer": 1, "why": "Tt has two different alleles (heterozygous), and T is dominant, so it is tall.", "hints": ["Are the two alleles the same or different?"]},
@@ -2266,7 +2362,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "EeBb × EeBb, with unlinked genes and complete dominance. What is the phenotype ratio if the genes act separately?", "options": [["9 : 3 : 3 : 1", ""], ["1 : 1 : 1 : 1", "That is a test-cross ratio."], ["3 : 1", "That is a monohybrid ratio."], ["1 : 2 : 1", "1 : 2 : 1 is the genotype ratio for one gene, not the phenotype ratio for two genes."]], "answer": 0, "why": "Two double heterozygotes give 9 : 3 : 3 : 1.", "hints": ["This is a standard dihybrid cross."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "EeBb × EeBb, with unlinked genes and complete dominance. What is the phenotype ratio if the genes act separately?", "options": [["9 : 3 : 3 : 1", ""], ["1 : 1 : 1 : 1", "That is a test-cross ratio."], ["3 : 1", "That is a monohybrid ratio."], ["1 : 2 : 1", "1 : 2 : 1 is the genotype ratio for one gene, not the phenotype ratio for two genes."]], "answer": 0, "why": "Two double heterozygotes give 9 : 3 : 3 : 1.", "hints": ["This is a standard dihybrid cross."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What is epistasis?", "options": [["Two alleles both expressed in a heterozygote", "That is codominance."], ["One gene affects the expression of another gene", ""], ["A gene carried on the X chromosome", "That is sex linkage."], ["Two genes on the same chromosome", "That is linkage."]], "answer": 1, "why": "In epistasis, one gene affects whether or how another gene is expressed.", "hints": ["It involves two different genes."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What colour is an eeBB animal?", "options": [["Black", "BB would give black pigment, but ee makes no pigment at all."], ["Brown", "bb gives brown, and this animal is BB. Also, ee makes no pigment."], ["White", ""]], "answer": 2, "why": "ee makes no enzyme and no pigment, so gene B has nothing to colour: white.", "hints": ["Can gene B act if there is no pigment?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which class is black?", "options": [["E_B_", ""], ["E_bb", "bb gives brown pigment."], ["eeB_", "ee makes no pigment."], ["eebb", "ee makes no pigment."]], "answer": 0, "why": "E_ makes pigment and B_ makes it black.", "hints": ["Black needs pigment and a B allele."]},
@@ -2313,7 +2409,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Tt × Tt with complete dominance. What phenotype ratio do you expect?", "options": [["1 : 1", "That is a test cross, Tt × tt."], ["3 : 1", ""], ["1 : 2 : 1", "That is the genotype ratio, not the phenotype ratio."]], "answer": 1, "why": "3 dominant : 1 recessive.", "hints": ["How many of the 4 boxes show the dominant phenotype?"]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Tt × Tt with complete dominance. What phenotype ratio do you expect?", "options": [["1 : 1", "That is a test cross, Tt × tt."], ["3 : 1", ""], ["1 : 2 : 1", "That is the genotype ratio, not the phenotype ratio."]], "answer": 1, "why": "3 dominant : 1 recessive.", "hints": ["How many of the 4 boxes show the dominant phenotype?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "What does the chi-squared test compare?", "options": [["Two means", "That is a t-test."], ["Observed and expected counts", ""], ["Two variables that may be correlated", "That is a correlation test."]], "answer": 1, "why": "Chi-squared compares observed counts with the counts expected from a ratio.", "hints": ["Look at the two columns in the table."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a correct null hypothesis for this cross?", "options": [["There is no significant difference between the observed and expected numbers", ""], ["The observed numbers are different from 3 : 1", "A null hypothesis says there is no significant difference."], ["The tall allele is dominant", "That is a fact about the alleles, not a null hypothesis."]], "answer": 0, "why": "The null hypothesis is always ‘no significant difference’.", "hints": ["A null hypothesis says there is ‘no …’."]},
       {"label": "Quick check", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. What is the expected count for each class?", "answer": 30, "why": "60 × ½ = 30 in each class.", "hints": ["Multiply the total by the fraction for each class."], "numberFeedback": {"60": "That is the total. Each class is half of it.", "0.5": "That is the fraction. Multiply it by 60."}},
@@ -2349,7 +2445,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Population size depends on abiotic factors, such as temperature, light and water, and biotic factors, such as competition, predation and disease. The carrying capacity is the largest population a habitat can support.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is a living (biotic) factor?", "options": [["Competition for food", ""], ["Temperature", "Temperature is non-living (abiotic)."], ["Soil pH", "Soil pH is non-living (abiotic)."]], "answer": 0, "why": "Competition involves other organisms, so it is biotic.", "hints": ["Biotic means living."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which is a living (biotic) factor?", "options": [["Competition for food", ""], ["Temperature", "Temperature is non-living (abiotic)."], ["Soil pH", "Soil pH is non-living (abiotic)."]], "answer": 0, "why": "Competition involves other organisms, so it is biotic.", "hints": ["Biotic means living."]},
       {"label": "Quick check", "kind": "choice", "prompt": "All the organisms of every species in a pond are a…", "options": [["Community", ""], ["Population", "A population is one species only."], ["Ecosystem", "An ecosystem also includes the non-living conditions."]], "answer": 0, "why": "All the populations together form the community.", "hints": ["More than one species."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Two bird species feed in the same tree, one on insects high up and one on seeds near the ground. Why can they coexist?", "options": [["They occupy different niches", ""], ["They are the same species", "They are different species."], ["They do not need food", "Both need food; they use different food."]], "answer": 0, "why": "Different food and feeding places mean different niches, so they compete less.", "hints": ["Do they use the same resources?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A drought reduces the food available to a herbivore. What is most likely?", "options": [["Its population falls towards a lower carrying capacity", ""], ["Its population rises", "Less food supports fewer individuals."], ["Its niche disappears", "It still has a niche; less food lowers the population it can support."]], "answer": 0, "why": "Less food lowers the carrying capacity, so the population falls.", "hints": ["Food limits how many can survive."]},
@@ -2359,6 +2455,70 @@ Object.assign(window.ALevelTeachingFamilies, {
       {kind:"writing", hints:["Compare where the species feed and the resources they use."], prompt:"Two bird species use the same woodland. One feeds on insects high in the canopy and the other feeds mostly on seeds on the ground. Explain how they may coexist.", points:["The species use different food and feeding locations, so their niches differ.","Reduced overlap can reduce interspecific competition for limiting resources.","Coexistence also depends on other conditions and interactions."]},
       {kind:"choice", prompt:"A prolonged drought reduces the food available to a herbivore population. Which prediction is best supported?", options:["The carrying capacity may fall as resources become limiting", "The carrying capacity must remain constant", "Every individual immediately changes its genotype"], answer:0, hints:["Can the environment sustain as many herbivores with less food?"], why:"Reduced food can lower the population size that can be sustained; the outcome depends on the wider environment."}
     ], catchup:"a7-ecosys", specification:"3.7.4", schemaVersion:1
+  },
+  a7niche: {
+    id:"a7niche", title:"Niche overlap and coexistence", topics:["a7"], papers:["p2","p3"],
+    principle:
+      "Species with similar niches compete for the same limiting resource. Where their niches differ, competition is weaker and the species can coexist in one habitat.",
+    keyFigure: 0,
+    stepFigures: [null, null, null, null, null],
+    stepHeadings: [
+      "",
+      "Niche overlap and competition",
+      "Competitive exclusion",
+      "How species coexist",
+      "Explain coexistence",
+    ],
+    model: [
+      "",
+      "Two species whose niches overlap use some of the same resources, such as food, light or nesting sites. If that resource is in short supply, each species reduces what is left for the other. This is interspecific competition. Fewer individuals of each species survive and reproduce, and the greater the overlap, the stronger the competition.",
+      "In the 1930s Gause grew two species of Paramecium on a limited supply of bacteria. Each species grew well on its own. When they were grown together, one species was less successful at getting the bacteria. Fewer of its cells survived and reproduced, and its population fell until it died out in the culture. This outcome is called competitive exclusion. (The name is not in the AQA specification, but it explains why species with the same niche cannot coexist for long.) The culture was a simple laboratory system, so wild populations also depend on other factors.",
+      "Species coexist when their niches differ enough to reduce competition. They may feed in different places. Robins feed mostly on or near the ground, but blue tits feed mostly in the branches. They may use different food. Kestrels mainly take small mammals such as voles, but buzzards also take larger prey such as rabbits. They may use the same resource at different times. Bluebells grow and flower in early spring, before the leaves of the trees above open fully and shade the woodland floor.",
+      "To explain how two species coexist, name the resource they share, say how their use of it differs, and then say what this does to competition. Because they compete less, each species can still obtain enough of the resource to survive and reproduce, so both populations persist.",
+    ],
+    checks: [
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is an ecological niche?", "options": [["How a species uses resources and interacts with its environment", ""], ["The place where a species lives", "That is its habitat. A niche describes how it lives, not only where."], ["All the species that live in one area", "That is a community."], ["The largest population a habitat can support", "That is the carrying capacity."]], "answer": 0, "why": "A niche is the role of a species in its habitat, shaped by its adaptations to biotic and abiotic conditions.", "hints": ["Habitat is where; niche is how."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two finch species eat the same seeds, and the seeds are in short supply. What is the effect on each population?", "options": [["Each finds more seeds, so more survive and breed", "Sharing a limited resource leaves less for each."], ["Neither is affected, because they are different species", "Different species still compete if they use the same limited resource."], ["Each finds fewer seeds, so fewer survive and breed", ""], ["Both species evolve different beaks at once", "Evolution takes many generations and does not happen to individuals."]], "answer": 2, "why": "A shared, limited resource leaves less for each species, so survival and reproduction fall.", "hints": ["What happens to the amount of food available to each species?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two Paramecium species grown separately both thrived on bacteria. Grown together, one died out. Why?", "options": [["The two species fed on each other", "Neither species was eating the other; both ate the bacteria."], ["The bacteria were poisonous to one species", "Both species grew well on the bacteria when grown separately."], ["That species could not reproduce at all", "It reproduced when it was grown alone."], ["It was less successful at getting the limited food", ""]], "answer": 3, "why": "The less successful competitor obtained less of the limited bacteria, so fewer cells survived and reproduced.", "hints": ["Both species wanted the same limited resource."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Kestrels mainly take small mammals. Buzzards also take larger prey. How does this help the two species to coexist?", "options": [["Their niches overlap less, so there is less competition for the same food", ""], ["Kestrels and buzzards belong to the same species", "They are different species."], ["Both species use exactly the same food, so each takes half", "If the food were identical, competition would be strong."], ["Buzzards are larger, so they are never short of food", "Any species can be limited by food."]], "answer": 0, "why": "Using different prey reduces niche overlap, so each species competes less for the same food.", "hints": ["Think about what each species eats."]},
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"Two species depend on the same food in a stable habitat, and the food is in short supply. One species gets enough to reproduce and the other does not. Over many generations, what is the most likely outcome?", options:["Both populations settle at the same size", "The species with less food declines and may die out locally", "Both populations increase because competition adds more food", "The species with more food becomes a different species at once"], answer:1, hints:["Which species survives and reproduces more?"], why:"The species that obtains less of the limited food has fewer survivors and fewer offspring, so its population falls and may disappear from the habitat."},
+      {kind:"writing", hints:["Name the resource, the difference in how it is used, and the effect on competition."], prompt:"Robins and blue tits live in the same woodland and both eat insects. Explain how they can coexist.", points:["They feed in different places: robins mostly on or near the ground and blue tits mostly in the branches, so their niches overlap less.","Less niche overlap means less interspecific competition for the same food.","With less competition, each species can still obtain enough food to survive and reproduce, so both populations persist."]},
+      {kind:"choice", prompt:"Bluebells flower in early spring, before the leaves of the trees above them open fully. Which statement best explains how this helps both to coexist?", options:["Trees do not photosynthesise in spring", "Bluebells photosynthesise mostly before the canopy shades the ground, so they compete less for light", "Bluebells do not need light to grow", "Bluebells feed on the trees' leaves"], answer:1, hints:["The two plants use the same resource at different times."], why:"Bluebells use the light before the canopy closes, so their use of light overlaps less with the trees' use of it. This reduces competition for light."}
+    ], catchup:"a7-niche", specification:"3.7.4", schemaVersion:1
+  },
+  a7capacity: {
+    id:"a7capacity", title:"Carrying capacity and population size", topics:["a7"], papers:["p2","p3"],
+    principle:
+      "A population cannot keep growing for ever. It levels off around the carrying capacity, which is set by abiotic factors and by competition and predation.",
+    keyFigure: 0,
+    stepFigures: [null, null, null, null, null],
+    stepHeadings: [
+      "",
+      "Carrying capacity",
+      "What sets the carrying capacity",
+      "Name the limiting factor",
+      "Competition and distribution",
+    ],
+    model: [
+      "",
+      "A small population in a new environment grows slowly at first, because there are few individuals to reproduce. Growth then speeds up as numbers rise. As the population gets larger, resources become scarce, so more individuals die or fail to reproduce, and the population levels off. This gives an S-shaped curve. The population size that the environment can support is called the carrying capacity. Use this term: it is not the same as the largest number that has ever been recorded. Real populations usually fluctuate around the carrying capacity and do not sit exactly on it.",
+      "The carrying capacity is set by abiotic factors, such as temperature, light, pH and water availability, and by biotic factors. The biotic factors are interspecific competition (between species), intraspecific competition (within a species) and predation. If a factor changes, the carrying capacity changes with it. A warmer, wetter year may increase the supply of grass, so a rabbit population can rise to a higher level.",
+      "When you explain why a population stops growing, name the specific resource or factor, not just 'lack of food' or 'lack of resources'. A yeast culture in a closed flask stops growing when the glucose concentration falls or the oxygen concentration falls, or when the ethanol concentration rises to a level that harms the cells. Then say what happens to the individuals: fewer survive and reproduce, so deaths are equal to births and the population stops growing.",
+      "Competition from another species can also decide where a species lives. On a rocky shore, one barnacle species lives lower down, where it is covered by water for longer, and a second species lives higher up. In the lower zone the first species outcompetes the second, which is the poorer competitor for space. In the upper zone the first species dries out when the tide is out, so it cannot survive there. This example is not named in the specification, but it shows that both an abiotic factor (drying out) and a biotic factor (competition) can limit where a species lives.",
+    ],
+    checks: [
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is meant by the carrying capacity of an environment?", "options": [["The population size that the environment can support", ""], ["The largest population ever recorded there", "A population can exceed its carrying capacity for a short time and then fall."], ["The number of different species in the environment", "That is species richness."], ["The total mass of food in the environment", "Food is one factor, but the carrying capacity is a population size."]], "answer": 0, "why": "The carrying capacity is the population size that the environment can support.", "hints": ["It is a population size, set by the environment."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A population grows slowly, then rapidly, then levels off. Why does it level off?", "options": [["More individuals are born as the population gets larger, without limit", "Births do not rise without limit when resources are scarce."], ["Resources become scarce, so more individuals die or fail to reproduce", ""], ["Individuals stop competing with each other", "Competition increases as the population gets larger."], ["The environment stops changing", "The environment is limiting the population, not standing still."]], "answer": 1, "why": "As numbers rise, competition for a limited resource increases. Fewer individuals survive and reproduce, so growth stops.", "hints": ["What happens to the share of each resource as numbers rise?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which is an abiotic factor that could limit a population?", "options": [["Predation by foxes", "Predation is a biotic factor."], ["Competition for food with another species", "Competition is a biotic factor."], ["Temperature", ""], ["Disease caused by a virus", "Disease is caused by another organism, so it is biotic."]], "answer": 2, "why": "Abiotic factors are non-living, such as temperature, light, pH and water availability.", "hints": ["Abiotic means non-living."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Yeast in a closed flask stops growing. Which explanation names a specific factor?", "options": [["There is a lack of food", "This does not name which food or substance."], ["The glucose concentration falls, so fewer cells can respire and reproduce", ""], ["There are not enough resources", "This is too vague. Name the resource."], ["The yeast cells have used up the environment", "This does not name a factor."]], "answer": 1, "why": "Name the factor that changes (such as glucose or oxygen concentration), then say what happens to survival or reproduction.", "hints": ["Name the substance that falls or rises."]},
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"A population of rabbits on an island rises, then stays near 500 for many years. Which statement describes this best?", options:["The island's carrying capacity is about 500 rabbits", "The island can support only 500 rabbits at any time and never more", "The rabbits have stopped reproducing", "There is no competition between the rabbits"], answer:0, hints:["The population levels off near the size the environment can support."], why:"The carrying capacity is the population size that the environment can support. Real populations fluctuate around it, so the island does not hold exactly 500 at every moment."},
+      {kind:"writing", hints:["Name the resource, say what happens to the rabbits, then link births and deaths."], prompt:"The rabbit population on the island levels off at about 500. Explain why the population stops growing.", points:["As the population rises, intraspecific competition for a named resource such as grass increases.","Fewer rabbits obtain enough grass, so more die or fail to reproduce.","When deaths equal births, the population stops growing and stays around the carrying capacity."]},
+      {kind:"choice", prompt:"In one year the rainfall is higher and more grass grows on the island. What is the most likely effect on the rabbit population?", options:["The carrying capacity rises, so the population can increase", "The carrying capacity falls, because there are more rabbits", "The carrying capacity stays the same, whatever the grass supply", "The rabbits compete less, so they stop reproducing"], answer:0, hints:["More grass means the environment can support more rabbits."], why:"An abiotic change (more rainfall) increases the food supply, so the environment can support more rabbits and the carrying capacity rises."}
+    ], catchup:"a7-capacity", specification:"3.7.4", schemaVersion:1
   },
   a7interact: {
     id:"a7interact", title:"Competition and predation", topics:["a7"], papers:["p2","p3"],
@@ -2379,7 +2539,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "When prey increase, predators have more food, so more survive and reproduce and predator numbers rise. More predators eat more prey, so prey numbers fall. Then predators fall too.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is a biotic factor?", "options": [["Predation", ""], ["Rainfall", "Rainfall is non-living (abiotic)."], ["Light intensity", "Light is non-living (abiotic)."]], "answer": 0, "why": "Predation involves another organism, so it is biotic.", "hints": ["Biotic means living."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which is a biotic factor?", "options": [["Predation", ""], ["Rainfall", "Rainfall is non-living (abiotic)."], ["Light intensity", "Light is non-living (abiotic)."]], "answer": 0, "why": "Predation involves another organism, so it is biotic.", "hints": ["Biotic means living."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Two plant species compete for nitrate ions. What type of competition is this?", "options": [["Interspecific", ""], ["Intraspecific", "Intra- means within one species; these are two species."], ["Predation", "No organism is eating the other."]], "answer": 0, "why": "Two different species competing is interspecific competition.", "hints": ["Inter = between."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Plant species A is removed and species B spreads into the gap. Why?", "options": [["B gets more light, water and minerals, so more survive and reproduce", ""], ["B mutates to grow faster", "There is no need for a mutation; resources became available."], ["A was preying on B", "Plants compete; they do not prey on each other."]], "answer": 0, "why": "Less competition means more resources for B.", "hints": ["What did A use?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why does the predator peak come after the prey peak?", "options": [["Predator numbers rise only after extra food lets more survive and breed", ""], ["Predators reproduce faster than prey", "Usually the reverse; the delay comes from breeding time."], ["Prey numbers depend on predators only", "Prey numbers also depend on their own food."]], "answer": 0, "why": "Predators need time to reproduce after food increases.", "hints": ["What do predators need before they increase?"]},
@@ -2404,14 +2564,14 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     model: [
       "",
-      "Some valuable habitats, such as heathland or meadow, are an early stage of succession. Left alone, they become scrub and then woodland, and their species are lost.",
-      "Grazing, mowing, coppicing and controlled burning hold succession at an earlier stage.",
+      "Some species need open habitats such as heathland or meadow. Where shrubs and trees can establish, their shade can make conditions less suitable for species that need plenty of light.",
+      "Managers can choose grazing, mowing, coppicing or controlled burning to maintain suitable habitat. The method depends on the site and the species they want to support.",
       "Conservation has costs, such as money, jobs or land use, as well as benefits. Evidence should compare managed and unmanaged sites, with repeats, before drawing conclusions.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a climax community?", "options": [["The final, stable community of succession", ""], ["The first species to colonise", "Those are pioneer species."], ["A community with no competition", "All communities have competition."]], "answer": 0, "why": "It is the stable end-point of succession.", "hints": ["Climax: the end."]},
-      {"label": "Quick check", "kind": "choice", "prompt": "Why might a meadow lose its rare flowers if left alone?", "options": [["Succession lets shrubs and trees shade them out", ""], ["Rare flowers need more grazing animals to eat them", "Grazing helps by holding back succession, not because flowers need eating."], ["Soil becomes too thin", "Soil usually deepens during succession."]], "answer": 0, "why": "Taller plants out-compete the meadow flowers for light.", "hints": ["What grows after grassland?"]},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which method holds back succession in grassland?", "options": [["Grazing by sheep or cattle", ""], ["Planting more trees", "That speeds up the change to woodland."], ["Stopping all management", "Then succession continues."]], "answer": 0, "why": "Grazing stops shrubs establishing.", "hints": ["Which removes young shrubs?"]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What is a climax community?", "options": [["A relatively stable community that can develop under local conditions", ""], ["The first species to colonise", "Those are pioneer species."], ["A community with no competition", "Competition can continue in a relatively stable community."]], "answer": 0, "why": "A climax community is relatively stable while prevailing conditions remain similar.", "hints": ["Compare a newly colonised site with a relatively stable community."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Shrubs establish in an unmanaged meadow. Why might some rare flowers decline?", "options": [["Shrubs compete with the flowers for light", ""], ["The flowers need to be eaten by more grazing animals", "Grazing can help light-demanding flowers by limiting taller growth."], ["Soil becomes too thin", "The information describes shrub establishment. Their height can reduce the light reaching flowers."]], "answer": 0, "why": "Shrubs can reduce the light reaching flowers near the ground, limiting their photosynthesis and growth.", "hints": ["What changes at ground level when taller plants establish?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which method holds back succession in grassland?", "options": [["Grazing by sheep or cattle", ""], ["Planting more trees", "That speeds up the change to woodland."], ["Stopping all management", "Then succession continues."]], "answer": 0, "why": "Grazing can limit the establishment of shrubs.", "hints": ["Which removes young shrubs?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A rare plant increases at one grazed site. What is justified?", "options": [["Grazing may help, but more sites and a comparison are needed", ""], ["Grazing definitely causes the increase", "One site cannot show cause."], ["Grazing harms the plant", "The data show an increase."]], "answer": 0, "why": "One site is weak evidence; compare with ungrazed sites and repeat.", "hints": ["How many sites were studied?"]},
     ],
     tasks:[
@@ -2454,7 +2614,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which type of cell has a nucleus?", "options": [["Eukaryotic", ""], ["Prokaryotic", "Prokaryotic cells have no nucleus."], ["Both", "Only eukaryotic cells have a nucleus."]], "answer": 0, "why": "Animal, plant, fungal and protist cells are eukaryotic and have a nucleus.", "hints": ["Eu- means 'true' nucleus."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which type of cell has a nucleus?", "options": [["Eukaryotic", ""], ["Prokaryotic", "Prokaryotic cells have no nucleus."], ["Both", "Only eukaryotic cells have a nucleus."]], "answer": 0, "why": "Animal, plant, fungal and protist cells are eukaryotic and have a nucleus.", "hints": ["Eu- means 'true' nucleus."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What leaves the nucleus through the nuclear pores?", "options": [["mRNA", ""], ["Chromosomes", "Chromosomes stay inside the nucleus."], ["Mitochondria", "Mitochondria are in the cytoplasm."]], "answer": 0, "why": "mRNA leaves through pores to reach ribosomes.", "hints": ["What carries the code to ribosomes?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A muscle cell uses a lot of energy. Which organelle would it have many of?", "options": [["Mitochondria", ""], ["Chloroplasts", "Animal cells have no chloroplasts."], ["Lysosomes", "Lysosomes break down materials; they do not release energy."]], "answer": 0, "why": "Aerobic respiration in mitochondria releases ATP.", "hints": ["Where is ATP made?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which organelle makes and processes lipids?", "options": [["Smooth ER", ""], ["Rough ER", "Rough ER processes proteins."], ["Ribosome", "Ribosomes make proteins."]], "answer": 0, "why": "Smooth ER makes lipids.", "hints": ["What does the presence of ribosomes suggest about which molecules are made or processed there?"]},
@@ -2502,7 +2662,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Viruses are not cells and are non-living. A virus particle is genetic material (DNA or RNA) inside a protein coat, the capsid, with attachment proteins on the outside.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which structure do both animal and plant cells have?", "options": [["A nucleus", ""], ["A cell wall", "Animal cells have no cell wall."], ["Chloroplasts", "Animal cells have no chloroplasts."]], "answer": 0, "why": "Both are eukaryotic, so both have a nucleus.", "hints": ["Both are eukaryotic."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which structure do both animal and plant cells have?", "options": [["A nucleus", ""], ["A cell wall", "Animal cells have no cell wall."], ["Chloroplasts", "Animal cells have no chloroplasts."]], "answer": 0, "why": "Both are eukaryotic, so both have a nucleus.", "hints": ["Both are eukaryotic."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which structure is found in a bacterium?", "options": [["Ribosomes", ""], ["Mitochondria", "Mitochondria are membrane-bound, so bacteria have none."], ["A nucleus", "Bacteria have no nucleus."]], "answer": 0, "why": "Bacteria have ribosomes, though smaller ones.", "hints": ["What machinery does a bacterium need to make proteins, despite having no membrane-bound organelles?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "How is bacterial DNA different from DNA in a eukaryotic nucleus?", "options": [["It is circular and not wound around histones", ""], ["It is linear and wound around histones", "That describes eukaryotic DNA."], ["It is inside a nuclear envelope", "Bacteria have no nucleus."]], "answer": 0, "why": "Bacterial DNA is circular and not associated with histones.", "hints": ["Look at the shape of the DNA."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What is a bacterial cell wall made of?", "options": [["Murein", ""], ["Cellulose", "That is in plant cell walls."], ["Chitin", "That is in fungal cell walls."]], "answer": 0, "why": "Bacterial walls are made of murein, also called peptidoglycan.", "hints": ["Think about the wall material made of sugar chains linked by short peptides."]},
@@ -2546,7 +2706,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers. Use the same assumptions.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In which stage are chromosomes lined up at the equator?", "options": [["Metaphase", ""], ["Anaphase", "In anaphase chromatids move apart."], ["Interphase", "In interphase chromosomes are not visible."]], "answer": 0, "why": "Metaphase: M for middle.", "hints": ["Compare chromosome alignment with what happens when chromatids separate."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "In which stage are chromosomes lined up at the equator?", "options": [["Metaphase", ""], ["Anaphase", "In anaphase chromatids move apart."], ["Interphase", "In interphase chromosomes are not visible."]], "answer": 0, "why": "Metaphase: M for middle.", "hints": ["Compare chromosome alignment with what happens when chromatids separate."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why use the tip of a root?", "options": [["Many of its cells are dividing", ""], ["Its cells are largest", "Size is not the reason."], ["It has chloroplasts", "Root cells have no chloroplasts."]], "answer": 0, "why": "The meristem has many dividing cells.", "hints": ["Where does growth happen?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the root tip squashed?", "options": [["To make a single layer of cells", ""], ["To stain the chromosomes", "The stain does that."], ["To kill the cells", "Squashing spreads the cells out."]], "answer": 0, "why": "One layer lets light through and stops cells overlapping.", "hints": ["What would overlapping cells do?"]},
       {"label": "Quick check", "kind": "number", "prompt": "In a field of view, 12 out of 80 cells are in mitosis. What is the mitotic index?", "answer": 0.15, "why": "12 ÷ 80 = 0.15.", "hints": ["Divide cells in mitosis by the total."], "numberFeedback": {"6.67": "That is 80 ÷ 12. Divide the other way.", "0.17": "Divide by the total (80), not by the cells not in mitosis."}},
@@ -2590,7 +2750,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "For a fair test, keep everything else the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which part of a phospholipid is hydrophobic?", "options": [["The fatty acid tails", ""], ["The phosphate head", "The phosphate head is hydrophilic."], ["Both parts", "The head is hydrophilic."]], "answer": 0, "why": "Fatty acid tails repel water.", "hints": ["Which part faces inwards in a bilayer?"]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which part of a phospholipid is hydrophobic?", "options": [["The fatty acid tails", ""], ["The phosphate head", "The phosphate head is hydrophilic."], ["Both parts", "The head is hydrophilic."]], "answer": 0, "why": "Fatty acid tails repel water.", "hints": ["Which part faces inwards in a bilayer?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can't ions pass easily through the bilayer?", "options": [["The hydrophobic core repels them", ""], ["The heads are too tightly packed", "The barrier is the hydrophobic core."], ["Ions are too large", "Ions are small; their charge is the problem."]], "answer": 0, "why": "Charged ions cannot cross the hydrophobic tails.", "hints": ["Ions are charged."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the model called 'mosaic'?", "options": [["Proteins are scattered through it like tiles", ""], ["The phospholipids move", "That is why it is fluid."], ["It has two layers", "That is the bilayer."]], "answer": 0, "why": "The scattered proteins make a mosaic pattern.", "hints": ["Think of a tiled picture."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What does cholesterol do in a membrane?", "options": [["Restricts phospholipid movement, making it more stable", ""], ["Acts as a receptor", "Glycoproteins act as receptors."], ["Carries ions across", "Carrier and channel proteins do that."]], "answer": 0, "why": "Cholesterol reduces fluidity and stabilises the membrane.", "hints": ["How might a molecule between phospholipids affect their movement?"]},
@@ -2633,7 +2793,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The rate increases with a larger surface area, a steeper concentration gradient and, for facilitated diffusion, more channel or carrier proteins.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which part of the membrane is hydrophobic?", "options": [["The core made of fatty acid tails", ""], ["The phosphate heads", "The heads are hydrophilic."], ["The glycoproteins", "Glycoproteins have hydrophilic sugar chains."]], "answer": 0, "why": "The middle of the bilayer is hydrophobic.", "hints": ["Think back to the bilayer."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "Which part of the membrane is hydrophobic?", "options": [["The core made of fatty acid tails", ""], ["The phosphate heads", "The heads are hydrophilic."], ["The glycoproteins", "Glycoproteins have hydrophilic sugar chains."]], "answer": 0, "why": "The middle of the bilayer is hydrophobic.", "hints": ["Think back to the bilayer."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which can cross the bilayer by simple diffusion?", "options": [["Oxygen", ""], ["Sodium ions", "Ions are charged, so they need a channel protein."], ["Glucose", "Glucose is large and polar, so it needs a carrier protein."]], "answer": 0, "why": "O₂ is small and non-polar.", "hints": ["How do the size and charge or polarity of each particle affect passage through the hydrophobic core?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do ions need channel proteins?", "options": [["They are charged, so the hydrophobic core repels them", ""], ["They are too large", "Ions are small; their charge is the problem."], ["They need ATP", "Facilitated diffusion uses no ATP."]], "answer": 0, "why": "A water-filled pore lets charged ions through.", "hints": ["Ions are charged."]},
       {"label": "Quick check", "kind": "choice", "prompt": "In facilitated diffusion, what makes the carrier protein change shape?", "options": [["The molecule binding to it", ""], ["Hydrolysis of ATP", "That happens in active transport."], ["Osmosis", "Osmosis is water movement."]], "answer": 0, "why": "Binding of the specific molecule changes the shape.", "hints": ["Facilitated diffusion is passive."]},
@@ -2676,7 +2836,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The phagocyte puts the pathogen's antigens on its own surface. It becomes an antigen-presenting cell, which starts the specific immune response.",
     ],
     checks: [
-      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What do lysosomes contain?", "options": [["Digestive (hydrolytic) enzymes", ""], ["DNA", "DNA is in the nucleus."], ["Chlorophyll", "Chlorophyll is in chloroplasts."]], "answer": 0, "why": "Lysosomes hold hydrolytic enzymes that break down materials.", "hints": ["Think back to cell structure."]},
+      {"label": "Prior learning check", "kind": "choice", "prompt": "What do lysosomes contain?", "options": [["Digestive (hydrolytic) enzymes", ""], ["DNA", "DNA is in the nucleus."], ["Chlorophyll", "Chlorophyll is in chloroplasts."]], "answer": 0, "why": "Lysosomes hold hydrolytic enzymes that break down materials.", "hints": ["Think back to cell structure."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What is an antigen?", "options": [["A molecule that the immune system recognises", ""], ["A protein made by plasma cells", "That is an antibody."], ["A white blood cell", "Antigens are molecules, not cells."]], "answer": 0, "why": "Antigens are recognised by the immune system.", "hints": ["Often found on cell surfaces."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can a transplanted organ be rejected?", "options": [["Its cells have antigens the recipient recognises as foreign", ""], ["It has no antigens", "All cells have surface antigens."], ["It is a pathogen", "It is not a pathogen, but its antigens are foreign."]], "answer": 0, "why": "Different people have different antigens.", "hints": ["Whose antigens are they?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can people catch a new strain of flu?", "options": [["Its antigens have changed, so memory cells do not recognise it", ""], ["Flu has no antigens", "All viruses have antigens."], ["Memory cells die after one year", "The issue is the changed antigen."]], "answer": 0, "why": "Changed antigens mean memory cells are no longer complementary.", "hints": ["How does a memory cell recognise a matching antigen?"]},
@@ -2749,7 +2909,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "checks": [
       {
-        "label": "Check of earlier learning",
+        "label": "Prior learning check",
         "kind": "choice",
         "prompt": "A pond has 12 frogs, 8 newts and 5 snails. What is the species richness?",
         "options": [
@@ -3010,7 +3170,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "checks": [
       {
-        "label": "Check of earlier learning",
+        "label": "Prior learning check",
         "kind": "choice",
         "prompt": "Why is only a small part of the energy at one trophic level passed on to the next?",
         "options": [
@@ -3284,7 +3444,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "checks": [
       {
-        "label": "Check of earlier learning",
+        "label": "Prior learning check",
         "kind": "choice",
         "prompt": "A student mixes 1 cm³ of a coloured solution with 9 cm³ of water. Compared with the original, the new solution is…",
         "options": [
@@ -3508,7 +3668,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "checks": [
       {
-        "label": "Check of earlier learning",
+        "label": "Prior learning check",
         "kind": "choice",
         "prompt": "Muscles are arranged in antagonistic pairs. What does this mean?",
         "options": [
@@ -3774,7 +3934,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     "checks": [
       {
-        "label": "Check of earlier learning",
+        "label": "Prior learning check",
         "kind": "choice",
         "prompt": "What is a stimulus?",
         "options": [

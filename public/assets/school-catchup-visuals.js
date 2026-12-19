@@ -204,14 +204,24 @@ export function maintainedGradient() {
     "Follow oxygen into the blood. Ventilation and blood flow help maintain a concentration difference; dots represent oxygen, not all particles present.");
 }
 
-export function smallerAirSpaces() {
-  return picture("Many small air spaces", diagram(
-    "A model compares one spherical air space with four smaller spherical air spaces of the same total volume. The four small spheres have a greater total surface area.", `
-    ${circle(70,90,39.685,"#e6f3fa",teal,2)}
-    ${[[190,62],[244,62],[190,116],[244,116]].map(([x,y])=>circle(x,y,25,"#e6f3fa",teal,2)).join("")}
-    ${text(70,29,"One space",ink,17)}${text(217,24,"Four smaller",ink,17)}
-    ${text(160,160,"Same total volume",ink,17)}${text(160,181,"in this model",ink,17)}`,320,200),
-    "Compare the boundaries. Dividing the same total volume into smaller spheres increases the total surface area. Air sacs are shown as simplified spheres.");
+export function alveoliSurface() {
+  const air = "#e6f3fa";
+  const ring = [0, 1, 2, 3, 4, 5].map(k => {
+    const angle = (-90 + 60 * k) * Math.PI / 180;
+    return [240 + 30 * Math.cos(angle), 128 + 30 * Math.sin(angle)];
+  });
+  const alveoli = [[240, 128], ...ring].map(([x, y]) => circle(x, y, 14.5, air, teal, 3)).join("");
+  const tube = x => `<rect x="${x - 9}" y="14" width="18" height="76" fill="${air}"/>${line(x - 9, 14, x - 9, 90, teal, 3)}${line(x + 9, 14, x + 9, 90, teal, 3)}`;
+  return picture("Alveoli give a large surface area", diagram(
+    "Two air spaces at the end of an airway, drawn in the same space. On the left, one large air space has a small boundary. On the right, seven small alveoli fill the same space and have a much larger total boundary.", `
+    ${circle(80,128,46,air,teal,3)}${tube(80)}
+    <rect x="72" y="76" width="16" height="12" fill="${air}"/>
+    <circle cx="240" cy="128" r="46" fill="none" stroke="#7b8a90" stroke-width="2" stroke-dasharray="5 5"/>
+    ${alveoli}${tube(240)}
+    <rect x="232" y="80" width="16" height="10" fill="${air}"/>
+    ${text(80,206,"One large air space",ink,15)}${text(80,227,"Small surface area",rust,15)}
+    ${text(240,206,"Many alveoli",ink,15)}${text(240,227,"Large surface area",teal,15)}`,320,236),
+    "Both drawings fill the same space at the end of an airway. The outline of each air space is the surface where gases cross. Many small alveoli have more outline than one large air space. Alveoli are drawn as simplified circles.");
 }
 
 export function year9OpeningSupplement(id) {
@@ -237,7 +247,7 @@ export function year9OpeningSupplement(id) {
 
 function gasExchange() {
   return steps("Gas exchange at the lung surface", [
-    ["Healthy air sac", () => airSac(true)],
+    ["Healthy alveolus", () => airSac(true)],
     ["Make the barrier thicker", () => airSac(true,true)]
   ]);
 }
@@ -274,7 +284,7 @@ function mechanismStage(stage) {
   const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
   const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
   if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
-    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${enzymeLabel}`);
   if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
     ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
   if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
@@ -293,7 +303,7 @@ export const enzymeMechanism = () => steps("The four stages of the lock and key 
 export function enzymeSpecific() {
   const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
     ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
-    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+    ${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
   return picture("A substrate with a different shape",
     diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
     "Its shape is not complementary to the active site, so it cannot bind.");
@@ -315,16 +325,16 @@ export function enzymeRateGraph() {
     const c2 = [x(p2[0]) - (x(p3[0]) - x(p1[0])) / 6, y(p2[1]) - (y(p3[1]) - y(p1[1])) / 6];
     path += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x(p2[0]).toFixed(1)} ${y(p2[1]).toFixed(1)}`;
   }
-  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 15)).join("");
+  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 18)).join("");
   const drawing = `
     ${line(left, base, right + 8, base, ink, 2)}${line(left, base, left, top - 8, ink, 2)}
     ${ticks}
     <path d="${path}" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round"/>
-    ${text(x(40), top - 14, "Highest rate", ink, 16)}
-    ${text((left + right) / 2, 216, "Temperature (°C)", ink, 16)}
-    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="16" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
+    ${text(x(40), top - 14, "Highest rate", ink, 18)}
+    ${text((left + right) / 2, 218, "Temperature (°C)", ink, 18)}
+    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="18" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
   return picture("Rate of reaction against temperature",
-    diagram("Graph of the rate of an enzyme-controlled reaction against temperature from 0 to 70 degrees Celsius. The rate rises as the temperature increases, reaches its highest value at 40 degrees Celsius, then falls steeply and reaches zero at about 60 degrees Celsius.", drawing, 320, 226),
+    diagram("Graph of reaction rate against temperature, with ticks every 10 °C from 0 to 70 °C. At 0 °C the curve is near the baseline. At 20 °C it is about a third of the way up the plot, at 40 °C it reaches the top, and at 60 °C it is back at the baseline.", drawing, 320, 226),
     "The rate rises, reaches a peak, then falls steeply. Rate is shown in arbitrary units.");
 }
 
@@ -334,12 +344,12 @@ function conduction() {
   function ions(title, points, moving) {
     const signs = [true,false,true,false,false,true,false,true];
     return picture(title, diagram(moving ?
-      "Positive and negative ions are mixed. Positive ions move toward the negative electrode and negative ions move toward the positive electrode." :
+      "Positive and negative ions are mixed. Positive ions move toward the negative electrode on the left and negative ions move toward the positive electrode on the right." :
       "Positive and negative ions form a regular lattice. They vibrate in position and do not move across the solid.", `
-      ${moving ? line(22,35,22,136,ink,5)+line(294,35,294,136,ink,5)+text(22,25,"+")+text(294,25,"−") : ""}
+      ${moving ? line(22,35,22,136,ink,5)+line(294,35,294,136,ink,5)+text(22,25,"−")+text(294,25,"+") : ""}
       ${points.map(([x,y],i) => circle(x,y,13,signs[i] ? "#e7b783" : "#cce4f1",signs[i] ? rust : blue) + text(x,y+5,signs[i] ? "+" : "−",ink,19)).join("")}
-      ${moving ? arrow(117,151,264,151,rust)+arrow(202,161,55,161,blue) : text(160,154,"Vibrate in fixed positions",teal,20)}
-      `,320,179),moving ? "Positive ions move towards the negative electrode; negative ions move towards the positive electrode." : "The ions have charge, but they cannot flow through the solid.");
+      ${moving ? arrow(202,151,55,151,rust)+arrow(117,161,264,161,blue) : text(160,154,"Vibrate in fixed positions",teal,20)}
+      `,320,179),moving ? "Positive ions move towards the negative electrode on the left; negative ions move towards the positive electrode on the right." : "The ions have charge, but they cannot flow through the solid.");
   }
   return compare(ions("Solid salt",solid,false),ions("Molten salt",liquid,true));
 }

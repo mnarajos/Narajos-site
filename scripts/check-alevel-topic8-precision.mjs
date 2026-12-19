@@ -15,10 +15,11 @@ function section(start,end){
 }
 function questions(start,end){return section(start,end).split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));}
 const fragments=questions('fragments','invivo'),invivo=questions('invivo','probes');
-const fingerprint=questions('fingerprint','traps8'),ctx=questions('ctx8','pass8');
-assert.equal(fragments.length,14);assert.equal(invivo.length,11);assert.equal(fingerprint.length,11);assert.equal(ctx.length,13);
+const fingerprint=questions('fingerprint','endtx'),endtx=questions('endtx','traps8'),ctx=questions('ctx8','pass8');
+assert.equal(fragments.length,15);assert.equal(invivo.length,13);assert.equal(fingerprint.length,11);assert.equal(ctx.length,15);assert.equal(endtx.length,6);
+assert(readFileSync('public/alevel/catchup-promoter-terminator.js','utf8').includes('href="#catchup-a8-endtx">(beyond spec)</a>'),'terminator caption links to the Beyond Spec lesson');
 assert.match(section('fragments','invivo'),/DNA polymerase<\/b> extend the primers at their 3′ ends/i);
-assert.match(section('invivo','probes'),/marker genes<\/b> can help identify cells carrying a vector.*depending on their design.*additional insert-specific check/is);
+assert.match(section('invivo','probes'),/marker genes<\/b> can show which cells.*taken up the vector or gene.*depending on their design.*additional insert-specific check/is);
 assert.match(section('fragments','invivo'),/ideal model.*copies doubles each cycle.*Real PCR efficiency can differ/is);
 assert.match(section('ctx8','pass8'),/ideal doubling is assumed in PCR.*Real PCR efficiency can differ/is);
 const graph=fragments[12],fixedPCR=ctx.filter(q=>q.alt==='c8pcr');

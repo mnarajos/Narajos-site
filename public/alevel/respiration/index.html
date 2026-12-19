@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://narajos.com/alevel/respiration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Investigating respiration in yeast – Narajos Keystone"><meta name="twitter:description" content="Investigate respiration in yeast using guided interactive models and practical questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -184,7 +184,6 @@ textarea:disabled{opacity:.85}
 .a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
 :root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
-.diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:70vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}
 </style>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
 </head>
@@ -323,7 +322,6 @@ textarea:disabled{opacity:.85}
   </details>
 </main>
 <footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a><a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
-<dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><h2 id="zoom-title">Enlarged diagram</h2><p>Scroll sideways if needed.</p><div class="zoom-scroll" id="zoom-content"></div><button type="button" class="btn" id="zoom-close">Close diagram</button></dialog>
 
 <script>
 {
@@ -343,25 +341,6 @@ function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.flo
 function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
  const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
-let zoomSource=null,zoomResults=false;
-function syncZoom(){
- const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)return;
- // Results graphs are replaced as new readings arrive; follow the current graph.
- if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");
- if(!zoomSource||!zoomSource.isConnected)return;
- const copy=zoomSource.cloneNode(true),ids=new Map();
- for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
- // Keep SVG definitions local to the enlarged copy without duplicate document IDs.
- for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){
-  let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);
-  if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));
-  if(value!==attr.value)el.setAttribute(attr.name,value);
- }
- $("#zoom-content").replaceChildren(copy);
-}
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.textContent="Enlarge diagram";b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
-$("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());
-$("#zoom-dialog").addEventListener("close",()=>{zoomSource=null;zoomResults=false;});
 const r2=v=>Math.round(v*100)/100;
 function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
 function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
@@ -698,7 +677,7 @@ function renderTabs(){const tabs=[["mb","Methylene blue"],["gas","Respirometer"]
 $("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
 function showTaskPanel(tp,variant=0){curTaskPanel=tp||null;curPair=tp&&tp.pair||null;
  if(tp){$("#p-task").innerHTML=tp.pair?pairHTML(tp.pair):diagHTML(tp.diag,variant);}}
-function renderResults(){if(!run||!mb)return;$("#resh").textContent=lastModel==="mb"?"Results: methylene blue":"Results: respirometer";if(lastModel==="mb")renderMbResults();else renderGasResults();installZoom();}
+function renderResults(){if(!run||!mb)return;$("#resh").textContent=lastModel==="mb"?"Results: methylene blue":"Results: respirometer";if(lastModel==="mb")renderMbResults();else renderGasResults();}
 
 /* ================= Task engine =================
  Types: info (worked example), predict (outcome + reason, then observe), mcq (variants: a fresh
@@ -804,7 +783,7 @@ function renderTasks(scroll){if(!run||!mb)return;const sec=SECTIONS[ST.sec],act=
  const tp=act&&act.panel?act.panel:null,want=act?(tp?"task":(act.m||sec.model)):sec.model;
  const shownKey=act?act.id+":"+(ST.vr[act.id]||0):null;
  if(shownKey!==taskShown){taskShown=shownKey;showTaskPanel(tp,act?(ST.vr[act.id]||0):0);setPanel(want==="task"&&!tp?sec.model:want);}else renderTabs();
- renderNav();installZoom();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
 
 function resolveCheck(t,correct,usedSupport){if(correct){ST.res[t.id]=usedSupport||ST.hint[t.id]?"sup":"ind";}}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -1131,7 +1110,7 @@ function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
  if(mb.status==="running"){const sps=(speed==="fast"?60:mbMech?6:12);mbStep(dt*sps);mbText();}
  if(mb.status!=="paused")mbMechStep(dt*(speed==="fast"?2:1)*(RM.matches?.6:1),mb.status==="running"?dt*(speed==="fast"?60:mbMech?6:12):0);
  mbColour();if(mbMech&&panel==="mb")mbMechDraw();
- gasStep(dt);syncZoom();requestAnimationFrame(frame);}
+ gasStep(dt);requestAnimationFrame(frame);}
 mbSync();gSync();syncSpeed();mbNew();newRun();
 if(saved&&saved.version===3){
  if(saved.MS)MS=saved.MS;if(saved.S)S=saved.S;if(saved.speed)speed=saved.speed;
