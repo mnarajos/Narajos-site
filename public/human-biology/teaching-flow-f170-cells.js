@@ -162,7 +162,7 @@
     const apply = lesson.apply;
     apply.reteach = "Separate what the single cell can do from what the junctions do. Then say what a weaker spread of excitation means for how many cells contract together.";
 
-    const pre = mc("pre", "", "What do contractile filaments help a muscle cell do?", 2,
+    const pre = mc("pre", "", "What do contractile filaments (protein threads inside the cell) help a muscle cell do?", 2,
       "Help the cell shorten and generate force.",
       [["Store the energy for contraction.", "Energy comes from respiration. The filaments produce movement."],
        ["Carry impulses along the cell membrane.", "Impulses travel along membranes, not along the filaments."],
@@ -171,11 +171,11 @@
       ["Which cell structures help produce force?"], "Read the opening paragraph.");
 
     const stripes = mc("stripes", "Apply", "A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 1,
-      "Branched cells join end to end at intercalated discs.",
-      [["It contains actin and myosin.", "Skeletal muscle also contains actin and myosin."],
+      "Branched cells join end to end at special joins called intercalated discs.",
+      [["It contains contractile filaments.", "Skeletal muscle also contains contractile filaments."],
        ["It shortens when stimulated.", "Both tissue types shorten when stimulated."],
        ["Its cells have several nuclei each.", "Long multinucleate fibres suit skeletal muscle."]],
-      "Both tissues are striated and contain actin and myosin. Branched cells joined by intercalated discs point to cardiac muscle.",
+      "Both tissues are striated and contain contractile filaments. Branched cells joined by intercalated discs point to cardiac muscle.",
       ["Which features are shared, and which are different?"], "Go back to the comparison table.");
 
     const set1 = [
@@ -193,7 +193,7 @@
          ["Both pull on a tendon, because both contain filaments.", "Arrangement decides the direction of force."]],
         "Parallel fibres joined to a tendon pull along the tendon. Spindle cells in a ring around a tube narrow the lumen when they shorten.",
         ["Where does each arrangement apply its force?"], "Go back to the comparison table."),
-      mc("no-stripes", "Evaluate", "A student says smooth muscle has no actin or myosin because it shows no stripes. Which response is best?", 3,
+      mc("no-stripes", "Evaluate", "A student says smooth muscle has no contractile filaments because it shows no stripes. Which response is best?", 3,
         "Disagree: the filaments are arranged differently, without visible bands.",
         [["Agree: stripes show where the proteins are, so none means none.", "Stripes come from how the filaments are arranged."],
          ["Agree: smooth muscle uses different proteins for force.", "Smooth muscle also uses contractile filaments."],
@@ -215,7 +215,7 @@
         [["The cell contains several nuclei at regular intervals.", "Nuclei are not what produces the bands."],
          ["Smooth muscle is joined to it in layers.", "The bands are inside the fibre itself."],
          ["It contains cilia that beat in sequence.", "Muscle fibres do not have cilia."]],
-        "In skeletal and cardiac muscle, repeating sarcomeres arrange actin and myosin in a regular pattern that appears as bands.",
+        "In skeletal and cardiac muscle, repeating sarcomeres arrange the contractile filaments (made of the proteins actin and myosin) in a regular pattern that appears as bands.",
         ["What repeats along the fibre?"], "Go back to the opening paragraph.")
     ];
 
@@ -253,24 +253,24 @@
       "In the nucleolus; they leave through nuclear pores.",
       [["In the Golgi, then they leave in vesicles.", "Vesicles from the Golgi carry proteins. Subunits do not travel that way."],
        ["On rough ER, then they enter the nucleus.", "Subunits are assembled in the nucleolus and leave the nucleus."],
-       ["In lysosomes, then they enter the cytosol.", "Lysosomes break material down. They do not assemble ribosomes."]],
+       ["In lysosomes, then they enter the cytoplasm.", "Lysosomes break material down. They do not assemble ribosomes."]],
       "The nucleolus makes much of the ribosomal RNA and assembles the subunits, which leave through nuclear pores.",
       ["Which structure inside the nucleus makes ribosomal RNA?"], "Read the paragraph on the nucleus and nucleolus.");
 
     const set1 = [
-      mc("fractions", "Apply", "A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytosol. Which conclusion fits?", 1,
-        "Human cytosolic ribosomes can also attach to the ER.",
+      mc("fractions", "Apply", "A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytoplasm. Which conclusion fits?", 1,
+        "Human cytoplasmic ribosomes can also attach to the ER.",
         [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S."],
          ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment does not change a ribosome from one type to another."],
-         ["Ribosomes on membranes are a different type from free ones.", "Free and ER-bound cytosolic ribosomes are the same type."]],
-        "Free and ER-bound cytosolic ribosomes in human cells are the same 80S type. They can attach to the ER when making certain proteins.",
+         ["Ribosomes on membranes are a different type from free ones.", "Free and ER-bound cytoplasmic ribosomes are the same type."]],
+        "Free and ER-bound cytoplasmic ribosomes in human cells are the same 80S type. They can attach to the ER when making certain proteins.",
         ["Compare the ribosome type in the two samples."], "Go back to the paragraph on ribosome types."),
       mc("seventy", "Interpret", "A sample of ribosomes sediments as 70S. Which source is most likely?", 3,
         "A bacterium, or a human mitochondrion.",
-        [["Rough ER of a human cell only.", "ER-bound cytosolic ribosomes in human cells are 80S."],
-         ["Free ribosomes in a human cell only.", "Free cytosolic ribosomes in human cells are also 80S."],
+        [["Rough ER of a human cell only.", "ER-bound cytoplasmic ribosomes in human cells are 80S."],
+         ["Free ribosomes in a human cell only.", "Free cytoplasmic ribosomes in human cells are also 80S."],
          ["The nucleolus of a human cell only.", "The nucleolus assembles subunits and is not defined by a 70S reading."]],
-        "Typical bacterial ribosomes are 70S, and human mitochondrial ribosomes are a distinct type from cytosolic ribosomes.",
+        "Typical bacterial ribosomes are 70S, and human mitochondrial ribosomes are a distinct type from cytoplasmic ribosomes.",
         ["Which ribosomes are 80S?"], "Go back to the paragraph on ribosome types.")
     ];
 

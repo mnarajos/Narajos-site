@@ -101,7 +101,7 @@ window.KeystoneHumanLessons = {
       prior: ["f170/1.1.2", "Review light microscopy and measurement"],
       explain: [
         "A haemocytometer is a ruled counting chamber of known depth. Under a light microscope, the area counted and the chamber depth give the sampled volume. Apply a consistent boundary rule and account for dilution. Mix the suspension so the small sample is representative. Dilution can make an overcrowded field countable.",
-        "A Coulter counter passes particles suspended in a conducting liquid through a narrow aperture. A brief change in electrical impedance is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
+        "A Coulter counter passes cells, and any other particles, suspended in a conducting liquid such as a salt solution through a narrow aperture. As each one passes, it briefly blocks some of the electric current, so the electrical impedance (the resistance to the current) rises for a moment and is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
       ],
       table: {caption: "What each method records", head: ["Method", "Readout", "Trade-off"], rows: [
         ["Haemocytometer", "Visible cells in a known volume", "Can inspect cell appearance; slower and dependent on the observer and sampling"],
@@ -341,7 +341,7 @@ window.KeystoneHumanLessons = {
       afterComparison: {
         heading: "Cell fractionation",
         lines: [
-          "To separate cell components, cells are broken open in a suitable cold, buffered isotonic solution. The homogenate is filtered to remove larger debris. Differential centrifugation then separates the remaining particles by how readily they sediment. The material that collects at the bottom is the pellet; the liquid above is the supernatant.",
+          "To separate cell components, cells are broken open in a suitable cold, buffered isotonic solution, which makes a mixture of cell parts called the homogenate. The homogenate is filtered to remove larger debris. Differential centrifugation then separates the remaining particles by how readily they sediment. The material that collects at the bottom is the pellet; the liquid above is the supernatant.",
           "Worked example: a first, relatively low-speed spin sediments most nuclei into a pellet. Mitochondria that have not sedimented remain in the supernatant. Transfer that supernatant to a fresh tube and spin faster: many mitochondria now form a second pellet, while many smaller particles remain suspended in the new supernatant. The first pellet is not carried forward in this example.",
           "Try predicting the next step: if a particle remains in the liquid after the first spin but sediments during the second, where is it now? It is in the second pellet, because the liquid from the first spin was spun again. A fraction is enriched in particular components, not necessarily pure: sedimentation also depends on size, shape and density, as well as the spin conditions."
         ]
@@ -499,8 +499,8 @@ window.KeystoneHumanLessons = {
         "Damaged hepatocytes can process less bilirubin. Bilirubin can then accumulate, causing the yellow colour of jaundice.",
         ["What does the healthy liver normally help remove?"]),
       apply: written("A person with cirrhosis produces less albumin and develops ascites, a build-up of fluid in the abdomen. Explain the missing link between reduced albumin production and the fluid build-up.",
-        ["Less albumin reduces plasma oncotic pressure, the draw that plasma proteins exert on water.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
-        "Less albumin lowers plasma oncotic pressure, so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
+        ["Less albumin reduces plasma oncotic pressure, the pull that plasma proteins such as albumin exert on water to hold it in the blood.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
+        "Less albumin lowers plasma oncotic pressure (the blood's pull on water), so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
         ["What does albumin normally help keep in the circulation?", "Trace what happens to fluid when plasma has less albumin."]),
       practice: "f170-cirrhosis-missing-links"
     },
@@ -648,7 +648,7 @@ window.KeystoneHumanLessons = {
       ],
       explainPhotos: [[], [], [{...testicular, caption: "Follow the layers of developing germ cells towards the pale lumen of this seminiferous tubule.", changes: "Resized and converted to WebP"}]],
       compare: {caption: "Two gametes and their contributions", head: ["Gamete", "Feature and function"], rows: [
-        ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
+        ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece, the section behind the head, supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
         ["Oocyte (egg cell)", "The large cytoplasm provides organelles, stored RNA and nutrients for early development. Following sperm entry, cortical granules release material that changes the surrounding coat and helps prevent entry by another sperm."]
       ]},
       further: [["challenge/f170/f170-gamete-contributions", "Explain what each gamete contributes"]],
@@ -798,17 +798,17 @@ window.KeystoneHumanLessons = {
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
       goal: "Use cell shape and connections to explain how three muscle tissues produce movement.",
-      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
+      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments (protein threads inside the cell that slide past each other to shorten it) gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
       compare: {caption: "Three arrangements of contractile cells", head: ["Muscle", "Structure and consequence"], rows: [
         ["Skeletal", "Long, multinucleate striated fibres contain parallel myofibrils. Shortening along the fibres pulls on a tendon."],
-        ["Cardiac", "Branched, striated cells meet at intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
+        ["Cardiac", "Branched, striated cells meet end to end at joins called intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
         ["Smooth", "Spindle-shaped cells have contractile filaments arranged without visible striations. Slow, sustained contraction in a ring of cells can narrow a hollow organ."]
       ]},
       modelTitle: "Follow the force around a small artery",
       model: ["Imagine a ring of smooth muscle around a lumen. Shortening around the ring makes the lumen narrower.",
         "The absence of stripes does not mean these cells lack contractile proteins. It reflects how the filaments are organised."],
       guided: choice("A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 2,
-        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
+        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at special joins called intercalated discs.", ""]],
         "Striations occur in both. Look at the boundaries between cells.", ["Which feature links one cell to its neighbours?"]),
       apply: written("In an experimental strip of heart muscle, a single cell still shortens when directly stimulated. Electrical signals spread poorly across its junctions with neighbouring cells. Explain how the strip can produce a weaker coordinated contraction.",
         ["Direct stimulation shows that the cell can still generate force.", "Poor electrical coupling impairs excitation of neighbouring cells.", "Fewer cells contract together, reducing coordinated force."],
@@ -831,7 +831,7 @@ window.KeystoneHumanLessons = {
       goal: "Use a location, a ribosome reading or a changed product to explain where a cell process takes place.",
       prior: ["f170/1.1.3","Trace a secreted protein through a cell"],
       explain: ["The nucleus contains chromosomes. Inside it the nucleolus makes much of the ribosomal RNA and assembles ribosomal subunits. The subunits leave through nuclear pores. In the cytoplasm they can join on an mRNA to make a polypeptide.",
-        "Human cytosolic ribosomes are 80S, including those attached to rough ER. Typical bacterial ribosomes are 70S. The S value measures how a particle sediments. Free and ER-bound cytosolic ribosomes are the same type. Human mitochondrial ribosomes are a distinct type.",
+        "Human cytoplasmic ribosomes are 80S, including those attached to rough ER. Typical bacterial ribosomes are 70S. The S value measures how a particle sediments. Free and ER-bound cytoplasmic ribosomes are the same type. Human mitochondrial ribosomes are a distinct type.",
         "Rough ER receives many newly made proteins. Smooth ER makes many lipids. At the Golgi, different proteins can enter vesicles bound for different destinations. Some digestive enzymes reach acidic lysosomes, where they break down material."],
       table: {caption: "A tagged digestive enzyme in a fictional cell", head: ["Observation", "Finding"], rows:[
         ["New protein in rough ER", "Present"], ["Processed protein leaving Golgi", "Present"], ["Enzyme in lysosomes", "Very little"], ["Tagged enzyme outside cell", "Much more than usual"]
@@ -845,8 +845,8 @@ window.KeystoneHumanLessons = {
         responses: [["First idea", "The pores must have stopped every molecule leaving."], ["Trace the steps", "Less new rRNA is available to assemble subunits, so fewer new subunits are available for export even though the pores still function."]],
         compare: ["Ask what is made, where it is assembled and whether it can move. A shortage of new parts can gradually reduce the supply of cytoplasmic ribosomes without immediately disabling existing ones."]
       },
-      guided: choice("A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytosol. Which conclusion fits?", 1,
-        [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S. Position is a separate observation."], ["A human cytosolic ribosome can attach to the ER while making certain proteins.", ""], ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment changes location without changing the ribosome type."]],
+      guided: choice("A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytoplasm. Which conclusion fits?", 1,
+        [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S. Position is a separate observation."], ["A human cytoplasmic ribosome can attach to the ER while making certain proteins.", ""], ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment changes location without changing the ribosome type."]],
         "Use the S value to compare ribosome type and the attachment to infer location.", ["Which observation describes position?"]),
       apply: { ...written("The drawings show two regions of ER from different secretory cells. Cell P exports a protein hormone. Cell Q makes a steroid hormone from lipids. Use a visible feature to explain why each region suits its cell's product.",
         ["P has ribosomes on the surface of flattened sacs.", "These ribosomes synthesise the polypeptide that enters the rough ER.", "Q's tubules lack attached ribosomes and contain enzymes involved in lipid and steroid synthesis."],
@@ -867,10 +867,10 @@ window.KeystoneHumanLessons = {
       revision: 1, title: "How a membrane's components work together",
       goal: "Use the position of a membrane component to predict what changes when it is altered.",
       prior: ["f170/1.1.4","Review transport down and against gradients"],
-      explain: ["In the fluid mosaic model, hydrophilic phospholipid heads face water on both sides. Hydrophobic tails point inwards. Many lipids and proteins move laterally. Small nonpolar molecules can diffuse through the core. Charged particles need a suitable transport protein.",
+      explain: ["In the fluid mosaic model, hydrophilic (water-loving) phospholipid heads face water on both sides. Hydrophobic (water-repelling) tails point inwards. Many lipids and proteins move laterally. Small nonpolar molecules (molecules with no charged ends, such as oxygen) can diffuse through the core. Charged particles need a suitable transport protein.",
         "Intrinsic proteins are embedded in the bilayer and some span it. Extrinsic (peripheral) proteins attach at a surface; some on the outer surface act as receptor sites. A receptor must have an accessible binding site of the right shape for its signal. A surface-associated receptor can work with a separate spanning partner to relay a signal; other receptors span the membrane themselves. Binding can change activity inside the cell.",
         "Glycoproteins have carbohydrate chains on the extracellular side. Cell-surface antigens, including HLA proteins, allow immune recognition. Recognition of a donor's different antigens can trigger a response that damages a graft.",
-        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic core."],
+        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic (water-repelling) core."],
       illustration: {src:"/human-biology/membrane-section.svg",width:384,height:232,alt:"Membrane cross-section. 1 points to a head at the fluid boundary, 2 to a small molecule among the tails, 3 to a chain on an outward-facing spanning protein and 4 to a protein on the cytoplasmic surface."},
       modelTitle: "Read from the water into the membrane",
       model: ["At 1, polar heads face the fluid. Between the two head layers is the oily core. Cholesterol (2) sits among the tails with its small polar end close to the heads.",
