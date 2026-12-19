@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import vm from 'node:vm';
 const context = vm.createContext({});
 vm.runInContext(readFileSync('public/assets/option-order.js','utf8'), context);
@@ -40,3 +40,10 @@ assert.deepEqual(sorted(['10 000','2 000','500']),[2,1,0]);
 assert.deepEqual(sorted(['10^3','2 × 10^2','500']),[1,2,0]);
 
 assert.deepEqual(sorted(['Anaphase','Interphase','Metaphase','Prophase']),[1,3,2,0]);
+
+// Shared consumers also run on standalone direct-entry pages, outside the course hub.
+for(const file of readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.html'))) {
+ const html=readFileSync('public/'+file,'utf8');
+ if (/src=["'][^"']*(?:learning-pilot|required-practicals|exam-skills|human-biology\/teaching)\.js/.test(html))
+  assert(html.includes('/assets/option-order.js'),file+': missing shared option dependency');
+}

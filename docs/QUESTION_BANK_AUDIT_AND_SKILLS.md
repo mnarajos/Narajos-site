@@ -160,3 +160,11 @@ A direct legacy-storage regression additionally restores a real numerical Human
 Biology bank question with a reversed pre-change `optionOrder` and selected authored
 index 0, then verifies both saved fields and the checked original input survive the
 new renderer. This exercises the app's actual restore path, not only the utility.
+
+Final dependency review found four standalone consumers of the A-level shared
+pilot/Exam Skills renderer (haemoglobin evidence, gene-expression Learn/Challenge,
+and transect evidence). Their heads now load the ordering dependency too. The
+site regression scans standalone HTML consumers to prevent missing dependencies.
+Guided Exam Skills check options also preserve original indices under the shared
+permutation. Gene-expression Learn's complete direct-entry journey passed at
+320/1280px, including guided feedback, keyboard continuation and recovered writing.
