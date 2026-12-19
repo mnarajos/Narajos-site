@@ -133,8 +133,6 @@ const photos = {
     "A thin slice of plant tissue seen through a light microscope. Three bundles of small cells, each ringed in red and containing large round open vessels, sit in a field of large pale cells."],
   "xylem-cells-thick-red-walls": ["", "", "author", 720, 960,
     "Close view through a light microscope of large rounded cells with thick red-stained walls and empty centres, beside smaller blue-green cells. Some of the small cells contain a dark nucleus."],
-  "worn-path-through-dry-grass": ["", "", "author", 960, 720,
-    "A narrow bare path runs up the middle of a field of tall, dry, yellow grass. Trees and new brick houses stand beyond, under a grey sky."],
   "blood-film-neutrophil": ["Blood-neutrophil1.jpg", "Echinaceapallida", "by-sa/4.0", 300, 300,
     "A stained blood film. A large pale cell in the middle has a purple nucleus split into four lobes. Paler pink red blood cells, with lighter centres, surround it and have no purple nucleus."],
   "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,

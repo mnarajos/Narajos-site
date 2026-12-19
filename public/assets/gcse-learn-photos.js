@@ -79,6 +79,4 @@ export const gcseLearnPhotos = {
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
   "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",
     note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."},
-  "b7-chains2": {after: 2, id: "worn-path-through-dry-grass", title: "A path through dry grass",
-    note: "A bare path runs through tall, dry grass. Conditions change from the path to the long grass on either side."},
 };
