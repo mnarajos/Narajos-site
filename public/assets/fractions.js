@@ -120,7 +120,41 @@
     return out.filter(function (x) { return x !== ""; });
   }
 
-  var api = { convert: convert };
+
+  /* "/" used as division: 1/4, 7/16, m/V, E/t, 1/time. Units (m/s, g/dm³, N/kg) and alternatives (a/an) are left alone. */
+  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t".split(" "));
+  var NOT_MATHS = new Set(["a/an", "A/An", "and/or", "w/o", "b/c"]);
+  var SLASH = /(?<![\w/.²³⁻])(\d+(?:[ ,]\d{3})*|[A-Za-zρΔ]{1,2})\/(\d+(?:[ ,]\d{3})*|[A-Za-z]{1,2}|time)(?![\w/²³⁻(]|\.\d)/g;
+  var MATHS = /[=×+−÷]|P\(|probab|ratio|fraction|chance/i;
+  function convertSlash(text) {
+    if (text.indexOf("/") < 0) return null;
+    var ok = MATHS.test(text), out = [], pos = 0, did = false, m;
+    SLASH.lastIndex = 0;
+    while ((m = SLASH.exec(text))) {
+      var n = m[1], d = m[2];
+      if (NOT_MATHS.has(n + "/" + d)) continue;
+      if (UNITS.has(n) && UNITS.has(d) && !(n.length === 1 && d.length === 1 && /(=|ratio|use) $/i.test(text.slice(Math.max(0, m.index - 6), m.index)))) continue;
+      if (/^\d/.test(n) !== /^\d/.test(d) && d !== "time" && !/^[A-Za-z]/.test(n + d)) continue;
+      if (!ok && d !== "time") continue;
+      if (/^[A-Za-z]{2}$/.test(n) && /^[A-Za-z]{2}$/.test(d) && !/^d[A-Za-z]$/.test(n)) continue;
+      if (m.index > pos) out.push(text.slice(pos, m.index));
+      out.push({ n: n, d: d, slash: true });
+      pos = m.index + m[0].length; did = true;
+    }
+    if (!did) return null;
+    if (pos < text.length) out.push(text.slice(pos));
+    return out;
+  }
+  function allParts(text) {
+    var a = convert(text), base = a || [text], out = [], did = !!a;
+    base.forEach(function (p) {
+      if (typeof p !== "string") { out.push(p); return; }
+      var q = convertSlash(p);
+      if (q) { did = true; out = out.concat(q); } else out.push(p);
+    });
+    return did ? out : null;
+  }
+  var api = { convert: convert, convertSlash: convertSlash, allParts: allParts };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -133,14 +167,14 @@
     return false;
   }
   function render(tn) {
-    var parts = convert(tn.nodeValue);
+    var parts = allParts(tn.nodeValue);
     if (!parts) return;
     var f = document.createDocumentFragment();
     parts.forEach(function (p) {
       if (typeof p === "string") { f.appendChild(document.createTextNode(p)); return; }
       var w = document.createElement("span"); w.className = "frac";
       var a = document.createElement("span"); a.className = "frac-n"; a.textContent = p.n;
-      var s = document.createElement("span"); s.className = "frac-sr"; s.textContent = " ÷ ";
+      var s = document.createElement("span"); s.className = "frac-sr"; s.textContent = p.slash ? "/" : " ÷ ";
       var b = document.createElement("span"); b.className = "frac-d"; b.textContent = p.d;
       w.appendChild(a); w.appendChild(s); w.appendChild(b); f.appendChild(w);
     });
@@ -148,10 +182,10 @@
   }
   function scan(node) {
     if (!node) return;
-    if (node.nodeType === 3) { if (node.nodeValue.indexOf("÷") >= 0 && !skipNode(node)) render(node); return; }
+    if (node.nodeType === 3) { if (/[÷\/]/.test(node.nodeValue) && !skipNode(node)) render(node); return; }
     if (node.nodeType !== 1 && node.nodeType !== 11) return;
     var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), list = [], n;
-    while ((n = w.nextNode())) if (n.nodeValue.indexOf("÷") >= 0) list.push(n);
+    while ((n = w.nextNode())) if (/[÷\/]/.test(n.nodeValue)) list.push(n);
     list.forEach(function (x) { if (x.parentNode && !skipNode(x)) render(x); });
   }
 
