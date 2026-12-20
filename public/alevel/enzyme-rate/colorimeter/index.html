@@ -270,9 +270,11 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
 @media(prefers-color-scheme:dark){.sim-badge{color:#ffd08a;background:rgba(224,160,74,.18)}}
 .g-ghost{stroke:var(--muted);stroke-width:2;stroke-dasharray:2 4;fill:none}
 .colbody{fill:#e8edf1;stroke:var(--ink);stroke-width:1.5}.colslot{fill:#2b3138}.cuv{fill:#fbfdff;stroke:var(--ink);stroke-width:1.2}
+@media(max-width:40rem){#graph .colorimeter .lab-s,#graph .colorimeter .lab-t{font-size:24px}}
 .colbtn{fill:var(--card);stroke:var(--acc);stroke-width:2}.colbtn.on{fill:var(--acc-soft)}
 .colctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
-@media(prefers-color-scheme:dark){.colbody{fill:#2b3238}.cuv{fill:#2a2f35}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .colbody{fill:#2b3238}:root:not([data-theme=light]) .cuv{fill:#2a2f35}}
+:root[data-theme=dark] .colbody{fill:#2b3238}:root[data-theme=dark] .cuv{fill:#2a2f35}
 </style>
 </head>
 <body data-tc="a2">
@@ -355,10 +357,10 @@ function graph(o){const TM=o.tmax||240,Wd=440,H=300,x0=54,y0=250,x1=425,y1=16,X=
 /* ---------- colorimeter (zeroing step) ---------- */
 const BLANK=.06;
 function colRead(){const c=ST.col||{};if(!c.in)return null;const raw=c.in==="blank"?BLANK:A0+BLANK;return Math.max(0,raw-(c.z?BLANK:0));}
-function colSVG(){const c=ST.col||{},r=colRead();let s=`<svg viewBox="0 0 440 300" role="img" aria-label="Colorimeter. ${c.in?(c.in==="blank"?"The blank is in.":"The milk tube is in."):"Empty."} Reading ${r==null?"none":r.toFixed(2)}.${c.z?" Zero has been set.":""}">`;
+function colSVG(){const c=ST.col||{},r=colRead();let s=`<svg class="colorimeter" viewBox="0 0 440 300" role="img" aria-label="Colorimeter. ${c.in?(c.in==="blank"?"The blank is in.":"The milk tube is in."):"Empty."} Reading ${r==null?"none":r.toFixed(2)}.${c.z?" Zero has been set.":""}">`;
  s+=`<rect x="70" y="120" width="300" height="150" rx="16" class="colbody"/><rect x="180" y="112" width="80" height="16" rx="4" class="colslot"/>`;
- s+=`<rect x="105" y="160" width="150" height="56" rx="8" class="t-disp"/><text x="180" y="200" text-anchor="middle" class="t-dtxt" style="font-size:30px">${r==null?"– – –":r.toFixed(2)}</text><text x="180" y="236" text-anchor="middle" class="lab-s">absorbance</text>`;
- s+=`<rect x="280" y="168" width="64" height="40" rx="20" class="colbtn${c.z?" on":""}"/><text x="312" y="193" text-anchor="middle" class="lab-t">${c.z?"zeroed":"zero"}</text>`;
+ s+=`<rect x="105" y="160" width="150" height="56" rx="8" class="t-disp"/><text x="180" y="200" text-anchor="middle" class="t-dtxt" style="font-size:30px">${r==null?"– – –":r.toFixed(2)}</text><text x="180" y="245" text-anchor="middle" class="lab-s">absorbance</text>`;
+ s+=`<rect x="267" y="168" width="90" height="40" rx="20" class="colbtn${c.z?" on":""}"/><text x="312" y="195" text-anchor="middle" class="lab-t">${c.z?"zeroed":"zero"}</text>`;
  const cuv=(x,y,milk,lab)=>`<g><rect x="${x}" y="${y}" width="34" height="60" rx="3" class="cuv"/><rect x="${x+2}" y="${y+14}" width="30" height="44" fill="${milk?"#efe3c4":"#d6eaf8"}" opacity="${milk?.95:.6}"/><text x="${x+17}" y="${y-6}" text-anchor="middle" class="lab-s">${lab}</text></g>`;
  if(c.in)s+=cuv(203,62,c.in==="milk",c.in==="milk"?"milk":"blank");
  if(c.in!=="blank")s+=cuv(30,40,false,"blank");if(c.in!=="milk")s+=cuv(376,40,true,"milk");
