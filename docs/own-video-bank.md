@@ -67,7 +67,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 ## Clips placed on lessons
 
-Added 20 December 2026, credit "Author's own video": zip wire ride and rope lift by a net (GCSE Physics energy transfers between gravitational potential and kinetic stores), UV torch fluorescence (GCSE Physics uses of ultraviolet), crowd shadows and fish tank surface reflection (KS3 light and sound). The people in the zip wire and rope clips are the site owner and a friend, who agreed to appear; they are not blurred. A museum site and a family garden appear in clips that were not banked; places are not recorded.
+Added 20 December 2026, credit "Author's own video": zip wire ride and rope lift by a net (GCSE Physics energy transfers between gravitational potential and kinetic stores), UV torch fluorescence (GCSE Physics uses of ultraviolet), crowd shadows and fish tank surface reflection (KS3 light and sound). The people in the zip wire and rope clips are the site owner and a friend, who agreed to appear; they are not blurred. Snibston Discovery Park (a local heritage site, a former colliery museum) may be named in a caption: Dr Narajos asked for this on 20 December 2026 for his colliery clip, which is not banked yet. Other museums, buildings, homes and gardens still get no place.
 
 Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.
 
