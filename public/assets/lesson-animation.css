@@ -15,6 +15,11 @@ lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
   max-width: 19rem;
 }
 
+/* The author's own portrait clips are kept to a phone-sized width. */
+lesson-animation[data-portrait] .lesson-animation {
+  max-width: 22rem;
+}
+
 /* The whole picture is the play and pause control. It keeps the video's own
    proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {

@@ -15,12 +15,12 @@ try {
       let html = await response.text();
       const marker = 'if(window.name==="kstest")window.__k=';
       assert(html.includes(marker));
-      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.traps2;startLesson('a2',c);L.queue=[c.qs[14],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
+      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.humoral;startLesson('a2',c);L.queue=[c.qs.filter(q=>/immune memory/.test(q.q))[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
       await route.fulfill({ response, body: html });
     });
     await page.addInitScript(() => window.name = 'kstest');
     await page.clock.install();
-    await page.goto(`${base}/alevel/#lesson-a2-traps2`);
+    await page.goto(`${base}/alevel/#lesson-a2-humoral`);
     const question = await page.evaluate(() => window.__mixedMemoryAudit());
     assert.equal(question.teaching, '#immunity-humoral?route=learn&task=learn-memory');
     for (const step of [0, 1]) {

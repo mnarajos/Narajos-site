@@ -59,3 +59,9 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-pony-grazing-by-hedge.mp4` | 720 x 1280 | 9.8 s | a brown pony with a dark mane grazing grass beside a bramble hedge, woodland behind |
 | `own-mosquito-larvae-at-water-surface.mp4` | 720 x 1280 | 15.1 s | many small, thin, elongated larvae hanging at the surface of dark water in a container, some wriggling; probably mosquito larvae, not confirmed |
 | `own-chicks-under-heat-lamp.mp4` | 960 x 540 | 7.2 s | young chicks on wood shavings under a heat lamp in a blue-walled enclosure, with a feeder |
+
+## Clips placed on lessons
+
+Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.
+
+Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3 forces), drone hovering and descending (GCSE Physics resultant force), bumblebee on blossom (GCSE interdependence; KS3 reproduction), logs burning in a wood stove (GCSE exothermic reactions). Not placed yet because no lesson text makes the point: Cartesian diver (needs a KS3 gas pressure or density lesson sentence), Marmore Falls rainbow (needs a light and dispersion lesson), river weir, coral, hermit crabs and rock pool anemones.
