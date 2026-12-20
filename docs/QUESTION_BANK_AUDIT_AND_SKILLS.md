@@ -197,6 +197,15 @@ all 91 pages, the probe journey passed, both enzyme part-two hint suites passed,
 and the focused ordering/browser checks passed. These reproduce the failed hosted
 steps without weakening their assertions.
 
+The hosted job logs identified two further test timing interactions: probe detours
+used a correct pointer tap (which intentionally auto-checks) before trying an
+explicit Check; the enzyme two-step test inspected success immediately after
+submission. The probe test now uses keyboard selection to retain its intended
+unchecked state, and the enzyme test waits for the same required correct-feedback
+state before asserting it. No grading assertion was removed. Both focused journeys
+passed locally, including phone/desktop probe returns, unavailable storage and the
+enzyme two-step hint/reteach/response-retention cases.
+
 ## Mathematical presentation integration — current main 071cc141
 
 The active review of #1102 found that its former automatic prose parser could put
