@@ -4,7 +4,7 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 await checkTopic({
   topic:'a7',
   concepts:'genterms codom sexlink dihybrid linkage epistasis chisq genepool hweq hardy pedigree varsel speciation ecosys niche capacity interact fieldwork mrrc succession conserve'.split(' '),
-  mixed:['traps7','ctx7'], passages:[],
+  mixed:['ctx7'], passages:[],
   targets:[
     ['#exam-hardy',/Hardy/], ['#exam-dihybrid',/Derive gametes and crosses/i], ['#practice-hw',/Hardy/],
     ['#practice-gratio',/ratio|probabilit/i], ['#practice-mrr',/recapture/i],

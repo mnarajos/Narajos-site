@@ -284,7 +284,7 @@ function mechanismStage(stage) {
   const piece = (x, y, w, fill) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${fill}" stroke="${rust}" stroke-width="2"/>`;
   const enzymeLabel = text(160, 146, "Enzyme", ink, 18);
   if (stage === 0) return diagram("A substrate above an enzyme. The substrate has the same shape as the active site, a rectangular pocket in the enzyme.", `${body}${piece(135, 30, 50, "#f5bc73")}
-    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${enzymeLabel}`);
+    ${arrow(160, 62, 160, 74, rust)}${text(160, 22, "Substrate", ink, 18)}${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${enzymeLabel}`);
   if (stage === 1) return diagram("The substrate sits in the active site of the enzyme. Together they are the enzyme-substrate complex.", `${body}${piece(135, 76, 50, "#f5bc73")}
     ${text(160, 22, "Enzyme–substrate complex", ink, 18)}${line(160, 30, 160, 70, ink, 1.5)}${enzymeLabel}`);
   if (stage === 2) return diagram("The substrate is still in the active site and is being changed into two products.", `${body}${piece(135, 76, 23, "#f5bc73")}${piece(162, 76, 23, "#fbe3c0")}
@@ -303,7 +303,7 @@ export const enzymeMechanism = () => steps("The four stages of the lock and key 
 export function enzymeSpecific() {
   const drawing = `<path d="${enzymeBody}" fill="#b6ded3" stroke="${teal}" stroke-width="2.5"/>
     ${circle(160, 44, 16, "#f5bc73", rust, 2)}${text(160, 20, "Different substrate", ink, 18)}${arrow(160, 64, 160, 72, rust)}
-    ${text(250, 64, "Active site", ink, 18)}${line(216, 69, 190, 86, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
+    ${text(237, 55, "Active site", ink, 18)}${line(196, 59, 171, 89, ink, 1.5)}${text(160, 146, "Enzyme", ink, 18)}`;
   return picture("A substrate with a different shape",
     diagram("A round substrate above an enzyme whose active site is a rectangular pocket. The round substrate does not fit the pocket.", drawing),
     "Its shape is not complementary to the active site, so it cannot bind.");
@@ -325,16 +325,16 @@ export function enzymeRateGraph() {
     const c2 = [x(p2[0]) - (x(p3[0]) - x(p1[0])) / 6, y(p2[1]) - (y(p3[1]) - y(p1[1])) / 6];
     path += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x(p2[0]).toFixed(1)} ${y(p2[1]).toFixed(1)}`;
   }
-  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 15)).join("");
+  const ticks = [0,10,20,30,40,50,60,70].map(t => line(x(t), base, x(t), base + 5, ink, 1.5) + text(x(t), base + 21, String(t), ink, 18)).join("");
   const drawing = `
     ${line(left, base, right + 8, base, ink, 2)}${line(left, base, left, top - 8, ink, 2)}
     ${ticks}
     <path d="${path}" fill="none" stroke="${teal}" stroke-width="4" stroke-linecap="round"/>
-    ${text(x(40), top - 14, "Highest rate", ink, 16)}
-    ${text((left + right) / 2, 216, "Temperature (°C)", ink, 16)}
-    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="16" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
+    ${text(x(40), top - 14, "Highest rate", ink, 18)}
+    ${text((left + right) / 2, 218, "Temperature (°C)", ink, 18)}
+    <text transform="translate(18 ${(base + top) / 2}) rotate(-90)" fill="${ink}" font-size="18" text-anchor="middle" font-weight="650">Rate of reaction</text>`;
   return picture("Rate of reaction against temperature",
-    diagram("Graph of the rate of an enzyme-controlled reaction against temperature from 0 to 70 degrees Celsius. The rate rises as the temperature increases, reaches its highest value at 40 degrees Celsius, then falls steeply and reaches zero at about 60 degrees Celsius.", drawing, 320, 226),
+    diagram("Graph of reaction rate against temperature, with ticks every 10 °C from 0 to 70 °C. At 0 °C the curve is near the baseline. At 20 °C it is about a third of the way up the plot, at 40 °C it reaches the top, and at 60 °C it is back at the baseline.", drawing, 320, 226),
     "The rate rises, reaches a peak, then falls steeply. Rate is shown in arbitrary units.");
 }
 
