@@ -54,12 +54,12 @@
     {
       title: '4. Apply the idea to vesicles', type: 'choice',
       prompt: 'A vesicle inside a cell fuses with its surface membrane and releases a protein outside. Which description best explains where the protein travels?',
-      options: ['The protein diffuses directly through the hydrophobic lipid tails.', 'The vesicle lumen opens to the outside as the membranes fuse; the protein need not cross the lipid core.', 'The cell membrane encloses the external protein in a vesicle moving inward.', 'The protein is released by diffusing through a channel protein in the membrane.'], answer: 1,
-      feedback: ['Fusion provides a route for the contents without their diffusing through the hydrophobic core.', 'Fusion opens the vesicle lumen to the outside. The protein is released without passing through the lipid core: this is exocytosis.', 'That describes endocytosis. Here the vesicle fuses with the surface and releases its contents outside.', 'Vesicle fusion needs no channel: the contents are released as the vesicle lumen opens to the outside.'],
+      options: ['The protein diffuses directly through the hydrophobic (water-repelling) lipid tails.', 'The vesicle lumen opens to the outside as the membranes fuse; the protein need not cross the lipid core.', 'The cell membrane encloses the external protein in a vesicle moving inward.', 'The protein is released by diffusing through a channel protein in the membrane.'], answer: 1,
+      feedback: ['Fusion provides a route for the contents without their diffusing through the hydrophobic (water-repelling) core.', 'Fusion opens the vesicle lumen to the outside. The protein is released without passing through the lipid core: this is exocytosis.', 'That describes endocytosis. Here the vesicle fuses with the surface and releases its contents outside.', 'Vesicle fusion needs no channel: the contents are released as the vesicle lumen opens to the outside.'],
       hint: 'Follow the vesicle and its cargo separately. What happens to the lumen?',
       words: [['vesicle', 'A small membrane-bound sac.'], ['lumen', 'The interior space of a sac or tube.']],
       help: 'The second answer fits. In exocytosis the vesicle membrane fuses with the surface, opening the lumen to the outside without the protein crossing the lipid core.',
-      reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic core.',
+      reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic (water-repelling) core.',
       image: '/human-biology/f170-vesicle-traffic.svg', alt: 'Endocytosis encloses outside material in a vesicle; exocytosis fuses a vesicle with the surface and releases material outside.'
     }
   ];

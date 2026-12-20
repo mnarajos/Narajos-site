@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://narajos.com/alevel/respiration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Investigating respiration in yeast – Narajos Keystone"><meta name="twitter:description" content="Investigate respiration in yeast using guided interactive models and practical questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -97,6 +98,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
 .f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
 .f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-lab{fill:var(--ink);font:500 16px system-ui,sans-serif}
 .f-grid{stroke:var(--line);stroke-width:1}
 .f-axis{stroke:var(--ink);stroke-width:1.6}
 .f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
@@ -594,34 +596,37 @@ function renderGasResults(){const{cur,prev}=gShown();const W=340,H=250,L=52,Rm=1
 
 /* ================= Paired examples (Compare) and fresh diagrams (Apply) =================
  Paired results are calculated from the same model functions as the live models. */
+function gasCond(s){return[s.abs?"CO₂ absorber":"No CO₂ absorber",s.gas==="n2"?"oil layer":"air in the tube",(s.amt&&s.amt<1?"one-tenth of the yeast, ":"")+s.temp+" °C","capillary radius "+s.r+" mm"].join(" · ").replace(/^./,c=>c.toUpperCase());}
 function miniGas(s,lab){const d=towards(s,5),p=clampP(START-d),Xm=mm=>72+mm*1.15,wide=s.r>.5,an=s.gas==="n2";
  let g=`<rect class="a-water" x="8" y="62" width="74" height="80" rx="6"/><path class="a-glass" d="M26 30 V112 A19 19 0 0 0 64 112 V30"/>`;
- g+=`<rect class="a-susp" x="28" y="100" width="34" height="30"/><path class="a-susp" d="M28 110 V112 A17 17 0 0 0 62 112 V110 Z"/>`;
+ g+=`<path class="a-susp" d="M28 100 V112 A17 17 0 0 0 62 112 V100 Z"/>`;
  if(an)g+=`<rect class="a-oil" x="28" y="95" width="34" height="5"/>`;
+ g+=`<path class="a-glass" style="fill:none" d="M26 30 V112 A19 19 0 0 0 64 112 V30"/>`;
  if(s.abs)g+=`<rect class="a-gauze" x="32" y="44" width="26" height="9"/><circle class="a-pel" cx="38" cy="48.5" r="2.6"/><circle class="a-pel" cx="45" cy="48.5" r="2.6"/><circle class="a-pel" cx="52" cy="48.5" r="2.6"/>`;
  g+=`<rect class="a-bung" x="22" y="24" width="46" height="12" rx="3"/><path class="a-cap" style="stroke-width:${wide?9:6}" d="M45 24 V12 H212"/><path class="a-bore" style="stroke-width:${wide?6:3}" d="M45 24 V12 H212"/>`;
  g+=`<line class="a-dye" style="stroke-width:${wide?6:3.5}" x1="${Xm(p)}" y1="12" x2="${Xm(p+8)}" y2="12"/>`;
  for(let mm=0;mm<=120;mm+=20)g+=`<line class="f-thin" x1="${Xm(mm)}" y1="16" x2="${Xm(mm)}" y2="22"/><text class="f-sm" style="font-size:9px" x="${Xm(mm)}" y="32" text-anchor="middle">${mm}</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="52">${s.abs?"CO₂ absorber in":"No CO₂ absorber"}</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="66">${an?"Nitrogen, oil layer":"Air in the tube"}</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="80">${s.amt&&s.amt<1?"One-tenth yeast":"Yeast in glucose"}, ${s.temp} °C</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="94">Capillary radius ${s.r} mm</text>`;
+ // Labels only, with lines ending just inside each part; conditions are in the card's caption.
+ if(s.abs)g+=`<line class="f-thin" x1="56" y1="48.5" x2="94" y2="52"/><text class="f-lab" style="font-size:12px" x="98" y="56">CO₂ absorber</text>`;
+ if(an)g+=`<line class="f-thin" x1="58" y1="97.5" x2="94" y2="92"/><text class="f-lab" style="font-size:12px" x="98" y="96">Oil layer</text>`;
+ g+=`<line class="f-thin" x1="76" y1="78" x2="94" y2="76"/><text class="f-lab" style="font-size:12px" x="98" y="80">Water bath</text>`;
+ g+=`<line class="f-thin" x1="56" y1="118" x2="94" y2="118"/><text class="f-lab" style="font-size:12px" x="98" y="122">Yeast in</text><text class="f-lab" style="font-size:12px" x="98" y="135">glucose</text>`;
  return`<svg viewBox="0 0 220 150" role="img" aria-label="${esc(lab+": "+gdesc(s))}">${g}</svg>`;}
 function miniMB(temp){const t=mbEndOf(temp);
  let g=`<path class="a-water" d="M14 50 H118 V132 Q118 138 112 138 H20 Q14 138 14 132 Z"/><path class="a-tube" d="M10 34 V134 Q10 142 18 142 H114 Q122 142 122 134 V34"/>`;
  g+=`<path d="M42 60 V112 A10 10 0 0 0 62 112 V60 Z" fill="${mix(YEASTC,BLUEC,.85)}"/><path class="a-tube" d="${tubePath(52,20,124,12)}"/>`;
  g+=`<path d="M78 60 V112 A10 10 0 0 0 98 112 V60 Z" fill="${mix(YEASTC,BLUEC,0)}"/><path class="a-tube" d="${tubePath(88,20,124,12)}"/>`;
- g+=`<text class="f-sm" style="font-size:10px" x="132" y="50">Methylene blue</text><text class="f-sm" style="font-size:10px" x="132" y="64">(left) and colour</text><text class="f-sm" style="font-size:10px" x="132" y="78">standard (right)</text><text class="f-sm" style="font-size:10px" x="132" y="96">Water at ${temp} °C</text>`;
- return`<svg viewBox="0 0 220 150" role="img" aria-label="Methylene blue tube at ${temp} °C beside a colour standard, in a beaker of water.">${g}</svg>`;}
+ g+=`<text class="f-lab" style="font-size:12px" x="14" y="-4">Methylene blue</text><line class="f-thin" x1="50" y1="0" x2="52" y2="74"/><text class="f-lab" style="font-size:12px" x="132" y="84">Colour</text><text class="f-lab" style="font-size:12px" x="132" y="98">standard</text><line class="f-thin" x1="128" y1="86" x2="92" y2="94"/><text class="f-lab" style="font-size:12px" x="132" y="128">Water bath</text><line class="f-thin" x1="128" y1="124" x2="110" y2="124"/>`;
+ return`<svg viewBox="0 -18 220 168" role="img" aria-label="Methylene blue tube at ${temp} °C beside a colour standard, in a beaker of water.">${g}</svg>`;}
 const PAIRS={
  absorber:{a:{type:"gas",s:{...STD,temp:35}},b:{type:"gas",s:{...STD,temp:35,abs:false}},same:"Living yeast in glucose, air in the tube, 35 °C, 0.5 mm capillary."},
  arrange:{a:{type:"gas",s:{...STD,temp:25}},b:{type:"diag",d:"utube"},info:"Potassium hydroxide (KOH) solution absorbs carbon dioxide. Germinating seeds are an exam application context; the core RP9 investigation uses yeast."},
  little:{a:{type:"gas",s:{...STD,temp:25,amt:.1}},b:{type:"gas",s:{...STD,temp:35,abs:false}}},
- methods:{a:{type:"mb",temp:35},b:{type:"gas",s:{...STD,temp:35}},same:"Same yeast suspension, both at 35 °C.",info:"Example B as a rate: 3.14 × 0.5² × 24 ÷ 5 = 3.77 mm³ min⁻¹."},
+ methods:{a:{type:"mb",temp:35},b:{type:"gas",s:{...STD,temp:35}},same:"Same yeast suspension, both at 35 °C.",info:"Example B as a rate: 3.14 × 0.5² × ⟦24|5⟧ = 3.77 mm³ min⁻¹."},
  radius:{a:{type:"gas",s:{...STD,temp:35}},b:{type:"gas",s:{...STD,temp:35,r:1}},same:"Same yeast, same conditions; only the capillary differs."}};
 function pairCard(x,L){if(x.type==="gas"){const d=towards(x.s,5),v=netV(x.s,5);
-  return`<article class="pcard"><h4>Example ${L}</h4>${miniGas(x.s,"Example "+L)}<p class="pres"><b>Simulated reading after 5 minutes:</b> ${Math.abs(d)<1?"moved less than 1 mm":`moved ${Math.round(Math.abs(d))} mm ${d>0?"towards":"away from"} the yeast`}.</p><button type="button" class="btn small" data-load="${L}">Run example ${L} in the respirometer</button></article>`;}
- if(x.type==="mb"){const t=mbEndOf(x.temp);return`<article class="pcard"><h4>Example ${L}</h4>${miniMB(x.temp)}<p class="pres">The tube is shown before the end point.</p><p class="pres"><b>Simulated reading:</b> end point (no blue left) after about ${Math.round(t)} s. 1/time = ${sf(1/t,2)} s⁻¹.</p><button type="button" class="btn small" data-load="${L}">Try example ${L} in the methylene blue model</button></article>`;}
+  return`<article class="pcard"><h4>Example ${L}</h4>${miniGas(x.s,"Example "+L)}<p class="pres">${gasCond(x.s)}.</p><p class="pres"><b>Simulated reading after 5 minutes:</b> ${Math.abs(d)<1?"moved less than 1 mm":`moved ${Math.round(Math.abs(d))} mm ${d>0?"towards":"away from"} the yeast`}.</p><button type="button" class="btn small" data-load="${L}">Run example ${L} in the respirometer</button></article>`;}
+ if(x.type==="mb"){const t=mbEndOf(x.temp);return`<article class="pcard"><h4>Example ${L}</h4>${miniMB(x.temp)}<p class="pres">Methylene blue with yeast (left) beside a colour standard (right), in water at ${x.temp} °C. The tube is shown before the end point.</p><p class="pres"><b>Simulated reading:</b> end point (no blue left) after about ${Math.round(t)} s. 1/time = ${sf(1/t,2)} s⁻¹.</p><button type="button" class="btn small" data-load="${L}">Try example ${L} in the methylene blue model</button></article>`;}
  return`<article class="pcard"><h4>Example ${L}</h4>${DIAG[x.d]()}</article>`;}
 function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same}</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info"><b>Information:</b> ${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;
@@ -632,40 +637,40 @@ const DIAG={
  utube:()=>{let g=`<rect class="a-water" x="6" y="120" width="300" height="100" rx="8"/>`;
   for(const[x,lab]of[[60,"germinating seeds"],[200,"glass beads"]]){g+=`<path class="a-glass" d="M${x-22} 70 V196 A22 22 0 0 0 ${x+22} 196 V70"/><path class="a-koh" d="M${x-20} 186 V196 A20 20 0 0 0 ${x+20} 196 V186 Z"/>`;
    g+=`<line class="f-ink" x1="${x-20}" y1="160" x2="${x+20}" y2="160" stroke-dasharray="3 2"/>`+(lab.startsWith("germ")?[0,1,2,3].map(i=>`<ellipse class="a-seed" cx="${x-12+i*8}" cy="154" rx="4" ry="3"/>`).join(""):[0,1,2,3].map(i=>`<circle class="a-bead" cx="${x-12+i*8}" cy="154" r="3.4"/>`).join(""));
-   g+=`<rect class="a-bung" x="${x-26}" y="58" width="52" height="14" rx="3"/><text class="f-sm" x="${x}" y="236" text-anchor="middle">${lab}</text>`;}
+   g+=`<rect class="a-bung" x="${x-26}" y="58" width="52" height="14" rx="3"/>${lab==="germinating seeds"?`<text class="f-lab" x="${x}" y="240" text-anchor="middle">Germinating</text><text class="f-lab" x="${x}" y="258" text-anchor="middle">seeds</text>`:`<text class="f-lab" x="${x}" y="240" text-anchor="middle">Glass beads</text><text class="f-lab" x="${x}" y="258" text-anchor="middle">(control)</text>`}`;}
   g+=`<path class="a-cap" d="M60 58 V30 H112 V100 A18 18 0 0 0 148 100 V30 H200 V58"/><path class="a-bore" d="M60 58 V30 H112 V100 A18 18 0 0 0 148 100 V30 H200 V58"/>`;
   g+=`<path class="a-dyeline" d="M112 78 V100 A18 18 0 0 0 148 100 V84"/>`;
   for(let i=0;i<6;i++)g+=`<line class="f-thin" x1="152" y1="${44+i*8}" x2="158" y2="${44+i*8}"/>`;
-  g+=`<line class="f-thin" x1="86" y1="30" x2="86" y2="18"/><rect class="a-bung" x="80" y="8" width="12" height="10" rx="2"/><text class="f-sm" x="96" y="16">tap (closed during timing)</text>`;
-  g+=`<text class="f-sm" x="236" y="190">KOH solution</text><line class="f-thin" x1="222" y1="190" x2="234" y2="188"/>`;
-  g+=`<line class="f-thin" x1="152" y1="92" x2="234" y2="44"/><text class="f-sm" x="238" y="40">U-tube with</text><text class="f-sm" x="238" y="54">coloured fluid</text><text class="f-sm" x="236" y="132">water bath</text>`;
-  return`<svg viewBox="0 0 320 250" role="img" aria-label="Two boiling tubes in a water bath, one with germinating seeds and one with glass beads, each on gauze above potassium hydroxide solution. They are joined by a U-tube containing coloured fluid, with a tap.">${g}</svg>`;},
+  g+=`<line class="f-thin" x1="86" y1="30" x2="86" y2="18"/><rect class="a-bung" x="80" y="8" width="12" height="10" rx="2"/><text class="f-lab" x="98" y="18">Tap</text>`;
+  g+=`<text class="f-lab" x="244" y="198">KOH</text><line class="f-thin" x1="213" y1="193" x2="240" y2="193"/>`;
+  g+=`<line class="f-thin" x1="130" y1="116" x2="130" y2="140"/><text class="f-lab" x="130" y="156" text-anchor="middle">Coloured</text><text class="f-lab" x="130" y="174" text-anchor="middle">fluid</text><text class="f-lab" x="232" y="140">Water bath</text>`;
+  return`<svg viewBox="0 0 320 266" role="img" aria-label="Two boiling tubes in a water bath, one with germinating seeds and one with glass beads as a control, each on gauze above potassium hydroxide solution. They are joined by a U-tube containing coloured fluid, with a tap.">${g}</svg>`;},
  woodlice:()=>{let g=`<path class="a-glass" d="M40 60 V196 A26 26 0 0 0 92 196 V60"/><path class="a-chemx" d="M42 186 V196 A24 24 0 0 0 90 196 V186 Z"/>`;
-  g+=`<line class="f-ink" x1="42" y1="160" x2="90" y2="160" stroke-dasharray="3 2"/>`+[0,1,2].map(i=>`<ellipse class="a-louse" cx="${54+i*12}" cy="153" rx="5" ry="3.4"/>`).join("");
-  g+=`<rect class="a-bung" x="34" y="48" width="64" height="14" rx="3"/><path class="a-cap" d="M66 48 V28 H340"/><path class="a-bore" d="M66 48 V28 H340"/><line class="a-dye" x1="250" y1="28" x2="262" y2="28"/>`;
+  g+=`<line class="f-ink" x1="42" y1="160" x2="90" y2="160" stroke-dasharray="3 2"/>`+[0,1,2].map(i=>`<ellipse class="a-louse" cx="${54+i*12}" cy="156" rx="5" ry="3.4"/>`).join("");
+  g+=`<rect class="a-bung" x="34" y="48" width="64" height="14" rx="3"/><path class="a-cap" style="stroke-linecap:butt" d="M66 77 V28 H340"/><path class="a-bore" style="stroke-linecap:butt" d="M66 77 V28 H340"/><line class="a-dye" x1="250" y1="28" x2="262" y2="28"/>`;
   for(let mm=0;mm<=100;mm+=10)g+=`<line class="f-thin" x1="${130+mm*2}" y1="33" x2="${130+mm*2}" y2="${mm%50?38:42}"/>`;
-  g+=`<path class="a-cap" d="M86 48 V40 H104"/><rect class="a-bung" x="104" y="34" width="24" height="12" rx="2"/><text class="f-sm" x="132" y="60">syringe to reset the liquid</text>`;
-  g+=`<line class="f-thin" x1="94" y1="153" x2="140" y2="140"/><text class="f-sm" x="144" y="140">woodlice on gauze</text>`;
-  g+=`<line class="f-thin" x1="92" y1="192" x2="140" y2="196"/><text class="f-sm" x="144" y="196">chemical X</text><text class="f-sm" x="130" y="16">capillary tube with scale</text>`;
+  g+=`<path class="a-cap" style="stroke-linecap:butt" d="M86 77 V40 H104"/><rect class="a-glass" x="99" y="35" width="18" height="10"/><path class="a-bore" style="stroke-linecap:butt" d="M86 77 V40 H102"/><rect class="a-bung" x="108" y="36" width="8" height="8"/><path class="f-ink" d="M116 40 H125 M125 36 V44"/><text class="f-lab" x="106" y="74">Syringe</text>`;
+  g+=`<line class="f-thin" x1="79" y1="153" x2="140" y2="142"/><text class="f-lab" x="144" y="146">Woodlice on gauze</text>`;
+  g+=`<line class="f-thin" x1="84" y1="193" x2="140" y2="196"/><text class="f-lab" x="144" y="201">Chemical X</text><text class="f-lab" x="140" y="18">Capillary tube</text>`;
   return`<svg viewBox="0 0 350 240" role="img" aria-label="A boiling tube with woodlice on gauze above chemical X, closed with a bung. A capillary tube with a scale and a drop of coloured liquid leads from the bung, with a syringe on a side arm.">${g}</svg>`;},
  syringe:(air=false)=>{let g=`<rect class="a-water" x="10" y="120" width="150" height="104" rx="8"/><path class="a-glass" d="M62 54 V96 L26 196 Q24 206 34 206 H136 Q146 206 144 196 L108 96 V54"/>`;
-  g+=`<path class="a-susp" d="M36 168 H134 L142 194 Q144 204 134 204 H36 Q26 204 28 194 Z"/>`+(air?"":`<path class="a-oil" d="M40 160 H130 L134 168 H36 Z"/>`);
-  g+=`<rect class="a-bung" x="56" y="44" width="58" height="14" rx="3"/><path class="a-cap" d="M85 44 V24 H190"/><path class="a-bore" d="M85 44 V24 H190"/>`;
-  g+=`<rect class="a-glass" x="190" y="14" width="120" height="20" rx="3"/><rect class="a-plunger" x="232" y="16" width="78" height="16"/><line class="f-ink" x1="310" y1="24" x2="340" y2="24"/><rect class="a-bung" x="338" y="14" width="6" height="20"/>`;
+  g+=`<path class="a-susp" d="M36 168 H134 L142 194 Q144 204 134 204 H36 Q26 204 28 194 Z"/>`+(air?"":`<path class="a-oil" d="M40 160 H130 L134 168 H36 Z"/>`)+`<path class="a-glass" style="fill:none" d="M62 54 V96 L26 196 Q24 206 34 206 H136 Q146 206 144 196 L108 96 V54"/>`;
+  g+=`<rect class="a-bung" x="56" y="44" width="58" height="14" rx="3"/>`;
+  g+=`<rect class="a-glass" x="190" y="14" width="120" height="20" rx="3"/><path class="a-cap" style="stroke-linecap:butt" d="M85 74 V24 H193"/><path class="a-bore" style="stroke-linecap:butt" d="M85 74 V24 H193"/><rect class="a-plunger" x="232" y="16" width="78" height="16"/><line class="f-ink" x1="310" y1="24" x2="340" y2="24"/><rect class="a-bung" x="338" y="14" width="6" height="20"/>`;
   for(let i=0;i<=10;i++)g+=`<line class="f-thin" x1="${194+i*11}" y1="34" x2="${194+i*11}" y2="${i%5?39:43}"/>`;
-  g+=`<text class="f-sm" x="196" y="56">gas syringe (cm³)</text><line class="f-thin" x1="140" y1="186" x2="178" y2="176"/>`+(air?`<text class="f-sm" x="182" y="172">living yeast in</text><text class="f-sm" x="182" y="186">glucose solution</text>`:`<text class="f-sm" x="182" y="172">living yeast added after</text><text class="f-sm" x="182" y="186">glucose boiled and cooled</text>`);
-  g+=air?`<text class="f-sm" x="182" y="100">air above mixture</text><text class="f-sm" x="182" y="140">no oil layer</text><line class="f-thin" x1="108" y1="110" x2="178" y2="106"/>`:`<line class="f-thin" x1="132" y1="163" x2="178" y2="140"/><text class="f-sm" x="182" y="140">oil layer</text><text class="f-sm" x="182" y="100">air above replaced</text><text class="f-sm" x="182" y="114">with nitrogen</text><line class="f-thin" x1="108" y1="110" x2="178" y2="106"/>`;
-  return`<svg viewBox="0 0 350 230" role="img" aria-label="${air?"A conical flask containing living yeast in glucose solution, with air above and no oil layer.":"A conical flask containing living yeast added after the glucose solution was boiled and cooled, under a layer of oil, with nitrogen above."} The flask is in a water bath and a delivery tube leads to a gas syringe with a scale in cubic centimetres.">${g}</svg>`;},
+  g+=`<text class="f-lab" x="196" y="60">Gas syringe (cm³)</text><line class="f-thin" x1="132" y1="188" x2="178" y2="176"/>`+`<text class="f-lab" x="182" y="174">Yeast in</text><text class="f-lab" x="182" y="198">glucose solution</text>`;
+  g+=air?`<text class="f-lab" x="182" y="111">Air</text><line class="f-thin" x1="98" y1="112" x2="178" y2="106"/>`:`<line class="f-thin" x1="124" y1="164" x2="178" y2="142"/><text class="f-lab" x="182" y="147">Oil layer</text>`;
+  return`<svg viewBox="0 0 350 230" role="img" aria-label="${air?"A conical flask containing living yeast in glucose solution, with air above and no oil layer.":"A conical flask containing living yeast added after the glucose solution was boiled and cooled, under a layer of oil."} The flask is in a water bath and a delivery tube leads to a gas syringe with a scale in cubic centimetres.">${g}</svg>`;},
  btb:()=>{let g=`<path d="M48 70 V170 A14 14 0 0 0 76 170 V70 Z" fill="rgb(58,120,190)"/><path class="a-tube" d="${tubePath(62,30,186,16)}"/>`;
   const C=[[42,92,190],[60,140,130],[150,175,60],[214,196,40]];C.forEach((c,i)=>g+=`<rect x="${130+i*48}" y="80" width="46" height="30" fill="rgb(${c})" stroke="currentColor" stroke-opacity=".3"/>`);
-  g+=`<text class="f-sm" x="130" y="128">pH 7.6+</text><text class="f-sm" x="274" y="128" text-anchor="middle">pH 6.0 and below</text><text class="f-sm" x="130" y="70">bromothymol blue colour chart</text>`;
-  g+=`<line class="f-thin" x1="78" y1="150" x2="120" y2="160"/><text class="f-sm" x="124" y="164">yeast in glucose solution</text><text class="f-sm" x="124" y="178">+ bromothymol blue</text>`;
-  return`<svg viewBox="0 0 340 210" role="img" aria-label="A test tube of yeast in glucose solution with bromothymol blue, beside a colour chart going from blue at pH 7.6 and above, through green, to yellow at pH 6.0 and below.">${g}</svg>`;}};
-const DIAGINFO={utube:"Potassium hydroxide (KOH) solution absorbs carbon dioxide. The glass-bead tube has the same volume of gas but nothing living. Germinating seeds are an exam application context.",
- woodlice:"Chemical X absorbs carbon dioxide. Woodlice are an exam application context; the core RP9 investigation uses single-celled organisms. Use the radius given in each question.",
- syringe:"Before timing, the glucose solution was boiled and cooled before living yeast was added. The mixture was covered with oil and the air above was replaced with nitrogen. There is no carbon dioxide absorber.",
- syringeAir:"In this fresh question there is air above the yeast and no oil layer. There is no carbon dioxide absorber.",
- btb:"Bromothymol blue is a pH indicator: blue at pH 7.6 and above, green in between, yellow at pH 6.0 and below. Carbon dioxide dissolves in water to form an acid."};
+  g+=`<text class="f-lab" x="130" y="130">Blue</text><text class="f-lab" x="130" y="154">pH 7.6+</text><text class="f-lab" x="322" y="130" text-anchor="end">Yellow</text><text class="f-lab" x="322" y="154" text-anchor="end">pH 6.0 or less</text><text class="f-lab" x="130" y="70">Colour chart</text>`;
+  g+=`<line class="f-thin" x1="70" y1="152" x2="120" y2="178"/><text class="f-lab" x="124" y="184">Yeast in glucose</text><text class="f-lab" x="124" y="208">with indicator</text>`;
+  return`<svg viewBox="0 0 340 222" role="img" aria-label="A test tube of yeast in glucose solution with bromothymol blue, beside a colour chart going from blue at pH 7.6 and above, through green, to yellow at pH 6.0 and below.">${g}</svg>`;}};
+const DIAGINFO={utube:"The tap is closed during timing. Potassium hydroxide (KOH) solution absorbs carbon dioxide. The glass-bead tube has the same volume of gas but nothing living. Germinating seeds are an exam application context.",
+ woodlice:"Chemical X absorbs carbon dioxide. The syringe is used to reset the liquid in the capillary tube, which has a scale. Woodlice are an exam application context; the core RP9 investigation uses single-celled organisms. Use the radius given in each question.",
+ syringe:"Before timing, the glucose solution was boiled and cooled before living yeast was added, and the mixture was covered with oil. Both stop oxygen reaching the yeast. Another way to keep oxygen out is to replace the air above the mixture with nitrogen. There is no carbon dioxide absorber.",
+ syringeAir:"In this fresh question there is living yeast in glucose solution, with air above the yeast and no oil layer. There is no carbon dioxide absorber.",
+ btb:"The indicator is bromothymol blue, a pH indicator: blue at pH 7.6 and above, green in between, yellow at pH 6.0 and below. Carbon dioxide dissolves in water to form an acid."};
 function diagHTML(id,variant=0){const air=id==="syringe"&&variant>0;return`${DIAG[id](air)}<p class="info"><b>Information:</b> ${air?DIAGINFO.syringeAir:DIAGINFO[id]}</p>`;}
 
 /* ================= Panel switching ================= */
@@ -869,7 +874,7 @@ const SECTIONS=[
  {id:"mb5",type:"num",m:"mb",need:{temp:20,tube:"test"},filt:r=>r.valid&&r.time!=null,title:"From time to a rate index",skill:"Calculate 1/time as a rate index, with units",
   hint:"How can the reciprocal be expressed in s⁻¹ and rounded to two significant figures?",
   missing:"You need a timed tube at 20 °C that reached the end point and was not shaken again.",
-  worked:"<p>At 35 °C the handbook trial gave a mean time of 128 s.</p><p>Rate index = 1 ÷ time = 1 ÷ 128 = 0.0078 s⁻¹ = 7.8 × 10⁻³ s⁻¹ (2 significant figures).</p><p>The unit is s⁻¹ because you divided 1 by a time in seconds.</p>",
+  worked:"<p>At 35 °C the handbook trial gave a mean time of 128 s.</p><p>Rate index = 1 ÷ time = ⟦1|128⟧ = 0.0078 s⁻¹ = 7.8 × 10⁻³ s⁻¹ (2 significant figures).</p><p>The unit is s⁻¹ because you divided 1 by a time in seconds.</p>",
   q:r=>`Your 20 °C tube reached the end point after ${r.time} s. Calculate 1/time. Give your answer to 2 significant figures.`,unit:"s⁻¹",rel:.03,fmt:"You can type 0.0036, 3.6e-3 or 3.6 × 10^-3.",
   ans:r=>+(1/r.time).toPrecision(2),errs:r=>[[r.time,"That is the time. The rate index is 1 ÷ time."],[1000/r.time,"That is 1000 ÷ time. Divide 1 by the time instead, or write your answer in standard form."],[60/r.time,"That is per minute (60 ÷ time). The time is in seconds, so 1 ÷ time is in s⁻¹."]],
   help:"Divide 1 by the time in seconds. Small numbers are easier to read in standard form: 0.0036 = 3.6 × 10⁻³.",
@@ -922,7 +927,7 @@ const SECTIONS=[
   "<b>The CO₂ absorber.</b> Soda lime absorbs carbon dioxide. It does not absorb oxygen, and it does not make the tube anaerobic: the air above the yeast still contains oxygen.",
   "<b>The gas change.</b> Yeast takes up oxygen and releases carbon dioxide. Soda lime absorbs the carbon dioxide, removing gas molecules from the enclosed space.",
   "<b>The reading.</b> The internal pressure initially falls. Atmospheric pressure pushes the liquid towards the tube, decreasing the enclosed gas volume. With carbon dioxide absorbed, that volume decrease estimates oxygen uptake. The tube is left to reach the bath temperature first, so warming gas does not move the liquid.",
-  "<b>The calculation.</b> Volume of oxygen taken up = πr²l, where r is the capillary radius and l the distance moved. Rate = volume ÷ time, in mm³ min⁻¹."]},
+  "<b>The calculation.</b> Volume of oxygen taken up = πr²l, where r is the capillary radius and l the distance moved. Rate = ⟦volume|time⟧, in mm³ min⁻¹."]},
  {id:"g2",type:"predict",m:"gas",need:G({}),title:"Predict, then observe",skill:"Predict and explain the reading of a respirometer containing a CO₂ absorber",
   hint:"Which gas changes affect the enclosed space, and what happens to the carbon dioxide produced?",
   q:"Standard set-up at 25 °C. Predict: which way will the coloured liquid move?",
@@ -933,7 +938,7 @@ const SECTIONS=[
  {id:"g3",type:"num",m:"gas",need:G({}),title:"Calculation, step 1: distance",skill:"Read the distance moved from a table of readings",
   hint:"How can the starting and final positions give the distance travelled?",
   missing:"Complete a run of the standard set-up at 25 °C first.",
-  worked:"<p>At 35 °C the readings were 60 mm at 0 min and 36 mm at 5 min.</p><p>Distance = 60 − 36 = 24 mm. Volume = 3.14 × 0.5² × 24 = 18.84 mm³. Rate = 18.84 ÷ 5 = 3.77 mm³ min⁻¹.</p>",
+  worked:"<p>At 35 °C the readings were 60 mm at 0 min and 36 mm at 5 min.</p><p>Distance = 60 − 36 = 24 mm. Volume = 3.14 × 0.5² × 24 = 18.84 mm³. Rate = ⟦18.84|5⟧ = 3.77 mm³ min⁻¹.</p>",
   q:r=>`Your 25 °C readings were ${r.readings[0]} mm at 0 min and ${r.readings[5]} mm at 5 min. How far did the liquid move in the first 5 minutes?`,unit:"mm",tol:.5,
   ans:r=>r.readings[0]-r.readings[5],errs:r=>[[r.readings[5],"That is the reading at 5 minutes. Subtract it from the reading at 0 minutes."]],help:"Distance = reading at the start − reading at 5 minutes.",
   why:r=>`${r.readings[0]} − ${r.readings[5]} = ${r.readings[0]-r.readings[5]} mm.`},
@@ -944,7 +949,7 @@ const SECTIONS=[
  {id:"g5",type:"num",m:"gas",need:G({}),title:"Step 3: mean rate",skill:"Calculate a rate of oxygen uptake in mm³ min⁻¹",hint:"Which volume and time interval belong to the mean rate, and how are they combined?",missing:"Complete a run of the standard set-up at 25 °C first.",
   q:r=>"Calculate the mean rate of oxygen uptake over the first 5 minutes. Give your answer to 2 decimal places.",unit:"mm³ min⁻¹",tol:.02,
   ans:r=>r2(r2(3.14*.25*(r.readings[0]-r.readings[5]))/5),errs:r=>{const v=r2(3.14*.25*(r.readings[0]-r.readings[5]));return[[v*5,"Divide the volume by the time; do not multiply."],[v,"That is the volume. A rate is volume ÷ time."],[(r.readings[0]-r.readings[5])/5,"That is distance ÷ time (mm min⁻¹). Convert the distance to a volume first."]];},
-  help:"Rate = volume ÷ time = (πr²l) ÷ 5.",why:r=>{const v=r2(3.14*.25*(r.readings[0]-r.readings[5]));return`${v.toFixed(2)} ÷ 5 = ${(v/5).toFixed(2)} mm³ min⁻¹.`;}},
+  help:"Rate = ⟦volume|time⟧ = ⟦πr²l|5⟧.",why:r=>{const v=r2(3.14*.25*(r.readings[0]-r.readings[5]));return`${v.toFixed(2)} ÷ 5 = ${(v/5).toFixed(2)} mm³ min⁻¹.`;}},
  {id:"g6",type:"predict",m:"gas",need:G({temp:35,gas:"n2",abs:false}),title:"Measuring anaerobic respiration",skill:"Explain how a respirometer can measure CO₂ production under established anaerobic conditions",
   hint:"With oxygen removed and no absorber, which gas changes can affect the enclosed volume?",
   q:"Anaerobic conditions are set up: the glucose solution is boiled and cooled to remove dissolved oxygen before living yeast is added, then covered with oil, and the air above is replaced with nitrogen. There is no CO₂ absorber. 35 °C. Predict the liquid.",
@@ -1011,7 +1016,7 @@ const SECTIONS=[
   hint:"Use πr² for the capillary cross-sectional area. For the quantity asked, should you multiply or divide by that area?",
   q:"Example B moved 6 mm in 5 minutes in a capillary of radius 1.0 mm. Calculate the volume of oxygen taken up, using π = 3.14. Give your answer to 2 decimal places.",unit:"mm³",tol:.02,
   v:[{q:"Example B moved 6 mm in 5 minutes in a capillary of radius 1.0 mm. Calculate the volume of oxygen taken up, using π = 3.14. Give your answer to 2 decimal places.",ans:()=>18.84,errs:()=>[[37.68,"You used 2πr (the circumference) instead of πr²: 3.14 × 1.0² × 6."],[4.71,"You used r = 0.5 mm. In example B the radius is 1.0 mm."],[75.36,"Use the radius (1.0 mm), not the diameter (2.0 mm)."]],why:()=>"3.14 × 1.0² × 6 = 18.84 mm³: the same volume as A (3.14 × 0.5² × 24 = 18.84 mm³). Doubling the radius makes the cross-section 4 times bigger, so the same volume moves the liquid a quarter of the distance."},
-   {unit:"mm",q:"Fresh question: a capillary of radius 0.25 mm. The same yeast takes up 18.84 mm³ of oxygen. How far does the liquid move? Use π = 3.14.",ans:()=>96,errs:()=>[[48,"You squared the radius wrongly: 0.25² = 0.0625, not 0.125."],[24,"That is the distance in the 0.5 mm capillary. Use r = 0.25 mm."],[6,"That is the distance in the 1.0 mm capillary."]],why:()=>"l = V ÷ πr² = 18.84 ÷ (3.14 × 0.0625) = 96 mm. Halving the radius quarters the cross-section, so the liquid moves 4 times as far."}],
+   {unit:"mm",q:"Fresh question: a capillary of radius 0.25 mm. The same yeast takes up 18.84 mm³ of oxygen. How far does the liquid move? Use π = 3.14.",ans:()=>96,errs:()=>[[48,"You squared the radius wrongly: 0.25² = 0.0625, not 0.125."],[24,"That is the distance in the 0.5 mm capillary. Use r = 0.25 mm."],[6,"That is the distance in the 1.0 mm capillary."]],why:()=>"l = V ÷ πr² = ⟦18.84|3.14 × 0.0625⟧ = 96 mm. Halving the radius quarters the cross-section, so the liquid moves 4 times as far."}],
   help:"Volume = πr²l. Square the radius before multiplying. To find a distance, divide the volume by πr²."},
  {id:"c7",type:"mcq",panel:{pair:"radius"},title:"Choosing a capillary",skill:"Explain how capillary radius affects the precision of a reading",
   hint:"For the same volume change, how do cross-sectional area and movement relate to one scale division?",
@@ -1029,7 +1034,7 @@ const SECTIONS=[
   hint:"How can capillary cross-sectional area and liquid movement give a volume? How does time turn that volume into a rate?",unit:"mm³ min⁻¹",rel:.03,
   v:[{q:"In 10 minutes the liquid moved 15 mm. The capillary radius is 0.5 mm. Calculate the rate of oxygen uptake to 2 significant figures. Use π = 3.14.",ans:()=>1.2,errs:()=>[[11.775,"That is the volume. Divide by the time for a rate."],[1.5,"That is distance ÷ time. Convert the distance to a volume first."],[2.355,"You used r rather than r²."]],why:()=>"3.14 × 0.5² × 15 = 11.78 mm³; ÷ 10 = 1.2 mm³ min⁻¹ (2 s.f.)."},
    {q:"Fresh question: in 8 minutes the liquid moved 12 mm in a capillary of radius 0.6 mm. Calculate the rate of oxygen uptake to 2 significant figures. Use π = 3.14.",ans:()=>1.7,errs:()=>[[13.5648,"That is the volume. Divide by the time."],[1.5,"That is distance ÷ time. Convert to a volume first."],[2.826,"You used r rather than r²."]],why:()=>"3.14 × 0.6² × 12 = 13.56 mm³; ÷ 8 = 1.7 mm³ min⁻¹ (2 s.f.)."}],
-  help:"Volume = πr²l, then rate = volume ÷ time. Round only at the end."},
+  help:"Volume = πr²l, then rate = ⟦volume|time⟧. Round only at the end."},
  {id:"a3",type:"mcq",panel:{diag:"syringe"},title:"A gas syringe",skill:"Decide what is measured and whether the conditions are established as anaerobic",
   hint:"How does the procedure establish the conditions, and which gas changes can affect the measured volume?",
   help:"Read the procedure for how oxygen was dealt with, and check whether any absorber is present.",

@@ -302,7 +302,7 @@
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
     ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
-    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
+    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologous chromosome goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
   // 1.2.1 tissues, organs and systems
@@ -380,7 +380,7 @@
 
   // 1.2.2 tissue structure and function
   Q("ep-ciliated-damage", "1.2.2", "apply", "Smoking damages the cilia in the trachea. Which consequence is most likely?",
-    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Goblet cells stop making mucus in the trachea"], 0,
+    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Mucus stops being made in the trachea"], 0,
     "Cilia move mucus and trapped particles out of the airway. If they are damaged, clearance slows and infection becomes more likely.",
     "What do cilia normally move?");
   Q("ep-cuboidal", "1.2.2", "core", "Kidney tubules are lined by cuboidal cells with many mitochondria. Which function does this structure suggest?",
@@ -514,9 +514,17 @@
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
     "An ECG measures electrical activity as the heart works, which is function. Shape and position are anatomy.", "Does the ECG measure a structure or an activity?");
-  Q("ap-xray", "2.1.1", "core", "An X-ray shows a broken femur. Which statement is correct?",
+  Q("ap-xray", "2.1.1", "core", "The X-ray shows a broken femur. Which statement is correct?",
     ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It measures the person's heart rate"], 0,
     "An X-ray image shows structure. Measuring a rate of repair or contraction would investigate function.", "Is an image of a bone about structure or function?");
+  // A real radiograph (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  db.questions.find(q => q.id === "rx-ap-xray").figure = {
+    src: "/assets/micrographs/radiopaedia-femoral-shaft-fracture-xray.webp", width: 524, height: 630,
+    alt: "A black and white X-ray of the upper left thigh and hip. The thigh bone runs from the hip joint at the top towards the knee at the bottom. Part way down, the bone is broken into several pieces, with the lower part shifted out of line and small fragments lying beside the break. A letter L marks the left side.",
+    credit: "Case courtesy of Kevan English", licenceName: "CC BY-NC-SA 3.0", adaptation: "Converted to WebP",
+    source: "https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1", licence: "https://radiopaedia.org/licence",
+    site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"
+  };
   Q("ap-posture", "2.1.1", "apply", "A person's blood pressure is measured lying down and then standing. The readings differ. What should be recorded with each reading?",
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
@@ -605,6 +613,21 @@
   Q("inv-dexa-why", "2.1.3", "core", "Why is a DEXA scan used when osteoporosis is suspected?",
     ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It counts blood cells"], 0,
     "Osteoporosis lowers bone mineral density, which a DEXA scan estimates.", "What property of bone changes in osteoporosis?");
+  Q("inv-xray-osteo", "2.1.3", "apply", "Image 1 is an X-ray of the lower legs of a person with severe osteoporosis. Image 2 is an X-ray of a normal lower leg. Which difference in Image 1 fits low bone mineral density?",
+    ["The bones look greyer and fainter, with thinner outer edges", "The bones look whiter and thicker, with solid outer edges", "The bones look exactly as white as the bones in Image 2", "The bones look the same, but the muscles look larger"], 0,
+    "Less mineral lets more X-rays pass through, so the bones look greyer. An X-ray gives only an impression; a DEXA scan estimates bone mineral density.", "Does bone with less mineral look whiter or greyer on an X-ray?");
+  // Real radiographs (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  const OSTEO_FB = {
+    "The bones look whiter and thicker, with solid outer edges": "That describes the normal bone in Image 2. Less mineral makes bone look greyer, not whiter.",
+    "The bones look exactly as white as the bones in Image 2": "The two images differ. Image 1 shows bone with less mineral, which absorbs fewer X-rays.",
+    "The bones look the same, but the muscles look larger": "Osteoporosis changes bone, not muscle size, and the bones in Image 1 do look different."
+  };
+  { const oq = db.questions.find(q => q.id === "rx-inv-xray-osteo"); oq.optionFeedback = oq.options.map((o, i) => i === oq.correct ? null : OSTEO_FB[o]); }
+  const RP = (src, width, height, alt, credit, source, adaptation) => ({src: "/assets/micrographs/" + src + ".webp", width, height, alt, credit, licenceName: "CC BY-NC-SA 3.0", adaptation: adaptation || "Converted to WebP", source, licence: "https://radiopaedia.org/licence", site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"});
+  db.questions.find(q => q.id === "rx-inv-xray-osteo").figure = [
+    RP("radiopaedia-severe-osteoporosis-lower-legs-xray", 570, 630, "Image 1. A black and white X-ray of both lower legs and ankles seen from the front. The bones look grey and faint, with thin outer edges and a coarse, patchy pattern inside.", "Image 1: Case courtesy of Mohammad T. Niknejad", "https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease"),
+    RP("radiopaedia-normal-tibia-fibula-xray", 219, 521, "Image 2. A black and white X-ray of the lower part of one leg seen from the front, from the middle of the shin at the top to the ankle at the bottom, with a letter L at the lower right. The two bones look bright white with clear, solid outer edges.", "Image 2: Case courtesy of Ian Bickle", "https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph", "Cropped to the lower leg; converted to WebP")
+  ];
   Q("inv-ecg-choose", "2.1.3", "apply", "A patient reports an irregular heartbeat. Which investigation best matches the property to be measured?",
     ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A urine test"], 0,
     "An irregular rhythm is an electrical property of the heart, so an ECG records it.", "Which property is affected?");
@@ -634,7 +657,7 @@
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
     ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
-  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine for life?",
+  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine (a drug that reduces blood clotting) for life?",
     ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
@@ -783,7 +806,7 @@
   Q("ga-acrosome", "3.3.1", "apply", "What is the role of the acrosome in a sperm cell?",
     ["It releases enzymes that help the sperm penetrate the egg's outer layers", "It provides the energy for the tail to beat and move the sperm", "It contains the sperm's chromosomes and delivers them to the egg", "It moves the sperm forward by beating from side to side"], 0,
     "The acrosome contains enzymes that digest a path through the layers around the egg.", "What must the sperm get through?");
-  Q("ga-mito", "3.3.1", "apply", "Why does the midpiece of a sperm contain many mitochondria?",
+  Q("ga-mito", "3.3.1", "apply", "Why does the middle section (midpiece) of a sperm contain many mitochondria?",
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
     "Mitochondria release energy by respiration, which powers the beating tail.", "What does the tail need?");
   Q("ga-egg-size", "3.3.1", "apply", "Why is the egg cell much larger than a sperm cell?",
@@ -1010,7 +1033,7 @@
   Q("mb-compete", "4.2", "apply", "How can a healthy gut microbiota protect against some pathogens?",
     ["By competing for nutrients and space", "By producing antibodies", "By killing human cells", "By raising stomach pH"], 0,
     "Established microbes occupy sites and use resources, leaving less for pathogens.", "What do microbes compete for?");
-  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile. Which explanation fits?",
+  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile (a gut bacterium). Which explanation fits?",
     ["Antibiotics reduced the normal microbiota that limited its growth", "Antibiotics produced the bacterium inside the gut of the patient", "The bacterium is a virus, so antibiotics make it spread", "The immune system increased and attacked the gut lining"], 0,
     "Disruption of the normal community can let resistant organisms grow.", "What do antibiotics do to gut bacteria?");
   Q("mb-claim", "4.2", "apply", "A study links a gut bacterium to better mood in mice. Which conclusion is justified?",

@@ -31,7 +31,7 @@
   if(customised&&!confirm('Replace the current selection with this saved set?'))return;
   // Use the same normalisation as ordinary draft recovery, without writing a
   // temporary draft: failure to write storage must not prevent opening a set.
-  Object.assign(S,{...c,sources:Array.isArray(c.sources)?c.sources:null,timed:c.timed===true,count:[5,10,15,20].includes(c.count)?c.count:5});
+  Object.assign(S,{...c,sources:Array.isArray(c.sources)?c.sources:null,related:c.related===true,timed:c.timed===true,count:[5,10,15,20].includes(c.count)?c.count:5});
   sugg=JSON.parse(JSON.stringify(set.draft.questions));extQ=set.draft.extension||null;customised=true;
   initYears();initLessons();
   setPill('modes',S.mode);setPill('know',S.know);setPill('cls',S.cls);

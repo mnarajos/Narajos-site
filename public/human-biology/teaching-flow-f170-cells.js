@@ -32,13 +32,13 @@
       ["Equal area removes one possible explanation. What is left?"], "Read the sentence about a single thin layer.");
 
     const set1 = [
-      mc("pump-block", "Predict", "A drug blocks the sodium pumps on the blood-facing side of a proximal tubule cell. The brush border is unchanged. What is most likely for glucose uptake from the filtrate?", 0,
-        "It falls, because the gradient supporting uptake is not maintained.",
-        [["It is unchanged, because the brush border still gives area.", "Area alone does not maintain the gradient that some uptake relies on."],
-         ["It rises, because sodium builds up and drives glucose in.", "Without the pumps the gradient that supports uptake is lost."],
-         ["It stops only if the mitochondria are removed as well.", "Blocking the pumps already prevents the gradient being maintained."]],
-        "The pumps use ATP to maintain a sodium gradient, and uptake of some solutes from the filtrate depends on that gradient. Blocking the pumps reduces uptake even with the brush border intact.",
-        ["What do the pumps maintain, and what depends on it?"], "Go back to the table row for the proximal renal tubule."),
+      mc("pump-block", "Predict", "A drug stops the mitochondria in a renal tubule cell releasing energy. The microvilli are unchanged. What is most likely to happen to glucose reabsorption?", 0,
+        "It falls, because active transport no longer has the energy it needs.",
+        [["It is unchanged, because the microvilli still give surface area.", "Surface area alone does not supply energy for active transport."],
+         ["It rises, because the cell has more energy to spare.", "The drug stops energy being released, so there is less energy, not more."],
+         ["It stops only if the microvilli are removed as well.", "Active transport already stops when the energy is lost. The microvilli are not the reason."]],
+        "Reabsorbing glucose uses active transport, which needs energy released by mitochondria. Without that energy, less glucose is reabsorbed even though the microvilli are unchanged.",
+        ["What does active transport need, and which organelle releases it?"], "Go back to the table row for the renal tubule."),
       mc("secretory", "Link", "A cell makes large amounts of protein for export. Which feature would you expect to be well developed?", 3,
         "Extensive rough ER with ribosomes attached.",
         [["Many cilia on its exposed surface.", "Cilia move material along a surface. They are not where proteins are made."],
@@ -56,13 +56,13 @@
     ];
 
     const recap = [
-      mc("limits", "Evaluate", "Tubule cell A has a reduced brush border but normal ATP. Tubule cell B has a full brush border but little ATP. Which statement is best supported?", 2,
-        "Either cell can take up less, for a different reason.",
-        [["Only A is limited, because area controls all uptake.", "B is also limited: without ATP the pumps cannot maintain the gradient."],
-         ["Only B is limited, because ATP controls all uptake.", "A is also limited: less membrane carries fewer transporters."],
-         ["Neither is limited, because each has one useful feature.", "Each has lost one of the two features that uptake depends on."]],
-        "Uptake needs membrane area and an energy supply. A lacks area and B lacks ATP, so both can take up less, for different reasons.",
-        ["What does uptake rely on, and which cell lacks what?"], "Go back to the worked steps on the proximal tubule."),
+      mc("limits", "Evaluate", "Renal tubule cell A has few microvilli but normal energy release. Cell B has many microvilli but its mitochondria release little energy. Which statement is best supported?", 2,
+        "Either cell can reabsorb less, for a different reason.",
+        [["Only A is limited, because surface area controls all reabsorption.", "B is also limited: with little energy, active transport slows."],
+         ["Only B is limited, because energy controls all reabsorption.", "A is also limited: less membrane surface area means less reabsorption."],
+         ["Neither is limited, because each has one useful feature.", "Each has lost one of the two features that reabsorption depends on."]],
+        "Reabsorption needs surface area and a supply of energy. A lacks surface area and B lacks energy, so both can reabsorb less, for different reasons.",
+        ["What does reabsorption rely on, and which cell lacks what?"], "Go back to the worked steps on the renal tubule."),
       mc("not-all", "Evaluate", "A student says every surface feature of a cell exists to increase absorption. Which example shows this is wrong?", 0,
         "Cilia move material along a surface; they do not absorb.",
         [["Microvilli add membrane area for transport.", "Microvilli do increase absorption, so they do not contradict the claim."],
@@ -162,7 +162,7 @@
     const apply = lesson.apply;
     apply.reteach = "Separate what the single cell can do from what the junctions do. Then say what a weaker spread of excitation means for how many cells contract together.";
 
-    const pre = mc("pre", "", "What do contractile filaments help a muscle cell do?", 2,
+    const pre = mc("pre", "", "What do contractile filaments (protein threads inside the cell) help a muscle cell do?", 2,
       "Help the cell shorten and generate force.",
       [["Store the energy for contraction.", "Energy comes from respiration. The filaments produce movement."],
        ["Carry impulses along the cell membrane.", "Impulses travel along membranes, not along the filaments."],
@@ -171,11 +171,11 @@
       ["Which cell structures help produce force?"], "Read the opening paragraph.");
 
     const stripes = mc("stripes", "Apply", "A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 1,
-      "Branched cells join end to end at intercalated discs.",
-      [["It contains actin and myosin.", "Skeletal muscle also contains actin and myosin."],
+      "Branched cells join end to end at special joins called intercalated discs.",
+      [["It contains contractile filaments.", "Skeletal muscle also contains contractile filaments."],
        ["It shortens when stimulated.", "Both tissue types shorten when stimulated."],
        ["Its cells have several nuclei each.", "Long multinucleate fibres suit skeletal muscle."]],
-      "Both tissues are striated and contain actin and myosin. Branched cells joined by intercalated discs point to cardiac muscle.",
+      "Both tissues are striated and contain contractile filaments. Branched cells joined by intercalated discs point to cardiac muscle.",
       ["Which features are shared, and which are different?"], "Go back to the comparison table.");
 
     const set1 = [
@@ -193,7 +193,7 @@
          ["Both pull on a tendon, because both contain filaments.", "Arrangement decides the direction of force."]],
         "Parallel fibres joined to a tendon pull along the tendon. Spindle cells in a ring around a tube narrow the lumen when they shorten.",
         ["Where does each arrangement apply its force?"], "Go back to the comparison table."),
-      mc("no-stripes", "Evaluate", "A student says smooth muscle has no actin or myosin because it shows no stripes. Which response is best?", 3,
+      mc("no-stripes", "Evaluate", "A student says smooth muscle has no contractile filaments because it shows no stripes. Which response is best?", 3,
         "Disagree: the filaments are arranged differently, without visible bands.",
         [["Agree: stripes show where the proteins are, so none means none.", "Stripes come from how the filaments are arranged."],
          ["Agree: smooth muscle uses different proteins for force.", "Smooth muscle also uses contractile filaments."],
@@ -215,7 +215,7 @@
         [["The cell contains several nuclei at regular intervals.", "Nuclei are not what produces the bands."],
          ["Smooth muscle is joined to it in layers.", "The bands are inside the fibre itself."],
          ["It contains cilia that beat in sequence.", "Muscle fibres do not have cilia."]],
-        "In skeletal and cardiac muscle, repeating sarcomeres arrange actin and myosin in a regular pattern that appears as bands.",
+        "In skeletal and cardiac muscle, repeating sarcomeres arrange the contractile filaments (made of the proteins actin and myosin) in a regular pattern that appears as bands.",
         ["What repeats along the fibre?"], "Go back to the opening paragraph.")
     ];
 
@@ -227,7 +227,17 @@
       { type: "set", id: "arrangement", heading: "Use the arrangement of the cells", reteachInput: "compare", qs: set1 },
       { type: "input", key: "worked", heading: "A ring of smooth muscle", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
-      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply },
+      { type: "input", key: "muscle-loss", heading: "Why can a muscle become weaker after disuse?", paragraphs: [
+        "When a limb is used much less for several weeks, its skeletal muscle fibres may lose contractile proteins and become thinner. This decrease in fibre size is called atrophy. With fewer filaments working in parallel, the muscle can produce less maximum force.",
+        "For example, after several weeks in a leg cast, a person may find climbing a step harder. The thigh muscles must straighten the knee against the weight of the body. With less force available, the same step takes more effort."
+      ] },
+      { type: "ask", id: "grip-after-disuse", heading: "Explain the change in grip", q: window.KeystoneHumanTeaching.written(
+        "After a period of disuse, a person’s forearm muscle fibres are thinner. They can still close their fingers but struggle to hold a heavy shopping bag. Explain both observations.",
+        ["Link the smaller fibres to a loss of force-producing material.", "Explain why movement remains possible.", "Relate the reduced maximum grip force to the load."],
+        "The fibres still contain actin and myosin, so they can contract and close the fingers. Thinner fibres have less contractile material acting in parallel. The grip can exert enough force to close the fingers without a load, but too little to keep the heavy bag from slipping.",
+        ["What can the remaining filaments do? How does the force needed change when the hand has to support a load?"]
+      ) }
     ]);
   })();
 
@@ -253,24 +263,24 @@
       "In the nucleolus; they leave through nuclear pores.",
       [["In the Golgi, then they leave in vesicles.", "Vesicles from the Golgi carry proteins. Subunits do not travel that way."],
        ["On rough ER, then they enter the nucleus.", "Subunits are assembled in the nucleolus and leave the nucleus."],
-       ["In lysosomes, then they enter the cytosol.", "Lysosomes break material down. They do not assemble ribosomes."]],
+       ["In lysosomes, then they enter the cytoplasm.", "Lysosomes break material down. They do not assemble ribosomes."]],
       "The nucleolus makes much of the ribosomal RNA and assembles the subunits, which leave through nuclear pores.",
       ["Which structure inside the nucleus makes ribosomal RNA?"], "Read the paragraph on the nucleus and nucleolus.");
 
     const set1 = [
-      mc("fractions", "Apply", "A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytosol. Which conclusion fits?", 1,
-        "Human cytosolic ribosomes can also attach to the ER.",
+      mc("fractions", "Apply", "A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytoplasm. Which conclusion fits?", 1,
+        "Human cytoplasmic ribosomes can also attach to the ER.",
         [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S."],
          ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment does not change a ribosome from one type to another."],
-         ["Ribosomes on membranes are a different type from free ones.", "Free and ER-bound cytosolic ribosomes are the same type."]],
-        "Free and ER-bound cytosolic ribosomes in human cells are the same 80S type. They can attach to the ER when making certain proteins.",
+         ["Ribosomes on membranes are a different type from free ones.", "Free and ER-bound cytoplasmic ribosomes are the same type."]],
+        "Free and ER-bound cytoplasmic ribosomes in human cells are the same 80S type. They can attach to the ER when making certain proteins.",
         ["Compare the ribosome type in the two samples."], "Go back to the paragraph on ribosome types."),
       mc("seventy", "Interpret", "A sample of ribosomes sediments as 70S. Which source is most likely?", 3,
         "A bacterium, or a human mitochondrion.",
-        [["Rough ER of a human cell only.", "ER-bound cytosolic ribosomes in human cells are 80S."],
-         ["Free ribosomes in a human cell only.", "Free cytosolic ribosomes in human cells are also 80S."],
+        [["Rough ER of a human cell only.", "ER-bound cytoplasmic ribosomes in human cells are 80S."],
+         ["Free ribosomes in a human cell only.", "Free cytoplasmic ribosomes in human cells are also 80S."],
          ["The nucleolus of a human cell only.", "The nucleolus assembles subunits and is not defined by a 70S reading."]],
-        "Typical bacterial ribosomes are 70S, and human mitochondrial ribosomes are a distinct type from cytosolic ribosomes.",
+        "Typical bacterial ribosomes are 70S, and human mitochondrial ribosomes are a distinct type from cytoplasmic ribosomes.",
         ["Which ribosomes are 80S?"], "Go back to the paragraph on ribosome types.")
     ];
 
@@ -336,7 +346,7 @@
     const pre = mc("pre", "", "What are homologous chromosomes?", 1,
       "A pair that carry the same genes, one from each parent.",
       [["Two identical copies joined at the centromere.", "Those are sister chromatids, made by copying one chromosome."],
-       ["Any two chromosomes in the same nucleus.", "Homologues carry the same genes in the same positions."],
+       ["Any two chromosomes in the same nucleus.", "Homologous chromosomes carry the same genes in the same positions."],
        ["The chromosomes found only in gametes.", "Homologous pairs are found in diploid cells before meiosis."]],
       "Homologous chromosomes carry the same genes at corresponding positions, one inherited from each parent, and can carry different alleles.",
       ["Think about where each member of a pair comes from."], lesson.prior?.[1] || "Review chromosomes and copying.");
@@ -345,8 +355,8 @@
       "Corresponding DNA segments between non-sister chromatids.",
       [["Whole chromosomes between two different cells.", "Crossing over exchanges segments, not whole chromosomes."],
        ["Identical DNA segments between sister chromatids.", "Sister chromatids are identical copies. Crossing over involves non-sister chromatids."],
-       ["Alleles between two unrelated chromosomes.", "Crossing over occurs between homologues."]],
-      "In prophase I, homologues pair and non-sister chromatids can exchange corresponding DNA segments, so chromatids can carry new combinations of alleles.",
+       ["Alleles between two unrelated chromosomes.", "Crossing over occurs between homologous chromosomes."]],
+      "In prophase I, homologous chromosomes pair and non-sister chromatids can exchange corresponding DNA segments, so chromatids can carry new combinations of alleles.",
       ["Which chromatids take part, and what moves?"], "Read the paragraph on prophase I and the diagram.");
 
     const set1 = [
@@ -359,7 +369,7 @@
         ["How many chromatids does a duplicated chromosome have?"], "Go back to the table of chromosome and DNA counts."),
       mc("orientation", "Link", "Why does independent orientation of homologous pairs increase variation in gametes?", 1,
         "Each pair can face either way, so combinations differ.",
-        [["Homologues swap whole chromosomes at the equator.", "Homologues line up. They do not swap whole chromosomes."],
+        [["Homologous chromosomes swap whole chromosomes at the equator.", "Homologous chromosomes line up. They do not swap whole chromosomes."],
          ["Each pair must face the same way as the others.", "Each pair can face either way independently of the others."],
          ["Sister chromatids separate in division I.", "Sisters stay joined in division I and separate in division II."]],
         "Each pair faces either way independently, so maternal and paternal chromosomes can combine in many ways in the products.",
@@ -372,32 +382,32 @@
         [["4 chromosomes and 8 DNA molecules.", "Division I halves the number of chromosomes in each nucleus."],
          ["2 chromosomes and 2 DNA molecules.", "Each chromosome is still duplicated after division I."],
          ["4 chromosomes and 4 DNA molecules.", "The chromosome number is halved, and the chromosomes are still duplicated."]],
-        "Homologues separate in division I, so each nucleus has half the chromosomes. They are still duplicated, so there are 2 chromosomes and 4 DNA molecules.",
+        "Homologous chromosomes separate in division I, so each nucleus has half the chromosomes. They are still duplicated, so there are 2 chromosomes and 4 DNA molecules.",
         ["What separates in division I, and are the chromosomes still duplicated?"], "Go back to the table of counts."),
       mc("oocyte", "Link", "Why is cytokinesis unequal when a human oocyte forms?", 0,
         "Most of the cytoplasm stays in one cell, a large secondary oocyte.",
         [["The nucleus divides unequally, so one cell has more DNA.", "Each nucleus receives the same amount of DNA. The cytoplasm is divided unequally."],
          ["Sister chromatids separate unequally in division I.", "Sister chromatids separate in division II."],
-         ["One cell receives all of the homologues.", "Homologues are shared between the two nuclei."]],
+         ["One cell receives all of the homologous chromosomes.", "Homologous chromosomes are shared between the two nuclei."]],
         "Cytokinesis can be unequal. In oocyte formation one cell keeps most of the cytoplasm and the other is much smaller.",
         ["Is it the nuclei or the cytoplasm that is shared unequally?"], "Go back to the paragraph on division II and the diagram.")
     ];
 
     const recap = [
       mc("which-separate", "Evaluate", "A student says sister chromatids separate in anaphase I. Which response is best?", 2,
-        "Disagree: homologues separate in anaphase I and sisters in anaphase II.",
-        [["Agree: sisters and homologues separate together in anaphase I.", "Sisters stay joined until anaphase II."],
-         ["Agree: sisters separate in anaphase I, and homologues in anaphase II.", "The two events happen in the other order."],
+        "Disagree: homologous chromosomes separate in anaphase I and sisters in anaphase II.",
+        [["Agree: sisters and homologous chromosomes separate together in anaphase I.", "Sisters stay joined until anaphase II."],
+         ["Agree: sisters separate in anaphase I, and homologous chromosomes in anaphase II.", "The two events happen in the other order."],
          ["Disagree: neither pairs nor sisters separate in meiosis.", "Both separate, in different divisions."]],
-        "In anaphase I the homologues move apart while sisters stay joined. Sisters separate in anaphase II.",
+        "In anaphase I the homologous chromosomes move apart while sisters stay joined. Sisters separate in anaphase II.",
         ["What is still joined at the end of division I?"], "Go back to the worked example of the two divisions.")
     ];
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "homologues", heading: "Homologues and crossing over", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "homologues", heading: "Homologous chromosomes and crossing over", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "crossing", q: crossing },
-      { type: "input", key: "division1", heading: "Division I separates homologues", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]).concat(flat(lesson.modelDiagrams, [0])) },
+      { type: "input", key: "division1", heading: "Division I separates homologous chromosomes", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]).concat(flat(lesson.modelDiagrams, [0])) },
       { type: "set", id: "division1", heading: "Count and compare", reteachInput: "division1", qs: set1 },
       { type: "input", key: "division2", heading: "Division II separates sister chromatids", paragraphs: [lesson.explain[2], lesson.model[2]], figures: () => fig(lesson.explainDiagrams, 2).concat(flat(lesson.modelDiagrams, [2])) },
       { type: "set", id: "division2", heading: "Follow the chromosomes", reteachInput: "division2", qs: set2 },

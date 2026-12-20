@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
 import vm from "node:vm";
 const read=path=>readFileSync("public/"+path,"utf8");
-const LONG_STEMS=["health-care-records","case-sharing-service-data","f170-fractionation-guided","f170-fractionation-transfer","f170-lung-diffusion-compare","f170-organelle-export-evidence","case-f171-peak-flow-pattern","f170-cardiac-delay-timing","case-cast-choice","case-treatment-spread","case-home-monitoring"];
+/* f170-cirrhosis-missing-links: owner-directed wording of 19 December 2026. All the facts the question needs are given in its stem (CRAS Resources),
+   split into three short paragraphs, so the stem is longer than 45 words. */
+const LONG_STEMS=["f170-cirrhosis-missing-links","health-care-records","case-sharing-service-data","f170-fractionation-guided","f170-fractionation-transfer","f170-lung-diffusion-compare","f170-organelle-export-evidence","case-f171-peak-flow-pattern","f170-cardiac-delay-timing","case-cast-choice","case-treatment-spread","case-home-monitoring"];
 const data=new Map(),events={},mainEvents={};
 const main={innerHTML:"",focus(){},addEventListener(name,fn){mainEvents[name]=fn;},querySelector(sel){return null;},querySelectorAll(){return [];}};
 const elements={};
@@ -38,9 +40,22 @@ load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
+load("human-biology/scaffolds-f170-f171.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
+// Graded support: every written apply and stretch question in F170 and F171 has at least two hints and a sentence frame, none repeating a mark point.
+{
+  const scaffolds=window.KeystoneHumanScaffolds||{},byId=new Map(db.questions.map(q=>[q.id,q]));
+  for(const id of Object.keys(scaffolds))assert(byId.has(id),"Scaffold for a question that does not exist: "+id);
+  for(const q of db.questions.filter(q=>["f170","f171"].includes(q.unit)&&["apply","stretch"].includes(q.level)&&q.type==="written")){
+    const extra=scaffolds[q.id]||{},hints=[q.hintCue,...(q.hints||[]),...(extra.hints||[])].filter((h,i,a)=>typeof h==="string"&&h.trim()&&a.indexOf(h)===i);
+    assert(hints.length>=2,q.id+" needs at least two hints");
+    assert(Array.isArray(extra.frame)&&extra.frame.length>=2&&extra.frame.every(f=>/…/.test(f)),q.id+" needs a sentence frame with a gap in each line");
+    const points=(q.markPoints||[]).map(p=>p.toLowerCase());
+    for(const h of [...hints,...extra.frame])assert(!points.includes(h.toLowerCase()),q.id+" support repeats a mark point");
+  }
+}
 assert(companion,"Human Biology companion not available");
 assert.equal(companion.count().units,8,"Both examined and six knowledge-only units need catch-up entry points");
 for(const u of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
@@ -273,7 +288,7 @@ app.discard();
 data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
 data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
 route("challenge/f170");
-assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
+assert(!main.innerHTML.includes("Exam-style focus")&&!main.innerHTML.includes("Fix mistakes")&&!main.innerHTML.includes("Quick mix"),"F170 overview should not list separate practice buttons");
 route("challenge/f170/all");
 const mixed=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.equal(mixed.queue.length,8,"Mixed set should have eight questions");
@@ -363,6 +378,20 @@ function forcedQuestion(id){
  app.route(state.route,html=>{main.innerHTML=html;});return q;
 }
 const clickAction=name=>mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:name}}:null;}}});
+
+// Any question id opens that one question in its own unit, so a reviewer can be given an exact link (owner decision, 19 December 2026).
+for(const id of ["visual-f170-airway-goblet","xp-f171-compare-range","f170-cirrhosis-missing-links"]){
+ const target=db.questions.find(x=>x.id===id);assert(target,"Unknown exact-link test item: "+id);
+ app.pause();data.delete("narajos-human-challenge-v2-session");
+ app.route("challenge/"+target.unit+"/"+id,html=>{main.innerHTML=html;});
+ const opened=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+ assert.deepEqual(opened.queue,[id],"The route #challenge/"+target.unit+"/"+id+" should open only that question");
+ const other=target.unit==="f170"?"f171":"f170";
+ app.pause();data.delete("narajos-human-challenge-v2-session");
+ app.route("challenge/"+other+"/"+id,html=>{main.innerHTML=html;});
+ const wrong=data.get("narajos-human-challenge-v2-session");
+ assert(!wrong||JSON.parse(wrong).queue.length!==1,"A question id must not open under another unit's route");
+}
 const best=forcedQuestion("best-f170-magnification");
 assert(main.innerHTML.includes("Choose the scientifically accurate explanation")&&main.innerHTML.includes("Which scientific reason supports"),"Two-step reasoning must present both choices");
 main.querySelector=selector=>selector==='input[name="kbest"]:checked'?{value:String(best.correct)}:selector==='input[name="kreason"]:checked'?{value:String(best.reasonCorrect)}:null;
@@ -370,6 +399,11 @@ clickAction("check");
 assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/,"Two-step answer should require both correct components");
 assert(main.innerHTML.includes("Expected answer"));
 assert(JSON.parse(data.get("narajos-human-challenge-v2-progress"))[best.id].independent===1,"Correct independent reasoning should be counted");
+const staged=forcedQuestion("f170-cirrhosis-missing-links");
+assert(staged.stagedReasons&&/\n\n/.test(staged.stem),"The cirrhosis question should use paragraph breaks and staged reasons");
+assert(main.innerHTML.includes("Choose the best correction")&&main.innerHTML.includes("Which scientific reason supports your correction?"),"A staged question should use its own step headings");
+assert.equal((main.innerHTML.match(/class="reading-copy k-reading-context"/g)||[]).length,2,"Context paragraphs should each have their own block");
+assert(/<fieldset data-k-classification-reasons hidden>/.test(main.innerHTML),"Step 2 should stay hidden until step 1 is answered");
 const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
 clickAction("reveal");
@@ -670,8 +704,27 @@ load("human-biology/teaching-f171.js");
 load("human-biology/teaching-knowledge.js");
 load("human-biology/teaching-sequence.js");
 load("human-biology/teaching-flow-kit.js");
+load("human-biology/f170-impulse-trace.js");
 load("human-biology/f171-confidentiality.js");
 load("human-biology/f170-mitochondrial-origin.js");
+load("human-biology/teaching-flow-f170-systems.js");
+load("human-biology/f170-pregnancy-age.js");
+load("human-biology/f170-stomach-disease.js");
+load("human-biology/f170-f171-spec-gaps.js");
+load("human-biology/teaching-flow-f171-evidence.js");
+load("human-biology/f172-copying-and-expression.js");
+load("human-biology/f172-linkage-mapping.js");
+load("human-biology/f172-complex-risk.js");
+load("human-biology/f173-graticule-lesson.js");
+load("human-biology/f173-sample-evidence.js");
+load("human-biology/teaching-flow-f173-gaps.js");
+load("human-biology/f173-reference-variation.js");
+load("human-biology/f173-laboratory-disciplines.js");
+load("human-biology/f174-growth-reference.js");
+load("human-biology/f174-food-label-comparisons.js");
+load("human-biology/f174-nutrient-excess.js");
+load("human-biology/f175-pre-eclampsia.js");
+load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],

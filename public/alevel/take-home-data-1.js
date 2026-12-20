@@ -84,11 +84,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
 "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
 ],
-"a1-traps1": [
-"Name the right bond: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand) and hydrogen (between DNA strands and in protein shape).",
-"Enzymes lower activation energy by forming enzyme–substrate complexes; they are denatured, not killed, and are not used up.",
-"Energy is released or transferred, never 'made' or 'produced'. A control gives a comparison; a control variable is kept the same."
-],
 "a1-water": [
 "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
 "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
@@ -141,13 +136,13 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
 ],
 "a2-micro": [
-"Magnification = image size ÷ actual size, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+"Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
 "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
 "Convert both measurements to the same unit before calculating magnification."
 ],
 "a2-mitindex": [
 "Required practical 2: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
-"Mitotic index = number of cells in mitosis ÷ total number of cells counted.",
+"Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
@@ -186,12 +181,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
 "They have a murein cell wall and circular DNA, and may have plasmids and flagella.",
 "Viruses are not cells."
-],
-"a2-traps2": [
-"Viruses are acellular and non-living: they have genetic material, a capsid and attachment proteins, and they do not divide.",
-"DNA replicates in interphase, not in mitosis; mitosis separates sister chromatids, not homologous chromosomes.",
-"Facilitated diffusion is passive; the sodium–potassium pump uses ATP directly and sodium–glucose co-transport depends on ATP indirectly through the sodium gradient.",
-"Magnification is how much bigger the image is; resolution is how much detail can be seen. Antibodies bind to antigens; they do not kill, engulf or digest."
 ],
 "a2-vaccines": [
 "A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
@@ -305,12 +294,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
 "Compare surface area to volume ratios, not total surface areas."
 ],
-"a3-traps3": [
-"For a Topic 3 explanation, link the feature to its effect, such as a change in diffusion rate, pressure or water potential.",
-"Water moves by osmosis down a water potential gradient; do not write 'water concentration', and do not say tissue fluid or ions move by osmosis.",
-"Bile salts emulsify and lipase hydrolyses; villi are folds of the gut wall and microvilli are folds of one cell's membrane. Arteries do not pump: elastic tissue stretches and recoils.",
-"Xylem: water is pulled up by tension. Phloem: sugars move by mass flow down a pressure gradient, not by diffusion."
-],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
 "Expiration at rest is mainly passive: the muscles relax and the lungs recoil, so thorax volume decreases, pressure rises above atmospheric and air moves out.",
@@ -337,7 +320,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
-"d = N(N − 1) ÷ Σn(n − 1), where N is the total number of organisms and n is the number of each species.",
+"d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
 "Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
 "Two communities can have the same species richness but a different index of diversity."
 ],
@@ -348,7 +331,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
-"In eukaryotes much nuclear DNA does not code for polypeptides, with repeated base sequences between genes.",
+"In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
 "Within a gene, exons code for amino acids and are separated by non-coding introns.",
 "The code is degenerate, so a change of one base may still give the same amino acid."
 ],
@@ -361,7 +344,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
 "A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"The locus is the fixed position of a gene on a DNA molecule."
+"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -382,18 +365,18 @@ Object.assign(window.ALevelTakeHomeData,{
 "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
 "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
 "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
-"Crossing over exchanges sections between non-sister chromatids of a homologous pair, producing new combinations of alleles."
+"Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
 "A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
 "A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
-"A substitution may have no effect because the code is degenerate; a deletion shifts the reading frame."
+"A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
 "Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt.",
+"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
 "Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
 ],
 "a4-pass4": [
@@ -415,7 +398,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
 "The mean is the average; the standard deviation measures the spread of values around the mean.",
-"Overlap of spreads alone does not show whether a difference is statistically significant.",
+"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance.",
 "Random sampling (for example using a random number generator) avoids selection bias, and a larger sample reduces the effect of chance."
 ],
 "a4-selection": [
@@ -431,7 +414,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-taxonomy": [
 "Phylogenetic classification groups species by their evolutionary history and is hierarchical, with groups nested inside larger groups and no overlap: domain, kingdom, phylum, class, order, family, genus, species.",
 "Each species has a universal two-part (binomial) name: the genus with a capital letter, then the species in lower case, such as Homo sapiens.",
-"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are."
+"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
 ],
 "a4-transcription": [
 "In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
@@ -443,12 +426,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
 "A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
 "Translation continues until a stop codon is reached."
-],
-"a4-traps4": [
-"Say allele, not gene: selection changes allele frequencies. A base is not a nucleotide, and a DNA triplet is transcribed into an mRNA codon.",
-"Mutations are random: an antibiotic or environmental change does not cause them, and not every mutation changes the protein because the code is degenerate.",
-"Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids. Living species share common ancestors; one living species did not evolve from another.",
-"Species richness is the number of species; an index of diversity also uses the number of individuals of each."
 ],
 "a4-wordp1": [
 "One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
@@ -480,14 +457,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-chromat": [
 "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
 "Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-"Rf = distance moved by the pigment ÷ distance moved by the solvent, both from the origin, using the centre of the spot.",
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
 "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
 "If one step is blocked, follow what builds up and what runs out: no ATP and reduced NADP means GP is not reduced to triose phosphate.",
 "Anything that stops proton flow through ATP synthase, or lets protons leak back another way, means less ATP.",
-"Efficiency of energy transfer = energy in the next trophic level ÷ energy in the level before × 100."
+"Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
 "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
@@ -574,12 +551,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
 "Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
 "Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
-],
-"a5-traps5": [
-"NADP is used in photosynthesis; NAD in respiration. In the light-independent reaction, reduced NADP gives hydrogen and ATP gives energy to reduce GP to triose phosphate; ATP also regenerates RuBP.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the matrix; oxidative phosphorylation is at the inner mitochondrial membrane.",
-"Anaerobic respiration regenerates NAD so glycolysis can continue, but that step makes no ATP. Energy is transferred or released, never produced; ATP is produced.",
-"NPP = GPP − R. Faeces are egested, not excreted."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -729,12 +700,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
-"a6-traps6": [
-"Topic 6 is chains of events, and marks are lost by leaving out a link: say that sodium ions diffuse in and the membrane is depolarised, not just that channels open.",
-"Action potentials are all-or-nothing: a stronger stimulus gives a higher frequency, not bigger impulses. Hormones are not enzymes: glucagon binds to receptors and activates enzymes.",
-"Myosin heads bind to binding sites on actin, not active sites, and filaments slide; they do not shorten.",
-"ADH is made in the hypothalamus but released from the posterior pituitary, and water leaves the collecting duct by osmosis. The SAN starts the beat and the AVN delays it."
-],
 "a6-tropisms": [
 "Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
 "Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
@@ -794,7 +759,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-hardy": [
 "Exam questions usually give the share with the recessive phenotype; that share is q², so work from q² to q, then to p, then to the term you need.",
-"Change a percentage to a decimal: 9% is 9 ÷ 100 = 0.09. A frequency of 1 is 100%.",
+"Change a percentage to a decimal: 9% is ⟦9|100⟧ = 0.09. A frequency of 1 is 100%.",
 "P + q = 1 and p² + 2pq + q² = 1."
 ],
 "a7-hweq": [
@@ -814,7 +779,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-mrrc": [
 "Mark–release–recapture estimates the size of a population of moving animals: capture and mark a sample, release it, then capture a second sample and find the fraction that is marked.",
-"The estimate is population size = (number in first sample × number in second sample) ÷ number marked in second sample.",
+"The estimate is population size = ⟦number in first sample × number in second sample|number marked in second sample⟧.",
 "It assumes the marked animals mix fully, marks are retained, and the population changes little between samples."
 ],
 "a7-pass7": [
@@ -847,11 +812,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Biodiversity often increases as new habitats develop. A community may become relatively stable under local conditions.",
 "Pioneer species colonise bare rock, and their activity and decomposition add organic matter and change conditions for later species."
 ],
-"a7-traps7": [
-"Linked genes tend to be inherited together and crossing over can produce recombinants, so gamete frequencies need not match independent assortment. For X-linked inheritance, write the allele on the X chromosome and state the sex of each offspring.",
-"Hardy–Weinberg: q² is the frequency of the homozygous recessive genotype and 2pq is the frequency of heterozygotes; dominance alone does not make an allele more common.",
-"Mutations are random and selection changes allele frequencies; speciation needs gene pools to change until populations cannot interbreed to produce fertile offspring. Genetic drift is chance and matters most in small populations; succession is a change in a community over time, not selection or speciation."
-],
 "a7-varsel": [
 "Individuals with alleles that help them survive and reproduce pass those alleles on more often, so the allele frequency rises over generations.",
 "Mutation can introduce a new allele; in meiosis alleles already present are separated, and at fertilisation one sperm fuses with one egg, restoring two copies.",
@@ -879,6 +839,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
 "DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
 ],
+"a8-endtx": [
+"Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
+"In bacteria, RNA polymerase comes off the DNA at a terminator sequence just after the gene.",
+"In human cells, the polymerase continues past the gene end. The transcript is cut at a signal sequence and a poly(A) tail is added to the mRNA.",
+"A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
+],
 "a8-fragments": [
 "DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
@@ -895,7 +861,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
 "The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
 "Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals."
+"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
@@ -905,7 +871,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
 "Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
 "A substitution does not cause a frame shift; an addition or deletion does."
 ],
 "a8-pass8": [
@@ -938,11 +904,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
 "Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
 "A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
-],
-"a8-traps8": [
-"Keep four ideas apart: mutation (the base sequence changes), epigenetic change (expression changes, bases do not), control of transcription (transcription factors, methylation, acetylation) and control of translation (RNA interference).",
-"Methylation up means transcription down; acetylation down means transcription down. Say what is prevented, not 'switched off'.",
-"Restriction endonucleases cut and ligase joins; a probe is single-stranded and labelled; primers start PCR; marker genes identify transformed cells; in electrophoresis shorter fragments move further, towards the positive electrode."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",

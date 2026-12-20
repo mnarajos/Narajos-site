@@ -49,7 +49,7 @@ export const seniorHints = {
     "Power is energy transferred each second. Compare the power values for A and B.",
     "Energy = power × time. Work out the total for A and for B.",
     "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage.",
-    "Divide the useful energy by the energy supplied: 24 ÷ 60."
+    "Divide the useful energy by the energy supplied: ⟦24|60⟧."
   ]},
   "gas-exchange": {steps: [
     "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
@@ -108,7 +108,7 @@ export const seniorHints = {
   "mass-conservation": {steps: [
     "The flask is open. Think about where a gas could go, and whether the balance still weighs it.",
     "Add up the relative atomic masses for every atom in the formula: one C and two O.",
-    "Concentration = mass ÷ volume. Divide 5 g by 0.25 dm³.",
+    "Concentration = ⟦mass|volume⟧. Divide 5 g by 0.25 dm³.",
     "The metal reacts with something from the air. Is that substance still on the balance afterwards?"
   ], retry: "In a sealed flask nothing can leave. What does that say about what the balance weighs?"},
   "reaction-profiles": {steps: [
@@ -131,6 +131,7 @@ export const seniorHints = {
   ], retry: "A fair estimate needs samples taken in places chosen by chance, not by you."},
   "reaction-rate": {steps: [
     "A flat line means the volume is no longer changing. What does that tell you about the reaction?",
+    "Hotter particles have more energy. What does that do to the proportion of collisions that can react?",
     "A catalyst makes a reaction faster by giving it an easier route. Which quantity does that route lower?",
     "At equilibrium the forward and reverse reactions are both still happening. Are their rates different or equal?",
     "A catalyst changes how fast the product forms, not how much can form. Which part of the curve changes?"
@@ -138,12 +139,13 @@ export const seniorHints = {
   "crude-oil": {steps: [
     "A hydrocarbon has only carbon and hydrogen. Check each formula for any other element.",
     "Lower-boiling molecules stay as a gas for longer as they rise. Where do they leave the column?",
+    "Reread “Change the molecules”. Does cracking join molecules, or break them apart?",
     "Alkenes react with bromine water. What colour change does that produce?",
     "One process separates by boiling point and the other changes the molecules. Which one changes their identity?"
   ], retry: "Larger molecules have higher boiling points. Where in the column is it hotter?"},
   chromatography: {steps: [
     "A pure substance gives one spot. What does more than one spot suggest?",
-    "Rf = distance moved by the spot ÷ distance moved by the solvent front. Put 3 cm on top and 6 cm underneath.",
+    "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Put 3 cm on top and 6 cm underneath.",
     "Limewater is a test for one particular gas. Which gas turns it cloudy?",
     "Matching spots run under the same conditions suggest the same substance. Does that prove it?"
   ], retry: "Think about whether the baseline mark could dissolve in the solvent."},
@@ -151,6 +153,7 @@ export const seniorHints = {
     "The warm surface gives out one kind of radiation. Which kind do greenhouse gases absorb?",
     "Reread “Know where gases come from”. Which action adds carbon dioxide?",
     "Think about what carbon monoxide does once it is in the blood.",
+    "Reread “Acid rain”. Which gas does burning a fuel that contains sulfur make?",
     "More greenhouse gas absorbs more of the radiation leaving Earth. What happens to that energy next?"
   ], retry: "Methane and carbon dioxide are both named in the teaching. Which option is one of them?"},
   "potable-water": {steps: [
@@ -161,13 +164,13 @@ export const seniorHints = {
   ], retry: "Filtration removes solid particles, not microbes. Which step deals with microbes?"},
   "forces-motion": {steps: [
     "Opposite forces along one line subtract. Subtract 40 N from 40 N.",
-    "Acceleration = force ÷ mass. Divide 10 N by 5 kg.",
+    "Acceleration = ⟦force|mass⟧. Divide 10 N by 5 kg.",
     "Braking distance depends on how well the tyres grip. Which factor changes the grip?",
     "Constant velocity means no change in speed or direction. What does that say about the resultant force?"
   ], retry: "The resultant force acts against the motion. What does that do to the speed?"},
   "wave-motion": {steps: [
     "Follow the marked point on the rope. Does it travel along the rope, or move around one place?",
-    "Wave speed = frequency × wavelength. Multiply 4 Hz by 0.5 m.",
+    "Use the wave speed equation from this section. Which two values are you given?",
     "In a longitudinal wave the oscillations are parallel to the direction of travel. Which particles oscillate in sound?",
     "The marker goes up and down but stays in the same place. What does the ripple carry across the water?"
   ], retry: "Wavelength is the distance between adjacent points in the same part of the cycle."},
@@ -184,24 +187,27 @@ export const seniorHints = {
     "Each birth is independent. Earlier children do not change the chance for the next child."
   ], retry: "An Aa parent has one recessive allele. Can that allele be in a gamete?"},
   "density-and-gas-pressure": {steps: [
-    "Density = mass ÷ volume. The volumes are equal, so compare the masses.",
+    "Density = ⟦mass|volume⟧. The volumes are equal, so compare the masses.",
     "Pressure on a wall comes from particles hitting it. What are the particles doing when they hit?",
     "The bottle is rigid, so the volume stays the same. What does heating do to the particles’ speed?"
-  ], retry: "Density = mass ÷ volume. The object’s volume equals the volume of water it displaces."},
+  ], retry: "Density = ⟦mass|volume⟧. The object’s volume equals the volume of water it displaces."},
   "salts-and-reactivity": {steps: [
     "The acid gives the second part of the salt’s name. Which acid makes a sulfate?",
     "An excess of the insoluble base means some solid is left over. How do you separate a solid from a liquid?",
+    "Reread “Compare metal reactivity”. A metal can only displace copper if it is more reactive than copper. Which option is above copper in the reactivity series?",
     "A more reactive metal displaces a less reactive one from solution. Which metal has formed on the iron?"
   ], retry: "Crystals form when the solution is concentrated and then cooled. Which observation shows solid has separated?"},
   "reflex-response": {steps: [
     "Reread “Identify the parts”. Which part detects the stimulus?",
     "Motor neurones carry impulses to a muscle. Sensory neurones carry them the other way. Which direction does this question describe?",
+    "Think about where a reflex is coordinated, and whether a decision comes first.",
     "Keep the starting position the same each time. What else would make the comparison fairer?",
     "Follow the signal from detection to withdrawal. The CNS is in the middle."
   ], retry: "Which part of the arc carries out the response?"},
   "electromagnetic-spectrum": {steps: [
     "Reread “Compare what stays the same”. What do all the bands share in a vacuum?",
     "Use the order in the teaching. Which band comes after infrared?",
+    "Look at which tissue absorbs more X-rays. What reaches the detector behind it?",
     "X-rays and gamma rays are ionising. What can ionising radiation do to cells?",
     "Warm objects emit one kind of radiation that a thermal camera can detect. Which kind?"
   ], retry: "Order the bands from long to short wavelength. Which of the two is further along?"},
@@ -213,6 +219,7 @@ export const seniorHints = {
   ], retry: "Two things must be true: the feature is passed on, and it helps survival or reproduction."},
   "prevention-and-medicines": {steps: [
     "Malaria is carried by mosquitoes. Which option stops the route?",
+    "Penicillin acts on bacteria. Are measles and colds caused by bacteria or viruses?",
     "Susceptible bacteria die and resistant ones survive. What can the survivors do next?",
     "A comparison group shows what happens without the drug. What does that help you separate?",
     "A painkiller relieves symptoms. Does that show the bacteria have been killed?"
@@ -225,13 +232,14 @@ export const seniorHints = {
   ], retry: "Gamma is electromagnetic radiation, not particles. Do protons leave the nucleus?"},
   "circuit-resistance": {steps: [
     "A voltmeter measures the potential difference across a component. Is it connected in series or in parallel?",
-    "Resistance = V ÷ I. If the current rises less for the same rise in voltage, what has happened to resistance?",
+    "Resistance = ⟦V|I⟧. If the current rises less for the same rise in voltage, what has happened to resistance?",
     "Use P = VI. Multiply 6 V by 2 A.",
     "Energy = power × time. Multiply 12 W by 5 s."
   ], retry: "At constant resistance, current is proportional to voltage. What happens to the current if voltage doubles?"},
   "reproductive-hormones": {steps: [
     "Reread “Find source and target”. Which gland releases FSH and LH?",
     "FSH matures the egg. Which hormone triggers its release?",
+    "Reread “Rebuild the uterus lining”. Which hormone rebuilds it, and which maintains it?",
     "A condom is a barrier method. What does it stop from reaching the egg?",
     "Egg maturation happens first. What is the next event that did not happen?"
   ], retry: "Oestrogen rebuilds the lining. Which hormone helps maintain it?"},
@@ -248,7 +256,7 @@ export const seniorHints = {
   ], retry: "A person touching live provides a path to earth. What would the current do?"},
   "national-grid": {steps: [
     "Read what is the same in both comparisons. Which quantity is it?",
-    "Use I = P ÷ V. Divide 36 kW (36,000 W) by each potential difference.",
+    "Use I = ⟦P|V⟧. Divide 36 kW (36,000 W) by each potential difference.",
     "A step-up transformer raises the potential difference. What does that do to the current for the same power?"
   ], retry: "Heating power increases with current. Which cable carries the larger current?"},
   "solution-concentration": {steps: [
@@ -259,7 +267,7 @@ export const seniorHints = {
   "current-potential-difference": {steps: [
     "A voltmeter measures the potential difference across a component. Where does it connect?",
     "For an ohmic resistor, tripling the potential difference triples the current. Check which row does that.",
-    "Resistance = V ÷ I. Work it out for the first and last rows of the lamp. Does it stay the same?"
+    "Resistance = ⟦V|I⟧. Work it out for the first and last rows of the lamp. Does it stay the same?"
   ], retry: "An ammeter measures the current through a component. Where must it connect to do that?"},
   "dynamic-equilibrium": {steps: [
     "Read the row for minute 6. Compare the forward rate with the reverse rate.",
@@ -268,9 +276,9 @@ export const seniorHints = {
   ], retry: "Rates are equal at equilibrium. What stays unchanged for each substance?"},
   "motion-graphs": {steps: [
     "Read the vertical axis first. What is plotted, and what does a horizontal line mean for that quantity?",
-    "Acceleration = change in velocity ÷ time. Read the velocity at 0 s and at 4 s.",
+    "Acceleration = ⟦change in velocity|time⟧. Read the velocity at 0 s and at 4 s.",
     "Check the vertical axis of this graph. If it is velocity, what does a horizontal line mean?"
-  ], retry: "Speed = distance ÷ time. Divide 15 m by 3 s."},
+  ], retry: "Speed = ⟦distance|time⟧. Divide 15 m by 3 s."},
   "motor-effect": {steps: [
     "In the left-hand rule, each finger stands for one quantity. Which one does the first finger show?",
     "Convert 20 cm to metres first. Then multiply B × I × l.",
@@ -306,6 +314,11 @@ export const seniorHints = {
     "If the reactants start at different temperatures, what else could change the reading when they mix?",
     "The peak happens quickly. How could you be sure to record it?"
   ], retry: "After the lowest point the cup warms up again. How does that affect the fall you record?"},
+  "resistance-wire-length": {steps: [
+    "Resistance = potential difference ÷ current. Use the row for 40 cm.",
+    "Think about which meter goes in series and which goes across the component.",
+    "A wire that heats up changes its resistance. What would stop that happening between readings?"
+  ], retry: "Which two meters are needed, and how is each connected to the wire?"},
   "spring-evidence": {steps: [
     "Extension = length at 3 N minus the length with no load. Use the table.",
     "Your eye position changes how the pointer lines up with the scale. What is that error called?",

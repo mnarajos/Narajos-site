@@ -98,7 +98,7 @@
       <details>
         <summary>See the thin-layer chromatography setup</summary>
         <figure class="rp-diagram">
-          <img src="/assets/required-practicals/rp7-tlc.svg" width="540" height="300" loading="lazy" alt="A lid covers a chamber. A silica-coated plate touches the shallow solvent at its base. Two sample spots on the pencil baseline stay above the solvent level. An arrow shows solvent moving up the plate.">
+          <img src="/assets/required-practicals/rp7-tlc.svg" width="540" height="300" loading="lazy" alt="A lid covers a chamber. A silica-coated plate touches the shallow solvent at its base. Two sample spots on the pencil baseline stay above the solvent level. A faint wet line has started to rise up the plate but is still below the baseline. An arrow shows solvent moving up the plate.">
           <figcaption>Apparatus schematic. Each extract starts as a spot on the pencil baseline. Keeping the baseline above the solvent prevents the samples washing into the liquid. Mark the solvent front as soon as you remove the plate.</figcaption>
         </figure>
       </details>
@@ -118,7 +118,7 @@
       prompt: "Supported attempt. Find the Rf of the highest clearly separated spot in the basswood lane. Round to two decimal places.",
       answer: 0.74,
       tolerance: 0.02,
-      feedback: "The highest green spot is about 560 image units above the baseline, giving 560 ÷ 760 ≈ 0.74.",
+      feedback: "The highest green spot is about 560 image units above the baseline, giving ⟦560|760⟧ ≈ 0.74.",
       retry: "Find the centre of the uppermost well-defined spot in the left lane, then divide its distance above the baseline by the solvent distance.",
       hint: "Look for the green spot at the top of the group of three. The measuring line should pass through the middle of the spot. Both readings come from the same image scale.",
       independent: false

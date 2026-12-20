@@ -24,7 +24,7 @@
     image.src = "/assets/required-practicals/rp" + number + "-apparatus.svg";
     image.alt = alt;
     image.width = 460;
-    image.height = {1: 184, 3: 184, 4: 200, 11: 190}[number];
+    image.height = {1: 184, 3: 184, 4: 240, 11: 190}[number];
     const description = node("figcaption", "Apparatus schematic. " + caption);
     figure.append(image, description);
     host.append(figure);
@@ -147,12 +147,12 @@
       ["45 s", endpointTube(false), endpointTube(true)],
       ["60 s", endpointTube(true), endpointTube(true)]
     ]);
-    evidence.append(node("p", "At 30 °C the cross is first visible at the 60 s check. The comparative rate is 1 ÷ 60 ≈ 0.0167 s⁻¹. Under the same conditions a shorter time to the same endpoint gives a higher reciprocal time."));
+    evidence.append(node("p", "At 30 °C the cross is first visible at the 60 s check. The comparative rate is ⟦1|60⟧ ≈ 0.0167 s⁻¹. Under the same conditions a shorter time to the same endpoint gives a higher reciprocal time."));
     ui.number(evidence, {
       prompt: "Use the first visible cross to calculate the comparative rate at 40 °C in s⁻¹. Give at least two significant figures.",
       answer: 0.0222, tolerance: 0.0005, unit: "s⁻¹",
       hint: "Find the first row where the 40 °C cross is visible. Divide 1 by that time in seconds.",
-      feedback: "The first clear view at 40 °C is at 45 s, so 1 ÷ 45 ≈ 0.0222 s⁻¹. The endpoint occurred between the 30 s and 45 s checks.",
+      feedback: "The first clear view at 40 °C is at 45 s, so ⟦1|45⟧ ≈ 0.0222 s⁻¹. The endpoint occurred between the 30 s and 45 s checks.",
       retry: "Check the 40 °C column for the first visible cross, and take the reciprocal of that time."
     });
     const application = section(host, "Choose how to start a new run");
@@ -185,12 +185,12 @@
       ["0.20", "2.50", "2.60"],
       ["0.40", "2.40", "2.26"]
     ]);
-    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. Dividing by the starting mass makes changes comparable."));
+    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = ⟦2.60 − 2.50|2.50⟧ × 100 = +4.0%. Dividing by the starting mass makes changes comparable."));
     ui.number(masses, {
       prompt: "Calculate the percentage change in mass for the 0.40 mol dm⁻³ cylinder.",
       answer: -5.8, tolerance: 0.1, unit: "%", signed: true,
       hint: "Subtract initial mass from final mass, divide by initial mass, then multiply by 100. Keep the sign.",
-      feedback: "(2.26 − 2.40) ÷ 2.40 × 100 ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
+      feedback: "⟦2.26 − 2.40|2.40⟧ × 100 ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
       retry: "Use the initial mass as the denominator. A fall in mass gives a negative result."
     });
     const application = section(host, "Estimate the matching sucrose concentration");
@@ -219,8 +219,8 @@
   practicals.register(4, function (host, ui) {
     const setup = section(host, "Trace pigment from beetroot to the cuvette");
     setup.append(node("p", "Cut equal beetroot discs and rinse away pigment already released by cutting. Put each in the same volume of distilled water for the same time, using different water-bath temperatures. Betalain, the red pigment, leaves the vacuole across its membrane (the tonoplast), then crosses the cell-surface membrane."));
-    apparatus(setup, 4, "Temperature treatments at 20 and 60 degrees Celsius. The warmer tube is darker. An arrow crosses the tonoplast and the cell-surface membrane. A colorimeter shows 530 nanometres.",
-      "Remove the discs and bring the liquids to the same measurement temperature. Zero with distilled water and read absorbance at 530 nm using clean, matched cuvettes.");
+    apparatus(setup, 4, "Beetroot discs in solvent at 20 and 60 degrees Celsius. The warmer tube is darker. In a plant cell with a vacuole and a nucleus, wavy arrows show pigment moving out of the vacuole across the tonoplast, the cell-surface membrane and the cell wall. A colorimeter shows 530 nanometres.",
+      "Remove the discs and bring the liquids to the same measurement temperature. Zero with distilled water and read absorbance at 530 nm using clean, matched cuvettes. Absorbance is related to membrane permeability: the more pigment in the liquid, the higher the absorbance.");
     const comparison = section(host, "Decide which comparison is valid");
     table(comparison, "Simulated observations after 10 minutes", ["Tube", "Bath", "Disc", "Liquid and absorbance"], [
       ["A", "20 °C", "Rinsed", "Pale pink · 0.12"],

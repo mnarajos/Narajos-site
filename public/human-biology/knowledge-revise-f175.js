@@ -59,7 +59,7 @@
   S("a1-acrosome", "1.2", "core", "recognise", "f175/a1#fusion", "C:M R:M A:M S:L",
     "What does the acrosome of a sperm release?",
     [["Enzymes that digest a path through the oocyte's outer layer", ""],
-     ["Energy for the tail to move", "Mitochondria in the midpiece supply energy."],
+     ["Energy for the tail to move", "Mitochondria in the middle section of the sperm supply energy."],
      ["Progesterone to prepare the uterus", "Progesterone comes from the corpus luteum."],
      ["A second set of chromosomes", "The nucleus carries the chromosomes."]],
     "The acrosome holds enzymes that help the sperm get through the zona pellucida.", "Which part is at the tip of the head?");
@@ -226,7 +226,7 @@
   X("a4-rate", "4.2", "apply", "produce", "f175/a4#compare", "C:M R:M A:M S:M", {
     type: "number", stem: "A clinic starts 200 cycles. 160 reach embryo transfer and 48 lead to a birth. What is the birth rate per cycle started, as a percentage?",
     correct: 24, tolerance: 0, answerUnit: "%", model: "24%",
-    explain: "48 ÷ 200 × 100 = 24%. Per transfer it would be 48 ÷ 160 = 30%.",
+    explain: "⟦48|200⟧ × 100 = 24%. Per transfer it would be ⟦48|160⟧ = 30%.",
     misconception: "Dividing by 160 gives the rate per transfer, not per cycle started.",
     hintCue: "Use the number of cycles started as the denominator." });
   S("a4-eligible", "4.2", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",

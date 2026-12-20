@@ -69,7 +69,7 @@ function quadratMeanWorked() {
   return fig('Estimate a whole-field population',
     'Four randomly placed one-square-metre quadrats contain 2, 4, 5 and 5 plants. Their mean is 16 divided by 4, or 4 plants per square metre. For a 200-square-metre field, the estimate is 4 times 200, or 800 plants.',
     text(160,24,'Four 1 m² quadrats',ink,15)+sample(20,2)+sample(95,4)+sample(170,5)+sample(245,5)+
-    text(160,155,'Mean = 16 ÷ 4 = 4 / m²',blue,15)+text(160,190,'200 m² × 4 / m² = 800',teal,15),
+    text(160,155,'Mean = ⟦16|4⟧ = 4 / m²',blue,15)+text(160,190,'200 m² × 4 / m² = 800',teal,15),
     'Count each quadrat, find the mean per square metre, then multiply by the field area. The dots represent plants in the worked example.',210);
 }
 function randomCoordinates() {
@@ -147,7 +147,7 @@ export function meanGasRate() {
     'In an illustrative example, a reaction produces eight cubic centimetres of gas in four seconds. The mean rate is eight divided by four, or two cubic centimetres per second.',
     text(160,25,'Gas volume (cm³)',ink,15)+line(49,45,49,145,ink,2)+line(49,145,270,145,ink,2)+
     line(49,145,244,55,blue,3)+circle(244,55,4,rust,rust)+line(49,55,244,55,ink,1,'4 4')+line(244,55,244,145,ink,1,'4 4')+
-    text(28,60,'8',ink,15)+text(244,174,'4',ink,15)+text(160,207,'Time (s)',ink,15)+text(160,244,'8 ÷ 4 = 2 cm³/s',teal,15),
+    text(28,60,'8',ink,15)+text(244,174,'4',ink,15)+text(160,207,'Time (s)',ink,15)+text(160,244,'⟦8|4⟧ = 2 cm³/s',teal,15),
     'Read the gas volume and time, then divide. These values are an illustrative mean rate.',263);
 }
 export function resistanceFromGraph() {
@@ -155,7 +155,7 @@ export function resistanceFromGraph() {
     'On an illustrative straight-line current–potential difference graph, a point at six volts corresponds to two amperes. Resistance is potential difference divided by current: six divided by two is three ohms.',
     text(160,25,'Current (A)',ink,15)+line(50,45,50,150,ink,2)+line(50,150,270,150,ink,2)+
     line(50,150,260,45,blue,3)+line(190,80,190,150,ink,1,'4 4')+line(50,80,190,80,ink,1,'4 4')+circle(190,80,4,rust,rust)+
-    text(30,85,'2',ink,15)+text(190,178,'6',ink,15)+text(160,211,'Potential difference (V)',ink,15)+text(160,247,'R = 6 ÷ 2 = 3 Ω',teal,15),
+    text(30,85,'2',ink,15)+text(190,178,'6',ink,15)+text(160,211,'Potential difference (V)',ink,15)+text(160,247,'R = ⟦6|2⟧ = 3 Ω',teal,15),
     'Read current and potential difference at the same point, then divide potential difference by current. Values are illustrative.',266);
 }
 export function hotFilament() {
@@ -396,7 +396,7 @@ function rippleCrestIntervals() {
     'A simplified top view of a ripple tank shows five successive parallel crests. The measured distance from the first crest to the fifth is 24 centimetres, which contains four wavelengths. One wavelength is therefore 24 divided by 4, or 6 centimetres.',
     text(160,25,'24 cm',ink,16)+line(32,43,288,43,ink,2)+
     crests.map(x=>line(x,37,x,49,ink,2)+line(x,65,x,121,blue,3)).join('')+
-    text(160,153,'Five crests: four intervals',ink,15)+text(160,190,'λ = 24 ÷ 4 = 6 cm',teal,15),
+    text(160,153,'Five crests: four intervals',ink,15)+text(160,190,'λ = ⟦24|4⟧ = 6 cm',teal,15),
     'Count the gaps between crests, not the crests themselves. The parallel lines are a simplified view from above.',210);
 }
 function rippleFrequency() {
@@ -407,7 +407,7 @@ function rippleFrequency() {
     line(40,65,40,135,ink,2)+line(40,103,280,103,ink,1,'4 4')+
     '<polyline points="'+wave+'" fill="none" stroke="'+blue+'" stroke-width="2"/>'+
     line(40,135,280,135,ink,2)+line(40,130,40,140,ink,2)+line(280,130,280,140,ink,2)+
-    text(40,160,'0',ink,15)+text(280,160,'5 s',ink,15)+text(160,195,'f = 10 ÷ 5 = 2 Hz',teal,15)+
+    text(40,160,'0',ink,15)+text(280,160,'5 s',ink,15)+text(160,195,'f = ⟦10|5⟧ = 2 Hz',teal,15)+
     text(160,232,'v = 2 × 0.06 = 0.12 m/s',ink,15),
     'Follow the complete cycles at one fixed point. Convert 6 cm to 0.06 m before using wave speed = frequency × wavelength.',250);
 }
@@ -580,19 +580,30 @@ function neuron() {
       (i<4?arrow(160,93+i*64,160,109+i*64,ink,2):'')).join(''),
     'A receptor detects the hot object. Follow the arrows through the spinal cord to the muscle; signals can also reach the brain without delaying the reflex for a conscious decision.',370);
 }
+function synapseGap() {
+  const ves = (x,y) => circle(x,y,10,'#f3d9cc',rust,1.5)+circle(x-4,y-3,1.7,rust,rust,1)+circle(x+3,y-4,1.7,rust,rust,1)+circle(x,y+4,1.7,rust,rust,1);
+  const receptor = y => '<path d="M197 '+(y-9)+' H210 V'+(y+9)+' H197 Q203 '+y+' 197 '+(y-9)+' Z" fill="#fff" stroke="'+teal+'" stroke-width="2"/>';
+  const dot = (x,y) => circle(x,y,3,rust,rust,1);
+  return fig('Across a synapse',
+    'An electrical impulse reaches the swollen end of the first neurone. Vesicles in that end release neurotransmitters, which diffuse across the synapse and bind to receptors on the next neurone. This starts a new electrical impulse.',
+    '<path d="M-6 118 H62 Q80 118 84 100 Q86 84 100 84 H114 Q122 84 122 92 V196 Q122 204 114 204 H100 Q86 204 84 188 Q80 170 62 170 H-6 Z" fill="#dce9f8" stroke="'+blue+'" stroke-width="2"/>'+
+    '<path d="M208 92 Q208 84 216 84 H232 Q246 84 250 100 Q254 118 272 118 H326 V170 H272 Q254 170 250 188 Q246 204 232 204 H216 Q208 204 208 196 Z" fill="#d8eee6" stroke="'+teal+'" stroke-width="2"/>'+
+    arrow(6,144,60,144,blue,2.5)+arrow(280,144,312,144,teal,2.5)+
+    ves(98,100)+ves(112,128)+ves(98,154)+ves(112,184)+
+    photon(122,128,152,128,ink,2.5,10,1.4)+photon(122,184,152,184,ink,2.5,10,1.4)+
+    dot(160,100)+dot(176,116)+dot(190,98)+dot(168,150)+dot(184,138)+dot(158,172)+dot(190,170)+dot(176,196)+
+    receptor(104)+receptor(132)+receptor(160)+receptor(188)+
+    '<path d="M124 74 Q124 64 134 64 H150 Q163 64 165 54 Q167 64 180 64 H196 Q206 64 206 74" fill="none" stroke="'+ink+'" stroke-width="1.5"/>'+
+    text(165,34,'Synapse',ink,18)+
+    text(50,52,'Electrical',blue,18)+text(50,78,'impulse',blue,18)+
+    text(276,202,'New',teal,18)+text(276,228,'impulse',teal,18)+
+    text(4,262,'Neurotransmitters',ink,18,'start')+line(120,244,174,199,ink,1.3)+
+    text(200,262,'Receptors',ink,18,'start')+line(204,244,204,198,ink,1.3),
+    'Neurotransmitters leave the vesicles, diffuse across the synapse and bind to receptors on the next neurone. The wavy arrows show their direction.',290);
+}
 function reflexWithSynapse() {
   const group = node('div');
-  group.append(neuron(), fig('Across a synapse',
-    'An electrical impulse reaches the end of the first neurone. A chemical transmitter crosses the synaptic gap and binds to receptors on the next neurone, triggering a new electrical impulse. The circles represent transmitter molecules; arrows show the direction of the signal.',
-    text(160,25,'Transmitter crosses gap',rust,18)+
-    '<path d="M14 63 H103 Q117 63 117 77 V157 Q117 171 103 171 H14 Z" fill="#dce9f8" stroke="'+blue+'" stroke-width="2"/>'+
-    '<path d="M219 63 H306 V171 H219 Q203 171 203 157 V77 Q203 63 219 63 Z" fill="#d8eee6" stroke="'+teal+'" stroke-width="2"/>'+
-    text(65,89,'Impulse',blue,18)+arrow(28,110,101,110,blue,2)+
-    arrow(125,54,195,54,rust,2)+circle(137,105,4,rust,rust)+circle(159,120,4,rust,rust)+circle(181,105,4,rust,rust)+circle(191,145,4,rust,rust)+
-    '<path d="M203 137 l-8 8 l8 8" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
-    text(255,89,'Impulse',teal,18)+arrow(218,110,291,110,teal,2)+
-    text(160,199,'Receptor on next neurone',ink,18)+line(230,181,203,153,ink,1.5)+circle(203,153,3,'#fff',ink,1)+text(160,228,'Synaptic gap',ink,18),
-    'The circles represent transmitter molecules. The arrow above the gap shows their direction; they bind to receptors on the next neurone.',246));
+  group.append(neuron(), synapseGap());
   return group;
 }
 function emissions() {
@@ -882,6 +893,38 @@ function treatmentTesting() {
     arrow(174,85,200,85,rust,2)+person(215)+person(238)+person(261)+person(284)+text(249,151,'People',ink,13),
     'Follow the progression towards human trials. *Animal studies are used where appropriate; each stage has its own purpose.',170);
 }
+// One label = one text element; its lines sit close together (20 units at 18 px) so each label reads as a single unit.
+const labelUnit = (x, y, lines, anchor = 'start') => '<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="18" font-weight="400" text-anchor="'+anchor+'">'+
+  lines.map((t, n) => '<tspan x="'+x+'"'+(n ? ' dy="20"' : '')+'>'+t+'</tspan>').join('')+'</text>';
+function yeastFermentation() {
+  const bub=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+teal+'" stroke-width="1.5"/>';
+  return fig('Anaerobic respiration (fermentation) in yeast',
+    'A flask of yeast in glucose solution under a layer of oil, which stops oxygen reaching the yeast. Bubbles of carbon dioxide form in the yeast suspension, under the oil.',
+    '<g transform="translate(-26 0)">'+
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="#fff"/>'+
+    '<path d="M79 126 H149 L182 196 Q186 206 176 206 H52 Q42 206 46 196 Z" fill="#f1e3bf"/>'+
+    '<path d="M84 115 H144 L149 126 H79 Z" fill="#f2cf5b"/>'+
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    [[76,188],[94,182],[114,192],[136,184],[156,192],[104,196],[86,170],[146,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
+    bub(102,150,4)+bub(122,140,5)+bub(140,156,4)+bub(112,170,4)+bub(128,176,4)+'</g>'+
+    labelUnit(166,40,['Oil layer','blocks oxygen'])+line(164,50,112,120,ink,1.3)+
+    labelUnit(166,124,['Carbon dioxide'])+line(164,128,100,140,ink,1.3)+
+    labelUnit(166,186,['Yeast in','glucose'])+line(164,192,140,192,ink,1.3),
+    'Glucose → ethanol + carbon dioxide',224);
+}
+function metalDisplacement() {
+  return fig('A more reactive metal displaces a less reactive one',
+    'A zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution has a reddish-brown deposit of copper on its surface, displaced from the solution, and the solution is becoming zinc sulfate.',
+    '<path d="M20 70 V218 Q20 228 30 228 H128 Q138 228 138 218 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<path d="M23 112 H135 V218 Q135 225 128 225 H30 Q23 225 23 218 Z" fill="#bcd9f1"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="#c9cfd3"/>'+
+    '<rect x="68" y="112" width="22" height="94" fill="#b5652f"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    labelUnit(156,34,['More reactive','zinc rod'])+line(154,40,86,62,ink,1.3)+
+    labelUnit(156,94,['Copper deposit','on the surface','(displaced from','solution)'])+line(154,110,84,140,ink,1.3)+
+    labelUnit(156,198,['Copper sulfate','solution','(becoming','zinc sulfate)'])+line(154,204,120,212,ink,1.3),
+    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',268);
+}
 function respiratoryComparison() {
   return fig('Aerobic and anaerobic respiration',
     'Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. In the GCSE muscle model anaerobic respiration produces lactic acid. Yeast anaerobic respiration produces ethanol and carbon dioxide.',
@@ -1083,12 +1126,30 @@ function sulfateSalt() {
     'Match copper from copper oxide and sulfate from sulfuric acid to the name of the soluble salt.',200);
 }
 function xray() {
+  const hit = (y,x) => line(26,y,x-3,y,blue,2.5)+circle(x-3,y,4,blue,blue,1);
+  const pass = y => arrow(26,y,286,y,blue,2.5);
+  const bonePart = (stroke) => {
+    const st = stroke ? ' stroke="'+ink+'" stroke-width="4"' : '';
+    return '<polygon points="160,190 182,190 182,243 160,238" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
+      '<polygon points="160,254 182,259 182,290 160,290" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
+      '<polygon points="162,192 170,172 190,150 206,164 182,194" fill="#f7f4e8"'+st+'/>'+
+      '<circle cx="200" cy="158" r="16" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="158" cy="186" rx="10" ry="13" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="164" cy="290" rx="12" ry="12" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="180" cy="290" rx="12" ry="12" fill="#f7f4e8"'+st+'/>';
+  };
   return fig('X-rays and body tissue',
-    'X-rays passing through the body are absorbed by different amounts in different tissues. Bone absorbs more X-rays than soft tissue, so fewer X-rays reach the detector behind bone. X-rays are ionising radiation.',
-    text(66,22,'X-ray source',ink,14)+arrow(38,49,137,49,blue,2)+arrow(38,68,137,68,blue,2)+arrow(38,82,137,82,blue,2)+arrow(38,101,137,101,blue,2)+
-    '<rect x="140" y="33" width="55" height="90" rx="14" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/><rect x="157" y="43" width="18" height="70" rx="8" fill="#f7f4e8" stroke="'+ink+'" stroke-width="2"/>'+
-    arrow(196,49,250,49,blue,2)+arrow(196,68,250,68,blue,2)+arrow(196,101,250,101,blue,2)+'<rect x="257" y="33" width="15" height="90" fill="#9aaeb6"/>'+text(168,145,'Bone within tissue',ink,14)+text(264,175,'Detector',ink,13),
-    'Compare the X-rays reaching the detector where bone and soft tissue lie. This is an illustrative model, not a radiograph.',195);
+    'X-rays from a source pass through a limb that contains a bone and reach a detector. X-rays that pass through soft tissue only reach the detector. X-rays that meet the bone are absorbed by it and stop there. The bone has a break, and X-rays also pass through the gap in the bone and below the bone, so they reach the detector. X-rays are ionising radiation.',
+    '<rect x="4" y="62" width="18" height="272" fill="#cfd8dc" stroke="'+ink+'" stroke-width="1.5"/>'+
+    '<rect x="108" y="62" width="154" height="272" rx="12" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/>'+
+    bonePart(true)+bonePart(false)+
+    pass(74)+pass(102)+pass(130)+pass(248)+pass(313)+hit(158,183)+hit(194,150)+hit(230,160)+hit(266,160)+
+    '<rect x="290" y="62" width="18" height="272" fill="#9aaeb6" stroke="'+ink+'" stroke-width="1.5"/>'+
+    text(150,24,'Soft tissue',ink,18)+line(150,32,150,67,ink,1.3)+
+    text(268,24,'Detector',ink,18)+line(299,32,299,62,ink,1.3)+
+    text(4,372,'X-ray source',ink,18,'start')+line(13,352,13,334,ink,1.3)+
+    text(206,286,'Bone',ink,18,'start')+line(204,282,194,287,ink,1.3),
+    'Arrows that reach the detector are X-rays that pass through soft tissue. Rays that end in a dot are absorbed by bone. Rays through the break in the bone, and below it, reach the detector. This is an illustrative model, not a radiograph.',386);
 }
 function transmission() {
   return fig('Different infection routes',
@@ -1173,7 +1234,7 @@ function pondweedRateWorked() {
     '<path d="M48 130 V30 H130 V130" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/><path d="M50 94 H128 V130 H50 Z" fill="#dceef5"/>'+
     line(48,30,130,30,ink,1)+line(48,94,130,94,blue,2)+text(145,37,'0 cm³',ink,15,'start')+text(145,100,'8 cm³',blue,15,'start')+
     circle(245,68,25,'#edf4f2',teal)+line(245,68,245,52,teal,2)+line(245,68,256,75,teal,2)+text(245,132,'4 min',ink,15)+
-    text(160,184,'8 ÷ 4 = 2 cm³/min',ink,16),
+    text(160,184,'⟦8|4⟧ = 2 cm³/min',ink,16),
     'Read the collected gas volume and divide by the collection time. These values are the worked example, not measured results.',205);
 }
 function pondweedTemperature() {
@@ -1199,7 +1260,7 @@ function concentrationBars() {
     'The worked example gives sample A a concentration of 24 grams per cubic decimetre and sample B a concentration of 20 grams per cubic decimetre. Two bars on the same scale show that A contains more solute in each cubic decimetre of solution.',
     text(160,25,'Mass per 1 dm³',ink,15)+'<rect x="55" y="50" width="70" height="120" fill="#d9eaf4" stroke="'+blue+'" stroke-width="2"/><rect x="195" y="70" width="70" height="100" fill="#d9eee4" stroke="'+teal+'" stroke-width="2"/>'+
     text(90,117,'24 g',blue,16)+text(230,127,'20 g',teal,16)+text(90,201,'Sample A',ink,15)+text(230,201,'Sample B',ink,15),
-    'Compare equal volumes. A is 6 ÷ 0.250 = 24 g/dm³; B is 10 ÷ 0.500 = 20 g/dm³. Bar heights use the same scale.',220);
+    'Compare equal volumes. A is ⟦6|0.250⟧ = 24 g/dm³; B is ⟦10|0.500⟧ = 20 g/dm³. Bar heights use the same scale.',220);
 }
 export function gridCurrentComparison() {
   return fig('Current at the same transmitted power',
@@ -1207,7 +1268,7 @@ export function gridCurrentComparison() {
     text(160,22,'Same power: 24 kW',ink,15)+text(90,50,'12 A',blue,16)+'<rect x="58" y="60" width="64" height="120" fill="#d9eaf4" stroke="'+blue+'" stroke-width="2"/>'+
     text(230,150,'2 A',teal,16)+'<rect x="198" y="160" width="64" height="20" fill="#d9eee4" stroke="'+teal+'" stroke-width="2"/>'+
     text(90,211,'2,000 V',ink,15)+text(230,211,'12,000 V',ink,15),
-    'Use I = P ÷ V. For the same power, the higher potential difference gives a smaller current.',230);
+    'Use I = ⟦P|V⟧. For the same power, the higher potential difference gives a smaller current.',230);
 }
 export function gridHeatingComparison() {
   return fig('Heating in cables of equal resistance',
@@ -1482,7 +1543,7 @@ function dilution() {
     beaker(15,104)+circle(37,121,4,rust,rust)+circle(60,128,4,rust,rust)+circle(83,120,4,rust,rust)+
     arrow(111,85,185,85,teal,2)+text(148,46,'Add',teal,14)+text(148,74,'water',teal,14)+
     beaker(210,53)+circle(232,91,4,rust,rust)+circle(255,112,4,rust,rust)+circle(279,72,4,rust,rust)+
-    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'3 ÷ 0.250 = 12 g/dm³',blue,15),
+    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'⟦3|0.250⟧ = 12 g/dm³',blue,15),
     'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',245);
 }
 function momentum() {
@@ -1717,7 +1778,7 @@ function moleCalculation() {
   return fig('Convert mass to amount',
     'An illustrative 4.8 gram sample of magnesium has a molar mass of 24 grams per mole. Dividing 4.8 grams by 24 grams per mole gives 0.20 moles of magnesium.',
     '<rect x="30" y="42" width="92" height="72" rx="8" fill="#e2eef4" stroke="'+blue+'" stroke-width="2"/>'+text(76,72,'Mg',blue,18)+text(76,98,'4.8 g',ink,16)+
-    arrow(129,78,164,78,rust,2)+text(238,45,'Molar mass',ink,14)+text(238,76,'24 g/mol',blue,15)+text(238,106,'4.8 ÷ 24',ink,15)+text(238,139,'= 0.20 mol',teal,16),
+    arrow(129,78,164,78,rust,2)+text(238,45,'Molar mass',ink,14)+text(238,76,'24 g/mol',blue,15)+text(238,106,'⟦4.8|24⟧',ink,15)+text(238,139,'= 0.20 mol',teal,16),
     'Divide mass by molar mass before using the balanced equation ratio. The values are a worked example.',160);
 }
 function molesAndRatio(){return grouped(moleCalculation,molarRatio,oxygenRequirement);}
@@ -1817,12 +1878,16 @@ function infraredCamera() {
 }
 function ionisingRadiation() {
   return fig('Ionising electromagnetic radiation',
-    'An X-ray or gamma photon can transfer energy to an atom and remove an electron. The atom becomes a positive ion. Such ionisation can damage living cells.',
-    '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(68,70,98,70,blue,2)+
-    circle(130,70,31,'#e8efef',ink)+text(130,76,'Atom',ink,14)+arrow(165,70,195,70,rust,2)+
-    circle(225,70,25,'#e8efef',ink)+text(225,76,'+',ink,18)+arrow(251,57,271,48,blue,1.5)+circle(279,46,5,'#c9def1',blue)+text(279,29,'e⁻',blue,16)+
-    text(12,25,'X-ray / gamma',blue,14,'start')+text(225,125,'Positive ion',rust,15),
-    'Follow the radiation to the atom and the electron removed. This ionisation model is not to scale.',145);
+    'An ionising photon, such as an X-ray or gamma ray, hits an atom and knocks an electron off it. A dashed circle shows where the electron was. The atom has lost an electron, so it becomes a positive ion.',
+    photon(118,44,177,95,blue,5,18,2.5)+
+    '<circle cx="160" cy="150" r="52" fill="#eef3f3" stroke="'+ink+'" stroke-width="1.5"/>'+
+    circle(160,150,9,rust,rust,1.5)+circle(123,187,5,'#c9def1',blue,1.5)+circle(210,163,5,'#c9def1',blue,1.5)+
+    '<circle cx="190" cy="107" r="6" fill="none" stroke="'+ink+'" stroke-width="1.3" stroke-dasharray="2 2"/>'+
+    arrow(199,111,246,101,ink,1.5)+circle(256,99,5,'#c9def1',blue,1.5)+
+    text(62,20,'Ionising',blue,18)+text(62,46,'radiation',blue,18)+
+    text(252,52,'Electron',ink,18)+text(252,78,'knocked off',ink,18)+
+    text(160,238,'Atom becomes',ink,18)+text(160,264,'a positive ion',ink,18),
+    'Follow the radiation to the atom and the electron it knocks off. The atom is left as a positive ion. This model is not to scale.',278);
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
 function clinicalTrials() {
@@ -1855,7 +1920,7 @@ function rfDistance() {
     '<rect x="51" y="20" width="216" height="158" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/>'+line(61,40,257,40,teal,2,'5 4')+line(61,160,257,160,ink,2)+circle(102,130,8,'#e5bf9c',rust)+
     line(147,130,147,160,blue,2)+line(140,130,154,130,blue,2)+line(140,160,154,160,blue,2)+text(158,151,'2 cm',blue,15,'start')+
     line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(208,104,'8 cm',rust,15,'end')+
-    text(160,205,'Rf = 2 ÷ 8 = 0.25',ink,16),
+    text(160,205,'Rf = ⟦2|8⟧ = 0.25',ink,16),
     'Both distances start at the baseline. Divide the spot distance by the solvent-front distance. The values are illustrative.',225);
 }
 function rfWorked() {
@@ -1864,7 +1929,7 @@ function rfWorked() {
     '<rect x="51" y="20" width="216" height="158" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/>'+line(61,40,257,40,teal,2,'5 4')+line(61,160,257,160,ink,2)+circle(102,100,8,'#e5bf9c',rust)+
     line(147,100,147,160,blue,2)+line(140,100,154,100,blue,2)+line(140,160,154,160,blue,2)+text(158,137,'4 cm',blue,15,'start')+
     line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(208,104,'8 cm',rust,15,'end')+
-    text(160,205,'Rf = 4 ÷ 8 = 0.50',ink,16),
+    text(160,205,'Rf = ⟦4|8⟧ = 0.50',ink,16),
     'Measure both distances from the baseline. Divide the distance to the spot centre by the solvent-front distance.',225);
 }
 function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),rfWorked);}
@@ -1932,10 +1997,16 @@ export const gcseHigherVisuals = {
 // The other figures stay above in this file, for the routes that still use them.
 export const gcseLearnSingleFigures = {
   'chromatography': {0: () => grouped(paperPhases)},
-  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(resistanceSelection), 2: () => grouped(clinicalTrials)},
+  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(antibioticTargets), 2: () => grouped(resistanceSelection), 3: () => grouped(clinicalTrials)},
   'electromagnet-switch': {0: () => grouped(coilWithCurrent), 1: () => grouped(reverseCoil), 2: () => grouped(ironCore)},
   'inheritance-cross': {2: () => grouped(naturalSelection)},
-  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)}
+  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)},
+  'reaction-rate': {1: () => grouped(energyDistribution), 2: () => grouped(activationBarrier), 3: () => grouped(dynamicEquilibrium)},
+  'reflex-response': {1: () => grouped(neuron), 2: () => grouped(synapseGap), 3: () => grouped(reflexMeasure)},
+  'reproductive-hormones': {1: () => grouped(ovulationAndLining), 2: () => grouped(ovulationAndLining), 3: () => grouped(contraception)},
+  'electromagnetic-spectrum': {0: () => grouped(electromagneticWaves), 1: () => grouped(emSpectrum), 2: () => grouped(xray), 3: () => grouped(ionisingRadiation)},
+  'greenhouse': {2: () => grouped(pollutants), 3: () => grouped(pollutants)},
+  'crude-oil': {2: () => grouped(alkene), 3: () => grouped(bromineTest)}
 };
 export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
@@ -1948,7 +2019,7 @@ export const moreGcseStepVisuals = {
   'reaction-rate': {1:collisionsAndEnergy,2:dynamicEquilibrium},
   'salt-electrolysis': {2:brine},
   'reflex-response': {0:neuron,1:reflexWithSynapse,2:reflexMeasure},
-  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration},
+  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration,2:yeastFermentation},
   'vaccine-memory': {0:gcseStepVisuals['vaccine-memory'][0],1:vaccineMemory,2:antibioticTargets},
   'selection-and-variation': {0:selectionAndInheritance,1:selectionAndInheritance,2:() => grouped(selectiveBreeding,naturalSelection,predationAndInheritance,
     () => photo('peppered-moth-morphs', 'Light and dark peppered moths', 'On pale, unpolluted bark the light moth is camouflaged and the dark one is easy for a bird to spot. Where bark is darkened by soot, the advantage is reversed.'))},
@@ -1962,12 +2033,14 @@ export const moreGcseStepVisuals = {
   'crude-oil': {0:methaneStructure,2:() => grouped(alkene,bromineTest)},
   'greenhouse': {0:greenhouse,1:emissionsSources,2:pollutants},
   'potable-water': {0:waterForDrinking,1:() => grouped(filtration,waterRoutes,
-    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
+    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'The flat rectangles in the middle distance are filter beds. Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
   'electromagnet-switch': {0:wireAndCoil,1:currentMagnitudeAndDirection,2:ironCoreEffects},
-  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
+  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals,2:metalDisplacement},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
   'prevention-and-medicines': {0:() => grouped(transmissionAndPrevention,
-    () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:antibioticsAndSelection,2:testingAndTrials},
+    () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:() => grouped(antibioticsAndSelection,
+      () => photo('antibiotic-capsules-dispensing-label', 'An antibiotic, dispensed for a course', 'These capsules contain an antibiotic. The label says to take them until the course is finished, unless told to stop. Antibiotics act on bacteria, not viruses.'),
+      () => photo('painkiller-suspension-box', 'A painkiller for children', 'This medicine contains paracetamol, a painkiller. It relieves symptoms such as pain, but it does not kill pathogens.')),2:testingAndTrials},
   'radiation-types': {0:emissions,1:() => grouped(shieldingAndIonisation,
     () => photo('alpha-cloud-chamber', 'Alpha tracks in a cloud chamber', 'Each bright streak marks the path of an alpha particle. The tracks are short and thick because alpha is strongly ionising and is stopped quickly.'),
     () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:alphaDecay},

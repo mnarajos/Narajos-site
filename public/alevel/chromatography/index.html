@@ -10,7 +10,8 @@
 <meta property="og:title" content="Chromatography of leaf pigments – Narajos Keystone"><meta property="og:description" content="Explore chromatography of leaf pigments with guided practical questions."><meta property="og:url" content="https://narajos.com/alevel/chromatography/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chromatography of leaf pigments – Narajos Keystone"><meta name="twitter:description" content="Explore chromatography of leaf pigments with guided practical questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -184,6 +185,7 @@ textarea:disabled{opacity:.85}
 :root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
 /* RP7 chromatography */
 .c-paper{fill:#fbfaf5;stroke:var(--ink);stroke-width:1}.c-wet{fill:#9cc7e4}.c-solv{fill:#cfe6f5;opacity:.9}.c-water{fill:#cfe6f5}.c-pool{fill:#9cc49a;opacity:.9}
+.apply-plate .f-sm{font-size:17px}
 .c-pencil{stroke:#5a5f66;stroke-width:1.6;fill:none}.c-ink{stroke:#2f3fb0;stroke-width:2;fill:none}.c-inkrun{stroke:rgba(110,60,170,.55);stroke-width:4;fill:none}
 .c-front{stroke:#3a78b5;stroke-width:1.6;fill:none;stroke-dasharray:3 2}.c-outline{fill:none;stroke:#5a5f66;stroke-width:1.1}.c-guide{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:4 3}
 .c-pin{fill:#c9ccd1;stroke:var(--ink);stroke-width:.8}.c-plate{fill:#f4f6f8;stroke:var(--ink);stroke-width:1}
@@ -548,13 +550,24 @@ function pairCard(x,L){let svg;
 function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;cApply((b.dataset.load==="A"?P.a:P.b).s);setPanel("chr");});
 /* fresh diagrams */
-function plate(spots,F,opt){const sc=2.2,y0=240,Y=d=>y0-d*sc;let g=`<rect class="c-plate" x="60" y="${Y(96)}" width="90" height="${sc*106}" rx="2"/>`;
- g+=`<line class="c-pencil" x1="60" y1="${Y(0)}" x2="150" y2="${Y(0)}"/><line class="c-pencil" x1="60" y1="${Y(F)}" x2="150" y2="${Y(F)}"/>`;
- for(const[d,c]of spots)g+=`<ellipse cx="105" cy="${Y(d)}" rx="13" ry="5" fill="rgb(${c})"/>`;
- g+=labSVG([...spots.map(([d,c,l])=>({y:Y(d),t:l})),{y:Y(F),t:"solvent front"},{y:Y(0),t:"starting line"}],15,151,166,0);
- for(let mm=0;mm<=90;mm+=10)g+=`<line class="f-thin" x1="42" y1="${Y(mm)}" x2="56" y2="${Y(mm)}"/><text class="f-sm" x="38" y="${Y(mm)+4}" text-anchor="end">${mm}</text>`;
- for(let mm=0;mm<=90;mm+=2)g+=`<line class="f-thin" x1="${mm%10?50:42}" y1="${Y(mm)}" x2="56" y2="${Y(mm)}"/>`;
-  return`<svg viewBox="0 0 340 260" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;}
+function plate(spots,F,opt){const sc=2.4,y0=260,Y=d=>y0-d*sc;let g=`<rect class="c-plate" x="60" y="${Y(96)}" width="90" height="${sc*106}" rx="2"/>`;
+ g+=`<line class="c-pencil" x1="60" y1="${y0}" x2="150" y2="${y0}"/><line class="c-pencil" x1="60" y1="${Y(F)}" x2="150" y2="${Y(F)}"/>`;
+ for(const[d,c]of spots)g+=`<ellipse cx="105" cy="${Y(d)}" rx="13" ry="5" fill="rgb(${c})" stroke="#535861" stroke-width="1"/>`;
+ // The origin and a spot can share a height. Point to separate features and fan the labels out.
+ const labels=[{y:Y(F),ly:Y(F)-13,x:147,t:"solvent front"}];
+ for(const[d,,t]of spots){
+  const y=Y(d),ly=Math.max(d===0?y-12:y,labels[labels.length-1].ly+24);
+  labels.push({y,ly,x:119,t});
+ }
+ labels.push({y:y0,ly:Math.max(y0+12,labels[labels.length-1].ly+24),x:147,t:"starting line"});
+ for(const {y,ly,x,t}of labels)g+=`<line x1="${x}" y1="${y}" x2="173" y2="${ly}" stroke="#767676" stroke-width="1.5"/><text class="f-sm" x="179" y="${ly+5}">${t}</text>`;
+ g+=`<text class="f-sm" x="39" y="${Y(90)-21}" text-anchor="end">mm</text>`;
+ for(let mm=0;mm<=90;mm+=2){
+  const major=mm%10===0,y=Y(mm);
+  g+=`<line class="f-thin" x1="${major?42:50}" y1="${y}" x2="56" y2="${y}"/>`;
+  if(major)g+=`<text class="f-sm" x="38" y="${y+5}" text-anchor="end">${mm}</text>`;
+ }
+ return`<svg class="apply-plate" viewBox="0 0 340 302" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;}
 const DIAG={
  tlc:()=>plate([[75,PIG.car.c,"spot 1"],[44,PIG.cha.c,"spot 2"],[34,PIG.chb.c,"spot 3"],[22,PIG.xan.c,"spot 4"]],80,{aria:"A thin-layer chromatography plate with a ruler. Solvent front at 80 mm; spots at 75, 44, 34 and 22 mm."}),
  unknown:()=>plate([[80,PIG.car.c,"spot P"],[55,PIG.cha.c,"spot Q"],[38,PIG.chb.c,"spot R"],[0,PIG.red.c,"spot S"]],84,{aria:"A paper chromatogram with a ruler. Solvent front at 84 mm; spots at 80, 55, 38 and 0 mm."}),
@@ -743,7 +756,7 @@ const SECTIONS=[
   "<b>Loading.</b> A leaf disc, cut with a cork borer away from the veins, is crushed onto the centre of the starting line with a glass rod, leaving a small, dark stain.",
   "<b>Running.</b> The paper is pinned to the bung and lowered in, so the solvent is <b>below</b> the starting line. The tube is not moved. The solvent soaks up the paper and carries the pigments with it.",
   "<b>Finishing.</b> When the solvent has almost reached the top, the paper is removed and the solvent front is marked in pencil straight away. When it is dry, each spot is outlined in pencil before it fades.",
-  "<b>The reading.</b> Rf = distance from the starting line to the centre of a spot ÷ distance from the starting line to the solvent front. For example, a spot 58 mm up with the front at 90 mm: Rf = 58 ÷ 90 = 0.64. Rf has no units."],
+  "<b>The reading.</b> Rf = distance from the starting line to the centre of a spot ÷ distance from the starting line to the solvent front. For example, a spot 58 mm up with the front at 90 mm: Rf = ⟦58|90⟧ = 0.64. Rf has no units."],
   text:"Work in a well-ventilated room with eye protection: both solvents are highly flammable."},
  {id:"l2",type:"predict",m:"chr",need:N({}),filt:r=>good(r)&&spotD(r,"car")!=null,title:"Predict, then observe",skill:"Predict which pigment travels furthest and explain it by solubility and attraction to the paper",hint:"How do solubility in the solvent and attraction to the paper affect how long a pigment travels?",
   q:"Predict: which pigment will travel furthest up the paper?",
@@ -769,12 +782,12 @@ const SECTIONS=[
   help:"Distance = from the starting line (zero on the ruler) to the middle of the spot.",why:r=>`The centre of the chlorophyll a spot is ${spotD(r,"cha")} mm from the starting line.`},
  {id:"l6",type:"num",m:"chr",need:N({}),filt:goodFull,title:"Calculate Rf",skill:"Calculate an Rf from recorded distances",hint:"Which distance is compared with the solvent-front distance, and where should both measurements begin?",missing:"You need a standard chromatogram run to near the top, with the front marked and the spots outlined.",
   q:r=>`Calculate the Rf of chlorophyll a on your chromatogram. Give your answer to 2 decimal places.`,unit:"(no units)",tol:.021,
-  ans:r=>r2(spotD(r,"cha")/r.front),errs:r=>{const d=spotD(r,"cha"),F=r.front;return[[F/d,"That is front ÷ spot. Rf = distance moved by the spot ÷ distance moved by the solvent, so the ideal range is 0 ≤ Rf ≤ 1."],[(d+20)/(F+20),"You measured both distances from the bottom of the paper. Measure from the starting line."],[d/(F+20),"You measured the front from the bottom of the paper. Measure from the starting line."]];},
-  help:"Rf = spot distance ÷ front distance, both measured from the starting line.",why:r=>`Rf = ${spotD(r,"cha")} ÷ ${r.front} = ${(spotD(r,"cha")/r.front).toFixed(2)}. The published value for this solvent is 0.65.`},
+  ans:r=>r2(spotD(r,"cha")/r.front),errs:r=>{const d=spotD(r,"cha"),F=r.front;return[[F/d,"That is front ÷ spot. Rf = ⟦distance moved by the spot|distance moved by the solvent⟧, so the ideal range is 0 ≤ Rf ≤ 1."],[(d+20)/(F+20),"You measured both distances from the bottom of the paper. Measure from the starting line."],[d/(F+20),"You measured the front from the bottom of the paper. Measure from the starting line."]];},
+  help:"Rf = ⟦spot distance|front distance⟧, both measured from the starting line.",why:r=>`Rf = ⟦${spotD(r,"cha")}|${r.front}⟧ = ${(spotD(r,"cha")/r.front).toFixed(2)}. The published value for this solvent is 0.65.`},
  {id:"l7",type:"num",m:"chr",need:N({}),filt:goodFull,noGuides:true,title:"Rf without the guides",skill:"Calculate an Rf from a measured chromatogram",hint:"Which distance is compared with the solvent-front distance, and where should both measurements begin?",missing:"You need a standard chromatogram run to near the top, with the front marked and the spots outlined.",
   q:r=>"Measuring guides are off. Use the ruler to find the Rf of chlorophyll b (yellow-green). Give your answer to 2 decimal places.",unit:"(no units)",tol:.03,
   ans:r=>r2(spotD(r,"chb")/r.front),errs:r=>{const d=spotD(r,"chb"),F=r.front;return[[F/d,"Divide the spot distance by the front distance, not the other way round."],[d/(F+20),"Measure the front from the starting line, not from the bottom of the paper."],[(d+20)/(F+20),"Measure both distances from the starting line."]];},
-  help:"Zero the ruler on the starting line. Read the centre of the yellow-green spot and the front, then divide.",why:r=>`Rf = ${spotD(r,"chb")} ÷ ${r.front} = ${(spotD(r,"chb")/r.front).toFixed(2)} (published value 0.45).`},
+  help:"Zero the ruler on the starting line. Read the centre of the yellow-green spot and the front, then divide.",why:r=>`Rf = ⟦${spotD(r,"chb")}|${r.front}⟧ = ${(spotD(r,"chb")/r.front).toFixed(2)} (published value 0.45).`},
  {id:"l8",type:"predict",m:"chr",need:N({}),filt:r=>r.front!=null&&r.front>0&&r.front<56&&spotD(r,"car")!=null,title:"Stop it early",skill:"Explain why Rf is approximately constant in the ideal model",hint:"How are both distances affected by stopping early, and what happens when they are compared as a ratio?",
   q:"Run the standard set-up again, but remove the paper when the front is only about 40 to 50 mm up. Predict the Rf of carotene compared with your full run.",
   out:[K("About the same"),O("Smaller","The spot has moved less far, but so has the solvent."),O("Larger","Neither distance has grown.")],
@@ -837,7 +850,7 @@ const SECTIONS=[
 
 {phase:"Compare",name:"Paired examples",model:"chr",help:true,intro:"Two chromatograms side by side. Find the difference that matters, then explain what it means.",tasks:[
  {id:"k1",type:"mcq",panel:{pair:"length"},title:"Short run and full run",skill:"Compare chromatograms of different lengths using Rf",
-  help:"Work out chlorophyll a's Rf on both: distance ÷ front.",
+  help:"Work out chlorophyll a's Rf on both: ⟦distance|front⟧.",
   v:[{q:"Compare A and B. Which statement is correct?",opts:[K("The Rf is similar; the longer run separates these spots."),O("The Rf is higher in B because its spot travelled further.","It moved further, but so did the solvent. Calculate both Rf values."),O("A is more accurate because its spots overlap more closely.","What happens when neighbouring spots are less well separated?"),O("The leaves contain different pigments because distances differ.","Same leaf, same solvent. The difference is the length of the run.")]},
    {q:"A student only has time for a run to 45 mm. What can they still do reliably?",opts:[K("Calculate Rf for separated spots; overlapping ones are uncertain."),O("Reject every value because short runs always give incorrect Rf for all pigments.","Rf is a ratio, so short runs give the same Rf for separate spots."),O("Measure each overlapping spot as if its centre were distinct.","The overlapping spots have no distinct individual centres, so their distances cannot be measured reliably."),O("Double all measured distances and treat them as a new run.","With equal Rf, a 90 mm front gives twice the spot distance of a 45 mm front in this model. Doubling a measurement is not a new observation and cannot resolve overlapping spots; elapsed times do not simply double.")]}],
   why:"Same Rf, different separation: longer runs separate pigments with close Rf values."},
@@ -858,7 +871,7 @@ const SECTIONS=[
   extra:'<p class="note"><span class="badge">Beyond the spec</span> The red pigment is water-soluble, so it would move in water, where the photosynthetic pigments would not. Try water as the solvent in the model.</p>'},
  {id:"k5",type:"num",panel:{pair:"measure"},title:"Centre or edge?",skill:"Calculate Rf using the centre of a spot",hint:"Which spot measurement gives a consistent position, and what must it be compared with?",
   help:"Rf uses the distance to the centre of each spot. Edges depend on how big the spot is.",
-  v:[{q:"Using the correct measurement, calculate the Rf of xanthophyll. Give your answer to 2 decimal places.",ans:()=>.71,errs:()=>[[.74,"That uses student A's measurement to the top edge. Use the centre."],[1.41,"Divide the spot distance by the front distance, not the other way round."]],why:()=>"Student B is right: Rf = 64 ÷ 90 = 0.71, matching the published value. Measuring to the edge gives 0.74, which is too high and depends on how big the spot is."}],
+  v:[{q:"Using the correct measurement, calculate the Rf of xanthophyll. Give your answer to 2 decimal places.",ans:()=>.71,errs:()=>[[.74,"That uses student A's measurement to the top edge. Use the centre."],[1.41,"Divide the spot distance by the front distance, not the other way round."]],why:()=>"Student B is right: Rf = ⟦64|90⟧ = 0.71, matching the published value. Measuring to the edge gives 0.74, which is too high and depends on how big the spot is."}],
   unit:"(no units)",tol:.006},
  {id:"k6",type:"write",title:"Explaining differences in Rf",skill:"Suggest reasons why measured Rf values differ from published values and from each other",hint:"Which measurements and experimental conditions could vary, and how could repeats help?",
   q:"Your Rf for chlorophyll a was 0.62, a classmate's was 0.68, and the published value for this solvent is 0.65. Suggest reasons for the differences.",
@@ -870,9 +883,9 @@ const SECTIONS=[
 
 {phase:"Apply",name:"Unfamiliar chromatograms",model:"chr",help:false,intro:"New diagrams with less support. Use the information given; measure carefully, to the centre of each spot.",tasks:[
  {id:"a1",type:"num",panel:{diag:"tlc"},noGuides:true,title:"A thin-layer plate",skill:"Calculate Rf on a thin-layer plate",hint:"Which two distances start at the same line, and which belongs in the denominator?",
-  v:[{q:"Calculate the Rf of spot 2. Give your answer to 2 decimal places.",ans:()=>.55,errs:()=>[[1.82,"Divide the spot distance by the front distance."],[.59,"Measure from the starting line, not from the bottom of the plate."]],why:()=>"Rf = 44 ÷ 80 = 0.55. The reference value supports chlorophyll a as a possible identification."},
-   {q:"Fresh question: calculate the Rf of spot 4, to 2 decimal places.",ans:()=>.28,errs:()=>[[3.64,"Divide the spot distance by the front distance."]],why:()=>"Rf = 22 ÷ 80 = 0.28. The reference value supports xanthophyll as a possible identification."}],
-  unit:"(no units)",tol:.006,help:"Rf = spot distance ÷ front distance, both from the starting line. Then find the matching value in the table for this plate."},
+  v:[{q:"Calculate the Rf of spot 2. Give your answer to 2 decimal places.",ans:()=>.55,errs:()=>[[1.82,"Divide the spot distance by the front distance."],[.59,"Measure from the starting line, not from the bottom of the plate."]],why:()=>"Rf = ⟦44|80⟧ = 0.55. The reference value supports chlorophyll a as a possible identification."},
+   {q:"Fresh question: calculate the Rf of spot 4, to 2 decimal places.",ans:()=>.28,errs:()=>[[3.64,"Divide the spot distance by the front distance."]],why:()=>"Rf = ⟦22|80⟧ = 0.28. The reference value supports xanthophyll as a possible identification."}],
+  unit:"(no units)",tol:.006,help:"Rf = ⟦spot distance|front distance⟧, both from the starting line. Then find the matching value in the table for this plate."},
  {id:"a2",type:"mcq",panel:{diag:"tlc"},title:"A different order",skill:"Explain why pigment order and Rf depend on the chromatography system",hint:"How could changing the solvent or stationary surface affect the pigments’ relative movement?",
   help:"Rf reflects solubility in the solvent and attraction to the stationary phase. Change either and the values can change.",
   v:[{q:"On this plate, xanthophyll (Rf 0.28) is below the chlorophylls, but on paper with the reference mixture it is above them (0.71). Why?",opts:[K("The solvent and stationary phase change the partitioning."),O("The plate changes each pigment into a completely different molecule.","They are the same pigments. What has changed?"),O("One result must be wrong because Rf cannot change.","Both can be correct for their own systems."),O("The pigment breaks down whenever it meets silica.","Nothing here suggests breakdown.")]}],
@@ -883,8 +896,8 @@ const SECTIONS=[
   opts:[{t:"The starting line is drawn in ink",ok:true,fb:"Ink dyes dissolve and run with the pigments."},{t:"The solvent is above the starting line",ok:true,fb:"The pigments will dissolve into the solvent in the tube."},{t:"There is no bung on the tube",ok:true,fb:"Solvent evaporates, so the front rises slowly and unevenly."},{t:"The front was marked after the paper dried",ok:true,fb:"By then the solvent has evaporated, so the front position is a guess."},{t:"The paper is 12 cm long",ok:false,fb:"That is a sensible length."},{t:"A leaf disc was crushed onto the line",ok:false,fb:"That is the AQA method."}],
   why:"Four errors: each would spoil the Rf values in a different way."},
  {id:"a4",type:"num",panel:{diag:"unknown"},noGuides:true,title:"An exam-style chromatogram",skill:"Calculate Rf from a given chromatogram",hint:"Which two distances start at the same line, and which belongs in the denominator?",unit:"(no units)",tol:.006,
-  v:[{q:"Calculate the Rf of spot R, to 2 decimal places.",ans:()=>.45,errs:()=>[[2.21,"Divide the spot distance by the front distance."],[.48,"Measure from the starting line, not from the bottom of the paper."]],why:()=>"Rf = 38 ÷ 84 = 0.45. The reference value supports chlorophyll b as a possible identification."},
-   {q:"Fresh question: calculate the Rf of spot Q, to 2 decimal places.",ans:()=>.65,errs:()=>[[1.53,"Divide the spot distance by the front distance."]],why:()=>"Rf = 55 ÷ 84 = 0.65. The reference value supports chlorophyll a as a possible identification."}],
+  v:[{q:"Calculate the Rf of spot R, to 2 decimal places.",ans:()=>.45,errs:()=>[[2.21,"Divide the spot distance by the front distance."],[.48,"Measure from the starting line, not from the bottom of the paper."]],why:()=>"Rf = ⟦38|84⟧ = 0.45. The reference value supports chlorophyll b as a possible identification."},
+   {q:"Fresh question: calculate the Rf of spot Q, to 2 decimal places.",ans:()=>.65,errs:()=>[[1.53,"Divide the spot distance by the front distance."]],why:()=>"Rf = ⟦55|84⟧ = 0.65. The reference value supports chlorophyll a as a possible identification."}],
   help:"Read the spot and the front from the ruler, starting from zero at the starting line."},
  {id:"a5",type:"mcq",panel:{diag:"unknown"},title:"A spot that did not move",skill:"Interpret a spot with an Rf of zero",hint:"What factors determine how often a pigment travels with the solvent rather than remaining on the paper?",
   help:"Consider both solubility in the mobile phase and attraction to the stationary phase.",
@@ -953,7 +966,7 @@ $("#method-choice").addEventListener("change",e=>{if(!["ready","done"].includes(
 $("#legacy-work").addEventListener("toggle",()=>{if(legacyOpen()){taskShown=null;$("#csetup").open=true;$("#csetup details").open=true;}else setPanel("chr");$("#ptabs").hidden=!legacyOpen();$("#journey").hidden=legacyOpen();cUpdate();});
 $("#journey").addEventListener("change",e=>{if(e.target.name==="prediction"){J.pred=e.target.value;save();}if(e.target.id==="spot-choice"){J.spot=e.target.value;J.answer="";J.feedback="";J.correct=false;J.review=false;renderJourney();save();}});
 $("#journey").addEventListener("input",e=>{if(e.target.id==="rf-answer"){J.answer=e.target.value;J.correct=false;J.review=false;$("#cnew").hidden=true;save();}});
-$("#journey").addEventListener("click",e=>{const action=e.target.dataset.journey;if(action==="check-rf"){const run=cRuns.at(-1),spot=run?.spots.find(o=>o.p===J.spot&&o.visible&&!o.overlap),v=parseNum(J.answer);if(!spot||!run.front){J.feedback="A marked front and a resolved spot are needed to calculate Rf.";}else if(!Number.isFinite(v)){J.feedback="Enter a number for Rf.";}else if(Math.abs(v-spot.d/run.front)<=.015){J.correct=true;$("#cnew").hidden=false;J.feedback=`Correct: ${spot.d} ÷ ${run.front} = ${(spot.d/run.front).toFixed(2)}. Rf has no units.`;}else J.feedback="Check that both distances start at the pencil line, and divide the spot distance by the front distance.";renderJourney();$("#rf-feedback").focus();say(J.feedback);save();}if(action==="interpret"){J.review=true;renderJourney();save();}});
+$("#journey").addEventListener("click",e=>{const action=e.target.dataset.journey;if(action==="check-rf"){const run=cRuns.at(-1),spot=run?.spots.find(o=>o.p===J.spot&&o.visible&&!o.overlap),v=parseNum(J.answer);if(!spot||!run.front){J.feedback="A marked front and a resolved spot are needed to calculate Rf.";}else if(!Number.isFinite(v)){J.feedback="Enter a number for Rf.";}else if(Math.abs(v-spot.d/run.front)<=.015){J.correct=true;$("#cnew").hidden=false;J.feedback=`Correct: ⟦${spot.d}|${run.front}⟧ = ${(spot.d/run.front).toFixed(2)}. Rf has no units.`;}else J.feedback="Check that both distances start at the pencil line, and divide the spot distance by the front distance.";renderJourney();$("#rf-feedback").focus();say(J.feedback);save();}if(action==="interpret"){J.review=true;renderJourney();save();}});
 $("#journey").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="rf-answer"){e.preventDefault();$("[data-journey=check-rf]").click();}});
 function renderJourney(){if(!cr)return;const el=$("#journey"),st=cr.status;if(legacyOpen()){el.hidden=true;return;}el.hidden=false;const name=J.scenario||"standard";let h="";
  if(st==="ready"){h=`<div class="task"><h2>Prepare and predict</h2><p>A leaf sample on a pencil line 20 mm from the bottom; ${esc(cshort(cr.s))}. The solvent starts ${cr.s.level==="above"?"above":"below"} the line.</p><fieldset class="q"><legend>${scenarioQuestions[name]||scenarioQuestions.standard}</legend><label class="opt"><input type="radio" name="prediction" value="yes" ${J.pred==="yes"?"checked":""}><span>Yes</span></label><label class="opt"><input type="radio" name="prediction" value="no" ${J.pred==="no"?"checked":""}><span>No</span></label></fieldset><p id="journey-message" class="msg" role="status"></p></div>`;}

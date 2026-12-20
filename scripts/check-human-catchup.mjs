@@ -124,7 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      assert((await model.locator(".hb-model-steps li").first().innerText()).includes(lesson.model[0]), key);
+      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
         assert(await model.locator(".hb-model-steps li").nth(1).isVisible(), key);
@@ -737,7 +739,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/2.2.3/1", "Spirometry measures volumes and flow; peak flow measures maximal expiratory flow; FeNO can indicate airway inflammation in an appropriate clinical context.", ["f171-expired-volume-time.svg", "peak-flow-method.svg", "f170-feno-measurement.svg"]],
       ["f170/1.1.5/2", "Punnett squares model allele transmission. Most mitochondrial DNA is maternally inherited; mitochondrial replacement can reduce transmission of some mtDNA disorders.", ["punnett-cross.svg", "f170-mitochondrial-donation.svg"]],
       ["f170/2.2.1/1", "The gastrointestinal system digests and absorbs; the renal/excretory system removes wastes and regulates water and ions.", ["digestion.svg", "f170-nephron-overview.svg"]],
-      ["f170/1.1.2/3", "Magnification = image size ÷ actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume.", ["f170-print-magnification.svg", "f170-fractionation-spins.svg", "cell-counting-chamber.svg"]],
+      ["f170/1.1.2/3", "Magnification = image size actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume.", ["f170-print-magnification.svg", "f170-fractionation-spins.svg", "cell-counting-chamber.svg"]],
       ["f170/3.2.2/1", "The hypothalamus regulates aspects of homeostasis and influences the pituitary; the medulla contains centres important in cardiovascular and respiratory control.", ["hypothalamus-pituitary.svg", "f170-medulla-control.svg"]],
       ["f170/1.2.2/2", "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets.", ["connective-tissue-comparison.svg", "blood-components.svg"]],
       ["f170/2.1.3/1", "Atherosclerotic plaques narrow arteries and may restrict blood supply. COPD can reduce effective ventilation and gas exchange.", ["artery-plaque-comparison.svg", "airway-narrowing.svg"]],
@@ -1116,7 +1118,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.5.meiosis");
-    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologues"});
+    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologous chromosomes"});
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-first-division.svg"]').count(), 1);
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-orientation.svg"]').count(), 1);
     assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f170-meiosis-orientation.svg"]').count(), 0);

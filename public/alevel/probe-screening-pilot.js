@@ -68,9 +68,9 @@
       intro:'<p>In a simulated validation set, an independent method establishes that 40 samples contain the target. The probe test gives a signal for 36 of them. Other samples are tested too.</p>',
       prompt:'What percentage of the 40 known target-containing samples gave a signal? Enter a number.',kind:'number',answer:90,tolerance:0.05,unitLabel:'%',
       hints:['Divide the detected target-containing samples by all samples independently known to contain the target, then multiply by 100.'],
-      correct:'36 ÷ 40 × 100 = 90%. This describes detection among the target-containing samples in this validation set.',
+      correct:'⟦36|40⟧ × 100 = 90%. This describes detection among the target-containing samples in this validation set.',
       retry:'Use 40, the number independently known to contain the target, as the denominator.',
-      model:'36 ÷ 40 × 100 = 90%. The other four target-containing samples were not detected in this set.',next:'challenge-counsel'
+      model:'⟦36|40⟧ × 100 = 90%. The other four target-containing samples were not detected in this set.',next:'challenge-counsel'
     },
     'challenge-design': {
       route:'challenge',title:'Making a probe',
@@ -111,8 +111,8 @@
       intro:'<p>In a separate simulated study, an independent comparison classifies 200 samples for variant P. The probe test gives a signal for 18 of the 20 samples known to contain P, and for 9 of the 180 known not to contain P. Assume the controls worked.</p>',
       prompt:'Calculate the percentage of probe-positive results that came from samples known to contain P. Explain one limit on applying that percentage to a different population.',kind:'written',
       hints:['Count all positive probe results before calculating the proportion; consider whether the other population has the same proportion with P.'],
-      criteria:'Add 18 true-positive and 9 false-positive results to obtain 27 positives; calculate 18 ÷ 27 × 100 ≈ 66.7%; explain that a different prevalence or test conditions can change the proportion among positive results. Do not treat the result as a diagnosis.',
-      model:'There are 18 + 9 = 27 positive results. Of these, 18 came from samples known to contain P: 18 ÷ 27 × 100 ≈ 66.7%. The proportion may differ if the frequency of P or assay performance differs in another population; a signal alone is not a diagnosis.',next:null
+      criteria:'Add 18 true-positive and 9 false-positive results to obtain 27 positives; calculate ⟦18|27⟧ × 100 ≈ 66.7%; explain that a different prevalence or test conditions can change the proportion among positive results. Do not treat the result as a diagnosis.',
+      model:'There are 18 + 9 = 27 positive results. Of these, 18 came from samples known to contain P: ⟦18|27⟧ × 100 ≈ 66.7%. The proportion may differ if the frequency of P or assay performance differs in another population; a signal alone is not a diagnosis.',next:null
     }
   };
   const previousTask = {'learn-signal':'learn-binding','learn-control':'learn-signal','learn-interpret':'learn-control','challenge-method':'challenge-controls','challenge-design':'challenge-method','challenge-rate':'challenge-design','challenge-counsel':'challenge-rate','challenge-personal':'challenge-counsel','challenge-negative-screen':'challenge-personal','challenge-evidence':'challenge-rate'};

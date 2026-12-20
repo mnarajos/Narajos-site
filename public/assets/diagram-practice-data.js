@@ -35,14 +35,14 @@ export const topics = {
   airway: {
     group: "Human Biology F170", title: "The lining of an airway",
     cue: "Look at the surface facing the air. Follow the trapped particles towards the throat.",
-    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections, a cup-shaped cell, a layer above the cells and dots in that layer."]],
+    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections on each cell, a layer above the cells and dots in that layer."]],
     parts: {
       A: part(118, 113, "Layer containing small dots", "Mucus", "Traps particles carried in inhaled air."),
       B: part(260, 139, "Hair-like projections on the cell surface", "Cilia", "Beat to move the mucus towards the throat."),
-      C: part(349, 191, "Cup-shaped cell between cells with projections", "Goblet cell", "Secretes mucus into the airway.")
+      C: part(512, 185, "Cell that carries the hair-like projections", "Ciliated epithelial cell", "Lines the airway. Its cilia beat to move the mucus.")
     },
     questions: [
-      label(["A", "B", "C"], "The goblet cell makes the mucus. The cilia move it."),
+      label(["A", "B", "C"], "The ciliated cell lines the airway. Its cilia move the mucus."),
       point("Which structure provides the movement that carries trapped dust towards the throat?", "B", "Cilia beat. Dust is carried in the mucus they move."),
       order("Put the steps in order from inhaling dusty air to clearing the dust.", ["Air containing dust enters the airway", "Dust sticks to the mucus", "Cilia move the mucus towards the throat"], "Dust sticks to mucus before the mucus is moved."),
       choose("A tissue section shows thin, flat cells and no cilia. Which job does this structure suit best?", ["Moving mucus towards the throat", "Providing a short diffusion distance", "Contracting to change airway diameter"], 1, "Thin, flat cells provide a short diffusion distance. This suits gas exchange at an alveolus."),
@@ -159,7 +159,7 @@ export const topics = {
       label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
       point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
-      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
+      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. ⟦3.0|0.30⟧ = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])
     ]
   },
@@ -197,15 +197,16 @@ export const topics = {
   },
   phloem: {
     group: "A-level Biology", title: "The mass flow hypothesis",
-    cue: "Follow sucrose into the sieve tube at the source. Compare movement of water near the source and near the sink.",
-    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube. The side arrows show loading, unloading and the net movement of water between the tubes.", "Two adjacent tubes run from source to sink. Water moves from the blue tube into the green tube at the source and back near the sink."]],
-    parts: { A: part(208, 179, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
-      B: part(382, 178, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
-      C: part(377, 239, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
-      D: part(488, 276, "Tissue receiving sucrose", "Sink", "Uses or stores sucrose, keeping it moving out of the tube.") },
+    cue: "Follow sucrose into the sieve tube at the source, noting the cell that helps to load it. Compare movement of water near the source and near the sink.",
+    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube, with a companion cell beside it at the source and another at the sink. Blue wavy arrows show water moving by osmosis. Orange arrows show sucrose moving from the source through a companion cell into the sieve tube, down the tube, and out through a companion cell to the sink.", "Two adjacent tubes run from source to sink, with a small cell with a nucleus beside the green tube at the source and another at the sink. Blue wavy arrows show water moving from the blue tube into the green tube at the source and back near the sink. Orange arrows show sucrose loaded through the upper small cell, moving down the green tube and leaving through the lower small cell to the sink."]],
+    parts: { A: part(85, 185, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
+      B: part(245, 185, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
+      C: part(270, 230, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
+      D: part(326, 122, "Small cell with a nucleus between the green column and the source", "Companion cell", "Helps load sucrose into the sieve tube at the source.") },
     questions: [
       label(["A", "B", "C", "D"], "Follow the direction of sucrose movement and find the route water takes between the vessels."),
       point("Which structure lets sap pass from one sieve tube element to the next?", "C", "Pores through the sieve plate connect neighbouring sieve tube elements."),
+      choose("What does the companion cell do at the source?", ["It helps to load sucrose into the sieve tube by active transport", "It lets water leave the sieve tube by osmosis", "It lets sap pass from one sieve tube element to the next"], 0, "Companion cells use energy from ATP to help move sucrose into the sieve tube, which lowers its water potential.", [null, "Which cell has a nucleus and is beside the sieve tube? What does it supply to the sieve tube?", "Which structure has the pores that connect neighbouring sieve tube elements?"]),
       order("Put these events near the source in order.", ["Sucrose is loaded into the sieve tube", "Water potential in the sieve tube decreases", "Water enters the sieve tube by osmosis", "Hydrostatic pressure at the source increases"], "The change in water potential precedes water entry and the rise in hydrostatic pressure."),
       choose("A leaf becomes a net exporter while a growing root uses the sugars. What drives flow along this sieve tube?", ["A hydrostatic pressure difference between source and sink", "A difference in light intensity acting directly on the sap", "Water actively pumped from one sieve element to the next"], 0, "The pressure gradient drives bulk movement along the tube.", [null, "What kind of difference can drive fluid along a tube?", "What drives bulk movement along the sieve tube?"]),
       choose("A leaf takes up labelled carbon dioxide. Labelled sugars are later detected below that leaf. Which conclusion fits the evidence?", ["Sugar produced in the leaf can move to another part of the plant", "The observation by itself establishes what drives mass flow", "Only water moved away from the leaf"], 0, "Labelled sugar traces transport. The observation alone cannot identify the force driving the transport.", [null, "What was observed, and was a driving force measured?", "Which labelled substance was detected below the leaf?"]),

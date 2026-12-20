@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const { server, base } = await servePublic();
 const options = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium')
@@ -15,12 +16,12 @@ try {
       let html = await response.text();
       const marker = 'if(window.name==="kstest")window.__k=';
       assert(html.includes(marker));
-      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.traps2;startLesson('a2',c);L.queue=[c.qs[14],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
+      html = html.replace(marker, `window.__mixedMemoryAudit=()=>{const c=DATA.a2.byId.humoral;startLesson('a2',c);L.queue=[c.qs.filter(q=>/immune memory/.test(q.q))[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q;};` + marker);
       await route.fulfill({ response, body: html });
     });
     await page.addInitScript(() => window.name = 'kstest');
     await page.clock.install();
-    await page.goto(`${base}/alevel/#lesson-a2-traps2`);
+    await page.goto(`${base}/alevel/#lesson-a2-humoral`);
     const question = await page.evaluate(() => window.__mixedMemoryAudit());
     assert.equal(question.teaching, '#immunity-humoral?route=learn&task=learn-memory');
     for (const step of [0, 1]) {
@@ -63,14 +64,14 @@ try {
       await page.locator('#act').press('Enter');
       console.log(JSON.stringify({ width, step, viaRecap, responseAndHintsRetained: true }));
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     if (!viaRecap && await page.locator('.q-reteach').isVisible()) {
       const feedback = await page.locator('#fb').innerText();
       await page.locator('.q-reteach').press('Enter');
       await page.locator('#immunity-pilot #osm-task-heading').waitFor();
       await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
-      await page.locator('#fb.good').waitFor();
+      await waitForGood(page,30000);
       assert.equal(await page.locator('#fb').innerText(), feedback);
       console.log(JSON.stringify({ width, checkedFeedbackRetained: true }));
     }

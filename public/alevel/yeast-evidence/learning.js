@@ -32,7 +32,7 @@
       kind: 'written',
       hints: ['If the endpoint occurred later, what happens to the reciprocal when its time exceeds 10 minutes?'],
       criteria: 'Record that the endpoint was not reached by 10 minutes. If reached later, the time exceeds 10 minutes and the reciprocal is below 0.10 min⁻¹. This is an upper bound, below every recorded higher-glucose index (0.20 to 0.333… min⁻¹). An exact index cannot be assigned from these data.',
-      model: 'Blue was still present at 10 minutes. If it clears later, dividing 1 by a time greater than 10 gives an index below 0.10 min⁻¹. The smallest higher-glucose index is 1 ÷ 5 = 0.20 min⁻¹. The comparison therefore supports slower dye reduction in this lower-glucose tube, even though we cannot give it an exact index.',
+      model: 'Blue was still present at 10 minutes. If it clears later, dividing 1 by a time greater than 10 gives an index below 0.10 min⁻¹. The smallest higher-glucose index is ⟦1|5⟧ = 0.20 min⁻¹. The comparison therefore supports slower dye reduction in this lower-glucose tube, even though we cannot give it an exact index.',
       next: 'challenge-conclusion'
     },
     'challenge-conclusion': {

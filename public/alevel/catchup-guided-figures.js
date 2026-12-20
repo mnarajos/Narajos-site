@@ -275,7 +275,7 @@
    h: 292,
    title: "The magnification triangle",
    alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
-   caption: "Cover the one you want: M = I ÷ A, A = I ÷ M, I = A × M.",
+   caption: "Cover the one you want: M = I ÷ A, A = ⟦I|M⟧, I = A × M.",
    art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
   },
   "micro/1": {
@@ -364,7 +364,7 @@
   "idiv/1": {
    title: "How to set out the working",
    alt: "",
-   caption: "A different sample. N = 4 + 2 + 1 = 7, so N(N − 1) = 7 × 6 = 42. Then d = 42 ÷ 14 = 3.",
+   caption: "A different sample. N = 4 + 2 + 1 = 7, so N(N − 1) = 7 × 6 = 42. Then d = ⟦42|14⟧ = 3.",
    html: numTable("Working for a sample of three species", ["Species", "n", "n − 1", "n(n − 1)"], [["A", 4, 3, 12], ["B", 2, 1, 2], ["C", 1, 0, 0]], ["Total", "N = 7", "", "Σn(n − 1) = 14"])
   },
   "dil/0": {
@@ -477,7 +477,7 @@
    h: 198,
    title: "Who shows the recessive phenotype?",
    alt: "Three boxes. AA has the dominant phenotype and frequency p squared. Aa has the dominant phenotype and frequency 2pq. aa has the recessive phenotype and frequency q squared. 9% of the population show the recessive phenotype.",
-   caption: "Change 9% to a decimal: 9 ÷ 100 = 0.09. A frequency of 1 is 100%, so 0.09 is 9%.",
+   caption: "Change 9% to a decimal: ⟦9|100⟧ = 0.09. A frequency of 1 is 100%, so 0.09 is 9%.",
    art: `<text x="150" y="18" text-anchor="middle" font-size="14">Phenotype shown by each genotype</text><rect x="6" y="28" width="90" height="98" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="51" y="54" text-anchor="middle" font-weight="700">AA</text><text x="51" y="84" text-anchor="middle">dominant</text><text x="51" y="113" text-anchor="middle"><tspan class="hwc-p2">p²</tspan></text><rect x="105" y="28" width="90" height="98" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="54" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="84" text-anchor="middle">dominant</text><text x="150" y="113" text-anchor="middle"><tspan class="hwc-pq">2pq</tspan></text><rect x="204" y="28" width="90" height="98" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="249" y="54" text-anchor="middle" font-weight="700">aa</text><text x="249" y="84" text-anchor="middle">recessive</text><text x="249" y="113" text-anchor="middle"><tspan class="hwc-q2">q²</tspan></text><text x="150" y="156" text-anchor="middle">9% show the recessive phenotype</text><text x="150" y="184" text-anchor="middle" font-weight="700">Which term equals 0.09?</text>`
   },
   "hardy/8": {
@@ -559,7 +559,7 @@
   const n = parseInt(root.querySelector("select").value, 10), aa = st.q * st.q;
   let rec = 0; for (let i = 0; i < n; i++) if (Math.random() < aa) rec++;
   const q2 = rec / n, qe = Math.sqrt(q2);
-  box.innerHTML = `<p>Sample of <strong>${n}</strong>: <strong>${rec}</strong> show the recessive phenotype.</p><p><span class="hwc-q2">q²</span> = ${rec} ÷ ${n} = ${f(q2, 3)}, so <span class="hwc-q">q</span> = √${f(q2, 3)} = <strong>${f(qe)}</strong>.</p>`;
+  box.innerHTML = `<p>Sample of <strong>${n}</strong>: <strong>${rec}</strong> show the recessive phenotype.</p><p><span class="hwc-q2">q²</span> = ⟦${rec}|${n}⟧ = ${f(q2, 3)}, so <span class="hwc-q">q</span> = √${f(q2, 3)} = <strong>${f(qe)}</strong>.</p>`;
   root.querySelector(".hw-sample-log").insertAdjacentHTML("beforeend", `<li>${n} individuals: q ≈ ${f(qe)}</li>`);
  }
  document.addEventListener("input", e => { const r = e.target.closest?.("[data-hw-live]"); if (r) live(r); });

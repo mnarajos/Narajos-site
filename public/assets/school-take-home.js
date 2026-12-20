@@ -53,22 +53,25 @@ export const schoolTakeHome = {
  "reaction-rate": [
   "Rate is the amount of reactant used or product made per unit time; a steeper curve means a faster rate, and the final volume shows how much product was made overall.",
   "Higher concentration means more frequent collisions, and higher temperature means more frequent collisions and a greater proportion of collisions with enough energy.",
+  "A catalyst speeds up a reaction without being used up, by providing a different pathway with a lower activation energy.",
   "In a reversible reaction in a closed system at equilibrium, the forward and reverse reactions have equal rates."
  ],
  "crude-oil": [
   "Hydrocarbons contain carbon and hydrogen only; crude oil is a mixture of hydrocarbons, many of which are alkanes.",
   "In fractional distillation the bottom of the column is hotter: larger molecules with higher boiling points condense lower down and shorter molecules rise higher.",
-  "Cracking breaks long hydrocarbons into shorter alkanes and alkenes; alkenes turn bromine water from orange to colourless."
+  "Cracking breaks long hydrocarbons into shorter alkanes and alkenes.",
+  "Alkenes turn bromine water from orange to colourless; alkanes do not change its colour."
  ],
  "chromatography": [
   "In paper chromatography the solvent is the mobile phase and the paper is the stationary phase; substances move different distances because they distribute differently between the phases.",
-  "Rf = distance moved by the spot ÷ distance moved by the solvent front, both measured from the baseline (to the centre of the spot).",
+  "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧, both measured from the baseline (to the centre of the spot).",
   "Gas tests: carbon dioxide turns limewater cloudy, oxygen relights a glowing splint, and hydrogen gives a squeaky pop with a lit splint."
  ],
  "greenhouse": [
   "The warmed Earth's surface emits infrared radiation, and greenhouse gases such as carbon dioxide and methane absorb some of it and re-emit it in different directions.",
   "Burning fossil fuels adds carbon dioxide, and livestock farming can add methane.",
-  "Incomplete combustion can make carbon monoxide; sulfur dioxide and nitrogen oxides can contribute to acid rain."
+  "Incomplete combustion can make carbon monoxide, a toxic gas that binds to haemoglobin and reduces the blood’s ability to carry oxygen.",
+  "Sulfur dioxide and nitrogen oxides can dissolve in water in the air and contribute to acid rain."
  ],
  "potable-water": [
   "Potable water is safe to drink: it has acceptably low levels of harmful substances and microbes, but it is not pure water.",
@@ -82,7 +85,7 @@ export const schoolTakeHome = {
  ],
  "wave-motion": [
   "A wave transfers energy; a marked point on the rope oscillates around its position as the wave passes, and the point itself does not travel along the rope.",
-  "Wavelength is the distance between adjacent points in the same part of the cycle; frequency is the number of cycles per second.",
+  "Wavelength is the distance between adjacent points in the same part of the cycle; frequency is the number of cycles per second; wave speed = frequency × wavelength.",
   "In a longitudinal wave the oscillations are parallel to the direction of travel; sound in air is longitudinal."
  ],
  "electromagnet-switch": [
@@ -91,17 +94,18 @@ export const schoolTakeHome = {
   "A soft iron core strengthens the field while current flows, and it mostly loses its magnetisation when the current is switched off."
  ],
  "inheritance-cross": [
-  "Alleles are different versions of a gene; the genotype shows which alleles are present and the phenotype is the observable characteristic.",
+  "Alleles are different versions of a gene; the genotype shows which alleles are present and the phenotype is the observable characteristic; two different alleles make a heterozygous genotype and two identical alleles make a homozygous genotype.",
   "For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa, so the recessive phenotype appears in one of the four boxes.",
   "Where a heritable trait helps organisms survive and reproduce, they pass on the alleles for it, so that trait becomes more common over generations."
  ],
  "respiration-exercise": [
   "Aerobic respiration: glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
   "Breathing rate rises with exercise, so the lungs take in more oxygen and remove more carbon dioxide.",
-  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid; yeast respire anaerobically too, but their products differ."
+  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid.",
+  "Anaerobic respiration in yeast cells is called fermentation: glucose → ethanol + carbon dioxide. It is used to make bread and alcoholic drinks."
  ],
  "density-and-gas-pressure": [
-  "Density = mass ÷ volume, so equal volumes of different substances can have different masses.",
+  "Density = ⟦mass|volume⟧, so equal volumes of different substances can have different masses.",
   "At fixed volume, heating a gas increases the average speed of its particles.",
   "Faster particles hit the container walls more often and transfer more momentum per collision, so the pressure rises."
  ],
@@ -112,13 +116,15 @@ export const schoolTakeHome = {
  ],
  "reflex-response": [
   "A reflex is a rapid automatic response: stimulus → receptor → neurones carrying impulses through the CNS → effector (such as a muscle) → response.",
-  "At a synapse, a chemical carries the signal across a small gap; a withdrawal reflex can be coordinated in the spinal cord without a conscious decision.",
+  "A sensory neurone carries impulses to the central nervous system, a relay neurone passes them on inside it, and a motor neurone carries them to an effector.",
+  "A withdrawal reflex is automatic and rapid and can be coordinated in the spinal cord without a conscious decision; at a synapse, a chemical (a neurotransmitter) carries the signal across a small gap.",
   "In the ruler-drop test, a longer distance fallen means a longer reaction time, if the starting set-up is the same."
  ],
  "electromagnetic-spectrum": [
   "All electromagnetic waves are transverse and travel at the same speed in a vacuum.",
   "From long to short wavelength: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma.",
-  "Infrared cameras detect radiation emitted by warm surfaces; X-rays pass through soft tissue more easily than bone; X-rays and gamma rays are ionising."
+  "Infrared cameras detect radiation emitted by warm surfaces; X-rays pass through soft tissue more easily than bone, so bone absorbs more and shows up on the image.",
+  "X-rays and gamma rays are ionising: they can remove electrons from atoms, so exposure is limited."
  ],
  "selection-and-variation": [
   "Individuals have different inherited features; if birds spot one colour less often, individuals with that colour are more likely to survive and reproduce.",
@@ -127,7 +133,8 @@ export const schoolTakeHome = {
  ],
  "prevention-and-medicines": [
   "Match prevention to how the pathogen spreads: malaria (a protist) is carried by mosquitoes, salmonella bacteria spread through contaminated food, and measles spreads in droplets.",
-  "Painkillers relieve symptoms; antibiotics act against susceptible bacteria, and their use selects for resistant bacteria.",
+  "Antibiotics kill bacteria but cannot kill viruses; painkillers relieve symptoms but do not kill pathogens.",
+  "Antibiotic use selects for resistant bacteria: the non-resistant bacteria are killed, and the resistant ones survive and reproduce.",
   "Potential medicines are first tested in cells, tissues and animals where appropriate; clinical trials then check safety and dose before larger comparisons of effectiveness, often using controls."
  ],
  "radiation-types": [
@@ -136,13 +143,14 @@ export const schoolTakeHome = {
   "In alpha decay the nucleus loses two protons and two neutrons, so its mass number falls by 4 and its atomic number by 2."
  ],
  "circuit-resistance": [
-  "Resistance = potential difference ÷ current; connect the ammeter in series with the component and the voltmeter in parallel across it.",
+  "Resistance = ⟦potential difference|current⟧; connect the ammeter in series with the component and the voltmeter in parallel across it.",
   "As the current through a filament increases, the filament warms and its resistance rises, so the same increase in potential difference gives a smaller increase in current.",
   "Power is energy transferred each second, P = VI; power × time gives the energy transferred."
  ],
  "reproductive-hormones": [
   "Endocrine glands release hormones into the blood and they act on target tissues; FSH and LH are released by the pituitary gland.",
-  "FSH helps a follicle and its egg mature; LH triggers release of the egg (ovulation); oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+  "FSH helps a follicle and its egg mature; LH triggers release of the egg (ovulation).",
+  "Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
   "Hormonal contraceptives can prevent ovulation; a condom is a barrier that helps prevent sperm reaching the egg."
  ],
  "carbon-cycling": [
@@ -161,14 +169,14 @@ export const schoolTakeHome = {
   "Step-up transformers raise the potential difference for transmission and step-down transformers lower it again for use."
  ],
  "solution-concentration": [
-  "Mass concentration = mass of dissolved substance ÷ volume of the solution.",
+  "Mass concentration = ⟦mass of dissolved substance|volume of the solution⟧.",
   "In g/dm³ the mass is in grams and the volume is in dm³; 1 dm³ = 1,000 cm³, so convert cm³ to dm³ first.",
   "Rearrange to find the mass in a given volume: mass = concentration × volume."
  ],
  "current-potential-difference": [
   "Measure the current through a component with an ammeter in series, and the potential difference across it with a voltmeter in parallel.",
   "Take several pairs of readings, then plot the graph and describe the pattern.",
-  "Resistance = potential difference ÷ current for each pair of readings."
+  "Resistance = ⟦potential difference|current for each pair of readings⟧."
  ],
  "dynamic-equilibrium": [
   "In a closed system at dynamic equilibrium, the forward and reverse reactions continue at equal rates.",
@@ -190,6 +198,11 @@ export const schoolTakeHome = {
   "A buffer sets the pH, and a water bath keeps the temperature constant.",
   "Keep the volumes and concentrations of amylase and starch the same, and change only the pH."
  ],
+ "resistance-wire-length": [
+  "Connect the ammeter in series with the wire and the voltmeter in parallel with the wire.",
+  "Resistance = potential difference ÷ current. Doubling the length of the wire doubles its resistance, so resistance is directly proportional to length.",
+  "Keep the temperature constant by using a low current and opening the switch between readings."
+ ],
  "ruler-drop": [
   "A ruler falls further during a longer reaction time.",
   "Repeat the catch under consistent conditions, with the same start position and the same person dropping the ruler, and calculate a mean.",
@@ -208,7 +221,7 @@ export const schoolTakeHome = {
  "reacting-masses": [
   "Use the balanced equation to compare the amounts of substances in moles.",
   "The limiting reactant is the reactant that runs out first, so it sets the maximum amount of product.",
-  "Convert masses to moles with moles = mass ÷ relative formula mass."
+  "Convert masses to moles with moles = ⟦mass|relative formula mass⟧."
  ],
  "temperature-evidence": [
   "Measure the temperature change of the mixture as energy is transferred between the reaction and the surroundings.",
@@ -276,7 +289,7 @@ export const schoolTakeHome = {
   "Examples of stores are kinetic, gravitational potential, chemical, thermal and elastic potential."
  ],
  "energy-transfer": [
-  "Power is the energy transferred per second, measured in watts: power = energy ÷ time.",
+  "Power is the energy transferred per second, measured in watts: power = ⟦energy|time⟧.",
   "Efficiency is the fraction of the input energy that is transferred usefully.",
   "Efficiency can never be more than 1 (100%), because some energy always spreads to the surroundings."
  ],

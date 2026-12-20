@@ -19,7 +19,7 @@ export const gcseLearnTextB1 = {
  "b1-micro": {
   idea: "A microscope makes a small object look bigger, so you can see structures that your eyes cannot see alone.",
   parts: [
-   ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail."],
+   ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail. The photo below was taken through a light microscope. It shows stained cells, and a round, darker nucleus can be seen in each one."],
    ["Magnification and resolution", "Magnification is how many times bigger the image is than the real object. Resolution (resolving power) is the smallest distance between two points that you can still see as two separate points. A higher resolution gives a sharper, more detailed image."],
    ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."]
   ],
@@ -33,14 +33,14 @@ export const gcseLearnTextB1 = {
  "b1-micro2": {
   idea: "You can work out the real size of a cell from its image by using the magnification equation.",
   parts: [
-   ["The equation", "magnification = size of image ÷ size of real object. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
+   ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = image size ÷ magnification = 30 000 ÷ 600 = 50 µm."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
   take: [
-   "magnification = size of image ÷ size of real object, and you can rearrange it to find either of the other two quantities.",
+   "magnification = ⟦size of image|size of real object⟧, and you can rearrange it to find either of the other two quantities.",
    "Convert the units first: 1 mm = 1000 µm.",
    "Use standard form to compare very small sizes by their powers of ten."
   ]
@@ -63,7 +63,7 @@ export const gcseLearnTextB1 = {
   idea: "Differentiation is the process by which a cell changes to become specialised for its job.",
   parts: [
    ["What happens", "As an organism develops, cells differentiate. The cell gains the sub-cellular structures it needs for its job, such as the contractile fibres in a muscle cell. This changes the cell so that it is adapted to its function."],
-   ["Animals and plants differ", "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell."],
+   ["Animals and plants differ", "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."],
    ["Why it matters", "Differentiation makes tissues and organs possible. Cells of the same type group together as a tissue, and tissues work together as an organ."]
   ],
   watch: "Specialised cells in most animals usually cannot change into another type. Plant cells can keep differentiating through life.",
@@ -118,13 +118,13 @@ export const gcseLearnTextB1 = {
  "b1-sav": {
   idea: "Larger organisms need exchange surfaces and transport systems, because their surface area to volume ratio is small.",
   parts: [
-   ["Calculating the ratio", "Surface area to volume ratio = surface area ÷ volume. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller."],
+   ["Calculating the ratio", "Surface area to volume ratio = ⟦surface area|volume⟧. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller."],
    ["Why it matters", "A single-celled organism has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
    ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
   ],
   watch: "A bigger object has a bigger surface area, but its volume grows faster, so the ratio falls.",
   take: [
-   "Surface area to volume ratio = surface area ÷ volume, and the ratio gets smaller as an organism gets larger.",
+   "Surface area to volume ratio = ⟦surface area|volume⟧, and the ratio gets smaller as an organism gets larger.",
    "A small organism can exchange substances across its surface. A large organism cannot, so it needs exchange surfaces and a transport system.",
    "A larger exchange surface area makes diffusion faster."
   ]
@@ -133,13 +133,13 @@ export const gcseLearnTextB1 = {
   idea: "You can find the concentration inside plant tissue by measuring the percentage change in mass in solutions of different concentrations.",
   parts: [
    ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again. The photo below shows a piece of potato being weighed."],
-   ["The calculation", "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
+   ["The calculation", "Percentage change in mass = ⟦final mass − starting mass|starting mass⟧ × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
    ["Reading the graph", "Plot the percentage change against the concentration of the solution. The line crosses zero where there is no change in mass. At that concentration, the solution has the same concentration as the inside of the potato cells, so there is no net movement of water."],
    ["Keeping it fair", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]
   ],
   watch: "Use the percentage change, not the plain change in mass, because the pieces may not start with exactly the same mass.",
   take: [
-   "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100.",
+   "Percentage change in mass = ⟦final mass − starting mass|starting mass⟧ × 100.",
    "Where the graph crosses zero, the solution and the plant cells have the same concentration, so there is no net movement of water.",
    "Keep the size of the pieces, the volume of solution, the time and the temperature the same."
   ]

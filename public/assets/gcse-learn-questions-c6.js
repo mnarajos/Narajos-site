@@ -1,16 +1,16 @@
 // Questions for the written GCSE Learn lessons, C6 Rates and equilibrium, C7 Organic chemistry and C8 Chemical analysis. See gcse-learn-questions.js for the format.
 export const gcseLearnQuestionsC6 = {
  "c6-rate": {
-  prior: ["What does the rate of a reaction tell you?", "How fast reactants are used up or products are made", "The rate shows how quickly the amount of a reactant or product changes.",
-   ["How much energy the reaction releases", "That is the energy change, not the rate."],
-   ["How many products the reaction makes in total", "The total amount of product is the yield, not the rate."],
-   ["Whether the reaction is reversible", "Reversibility is a different feature of a reaction."]],
+  prior: ["Magnesium reacts with hydrochloric acid in an open flask on a balance, and the mass goes down. Why?", "A gas escapes from the flask", "The reaction makes hydrogen gas, which escapes from the open flask, so the mass on the balance goes down.",
+   ["The acid is neutralised", "Neutralised acid would still be in the flask. The mass goes down because a gas escapes."],
+   ["The magnesium atoms are destroyed", "Atoms are never destroyed in a chemical reaction. They rearrange to make new substances."],
+   ["Some water evaporates away", "A little water might evaporate, but that does not explain the mass change. The reaction makes a gas, which escapes."]],
   parts: [
    ["Which is the correct equation for the mean rate of reaction?", "Quantity of product formed ÷ time taken", "The mean rate is the quantity of reactant used, or of product formed, divided by the time taken.",
     ["Time taken ÷ quantity of product formed", "This is upside down."],
     ["Quantity of product formed × time taken", "You divide by the time. You do not multiply."],
     ["Quantity of product formed + time taken", "A rate is a quantity divided by a time."]],
-   ["60 cm³ of gas is collected in 30 seconds. What is the mean rate?", "2 cm³/s", "Mean rate = 60 ÷ 30 = 2 cm³/s.",
+   ["60 cm³ of gas is collected in 30 seconds. What is the mean rate?", "2 cm³/s", "Mean rate = ⟦60|30⟧ = 2 cm³/s.",
     ["0.5 cm³/s", "You divided the time by the volume. Divide the volume by the time."],
     ["90 cm³/s", "You added the two numbers. You must divide."],
     ["1800 cm³/s", "You multiplied the two numbers. You must divide."]],
@@ -23,10 +23,10 @@ export const gcseLearnQuestionsC6 = {
     ["Divide the total amount by the total time", "That gives the mean rate for the whole reaction."],
     ["Measure the length of the curve", "The length of the curve does not give a rate."]]
   ],
-  apply: ["A reaction makes 0.30 mol of product in 12 seconds. What is the mean rate?", "0.025 mol/s", "Mean rate = 0.30 ÷ 12 = 0.025 mol/s.",
+  apply: ["A reaction makes 0.30 mol of product in 12 seconds. What is the mean rate?", "0.025 mol/s", "Mean rate = ⟦0.30|12⟧ = 0.025 mol/s.",
    ["0.4 mol/s", "You divided the time by the moles. Divide the moles by the time."],
    ["3.6 mol/s", "You multiplied the two numbers. You must divide."],
-   ["0.25 mol/s", "The decimal point is in the wrong place. 0.30 ÷ 12 = 0.025."]]
+   ["0.25 mol/s", "The decimal point is in the wrong place. ⟦0.30|12⟧ = 0.025."]]
  },
  "c6-factors": {
   prior: ["Which of these is a variable that you keep the same in a fair test?", "A control variable", "A control variable is kept the same so that only one thing changes.",
@@ -53,10 +53,10 @@ export const gcseLearnQuestionsC6 = {
    ["Add that the catalyst changes the products", "A catalyst does not change the products."]]
  },
  "c6-collision": {
-  prior: ["Which of these does a reaction need before it can happen?", "Particles that collide", "Particles must collide for a reaction to happen.",
-   ["Particles that are all the same", "Reacting particles are usually different."],
-   ["Particles that are very large", "The size of the particles is not the main requirement."],
-   ["Particles that stay still", "Particles are always moving."]],
+  prior: ["What happens to the speed of particles when a substance is heated?", "They move faster", "Heating gives the particles more kinetic energy, so they move faster.",
+   ["They move slower", "Heating gives the particles more energy, so they move faster, not slower."],
+   ["Their speed stays the same", "Particles gain kinetic energy when they are heated, so their speed changes."],
+   ["They collide less often", "Faster particles collide more often, not less often."]],
   parts: [
    ["What is a successful collision?", "A collision with at least the activation energy", "A collision is successful when the particles have enough energy to react.",
     ["Any collision between two particles", "Many collisions do not have enough energy to react."],
@@ -101,10 +101,10 @@ export const gcseLearnQuestionsC6 = {
    ["The mass of catalyst, which doubles", "A catalyst is not made or used up, so its mass stays the same."]]
  },
  "c6-reversible": {
-  prior: ["What is a closed system?", "One where nothing can get in or out", "In a closed system, no substances enter or leave.",
-   ["One where only heat can get in", "In a closed system, neither substances nor particles can enter or leave."],
-   ["One that has no reactions inside it", "Reactions can happen in a closed system."],
-   ["One where the reaction has stopped", "A closed system describes the container, not the reaction."]],
+  prior: ["A reaction transfers energy from the surroundings to the reacting chemicals. What type of reaction is it?", "Endothermic", "An endothermic reaction takes in energy from the surroundings, so the surroundings get colder.",
+   ["Exothermic", "An exothermic reaction transfers energy to the surroundings, not from them."],
+   ["Combustion", "Combustion is burning in oxygen, which transfers energy to the surroundings."],
+   ["Reversible", "A reaction can be reversible whatever its energy change. This question is about the energy transfer."]],
   parts: [
    ["Which symbol shows that a reaction is reversible?", "⇌", "The symbol ⇌ shows the forward and reverse reactions.",
     ["→", "A single arrow shows a reaction that goes one way."],
@@ -298,7 +298,7 @@ export const gcseLearnQuestionsC6 = {
     ["The dye is a pure substance", "A pure substance gives only one spot."],
     ["The solvent was too hot", "The number of spots shows the number of substances."],
     ["The paper was too short", "The number of spots shows the number of substances."]],
-   ["A spot moves 4.0 cm and the solvent moves 8.0 cm. What is the Rf value?", "0.5", "Rf = 4.0 ÷ 8.0 = 0.5.",
+   ["A spot moves 4.0 cm and the solvent moves 8.0 cm. What is the Rf value?", "0.5", "Rf = ⟦4.0|8.0⟧ = 0.5.",
     ["2.0", "You divided the solvent distance by the spot distance. Divide the spot distance by the solvent distance."],
     ["12", "You added the distances. You must divide."],
     ["32", "You multiplied the distances. You must divide."]],
@@ -307,7 +307,7 @@ export const gcseLearnQuestionsC6 = {
     ["Rf values are measured from the top of the paper", "Both distances are measured from the start line."],
     ["Rf values change if more of the sample is used", "The Rf value does not depend on how much sample is used."]]
   ],
-  apply: ["A spot moves 2.4 cm and the solvent front moves 6.0 cm. What is the Rf value?", "0.4", "Rf = 2.4 ÷ 6.0 = 0.4.",
+  apply: ["A spot moves 2.4 cm and the solvent front moves 6.0 cm. What is the Rf value?", "0.4", "Rf = ⟦2.4|6.0⟧ = 0.4.",
    ["2.5", "You divided the solvent distance by the spot distance. Rf is spot ÷ solvent."],
    ["3.6", "You subtracted the distances. You must divide."],
    ["14.4", "You multiplied the distances. You must divide."]]

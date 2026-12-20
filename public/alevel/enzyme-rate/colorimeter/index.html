@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://narajos.com/alevel/enzyme-rate/colorimeter/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="RP1 colorimeter and initial rate – Narajos"><meta property="og:description" content="Use a simulated colorimeter and progress curves to compare initial rates and endpoint times."><meta property="og:url" content="https://narajos.com/alevel/enzyme-rate/colorimeter/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RP1 colorimeter and initial rate – Narajos"><meta name="twitter:description" content="Use a simulated colorimeter and progress curves to compare initial rates and endpoint times."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/assets/learning-feedback.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script><link rel="stylesheet" href="/assets/learning-feedback.css">
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -457,8 +458,8 @@ function check(){const st=STEPS[ST.step],a=ST.ans[st.id]||{};
  if(st.type==="grad"){const dA=num(a.dA),dt=num(a.dt),g=num(a.g);if([dA,dt,g].some(isNaN)){setFbMissing(st,"Fill in all three boxes with numbers.");return;}
   if(Math.abs(dA+1)>.01)return setFb(st.id,false,"Change in absorbance: second value minus first, 0.85 − 1.85.");
   if(Math.abs(dt-60)>.5)return setFb(st.id,false,"Change in time: 60 − 0.");
-  if(Math.abs(Math.abs(g)-1/60)>.0003)return setFb(st.id,false,Math.abs(Math.abs(g)-60)<1?"Divide the change in absorbance by the change in time, not the other way round.":"Gradient = change in absorbance ÷ change in time.");
-  return setFb(st.id,true,g<0?"−1.00 ÷ 60 = −0.0167 s⁻¹. The negative sign shows the absorbance is falling.":"Yes: a fall of 1.00 in 60 s, so absorbance decreases at 0.0167 per second. As a gradient, that is −0.0167 s⁻¹.");}
+  if(Math.abs(Math.abs(g)-1/60)>.0003)return setFb(st.id,false,Math.abs(Math.abs(g)-60)<1?"Divide the change in absorbance by the change in time, not the other way round.":"Gradient = ⟦change in absorbance|change in time⟧.");
+  return setFb(st.id,true,g<0?"⟦−1.00|60⟧ = −0.0167 s⁻¹. The negative sign shows the absorbance is falling.":"Yes: a fall of 1.00 in 60 s, so absorbance decreases at 0.0167 per second. As a gradient, that is −0.0167 s⁻¹.");}
  if(st.type==="endp"){const r=num(a.r),av=num(a.av);if([r,av].some(isNaN)){setFbMissing(st,"Fill in both boxes with numbers.");return;}
   if(Math.abs(r-1/WT)/(1/WT)>.02)return setFb(st.id,false,Math.abs(r-WT)<1?"1 ÷ time means 1 divided by the time, not the time itself.":`1 ÷ ${WT} = ?`);
   if(Math.abs(av-1.15/WT)/(1.15/WT)>.03)return setFb(st.id,false,`Average rate of fall = change in absorbance (1.85 − 0.70 = 1.15) ÷ time (${WT} s).`);

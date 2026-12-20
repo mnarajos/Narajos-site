@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
 const cases = [
   { id: 'binary', topic: 'p3w', bank: 'eacc', index: 0, elimination: [false] },
   { id: 'three-options', topic: 'p3w', bank: 'ewhy', index: 0, elimination: [false] },
   { id: 'complete-set', topic: 'a2', bank: 'phago', index: 3, elimination: [false] },
-  { id: 'two-three-options', topic: 'a2', bank: 'traps2', index: 14, elimination: [false, false] },
+  { id: 'two-three-options', topic: 'a2', bank: 'humoral', pattern: 'Which explanation describes how immune memory', elimination: [false, false] },
   { id: 'single-sentence', topic: 'a1', bank: 'proteins', index: 11, sentence: false },
   { id: 'four-options', topic: 'a2', bank: 'euk', pattern: 'fung', elimination: [true] },
   { id: 'eligible-multi', topic: 'a1', bank: 'proteins', index: 5, elimination: [true] },
@@ -42,7 +43,8 @@ try {
       const hints = [];
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
         await page.clock.fastForward(10001);
-        await page.locator('#hint').press('Enter');
+        await pressHint(page);
+        await waitForHint(page);
         const hint = await page.locator('#hintbox').innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));
         assert(hint.trim(), 'Hint contains support');
@@ -76,7 +78,7 @@ try {
       } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
       await page.locator('#act').press('Enter');
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

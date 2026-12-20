@@ -155,15 +155,15 @@ export const priorityCatchup = {
       visual: grid,
       earlier: ["Resistance, current, and electrical power","circuit-resistance"],
       model: ["Compare two lines carrying 24 kW", [
-        "Use P = VI, so I = P ÷ V. Convert 24 kW to 24,000 W.",
+        "Use P = VI, so I = ⟦P|V⟧. Convert 24 kW to 24,000 W.",
         "At 2,000 V the current is 12 A. At 12,000 V the current is 2 A.",
         "For the same cable resistance, heating power is I²R. The 2 A line transfers less energy to the surroundings each second.",
         "Step-up transformers raise the transmission potential difference. Step-down transformers lower it before consumers use the supply."
       ], ["What stays the same in the comparison?","The transmitted power","The comparison fixes power so you can examine the effect of voltage on current.",
         ["The current","Dividing the same power by a larger voltage gives a smaller current."],["The voltage","The two transmission voltages are different."]]],
-      guide: ["Use I = P ÷ V for each line. Compare the results for cables with the same resistance.",
+      guide: ["Use I = ⟦P|V for each line⟧. Compare the results for cables with the same resistance.",
         ["Two lines transmit 36 kW at 3 kV and 9 kV. Which comparison is correct?","12 A at 3 kV and 4 A at 9 kV.",
-          "36,000 ÷ 3,000 = 12 and 36,000 ÷ 9,000 = 4.",
+          "⟦36,000|3,000⟧ = 12 and ⟦36,000|9,000⟧ = 4.",
           ["4 A at 3 kV and 12 A at 9 kV.","Power is fixed, so current falls as potential difference rises."],
           ["12 A in both lines.","Both denominators must come from the individual line voltages."]]],
       independent: [["A wind farm sends power to a distant town. Which change at the wind farm reduces cable heating for the same power delivery?",
@@ -173,7 +173,7 @@ export const priorityCatchup = {
       retry: ["Two equal-resistance cables carry 4 A and 8 A. Which has greater heating power?","The 8 A cable.","Heating power increases with I² at fixed R.",
         ["The 4 A cable.","Lower current reduces heating at the same resistance."]],
       higher: ["Higher Tier","An ideal transformer has a 500 V primary carrying 12 A and a 3,000 V secondary. Find the secondary current. If each current flowed in an identical cable, compare the heating powers.",
-        "Primary power equals secondary power in this model. The secondary current is (500 × 12) ÷ 3,000 = 2 A. At equal cable resistance, 12 A would produce 12² ÷ 2² = 36 times as much heating power."]
+        "Primary power equals secondary power in this model. The secondary current is ⟦500 × 12|3,000⟧ = 2 A. At equal cable resistance, 12 A would produce 12² ÷ 2² = 36 times as much heating power."]
     }),
 
   "solution-concentration": sequence(10,"C3","Concentration in g/dm³",
@@ -184,15 +184,15 @@ export const priorityCatchup = {
       earlier: ["Conservation of mass and formula mass","mass-conservation"],
       model: ["Compare equal volumes by calculating g/dm³",[
         "One dm³ is 1,000 cm³. Divide each volume in cm³ by 1,000: 250 cm³ is 0.250 dm³ and 500 cm³ is 0.500 dm³.",
-        "Sample A: 6 ÷ 0.250 = 24 g/dm³. Sample B: 10 ÷ 0.500 = 20 g/dm³.",
+        "Sample A: ⟦6|0.250⟧ = 24 g/dm³. Sample B: ⟦10|0.500⟧ = 20 g/dm³.",
         "A has the greater mass of solute in each dm³ of solution, even though the sample contains less solute in total."
       ], ["Which volume is 150 cm³?","0.150 dm³","Divide cm³ by 1,000.",
         ["150 dm³","The numerical value decreases when you use a larger volume unit."],["1.50 dm³","This would represent 1,500 cm³."]]],
       guide: ["Convert to dm³ first. Then divide the mass of solute by the new volume.",
-        ["A solution contains 8 g of solute in 200 cm³. What is its mass concentration?","40 g/dm³","8 ÷ 0.200 = 40.",
-          ["0.04 g/dm³","8 ÷ 200 gives g/cm³."],["1.6 g/dm³","Divide by the solution volume."]]],
+        ["A solution contains 8 g of solute in 200 cm³. What is its mass concentration?","40 g/dm³","⟦8|0.200⟧ = 40.",
+          ["0.04 g/dm³","⟦8|200⟧ gives g/cm³."],["1.6 g/dm³","Divide by the solution volume."]]],
       independent: [["A laboratory needs a solution of at least 18 g/dm³. Which sample from the table meets that requirement?",
-        "Only sample X.","X contains 4.0 ÷ 0.200 = 20 g/dm³. Y contains 7.5 ÷ 0.500 = 15 g/dm³.",
+        "Only sample X.","X contains ⟦4.0|0.200⟧ = 20 g/dm³. Y contains ⟦7.5|0.500⟧ = 15 g/dm³.",
         ["Only sample Y.","Y has more solute overall but less per dm³."],
         ["Both samples.","Compare both calculated concentrations with 18 g/dm³."]],
         () => table("Samples from two tanks",["Sample","Solute mass (g)","Solution volume (cm³)"],
@@ -200,7 +200,7 @@ export const priorityCatchup = {
       retry: ["Two 0.5 dm³ samples contain 5 g and 10 g of solute. Which is more concentrated?","The sample with 10 g.",
         "At the same volume, more solute means a greater mass concentration.",["The sample with 5 g.","At equal volumes, compare solute masses directly."]],
       higher: ["Higher Tier","A student dilutes 100 cm³ of a 30 g/dm³ solution to 250 cm³ without losing solute. Find the new concentration.",
-        "12 g/dm³. The solute mass is 30 × 0.100 = 3 g. The new concentration is 3 ÷ 0.250 = 12 g/dm³."]
+        "12 g/dm³. The solute mass is 30 × 0.100 = 3 g. The new concentration is ⟦3|0.250⟧ = 12 g/dm³."]
     }),
 
   "current-potential-difference": sequence(10,"P2","The current–potential difference practical",
@@ -259,9 +259,9 @@ export const priorityCatchup = {
       visual: pairedMotion,
       earlier: ["Resultant forces and motion","forces-motion"],
       model: ["Read the axis, choose the change, divide by time",[
-        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Speed = 4 ÷ 2 = 2 m/s. On the horizontal section, distance stays fixed.",
+        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Speed = ⟦4|2⟧ = 2 m/s. On the horizontal section, distance stays fixed.",
         "Velocity–time: on the second graph velocity stays at 2 m/s for the first 2 s. A zero gradient means zero acceleration, while the object is moving.",
-        "On the final section, acceleration = change in velocity ÷ time = (0 − 2) ÷ 2 = −1 m/s²."
+        "On the final section, acceleration = ⟦change in velocity|time⟧ = ⟦0 − 2|2⟧ = −1 m/s²."
       ], ["What does the first graph’s horizontal section show?","The object is stationary.","The distance reading does not change.",
         ["Constant non-zero speed.","A non-zero speed needs a changing distance."],["Acceleration.","Distance stays fixed across the interval."]]],
       guide: ["Read the starting and final velocities before dividing their difference by the time interval.",
@@ -274,7 +274,7 @@ export const priorityCatchup = {
         ["It accelerates at 4 m/s².","The height gives velocity; the gradient gives acceleration."]],
         () => motionGraph("Velocity (m/s)", "metres per second", [[0,0],[2,4],[5,4]], 4)],
       retry: ["A distance–time graph rises 15 m in 3 s on a straight section. What is the speed?","5 m/s",
-        "Speed is the distance gradient, 15 ÷ 3.",["45 m/s","Divide distance by elapsed time."]],
+        "Speed is the distance gradient, ⟦15|3⟧.",["45 m/s","Divide distance by elapsed time."]],
       higher: ["Higher Tier","A trolley moves from 0 to 4 m/s in 2 s at constant acceleration, then moves at 4 m/s for 3 s. Find its total distance. How could you estimate the speed at an instant on a curved distance–time graph?",
         "The area under the velocity–time graph is (½ × 2 × 4) + (3 × 4) = 16 m. On a curved distance–time graph, draw a tangent and calculate its gradient at that instant."]
     }),

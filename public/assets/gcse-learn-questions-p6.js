@@ -43,7 +43,7 @@ export const gcseLearnQuestionsP6 = {
     ["The wave is one metre long", "That would be the wavelength."],
     ["The wave has one metre of height", "That would be the amplitude."]]
   ],
-  apply: ["A wave has a frequency of 50 Hz. What is its period?", "0.02 s", "Period = 1 ÷ frequency = 1 ÷ 50 = 0.02 s.",
+  apply: ["A wave has a frequency of 50 Hz. What is its period?", "0.02 s", "Period = 1 ÷ frequency = ⟦1|50⟧ = 0.02 s.",
    ["50 s", "You used the frequency as the period."],
    ["2 s", "You made a slip in dividing."],
    ["500 s", "You multiplied the frequency by ten."]]
@@ -55,32 +55,32 @@ export const gcseLearnQuestionsP6 = {
    ["Newtons", "Newtons measure force."]],
   parts: [
    ["What is the wave speed equation?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
-    ["v = f ÷ λ", "You multiply the frequency by the wavelength."],
+    ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
     ["v = f + λ", "You multiply the frequency by the wavelength."],
-    ["v = λ ÷ f", "You multiply the frequency by the wavelength."]],
+    ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
    ["A wave has f = 5 Hz and λ = 2 m. What is its speed?", "10 m/s", "v = 5 × 2 = 10 m/s.",
     ["2.5 m/s", "You divided the frequency by the wavelength."],
     ["7 m/s", "You added the numbers."],
     ["0.4 m/s", "You divided the wavelength by the frequency."]],
-   ["How do you find wavelength from speed and frequency?", "λ = v ÷ f", "Rearrange v = f λ.",
+   ["How do you find wavelength from speed and frequency?", "λ = ⟦v|f⟧", "Rearrange v = f λ.",
     ["λ = v × f", "That gives a speed."],
-    ["λ = f ÷ v", "This is upside down."],
+    ["λ = ⟦f|v⟧", "This is upside down."],
     ["λ = v − f", "You divide the speed by the frequency."]],
    ["What decides the speed of a wave in a medium?", "The medium", "The speed depends on the medium and not on the frequency.",
     ["The frequency", "The speed does not depend on the frequency."],
     ["The amplitude", "The speed does not depend on the amplitude."],
     ["The colour", "The speed depends on the medium."]]
   ],
-  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "λ = 330 ÷ 660 = 0.5 m.",
+  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "λ = ⟦330|660⟧ = 0.5 m.",
    ["2 m", "You divided the frequency by the speed."],
    ["217 800 m", "You multiplied the numbers."],
    ["990 m", "You added the numbers."]]
  },
  "p6-waverp": {
   prior: ["What equation links wave speed, frequency and wavelength?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
-   ["v = f ÷ λ", "You multiply the frequency by the wavelength."],
+   ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
    ["v = f + λ", "You multiply the frequency by the wavelength."],
-   ["v = λ ÷ f", "You multiply the frequency by the wavelength."]],
+   ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
   parts: [
    ["In a ripple tank, what is the lamp used for?", "To show the waves on a screen", "The shadows of the waves show their positions.",
     ["To make the water warm", "The lamp is for the shadows."],
@@ -99,7 +99,7 @@ export const gcseLearnQuestionsP6 = {
     ["It changes the speed of the waves", "It does not change the speed."],
     ["It removes friction", "It does not affect friction."]]
   ],
-  apply: ["Five waves in a ripple tank cover 10 cm. What is the wavelength?", "2 cm", "The wavelength is 10 ÷ 5 = 2 cm.",
+  apply: ["Five waves in a ripple tank cover 10 cm. What is the wavelength?", "2 cm", "The wavelength is ⟦10|5⟧ = 2 cm.",
    ["50 cm", "You multiplied the numbers."],
    ["15 cm", "You added the numbers."],
    ["0.5 cm", "You divided the number of waves by the length."]]
@@ -161,10 +161,10 @@ export const gcseLearnQuestionsP6 = {
    ["A rough, dark surface", "That absorbs the most."]]
  },
  "p6-emprops": {
-  prior: ["What can happen to a wave at a boundary?", "Reflected, absorbed or transmitted", "What happens depends on the wavelength and the substance.",
-   ["It is reflected straight back", "It can also be absorbed or transmitted."],
-   ["It is absorbed and the wave ends", "It can also be reflected or transmitted."],
-   ["It is transmitted unchanged", "A wave can also be reflected or absorbed."]],
+  prior: ["Which of these is an electromagnetic wave?", "Visible light", "Visible light is part of the electromagnetic spectrum and can travel through a vacuum.",
+   ["Sound", "Sound is a mechanical wave that needs particles to travel through."],
+   ["Ultrasound", "Ultrasound is a sound wave with a frequency too high to hear. It is not electromagnetic."],
+   ["Electric current", "An electric current is a flow of charge, not a wave."]],
   parts: [
    ["What decides what happens to a wave at a surface?", "The wavelength and the substance", "Both affect whether it is reflected, absorbed or transmitted.",
     ["The colour of the room", "That does not decide it."],
@@ -185,10 +185,10 @@ export const gcseLearnQuestionsP6 = {
    ["It turns back on itself", "That is reflection."]]
  },
  "p6-hazards": {
-  prior: ["What does ionising radiation do?", "It can damage cells", "Ionising radiation can damage the genes in cells.",
-   ["It makes everything hot", "It damages cells in other ways."],
-   ["It makes things magnetic", "It does not do that."],
-   ["It makes metals shiny", "It does not do that."]],
+  prior: ["If an electron is knocked off an atom, what does the atom become?", "An ion", "An atom that loses an electron has an overall positive charge, so it is an ion.",
+   ["Another atom", "The atom is no longer neutral, so it is not an atom of the same kind."],
+   ["A molecule", "A molecule is two or more atoms joined together."],
+   ["A compound", "A compound has different elements joined together."]],
   parts: [
    ["Which radiation can cause skin cancer?", "Ultraviolet", "Ultraviolet can damage skin and increase the risk of cancer.",
     ["Radio waves", "Radio waves are not ionising."],

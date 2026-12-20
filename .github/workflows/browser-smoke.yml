@@ -67,6 +67,9 @@ jobs:
         run: node scripts/check-ks3-language.mjs
       - name: Check contrast in device dark mode
         run: node scripts/check-dark-mode.mjs
+      # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
+      - name: Check numbers stay with their units
+        run: node scripts/check-units-together.mjs
 
   chromium-checks-1:
     runs-on: ubuntu-24.04
@@ -235,6 +238,7 @@ jobs:
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-no-raw-fraction-markers.mjs
           node scripts/check-alevel-topic6-precision.mjs
           node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
@@ -433,6 +437,8 @@ jobs:
         run: node scripts/check-ks3-practice-flow.mjs
       - name: Test longer KS3 lesson journeys
         run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test KS3 Challenges
+        run: node scripts/check-ks3-challenges.mjs
       - name: Test Year 9 lesson structure
         run: node scripts/check-ks3-year9-structure.mjs
       - name: Test Year 9 enquiries
@@ -549,6 +555,12 @@ jobs:
         run: |
           node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
           node scripts/check-alevel-enzyme-factor2-format-hints.mjs
+
+      - name: Test reconciled hint corrections 818
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
 
   chromium-lesson-support:
     runs-on: ubuntu-24.04

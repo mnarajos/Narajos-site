@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://narajos.com/alevel/glucose-calibration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glucose calibration curve – Narajos Keystone"><meta name="twitter:description" content="Explore glucose calibration using guided practical models and unfamiliar questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -795,29 +796,30 @@ function readOff(r,A,type,Y,allowPoor=false){if(!r||!Number.isFinite(A)||r.std.l
 const curRun=()=>{const at=typeof activeTask==="function"?activeTask():null,pinned=at&&at.m?((at.type==="predict"||at.type==="run")?ST.seen[at.id]:cRuns.find(r=>r.id===ST.bind[at.id])):null;if(pinned)return pinned;if(playback&&cr.status!=="done"&&cr.status!=="measuring")return null;if(cr&&cr.status==="measuring"){const T=cr.tubes;return{live:true,s:cr.s,std:T.map((t,i)=>[t,i]).filter(([t,i])=>t.k==="std"&&cr.read[i]!=null).map(([t,i])=>({c:t.nom,A:cr.read[i]})),unk:T.map((t,i)=>[t,i]).filter(([t,i])=>t.k==="urn"&&cr.read[i]!=null).map(([t,i])=>({n:t.lab,c:t.c,A:cr.read[i]}))};}
  return showRun||cRuns[cRuns.length-1];};
 /* graph drawing, shared by the live graph and the paired examples */
-function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?40:56,x1=W-(o.mini?14:62),y0=16,y1=H-(o.mini?36:46),Y=o.Y||"A",line=o.line||"none";
+function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?48:56,x1=W-(o.mini?16:62),y0=16,y1=H-(o.mini?42:46),Y=o.Y||"A",line=o.line||"none";
+ const tickSize=o.apply?16:(o.mini?12:10),titleSize=o.apply?16:(o.mini?12:11);
  const cmax=Math.max(...r.std.map(p=>p.c),1),XM=cmax<=3?3:cmax<=6?6:12,XS=XM===3?.5:XM===6?1:2,XN=XM===3?.1:XM===6?.2:.5;
  const vals=r.std.map(p=>yv(p.A,Y)).concat(r.unk.map(u=>yv(u.A,Y)));let lo,hi,step;
  if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);hi=Math.max(hi,o.minHi||0);if(hi-lo>2.4)step=.4;}
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
- const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${o.mini?9:10}px" x="${x0-4}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
- for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${o.mini?9:10}px" x="${X(c)}" y="${y1+13}" text-anchor="middle">${+c.toFixed(1)}</text>`;}
+ const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?8:o.mini?7:4)}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
+ for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?19:o.mini?16:13)}" text-anchor="middle">${+c.toFixed(1)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
  if(lo<0)g+=`<line class="f-zero" x1="${x0}" y1="${Yp(0)}" x2="${x1}" y2="${Yp(0)}"/>`;
- g+=`<text class="f-sm" style="font-size:${o.mini?9:11}px" x="${(x0+x1)/2}" y="${H-(o.mini?6:16)}" text-anchor="middle">Glucose concentration / mmol dm⁻³</text>`;
- g+=`<text class="f-sm" style="font-size:${o.mini?9:11}px" transform="translate(${o.mini?10:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${Y==="T"?"Transmission / %":"Absorbance"}</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${o.mini?W/2:(x0+x1)/2}" y="${H-(o.apply?5:o.mini?6:16)}" text-anchor="middle">Glucose concentration / mmol dm⁻³</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.mini?11:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${Y==="T"?"Transmission / %":"Absorbance"}</text>`;
  const f=r.std.length>=3&&line!=="none"?lineFn(r,line,Y):null;
  if(f){const cs=r.std.map(p=>p.c),a=Math.min(...cs),b=Math.max(...cs);let d="";for(let i=0;i<=80;i++){const c=a+(b-a)*i/80;d+=(i?" L":"M")+X(c).toFixed(1)+" "+Yp(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
  for(const p of r.std){const x=X(p.c),y=Yp(yv(p.A,Y));g+=`<path class="g-pt" d="M${x-4} ${y-4} L${x+4} ${y+4} M${x-4} ${y+4} L${x+4} ${y-4}"/>`;}
  // unknowns: marks on the right edge; construction lines when guides are on
  const U=(o.unk||r.unk).filter(u=>u.A!=null),lab=spreadLab(U.map(u=>({y:Yp(yv(u.A,Y)),t:u.n})),12);
- let lastC=-9,lift=0;U.map(u=>({u,c:o.guides&&f?readOff(r,u.A,line,Y,!!o.allowPoor):null})).sort((a,b)=>(a.c??-1)-(b.c??-1)).forEach(({u,c})=>{const y=Yp(yv(u.A,Y));g+=`<path class="g-umark" d="M${x1} ${y} l6 -4 v8 z"/>`;
-  if(o.guides&&f){if(c!=null){lift=c-lastC<1.3?(lift?0:12):0;lastC=c;g+=`<path class="g-guide" d="M${x1} ${y} H${X(c)} V${y1}"/><text class="f-sm g-gtxt" data-n="${esc(u.n)}" x="${X(c)+3}" y="${y1-4-lift}">${c.toFixed(1)}</text>`;}
+ let lastC=-9,lift=0;const UC=U.map(u=>({u,c:o.guides&&f?readOff(r,u.A,line,Y,!!o.allowPoor):null})).sort((a,b)=>(a.c??-1)-(b.c??-1));UC.forEach(({u,c},ui)=>{const nx=UC[ui+1],left=c!=null&&nx&&nx.c!=null&&nx.c-c<1.3;const y=Yp(yv(u.A,Y));g+=`<path class="g-umark" d="M${x1} ${y} l6 -4 v8 z"/>`;
+  if(o.guides&&f){if(c!=null){lift=0;lastC=c;g+=`<path class="g-guide" d="M${x1} ${y} H${X(c)} V${y1}"/><text class="f-sm g-gtxt"${o.mini?' style="font-size:12px"':""} data-n="${esc(u.n)}" x="${left?X(c)-3:X(c)+3}" y="${y1-4-lift}"${left?' text-anchor="end"':""}>${c.toFixed(1)}</text>`;}
    else g+=`<path class="g-guide" d="M${x1} ${y} H${x0}"/>`;}});
- if(!o.mini)lab.forEach(l=>g+=`<text class="f-sm" style="font-size:10px" x="${x1+10}" y="${l.ly+3}">${esc(l.t)}</text>`);
- else lab.forEach(l=>g+=`<text class="f-sm" style="font-size:9px" x="${x1+8}" y="${l.ly+3}">${esc(l.t[0])}</text>`);
- return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Calibration graph of "+(Y==="T"?"transmission":"absorbance")+" against glucose concentration")}">${g}</svg>`;}
+ if(!o.mini)lab.forEach(l=>g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x1+10}" y="${l.ly+3}">${esc(l.t)}</text>`);
+ else lab.forEach(l=>g+=`<text class="f-sm" style="font-size:12px" x="${x1+8}" y="${l.ly+4}">${esc(l.t[0])}</text>`);
+ return`<svg viewBox="${o.apply?"-4 0 384 310":`0 0 ${W} ${H}`}" role="img" aria-label="${esc(o.aria||"Calibration graph of "+(Y==="T"?"transmission":"absorbance")+" against glucose concentration")}">${g}</svg>`;}
 function spreadLab(items,gap){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;return a;}
 function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Measure the samples to plot the calibration graph.</text>`;$("#gnote").textContent="";return;}
  const gl=guidesLocked();$("#gsvg").innerHTML=calSVG(r,{line:gLine,Y:gY,guides:guides&&!gl}).replace(/^<svg[^>]*>|<\/svg>$/g,"");
@@ -967,13 +969,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if
 const DCENT={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.81,.66,.53,.37,.25,.10][i]})),unk:[{n:"Sample S",A:.42}]};
 const DTRANS={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.80,.66,.52,.38,.25,.11][i]})),unk:[{n:"Sample W",A:-Math.log10(.5)}]};
 const DIAG={
- cent:()=>calSVG(DCENT,{line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."}),
- trans:()=>calSVG(DTRANS,{line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."}),
+ cent:()=>calSVG(DCENT,{apply:true,line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."}),
+ trans:()=>calSVG(DTRANS,{apply:true,line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."}),
  flawed:()=>`<ol class="steps meth"><li>Made glucose standards of 0, 2, 4, 6, 8 and 10 mmol dm⁻³ from a 10 mmol dm⁻³ stock.</li><li>Added 2 cm³ of Benedict's to each standard, and 1 cm³ to each urine sample.</li><li>Heated the standards at 90 °C for 4 minutes. The urine tubes went in 2 minutes after the standards and came out with them.</li><li>Zeroed the colorimeter (600 nm) with the heated 0 mmol dm⁻³ tube.</li><li>Held each cuvette by its clear sides while wiping it.</li><li>Read the standards, then left the urine tubes to stand for 30 minutes before reading them.</li></ol>`};
 const DINFO={cent:"Illustrative data, made up for this question. A student added quantitative Benedict's to glucose standards and a sample, heated them, then centrifuged each tube and measured the absorbance of the clear liquid (supernatant) at 680 nm.",
  trans:"Illustrative data, made up for this question. Quantitative Benedict's, 680 nm. This colorimeter shows % transmission instead of absorbance.",
  flawed:"A student's method for qualitative Benedict's and a calibration curve."};
-function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
+function applyReadings(id){
+ if(id!=="cent"&&id!=="trans")return "";
+ const transmission=id==="trans",data=transmission?DTRANS:DCENT;
+ const reading=A=>transmission?gT(A).toFixed(1):A.toFixed(2);
+ const sample=data.unk[0];
+ const rows=data.std.map(({c,A})=>`<tr><th scope="row">${c}</th><td>${reading(A)}</td></tr>`).join("");
+ return `<details class="fig"><summary class="sumh">Read the plotted values as a table</summary><table><caption>Glucose calibration standards</caption><thead><tr><th scope="col">Glucose concentration / mmol dm⁻³</th><th scope="col">${transmission?"Transmission / %":"Absorbance"}</th></tr></thead><tbody>${rows}</tbody></table><p>${esc(sample.n)}: ${reading(sample.A)}${transmission?"% transmission":" absorbance"}.</p></details>`;
+}
+function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div>${applyReadings(id)}<p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
 
 /* ================= Panel switching ================= */
 let panel="lab",curPair=null,curTaskPanel=null,taskShown=null;

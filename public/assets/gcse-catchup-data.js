@@ -113,7 +113,7 @@ export const year10Catchup = {
     ],
     ["A heated metal gains mass as it reacts with air. How can mass still be conserved?","Oxygen from the air has become part of the measured solid.","Include the oxygen from the air in the before measurement to compare the whole system.","The metal creates new atoms when heated.","Heating increases the mass of each atom."],
     ["Why is the mass unchanged when a gas-producing reaction runs in a sealed flask?","The gas remains in the flask and is weighed.","All the products are still on the balance.","The reaction made no products.","Only solids contribute to mass."],
-    "Higher Tier · Amount in moles = mass ÷ relative formula mass. Use the balanced equation ratio to identify which reactant runs out."),
+    "Higher Tier · Amount in moles = ⟦mass|relative formula mass⟧. Use the balanced equation ratio to identify which reactant runs out."),
 
   "salt-electrolysis": lesson(10,"C4","Electrolysis of molten salt and salt solution",
     "Why does dissolved salt give a different product from molten salt?",
@@ -201,6 +201,8 @@ export const year11Catchup = {
       ["Use the slope","A steeper product–time curve means more product forms in each interval. The final volume tells you how much gas was made overall.",
         "What does the flat part of a finished gas-producing trial show?","The total gas volume is no longer increasing.","A horizontal product curve shows zero further production.","The trial is now reaction fastest.","The volume has fallen to zero."],
       ["Explain the rate","More concentrated reactants can have more frequent collisions. Higher temperature also increases the proportion of collisions with enough energy.",
+        "Why does warming a reaction mixture increase the rate?","A greater proportion of collisions have enough energy to react.","Hotter particles have more energy, so more of the collisions are successful.",["The reactants become more concentrated.","Warming does not change the amount of reactant in the same volume."],["The activation energy is removed.","Warming does not remove the activation energy. A greater proportion of collisions can reach it."]],
+      ["Use a catalyst","A catalyst speeds up a reaction without being used up. It provides a different pathway that needs less energy. The minimum energy that particles need to react is the activation energy.",
         "What does a catalyst reduce?","The activation energy","A catalyst provides a route with a lower activation energy.","The total amount of reactants","The energy of every product molecule"],
       ["Reversible reactions","The reverse reaction can turn products back into reactants. In a closed system at equilibrium, the forward and reverse reactions have equal rates.",
         "Do both reactions stop at equilibrium?","No. Both continue at equal rates.","The equal rates keep concentrations steady overall.","Yes. Neither can occur.","Only the reverse reaction continues."]
@@ -219,8 +221,10 @@ export const year11Catchup = {
         "Which formula can be a hydrocarbon?","C₄H₁₀","The compound contains carbon and hydrogen only.","C₂H₆O","CO₂"],
       ["Separate the mixture","The bottom of the column is hotter. Larger molecules with higher boiling points condense lower down, while shorter molecules rise higher.",
         "Where do lower-boiling hydrocarbons leave?","Higher up the column","They travel farther as vapour before condensing.","Only at the bottom","Randomly, because boiling point has no effect"],
-      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
-        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."]
+      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Shorter hydrocarbons are in higher demand as fuels.",
+        "What does cracking do to a long hydrocarbon?","It breaks it into shorter molecules.","Cracking changes long molecules into shorter alkanes and alkenes.",["It separates it by boiling point.","That describes fractional distillation, which separates molecules without changing them."],["It joins it to another long molecule.","Cracking breaks molecules apart. It does not join them."]],
+      ["Test for an alkene","Alkenes turn bromine water from orange to colourless. Alkanes do not change its colour.",
+        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."],
     ],
     ["A refinery separates a fraction and later cracks it. In which process do the molecules change identity?","Cracking","Chemical bonds are changed in cracking. Distillation separates the existing molecules.","Fractional distillation only","Both processes change every molecule."],
     ["Why do larger hydrocarbons condense lower in the column?","They have higher boiling points.","They condense where the column is warmer.","They expand into bigger molecules.","They all have the same boiling point as small molecules."]),
@@ -253,8 +257,10 @@ export const year11Catchup = {
         "Which radiation do greenhouse gases absorb in this model?","Outgoing infrared","The key transfer is infrared emitted by the warm Earth.","Only incoming visible light","Sound waves leaving Earth"],
       ["Know where gases come from","Combustion of fossil fuels adds carbon dioxide. Activities such as livestock farming can add methane.",
         "Which action can increase atmospheric carbon dioxide?","Burning more fossil fuels.","Their carbon can react with oxygen and be released as carbon dioxide.","Increasing wind generation in place of fossil fuels.","Reducing fuel use without another change."],
-      ["Distinguish air pollutants","Incomplete combustion can make carbon monoxide. Sulfur dioxide and nitrogen oxides can contribute to acid rain.",
-        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."]
+      ["Carbon monoxide","Incomplete combustion can make carbon monoxide, a toxic gas with no colour or smell. It binds to haemoglobin in red blood cells.",
+        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."],
+      ["Acid rain","Burning fuels that contain sulfur makes sulfur dioxide. At high temperatures, nitrogen and oxygen in air can make nitrogen oxides. Both gases can dissolve in water in the air and contribute to acid rain.",
+        "Which gas can contribute to acid rain?","Sulfur dioxide","Sulfur dioxide can dissolve in water in the air and make the rain acidic.",["Carbon monoxide","Carbon monoxide is toxic, but it does not make rain acidic."],["Oxygen","Oxygen is part of clean air and does not cause acid rain."]],
     ],
     ["Why does more atmospheric carbon dioxide affect the transfer of energy from Earth to space?","More outgoing infrared can be absorbed and re-emitted by the atmosphere.","This changes the energy balance and can warm the surface.","Carbon dioxide blocks all incoming daylight.","Carbon dioxide produces energy continuously."],
     ["Which gas can act as a greenhouse gas?","Methane","Methane absorbs some infrared radiation.","Nitrogen gas","Oxygen gas"]),
@@ -304,7 +310,7 @@ export const year11Catchup = {
     [
       ["Notice what travels","A wave transfers energy. A marked point on the rope oscillates around its position as a transverse wave travels along the rope.",
         "What does the marked point do?","Moves up and down around its rest position.","The point oscillates perpendicular to the direction of travel.",["Travels to the far end with the wave.","The wave moves along the rope. The marked point oscillates around its own position."],["Stays completely still.","The marker does move. It moves up and down as the wave passes."]],
-      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second.",
+      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second. Wave speed = frequency × wavelength.",
         "A wave of frequency 4 Hz has a wavelength of 0.5 m. What is its speed?","2 m/s","Wave speed = frequency × wavelength.","8 m/s","0.125 m/s"],
       ["Compare waves","In a longitudinal wave the oscillations are parallel to the wave’s direction of travel. Sound in air is longitudinal.",
         "What moves back and forth in a sound wave in air?","Air particles","They oscillate along the direction the wave travels.",["Only sound particles","Sound is a wave. Air particles are the particles that vibrate in this example."],["All the air moves along the room at the speed of sound.","Nearby air particles vibrate back and forth. The wave travels through the room without carrying that air with it."]]
@@ -335,7 +341,7 @@ export const year11Catchup = {
     "An offspring inherits one allele from each parent. For this example, the recessive phenotype appears only when both copies are recessive.",
     ["punnett"],
     [
-      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic.",
+      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic. Two different alleles, such as Bb, make a heterozygous genotype. Two identical alleles, such as BB or bb, make a homozygous genotype.",
         "Which notation shows a heterozygous genotype?","Aa","The two alleles are different.","AA","aa"],
       ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes. The expected dominant-to-recessive phenotype ratio is 3:1.",
         "What is the chance of an aa child in this cross?","1 in 4","One of four equally likely boxes is aa.","1 in 2","1 in 3"],
@@ -359,7 +365,9 @@ const complementary = {
       ["Aerobic respiration","Glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
         "Which substance is used in aerobic respiration and is not needed for anaerobic respiration?","Oxygen","Aerobic respiration uses oxygen.","Glucose","Carbon dioxide"],
       ["During a sprint","If oxygen supply cannot meet demand, muscle cells also respire anaerobically. They produce lactic acid in the GCSE model.",
-        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"]
+        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"],
+      ["Yeast and fermentation","Yeast cells can also respire anaerobically. Glucose is converted to ethanol and carbon dioxide. Anaerobic respiration in yeast cells is called fermentation. It is used to make bread and alcoholic drinks.",
+        "Which products does yeast make when it respires anaerobically?","Ethanol and carbon dioxide","Fermentation in yeast produces ethanol and carbon dioxide.",["Lactic acid","Lactic acid is the product of anaerobic respiration in muscle cells."],["Oxygen and water","Oxygen is not a product of respiration. Water is a product of aerobic respiration."]]
     ],
     ["Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?","Carbon dioxide","Carbon dioxide is a product of fermentation in yeast.","Oxygen","Hydrogen"],
     ["Why is less energy transferred per glucose molecule in anaerobic respiration?","Glucose is only partly broken down.","Anaerobic products retain some of the energy available from glucose.","The glucose disappears.","Muscle cells stop using glucose."],
@@ -373,7 +381,7 @@ const complementary = {
       ["Cool gas","Slow particles → fewer wall hits","The particles have lower average kinetic energy."],
       ["Warmer gas","Faster particles → more wall hits","Collisions with the walls are also harder."]]],
     [
-      ["Compare mass per volume","Density = mass ÷ volume. Equal volumes of different substances can have different masses.",
+      ["Compare mass per volume","Density = ⟦mass|volume⟧. Equal volumes of different substances can have different masses.",
         "Which has greater density if both occupy 10 cm³?","The sample with greater mass.","For a fixed volume, a greater mass means greater density.","The sample with lower mass.","Both must have the same density."],
       ["Explain a pressure rise","At fixed volume, heating increases average molecular speed. Particles hit the walls more often and transfer more momentum per collision.",
         "What causes pressure on the inside walls?","Collisions of gas particles with the walls.","The particles push on the walls during impacts.","Collisions only between two gas particles.","Gas particles expand to fill the gaps."]
@@ -392,7 +400,9 @@ const complementary = {
       ["Choose the acid and base","The acid supplies part of the salt name. Sulfuric acid produces sulfates. Copper oxide provides the copper ions.",
         "Which acid makes copper sulfate with copper oxide?","Sulfuric acid","Sulfuric acid supplies sulfate ions.","Hydrochloric acid","Nitric acid"],
       ["Finish the salt practical","An excess of insoluble base helps use up the acid. Filter the excess solid, concentrate the filtrate and cool so crystals form.",
-        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."]
+        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."],
+      ["Compare metal reactivity","Metals can be placed in order of reactivity in the reactivity series. A more reactive metal displaces a less reactive metal from a solution of its compound. Zinc is more reactive than copper, so zinc placed in copper sulfate solution becomes coated with copper.",
+        "Which metal could displace copper from copper sulfate solution?","Magnesium","Magnesium is more reactive than copper, so it displaces copper from its compound.",["Silver","Silver is less reactive than copper, so it cannot displace copper."],["Gold","Gold is less reactive than copper, so it cannot displace copper."]]
     ],
     ["Iron placed in copper sulfate solution forms a copper coating. What does this show about reactivity?","Iron is more reactive than copper.","Iron displaces copper from its compound in solution.","Copper displaces iron.","Iron and copper have identical reactivity."],
     ["Which observation tells you some dissolved salt has separated as a solid?","Crystals appear on cooling.","Crystallisation separates solid salt from the solution.","The solution remains clear after filtering.","Exactly the same volume is measured."],
@@ -408,8 +418,10 @@ const complementary = {
     [
       ["Identify the parts","A stimulus is a change. The receptor detects it. Neurones carry impulses, and an effector such as a muscle carries out a response.",
         "Which part detects the hot object?","A receptor","A receptor detects the stimulus.","The motor neurone","An effector muscle"],
-      ["Compare reflexes and conscious actions","At a synapse, a chemical carries the signal across a small gap. A withdrawal reflex can be coordinated in the spinal cord without first making a conscious decision.",
+      ["Follow the neurones","A sensory neurone carries impulses from a receptor to the central nervous system (CNS). A relay neurone passes them on inside the CNS. A motor neurone carries them from the CNS to an effector.",
         "Which neurone carries an impulse from the CNS to the muscle?","Motor neurone","The motor neurone connects to the effector.","Sensory neurone","A receptor"],
+      ["Reflex or conscious action","A withdrawal reflex is automatic and rapid. It can be coordinated in the spinal cord without first making a conscious decision. At a synapse, a chemical (a neurotransmitter) carries the signal across a small gap.",
+        "Why can a withdrawal reflex happen before you decide to move?","The signal is coordinated in the spinal cord without a conscious decision.","The reflex does not wait for a conscious decision.",["The signal travels in the blood as a hormone.","Hormones act more slowly than nerve impulses."],["The muscle contracts before any signal is sent.","A signal must still pass through the nervous system."]],
       ["Measure a response","A ruler-drop test measures the distance a ruler falls before the pupil catches it. A longer distance indicates a longer reaction time, if the starting setup is the same.",
         "How can you improve a comparison of two conditions in this test?","Repeat each condition with the same starting position.","Repeats help estimate variation and a fair starting position controls the release.","Move the ruler higher for only one condition.","Use just the best result in each condition."]
     ],
@@ -428,8 +440,10 @@ const complementary = {
         "Which travels faster in a vacuum, radio, or X-rays?","They travel at the same speed.","The speed of electromagnetic waves in a vacuum is the same for both.","Radio waves","X-rays"],
       ["Know the order","From long to short wavelength, the bands are radio, microwaves, infrared, visible, ultraviolet, X-rays, and gamma.",
         "Which band sits between infrared and ultraviolet?","Visible light","Visible light is next to both in the spectrum.","Microwaves","Gamma rays"],
-      ["Select a use or precaution","Infrared cameras detect radiation emitted by warm surfaces. X-rays can pass through soft tissue more easily than bone. X-rays and gamma rays are ionising.",
-        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."]
+      ["Use infrared and X-rays","Infrared cameras detect radiation emitted by warm surfaces. X-rays pass through soft tissue more easily than they pass through bone.",
+        "Why do X-ray images show bones more clearly than soft tissue?","Bone absorbs more X-rays, so fewer reach the detector.","Fewer X-rays pass through bone, so it shows up on the image.","Bone gives out X-rays of its own.","Soft tissue absorbs all of the X-rays."],
+      ["Ionising radiation","X-rays and gamma rays are ionising. Ionising radiation can remove electrons from atoms.",
+        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."],
     ],
     ["A warm object is viewed in darkness with a thermal camera. What is the camera detecting?","Infrared emitted by the object.","Warm objects emit infrared radiation.","A stream of hot particles.","Ultraviolet from a room lamp that is switched off."],
     ["Which has the shorter wavelength, radio, or ultraviolet?","Ultraviolet","It is nearer the short-wavelength end of the spectrum.","Radio","They are always the same length."]),
@@ -463,7 +477,9 @@ const furtherCatchup = {
     [
       ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets. Washing hands with soap removes many pathogens picked up from surfaces, raw food and other people.",
         "Which option reduces malaria transmission directly?","Prevent mosquito bites.","This interrupts the route from vector to person.","Use antibiotics for every cough.","Leave all food uncovered."],
-      ["Distinguish symptoms and cause","Painkillers can relieve symptoms. Antibiotics act against susceptible bacteria. Antibiotic use selects for resistant bacteria.",
+      ["Match the medicine to the pathogen","Antibiotics, such as penicillin, kill bacteria. They cannot kill viruses, so they do not help against measles or a cold. Painkillers relieve symptoms such as pain, but they do not kill pathogens.",
+        "Which statement about antibiotics is correct?","They kill bacteria but cannot kill viruses.","Penicillin acts on bacteria. Measles and colds are caused by viruses.","They kill viruses as well as bacteria.","They relieve pain without killing pathogens."],
+      ["Resistance to antibiotics","A mutation can make a bacterium resistant to an antibiotic. The antibiotic kills the non-resistant bacteria, but the resistant ones survive and reproduce. Antibiotic use therefore selects for resistant bacteria.",
         "What can happen if susceptible bacteria die and resistant bacteria survive?","Resistant bacteria can reproduce and become more common.","The drug selects which bacteria survive.","Every bacterium gains resistance immediately.","The antibiotic creates more viruses."],
       ["Test first, then compare","Potential medicines are first tested in cells, tissues and animals where appropriate. Clinical trials check safety and dose before larger comparisons of effectiveness, often using controls.",
         "Why use a comparison group in a clinical trial?","To help separate the drug’s effect from other causes of change.","A comparison helps determine whether the treatment produced the effect.","It makes a drug automatically safe.","It means dosage can be ignored."]
@@ -517,8 +533,10 @@ const furtherCatchup = {
     [
       ["Find source and target","Endocrine glands release hormones into the blood. They act on target tissues. FSH and LH are released by the pituitary gland.",
         "Which gland releases FSH and LH?","Pituitary gland","These hormones travel in the blood to act on the ovary.","Pancreas","Thyroid gland"],
-      ["Separate the events","FSH helps a follicle and its egg mature. LH triggers release of the egg. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+      ["Mature and release the egg","FSH helps a follicle and its egg mature. LH triggers release of the egg.",
         "Which hormone triggers ovulation?","LH","A rise in LH triggers the release of the egg.","Insulin","Progesterone"],
+      ["Rebuild the uterus lining","Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+        "Which hormone helps rebuild the uterus lining?","Oestrogen","Oestrogen helps rebuild the lining.",["LH","LH triggers release of the egg."],["FSH","FSH helps an egg mature in a follicle."]],
       ["Compare contraception","Hormonal contraceptives can prevent ovulation. A condom is a barrier that helps prevent sperm reaching the egg.",
         "How does a condom help prevent pregnancy?","It acts as a barrier to sperm.","It reduces the chance of sperm reaching the egg.","It increases the release of eggs.","It is a source of FSH."]
     ],
@@ -624,7 +642,7 @@ year10Catchup["photosynthesis-limits"].higher = [
 scaffold(year11Catchup["chromatography"], "Set up the paper and measure both distances", [
   "Draw a pencil baseline and place the sample there. Start with the solvent below the baseline so the samples stay on the paper.",
   "Mark the solvent front as soon as you remove the paper. Measure from the baseline to the centre of the spot, then from the baseline to the front.",
-  "For a spot at 4 cm and a front at 8 cm, Rf = 4 ÷ 8 = 0.50. The two distances have the same units, so the ratio has no unit."
+  "For a spot at 4 cm and a front at 8 cm, Rf = ⟦4|8⟧ = 0.50. The two distances have the same units, so the ratio has no unit."
 ], "Put the distance travelled by the spot on top and the distance travelled by the solvent on the bottom.");
 
 scaffold(year11Catchup["inheritance-cross"], "Build a genetic cross", [
@@ -751,7 +769,7 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   const quadratVisual = quadratStep.visual;
   quadratStep.visual = () => {
     const group = document.createElement("div");
-    group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    group.append(quadratVisual(), photo("quadrat-sampling", "Recording plants in a sampling area", "A group records the plants they find in each sample. A quadrat marks out the same area each time, so the counts can be compared when it moves to the next position."));
     return group;
   };
 }
@@ -801,6 +819,7 @@ const respirationRevise = complementary["respiration-exercise"];
 const respirationSupport = [
   ["Compare the inputs of the two types of respiration.", "Aerobic respiration uses glucose and oxygen. Anaerobic respiration does not require oxygen.", ["Glucose is used in both types of respiration.", "Carbon dioxide is a product of aerobic respiration, not an input."]],
   ["Recall the muscle equation rather than the yeast equation.", "In muscle cells, anaerobic respiration converts glucose to lactic acid. Aerobic respiration can continue alongside it.", ["Ethanol is a product of anaerobic respiration in yeast.", "Oxygen is not a product of anaerobic respiration in muscles."]],
+  ["Reread “Yeast and fermentation”. Which two products does yeast make in anaerobic respiration?", "Anaerobic respiration in yeast cells is called fermentation: glucose is converted to ethanol and carbon dioxide.", ["Lactic acid is the product of anaerobic respiration in muscle cells.", "Oxygen is not a product of respiration. Water is a product of aerobic respiration."]],
   ["Recall what happens during anaerobic respiration in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
   ["Compare how completely glucose is broken down during anaerobic respiration.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
 ];
@@ -808,8 +827,9 @@ const respirationSupport = [
   const [hint, supportTeaching, feedback] = respirationSupport[i];
   Object.assign(q, {hint, supportTeaching});
   // These definitions support the question without exposing its answer. The
-  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2.
-  if (i === 2 || i === 3) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
+  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2; the
+  // anaerobic term supports the yeast tasks and the energy comparison.
+  if (i >= 2 && i <= 4) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
   q.options.forEach((option, n) => { option.feedback = feedback[n]; });
 });
 respirationRevise.exerciseApplication = {
@@ -941,7 +961,7 @@ modelLayout("reaction-rate", {
   worked: {title: "Compare two trials", lines: [
     "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
     "Both make the same total volume, so the amount of reactant used up is the same.",
-    "Mean rate for A = 9 ÷ 3 = 3 cm³/s. Mean rate for B = 9 ÷ 5 = 1.8 cm³/s. Trial A is faster."]}});
+    "Mean rate for A = ⟦9|3⟧ = 3 cm³/s. Mean rate for B = ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
 modelLayout("crude-oil", {
   together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
   worked: {title: "Crack a long hydrocarbon", lines: [
@@ -949,10 +969,10 @@ modelLayout("crude-oil", {
     "One possible change is C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The carbon and hydrogen atoms balance on both sides.",
     "C₂H₄ is ethene, an alkene, so it turns bromine water from orange to colourless. C₈H₁₈ is a shorter alkane."]}});
 modelLayout("chromatography", {
-  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = distance moved by the spot ÷ distance moved by the solvent front. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
+  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
   worked: {title: "Calculate and use an Rf value", lines: [
     "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
-    "Rf = 2.4 ÷ 8.0 = 0.30.",
+    "Rf = ⟦2.4|8.0⟧ = 0.30.",
     "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
 modelLayout("greenhouse", {
   together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
@@ -967,11 +987,11 @@ modelLayout("potable-water", {
     "Seawater also contains dissolved salts, which pass through a filter.",
     "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
 modelLayout("forces-motion", {
-  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = resultant force ÷ mass.",
+  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = ⟦resultant force|mass⟧.",
   worked: {title: "Resultant force and acceleration", lines: [
     "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
     "The cyclist stops pedalling and the resultant becomes 20 N left.",
-    "a = 20 ÷ 80 = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+    "a = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
 modelLayout("wave-motion", {
   together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
   worked: {title: "Calculate a wave speed", lines: [
@@ -991,9 +1011,9 @@ modelLayout("inheritance-cross", {
     "The possible offspring are Aa, Aa, aa and aa.",
     "The probability of aa is 2 in 4, which is 1 in 2. The probability is the same for every child."]}});
 modelLayout("density-and-gas-pressure", {
-  together: "Density = mass ÷ volume. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
+  together: "Density = ⟦mass|volume⟧. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
   worked: {title: "Calculate a density and explain a pressure change", lines: [
-    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = ⟦135|50⟧ = 2.7 g/cm³.",
     "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
     "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
 modelLayout("salts-and-reactivity", {
@@ -1015,10 +1035,10 @@ modelLayout("radiation-types", {
     "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
     "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
 modelLayout("circuit-resistance", {
-  together: "Resistance = potential difference ÷ current. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  together: "Resistance = ⟦potential difference|current⟧. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
   worked: {title: "Use the filament lamp graph", lines: [
-    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is 1 ÷ 2 = 0.5 Ω.",
-    "At 4 V the current is 4.2 A, so the resistance is 4 ÷ 4.2 ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
+    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is ⟦1|2⟧ = 0.5 Ω.",
+    "At 4 V the current is 4.2 A, so the resistance is ⟦4|4.2⟧ ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
     "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
 modelLayout("electromagnetic-spectrum", {
   together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",

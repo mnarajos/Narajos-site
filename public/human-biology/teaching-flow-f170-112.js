@@ -33,7 +33,7 @@
        ["About 0.6 µm", "0.6 is the fraction of one bar. Multiply it by the bar's 20 µm label to find actual size."],
        ["About 12 µm", ""],
        ["About 66 µm", "Pixels are units of the image, not micrometres. Use the ratio with the bar's label."]],
-      "66 ÷ 110 = 0.6 of one bar, and 0.6 × 20 µm = 12 µm.",
+      "⟦66|110⟧ = 0.6 of one bar, and 0.6 × 20 µm = 12 µm.",
       ["Divide the cell's width by the bar's length, then multiply by what the bar represents."],
       "Read the scale bar paragraph and follow the worked numbers in the diagram."),
     choice("scale-mito", "Link", "A different micrograph has a 2 µm scale bar that measures 25 mm. A mitochondrion on the print measures 30 mm. What is its actual length?", 0,
@@ -41,7 +41,7 @@
        ["About 1.7 µm", "You divided the bar by the mitochondrion. Divide the mitochondrion's length by the bar's length, then multiply by 2 µm."],
        ["About 15 µm", "You divided 30 by 2. Compare the 30 mm with the bar's length on the print (25 mm), not with its label."],
        ["About 24 µm", "Check the label: this bar represents 2 µm, not 20 µm."]],
-      "30 mm ÷ 25 mm = 1.2 of one bar, and 1.2 × 2 µm = 2.4 µm. Both lengths are in millimetres, so the units cancel.",
+      "⟦30 mm|25 mm⟧ = 1.2 of one bar, and 1.2 × 2 µm = 2.4 µm. Both lengths are in millimetres, so the units cancel.",
       ["Compare the two lengths on the print first. They are in the same units."],
       "Go back to the scale bar paragraph and repeat the three steps with the new numbers.")
   ];
@@ -56,19 +56,19 @@
       ["Separate how large the image is from how much detail it contains."],
       "Read the magnification and resolution paragraph and look at the enlarged blur."),
     choice("mr-print", "Apply", "A nucleus is 12 mm wide on a print at ×2,000. Two structures inside it merge into one blur. Which gives its actual width and the effect of a larger print?", 3,
-      [["0.006 µm; a larger print reveals the two structures.", "12 mm ÷ 2,000 is 0.006 mm, which is 6 µm. Enlarging the print does not resolve detail."],
+      [["0.006 µm; a larger print reveals the two structures.", "⟦12 mm|2,000⟧ is 0.006 mm, which is 6 µm. Enlarging the print does not resolve detail."],
        ["24,000 µm; the structures stay merged.", "Actual size is image size divided by magnification. Multiply only to find image size."],
        ["6 µm; a larger print resolves them because magnification is greater.", "The width is correct, but magnification does not add resolution. A larger print spreads out the same blur."],
        ["6 µm; the structures stay merged.", ""]],
-      "12 mm ÷ 2,000 = 0.006 mm = 6 µm. A larger print enlarges the same blur without resolving the two structures.",
-      ["Rearrange magnification = image size ÷ actual size, then convert the answer to µm."],
+      "⟦12 mm|2,000⟧ = 0.006 mm = 6 µm. A larger print enlarges the same blur without resolving the two structures.",
+      ["Rearrange magnification = ⟦image size|actual size⟧, then convert the answer to µm."],
       "Go back to the magnification paragraph. Find the formula, then check the units of your answer."),
     choice("mr-bar", "Strategy", "A 2 µm scale bar is 8 mm long on a print. What is the magnification of the print?", 1,
       [["×4", "The two lengths must be in the same units. Convert 8 mm to µm before dividing."],
        ["×4,000", ""],
        ["×400", "8 mm is 8,000 µm, not 800 µm. Check the conversion."],
        ["×0.00025", "That divides the actual length by the image length. Magnification is image size ÷ actual size."]],
-      "8 mm = 8,000 µm. The image is 8,000 ÷ 2 = 4,000 times its actual size.",
+      "8 mm = 8,000 µm. The image is ⟦8,000|2⟧ = 4,000 times its actual size.",
       ["Convert both lengths to the same unit, then divide image length by actual length."],
       "Go back to the magnification paragraph and the printed bar diagram.")
   ];
@@ -110,7 +110,7 @@
       ["Which question needs finer internal detail than a light microscope can give?"],
       "Look at the table of image types and compare transmission and scanning electron micrographs."),
     choice("img-claim", "Evaluate", "A student says an electron micrograph is better than a light micrograph for every investigation. Which example is the best counter-example?", 3,
-      [["Seeing the cristae inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
+      [["Seeing the cristae (inner membrane folds) inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
        ["Seeing the pattern of projections on a cell surface.", "A scanning electron micrograph is the better choice for surface detail."],
        ["Telling apart two structures very close together.", "Finer detail is an advantage of electron microscopy."],
        ["Showing living cells moving across a slide.", ""]],
@@ -203,7 +203,7 @@
       afterTable: () => [...(lesson.comparisonFigures?.[0] || []), ...(lesson.comparisonPhotos?.[1] || []), ...(lesson.comparisonPhotos?.[2] || [])]},
     {type: "set", id: "images", heading: "Choose an image type", reteachInput: "images", qs: images},
     {type: "input", key: "frac", heading: "Cell fractionation", paragraphs: [
-      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The homogenate is filtered to remove larger debris."
+      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The mixture of broken cell parts (the homogenate) is filtered to remove larger debris."
     ], figures: () => lesson.afterComparisonDiagrams?.[0] || []},
     {type: "ask", id: "frac-iso", q: isotonic},
     {type: "input", key: "spin", explanation: "fractionation", heading: "Separating components by centrifugation", paragraphs: [
