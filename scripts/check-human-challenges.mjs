@@ -691,8 +691,26 @@ load("human-biology/teaching-f171.js");
 load("human-biology/teaching-knowledge.js");
 load("human-biology/teaching-sequence.js");
 load("human-biology/teaching-flow-kit.js");
+load("human-biology/f170-impulse-trace.js");
 load("human-biology/f171-confidentiality.js");
 load("human-biology/f170-mitochondrial-origin.js");
+load("human-biology/teaching-flow-f170-systems.js");
+load("human-biology/f170-pregnancy-age.js");
+load("human-biology/f170-stomach-disease.js");
+load("human-biology/teaching-flow-f171-evidence.js");
+load("human-biology/f172-copying-and-expression.js");
+load("human-biology/f172-linkage-mapping.js");
+load("human-biology/f172-complex-risk.js");
+load("human-biology/f173-graticule-lesson.js");
+load("human-biology/f173-sample-evidence.js");
+load("human-biology/teaching-flow-f173-gaps.js");
+load("human-biology/f173-reference-variation.js");
+load("human-biology/f173-laboratory-disciplines.js");
+load("human-biology/f174-growth-reference.js");
+load("human-biology/f174-food-label-comparisons.js");
+load("human-biology/f174-nutrient-excess.js");
+load("human-biology/f175-pre-eclampsia.js");
+load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],

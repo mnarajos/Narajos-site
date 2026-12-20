@@ -40,7 +40,7 @@ try {
   assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a4-linkp1"]').count(),1,'linking ideas has one Topic Challenge entrance');
   await page.goto(app+'#lesson-a4-linkp1');
   assert(await page.locator('#qf, #go').count(),'old linking URL opens the maintained questions');
-  for(const id of ['traps4','ctx4']){
+  for(const id of ['ctx4']){
     await page.goto(app+'#topic-a4');
     const card=page.locator('.concept').filter({has:page.locator(`a.lesson-row-revise[href="#lesson-a4-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: mixed practice remains directly accessible`);

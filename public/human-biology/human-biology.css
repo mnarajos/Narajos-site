@@ -287,6 +287,19 @@ main[tabindex="-1"]:focus{outline:none}
   background: var(--k-teal-soft);
   border-radius: .6rem;
 }
+/* The situation is read first, so its text is as large as the question beneath it
+   (20 December 2026 owner request: the eye must land on it, not skip past it). The
+   question stays bold; the situation is medium weight with a solid bar on its edge. */
+.k-reading-prompt .k-reading-context {
+  font-size: clamp(1.19rem, 3vw, 1.52rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  padding: .8rem 1rem;
+  border-inline-start: 5px solid var(--k-teal);
+  border-start-start-radius: .3rem;
+  border-end-start-radius: .3rem;
+}
 .k-reading-prompt h1 { margin-block: 0 .55rem; }
 
 .k-skill-example{background:#eff6fc;border:1px solid #9bbad5;border-inline-start:4px solid #3f6f95}

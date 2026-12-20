@@ -33,6 +33,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | S4 | A Challenge uses only that lesson, earlier lessons and the course's stated prior knowledge. | Owner | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
 | S5 | Simulated or invented data is labelled as simulated. | Look | [Teaching content: sufficient provision](teaching-content-standards.md#sufficient-provision-decide-by-objective-not-resource-count) |
 | S6 | Online practical work is not described as hands-on competence, and one correct answer is not described as mastery. | Look | [Learning and UI: progress](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+| S7 | New invented data has realistic variation (uneven repeats, points off a perfect line), while the intended trend and answers stay clear and correct. | Owner | [Teaching content: invented data](teaching-content-standards.md#invented-data) |
 
 ## Lesson design (LRN-01)
 
@@ -64,6 +65,9 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | A8 | Feedback on a wrong answer corrects the idea behind it in one or two sentences and offers a next step. | Owner | [Instructional language §4](instructional-language-standard.md#4-hints-clues-and-feedback) |
 | A9 | Feedback does not claim a misconception from one answer. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
 | A10 | A definition, alternative text or open example never gives away the answer being assessed. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| A11 | Each marking point states what the student's own page would show (for example "0.0250"), not the name of a skill (for example "3 significant figures"). | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
+| A12 | A word or number is underlined only if it must be present for the point to earn its mark; a rounded result is not underlined when the unrounded value also earns the mark, and the required precision is its own point. | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
+| A13 | Division is written as a stacked fraction, as a student writes it by hand, in marking points and in working; alternatives are written with the word "or", never "/". | Look; Script (`check-alevel-fractions.mjs`: practice pages, and well-formed fraction markers in the apps) | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
 
 ## Controls and layout (UI-01)
 
@@ -84,7 +88,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | U13 | Every control works by keyboard, shows a visible focus outline and is at least 44 px to touch. | Script (representative pages and touch journeys): `check-visual.mjs`; Look | [Visual conventions](visual-conventions.md) |
 | U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Look (the Key Stage 3 script checks labels and layout, not sentence length) | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
 | U15 | The key idea is one line beginning "Key idea:", and bold underlined key points are used only a few times a lesson. | Look | [Learning and UI: key idea and key points](learning-and-ui-standards.md#key-idea-and-key-points-decided-16-december-2026) |
-| U16 | A number and its unit never split across two lines. The shared script does this on every page, so write an ordinary space and add any new unit to its list. | Script: `check-site.mjs` (script on every page); `check-units-together.mjs` (values joined, content added later, narrow widths, two real questions) | [Visual conventions: numbers and units](visual-conventions.md#numbers-and-units) |
+| U16 | A number and its unit never split across two lines. The shared script does this on every page, so write an ordinary space and add any new unit to its lists (compound, exponent and spelled-out units are covered). | Script: `check-site.mjs` (script on every page); `check-units-together.mjs` (values joined incl. compound and spelled-out units, content added later, narrow widths, two real questions) | [Visual conventions: numbers and units](visual-conventions.md#numbers-and-units) |
 
 ## Navigation and saved work (NAV-01)
 

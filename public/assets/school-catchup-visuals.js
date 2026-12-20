@@ -219,8 +219,8 @@ export function alveoliSurface() {
     <circle cx="240" cy="128" r="46" fill="none" stroke="#7b8a90" stroke-width="2" stroke-dasharray="5 5"/>
     ${alveoli}${tube(240)}
     <rect x="232" y="80" width="16" height="10" fill="${air}"/>
-    ${text(80,206,"One large air space",ink,15)}${text(80,227,"Small surface area",rust,15)}
-    ${text(240,206,"Many alveoli",ink,15)}${text(240,227,"Large surface area",teal,15)}`,320,236),
+    ${text(80,206,"One large air space",ink,17)}${text(80,227,"Small surface area",rust,17)}
+    ${text(240,206,"Many alveoli",ink,17)}${text(240,227,"Large surface area",teal,17)}`,320,236),
     "Both drawings fill the same space at the end of an airway. The outline of each air space is the surface where gases cross. Many small alveoli have more outline than one large air space. Alveoli are drawn as simplified circles.");
 }
 
