@@ -55,7 +55,7 @@ try {
     }, figureSelector);
     assert(report.checks.length >= 2, `${id}: at least two inline checks in Learn`);
     report.checks.forEach((check, index) => {
-      assert.equal(check.label, `Question ${index + 1} of ${report.checks.length}`, `${id}: check ${index + 1} is labelled as a question`);
+      assert.equal(check.label, "Question", `${id}: check ${index + 1} is labelled as a question`);
       assert(check.hint, `${id}: check ${index + 1} has Hint`);
       assert(check.reteach, `${id}: check ${index + 1} has Reteach`);
     });

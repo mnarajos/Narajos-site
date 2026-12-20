@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" role="img" aria-labelledby="t d">
-<title id="t">Abdominal aorta in two fictional scans</title><desc id="d">Longitudinal outlines show local widening above the iliac branches. Maximum diameter is 3.4 centimetres at visit one and 4.1 centimetres at visit two. Schematic, not to scale.</desc>
-<rect width="360" height="212" fill="white"/>
-<g fill="#fae3df" stroke="#783d37" stroke-width="3" stroke-linejoin="round">
+<title id="t">Abdominal aorta in two fictional scans</title><desc id="d">Longitudinal outlines show local widening above the iliac branches. Maximum diameter is 3.4 centimetres at visit one and 4.1 centimetres at visit two. Schematic, not to scale. Each outline is drawn as an open tube that fades at the top and at the ends of the iliac arteries, where the vessels carry on.</desc>
+<defs><linearGradient id="ac-g" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="176"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.13" stop-color="#fff"/><stop offset="0.85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ac-m" maskUnits="userSpaceOnUse" x="0" y="30" width="360" height="160"><rect x="0" y="30" width="360" height="160" fill="url(#ac-g)"/></mask></defs><rect width="360" height="212" fill="white"/>
+<g fill="#fae3df" stroke="#783d37" stroke-width="3" stroke-linejoin="round" mask="url(#ac-m)">
 <path d="M73 40v24c0 12-14 18-14 40s14 26 14 39l-23 25 10 8 24-27 24 27 10-8-23-25c0-13 14-19 14-39S95 76 95 64V40"/>
 <path d="M253 40v24c0 12-20 18-20 40s20 26 20 39l-23 25 10 8 24-27 24 27 10-8-23-25c0-13 20-19 20-39s-20-28-20-40V40"/>
 </g><g stroke="#183848" stroke-width="2"><path d="M60 104h48m-48-5v10m48-10v10M234 104h60m-60-5v10m60-10v10"/></g>

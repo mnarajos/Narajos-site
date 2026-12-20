@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focused Questions | Narajos Keystone</title>
-<meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
+<title>Retrieval questions | Narajos Keystone</title>
+<meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
 <link rel="canonical" href="https://narajos.com/teacher/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
-<meta property="og:title" content="Focused Questions – Narajos Keystone">
-<meta property="og:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
+<meta property="og:title" content="Retrieval questions – Narajos Keystone">
+<meta property="og:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
 <meta property="og:url" content="https://narajos.com/teacher/">
-<meta property="og:image" content="https://narajos.com/assets/social/focused-questions-v1.png">
+<meta property="og:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Narajos Keystone logo with Focused Questions">
+<meta property="og:image:alt" content="Narajos Keystone logo with Retrieval questions">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Focused Questions – Narajos Keystone">
-<meta name="twitter:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
-<meta name="twitter:image" content="https://narajos.com/assets/social/focused-questions-v1.png">
-<meta name="twitter:image:alt" content="Narajos Keystone logo with Focused Questions">
+<meta name="twitter:title" content="Retrieval questions – Narajos Keystone">
+<meta name="twitter:description" content="Generate science Do Now and mini-whiteboard questions for Years 7–13, with answers and presentation mode.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/retrieval-questions-v1.png">
+<meta name="twitter:image:alt" content="Narajos Keystone logo with Retrieval questions">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
@@ -30,7 +30,7 @@
   --ink:#1F2937; --muted:#566a6d; --paper:#F8F7F3; --card:#ffffff; --line:#d5dfdd;
   --brand:#0a6b66; --brand-ink:#ffffff; --brand-soft:#e3f2ef; --gold:#c9891a; --warn:#b4471f; --ok:#1e7d36;
   --need:#9a4d00; --need-bg:#fde7c4; --need-soft:#fff8ec; --recent:#1d5fae; --recent-bg:#dde9fb; --older:#6b3fa8; --older-bg:#ece3fa; --today:#1a6f30; --today-bg:#dcf2e1; --skill:#0a6b66; --skill-bg:#d9f0ec;
-  --display:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Source Sans 3","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -40,7 +40,10 @@
   --ink:#e6efee; --muted:#9fb3b1; --paper:#0f1a1b; --card:#16262a; --line:#2a3d40;
   --brand:#33b3a4; --brand-ink:#06201d; --brand-soft:#173a37; --gold:#e3a83b; --warn:#ff8a5c; --ok:#5fcf7a; --need:#ffb35c; --need-bg:#4a2c08; --need-soft:#2a2112; --recent:#8db8f5; --recent-bg:#16304f; --older:#c3a6f2; --older-bg:#2e2047; --today:#7fd896; --today-bg:#163821; --skill:#6fd3c6; --skill-bg:#123a36; color-scheme: dark; }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+/* Source Sans 3 looks smaller than the system font at the same size, so it is drawn about 6% larger. */
+body{font-size-adjust:.516}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -59,6 +62,8 @@ main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding
 .pill:disabled{opacity:.45;cursor:not-allowed}
 select{width:100%;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
 .hint{font-size:.875rem;color:var(--muted);margin-top:5px}
+#source-list{border:0;padding:0;margin:10px 0;max-height:260px;overflow:auto} #source-list label{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:6px 0;font-size:.875rem} #source-list input{flex:none;margin-top:5px} #source-search{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#saved-sets{margin-bottom:14px} #saved-sets label{display:block;margin-top:10px} #set-name{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card)} #saved-sets .btn{margin-top:8px}
 .step-number{margin-inline-end:.38rem;color:var(--brand)}
 .panel .pill{min-height:44px}
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -169,11 +174,14 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-svg .lb{font:17px var(--body);fill:var(--ink)}.rt-svg .b{font-weight:700}.rt-svg .c{text-anchor:middle}.rt-svg .hl{fill:var(--warn);font-weight:700}
 .rt-radtypes .lb{font-size:21px}
 .rt-contam .lb{font-size:22px}
+.rt-states .lb{font-size:28px}
 .rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
+.rt-tangent .lb{font-size:28px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
 .rt-svg .wave{fill:none;stroke:var(--brand);stroke-width:3}.rt-svg .body{fill:var(--brand-soft);stroke:var(--line);stroke-width:2}
 .rt-svg .dot{fill:var(--warn)}.rt-svg .src{fill:var(--gold)}.rt-svg .box{fill:none;stroke:var(--line);stroke-width:2}.rt-svg .ptc{fill:#3c7fd0;opacity:.8}
+.rt-states .ptc{opacity:1}
 .pop{animation:pop .5s ease both}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2vh;font-size:clamp(1.1rem,2.1vw,1.8rem)}
@@ -238,22 +246,22 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 </head>
 <body>
 <header class="brand">
   <svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-  <h1><span class="eyebrow">Narajos Keystone</span>Focused Questions</h1>
+  <h1><span class="eyebrow">Narajos Keystone</span>Retrieval questions</h1>
   <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
 </header>
 
 <main>
   <section class="panel" aria-label="Set up">
-    <div class="step">
+    <div class="step" id="year-step">
       <h2 id="year-heading"><span class="step-number">1</span> Year</h2>
       <div class="pills" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
-    <div class="step">
+    <div class="step" id="lesson-step">
       <h2><label for="lesson"><span class="step-number">2</span> Topic</label></h2>
       <select id="lesson" aria-describedby="coverage"></select>
       <div class="hint" id="coverage" aria-live="polite"></div>
@@ -265,6 +273,8 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
         <button type="button" class="pill" data-v="quiz" aria-pressed="false">MWB quiz</button>
       </div>
     </div>
+    <details id="purpose-settings" open>
+      <summary>Question purposes</summary>
     <div class="step">
       <h2 id="purpose-heading"><span class="step-number">4</span> Purpose(s)</h2>
       <div class="types" id="types" role="group" aria-labelledby="purpose-heading" aria-describedby="purpose-help">
@@ -273,13 +283,29 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
         <button type="button" class="type" data-v="C" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Check understanding</button>
         <button type="button" class="type" data-v="A" aria-pressed="false"><span class="purpose-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-8"/></svg></span>Apply &amp; challenge</button>
       </div>
-      <p class="hint" id="purpose-help">Select one or more.</p>
+      <p class="hint" id="purpose-help">Select one or more. Restricting purposes may shorten the sequence.</p>
+    </div>
+    </details>
+    <div class="step" id="course-step" hidden><h2 id="course-heading">Course</h2><div class="pills" id="courses" role="group" aria-labelledby="course-heading"></div></div>
+    <div class="step" id="quiz-settings" hidden>
+      <h2><label for="quiz-count">Quiz length</label></h2>
+      <select id="quiz-count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select>
+      <div id="quiz-sources"><h2>Choose topics <span id="source-count"></span></h2>
+        <p class="hint">Choose one or more topics or lessons. Only the selected topics are used unless you choose related questions below.</p>
+        <label for="source-search">Find a source</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
+        <fieldset id="source-list"><legend>Potential question sources</legend></fieldset>
+        <label><input type="checkbox" id="include-related"> Include related prerequisite questions where available</label>
+        <p class="hint" id="related-help"></p>
+      </div>
+      <p class="hint" id="sequence-help"></p>
+      <details><summary>Presentation timing</summary><label><input type="checkbox" id="quiz-timed"> Use automatic countdowns</label><p class="hint">Off by default: move on when your class is ready.</p></details>
+      <p class="hint" id="quiz-availability" role="status"></p>
     </div>
     <div id="extstep">
       <button type="button" class="pill challenge" id="useext" aria-pressed="false"><span class="challenge-check" aria-hidden="true">✓</span>+ 1 Challenge question</button>
     </div>
-    <details>
-      <summary>Advanced settings</summary>
+    <details id="donow-settings">
+      <summary>Do Now settings</summary>
       <div class="opt"><label class="t">Knowledge</label>
         <div class="pills" id="know"><button class="pill" data-v="mixed" aria-pressed="true">Mixed</button><button class="pill" data-v="recent" aria-pressed="false">Recent</button><button class="pill" data-v="older" aria-pressed="false">Older</button></div></div>
       <div class="opt"><label class="t">Class level</label>
@@ -288,6 +314,16 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   </section>
 
   <section class="results" aria-label="Questions">
+    <p id="draft-status" class="hint" role="status" hidden></p>
+    <details id="saved-sets"><summary>Save or reuse a set</summary>
+      <p class="hint">Saved only in this browser. Avoid student names or personal information.</p>
+      <label for="set-name">Set name</label><input id="set-name" maxlength="80" placeholder="e.g. Bonding — lesson 3">
+      <button type="button" class="btn" id="save-set">Save current set</button>
+      <label for="saved-set">Saved sets</label><select id="saved-set"><option value="">Choose a saved set</option></select>
+      <button type="button" class="btn" id="load-set">Load set</button>
+      <button type="button" class="btn" id="delete-set">Delete saved set</button>
+      <p class="hint" id="saved-status" role="status"></p>
+    </details>
     <div class="sumbar" id="sumbar" hidden>
       <div class="total" id="total" role="status"></div>
       <div class="actions">
@@ -754,12 +790,12 @@ contam:`<svg viewBox="0 0 560 300" class="rt-svg rt-contam" role="img" aria-labe
  <circle cx="420" cy="80" r="22" class="body"/><rect x="395" y="104" width="50" height="80" rx="18" class="body"/>
  <text x="420" y="216" class="lb c">exposed to</text><text x="420" y="245" class="lb c">radiation</text><text x="420" y="277" class="lb c hl">no material deposited</text></g>
 </svg>`,
-states:`<svg viewBox="0 0 560 232" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random. Each box has the same number of particles.">
- ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="186" class="lb b c">${n}</text></g>`).join("")}
+states:`<svg viewBox="0 0 560 270" class="rt-svg rt-states" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random. Each box has the same number of particles.">
+ ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="192" class="lb b c">${n}</text></g>`).join("")}
  ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${67+(i%3)*28}" cy="${62+Math.floor(i/3)*28}" r="12" class="ptc"/>`).join("")}
  ${[[236,140],[262,143],[289,141],[315,139],[248,116],[276,114],[303,117],[257,90],[290,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d1"/>`).join("")}
  ${[[418,52],[470,40],[516,56],[410,96],[462,92],[520,104],[422,138],[474,146],[514,134]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" class="ptc pop d2"/>`).join("")}
- <text x="280" y="222" class="lb c pop d2">Same number of particles in each box</text>
+ <text x="280" y="231" class="lb c pop d2"><tspan x="280">Same number of particles</tspan><tspan x="280" dy="28">in each box</tspan></text>
 </svg>`
 };
 
@@ -2396,12 +2432,13 @@ Object.assign(RT_GEN,{g_rf:"chromatography",g_vir:"electricity",g_charge:"electr
 
 // ===================== Reteach cards: KS2, Years 7–9 =====================
 Object.assign(SVGS,{
-dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster">
+dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph of one journey: a sloping line means moving at a steady speed, a flat line means stationary, a steeper line means faster, and a line going down means coming back towards the start">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
- <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60,250 200,175" class="ray pop d0"/><text x="125" y="245" class="lb b pop d0">moving</text>
- <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
- <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance from start (m)</text>
+ <polyline points="60,250 170,190" class="ray pop d0"/><text x="105" y="245" class="lb b pop d0">moving</text>
+ <polyline points="170,190 290,190" class="ray pop d1"/><text x="180" y="175" class="lb b pop d1">stationary</text>
+ <polyline points="290,190 370,60" class="ray hlr pop d2"/><text x="215" y="85" class="lb b hl pop d2">steeper = faster</text>
+ <polyline points="370,60 490,160" class="ray pop d3"/><text x="450" y="115" class="lb b pop d3">going back</text>
 </svg>`,
 seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>
@@ -2505,6 +2542,7 @@ Object.assign(RT_MAP,{
  sk7:{bar:"tables",units:"tables",anomaly:"mean",repeat:"mean"},
  fo7:{friction:"friction7",frictionerr:"friction7",ice:"friction7"},
  ce7:{nucleus:"nucleus7",diffusion:"diffusion7",roothair:"specialised",sperm:"specialised",tissue:"organisation"},
+ pa1:{smell:"diffusion7"},
  pa3:{bubbles:"boiling7",evapboil:"boiling7",stateat:"mpbp",solidat:"mpbp",mpice:"mpbp",bpwater:"mpbp"},
  ae2:{magnetic:"magnetic7"},
  ae3:{magnetic3:"magnetic7",mercury3:"metals7",best:"metals7",shiny:"metals7",layers:"metals7"},
@@ -2543,14 +2581,14 @@ ivgraphs:`<svg viewBox="0 0 600 250" class="rt-svg" role="img" aria-label="I–V
  <path d="M225 170 C255 168 270 140 300 110 C330 80 345 52 375 50" class="ray pop d1" fill="none"/><text x="300" y="225" class="lb b c pop d1">filament lamp</text><text x="300" y="245" class="lb c pop d1">curve flattens: R rises</text>
  <path d="M425 110 L520 110 C540 108 548 80 560 40" class="ray hlr pop d2" fill="none"/><text x="500" y="225" class="lb b c pop d2">diode</text><text x="500" y="245" class="lb c pop d2">one direction only</text>
 </svg>`,
-dtgraph11:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
+dtgraph11:`<svg viewBox="0 0 560 380" class="rt-svg rt-tangent" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
  <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="90" class="lb b pop d0">gets steeper: accelerating</text>
- <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="132" class="lb b pop d1">tangent</text>
+ <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="325" class="lb b pop d0">gets steeper: accelerating</text>
+ <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="135" class="lb b pop d1">tangent</text>
  <line x1="300" y1="181.6" x2="400" y2="181.6" class="ray dash pop d2"/><line x1="400" y1="181.6" x2="400" y2="124.6" class="ray dash pop d2"/>
- <text x="350" y="204" class="lb c pop d2">run</text><text x="410" y="158" class="lb pop d2">rise</text>
- <text x="75" y="118" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
+ <text x="350" y="210" class="lb c pop d2">run</text><text x="410" y="174" class="lb pop d2">rise</text>
+ <text x="75" y="360" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
 </svg>`
 });
 Object.assign(RETEACH,{
@@ -2626,21 +2664,22 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 
 
 </script>
+<script src="/teacher/progression.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={year:10,lesson:null,mode:"donow",types:["R"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
 const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
-function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));}catch(_){/* Storage may be disabled. */}}
+function saveDraft(){try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
- try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null;
+ try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
+  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
-  if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
+  if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
  }catch(_){return false;}
 }
 const SECS={short:20,tf:35,mcq:30,error:30,who:40,explain:75,calc:60};
@@ -2654,15 +2693,15 @@ const lessonName=L=>L.name.replace(/^\d+\.\s*/,"");
 const needSpec=()=> (NEEDS[S.lesson]||[]).map(x=>{const [l,card]=x.split(":");return {l,card};});
 const needsOf=()=> [...new Set(needSpec().map(n=>n.l))];
 const needRank=q=>{if(q.l===S.lesson) return -1; return needSpec().findIndex(n=>n.l===q.l&&(!n.card||(q.gen?RT_GEN[q.gen]:(reteachFor(q)||{}).k)===n.card));};
-const isNeed=q=>needRank(q)>=0;
+const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 
 // ---------- set-up ----------
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent="Year "+y;b.setAttribute("aria-pressed",y===S.year);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent="Year "+y+(y>=12?" · A-level Biology":"");b.setAttribute("aria-pressed",y===S.year);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y)return;S.year=y;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
 function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
 function initLessons(){
@@ -2673,7 +2712,7 @@ function initLessons(){
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
   sel.value=sug; S.lesson=sug;
   $("#coverage").textContent=TODAY[S.year].length+" topic sets for Year "+S.year+". Review them against your teaching sequence.";
-  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;regen();});sel._bound=true;}
+  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
 }
 function bindPills(id,key,after){
   document.querySelectorAll("#"+id+" [data-v]").forEach(b=>b.addEventListener("click",()=>{
@@ -2747,6 +2786,7 @@ function slotOf(l){ return partition().recent.includes(l)||l===S.lesson?"recent"
     if(q.why) q.why=q.why.replace(/\b([A-D])(?= –)/g,m=>"ABCD"[("ABCD".indexOf(m)+r)%n]); }
 })();
 function generate(){
+  if(S.mode==="quiz")return generateQuiz();
   const P=partition(); const used=new Set(); const ideas=new Set(); const out=[];
   const types=S.types.slice();
   // pick n questions of one purpose from a set of lessons
@@ -2849,6 +2889,7 @@ function pickExt(cur){
   extQ=all.length?shuffle(all)[0]:cur||null;
 }
 function moreLike(i){
+  if(S.mode==="quiz"){toast("Keep this progression, or change the topic, purposes or quiz length.");return;}
   const cur=sugg[i]; const P=partition();
   if(cur.gen){const g=GENS.find(x=>x.id===cur.gen); const q=makeGen(g); sugg[i]={...q,slot:cur.slot,reason:reasonFor(q,cur.slot),on:cur.on}; customised=true;render(); return;}
   const keys=isNeed(cur)?needsOf():(cur.slot==="older"?P.older:P.recent);
@@ -2888,7 +2929,8 @@ function card(q,i){
     <div class="ans">Answer: <b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
     <div class="meta"><span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}</span>${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${cat==="need"?'<span class="chip c-need">Aim: 100%</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><span class="time">${Math.round(secsOf(q,true)/5)*5} s</span><button class="more" ${q.on?"":"hidden"}>Swap for similar</button></div>`;
-  li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=!q.on;summary();});
+  li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
+  li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
   li.querySelector(".more").addEventListener("click",()=>moreLike(i));
   return li;
 }
@@ -2907,8 +2949,18 @@ function render(){
   const ol=$("#qlist"); ol.innerHTML="";
   $("#empty").hidden=sugg.length>0; $("#sumbar").hidden=!sugg.length;
   syncChallenge();
+  $("#quiz-settings").hidden=S.mode!=="quiz";
+  $("#year-step").hidden=S.mode==="quiz";$("#lesson-step").hidden=S.mode==="quiz";$("#course-step").hidden=S.mode!=="quiz";
+  renderCourses();
+  $("#quiz-count").value=S.count;
+  $("#quiz-timed").checked=S.timed;
+  $("#donow-settings").hidden=S.mode==="quiz";
+  renderSources();
+  $("#sequence-help").textContent=quizSourceKeys().length>1?"Mixed sources: questions are grouped by existing demand labels. Review topic transitions and support for your class; this is not a prepared progression across topics.":FQ_SEQUENCES[quizSourceKeys()[0]]?"Prepared sequence: supported recall towards independent application. Longer sets add intermediate questions. Review suitability for your class.":"These questions stay on the selected topic and are ordered by existing level labels. Review the order: this bank has no prepared scaffold progression.";
+  $("#newset").hidden=S.mode==="quiz";
+  $("#quiz-availability").textContent=S.mode==="quiz"?`${sugg.length} of ${S.count} requested questions available from the chosen sources and purposes. No repeated questions are added to fill a set.`:"";
   sugg.forEach((q,i)=>{
-    if(i===5){ if(S.mode==="donow"&&extQ) ol.appendChild(extCard());
+    if(i===5&&S.mode!=="quiz"){ if(S.mode==="donow"&&extQ) ol.appendChild(extCard());
       const d=document.createElement("li");d.className="divider";d.textContent="Spares – tick to add";ol.appendChild(d);}
     ol.appendChild(card(q,i));
   });
@@ -2955,7 +3007,7 @@ function printSheet(kind){
 
 // ---------- copy ----------
 function dateStr(){return new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
-function heading(){return (S.mode==="quiz"?"MWB quiz":"Do Now")+" – Year "+S.year+" – "+dateStr();}
+function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(S.year)+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
 function qText(){
   const c=chosen(); const L=[heading()];
   c.forEach((q,i)=>{L.push(`${i+1}. ${q.q}`); if(q.o) q.o.forEach((o,k)=>L.push(`${"ABCD"[k]} ${o}`));});
@@ -2977,7 +3029,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 // ---------- present ----------
 const R={list:[],i:0,timer:null,left:0,total:0,paused:false,phase:""};
 function openStage(){ $("#stage").classList.add("open"); document.body.style.overflow="hidden"; }
-function closeStage(){ stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
+function closeStage(){ clearInterval(R.showTimer); stopTimer(); $("#stage").classList.remove("open"); $("#count").classList.remove("open"); document.body.style.overflow=""; }
 function stopTimer(){clearInterval(R.timer);R.timer=null;}
 function clearTimer(){stopTimer();R.total=0;$("#tbar i").style.width="0%";$("#clock").textContent="";}
 function startTimer(sec,onEnd){
@@ -3023,11 +3075,11 @@ function boardQuestion(){
   $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
   $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":"Write your answer on your whiteboard. Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
-  else { R.phase="q"; startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe()); ctrls([...timerBtns(),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
+  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer(); ctrls([...(S.timed?timerBtns():[]),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
 }
 function showMe(){
   stopTimer(); const c=$("#count"); let n=3; c.textContent=n; c.classList.add("open");
-  const h=setInterval(()=>{n--; if(n>0){c.textContent=n;} else if(n===0){c.textContent="Show me!";} else {clearInterval(h); c.classList.remove("open"); afterShow();}},800);
+  clearInterval(R.showTimer); const h=R.showTimer=setInterval(()=>{n--; if(n>0){c.textContent=n;} else if(n===0){c.textContent="Show me!";} else {clearInterval(h); c.classList.remove("open"); afterShow();}},800);
 }
 function afterShow(){
   const q=R.list[R.i]; clearTimer();
@@ -3142,8 +3194,10 @@ function syncChallenge(){
  $("#useext").setAttribute("aria-pressed",String(S.ext));
 }
 function syncMode(){
+  $("#purpose-settings").open=S.mode!=="quiz";
+  if(S.mode==="quiz"){S.types=["R","P","C","A"];document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed","true"));}
   S.seq=S.mode==="quiz"?"build":"ind"; // Do Now: separate questions; quiz: builds to a challenge
-  regen();
+  initYears();initLessons();regen();
 }
 const recovered=restoreDraft();
 initYears(); initLessons(); bindTypes();
@@ -3151,6 +3205,16 @@ setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
 bindPills("modes","mode",syncMode);
+$("#purpose-settings").open=S.mode!=="quiz";
+$("#source-search").addEventListener("input",filterSources);
+$("#include-related").addEventListener("change",e=>{S.related=e.target.checked;regen();});
+$("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;saveDraft();});
+$("#quiz-count").addEventListener("change",e=>{
+ const previous=new Map(sugg.map(q=>[q.id,q.on]));
+ S.count=Number(e.target.value);sugg=generate();
+ sugg.forEach(q=>{if(previous.has(q.id))q.on=previous.get(q.id);});
+ customised=true;render();
+});
 bindPills("know","know",regen); bindPills("cls","cls",regen);
 $("#useext").addEventListener("click",()=>{S.ext=!S.ext;render();});
 $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft();});
@@ -3175,6 +3239,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#stage").classLi
 // Recover the last locally saved question set, or offer a new one.
 if(!recovered)sugg=generate(); render();
 </script>
+<script src="/teacher/saved-sets.js"></script>
 </body>
 </html>
 

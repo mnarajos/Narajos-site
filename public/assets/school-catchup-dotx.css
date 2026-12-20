@@ -1,0 +1,19 @@
+/* Dot and cross practice inside a GCSE Learn lesson. The builder's own styles are in /gcse/dotx.css. */
+.lesson-dotx{--card:var(--skin-panel,var(--surface,#fff));--acc:var(--skin-accent,var(--accent-ink,#5b3fa8));--acc-ink:var(--skin-on-accent,#fff);--acc-soft:var(--skin-accent-soft,#eeebf4);margin:1.4rem 0;padding:1rem 1rem 1.2rem;border:1px solid var(--skin-line,var(--line,#d4dcd8));border-radius:14px;background:var(--skin-panel,var(--surface,#fff));color:var(--ink,#24323e)}
+.lesson-dotx h2{margin:.1rem 0 .4rem;font-size:1.25rem}
+.lesson-dotx .ld-intro{margin:0 0 .8rem;color:var(--muted,#586677)}
+.lesson-dotx .ld-levels{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+.lesson-dotx .ld-chip,.lesson-dotx .btn,.lesson-dotx .schip span{min-height:44px;padding:.5rem .85rem;border:2px solid var(--skin-line,var(--line,#d4dcd8));border-radius:12px;background:var(--skin-panel,var(--surface,#fff));color:var(--ink,#24323e);font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+.lesson-dotx .schip{position:relative}.lesson-dotx .schip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.lesson-dotx .schip span{display:inline-flex;align-items:center}
+.lesson-dotx .schip input:checked+span,.lesson-dotx .ld-chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.lesson-dotx .schip input:focus-visible+span,.lesson-dotx .ld-chip:focus-visible,.lesson-dotx .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lesson-dotx #act,.lesson-dotx #ld-next{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.lesson-dotx .btn:disabled{opacity:.55;cursor:default}
+.lesson-dotx .ld-actions{margin:.9rem 0 .5rem}
+.lesson-dotx .ld-hint{margin:.3rem 0}.lesson-dotx .ld-hint summary{cursor:pointer;font-weight:700}
+.lesson-dotx .small{color:var(--muted,#586677);min-height:1.2em}
+.lesson-dotx .ld-verdict{margin:.6rem 0;padding:.6rem .8rem;border-radius:10px;border:2px solid var(--line,#d4dcd8)}
+.lesson-dotx .ld-verdict.ok{border-color:#2a9d8f;background:#e7f4f2}.lesson-dotx .ld-verdict.no{border-color:#c2571a;background:#fcf0e7}
+.lesson-dotx .dx{max-width:34rem}
+@media (prefers-color-scheme:dark){.lesson-dotx .ld-verdict.ok{background:#12302d;color:#e8f5f3}.lesson-dotx .ld-verdict.no{background:#3a2314;color:#fbeee4}}

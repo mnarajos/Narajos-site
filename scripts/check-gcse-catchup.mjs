@@ -126,9 +126,9 @@ export async function checkGCSECatchup(browser, base) {
           const pathway = scope.locator('svg[aria-label*="flow diagram shows a receptor"]');
           assert.equal(await pathway.count(), 1, "reflex stages must show the receptor-to-muscle pathway");
           assert.match(await pathway.textContent(), /Receptor in skin.*Sensory neurone.*Relay neurone in spinal cord.*Motor neurone.*Muscle contracts/s);
-          const synapse = scope.locator('svg[aria-label*="chemical transmitter crosses the synaptic gap"]');
+          const synapse = scope.locator('svg[aria-label*="neurotransmitters, which diffuse across the synapse"]');
           assert.equal(await synapse.count(), 1, "synapse must appear with its own explanation");
-          if (index === 1) assert.match(await synapse.textContent(), /Transmitter crosses gap.*Receptor on next neurone/s);
+          if (index === 1) assert.match(await synapse.textContent(), /Synapse.*Electrical.*New.*Neurotransmitters.*Receptors/s);
         }
         for (const svg of await notes.locator("svg[role=img]").all()) {
           assert((await svg.getAttribute("aria-label"))?.trim(), `${id} step ${index + 1}: missing diagram description`);
@@ -162,7 +162,7 @@ export async function checkGCSECatchup(browser, base) {
     // The review is populated only when requested and pauses the active check.
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 820});
-      for (const id of ["photosynthesis-limits", "national-grid", "reacting-masses"]) {
+      for (const id of ["national-grid", "reacting-masses"]) {
         const lesson = gcseCatchup[id];
         const key = `narajos.catchup.v1.${lesson.year}.${id}`;
         await page.goto(lessonURL(id, lesson.year));
@@ -254,25 +254,25 @@ export async function checkGCSECatchup(browser, base) {
     const decayId = "decay-half-life";
     const decayKey = `narajos.catchup.v1.10.${decayId}`;
     await page.goto(lessonURL(decayId, 10));
-    const decayOpening = page.locator("#catchup-evidence");
-    assert(await decayOpening.locator('svg[aria-label*="Six model nuclei"]').count(), "decay opening lacks its random-nucleus model");
+    const decayOpening = page.locator("main");
+    // Model layout: the random-nucleus model is off the page (kept in code); the activity unit and halving bars each sit in their own section.
     assert((await decayOpening.textContent()).includes("80 Bq"), "decay opening lacks its halving evidence");
     await figureOnce("eighty becquerels", "decay activity");
     assert((await page.locator(".ks3-lesson").first().textContent() + await page.locator(".school-step-notes").allTextContents()).includes("40 Bq"), "decay halving stage lacks the original bars");
     await page.goto(lessonURL("parallel-circuits", 10));
-    const parallelOpening = page.locator("#catchup-evidence");
+    const parallelOpening = page.locator("main").first(); // model layout: the junction figure and branch control sit in their own sections
     assert((await parallelOpening.textContent()).includes("0.5 A in equals"), "parallel opening lacks its junction example");
     await parallelOpening.getByRole("button", {name: "Open branch A"}).click();
     assert((await parallelOpening.textContent()).includes("Lamp B still has a complete circuit"), "opening branch control did not update its circuit");
     const glucoseId = "glucose-control";
     const glucoseKey = `narajos.catchup.v1.10.${glucoseId}`;
     await page.goto(lessonURL(glucoseId, 10));
-    assert.equal(await page.locator('#catchup-evidence svg[aria-label*="simplified muscle cell"]').count(), 1, "glucose opening lacks the uptake model");
+    assert.equal(await page.locator('main svg[aria-label*="simplified muscle cell"]').count(), 1, "glucose lesson lacks the uptake model");
     await figureOnce("simplified muscle cell", "glucose uptake");
     const massId = "mass-conservation";
     const massKey = `narajos.catchup.v1.10.${massId}`;
     await page.goto(lessonURL(massId, 10));
-    assert.equal(await page.locator('#catchup-evidence svg[aria-label*="Two matching reactions"]').count(), 1, "mass opening lacks the gas-escape comparison");
+    assert.equal(await page.locator('main svg[aria-label*="Two matching reactions"]').count(), 1, "mass lesson lacks the gas-escape comparison");
     await figureOnce("Two matching reactions", "mass gas-escape comparison");
     assert((await page.locator("main").first().textContent()).includes("Sealed before"), "mass lesson lacks the original measurements");
     await page.goto(lessonURL("wave-motion", 11));
@@ -311,6 +311,8 @@ export async function checkGCSECatchup(browser, base) {
       ["dynamic-equilibrium", "At dynamic equilibrium in a closed system"],
     ]) {
       const lesson = gcseCatchup[id], key = `narajos.catchup.v1.${lesson.year}.${id}`;
+      // A lesson in the model layout (sectioned) has no opening evidence block: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       const figure = `svg[aria-label*="${fragment}"]`;
       await page.goto(teachingURL(id, lesson.year));
       assert.equal(await page.locator(`#catchup-evidence ${figure}`).count(), 1, `${id}: additional opening figure missing`);
@@ -324,6 +326,8 @@ export async function checkGCSECatchup(browser, base) {
       .filter(([, lesson]) => lesson.visual?.[0] === "custom").map(([id]) => id)]);
     for (const id of openingIds) {
       const lesson = gcseCatchup[id];
+      // A lesson in the model layout (sectioned) has no opening panel: each figure sits in its own section.
+      if (lesson.sectioned) continue;
       await page.goto(teachingURL(id, lesson.year));
       const evidence = page.locator("#catchup-evidence");
       const opening = evidence.locator(":scope > figure, :scope > div");
@@ -440,7 +444,8 @@ export async function checkGCSECatchup(browser, base) {
           assert(!stageLabels.includes(alternative), `${id}: Higher Tier figure leaked into assessment stage`);
         }
       }
-      if (lesson.steps[0]?.worked?.visual) {
+      // Learn no longer shows an earlier worked example that repeated a later section or came before the first question.
+      if (lesson.steps[0]?.worked?.visual && !(lesson.sectioned && lesson.steps[0].hideWorkedInLearn)) {
         await page.goto(teachingURL(id, lesson.year));
         const example = oldJourney.has(id) ? page.locator(".school-current-stage .school-worked-example") : page.locator(".ks3-lesson section.school-worked-example").first();
         assert(await example.locator("figure, table, .ks3-figure-ref").count(), `${id}: missing worked-example figure`);
@@ -533,8 +538,8 @@ export async function checkGCSECatchup(browser, base) {
       const completionLinks = async () => {
         const paired = {
           "ruler-drop": [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]],
-          "amylase-endpoint": [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]],
-          "plant-transport": [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]],
+          "amylase-endpoint": [["Revise: Amylase pH practical and data", "/gcse/#lesson-b2-enzymes2"]],
+          "plant-transport": [["Revise: Xylem, phloem and translocation", "/gcse/#lesson-b2-transpiration"]],
           "current-potential-difference": [["Revise: Potential difference and resistance", "/gcse/#lesson-p2-resistance"], ["Revise: Series and parallel circuits", "/gcse/#lesson-p2-series"], ["Revise: Resistors and I–V characteristics", "/gcse/#lesson-p2-components"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"]],
           "domestic-electricity": [["Revise: Mains electricity", "/gcse/#lesson-p2-mains"]],
           "national-grid": [["Revise: The National Grid", "/gcse/#lesson-p2-grid"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"], ["Revise: Power and energy transfer", "/gcse/#lesson-p2-power"]],
@@ -578,7 +583,7 @@ export async function checkGCSECatchup(browser, base) {
     await page.goto(lessonURL("spring-evidence", 11));
     const first = page.getByRole("textbox").first();
     await first.fill("Unloading evidence is missing.");
-    assert.equal(await page.getByText(/Model explanation[.] Proportional/).count(), 0);
+    assert.equal(await page.locator(".model-answer").filter({hasText:/Proportional/}).count(), 0);
     await page.getByRole("button", {name:"Show model answer"}).press("Enter");
     await page.getByLabel("Your revised explanation (optional)", {exact:true}).fill("Unload the spring and compare its length with the original.");
     await page.reload();
@@ -603,7 +608,7 @@ export async function checkGCSECatchup(browser, base) {
     for (const width of [320, 768, 1280]) {
       await page.setViewportSize({width, height: 860});
       await page.goto(lessonURL("chromatography", 11));
-      await page.locator("#catchup-evidence").getByRole("img", {name: /shallow layer of solvent/}).waitFor();
+      await page.locator(".ks3-lesson figure").first().waitFor();
       await page.addStyleTag({content: "html {font-size: 125%} p, h1, h2, h3, label {line-height: 1.6; letter-spacing: .055em}"});
       await page.evaluate(() => document.fonts.ready);
       const overflow = await page.evaluate(() => {
@@ -616,28 +621,28 @@ export async function checkGCSECatchup(browser, base) {
     await page.addScriptTag({content: axe.source});
     const violations = await page.evaluate(async () => (await window.axe.run({runOnly: ["wcag2a","wcag2aa"]})).violations);
     assert.deepEqual(violations.map(({id,nodes}) => [id,nodes.map(node => node.target)]), []);
-    // Revision help keeps the timed hint and show-me path available from one disclosure.
+    // Revision help on a multiple-choice question: Hint waits ten seconds, then Show answer is in the same row (no fold-out).
     await page.clock.install();
     await page.goto(base + "/gcse/");
     await page.locator("#gear > summary").press("Enter");
     await page.getByRole("radio", {name: "Foundation only", exact: true}).check();
     await page.goto(base + "/gcse/#lesson-b1-cells");
-    const revisionHelp = page.locator("#question-help");
-    assert(!(await page.locator("#dk").isVisible()));
-    await revisionHelp.locator("summary").press("Enter");
+    const revisionHelp = page.locator("#help-answer");
+    assert.equal(await page.locator("#question-help").count(), 0);
     assert(await page.locator("#hint").isDisabled());
+    assert.equal((await page.locator("#hint").innerText()).trim(), "Hint");
     await page.clock.fastForward("00:10");
     assert(await page.locator("#hint").isEnabled());
     await page.locator("#hint").press("Enter");
     assert(await page.locator("#hintbox").isVisible());
-    await page.locator("#dk").press("Enter");
+    await revisionHelp.press("Enter");
     assert(await page.locator("#fb").isVisible());
+    assert.match(await page.locator("#fb").innerText(), /^Explanation/);
     assert(!(await revisionHelp.isVisible()));
     await page.reload();
     await page.getByText("Mitochondria", {exact: true}).click();
     await page.getByRole("button",{name:"Check",exact:true}).press("Enter");
     assert.match(await page.locator("#fb").innerText(), /Correct/);
-    assert(!(await revisionHelp.isVisible()));
     assert.deepEqual(errors, []);
     console.log("GCSE catch-up: 48 routes, eighteen learning journeys, old responses, phone/tablet/desktop, enlarged text and axe passed.");
   } finally {

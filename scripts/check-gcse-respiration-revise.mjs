@@ -102,7 +102,7 @@ try {
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
   assert.match(await feedback.innerText(), /aerobic respiration.*energy for contraction/i);
   await page.goto(url + '&route=learn');
-  assert(await page.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
+  assert(await page.getByText('Compare a sprinter and bread dough').first().isVisible());
   assert(await page.getByText('Higher Tier', {exact: true}).first().isVisible());
   await page.goto(url + '&route=challenge');
   assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
@@ -145,7 +145,7 @@ try {
   assert.notEqual(completedRecord.done, true, 'Revise must not mark the Learn checks complete');
   await completion.goto(url + '&route=learn');
   assert.equal(await completion.getByText('Guided checks complete', {exact: true}).count(), 0);
-  assert(await completion.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
+  assert(await completion.getByText('Compare a sprinter and bread dough').first().isVisible());
   await completion.close();
 
   // Learn and Revise ask related questions, but the learner must make a fresh

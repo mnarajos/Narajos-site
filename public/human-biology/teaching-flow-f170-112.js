@@ -110,7 +110,7 @@
       ["Which question needs finer internal detail than a light microscope can give?"],
       "Look at the table of image types and compare transmission and scanning electron micrographs."),
     choice("img-claim", "Evaluate", "A student says an electron micrograph is better than a light micrograph for every investigation. Which example is the best counter-example?", 3,
-      [["Seeing the cristae inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
+      [["Seeing the cristae (inner membrane folds) inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
        ["Seeing the pattern of projections on a cell surface.", "A scanning electron micrograph is the better choice for surface detail."],
        ["Telling apart two structures very close together.", "Finer detail is an advantage of electron microscopy."],
        ["Showing living cells moving across a slide.", ""]],
@@ -185,6 +185,14 @@
 
   lesson.flow = [
     {type: "ask", id: "pre", heading: "Check your prior understanding", q: units},
+    {type: "input", key: "instrument", heading: "Find and focus the specimen", explain: [3, 4]},
+    {type: "ask", id: "instrument-focus", q: choice("instrument-focus", "Apply", "A specimen is near the edge of the low-power field. What should a student do before selecting a higher-power objective?", 1,
+      [["Switch to higher power first, then use coarse focus to search for it.", "Higher power gives a narrower field, so the specimen may be lost. A large focus movement risks contact with the slide."],
+       ["Centre the specimen at low power, then use fine focus after changing objective.", ""],
+       ["Keep it at the edge, because higher power makes the field wider.", "Higher power normally narrows the field of view."],
+       ["Move the eyepiece farther from the objective instead of centring the specimen.", "Changing this distance is not the method for locating the specimen or selecting magnification."]],
+      "Centring at low power keeps the specimen within the narrower high-power field. Fine focus makes small adjustments after the change, reducing the risk of an abrupt movement towards the slide.",
+      ["Compare the field of view before and after changing objective."], "Return to the focusing sequence and the light-path model.")},
     {type: "input", key: "scale", heading: "Scale bars", explain: [0]},
     {type: "set", id: "scale", heading: "Use a scale bar", reteachInput: "scale", qs: scale},
     {type: "input", key: "magres", heading: "Magnification and resolution", explain: [1]},
@@ -195,7 +203,7 @@
       afterTable: () => [...(lesson.comparisonFigures?.[0] || []), ...(lesson.comparisonPhotos?.[1] || []), ...(lesson.comparisonPhotos?.[2] || [])]},
     {type: "set", id: "images", heading: "Choose an image type", reteachInput: "images", qs: images},
     {type: "input", key: "frac", heading: "Cell fractionation", paragraphs: [
-      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The homogenate is filtered to remove larger debris."
+      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The mixture of broken cell parts (the homogenate) is filtered to remove larger debris."
     ], figures: () => lesson.afterComparisonDiagrams?.[0] || []},
     {type: "ask", id: "frac-iso", q: isotonic},
     {type: "input", key: "spin", explanation: "fractionation", heading: "Separating components by centrifugation", paragraphs: [
@@ -208,4 +216,9 @@
   ];
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.2"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-microscope-final-magnification", "Apply: microscope magnification"]];
 })();

@@ -35,8 +35,8 @@
     'Schematic sections compare endometrial gland profiles below a free surface, a large oocyte with smaller follicle cells, and layers of cells around a seminiferous-tubule lumen.',
     'Compare the position of the surface, large cell or lumen. These are simplified patterns, not scale-matched sections; stains can change colour.');
   const sperm = figure('f170-sperm-structure',365,
-    'A sperm cell has an acrosome and nucleus in its head, mitochondria in its midpiece and a long flagellum.',
-    'Locate the acrosome at the head and mitochondria in the midpiece. The flagellum propels the cell; mitochondria supply some of the ATP.');
+    'A sperm cell has an acrosome and nucleus in its head, mitochondria in its midpiece (the section behind the head) and a long flagellum.',
+    'Locate the acrosome at the head and mitochondria in the midpiece, behind the head. The flagellum propels the cell; mitochondria supply some of the ATP.');
   const oocyte = figure('f170-oocyte-structure',335,
     'An oocyte has a large cytoplasm and cortical granules just inside the cell membrane, surrounded by the zona pellucida.',
     'Locate the large cytoplasm and cortical granules. After sperm entry, released material changes the zona pellucida and helps prevent another sperm entering. Arrows show release; the diagram is not to scale.');

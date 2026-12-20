@@ -32,12 +32,16 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await learningRoutes.count(), 0);
       assert(await main.getByRole("heading", { name: /Start with a topic/ }).isVisible());
       assert((await main.locator('.hb-unit-topics a[href^="#unit/' + unit + '/"]').count()) > 0);
-      await main.locator('.hb-practice-pills a[href="#unit/' + unit + '?route=revise"]').press("Enter");
-      await main.getByRole("link", { name: "Mixed questions across this unit", exact: true }).waitFor();
-      assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
-      assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
+      // Whole-unit practice is one Mixed questions button; lesson-level Revise and Challenge are on each lesson row and its tabs.
+      const pills = main.locator(".hb-practice-pills");
+      const mixed = pills.locator('a[href="#challenge/' + unit + "/" + (exam ? "unit-revise" : "all") + '"]');
+      assert.equal(await mixed.count(), 1, unit + " Mixed questions button");
+      assert.equal((await mixed.innerText()).trim(), "Mixed questions");
+      assert.equal(await pills.locator('a[href*="route="]').count(), 0, unit + " has no unit-level Revise or Challenge buttons");
       const more = main.locator(".hb-more-practice");
-      assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
+      const moreLinks = await more.getByRole("link").count();
+      assert(exam ? moreLinks >= 2 : moreLinks === 0, unit + " practice list");
+      for (const gone of ["Quick mix", "Fix mistakes", "Exam-style focus", "Explanation practice"]) assert.equal(await main.getByRole("link", { name: gone, exact: true }).count(), 0, gone);
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
         const skills = main.getByRole("link", { name: "Skills Practice", exact: true });
@@ -55,7 +59,8 @@ export async function checkLearningNavigation(browser, base) {
     await page.waitForFunction(() => document.activeElement.id === "hb-units");
     await find.press("Enter");
     await page.waitForFunction(() => document.activeElement.matches("[data-topic-finder] input"));
-    assert.equal(await page.getByLabel("Subject or unit").locator("option").count(), 9);
+    await page.getByRole("searchbox", { name: "Topic or keyword" }).fill("FSH");
+    assert.equal(await page.locator("[data-finder-chips] button").count(), 9);
     for (const [term, target] of [
       ["FSH", "f175/a1"], ["ovulation", "f175/a1"], ["immunity", "f171/a3"], ["antibody", "f171/a3"],
       ["microscopy", "f170/1.1.2"], ["chromatography", "f173/a3"], ["glucose", "f170/3.1.1"],
