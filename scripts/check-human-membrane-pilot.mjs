@@ -49,7 +49,7 @@ export async function checkHumanMembranePilot(browser, base) {
     const ion = card(page, "ion-uptake");
     assert(await ion.getByRole("button", { name: "Hint" }).isEnabled(), "Hint is immediate");
     assert(await ion.getByRole("button", { name: "Check", exact: true }).isEnabled(), "Check is available");
-    assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "Show answer waits for an attempt or a Hint");
+    assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "Show answer waits for a Hint");
 
     // An unchecked response survives Reteach, and opening Reteach does not check anything.
     await ion.getByRole("radio").first().check();
@@ -62,13 +62,14 @@ export async function checkHumanMembranePilot(browser, base) {
 
     // A wrong check explains the specific mistake and does not praise.
     await ion.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    await ion.locator(".hb-feedback").getByText(/electrochemical gradient opposes uptake/i).waitFor();
+    await ion.locator(".hb-feedback").getByText(/already more concentrated inside/i).waitFor();
     assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "a wrong answer is not praised");
-    assert(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), "Show answer is available after a wrong attempt");
+    assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "a wrong attempt alone does not offer Show answer");
 
     // A glossary term in the question can be opened with the keyboard; Show answer is neutral and does not count as correct.
     await ion.getByRole("button", { name: "Hint" }).press("Enter");
     assert(await ion.locator(".hb-hints").isVisible());
+    assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "Show answer follows Hint by ten seconds");
     const term = ion.locator('button.context-vocabulary-term[data-vocabulary-term="aaq-concentration"]');
     await term.waitFor({ state: "visible" });
     await term.press("Enter");
@@ -76,6 +77,7 @@ export async function checkHumanMembranePilot(browser, base) {
     await glossary.locator(".vocabulary-meaning").waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
     assert(await term.evaluate(el => document.activeElement === el), "closing the glossary restores focus to the term");
+    await ion.getByRole("button", { name: "Show answer", exact: true }).waitFor({ state: "visible", timeout: 15000 });
     await ion.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.match(await ion.locator(".hb-feedback").innerText(), /Answer\./);
     assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "Show answer alone does not claim a checked success");
@@ -93,7 +95,7 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "the motif is decorative");
     assert.doesNotMatch(await ion.locator(".hb-feedback").innerText(), /correct with support|answer checked after seeing the explanation|correct after (?:help|another try)/i,
       "support and attempt history are not displayed as success qualifications");
-    assert.match(await ion.locator(".hb-feedback").innerText(), /energy-coupled mechanism/i, "the feedback explains the specific science");
+    assert.match(await ion.locator(".hb-feedback").innerText(), /uses energy \(active transport\)/i, "the feedback explains the specific science");
     const saved = (await record(page))[lessonKey]["ion-uptake"];
     assert.equal(saved.solved, true, "the answer was actually checked");
     assert.equal(saved.hint, 1);

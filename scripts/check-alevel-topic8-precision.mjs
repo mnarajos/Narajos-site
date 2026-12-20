@@ -15,10 +15,11 @@ function section(start,end){
 }
 function questions(start,end){return section(start,end).split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));}
 const fragments=questions('fragments','invivo'),invivo=questions('invivo','probes');
-const fingerprint=questions('fingerprint','traps8'),ctx=questions('ctx8','pass8');
-assert.equal(fragments.length,14);assert.equal(invivo.length,11);assert.equal(fingerprint.length,11);assert.equal(ctx.length,13);
+const fingerprint=questions('fingerprint','endtx'),endtx=questions('endtx','linkp2'),ctx=questions('ctx8','pass8');
+assert.equal(fragments.length,15);assert.equal(invivo.length,13);assert.equal(fingerprint.length,15);assert.equal(ctx.length,15);assert.equal(endtx.length,6);
+assert(readFileSync('public/alevel/catchup-promoter-terminator.js','utf8').includes('href="#catchup-a8-endtx">(beyond spec)</a>'),'terminator caption links to the Beyond Spec lesson');
 assert.match(section('fragments','invivo'),/DNA polymerase<\/b> extend the primers at their 3′ ends/i);
-assert.match(section('invivo','probes'),/marker genes<\/b> can help identify cells carrying a vector.*depending on their design.*additional insert-specific check/is);
+assert.match(section('invivo','probes'),/marker genes<\/b> can show which cells.*taken up the vector or gene.*depending on their design.*additional insert-specific check/is);
 assert.match(section('fragments','invivo'),/ideal model.*copies doubles each cycle.*Real PCR efficiency can differ/is);
 assert.match(section('ctx8','pass8'),/ideal doubling is assumed in PCR.*Real PCR efficiency can differ/is);
 const graph=fragments[12],fixedPCR=ctx.filter(q=>q.alt==='c8pcr');
@@ -32,8 +33,8 @@ assert.equal(fixedPCR[0].a,5*2**10);assert.equal(fixedPCR[1].a,3*2**12);
 const warmFingerprint=fingerprint[0],gel=fingerprint[3],vntr=fingerprint[4],comparison=fingerprint[8],deletion=fingerprint[9];
 assert.equal(warmFingerprint.a,0);assert.match(warmFingerprint.opts[0],/DNA varies between people/i);
 assert.match(warmFingerprint.why,/number and frequencies of tested loci.*sample quality/i);
-assert.match(section('fingerprint','traps8'),/comparing several informative loci.*frequencies and sample quality/is);
-assert.match(section('fingerprint','traps8'),/strength of a profile comparison.*loci tested.*quality of the samples/is);
+assert.match(section('fingerprint','linkp2'),/comparing several informative loci.*frequencies and sample quality/is);
+assert.match(section('fingerprint','linkp2'),/strength of a profile comparison.*loci tested.*quality of the samples/is);
 assert.equal(gel.a,1);assert.equal(gel.fig,'gelFig');assert.match(gel.q,/reliably detected.*displayed pattern/i);
 assert.match(gel.why,/few matching bands alone do not uniquely identify/i);
 assert.equal(vntr.a,0);assert.match(vntr.why,/more informative VNTR loci.*shared profile remains possible/i);
@@ -89,7 +90,7 @@ async function installTestHooks(page){
  });
  await page.addInitScript(()=>{window.name='kstest';});
 }
-async function loadFont(page){await page.addStyleTag({content:fontCSS});await page.evaluate(async()=>{await document.fonts.load('700 16px Poppins');await document.fonts.ready;});}
+async function loadFont(page){await page.addStyleTag({content:fontCSS});await page.evaluate(async()=>{await document.fonts.load('700 16px "Source Sans 3"');await document.fonts.ready;});}
 async function reflow(page,label){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${label}: page fits viewport`);
  const bad=await page.locator('#qf legend,#qf label,#qf .oitem,#fb').evaluateAll(nodes=>nodes.filter(el=>{

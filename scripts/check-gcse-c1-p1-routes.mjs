@@ -22,9 +22,9 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const pair of links){
   await page.goto(base+`/gcse/#topic-${pair.topic}`);
-  const card=page.locator('.concept').filter({has:page.getByRole('heading',{name:pair.title,exact:true})});
-  assert.equal(await card.count(),1,`${pair.id}: topic card`);assert.match(await card.innerText(),pair.scope);
-  const learn=card.getByRole('link',{name:`Learn: ${pair.label}`,exact:true});
+  const card=page.locator('.concept').filter({has:page.locator('h3 a.hub-row-title',{hasText:new RegExp('^'+pair.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')})});
+  assert.equal(await card.count(),1,`${pair.id}: topic card`);assert.doesNotMatch(await card.innerText(),/Revise also includes|Learn covers/,`${pair.id}: a box has no scope note`);
+  const learn=card.getByRole('link',{name:new RegExp('((^|\\. )Learn: |^)'+String(pair.label).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')});
   const url=new URL(await learn.getAttribute('href'),base);
   assert.equal(url.searchParams.get('topic'),pair.learn);assert.equal(url.searchParams.get('from'),'gcse');assert.equal(url.searchParams.get('revise'),pair.id);assert.equal(url.searchParams.get('year'),null);
   assert.equal(await card.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`#lesson-${pair.topic}-${pair.id}`);
@@ -85,7 +85,7 @@ try {
  // originating Efficiency destination rather than a generic topic link.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.energy-transfer'));
  await page.goto(base+'/science-catch-up/lesson/?topic=energy-transfer&from=gcse&revise=efficiency');
- await completeInlineLesson(page,['A, because its power is higher.','40%','35%, because 70 ÷ 200 = 0.35']);
+ await completeInlineLesson(page,['A, because its power is higher.','It runs for longer, enough to make up for its lower power.','35%, because 70 ÷ 200 = 0.35','0.4, or 40%']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Efficiency',exact:true}).getAttribute('href'),'/gcse/#lesson-p1-efficiency');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);await context.close();
 }finally{await browser?.close();server.close();}
