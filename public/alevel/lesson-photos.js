@@ -50,12 +50,12 @@
   },
   "clinostat-side": {
    dir: "own-photos", file: "clinostat-seedlings-side-view", width: 960, height: 720, own: true,
-   alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft, a cork block against the disc and a dish of watercress seedlings held by a rubber band. The seedlings point outwards, at right angles to the dish."",
+   alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft, a cork block against the disc and a dish of watercress seedlings held by a rubber band. The seedlings point outwards, at right angles to the dish.",
    caption: "Rotating clinostat: a small motor turns the disc, so gravity acts on the seedlings from all sides in turn. The watercress seedlings grow outwards, at right angles to the dish, instead of upwards."
   },
   "clinostat-tap": {
    dir: "own-photos", file: "clinostat-seedlings-and-tap", width: 960, height: 720, own: true,
-   alt: "The same clinostat from the other side, beside a laboratory sink. The disc is held still and the watercress seedlings on the dish point straight up, towards the ceiling."",
+   alt: "The same clinostat from the other side, beside a laboratory sink. The disc is held still and the watercress seedlings on the dish point straight up, towards the ceiling.",
    caption: "Stationary clinostat: gravity always acts from one direction, so the watercress shoots grow straight up, away from the pull of gravity (negative gravitropism)."
   },
   "oral-polio": {
