@@ -39,7 +39,7 @@
     {type: "ask", id: "duct", q: kit.choice("duct", "Interpret", "A report says a tumour is blocking the duct from the pancreas to the small intestine. Which finding would this most directly explain?", 2, [
       ["Blood glucose is high because the liver makes less insulin.", "Insulin is made by islet cells in the pancreas, not by the liver, and a blocked duct does not stop it entering the blood."],
       ["The colon takes back less water from the faeces.", "Water is taken back in the colon. A blocked pancreatic duct changes digestion earlier in the gut."],
-      ["Fat is digested less well because enzymes cannot reach the small intestine.", ""]
+      ["Less fat is digested because enzymes cannot reach the gut.", ""]
     ], "Enzymes from the pancreas reach the small intestine along the duct. A blockage reduces the enzymes available there.", ["Which product of the pancreas travels along the duct?"], "Review the two outputs of the pancreas.")},
     {type: "ask", id: "compare-colon", heading: "Try it yourself", q: T.written(
       "Patient A has inflammatory bowel disease. Patient B has a growth in the colon wall. Both pass blood in their faeces. Explain how each condition could cause bleeding, and why bleeding alone cannot tell the two apart.",
@@ -69,7 +69,7 @@
     ]},
     {type: "ask", id: "kidney-failure", q: kit.choice("kidney-failure", "Apply", "A person with kidney failure becomes anaemic (has too few red blood cells). Which hormone, normally made by the kidneys, is the likely cause?", 1, [
       ["ADH, because it controls how much water the kidneys take back.", "ADH acts on the kidneys but is made in the hypothalamus. It does not control red blood cell production."],
-      ["Erythropoietin, because it makes the bone marrow produce red blood cells.", ""],
+      ["Erythropoietin, because it stimulates red blood cell production.", ""],
       ["Insulin, because it controls the blood glucose concentration.", "Insulin is made in the pancreas and has no direct role in making red blood cells."]
     ], "Red blood cells are made in the bone marrow, which responds to erythropoietin from the kidneys. Less hormone means fewer new red cells.", ["Which hormone acts on the bone marrow?"], "Review where each hormone is made.")},
     {type: "ask", id: "islet-hormones", heading: "Try it yourself", q: T.written(
@@ -171,9 +171,9 @@
       "If hormone levels, or the way cells respond to hormones, differ from the usual pattern, the structures and the later development can differ too."
     ]},
     {type: "ask", id: "support", q: kit.choice("support", "Interpret", "Two people have different hormone levels during development and different reproductive structures. Which statement is best supported?", 1, [
-      ["Hormone levels alone decide every sex trait.", "Chromosomes and how cells respond to hormones also matter, so hormone levels are not the only factor."],
-      ["Hormone levels during development can influence which structures form.", ""],
-      ["Hormone levels never affect reproductive structures.", "Hormones help to direct how reproductive structures develop."]
+      ["Hormone levels alone decide every sex trait a person has.", "Chromosomes and how cells respond to hormones also matter, so hormone levels are not the only factor."],
+      ["Hormone levels can influence which structures form in development.", ""],
+      ["Hormone levels never affect how reproductive structures develop.", "Hormones help to direct how reproductive structures develop."]
     ], "Hormones help direct development, so different levels or responses can change the structures formed. This does not mean they are the only cause.", ["Do hormones influence development, and are they the only influence?"], "Review how hormones affect development.")},
     {type: "ask", id: "explain-variation", heading: "Try it yourself", q: T.written(
       "Explain why a person with a variation in sex traits may have a reproductive system that is not the typical male or female pattern. Give one later effect that hormone levels can have.",
@@ -206,8 +206,8 @@
       "A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
     ]},
     {type: "ask", id: "role", q: kit.choice("role", "Interpret", "A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?", 0, [
-      ["It helps replace a nutrient the body lacks and supports other treatment.", ""],
-      ["It removes the need to find the cause of the anaemia.", "The cause still needs to be found. A dietary change alone may not address it."],
+      ["It helps replace a lacking nutrient, alongside other treatment.", ""],
+      ["It removes the need to look for the cause of the anaemia.", "The cause still needs to be found. A dietary change alone may not address it."],
       ["It works equally well whether or not the person follows it.", "A programme can help only if the person is able to follow it."]
     ], "The aim is to replace a missing nutrient, alongside other treatment. It does not remove the need to look for a cause.", ["Is the programme replacing something or curing the cause?"], "Review the reasons for a dietary programme.")},
     {type: "ask", id: "diabetes-diet", heading: "Try it yourself", q: T.written(
@@ -242,8 +242,8 @@
     ]},
     {type: "ask", id: "expect", q: kit.choice("expect", "Interpret", "A person with Parkinson’s disease starts a planned exercise programme. Which outcome is most reasonable to expect?", 2, [
       ["The disease is cured and no further treatment is needed.", "Exercise helps manage the effects of the disease. It does not cure it."],
-      ["The disease stops progressing.", "Exercise can help function, but it is not shown here to stop the disease."],
-      ["Better movement and balance in daily life, although the disease remains.", ""]
+      ["The disease stops progressing altogether once exercise begins.", "Exercise can help function, but it is not shown here to stop the disease."],
+      ["Better movement and balance, although the disease remains.", ""]
     ], "Management therapies aim to keep function and quality of life. They do not remove the cause of the disease.", ["Is the aim to cure the disease or to manage its effects?"], "Review what management therapies aim to do.")},
     {type: "ask", id: "ra-therapies", heading: "Try it yourself", q: T.written(
       "A person with rheumatoid arthritis is offered exercise and cognitive therapy. Explain what each could add to their management and why neither is a cure.",
@@ -276,9 +276,9 @@
       "Clinical immunology uses tests, such as counting the different white blood cells or measuring antibodies in the blood, to find which part of the immune response is working less well."
     ]},
     {type: "ask", id: "supported", q: kit.choice("supported", "Interpret", "Which statement about cancer and the immune system is best supported?", 1, [
-      ["The immune system always destroys every abnormal cell.", "Some abnormal cells escape the immune system, which is why cancer can develop."],
+      ["The immune system always destroys every abnormal cell in the body.", "Some abnormal cells escape the immune system, which is why cancer can develop."],
       ["Some abnormal cells can escape the immune system and keep dividing.", ""],
-      ["Cancer is caused by too many antibodies in the blood.", "Cancer is a growth of abnormal cells. It is not caused by a high antibody count."]
+      ["Cancer is caused by having too many antibodies in the blood.", "Cancer is a growth of abnormal cells. It is not caused by a high antibody count."]
     ], "Cancer develops when abnormal cells divide without control and are not removed, which can happen when they escape the immune response.", ["Does the immune system remove every abnormal cell?"], "Review how cancer can escape the immune system.")},
     {type: "ask", id: "immunodeficiency", heading: "Try it yourself", q: T.written(
       "Explain why a person with an immunodeficiency can be at greater risk of cancer, and say what a blood test of immune cells could show the clinical team.",
