@@ -165,7 +165,8 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `kidney-graft.svg` | Human Biology F170: Trace the connections to a transplanted kidney — A donor kidney in the lower abdomen | `/human-biology/#catchup/f170/2.1.4.graft` | Updated and verified — route labels enlarged; P1 mobile layout remains deferred; see below. |
 | `breath-in.svg` | Human Biology F170: Breathing in and out — Breathing in | `/human-biology/#catchup/f170/2.2.2`, `/human-biology/#catchup/f170/2.1.3`, F170 Challenge `visual-f170-volume-pressure` and KS3 `/ks3/lesson/?topic=the-body#activity-breathing` | Updated and verified — P1: moved C clear of the diaphragm movement arrow in teaching and label views. |
 | `breath-out.svg` | Human Biology F170: Breathing in and out — Breathing out | `/human-biology/#catchup/f170/2.2.2`, `/human-biology/#catchup/f170/2.1.3` and KS3 `/ks3/lesson/?topic=the-body#activity-breathing` | Updated and verified — P1 (10 December 2026): the lung bases now follow the raised diaphragm dome and sit above it, so the dome no longer cuts across the lungs. The arrows and ribs are unchanged. |
-| `airway.svg` | Human Biology F170: The lining of an airway — Airway lining | `/human-biology/#catchup/f170/1.2.2`; F170 Challenge `visual-f170-airway-goblet` and `visual-f170-airway-block` | Deferred — P2: the B marker crosses the movement arrow in teaching; see below. |
+| `airway.svg` | Human Biology F170: The lining of an airway — Airway lining | `/human-biology/#catchup/f170/1.2.2`; F170 Challenge `visual-f170-airway-block` | Updated and verified (19 December 2026) — goblet cell removed, movement arrow moved up and recoloured to the mucus outline brown, so the B marker no longer crosses it; C now names a ciliated epithelial cell. See below. |
+| `airway-labelled.svg` | Human Biology F170: the same airway lining with a black label line and the words "Dust or pathogens trapped" on one dot | F170 Challenge `visual-f170-airway-goblet` (the question id keeps its old name; it now asks which type of cell lines the airway) | Added and verified (19 December 2026) — see below. |
 | `cuff.svg` | Human Biology F171: Measuring blood pressure — Upper-arm measurement | `/human-biology/#catchup/f171/4.2.2`, `/human-biology/#catchup/f171/a4`; Challenge `visual-f171-cuff-systolic`, `case-visual-rested-pressure` | Updated and verified — P1: moved the C leader endpoint off the reading; remaining mobile marker overlap is deferred. |
 | `cast.svg` | Human Biology F171: How a cast supports healing — Forearm cast cutaway | `/human-biology/#catchup/f171/2.1`, `/human-biology/#catchup/f171/a2`; Challenge `visual-f171-cast-mechanism` and `case-visual-cast-comparison` | Reviewed — no change; no priority finding. |
 | `antibody.svg` | Human Biology F171: Antibody structure and binding — One antibody molecule | `/human-biology/#catchup/f171/a3`; Challenge `visual-f171-antibody-region` and `visual-f171-antibody-change` | Updated and verified — P1: moved the C leader endpoint from the empty gap onto the antibody stem. |
@@ -185,7 +186,7 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `skin-warm.svg` | Human Biology F170: Heat loss through the skin — Too warm | `/human-biology/#catchup/f170/3.1.1` | Updated and verified — P1: moved B clear of the sweat gland in the teaching and question views. |
 | `skin-cool.svg` | Human Biology F170: Heat loss through the skin — Too cold | `/human-biology/#catchup/f170/3.1.1` | Reviewed — no change; no priority finding. |
 | `cycle-curves.svg` | Human Biology F170: Hormone patterns across the menstrual cycle — Illustrative cycle | `/human-biology/#catchup/f170/3.3.2` | Updated and verified — P1: removed a line through day labels, moved A away from the LH peak, and distinguished FSH by dots. |
-| `screening-grid.svg` | Human Biology F171: Interpreting screening results — Fictional results | `/human-biology/#catchup/f171/4.2.1`, `/human-biology/#catchup/f171/a4` | Deferred — P1: mobile question markers cover table values and headings. |
+| `screening-grid.svg` | Human Biology F171: Interpreting screening results — Fictional results | `/human-biology/#catchup/f171/4.2.1`, `/human-biology/#catchup/f171/a4` | Updated and verified 18 Dec 2026 — redrawn taller so the question markers sit beside the values at 320 px; see the tube and phone-fit section at the end. |
 | `simple-distillation.svg` | GCSE Combined Science: Simple distillation of salt solution — Distillation apparatus | `/gcse/?activity=distillation#topic-c1`; KS3 `/ks3/lesson/?topic=separating-techniques#activity-distillation` | Updated and verified — P1: corrected the receiving-liquid fill and placed the thermometer tip by the sidearm as the teaching description states. KS3 novice context and limitations are recorded below. |
 | `glass-ray.svg` | KS3: Trace light through a glass block — Air, glass, air | `/ks3/lesson/?topic=light-and-sound#activity-refraction` | Updated and verified — P1: moved three leader endpoints off the direction arrowheads and moved A away from the incoming ray; novice revisit recorded below. |
 | `synapse-rest.svg` | A-level Biology: Transmission across a cholinergic synapse — Impulse arrives | `/alevel/#catchup-a6-synapse` | Updated and verified — P1: moved mobile A marker off the vesicle and pointed its leader to the sac boundary. |
@@ -248,6 +249,8 @@ Human Biology kidney-graft review: the previous inventory route omitted `.graft`
 Human Biology kidney-graft follow-up: enlarged the main labels and moved the artery and ureter labels clear of the vessel and kidney outlines, keeping the routes and question demand unchanged. Compared the teaching figure and question views at 320, 768 and 1280 px; the three questions accepted keyboard selections and gave correct feedback at each width. Inspected the 320 px enlarged view and grayscale rendering: solid and dashed blood routes remain distinct. Text colours against the diagram backgrounds have calculated contrast of at least 6.19:1. The recipient-circulation label and other details remain small on a phone, and the existing enlargement requires panning; a compact alternative remains deferred. Diagram clarity, catch-up visual integrity, site and diff checks passed. The full Human Biology Catch-up browser check subsequently passed on the follow-up branch (75 routes); earlier invocations of its export-only module did not themselves run that suite. Colour-vision simulation beyond grayscale, actual browser zoom and manual screen-reader review remain outstanding. See Git history for the follow-up commit.
 
 Human Biology airway review: the teaching model depicts mucus above ciliated cells, a goblet cell and an arrow described as movement towards the throat; its label and identification questions use the same asset. Two Challenge questions reuse the unlabelled image to assess mucus secretion and impaired ciliary clearance. Their intended answers are not added to the illustration. Inspected teaching and label views, and both Challenge contexts, at 320, 768 and 1280 px. No page overflow was found in teaching. The B overlay sits on the shaft of the movement arrow at all widths; both arrow ends remain visible, but a better placement needs care to avoid obscuring cilia, mucus or other targets. Defer this P2 placement issue rather than changing assessment cues. Graphical colours #3a789b and #26786e have 4.7:1 and 5.1:1 contrast against #fafcfb; #916229 on #efd59b is 3.68:1 and #aa4554 on #f1bcc2 is 3.45:1. Grayscale, colour-vision, zoom, other uses and assistive-technology review remain outstanding. No change made. See Git history for the review record.
+
+Human Biology airway follow-up (19 December 2026): the specification names ciliated, squamous and cuboidal epithelial cells and their functions but never goblet cells, so the goblet cell is removed from the drawing, from the lesson label practice (part C is now the ciliated epithelial cell) and from the Challenge question that asked which cell made the mucus. That question now supplies the facts in its stem (mucus traps dust and pathogens; the cells below move it in the direction of the arrow) and asks which type of cell lines the airway, using the labelled copy `airway-labelled.svg`. The labelled copy exists because the original stays unlabelled for the label practice and the written Challenge question `visual-f170-airway-block`, where "Dust or pathogens trapped" would give away part of the answer. In both files the movement arrow is now the mucus outline brown #916229 (5.12:1 against #fafcfb) and sits above the B marker, which also resolves the earlier P2 where B crossed the arrow. In the labelled copy a thin black straight line, with no dot or arrowhead, runs from the label to one red dot in the mucus; the label text is black, 28 units in a 600-unit-wide picture, about 15 px when the figure fills a 390 px phone. The arrow is explained in the question stem. The C marker moved beside the last cell so its leader crosses no other cell or nucleus. Inspected the lesson practice and the Challenge question at 390 px; no overflow. Grayscale, colour-vision, zoom at other widths and assistive-technology review remain outstanding.
 
 Human Biology breathing review: the two teaching states explain inward and outward rib movement and quiet expiration. The breathing-in asset is also used without the teaching markers in the F170 Challenge item `visual-f170-volume-pressure`; its question asks for the pressure relationship, so do not add answer cues. Inspected both teaching states and the breathing-in assessment image at 320, 768 and 1280 px, the mobile label question, and the shared `/human-biology/#catchup/f170/2.1.3` teaching use at 320 px. The C marker in the mobile breathing-in teaching and label views obscures the downward diaphragm arrow. Two alternative marker placements were tested and reverted: one collided with B and the other ran a leader along the diaphragm. Defer a placement change until both relationships can be shown without collisions and the existing keyboard/drag targets and assessment demand preserved. The exhalation diaphragm arc visibly crosses the lower lung silhouettes, potentially implying lung tissue lies below the diaphragm; whether the projection conveys the intended anatomy needs independent subject review and a more substantial illustration change. No scientific model was changed. No page overflow was observed at the inspected widths. Contrast, colour-vision, zoom and assistive-technology checks remain outstanding before either entry can be closed. See Git history for the review record.
 
@@ -1044,7 +1047,7 @@ ABO review: opened Review key knowledge and inspected the rendered figure at 320
 | `public/human-biology/f171-cyst-evidence.svg` | F171 helminth worked model `/human-biology/#catchup/f171/1.3.1.worms`; distinguish a visible structure from its cause. | Reviewed — no change in inspected use; further model states remain to inspect. |
 | `public/human-biology/f171-disease-cause-examples.svg` | F171 disease recap `/human-biology/#catchup/f171/a1/1`; compare possible infectious and non-infectious examples. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-bone-mineral.svg` | F171 tissue teaching and worked model `/human-biology/#catchup/f171/1.2.1.tissues`; compare symbolic mineral content. Assessment-sensitive. | Reviewed — no change in teaching and checked worked use; see F171 worked-figure follow-up. |
-| `public/human-biology/f171-bronchiole-alveoli.svg` | F171 airways teaching `/human-biology/#catchup/f171/1.2.1.airways`; relate bronchioles to alveoli. | Deferred — P2: the branch and alveolar cluster are separated by explanatory text; a clearer connection needs layout work. |
+| `public/human-biology/f171-bronchiole-alveoli.svg` | F171 airways teaching `/human-biology/#catchup/f171/1.2.1.airways`; relate bronchioles to alveoli. | Updated 18 Dec 2026 — the air passage is now one continuous tapering tube and opens into one continuous alveolar space, with a green-to-blue fade; the enlarged cluster is still set below explanatory text. |
 | `public/human-biology/f171-candida-overgrowth.svg` | F171 fungal teaching and worked model `/human-biology/#catchup/f171/1.3.1.fungi`; compare presence with possible overgrowth. Assessment-sensitive. | Reviewed — no change in teaching and checked worked use; see F171 worked-figure follow-up. |
 | `public/human-biology/f171-conjugate-vaccine.svg` | F171 vaccination recap `/human-biology/#catchup/f171/3.2.2/3`; trace the conjugate and helper-cell response. | Updated and verified — P1: separated and enlarged the T-cell help label. |
 | `public/human-biology/f171-aorta-measurements.svg` | F171 aorta teaching, worked model and daily-life example `/human-biology/#catchup/f171/1.2.1.aorta`; compare diameter and pressure measurement. | Deferred — P2: narrow worked-model layout reduces label size. |
@@ -1092,7 +1095,7 @@ ABO review: opened Review key knowledge and inspected the rendered figure at 320
 | `public/human-biology/f170-prostate-enlargement.svg` | F170 ageing recap `/human-biology/#catchup/f170/3.3.3/2`; compare a urethral channel through the prostate. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-pulmonary-valve.svg` | F170 circulation worked model `/human-biology/#catchup/f170/2.1.2`; show valve opening when ventricular pressure is higher. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f170-pulses-viability.svg` | F170 cell counting teaching `/human-biology/#catchup/f170/1.1.2.counting`; distinguish particle pulses from viability. Assessment-sensitive. | Reviewed — no change; no priority finding. |
-| `public/human-biology/f170-nephron-overview.svg` | F170 systems recaps `/human-biology/#catchup/f170/2.1.2/2` and `/human-biology/#catchup/f170/2.2.1/1`; follow filtration and reabsorption. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-nephron-overview.svg` | F170 systems recaps `/human-biology/#catchup/f170/2.1.2/2` and `/human-biology/#catchup/f170/2.2.1/1`; follow filtration and reabsorption. | Updated 18 Dec 2026 — redrawn as one continuous tube from the capsule to an open collecting duct, with a pale filtrate to yellow urine fade; science unchanged. |
 | `public/human-biology/f170-pancreas-two-functions.svg` | F170 systems recap `/human-biology/#catchup/f170/2.1.2/2`; compare exocrine and endocrine destinations. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-oxygen-diffusion.svg` | F170 membrane transport teaching and worked model `/human-biology/#catchup/f170/1.1.4`; distinguish two-way movement from net diffusion. | Reviewed — no change in teaching and checked worked states; repeated figure placement is deferred. |
 | `public/human-biology/f170-oxygen-delivery.svg` | F170 circulation, gas exchange, exercise and measurement lessons `/human-biology/#catchup/f170/2.1.2`, `/human-biology/#catchup/f170/2.1.3`, `/human-biology/#catchup/f170/2.2.2`, `/human-biology/#catchup/f170/2.2.3`; F171 oxygen teaching `/human-biology/#catchup/f171/1.2.1.oxygen`. Trace oxygen delivery. | Reviewed — no change in teaching and checked worked uses; see oxygen figure follow-up. |
@@ -1516,7 +1519,7 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `warmingParticles()` | KS3 Particles and their Behaviour key idea; pupils should notice longer arrows indicate greater particle speed as a gas warms. P2 novice review: all example arrows originally pointed right, potentially suggesting a common direction of travel. Reversed one arrow in each panel while preserving its length and the temperature comparison. | Updated and verified — before and after inspected in the actual lesson at 320, 768 and 1280 px; explanation-visual and visual-integrity checks passed. The separate particle animations from #222/#224 are not changed. See Git history. |
 | `meltingGraph()` | KS3 Particles and their Behaviour key idea; pupils should notice that temperature stays constant during melting and boiling while heating continues. Labelled plateaus, axes and caption make the qualitative comparison visible; the surrounding lesson specifies pure ice at normal atmospheric pressure. | Reviewed — no change after novice review in the actual lesson at 320, 768 and 1280 px. The graph does not imply measured values. See Git history. |
 | `earthOrbit()` | KS3 Space key idea; pupils should distinguish Earth's daily spin from its yearly path around the Sun. The spin arrow, labelled path and nearby day/night model support that distinction. P2: the strongly elliptical path has no stated viewing perspective and could suggest an exaggerated orbital eccentricity. | Reviewed — no change (12 December 2026): the subject teacher confirmed the orbit is fine; the only limitation is that it is not to scale, which the lesson already states. Inspected in the lesson at 320, 768 and 1280 px. |
-| `electromagnet()` | KS3 electricity; show a coil in a complete circuit. Pupils should trace the cell, closed switch and coil and connect current to attraction of an iron clip. P2 novice review: the stylised clip is near the core but the drawing does not visibly convey attraction; a more recognisable, unambiguous illustration needs model-aware layout so it does not obscure the wire. | Deferred — inspected in the actual lesson at 320, 768 and 1280 px. The caption describes the attraction and release; the circuit and intentional wire/core overlap remain unchanged. See Git history. |
+| `electromagnet()` in `public/assets/ks3-step-visuals.js` | KS3 Electricity Learn, second key idea. Trace the closed circuit through the cell, switch and coil and identify the separate iron clip. P2. The hollow dot on the cell leader resembled the switch contacts. The coil label sat under a straight wire. | Updated and verified locally. Removed the leader dot, set labels and the single leader in black and placed the two lower labels nearer their objects. At 320/390/768/1280 px in both themes the labels fit and the adjacent keyboard question gave correct feedback. Inspected phone grayscale and actual Chromium 200%/400%. A clearer illustration of attraction remains deferred for subject review. A short on/off clip could teach that separate process if existing provision is insufficient. |
 | `neutralisation()` in `public/assets/ks3-step-visuals.js` | KS3 Acids and Alkalis, adding alkali in `/ks3/lesson/?topic=acids-and-alkalis`. Compare the start and finish with neutral pH 7. | **Updated and verified locally — P2.** The blue end marker could be read as an alkaline indicator colour despite the final pH being 6. Both data marks now share a colour. Start, Finish and Neutral sit at 3, 6 and 7 respectively. The arrow spans exactly the two readings, and the unchanged caption explains that pH 6 is still acidic. Compared actual question contexts at 320/390/768/1280 px in both themes, verified keyboard feedback, inspected grayscale and actual 200%/400% browser zoom. A static scale shows this numerical comparison directly. |
 | `breathing()` | KS3 Respiration key idea; pupils should follow air entering and leaving through the same airway, and distinguish breathing from respiration in cells. P1 novice review: the left/right arrow meanings relied on colour and could imply simultaneous flows. The caption and alternative now identify each arrow and say they occur at different times; an earlier pass moved both arrows into the airway. | Updated and verified — compared before/after in the lesson at 320, 768 and 1280 px and inspected a mobile grayscale rendering. See Git history. |
 | `humanFertilisation()` — flower | KS3 Human and Plant Reproduction key idea; pupils should notice the male nucleus moving through the pollen tube towards the female nucleus inside the ovule. The arrow, nearby structure labels, contextual flower figure and caption explain the simplified sequence. | Reviewed — no change after novice review in the actual lesson at 320, 768 and 1280 px. See Git history. |
@@ -2716,7 +2719,7 @@ Compared the existing teaching and representative Skills, transplant and Challen
 
 | Source and context | Status |
 | --- | --- |
-| `screening-grid.svg`, shared diagram-practice overlay; F171 `/human-biology/#catchup/f171/4.2.1` and `/human-biology/#catchup/f171/a4` | Deferred — P1: the 44 px question targets obscure table values at phone width. PR #198 records the original review; its changes to neighbouring shared callouts are preserved. |
+| `screening-grid.svg`, shared diagram-practice overlay; F171 `/human-biology/#catchup/f171/4.2.1` and `/human-biology/#catchup/f171/a4` | Updated and verified 18 Dec 2026 — the P1 is resolved: the grid is drawn taller with each value between its marker and the cell edge. PR #198 records the original review; its changes to neighbouring shared callouts are preserved. |
 
 Trialled moving the callouts into the right side of each cell and moving the B leader endpoint within its original positive/condition-absent cell. Inspected the rendered teaching and label-question states at 320 and 768 px. Although the 28 px teaching markers separated, the actual 44 px question markers still touched or obscured values and a further shift would cross cell boundaries. Reverted the trial; no product files changed. A wider or reflowed question view needs a coordinated design and keyboard/drag verification. The original log records the other question context and enlargement; actual zoom and manual screen-reader checks remain. See PR #230 history.
 
@@ -2736,6 +2739,12 @@ Compared rendered phone before/after views of the photosynthesis question and th
 | `graph()` in `public/alevel/exam-skills.js`, `/alevel/#exam-osmosis`, worked step 3 | Reviewed — no change. The graph and its zero-change intercept are inventoried in PR #198; no source change was made here. |
 
 Opened the actual worked example on the PR #198 branch and used Chromium's browser control to reach 200% zoom in a 1200 px-wide browser window. The graph labels and −400 kPa intercept were enlarged and readable; vertical scrolling was needed to see the whole graph and adjacent explanation. This does not establish phone zoom, other graph states, colour-vision or manual screen-reader behaviour. The broader Exam Skills discovery and the separately documented mobile causal-pathway wrapping remain open. See PRs #198 and #230.
+
+## Year 9 reading an enzyme rate–temperature graph
+
+**Updated and verified locally in #1020.** `enzymeRateGraph()` in `public/assets/school-catchup-visuals.js` supplies the graph in “Reading the graph” in the Year 9 Enzymes and temperature lesson. The adjacent question asks pupils to identify the temperature at the highest rate. P2: phone ticks measured 12.41–12.46 CSS px. All graph labels now measure at least 14.89 px at 320 px. P1 assessment equivalence: the accessible description previously stated the answer. It now gives axis scale and approximate curve heights so pupils can compare the plotted positions. Checked those heights against the authored arbitrary-scale data. The curve, options and feedback are preserved. A GIF would make it harder to compare fixed positions.
+
+Compared the actual question and graph before and after at 320/390/768/1280 px in both themes. All labels fit, with no document overflow. The keyboard answer gave correct feedback in all eight journeys per version. Inspected desktop, phone and native 200%/400% renders. Year 9 structure, visual integrity and site checks passed. Manual screen-reader use and physical devices remain untested.
 
 ## Year 9 sodium diagrams: worked-example reuse
 
@@ -3995,6 +4004,62 @@ Fixed white-letter/dark-badge contrast16.03:1 in all32 placements. Generated16 g
 
 **Deferred release/verification refresh:** candidate audit/rp2-marker-context-review in /workspace/Narajos-rp2-marker-context-review, initial commitbb9138f8 followed by the clone correction in this commit. Fresh open-PR file scan finds no overlapping practical-observations.js edit. Fresh hosted gates and production verification remain. Native evidence covers Field C/light only; no manual focus-trap-conformance, physical-device or screen-reader claim. Automated keyboard panning/focus-return/retention pass across32 placements. GIF No for letter markers on fixed assessment evidence; existing linked mitosis simulation is separate and unchanged. Remaining photo-stage ambiguity requires subject judgement; no reinterpretation attempted.
 
+## A-level topics 4 to 6 reference-image check (17 Dec 2026)
+
+All 197 figures in topics 4 to 6 were compared with standard reference images; topic 8 pages have no diagrams. Nine figures were redrawn:
+
+- **Transfer RNA:** now a cloverleaf, with the acceptor stem and amino acid on the 3′ end, base-paired stems, three loops, and the anticodon on the bottom loop.
+- **Antibodies bind antigens:** two heavy and two light chains, variable regions at the arm tips, and antigens on the pathogen surfaces.
+- **Enzyme–substrate complex:** the label lines are now straight and end on the active site and the substrate.
+- **Chloroplast:** a double membrane, stroma, and four grana linked by lamellae.
+- **Mitochondrion:** an outer membrane, plus an inner membrane folded into cristae.
+- **Crop energy paths and diabetes treatment:** stick figures replaced by a plain person shape and a trainer.
+- **SAN and AVN:** a front-view heart outline, with atria above larger ventricles and the apex to the heart's left. The SVC and aorta are shown, plus the SAN, AVN, non-conducting layer, bundle of His in the septum, and Purkyne tissue.
+- **Nephron:** the collecting duct is now a separate duct joined by the distal tubule, and every label line touches its part.
+
+Noted but left unchanged: the ribosome is drawn as one oval, and ATP synthase as a block.
+
+### Teacher review of the topic 4 to 6 redraws (18 Dec 2026)
+
+- **Transfer RNA:** the anticodon bases are now vertical.
+- **Antibody:** split into two figures.
+  - *Antibody structure* labels the heavy and light chains, the disulfide bridges (between the heavy chains and between each light and heavy chain), the variable and constant regions, and the antigen-binding sites.
+  - *Antibodies bind antigens* is headed "Antibody agglutinating bacteria" and shows rod-shaped bacteria with antigens on their surfaces; each binding site holds one antigen. The Antigen label line points to a free antigen, and the Antibody label sits beside the constant region with no line.
+- **Enzyme–substrate complex:**
+  - Removed from the Paper 1 wording page.
+  - The topic 1 figure is redrawn as the standard "Pac-Man" lock-and-key model.
+- **Chloroplast:** the electron arrow leaving the granum was removed, because electrons pass along carriers in the thylakoid membrane rather than into the stroma.
+- **Mitochondrion:** more cristae, with deeper infoldings.
+- **SAN and AVN:** now a textbook front section of the heart.
+  - Muscular walls, with a thicker left ventricle wall.
+  - Blue right chambers and red left chambers, with atrioventricular valves.
+  - Vena cava and aorta.
+  - SAN in the right atrial wall and AVN at the base of the septum.
+  - Bundle of His down the septum and Purkyne fibres up the ventricle walls.
+- **Nephron:**
+  - Bowman's capsule is now a cup open to the arterioles.
+  - The glomerulus is a knot of capillary loops, with a wider afferent and a narrower efferent arteriole.
+  - The tubule is thicker, and the collecting duct much thicker.
+- **Diabetes treatment:** redrawn with recognisable pictures: a pancreas, an insulin pen, a plate of food, a trainer and tablets, each with a plain label.
+- Follow-up (18 Dec 2026):
+  - **Enzyme–substrate complex:** the Substrate label sits under the substrate with no line; the Enzyme label is closer to the enzyme; and the Active site label sits above the opening, with a short line to the mouth edge.
+  - **Chloroplast:** light is a wavy yellow arrow.
+  - **SAN and AVN figures:** the atrioventricular valve flaps are removed.
+- Follow-up after a reference-image check in Chrome (18 Dec 2026):
+  - **SAN and AVN figures:** the conduction system is now yellow, as in standard diagrams. The SAN connects to the AVN; the bundle of His splits into left and right bundle branches down the septum; and Purkyne fibres run up both ventricle walls with small branches.
+  - **Enzyme–substrate complex:** a blue line lines the active site; the Active site label is blue, and its line ends in the opening without touching the enzyme.
+- Follow-up (18 Dec 2026, afternoon):
+  - **Enzyme–substrate complex:** the footer now reads "Complementary shapes allow binding".
+  - **SAN figure:** three short purple arrows run from near the SAN across the right atrium, and three across the left atrium, pointing towards 4 to 5 o'clock. The AVN and the non-conducting tissue are now shown and labelled.
+  - **AVN figure:** the yellow SAN–AVN link is removed. Short purple arrows run down either side of the bundle of His towards the apex, and up the Purkyne tissue. The spelling "Purkyne tissue" follows the AQA specification.
+- Conduction figures redesigned into three stages from the teacher's sketches (18 Dec 2026):
+  - **All three stages:**
+    - The bundle of His and the Purkyne tissue are drawn in yellow, and the SAN and AVN are green blobs.
+    - SAN and AVN are labelled beside the blobs, on a semi-opaque background, with no label lines. The septum and apex are labelled.
+    - Purple arrows show the wave of depolarisation.
+  - **Stage 1, "The heartbeat starts in the SAN":** arrows from the SAN go down the right atrium, towards the AVN, and across into the left atrium.
+  - **Stage 2, "The AVN delays the signal":** arrows run down either side of the septum to the apex.
+  - **Stage 3, "Ventricles contract from the apex upwards":** a new panel shown with stage 2. Arrows run up the Purkyne tissue in both ventricle walls.
 
 
 ### GCSE assessed electron choices — narrow-layout readability
@@ -4064,6 +4129,20 @@ Evidence `/workspace/check-ks3-ramp-label-size.mjs`, check-ks3-ramp-normal-acces
 
 **Ramp-foot pointer follow-up (P1, Updated and verified, PR #992).** The teal label line previously joined the coloured origin marker at the floor, making it look like part of the apparatus. In all three shared drawings the words “Ramp foot” and their leader are now black. The leader points along the same diagonal to the junction but ends in clear space, six SVG units below the floor centreline. Following visual QA, the teal origin dot was removed from all three drawings. The junction itself marks the foot, directly above the start of the blue measurement arrow. Compared the measurement example before and after on a phone. Checked 24 ordinary and 24 guided placements across four widths and both themes. The KS3 explanation-visual and site checks passed. Earlier zoom and colour-vision checks above apply to the previous version.
 
+### Mitochondrial assessment labels — current-main context review, 17 December 2026
+
+| Source / affected context | Purpose / learner must notice | Status / findings | Change / verification / remaining work |
+| --- | --- | --- | --- |
+| `public/alevel/index.html`, `FIGS.mitoFig`; one confirmed authored use, `/alevel/#lesson-a5-oxphos` Revise identification question | Distinguish the outer membrane, an inner-membrane fold (crista), matrix and intermembrane space before applying oxidative-phosphorylation relationships. This is an assessment, not a labelled teaching replacement. | **Updated and verified** locally; **Deferred** release until hosted gates and native-zoom review. P1: filled top labels overlapped and the lower long label hid the matrix label at 320px. P1: dark-mode membrane boundary against body fill measured only 2.236:1. P2: crista leader stopped in the fold cavity rather than on its boundary. | Rigidly move the existing body down 50 SVG units, enlarge its local frame to 360×410, spread its four target anchors, use one elbow for the matrix leader, and wrap the two long terms through SVG-specific CSS. Keep all existing label fonts (14.45px), contours, dots, question/answer order, alternatives, distractor and feedback. Move the crista endpoint 3 units to the same fold boundary; retain the existing pale day fill in both white-backed themes (boundary contrast 7.461:1). |
+
+Before/after rendered original-question review: 320/390/768/1280 × light/dark; inspected phone correct-filled and desktop dark final renders, plus final 295px long incorrect pair. Original phone image shows outer membrane/crista and matrix/intermembrane labels obscuring each other; final correct and incorrect placements separate these panels without shrinking text. A rejected intermediate spacing trial still overlapped long incorrect labels at 295px; it is not the delivered candidate. The retained regression now tests both orders of the long pair at both top and bottom positions.
+
+Verification: new `scripts/check-alevel-mitochondrion-label-clearance.mjs` passes 90 placements (295/320/390/768/1280, two themes, initial/partial/four long-pair arrangements/correct/wrong/reveal), checking panel bounds, clearance, reflow, minimum 14px text, feedback lists, computed membrane contrast and the actual crista endpoint against the retained path. Geometry supplements rendered/scientific review; it does not establish biology by itself. Final-source retained energy-figure and label-feedback scripts pass unchanged; website check passes 91 pages, 27 inline scripts and 637 links; whitespace check passes. Four normal, non-injected 320/1280 light/dark journeys pass keyboard placement and draft/checked Reteach/Back retention. Four 320px simulated achromatopsia/deuteranopia/protanopia/tritanopia correct-filled images inspected: boundaries and leader relationships remain distinguishable. No colour-only identity added.
+
+Source-isolation comparison against main `08f48a75` confirms all other page bytes unchanged outside this helper, its four anchors and the two scoped wrapping rules; original contour-generation algorithm and complete body/dot source unchanged apart from fill. Current-main fetch unchanged; nine other open PRs touching A-level index were inspected for target edits (#930/#835/#834/#831/#822/#818/#530/#529/#280), none edits this helper or scoped selector. Preserve their unrelated changes during delivery. Learning-context fit checked against the adjacent explanation: cristae are inner-membrane folds; the matrix and intermembrane compartment remain distinct. No mechanism, dimensions-as-scale claim or assessed answer cue is added.
+
+GIF recommendation: **No** for this fixed structural identification task; any electron/proton mechanism animation is a separate teaching resource, not a replacement for the assessment. Broader mitochondrial mechanism/model redesign, unrelated organelles and shared response behaviour remain outside this change. Native browser zoom, hosted checks and production verification are pending; the shared-browser tool was unavailable in this continuation, so viewport tests are not reported as native zoom. No physical-device or manual screen-reader test. Evidence under `/workspace/mitochondrion-{before,prototype,vision,final-long-pair}-*.png`, `mitochondrion-states-final-results.txt`, `mitochondrion-final-{renders,normal-return,energy,feedback,site}-results.txt`; these workspace captures are session evidence, not committed assets. Commit: this scoped entry accompanies the product commit on `audit/mitochondrion-label-context`; PR reference to be recorded on creation. Whole-site discovery and other energy-figure states remain incomplete.
+
 
 ### Current clonal-expansion teaching diagram — local label-size repair
 
@@ -4078,3 +4157,153 @@ Native normal light journey: actual200%(ratio2,width590) and400%(ratio4,width295
 **GIF recommendation:** No animation required for this readable before→clone summary. If a future teaching objective is successive mitotic divisions rather than identifying the process, consider a short1→2→4→8 sequence only after checking the existing immune-response/cell-division resources and subject scope. Do not animate seven cells emerging from one division or duplicate maintained models. Wider antigen-presentation/receptor molecular-detail judgement, outcome-source alternatives, current Exam/other indirect reuse and whole-site census remain deferred/not newly cleared.
 
 Evidence: `/workspace/check-tcell-clonal-{current,after,access}.mjs`, corresponding results, tcell-clonal before/after/vision PNGs. Source worktree `/workspace/Narajos-tcell-clonal-context`, branch `audit/tcell-clonal-context`; delivery commit accompanies entry, hosted/production pending.
+
+### Year 9 enzyme poster in the lock-and-key teaching step
+
+**Updated and verified locally.** In the ordinary Year 9 Enzymes and temperature lesson, the paused `enzyme-lock-and-key` picture accompanies the binding explanation and precedes the active-site question. The centred play badge covered the enzyme's binding pocket. Pupils could see the substrate, but could not compare its shape with the pocket until they started playback. A resource-specific rule in `public/assets/lesson-animation.css` moves the badge into empty lower-right space. The full picture remains the keyboard/touch control. The existing poster, video and four-stage companion figure retain their original source ownership.
+
+Compared before and after at 320, 768 and 1280 px in both themes. Inspected the phone and desktop stills and actual 200% and 400% zoom. In all six revised placements the picture started paused, keyboard play/pause worked and the adjacent answer returned correct feedback. Keep the existing optional animation for binding, reaction and release. The exposed still now supports shape comparison independently. This closes the current Year 9 poster-placement review. The separate A-level induced-fit comparison has its own source and review scope.
+
+**Updated and verified locally in #1019.** Reviewed all four fixed states from `mechanismStage()` and the `enzymeSpecific()` comparison in `public/assets/school-catchup-visuals.js` in their two Year 9 teaching steps. In Binding and the specificity comparison the active-site line crossed the enzyme outline and ended in the enzyme body. Both now use one dark leader that clears the outline and ends inside the empty binding pocket. The orange motion arrow remains distinct. Complex, Reaction and Release received **Reviewed — no change** outcomes. Checked the two questions using the keyboard, the four stage selectors, SVG bounds and before/after renders at 320/768/1280 px in both themes. The four stages' labels measured 14.95 CSS px at 320. The existing adjacent animation covers the sequence. A GIF adds no value to the separate specificity comparison. Site, visual-integrity and Year 9 structure checks passed.
+
+## Wide A-level figures on phones (18 Dec 2026)
+
+The 19 wide A-level figures no longer scroll sideways on phones. They now shrink to fit the screen width, and phone users can pinch-zoom for detail. On teacher decision, there is no enlarge button. The ribosome (oval) and ATP synthase (block) stay as drawn.
+- **Link reaction:** the figure was text-only, so it was redrawn with particles. It now shows pyruvate as three carbons; one carbon leaving as a CO₂ molecule; NAD being reduced; and two carbons joining coenzyme A to form acetyl CoA.
+- **Krebs cycle:** the figure was text-only, so it was redrawn with carbon particles. Acetyl CoA (2C) joins a 4C compound to make 6C, which becomes 5C and then 4C as two CO₂ molecules leave; reduced NAD, reduced FAD and ATP are made.
+
+## Simulation links from A-level energy lessons (18 Dec 2026)
+
+Each A-level energy figure now has an "Open ... in the simulation" link to the matching section of the bioenergetics simulation.
+- **Deep links:** the simulation reads `#ldr`, `#calvin`, `#glycolysis`, `#link`, `#krebs`, `#oxphos`, `#anaer-animal` and `#anaer-plant` and opens that section. With no hash it opens on the light-dependent reaction as before. Choosing a section updates the address, so it can be copied.
+- **Placement:** link reaction and Krebs cycle each link to their own section. Light-dependent reactions, Calvin cycle and glycolysis link once, under the first figure. The ATP synthase figure links to both light-dependent reactions and oxidative phosphorylation. The anaerobic figures link to the animal and the plant and fungi sections.
+
+## Phone fit and continuous tubes (18 Dec 2026)
+
+**Fit and enlarge buttons.** On teacher decision, every figure fits the screen width, never scrolls sideways and has no Enlarge, Magnify, Zoom or View full size button. The old controls and the "scroll sideways" captions were removed from the diagram practice, the A-level exam skills, the practical observations, the respiration, chromatography and glucose calibration pages, the plant transport and Human Biology teaching diagrams, the reproduction model and the focused writing pages. The screening grid, which needed 600 px, is now drawn taller so its four question markers sit beside the values at 320 px. The enzyme inhibition chamber no longer has a 320 px minimum width. Two KS3 lesson reveals, "Zoom in on a cheek cell" and "Zoom in on the lung", stay because they show a closer picture as lesson content. Data tables may still scroll inside their own labelled area. `scripts/check-figures-fit-phone.mjs` checks this on every static page and every lesson route. Rule V11.
+
+**Continuous tubes.** Tubes, vessels and passages are drawn as one continuous lumen with a single darker wall outline, open where the structure is open, with a faded change of colour between regions that matter (rule V12). Redrawn in this pass:
+
+| Figure | Change |
+| --- | --- |
+| `human-biology/f170-nephron-overview.svg` | One tube from the capsule to an open collecting duct; fill fades from pale filtrate to yellow urine; the blood capillary is one continuous vessel that fades where it carries on. |
+| `human-biology/f171-bronchiole-alveoli.svg` | One tapering air passage; the bronchiole opens into one continuous alveolar space; colour fades from green to blue. |
+| `human-biology/f174-villus-lacteal.svg` | The capillary loop and the lacteal are tubes, not lines; the villus base fades where it joins the gut wall. |
+| `assets/practice-diagrams/nephron.svg` | The capsule opens into the first tubule (the tubule's own wall cap had closed it off); fill fades from capsule blue through the proximal tubule to straw at the collecting duct; the duct end is open. Geometry and the A to D targets are unchanged. |
+| A-level `a3/lungs/0` Airways to the alveoli | Continuous tapering passage opening into each alveolar cluster; green to blue fade. |
+| A-level `a3/insects/0` Insect tracheal system | The spiracle opens into one trachea whose branches narrow to the tracheoles. |
+| A-level `a6/loop/0`, `a6/loop/1`, `a6/loop/2` Loop of Henle | Loops and collecting duct drawn as tubes; fill darkens with depth to show more concentrated filtrate. The captions say this is schematic colour. |
+
+The vessel, valve, coronary, xylem, phloem, alveolus, oviduct, sperm-route and gut figures were redrawn in the second pass, below (rule V12 as applied in the "Second tube pass and teacher corrections" section).
+
+## Second tube pass and teacher corrections (18 Dec 2026)
+
+**Teacher corrections to three figures from the first tube pass**
+
+| Figure | Change |
+| --- | --- |
+| `human-biology/f174-villus-lacteal.svg` | Microvilli are now drawn as short perpendicular ticks all round the villus surface, fading at the base. Four wavy arrows, with filled triangle heads, run from the epithelium into the lacteal to show fatty acids and glycerol moving in. The "capillary" label line is longer and ends inside the capillary, not in the epithelium. The caption says the microvilli are drawn far larger than real and that the wavy arrows show the route of fatty acids and glycerol. |
+| A-level `a6/loop/2` Loop length and water conservation | The longer loop now has five water arrows leaving it and the shorter loop has two, so the figure shows more water leaving from the longer loop. The alt text and caption say so. |
+| A-level `a3/insects/0` Insect tracheal system | The small brown arrow at the trachea and the arrow at the top tracheole are removed. Each tracheole now ends blind, with a gap before the cell, so the air space is not drawn as continuous with the cytoplasm. Short diffusion arrows cross each gap to show gas exchange. |
+
+**Further continuous tubes** (open ends fade, regions that matter keep their own colour)
+
+| Figure | Change |
+| --- | --- |
+| A-level `vein valves` | One vein tube with faded ends and the valve leaflets inside it. |
+| A-level `vessels/2` Tissue fluid and lymph | Open blood capillary, faded at both ends; lymph capillary blind at one end and faded at the other. |
+| A-level `circulation/1` Coronary blood supply | The coronary arteries now start inside the aorta lumen, so the lumens are continuous. |
+| A-level named vessels (body and kidney routes) | One continuous system of vessels with a red-to-blue wall and lumen fade, and black label lines touching each named vessel. |
+| A-level xylem vessel, xylem column and mass flow | Open tubes faded at both ends. |
+| A-level spiracle and tracheole, capillary model, ADH collecting duct | Open tubes faded where they carry on. |
+| GCSE `airSac()` capillary, `hollowXylem`, `plantPaths` | Open, faded tubes; the root tubes meet the stem as one lumen. |
+| `human-biology/oviduct-obstruction.svg`, `f175-oocyte-route.svg`, `f175-blocked-gamete-routes.svg`, `f175-ivf-bypass.svg` | The oviduct is one tube open into the uterus and at the ovarian end; a solid plug marks a block instead of a cross; the IVF figure shows the uterus and oviducts as one passage. |
+| `human-biology/f170-sperm-route.svg` | Epididymis, vas deferens and urethra are one tube whose colour changes gently; the gland ducts join it and lead out of the glands. |
+| `human-biology/f171-sickle-vessel.svg`, `f171-aorta-local-widening.svg`, `aorta-comparison.svg`, `f170-pulmonary-valve.svg` | Vessel ends fade where the vessel carries on. |
+| `human-biology/f171-hiatus-position.svg`, `f171-hiatus-hernia.svg` | The oesophagus and stomach are one continuous tube with no line at the junction; the top of the oesophagus fades. |
+| `assets/catchup-visuals.js` Female reproductive anatomy | The oviducts end in a fringed opening near each ovary, matching the caption. |
+
+**Left as drawn on purpose.** The GCSE "Alveoli give a large surface area" figure keeps separate alveolus outlines, because separate sacs are the teaching point. The colon-water figure is a layered section, not a tube. The heart-chambers figure is a block diagram, not an outline.
+
+**Not covered.** This pass did not reach every figure. Remaining candidates include the cross-section vessel figures, the heart-chambers figures and KS3 figures.
+
+**Checks.** Rendered in Chromium and inspected. `check-figures-fit-phone` and the figure, diagram-clarity and description checks are listed in the pull request.
+
+## One figure per section in five GCSE lessons (19 Dec 2026)
+
+Chromatography, Preventing disease, Inheritance, Electromagnets, Respiration and Photosynthesis no longer stack several figures in one section of Learn. Each section keeps the figure its question depends on.
+- **Chromatography:** "Paper and solvent during chromatography" (spots moving different distances). The phase-distribution diagram and the black ink photograph are not shown in Learn.
+- **Preventing disease:** "Interrupting infection routes"; "Antibiotic resistance and selection"; "Clinical trials progress in stages".
+- **Inheritance:** the Punnett square stays in the second section. "Variation and natural selection" (dark symbols becoming more common) is the only figure in the third.
+- **Electromagnets:** the coil with its switch; "Reversing an electromagnet"; "Soft iron in an electromagnet" (current on and off). The straight-wire grip-rule figure, the current-strength comparison, the core comparison and the nail photograph are not shown in Learn.
+- **Photosynthesis:** "Inputs and products of photosynthesis" and "Compare two carbon dioxide supplies".
+- **Early worked examples:** Chromatography, Inheritance, Respiration and Photosynthesis each had a worked example before the first question that repeated a later section or taught a different idea. Learn no longer shows them. The Respiration one traced oxygen from the lungs to a muscle with seven figures. The data is kept.
+
+## Preventing transmission and testing medicines: section 2 split (19 Dec 2026)
+
+Section 2 of the Year 10 lesson taught three ideas (painkillers, antibiotics against viruses, resistance) under one question. It is now two sections, so the lesson has four teaching sections.
+- **Match the medicine to the pathogen:** the figure "Why antibiotics do not treat viruses"; question "Which statement about antibiotics is correct?". The teaching text also says that painkillers relieve symptoms but do not kill pathogens, which the final question applies.
+- **Resistance to antibiotics:** the figure "Antibiotic resistance and selection"; the existing question about susceptible and resistant bacteria.
+- **Not shown in Learn:** the "Pain relief and infection" figure. The lesson's final question about a painkiller and a bacterial infection still tests that idea.
+
+## Waves and inheritance: teaching added before the question (19 Dec 2026)
+
+Two Year 10 and 11 Learn sections asked about something the text had not taught. No figure changed.
+- **Wave properties, "Measure a wave":** the text now states wave speed = frequency × wavelength before the question that applies it (4 Hz and 0.5 m).
+- **Inheritance, first section:** the text now defines heterozygous and homozygous genotypes, using the alleles B and b so the example does not give away the answer (Aa) to the question.
+- The take-home lines and one hint were updated to match.
+## Six GCSE Learn sections split so each teaches one idea (19 Dec 2026)
+
+Each section below taught two or three ideas under one question, and in four cases the question tested something the text had not taught. Each is now two sections with one figure and one question. Revise already has material on both halves of each.
+- **Rates, collisions and reversible reactions:** "Explain the rate" (new question on warming; figure "Temperature and collision energy") and "Use a catalyst" (the existing question; figure "Read activation energy"). The catalyst is now taught before its question.
+- **Crude oil:** "Change the molecules" (new question on cracking; figure "A cracking example") and "Test for an alkene" (existing question; figure "Testing for an alkene").
+- **Greenhouse gases:** "Carbon monoxide" (existing question; figure "Pollutants from combustion") and "Acid rain" (new question on sulfur dioxide; the carbon monoxide figure above also shows sulfur dioxide and nitrogen oxides, so no second figure).
+- **Electromagnetic spectrum:** "Use infrared and X-rays" (new question on bone and soft tissue; figure "X-rays and body tissue") and "Ionising radiation" (existing question; figure "Ionising electromagnetic radiation"). Sections 1 and 2 each now show their own figure, where section 1 showed two and section 2 showed none.
+- **Hormones and the menstrual cycle:** "Mature and release the egg" (existing question) and "Rebuild the uterus lining" (new question on oestrogen). The figure in the first of these also covers the lining, so the second has none.
+- **Reflexes:** "Follow the neurones" (existing question; the sensory, relay and motor neurones are now taught before it; the pathway figure is the one above it) and "Reflex or conscious action" (new question; figure "Across a synapse").
+
+## Three figures redrawn in the same GCSE Learn lessons (19 Dec 2026)
+
+Redrawn from the teacher's whiteboard sketches, with label placing set by the diagram rules.
+- **X-rays and body tissue:** a taller figure with a tall source and detector and a limb containing a femur-shaped bone. X-rays that pass through soft tissue only run from the source to the detector and end in an arrowhead. X-rays that meet the bone end in a dot on the bone, and nothing continues behind the bone. Black labels with straight lines name the source, soft tissue, bone and detector.
+- **Ionising electromagnetic radiation:** an ionising photon comes in from above and hits the atom where the electron was, shown as a dashed circle. The electron leaves and the atom is labelled as a positive ion. Labels are black, with lines that touch the part.
+- **Across a synapse:** an axon widening into a swollen end with vesicles, two releasing neurotransmitters through the membrane, neurotransmitters spread across the gap, receptors on the next neurone, and a brace and label for the synapse. The teaching text and take-home line now name the chemical as a neurotransmitter. The reflex lesson uses this figure on its own, without the pathway figure repeated.
+- **Second round, from the teacher's review:** the bone now has a break, with one X-ray passing through the gap and one passing below the bone, both reaching the detector. The bone label sits in the clear soft tissue beside the lower bone, so its line crosses no X-ray. In the ionising figure the radiation label is blue, to match its wavy arrow, with no label line; the electron label sits next to the electron with no line; and the ion label has no line. In the synapse figure the neurotransmitter line ends on the lowest dot, clear of the other parts, and the receptors label starts under its line.
+- Checked at 360 px, in the clipped-label check with the fallback and Poppins fonts, and the GCSE catch-up check, whose synapse expectations were updated to the new figure.
+
+## Diagram drawing lessons added to the standard and the making guide (19 Dec 2026)
+
+Docs only. No figure changed. The lessons from redrawing the X-ray, ionising radiation and synapse figures from the teacher's sketches are now written down.
+- **`docs/diagram-standard.md`:** rays that continue end in an arrowhead and rays that are stopped end in a dot with nothing beyond; a diagram shows the case it exists to teach; a process label may take its arrow's colour; a label for a group names the member with the clearest path; a name that fits beside its part needs no line; and a label whose line would cross a ray may sit in a clear area inside the larger shape.
+- **`docs/diagram-making-guide.md`:** a new section 7, "Working from the teacher's sketch", with the label-placing steps from the three figures. "When in doubt" is now section 8.
+
+## Beetroot apparatus and chromatography figures revised (19 Dec 2026)
+
+- **Beetroot apparatus** (`public/assets/required-practicals/rp4-apparatus.svg`, A-level RP4 method): redrawn from the teacher's sketch and feedback. Labels are now "Discs in solvent", "Pigment moves out of cells" and "Colorimeter", plus the two temperatures and the display reading. The written explanations ("Across two membranes", "Vacuole → outside", "Liquid only") are removed from the drawing. The middle panel is now a plant cell with a cell wall, cell-surface membrane, large vacuole bounded by the tonoplast, and a nucleus. Wavy arrows in the pigment colour (not blue, because the substance is pigment, not water) leave the vacuole and cross the tonoplast, the membrane and the wall. The statement that absorbance is related to membrane permeability moved into the caption beside the figure, and the alternative text describes the new drawing. Labels are 20 units on a 460-unit figure, about 14 px in a 320 px column, up from about 12 px.
+- **Thin-layer chromatography** (`public/assets/required-practicals/rp7-tlc.svg`): a very faint wet band and front line now rise from the solvent, still below the pencil baseline so the spots are not washed into the solvent. Labels are unchanged. The alternative text in both lessons that use the figure mentions the faint line.
+- Checked at 360 px in the real lessons. Passed locally: A-level practicals, chromatography pilot, chromatogram, Topic 2 routes and diagram clarity checks.
+- **Second round, from the teacher's review:** the beetroot cell is smaller, its vacuole is irregular and fills most of the cell, and the small nucleus sits in one corner, so the panel reads as pigment leaking from a vacuole rather than as a large nucleus. In the chromatography figure the rising solvent is now the same colour as the solvent, fainter, with a gentle front below the baseline, so the two read as one liquid. The "Solvent level" line now meets the surface at an angle from below and no longer runs along it.
+
+## Phloem practice figure redrawn with a companion cell (19 Dec 2026)
+
+`public/assets/practice-diagrams/phloem.svg`, used in the A-level mass flow practice (`/alevel/#catchup-a3-phloem`), redrawn from the teacher's sketch.
+- Water is now a blue wavy arrow crossing from the xylem into the sieve tube near the source, and back near the sink. Sucrose uses orange arrows: source to companion cell, companion cell to sieve tube, down the sieve tube, and out to the sink. The two colours are not used for anything else in the figure.
+- A companion cell with a nucleus sits beside the sieve tube. It replaces the lettered "Sink" marker D, which labelled something the figure already names in text. D now asks students to name the companion cell.
+- The markers moved off the drawing: A beside the xylem, B, C and D in the clear space to the right. None covers a part, an arrow or the Source and Sink labels at 360 px.
+- The practice text names the companion cell, the caption and alternative text describe the two colours, and a new multiple-choice question asks what the companion cell does at the source.
+- Checked at 360 px in the real practice view, with the diagram clarity, lesson activities, Topic 3 routes and A-level catch-up figure checks. The separate A-level catch-up phloem figures were not changed.
+- **Second round, from the teacher's sketch:** the layout now follows the sketch: two companion cells, one between the sieve tube and the source and one between the sieve tube and the sink, with Source and Sink drawn as boxes beside them. Sieve plates are dashed lines across the tube. Markers A and B sit inside the xylem and the sieve tube with no line. C's line meets the sieve plate at a clear angle, so it no longer runs along the plate, and D sits lower, in the clear space between source and sink. Checked at 360 px in the real practice view.
+
+## I–V circuit practice markers made smaller (19 Dec 2026)
+
+`public/assets/practice-diagrams/iv-circuit.svg` in the GCSE current and potential difference lesson. The earlier finding that markers covered circuit parts no longer holds at 320 px. On the teacher's request, the numbered circuit markers are now drawn smaller than the ammeter and voltmeter symbols (about 18 to 19 px across, against about 23 px for the meters), so they cannot be read as components. Question buttons keep a 44 px tap area around the smaller circle. The change applies to unlined markers in circuit figures only.
+
+## RP9 task diagrams: short black labels, explanations in the information box (20 Dec 2026)
+
+`public/alevel/respiration/index.html`, `DIAG.utube`, `DIAG.woodlice`, `DIAG.syringe` (both variants) and `DIAG.btb`. These were deferred as P1 because labels were small at 320 px.
+- Labels are now short names only, in sentence case and black, at 16 units, about 13 to 14 px at 320 px (from about 11 to 12 px in grey). Explanations moved into the information box under each figure, following the teacher's rule that a figure holds labels and the prose holds the explanation: the tap is closed during timing; the syringe resets the liquid; the glucose was boiled and cooled before the yeast was added; the indicator is bromothymol blue.
+- U-tube figure: the "Coloured fluid" line now meets the bottom of the U from below instead of crossing the right-hand tube. The labels "KOH" and "Water bath" sit beside their parts.
+- Woodlice figure: "Syringe" sits under the syringe side arm without touching the bung.
+- Gas syringe, air variant: the label "no oil layer", which pointed at nothing, is removed; the information box says there is no oil layer.
+- Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.- **Second round, from the teacher's review:** the "Nitrogen" label and line are removed from the gas syringe figure, because a nitrogen-only gas is not used in schools. Every label line now ends just inside its part: the coloured fluid, KOH, chemical X, the oil layer, the yeast suspensions, the indicator, and one woodlouse. "Glass beads" is now "Glass beads (control)".
+

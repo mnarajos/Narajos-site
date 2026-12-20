@@ -39,9 +39,10 @@ function workedContent(container, worked) {
 }
 
 export function mountPhotosynthesisPilot(host, model, lesson) {
-  const {id, year, hook, code, steps, retry} = lesson;
+  const {id, year, hook, code, steps} = lesson;
+  const retry = lesson.retry ?? lesson.retiredRetry; // Learn no longer shows the extra question; the task-by-task route still uses it.
   const questions = retry ? [...steps, retry] : [...steps];
-  const workedModel = steps.find(step => step.worked)?.worked;
+  const workedModel = null; // The Learn worked example is not part of the task-by-task route.
   const key = prefix + year + "." + id;
   let original, readBlocked = false;
   try { original = readRecord(key); } catch (_) { original = {}; readBlocked = true; }

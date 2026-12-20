@@ -1,5 +1,5 @@
 // The main investigation uses the same standards, fitted curve and run store as the method activities.
-function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG, installZoom, resumePractice}) {
+function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG, resumePractice}) {
   const el = id => document.getElementById(id);
   const predictions = {rise:'rise', fall:'fall', same:'stay about the same'};
   const qualitative = method => method === 'qual';
@@ -43,7 +43,6 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
       line:'curve', Y:'A', unk:[sample(run)], guides:run.investigation.status === 'explained',
       aria:'Calibration of absorbance against glucose concentration. Sam’s absorbance is marked. The same measurements are in Raw readings.'
     });
-    installZoom();
   }
   function trend(run) {
     const first = run.std[0], last = run.std.at(-1);

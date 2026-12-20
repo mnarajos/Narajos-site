@@ -52,7 +52,7 @@ try {
       assert.equal(await page.locator('[data-catchup-check]').count(), n, id + ': question count');
       assert.equal(await page.locator('.school-step-notes').count(), n - 2, id + ': teaching sections');
       const first = page.locator('[data-catchup-check]').first();
-      assert.ok((await first.locator('.ks3-question-label').innerText()).startsWith('Check of earlier'), id + ' prior label');
+      assert.ok((await first.locator('.ks3-question-label').textContent()).startsWith('Prior learning check'), id + ' prior label');
       assert.ok(await page.getByText('Watch out').count() === 1, id + ' watch out');
       assert.equal(await page.locator('.school-completion').count(), 1, id + ' completion');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ' overflow at ' + width);

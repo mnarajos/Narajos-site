@@ -97,10 +97,10 @@ export const gcseLearnQuestionsB2 = {
    ["Red blood cells and white blood cells", "White blood cells defend, but red blood cells carry oxygen. Platelets are needed for clotting."]]
  },
  "b2-chd": {
-  prior: ["Which blood vessels supply the heart muscle with blood?", "The coronary arteries", "The coronary arteries on the surface of the heart supply the heart muscle.",
-   ["The pulmonary arteries", "The pulmonary arteries carry blood to the lungs."],
-   ["The pulmonary veins", "The pulmonary veins carry blood from the lungs to the heart."],
-   ["The capillaries in the lungs", "The capillaries in the lungs are where gas exchange happens."]],
+  prior: ["Which of these do muscle cells use to release energy from glucose in aerobic respiration?", "Oxygen", "Muscle cells use oxygen in aerobic respiration to release energy from glucose.",
+   ["Carbon dioxide", "Carbon dioxide is a waste product of respiration. Cells make it rather than use it."],
+   ["Lactic acid", "Lactic acid is a waste product made when cells respire without enough oxygen. Cells do not use it to release energy."],
+   ["Haemoglobin", "Haemoglobin carries oxygen in red blood cells. It is not used up in respiration."]],
   parts: [
    ["What happens in coronary heart disease?", "Fatty material builds up and narrows the coronary arteries", "Fatty material builds up in the coronary arteries, so less blood reaches the heart muscle.",
     ["The valves of the heart fail to close properly", "Faulty valves are a different problem. Coronary heart disease is about the coronary arteries."],

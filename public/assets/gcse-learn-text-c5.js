@@ -3,7 +3,7 @@ export const gcseLearnTextC5 = {
  "c5-exoendo2": {
   idea: "An exothermic reaction transfers energy to the surroundings, and an endothermic reaction takes energy in from the surroundings.",
   parts: [
-   ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings, so the temperature of the surroundings rises. Combustion, many oxidation reactions and neutralisation are exothermic. Uses include self-heating cans and hand warmers."],
+   ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings, so the temperature of the surroundings rises. Combustion, many oxidation reactions and neutralisation are exothermic. Uses include self-heating cans and hand warmers. The photo below shows a paper towel burning in a Bunsen burner flame, which gives out energy as heat and light. The video shows logs burning in a wood stove, which is also combustion."],
    ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings, so the temperature of the surroundings falls. Thermal decomposition is endothermic, and so is the reaction between citric acid and sodium hydrogencarbonate. A use is the cold pack for sports injuries."],
    ["Measuring the change", "In the required practical, you measure the temperature change when solutions react. Use an insulated container with a lid to reduce energy transfer to the air. Measure the temperature before, then record the highest or lowest temperature reached. The temperature change is the final temperature minus the starting temperature."],
    ["Activation energy", "Every reaction needs a minimum amount of energy for the particles to react when they collide. This is the activation energy."]
@@ -32,7 +32,7 @@ export const gcseLearnTextC5 = {
  "c6-rate": {
   idea: "The rate of a reaction tells you how fast reactants are used up or products are made.",
   parts: [
-   ["The calculation", "Mean rate of reaction = quantity of reactant used ÷ time taken, or = quantity of product formed ÷ time taken. The quantity may be a mass in grams or a volume in cm³. The units are g/s or cm³/s. If the quantity is in moles, the unit is mol/s."],
+   ["The calculation", "Mean rate of reaction = quantity of reactant used ÷ time taken, or = quantity of product formed ÷ time taken. The quantity may be a mass in grams or a volume in cm³. The units are g/s or cm³/s. If the quantity is in moles, the unit is mol/s. In the photograph, a conical flask is joined by a tube to a gas syringe, and a stop-clock stands beside it, so the volume of gas can be read at different times."],
    ["Worked example", "50 cm³ of gas is collected in 25 seconds. Mean rate = 50 ÷ 25 = 2 cm³/s."],
    ["Reading a graph", "On a graph of the amount of product against time, a steeper line means a faster reaction. When the line becomes flat, the reaction has stopped, because one of the reactants has been used up."],
    ["Higher tier: the rate at one time", "To find the rate at a particular time, draw a tangent to the curve at that time. Then work out the gradient of the tangent, which is the change up ÷ the change across."]
@@ -49,7 +49,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["Four factors", "A higher temperature increases the rate. A higher concentration of a solution increases the rate. A higher pressure of a gas increases the rate. A larger surface area of a solid (smaller pieces) increases the rate. A catalyst increases the rate without being used up."],
    ["Surface area", "A solid broken into small pieces has a larger surface area to volume ratio than the same mass in one lump. More of the solid is exposed to the other reactant, so the reaction is faster. Powders react much faster than lumps."],
-   ["Investigating", "To investigate one factor, change only that factor, which is the independent variable. Keep the other factors the same. You can measure the rate by the volume of gas made in a set time. You can also time how long it takes for a cross to disappear as a precipitate forms."]
+   ["Investigating", "To investigate one factor, change only that factor, which is the independent variable. Keep the other factors the same. You can measure the rate by the volume of gas made in a set time. You can also time how long it takes for a cross to disappear as a precipitate forms. In the photographs, a cross is drawn under a dish of liquid. In A the cross can be seen. In B the liquid has turned cloudy and the cross cannot be seen."]
   ],
   watch: "Describe the effect and then explain it with collision theory. 'Increases the rate' needs a reason.",
   take: [
@@ -178,7 +178,7 @@ export const gcseLearnTextC5 = {
   idea: "In chemistry, a pure substance is a single element or compound, and a formulation is a mixture that is designed to be useful.",
   parts: [
    ["Pure substances", "A pure substance is a single element or compound that is not mixed with any other substance. In everyday language, 'pure' often means 'nothing added', such as pure milk, which is actually a mixture."],
-   ["Melting and boiling points", "A pure substance melts and boils at a specific, sharp temperature. A mixture melts over a range of temperatures. You can compare the melting point or boiling point with the data book value to test purity."],
+   ["Melting and boiling points", "A pure substance melts and boils at a specific, sharp temperature. A mixture melts over a range of temperatures. You can compare the melting point or boiling point with the data book value to test purity. The photographs show white crystals on a watch glass and a melting point apparatus, which is used to find the temperature at which a solid melts."],
    ["Formulations", "A formulation is a mixture that is made in exact quantities, so that it has the properties that are needed. Examples are fuels, cleaning agents, paints, medicines, alloys, fertilisers and foods."]
   ],
   watch: "A substance that is pure in everyday language may still be a mixture in chemistry.",
@@ -191,7 +191,7 @@ export const gcseLearnTextC5 = {
  "c8-chroma": {
   idea: "Chromatography separates a mixture by letting the substances move different distances with a solvent. The Rf value compares those distances.",
   parts: [
-   ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper."],
+   ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper. In the photographs, a paper strip hangs in a beaker with four spots on a pencil line (A), and the finished chromatogram shows the colours that each spot has separated into (B)."],
    ["Reading a chromatogram", "A pure substance gives one spot. A mixture gives more than one spot. If a spot is at the same height as a known substance, the two may be the same."],
    ["Rf value", "Rf = distance moved by the substance ÷ distance moved by the solvent. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent."],
    ["Worked example", "A spot moves 3.0 cm. The solvent moves 6.0 cm. Rf = 3.0 ÷ 6.0 = 0.5."]
