@@ -8572,3 +8572,19 @@ Production verification: #947 merged as `db407ac470dc5cf35392f281ba123778bd1530c
 - Alveolus poster, #1021 (`3fa081bd`). In the KS3 The Body and Year 9 gas exchange lessons, checked the poster labels and played and paused the existing animation by keyboard at 320 and 1280 px in both themes.
 
 **Release dependencies.** Documentation-only #467 and #464 merged into their audit parents. #508 remains open with its historical commit preserved. On #531, #533 and #952, hosted hint, immunity-return and probe checks reported failures outside the diagram files. The reported tests passed locally on the respective PR heads. Keep hosted checks as release gates.
+
+
+## Bounded completion and priority backlog
+
+The owner narrowed this exercise to finishing the existing audit PRs and addressing serious problems in reachable learning journeys. The earlier census remains a historical discovery record. Exhaustive legacy discovery, cosmetic changes and speculative GIF cataloguing are outside the remaining work. Recheck unchanged figures only when integration, a failure or a new finding warrants it.
+
+| Remaining work | Priority and disposition |
+| --- | --- |
+| Deliver the existing diagram fixes | Complete current CI/review and verify the affected live journey after each eligible merge. Preserve parent order for #551, #568 and #569. The latest source rows and PRs contain the review evidence. |
+| Human Biology transplanted kidney, `kidney-graft.svg` in F170 2.1.4.graft | P1 deferred. The narrow overview has small route labels. A different arrangement needs subject and layout review, with blood and urine routes kept distinct. |
+| RP1 progress-curve graphs, `graph()` in the colorimeter activity | P1 delivery follow-up in #554. The earlier small-label findings have a verified local graph-enlargement candidate recorded above. Check the latest PR implementation and guidance before interpreting the historical entries as an unfixed source problem. |
+| Previously recorded Paper 3 Reteach/Back journey failure | P1 deferred to the journey owner. Trace the current route before a repair. Preserve the separate diagram fixes and other chats' current navigation changes. |
+| Division working in audited material | Use the maintained accessible fraction renderer and explicit numerator/denominator boundaries. Coordinate #1102 and #1143 before further conversions. Preserve operations, units and assessment demand. |
+| Shared files with concurrent or unpublished work | Check current main, full overlapping PR patches and visible worktrees before editing. Make targeted changes on isolated branches. Record uncertain ownership and progress independent items. |
+
+The remaining backlog supplies selective follow-up work. Completion of this bounded exercise does not require closing the whole-site census or every historic deferred recommendation.
