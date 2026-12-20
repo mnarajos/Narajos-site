@@ -11,7 +11,21 @@ export const gcseLearnPhotos = {
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
-  "c10-recycle": {after: 1, animation: "own-paper-recycling-bin"},
+  "c10-recycle": [
+    {after: 1, id: "reduce-reuse-recycle-shelf", title: "Reduce, reuse, recycle",
+    note: "At the Field Studies Council centre at Slapton Ley nature reserve, there were no plastic bags. People were encouraged to bring their own, or use paper bags. The notice asks them to reuse a bread bag for their lunch and then recycle it with soft plastics."},
+    {after: 1, animation: "own-paper-recycling-bin"},
+    {after: 2, id: "kerbside-recycling-boxes", title: "Recycling left for collection",
+    note: "Boxes and bags of recycling at the kerb. It takes energy to collect, sort and transport the materials."}
+  ],
+  "c10-lca": {after: 0, id: "shredded-cardboard-box", title: "Packaging",
+    note: "A cardboard box used as packaging. An LCA includes the materials, energy and transport needed to make and use the packaging."},
+  "p5-braking": [
+    {after: 1, id: "snowy-street-with-motorbike", title: "Ice and friction",
+    note: "The rider had to stop because the ice made the road too slippery to ride on. Less friction between the tyres and the road makes the braking distance longer."},
+    {after: 1, id: "snowy-drive-tyre-tracks", title: "Tyre tracks on snow",
+    note: "Tyre tracks on a snowy drive. Snow and ice reduce the friction between tyres and the road."}
+  ],
   "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
@@ -46,8 +60,12 @@ export const gcseLearnPhotos = {
     note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
   "b6-classify": {after: 0, id: "echinoderms-and-cnidarian", title: "Same phylum or different?",
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
-  "b7-factors": {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
+  "b7-factors": [
+    {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
+    {after: 2, id: "seedling-conditions-packet-and-bottle", title: "Controlling conditions for seedlings",
+    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."}
+  ],
   "b7-adapt": [
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
       note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
@@ -68,8 +86,12 @@ export const gcseLearnPhotos = {
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
     {after: 2, animation: "own-bumblebee-on-blossom"}
   ],
-  "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
+  "c2-metallic": [
+    {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
     note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."},
+    {after: 2, id: "steel-and-cast-iron-pans", title: "Two pans made from iron alloys",
+    note: "A: a stainless steel pan, which is an alloy of iron with other elements such as chromium. B: a cast iron pan, which is iron with a lot of carbon. Both are alloys that are harder than pure iron."}
+  ],
   "c1-mixtures": {after: 1, id: "separating-mixtures-filter-evaporate-crystals", title: "Three stages of separating a solid from a solution",
     note: "A blue liquid is poured through filter paper in a funnel (A). A blue solution sits in an evaporating dish on a tripod and gauze (B). Blue crystals have formed in a dish (C)."},
   "c8-chroma": {after: 0, id: "paper-chromatography-setup-and-result", title: "Paper chromatography",
