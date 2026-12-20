@@ -16814,6 +16814,76 @@
       "source": "https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1148",
+      "term": "genetic diversity",
+      "sense": "variation within a population",
+      "definition": "The number of different alleles present in a population.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "To compare diversity at one gene, count the different alleles of that gene.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1149",
+      "term": "reaction time",
+      "sense": "responding to a stimulus",
+      "definition": "The time between a stimulus and the start of the response to it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "In an experiment, identify the stimulus and the response being timed.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/0055f8f1d01dad14f4d7ea73bc56fa7dece322a5.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1150",
+      "term": "dose",
+      "sense": "drug testing",
+      "definition": "The amount of a drug given at one time.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "A dosing schedule also specifies how often the drug is given. For a liquid, concentration and volume determine the amount in each dose.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1151",
+      "term": "efficacy",
+      "sense": "drug testing",
+      "definition": "How well a drug produces its intended treatment effect.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1152",
+      "term": "toxicity",
+      "sense": "drug testing",
+      "definition": "The capacity of a substance to cause harm to an organism.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Drug trials assess harmful effects at the dose being tested.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
     }
   ]
 }

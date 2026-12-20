@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
 assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
-assert.equal(data.entries.length, 1147);
+assert.equal(data.entries.length, 1152);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
