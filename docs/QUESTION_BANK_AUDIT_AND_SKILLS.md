@@ -206,6 +206,12 @@ state before asserting it. No grading assertion was removed. Both focused journe
 passed locally, including phone/desktop probe returns, unavailable storage and the
 enzyme two-step hint/reteach/response-retention cases.
 
+Final mixed-option regression checks retain natural numerical order in the numeric
+subset beside the renderers' existing pinned qualifier (for example “Neither”),
+without changing that qualifier's policy. Numeric sample labels also compare their
+numbers, so Sample 2 precedes Sample 10. The real GCSE/A-level renderer tests passed
+these cases at 320/1280px, with original input values and feedback identity retained.
+
 ## Mathematical presentation integration — current main 071cc141
 
 The active review of #1102 found that its former automatic prose parser could put
