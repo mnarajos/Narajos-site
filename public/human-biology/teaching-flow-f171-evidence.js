@@ -22,7 +22,7 @@
       ],
       explain: [
         "A clinic asks why patients find a new wrist splint difficult to wear. In an interview, someone might describe a strap pressing on their thumb while they write. This is qualitative evidence. It reveals a problem the team might never have thought to put in a tick box.",
-        "A different question asks how often people remove the splint early. If 12 of 40 people who returned a diary did so, the proportion among respondents is 12 ÷ 40 = 30%. This is quantitative evidence. The number alone cannot tell the team why the splints came off."
+        "A different question asks how often people remove the splint early. If 12 of 40 people who returned a diary did so, the proportion among respondents is ⟦12|40⟧ = 30%. This is quantitative evidence. The number alone cannot tell the team why the splints came off."
       ]
     };
     window.KeystoneHumanLessons[key] = lesson;
@@ -82,7 +82,7 @@
       {type: "input", key: "designs", heading: "How did people enter the groups?", paragraphs: lesson.explain},
       {type: "input", key: "worked-risk", heading: "Worked comparison: risk during follow-up", paragraphs: [
         "A fictional cohort starts with 100 night workers and 200 day workers who all have normal blood pressure. Over the same two years, 12 night workers and 18 day workers develop high blood pressure. Everyone completes follow-up. The day group has more new cases, but it also started with twice as many people.",
-        "Compare proportions: 12 ÷ 100 = 12% and 18 ÷ 200 = 9%. The observed two-year risk was three percentage points higher among night workers. If night workers were older on average, age might explain part of the difference. The study can examine an association without establishing that changing shifts caused the outcome."
+        "Compare proportions: ⟦12|100⟧ = 12% and ⟦18|200⟧ = 9%. The observed two-year risk was three percentage points higher among night workers. If night workers were older on average, age might explain part of the difference. The study can examine an association without establishing that changing shifts caused the outcome."
       ]},
       {type: "ask", id: "sample-denominator", q: k.choice("sample-denominator", "Interpret", "Another team deliberately recruits 30 cases and 30 controls. Why would 30 divided by 60 give a misleading estimate of the population risk?", 1, [
         ["The observation period should be doubled.", "Changing the time period does not undo selection by outcome."],

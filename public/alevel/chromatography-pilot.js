@@ -23,16 +23,16 @@
       intro: `<p class="osm-eyebrow">Key idea and worked example</p>${measuring}<p>A second illustrative spot moved 15 mm from the origin. Its solvent front moved 50 mm from the same origin.</p>`,
       prompt: "Calculate the Rf of the second spot. Enter the ratio as a decimal.", kind: "number", answer: 0.3, tolerance: 0.000001,
       hints: ["Use the distance from the origin to the spot centre as the numerator, and the distance to the solvent front as the denominator."],
-      correct: "Correct. Both distances start at the origin: 15 ÷ 50 = 0.30. Rf has no units.",
+      correct: "Correct. Both distances start at the origin: ⟦15|50⟧ = 0.30. Rf has no units.",
       retry: "Divide the spot distance by the solvent-front distance, both from the origin. Enter a decimal ratio.",
-      model: "15 ÷ 50 = 0.30. The spot travelled 0.30 of the distance travelled by the solvent front; the ratio has no units.", next: "learn-apply"
+      model: "⟦15|50⟧ = 0.30. The spot travelled 0.30 of the distance travelled by the solvent front; the ratio has no units.", next: "learn-apply"
     },
     "learn-apply": {
       route: "learn", title: "Apply the comparison", intro: `<p>A student runs an unfamiliar leaf extract next to a known reference on the same paper, in the same solvent. A clearly separated yellow spot from the extract and a yellow spot from the reference each have centres 24 mm from the origin. The solvent front is 60 mm from the same origin. These measurements are illustrative.</p>`,
       prompt: "What can the student conclude from the two spots?", kind: "choice",
       choices: [["possible", "Their matching colour and Rf support a possible match, but do not prove identity"], ["certain", "The spots must be the same pigment because their Rf values match"], ["different", "The spots must be different pigments because they moved less than the solvent front"]], answer: "possible",
       hints: ["Calculate or compare each spot's Rf, then consider whether different substances can travel similarly."],
-      correct: "Correct. Both spots have Rf = 24 ÷ 60 = 0.40 and the same colour. That supports a possible match under these conditions, but different pigments can give similar results.",
+      correct: "Correct. Both spots have Rf = ⟦24|60⟧ = 0.40 and the same colour. That supports a possible match under these conditions, but different pigments can give similar results.",
       retry: "Compare the two distances relative to the same solvent front. A matching Rf supports a possibility; consider whether it proves identity.",
       model: "Both spots have Rf 0.40 and the same colour under matched conditions. They may contain the same pigment, but matching results alone do not prove identity.", next: "revise-rf"
     },
@@ -41,18 +41,18 @@
       intro: `<p>In an illustrative paper chromatogram, a pigment spot moved 36 mm and the solvent front moved 60 mm. Both distances are measured from the origin.</p>`,
       prompt: "Calculate the pigment's Rf. Enter the ratio as a decimal.", kind: "number", answer: 0.6, tolerance: 0.000001,
       hints: ["Which distance is the pigment's, and which is the solvent front's? Use the pigment distance as the numerator."],
-      correct: "Correct. Rf = 36 ÷ 60 = 0.60. The two distances have the same units, so the ratio has none.",
+      correct: "Correct. Rf = ⟦36|60⟧ = 0.60. The two distances have the same units, so the ratio has none.",
       retry: "Divide the pigment distance by the solvent-front distance. Both are measured from the origin.",
-      model: "Rf = 36 ÷ 60 = 0.60. It is a ratio with no units.", next: "revise-apply"
+      model: "Rf = ⟦36|60⟧ = 0.60. It is a ratio with no units.", next: "revise-apply"
     },
     "revise-apply": {
       route: "revise", title: "Apply the calculation again",
       intro: `<p>In another illustrative chromatogram, a spot centre is 28 mm from the origin and the solvent front is 70 mm from the origin.</p>`,
       prompt: "Calculate this spot's Rf. Enter the ratio as a decimal.", kind: "number", answer: 0.4, tolerance: 0.000001,
       hints: ["Divide the spot-centre distance by the solvent-front distance, both measured from the same origin."],
-      correct: "Correct. Rf = 28 ÷ 70 = 0.40. This ratio has no units.",
+      correct: "Correct. Rf = ⟦28|70⟧ = 0.40. This ratio has no units.",
       retry: "Use the distance to the spot centre as the numerator and the solvent-front distance as the denominator.",
-      model: "Rf = 28 ÷ 70 = 0.40. The spot travelled 0.40 of the solvent-front distance.", next: "challenge-compare"
+      model: "Rf = ⟦28|70⟧ = 0.40. The spot travelled 0.40 of the solvent-front distance.", next: "challenge-compare"
     },
     "challenge-compare": {
       route: "challenge", title: "Compare pigment movement",
@@ -62,7 +62,7 @@
       hints: ["Compare how far each spot travelled relative to the same solvent front."],
       correct: "Correct. The 24 mm spot has the lower Rf, 0.30 rather than 0.70, consistent with greater retention relative to its movement in the solvent under these conditions.",
       retry: "With the same solvent front, consider which spot travelled a smaller fraction of the front's distance. Try again.",
-      model: "The 24 mm spot: its Rf is 24 ÷ 80 = 0.30, compared with 56 ÷ 80 = 0.70. Its lower relative travel is consistent with greater retention relative to movement in this solvent.", next: "challenge-evaluate"
+      model: "The 24 mm spot: its Rf is ⟦24|80⟧ = 0.30, compared with ⟦56|80⟧ = 0.70. Its lower relative travel is consistent with greater retention relative to movement in this solvent.", next: "challenge-evaluate"
     },
     "challenge-evaluate": {
       route: "challenge", title: "Evaluate pigment evidence",
@@ -70,7 +70,7 @@
       prompt: "Evaluate this conclusion and suggest how to improve the evidence. Write your reasoning, then review it against the criteria.", kind: "written",
       hints: ["Compare the spots' movement relative to the same solvent front, then consider whether similar results identify a pigment uniquely."],
       criteria: "Recognise that the similar colour and Rf values are consistent with, but do not prove, a shared pigment; suggest matched known standards and/or further tests, and account for measurement uncertainty or variation.",
-      model: "The spots have similar Rf values (56 ÷ 80 = 0.70 and 54 ÷ 80 ≈ 0.68) and the same observed colour. That is consistent with, but does not prove, the same pigment: different substances can give similar results and spot-centre measurements are approximate. Run known standards under the same conditions and repeat measurements; further evidence using another method can strengthen identification.", next: null
+      model: "The spots have similar Rf values (⟦56|80⟧ = 0.70 and ⟦54|80⟧ ≈ 0.68) and the same observed colour. That is consistent with, but does not prove, the same pigment: different substances can give similar results and spot-centre measurements are approximate. Run known standards under the same conditions and repeat measurements; further evidence using another method can strengthen identification.", next: null
     }
   };
   const previousTask = { "learn-rf": "learn-setup", "learn-apply": "learn-rf", "revise-apply": "revise-rf", "challenge-evaluate": "challenge-compare" };

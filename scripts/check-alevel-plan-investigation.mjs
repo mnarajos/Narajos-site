@@ -281,8 +281,8 @@ export async function checkPlanInvestigation(browser, base, axeSource) {
     assert.equal(await field(desktop,'n0').getAttribute('aria-invalid'), 'true');
     assert((await field(desktop,'n0').getAttribute('aria-describedby')).includes(await desktop.locator('[data-plan-local="n0"]').getAttribute('id')), 'Field is associated with its feedback');
     await action(desktop,'next').click();
-    assert.match(await desktop.locator('.plan-calculation').innerText(), /\(final mass − initial mass\) ÷ initial mass × 100/);
-    assert.match(await desktop.locator('.plan-calculation').innerText(), /2\.2 − 2\.0.*\+10%/);
+    assert.match(await desktop.locator('.plan-calculation').innerText(), /final mass − initial mass\s*(?:÷\s*)?initial mass\s*× 100/);
+    assert.match(await desktop.locator('.plan-calculation').innerText(), /2\.2 − 2\.0.*\+10%/s);
     await fillArea(desktop, {measure:'beforeafter',time:'same',process:'percent'});
     await action(desktop,'next').click();
     await fillArea(desktop, {volume:'10',conditions:'same',reason:'Similar pieces give a useful comparison.'});

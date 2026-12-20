@@ -181,7 +181,7 @@
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
     type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",
     correct: 0.4, tolerance: 0.005, answerUnit: "", model: "0.40",
-    explain: "Rf = distance moved by spot ÷ distance moved by solvent front = 3.6 ÷ 9.0 = 0.40.",
+    explain: "Rf = ⟦distance moved by spot|distance moved by solvent front⟧ = ⟦3.6|9.0⟧ = 0.40.",
     misconception: "Dividing the solvent front by the spot distance gives 2.5, which is upside down.",
     hintCue: "Divide the smaller distance by the larger." });
   S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",

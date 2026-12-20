@@ -228,7 +228,7 @@
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
-    explain: "1.8² = 3.24, and 81 ÷ 3.24 = 25.0.",
+    explain: "1.8² = 3.24, and ⟦81|3.24⟧ = 25.0.",
     misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
     hintCue: "Square the height first." });
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",

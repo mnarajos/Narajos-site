@@ -69,7 +69,7 @@ function quadratMeanWorked() {
   return fig('Estimate a whole-field population',
     'Four randomly placed one-square-metre quadrats contain 2, 4, 5 and 5 plants. Their mean is 16 divided by 4, or 4 plants per square metre. For a 200-square-metre field, the estimate is 4 times 200, or 800 plants.',
     text(160,24,'Four 1 m² quadrats',ink,15)+sample(20,2)+sample(95,4)+sample(170,5)+sample(245,5)+
-    text(160,155,'Mean = 16 ÷ 4 = 4 / m²',blue,15)+text(160,190,'200 m² × 4 / m² = 800',teal,15),
+    text(160,155,'Mean = ⟦16|4⟧ = 4 / m²',blue,15)+text(160,190,'200 m² × 4 / m² = 800',teal,15),
     'Count each quadrat, find the mean per square metre, then multiply by the field area. The dots represent plants in the worked example.',210);
 }
 function randomCoordinates() {
@@ -147,7 +147,7 @@ export function meanGasRate() {
     'In an illustrative example, a reaction produces eight cubic centimetres of gas in four seconds. The mean rate is eight divided by four, or two cubic centimetres per second.',
     text(160,25,'Gas volume (cm³)',ink,15)+line(49,45,49,145,ink,2)+line(49,145,270,145,ink,2)+
     line(49,145,244,55,blue,3)+circle(244,55,4,rust,rust)+line(49,55,244,55,ink,1,'4 4')+line(244,55,244,145,ink,1,'4 4')+
-    text(28,60,'8',ink,15)+text(244,174,'4',ink,15)+text(160,207,'Time (s)',ink,15)+text(160,244,'8 ÷ 4 = 2 cm³/s',teal,15),
+    text(28,60,'8',ink,15)+text(244,174,'4',ink,15)+text(160,207,'Time (s)',ink,15)+text(160,244,'⟦8|4⟧ = 2 cm³/s',teal,15),
     'Read the gas volume and time, then divide. These values are an illustrative mean rate.',263);
 }
 export function resistanceFromGraph() {
@@ -155,7 +155,7 @@ export function resistanceFromGraph() {
     'On an illustrative straight-line current–potential difference graph, a point at six volts corresponds to two amperes. Resistance is potential difference divided by current: six divided by two is three ohms.',
     text(160,25,'Current (A)',ink,15)+line(50,45,50,150,ink,2)+line(50,150,270,150,ink,2)+
     line(50,150,260,45,blue,3)+line(190,80,190,150,ink,1,'4 4')+line(50,80,190,80,ink,1,'4 4')+circle(190,80,4,rust,rust)+
-    text(30,85,'2',ink,15)+text(190,178,'6',ink,15)+text(160,211,'Potential difference (V)',ink,15)+text(160,247,'R = 6 ÷ 2 = 3 Ω',teal,15),
+    text(30,85,'2',ink,15)+text(190,178,'6',ink,15)+text(160,211,'Potential difference (V)',ink,15)+text(160,247,'R = ⟦6|2⟧ = 3 Ω',teal,15),
     'Read current and potential difference at the same point, then divide potential difference by current. Values are illustrative.',266);
 }
 export function hotFilament() {
@@ -396,7 +396,7 @@ function rippleCrestIntervals() {
     'A simplified top view of a ripple tank shows five successive parallel crests. The measured distance from the first crest to the fifth is 24 centimetres, which contains four wavelengths. One wavelength is therefore 24 divided by 4, or 6 centimetres.',
     text(160,25,'24 cm',ink,16)+line(32,43,288,43,ink,2)+
     crests.map(x=>line(x,37,x,49,ink,2)+line(x,65,x,121,blue,3)).join('')+
-    text(160,153,'Five crests: four intervals',ink,15)+text(160,190,'λ = 24 ÷ 4 = 6 cm',teal,15),
+    text(160,153,'Five crests: four intervals',ink,15)+text(160,190,'λ = ⟦24|4⟧ = 6 cm',teal,15),
     'Count the gaps between crests, not the crests themselves. The parallel lines are a simplified view from above.',210);
 }
 function rippleFrequency() {
@@ -407,7 +407,7 @@ function rippleFrequency() {
     line(40,65,40,135,ink,2)+line(40,103,280,103,ink,1,'4 4')+
     '<polyline points="'+wave+'" fill="none" stroke="'+blue+'" stroke-width="2"/>'+
     line(40,135,280,135,ink,2)+line(40,130,40,140,ink,2)+line(280,130,280,140,ink,2)+
-    text(40,160,'0',ink,15)+text(280,160,'5 s',ink,15)+text(160,195,'f = 10 ÷ 5 = 2 Hz',teal,15)+
+    text(40,160,'0',ink,15)+text(280,160,'5 s',ink,15)+text(160,195,'f = ⟦10|5⟧ = 2 Hz',teal,15)+
     text(160,232,'v = 2 × 0.06 = 0.12 m/s',ink,15),
     'Follow the complete cycles at one fixed point. Convert 6 cm to 0.06 m before using wave speed = frequency × wavelength.',250);
 }
@@ -1202,7 +1202,7 @@ function pondweedRateWorked() {
     '<path d="M48 130 V30 H130 V130" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/><path d="M50 94 H128 V130 H50 Z" fill="#dceef5"/>'+
     line(48,30,130,30,ink,1)+line(48,94,130,94,blue,2)+text(145,37,'0 cm³',ink,15,'start')+text(145,100,'8 cm³',blue,15,'start')+
     circle(245,68,25,'#edf4f2',teal)+line(245,68,245,52,teal,2)+line(245,68,256,75,teal,2)+text(245,132,'4 min',ink,15)+
-    text(160,184,'8 ÷ 4 = 2 cm³/min',ink,16),
+    text(160,184,'⟦8|4⟧ = 2 cm³/min',ink,16),
     'Read the collected gas volume and divide by the collection time. These values are the worked example, not measured results.',205);
 }
 function pondweedTemperature() {
@@ -1228,7 +1228,7 @@ function concentrationBars() {
     'The worked example gives sample A a concentration of 24 grams per cubic decimetre and sample B a concentration of 20 grams per cubic decimetre. Two bars on the same scale show that A contains more solute in each cubic decimetre of solution.',
     text(160,25,'Mass per 1 dm³',ink,15)+'<rect x="55" y="50" width="70" height="120" fill="#d9eaf4" stroke="'+blue+'" stroke-width="2"/><rect x="195" y="70" width="70" height="100" fill="#d9eee4" stroke="'+teal+'" stroke-width="2"/>'+
     text(90,117,'24 g',blue,16)+text(230,127,'20 g',teal,16)+text(90,201,'Sample A',ink,15)+text(230,201,'Sample B',ink,15),
-    'Compare equal volumes. A is 6 ÷ 0.250 = 24 g/dm³; B is 10 ÷ 0.500 = 20 g/dm³. Bar heights use the same scale.',220);
+    'Compare equal volumes. A is ⟦6|0.250⟧ = 24 g/dm³; B is ⟦10|0.500⟧ = 20 g/dm³. Bar heights use the same scale.',220);
 }
 export function gridCurrentComparison() {
   return fig('Current at the same transmitted power',
@@ -1236,7 +1236,7 @@ export function gridCurrentComparison() {
     text(160,22,'Same power: 24 kW',ink,15)+text(90,50,'12 A',blue,16)+'<rect x="58" y="60" width="64" height="120" fill="#d9eaf4" stroke="'+blue+'" stroke-width="2"/>'+
     text(230,150,'2 A',teal,16)+'<rect x="198" y="160" width="64" height="20" fill="#d9eee4" stroke="'+teal+'" stroke-width="2"/>'+
     text(90,211,'2,000 V',ink,15)+text(230,211,'12,000 V',ink,15),
-    'Use I = P ÷ V. For the same power, the higher potential difference gives a smaller current.',230);
+    'Use I = ⟦P|V⟧. For the same power, the higher potential difference gives a smaller current.',230);
 }
 export function gridHeatingComparison() {
   return fig('Heating in cables of equal resistance',
@@ -1511,7 +1511,7 @@ function dilution() {
     beaker(15,104)+circle(37,121,4,rust,rust)+circle(60,128,4,rust,rust)+circle(83,120,4,rust,rust)+
     arrow(111,85,185,85,teal,2)+text(148,46,'Add',teal,14)+text(148,74,'water',teal,14)+
     beaker(210,53)+circle(232,91,4,rust,rust)+circle(255,112,4,rust,rust)+circle(279,72,4,rust,rust)+
-    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'3 ÷ 0.250 = 12 g/dm³',blue,15),
+    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'⟦3|0.250⟧ = 12 g/dm³',blue,15),
     'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',245);
 }
 function momentum() {
@@ -1746,7 +1746,7 @@ function moleCalculation() {
   return fig('Convert mass to amount',
     'An illustrative 4.8 gram sample of magnesium has a molar mass of 24 grams per mole. Dividing 4.8 grams by 24 grams per mole gives 0.20 moles of magnesium.',
     '<rect x="30" y="42" width="92" height="72" rx="8" fill="#e2eef4" stroke="'+blue+'" stroke-width="2"/>'+text(76,72,'Mg',blue,18)+text(76,98,'4.8 g',ink,16)+
-    arrow(129,78,164,78,rust,2)+text(238,45,'Molar mass',ink,14)+text(238,76,'24 g/mol',blue,15)+text(238,106,'4.8 ÷ 24',ink,15)+text(238,139,'= 0.20 mol',teal,16),
+    arrow(129,78,164,78,rust,2)+text(238,45,'Molar mass',ink,14)+text(238,76,'24 g/mol',blue,15)+text(238,106,'⟦4.8|24⟧',ink,15)+text(238,139,'= 0.20 mol',teal,16),
     'Divide mass by molar mass before using the balanced equation ratio. The values are a worked example.',160);
 }
 function molesAndRatio(){return grouped(moleCalculation,molarRatio,oxygenRequirement);}
@@ -1888,7 +1888,7 @@ function rfDistance() {
     '<rect x="51" y="20" width="216" height="158" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/>'+line(61,40,257,40,teal,2,'5 4')+line(61,160,257,160,ink,2)+circle(102,130,8,'#e5bf9c',rust)+
     line(147,130,147,160,blue,2)+line(140,130,154,130,blue,2)+line(140,160,154,160,blue,2)+text(158,151,'2 cm',blue,15,'start')+
     line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(208,104,'8 cm',rust,15,'end')+
-    text(160,205,'Rf = 2 ÷ 8 = 0.25',ink,16),
+    text(160,205,'Rf = ⟦2|8⟧ = 0.25',ink,16),
     'Both distances start at the baseline. Divide the spot distance by the solvent-front distance. The values are illustrative.',225);
 }
 function rfWorked() {
@@ -1897,7 +1897,7 @@ function rfWorked() {
     '<rect x="51" y="20" width="216" height="158" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/>'+line(61,40,257,40,teal,2,'5 4')+line(61,160,257,160,ink,2)+circle(102,100,8,'#e5bf9c',rust)+
     line(147,100,147,160,blue,2)+line(140,100,154,100,blue,2)+line(140,160,154,160,blue,2)+text(158,137,'4 cm',blue,15,'start')+
     line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(208,104,'8 cm',rust,15,'end')+
-    text(160,205,'Rf = 4 ÷ 8 = 0.50',ink,16),
+    text(160,205,'Rf = ⟦4|8⟧ = 0.50',ink,16),
     'Measure both distances from the baseline. Divide the distance to the spot centre by the solvent-front distance.',225);
 }
 function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),rfWorked);}

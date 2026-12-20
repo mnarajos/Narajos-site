@@ -201,7 +201,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it is permanently changed, which is inelastic distortion."],
    ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
-   ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of 10 ÷ 25 = 0.4 m."],
+   ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of ⟦10|25⟧ = 0.4 m."],
    ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],
    ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension. The photographs show the apparatus, with the spring, pointer and rule (A), and a close view of masses hanging from the spring (B)."]
   ],
@@ -215,15 +215,15 @@ export const gcseLearnTextP1 = {
  "p5-speed": {
   idea: "Speed is how fast something moves. Velocity is speed in a given direction. Displacement is distance in a straight line in a given direction.",
   parts: [
-   ["Speed", "speed = distance ÷ time, using metres, seconds and metres per second. Typical speeds are walking about 1.5 m/s, running about 3 m/s, cycling about 6 m/s, a car about 25 m/s, and sound about 330 m/s."],
+   ["Speed", "speed = ⟦distance|time⟧, using metres, seconds and metres per second. Typical speeds are walking about 1.5 m/s, running about 3 m/s, cycling about 6 m/s, a car about 25 m/s, and sound about 330 m/s."],
    ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
    ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions."],
    ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
-   ["Worked example", "A runner covers 100 m in 20 s. Speed = 100 ÷ 20 = 5 m/s."]
+   ["Worked example", "A runner covers 100 m in 20 s. Speed = ⟦100|20⟧ = 5 m/s."]
   ],
   watch: "Speed is a scalar and velocity is a vector. A change of direction is a change of velocity, even at constant speed.",
   take: [
-   "speed = distance ÷ time. Velocity is speed in a given direction.",
+   "speed = ⟦distance|time⟧. Velocity is speed in a given direction.",
    "Distance is a scalar. Displacement is a vector.",
    "On a distance–time graph, the gradient is the speed."
   ]
@@ -231,15 +231,15 @@ export const gcseLearnTextP1 = {
  "p5-accel": {
   idea: "Acceleration is the rate of change of velocity. A negative acceleration is a deceleration.",
   parts: [
-   ["The equation", "acceleration = change in velocity ÷ time taken. In symbols, a = Δv ÷ t. Acceleration is in metres per second squared (m/s²)."],
-   ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = 20 ÷ 5 = 4 m/s²."],
+   ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²)."],
+   ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = ⟦20|5⟧ = 4 m/s²."],
    ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
    ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
    ["Higher tier", "This is Higher tier content. The area under a velocity–time graph is the distance travelled. Also, you can measure the gradient of a curved graph with a tangent to find the acceleration at one moment."]
   ],
   watch: "Use change in velocity, which is final velocity minus starting velocity. A negative answer means slowing down.",
   take: [
-   "acceleration = change in velocity ÷ time taken, in m/s².",
+   "acceleration = ⟦change in velocity|time taken⟧, in m/s².",
    "On a velocity–time graph, the gradient is the acceleration.",
    "Higher tier: the area under a velocity–time graph is the distance travelled."
   ]
@@ -279,8 +279,8 @@ export const gcseLearnTextP1 = {
   parts: [
    ["The law", "A bigger resultant force gives a bigger acceleration. A bigger mass gives a smaller acceleration for the same force."],
    ["The equation", "resultant force = mass × acceleration. In symbols, F = m a. Force is in newtons, mass in kilograms and acceleration in m/s²."],
-   ["Worked example", "A 1000 kg car has a resultant force of 3000 N. Acceleration = 3000 ÷ 1000 = 3 m/s²."],
-   ["Rearranging", "Acceleration = force ÷ mass. Mass = force ÷ acceleration."]
+   ["Worked example", "A 1000 kg car has a resultant force of 3000 N. Acceleration = ⟦3000|1000⟧ = 3 m/s²."],
+   ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."]
   ],
   watch: "Use the resultant force, not just one force.",
   take: [

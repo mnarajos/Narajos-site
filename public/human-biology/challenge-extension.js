@@ -1200,7 +1200,7 @@ additions.push({
  id:"f171-method-baseline-change",unit:"f171",area:5,section:"5.1.2",methodOrder:2,type:"number",level:"apply",
  stem:"A fictional monitoring service recorded 80 late reports at baseline and 68 after a reminder. What percentage of the baseline count was the fall? Give your answer to the nearest whole percent.",
  correct:15,answerUnit:"%",tolerance:1e-6,model:"15%",
- explain:"The fall is 80 − 68 = 12. Relative to the original count, 12 ÷ 80 × 100 = 15%.",
+ explain:"The fall is 80 − 68 = 12. Relative to the original count, ⟦12|80⟧ × 100 = 15%.",
  numberFeedback:[[12,"12 is the number of reports, not the percentage."],[18,"This uses 68 as the denominator. The baseline count is 80."],[85,"This is the proportion that remained. Use the amount of change."]],
  safeNumberFeedback:[1],
  misconception:"The baseline is the denominator.",
@@ -1210,7 +1210,7 @@ additions.push({
  stem:"Use the whole fictional activity record in the graph. What value should go in the box labelled beats per minute?",
  graph:{times:[0,30,60,90],values:[0,43,90,135],xLabel:"Time (s)",yLabel:"Cumulative beats",caption:"Fictional cumulative heartbeat count"},
  correct:90,answerUnit:"beats/min",tolerance:1e-6,model:"90 beats/min",
- explain:"90 seconds is 1.5 minutes. 135 ÷ 1.5 gives 90 beats per minute.",
+ explain:"90 seconds is 1.5 minutes. ⟦135|1.5⟧ gives 90 beats per minute.",
  numberFeedback:[[135,"This is the total over 90 seconds. Convert to a one-minute rate."],[1.5,"Dividing by 90 gives beats per second. Convert the time to minutes before dividing."],[202.5,"You multiplied by the duration. Divide the count by the time in minutes."]],
  misconception:"The duration must be in minutes to report beats per minute.",
  hintCue:"Check that the time has the unit requested by the rate."
@@ -1227,7 +1227,7 @@ additions.push({
  stem:"A fictional record has four slots for resting systolic pressure but only three observed readings. Report the mean of the observed readings to the nearest whole mmHg.",
  evidenceTable:{caption:"Rested readings",columns:["Slot","Systolic pressure (mmHg)"],rows:[["1","134"],["2","131"],["3","Missing"],["4","132"]],focus:[[0,1],[1,1],[3,1]]},
  correct:132,answerUnit:"mmHg",tolerance:1e-6,model:"132 mmHg from three observations",
- explain:"(134 + 131 + 132) ÷ 3 = 132.33, which rounds to 132. The missing observation contributes no value and no count.",
+ explain:"⟦134 + 131 + 132|3⟧ = 132.33, which rounds to 132. The missing observation contributes no value and no count.",
  numberFeedback:[[99,"Dividing by four treats the unobserved value as zero. Only three readings were observed."],[132.33,"The calculation is right. Report the mean rounded to the nearest whole mmHg."],[397,"397 is the total. Divide it by the number of observed values."]],
  misconception:"A missing observation contributes neither a value nor a count.",
  hintCue:"Count observed values before choosing the denominator."
@@ -1324,7 +1324,7 @@ additions.push({
  id:"f171-bmi-interpretation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
  stem:"A fictional adult has a mass of 75.0 kg and a height of 1.65 m. The adult asks whether BMI shows how much of their mass is body fat. Which result and interpretation are appropriate?",
  options:["45.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass that is fat rather than muscle.","1.4 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
- correct:3,model:"75.0 ÷ (1.65 × 1.65) ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
+ correct:3,model:"⟦75.0|1.65 × 1.65⟧ ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
  explain:"Use height squared in metres. The result represents mass relative to height. It can be used alongside other evidence but it does not measure body composition directly.",
  optionFeedback:["The limitation is right, but this value uses the height only once.","The number is right, but BMI and percentage body fat are different quantities.","Square the height alone, then divide the mass by it.",""],
  misconception:"Correct calculation and appropriate interpretation are separate steps.",
@@ -1572,7 +1572,7 @@ additions.push({
  stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
  correct:15,answerUnit:"times",tolerance:0.001,
  model:"15 times",
- explain:"The bacterium spans 144 ÷ 24 = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: 1200 ÷ 80 = 15. This is a comparison of linear dimensions, not volumes.",
+ explain:"The bacterium spans ⟦144|24⟧ = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: ⟦1200|80⟧ = 15. This is a comparison of linear dimensions, not volumes.",
  misconception:"Use the ratio between the bacterium and the scale bar in the same image; do not compare image units directly with nanometres.",
  hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
 },{

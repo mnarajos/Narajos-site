@@ -156,7 +156,7 @@ var notes={
       "lines": [
         "Light microscopes can examine suitable living cells. Electron microscopes reveal finer structural details in prepared specimens.",
         "TEM reveals internal structures in thin sections; SEM shows detailed surface features.",
-        "Magnification = image size ÷ actual size. Convert measurements into matching units first."
+        "Magnification = ⟦image size|actual size⟧. Convert measurements into matching units first."
       ]
     },
     "a3": {
@@ -946,7 +946,7 @@ function recapBody(unit,id,step,point) {
    {heading:"Renal system", text:"the renal/excretory system removes wastes and regulates water and ions.", figures:[1]}
   ],
   "f170/1.1.2/3": [
-   {heading:"Magnification", text:"Magnification = image size ÷ actual size.", figures:[0]},
+   {heading:"Magnification", text:"Magnification = ⟦image size|actual size⟧.", figures:[0]},
    {heading:"Fractionation", text:"Differential centrifugation separates components by sedimentation;", figures:[1]},
    {heading:"Cell counting", text:"a haemocytometer estimates cell concentration from a known chamber volume.", figures:[2]}
   ],

@@ -3330,7 +3330,7 @@ DATA.a7={
    {"t":"num","tier":"H","q":"A population of 500 diploid individuals has two alleles of a gene. Allele B has a frequency of 0.7. How many copies of allele B are in the gene pool?","a":700,"unit":"copies","why":"500 diploid individuals carry 1000 copies of the gene. 0.7 × 1000 = 700."},
    {"t":"multi","tier":"H","q":"The frequency of an allele changed from 0.3 to 0.6 over 20 generations. Which could explain why the Hardy–Weinberg principle does not apply? Select all that apply.","n":4,"opts":["Individuals with the allele left more offspring","Individuals moved in from another population","A new allele arose by mutation","The population was very small","The population was sampled every generation","The allele is recessive"],"a":[0,1,2,3],"why":"Selection, gene flow, mutation and genetic drift can all change allele frequencies. Drift has a greater effect in small populations. Sampling does not, and whether an allele is dominant or recessive does not change its frequency on its own."},
    {"t":"pick","err":true,"tier":"F","q":"A student wrote this about allele frequency. Tap the word that is wrong.","text":"Allele frequency is the fraction of all individuals in a population that have a particular allele.","asks":[["Tap the word that is wrong.","individuals"]],"why":"Allele frequency is the fraction of all copies of the gene in a population that are a particular allele. Count alleles, not individuals."},
-   {"t":"num","tier":"F","q":"In a sample of 40 diploid pea plants, 16 are AA, 20 are Aa and 4 are aa. What is the frequency of allele A?","a":0.65,"unit":"","why":"There are 2 × 40 = 80 copies of the gene. Allele A: (16 × 2) + 20 = 52. 52 ÷ 80 = 0.65."}
+   {"t":"num","tier":"F","q":"In a sample of 40 diploid pea plants, 16 are AA, 20 are Aa and 4 are aa. What is the frequency of allele A?","a":0.65,"unit":"","why":"There are 2 × 40 = 80 copies of the gene. Allele A: (16 × 2) + 20 = 52. ⟦52|80⟧ = 0.65."}
   ]},
 
  {id:"hweq",learnRoutes:true,title:"The Hardy–Weinberg equations",spec:"3.7.2",needs:["genepool"],key:["At a gene with two alleles, <b>p</b> is the frequency of the dominant allele and <b>q</b> is the frequency of the recessive allele. <b>p + q = 1</b>.","In <b>p² + 2pq + q² = 1</b>, each term is a genotype frequency: <b>p²</b> homozygous dominant (AA), <b>2pq</b> heterozygous (Aa) and <b>q²</b> homozygous recessive (aa).","p and q are allele frequencies; p², 2pq and q² are genotype frequencies (shares of individuals). The heterozygote term is 2pq, not pq."],gate:"Say whether each term is an allele frequency or a genotype frequency.",st:2,
@@ -4982,7 +4982,7 @@ var RPS=[
  [12,"Effect of a named environmental factor on the distribution of a species","a7","fieldwork"]
 ];
 var EQS=[
- ["Weight","W = m × g"],["Work done","W = F × s"],["Force on a spring","F = k × e"],["Distance travelled","s = v × t"],["Acceleration","a = Δv ÷ t"],["Resultant force","F = m × a"],["Momentum (HT)","p = m × v"],
+ ["Weight","W = m × g"],["Work done","W = F × s"],["Force on a spring","F = k × e"],["Distance travelled","s = v × t"],["Acceleration","a = ⟦Δv|t⟧"],["Resultant force","F = m × a"],["Momentum (HT)","p = m × v"],
  ["Kinetic energy","E_k = ½ × m × v^2"],["Gravitational potential energy","E_p = m × g × h"],["Power","P = ⟦E|t and P⟧ = ⟦W|t⟧"],["Efficiency","useful output ÷ total input"],
  ["Wave speed","v = f × λ"],["Charge flow","Q = I × t"],["Potential difference","V = I × R"],["Electrical power","P = V × I and P = I^2 × R"],["Energy transferred","E = P × t and E = Q × V"],["Density","ρ = ⟦m|V⟧"],
  ["Final velocity","v^2 − u^2 = 2 × a × s"],["Elastic potential energy","E_e = ½ × k × e^2"],["Change in thermal energy","ΔE = m × c × Δθ"],["Period","T = 1 ÷ f"],["Force on a conductor (HT)","F = B × I × l"],["Energy for a change of state","E = m × L"]
@@ -5698,30 +5698,30 @@ GEN.mr=function(h){
 };
 GEN.conc=function(h){
  var c=pick([5,10,15,20,25,40,50]);
- if(!h){var v=pick([0.5,2,4,5]),m=r6(c*v);return numQ(m+" g of solute is dissolved to make "+v+" dm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³","Concentration = ⟦mass|volume⟧ = "+m+" ÷ "+v+" = "+c+" g/dm³.");}
+ if(!h){var v=pick([0.5,2,4,5]),m=r6(c*v);return numQ(m+" g of solute is dissolved to make "+v+" dm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³","Concentration = ⟦mass|volume⟧ = "+"⟦"+m+"|"+v+"⟧"+" = "+c+" g/dm³.");}
  var vc=pick([100,200,250,500]),vd=vc/1000,m2=r6(c*vd);
- if(Math.random()<0.5)return numQ(m2+" g of solute is dissolved to make "+vc+" cm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³",vc+" cm³ = "+vd+" dm³. Concentration = "+m2+" ÷ "+vd+" = "+c+" g/dm³.");
+ if(Math.random()<0.5)return numQ(m2+" g of solute is dissolved to make "+vc+" cm³ of solution. Calculate the concentration in g/dm³.",c,"g/dm³",vc+" cm³ = "+vd+" dm³. Concentration = "+"⟦"+m2+"|"+vd+"⟧"+" = "+c+" g/dm³.");
  return numQ("A solution has a concentration of "+c+" g/dm³. What mass of solute is in "+vc+" cm³ of this solution?",m2,"g",vc+" cm³ = "+vd+" dm³. Mass = concentration × volume = "+c+" × "+vd+" = "+m2+" g.");
 };
 var MOL=[["water","H_2O",18],["carbon dioxide","CO_2",44],["magnesium oxide","MgO",40],["sodium hydroxide","NaOH",40],["calcium carbonate","CaCO_3",100],["methane","CH_4",16],["sodium chloride","NaCl",58.5],["oxygen","O_2",32],["ammonia","NH_3",17]];
 GEN.moles=function(){
  var s=pick(MOL),n=pick([0.1,0.2,0.25,0.5,1.5,2,3,4]),m=r6(n*s[2]);
- if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = mass ÷ M_r = "+m+" ÷ "+s[2]+" = "+n+" mol.");
+ if(Math.random()<0.5)return numQ("How many moles are in "+m+" g of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",n,"mol","Moles = mass ÷ M_r = "+"⟦"+m+"|"+s[2]+"⟧"+" = "+n+" mol.");
  return numQ("What is the mass of "+n+" mol of "+s[0]+", "+s[1]+"? (M_r = "+s[2]+")",m,"g","Mass = moles × M_r = "+n+" × "+s[2]+" = "+m+" g.");
 };
 
 /* Biology calculations */
 GEN.mag=function(h){
  var M=pick([50,100,200,400,500,1000]),A=pick([0.01,0.02,0.05,0.1,0.2]),I=r6(M*A),w=ri(0,2);
- if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Real size = ⟦image|magnification⟧ = "+I+" ÷ "+M+" = "+A+" mm. Then "+A+" × 1000 = "+um+" µm.");}
- if(w===0)return numQ("The image of a cell is "+I+" mm long. The real cell is "+A+" mm long. Calculate the magnification.",M,"times (×)","Magnification = ⟦image size|real size⟧ = "+I+" ÷ "+A+" = ×"+M+".");
- if(w===1)return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in mm.",A,"mm","Real size = ⟦image size|magnification⟧ = "+I+" ÷ "+M+" = "+A+" mm.");
+ if(h){var um=r6(A*1000);return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in micrometres (µm).",um,"µm","Real size = ⟦image|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm. Then "+A+" × 1000 = "+um+" µm.");}
+ if(w===0)return numQ("The image of a cell is "+I+" mm long. The real cell is "+A+" mm long. Calculate the magnification.",M,"times (×)","Magnification = ⟦image size|real size⟧ = "+"⟦"+I+"|"+A+"⟧"+" = ×"+M+".");
+ if(w===1)return numQ("The image of a cell is "+I+" mm long. The magnification is ×"+M+". Calculate the real length of the cell in mm.",A,"mm","Real size = ⟦image size|magnification⟧ = "+"⟦"+I+"|"+M+"⟧"+" = "+A+" mm.");
  return numQ("A cell is "+A+" mm long. It is viewed at a magnification of ×"+M+". Calculate the length of the image in mm.",I,"mm","Image size = real size × magnification = "+A+" × "+M+" = "+I+" mm.");
 };
 GEN.pct=function(){
  var s=pick([2,2.5,4,5,8]),p=pick([-30,-20,-10,10,20,25,40]),e=r6(s*(1+p/100)),up=p>0,d=r6(Math.abs(e-s));
  return numQ("A potato cylinder has a mass of "+s.toFixed(1)+" g at the start and "+e+" g at the end. By what percentage did its mass "+(up?"increase":"decrease")+"?",Math.abs(p),"%",
-  "Change in mass = "+d+" g. "+d+" ÷ "+s.toFixed(1)+" × 100 = "+Math.abs(p)+"%"+(up?".":". On a graph this would be plotted as −"+Math.abs(p)+"%."),{abs:true});
+  "Change in mass = "+d+" g. "+"⟦"+d+"|"+s.toFixed(1)+"⟧"+" × 100 = "+Math.abs(p)+"%"+(up?".":". On a graph this would be plotted as −"+Math.abs(p)+"%."),{abs:true});
 };
 
 /* A-level Biology skills */
@@ -5744,13 +5744,13 @@ GEN.dil=function(h){
  var w=h?ri(1,2):0;
  if(w===0){var c=pick([1,2,10,20]),k=ri(1,3),r=c/Math.pow(10,k);return Object.assign(numQ("A student makes a tenfold serial dilution, starting from a "+c+" mmol dm^-3 glucose solution. What is the concentration after "+k+" dilution"+(k>1?"s":"")+"?",r,"mmol dm^-3","Each tenfold dilution divides the concentration by 10: "+c+" ÷ 10^"+k+" = "+r+" mmol dm^-3."),{"hintPrompt":"Count the separate dilution steps before deciding how to change the starting concentration.","methodHint":"In a tenfold serial dilution, divide by 10 each step.","nomnem":true});}
  var c1=pick([1,2,5,10]),c2=pick([0.1,0.2,0.5]).valueOf(),v2=pick([10,20,50,100]);if(c2>=c1)c2=c1/10;var v1=Math.round(c2*v2/c1*1000)/1000;
- if(w===1)return Object.assign(numQ("A student needs "+v2+" cm³ of "+c2+" mmol dm^-3 sucrose solution. The stock solution is "+c1+" mmol dm^-3. What volume of stock solution is needed?",v1,"cm³","C₁V₁ = C₂V₂, so V₁ = C₂V₂ ÷ C₁ = "+c2+" × "+v2+" ÷ "+c1+" = "+v1+" cm³. The rest, "+Math.round((v2-v1)*1000)/1000+" cm³, is distilled water."),{"hintPrompt":"Identify which volume is unknown: the stock portion or the final mixture. Match each concentration to the solution it describes.","methodHint":"Stock concentration × stock volume = final concentration × final volume. Keep the volume units consistent and solve for the stock volume.","nomnem":true});
+ if(w===1)return Object.assign(numQ("A student needs "+v2+" cm³ of "+c2+" mmol dm^-3 sucrose solution. The stock solution is "+c1+" mmol dm^-3. What volume of stock solution is needed?",v1,"cm³","C₁V₁ = C₂V₂, so V₁ = C₂V₂ ÷ C₁ = "+c2+" × "+"⟦"+v2+"|"+c1+"⟧"+" = "+v1+" cm³. The rest, "+Math.round((v2-v1)*1000)/1000+" cm³, is distilled water."),{"hintPrompt":"Identify which volume is unknown: the stock portion or the final mixture. Match each concentration to the solution it describes.","methodHint":"Stock concentration × stock volume = final concentration × final volume. Keep the volume units consistent and solve for the stock volume.","nomnem":true});
  return Object.assign(numQ("A student needs "+v2+" cm³ of "+c2+" mmol dm^-3 sucrose solution, made from a "+c1+" mmol dm^-3 stock solution. What volume of distilled water is needed?",Math.round((v2-v1)*1000)/1000,"cm³","V₁ = C₂V₂ ÷ C₁ = "+v1+" cm³ of stock. Water = "+v2+" − "+v1+" = "+Math.round((v2-v1)*1000)/1000+" cm³."),{"hintPrompt":"Separate the volume of stock solution from the water added; together they make the final volume.","methodHint":"Use stock concentration × stock volume = final concentration × final volume to find the stock volume first. Subtract this from the required final volume to find the water volume.","nomnem":true});
 };
 GEN.arate=function(h){
  var w=h?ri(1,2):0;
  if(w===0){var t=pick([10,20,25,40,50,100,200,250]);return numQ("At pH 7, the starch in a test tube was all broken down after "+t+" s. Calculate the rate of reaction as 1 ÷ time, in s^-1.",1/t,"s^-1","Rate = 1 ÷ "+t+" = "+(1/t)+" s^-1.");}
- if(w===1){var v=pick([12,15,18,24,30]),tt=pick([30,60,120]);return numQ("Catalase released "+v+" cm³ of oxygen in the first "+tt+" s. Calculate the mean rate of oxygen release in cm³ s^-1.",Math.round(v/tt*1000)/1000,"cm³ s^-1","Mean rate = "+v+" ÷ "+tt+" = "+(Math.round(v/tt*1000)/1000)+" cm³ s^-1.");}
+ if(w===1){var v=pick([12,15,18,24,30]),tt=pick([30,60,120]);return numQ("Catalase released "+v+" cm³ of oxygen in the first "+tt+" s. Calculate the mean rate of oxygen release in cm³ s^-1.",Math.round(v/tt*1000)/1000,"cm³ s^-1","Mean rate = "+"⟦"+v+"|"+tt+"⟧"+" = "+(Math.round(v/tt*1000)/1000)+" cm³ s^-1.");}
  var g=pick([2,3,4,5]),x=pick([10,20]);return numQ("A tangent drawn at time 0 on a graph of product against time passes through (0 s, 0 cm³) and ("+x+" s, "+g*x+" cm³). What is the initial rate of reaction?",g,"cm³ s^-1","Initial rate = gradient of the tangent = "+(g*x)+" ÷ "+x+" = "+g+" cm³ s^-1.");
 };
 /* Uncertainty and percentage error (20 November, teacher's research): one reading on a scale is ± half a division,
@@ -5759,7 +5759,7 @@ GEN.arate=function(h){
 GEN.perr=function(h){var q,k;
  if(!h){k=pick(["one","one","ruler"]);
   if(k==="one"){var res=pick([[0.1,"°C","a thermometer marked every 0.1 °C"],[1,"cm³","a measuring cylinder marked every 1 cm³"],[0.5,"s","a stopwatch read to the nearest 0.5 s"]]),m=pick([5,10,20,25,50]),u=res[0]/2,pe=r6(u/m*100);
-   q=numQ("A single reading of "+m+" "+res[1]+" is taken using "+res[2]+". The uncertainty of one reading is ± half a division. Calculate the percentage error.",pe,"%","One reading: uncertainty = ± "+u+" "+res[1]+". Percentage error = "+u+" ÷ "+m+" × 100 = "+pe+"%.");q.slip=[r6(res[0]/m*100),r6(u/m)];return q;}
+   q=numQ("A single reading of "+m+" "+res[1]+" is taken using "+res[2]+". The uncertainty of one reading is ± half a division. Calculate the percentage error.",pe,"%","One reading: uncertainty = ± "+u+" "+res[1]+". Percentage error = "+"⟦"+u+"|"+m+"⟧"+" × 100 = "+pe+"%.");q.slip=[r6(res[0]/m*100),r6(u/m)];return q;}
   var L0=pick([4,5,8,10,20,25]),pe1=r6(1/L0*100);
   q=numQ("A length of "+L0+" mm is measured with a ruler marked in mm. Each end of the length is read to ± 0.5 mm. Calculate the percentage error in the length.",pe1,"%","A length has two ends, so two readings: ± 0.5 mm + ± 0.5 mm = ± 1 mm. Percentage error = 1 ÷ "+L0+" × 100 = "+pe1+"%.");q.slip=[r6(0.5/L0*100),r6(2/L0*100)];return q;}
  k=pick(["ruler","ruler","temp"]);
@@ -5784,7 +5784,7 @@ GEN.units=function(h){
   ["dm³","cm³",1000,[0.5,0.45,1.25,6.5,0.75],"1 dm³ = 1000 cm³",["A person breathes in "," of air"]]],
   c=pick(h?H:E),v=pick(c[3]),a=r6(v*c[2]),big=c[2]>1,f=big?c[2]:Math.round(1/c[2]),fs=f>=1e4?String(f).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(f);
  var q=h?c[5][0]+v+" "+c[0]+c[5][1]+". What is this in "+c[1]+"?":"Convert "+v+" "+c[0]+" to "+c[1]+".";
- var why=c[4]+". "+(big?c[1]+" is the smaller unit, so the number gets bigger: multiply by "+fs+". "+v+" × "+fs+" = "+a+" "+c[1]+".":c[1]+" is the bigger unit, so the number gets smaller: divide by "+fs+". "+v+" ÷ "+fs+" = "+a+" "+c[1]+".");
+ var why=c[4]+". "+(big?c[1]+" is the smaller unit, so the number gets bigger: multiply by "+fs+". "+v+" × "+fs+" = "+a+" "+c[1]+".":c[1]+" is the bigger unit, so the number gets smaller: divide by "+fs+". "+"⟦"+v+"|"+fs+"⟧"+" = "+a+" "+c[1]+".");
  var g=f>=1e4?f/10:100;
  return numQ(q,a,c[1],why,{slip:[big?r6(v/f):r6(v*f),big?r6(v*g):r6(v/g)],hintPrompt:"Compare the starting and target units. Will the same quantity need a larger or smaller number in the target unit?",methodHint:v===1?"Use the relationship between the named units to write an equivalent quantity. Check the direction against the relative size of the units.":c[4]+". Choose which way to apply this relationship to the starting value; for a multi-step conversion, follow both links.",nomnem:true});
 };
@@ -5797,13 +5797,13 @@ GEN.amag=function(h){
 };
 GEN.mitidx=function(h){
  var N=pick([50,80,100,120,150,200,250,300,400]),fr=pick([0.1,0.12,0.15,0.2,0.25,0.3]),n=Math.round(N*fr);fr=Math.round(n/N*1000)/1000;
- if(!h)return numQ("In a root tip squash, "+n+" of the "+N+" cells counted were in a stage of mitosis. Calculate the mitotic index.",fr,"","Mitotic index = ⟦cells in mitosis|total cells⟧ = "+n+" ÷ "+N+" = "+fr+".");
+ if(!h)return numQ("In a root tip squash, "+n+" of the "+N+" cells counted were in a stage of mitosis. Calculate the mitotic index.",fr,"","Mitotic index = ⟦cells in mitosis|total cells⟧ = "+"⟦"+n+"|"+N+"⟧"+" = "+fr+".");
  var c=pick([12,16,20,24]);return numQ("In a representative sample of cycling root-tip cells, the mitotic index is "+fr+". Assume similar "+c+"-hour cycle lengths and approximately uniformly distributed positions within the cycle. Estimate how many minutes the cells spend in mitosis.",Math.round(fr*c*60),"minutes","Under these assumptions, the fraction in mitosis estimates the fraction of the cycle spent there: "+fr+" × "+c+" × 60 ≈ "+Math.round(fr*c*60)+" minutes.",{"tol":1,"hintPrompt":"Under the stated assumptions, the fraction of cells in mitosis estimates the fraction of the cycle spent there. How does that fraction combine with the cycle length?","methodHint":"The cycle length is in hours, but the requested time is in minutes. How will you convert the unit?","nomnem":true});
 };
 GEN.savc=function(h){
  var a=pick([1,2,3,4,5]),b=pick([2,3,4,5,6]),c=pick([1,2,3,4,5,6,8,10]),sa=2*(a*b+b*c+a*c),v=a*b*c,st="A cuboid-shaped organism is "+a+" mm × "+b+" mm × "+c+" mm. ";
  if(!h&&Math.random()<0.5)return numQ(st+"Calculate its surface area.",sa,"mm²","SA = 2 × ("+a+"×"+b+" + "+b+"×"+c+" + "+a+"×"+c+") = 2 × "+(a*b+b*c+a*c)+" = "+sa+" mm².");
- return numQ(st+"Calculate its surface area to volume ratio, as ? : 1. Give your answer to 2 decimal places.",Math.round(sa/v*100)/100,": 1","SA = "+sa+" mm². Volume = "+a+" × "+b+" × "+c+" = "+v+" mm³. "+sa+" ÷ "+v+" = "+(Math.round(sa/v*100)/100)+".",{tol:0.011});
+ return numQ(st+"Calculate its surface area to volume ratio, as ? : 1. Give your answer to 2 decimal places.",Math.round(sa/v*100)/100,": 1","SA = "+sa+" mm². Volume = "+a+" × "+b+" × "+c+" = "+v+" mm³. "+"⟦"+sa+"|"+v+"⟧"+" = "+(Math.round(sa/v*100)/100)+".",{tol:0.011});
 };
 GEN.cout=function(h){
  var sv=pick([60,65,70,75,80,90,100]),hr=pick([60,65,70,72,75,80,90,120,150]),co=sv*hr,w=h?ri(1,2):0;
@@ -5814,7 +5814,7 @@ GEN.cout=function(h){
 GEN.pvent=function(h){
  var tv=pick([0.4,0.45,0.5,0.6,0.75,0.8,1.2]),vr=pick([12,14,15,16,18,20,24]),pv=Math.round(tv*vr*100)/100;
  if(!h)return numQ("A person has a tidal volume of "+tv+" dm³ and a ventilation rate of "+vr+" breaths min⁻¹. Calculate their pulmonary ventilation.",pv,"dm³ min⁻¹","Pulmonary ventilation = tidal volume × ventilation rate = "+tv+" × "+vr+" = "+pv+" dm³ min⁻¹.");
- return numQ("A person’s pulmonary ventilation is "+pv+" dm³ min⁻¹ and their tidal volume is "+tv+" dm³. Calculate their ventilation rate.",vr,"breaths min⁻¹","Ventilation rate = ⟦pulmonary ventilation|tidal volume⟧ = "+pv+" ÷ "+tv+" = "+vr+" breaths min⁻¹.");
+ return numQ("A person’s pulmonary ventilation is "+pv+" dm³ min⁻¹ and their tidal volume is "+tv+" dm³. Calculate their ventilation rate.",vr,"breaths min⁻¹","Ventilation rate = ⟦pulmonary ventilation|tidal volume⟧ = "+"⟦"+pv+"|"+tv+"⟧"+" = "+vr+" breaths min⁻¹.");
 };
 GEN.indiv=function(h){
  var k=h?ri(4,5):ri(3,4),c=[];for(var i=0;i<k;i++)c.push(ri(1,h?15:10));
@@ -5836,7 +5836,7 @@ GEN.zone=function(h){
 };
 GEN.rf=function(h){
  var sf=pick([6,7,8,9,10,12]),rf=pick([0.15,0.2,0.25,0.3,0.4,0.45,0.5,0.6,0.7,0.75,0.8,0.9,0.95]),d=Math.round(sf*rf*10)/10;rf=Math.round(d/sf*100)/100;
- if(!h)return numQ("In a chromatogram, the solvent front moved "+sf+".0 cm from the origin. A pigment spot moved "+d+" cm. Calculate its Rf value. Give your answer to 2 decimal places.",rf,"","Rf = ⟦distance moved by spot|distance moved by solvent⟧ = "+d+" ÷ "+sf+" = "+rf+".",{tol:0.011});
+ if(!h)return numQ("In a chromatogram, the solvent front moved "+sf+".0 cm from the origin. A pigment spot moved "+d+" cm. Calculate its Rf value. Give your answer to 2 decimal places.",rf,"","Rf = ⟦distance moved by spot|distance moved by solvent⟧ = "+"⟦"+d+"|"+sf+"⟧"+" = "+rf+".",{tol:0.011});
  return numQ("A pigment has an Rf value of "+rf+". The solvent front is "+sf+".0 cm from the origin. How far from the origin is the pigment spot? Give your answer to 1 decimal place.",d,"cm","Distance = Rf × solvent distance = "+rf+" × "+sf+" = "+d+" cm.",{tol:0.06});
 };
 GEN.npp=function(h){
@@ -5847,21 +5847,21 @@ GEN.npp=function(h){
 };
 GEN.eff=function(h){
  var a=pick([8000,10000,12000,15000,20000]),p=pick([2,2.5,4,5,8,10,12,15]),b=a*p/100;
- return numQ("The net production of the producers is "+a+" kJ m⁻² year⁻¹. The net production of the primary consumers is "+b+" kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer.",p,"%","Efficiency = "+b+" ÷ "+a+" × 100 = "+p+"%.",{tol:0.05});
+ return numQ("The net production of the producers is "+a+" kJ m⁻² year⁻¹. The net production of the primary consumers is "+b+" kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer.",p,"%","Efficiency = "+"⟦"+b+"|"+a+"⟧"+" × 100 = "+p+"%.",{tol:0.05});
 };
 GEN.respvol=function(h){
  var d=pick([6,8,10,12,14,16,20,24]),t=pick([2,4,5,10]),r=pick([0.5,1]),v=Math.round(3.14*r*r*d*100)/100,rate=Math.round(v/t*100)/100;
- return numQ("In a respirometer, the coloured liquid moved "+d+" mm in "+t+" minutes. The capillary tube has a radius of "+r+" mm. Calculate the rate of oxygen uptake in mm³ min⁻¹. Use π = 3.14 and give your answer to 2 decimal places.",rate,"mm³ min⁻¹","Volume = πr²l = 3.14 × "+r+"² × "+d+" = "+v+" mm³. Rate = "+v+" ÷ "+t+" = "+rate.toFixed(2)+" mm³ min⁻¹.",{tol:0.011});
+ return numQ("In a respirometer, the coloured liquid moved "+d+" mm in "+t+" minutes. The capillary tube has a radius of "+r+" mm. Calculate the rate of oxygen uptake in mm³ min⁻¹. Use π = 3.14 and give your answer to 2 decimal places.",rate,"mm³ min⁻¹","Volume = πr²l = 3.14 × "+r+"² × "+d+" = "+v+" mm³. Rate = "+"⟦"+v+"|"+t+"⟧"+" = "+rate.toFixed(2)+" mm³ min⁻¹.",{tol:0.011});
 };
 GEN.cv=function(h){
  var v=pick([0.5,1,2,5,10,20,40,50,60,80,100,120]),t=pick([0.5,1,2,2.5,4,5]),d=v*t;
  if(!h)return numQ("An impulse travels "+d+" mm along an axon in "+t+" ms. Calculate the speed of conduction in m s⁻¹.",v,"m s⁻¹","Speed = ⟦distance|time⟧ = "+d+" mm ÷ "+t+" ms = "+v+" mm ms⁻¹. 1 mm ms⁻¹ = 1 m s⁻¹, so "+v+" m s⁻¹.");
- var dc=Math.round(d*100)/1000;return numQ("Two electrodes are "+dc+" cm apart on an axon. An impulse takes "+t+" ms to pass between them. Calculate the speed of conduction in m s⁻¹.",v,"m s⁻¹",dc+" cm = "+d+" mm. Speed = "+d+" ÷ "+t+" = "+v+" mm ms⁻¹ = "+v+" m s⁻¹.",{tol:0.01});
+ var dc=Math.round(d*100)/1000;return numQ("Two electrodes are "+dc+" cm apart on an axon. An impulse takes "+t+" ms to pass between them. Calculate the speed of conduction in m s⁻¹.",v,"m s⁻¹",dc+" cm = "+d+" mm. Speed = "+"⟦"+d+"|"+t+"⟧"+" = "+v+" mm ms⁻¹ = "+v+" m s⁻¹.",{tol:0.01});
 };
 GEN.dilb=function(h){
  if(!h){var f=pick([20,50,100,200,500]),v2=pick([10,20,50,100]),c1=pick([1,2,5,10]),c2=r6(c1/f),v1=r6(v2/f);
-  if(Math.random()<0.5)return numQ("A student needs "+v2+" cm³ of "+c2+" mol dm^-3 glucose solution. The stock solution is "+c1+" mol dm^-3. What volume of stock solution is needed?",v1,"cm³","Dilution factor = "+c1+" ÷ "+c2+" = "+f+". Volume of stock = "+v2+" ÷ "+f+" = "+v1+" cm³. Make up to "+v2+" cm³ with "+r6(v2-v1)+" cm³ of water.");
-  return numQ("A student adds "+v1+" cm³ of a stock solution to "+r6(v2-v1)+" cm³ of water. By what factor has the stock been diluted?",f,"times","Total volume = "+v2+" cm³. Dilution factor = ⟦total volume|volume of stock⟧ = "+v2+" ÷ "+v1+" = "+f+".");}
+  if(Math.random()<0.5)return numQ("A student needs "+v2+" cm³ of "+c2+" mol dm^-3 glucose solution. The stock solution is "+c1+" mol dm^-3. What volume of stock solution is needed?",v1,"cm³","Dilution factor = "+"⟦"+c1+"|"+c2+"⟧"+" = "+f+". Volume of stock = "+"⟦"+v2+"|"+f+"⟧"+" = "+v1+" cm³. Make up to "+v2+" cm³ with "+r6(v2-v1)+" cm³ of water.");
+  return numQ("A student adds "+v1+" cm³ of a stock solution to "+r6(v2-v1)+" cm³ of water. By what factor has the stock been diluted?",f,"times","Total volume = "+v2+" cm³. Dilution factor = ⟦total volume|volume of stock⟧ = "+"⟦"+v2+"|"+v1+"⟧"+" = "+f+".");}
  var n=ri(2,9)*10+ri(1,9),k=ri(2,4),F=Math.pow(10,k),small=Math.random()<0.5,ans=n*F*(small?10:1);
  return numQ("A bacterial culture is diluted by a factor of "+nf(F)+" (10^"+k+"). "+(small?"0.1":"1")+" cm³ of the diluted culture is spread on an agar plate, and "+n+" colonies grow. How many bacteria were in 1 cm³ of the undiluted culture?",ans,"per cm³",(small?n+" colonies from 0.1 cm³ = "+(n*10)+" per cm³ of diluted culture. ":n+" colonies from 1 cm³ of diluted culture. ")+"Multiply by the dilution factor: "+(small?n*10:n)+" × "+nf(F)+" = "+nf(ans)+" per cm³.");
 };
@@ -5937,8 +5937,8 @@ GEN.chi=function(h){
 };
 GEN.mrr=function(h){
  var m=pick([4,5,8,10]),n1=m*ri(3,8),n2=ri(2,6)*10,N=n1/m*n2;
- if(!h)return numQ("In a mark–release–recapture study, "+n1+" snails were caught, marked, and released. Later, "+n2+" snails were caught, of which "+m+" were marked. Estimate the size of the population.",N,"snails","Population = ⟦number in first sample × number in second sample|number marked in second sample⟧ = "+n1+" × "+n2+" ÷ "+m+" = "+N+".");
- return numQ("A population of beetles is estimated at "+N+" by mark–release–recapture. "+n1+" were marked and released in the first sample. The second sample contained "+n2+" beetles. How many of these were marked?",m,"beetles","Marked in second sample = "+n1+" × "+n2+" ÷ "+N+" = "+m+".");
+ if(!h)return numQ("In a mark–release–recapture study, "+n1+" snails were caught, marked, and released. Later, "+n2+" snails were caught, of which "+m+" were marked. Estimate the size of the population.",N,"snails","Population = ⟦number in first sample × number in second sample|number marked in second sample⟧ = "+n1+" × "+"⟦"+n2+"|"+m+"⟧"+" = "+N+".");
+ return numQ("A population of beetles is estimated at "+N+" by mark–release–recapture. "+n1+" were marked and released in the first sample. The second sample contained "+n2+" beetles. How many of these were marked?",m,"beetles","Marked in second sample = "+n1+" × "+"⟦"+n2+"|"+N+"⟧"+" = "+m+".");
 };
 GEN.gratio0=function(h){
  if(!h){var T=4*ri(5,60),w=pick([0,1]);return numQ("Two heterozygous plants are crossed (Tt × Tt). T, tall, is dominant to t, dwarf. "+T+" offspring are produced. How many would you expect to be "+(w?"dwarf":"tall")+"?",w?T/4:3*T/4,"plants","The expected ratio is 3 tall : 1 dwarf. "+(w?"Dwarf = ¼ × ":"Tall = ¾ × ")+T+" = "+(w?T/4:3*T/4)+".");}
@@ -6034,7 +6034,7 @@ GEN.logs=function(h){var q,k,lv=logsLv();
  if(k==="gens"){var X=ri(11,99)/10*Math.pow(10,ri(4,8)),n5=minN(X),r=Math.log(X)/Math.LN2;
   return numQ("Starting with one bacterium, calculate the minimum number of generations of binary fission needed to produce at least "+stdF(X)+" bacteria. Assume none die. You can use the log button on your calculator.",n5,"generations","2ⁿ must be at least "+stdF(X)+". n = log("+stdF(X)+") ÷ log 2 = "+r.toFixed(2)+". A part generation is not possible, so round up: "+n5+" generations (2^"+(n5-1)+" = "+nf(Math.pow(2,n5-1))+" is not enough).",{tol:0.01});}
  if(k==="pcrc"){var c0=pick([1,10,100]),Y=ri(11,99)/10*Math.pow(10,ri(5,9)),n6=minN(Y/c0),r6x=Math.log(Y/c0)/Math.LN2;
-  return numQ("A PCR starts with "+(c0===1?"one DNA fragment":c0+" copies of a DNA fragment")+". Assume the number of copies doubles in each cycle. What is the minimum number of cycles needed to make at least "+stdF(Y)+" copies?",n6,"cycles",(c0===1?"":"First divide by the starting number: "+stdF(Y)+" ÷ "+c0+" = "+stdF(Y/c0)+". ")+"With the stated doubling, 2ⁿ must be at least "+stdF(Y/c0)+". n = log("+stdF(Y/c0)+") ÷ log 2 = "+r6x.toFixed(2)+", so round up to "+n6+" cycles.",{tol:0.01});}
+  return numQ("A PCR starts with "+(c0===1?"one DNA fragment":c0+" copies of a DNA fragment")+". Assume the number of copies doubles in each cycle. What is the minimum number of cycles needed to make at least "+stdF(Y)+" copies?",n6,"cycles",(c0===1?"":"First divide by the starting number: "+"⟦"+stdF(Y)+"|"+c0+"⟧"+" = "+stdF(Y/c0)+". ")+"With the stated doubling, 2ⁿ must be at least "+stdF(Y/c0)+". n = log("+stdF(Y/c0)+") ÷ log 2 = "+r6x.toFixed(2)+", so round up to "+n6+" cycles.",{tol:0.01});}
  if(k==="scale2"){var v=ri(3,8)+pick([0,0.3,0.5,0.7]),num=Math.pow(10,v);
   return numQ("On a graph, the y-axis shows log₁₀(number of bacteria per cm³). A point is at "+v+". How many bacteria per cm³ is this? Give your answer to 2 significant figures.",+num.toPrecision(2),"bacteria per cm³","log₁₀(number) = "+v+", so number = 10^"+v+" = "+stdF(+num.toPrecision(2))+" bacteria per cm³. (Use the 10^x button: it undoes log₁₀.)",{tol:Math.abs(+num.toPrecision(2))*0.03});}
  var col=ri(21,89),dfac=pick([4,5,6]),N0=col*Math.pow(10,dfac),n7=minN(N0),r7=Math.log(N0)/Math.LN2;
@@ -6076,7 +6076,7 @@ GEN.chromo=function(h){var lv=chromoLv(),o=pick(ORGS),nm=o[0],D=o[1],n=D/2,q,k;
 GEN.ke=function(h){
  var m=pick([2,4,6,10,50,60,1000]),v=ri(2,12),E=0.5*m*v*v;
  if(!h)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its kinetic energy.",E,"J","E_k = 0.5 × m × v^2 = 0.5 × "+nf(m)+" × "+v+"^2 = "+nf(E)+" J.");
- return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","v^2 = 2 × E_k ÷ m = 2 × "+nf(E)+" ÷ "+nf(m)+" = "+(v*v)+", so v = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has "+nf(E)+" J of kinetic energy. Calculate its speed.",v,"m/s","v^2 = 2 × E_k ÷ m = 2 × "+"⟦"+nf(E)+"|"+nf(m)+"⟧"+" = "+(v*v)+", so v = "+v+" m/s.");
 };
 GEN.gpe=function(h){
  var m=pick([0.5,2,5,10,20,50,60]),ht=ri(2,20),E=r6(m*9.8*ht);
@@ -6085,9 +6085,9 @@ GEN.gpe=function(h){
 };
 GEN.power=function(h){
  var P=pick([20,40,60,100,500,1500,2000]),t=pick([5,10,20,30,60,120]),E=P*t;
- if(!h)return numQ("A device transfers "+nf(E)+" J of energy in "+t+" s. Calculate its power.",P,"W","Power = ⟦energy|time⟧ = "+nf(E)+" ÷ "+t+" = "+nf(P)+" W.");
+ if(!h)return numQ("A device transfers "+nf(E)+" J of energy in "+t+" s. Calculate its power.",P,"W","Power = ⟦energy|time⟧ = "+"⟦"+nf(E)+"|"+t+"⟧"+" = "+nf(P)+" W.");
  if(Math.random()<0.5)return numQ("A "+nf(P)+" W device is switched on for "+t+" s. Calculate the energy it transfers.",E,"J","Energy = power × time = "+nf(P)+" × "+t+" = "+nf(E)+" J.");
- return numQ("A "+nf(P)+" W device transfers "+nf(E)+" J of energy. Calculate the time this takes.",t,"s","Time = ⟦energy|power⟧ = "+nf(E)+" ÷ "+nf(P)+" = "+t+" s.");
+ return numQ("A "+nf(P)+" W device transfers "+nf(E)+" J of energy. Calculate the time this takes.",t,"s","Time = ⟦energy|power⟧ = "+"⟦"+nf(E)+"|"+nf(P)+"⟧"+" = "+t+" s.");
 };
 var SHC=[["water",4200],["aluminium",900],["iron",450],["copper",385],["oil",2000]];
 GEN.shc=function(h){
@@ -6107,7 +6107,7 @@ GEN.epe=function(h){
 function capF(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 GEN.sav=function(h){
  var n=h?pick([2,3,4,5,6,10]):ri(1,5),sa=6*n*n,v=n*n*n,st="A cube has sides of "+n+" cm. ";
- if(h)return numQ(st+"Work out its surface area to volume ratio in the form ? : 1. Type the first number.",sa/v,": 1","Surface area = 6 × "+n+" × "+n+" = "+sa+" cm². Volume = "+n+" × "+n+" × "+n+" = "+v+" cm³. "+sa+" ÷ "+v+" = "+r6(sa/v)+", so the ratio is "+r6(sa/v)+" : 1.");
+ if(h)return numQ(st+"Work out its surface area to volume ratio in the form ? : 1. Type the first number.",sa/v,": 1","Surface area = 6 × "+n+" × "+n+" = "+sa+" cm². Volume = "+n+" × "+n+" × "+n+" = "+v+" cm³. "+"⟦"+sa+"|"+v+"⟧"+" = "+r6(sa/v)+", so the ratio is "+r6(sa/v)+" : 1.");
  if(Math.random()<0.5)return numQ(st+"Calculate its total surface area.",sa,"cm²","Each face is "+n+" × "+n+" = "+(n*n)+" cm². There are 6 faces: 6 × "+(n*n)+" = "+sa+" cm².");
  return numQ(st+"Calculate its volume.",v,"cm³","Volume = "+n+" × "+n+" × "+n+" = "+v+" cm³.");
 };
@@ -6125,7 +6125,7 @@ var RM=[["2Mg + O_2 → 2MgO","magnesium",24,"magnesium oxide",40,1,1],["CaCO_3 
 GEN.rmass=function(){
  var e=pick(RM),n=pick([0.1,0.2,0.5,1,2,4]),mA=r6(n*e[2]),nB=r6(n*e[6]/e[5]),mB=r6(nB*e[4]);
  return numQ(e[0]+". Calculate the mass of "+e[3]+" that can be made from "+mA+" g of "+e[1]+". (Relative masses: "+e[1]+" = "+e[2]+", "+e[3]+" = "+e[4]+")",mB,"g",
-  "Moles of "+e[1]+" = "+mA+" ÷ "+e[2]+" = "+n+" mol. The ratio in the equation is "+e[5]+" : "+e[6]+", so moles of "+e[3]+" = "+nB+" mol. Mass = "+nB+" × "+e[4]+" = "+mB+" g.");
+  "Moles of "+e[1]+" = "+"⟦"+mA+"|"+e[2]+"⟧"+" = "+n+" mol. The ratio in the equation is "+e[5]+" : "+e[6]+", so moles of "+e[3]+" = "+nB+" mol. Mass = "+nB+" × "+e[4]+" = "+mB+" g.");
 };
 var HC=[["Na",1],["K",1],["Cu",2],["Pb",2],["Zn",2],["Mg",2],["Al",3]],HA=["Cl","Br","I"];
 function whereQ(eq,a){
@@ -6184,38 +6184,38 @@ GEN.estruct=function(h){
 function three(h,a,b,c){return !h?a():(Math.random()<0.5?b():c());}
 GEN.rate=function(h){
  var t=pick([10,20,25,40,50]),r=pick([0.2,0.4,0.5,1.2,1.5,2]),v=r6(r*t);
- if(!h)return numQ("A reaction produces "+v+" cm³ of gas in "+t+" s. Calculate the mean rate of reaction.",r,"cm³/s","Mean rate = ⟦quantity of product formed|time taken⟧ = "+v+" ÷ "+t+" = "+r+" cm³/s.");
+ if(!h)return numQ("A reaction produces "+v+" cm³ of gas in "+t+" s. Calculate the mean rate of reaction.",r,"cm³/s","Mean rate = ⟦quantity of product formed|time taken⟧ = "+"⟦"+v+"|"+t+"⟧"+" = "+r+" cm³/s.");
  var m0=pick([120,150,200]),loss=r6(pick([0.4,0.6,0.8,1.2,1.5])),m1=r6(m0-loss),rr=r6(loss/t);
- return numQ("A flask of reacting chemicals has a mass of "+m0.toFixed(2)+" g at the start and "+m1.toFixed(2)+" g after "+t+" s. Calculate the mean rate of reaction in g/s.",rr,"g/s","Mass of gas lost = "+m0.toFixed(2)+" − "+m1.toFixed(2)+" = "+loss+" g. Mean rate = "+loss+" ÷ "+t+" = "+rr+" g/s.",{tol:Math.max(rr*0.02,0.0005)});
+ return numQ("A flask of reacting chemicals has a mass of "+m0.toFixed(2)+" g at the start and "+m1.toFixed(2)+" g after "+t+" s. Calculate the mean rate of reaction in g/s.",rr,"g/s","Mass of gas lost = "+m0.toFixed(2)+" − "+m1.toFixed(2)+" = "+loss+" g. Mean rate = "+"⟦"+loss+"|"+t+"⟧"+" = "+rr+" g/s.",{tol:Math.max(rr*0.02,0.0005)});
 };
 GEN.charge=function(h){
  var I=pick([0.2,0.5,2,3,5]),t=pick([10,20,30,60,120]),Q=r6(I*t);
  return three(h,function(){return numQ("A current of "+I+" A flows for "+t+" s. Calculate the charge that flows.",Q,"C","Q = I × t = "+I+" × "+t+" = "+Q+" C.");},
-  function(){return numQ("A charge of "+Q+" C flows through a lamp in "+t+" s. Calculate the current.",I,"A","I = ⟦Q|t⟧ = "+Q+" ÷ "+t+" = "+I+" A.");},
-  function(){return numQ("A current of "+I+" A transfers a charge of "+Q+" C. Calculate the time this takes.",t,"s","t = ⟦Q|I⟧ = "+Q+" ÷ "+I+" = "+t+" s.");});
+  function(){return numQ("A charge of "+Q+" C flows through a lamp in "+t+" s. Calculate the current.",I,"A","I = ⟦Q|t⟧ = "+"⟦"+Q+"|"+t+"⟧"+" = "+I+" A.");},
+  function(){return numQ("A current of "+I+" A transfers a charge of "+Q+" C. Calculate the time this takes.",t,"s","t = ⟦Q|I⟧ = "+"⟦"+Q+"|"+I+"⟧"+" = "+t+" s.");});
 };
 GEN.ohm=function(h){
  var I=pick([0.1,0.2,0.5,2,3]),R=pick([5,10,12,20,40]),V=r6(I*R);
  return three(h,function(){return numQ("A current of "+I+" A flows through a "+R+" Ω resistor. Calculate the potential difference across it.",V,"V","V = I × R = "+I+" × "+R+" = "+V+" V.");},
-  function(){return numQ("The potential difference across a resistor is "+V+" V. The current through it is "+I+" A. Calculate its resistance.",R,"Ω","R = ⟦V|I⟧ = "+V+" ÷ "+I+" = "+R+" Ω.");},
-  function(){return numQ("The potential difference across a "+R+" Ω resistor is "+V+" V. Calculate the current through it.",I,"A","I = ⟦V|R⟧ = "+V+" ÷ "+R+" = "+I+" A.");});
+  function(){return numQ("The potential difference across a resistor is "+V+" V. The current through it is "+I+" A. Calculate its resistance.",R,"Ω","R = ⟦V|I⟧ = "+"⟦"+V+"|"+I+"⟧"+" = "+R+" Ω.");},
+  function(){return numQ("The potential difference across a "+R+" Ω resistor is "+V+" V. Calculate the current through it.",I,"A","I = ⟦V|R⟧ = "+"⟦"+V+"|"+R+"⟧"+" = "+I+" A.");});
 };
 GEN.epower=function(h){
  var V=pick([3,6,12,230]),I=pick([0.5,2,4,10]),P=r6(V*I);
  return three(h,function(){return numQ("The potential difference across a device is "+V+" V. The current through it is "+I+" A. Calculate its power.",P,"W","P = V × I = "+V+" × "+I+" = "+nf(P)+" W.");},
-  function(){return numQ("A "+nf(P)+" W device is connected to a "+V+" V supply. Calculate the current through it.",I,"A","I = ⟦P|V⟧ = "+nf(P)+" ÷ "+V+" = "+I+" A.");},
+  function(){return numQ("A "+nf(P)+" W device is connected to a "+V+" V supply. Calculate the current through it.",I,"A","I = ⟦P|V⟧ = "+"⟦"+nf(P)+"|"+V+"⟧"+" = "+I+" A.");},
   function(){var i2=pick([2,3,5]),R=pick([4,10,20]),p2=i2*i2*R;return numQ("A current of "+i2+" A flows through a "+R+" Ω resistor. Calculate the power. Use P = I^2 × R.",p2,"W","P = I^2 × R = "+i2+"^2 × "+R+" = "+(i2*i2)+" × "+R+" = "+p2+" W.");});
 };
 GEN.density=function(h){
  var rho=pick([0.8,1,2.7,7.9,8.9,11.3]),V=pick([10,20,50,100]),m=r6(rho*V);
- return three(h,function(){return numQ("A block has a mass of "+m+" g and a volume of "+V+" cm³. Calculate its density.",rho,"g/cm³","Density = ⟦mass|volume⟧ = "+m+" ÷ "+V+" = "+rho+" g/cm³.");},
+ return three(h,function(){return numQ("A block has a mass of "+m+" g and a volume of "+V+" cm³. Calculate its density.",rho,"g/cm³","Density = ⟦mass|volume⟧ = "+"⟦"+m+"|"+V+"⟧"+" = "+rho+" g/cm³.");},
   function(){return numQ("A material has a density of "+rho+" g/cm³. Calculate the mass of "+V+" cm³ of it.",m,"g","Mass = density × volume = "+rho+" × "+V+" = "+m+" g.");},
-  function(){return numQ("A material has a density of "+rho+" g/cm³. A piece of it has a mass of "+m+" g. Calculate its volume.",V,"cm³","Volume = ⟦mass|density⟧ = "+m+" ÷ "+rho+" = "+V+" cm³.");});
+  function(){return numQ("A material has a density of "+rho+" g/cm³. A piece of it has a mass of "+m+" g. Calculate its volume.",V,"cm³","Volume = ⟦mass|density⟧ = "+"⟦"+m+"|"+rho+"⟧"+" = "+V+" cm³.");});
 };
 GEN.latent=function(h){
  var s=pick([["melt","ice","fusion",334000],["boil","water","vaporisation",2260000]]),m=pick([0.1,0.2,0.5,2,3]),E=r6(m*s[3]),eq=" Use E = m × L.";
  if(!h)return numQ("Calculate the energy needed to "+s[0]+" "+m+" kg of "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg."+eq,E,"J","E = m × L = "+m+" × "+nf(s[3])+" = "+nf(E)+" J.");
- return numQ(nf(E)+" J of energy is used to "+s[0]+" some "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg. Calculate the mass."+eq,m,"kg","m = ⟦E|L⟧ = "+nf(E)+" ÷ "+nf(s[3])+" = "+m+" kg.");
+ return numQ(nf(E)+" J of energy is used to "+s[0]+" some "+s[1]+" without changing its temperature. The specific latent heat of "+s[2]+" is "+nf(s[3])+" J/kg. Calculate the mass."+eq,m,"kg","m = ⟦E|L⟧ = "+"⟦"+nf(E)+"|"+nf(s[3])+"⟧"+" = "+m+" kg.");
 };
 GEN.weight=function(h){
  var m=pick([0.5,2,5,10,60,75,1200]),W=r6(m*9.8);
@@ -6226,20 +6226,20 @@ GEN.weight=function(h){
 GEN.work=function(h){
  var Fo=pick([5,20,50,200,1500]),s=pick([2,5,10,40]),W=Fo*s;
  return three(h,function(){return numQ("A force of "+nf(Fo)+" N moves an object "+s+" m in the direction of the force. Calculate the work done.",W,"J","W = F × s = "+nf(Fo)+" × "+s+" = "+nf(W)+" J.");},
-  function(){return numQ(nf(W)+" J of work is done by a force of "+nf(Fo)+" N. Calculate the distance moved.",s,"m","s = ⟦W|F⟧ = "+nf(W)+" ÷ "+nf(Fo)+" = "+s+" m.");},
-  function(){return numQ(nf(W)+" J of work is done moving an object "+s+" m. Calculate the force.",Fo,"N","F = ⟦W|s⟧ = "+nf(W)+" ÷ "+s+" = "+nf(Fo)+" N.");});
+  function(){return numQ(nf(W)+" J of work is done by a force of "+nf(Fo)+" N. Calculate the distance moved.",s,"m","s = ⟦W|F⟧ = "+"⟦"+nf(W)+"|"+nf(Fo)+"⟧"+" = "+s+" m.");},
+  function(){return numQ(nf(W)+" J of work is done moving an object "+s+" m. Calculate the force.",Fo,"N","F = ⟦W|s⟧ = "+"⟦"+nf(W)+"|"+s+"⟧"+" = "+nf(Fo)+" N.");});
 };
 GEN.spring=function(h){
  var k=pick([20,25,50,100,200]),e=pick([0.02,0.05,0.1,0.2,0.4]),Fo=r6(k*e),cm=r6(e*100);
  return three(h,function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+e+" m. Calculate the force applied.",Fo,"N","F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
   function(){return numQ("A spring with a spring constant of "+k+" N/m is stretched by "+cm+" cm. Calculate the force applied.",Fo,"N",cm+" cm = "+e+" m. F = k × e = "+k+" × "+e+" = "+Fo+" N.");},
-  function(){return numQ("A force of "+Fo+" N stretches a spring by "+e+" m. Calculate the spring constant.",k,"N/m","k = ⟦F|e⟧ = "+Fo+" ÷ "+e+" = "+k+" N/m.");});
+  function(){return numQ("A force of "+Fo+" N stretches a spring by "+e+" m. Calculate the spring constant.",k,"N/m","k = ⟦F|e⟧ = "+"⟦"+Fo+"|"+e+"⟧"+" = "+k+" N/m.");});
 };
 GEN.speed=function(h){
  var v=pick([1.5,3,6,12,20,30]),t=pick([10,20,60,120]),s=r6(v*t);
- if(!h)return Math.random()<0.5?numQ("An object travels at a steady speed of "+v+" m/s for "+t+" s. Calculate the distance it travels.",s,"m","s = v × t = "+v+" × "+t+" = "+nf(s)+" m."):numQ("An object travels "+nf(s)+" m in "+t+" s at a steady speed. Calculate its speed.",v,"m/s","v = ⟦s|t⟧ = "+nf(s)+" ÷ "+t+" = "+v+" m/s.");
+ if(!h)return Math.random()<0.5?numQ("An object travels at a steady speed of "+v+" m/s for "+t+" s. Calculate the distance it travels.",s,"m","s = v × t = "+v+" × "+t+" = "+nf(s)+" m."):numQ("An object travels "+nf(s)+" m in "+t+" s at a steady speed. Calculate its speed.",v,"m/s","v = ⟦s|t⟧ = "+"⟦"+nf(s)+"|"+t+"⟧"+" = "+v+" m/s.");
  var mins=pick([2,5,10]),s2=r6(v*mins*60);
- return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","t = ⟦s|v⟧ = "+nf(s)+" ÷ "+v+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m",mins+" minutes = "+(mins*60)+" s. s = v × t = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
+ return Math.random()<0.5?numQ("An object travels "+nf(s)+" m at a steady speed of "+v+" m/s. Calculate the time taken.",t,"s","t = ⟦s|v⟧ = "+"⟦"+nf(s)+"|"+v+"⟧"+" = "+t+" s."):numQ("A cyclist travels at a steady speed of "+v+" m/s for "+mins+" minutes. Calculate the distance travelled in metres.",s2,"m",mins+" minutes = "+(mins*60)+" s. s = v × t = "+v+" × "+(mins*60)+" = "+nf(s2)+" m.");
 };
 GEN.accel=function(h){
  var t=pick([2,4,5,10]),a=pick([0.5,1,2,3]),u=pick([0,2,5,10]),v=r6(u+a*t);
@@ -6251,20 +6251,20 @@ GEN.accel=function(h){
 GEN.fma=function(h){
  var m=pick([2,5,50,800,1200]),a=pick([0.5,2,3,5]),Fo=r6(m*a);
  return three(h,function(){return numQ("A "+nf(m)+" kg object accelerates at "+a+" m/s². Calculate the resultant force on it.",Fo,"N","F = m × a = "+nf(m)+" × "+a+" = "+nf(Fo)+" N.");},
-  function(){return numQ("A resultant force of "+nf(Fo)+" N acts on a "+nf(m)+" kg object. Calculate its acceleration.",a,"m/s²","a = ⟦F|m⟧ = "+nf(Fo)+" ÷ "+nf(m)+" = "+a+" m/s².");},
-  function(){return numQ("A resultant force of "+nf(Fo)+" N gives an object an acceleration of "+a+" m/s². Calculate its mass.",m,"kg","m = ⟦F|a⟧ = "+nf(Fo)+" ÷ "+a+" = "+nf(m)+" kg.");});
+  function(){return numQ("A resultant force of "+nf(Fo)+" N acts on a "+nf(m)+" kg object. Calculate its acceleration.",a,"m/s²","a = ⟦F|m⟧ = "+"⟦"+nf(Fo)+"|"+nf(m)+"⟧"+" = "+a+" m/s².");},
+  function(){return numQ("A resultant force of "+nf(Fo)+" N gives an object an acceleration of "+a+" m/s². Calculate its mass.",m,"kg","m = ⟦F|a⟧ = "+"⟦"+nf(Fo)+"|"+a+"⟧"+" = "+nf(m)+" kg.");});
 };
 GEN.momentum=function(){
  var m=pick([0.5,2,60,800,1500]),v=pick([2,4,5,12,20]),p=r6(m*v);
  if(Math.random()<0.5)return numQ("A "+nf(m)+" kg object moves at "+v+" m/s. Calculate its momentum.",p,"kg m/s","p = m × v = "+nf(m)+" × "+v+" = "+nf(p)+" kg m/s.");
- return numQ("A "+nf(m)+" kg object has a momentum of "+nf(p)+" kg m/s. Calculate its velocity.",v,"m/s","v = ⟦p|m⟧ = "+nf(p)+" ÷ "+nf(m)+" = "+v+" m/s.");
+ return numQ("A "+nf(m)+" kg object has a momentum of "+nf(p)+" kg m/s. Calculate its velocity.",v,"m/s","v = ⟦p|m⟧ = "+"⟦"+nf(p)+"|"+nf(m)+"⟧"+" = "+v+" m/s.");
 };
 GEN.wave=function(h){
  var f=pick([2,5,50,200,500]),l=pick([0.1,0.4,1.5,3]),v=r6(f*l);
  if(!h)return numQ("A wave has a frequency of "+f+" Hz and a wavelength of "+l+" m. Calculate the wave speed.",v,"m/s","v = f × λ = "+f+" × "+l+" = "+nf(v)+" m/s.");
  var w=ri(0,2);
- if(w===0)return numQ("A wave travels at "+nf(v)+" m/s and has a wavelength of "+l+" m. Calculate its frequency.",f,"Hz","f = v ÷ λ = "+nf(v)+" ÷ "+l+" = "+f+" Hz.");
- if(w===1)return numQ("A wave travels at "+nf(v)+" m/s and has a frequency of "+f+" Hz. Calculate its wavelength.",l,"m","λ = ⟦v|f⟧ = "+nf(v)+" ÷ "+f+" = "+l+" m.");
+ if(w===0)return numQ("A wave travels at "+nf(v)+" m/s and has a wavelength of "+l+" m. Calculate its frequency.",f,"Hz","f = ⟦v|λ⟧ = "+"⟦"+nf(v)+"|"+l+"⟧"+" = "+f+" Hz.");
+ if(w===1)return numQ("A wave travels at "+nf(v)+" m/s and has a frequency of "+f+" Hz. Calculate its wavelength.",l,"m","λ = ⟦v|f⟧ = "+"⟦"+nf(v)+"|"+f+"⟧"+" = "+l+" m.");
  var f2=pick([2,4,5,10,50]),T=r6(1/f2);return numQ("A wave has a frequency of "+f2+" Hz. Calculate its period. Use period = 1 ÷ frequency.",T,"s","T = 1 ÷ f = 1 ÷ "+f2+" = "+T+" s.");
 };
 GEN.halflife=function(h){

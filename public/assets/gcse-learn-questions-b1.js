@@ -58,24 +58,24 @@ export const gcseLearnQuestionsB1 = {
    ["10", "It is 1000, not 10."],
    ["1 000 000", "There are 1 000 000 micrometres in 1 metre, not in 1 millimetre."]],
   parts: [
-   ["Which equation gives the magnification?", "Magnification = size of image ÷ size of real object", "Magnification tells you how many times bigger the image is, so you divide the image size by the real size.",
-    ["Magnification = size of real object ÷ size of image", "This is upside down. It would give a number less than 1 for a magnified image."],
+   ["Which equation gives the magnification?", "Magnification = ⟦size of image|size of real object⟧", "Magnification tells you how many times bigger the image is, so you divide the image size by the real size.",
+    ["Magnification = ⟦size of real object|size of image⟧", "This is upside down. It would give a number less than 1 for a magnified image."],
     ["Magnification = size of image × size of real object", "You divide the sizes. You do not multiply them."],
     ["Magnification = size of image − size of real object", "Magnification is how many times bigger, so it is found by dividing."]],
    ["An image is 5 mm long. What is its length in micrometres?", "5000 µm", "Multiply by 1000 to change millimetres to micrometres. 5 × 1000 = 5000 µm.",
     ["0.005 µm", "You divided by 1000. To change millimetres to micrometres, multiply by 1000."],
     ["50 µm", "Multiply by 1000, not by 10. 5 × 1000 = 5000 µm."],
     ["500 000 µm", "Multiply by 1000, not by 100 000. 5 × 1000 = 5000 µm."]],
-   ["An image of a cell is 18 mm long. The magnification is × 300. What is the real length of the cell?", "60 µm", "18 mm = 18 000 µm. Real size = 18 000 ÷ 300 = 60 µm.",
+   ["An image of a cell is 18 mm long. The magnification is × 300. What is the real length of the cell?", "60 µm", "18 mm = 18 000 µm. Real size = ⟦18 000|300⟧ = 60 µm.",
     ["0.06 µm", "You divided 18 by 300 without changing the units first. Change 18 mm to 18 000 µm."],
     ["5 400 000 µm", "You multiplied by the magnification. You must divide the image size by the magnification."],
     ["6 µm", "You changed millimetres to micrometres by multiplying by 100. Multiply by 1000."]],
-   ["Cell X is 10 µm across and cell Y is 1000 µm across. How many times larger is cell Y?", "100 times", "1000 ÷ 10 = 100. In standard form, the sizes are 1 × 10¹ µm and 1 × 10³ µm, which differ by two powers of ten.",
-    ["10 times", "The sizes differ by two powers of ten, not one. 1000 ÷ 10 is 100."],
+   ["Cell X is 10 µm across and cell Y is 1000 µm across. How many times larger is cell Y?", "100 times", "⟦1000|10⟧ = 100. In standard form, the sizes are 1 × 10¹ µm and 1 × 10³ µm, which differ by two powers of ten.",
+    ["10 times", "The sizes differ by two powers of ten, not one. ⟦1000|10⟧ is 100."],
     ["1000 times", "That would be correct if cell X were 1 µm across. Divide 1000 by 10."],
     ["990 times", "You subtracted. To find how many times larger, divide 1000 by 10."]]
   ],
-  apply: ["An image of a cell is 24 mm long. The magnification is × 800. What is the real length of the cell?", "30 µm", "24 mm = 24 000 µm. Real size = 24 000 ÷ 800 = 30 µm.",
+  apply: ["An image of a cell is 24 mm long. The magnification is × 800. What is the real length of the cell?", "30 µm", "24 mm = 24 000 µm. Real size = ⟦24 000|800⟧ = 30 µm.",
    ["0.03 µm", "You divided 24 by 800 without changing the units. Change 24 mm to 24 000 µm first."],
    ["19 200 000 µm", "You multiplied by the magnification. Divide the image size by the magnification."],
    ["3 µm", "You changed millimetres to micrometres by multiplying by 100. Multiply by 1000."]]
@@ -206,7 +206,7 @@ export const gcseLearnQuestionsB1 = {
    ["4 cm²", "A cube has 6 faces, not 4. Each face is 1 cm²."],
    ["12 cm²", "A cube has 6 faces, not 12."]],
   parts: [
-   ["A cube has sides of 3 cm. Its surface area is 54 cm² and its volume is 27 cm³. What is its surface area to volume ratio?", "2 : 1", "Divide the surface area by the volume. 54 ÷ 27 = 2, so the ratio is 2 : 1.",
+   ["A cube has sides of 3 cm. Its surface area is 54 cm² and its volume is 27 cm³. What is its surface area to volume ratio?", "2 : 1", "Divide the surface area by the volume. ⟦54|27⟧ = 2, so the ratio is 2 : 1.",
     ["1 : 2", "You divided the volume by the surface area. Surface area goes on top."],
     ["3 : 1", "That is the ratio for a cube with sides of 2 cm. This cube is larger, so its ratio is smaller."],
     ["6 : 1", "That is the ratio for a cube with sides of 1 cm. This cube is larger, so its ratio is smaller."]],
@@ -234,9 +234,9 @@ export const gcseLearnQuestionsB1 = {
     ["So that the pieces lose water by the process of osmosis", "Blotting only removes water on the outside. It does not make water leave the cells."],
     ["So that sugar cannot move into the potato cells", "Blotting is done to remove surface water from the mass, not to stop sugar moving."],
     ["So that the starting mass is made smaller", "The starting mass is measured before the piece goes into the solution."]],
-   ["A piece of potato has a mass of 4.0 g at the start and 4.4 g at the end. What is the percentage change in mass?", "+10%", "Change in mass = 4.4 − 4.0 = 0.4 g. 0.4 ÷ 4.0 × 100 = +10%. The mass went up, so the change is positive.",
+   ["A piece of potato has a mass of 4.0 g at the start and 4.4 g at the end. What is the percentage change in mass?", "+10%", "Change in mass = 4.4 − 4.0 = 0.4 g. ⟦0.4|4.0⟧ × 100 = +10%. The mass went up, so the change is positive.",
     ["−10%", "The piece gained mass, so the percentage change is positive."],
-    ["+0.4%", "You did not divide the change by the starting mass. Work out 0.4 ÷ 4.0 × 100."],
+    ["+0.4%", "You did not divide the change by the starting mass. Work out ⟦0.4|4.0⟧ × 100."],
     ["+110%", "You divided the final mass by the starting mass. Divide the change in mass by the starting mass."]],
    ["On a graph of percentage change in mass against concentration, what does the point where the line crosses zero show?", "The solution concentration that matches the potato cells", "At zero there is no change in mass. The solution has the same concentration as the potato cells, so there is no net movement of water.",
     ["The solution concentration at which the mass change is greatest", "At zero the change is zero, not the greatest change."],
@@ -247,9 +247,9 @@ export const gcseLearnQuestionsB1 = {
     ["The time that each piece is left in the solution", "Time is a control variable. It is kept the same for every piece."],
     ["The volume of solution in each beaker", "The volume is a control variable. It is kept the same for every beaker."]]
   ],
-  apply: ["A piece of potato has a mass of 5.0 g at the start and 4.5 g at the end. Which is correct?", "−10%; water moved out of the potato by osmosis", "Change = 4.5 − 5.0 = −0.5 g. −0.5 ÷ 5.0 × 100 = −10%. A loss of mass means water left the potato.",
+  apply: ["A piece of potato has a mass of 5.0 g at the start and 4.5 g at the end. Which is correct?", "−10%; water moved out of the potato by osmosis", "Change = 4.5 − 5.0 = −0.5 g. ⟦−0.5|5.0⟧ × 100 = −10%. A loss of mass means water left the potato.",
    ["+10%; water moved into the potato by osmosis", "The mass fell, so the change is negative and water left the potato."],
    ["−10%; water moved into the potato by osmosis", "The percentage is correct, but a loss of mass means water left the potato."],
-   ["−0.5%; water moved out of the potato by osmosis", "You did not divide by the starting mass. Work out −0.5 ÷ 5.0 × 100."]]
+   ["−0.5%; water moved out of the potato by osmosis", "You did not divide by the starting mass. Work out ⟦−0.5|5.0⟧ × 100."]]
  }
 };
