@@ -157,6 +157,8 @@ Source: a second set of 70 practical-equipment photographs from Mr Meade, suppli
 | `spring-extension-apparatus-and-masses.webp` (960 x 618) | whole apparatus, close view with masses | P5 Springs, after "Required practical" |
 | `ripple-tank-and-string-waves.webp` (960 x 1292) | ripple tank bar and motor, vibrating string | P6 Waves practical, after "Waves on a string" |
 | `resistance-wire-apparatus-and-clip.webp` (960 x 724) | A: whole set-up with metre rule, ammeter, voltmeter and supply (bank b2-013, resized); B: clip on the wire against the rule (bank b2-012, cropped) | Resistance of a wire lesson (`resistance-wire-length`), practical 15. In A the ammeter reads 0.00 because the second clip is not yet on the wire; the caption says so |
+| `food-tests-four-positive-results.webp` (960 x 720) | bank b3-047, resized | GCSE Food tests Learn lesson (b2-foodtests). Dr Narajos identified it as positive iodine, Benedict's, biuret and ethanol emulsion tests; the tubes are not labelled, so the caption describes colours only |
+| `benedicts-glucose-series-0-to-10.webp` (750 x 580) | bank b3-037, cropped | GCSE Food tests Learn lesson. A glucose series with Benedict's, 0 = no glucose, units not known. Caption says increasing concentration without units. The same series is b1-036 (A-level Biology practical 11) |
 
 Not used: photographs of circuits and meters without a Learn lesson that shows the whole set-up, hand-drawn graphs and tables, a circuit diagram, an unlabelled prism and glass block, and near-duplicates of the spring photographs. These may suit later Physics lessons or question photos.
 

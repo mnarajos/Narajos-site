@@ -26,6 +26,11 @@ const photos = {
   // Third batch from Mr Meade, 19 December 2026 (resistance of a wire). Composite of two photos from the bank (b2-013, b2-012).
   "resistance-wire-apparatus-and-clip": ["", "", "meade", 960, 724,
     "Two photos labelled A and B. A: a metre rule lies along the front of a bench. Behind it on a wooden board are a digital ammeter reading 0.00, a digital voltmeter reading 1.58 and a yellow power supply, joined by red and black leads. A black lead with a crocodile clip hangs loose at the right. A second lead with a clip is at the left end of the rule. B: close view of a thin wire stretched along the metre rule beside the markings. A crocodile clip grips the wire near the 10 cm mark, and a wooden toothpick lies across the rule."],
+  // Food tests photos from Mr Meade, identified by Dr Narajos on 19 December 2026 (bank b3-047, b3-037).
+  "food-tests-four-positive-results": ["", "", "meade", 960, 720,
+    "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white."],
+  "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 580,
+    "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green."],
   "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
