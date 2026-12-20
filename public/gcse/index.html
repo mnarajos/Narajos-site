@@ -5961,7 +5961,9 @@ function optLabelKey(o){var m=plain(o).match(/^(?:[A-Za-z]+ )?([A-Z]|[0-9]+)$/);
 function optOrder(opts,fixed){var ix=opts.map(function(_,i){return i;});var numeric=NarajosOptionOrder.natural(opts);if(numeric)return numeric;if(fixed)return ix;
  var last=ix.filter(function(i){return PIN_LAST.test(plain(opts[i]));}),rest=ix.filter(function(i){return last.indexOf(i)<0;});
  if(!rest.length||last.length>1&&rest.length<2)return shuffle(ix);
- if(rest.length>1&&rest.every(function(i){return optLabelKey(opts[i]);}))rest.sort(function(a,b){var x=optLabelKey(opts[a]),y=optLabelKey(opts[b]);return x<y?-1:x>y?1:0;});
+ var numericRest=NarajosOptionOrder.natural(rest.map(function(i){return opts[i];}));
+ if(numericRest)rest=numericRest.map(function(i){return rest[i];});
+ else if(rest.length>1&&rest.every(function(i){return optLabelKey(opts[i]);}))rest.sort(function(a,b){var x=optLabelKey(opts[a]),y=optLabelKey(opts[b]);return /^\d+$/.test(x)&&/^\d+$/.test(y)?Number(x)-Number(y):x<y?-1:x>y?1:0;});
  else rest=shuffle(rest);
  return rest.concat(last);}
 function optHTML(name,opts,fixed){

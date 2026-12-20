@@ -16,6 +16,8 @@ try {
     await route.fulfill({response,body:source.replace('function optHTML(', 'window.__orderTest={order:'+fn+',render:optHTML};function optHTML(')});
    });
    await page.goto(base+'/'+course+'/');
+   assert.deepEqual(await page.evaluate(()=>window.__orderTest.order(['Sample 10','Sample 2','Sample 1'],false)),[2,1,0]);
+   assert.deepEqual(await page.evaluate(course=>window.__orderTest.order(['10 mm','2 mm','5 mm','Neither'],course==='alevel'),course),[1,2,0,3]);
    const labels=['2 × 10^-3 m','1 mm','0.01 m','500 µm'];
    assert.deepEqual(await page.evaluate(({fn,labels})=>window.__orderTest.order(labels),{fn,labels}),[3,1,0,2]);
    // Use the actual course's option renderer, not a test-only HTML implementation.
