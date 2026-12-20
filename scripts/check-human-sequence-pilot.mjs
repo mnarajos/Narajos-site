@@ -231,7 +231,7 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
       assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
       const writtenSteps = plan.filter(step => step.written);
-      const minimumWritten = ["f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
+      const minimumWritten = ["f171/1.2.1.movement", "f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
       const disuseApplication = key === "f170/1.1.1.muscle" ? 1 : 0;
       if (disuseApplication) assert(writtenSteps.some(step => step.id === "grip-after-disuse"), "Keep the independent grip explanation");
       assert(writtenSteps.length >= minimumWritten + disuseApplication, `${key}: retain the existing written applications`);

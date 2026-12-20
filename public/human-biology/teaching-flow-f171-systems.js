@@ -100,6 +100,16 @@
       { type: "input", key: "worked", heading: "Reason from the evidence", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "daily", heading: "Effects on daily life", paragraphs: [lesson.explain[3]], figures: () => fig(lesson.explainDiagrams, 3) },
+      { type: "input", key: "daily-impact", heading: "How can a change in movement affect other people?", paragraphs: [
+        "In this example, Amira has motor neurone disease. Weaker hand muscles make it harder to grip a pan safely. She wants to keep cooking. An adapted handle may let her do that, while her partner takes on the heavy pans. The effect on her partner depends on which tasks they share.",
+        "A community occupational therapist visits to help Amira choose equipment. The appointment uses staff time, but suitable equipment can support independence and may reduce the help needed later. The diagnosis alone cannot tell us how much help any particular family will need."
+      ]},
+      { type: "ask", id: "impact-transfer", heading: "Explain the effects in a different household", q: window.KeystoneHumanTeaching.written(
+        "Leo has Parkinson’s disease. Stiffness slows his journey to the bus stop. He misses a bus to a clinic and his daughter leaves work to drive him. The clinic can offer a later appointment. Explain how the movement change affected Leo, his family and a service. Judge how far the later appointment could help.",
+        ["Link stiffness to the slower walk and the missed bus or appointment.", "Use the daughter's lost work time and the clinic's need to rearrange care.", "A later slot may allow a less rushed journey or another bus. It cannot remove the stiffness, and its value depends on transport times."],
+        "Stiffness slows Leo’s walk, so the bus leaves before he reaches it. His daughter then gives up time at work to drive him. Rearranging the visit uses clinic time. A later slot could help if another bus connects with it, reducing the need for a lift. It would leave the movement difficulty itself unchanged. Other conclusions are valid if they use the details given.",
+        ["Follow the missed bus through to the family and clinic. What would changing the appointment time actually change?"]
+      )},
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
   })();
