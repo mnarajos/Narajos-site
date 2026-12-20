@@ -593,7 +593,9 @@ window.KeystoneHumanKeyTermData = [
   ["The measuring method that records data automatically through a device", "electronic monitoring", ["electronic monitor"], 3],
   ["The scoring approach in which set criteria give a numerical rating of disease", "clinical scoring system", ["scoring system", "clinical score"], 3],
   ["The repeating of a test under the same conditions to see change over time", "repeat measurements", ["repeat readings", "repeated measurements", "repeat tests"], 3],
-  ["The glucose test strip reader used by people with diabetes", "glucometer", ["glucose meter", "blood glucose meter"], 3]]],
+  ["The glucose test strip reader used by people with diabetes", "glucometer", ["glucose meter", "blood glucose meter"], 3],
+  ["The differences between repeat readings that happen by chance, sometimes higher and sometimes lower", "random variation", ["random error"], 3],
+  ["The error that pushes every reading the same way, so a mean of more readings does not remove it", "systematic error", ["offset"], 3]]],
  ["f171","5.1.1","Sources of health data",[
   ["Information that is absent from a record or dataset","missing data",["missingness","missing values"],3],
   ["A daily log in which a patient records their symptoms","symptom diary",["diary"],2],
