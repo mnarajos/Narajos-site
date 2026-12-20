@@ -6,7 +6,7 @@ The governing source is the [October 2026 OCR Version 8 specification](https://w
 
 ## Statement-level register
 
-There are 807 authored rows, covering the 172 numbered teaching headings in F170–F177 and cross-unit mathematical and How Science Works requirements. The unit and exact OCR reference appear with every group. An r-number identifies an authored audit row, since OCR does not number every bullet. A row may group closely related examples where they require one shared method. A result about one example does not transfer to other examples in the group.
+There are 820 authored rows, covering the 172 numbered teaching headings in F170–F177 and cross-unit mathematical and How Science Works requirements. The unit and exact OCR reference appear with every group. An r-number identifies an authored audit row, since OCR does not number every bullet. A row may group closely related examples where they require one shared method. A result about one example does not transfer to other examples in the group.
 
 Verified means the mapped teaching and corresponding practice have specific scientific and instructional evidence. Taught means sufficient explanation or modelling was found and independent practice is incomplete. Practised means an appropriate task exists and teaching remains incomplete or requires stronger modelling. Represented denotes partial evidence such as recognition, a single example within a group or a recap. A gap is a specific shortfall established by review.
 
