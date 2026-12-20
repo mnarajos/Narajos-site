@@ -598,8 +598,9 @@ function renderGasResults(){const{cur,prev}=gShown();const W=340,H=250,L=52,Rm=1
 function gasCond(s){return[s.abs?"CO₂ absorber":"No CO₂ absorber",s.gas==="n2"?"oil layer":"air in the tube",(s.amt&&s.amt<1?"one-tenth of the yeast, ":"")+s.temp+" °C","capillary radius "+s.r+" mm"].join(" · ").replace(/^./,c=>c.toUpperCase());}
 function miniGas(s,lab){const d=towards(s,5),p=clampP(START-d),Xm=mm=>72+mm*1.15,wide=s.r>.5,an=s.gas==="n2";
  let g=`<rect class="a-water" x="8" y="62" width="74" height="80" rx="6"/><path class="a-glass" d="M26 30 V112 A19 19 0 0 0 64 112 V30"/>`;
- g+=`<rect class="a-susp" x="28" y="100" width="34" height="30"/><path class="a-susp" d="M28 110 V112 A17 17 0 0 0 62 112 V110 Z"/>`;
+ g+=`<path class="a-susp" d="M28 100 V112 A17 17 0 0 0 62 112 V100 Z"/>`;
  if(an)g+=`<rect class="a-oil" x="28" y="95" width="34" height="5"/>`;
+ g+=`<path class="a-glass" style="fill:none" d="M26 30 V112 A19 19 0 0 0 64 112 V30"/>`;
  if(s.abs)g+=`<rect class="a-gauze" x="32" y="44" width="26" height="9"/><circle class="a-pel" cx="38" cy="48.5" r="2.6"/><circle class="a-pel" cx="45" cy="48.5" r="2.6"/><circle class="a-pel" cx="52" cy="48.5" r="2.6"/>`;
  g+=`<rect class="a-bung" x="22" y="24" width="46" height="12" rx="3"/><path class="a-cap" style="stroke-width:${wide?9:6}" d="M45 24 V12 H212"/><path class="a-bore" style="stroke-width:${wide?6:3}" d="M45 24 V12 H212"/>`;
  g+=`<line class="a-dye" style="stroke-width:${wide?6:3.5}" x1="${Xm(p)}" y1="12" x2="${Xm(p+8)}" y2="12"/>`;
@@ -652,7 +653,7 @@ const DIAG={
   g+=`<line class="f-thin" x1="84" y1="193" x2="140" y2="196"/><text class="f-lab" x="144" y="201">Chemical X</text><text class="f-lab" x="140" y="18">Capillary tube</text>`;
   return`<svg viewBox="0 0 350 240" role="img" aria-label="A boiling tube with woodlice on gauze above chemical X, closed with a bung. A capillary tube with a scale and a drop of coloured liquid leads from the bung, with a syringe on a side arm.">${g}</svg>`;},
  syringe:(air=false)=>{let g=`<rect class="a-water" x="10" y="120" width="150" height="104" rx="8"/><path class="a-glass" d="M62 54 V96 L26 196 Q24 206 34 206 H136 Q146 206 144 196 L108 96 V54"/>`;
-  g+=`<path class="a-susp" d="M36 168 H134 L142 194 Q144 204 134 204 H36 Q26 204 28 194 Z"/>`+(air?"":`<path class="a-oil" d="M40 160 H130 L134 168 H36 Z"/>`);
+  g+=`<path class="a-susp" d="M36 168 H134 L142 194 Q144 204 134 204 H36 Q26 204 28 194 Z"/>`+(air?"":`<path class="a-oil" d="M40 160 H130 L134 168 H36 Z"/>`)+`<path class="a-glass" style="fill:none" d="M62 54 V96 L26 196 Q24 206 34 206 H136 Q146 206 144 196 L108 96 V54"/>`;
   g+=`<rect class="a-bung" x="56" y="44" width="58" height="14" rx="3"/>`;
   g+=`<rect class="a-glass" x="190" y="14" width="120" height="20" rx="3"/><path class="a-cap" style="stroke-linecap:butt" d="M85 74 V24 H193"/><path class="a-bore" style="stroke-linecap:butt" d="M85 74 V24 H193"/><rect class="a-plunger" x="232" y="16" width="78" height="16"/><line class="f-ink" x1="310" y1="24" x2="340" y2="24"/><rect class="a-bung" x="338" y="14" width="6" height="20"/>`;
   for(let i=0;i<=10;i++)g+=`<line class="f-thin" x1="${194+i*11}" y1="34" x2="${194+i*11}" y2="${i%5?39:43}"/>`;
