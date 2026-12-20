@@ -81,6 +81,16 @@ Chosen by the site owner's request for a real scan of a healthy brain and spinal
 
 Limits: the scan is a vertical section of the whole head, so it also shows the face and throat; the question names only the brain and spinal cord. It has no labels, because the question asks only which kind of section it is.
 
+## Radiopaedia images (from 20 December 2026)
+
+Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so the owner downloads each image with the download button on the case page and sends it with the suggested attribution; Claude does not fetch Radiopaedia images. If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
+
+| File | Source | Contributor | Licence | Used in |
+|---|---|---|---|---|
+| `micrographs/radiopaedia-femoral-shaft-fracture-xray.webp` (524 x 630) | [Mid-shaft femoral shaft fracture, Radiopaedia](https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1) | Kevan English | CC BY-NC-SA 3.0 | F170 question `rx-ap-xray` (2.1.1, structure not function) |
+
+Changes: converted to WebP, no other changes. The case number (rID) is not shown in the credit because it was not confirmed from the case page.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.

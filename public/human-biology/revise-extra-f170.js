@@ -514,9 +514,17 @@
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
     "An ECG measures electrical activity as the heart works, which is function. Shape and position are anatomy.", "Does the ECG measure a structure or an activity?");
-  Q("ap-xray", "2.1.1", "core", "An X-ray shows a broken femur. Which statement is correct?",
+  Q("ap-xray", "2.1.1", "core", "The X-ray shows a broken femur. Which statement is correct?",
     ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It measures the person's heart rate"], 0,
     "An X-ray image shows structure. Measuring a rate of repair or contraction would investigate function.", "Is an image of a bone about structure or function?");
+  // A real radiograph (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  db.questions.find(q => q.id === "rx-ap-xray").figure = {
+    src: "/assets/micrographs/radiopaedia-femoral-shaft-fracture-xray.webp", width: 524, height: 630,
+    alt: "A black and white X-ray of the upper left thigh and hip. The thigh bone runs from the hip joint at the top towards the knee at the bottom. Part way down, the bone is broken into several pieces, with the lower part shifted out of line and small fragments lying beside the break. A letter L marks the left side.",
+    credit: "Case courtesy of Kevan English", licenceName: "CC BY-NC-SA 3.0", adaptation: "Converted to WebP",
+    source: "https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1", licence: "https://radiopaedia.org/licence",
+    site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"
+  };
   Q("ap-posture", "2.1.1", "apply", "A person's blood pressure is measured lying down and then standing. The readings differ. What should be recorded with each reading?",
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
