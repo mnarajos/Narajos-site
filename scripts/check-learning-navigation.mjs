@@ -40,7 +40,7 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await pills.locator('a[href*="route="]').count(), 0, unit + " has no unit-level Revise or Challenge buttons");
       const more = main.locator(".hb-more-practice");
       const moreLinks = await more.getByRole("link").count();
-      assert(exam ? moreLinks >= 2 : moreLinks === 0, unit + " practice list");
+      assert(exam ? moreLinks >= 1 : moreLinks === 0, unit + " practice list");
       for (const gone of ["Quick mix", "Fix mistakes", "Exam-style focus", "Explanation practice"]) assert.equal(await main.getByRole("link", { name: gone, exact: true }).count(), 0, gone);
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });

@@ -28,6 +28,7 @@ load("human-biology/knowledge-revise-f175.js");
 load("human-biology/knowledge-mark-notes.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
+load("human-biology/lesson-sets-f170-explain.js");
 load("human-biology/lesson-sets-f171.js");
 load("human-biology/lesson-sets-nea.js");
 load("human-biology/photo-questions.js");
