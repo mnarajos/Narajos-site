@@ -14,6 +14,7 @@ export const gcseLearnPhotos = {
   "c10-recycle": [
     {after: 1, id: "reduce-reuse-recycle-shelf", title: "Reduce, reuse, recycle",
     note: "At the Field Studies Council centre at Slapton Ley nature reserve, there were no plastic bags. People were encouraged to bring their own, or use paper bags. The notice asks them to reuse a bread bag for their lunch and then recycle it with soft plastics."},
+    {after: 1, animation: "own-paper-recycling-bin"},
     {after: 2, id: "kerbside-recycling-boxes", title: "Recycling left for collection",
     note: "Boxes and bags of recycling at the kerb. It takes energy to collect, sort and transport the materials."}
   ],
@@ -25,6 +26,7 @@ export const gcseLearnPhotos = {
     {after: 1, id: "snowy-drive-tyre-tracks", title: "Tyre tracks on snow",
     note: "Tyre tracks on a snowy drive. Snow and ice reduce the friction between tyres and the road."}
   ],
+  "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
   "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
@@ -70,6 +72,11 @@ export const gcseLearnPhotos = {
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
       note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
   ],
+  "p1-kegpe": [
+    {after: 0, animation: "own-zip-wire-ride"},
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+  ],
+  "p6-uses": {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
   "p5-resultant": [
     {after: 1, animation: "own-slinky-drop"},
     {after: 1, animation: "own-drone-hovering-and-descending"}

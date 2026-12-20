@@ -893,6 +893,38 @@ function treatmentTesting() {
     arrow(174,85,200,85,rust,2)+person(215)+person(238)+person(261)+person(284)+text(249,151,'People',ink,13),
     'Follow the progression towards human trials. *Animal studies are used where appropriate; each stage has its own purpose.',170);
 }
+// One label = one text element; its lines sit close together (20 units at 18 px) so each label reads as a single unit.
+const labelUnit = (x, y, lines, anchor = 'start') => '<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="18" font-weight="400" text-anchor="'+anchor+'">'+
+  lines.map((t, n) => '<tspan x="'+x+'"'+(n ? ' dy="20"' : '')+'>'+t+'</tspan>').join('')+'</text>';
+function yeastFermentation() {
+  const bub=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+teal+'" stroke-width="1.5"/>';
+  return fig('Anaerobic respiration (fermentation) in yeast',
+    'A flask of yeast in glucose solution under a layer of oil, which stops oxygen reaching the yeast. Bubbles of carbon dioxide form in the yeast suspension, under the oil.',
+    '<g transform="translate(-26 0)">'+
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="#fff"/>'+
+    '<path d="M79 126 H149 L182 196 Q186 206 176 206 H52 Q42 206 46 196 Z" fill="#f1e3bf"/>'+
+    '<path d="M84 115 H144 L149 126 H79 Z" fill="#f2cf5b"/>'+
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    [[76,188],[94,182],[114,192],[136,184],[156,192],[104,196],[86,170],[146,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
+    bub(102,150,4)+bub(122,140,5)+bub(140,156,4)+bub(112,170,4)+bub(128,176,4)+'</g>'+
+    labelUnit(166,40,['Oil layer','blocks oxygen'])+line(164,50,112,120,ink,1.3)+
+    labelUnit(166,124,['Carbon dioxide'])+line(164,128,100,140,ink,1.3)+
+    labelUnit(166,186,['Yeast in','glucose'])+line(164,192,140,192,ink,1.3),
+    'Glucose → ethanol + carbon dioxide',224);
+}
+function metalDisplacement() {
+  return fig('A more reactive metal displaces a less reactive one',
+    'A zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution has a reddish-brown deposit of copper on its surface, displaced from the solution, and the solution is becoming zinc sulfate.',
+    '<path d="M20 70 V218 Q20 228 30 228 H128 Q138 228 138 218 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<path d="M23 112 H135 V218 Q135 225 128 225 H30 Q23 225 23 218 Z" fill="#bcd9f1"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="#c9cfd3"/>'+
+    '<rect x="68" y="112" width="22" height="94" fill="#b5652f"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    labelUnit(156,34,['More reactive','zinc rod'])+line(154,40,86,62,ink,1.3)+
+    labelUnit(156,94,['Copper deposit','on the surface','(displaced from','solution)'])+line(154,110,84,140,ink,1.3)+
+    labelUnit(156,198,['Copper sulfate','solution','(becoming','zinc sulfate)'])+line(154,204,120,212,ink,1.3),
+    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',268);
+}
 function respiratoryComparison() {
   return fig('Aerobic and anaerobic respiration',
     'Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. In the GCSE muscle model anaerobic respiration produces lactic acid. Yeast anaerobic respiration produces ethanol and carbon dioxide.',
@@ -1987,7 +2019,7 @@ export const moreGcseStepVisuals = {
   'reaction-rate': {1:collisionsAndEnergy,2:dynamicEquilibrium},
   'salt-electrolysis': {2:brine},
   'reflex-response': {0:neuron,1:reflexWithSynapse,2:reflexMeasure},
-  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration},
+  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration,2:yeastFermentation},
   'vaccine-memory': {0:gcseStepVisuals['vaccine-memory'][0],1:vaccineMemory,2:antibioticTargets},
   'selection-and-variation': {0:selectionAndInheritance,1:selectionAndInheritance,2:() => grouped(selectiveBreeding,naturalSelection,predationAndInheritance,
     () => photo('peppered-moth-morphs', 'Light and dark peppered moths', 'On pale, unpolluted bark the light moth is camouflaged and the dark one is easy for a bird to spot. Where bark is darkened by soot, the advantage is reversed.'))},
@@ -2003,7 +2035,7 @@ export const moreGcseStepVisuals = {
   'potable-water': {0:waterForDrinking,1:() => grouped(filtration,waterRoutes,
     () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'The flat rectangles in the middle distance are filter beds. Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
   'electromagnet-switch': {0:wireAndCoil,1:currentMagnitudeAndDirection,2:ironCoreEffects},
-  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
+  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals,2:metalDisplacement},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
   'prevention-and-medicines': {0:() => grouped(transmissionAndPrevention,
     () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:() => grouped(antibioticsAndSelection,

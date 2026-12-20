@@ -365,7 +365,9 @@ const complementary = {
       ["Aerobic respiration","Glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
         "Which substance is used in aerobic respiration and is not needed for anaerobic respiration?","Oxygen","Aerobic respiration uses oxygen.","Glucose","Carbon dioxide"],
       ["During a sprint","If oxygen supply cannot meet demand, muscle cells also respire anaerobically. They produce lactic acid in the GCSE model.",
-        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"]
+        "Which anaerobic product is formed by muscles?","Lactic acid","Yeast produces different products during fermentation.","Ethanol","Oxygen"],
+      ["Yeast and fermentation","Yeast cells can also respire anaerobically. Glucose is converted to ethanol and carbon dioxide. Anaerobic respiration in yeast cells is called fermentation. It is used to make bread and alcoholic drinks.",
+        "Which products does yeast make when it respires anaerobically?","Ethanol and carbon dioxide","Fermentation in yeast produces ethanol and carbon dioxide.",["Lactic acid","Lactic acid is the product of anaerobic respiration in muscle cells."],["Oxygen and water","Oxygen is not a product of respiration. Water is a product of aerobic respiration."]]
     ],
     ["Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?","Carbon dioxide","Carbon dioxide is a product of fermentation in yeast.","Oxygen","Hydrogen"],
     ["Why is less energy transferred per glucose molecule in anaerobic respiration?","Glucose is only partly broken down.","Anaerobic products retain some of the energy available from glucose.","The glucose disappears.","Muscle cells stop using glucose."],
@@ -398,7 +400,9 @@ const complementary = {
       ["Choose the acid and base","The acid supplies part of the salt name. Sulfuric acid produces sulfates. Copper oxide provides the copper ions.",
         "Which acid makes copper sulfate with copper oxide?","Sulfuric acid","Sulfuric acid supplies sulfate ions.","Hydrochloric acid","Nitric acid"],
       ["Finish the salt practical","An excess of insoluble base helps use up the acid. Filter the excess solid, concentrate the filtrate and cool so crystals form.",
-        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."]
+        "Why is copper oxide filtered off?","Some was added in excess to use up the acid.","The dissolved salt passes through the filter.","Filtering removes the dissolved sulfate.","Copper oxide is the only product."],
+      ["Compare metal reactivity","Metals can be placed in order of reactivity in the reactivity series. A more reactive metal displaces a less reactive metal from a solution of its compound. Zinc is more reactive than copper, so zinc placed in copper sulfate solution becomes coated with copper.",
+        "Which metal could displace copper from copper sulfate solution?","Magnesium","Magnesium is more reactive than copper, so it displaces copper from its compound.",["Silver","Silver is less reactive than copper, so it cannot displace copper."],["Gold","Gold is less reactive than copper, so it cannot displace copper."]]
     ],
     ["Iron placed in copper sulfate solution forms a copper coating. What does this show about reactivity?","Iron is more reactive than copper.","Iron displaces copper from its compound in solution.","Copper displaces iron.","Iron and copper have identical reactivity."],
     ["Which observation tells you some dissolved salt has separated as a solid?","Crystals appear on cooling.","Crystallisation separates solid salt from the solution.","The solution remains clear after filtering.","Exactly the same volume is measured."],
@@ -815,6 +819,7 @@ const respirationRevise = complementary["respiration-exercise"];
 const respirationSupport = [
   ["Compare the inputs of the two types of respiration.", "Aerobic respiration uses glucose and oxygen. Anaerobic respiration does not require oxygen.", ["Glucose is used in both types of respiration.", "Carbon dioxide is a product of aerobic respiration, not an input."]],
   ["Recall the muscle equation rather than the yeast equation.", "In muscle cells, anaerobic respiration converts glucose to lactic acid. Aerobic respiration can continue alongside it.", ["Ethanol is a product of anaerobic respiration in yeast.", "Oxygen is not a product of anaerobic respiration in muscles."]],
+  ["Reread “Yeast and fermentation”. Which two products does yeast make in anaerobic respiration?", "Anaerobic respiration in yeast cells is called fermentation: glucose is converted to ethanol and carbon dioxide.", ["Lactic acid is the product of anaerobic respiration in muscle cells.", "Oxygen is not a product of respiration. Water is a product of aerobic respiration."]],
   ["Recall what happens during anaerobic respiration in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
   ["Compare how completely glucose is broken down during anaerobic respiration.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
 ];
@@ -822,8 +827,9 @@ const respirationSupport = [
   const [hint, supportTeaching, feedback] = respirationSupport[i];
   Object.assign(q, {hint, supportTeaching});
   // These definitions support the question without exposing its answer. The
-  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2.
-  if (i === 2 || i === 3) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
+  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2; the
+  // anaerobic term supports the yeast tasks and the energy comparison.
+  if (i >= 2 && i <= 4) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
   q.options.forEach((option, n) => { option.feedback = feedback[n]; });
 });
 respirationRevise.exerciseApplication = {

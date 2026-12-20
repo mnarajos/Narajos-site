@@ -205,7 +205,7 @@ function explanationVisual(lesson, index) {
       return figures;
     }},
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
-    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley")},
+    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley"), 4: () => lessonAnimation("own-crowd-shadows-stage-lights"), 5: () => lessonAnimation("own-fish-tank-surface-reflection")},
     space: {0: () => renderVisual(lesson.visual)},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
