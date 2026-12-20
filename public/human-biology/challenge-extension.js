@@ -1731,6 +1731,29 @@ additions.push({
   "levelsNote": "These points illustrate possible lines of reasoning, rather than one required sentence per mark. Connect observations to their implications, qualify the causal claim and justify improved evidence. Other sound, well-linked analyses may be valid.",
   "samAligned": false
 });
+additions.push({
+ id:"f170-cheek-organelle-evidence", unit:"f170", area:1, section:"1.1.1", catchup:"1.1.3.evidence", type:"written", level:"apply",
+ figure:{
+  src:"/assets/micrographs/buccal-feulgen.webp", width:620, height:634,
+  alt:"A stained cheek cell has a broad, pale interior containing one much darker, rounded patch. A black scale bar lies outside the cell.",
+  credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
+  source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
+ },
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
+ model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
+ explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
+ misconception:"A dark patch alone does not identify an organelle in every preparation. Use the stain and the appearance of the region together.",
+ hintCue:"Compare the staining inside the cell with the surrounding cell material."
+},{
+ id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
+ stem:"All staff initially had normal hearing. Five years of noise measurements and hearing checks are available. Choose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
+ model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
+ explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
+ misconception:"Using old records does not make a study case-control. Look at how people enter the comparison.",
+ hintCue:"What starting group would you need for each proportion?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
