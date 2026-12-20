@@ -334,6 +334,7 @@ const focusedLessons={
  "f173/1.3":{area:"a1",section:"1.3",title:"Which reference values fit this result?",practice:"a1",lines:["Choose a suitable population and compare results collected under similar conditions."]},
  "f173/1.1.2":{area:"a1",section:"1.1.2",title:"Why can one patient need several laboratory disciplines?",practice:"a1",lines:["Combine a measured result and a second source of evidence."]},
  "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
+ "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
@@ -530,6 +531,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f172"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.2.1">Reading a child’s growth chart</a><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
