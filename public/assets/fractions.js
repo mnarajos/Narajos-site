@@ -4,8 +4,14 @@
    it reaches the page, including text added later. Nodes are built with textContent, never innerHTML. */
 (function () {
   'use strict';
-  var MARK = /⟦([^|⟧]+)\|([^⟧]+)⟧/;
-  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|NOSCRIPT)$/;
+  var MARK = /⟦(?!\s*\|)([^|⟦⟧]+)\|(?!\s*⟧)([^|⟦⟧]+)⟧/;
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|NOSCRIPT|CODE|PRE|SVG|MATH)$/;
+  function ignored(node) {
+    for (var p = node.nodeType === 1 ? node : node.parentElement; p; p = p.parentElement) {
+      if (SKIP.test(p.nodeName) || p.isContentEditable || p.classList.contains("frac")) return true;
+    }
+    return false;
+  }
   function spoken(s) {
     return s.replace(/−/g, ' minus ').replace(/×/g, ' times ').replace(/\+/g, ' plus ').replace(/\s+/g, ' ').trim();
   }
@@ -35,13 +41,13 @@
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
-      if (root.nodeValue.indexOf('⟦') > -1 && root.parentNode && !SKIP.test(root.parentNode.nodeName)) convert(root);
+      if (MARK.test(root.nodeValue) && root.parentNode && !ignored(root)) convert(root);
       return;
     }
-    if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
+    if (root.nodeType !== 1 || ignored(root)) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), hits = [], n;
     while ((n = walker.nextNode())) {
-      if (n.nodeValue.indexOf('⟦') > -1 && !SKIP.test(n.parentNode.nodeName)) hits.push(n);
+      if (MARK.test(n.nodeValue) && !ignored(n)) hits.push(n);
     }
     hits.forEach(convert);
   }

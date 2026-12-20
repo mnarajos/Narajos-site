@@ -30,6 +30,7 @@ var definitions=[
 function get(id){return definitions.filter(function(s){return s.id===id;})[0];}
 function random(seed){var n=seed>>>0;return function(){n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
 function round(n){return Math.round(n*1e6)/1e6;}
+function fraction(n,d){return "⟦"+n+"|"+d+"⟧";}
 function fmt(n){return String(round(n));}
 function number(stem,a,unit,explain,wrong){return {type:"number",stem:stem,correct:round(a),answerUnit:unit,model:fmt(a)+(unit?" "+unit:""),explain:explain,slips:wrong||[],tolerance:1e-6};}
 function choice(stem,options,explain,misconception){return {type:"single",stem:stem,options:options,correct:0,model:options[0],explain:explain,misconception:misconception};}
@@ -53,12 +54,12 @@ function generate(id,level,seed){
   q.misconception="Check whether the answer needs more smaller units or fewer larger units.";
  }else if(id==="magnification"){
   a=int(2,35)*2;b=pick([100,200,400,500,1000]);n=a*b/1000;
-  if(level<3)q=number("A cell is "+a+" µm long. Its image is "+fmt(n)+" mm long. Calculate magnification.",b,"×","Convert image length: "+fmt(n)+" mm = "+(n*1000)+" µm. Magnification = image ÷ actual = "+(n*1000)+" ÷ "+a+" = "+b+".",[n/a,a/n,b/1000]);
-  else q=number("An image is "+fmt(n)+" mm long at ×"+b+" magnification. Calculate actual cell length in "+(level===4?"nm":"µm")+".",a*(level===4?1000:1),level===4?"nm":"µm","Actual length = image length ÷ magnification. "+fmt(n)+" × 1000 ÷ "+b+" = "+a+" µm"+(level===4?" = "+a*1000+" nm.":"."),[n*b,n/b,a/1000]);
+  if(level<3)q=number("A cell is "+a+" µm long. Its image is "+fmt(n)+" mm long. Calculate magnification.",b,"×","Convert image length: "+fmt(n)+" mm = "+(n*1000)+" µm. Magnification = "+fraction("image","actual")+" = "+fraction(n*1000,a)+" = "+b+".",[n/a,a/n,b/1000]);
+  else q=number("An image is "+fmt(n)+" mm long at ×"+b+" magnification. Calculate actual cell length in "+(level===4?"nm":"µm")+".",a*(level===4?1000:1),level===4?"nm":"µm","Actual length = "+fraction("image length","magnification")+". "+fraction(fmt(n)+" × 1000",b)+" = "+a+" µm"+(level===4?" = "+a*1000+" nm.":"."),[n*b,n/b,a/1000]);
   q.hintCue="Put the image and actual length in the same unit before using magnification = image ÷ actual.";
  }else if(id==="division"){
   a=pick([100,200,400,500]);b=int(2,16)*5;n=a*b/100;
-  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100 = "+n+" ÷ "+a+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
+  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%",fraction("Dividing","total")+" × 100 = "+fraction(n,a)+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",fraction(b,100)+" × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
   q.hintCue=level<3?"A percentage compares the number dividing with the total, multiplied by 100.":"Convert the percentage to a fraction of the total; if asked for cells not dividing, subtract from the total.";
  }else if(id==="ventilation"||id==="cardiac"){
   var vent=id==="ventilation";a=vent?int(10,25):pick([60,70,80,90,100,120]);b=vent?int(4,10)*100:pick([50,60,70,80,90]);out=a*b;
@@ -83,7 +84,7 @@ function generate(id,level,seed){
   q.hintCue="First decide whether one stated uncertainty or the sum of two stated uncertainties applies.";
  }else if(id==="percentage"){
   a=int(10,80)*10;b=pick([10,20,25,40,50]);n=level<3?1:pick([-1,1]);out=a*(1+n*b/100);
-  q=number("A study count changes from "+a+" to "+fmt(out)+". Calculate the percentage change, using a minus sign for a decrease.",n*b,"%","(Final − initial) ÷ initial × 100 = ("+fmt(out)+" − "+a+") ÷ "+a+" × 100 = "+n*b+"%.",[(out-a)/out*100,out-a,out/a*100]);
+  q=number("A study count changes from "+a+" to "+fmt(out)+". Calculate the percentage change, using a minus sign for a decrease.",n*b,"%",fraction("Final − initial","initial")+" × 100 = "+fraction(fmt(out)+" − "+a,a)+" × 100 = "+n*b+"%.",[(out-a)/out*100,out-a,out/a*100]);
   q.hintCue="Calculate the change first; divide by the starting value, then multiply by 100.";
  }else if(id==="averages"){
   a=int(10,30);b=int(2,6);var values=[a-b,a,a+b];
@@ -114,16 +115,16 @@ function generate(id,level,seed){
  }else if(id==="heartrate"){
   if(level<3){
    var t=pick([6,10,12,15,20,30]),k=60/t,lo=Math.ceil(50/k),hi=Math.floor(150/k);n=int(lo,hi);out=n*k;
-   q=number("An ECG strip shows "+n+" heartbeats in "+t+" seconds. Calculate the heart rate in beats per minute.",out,"beats per minute","Beats per second = "+n+" ÷ "+t+". There are 60 seconds in a minute, so heart rate = "+n+" ÷ "+t+" × 60 = "+fmt(out)+" beats per minute.",[n/t,t/n*60,n*t]);
+   q=number("An ECG strip shows "+n+" heartbeats in "+t+" seconds. Calculate the heart rate in beats per minute.",out,"beats per minute","Beats per second = "+fraction(n,t)+". There are 60 seconds in a minute, so heart rate = "+fraction(n,t)+" × 60 = "+fmt(out)+" beats per minute.",[n/t,t/n*60,n*t]);
    q.hintCue="The answer must be per minute, not per second. How many seconds are in a minute?";
    q.misconception="Dividing beats by seconds gives beats per second. Multiply by 60 to get beats per minute.";
   }else if(level===3){
    a=pick([0.4,0.5,0.6,0.75,0.8,1.2]);out=60/a;
-   q=number("On an ECG, the time from one heartbeat to the next is "+fmt(a)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","One beat takes "+fmt(a)+" s, so the number of beats in 60 s is 60 ÷ "+fmt(a)+" = "+fmt(out)+" beats per minute.",[a*60,1/a,60*a/10]);
+   q=number("On an ECG, the time from one heartbeat to the next is "+fmt(a)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","One beat takes "+fmt(a)+" s, so the number of beats in 60 s is "+fraction(60,fmt(a))+" = "+fmt(out)+" beats per minute.",[a*60,1/a,60*a/10]);
    q.hintCue="If one beat takes this many seconds, how many beats fit into 60 seconds?";
   }else{
    a=pick([0.5,0.6,0.75,0.8,1.2]);n=int(6,11);b=int(1,5)/10;var t2=round(b+(n-1)*a);out=60/a;
-   q=number("On an ECG, the 1st heartbeat peak is at "+fmt(b)+" s and the "+n+"th peak is at "+fmt(t2)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","From the 1st to the "+n+"th peak there are "+(n-1)+" beat-to-beat intervals, not "+n+". Time = "+fmt(t2)+" − "+fmt(b)+" = "+fmt(round(t2-b))+" s. Heart rate = "+(n-1)+" ÷ "+fmt(round(t2-b))+" × 60 = "+fmt(out)+" beats per minute.",[round(n/(t2-b)*60),round((n-1)/t2*60),round(n/t2*60)]);
+   q=number("On an ECG, the 1st heartbeat peak is at "+fmt(b)+" s and the "+n+"th peak is at "+fmt(t2)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","From the 1st to the "+n+"th peak there are "+(n-1)+" beat-to-beat intervals, not "+n+". Time = "+fmt(t2)+" − "+fmt(b)+" = "+fmt(round(t2-b))+" s. Heart rate = "+fraction(n-1,fmt(round(t2-b)))+" × 60 = "+fmt(out)+" beats per minute.",[round(n/(t2-b)*60),round((n-1)/t2*60),round(n/t2*60)]);
    q.hintCue="Count the gaps between peaks, not the peaks. Start timing from the first peak.";
    q.misconception="Between the 1st and the nth peak there are n − 1 complete beats.";
   }

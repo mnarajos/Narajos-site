@@ -61,3 +61,40 @@ No OCR questions or diagrams are reproduced. The new route supports examined-uni
 `check-human-skills.mjs` checks 22,400 seeded tasks across all 14 families and four steps: deterministic regeneration, numeric answers/choice validity, selected independent arithmetic checks, accessible graph tables, progression/easing, guided versus independent results, ten-question completion, exact reload/feedback restoration and bounded separate skill history. These software checks do not establish item-by-item scientific review or complete mathematical coverage.
 
 The browser suite exercises a complete generated session, reload, leaving/cancelling, resume, repeat practice, and desktop/390px mobile layouts and graph tables, alongside the existing site checks.
+
+## Mathematical presentation integration — current main 071cc141
+
+The active review of #1102 found that its former automatic prose parser could put
+only “done (J)” under the fraction bar in the GCSE power statement, and could
+misgroup `6 ÷ 2 * 3`. Current main introduced the approved explicit marker renderer
+in `ba2a3aa8` and #1126 while this work was paused. This branch preserves that
+implementation and current main's authored 108 practice-page fractions / 342 app
+markers, replacing the older automatic parser rather than maintaining two systems.
+It retains the existing PR's page hooks and adds the missing hosted agar-generator
+hooks; both generated pages are rebuilt from their maintained source.
+
+The same accessible `.frac` component now renders authored divisions in seven
+Human Biology rotating numerical alternatives (magnification, actual size,
+percentage increase and a mean), four seeded skill families (magnification,
+dividing-cell percentages, percentage change and heart rate), and three KS3
+speed explanations. Numerator/denominator boundaries are explicit; brackets and
+multiplication by 100 or 60 retain their original meaning. Answer keys, units,
+distractors, hints, family IDs and seeds are unchanged. A baseline comparison of
+all 35,200 seeded tasks confirmed every field except explanation layout identical.
+Existing unit slashes, ratios and simple prose remain concise. Other Human Biology
+numeric explanations and scientific powers remain recorded for phased authored
+review; this is not an item-by-item mathematical sign-off of every bank.
+
+The renderer ignores incomplete/extra-separator/blank markers, editable text,
+code, SVG and existing fractions. This prevents repeated replacement of an
+incomplete literal and avoids changing a student's editable text. Focused Chromium
+checks at 320, 390 and 1024 pixels verify dynamic fraction choices, unchanged radio
+values, keyboard selection, accessible names (including “1 over 4”), numerator/bar/
+denominator layout and a real enzyme-rate worked answer. Screenshots are in
+`docs/reviews/mcq-math/`. The check is added to the existing browser workflow.
+These are browser accessibility-tree checks, not a screen-reader user study.
+
+Site, canonical A-level fraction checks (108 fractions / 342 markers), shared agar
+build consistency, Human Biology banks and all 35,200 seeded skill tasks passed.
+The original #1102 history is preserved with normal merge commits; no branch
+history was forced or another author's content replaced.
