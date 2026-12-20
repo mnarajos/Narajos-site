@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title description">
+  <title id="title">Connections to a transplanted kidney</title>
+  <desc id="description">The recipient's circulation is at the top. The donor renal artery carries blood down into the donor kidney. The donor renal vein carries blood up out of the kidney and back to the recipient's circulation. The donor ureter carries urine down from the kidney to the bladder.</desc>
+  <defs>
+    <marker id="arterial-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a73c50"/></marker>
+    <marker id="venous-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#325f9b"/></marker>
+    <marker id="urine-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#936316"/></marker>
+  </defs>
+  <rect width="600" height="360" rx="15" fill="#fafcfb"/>
+
+  <!-- Recipient's circulation -->
+  <rect x="80" y="12" width="440" height="50" rx="12" fill="#e7f1f0" stroke="#8baba9" stroke-width="2.5"/>
+  <text x="300" y="45" font-family="system-ui,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#263f48">Recipient’s circulation</text>
+
+  <!-- Three connections, kept apart so each can be followed on its own -->
+  <path d="M240 64V138" fill="none" stroke="#a73c50" stroke-width="8" stroke-linecap="butt" marker-end="url(#arterial-arrow)"/>
+  <path d="M360 138V68" fill="none" stroke="#325f9b" stroke-width="8" stroke-dasharray="14 8" stroke-linecap="butt" marker-end="url(#venous-arrow)"/>
+  <path d="M300 228V286" fill="none" stroke="#936316" stroke-width="8" stroke-linecap="butt" marker-end="url(#urine-arrow)"/>
+
+  <!-- Donor kidney -->
+  <ellipse cx="300" cy="176" rx="86" ry="50" fill="#efb4bf" stroke="#9a4759" stroke-width="4"/>
+  <text x="300" y="170" font-family="system-ui,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#5c1f2e">Donor</text>
+  <text x="300" y="199" font-family="system-ui,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#5c1f2e">kidney</text>
+
+  <!-- Bladder -->
+  <path d="M232 296C232 290 238 288 246 288H354C362 288 368 290 368 296V334C368 346 358 352 346 352H254C242 352 232 346 232 334Z" fill="#dbe8ef" stroke="#557787" stroke-width="4"/>
+  <text x="300" y="329" font-family="system-ui,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#26404d">Bladder</text>
+
+  <!-- Labels: name, then what it carries -->
+  <g font-family="system-ui,sans-serif" font-size="26" font-weight="700">
+    <text text-anchor="end" fill="#852c3d"><tspan x="222" y="90">Donor renal</tspan><tspan x="222" y="118">artery</tspan></text>
+    <text text-anchor="end" font-size="26" font-weight="400" fill="#852c3d"><tspan x="222" y="154">Blood in</tspan></text>
+    <text text-anchor="start" fill="#2c5186"><tspan x="378" y="90">Donor renal</tspan><tspan x="378" y="118">vein</tspan></text>
+    <text text-anchor="start" font-size="26" font-weight="400" fill="#2c5186"><tspan x="378" y="154">Blood out</tspan></text>
+    <text text-anchor="end" fill="#775018"><tspan x="282" y="254">Donor ureter</tspan></text>
+    <text text-anchor="end" font-size="26" font-weight="400" fill="#775018"><tspan x="282" y="280">Urine out</tspan></text>
+  </g>
+</svg>

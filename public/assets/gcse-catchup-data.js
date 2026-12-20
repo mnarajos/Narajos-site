@@ -3,7 +3,7 @@ import { investigations } from "./gcse-investigations.js";
 import { question } from "./school-catchup-journey.js";
 import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcse-catchup-priority.js";
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
-import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
+import { moreGcseStepVisuals, gcseLearnSingleFigures, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { photo } from "./catchup-photos.js";
 
@@ -201,6 +201,8 @@ export const year11Catchup = {
       ["Use the slope","A steeper product–time curve means more product forms in each interval. The final volume tells you how much gas was made overall.",
         "What does the flat part of a finished gas-producing trial show?","The total gas volume is no longer increasing.","A horizontal product curve shows zero further production.","The trial is now reaction fastest.","The volume has fallen to zero."],
       ["Explain the rate","More concentrated reactants can have more frequent collisions. Higher temperature also increases the proportion of collisions with enough energy.",
+        "Why does warming a reaction mixture increase the rate?","A greater proportion of collisions have enough energy to react.","Hotter particles have more energy, so more of the collisions are successful.",["The reactants become more concentrated.","Warming does not change the amount of reactant in the same volume."],["The activation energy is removed.","Warming does not remove the activation energy. A greater proportion of collisions can reach it."]],
+      ["Use a catalyst","A catalyst speeds up a reaction without being used up. It provides a different pathway that needs less energy. The minimum energy that particles need to react is the activation energy.",
         "What does a catalyst reduce?","The activation energy","A catalyst provides a route with a lower activation energy.","The total amount of reactants","The energy of every product molecule"],
       ["Reversible reactions","The reverse reaction can turn products back into reactants. In a closed system at equilibrium, the forward and reverse reactions have equal rates.",
         "Do both reactions stop at equilibrium?","No. Both continue at equal rates.","The equal rates keep concentrations steady overall.","Yes. Neither can occur.","Only the reverse reaction continues."]
@@ -219,8 +221,10 @@ export const year11Catchup = {
         "Which formula can be a hydrocarbon?","C₄H₁₀","The compound contains carbon and hydrogen only.","C₂H₆O","CO₂"],
       ["Separate the mixture","The bottom of the column is hotter. Larger molecules with higher boiling points condense lower down, while shorter molecules rise higher.",
         "Where do lower-boiling hydrocarbons leave?","Higher up the column","They travel farther as vapour before condensing.","Only at the bottom","Randomly, because boiling point has no effect"],
-      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
-        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."]
+      ["Change the molecules","Cracking breaks some long hydrocarbons into shorter alkanes and alkenes. Shorter hydrocarbons are in higher demand as fuels.",
+        "What does cracking do to a long hydrocarbon?","It breaks it into shorter molecules.","Cracking changes long molecules into shorter alkanes and alkenes.",["It separates it by boiling point.","That describes fractional distillation, which separates molecules without changing them."],["It joins it to another long molecule.","Cracking breaks molecules apart. It does not join them."]],
+      ["Test for an alkene","Alkenes turn bromine water from orange to colourless. Alkanes do not change its colour.",
+        "Which observation suggests an alkene is present?","Bromine water becomes colourless.","Alkenes decolourise bromine water.","Limewater turns cloudy.","A glowing splint relights."],
     ],
     ["A refinery separates a fraction and later cracks it. In which process do the molecules change identity?","Cracking","Chemical bonds are changed in cracking. Distillation separates the existing molecules.","Fractional distillation only","Both processes change every molecule."],
     ["Why do larger hydrocarbons condense lower in the column?","They have higher boiling points.","They condense where the column is warmer.","They expand into bigger molecules.","They all have the same boiling point as small molecules."]),
@@ -253,8 +257,10 @@ export const year11Catchup = {
         "Which radiation do greenhouse gases absorb in this model?","Outgoing infrared","The key transfer is infrared emitted by the warm Earth.","Only incoming visible light","Sound waves leaving Earth"],
       ["Know where gases come from","Combustion of fossil fuels adds carbon dioxide. Activities such as livestock farming can add methane.",
         "Which action can increase atmospheric carbon dioxide?","Burning more fossil fuels.","Their carbon can react with oxygen and be released as carbon dioxide.","Increasing wind generation in place of fossil fuels.","Reducing fuel use without another change."],
-      ["Distinguish air pollutants","Incomplete combustion can make carbon monoxide. Sulfur dioxide and nitrogen oxides can contribute to acid rain.",
-        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."]
+      ["Carbon monoxide","Incomplete combustion can make carbon monoxide, a toxic gas with no colour or smell. It binds to haemoglobin in red blood cells.",
+        "Why is carbon monoxide dangerous?","It reduces the blood’s ability to carry oxygen.","Carbon monoxide binds strongly to haemoglobin.","It acts as oxygen in aerobic respiration.","It immediately turns all the air into carbon dioxide."],
+      ["Acid rain","Burning fuels that contain sulfur makes sulfur dioxide. At high temperatures, nitrogen and oxygen in air can make nitrogen oxides. Both gases can dissolve in water in the air and contribute to acid rain.",
+        "Which gas can contribute to acid rain?","Sulfur dioxide","Sulfur dioxide can dissolve in water in the air and make the rain acidic.",["Carbon monoxide","Carbon monoxide is toxic, but it does not make rain acidic."],["Oxygen","Oxygen is part of clean air and does not cause acid rain."]],
     ],
     ["Why does more atmospheric carbon dioxide affect the transfer of energy from Earth to space?","More outgoing infrared can be absorbed and re-emitted by the atmosphere.","This changes the energy balance and can warm the surface.","Carbon dioxide blocks all incoming daylight.","Carbon dioxide produces energy continuously."],
     ["Which gas can act as a greenhouse gas?","Methane","Methane absorbs some infrared radiation.","Nitrogen gas","Oxygen gas"]),
@@ -304,7 +310,7 @@ export const year11Catchup = {
     [
       ["Notice what travels","A wave transfers energy. A marked point on the rope oscillates around its position as a transverse wave travels along the rope.",
         "What does the marked point do?","Moves up and down around its rest position.","The point oscillates perpendicular to the direction of travel.",["Travels to the far end with the wave.","The wave moves along the rope. The marked point oscillates around its own position."],["Stays completely still.","The marker does move. It moves up and down as the wave passes."]],
-      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second.",
+      ["Measure a wave","Wavelength is the distance between adjacent points in the same part of the cycle. Frequency is the number of cycles per second. Wave speed = frequency × wavelength.",
         "A wave of frequency 4 Hz has a wavelength of 0.5 m. What is its speed?","2 m/s","Wave speed = frequency × wavelength.","8 m/s","0.125 m/s"],
       ["Compare waves","In a longitudinal wave the oscillations are parallel to the wave’s direction of travel. Sound in air is longitudinal.",
         "What moves back and forth in a sound wave in air?","Air particles","They oscillate along the direction the wave travels.",["Only sound particles","Sound is a wave. Air particles are the particles that vibrate in this example."],["All the air moves along the room at the speed of sound.","Nearby air particles vibrate back and forth. The wave travels through the room without carrying that air with it."]]
@@ -335,9 +341,9 @@ export const year11Catchup = {
     "An offspring inherits one allele from each parent. For this example, the recessive phenotype appears only when both copies are recessive.",
     ["punnett"],
     [
-      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic.",
+      ["Distinguish alleles and phenotypes","Alleles are different versions of a gene. A genotype shows which alleles are present. The phenotype is the observable characteristic. Two different alleles, such as Bb, make a heterozygous genotype. Two identical alleles, such as BB or bb, make a homozygous genotype.",
         "Which notation shows a heterozygous genotype?","Aa","The two alleles are different.","AA","aa"],
-      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes.",
+      ["Combine one allele from each parent","For Aa × Aa, the equally likely outcomes are AA, Aa, Aa and aa. The recessive phenotype appears in one of the four boxes. The expected dominant-to-recessive phenotype ratio is 3:1.",
         "What is the chance of an aa child in this cross?","1 in 4","One of four equally likely boxes is aa.","1 in 2","1 in 3"],
       ["Connect variation and selection","Variation creates differences between individuals. Where a heritable trait helps organisms survive and reproduce, that trait can become more common over generations.",
         "What changes in a population over generations?","The proportion of individuals with particular inherited traits.","Natural selection can shift how common traits are.","An individual chooses which alleles to inherit.","Every allele becomes dominant."]
@@ -408,8 +414,10 @@ const complementary = {
     [
       ["Identify the parts","A stimulus is a change. The receptor detects it. Neurones carry impulses, and an effector such as a muscle carries out a response.",
         "Which part detects the hot object?","A receptor","A receptor detects the stimulus.","The motor neurone","An effector muscle"],
-      ["Compare reflexes and conscious actions","At a synapse, a chemical carries the signal across a small gap. A withdrawal reflex can be coordinated in the spinal cord without first making a conscious decision.",
+      ["Follow the neurones","A sensory neurone carries impulses from a receptor to the central nervous system (CNS). A relay neurone passes them on inside the CNS. A motor neurone carries them from the CNS to an effector.",
         "Which neurone carries an impulse from the CNS to the muscle?","Motor neurone","The motor neurone connects to the effector.","Sensory neurone","A receptor"],
+      ["Reflex or conscious action","A withdrawal reflex is automatic and rapid. It can be coordinated in the spinal cord without first making a conscious decision. At a synapse, a chemical (a neurotransmitter) carries the signal across a small gap.",
+        "Why can a withdrawal reflex happen before you decide to move?","The signal is coordinated in the spinal cord without a conscious decision.","The reflex does not wait for a conscious decision.",["The signal travels in the blood as a hormone.","Hormones act more slowly than nerve impulses."],["The muscle contracts before any signal is sent.","A signal must still pass through the nervous system."]],
       ["Measure a response","A ruler-drop test measures the distance a ruler falls before the pupil catches it. A longer distance indicates a longer reaction time, if the starting setup is the same.",
         "How can you improve a comparison of two conditions in this test?","Repeat each condition with the same starting position.","Repeats help estimate variation and a fair starting position controls the release.","Move the ruler higher for only one condition.","Use just the best result in each condition."]
     ],
@@ -428,8 +436,10 @@ const complementary = {
         "Which travels faster in a vacuum, radio, or X-rays?","They travel at the same speed.","The speed of electromagnetic waves in a vacuum is the same for both.","Radio waves","X-rays"],
       ["Know the order","From long to short wavelength, the bands are radio, microwaves, infrared, visible, ultraviolet, X-rays, and gamma.",
         "Which band sits between infrared and ultraviolet?","Visible light","Visible light is next to both in the spectrum.","Microwaves","Gamma rays"],
-      ["Select a use or precaution","Infrared cameras detect radiation emitted by warm surfaces. X-rays can pass through soft tissue more easily than bone. X-rays and gamma rays are ionising.",
-        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."]
+      ["Use infrared and X-rays","Infrared cameras detect radiation emitted by warm surfaces. X-rays pass through soft tissue more easily than they pass through bone.",
+        "Why do X-ray images show bones more clearly than soft tissue?","Bone absorbs more X-rays, so fewer reach the detector.","Fewer X-rays pass through bone, so it shows up on the image.","Bone gives out X-rays of its own.","Soft tissue absorbs all of the X-rays."],
+      ["Ionising radiation","X-rays and gamma rays are ionising. Ionising radiation can remove electrons from atoms.",
+        "Why limit unnecessary exposure to X-rays?","They can ionise atoms and damage cells.","Ionising radiation can damage biological molecules.","They travel too slowly in a vacuum.","All X-rays are absorbed by air."],
     ],
     ["A warm object is viewed in darkness with a thermal camera. What is the camera detecting?","Infrared emitted by the object.","Warm objects emit infrared radiation.","A stream of hot particles.","Ultraviolet from a room lamp that is switched off."],
     ["Which has the shorter wavelength, radio, or ultraviolet?","Ultraviolet","It is nearer the short-wavelength end of the spectrum.","Radio","They are always the same length."]),
@@ -463,7 +473,9 @@ const furtherCatchup = {
     [
       ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets. Washing hands with soap removes many pathogens picked up from surfaces, raw food and other people.",
         "Which option reduces malaria transmission directly?","Prevent mosquito bites.","This interrupts the route from vector to person.","Use antibiotics for every cough.","Leave all food uncovered."],
-      ["Distinguish symptoms and cause","Painkillers can relieve symptoms. Antibiotics act against susceptible bacteria. Antibiotic use selects for resistant bacteria.",
+      ["Match the medicine to the pathogen","Antibiotics, such as penicillin, kill bacteria. They cannot kill viruses, so they do not help against measles or a cold. Painkillers relieve symptoms such as pain, but they do not kill pathogens.",
+        "Which statement about antibiotics is correct?","They kill bacteria but cannot kill viruses.","Penicillin acts on bacteria. Measles and colds are caused by viruses.","They kill viruses as well as bacteria.","They relieve pain without killing pathogens."],
+      ["Resistance to antibiotics","A mutation can make a bacterium resistant to an antibiotic. The antibiotic kills the non-resistant bacteria, but the resistant ones survive and reproduce. Antibiotic use therefore selects for resistant bacteria.",
         "What can happen if susceptible bacteria die and resistant bacteria survive?","Resistant bacteria can reproduce and become more common.","The drug selects which bacteria survive.","Every bacterium gains resistance immediately.","The antibiotic creates more viruses."],
       ["Test first, then compare","Potential medicines are first tested in cells, tissues and animals where appropriate. Clinical trials check safety and dose before larger comparisons of effectiveness, often using controls.",
         "Why use a comparison group in a clinical trial?","To help separate the drug’s effect from other causes of change.","A comparison helps determine whether the treatment produced the effect.","It makes a drug automatically safe.","It means dosage can be ignored."]
@@ -517,8 +529,10 @@ const furtherCatchup = {
     [
       ["Find source and target","Endocrine glands release hormones into the blood. They act on target tissues. FSH and LH are released by the pituitary gland.",
         "Which gland releases FSH and LH?","Pituitary gland","These hormones travel in the blood to act on the ovary.","Pancreas","Thyroid gland"],
-      ["Separate the events","FSH helps a follicle and its egg mature. LH triggers release of the egg. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+      ["Mature and release the egg","FSH helps a follicle and its egg mature. LH triggers release of the egg.",
         "Which hormone triggers ovulation?","LH","A rise in LH triggers the release of the egg.","Insulin","Progesterone"],
+      ["Rebuild the uterus lining","Oestrogen helps rebuild the uterus lining and progesterone helps maintain it.",
+        "Which hormone helps rebuild the uterus lining?","Oestrogen","Oestrogen helps rebuild the lining.",["LH","LH triggers release of the egg."],["FSH","FSH helps an egg mature in a follicle."]],
       ["Compare contraception","Hormonal contraceptives can prevent ovulation. A condom is a barrier that helps prevent sperm reaching the egg.",
         "How does a condom help prevent pregnancy?","It acts as a barrier to sperm.","It reduces the chance of sperm reaching the egg.","It increases the release of eggs.","It is a source of FSH."]
     ],
@@ -751,7 +765,7 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   const quadratVisual = quadratStep.visual;
   quadratStep.visual = () => {
     const group = document.createElement("div");
-    group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    group.append(quadratVisual(), photo("quadrat-sampling", "Recording plants in a sampling area", "A group records the plants they find in each sample. A quadrat marks out the same area each time, so the counts can be compared when it moves to the next position."));
     return group;
   };
 }
@@ -906,3 +920,163 @@ modelLayout("glucose-control", {
     "A person with Type 1 diabetes eats a meal and their blood glucose rises.",
     "Their pancreas produces too little insulin, so less glucose is taken up by cells and less is converted to glycogen.",
     "The blood glucose stays high, so the person may need an insulin injection."]}});
+modelLayout("decay-half-life", {
+  together: "Halve the activity once for each half-life. Count how many halvings take the activity from its starting value to its final value. The time taken divided by the number of half-lives is the half-life.",
+  worked: {title: "Find a half-life from two readings", lines: [
+    "A source falls from 80 Bq to 20 Bq in 6 hours.",
+    "80 → 40 → 20 is two halvings, so two half-lives have passed.",
+    "The half-life is 6 hours ÷ 2 = 3 hours."]}});
+modelLayout("reaction-profiles", {
+  together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
+  worked: {title: "Classify a reaction from its profile", lines: [
+    "A profile starts at 40, rises to a peak at 65 and ends at 10.",
+    "The products (10) are lower than the reactants (40), so energy is transferred to the surroundings. The reaction is exothermic.",
+    "The activation energy is 65 − 40 = 25 units."]}});
+modelLayout("reflex-response", {
+  together: "A reflex arc follows the same order every time: receptor, sensory neurone, relay neurone in the central nervous system, motor neurone, effector. The sensory neurone carries the impulse into the central nervous system and the motor neurone carries it out to the effector.",
+  worked: {title: "Trace a reflex", lines: [
+    "A bare foot steps on a sharp pin. Receptors in the skin detect the stimulus.",
+    "A sensory neurone carries the impulse to the spinal cord, where a relay neurone passes it on to a motor neurone.",
+    "The motor neurone carries the impulse to a muscle in the leg, the effector, which contracts and pulls the foot away."]}});
+modelLayout("food-web-change", {
+  together: "Species richness is the number of different species in a community, not the total number of organisms. To compare communities, count the different species in each.",
+  worked: {title: "Compare two sites", lines: [
+    "Site A has 30 snails, all one species. Site B has 8 snails, 6 worms and 5 beetles, which is three species.",
+    "Site A has one species. Site B has three species.",
+    "Site B has the greater species richness, even though Site A has more individuals."]}});
+modelLayout("carbon-cycling", {
+  together: "Photosynthesis removes carbon dioxide from the air. Respiration by plants, animals and decomposers returns it, and combustion releases it from fuels. A change in the number of plants changes how much carbon dioxide is removed.",
+  worked: {title: "Follow the carbon through a rabbit", lines: [
+    "Grass takes in carbon dioxide by photosynthesis, so carbon becomes part of glucose and other substances in the grass.",
+    "A rabbit eats the grass, so carbon compounds pass into the rabbit.",
+    "The rabbit respires and releases carbon dioxide into the air. When it dies, decomposers also release carbon dioxide by respiration."]}});
+modelLayout("reaction-rate", {
+  together: "A steeper curve means a faster rate. A curve that levels off shows that the reaction has finished and no more product is forming. The mean rate is the amount of product made divided by the time taken. A catalyst, a higher concentration or a higher temperature can make the reaction faster without changing the total amount of product.",
+  worked: {title: "Compare two trials", lines: [
+    "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
+    "Both make the same total volume, so the amount of reactant used up is the same.",
+    "Mean rate for A = 9 ÷ 3 = 3 cm³/s. Mean rate for B = 9 ÷ 5 = 1.8 cm³/s. Trial A is faster."]}});
+modelLayout("crude-oil", {
+  together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
+  worked: {title: "Crack a long hydrocarbon", lines: [
+    "Decane, C₁₀H₂₂, is heated with a catalyst and cracked.",
+    "One possible change is C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The carbon and hydrogen atoms balance on both sides.",
+    "C₂H₄ is ethene, an alkene, so it turns bromine water from orange to colourless. C₈H₁₈ is a shorter alkane."]}});
+modelLayout("chromatography", {
+  together: "Measure from the baseline to the centre of each spot and to the solvent front. Rf = distance moved by the spot ÷ distance moved by the solvent front. Matching Rf values, or spots at the same height in the same run, suggest the same substance.",
+  worked: {title: "Calculate and use an Rf value", lines: [
+    "A spot moves 2.4 cm and the solvent front moves 8.0 cm.",
+    "Rf = 2.4 ÷ 8.0 = 0.30.",
+    "A reference dye run on the same paper has an Rf of 0.30, so the ink may contain that dye."]}});
+modelLayout("greenhouse", {
+  together: "The Earth’s surface absorbs radiation from the Sun and emits infrared radiation. Greenhouse gases such as carbon dioxide and methane absorb some of that infrared and re-emit it in all directions, including back towards the surface. More greenhouse gas means more energy is returned to the surface, so the surface warms.",
+  worked: {title: "Follow the energy", lines: [
+    "The Sun’s radiation warms the surface, and the warm surface emits infrared.",
+    "Carbon dioxide molecules in the atmosphere absorb some of this infrared and re-emit it in all directions.",
+    "Some of it returns to the surface. With more carbon dioxide, more is returned, so the average temperature rises."]}});
+modelLayout("potable-water", {
+  together: "Potable water is safe to drink but is not pure water: it can contain small amounts of dissolved substances. Choose the treatment to match the starting water. Filtration removes solids, sterilisation kills microbes, and desalination removes dissolved salts.",
+  worked: {title: "Choose a treatment", lines: [
+    "A reservoir contains fresh water with sand and microbes. Filter it to remove the sand, then sterilise it to kill the microbes.",
+    "Seawater also contains dissolved salts, which pass through a filter.",
+    "Seawater needs desalination, for example by distillation or reverse osmosis, and sterilisation as well."]}});
+modelLayout("forces-motion", {
+  together: "Find the resultant force by subtracting opposite forces along the same line. A resultant of zero means constant velocity, so no acceleration. A resultant against the motion makes the object slow down. Acceleration = resultant force ÷ mass.",
+  worked: {title: "Resultant force and acceleration", lines: [
+    "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
+    "The cyclist stops pedalling and the resultant becomes 20 N left.",
+    "a = 20 ÷ 80 = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+modelLayout("wave-motion", {
+  together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
+  worked: {title: "Calculate a wave speed", lines: [
+    "A wave on a rope has a frequency of 5 Hz and a wavelength of 0.4 m.",
+    "Wave speed = 5 × 0.4 = 2 m/s.",
+    "A marker on the rope oscillates up and down five times each second but stays at the same place along the rope. Only the energy travels at 2 m/s."]}});
+modelLayout("electromagnet-switch", {
+  together: "A current in a wire produces a magnetic field. A coil makes the field stronger, a larger current makes it stronger still, and a soft iron core strengthens it further. Reversing the current reverses the field. Soft iron loses most of its magnetism when the current is switched off.",
+  worked: {title: "Follow a scrapyard electromagnet", lines: [
+    "The current is switched on. The coil with a soft iron core produces a strong magnetic field and lifts a steel car body.",
+    "The current is increased, so the field is stronger and the electromagnet can lift a heavier load.",
+    "The current is switched off. The soft iron loses most of its magnetism, so the car body is released."]}});
+modelLayout("inheritance-cross", {
+  together: "Each parent passes on one allele in a gamete, and each offspring gets one allele from each parent. A recessive characteristic is shown only when both alleles are recessive. Draw a Punnett square to find the possible genotypes and the probability of each.",
+  worked: {title: "Cross a heterozygous parent with a recessive parent", lines: [
+    "One parent is Aa and the other is aa. The Aa parent produces gametes with A or a. The aa parent produces gametes with only a.",
+    "The possible offspring are Aa, Aa, aa and aa.",
+    "The probability of aa is 2 in 4, which is 1 in 2. The probability is the same for every child."]}});
+modelLayout("density-and-gas-pressure", {
+  together: "Density = mass ÷ volume. Gas pressure comes from particles colliding with the walls of the container. Heating a gas in a sealed rigid container increases the average speed of the particles, so they collide with the walls more often and with more force, and the pressure rises.",
+  worked: {title: "Calculate a density and explain a pressure change", lines: [
+    "A metal block has a mass of 135 g and a volume of 50 cm³. Density = 135 ÷ 50 = 2.7 g/cm³.",
+    "A sealed rigid bottle of gas is heated. The number of particles and the volume stay the same.",
+    "The particles move faster, so they hit the walls more often and with more force. The pressure increases."]}});
+modelLayout("salts-and-reactivity", {
+  together: "To make a soluble salt from an acid and an insoluble base, add the base to the warm acid until no more reacts, filter off the excess base, then evaporate some of the water and leave the solution to cool so crystals form. A more reactive metal displaces a less reactive metal from a solution of its compound.",
+  worked: {title: "Make copper sulfate crystals", lines: [
+    "Add copper oxide to warm sulfuric acid until some solid is left over. CuO + H₂SO₄ → CuSO₄ + H₂O. The leftover solid shows the acid has all been used up.",
+    "Filter off the excess copper oxide. The dissolved copper sulfate passes through the filter paper.",
+    "Evaporate some of the water, then leave the solution to cool. Crystals of copper sulfate form."]}});
+modelLayout("selection-and-variation", {
+  together: "Natural selection works on inherited variation. Individuals with a feature that helps them survive are more likely to reproduce and pass on the alleles for it, so over many generations the feature becomes more common in the population. Individual organisms do not change their alleles to suit their environment.",
+  worked: {title: "Explain a change in a population", lines: [
+    "Insects vary in colour. On dark bark, birds see pale insects more easily and eat more of them.",
+    "More dark insects survive and reproduce, so they pass on the alleles for dark colour.",
+    "Over generations the proportion of dark insects rises, here from 40% to 75%. No individual insect changed colour."]}});
+modelLayout("radiation-types", {
+  together: "Alpha particles are helium nuclei, beta-minus particles are electrons from the nucleus, and gamma rays are electromagnetic radiation. Alpha is stopped by paper, beta by a few millimetres of aluminium, and gamma is reduced by thick lead or concrete. In alpha decay the mass number falls by 4 and the atomic number falls by 2. Gamma emission changes neither.",
+  worked: {title: "Complete an alpha decay", lines: [
+    "Uranium-238 has mass number 238 and atomic number 92. It emits an alpha particle.",
+    "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
+    "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
+modelLayout("circuit-resistance", {
+  together: "Resistance = potential difference ÷ current. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  worked: {title: "Use the filament lamp graph", lines: [
+    "On the graph, the filament lamp carries 2 A at 1 V. Its resistance is 1 ÷ 2 = 0.5 Ω.",
+    "At 4 V the current is 4.2 A, so the resistance is 4 ÷ 4.2 ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
+    "At 4 V the power is 4 × 4.2 = 16.8 W. In 5 s the energy transferred is 16.8 × 5 = 84 J."]}});
+modelLayout("electromagnetic-spectrum", {
+  together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",
+  worked: {title: "Compare two bands", lines: [
+    "Compare microwaves and X-rays. X-rays are further along the spectrum towards short wavelength, so they have the shorter wavelength and the higher frequency.",
+    "Both travel at the same speed in a vacuum.",
+    "X-rays are ionising and can damage cells, so unnecessary exposure is avoided."]}});
+modelLayout("prevention-and-medicines", {
+  together: "Match the prevention to the way the pathogen spreads. Painkillers relieve symptoms but do not kill pathogens, and antibiotics act only against bacteria. New medicines are tested for safety, dose and effectiveness, using a comparison group in clinical trials.",
+  worked: {title: "Match prevention to transmission", lines: [
+    "Measles spreads in droplets from an infected person, so vaccination lowers the risk of developing it. Antibiotics do not work, because measles is caused by a virus.",
+    "Malaria is caused by a protist carried by mosquitoes, so mosquito nets reduce the bites that pass it on.",
+    "Salmonella bacteria spread in contaminated food, so cooking food thoroughly and washing hands reduce transmission."]}});
+modelLayout("reproductive-hormones", {
+  together: "FSH and LH are released by the pituitary gland and travel in the blood to the ovary. FSH helps an egg mature in a follicle, and a rise in LH triggers ovulation. Oestrogen helps rebuild the uterus lining and progesterone helps maintain it. Hormonal contraceptives can prevent ovulation, and a condom is a barrier to sperm.",
+  worked: {title: "Follow the hormones through one cycle", lines: [
+    "The pituitary gland releases FSH. It travels in the blood to the ovary, where an egg matures in a follicle.",
+    "A rise in LH triggers ovulation, which is the release of the egg from the ovary.",
+    "Progesterone helps maintain the uterus lining after ovulation, ready for a fertilised egg."]}});
+modelLayout("salt-electrolysis", {
+  together: "In electrolysis the positive ions move to the negative electrode and the negative ions move to the positive electrode. A molten compound contains only its own ions. A solution also contains hydrogen ions and hydroxide ions from water. At the negative electrode, hydrogen forms instead of a metal that is more reactive than hydrogen.",
+  worked: {title: "Compare molten and dissolved sodium chloride", lines: [
+    "Molten sodium chloride contains only Na⁺ and Cl⁻ ions. Sodium forms at the negative electrode and chlorine forms at the positive electrode.",
+    "Sodium chloride solution also contains H⁺ ions from water. Sodium is more reactive than hydrogen, so hydrogen forms at the negative electrode instead.",
+    "Chlorine still forms at the positive electrode in concentrated sodium chloride solution."]}});
+modelLayout("respiration-exercise", {
+  together: "Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. If oxygen cannot be supplied fast enough, cells respire anaerobically. Muscle cells make lactic acid, yeast makes ethanol and carbon dioxide, and less energy is transferred per glucose molecule than in aerobic respiration.",
+  worked: {title: "Compare a sprinter and bread dough", lines: [
+    "During a sprint, a muscle cell uses glucose and oxygen for aerobic respiration, but demand for oxygen is greater than the supply.",
+    "The muscle cell also respires anaerobically: glucose → lactic acid, transferring less energy per glucose molecule.",
+    "Yeast in dough respires anaerobically too: glucose → ethanol + carbon dioxide. The carbon dioxide makes the bubbles."]}});
+modelLayout("photosynthesis-limits", {
+  together: "Photosynthesis uses carbon dioxide and water to make glucose and oxygen, using light absorbed by chlorophyll. A limiting factor is the factor in shortest supply, which holds the rate down. If increasing one factor no longer raises the rate, another factor is now limiting. To test a possible limiting factor, change only that factor and keep the others the same.",
+  worked: {title: "Find the limiting factor", lines: [
+    "Pondweed at high light produces 5 cm³ of oxygen per minute, the same as at medium light. The rate is positive but has stopped increasing, so light is no longer limiting.",
+    "The carbon dioxide supply is raised with light and temperature kept the same. The rate rises to 8 cm³ per minute.",
+    "Carbon dioxide was the limiting factor in the first trial."]}});
+
+// One figure per section in these lessons: the one the section's question depends on. An earlier worked example
+// that came before the first question repeated a later section or belonged to another idea, so Learn no longer
+// shows it. It stays in the lesson data for the routes that use it.
+for (const [id, visuals] of Object.entries(gcseLearnSingleFigures)) {
+  for (const [index, render] of Object.entries(visuals)) gcseCatchup[id].steps[index].visual = render;
+}
+for (const id of ["chromatography", "inheritance-cross", "respiration-exercise", "photosynthesis-limits"]) {
+  gcseCatchup[id].steps[0].hideWorkedInLearn = true;
+}

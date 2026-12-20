@@ -112,6 +112,8 @@
   const antibodyTable = table('Simulated antibody concentration in one person / arbitrary units, after a first exposure and a second exposure one year later', ['Day', 'First', 'Second'], [
     ['0', '0', '2'], ['7', '5', '600'], ['14', '40', '450'], ['21', '20', '300'], ['28', '8', '200']
   ]);
+  const C = window.ALevelLessonChallenges;
+  const antibodyFig = id => `<p>The graph shows the antibody concentration in the blood of one person after a first exposure to an antigen and after a second exposure one year later. The results are simulated.</p>` + C.graph(id, 'Graph of antibody concentration against days after exposure, for a first and a second exposure to the same antigen. After the first exposure the concentration is 0, 5, 40, 20 and 8 arbitrary units on days 0, 7, 14, 21 and 28. After the second exposure it is 2, 600, 450, 300 and 200.', {x: {label: 'Days after exposure', min: 0, max: 28, step: 7}, y: {label: 'Antibody concentration / arbitrary units', min: 0, max: 600, step: 100}, series: [{name: 'First exposure', points: [[0, 0], [7, 5], [14, 40], [21, 20], [28, 8]], colour: '#3b6fb6', labelAt: [15.5, 78], anchor: 'start'}, {name: 'Second exposure', points: [[0, 2], [7, 600], [14, 450], [21, 300], [28, 200]], colour: '#c8553d', labelAt: [8.4, 585], anchor: 'start'}]}, 'Simulated data.');
   const measlesTable = table('Simulated measles cases in one country', ['Vaccination coverage', 'Measles cases per year'], [
     ['60%', '12 000'], ['95%', '300']
   ]);
@@ -227,7 +229,7 @@
       },
       'hu-score': {
         route:'challenge', title:'Which answer scores more?',
-        intro:`${antibodyTable}<p>Two students explained the second response.</p><p><strong>Answer 1:</strong> “The body has a bigger immune response the second time.”</p><p><strong>Answer 2:</strong> “Memory cells divide rapidly into plasma cells, which secrete more antibodies more quickly.”</p>`,
+        intro:`${antibodyFig('hu-score-fig')}<p>Two students explained the second response.</p><p><strong>Answer 1:</strong> “The body has a bigger immune response the second time.”</p><p><strong>Answer 2:</strong> “Memory cells divide rapidly into plasma cells, which secrete more antibodies more quickly.”</p>`,
         prompt:'Which is the best judgement?', kind:'choice',
         choices:[['two','Answer 2 scores more, because it names memory cells and says how more antibodies are made faster'],['one','Answer 1 scores more, because it describes the whole response'],['same','They score the same, because both say the response is larger'],['neither','Neither scores, because memory cells secrete antibodies directly']],
         answer:'two', hints:['Does “bigger immune response” say which cells cause it?'],
@@ -236,7 +238,7 @@
       },
       'hu-explain': {
         route:'challenge', title:'Explain the second response',
-        intro:`${antibodyTable}`,
+        intro:antibodyFig('hu-explain-fig'),
         prompt:'Use the data to describe and explain the differences between the two responses. (3 marks)', kind:'written',
         hints:['Compare the peak and the time to the peak. Then explain using the cells formed in the first response.'],
         criteria:marks(['Second response: higher peak (600 vs 40) / 15 times higher, and faster (peak at day 7 vs day 14).','Memory cells were formed during the first response.','Memory cells divide rapidly into plasma cells, which secrete antibodies.']) + '<p>Ignore “bigger immune response” without the cells.</p>',
@@ -252,11 +254,11 @@
       },
       'hu-evaluate': {
         route:'challenge', title:'Evaluate the explanation',
-        intro:`${antibodyTable}<p>A student says: “The second response is faster because antibodies from the first exposure were still in the blood.”</p>`,
+        intro:`${antibodyFig('hu-evaluate-fig')}<p>A student says: “The second response is faster because antibodies from the first exposure were still in the blood.”</p>`,
         prompt:'Use the data to evaluate this explanation. (3 marks)', kind:'written',
         hints:['Look at the concentration on day 0 of the second exposure. Where did the 600 units come from?'],
-        criteria:marks(['Against: at day 0 of the second exposure the concentration was only 2 units, so few antibodies remained.','Against: the concentration rose to 600, so most antibodies were newly made.','The faster response is explained by memory cells dividing rapidly into plasma cells.','Limitation: simulated results from one person.']) + '<p>Any three.</p>',
-        model:'The data do not support this. At day 0 of the second exposure only 2 units remained, but the concentration rose to 600, so most antibodies were newly made. The faster response is better explained by memory cells dividing rapidly into plasma cells. These are simulated results from one person.', next:null
+        criteria:marks(['Against: at day 0 of the second exposure the concentration was close to zero, so few antibodies remained.','Against: the concentration rose to 600, so most antibodies were newly made.','The faster response is explained by memory cells dividing rapidly into plasma cells.','Limitation: simulated results from one person.']) + '<p>Any three.</p>',
+        model:'The data do not support this. At day 0 of the second exposure the concentration was close to zero, but it rose to 600, so most antibodies were newly made. The faster response is better explained by memory cells dividing rapidly into plasma cells. These are simulated results from one person.', next:null
       }
     },
     vaccines: {

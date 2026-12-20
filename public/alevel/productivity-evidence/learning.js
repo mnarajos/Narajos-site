@@ -1,6 +1,18 @@
 (function () {
   'use strict';
-  const budget = `<p>In a <strong>simulated</strong> grassland, all values refer to the same area and year, in kJ m⁻² year⁻¹. Producers capture 20,000 and transfer 9,000 through respiration. Herbivores ingest 4,000; 1,200 is lost in faeces and urine and 1,800 in respiration. Assume these are the complete terms in the stated budget.</p>`;
+  const C = window.ALevelLessonChallenges;
+  const arrow = (x1, y1, x2, y2) => { const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, bx = x2 - ux * 8, by = y2 - uy * 8; return `<path d="M${x1} ${y1}L${bx.toFixed(1)} ${by.toFixed(1)}" stroke="#555" stroke-width="1.4"/><path d="M${x2} ${y2}L${(bx - uy * 3.5).toFixed(1)} ${(by + ux * 3.5).toFixed(1)}L${(bx + uy * 3.5).toFixed(1)} ${(by - ux * 3.5).toFixed(1)}Z" fill="#555"/>`; };
+  const t = (x, y, text, anchor) => `<text x="${x}" y="${y}" font-size="14" text-anchor="${anchor || 'middle'}" fill="#000">${text}</text>`;
+  const budgetFig = C.figure('prod-budget-fig', 'Energy flow diagram for a grassland, in kJ m⁻² year⁻¹. Producers capture 20,000 and lose 9,000 in respiration. Herbivores ingest 4,000 from the producers. The herbivores lose 1,200 in faeces and urine and 1,800 in respiration.', '0 0 300 236',
+    `<rect x="20" y="44" width="120" height="52" rx="6" fill="#cfe3c4" stroke="#6b8f5e" stroke-width="1.8"/>${t(80, 75, 'Producers')}`
+    + `<rect x="20" y="170" width="120" height="56" rx="6" fill="#f2d4a8" stroke="#a47a3a" stroke-width="1.8"/>${t(80, 203, 'Herbivores')}`
+    + arrow(80, 26, 80, 43) + t(8, 18, 'Energy captured: 20,000', 'start')
+    + arrow(141, 70, 172, 70) + t(178, 75, 'Respiration: 9,000', 'start')
+    + arrow(80, 97, 80, 169) + t(92, 128, '4,000', 'start') + t(92, 144, 'ingested', 'start')
+    + arrow(141, 182, 172, 182) + t(178, 178, 'Faeces and urine:', 'start') + t(178, 194, '1,200', 'start')
+    + arrow(141, 212, 172, 212) + t(178, 217, 'Respiration: 1,800', 'start'),
+    '', '20rem');
+  const budget = `<p>In a <strong>simulated</strong> grassland, all values refer to the same area and year. The diagram shows the energy transfers in kJ m⁻² year⁻¹. Assume these are the complete terms in the stated budget.</p>` + budgetFig;
   const farm = `<p>A <strong>simulated</strong> study randomly allocates 24 similar animals to either a larger or smaller pen, 12 per treatment, with two animals in each of six pens per treatment, for six weeks. Feed offered, initial mass and temperature are matched. Animal mass gain is measured; total food eaten and respiratory losses are not. The pens are replicated, but the results below are treatment means only.</p><div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated livestock results"><table><caption>Simulated six-week means</caption><thead><tr><th scope="col">Measure</th><th scope="col">Large pen</th><th scope="col">Small pen</th></tr></thead><tbody><tr><th scope="row">Mean mass gain / kg per animal</th><td>8.0</td><td>9.0</td></tr><tr><th scope="row">Animals with a recorded injury / 12</th><td>1</td><td>4</td></tr></tbody></table></div><p>These data describe the study, not a general result about housing.</p>`;
   const tasks = {
     'challenge-npp': {route:'challenge',title:'Calculate producer production',intro:budget,prompt:'Calculate net primary production for this area and year. Give the value in kJ m⁻² year⁻¹.',kind:'number',answer:11000,tolerance:0,unitLabel:"kJ m⁻² year⁻¹",hints:['Which part of gross production remains after respiration?'],correct:'NPP = 20,000 − 9,000 = 11,000 kJ m⁻² year⁻¹.',retry:'Subtract the producers’ respiratory transfer from their gross primary production.',model:'20,000 − 9,000 = 11,000 kJ m⁻² year⁻¹.',next:'challenge-consumer'},

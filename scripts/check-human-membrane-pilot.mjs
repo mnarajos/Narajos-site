@@ -62,7 +62,7 @@ export async function checkHumanMembranePilot(browser, base) {
 
     // A wrong check explains the specific mistake and does not praise.
     await ion.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    await ion.locator(".hb-feedback").getByText(/electrochemical gradient opposes uptake/i).waitFor();
+    await ion.locator(".hb-feedback").getByText(/already more concentrated inside/i).waitFor();
     assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "a wrong answer is not praised");
     assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "a wrong attempt alone does not offer Show answer");
 
@@ -95,7 +95,7 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "the motif is decorative");
     assert.doesNotMatch(await ion.locator(".hb-feedback").innerText(), /correct with support|answer checked after seeing the explanation|correct after (?:help|another try)/i,
       "support and attempt history are not displayed as success qualifications");
-    assert.match(await ion.locator(".hb-feedback").innerText(), /energy-coupled mechanism/i, "the feedback explains the specific science");
+    assert.match(await ion.locator(".hb-feedback").innerText(), /uses energy \(active transport\)/i, "the feedback explains the specific science");
     const saved = (await record(page))[lessonKey]["ion-uptake"];
     assert.equal(saved.solved, true, "the answer was actually checked");
     assert.equal(saved.hint, 1);

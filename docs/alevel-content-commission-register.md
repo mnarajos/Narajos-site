@@ -460,7 +460,7 @@ Assessment sources reviewed for initial triage:
 The commission's June 2025 Paper 3 reference is a third-party transcription;
 verify the official report before relying on that particular claim. Additional
 AS and A-level evidence is needed as later packages are scoped. The record in
-[alevel-batch-17-audit.md](alevel-batch-17-audit.md) is useful prior work, not a
+[alevel-batch-17-audit.md](archive/alevel-batch-17-audit.md) is useful prior work, not a
 substitute for checking a current task against its cited sources.
 
 The focused Cells audit also used the AS [2017 7401/1 mark scheme, Q7.1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74011-W-MS-JUN17.PDF)

@@ -148,7 +148,7 @@ export function mountInlineJourney(host, model, lesson) {
       if (step.after) teaching.append(step.after());
       add(teaching);
     }
-    if (step.worked) add(workedExample(step.worked));
+    if (step.worked && !(lesson.sectioned && step.hideWorkedInLearn)) add(workedExample(step.worked));
     // A "Do this first" prompt belongs to its own question, so inside a frame it moves into that question's card.
     const guide = step.guide ? labelled("Do this first", step.guide, "school-guided-prompt") : null;
     if (guide && !(step.frame && cards.length)) add(guide);

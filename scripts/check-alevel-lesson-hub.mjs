@@ -14,7 +14,7 @@ const earlier=['#catchup-a2-euk','#lesson-a2-euk','#catchup-a2-prok','#lesson-a2
  '#catchup-a2-active','#lesson-a2-active','#catchup-a2-phago','#lesson-a2-phago','#immunity-cellmed?route=learn','#lesson-a2-cellmed','#immunity-cellmed?route=challenge',
  '#immunity-humoral?route=learn','#lesson-a2-humoral','#immunity-humoral?route=challenge','#immunity-vaccines?route=learn','#lesson-a2-vaccines','#immunity-vaccines?route=challenge',
  '#catchup-a2-hiv','#lesson-a2-hiv','#challenge-a2-hiv','#catchup-a2-micro','#lesson-a2-micro','#catchup-a2-fract','#lesson-a2-fract','#challenge-a2-fract',
- '#catchup-a2-mitindex','#lesson-a2-mitindex','#practical-2','#lesson-a2-traps2','#catchup-a2-traps2','#lesson-a2-ctx2','#catchup-a2-ctx2','#lesson-a2-pass2','#catchup-a2-pass2',
+ '#catchup-a2-mitindex','#lesson-a2-mitindex','#practical-2','#lesson-a2-ctx2','#catchup-a2-ctx2','#lesson-a2-pass2','#catchup-a2-pass2',
  '#lesson-a2-pass2b','#catchup-a2-pass2b','#lesson-a2-osmchain','#catchup-a2-osmchain'];
 const practicePages=['/alevel/independent-practice/co-transport/','/alevel/independent-practice/immunity-evidence/','/alevel/independent-practice/hiv-evidence/','/alevel/independent-practice/fractionation-evidence/'];
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
@@ -41,7 +41,7 @@ try{
     meta:li.querySelector('.lesson-row-notes')?.textContent||'',text:(()=>{const copy=li.cloneNode(true);copy.querySelectorAll('.sr-only').forEach(x=>x.remove());return copy.textContent;})(),
     spec:spec?{text:spec.textContent,href:spec.getAttribute('href'),label:spec.getAttribute('aria-label'),target:spec.target,rel:spec.rel,underline:getComputedStyle(spec).textDecorationLine,weight:getComputedStyle(spec).fontWeight,sameLine:!visible||Math.abs(spec.getBoundingClientRect().bottom-[...title.getClientRects()].pop().bottom)<8,height:visible?spec.getBoundingClientRect().height:24}:null};
   }));
-  assert.equal(data.length,18,'Topic 2 lists its 15 lessons, two mixed revision sets and one exam technique set');
+  assert.equal(data.length,17,'Topic 2 lists its 15 lessons, one mixed revision set and one exam technique set');
   for(const row of data){
    assert.equal(row.links,/^Read the passage/.test(row.title)?1:2,`${row.title}: a title and one shortcut`);
    assert.equal(row.plainIcons,0,`${row.title}: with a mouse every icon is a shortcut`);
@@ -56,7 +56,7 @@ try{
   assert.deepEqual([by('Eukaryotic cell structure').titleHref,by('Eukaryotic cell structure').secondHref],['#catchup-a2-euk','#lesson-a2-euk']);
   assert.match(by('Eukaryotic cell structure').second,/^Revise/);
   assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
-  assert.equal(by('Eukaryotic cell structure').also,'');
+  assert.equal(by('Eukaryotic cell structure').also,'Challenge');
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
@@ -76,8 +76,9 @@ try{
   assert.equal(by('B lymphocytes and antibodies').also,'Video in this lesson, Independent Practice, Challenge');
   const questionSets=data.filter(row=>row.second&&!/^Revise/.test(row.second));
   assert.equal(questionSets.length,0,'every row offers Revise; there is no separate Key ideas or Passage guidance button');
-  // Common exam traps is a lesson like any other: the box opens its Learn page and Revise opens its questions.
-  assert.equal(by('Common exam traps in Topic 2').titleHref,'#catchup-a2-traps2');
+  // The exam-trap lessons are retired: their questions sit in the lessons they apply to, so no row is titled "Common exam traps".
+  assert.equal(data.filter(row=>/^Common exam traps/.test(row.title||'')).length,0);
+  assert.equal(by('Unfamiliar contexts: cells').titleHref,'#catchup-a2-ctx2');
   // The two passages are Challenge activities (teacher's other work): cholera on the Active transport box, phage therapy as a topic activity.
   assert.match(by('Active transport and co-transport').also,/Challenge activity: Cholera and oral rehydration$/);
   assert.equal(await page.locator('main .topic-challenge-activities a[href="#lesson-a2-pass2b"]').count(),1);
@@ -111,7 +112,7 @@ try{
    return {list:[...document.querySelectorAll('main ul.concepts')].indexOf(li.parentElement),height:Math.round(box.height),reviseOffset:Math.abs((revise.top+revise.height/2)-(box.top+box.height/2)),titleTop:Math.round(title.top-box.top),titleLeft:Math.round(title.left-box.left),icons,places:li.querySelectorAll('.lesson-icon,.lesson-icon-slot').length,
     names:[...li.querySelectorAll('.lesson-icon')].every(el=>el.dataset.tip===el.querySelector('.sr-only').textContent&&!el.title&&el.querySelector('svg[aria-hidden="true"]'))};
   }));
-  assert.equal(geometry.length,17);
+  assert.equal(geometry.length,16);
   // Below 360 px the longest title needs more lines than the shared height allows, so that box alone may grow.
   for(const list of new Set(geometry.map(g=>g.list)))assert.equal(new Set(geometry.filter(g=>g.list===list).map(g=>g.height)).size,1,'lesson boxes in one list share one height');
   // With the site's own font loaded, every list has the same box height from 360 px wide.
@@ -137,7 +138,7 @@ try{
   // The topic's own exam skill is linked from its lesson and opens a real page.
   await page.goto(app+'#theory-a2-osmosis');const examSkill=page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Exam skill: Water potential and calibration'});await examSkill.waitFor();await examSkill.click();
   await page.waitForFunction(()=>location.hash==='#exam-osmosis');await page.locator('#exam-host h1').waitFor();
-  await page.goto(app+'#catchup-a2-traps2');assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-traps2');
+  await page.goto(app+'#catchup-a2-ctx2');assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a2-ctx2');
   await page.goto(app+'#topic-a2');await rows.first().waitFor();await rows.first().locator('.lesson-row-title').click();
   await page.waitForFunction(()=>location.hash==='#catchup-a2-euk');
   await page.goto(app+'#catchup-a2-fract');

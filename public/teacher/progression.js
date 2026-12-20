@@ -120,12 +120,22 @@ for(const y of [12,13]){
 }
 TODAY[11]=['fq-bond','fq-cp1','c1','c2','c3','c4','c5',...TODAY[11]];
 SEQ[11].push('fq-bond','fq-cp1');
-function sourceOptions(){return [...new Set([S.lesson,...seqOf(),...TODAY[S.year]])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
-function quizSourceKeys(){
- const allowed=sourceOptions();
- const keys=Array.isArray(S.sources)?S.sources.filter(k=>allowed.includes(k)):[];
- return keys.length?[...new Set(keys)]:[S.lesson];
+function courseOf(y){return y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
+function renderCourses(){
+ const box=$('#courses');box.replaceChildren();
+ for(const [name,year] of [['KS3',7],['GCSE',11],['A-level Biology',12]]){
+  const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=name;b.setAttribute('aria-pressed',String(courseOf(S.year)===name));
+  b.addEventListener('click',()=>{if(courseOf(S.year)===name)return;S.year=year;S.lesson=TODAY[year][0];S.sources=null;S.related=false;$('#source-search').value='';initYears();initLessons();regen();$('#courses [aria-pressed=true]').focus();});box.append(b);
+ }
 }
+function sourceOptions(){return [...new Set([S.lesson,...LESSONS.filter(l=>courseOf(l.y)===courseOf(S.year)).map(l=>l.k)])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
+function chosenSourceKeys(){const allowed=sourceOptions();const keys=Array.isArray(S.sources)?S.sources.filter(k=>allowed.includes(k)):[];return keys.length?[...new Set(keys)]:[S.lesson];}
+function relatedSourceKeys(){
+ const chosen=chosenSourceKeys(),available=sourceOptions();
+ const mapping={'fq-bond':['c1'],'c2':['c1']};
+ return [...new Set(chosen.flatMap(k=>[...(mapping[k]||[]),...(NEEDS[k]||[]).map(x=>x.split(':')[0])]))].filter(k=>available.includes(k)&&!chosen.includes(k));
+}
+function quizSourceKeys(){return [...chosenSourceKeys(),...(S.related?relatedSourceKeys():[])];}
 function sourceBank(key){
  const authored=FQ_SEQUENCES[key];
  const bank=(authored||QS.filter(q=>q.l===key&&modeOK(q))).filter(q=>S.types.includes(q.ty));
@@ -136,7 +146,9 @@ function filterSources(){
  document.querySelectorAll('#source-list label').forEach(label=>{label.hidden=!label.textContent.toLowerCase().includes(query);});
 }
 function renderSources(){
- const selected=quizSourceKeys();
+ const selected=chosenSourceKeys();
+ $("#include-related").checked=!!S.related;
+ const related=relatedSourceKeys();$("#related-help").textContent=related.length?"Available related topics: "+related.map(k=>lessonOf(k).name).join(", ")+".":"No mapped related topics are available for this selection.";
  $('#source-count').textContent='· '+selected.length+' selected';
  const box=$('#source-list');box.replaceChildren();
  for(const key of sourceOptions()){
@@ -145,7 +157,7 @@ function renderSources(){
   const used=sugg.filter(q=>q.l===key).length;
   const text=document.createElement('span');text.textContent=`Year ${lesson.y} · ${lesson.sci} · ${lesson.name} (${sourceBank(key).length} available${input.checked?', '+used+' in quiz':''})`;
   input.addEventListener('change',()=>{
-   const keys=quizSourceKeys();
+   const keys=chosenSourceKeys();
    if(!input.checked&&keys.length===1){input.checked=true;toast('Keep at least one question source.');return;}
    S.sources=input.checked?[...keys,key]:keys.filter(k=>k!==key);
    // Keep focus in the source list after rebuilding it.
@@ -178,5 +190,5 @@ function generateQuiz(){
   }
  }
  selected.sort((a,b)=>keys.length===1?a.index-b.index:(a.q.lv||2)-(b.q.lv||2)||a.source-b.source||a.index-b.index);
- return selected.map(({q})=>({...q,on:true,slot:'recent',reason:(keys.length===1&&FQ_SEQUENCES[keys[0]]?'Prepared progression · ':'Source · ')+lessonOf(q.l).name}));
+ return selected.map(({q})=>({...q,on:true,slot:'recent',reason:(keys.length===1&&FQ_SEQUENCES[keys[0]]?'Prepared progression · ':(S.related&&relatedSourceKeys().includes(q.l)?'Related · ':'Source · '))+lessonOf(q.l).name}));
 }

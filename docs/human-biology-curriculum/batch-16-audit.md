@@ -1,6 +1,6 @@
 # Batch 16 evidence decisions
 
-Each row gives the curriculum classification before and after this review. The evidence column records exactly what was checked or why a candidate was insufficient. The live teaching routes and stable question identifiers are repeated in the unit registers. Scientific references and the boundary of the review are in the [implementation report](../human-biology-batch-16.md).
+Each row gives the curriculum classification before and after this review. The evidence column records exactly what was checked or why a candidate was insufficient. The live teaching routes and stable question identifiers are repeated in the unit registers. Scientific references and the boundary of the review are in the [implementation report](../archive/human-biology-batch-16.md).
 
 ## F170
 
