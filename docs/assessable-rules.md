@@ -108,7 +108,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | V1 | Each figure has one job, and its title or caption states that point. | Owner | [Diagram standard §1](diagram-standard.md#1-one-diagram-one-job) |
-| V2 | The drawing, the process being shown (arrows for motion, forces, transfers) and the labels with their label lines can each be told apart; how is decided case by case, with black labels and thin straight label lines as the default. | Owner; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V2 | The drawing, the process being shown (arrows for motion, forces, transfers) and the labels with their label lines can each be told apart; how is decided case by case, with black labels and thin straight label lines as the default; a neurone's name may take that neurone's colour with no label line. | Owner; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V3 | No text sits on a line, edge, shading or another label, and labels are readable on a phone (at least 14 px as shown). | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V4 | Axes carry the quantity and unit, and arrows say what they mean. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V5 | The figure uses the words the lesson uses and introduces no new term. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
