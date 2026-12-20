@@ -9,6 +9,70 @@
 
   // width and height match the video, so the page does not jump as it loads.
   const animations = {
+    // Clips filmed by the author (files in the own-photos video bank). They carry the credit "Author's own video".
+    "own-seedlings-turning-timelapse": {
+      own: true, file: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse.mp4", poster: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse-poster.webp",
+      width: 720, height: 1280,
+      title: "Seedlings turning in a time-lapse",
+      caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
+      description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
+    },
+    "own-thermal-imaging-camera": {
+      own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
+      width: 720, height: 1280,
+      title: "A thermal imaging camera at work",
+      caption: "A thermal imaging camera shows surface temperature in colour. The face and hands are warmer than the cooler surroundings, because a mammal keeps its core temperature above that of the air.",
+      description: "A screen showing a thermal image of two people. Their faces and hands show as red, orange and yellow, and the background is blue. They wave, and the warm colours move with them."
+    },
+    "own-locust-on-glass-underside": {
+      own: true, file: "/assets/own-photos/video-bank/own-locust-on-glass-underside.mp4", poster: "/assets/own-photos/video-bank/own-locust-on-glass-underside-poster.webp",
+      width: 720, height: 1280,
+      title: "A locust on glass, seen from below",
+      caption: "A locust seen from below as it clings to glass. Its abdomen can be seen moving, which helps to move air through its tracheae.",
+      description: "A yellow-green locust clings upright to a pane of glass, filmed from the underside. Its legs shift and its body moves slightly as it breathes."
+    },
+    "own-fallow-deer-rut-new-forest": {
+      own: true, file: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest.mp4", poster: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest-poster.webp",
+      width: 960, height: 540,
+      title: "Fallow deer in the autumn rut",
+      caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
+      description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
+    },
+    "own-drone-hovering-and-descending": {
+      own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
+      width: 720, height: 1280,
+      title: "A drone hovering and descending",
+      caption: "A drone hovers above a person, then comes down towards their raised hands. While it hovers, its weight and the upward force from its propellers are equal. To start descending, the upward force has to become smaller for a while.",
+      description: "A small drone hovers in an evening sky above a field. A person seen from behind stands below with both arms raised. The drone stays at one height and then comes down towards the raised hands."
+    },
+    "own-bumblebee-on-blossom": {
+      own: true, file: "/assets/own-photos/video-bank/own-bumblebee-on-blossom.mp4", poster: "/assets/own-photos/video-bank/own-bumblebee-on-blossom-poster.webp",
+      width: 720, height: 1280,
+      title: "A bumblebee on blossom",
+      caption: "A bumblebee moves over clusters of white blossom. Insects that visit flowers can carry pollen from one flower to another, which is pollination.",
+      description: "A large dark bumblebee crawls and hovers around clusters of small white flowers on a branch against a cloudy sky."
+    },
+    "own-combustion-wood-stove": {
+      own: true, file: "/assets/own-photos/video-bank/own-combustion-wood-stove.mp4", poster: "/assets/own-photos/video-bank/own-combustion-wood-stove-poster.webp",
+      width: 720, height: 1280,
+      title: "Logs burning in a stove",
+      caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
+      description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
+    },
+    "own-marmore-falls-rainbow-valley": {
+      own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
+      width: 960, height: 540,
+      title: "A rainbow in the spray of a waterfall",
+      caption: "A rainbow in the spray at the foot of a waterfall. Sunlight is refracted and reflected inside tiny water droplets, and the colours spread out.",
+      description: "A wide view of a tall waterfall falling down a wooded hillside above a valley. In the mist beside the waterfall a faint arc shows the colours of a rainbow, from red on the outside to violet on the inside."
+    },
+    "own-slinky-drop": {
+      own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
+      width: 720, height: 1280,
+      title: "A Slinky let go from a balcony",
+      caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
+      description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",
@@ -164,9 +228,10 @@
       if (this.firstElementChild) return;
       const name = this.getAttribute("resource");
       const info = animations[name];
+      if (info && info.own && info.height > info.width) this.setAttribute("data-portrait", "");
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
-      const file = base + name + ".mp4";
+      const file = info.file || base + name + ".mp4";
 
       const figure = make("figure", "lesson-animation");
 
@@ -185,7 +250,7 @@
       video.preload = "none";
       video.width = info.width;
       video.height = info.height;
-      video.poster = base + name + "-poster.png";
+      video.poster = info.poster || base + name + "-poster.png";
       video.setAttribute("aria-hidden", "true");
       video.disablePictureInPicture = true;
       video.disableRemotePlayback = true;
@@ -199,6 +264,13 @@
       description.id = id + "-description";
       description.hidden = true;
       const caption = make("figcaption", "", info.caption);
+      if (info.own) {
+        const credit = make("small", "own-work-credit-line");
+        const link = make("a", "own-work-credit", "Author\u2019s own video");
+        link.href = "/terms/";
+        credit.append(" ", link);
+        caption.append(credit);
+      }
       figure.append(picture, description, caption);
       this.append(figure);
 

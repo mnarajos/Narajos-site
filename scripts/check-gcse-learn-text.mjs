@@ -30,17 +30,20 @@ try {
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
     assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
-    const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k);
+    const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k) && [].concat(gcseLearnPhotos[k]).some(entry => !entry.animation);
     const wantsFigure = Object.hasOwn(gcseLearnFigures, k);
     const figures = page.locator('figure.catchup-picture');
-    const expectedFigures = wantsPhoto ? [].concat(gcseLearnPhotos[k]).length : wantsFigure ? 1 : 0;
+    const photoEntries = Object.hasOwn(gcseLearnPhotos, k) ? [].concat(gcseLearnPhotos[k]) : [];
+    const animationEntries = photoEntries.filter(entry => entry.animation);
+    const expectedFigures = wantsPhoto ? photoEntries.length - animationEntries.length : wantsFigure ? 1 : 0;
+    for (const entry of animationEntries) assert.equal(await page.locator('lesson-animation[resource="' + entry.animation + '"]').count(), 1, k + ' animation ' + entry.animation);
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure) {
       assert.ok(await figures.locator('svg[role="img"]').evaluate(s => (s.getAttribute('aria-label') || '').length > 30), k + ' drawn figure needs a text alternative');
     }
     if (wantsPhoto) {
       // The site owner's own photos (licence "own" in catchup-photos.js) carry no credit line.
-      const ownPhoto = [].concat(gcseLearnPhotos[k]).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
+      const ownPhoto = photoEntries.filter(entry => !entry.animation).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
       if (!ownPhoto) {
         const credit = await figures.first().locator('figcaption small').innerText();
         assert.match(credit, /Public domain|CC BY|Author's own photograph|Mr R Meade, with permission/, k + ' needs a licence credit');

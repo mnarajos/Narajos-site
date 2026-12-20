@@ -497,7 +497,9 @@ export const curriculum = {
       { type: "flow", caption: "Two signals from the same lightning strike", panels: ["Lightning strike", "Light reaches you", "Thunder reaches you later"] },
       "Both signals start at the strike. Press “Flash reaches you”, then “Thunder reaches you”.",
       ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
-       "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth."],
+       "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth.",
+    "Light changes direction when it passes at an angle from one transparent material into another, such as from air into water. This bending of light is called [refraction].",
+    "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way."],
       [
         check("Why do you see the flash first?", "Light travels faster than sound in air.", "In the same time light can travel much further.", [
           ["Thunder is blocked by air.", "Sound does travel through air. It just takes longer than the light to arrive."],
@@ -506,7 +508,15 @@ export const curriculum = {
         check("Which signal could cross a vacuum?", "Light", "Light can travel without particles. Sound cannot.", [
           ["Sound", "Sound travels through vibrations passed through matter. A vacuum has no matter to pass them on."],
           ["Both light and sound", "Light can cross a vacuum. Sound needs matter, such as air."]
-        ])
+        ]),
+    check("A ray of light passes at an angle from air into water. What happens to the ray?", "It changes direction.", "This bending of light as it passes into another material is refraction.", [
+      ["It stops at the surface.", "Light can pass into water. It does not stop at the surface."],
+      ["It carries on in exactly the same direction.", "At an angle, light changes direction when it passes into a different material."]
+    ]),
+    check("What does a prism show about white light?", "It is a mixture of colours.", "Each colour is refracted by a slightly different amount, so the colours spread out.", [
+      ["The prism adds colour to the light.", "The colours were already in the white light. The prism spreads them out."],
+      ["All the colours bend by exactly the same amount.", "If they did, they would not spread out into a band of colours."]
+    ])
       ],
       "Two fireworks burst at different distances. The light arrives almost at once for both. Which is likely to have the longer wait before you hear it, and why?",
       "The more distant firework. Its sound has further to travel at the speed of sound, so the delay is longer."),
