@@ -838,6 +838,15 @@
   Q("cell-endosym", "1.1.1", "apply", "Why can a mitochondrion be seen as a prokaryote living inside a eukaryotic cell?",
     ["It has its own DNA and ribosomes, similar to those of bacteria", "It has a nucleus and linear chromosomes like the host cell", "It is surrounded by a single membrane and makes no ATP", "It is much larger than the cell that contains it"], 0,
     "This is the endosymbiotic idea. A mitochondrion has its own DNA and ribosomes, which are like those of bacteria, and it divides inside the cell.", "Which features of a mitochondrion look like a bacterium?");
+  Q("gen-monohybrid", "1.1.5", "apply", "Two parents are both carriers of a recessive allele (Ff). What is the probability that their child has the recessive condition?",
+    ["1 in 4", "1 in 2", "3 in 4", "None, because both parents are unaffected"], 0,
+    "A Punnett square for Ff × Ff gives FF, Ff, Ff and ff. Only ff, one box in four, has the recessive condition.", "Draw a Punnett square for Ff × Ff and count the ff boxes.");
+  Q("gen-dihybrid", "1.1.5", "apply", "A person has the genotype AaBb, and the two genes are on different chromosomes. How many types of gamete can they make?",
+    ["Four: AB, Ab, aB and ab", "Two: AB and ab", "Three: AB, Ab and ab", "Sixteen: every possible pairing"], 0,
+    "The alleles of each gene separate into gametes independently (random assortment), so each gamete gets A or a and B or b. That gives four combinations.", "Each gamete gets one allele of each gene. List the combinations.");
+  Q("asep-record", "4.1.4", "apply", "Which entry belongs in a health and safety record for aseptic technique?",
+    ["A risk, such as spilled culture, and the step that controls it", "The colour and shape of each colony on the plate", "The number of cells counted on each plate each day", "The final growth graph drawn from the results"], 0,
+    "A health and safety record lists risks and the steps that control them, such as disinfecting the bench or sealing used plates.", "A safety record is about hazards and how they are controlled, not results.");
   Q("hm-preg-period", "3.3.2", "apply", "Why does a woman who is pregnant not have a period?",
     ["Progesterone stays high and keeps the uterine lining in place", "Progesterone falls, so the uterine lining stays in place", "FSH rises, so the uterine lining is no longer needed", "Oestrogen stops being made, so no lining builds up"], 0,
     "While progesterone, with oestrogen, stays high, the lining is kept in place, so it is not shed.", "What happens to the lining when progesterone falls?");

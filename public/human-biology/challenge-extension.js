@@ -1340,6 +1340,36 @@ additions.push({
  hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
 });
 additions.push({
+ id:"f171-polypharmacy-meaning",unit:"f171",area:1,section:"1.2.2",type:"single",level:"core",
+ stem:"What does polypharmacy mean?",
+ options:["A person takes several medicines at the same time", "One medicine treats several different diseases", "A medicine is made from several chemicals", "A person takes one medicine several times a day"],
+ correct:0,model:"A person takes several medicines at the same time.",
+ explain:"Polypharmacy means one person taking several medicines at once, often for different conditions.",
+ optionFeedback:["", "One medicine treating several diseases is not polypharmacy. The word is about the number of medicines a person takes.", "How a medicine is made is not what the word describes. It describes the number of medicines taken.", "Taking one medicine several times a day is a dosing pattern, not polypharmacy."],
+ misconception:"Polypharmacy is about how many different medicines a person takes, not how often.",
+ hintCue:"Think poly (many) and pharmacy (medicines)."
+});
+additions.push({
+ id:"f171-polypharmacy-benefit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
+ stem:"A patient has diabetes, high blood pressure and arthritis. Why may taking several medicines be justified?",
+ options:["Each medicine treats a different condition", "Taking more medicines always cures the diseases", "The medicines never affect one another", "It means fewer check-ups are ever needed"],
+ correct:0,model:"Each medicine treats a different condition.",
+ explain:"Several conditions may need several treatments, so taking more than one medicine can be the right choice.",
+ optionFeedback:["", "Medicines can manage conditions, but more medicines do not always cure them.", "Medicines can interact, so this is not a reason to take several.", "Regular reviews are still needed to check that the medicines are working and safe."],
+ misconception:"Several medicines can be justified when each treats a different condition.",
+ hintCue:"Ask what each medicine is for."
+});
+additions.push({
+ id:"f171-polypharmacy-limit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
+ stem:"An older patient takes eight medicines. Which is a limitation of this polypharmacy?",
+ options:["The medicines may interact and cause side effects", "Each medicine works faster when taken with others", "The patient is certain to be cured", "Fewer doctors then need to see the patient"],
+ correct:0,model:"The medicines may interact and cause side effects.",
+ explain:"Taking many medicines increases the chance of interactions and side effects, so the medicines need regular review.",
+ optionFeedback:["", "Taking medicines together does not make each one work faster, and it can change how they act.", "Several medicines do not make a cure certain.", "Taking more medicines usually means more reviews, not fewer."],
+ misconception:"More medicines mean a higher chance of interactions and side effects.",
+ hintCue:"Think about what can happen when different medicines act in the same body."
+});
+additions.push({
  id:"f171-mammogram-pair",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
  stem:"Image 1 is a mammogram with no abnormality. Image 2 is a mammogram from a person with a breast lump, showing a round, dense white patch.\n\nWhat can Image 2 alone tell the doctors?",
  figure:[
