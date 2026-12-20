@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" role="img" aria-labelledby="title desc">
+<title id="title">A cell in the middle of dividing</title>
+<desc id="desc">An oval cell with fine fibres running from a point at each end of the cell towards the middle. Two V-shaped chromosomes lie near each end, each with its pointed end towards the nearer end of the cell. The middle of the cell holds no chromosomes, and the cell has not started to pinch in two.</desc>
+<rect width="440" height="230" rx="12" fill="#f5faf9"/>
+<ellipse cx="220" cy="115" rx="200" ry="85" fill="#e6f3f1" stroke="#23656c" stroke-width="3"/>
+<g fill="none" stroke="#6fa3a8" stroke-width="2" stroke-linecap="round">
+<path d="M34 115L118 78M34 115L118 152M34 115L254 109M406 115L322 78M406 115L322 152M406 115L186 121"/>
+</g>
+<g fill="none" stroke="#98451e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M146 50L118 78L146 100M140 134L118 152L140 170"/>
+<path d="M294 50L322 78L294 100M300 134L322 152L300 170"/>
+</g>
+</svg>

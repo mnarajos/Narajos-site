@@ -231,7 +231,9 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
       assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
       assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
       const writtenSteps = plan.filter(step => step.written);
-      assert.equal(writtenSteps.length, key === "f171/2.2" ? 2 : 1, `${key}: expected written applications`);
+      const expectedWritten = ["f171/2.2", "f175/2.1"].includes(key) ? 2 : 1;
+      assert.equal(writtenSteps.length, expectedWritten, `${key}: expected written applications`);
+      if (key === "f175/2.1") assert(writtenSteps.some(step => step.id === "booking-support-reason"), "Keep the booking follow-up explanation");
       if (key === "f171/2.2") assert(writtenSteps.some(step => step.id === "crohn-care-episode"), "Keep the independent care-episode application");
       assert(plan.at(-1).written, `${key}: the written question is last`);
       assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, `${key}: no question counter`);

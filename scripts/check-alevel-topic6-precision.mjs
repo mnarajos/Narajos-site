@@ -26,7 +26,8 @@ assert.equal(direction.opts[direction.a],'Acetylcholine is released from the pre
 assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on the postsynaptic membrane');
 assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
 
-const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
+// The exam-trap lesson is retired: its questions now sit in the lessons they apply to (speed of conduction, summation).
+const traps=[...speed,...summation], ctx=questions('ctx6','pass6');
 const summationKey=source.slice(source.indexOf('{id:"summation"'),source.indexOf('\n  qs:[',source.indexOf('{id:"summation"')));
 assert.match(summationKey,/if Cl⁻ enters or K⁺ leaves.*can become.*hyperpolarised.*depends on the gradients/is);
 const inhibitionPrompt='In a model inhibitory synapse, opening chloride channels makes the inside more negative. What happens to the postsynaptic membrane?';
@@ -61,11 +62,16 @@ assert.doesNotMatch(cardiacKey,/base \(apex\)/);
 const fibres=questions('fibres','homeo');
 const fibrePrompt='A question asks: “Compare structural adaptations of fast and slow skeletal muscle fibres for supplying ATP.” (2 marks) Which answer would score more marks?';
 const fibreComparison=question(fibres,fibrePrompt);
-assert.equal(fibres.length,10);assert.equal(fibres[8],fibreComparison);
+assert.equal(fibres.length,11);assert.equal(fibres[8],fibreComparison);
 assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
 assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
 assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
 assert.doesNotMatch(fibreComparison.why,/5%|GCSE level/);
+const fibreEnergy=question(fibres,'Which feature is the odd one out?');
+assert.match(fibreEnergy.opts2[fibreEnergy.a2],/relatively large store/);
+assert.match(fibreEnergy.why,/Both fibre types contain phosphocreatine/);
+const fibreGroups=fibres.find(q=>q.t==='sort'&&q.venn);
+assert.equal(fibreGroups.cats[fibreGroups.items.find(([text])=>text==='Store of phosphocreatine')[1]],'Shared');
 
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
@@ -81,6 +87,11 @@ assert.match(speedPairs.decoys[0],/action potentials are regenerated along the w
 const quickSpeed=question(speed,'Why does myelination increase the speed?');
 assert.match(quickSpeed.opts[quickSpeed.a],/action potentials are regenerated at nodes.*local current/i);
 assert.match(quickSpeed.why,/local current spreads beneath myelin/i);
+const propagation=question(speed,'A question asks: “Explain why action potentials travel in one direction along an axon.” (2 marks) Which answer would score more marks?');
+assert.match(propagation.cards[propagation.a],/inactivated.*local current can spread in both directions/i);
+const myelinComparison=question(speed,'Explain why impulses travel faster along a myelinated axon than along a non-myelinated axon of the same diameter.');
+assert.match(myelinComparison.marks.join(' '),/current spreads beneath the myelin and depolarises the next node to threshold/i);
+assert.doesNotMatch(myelinComparison.marks.join(' '),/depolarisation cannot happen/i);
 for(const text of ['In multiple sclerosis, myelin is damaged. A patient’s reflexes are tested. What would you expect?','Same idea, new context: in multiple sclerosis, myelin is damaged. What happens to impulses in the affected neurones?']){
  const q=question(speed,text);assert.equal(q.a,0);assert.match(q.why,/may|can/i);assert.match(q.why,/slow/i);
 }
@@ -116,10 +127,10 @@ const pass=questions('pass6','pass6b'),percentages=pass.filter(q=>q.alt==='p6pct
 assert.equal(percentages.length,2);
 assert.equal(pass[4],percentages[0]);assert.equal(pass[5],percentages[1]);
 assert.equal(percentages[0].a,68.3);assert(Math.abs(41/60*100-percentages[0].a)<.06);
-assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/41 ÷ 60 × 100 = 68\.3%/);
+assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/⟦41\|60⟧ × 100 = 68\.3%/);
 assert.equal(percentages[1].a,75);assert.equal(36/48*100,percentages[1].a);
 assert.match(percentages[1].q,/second hypothetical trial.*36 of 48/i);
-assert.match(percentages[1].why,/36 ÷ 48 × 100 = 75%/);
+assert.match(percentages[1].why,/⟦36\|48⟧ × 100 = 75%/);
 const evaluation=question(pass,'The company says the trial in lines 11–12 proves that the toxin relieves neck pain. Which is the best evaluation?');
 assert.equal(pass[7],evaluation);
 assert.equal(evaluation.a,0);assert.match(evaluation.opts[evaluation.a],/does not report a placebo group/i);
@@ -180,6 +191,18 @@ try {
    await page.goto(`${base}/alevel/#catchup-a6-heartrate`);
    assert.match(await page.locator('main').innerText(),/ventricles contract from the apex upwards/);
    assert.doesNotMatch(await page.locator('main').innerText(),/base \(apex\)/);
+   await seek(page,'speed',propagation.q);
+   const forward=await select(page,propagation.opts[propagation.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,propagation.opts2[propagation.a2]);
+   await page.locator('#act').press('Enter');
+   const propagationFeedback=page.locator('#fb.good');
+   await propagationFeedback.waitFor();
+   assert.match(await propagationFeedback.innerText(),/current can spread both ahead of and behind.*have not recovered/i);
+   await reflows(page);
+   await detourAndReturn(page,forward,await propagationFeedback.innerText(),false);
+   await page.screenshot({path:`/tmp/narajos-a6-propagation-${width}.png`});
    await seek(page,'fibres',fibrePrompt);
    await select(page,fibreComparison.opts[1]);await page.locator('#act').press('Enter');
    await page.locator('#p2').waitFor({state:'visible'});
@@ -199,6 +222,34 @@ try {
    const fibreFeedbackBox=await page.locator('#fb').boundingBox(),continueBox=await page.locator('#act').boundingBox();
    assert(fibreFeedbackBox.y+fibreFeedbackBox.height<=continueBox.y+2,'reviewed fibre feedback can be read above Continue');
    await page.screenshot({path:`/tmp/narajos-a6-fibre-comparison-${width}.png`});
+   await seek(page,'fibres',fibreEnergy.q);
+   await select(page,fibreEnergy.opts[fibreEnergy.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,fibreEnergy.opts2[fibreEnergy.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb.good').filter({hasText:/Both fibre types contain phosphocreatine/}).waitFor();
+
+   await page.goto(`${base}/alevel/#catchup-a6-fibres`);
+   const practicePath='/alevel/independent-practice/muscle-fibre-evidence/';
+   await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
+   await page.waitForURL(base+practicePath);
+   await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
+   assert.equal(await page.locator('main details[open]').count(),0);
+   assert.equal(await page.locator('main details').count(),7);
+   for(let number=1;number<=7;number++){
+    const review=page.getByLabel(`Review answer ${number}`,{exact:true});
+    await review.press('Enter');
+    const answer=review.locator('..');
+    assert(await answer.evaluate(el=>el.open));
+    if(number===1)assert.match(await answer.innerText(),/25%.*60%/s);
+    if(number===5)assert.match(await answer.innerText(),/62%/);
+    await reflows(page);
+    await review.press('Enter');
+   }
+   await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
+   await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
+   await page.waitForURL(`${base}/alevel/#catchup-a6-fibres`);
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.
    await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
@@ -406,7 +457,7 @@ try {
      await variant.locator('#numin').fill(String(q.a));await variant.locator('#act').press('Enter');
      await variant.locator('#fb').waitFor({state:'visible'});
      assert(await variant.locator('#fb [data-learning-feedback="correct"]').count(),`percentage variant ${index+1} is accepted`);
-     assert.match(await variant.locator('#fb').innerText(),index===0?/41 ÷ 60 × 100 = 68\.3%/:/36 ÷ 48 × 100 = 75%/);
+     assert.match(await variant.locator('#fb').innerText(),index===0?/41\s+60\s*× 100 = 68\.3%/:/36\s+48\s*× 100 = 75%/);
      await reflows(variant);
      await variant.screenshot({path:`/tmp/narajos-a6-trial-percent-${index+1}-${width}.png`,fullPage:true});
     }finally{await variant.close();}

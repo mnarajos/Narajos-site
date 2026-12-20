@@ -71,7 +71,8 @@ Stop and record a finding at each failed check. The order puts the most serious 
 ### G. Phone fit
 
 - [ ] Does the whole figure fit at 390px with labels readable?
-- [ ] If it scrolls sideways, does the student still see what they must compare? If not, redraw it.
+- [ ] Does it fit the screen width with no sideways scroll and no enlarge, magnify or view-full-size button? If not, redraw it.
+- [ ] If it shows a tube or vessel, is the inside one continuous fill, open where the structure is open, with a faded change of colour between regions that matter?
 - [ ] Do zoom and reflow keep every label?
 
 ## Priority and decision

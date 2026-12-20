@@ -110,7 +110,7 @@
       ["Which question needs finer internal detail than a light microscope can give?"],
       "Look at the table of image types and compare transmission and scanning electron micrographs."),
     choice("img-claim", "Evaluate", "A student says an electron micrograph is better than a light micrograph for every investigation. Which example is the best counter-example?", 3,
-      [["Seeing the cristae inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
+      [["Seeing the cristae (inner membrane folds) inside a mitochondrion.", "That is a case where electron microscopy is the better choice."],
        ["Seeing the pattern of projections on a cell surface.", "A scanning electron micrograph is the better choice for surface detail."],
        ["Telling apart two structures very close together.", "Finer detail is an advantage of electron microscopy."],
        ["Showing living cells moving across a slide.", ""]],
@@ -203,7 +203,7 @@
       afterTable: () => [...(lesson.comparisonFigures?.[0] || []), ...(lesson.comparisonPhotos?.[1] || []), ...(lesson.comparisonPhotos?.[2] || [])]},
     {type: "set", id: "images", heading: "Choose an image type", reteachInput: "images", qs: images},
     {type: "input", key: "frac", heading: "Cell fractionation", paragraphs: [
-      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The homogenate is filtered to remove larger debris."
+      "To separate cell components, cells are broken open in a cold, buffered isotonic solution. The solution is isotonic so organelles do not gain or lose water by osmosis, buffered to keep the pH stable and cold to slow enzymes that could damage them. The mixture of broken cell parts (the homogenate) is filtered to remove larger debris."
     ], figures: () => lesson.afterComparisonDiagrams?.[0] || []},
     {type: "ask", id: "frac-iso", q: isotonic},
     {type: "input", key: "spin", explanation: "fractionation", heading: "Separating components by centrifugation", paragraphs: [

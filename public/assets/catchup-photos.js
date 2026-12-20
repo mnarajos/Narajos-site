@@ -2,6 +2,49 @@ import { node } from "./catchup-models.js";
 
 // Source titles match the Commons file pages. Each web copy retains the stated licence.
 const photos = {
+  // Photographs by Mr R. Meade, a school science technician, supplied by Dr Narajos on 18 December 2026 with Mr Meade's permission.
+  // Files are in /assets/contributed-photos/. Composites are labelled A, B and C in the corner of each panel.
+  "separating-mixtures-filter-evaporate-crystals": ["", "", "meade", 960, 970,
+    "Three photos labelled A to C. A: a blue liquid is poured from a beaker through filter paper in a funnel above a conical flask. B: a blue solution in a white evaporating dish stands on a wire gauze on a tripod. C: close view of a dish with a clump of deep blue crystals and a paler blue crust around it."],
+  "paper-chromatography-setup-and-result": ["", "", "meade", 960, 401,
+    "Two photos labelled A and B. A: a paper strip hangs in a beaker from a paper clip and a wooden splint, with four dark spots along a pencil line near the bottom. B: the dried strip with four colour trails labelled lime, grey, brown and black, each spread into blue, purple, red, orange or yellow."],
+  "gas-syringe-rate-apparatus": ["", "", "meade", 960, 720,
+    "A conical flask with a bung and a bent tube stands on a tile. The tube leads to a gas syringe held level in a clamp. A measuring cylinder, a large bottle and a digital stop-clock stand in front of a grey bench screen."],
+  "disappearing-cross-clear-and-cloudy": ["", "", "meade", 960, 585,
+    "Two photos labelled A and B. Each shows a small glass dish on a white tile in front of a digital stop-clock. A: a black cross on paper is clearly visible through the clear liquid. B: the liquid looks cloudy and no cross can be seen."],
+  "universal-indicator-ph-tubes": ["", "", "meade", 720, 960,
+    "Three test tubes in a wooden rack, labelled pH 2, pH 7 and pH 10. The liquids are pink-red, yellow and purple. A printed colour chart for an indicator lies below, with a colour for each pH from 1 to 14."],
+  "electrolysis-copper-chloride-solution": ["", "", "meade", 720, 960,
+    "A beaker of blue solution stands on a white tile with two electrodes dipping in. A red lead and a black lead join the electrodes to a red power supply. A bottle behind is labelled copper(II) chloride."],
+  "melting-point-apparatus-panels": ["", "", "meade", 909, 662,
+    "Four photos in a grid. The top two show white crystals on a watch glass on a heat mat. The bottom left shows a melting point apparatus, a blue metal box with a dial and a long thermometer. The bottom right shows a hand holding the thermometer against the open apparatus."],
+  // Second batch from Mr Meade, 19 December 2026 (GCSE Physics required practicals).
+  "specific-heat-capacity-block-and-heater": ["", "", "meade", 960, 960,
+    "Three photos labelled A to C. A: a metal cylinder with two holes in its top stands on a black balance. B: a hand holds a dropper over the smaller hole of the cylinder, which sits in a thick brown insulating wrap. C: the cylinder in its wrap with a rod in the larger hole and a thermometer in the smaller one, with wires leading to a red power supply, a voltmeter, an ammeter and a digital stop-clock."],
+  "spring-extension-apparatus-and-masses": ["", "", "meade", 960, 618,
+    "Two photos labelled A and B. A: a spring hangs from a stand with a wooden splint pointer, beside a tall wooden rule held upright in a base. A small hooked mass stands on the bench. B: close view of the spring with a stack of slotted masses hanging from it, and the red tip of the splint level with a mark on the rule."],
+  "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
+    "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
+  // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
+  // Files are in /assets/own-photos/. Location tags were removed; composites are labelled A, B and C in the corner of each panel.
+  "potato-cylinder-balance": ["", "", "author", 720, 746,
+    "A small rectangular piece of raw potato on the metal pan of a laboratory balance. The display reads 6.70 g."],
+  "leaf-starch-iodine": ["", "", "author", 720, 672,
+    "A leaf on a white tile after the starch test. Iodine has stained some parts of the leaf blue-black, while other parts have stayed yellow-brown."],
+  "asexual-reproduction-plants": ["", "", "author", 960, 960,
+    "Three photos labelled A to C. A: a thick leaf with a row of tiny plantlets along its edge. B: cut stems of basil standing in a jar of water. C: a large ribbed cactus with two smaller side shoots growing from its base."],
+  "echinoderms-and-cnidarian": ["", "", "author", 960, 960,
+    "Three photos labelled A to C. A: a five-armed sea star with dark knobs, on sand under shallow water. B: grey fossil-rich limestone containing ridged stem pieces of crinoids. C: a sea anemone in a rock pool with many soft tentacles."],
+  "conifer-mixed-woodland-light": ["", "", "author", 720, 540,
+    "A woodland edge. On the right, rows of dark conifer trees stand over bare brown ground. On the left, lighter broadleaved trees stand over a thick layer of green ground plants."],
+  "bird-feet-lobed-webbed": ["", "", "author", 960, 564,
+    "Two photos labelled A and B. A: a dark grey coot standing on a metal step, showing long grey toes with flat lobes along each toe. B: a greylag goose standing on concrete, showing pink feet with skin joining the toes."],
+  "sheep-resting-in-shade": ["", "", "author", 960, 720,
+    "A group of shorn ewes and lambs on dry grass beside a wire fence and a thick hedge. Most are lying down in the shade and a few are standing. Sunlight falls on the grass in the foreground. Some lambs have yellow or blue ear tags and blue marks on their backs."],
+  "hooked-fruits-dog-fur": ["", "", "author", 960, 960,
+    "Three photos labelled A to C. A: wood avens plants with round, spiky fruit heads. B: two small green fruits on a palm, each with a long hooked tip. C: several of the same fruits caught in a dog's pale fur."],
+  "bronze-lion-statue": ["", "", "author", 560, 793,
+    "A large bronze statue of a lion outside a stone building. The metal surface is covered in a pale green layer."],
   sandstone: ["Sandstone sample, Vosges.jpg", "Coyau", "by-sa/3.0", 720, 480,
     "A close-up of sandstone with fine grains and visible layers."],
   granite: ["Granite closeup.jpg", "Andrea R Bair", "by-sa/4.0", 288, 288,
@@ -38,7 +81,7 @@ const photos = {
     "Copper wire wound many times around a large iron nail, with both ends of the wire held against a 9 volt battery. A small nail lies on the table beside it."],
   "filter-beds-walthamstow": ["Filter Beds, Walthamstow - geograph.org.uk - 93320.jpg", "John Davies", "by-sa/2.0", 500, 375,
     "Long rectangular filter beds of water stretching into the distance at a water treatment works, with grass banks in front and a city skyline on the horizon."],
-  // The site owner's own photographs: no visible credit. Files are in /assets/clinical-photos/.
+  // Images the site owner generated with Canva AI: no visible credit (diagram standard, generated images). Files are in /assets/clinical-photos/.
   "vaccination-injection": ["", "", "own", 640, 640,
     "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."],
   "oral-polio-vaccine": ["", "", "own", 640, 640,
@@ -68,6 +111,36 @@ const photos = {
   "iron-filings-magnet": ["Bar magnet with iron filings", "MikeRun and Vera Wurmsdobler", "by-sa/4.0", 640, 352,
     "A bar magnet with a green south end and a red north end, labelled S and N, lying in a grey background of fine iron filings that curve from one end round to the other and crowd close together near the ends.",
     {url: "https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg", label: "Bar-magnet-iron-filings max.jpg, Wikimedia Commons"}],
+  "breast-cancer-spheroid-sem": ["Breast cancer cell spheroid, SEM", "Izzat Suffian, David McCarthy and Khuloud T. Al-Jamal", "by/4.0", 640, 516,
+    "Two rounded lumps of cells on a black background, each a tight cluster of cancer cells with a bumpy surface. They are coloured blue and gold, with small red patches and round red bumps scattered over them.",
+    {url: "https://wellcomecollection.org/works/bx4777dc", label: "Breast cancer cell spheroid, SEM, Wellcome Collection"}],
+  "dna-double-helix-model": ["DNA double helix", "Peter Artymiuk", "by/4.0", 640, 495,
+    "A computer model of a short piece of DNA lying sideways on a black background, made of many round balls packed tightly together in white, red, blue and purple. The two strands twist around each other along the length of the model.",
+    {url: "https://wellcomecollection.org/works/xqjw3c8q", label: "DNA double helix, Wellcome Collection"}],
+  "bunsen-burning-paper": ["", "", "author", 800, 450,
+    "A hand holds a purple paper towel in a tall orange-yellow Bunsen burner flame. The paper is catching fire and flames are rising above it. The metal barrel of the burner and its orange gas tube stand on a blue-grey bench."],
+  "bracket-fungus-on-tree-base": ["", "", "author", 720, 960,
+    "The base of a large tree trunk with many brown fungi growing out of the bark in overlapping tiers. Green moss grows around the roots at the bottom."],
+  "sea-lettuce-in-rocky-gully": ["", "", "author", 540, 960,
+    "A narrow gully between wet grey rocks. Bright green, thin, crinkled seaweed called sea lettuce lines the sides of the gully."],
+  "meadow-beside-new-houses": ["", "", "author", 960, 720,
+    "A meadow of tall grasses with pink seed heads and purple thistle-like flowers. Red-brick houses stand beside it, and one is still a timber frame with scaffolding."],
+  "cattle-field-with-hedgerows": ["", "", "author", 960, 720,
+    "Three pale brown and white cattle stand on short grass in the foreground. Behind them, fields rise and fall, separated by hedgerows and lines of trees under a blue evening sky."],
+  "moth-on-pebbledash-wall": ["", "", "author", 720, 960,
+    "A moth with mottled dark brown wings folded over its back rests on a grey pebbledash wall. The wall is made of small stones set in cement, and the moth's colours are close to the wall's."],
+  "stained-cells-light-microscope": ["", "", "author", 528, 742,
+    "Pink-purple stained cells seen through a light microscope against a pale background. One cell has finger-like projections spreading out, and a round, darker nucleus can be seen in each cell. The tip of a dissecting needle points in from the right."],
+  "plant-section-vascular-bundles": ["", "", "author", 720, 960,
+    "A thin slice of plant tissue seen through a light microscope. Three bundles of small cells, each ringed in red and containing large round open vessels, sit in a field of large pale cells."],
+  "xylem-cells-thick-red-walls": ["", "", "author", 720, 960,
+    "Close view through a light microscope of large rounded cells with thick red-stained walls and empty centres, beside smaller blue-green cells. Some of the small cells contain a dark nucleus."],
+  "painkiller-suspension-box": ["", "", "author", 960, 1280,
+    "Back of a red box of Calpol SixPlus sugar free suspension, held in a hand. The label says it contains paracetamol, gives warnings, and states that each 5 ml contains 250 mg of paracetamol. Raised dots of braille run across the box."],
+  "antibiotic-capsules-dispensing-label": ["", "", "author", 1362, 935,
+    "A white box of lymecycline 408 mg hard capsules with two pharmacy labels. One reads 28 lymecycline capsules, one to be taken each day. The other says to space doses evenly through the day and take until the course is finished, unless told to stop. The patient name, dates, pharmacy branch and phone number and the signature are blurred."],
+  "blood-film-neutrophil": ["Blood-neutrophil1.jpg", "Echinaceapallida", "by-sa/4.0", 300, 300,
+    "A stained blood film. A large pale cell in the middle has a purple nucleus split into four lobes. Paler pink red blood cells, with lighter centres, surround it and have no purple nucleus."],
   "phagocytosis-tem": ["TEM of cell performing phagocytosis", "Dr Jeremy Skepper", "by/4.0", 640, 589,
     "A black and white electron micrograph of a large white blood cell. A round, dark cell sits inside a pocket at the lower right of its cytoplasm, where it is being digested.",
     {url: "https://wellcomecollection.org/works/tkvkaupc", label: "TEM of cell performing phagocytosis, Wellcome Collection"}]
@@ -83,14 +156,24 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
   image.loading = "lazy";
   const caption = node("figcaption");
-  if (licence === "own") {
-    caption.append(node("strong", title), node("span", note));
+  if (licence === "own" || licence === "author") {
+    const credit = node("small");
+    const terms = link(licence === "own" ? "Image generated by author" : "Author's own photograph", "/terms/");
+    terms.className = "own-work-credit";
+    credit.append(terms);
+    caption.append(node("strong", title), node("span", note), credit);
+    figure.append(image, caption);
+    return figure;
+  }
+  if (licence === "meade") {
+    const credit = node("small", "Mr R Meade, with permission");
+    caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;
   }
@@ -101,7 +184,7 @@ export function photo(id, title, note, tile = false) {
     licence === "pd" ? "Public domain" :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
-      id === "granite" ? " · converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
+      id === "granite" ? " · converted to WebP" : id === "blood-film-neutrophil" ? " · cropped to one cell, resized and converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   caption.append(node("strong", title), node("span", note), credit);
   figure.append(image, caption);
   return figure;

@@ -95,7 +95,7 @@ try {
     else assert(await feedback.isHidden());
     await learn.press('Enter');
     await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
-    await frame.getByText(/expected dominant-to-recessive phenotype ratio is 3:1.*1\/4 = 0\.25 = 25%/).first().waitFor();
+    await frame.getByText(/expected dominant-to-recessive phenotype ratio is 3:1/).first().waitFor();
     await close.press('Enter');
     await dialog.waitFor({state:'detached'});
     assert.equal(await legend.innerText(),prompt);

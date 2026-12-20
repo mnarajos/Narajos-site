@@ -99,38 +99,351 @@
       model:'X produces more retained signal under these conditions, supporting greater antibody binding to the fixed antigen. Without appropriate calibration the exact antibody concentration is not known, and the result alone does not establish which person is less likely to become ill or transmit infection. Binding characteristics can also influence the signal.',next:null
     }
   };
+  /* Lesson-scoped Challenge sequences (16 December 2026). Each uses only its own
+     lesson, earlier Topic 2 lessons and GCSE knowledge: T lymphocytes has no
+     antibodies, memory cells or ELISA; B lymphocytes has no vaccines; Vaccines may
+     use everything before it. The original four evidence tasks stay with HIV, where
+     ELISA is taught. */
+  const marks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const ciclosporinTable = table('Simulated results one year after a kidney transplant: number of patients out of 100 in each group', ['Group', 'Kidney rejected', 'Serious infection'], [
+    ['No ciclosporin', '48', '10'],
+    ['Ciclosporin', '15', '30']
+  ]);
+  const antibodyTable = table('Simulated antibody concentration in one person / arbitrary units, after a first exposure and a second exposure one year later', ['Day', 'First', 'Second'], [
+    ['0', '0', '2'], ['7', '5', '600'], ['14', '40', '450'], ['21', '20', '300'], ['28', '8', '200']
+  ]);
+  const C = window.ALevelLessonChallenges;
+  const antibodyFig = id => `<p>The graph shows the antibody concentration in the blood of one person after a first exposure to an antigen and after a second exposure one year later. The results are simulated.</p>` + C.graph(id, 'Graph of antibody concentration against days after exposure, for a first and a second exposure to the same antigen. After the first exposure the concentration is 0, 5, 40, 20 and 8 arbitrary units on days 0, 7, 14, 21 and 28. After the second exposure it is 2, 600, 450, 300 and 200.', {x: {label: 'Days after exposure', min: 0, max: 28, step: 7}, y: {label: 'Antibody concentration / arbitrary units', min: 0, max: 600, step: 100}, series: [{name: 'First exposure', points: [[0, 0], [7, 5], [14, 40], [21, 20], [28, 8]], colour: '#3b6fb6', labelAt: [15.5, 78], anchor: 'start'}, {name: 'Second exposure', points: [[0, 2], [7, 600], [14, 450], [21, 300], [28, 200]], colour: '#c8553d', labelAt: [8.4, 585], anchor: 'start'}]}, 'Simulated data.');
+  const measlesTable = table('Simulated measles cases in one country', ['Vaccination coverage', 'Measles cases per year'], [
+    ['60%', '12 000'], ['95%', '300']
+  ]);
+  const cellmedTeaching = '<p>After phagocytosis, a phagocyte presents the pathogen’s antigens on its cell-surface membrane: it is an <b>antigen-presenting cell</b>. A <b>helper T cell</b> with a complementary receptor protein binds to the presented antigen and is stimulated to divide by <b>mitosis</b>, forming many helper T cells with the same receptor.</p><p>Helper T cells stimulate <b>cytotoxic T cells</b>, which kill infected cells; <b>B cells</b>, which divide and become plasma cells that secrete antibodies; and phagocytes. Body cells infected by a virus, and cells from another person, display antigens that T cells can recognise as non-self.</p>';
+  const humoralTeaching = '<p><b>Clonal selection:</b> only the B cell with an antibody on its surface complementary to the antigen is selected. Stimulated by a helper T cell, it divides by mitosis to form a clone of <b>plasma cells</b> and <b>memory cells</b>. Plasma cells secrete antibodies.</p><p>An antibody is a protein of four polypeptide chains, with a <b>variable region</b> forming two antigen-binding sites and a constant region. Antibodies bind antigens to form antigen–antibody complexes and cause <b>agglutination</b>. A pathogen with several antigens selects several clones: a polyclonal response.</p><p>In the <b>secondary response</b>, memory cells divide rapidly into plasma cells, so more antibodies are made, more quickly.</p>';
+  const vaccinesTeaching = '<p>A vaccine contains <b>antigens</b>, for example on dead or weakened pathogens. It stimulates a primary response and the formation of <b>memory cells</b>, so a later infection meets a rapid secondary response. This is <b>active immunity</b>.</p><p><b>Passive immunity</b>: antibodies are given (across the placenta, in breast milk or by injection). Protection is immediate but temporary: no memory cells are made and the antibodies are broken down.</p><p><b>Herd immunity</b>: when most people are immune, transmission falls, indirectly protecting people who are not immune. If a pathogen’s antigens change (antigenic variability), existing memory cells and antibodies may no longer be complementary.</p>';
+
+  const challengeSets = {
+    cellmed: {
+      'cm-infected': {
+        route:'challenge', title:'Which cell is attacked?',
+        intro:'<p>Influenza virus infects epithelial cells lining the airways. An infected cell displays viral antigens on its cell-surface membrane. Uninfected cells nearby do not.</p>',
+        prompt:'Why does a cytotoxic T cell kill an infected epithelial cell but not an uninfected one?', kind:'choice',
+        choices:[['antigen','Only the infected cell displays a viral antigen complementary to the T cell’s receptor'],['noantigen','Uninfected cells have no antigens on their surface'],['engulf','The T cell has engulfed the virus, so it recognises the infected cell'],['antibody','Antibodies on uninfected cells block the T cell']],
+        answer:'antigen', hints:['What does the infected cell display that the uninfected cell does not?'],
+        correct:'The receptor on the cytotoxic T cell is complementary to the viral antigen, which only infected cells display. Uninfected cells still have their own (self) antigens.', retry:'All body cells have antigens on their surface. Which antigen is only on the infected cell?',
+        model:'Only the infected cell displays a viral (non-self) antigen complementary to the T cell’s receptor.', next:'cm-divide'
+      },
+      'cm-divide': {
+        route:'challenge', title:'After binding',
+        intro:'<p>A phagocyte engulfs influenza virus and presents its antigens. A helper T cell with a complementary receptor protein binds to the presented antigen.</p>',
+        prompt:'What happens to this helper T cell next?', kind:'choice',
+        choices:[['mitosis','It divides by mitosis to form many helper T cells with the same receptor'],['bcell','It differentiates into a B cell'],['antibody','It secretes antibodies against the virus'],['engulf','It engulfs the antigen-presenting cell']],
+        answer:'mitosis', hints:['How does one selected cell become many cells with the same receptor?'],
+        correct:'The helper T cell is stimulated to divide by mitosis, forming a clone with the same complementary receptor.', retry:'T cells do not secrete antibodies or become B cells. How does one cell become many identical cells?',
+        model:'It is stimulated to divide by mitosis, forming many helper T cells with the same receptor.', next:'cm-rounds'
+      },
+      'cm-rounds': {
+        route:'challenge', title:'How many divisions?',
+        intro:'<p>Researchers counted helper T cells specific to one influenza antigen in a sample of blood. The results are simulated.</p>'+table('Helper T cells specific to one influenza antigen', ['Day after infection', 'Cells per µL of blood'], [['0', '50'], ['7', '3200']]),
+        prompt:'Assume every cell divided into two at the same rate and no cells died. How many rounds of mitosis took place between day 0 and day 7?', kind:'number', answer:6, tolerance:0,
+        hints:['How many times larger is 3200 than 50? Then: how many doublings give that factor?'],
+        correct:'3200 ÷ 50 = 64, and 2⁶ = 64, so there were 6 rounds of mitosis.', retry:'Work out the factor of increase first, then the power of 2 that gives it.',
+        model:'6: 3200 ÷ 50 = 64 = 2⁶.', next:'cm-explain'
+      },
+      'cm-explain': {
+        route:'challenge', title:'Explain the increase',
+        intro:'<p>The number of helper T cells specific to this influenza antigen rose only after the virus entered the body.</p>',
+        prompt:'Explain why. (3 marks)', kind:'written',
+        hints:['Start with the phagocyte. Then: which helper T cells bind, and what do they do?'],
+        criteria:marks(['A phagocyte engulfs the virus and presents its antigens / becomes an antigen-presenting cell.','Only helper T cells with a receptor complementary to the antigen bind (are selected).','These helper T cells are stimulated to divide by mitosis (forming a clone).']) + '<p>Ignore “T cells make antibodies”.</p>',
+        model:'A phagocyte engulfs the virus and presents its antigens on its surface. Only helper T cells with a receptor complementary to this antigen bind to it. They are stimulated to divide by mitosis, so their number increases.', next:'cm-score'
+      },
+      'cm-score': {
+        route:'challenge', title:'Which answer scores more?',
+        intro:'<p>Two students described the role of helper T cells.</p><p><strong>Answer 1:</strong> “Helper T cells make antibodies that destroy the virus.”</p><p><strong>Answer 2:</strong> “Helper T cells stimulate cytotoxic T cells, which kill infected cells, and stimulate B cells to divide into plasma cells that secrete antibodies.”</p>',
+        prompt:'Which is the best judgement?', kind:'choice',
+        choices:[['two','Answer 2 scores more, because helper T cells do not make antibodies; they stimulate other cells'],['one','Answer 1 scores more, because antibodies are what destroy the virus'],['same','They score the same, because both link T cells to antibodies'],['neither','Neither scores, because only cytotoxic T cells respond to viruses']],
+        answer:'two', hints:['Which cells secrete antibodies?'],
+        correct:'Plasma cells secrete antibodies. Helper T cells stimulate cytotoxic T cells, B cells and phagocytes.', retry:'Check which cell actually secretes antibodies.',
+        model:'Answer 2: helper T cells do not make antibodies; they stimulate cytotoxic T cells, B cells and phagocytes.', next:'cm-transplant'
+      },
+      'cm-transplant': {
+        route:'challenge', title:'A transplanted kidney',
+        intro:'<p>A patient receives a kidney from an unrelated donor. Weeks later, cytotoxic T cells are found attacking cells of the transplanted kidney.</p>',
+        prompt:'Suggest why the patient’s T cells attack the donor kidney. (3 marks)', kind:'written',
+        hints:['What is different about the surface of the donor’s cells? Then follow the cellular response.'],
+        criteria:marks(['The donor’s cells have different proteins / antigens on their surface, recognised as non-self / foreign.','Helper T cells with complementary receptors bind to these (presented) antigens and divide by mitosis.','Helper T cells stimulate cytotoxic T cells, which kill the donor cells.']),
+        model:'The donor’s cells have different proteins (antigens) on their surface, which are recognised as non-self. Helper T cells with complementary receptors bind to these antigens and divide. They stimulate cytotoxic T cells, which kill the donor kidney cells.', next:'cm-rate'
+      },
+      'cm-rate': {
+        route:'challenge', title:'Read the trial',
+        intro:`<p>Ciclosporin is a drug given to transplant patients. It reduces the activation and division of helper T cells. The results below are simulated.</p>${ciclosporinTable}`,
+        prompt:'By how many percentage points did ciclosporin reduce kidney rejection?', unitLabel:'percentage points', kind:'number', answer:33, tolerance:0,
+        hints:['Each group has 100 patients, so each number is already a percentage.'],
+        correct:'48% − 15% = 33 percentage points.', retry:'Subtract the rejection percentage with ciclosporin from the percentage without it.',
+        model:'33 percentage points (48% − 15%).', next:'cm-evaluate'
+      },
+      'cm-evaluate': {
+        route:'challenge', title:'Evaluate the claim',
+        intro:`${ciclosporinTable}<p>A student concludes: “Every transplant patient should be given ciclosporin.”</p>`,
+        prompt:'Use the data and your knowledge of helper T cells to evaluate this conclusion. (4 marks)', kind:'written',
+        hints:['What does ciclosporin reduce? What else do helper T cells do?'],
+        criteria:marks(['For: rejection fell from 48% to 15% / by 33 percentage points.','Explanation: fewer helper T cells divide, so fewer cytotoxic T cells are stimulated to kill donor cells.','Against: serious infections rose from 10% to 30%.','Explanation: fewer helper T cells, so less stimulation of cytotoxic T cells, B cells and phagocytes against pathogens.','Against: simulated data / one trial / no repeats or statistical test.']) + '<p>Any four, including at least one point for and one against.</p>',
+        model:'Ciclosporin reduced rejection from 48% to 15%, because fewer helper T cells divide and stimulate cytotoxic T cells to kill donor cells. But serious infections rose from 10% to 30%, because helper T cells also stimulate cytotoxic T cells, B cells and phagocytes against pathogens. The data are simulated from one trial, so the benefit must be weighed against the infection risk for each patient.', next:null
+      }
+    },
+    humoral: {
+      'hu-variable': {
+        route:'challenge', title:'Different antibodies',
+        intro:'<p>Plasma cells from two different clones secrete antibodies against two different antigens.</p>',
+        prompt:'Which part of the antibody molecule differs between the two types of antibody?', kind:'choice',
+        choices:[['variable','The variable region, which forms the antigen-binding sites'],['constant','The constant region'],['chains','The number of polypeptide chains'],['all','Every part of the molecule']],
+        answer:'variable', hints:['Which part binds the antigen?'],
+        correct:'The variable region forms the antigen-binding sites, whose shape is complementary to one antigen. The constant region is the same.', retry:'Antibodies to different antigens differ where they bind the antigen.',
+        model:'The variable region, which forms the antigen-binding sites.', next:'hu-agglutinate'
+      },
+      'hu-agglutinate': {
+        route:'challenge', title:'Clumping blood cells',
+        intro:'<p>Anti-A antibodies are added to red blood cells that have antigen A on their surface. The red blood cells clump together.</p>',
+        prompt:'How can antibodies join red blood cells together?', kind:'choice',
+        choices:[['two','Each antibody has two antigen-binding sites, so it can bind antigen A on two different cells'],['enzyme','Antibodies hydrolyse the membranes, so the cells fuse'],['constant','The constant region binds the second cell'],['four','Each of the four chains binds a different cell']],
+        answer:'two', hints:['How many antigen-binding sites does one antibody have?'],
+        correct:'With two antigen-binding sites, one antibody can bind two cells. Many antibodies cause agglutination.', retry:'Antibodies are not enzymes. Count the antigen-binding sites.',
+        model:'Each antibody has two antigen-binding sites, so it binds antigen A on two cells: agglutination.', next:'hu-select'
+      },
+      'hu-select': {
+        route:'challenge', title:'Which B cells respond?',
+        intro:'<p>A person has millions of different B cells. A bacterium enters the blood, but only a few B cells are stimulated to divide.</p>',
+        prompt:'Why do only a few B cells respond?', kind:'choice',
+        choices:[['complementary','Only B cells with an antibody on their surface complementary to the bacterium’s antigen are selected'],['first','Only the B cells that touch the bacterium first can respond'],['tcell','The other B cells have been turned into T cells'],['used','Most B cells have already been used up by earlier infections']],
+        answer:'complementary', hints:['What has to match the antigen for a B cell to be selected?'],
+        correct:'This is clonal selection: only B cells with a complementary antibody on their surface are selected and stimulated to divide.', retry:'Think about what each B cell carries on its surface.',
+        model:'Only B cells with a surface antibody complementary to the antigen are selected (clonal selection).', next:'hu-ratio'
+      },
+      'hu-ratio': {
+        route:'challenge', title:'Compare the responses',
+        intro:`<p>A person was exposed to the same antigen twice, one year apart. The table shows the antibody concentration in their blood after each exposure. The results are simulated.</p>${antibodyTable}`,
+        prompt:'How many times greater is the peak antibody concentration after the second exposure than after the first?', kind:'number', answer:15, tolerance:0,
+        hints:['Find the highest value in each column.'],
+        correct:'600 ÷ 40 = 15 times greater, and the peak came at day 7, not day 14.', retry:'Divide the highest value after the second exposure by the highest value after the first.',
+        model:'15: 600 ÷ 40.', next:'hu-score'
+      },
+      'hu-score': {
+        route:'challenge', title:'Which answer scores more?',
+        intro:`${antibodyFig('hu-score-fig')}<p>Two students explained the second response.</p><p><strong>Answer 1:</strong> “The body has a bigger immune response the second time.”</p><p><strong>Answer 2:</strong> “Memory cells divide rapidly into plasma cells, which secrete more antibodies more quickly.”</p>`,
+        prompt:'Which is the best judgement?', kind:'choice',
+        choices:[['two','Answer 2 scores more, because it names memory cells and says how more antibodies are made faster'],['one','Answer 1 scores more, because it describes the whole response'],['same','They score the same, because both say the response is larger'],['neither','Neither scores, because memory cells secrete antibodies directly']],
+        answer:'two', hints:['Does “bigger immune response” say which cells cause it?'],
+        correct:'A “bigger immune response” is not enough; the answer must explain the role of memory cells and plasma cells.', retry:'Look for the answer that names the cells involved.',
+        model:'Answer 2: it explains the role of memory cells and plasma cells; “a bigger immune response” alone does not.', next:'hu-explain'
+      },
+      'hu-explain': {
+        route:'challenge', title:'Explain the second response',
+        intro:antibodyFig('hu-explain-fig'),
+        prompt:'Use the data to describe and explain the differences between the two responses. (3 marks)', kind:'written',
+        hints:['Compare the peak and the time to the peak. Then explain using the cells formed in the first response.'],
+        criteria:marks(['Second response: higher peak (600 vs 40) / 15 times higher, and faster (peak at day 7 vs day 14).','Memory cells were formed during the first response.','Memory cells divide rapidly into plasma cells, which secrete antibodies.']) + '<p>Ignore “bigger immune response” without the cells.</p>',
+        model:'The second response reached a peak 15 times higher (600 vs 40) and a week sooner (day 7 vs day 14). Memory cells formed in the first response divide rapidly into plasma cells, which secrete more antibodies more quickly.', next:'hu-polyclonal'
+      },
+      'hu-polyclonal': {
+        route:'challenge', title:'Several antibodies',
+        intro:'<p>A bacterium has three different antigens on its surface. A person who has recovered from infection has three different antibodies against it in their blood.</p>',
+        prompt:'Explain why. (3 marks)', kind:'written',
+        hints:['How many B cells are selected, and what does each clone secrete?'],
+        criteria:marks(['Each antigen is complementary to the antibody of a different B cell.','Three different B cells are selected and divide by mitosis to form three clones.','The plasma cells of each clone secrete one type of antibody (a polyclonal response).']),
+        model:'Each antigen is complementary to a different B cell’s surface antibody, so three different B cells are selected. Each divides by mitosis to form a clone, and the plasma cells of each clone secrete one type of antibody, giving three different antibodies.', next:'hu-evaluate'
+      },
+      'hu-evaluate': {
+        route:'challenge', title:'Evaluate the explanation',
+        intro:`${antibodyFig('hu-evaluate-fig')}<p>A student says: “The second response is faster because antibodies from the first exposure were still in the blood.”</p>`,
+        prompt:'Use the data to evaluate this explanation. (3 marks)', kind:'written',
+        hints:['Look at the concentration on day 0 of the second exposure. Where did the 600 units come from?'],
+        criteria:marks(['Against: at day 0 of the second exposure the concentration was close to zero, so few antibodies remained.','Against: the concentration rose to 600, so most antibodies were newly made.','The faster response is explained by memory cells dividing rapidly into plasma cells.','Limitation: simulated results from one person.']) + '<p>Any three.</p>',
+        model:'The data do not support this. At day 0 of the second exposure the concentration was close to zero, but it rose to 600, so most antibodies were newly made. The faster response is better explained by memory cells dividing rapidly into plasma cells. These are simulated results from one person.', next:null
+      }
+    },
+    vaccines: {
+      'va-antigen': {
+        route:'challenge', title:'What does the vaccine contain?',
+        intro:'<p>The measles vaccine contains weakened measles virus.</p>',
+        prompt:'What in the vaccine stimulates the immune response?', kind:'choice',
+        choices:[['antigen','Antigens on the surface of the weakened virus'],['antibody','Antibodies against measles'],['memory','Memory cells for measles'],['enzyme','Enzymes that destroy measles virus']],
+        answer:'antigen', hints:['What does the immune system recognise on a pathogen?'],
+        correct:'The vaccine contains measles antigens. They stimulate a primary response and the formation of memory cells.', retry:'The vaccine does not contain cells or antibodies. What on the virus does the immune system recognise?',
+        model:'Antigens on the weakened virus.', next:'va-passive'
+      },
+      'va-passive': {
+        route:'challenge', title:'An injection of antibodies',
+        intro:'<p>A person bitten by a venomous snake is given antivenom. Antivenom contains antibodies against the venom, made in another animal.</p>',
+        prompt:'Which type of immunity does antivenom give, and why does it act quickly?', kind:'choice',
+        choices:[['passive','Passive: antibodies are given, so no primary response is needed'],['active','Active: the person makes their own antibodies quickly'],['passivememory','Passive: memory cells in the antivenom respond rapidly'],['activeantigen','Active: the venom is an antigen, so it is like a vaccine']],
+        answer:'passive', hints:['Who made the antibodies?'],
+        correct:'The antibodies are given, not made by the person: passive immunity. They can bind the venom straight away.', retry:'Antivenom contains antibodies made by another animal.',
+        model:'Passive immunity: antibodies are given, so they act without a primary response.', next:'va-temporary'
+      },
+      'va-temporary': {
+        route:'challenge', title:'A year later',
+        intro:'<p>The same person is bitten by the same species of snake one year later.</p>',
+        prompt:'Explain why the antivenom given last year does not protect them now. (2 marks)', kind:'written',
+        hints:['Were memory cells made? What happens to the injected antibodies?'],
+        criteria:marks(['No memory cells were made (the person did not make the antibodies).','The injected antibodies were broken down / not replaced.']),
+        model:'Antivenom gives passive immunity, so no memory cells were made. The injected antibodies were broken down and not replaced, so none remain a year later.', next:'va-flu'
+      },
+      'va-flu': {
+        route:'challenge', title:'Once or every year?',
+        intro:'<p>One dose schedule of the measles vaccine protects for many years. A new influenza vaccine is offered every year.</p>',
+        prompt:'Suggest why. (3 marks)', kind:'written',
+        hints:['Do the antigens of the two viruses stay the same?'],
+        criteria:marks(['Influenza antigens change (antigenic variability) / new strains have different antigens.','Memory cells / antibodies from earlier vaccination are not complementary to the new antigens (so a new primary response is needed).','Measles antigens do not change, so memory cells remain complementary.']),
+        model:'Influenza antigens change from year to year, so memory cells and antibodies from last year’s vaccine are not complementary to the new antigens. Measles antigens do not change, so memory cells from the vaccine stay complementary.', next:'va-herdcalc'
+      },
+      'va-herdcalc': {
+        route:'challenge', title:'Calculate the fall',
+        intro:`<p>The table shows measles cases in one country at two levels of vaccination coverage. The results are simulated.</p>${measlesTable}`,
+        prompt:'Calculate the percentage decrease in measles cases.', unitLabel:'%', kind:'number', answer:97.5, tolerance:0.05,
+        hints:['(12 000 − 300) ÷ 12 000 × 100.'],
+        correct:'(12 000 − 300) ÷ 12 000 × 100 = 97.5%.', retry:'Find the decrease, divide by the original number of cases, then multiply by 100.',
+        model:'97.5%.', next:'va-herd'
+      },
+      'va-herd': {
+        route:'challenge', title:'Protecting the unvaccinated',
+        intro:`${measlesTable}<p>Babies are too young to receive the measles vaccine. At 95% coverage, far fewer babies catch measles.</p>`,
+        prompt:'Explain why. (2 marks)', kind:'written',
+        hints:['What happens to the spread of measles when most people are immune?'],
+        criteria:marks(['Most people are immune, so fewer people are infected / carry the virus.','So transmission falls and babies are less likely to come into contact with the virus (herd immunity).']),
+        model:'With 95% coverage most people are immune, so fewer people are infected and pass the virus on. Babies are therefore less likely to meet the virus: herd immunity.', next:'va-evaluate'
+      },
+      'va-evaluate': {
+        route:'challenge', title:'Evaluate the proposal',
+        intro:`${measlesTable}<p>A student argues: “Measles vaccination should be compulsory, because raising coverage to 95% cut cases by 97.5%.”</p>`,
+        prompt:'Evaluate this argument. (4 marks)', kind:'written',
+        hints:['What do the data support? What else could explain them? What ethical issues does compulsion raise?'],
+        criteria:marks(['For: cases fell by 97.5% as coverage rose.','For: high coverage gives herd immunity, protecting people who cannot be vaccinated, such as babies.','Against: the data show a correlation; other factors may also have changed.','Against: ethical issues: individual choice / rare side effects / people who cannot be vaccinated safely.','Against: simulated data from one country.']) + '<p>Any four, including at least one point for and one against.</p>',
+        model:'Cases fell by 97.5% as coverage rose, and high coverage gives herd immunity that protects babies who cannot be vaccinated. But the data show a correlation from one (simulated) country, so other factors may have contributed. Compulsion also raises ethical issues: it removes individual choice, and some people may have side effects or cannot safely be vaccinated.', next:null
+      }
+    }
+  };
+
+  /* Lesson-scoped Learn routes (17 December 2026): each lesson's Learn uses only that lesson and earlier ones. */
+  const lmarks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  Object.assign(tasks, {
+    'learn-cyto': {
+      route:'learn', title:'What helper T cells stimulate',
+      intro:'<p>An activated helper T cell divides by mitosis. Its clone stimulates other cells:</p><ul><li><strong>cytotoxic T cells</strong>, which kill body cells infected with a virus;</li><li><strong>B cells</strong>, which divide and form plasma cells that secrete antibodies;</li><li><strong>phagocytes</strong>, which engulf pathogens.</li></ul><p><strong>Worked example:</strong> a virus is inside a body cell, where antibodies cannot reach it. The infected cell presents viral antigen on its surface, so cytotoxic T cells with a complementary receptor can bind to it and kill the cell.</p>',
+      prompt:'Which cell kills a body cell that is infected with a virus?', kind:'choice',
+      choices:[['cyto','A cytotoxic T cell'],['plasma','A plasma cell'],['helper','A helper T cell'],['memory','A memory B cell']], answer:'cyto',
+      hints:['Which T cell kills, rather than stimulating other cells?'],
+      correct:'Cytotoxic T cells kill infected body cells. Helper T cells stimulate them; plasma cells secrete antibodies.',
+      retry:'Helper T cells stimulate other cells; they do not kill infected cells themselves.',
+      model:'A cytotoxic T cell.'
+    },
+    'learn-cm-apply': {
+      route:'learn', title:'Your turn: describe the response',
+      intro:'<p>A bacterium is engulfed by a phagocyte.</p>',
+      prompt:'Describe how this leads to the activation of cytotoxic T cells. (3 marks)', kind:'written',
+      hints:['Start with what the phagocyte does with the bacterium’s antigens.'],
+      criteria:lmarks(['The phagocyte presents the antigen on its surface (antigen-presenting cell).','A helper T cell with a complementary receptor binds to the antigen.','The helper T cell is stimulated to divide by mitosis and stimulates cytotoxic T cells.']),
+      model:'The phagocyte presents the bacterium’s antigen on its cell-surface membrane. A helper T cell with a complementary receptor binds to it and is stimulated to divide by mitosis. The helper T cells then stimulate cytotoxic T cells.'
+    },
+    'learn-antibody': {
+      route:'learn', title:'Antibody structure',
+      intro:`<p>An antibody is a protein made of four polypeptide chains. Each has a <strong>constant region</strong> and a <strong>variable region</strong>. The variable region forms the <strong>antigen-binding site</strong>, which has a shape complementary to one antigen.</p><p><strong>Worked example:</strong> each antibody has two binding sites, so one antibody can bind two bacteria. Many antibodies link many bacteria together: <strong>agglutination</strong>. The clumps are easier for phagocytes to engulf.</p>`,
+      prompt:'Why do antibodies made against one antigen not bind to a different antigen?', kind:'choice',
+      choices:[['variable','Their variable region has a binding site complementary only to the first antigen'],['constant','Their constant region is different for every antigen'],['chains','They have only two polypeptide chains'],['kill','They kill the first pathogen before meeting the second']], answer:'variable',
+      hints:['Which region forms the antigen-binding site?'],
+      correct:'The antigen-binding site is in the variable region; its shape is complementary to one particular antigen.',
+      retry:'The constant region is the same in many antibodies.',
+      model:'The variable region’s binding site is complementary only to its own antigen.'
+    },
+    'learn-vaccine': {
+      route:'learn', title:'How a vaccine works',
+      intro:'<p>A vaccine contains antigens, for example from dead or weakened pathogens.</p><p><strong>Worked example:</strong> a child receives a vaccine containing antigens from the measles virus. B cells with complementary antibodies are selected and form plasma cells and <strong>memory cells</strong>: a primary response. Years later, the child meets the measles virus. Memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts, and the child is unlikely to become ill.</p>',
+      prompt:'Why does the vaccinated child not become ill when they later meet the measles virus?', kind:'choice',
+      choices:[['memory','Memory cells produce a rapid secondary response before the virus causes symptoms'],['antibodies','Antibodies from the vaccine stay in the blood for life'],['dead','The vaccine kills every measles virus in the environment'],['passive','The vaccine gives passive immunity']], answer:'memory',
+      hints:['What was made during the response to the vaccine that lasts?'],
+      correct:'The vaccine causes memory cells to form. On later exposure, they produce a rapid, large secondary response.',
+      retry:'Antibodies made after vaccination are broken down over time; what lasts?',
+      model:'Memory cells give a rapid secondary response.'
+    },
+    'learn-passive': {
+      route:'learn', title:'Active or passive?',
+      intro:'<p><strong>Active immunity:</strong> the person makes their own antibodies, after infection or vaccination. Memory cells form, so it can last a long time.</p><p><strong>Passive immunity:</strong> antibodies are given, for example across the placenta, in breast milk or by injection. Protection is immediate but temporary: the antibodies are broken down and no memory cells form.</p>',
+      prompt:'A newborn baby receives antibodies in breast milk. Which statement is correct?', kind:'choice',
+      choices:[['passive','This is passive immunity; it is short-lived because no memory cells are made'],['active','This is active immunity; it lasts for life'],['vaccine','This is the same as being vaccinated'],['memory','The baby’s memory cells make these antibodies']], answer:'passive',
+      hints:['Did the baby make the antibodies?'],
+      correct:'The antibodies were made by the mother, so this is passive immunity. No memory cells form, so protection fades.',
+      retry:'Active immunity needs the person to make their own antibodies.',
+      model:'Passive immunity: short-lived, with no memory cells.'
+    },
+    'learn-herd': {
+      route:'learn', title:'Your turn: herd immunity',
+      intro:'<p>Some babies are too young to be vaccinated against measles. In a town, 95% of the other people are vaccinated.</p>',
+      prompt:'Explain how vaccinating most people in the town helps protect the unvaccinated babies. (2 marks)', kind:'written',
+      hints:['Think about how the virus spreads from person to person.'],
+      criteria:lmarks(['Most people are immune, so few people can catch and pass on the virus / transmission is reduced.','So the unvaccinated babies are less likely to come into contact with an infected person (herd immunity).']),
+      model:'Because most people are immune, few people can become infected and spread the virus, so transmission falls. The babies are therefore less likely to meet an infected person: this is herd immunity.'
+    },
+    'learn-hiv': {
+      route:'learn', title:'How HIV replicates',
+      intro:'<p>HIV has attachment proteins, a lipid envelope, a capsid, RNA and the enzyme reverse transcriptase.</p><p><strong>Worked example:</strong> HIV’s attachment proteins bind to a receptor on a helper T cell. Inside the cell, reverse transcriptase makes DNA from the viral RNA. This DNA is inserted into the helper T cell’s DNA, and the cell then makes new viral proteins and RNA.</p>',
+      prompt:'What does reverse transcriptase do?', kind:'choice',
+      choices:[['rna','Makes DNA from the viral RNA'],['attach','Binds HIV to the helper T cell'],['protein','Makes viral proteins from amino acids'],['wall','Breaks down the bacterial cell wall']], answer:'rna',
+      hints:['“Reverse” transcription goes the opposite way to transcription.'],
+      correct:'Reverse transcriptase uses viral RNA as a template to make DNA, which is then inserted into the host cell’s DNA.',
+      retry:'Attachment is done by the attachment proteins.',
+      model:'It makes DNA from viral RNA.'
+    }
+  });
+  const challengeOrder = {cellmed:Object.keys(challengeSets.cellmed), humoral:Object.keys(challengeSets.humoral), vaccines:Object.keys(challengeSets.vaccines)};
+  const hivTeaching = '<p>HIV’s attachment proteins bind to a receptor on a helper T cell. Reverse transcriptase makes DNA from the viral RNA; the DNA is inserted into the host cell’s DNA. Antibiotics do not affect viruses, which have no murein cell wall or ribosomes of their own.</p>';
+  const conceptTeaching = {cellmed:cellmedTeaching, humoral:humoralTeaching, vaccines:vaccinesTeaching};
+  const conceptLearn = {cellmed:'learn-recognition', humoral:'learn-clone', vaccines:'learn-vaccine'};
+  const learnOrder = {cellmed:['learn-recognition','learn-cyto','learn-cm-apply'], humoral:['learn-clone','learn-antibody','learn-memory'], vaccines:['learn-vaccine','learn-passive','learn-herd'], hiv:['learn-hiv','learn-elisa','learn-transfer']};
+
   const previousTask = {
     'learn-clone':'learn-recognition','learn-memory':'learn-clone','learn-elisa':'learn-memory','learn-transfer':'learn-elisa',
     'challenge-control':'challenge-change','challenge-vaccines':'challenge-control','challenge-signal':'challenge-vaccines'
   };
+  for (const ids of Object.values(challengeOrder)) ids.forEach((id, i) => { if (i) previousTask[id] = ids[i - 1]; });
   const modeMatches = {
     'learn-recognition':{challenge:'challenge-change'},'learn-clone':{challenge:'challenge-change'},
-    'learn-memory':{challenge:'challenge-vaccines'},'learn-elisa':{challenge:'challenge-control'},'learn-transfer':{challenge:'challenge-signal'},
-    'challenge-change':{learn:'learn-clone'},'challenge-control':{learn:'learn-elisa'},
-    'challenge-vaccines':{learn:'learn-memory'},'challenge-signal':{learn:'learn-elisa'}
+    'learn-memory':{challenge:'hu-variable'},'learn-elisa':{challenge:'challenge-control'},'learn-transfer':{challenge:'challenge-signal'},
+    'challenge-change':{learn:'learn-hiv'},'challenge-control':{learn:'learn-elisa'},
+    'challenge-vaccines':{learn:'learn-transfer'},'challenge-signal':{learn:'learn-elisa'}
   };
+  for (const [concept, ids] of Object.entries(challengeOrder)) ids.forEach(id => { modeMatches[id] = {learn:conceptLearn[concept]}; });
+  for (const [concept, ids] of Object.entries(learnOrder)) ids.forEach(id => { if (concept !== 'hiv') modeMatches[id] = {challenge:challengeOrder[concept][0]}; });
   const entry = {
-    cellmed:{learn:'learn-recognition',challenge:'challenge-change'},
-    humoral:{learn:'learn-recognition',challenge:'challenge-change'},
-    vaccines:{learn:'learn-memory',challenge:'challenge-change'},
-    hiv:{learn:'learn-elisa',challenge:'challenge-control'}
+    cellmed:{learn:'learn-recognition',challenge:'cm-infected'},
+    humoral:{learn:'learn-clone',challenge:'hu-variable'},
+    vaccines:{learn:'learn-vaccine',challenge:'va-antigen'},
+    hiv:{learn:'learn-hiv',challenge:'challenge-control'}
   };
+  const learnTasks = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'learn'));
+  const hivChallenge = Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.route === 'challenge'));
+  const conceptTasks = concept => {
+    const own = {};
+    learnOrder[concept].forEach((id, i) => { own[id] = {...learnTasks[id], next:learnOrder[concept][i + 1] || null}; });
+    return {...own, ...(challengeSets[concept] || hivChallenge)};
+  };
+  const conceptPrevious = concept => { const prev = {...previousTask}; learnOrder[concept].forEach((id, i) => { delete prev[id]; if (i) prev[id] = learnOrder[concept][i - 1]; }); return prev; };
   const pilots = {};
   for (const concept of Object.keys(entry)) {
+    const own = challengeSets[concept];
     pilots[concept] = window.NarajosLearningPilot.create({
       practicalId:`immunity-${concept}`,pageHeadingId:'immunity-heading',topicHref:'#topic-a2',showTopicLink:false,
-      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks,previousTask,modeMatches,singleReteach:true,
-      routeInfo:{learn:{title:'Learn',description:'Follow a specific response and interpret antibody evidence.',first:'learn-recognition'},challenge:{title:'Challenge',description:'Apply the mechanisms to unfamiliar evidence.',first:'challenge-change'}},
-      targetedTeaching:(_route,id) => id.includes('elisa') || id.includes('control') || id.includes('signal') ? elisa+evidence : id.includes('memory') || id.includes('vaccines') || id.includes('transfer') ? memory+evidence : roles+memory,
-      reteachTarget:(id) => id.includes('elisa') || id.includes('control') || id.includes('signal') ? 'learn-elisa' : id.includes('memory') || id.includes('vaccines') || id.includes('transfer') ? 'learn-memory' : 'learn-clone'
+      storagePrefix:'narajos.alevel.immunity-evidence.v1.',tasks:conceptTasks(concept),previousTask:conceptPrevious(concept),modeMatches,singleReteach:true,
+      routeInfo:{learn:{title:'Learn',description:'Worked examples for this lesson, then your turn.',first:entry[concept].learn},challenge:{title:'Challenge',description:own ? 'Apply this lesson to unfamiliar contexts and data.' : 'Apply the mechanisms to unfamiliar evidence.',first:entry[concept].challenge}},
+      targetedTeaching:(_route,id) => own && own[id] ? conceptTeaching[concept] : concept==='hiv' ? (id==='learn-hiv'||id==='challenge-change' ? hivTeaching : elisa+evidence) : concept==='vaccines' ? vaccinesTeaching : concept==='cellmed' ? cellmedTeaching : roles+memory,
+      reteachTarget:(id) => own && own[id] ? conceptLearn[concept] : concept==='hiv' ? (id.includes('elisa') || id.includes('control') || id.includes('signal') ? 'learn-elisa' : 'learn-hiv') : learnOrder[concept][0]
     });
   }
   window.ALevelImmunityLearning = {
-    tasks,
+    tasks, challengeSets,
     mount(host, options = {}) {
       const concept = Object.hasOwn(pilots,options.concept) ? options.concept : 'humoral';
       const route = options.route === 'challenge' ? 'challenge' : 'learn';
-      const id = tasks[options.task]?.route === route ? options.task : entry[concept][route];
+      const own = conceptTasks(concept);
+      const id = own[options.task]?.route === route ? options.task : entry[concept][route];
       host.classList.add('immunity-pilot');
       const unmount = pilots[concept].mount(host,{...options,route,task:id});
       const revise = document.createElement('a'); revise.href=`#lesson-a2-${concept}`; revise.textContent='Revise';

@@ -24,7 +24,7 @@
     'A simplified vertical pathway shows light from a source passing through a specimen on a slide supported by a stage, then through the objective and eyepiece. Focus controls change the relative distance between slide and objective.',
     'Follow the arrows from the light source to the specimen, objective and eyepiece. The separated stage sections leave an opening for light. This is a pathway model, not an outline of a whole microscope.');
   const prep = figure('f170-fractionation-prep',370,
-    'Cells are broken open in a cold buffered isotonic solution. A filter holds larger debris while the filtered homogenate passes through for centrifugation.',
+    'Cells are broken open in a cold buffered isotonic solution. A filter holds larger debris while the filtered homogenate (mixture of broken cell parts) passes through for centrifugation.',
     'Follow the components from broken cells through the filter. The cold, buffered isotonic solution helps preserve suitable conditions for cell components.');
   const spins = figure('f170-fractionation-spins',440,
     'The first lower-speed spin leaves most nuclei in a pellet and many mitochondria and smaller particles in the supernatant. Only the supernatant is transferred. A faster second spin leaves many mitochondria in a pellet and many smaller particles in the new supernatant.',

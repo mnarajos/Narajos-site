@@ -7,9 +7,10 @@
 .practice-card table{border-collapse:collapse;max-width:100%;margin:.7rem 0;font-variant-numeric:tabular-nums}
 .practice-card th,.practice-card td{border:1px solid #a9b9b2;padding:.35rem .6rem;text-align:left}
 .practice-card table caption{text-align:left;font-weight:700;margin-bottom:.3rem}
-.practice-card .model{background:#f0f7f4;border-left:4px solid #367b70;padding:.6rem .9rem}
+/* Model writing uses the site-wide model answer colours (docs/visual-conventions.md). */
+.practice-card .model{background:#efe6fa;border:1px solid #b79ad8;border-radius:var(--skin-radius-option,.5rem);color:#1b1b1f;padding:.6rem .9rem}
 .practice-card label{display:block;font-weight:650;margin:.75rem 0 .22rem}
-.practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:var(--narajos-control-radius,.55rem);padding:.6rem;font:inherit;resize:vertical}
+.practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:6px;padding:.6rem;font:inherit;resize:vertical}
 .practice-card :is(a,summary,textarea):focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .practice-card a{font-weight:650;text-underline-offset:3px}
 
@@ -118,7 +119,7 @@
 .ks3-diagram-box strong{display:block}
 .ks3-flow .ks3-diagram-box{flex:1 1 6rem}
 .ks3-flow-arrow,.ks3-force{font-weight:700;color:#20564f}
-@media (max-width:38rem){
+@media (max-width:54rem){
   .ks3-food-flow .ks3-flow{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
   .ks3-food-flow .ks3-diagram-box{flex:none}
   .ks3-food-flow .ks3-flow-arrow{align-self:center;line-height:1;transform:rotate(90deg)}
@@ -297,7 +298,7 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
  border-radius:.55rem;padding:.45rem .8rem .65rem;margin:.65rem 0
 }
 .writing-card .writing-step>summary[data-writing-cue="model"]{color:#234e72;--writing-cue-color:#3f6f95}
-.writing-card .writing-step:has(>summary[data-writing-cue="model"]) :is(.writing-example-plan>div,.model){background:#f8fbfe}
+.writing-card .writing-step:has(>summary[data-writing-cue="model"]) .writing-example-plan>div{background:#f8fbfe}
 .writing-sentence-model,.writing-outline-review .writing-report details:has(>summary){
  background:#eff6fc;border-inline-start:4px solid #3f6f95;padding-inline:.65rem;border-radius:.35rem
 }
@@ -432,6 +433,21 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .writing-card .writing-help p,.writing-card .writing-model p,.writing-order-feedback{font-size:1rem;line-height:1.55}
 
 .practice-page :is(textarea,input,select){scroll-margin-block:5rem 1rem}
+/* A-level Independent Practice: mark-scheme style points to tick, then the model answer. */
+.model-points-check{margin:.8rem 0;padding:0;border:0;min-width:0}
+.model-points-check legend{padding:0;font-weight:700}
+.model-points-check .model-points-guide{margin:.2rem 0 .5rem;font-size:.94rem;color:#4f5f67}
+.model-points-group{margin:.9rem 0 .3rem;font-weight:700}
+div.model-points ul{margin:.2rem 0 .6rem}
+.model-points-check label{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.35rem 0;padding:.5rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.5rem);background:#fff;font-weight:400;cursor:pointer}
+.model-points-check input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
+.model-points-check label small,div.model-points li small{display:block;margin-top:.15rem;font-size:.9rem;color:#4f5f67}
+.model-points-check label:has(input:checked){border-color:#175e59;background:#ebf5f4}
+.model-points-check label:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
+.model-points-check .model-points-result:empty{display:none}
+.model-points-check .model-points-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
+:is(.model-points-check,div.model-points) u{text-decoration-thickness:2px;text-underline-offset:3px}
+/* The model answer is purple so it reads as the worked answer, apart from the question and the marking. */
 
 .paragraph-board{grid-template-columns:minmax(0,1fr)}
 .paragraph-bank{display:block}
@@ -529,10 +545,12 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .ks3-big-review legend{padding:0;font-weight:700;font-size:1.05rem}
 .ks3-big-review legend:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .practice-card .ks3-big-point{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.45rem 0;padding:.6rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.55rem);background:#fff;font-weight:400;cursor:pointer}
-.practice-card .ks3-big-review textarea{border-radius:var(--skin-radius-option,.55rem)}
+.practice-card .ks3-big-review textarea{border-radius:6px}
 .ks3-big-point input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
 .ks3-big-point:has(input:checked){border-color:#175e59;background:#ebf5f4}
 .ks3-big-point:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}
 .ks3-big-message:empty,.ks3-big-result:empty{display:none}
 .ks3-big-message{margin:.4rem 0 0;font-weight:650}
 .ks3-big-result{margin:.6rem 0 0;padding:.5rem .65rem;background:#ebf5f4;border-inline-start:3px solid #41857d}
+/* The same points inside a "Compare your answer" reveal ("Try it yourself"). */
+fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}

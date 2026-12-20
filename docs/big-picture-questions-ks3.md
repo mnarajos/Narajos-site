@@ -135,13 +135,39 @@ Now: "Can one metal take another metal's place in a solution?" Fails comprehensi
 
 For each chosen question: change the lesson heading, add a closing step that asks the student to answer it (with a model answer for the teacher to approve), and make any small lesson change noted above. Every new line of teaching text is a draft for teacher review.
 
-## Pilot: point-by-point self-review at the plenary (16 December 2026)
+## Point-by-point self-review at the plenary (16 December 2026)
 
-Status: pilot, requested by the site owner on 16 December 2026 ("pilot it first"). It applies to Forces and Types of reaction only and is not a rule for other lessons until the owner has reviewed it.
+Status: decided by the site owner on 16 December 2026 for KS3, after a two-lesson pilot ("Yes roll out to others"). It is not yet a rule for other courses, and `docs/big-picture-question-standard.md` is unchanged.
 
-In these two lessons "Back to the big question" asks the pupil to write an answer, then shows the model answer as separate points with a tick box each, followed by the full model answer and "Finish self-review". The site reports only how many points the pupil ticked; it does not mark the answer. The answer and ticks are kept in the browser. The other KS3 lessons keep the single "Compare your answer" model.
+In all 22 engine lessons and the three hand-built pages (cells, gas pressure, adaptation), "Back to the big question" asks the pupil to write an answer, then shows the model answer as separate points with a tick box each, followed by the full model answer and "Finish self-review". The site reports only how many points the pupil ticked; it does not mark the answer. The answer and ticks are kept in the browser. The points live in `public/assets/ks3-lessons.js` (`bigPicturePoints`, `handBuiltBigQuestions`); each is one claim the lesson teaches. The owner reviewed all 25 sets.
 
-Draft points for the owner to check:
+During that review the owner reworded four questions. These supersede the wordings in the tables above:
 
-- **Forces** ("If gravity is pulling you down, why aren't you moving downwards?"): (1) The chair or floor pushes up on you. This push is the reaction force. (2) The push up is the same size as the pull of gravity down. (3) The forces are balanced, so the resultant force is zero and your movement does not change.
-- **Types of reaction** ("When steel rusts, does it get heavier or lighter?"): (1) The steel gets heavier. (2) Iron in the steel joins with oxygen from the air to make rust. (3) The extra mass comes from the oxygen. Mass is conserved.
+| Lesson | Question from 16 December 2026 |
+| --- | --- |
+| The Body | How does oxygen from one breath reach all the cells in your body? |
+| Energy transfers | Why do lamps warm up when they light up? |
+| Space | If the Sun is always shining, where does it go at night time? |
+| Separating Techniques | How can a filter stop sand but let salt through? |
+
+The Space question invites the idea that the Sun moves, so its model answer opens "The Sun stays where it is." It does not say Earth stays in the same position, because the lesson also teaches Earth's orbit. The Body lesson's text now says the blood carries oxygen "to cells all around the body, such as muscle cells", so the lesson answers the reworded question.
+
+### Extension to written tasks in Learn lessons (16 December 2026)
+
+The owner asked for the same point-by-point self-review wherever a student writes an answer that the site does not mark. First step: the four written "Try it yourself" tasks in the shared Learn lesson component (`public/assets/school-catchup-transfer.js`: cell structures, quadrat evidence, electrode evidence, spring evidence). After "Show model answer" the student now ticks the model points their answer made; the model explanation, optional revision and "Finish self-review" are unchanged. The KS3 "Try it yourself" tasks and A-level written answers follow separately.
+
+### A-level pilot (17 December 2026)
+
+Status: pilot, requested by the owner on 17 December 2026 ("you should pilot on the A-level written answers"). One page only: the blood glucose Independent Practice page (`/alevel/independent-practice/glucose-evidence/`). Each of its nine "Review answer" reveals now lists the model answer as points to tick, above the unchanged model answer; `public/alevel/independent-practice/model-points.js` turns the list into tick boxes and reports the count. Wording follows the AQA specification (3.6.4.2: adenylate cyclase, cyclic AMP, protein kinase; glycogenesis, glycogenolysis, gluconeogenesis) and AQA mark scheme phrasing ("insulin binds to receptors", "activates enzymes"). The other 22 Independent Practice pages are unchanged until the owner has reviewed the pilot.
+
+### KS3 "Try it yourself" (17 December 2026)
+
+Status: owner decision, 17 December 2026 ("I trust you, so that's absolutely fine"); the owner did not review the points line by line. In 21 KS3 engine lessons and the three hand-built pages, the "Compare your answer" reveal under "Try it yourself" now lists the model answer as points to tick, above the unchanged model answer, with a live count. The existing answer box, its saved draft and "Help with your answer" are unchanged. Science Skills keeps its structured plan form and has no points. Points live in `public/assets/ks3-lessons.js` (`tryItPoints`, `handBuiltTryIt`).
+
+Revision the same day, at the owner's request after trying the pilot: points are written in mark-scheme shorthand (short phrases, AND for linked requirements, / for alternatives, underlining for essential words), grouped under a heading for each part of a multi-part question, with examples in small text where several answers earn credit. Model answers are bulleted, in purple, with the marking points in bold and crucial words underlined; calculations are set out line by line as working. The earlier "Look for:" sentence is removed on this page, because the points now do its job.
+
+### A-level Independent Practice rollout (from 17 December 2026)
+
+Status: owner decision, 17 December 2026 ("carry pilot format over"), after two rounds on the blood glucose page. Format for every Independent Practice "Review answer": a "Mark your answer" set of points in mark-scheme shorthand, grouped by part where a question has parts; then a purple, bulleted model answer with marking points in bold, crucial words underlined and calculations set out as working. The "Look for:" sentence is removed. Each page's wording is checked against the AQA specification and mark scheme phrasing for its topic.
+
+Done: blood glucose (pilot); batch 1: lipid digestion and absorption, neural signalling and timing, DNA replication evidence. Batch 2: sampling and diversity, nutrient cycles, populations (allele frequency), disturbance and plant cover. Batch 3: IAA and growth, productivity and energy budgets. Batch 4: ADH and water balance, genetic fingerprinting, cell fractionation. Batch 5: haemoglobin and oxygen supply, heart dissection, specific immunity. Final batch: muscle fibres, plant-wall polymers, DNA probes, enzyme rate, HIV, receptors and heart rate, stem cells, DNA to protein, antimicrobials and co-transport (the last two keep their grouped "Check and improve" reveals, with the points and model answer headed by question number). Every Independent Practice page now uses the format. The remaining pages follow in batches; pages built without the standard question blocks need individual work.
