@@ -4312,6 +4312,13 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 - Gas syringe, air variant: the label "no oil layer", which pointed at nothing, is removed; the information box says there is no oil layer.
 - Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.- **Second round, from the teacher's review:** the "Nitrogen" label and line are removed from the gas syringe figure, because a nitrogen-only gas is not used in schools. Every label line now ends just inside its part: the coloured fluid, KOH, chemical X, the oil layer, the yeast suspensions, the indicator, and one woodlouse. "Glass beads" is now "Glass beads (control)".
 
+## RP3 and RP11 graph text enlarged (20 Dec 2026)
+
+These graphs were deferred as P1 because their labels were very small at 320 px.
+- **RP11 calibration graphs** (`public/alevel/glucose-calibration/index.html`, `calSVG`, used by the simulation graph, the Apply diagrams `DIAG.cent` and `DIAG.trans`, and every `PAIRS` comparison): tick labels, axis titles, sample labels and construction-line values now come out at about 12 px in the Apply figures and about 14 px in the paired examples at 320 px (from 8 to 10 px). Margins grew to fit. Y-axis numbers sit further from the axis, so a point at zero no longer covers them. When two construction lines are close, their values sit on opposite sides instead of one crossing the other line. The paired-example x-axis title is centred, so its unit is no longer clipped.
+- **RP3 error-bar graph** (`public/alevel/water-potential/index.html`, `pctSVG` Apply figures including `DIAG.bars`): tick labels and axis titles are now about 12 px at 320 px (from about 10 px), and the y-axis numbers sit clear of the point at 0.0.
+- Checked at 320 px, with the RP3 simulation, water-potential graph, RP11 simulation, catch-up return and challenge route checks, and diagram clarity.
+
 ## Additional audit observations from PR #485
 
 The records below were collected on the revisions named in each entry. Where a figure or a lesson has since changed, the older assessment describes that earlier presentation. The source inventory above includes the later changes recorded on main.
