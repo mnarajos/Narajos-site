@@ -897,15 +897,15 @@ function yeastFermentation() {
   const bub=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+teal+'" stroke-width="1.5"/>';
   return fig('Anaerobic respiration (fermentation) in yeast',
     'A flask of yeast in glucose solution under a layer of oil, which stops oxygen reaching the yeast. Bubbles of carbon dioxide form in the yeast suspension, under the oil.',
-    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="#fff"/>'+
+    '<g transform="translate(-14 0)">'+'<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="#fff"/>'+
     '<path d="M79 126 H149 L182 196 Q186 206 176 206 H52 Q42 206 46 196 Z" fill="#f1e3bf"/>'+
     '<path d="M84 115 H144 L149 126 H79 Z" fill="#f2cf5b"/>'+
     '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
     [[76,188],[94,182],[114,192],[136,184],[156,192],[104,196],[86,170],[146,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
-    bub(102,150,4)+bub(122,140,5)+bub(140,156,4)+bub(112,170,4)+bub(128,176,4)+
-    text(196,40,'Oil layer',ink,18,'start')+text(196,66,'blocks oxygen',ink,18,'start')+line(194,58,140,120,ink,1.3)+
-    text(196,122,'Carbon',ink,18,'start')+text(196,148,'dioxide',ink,18,'start')+line(194,140,126,140,ink,1.3)+
-    text(196,184,'Yeast in',ink,18,'start')+text(196,210,'glucose',ink,18,'start')+line(194,190,166,192,ink,1.3),
+    bub(102,150,4)+bub(122,140,5)+bub(140,156,4)+bub(112,170,4)+bub(128,176,4)+'</g>'+
+    text(180,28,'Oil layer',ink,18,'start')+text(180,54,'blocks',ink,18,'start')+text(180,80,'oxygen',ink,18,'start')+line(178,60,126,120,ink,1.3)+
+    text(180,122,'Carbon',ink,18,'start')+text(180,148,'dioxide',ink,18,'start')+line(178,140,112,140,ink,1.3)+
+    text(180,184,'Yeast in',ink,18,'start')+text(180,210,'glucose',ink,18,'start')+line(178,190,152,192,ink,1.3),
     'Glucose → ethanol + carbon dioxide',224);
 }
 function metalDisplacement() {
