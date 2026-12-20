@@ -282,7 +282,7 @@ window.KeystoneHumanData={
           "title": "Cell membranes and transport",
           "summary": "The fluid mosaic model links membrane structure to selective transport, signalling, and tissue recognition.",
           "points": [
-            "Phospholipids form a bilayer with hydrophilic heads outward and hydrophobic tails inward; proteins and cholesterol are embedded within it.",
+            "Phospholipids form a bilayer with hydrophilic (water-loving) heads outward and hydrophobic (water-repelling) tails inward; proteins and cholesterol are embedded within it.",
             "Simple diffusion needs no transport protein; facilitated diffusion uses a channel or carrier down a gradient. Active transport uses energy to move against a gradient.",
             "Osmosis is net water movement across a partially permeable membrane down a water-potential gradient. Cell-surface glycoproteins contribute to recognition and transplant rejection."
           ],

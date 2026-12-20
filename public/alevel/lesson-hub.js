@@ -9,7 +9,7 @@
  /* Independent Practice and required practical for each lesson, where one exists. */
  function sk(id,name){return {id:id,name:name};}
  function ex(id,name){return {href:"#exam-"+id,name:name};}
- var MUSCLE="/alevel/muscle-contraction/",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
+ var MUSCLE="/alevel/muscle-contraction/",GENEX="/teaching/simulations/molecular-biology/?tab=genex&view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
  /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
@@ -41,7 +41,7 @@
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression")},
+  fragments:{skill:sk("frag","Restriction fragments")},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},
   genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */

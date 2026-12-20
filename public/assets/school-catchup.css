@@ -137,6 +137,7 @@
 }
 .catchup-picture figcaption strong { color: #203d47; }
 .catchup-picture figcaption small { font-size: .825rem; line-height: 1.45; }
+.catchup-picture .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
 .catchup-drawing { display: grid; align-items: center; justify-items: center; min-width: 0; }
 .catchup-drawing svg { display: block; width: min(100%, 25rem); height: auto; padding: .25rem; }
 .catchup-picture img.catchup-photo { display: block; width: 100%; max-width: none; height: auto; border-radius: 0; background: #fff; }

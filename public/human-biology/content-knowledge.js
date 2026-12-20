@@ -2049,7 +2049,7 @@ window.KeystoneHumanKnowledge={
       "figure": "hb-trial",
       "options": [
         "Reduce selection bias between the groups",
-        "Guarantee the treatment works",
+        "Make the treatment more effective",
         "Remove the need for consent",
         "Make sure participants know which treatment they receive"
       ],
