@@ -553,6 +553,12 @@ jobs:
           node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
           node scripts/check-alevel-enzyme-factor2-format-hints.mjs
 
+      - name: Test reconciled hint corrections 818
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
