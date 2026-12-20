@@ -11,6 +11,8 @@ export const gcseLearnPhotos = {
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
+  "c10-recycle": {after: 1, animation: "own-paper-recycling-bin"},
+  "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
   "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
@@ -52,6 +54,11 @@ export const gcseLearnPhotos = {
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
       note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
   ],
+  "p1-kegpe": [
+    {after: 0, animation: "own-zip-wire-ride"},
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+  ],
+  "p6-uses": {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
   "p5-resultant": [
     {after: 1, animation: "own-slinky-drop"},
     {after: 1, animation: "own-drone-hovering-and-descending"}

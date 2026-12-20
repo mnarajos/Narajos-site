@@ -80,6 +80,55 @@
       caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
       description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
     },
+    "own-snowy-road-at-dusk": {
+      own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
+      width: 720, height: 1280,
+      title: "Snow falling on a road at dusk",
+      caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
+      description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
+    },
+    "own-paper-recycling-bin": {
+      own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
+      width: 720, height: 1280,
+      title: "A paper recycling bin",
+      caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
+      description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
+    },
+    "own-zip-wire-ride": {
+      own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
+      width: 720, height: 1280,
+      title: "A person riding a zip wire",
+      caption: "A person sets off from a high platform on a zip wire. They speed up as they lose height, then slow down near the end of the wire.",
+      description: "In a forest, a person in a harness leaves a tree platform and slides down a steel cable. They move faster as they go down and are close to the ground, slowing, as they reach the end of the cable."
+    },
+    "own-rope-lift-and-swing-by-net": {
+      own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
+      width: 720, height: 1280,
+      title: "A person lifted on a rope beside a rope net",
+      caption: "A person on a rope is lifted towards a rope net, then comes back down. While they rise, their gravitational potential store increases.",
+      description: "In a forest, a person hangs from a rope beside a large rope net with a yellow flag. They are lifted up to the height of the net, hang there for a moment, and then come back down towards the ground, moving up and down more than once."
+    },
+    "own-uv-torch-fluorescence-in-tub": {
+      own: true, file: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub.mp4", poster: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub-poster.webp",
+      width: 720, height: 1280,
+      title: "A small animal glowing under an ultraviolet torch",
+      caption: "A UV torch is shone into a clear tub. A small animal that looks like a scorpion glows blue-green, although the torch light itself is invisible. Some materials absorb ultraviolet and give out visible light. This is fluorescence.",
+      description: "A child's hand holds a black torch above a clear plastic tub held by an adult. The tub is lit purple. A small pale animal and some objects in it glow blue-green while the torch is shone on them."
+    },
+    "own-crowd-shadows-stage-lights": {
+      own: true, file: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights.mp4", poster: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights-poster.webp",
+      width: 960, height: 540,
+      title: "Shadows of a crowd from several lights",
+      caption: "Many people stand in front of bright lights. Each person blocks the light, so each makes a dark shadow behind them. Light travels in straight lines, so the shadows are the same shape as the people.",
+      description: "A dim, misty hall seen from above and behind. A large crowd stands on a floor lit by bright lamps. Long dark shadows of the people stretch across the floor in several directions, overlapping each other."
+    },
+    "own-fish-tank-surface-reflection": {
+      own: true, file: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection.mp4", poster: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection-poster.webp",
+      width: 720, height: 1280,
+      title: "The underside of the water surface in a fish tank",
+      caption: "Seen from the side through the glass, the underside of the water surface in a fish tank acts like a mirror and shows an upside-down reflection of the room. Light travelling in water reflects back from the surface at a shallow angle. This is total internal reflection.",
+      description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",

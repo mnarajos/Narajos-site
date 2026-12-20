@@ -499,7 +499,9 @@ export const curriculum = {
       ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
        "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth.",
     "Light changes direction when it passes at an angle from one transparent material into another, such as from air into water. This bending of light is called [refraction].",
-    "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way."],
+    "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way.",
+    "Light travels in straight lines. An object that blocks the light makes a shadow behind it. In the video, each person in the crowd blocks the light from the lamps, so each makes a shadow.",
+    "Light also bounces off surfaces. This bouncing is called reflection. In the fish tank, the underside of the water acts like a mirror and shows the room above it."],
       [
         check("Why do you see the flash first?", "Light travels faster than sound in air.", "In the same time light can travel much further.", [
           ["Thunder is blocked by air.", "Sound does travel through air. It just takes longer than the light to arrive."],

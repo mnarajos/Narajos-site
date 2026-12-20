@@ -152,7 +152,7 @@ export const gcseLearnTextC9 = {
   idea: "Reducing, reusing and recycling materials saves limited resources and energy, and reduces waste and damage to the environment.",
   parts: [
    ["Why reduce use", "Metals, glass, building materials, clay ceramics and most plastics are made from limited raw materials. Much of the energy used to make them comes from limited resources. Quarrying and mining also damage the environment."],
-   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
+   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. Paper can be collected in a bin like the one in the video and recycled. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
    ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. Some materials are hard to separate."]
   ],
   watch: "Reuse and recycle are different. Reusing keeps the same product. Recycling processes the material into something new.",

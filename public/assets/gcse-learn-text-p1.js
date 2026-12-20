@@ -46,8 +46,8 @@ export const gcseLearnTextP1 = {
  "p1-kegpe": {
   idea: "As an object falls or rises, energy is transferred between the gravitational potential store and the kinetic store. The total energy is conserved.",
   parts: [
-   ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height."],
-   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height."],
+   ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
+   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person is lifted on a rope towards a net. As they rise, their gravitational potential store increases. When they come back down, energy is transferred from that store to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
    ["Worked example", "A 2 kg ball falls 5 m. Energy lost from the gravitational potential store = 2 × 10 × 5 = 100 J. This is transferred to the kinetic store, so 0.5 × 2 × v² = 100, so v² = 100 and v = 10 m/s."],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
@@ -326,7 +326,7 @@ export const gcseLearnTextP1 = {
    ["Two parts", "Stopping distance = thinking distance + braking distance. The thinking distance is how far the car travels while the driver reacts. The braking distance is how far it travels while the brakes slow it down."],
    ["Thinking distance", "Thinking distance depends on the speed and on the reaction time. A typical reaction time is 0.2 to 0.9 seconds. It is longer if the driver is tired, has taken drugs or alcohol, or is distracted."],
    ["Measuring reaction time", "You can measure reaction time with the ruler drop test. A person catches a ruler dropped by someone else. The shorter the distance the ruler falls, the faster the reaction time."],
-   ["Speed", "At a higher speed, a car travels further in the same reaction time, so the thinking distance is greater."]
+   ["Speed", "At a higher speed, a car travels further in the same reaction time, so the thinking distance is greater. Snow and ice also make stopping harder, because there is less friction between the tyres and the road. The video shows snow settling on a road at dusk."]
   ],
   watch: "Reaction time changes the thinking distance, not the braking distance.",
   take: [
