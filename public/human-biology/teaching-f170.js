@@ -20,7 +20,8 @@ window.KeystoneHumanLessons = {
       options: [
         ["Less epithelial membrane is available for absorption.", ""],
         ["The muscles of the stomach can no longer contract.", "Follow the affected tissue first. Microvilli are projections of the absorptive epithelial surface."],
-        ["The liver stops making all digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."]
+        ["The liver stops making most digestive enzymes.", "The change is at the small-intestine lining. Ask what crosses that lining."],
+        ["The small intestine can no longer move food along.", "Microvilli enlarge the absorptive surface. Muscle in the gut wall moves food along."]
       ], answer: 0, hints: ["Identify the normal role of the surface facing the gut contents.", "Microvilli enlarge its membrane surface area."],
       explanation: "Less surface area for transport can reduce the rate at which the small intestine absorbs digested nutrients."
     },
@@ -100,7 +101,7 @@ window.KeystoneHumanLessons = {
       prior: ["f170/1.1.2", "Review light microscopy and measurement"],
       explain: [
         "A haemocytometer is a ruled counting chamber of known depth. Under a light microscope, the area counted and the chamber depth give the sampled volume. Apply a consistent boundary rule and account for dilution. Mix the suspension so the small sample is representative. Dilution can make an overcrowded field countable.",
-        "A Coulter counter passes particles suspended in a conducting liquid through a narrow aperture. A brief change in electrical impedance is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
+        "A Coulter counter passes cells, and any other particles, suspended in a conducting liquid such as a salt solution through a narrow aperture. As each one passes, it briefly blocks some of the electric current, so the electrical impedance (the resistance to the current) rises for a moment and is registered as a pulse. Pulse number gives a particle count in the sampled volume and pulse size can estimate particle volume. A mixture of clumps, debris and cells may give misleading results. The electrical count alone does not establish whether cells are alive."
       ],
       table: {caption: "What each method records", head: ["Method", "Readout", "Trade-off"], rows: [
         ["Haemocytometer", "Visible cells in a known volume", "Can inspect cell appearance; slower and dependent on the observer and sampling"],
@@ -151,6 +152,90 @@ window.KeystoneHumanLessons = {
       followup: choice("A new secreted protein is absent even in the RER. Where should the investigation start?", 0,
         [["Protein production or entry into the RER.", ""], ["Fusion of Golgi-derived vesicles at the surface.", "A late fault cannot explain a missing protein at the start."], ["Secretion into the space outside the cell.", "Use the first missing compartment."]],
         "Check production or the earliest delivery step before investigating later transport.")
+    },
+    "f170/4.1.2": {
+      revision: 1,
+      goal: "Relate fungal structures and feeding to their functions and distinguish fungal lifestyles.",
+      activate: ["What is a fungus?", "Fungi are eukaryotes. Moulds are filamentous fungi; yeasts are commonly single-celled."],
+      explain: [
+        "A hypha is a fungal filament. Hyphae extend and branch through a substrate, the material from which the fungus obtains resources. A network of branching hyphae is a mycelium. The fungal cell wall contains chitin and helps support and protect the cell. Cytoplasm is the material inside the cell where many reactions occur; cell contents and the wall contribute to shape.",
+        "In many fungi, cross-walls called septa divide a hypha into compartments. A septum may have a pore through which substances, including molecules and ions, can move. In some fungi a pore can be closed when a compartment is damaged, helping to isolate it. Not all fungi have the same septa or hyphal organisation. Spores can reproduce and disperse the fungus; the detailed process of spore formation is not needed here.",
+        "A hypha releases hydrolytic enzymes outside the fungus. These break large food molecules into smaller soluble molecules, which the fungus can absorb. Branching hyphae increase contact with the substrate, helping the fungus access more material. Digestion occurs outside the hypha; absorption takes the products in.",
+        "A saprotroph obtains nutrients from non-living organic material. A parasite obtains resources from a living host and can harm it. An ectoparasite lives on the outside of its host; an endoparasite lives inside it. The terms describe a relationship or location, rather than a promise that every encounter causes disease.",
+        "Aspergillosis, caused by Aspergillus species, can affect the lungs and cause coughing or breathing difficulties; its effects vary. Candida can be present without disease, but overgrowth can contribute to vaginal candidiasis, which can involve itching and discharge. Athlete's foot is tinea pedis, an infection of foot skin that can cause itching and scaling. Dermatophyte fungi such as Trichophyton commonly cause it. Tinea names the infection, not a fungal genus. These features alone do not diagnose a disease in an individual."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-fungal-hyphae.svg",width:280,height:390,compact:true,alt:"A schematic branching mycelium extends through a substrate. An enlarged hypha shows its chitin-containing wall and cross-walls, or septa, found in some fungi.",caption:"Follow one hypha into the branching network. This simplified enlargement does not show septal pores and is not to scale."}],
+        2: [{src:"/human-biology/f170-fungal-digestion.svg",width:280,height:425,compact:true,alt:"A schematic hypha releases enzymes outside itself. Large food molecules are broken into smaller soluble products, which are absorbed.",caption:"Trace enzyme release, breakdown outside the hypha and absorption. The drawing is a model, not a procedure."}],
+        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:465,compact:true,alt:"Selected fungal disease examples show lungs for aspergillosis, mouth for Candida-associated thrush and foot skin for tinea pedis.",caption:"Candida can affect other sites too, including the vagina. These are examples, not diagnostic signs or the only sites affected."}]
+      },
+      compare:{caption:"Where does the fungus obtain resources?",head:["Lifestyle","Source or position"],rows:[
+        ["Saprotrophic","Nutrients from non-living organic material"],
+        ["Ectoparasitic","Resources from a living host while on its surface"],
+        ["Endoparasitic","Resources from a living host while inside it"]
+      ]},
+      modelTitle:"Follow a hypha through feeding",
+      nodes:["Reach material", "Digest outside", "Absorb products"],
+      model:[
+        "A network of hyphae spreads through a food source, increasing the area in contact with it.",
+        "The hyphae release hydrolytic enzymes into that material. Large molecules are broken down outside the fungus into smaller soluble products.",
+        "The smaller products can be absorbed into the hyphae. Branching increases access; the enzymes do the external breakdown."
+      ],
+      guided: choice("A student describes a septum as a branch of the mycelium. Which correction is accurate?",1,
+        [["A septum is a whole fungal network.","The network of hyphae is the mycelium."],["A septum is a cross-wall within some hyphae; its pore can allow substances to pass.",""],["A septum is an enzyme released to digest the substrate.","Enzymes act on food; a septum is a structural cross-wall."]],
+        "Distinguish the cross-wall inside a filament from the branching network of filaments."),
+      apply: written("In a filamentous fungus, a pore in a septum closes after the compartment on one side is damaged. Explain one possible benefit of closing the pore and one effect on transport between the compartments.",
+        ["Closing the pore can help isolate the damaged compartment and limit the spread of damage.","Movement of substances such as molecules or ions through that pore is reduced or prevented."],
+        "Closing the pore can limit movement between the affected and neighbouring compartments, helping to isolate damage. It also prevents substances using that pore to pass between them. The outcome depends on the fungus and the damage; other routes or compartments may still function.",
+        ["Think separately about isolation and the movement that an open pore permits."]),
+      followup: choice("Three hyphal compartments lie in a line: A–B–C. The pore between A and B is closed, while the pore between B and C is open. Which movement is still possible through one of these pores?",1,
+        [["From A to B through their closed pore.","A closed pore blocks passage through that connection."],["Between B and C through their open pore.",""],["From A to C through both pores without passing B.","The compartments are in a line, and the A–B pore is closed."]],
+        "The open pore connects B and C. Closing the A–B pore does not mean that every other pore has closed."),
+      further:[["challenge/f170/p-micro-hypha","Practise fungal structure and nutrition"]]
+    },
+    "f170/1.2.3": {
+      revision: 1,
+      goal: "Explain how human cells are cultured and evaluate what different models can show.",
+      activate: ["What does in vitro mean?", "It describes work carried out outside a living body, under controlled laboratory conditions."],
+      explain: [
+        "A human tissue sample can provide cells for a primary culture. Cells may be separated from the tissue, or small pieces may be placed in a suitable vessel. A nutrient medium supplies materials the cells need. Different cell types need different conditions, and not all cells readily divide in culture.",
+        "Aseptic handling reduces the chance of contamination by unwanted microorganisms. The laboratory controls conditions such as temperature and pH, checks the cells and replaces medium as needed. If a culture contains cells that can multiply, some may be transferred to a fresh vessel to give them space and nutrients. Aseptic care reduces contamination; it does not guarantee that contamination is impossible.",
+        "Stem cells can be grown and encouraged to develop into specialised cell types for research. Researchers can use them to study development, model disease mechanisms or investigate how cells respond to candidate substances. Under suitable conditions, some form organoids: three-dimensional structures that organise themselves and reproduce selected tissue features. An organoid is not a complete miniature person or necessarily a complete organ; different organoids have different structures.",
+        "Human cultures can reveal responses in human cells and may reduce animal use. They do not reproduce every interaction among circulation, immunity and other organs. An animal model can show interactions in a whole living body, but its biology may differ from a human's and its use has welfare implications. Neither model alone establishes a treatment's effects in patients."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/cell-culture-vessel.svg",width:280,height:365,compact:true,
+          alt:"A schematic covered vessel contains cells and medium. Labels indicate that temperature and medium pH are controlled to suit the culture.",
+          caption:"Locate the cells and medium. Suitable conditions and aseptic handling help maintain a culture; the setup is simplified."}],
+        2: [{src:"/human-biology/organoid-structure.svg",width:280,height:280,compact:true,
+          alt:"A schematic section through one three-dimensional organoid shows a layer of cells around a lumen. Other organoids have different structures.",
+          caption:"This section shows one organised cell layer around a lumen. Not every organoid has this shape."}],
+        3: [{src:"/human-biology/organoid-context.svg",width:280,height:290,compact:true,
+          alt:"A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.",
+          caption:"Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces an entire body's physiology."}]
+      },
+      compare: {caption:"Choose evidence for the question",head:["Model","What it can add and what it misses"],rows:[
+        ["Human cell culture", "Can show responses of human cells under controlled conditions. A simple culture omits many interactions with other tissues."],
+        ["Human organoid", "Can reproduce selected three-dimensional tissue features. It still omits some whole-body interactions."],
+        ["Animal model", "Can provide evidence about interacting organs in a living body. Species differences and animal welfare must be considered."]
+      ]},
+      modelTitle: "Choose evidence about a substance",
+      model: [
+        "A laboratory wants to see how human intestinal cells respond to a substance. Human cells provide relevant cell-level evidence, and the concentration and conditions can be controlled.",
+        "An intestinal organoid may reproduce selected three-dimensional features of the lining. It does not by itself show all effects in other organs or a complete immune response.",
+        "An animal model can add evidence about interactions in a whole body, but a different species may respond differently. Further evidence is needed before predicting what happens in patients."
+      ],
+      guided: choice("Cells in a culture have too little available nutrient because the medium was not refreshed. The temperature and pH are suitable. Which change most directly addresses the stated problem?", 0,
+        [["Replace the depleted medium with suitable fresh medium.", ""], ["Raise the temperature above the cells' suitable range.", "The stated problem is nutrient availability. Unsuitable temperature can harm cells."], ["Leave the vessel open for longer during handling.", "Opening a vessel does not replace depleted nutrients and can increase contamination risk."]],
+        "Suitable fresh medium replenishes materials the cells need. The other controlled conditions should still be maintained.", ["Which condition has been identified as the problem?"]),
+      apply: written("Two cultures start with equal numbers of cells from one donor. After a week, culture B has fewer living cells; its medium was replaced less often. A learner says B's cells must differ genetically. Explain why this is not established; suggest one condition to standardise.",
+        ["The different medium-replacement schedule is a possible non-genetic explanation for the difference.", "Less frequent replacement can change nutrient availability or allow waste products to accumulate.", "Use the same replacement schedule in both cultures; another relevant controlled condition may also be valid."],
+        "The cultures experienced different maintenance: less frequent medium replacement could alter nutrients or waste products. The observation alone does not establish a genetic difference. A repeat could use the same medium-replacement schedule in both vessels while keeping other relevant conditions comparable.",
+        ["Compare the cultures' maintenance before deciding what caused the result."]),
+      followup: choice("Two vessels use the same type of cells, medium and temperature. One becomes cloudy after handling without aseptic care. What is a reasonable next step?", 1,
+        [["Conclude that the cells must have acquired a genetic change.", "Cloudiness does not establish a genetic cause."], ["Investigate possible microbial contamination; cloudiness alone does not prove it.", ""], ["Assume contamination cannot occur in a vessel used for cell culture.", "Unwanted microorganisms can enter during handling."]],
+        "Handling can introduce microorganisms, but cloudiness is not by itself proof of contamination. Further checking is needed."),
+      further: [["catchup/f170/1.2.3/1", "Review organoid structure"], ["catchup/f170/1.2.3/2", "Review model limitations"], ["cards/1.2.3", "Recall culture and organoid ideas"]]
     },
     "f170/4.1.1": {
       goal: "Use the arrangement of cell-envelope layers to distinguish Gram-positive and Gram-negative bacteria.",
@@ -244,17 +329,19 @@ window.KeystoneHumanLessons = {
       revision: 1,
       explanationTargets: ["comparison", "fractionation"],
       further: [["challenge/f170/cell-microscope-method", "Choose a microscopy method"], ["challenge/f170/f170-microscopy-preparation-transfer", "Choose a preparation for living cells"], ["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
-      goal: "Use microscopy measurements and explain how cell components can be separated into fractions.",
+      goal: "Use light microscopy and measurements, and explain how cell components can be separated into fractions.",
       activate: ["Quick check: how many µm are in 1 mm?", "1 mm = 1,000 µm and 1 µm = 1,000 nm. Convert to the same unit before dividing two lengths."],
       explain: [
         "A scale bar labels a known actual length. The structure and bar are measured on the same image, so resizing both together preserves their ratio.",
         "Magnification is image size ÷ actual size. Resolution is the ability to distinguish two nearby points. Enlarging a blurred image spreads out the same information.",
-        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion."
+        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion.",
+        "In a compound light microscope, the stage supports the slide and light passes through the specimen. The objective lens near the specimen makes an enlarged image; the eyepiece magnifies it further. Focus controls adjust the relative distance between the slide and objective. Coarse focus makes larger adjustments, while fine focus makes smaller ones.",
+        "Start with the lowest-power objective to find and centre the specimen in a wider field of view. If more magnification is needed, select a higher-power objective and use fine focus to sharpen the image without an abrupt large movement towards the slide. More magnification does not necessarily reveal more detail. Total lens magnification is objective magnification × eyepiece magnification. A ×20 objective with a ×10 eyepiece gives ×200."
       ],
       afterComparison: {
         heading: "Cell fractionation",
         lines: [
-          "To separate cell components, cells are broken open in a suitable cold, buffered isotonic solution. The homogenate is filtered to remove larger debris. Differential centrifugation then separates the remaining particles by how readily they sediment. The material that collects at the bottom is the pellet; the liquid above is the supernatant.",
+          "To separate cell components, cells are broken open in a suitable cold, buffered isotonic solution, which makes a mixture of cell parts called the homogenate. The homogenate is filtered to remove larger debris. Differential centrifugation then separates the remaining particles by how readily they sediment. The material that collects at the bottom is the pellet; the liquid above is the supernatant.",
           "Worked example: a first, relatively low-speed spin sediments most nuclei into a pellet. Mitochondria that have not sedimented remain in the supernatant. Transfer that supernatant to a fresh tube and spin faster: many mitochondria now form a second pellet, while many smaller particles remain suspended in the new supernatant. The first pellet is not carried forward in this example.",
           "Try predicting the next step: if a particle remains in the liquid after the first spin but sediments during the second, where is it now? It is in the second pellet, because the liquid from the first spin was spun again. A fraction is enriched in particular components, not necessarily pure: sedimentation also depends on size, shape and density, as well as the spin conditions."
         ]
@@ -290,7 +377,7 @@ window.KeystoneHumanLessons = {
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. An ion's electrochemical gradient combines the effects of concentration and electrical potential. Some solutes diffuse through membrane proteins.",
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
         "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
@@ -299,7 +386,7 @@ window.KeystoneHumanLessons = {
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Against its electrochemical gradient", "A transporter and an energy source"]
+          ["Ion in active uptake", "Against its concentration gradient", "A transporter and an energy source"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -309,16 +396,16 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. The ion's electrochemical gradient opposes uptake. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their electrochemical gradient.", "The stated electrochemical gradient opposes uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion's electrochemical gradient opposes uptake, so moving it into the cell requires an energy-coupled mechanism.", ["Compare the ion concentrations and check what the electrochemical gradient tells you about uptake.", "Which process can move that particle uphill?"],
-        {supportTeaching: "An electrochemical gradient combines the effects of concentration and electrical potential on an ion. Facilitated diffusion through a protein moves an ion down that gradient; active transport can use energy to move it against the gradient."}),
+      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+        {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
         "Water moves in both directions, with net movement out into the lower-water-potential solution. The cell loses water and shrinks.", ["Track water and compare water potential."]),
         supportTeaching: "Osmosis is the net movement of water through a partially permeable membrane from higher to lower water potential. Water can cross the membrane in both directions at the same time."
       },
-      followup: choice("A membrane channel opens when the concentration of a permeant, uncharged solute is equal on both sides. What happens?", 1,
+      followup: choice("A membrane channel opens when the concentration of an uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."], ["Crossings occur in both directions with no net movement.", ""], ["The channel automatically pumps solute inward.", "Opening a channel does not supply energy to pump solute."]],
         "At equal concentrations, the rates of crossing balance.", ["Consider whether particles stop moving when the concentrations match."],
         {supportTeaching: "Particles keep moving randomly. Net movement depends on comparing the rates of crossing in the two directions."})
@@ -326,9 +413,24 @@ window.KeystoneHumanLessons = {
     "f170/2.1.2": {
       revision: 1,
       explanationTargets: ["septum"],
-      goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
+      goal: "Use chamber pressure to explain blood flow, trace oxygen delivery and explain how a heartbeat is coordinated.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: [
+        "The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.",
+        "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood.",
+        "The heart has specialised cells that normally generate and conduct their own electrical signals. The sinoatrial (SA) node in the right atrium normally starts each heartbeat. The signal spreads through the atria, causing them to contract and help fill the ventricles.",
+        "The signal reaches the atrioventricular (AV) node near the junction of the atria and ventricles, where it is briefly delayed. It then travels through the bundle of His and Purkinje fibres to the ventricular muscle, which contracts. The delay helps atrial contraction occur before ventricular contraction. The conduction pathway carries an electrical signal; valves respond to pressure differences and control blood flow.",
+        "The autonomic nervous system adjusts the heart's rate. Sympathetic activity tends to increase the rate; parasympathetic activity tends to decrease it. These nerves change the rate of the heart's own pacemaker rather than supplying every initiating signal."
+      ],
+      compare: {caption: "Follow the electrical signal in a normal heartbeat", head: ["Where", "What happens"], rows: [
+        ["SA node", "Normally starts the electrical signal."],
+        ["Atria", "The signal spreads and the atria contract."],
+        ["AV node", "Conduction is briefly delayed before reaching the ventricles."],
+        ["Bundle of His and Purkinje fibres", "The signal reaches ventricular muscle, which contracts."]
+      ]},
+      afterComparison: {heading: "What if the signal is delayed?", lines: [
+        "Suppose the signal still passes through the AV node but takes longer there. If the other intervals stay the same, ventricular contraction follows atrial contraction after a longer interval. The change is in electrical timing, not necessarily in the direction of blood flow."
+      ]},
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
@@ -380,7 +482,7 @@ window.KeystoneHumanLessons = {
       prior: ["f170/2.1.3", "Return to When organs fail"],
       explain: [
         "Cirrhosis involves long-term scarring and changes to the structure and function of the liver. Hepatocytes are liver cells.",
-        "Hepatocytes normally process bilirubin, a pigment formed during the breakdown of red blood cells, so it can be excreted in bile. They also produce albumin, a plasma protein that helps draw water into blood vessels."
+        "Hepatocytes normally process bilirubin, a pigment formed during the breakdown of red blood cells, so it can be excreted in bile. They also produce albumin, a plasma protein that helps keep water in blood vessels by osmosis."
       ],
       modelMedia: {1: "clotting-proteins"},
       modelTitle: "Link altered liver function to easy bruising",
@@ -397,8 +499,8 @@ window.KeystoneHumanLessons = {
         "Damaged hepatocytes can process less bilirubin. Bilirubin can then accumulate, causing the yellow colour of jaundice.",
         ["What does the healthy liver normally help remove?"]),
       apply: written("A person with cirrhosis produces less albumin and develops ascites, a build-up of fluid in the abdomen. Explain the missing link between reduced albumin production and the fluid build-up.",
-        ["Less albumin reduces plasma oncotic pressure, the draw that plasma proteins exert on water.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
-        "Less albumin lowers plasma oncotic pressure, so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
+        ["Less albumin reduces plasma oncotic pressure, the pull that plasma proteins such as albumin exert on water to hold it in the blood.", "Less water is drawn back into blood vessels, which can contribute to fluid accumulating in the abdomen."],
+        "Less albumin lowers plasma oncotic pressure (the blood's pull on water), so less water is drawn back into blood vessels. This can contribute to ascites. Saying only that the liver is damaged and the abdomen swells leaves out the change in albumin and how it affects fluid movement.",
         ["What does albumin normally help keep in the circulation?", "Trace what happens to fluid when plasma has less albumin."]),
       practice: "f170-cirrhosis-missing-links"
     },
@@ -546,7 +648,7 @@ window.KeystoneHumanLessons = {
       ],
       explainPhotos: [[], [], [{...testicular, caption: "Follow the layers of developing germ cells towards the pale lumen of this seminiferous tubule.", changes: "Resized and converted to WebP"}]],
       compare: {caption: "Two gametes and their contributions", head: ["Gamete", "Feature and function"], rows: [
-        ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
+        ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece, the section behind the head, supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
         ["Oocyte (egg cell)", "The large cytoplasm provides organelles, stored RNA and nutrients for early development. Following sperm entry, cortical granules release material that changes the surrounding coat and helps prevent entry by another sperm."]
       ]},
       further: [["challenge/f170/f170-gamete-contributions", "Explain what each gamete contributes"]],
@@ -653,16 +755,16 @@ window.KeystoneHumanLessons = {
       goal: "Use the surface facing a space to explain how a cell absorbs, moves or secretes material.",
       explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance."],
       compare: {caption: "Match the structure to the movement", head: ["Cell and site", "How the feature helps"], rows: [
-        ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria supply ATP for ion pumps. The gradients these pumps maintain also support glucose reabsorption."],
+        ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria release energy for active transport, so glucose is reabsorbed into the blood."],
         ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER contains enzymes that help process lipids and some drugs. Glycogen granules store a supply of glucose units."],
         ["Trachea and oviduct", "Tracheal cilia move mucus and trapped particles towards the throat. Cilia in the oviduct help move the oocyte towards the uterus, alongside muscular contractions."],
         ["Alveolus", "A thin, flattened squamous cell forms part of a very short path between air and blood for oxygen and carbon dioxide."],
         ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."]
       ]},
-      modelTitle: "Explain reabsorption at two surfaces of a tubule cell",
-      model: ["Start at the filtrate. The brush border provides room for more transporters per cell.",
-        "At the blood-facing side, sodium pumps use ATP to maintain an ion gradient. Uptake of some solutes from the filtrate depends on this gradient.",
-        "Losing brush-border area can limit uptake even when ATP is available. Losing ATP can impair uptake even with the brush border intact."],
+      modelTitle: "Explain reabsorption in a renal tubule cell",
+      model: ["Start at the filtrate. Microvilli give the cell a large surface area, so more glucose can be reabsorbed.",
+        "Reabsorbing glucose uses active transport, which needs energy. Mitochondria release this energy.",
+        "Fewer microvilli means less surface area for reabsorption. Fewer working mitochondria means less energy for active transport."],
       guided: choice("Two linings have equal area. Oxygen crosses one flattened cell layer faster than several layers. Which feature explains this?", 2,
         [["More cilia beat oxygen into blood.", "Cilia move material along a surface. Alveolar gases diffuse across the barrier."], ["A longer path lets more oxygen enter per second.", "Increasing diffusion distance slows exchange when other conditions match."], ["There is a shorter diffusion path across the single layer.", ""]],
         "Use the direction of movement. The gas crosses the lining.", ["Is the substance travelling along or across the lining?"]),
@@ -670,7 +772,7 @@ window.KeystoneHumanLessons = {
         ["A loses part of the mechanism moving the oocyte along the oviduct.", "B can make mucus but releases less onto the stomach surface.", "Reduced mucus weakens protection against acid or digestive enzymes."],
         "In A, ciliary transport is impaired even though muscle may still move the oocyte. In B, mucus can remain inside vesicles. Less reaches the surface, weakening the protective layer.",
         ["Trace where movement or delivery stops in each lining."]),
-      practice: "f170-tubule-liver-evidence",
+      practice: "f170-tubule-microvilli-id",
       further: [["challenge/f170/f170-microvilli-transfer","Compare two absorptive surfaces"]]
     },
     "f170/1.1.1.signals": {
@@ -686,7 +788,7 @@ window.KeystoneHumanLessons = {
       guided: choice("A branching cell connects two neurones entirely inside the spinal cord. Which evidence supports a relay role?", 0,
         [["Its connections link the input pathway to another neurone within the CNS.", ""], ["Its branches prove that it detects light.", "Branches indicate possible connections. Light detection needs visual pigments."], ["Every neurone with branches directly activates muscle.", "Follow the destination. This cell ends on another neurone."]],
         "Use the connections to infer the role.", ["Follow where the output goes."]),
-      apply: written("In a vision study a person detects faint white lights as well as the comparison group. In bright light they struggle to distinguish two colours that the group can separate. Which receptor pathway would you investigate first? Relate one adaptation to the findings and state a limit of your conclusion.",
+      apply: written("A person detects faint white lights as well as the comparison group but, in bright light, cannot separate two colours that the group can. Which receptor pathway would you investigate first? Relate one adaptation to the findings and state a limit of your conclusion.",
         ["Cone types contain pigments with different wavelength sensitivities. Comparing their signals supports colour discrimination.", "Preserved faint-light detection is consistent with functioning rod pathways.", "These results cannot locate the change to the receptor itself or prove one particular diagnosis."],
         "Investigate cone pathways first. Their different pigments respond best to different wavelengths, so comparing signals supports colour discrimination. Faint-light detection can remain effective through rods. A later change in the visual pathway could also affect the colour task.",
         ["Which condition depends on comparing wavelength sensitivities?"]),
@@ -696,17 +798,17 @@ window.KeystoneHumanLessons = {
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
       goal: "Use cell shape and connections to explain how three muscle tissues produce movement.",
-      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
+      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments (protein threads inside the cell that slide past each other to shorten it) gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
       compare: {caption: "Three arrangements of contractile cells", head: ["Muscle", "Structure and consequence"], rows: [
         ["Skeletal", "Long, multinucleate striated fibres contain parallel myofibrils. Shortening along the fibres pulls on a tendon."],
-        ["Cardiac", "Branched, striated cells meet at intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
+        ["Cardiac", "Branched, striated cells meet end to end at joins called intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
         ["Smooth", "Spindle-shaped cells have contractile filaments arranged without visible striations. Slow, sustained contraction in a ring of cells can narrow a hollow organ."]
       ]},
       modelTitle: "Follow the force around a small artery",
       model: ["Imagine a ring of smooth muscle around a lumen. Shortening around the ring makes the lumen narrower.",
         "The absence of stripes does not mean these cells lack contractile proteins. It reflects how the filaments are organised."],
       guided: choice("A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 2,
-        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
+        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at special joins called intercalated discs.", ""]],
         "Striations occur in both. Look at the boundaries between cells.", ["Which feature links one cell to its neighbours?"]),
       apply: written("In an experimental strip of heart muscle, a single cell still shortens when directly stimulated. Electrical signals spread poorly across its junctions with neighbouring cells. Explain how the strip can produce a weaker coordinated contraction.",
         ["Direct stimulation shows that the cell can still generate force.", "Poor electrical coupling impairs excitation of neighbouring cells.", "Fewer cells contract together, reducing coordinated force."],
@@ -729,7 +831,7 @@ window.KeystoneHumanLessons = {
       goal: "Use a location, a ribosome reading or a changed product to explain where a cell process takes place.",
       prior: ["f170/1.1.3","Trace a secreted protein through a cell"],
       explain: ["The nucleus contains chromosomes. Inside it the nucleolus makes much of the ribosomal RNA and assembles ribosomal subunits. The subunits leave through nuclear pores. In the cytoplasm they can join on an mRNA to make a polypeptide.",
-        "Human cytosolic ribosomes are 80S, including those attached to rough ER. Typical bacterial ribosomes are 70S. The S value measures how a particle sediments. Free and ER-bound cytosolic ribosomes are the same type. Human mitochondrial ribosomes are a distinct type.",
+        "Human cytoplasmic ribosomes are 80S, including those attached to rough ER. Typical bacterial ribosomes are 70S. The S value measures how a particle sediments. Free and ER-bound cytoplasmic ribosomes are the same type. Human mitochondrial ribosomes are a distinct type.",
         "Rough ER receives many newly made proteins. Smooth ER makes many lipids. At the Golgi, different proteins can enter vesicles bound for different destinations. Some digestive enzymes reach acidic lysosomes, where they break down material."],
       table: {caption: "A tagged digestive enzyme in a fictional cell", head: ["Observation", "Finding"], rows:[
         ["New protein in rough ER", "Present"], ["Processed protein leaving Golgi", "Present"], ["Enzyme in lysosomes", "Very little"], ["Tagged enzyme outside cell", "Much more than usual"]
@@ -743,8 +845,8 @@ window.KeystoneHumanLessons = {
         responses: [["First idea", "The pores must have stopped every molecule leaving."], ["Trace the steps", "Less new rRNA is available to assemble subunits, so fewer new subunits are available for export even though the pores still function."]],
         compare: ["Ask what is made, where it is assembled and whether it can move. A shortage of new parts can gradually reduce the supply of cytoplasmic ribosomes without immediately disabling existing ones."]
       },
-      guided: choice("A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytosol. Which conclusion fits?", 1,
-        [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S. Position is a separate observation."], ["A human cytosolic ribosome can attach to the ER while making certain proteins.", ""], ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment changes location without changing the ribosome type."]],
+      guided: choice("A preparation from human cells contains 80S ribosomes on membranes. A second contains 80S ribosomes free in the cytoplasm. Which conclusion fits?", 1,
+        [["The membrane sample must come from bacteria.", "Typical bacterial ribosomes are 70S. Position is a separate observation."], ["A human cytoplasmic ribosome can attach to the ER while making certain proteins.", ""], ["Attachment converts a 70S ribosome into an 80S ribosome.", "Attachment changes location without changing the ribosome type."]],
         "Use the S value to compare ribosome type and the attachment to infer location.", ["Which observation describes position?"]),
       apply: { ...written("The drawings show two regions of ER from different secretory cells. Cell P exports a protein hormone. Cell Q makes a steroid hormone from lipids. Use a visible feature to explain why each region suits its cell's product.",
         ["P has ribosomes on the surface of flattened sacs.", "These ribosomes synthesise the polypeptide that enters the rough ER.", "Q's tubules lack attached ribosomes and contain enzymes involved in lipid and steroid synthesis."],
@@ -765,10 +867,10 @@ window.KeystoneHumanLessons = {
       revision: 1, title: "How a membrane's components work together",
       goal: "Use the position of a membrane component to predict what changes when it is altered.",
       prior: ["f170/1.1.4","Review transport down and against gradients"],
-      explain: ["In the fluid mosaic model, hydrophilic phospholipid heads face water on both sides. Hydrophobic tails point inwards. Many lipids and proteins move laterally. Small nonpolar molecules can diffuse through the core. Charged particles need a suitable transport protein.",
+      explain: ["In the fluid mosaic model, hydrophilic (water-loving) phospholipid heads face water on both sides. Hydrophobic (water-repelling) tails point inwards. Many lipids and proteins move laterally. Small nonpolar molecules (molecules with no charged ends, such as oxygen) can diffuse through the core. Charged particles need a suitable transport protein.",
         "Intrinsic proteins are embedded in the bilayer and some span it. Extrinsic (peripheral) proteins attach at a surface; some on the outer surface act as receptor sites. A receptor must have an accessible binding site of the right shape for its signal. A surface-associated receptor can work with a separate spanning partner to relay a signal; other receptors span the membrane themselves. Binding can change activity inside the cell.",
         "Glycoproteins have carbohydrate chains on the extracellular side. Cell-surface antigens, including HLA proteins, allow immune recognition. Recognition of a donor's different antigens can trigger a response that damages a graft.",
-        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic core."],
+        "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic (water-repelling) core."],
       illustration: {src:"/human-biology/membrane-section.svg",width:384,height:232,alt:"Membrane cross-section. 1 points to a head at the fluid boundary, 2 to a small molecule among the tails, 3 to a chain on an outward-facing spanning protein and 4 to a protein on the cytoplasmic surface."},
       modelTitle: "Read from the water into the membrane",
       model: ["At 1, polar heads face the fluid. Between the two head layers is the oily core. Cholesterol (2) sits among the tails with its small polar end close to the heads.",
@@ -777,7 +879,7 @@ window.KeystoneHumanLessons = {
       guided: choice("An external signal no longer binds to its receptor. A separate glucose carrier still moves glucose down its gradient. Which account fits?", 2,
         [["Glucose must enter by active transport because a protein is present.", "Facilitated diffusion uses a protein and can proceed down a gradient."], ["The signal must cross the bilayer to act.", "A signal can bind outside and trigger an intracellular response."], ["The accessible binding site for the signal may have changed while the carrier still functions.", ""]],
         "Recognition and transport rely on different interactions. A signal can cause a response without entering the cell.", ["Separate what binds from what crosses."]),
-      apply: {...written("Two models of the blood-facing membrane of an endothelial cell use the same relevant ingredients, with cholesterol content varied. They are tested under the same conditions at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.",
+      apply: {...written("Two models of the blood-facing membrane of an endothelial cell differ in cholesterol content and are tested at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.",
         ["Lower tracer leakage supports a stronger barrier to this small polar tracer.", "Lower lateral mobility indicates more restricted movement within the membrane.", "This can limit flexibility or rearrangement. The experiment measures membrane properties, not a person's artery narrowing."],
         "The higher-cholesterol model leaks less tracer, which could help maintain a barrier. Its lipids also move laterally more slowly, consistent with greater ordering that could limit membrane flexibility. These findings concern cholesterol in the cell membrane.",
         ["Read the direction of each change separately."]),
@@ -799,7 +901,8 @@ window.KeystoneHumanLessons = {
       revision: 1,
       goal: "Distinguish copying DNA from separating chromosomes and trace the chromatids in a model.",
       activate: ["What changes during interphase?", "Cells grow, make proteins and copy their DNA during S (synthesis) phase. They continue preparing for division in G2. Individual chromosomes are usually too diffuse to distinguish in an ordinary light micrograph of interphase."],
-      explain: ["One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
+      prior: ["f170/1.1.5.dna", "Learn how DNA carries and copies information"],
+      explain: ["DNA has two complementary strands: A pairs with T and C with G. During S phase each existing strand can guide the construction of a new strand. One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
         "In prophase, chromosomes condense and the spindle begins to form. Once the nuclear envelope breaks down, spindle fibres attach at the centromere regions. In metaphase the chromosomes align at the equator. In anaphase sister chromatids separate. Each is now a daughter chromosome. In telophase nuclei re-form around the two sets.",
         "Mitosis divides the nucleus. Cytokinesis divides the cytoplasm and can overlap the end of mitosis. An animal cell forms a cleavage furrow. A plant cell forms a cell plate. Early erythroblasts in marrow can divide. Mature human erythrocytes have lost their nucleus and cannot enter another mitosis."],
       modelTitle: "Count one replicated chromosome in a model",
@@ -809,34 +912,67 @@ window.KeystoneHumanLessons = {
       guided: choice("A marrow cell's DNA content doubles. Later, two nuclei form inside a single outer cell boundary. What has happened at this point?", 1,
         [["DNA replication alone made the two nuclei.", "S phase copies DNA. The two sets must subsequently separate to form nuclei."], ["DNA has been replicated and nuclear division has occurred. Cytokinesis is still incomplete.", ""], ["Two daughter cells already exist because two nuclei are visible.", "Check whether there are two separate cell boundaries."]],
         "Count nuclei and cell boundaries separately. DNA copying precedes division.", ["Which evidence concerns DNA, a nucleus or a whole cell?"]),
-      apply: {...written("In the onion-root field, compare the cell just right of centre in the upper part with a neighbouring cell that has a round, evenly outlined nucleus. Which visible evidence supports mitosis in the first cell? Can this photograph show that DNA is being copied in its neighbour?",
+      apply: {...written("In the onion-root field, compare the cell just right of centre in the upper part with a neighbour that has a round, evenly outlined nucleus. Which visible evidence supports mitosis in the first cell? Can the photograph show DNA being copied in the neighbour?",
         ["The upper cell contains distinct condensed rods concentrated across a central region.", "There are no two clearly separated groups at opposite ends. The arrangement is consistent with an alignment stage of mitosis.", "A single image of a diffuse nucleus cannot establish S phase or active DNA synthesis."],
         "The dark chromosome profiles are individually visible and gathered near the middle. That supports mitosis, with an arrangement consistent with metaphase. The neighbouring intact nucleus could be in interphase, but its appearance does not distinguish G1, S and G2. A convincing description of the visible evidence is more important here than a precise stage label.",
         ["Use the positions of the stained structures. Which claim would require tracking DNA synthesis?"]),
         photo: {src:"/assets/micrographs/hb-root-field.webp",width:840,height:630,alt:"Light micrograph of onion-root cells. Above the centre and slightly to the right, dark short curved rods cluster across one cell. Several neighbouring cells have rounded nuclei with a diffuse, speckled interior.",source:commons+"Mitosis_in_Onion_Root_various_stages_(Metaphase).jpg",credit:"Natalierussell77",licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}
       },
-      further: [["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+      further: [["catchup/f170/1.1.5.dna","Learn how DNA carries and copies information"],["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+    },
+    "f170/1.1.5.dna": {
+      revision: 1, title: "How does DNA carry and copy information?",
+      goal: "Use complementary base pairing to explain how DNA information can be copied before cell division.",
+      activate: ["What is copied before a cell divides?", "During S phase the cell copies its DNA. Each resulting chromatid contains a DNA molecule."],
+      explain: [
+        "DNA is a long molecule made from repeating units called nucleotides. Each nucleotide contains a deoxyribose sugar, a phosphate group and one base. Two nucleotide strands coil into a double helix. Their sugar–phosphate backbones lie on the outside and the paired bases face inwards.",
+        "There are four DNA bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A pairs with T, and C pairs with G. Hydrogen bonds link the paired bases between the two strands. This is complementary base pairing: the order of bases on one strand determines the partners on the other.",
+        "A gene is a sequence of DNA that contains information for a functional product, such as a protein. The base sequence carries that information. A genome is the complete set of an organism's DNA, including genes and other DNA.",
+        "Before cell division the strands separate. Each existing strand acts as a template: complementary bases are used to make a new strand alongside it. Each resulting DNA molecule contains an existing strand and a new strand, allowing genetic information to be passed to new cells and, through gametes, to the next generation.",
+        "The Human Genome Project produced a reference human DNA sequence for research. Comparing DNA with a reference helps scientists investigate genes associated with conditions and can support the development of tests or treatments. A reference does not mean every person has an identical genome or that DNA alone predicts every aspect of health."
+      ],
+      explainDiagrams: {1:[{src:"/human-biology/f170-dna-pairing.svg",width:360,height:260,compact:true,
+        alt:"Flattened DNA model: sugar–phosphate backbones are on the outside. The paired bases from top to bottom are A opposite T, C opposite G, T opposite A, and G opposite C. Dotted links represent hydrogen bonds without showing their number. Twist and strand directions are omitted.",
+        caption:"Read across the model to compare each pair. The backbone line stands for repeating sugar and phosphate units. Dotted links represent hydrogen bonds without showing their number. The helix and strand directions are omitted."}]},
+      modelTitle: "Use one strand as a template",
+      model: [
+        "Imagine three bases on one strand, read from top to bottom: A, G, T.",
+        "A pairs with T, G with C and T with A. Read in the same top-to-bottom direction, the partners are T, C, A.",
+        "The pairing rule selects a complementary partner for each position. During copying, each original strand can guide the construction of a new complementary strand."
+      ],
+      guided: choice("One DNA strand has the bases T, C, A from top to bottom. Which partners pair with them in that same order?", 1,
+        [["T, G, A", "C pairs with G, but check the partner of each A and T as well."], ["A, G, T", ""], ["A, C, T", "A pairs with T, but C pairs with G rather than C."], ["T, C, A", "Repeating the existing strand does not give its complementary partner. Match each base across."]],
+        "T pairs with A, C with G and A with T. Match each position in the order shown.", ["Match one base at a time across the two strands."]),
+      apply: written("Before a cell divides, its two DNA strands separate. Explain how complementary base pairing helps genetic information to be copied into two DNA molecules.",
+        ["Each existing strand acts as a template.", "A pairs with T and C pairs with G, determining the order of bases in a new strand.", "A complementary new strand is made alongside each original strand, so the information can be passed to the new cells."],
+        "Each original strand guides the order of its new partner: A pairs with T and C with G. The two resulting DNA molecules each contain an original strand and a new complementary strand, allowing the information to be passed to daughter cells.",
+        ["What determines the base added opposite each position on an existing strand?"]),
+      followup: choice("After DNA has been copied, which describes each resulting molecule?", 0,
+        [["One original strand and one new complementary strand.", ""], ["Two original strands, with no newly made strands.", "The original strands separate and each guides a new strand."], ["Two new strands, with both original strands discarded.", "Each original strand remains in one of the resulting molecules."], ["One strand only, because the original molecule has split in two.", "A new complementary strand is built alongside each existing strand, restoring two strands per molecule."]],
+        "Each original strand acts as a template for a new partner; the original strands are not discarded."),
+      practice: false,
+      further: [["cards/1.1.5","Recall DNA and cell-division ideas"],["catchup/f170/1.1.5","Trace chromosomes through mitosis"]]
     },
     "f170/1.1.5.meiosis": {
-      revision: 1, title: "Follow homologues and sister chromatids through meiosis",
+      revision: 1, title: "Follow homologous chromosomes and sister chromatids through meiosis",
       goal: "Identify what separates in each division and predict what each resulting nucleus contains.",
       prior: ["f170/1.1.5","Trace one replicated chromosome"],
-      explain: ["Homologous chromosomes carry the same genes at corresponding positions. They can carry different alleles. In prophase I homologues pair and non-sister chromatids can exchange corresponding DNA segments (crossing over).",
-        "In metaphase I homologous pairs line up. Each pair can face either way independently of the other pairs. In anaphase I the homologues move apart while sisters stay joined. By telophase I each pole has one chromosome of each pair.",
+      explain: ["Homologous chromosomes carry the same genes at corresponding positions. They can carry different alleles. In prophase I homologous chromosomes pair and non-sister chromatids can exchange corresponding DNA segments (crossing over).",
+        "In metaphase I homologous pairs line up. Each pair can face either way independently of the other pairs. In anaphase I the homologous chromosomes move apart while sisters stay joined. By telophase I each pole has one chromosome of each pair.",
         "There is no new S phase between divisions. In prophase II new spindles form. In metaphase II individual duplicated chromosomes align. In anaphase II sisters separate. By telophase II each new nucleus has a single set of unduplicated chromosomes. Cytokinesis can be unequal, as in human oocyte formation."],
       table: {caption:"A model cell starts with two homologous pairs",head:["Moment","Chromosomes per nucleus","DNA molecules per nucleus"],rows:[
         ["Before S phase","4","4"],["After S phase","4","8"],["After division I","2","4"],["After division II","2","2"]
       ]},
       focusCells:[["0:0","1:0","0:1","1:1"],["2:0","2:1"],["3:0","3:1"]],
       modelTitle: "Follow one long pair and one short pair",
-      model: ["Call the two homologues of each pair maternal and paternal. Copying them makes sisters. The cell still has two long homologues and two short homologues.",
-        "In division I, each pole receives one long and one short chromosome, each still duplicated. Independent orientation allows either long homologue to travel with either short one.",
+      model: ["Call the two homologous chromosomes of each pair maternal and paternal. Copying them makes sisters. The cell still has two long homologous chromosomes and two short homologous chromosomes.",
+        "In division I, each pole receives one long and one short chromosome, each still duplicated. Independent orientation allows either long homologous chromosome to travel with either short one.",
         "In division II the sisters separate. Each product has one long and one short chromosome, each containing one DNA molecule. Crossing over can give a chromatid a new combination of alleles."],
       guided: choice("In a different model, a nucleus just after meiosis I has three chromosomes. Each is still duplicated. How many DNA molecules are present?", 2,
         [["Three, because a chromosome always contains one DNA molecule.", "Each duplicated chromosome here still has two chromatids."], ["Twelve, because DNA is copied again before meiosis II.", "There is no second S phase before meiosis II."], ["Six, one in each of the two chromatids of each chromosome.", ""]],
         "Three duplicated chromosomes each have two DNA molecules.", ["Track a single duplicated chromosome before multiplying."]),
       apply:{...written("Fields A and B are from different cells in one meiotic preparation with two homologous pairs. Arrows show movement. Identify the division in each field. Explain your decision and predict the chromosome and DNA-molecule counts at one pole in A.",
-        ["In A, doubled structures move apart with sisters joined. Homologues separate in anaphase I.", "In B, the moving structures are single. Sisters have separated in anaphase II.", "One pole in A contains two duplicated chromosomes, so it has four DNA molecules."],
+        ["In A, doubled structures move apart with sisters joined. Homologous chromosomes separate in anaphase I.", "In B, the moving structures are single. Sisters have separated in anaphase II.", "One pole in A contains two duplicated chromosomes, so it has four DNA molecules."],
         "A fits anaphase I because each moving chromosome retains two attached chromatids. At one pole the long and the short chromosome together carry four DNA molecules. B fits anaphase II because the moving chromosomes are single former chromatids. Count what travels to one pole, not everything in the cell.",
         ["Trace the long structure in each field. How many lengths remain attached?"]),
         illustration:{src:"/human-biology/division-fields.svg",width:360,height:298,alt:"Two unlabelled stages. A has a long and a short doubled structure moving towards each end. B has a long and a short single structure moving towards each end."}
@@ -851,6 +987,27 @@ window.KeystoneHumanLessons = {
   const lesson = window.KeystoneHumanLessons["f170/1.1.1"];
   lesson.explainPhotos = {0:[lesson.explanationPhoto]};
   lesson.explainDiagrams = {0:[lesson.teachingDiagram], 1:[lesson.comparisonDiagram, ...lesson.comparisonDiagrams]};
+  // Real stained blood films for the white-cell recognition step (the same set, so the stain matches).
+  lesson.whiteCellPhotos = [
+    {src:"/assets/micrographs/hb-wbc-neutrophil.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a neutrophil in a stained blood film. Its purple nucleus is split into several lobes, in a pale pink cell among pink red cells.",
+      caption:"Neutrophil: the nucleus has several lobes.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-monocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a monocyte in a stained blood film. Its purple nucleus is indented and curved like a horseshoe, in a large pale cell among pink red cells.",
+      caption:"Monocyte: the nucleus is indented.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-monocyte.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"},
+    {src:"/assets/micrographs/hb-wbc-lymphocyte.webp",width:300,height:300,creditDisclosure:true,
+      alt:"Light micrograph of a lymphocyte in a stained blood film. A large round purple nucleus fills most of a small cell, among pale pink red cells.",
+      caption:"Lymphocyte: a large, round nucleus fills most of the cell.",
+      source:"https://commons.wikimedia.org/wiki/File:Blood-lymphocyte1.jpg",credit:"Echinaceapallida",
+      licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+      changes:"Cropped to one cell, resized and converted to WebP; no colour or brightness change"}
+  ];
   lesson.teachingDiagramModelOnly = true;
   delete lesson.explanationPhoto;
   delete lesson.comparisonDiagram;
@@ -869,3 +1026,4 @@ window.KeystoneHumanLessons = {
   lesson.explainDiagrams = {0:[reflex], 1:[myelin]};
   lesson.modelDiagrams = {0:reflex, 1:reflex, 2:reflex};
 })();
+

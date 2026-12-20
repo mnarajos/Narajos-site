@@ -16,11 +16,11 @@
     'A model cell begins with two long and two short homologous chromosomes, four DNA molecules in total. After S phase the same four chromosomes each contain two sister chromatids, giving eight DNA molecules.',
     'Compare the counts before and after S phase. An X is one duplicated chromosome containing two DNA molecules; the long and short pairs are drawn schematically.');
   const first = figure('f170-meiosis-first-division',355,
-    'In a model cell, a long homologous pair and a short homologous pair align at the equator. Homologues separate while sister chromatids remain joined, leaving each nucleus with one long and one short duplicated chromosome.',
-    'Follow one long and one short homologue to each pole. Sisters remain together through division I; each resulting nucleus has two duplicated chromosomes.');
+    'In a model cell, a long homologous pair and a short homologous pair align at the equator. Homologous chromosomes separate while sister chromatids remain joined, leaving each nucleus with one long and one short duplicated chromosome.',
+    'Follow one long and one short homologous chromosome to each pole. Sisters remain together through division I; each resulting nucleus has two duplicated chromosomes.');
   const orientation = figure('f170-meiosis-orientation',395,
     'Two possible alignments of long and short homologous pairs are shown. The long pair faces the same way in both; the short pair reverses independently, giving different maternal and paternal combinations at each pole.',
-    'Compare the two alignments. Reversing the short pair changes which maternal and paternal homologues move to a pole. Crossing over is omitted here; this is one of several possible orientations.');
+    'Compare the two alignments. Reversing the short pair changes which maternal and paternal homologous chromosomes move to a pole. Crossing over is omitted here; this is one of several possible orientations.');
   const second = figure('f170-meiosis-second-division',330,
     'Two nuclei each start with one long and one short duplicated chromosome. Sister chromatids separate in meiosis II, giving four nuclei each containing one long and one short unduplicated chromosome.',
     'Follow the sisters from the two nuclei to the four products. No DNA replication occurs between divisions I and II; each resulting chromosome has one DNA molecule.');

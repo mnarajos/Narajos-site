@@ -1,0 +1,221 @@
+// Learn text for unfinished GCSE Chemistry lessons, C5 Energy changes, C6 The rate and extent of chemical change, C7 Organic chemistry and C8 Chemical analysis. Text only: diagrams and questions are added later.
+export const gcseLearnTextC5 = {
+ "c5-exoendo2": {
+  idea: "An exothermic reaction transfers energy to the surroundings, and an endothermic reaction takes energy in from the surroundings.",
+  parts: [
+   ["Exothermic reactions", "In an exothermic reaction, energy is transferred to the surroundings, so the temperature of the surroundings rises. Combustion, many oxidation reactions and neutralisation are exothermic. Uses include self-heating cans and hand warmers. The photo below shows a paper towel burning in a Bunsen burner flame, which gives out energy as heat and light. The video shows logs burning in a wood stove, which is also combustion."],
+   ["Endothermic reactions", "In an endothermic reaction, energy is taken in from the surroundings, so the temperature of the surroundings falls. Thermal decomposition is endothermic, and so is the reaction between citric acid and sodium hydrogencarbonate. A use is the cold pack for sports injuries."],
+   ["Measuring the change", "In the required practical, you measure the temperature change when solutions react. Use an insulated container with a lid to reduce energy transfer to the air. Measure the temperature before, then record the highest or lowest temperature reached. The temperature change is the final temperature minus the starting temperature."],
+   ["Activation energy", "Every reaction needs a minimum amount of energy for the particles to react when they collide. This is the activation energy."]
+  ],
+  watch: "Describe what happens to the surroundings. In an exothermic reaction, the thermometer reading goes up because energy goes out to the surroundings.",
+  take: [
+   "Exothermic reactions transfer energy to the surroundings, so the temperature rises. Examples are combustion and neutralisation.",
+   "Endothermic reactions take in energy from the surroundings, so the temperature falls. An example is thermal decomposition.",
+   "Activation energy is the minimum energy that particles need to react when they collide."
+  ]
+ },
+ "c5-bonds": {
+  idea: "Breaking bonds takes in energy and making bonds releases energy. The difference decides whether a reaction is exothermic or endothermic. This is Higher tier content.",
+  parts: [
+   ["Two steps", "During a reaction, the bonds in the reactants are broken. This is endothermic, because energy must be supplied. New bonds then form in the products. This is exothermic, because energy is released."],
+   ["The calculation", "Overall energy change = energy needed to break the bonds in the reactants − energy released making the bonds in the products. If more energy is released than is taken in, the reaction is exothermic and the overall energy change is negative. If more is taken in, it is endothermic and the overall energy change is positive."],
+   ["Worked example", "H₂ + Cl₂ → 2HCl. The bond energies are H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Energy to break bonds = 436 + 243 = 679 kJ/mol. Energy released making bonds = 2 × 432 = 864 kJ/mol. Overall change = 679 − 864 = −185 kJ/mol. The reaction is exothermic."]
+  ],
+  watch: "Count every bond. Two HCl molecules have two H–Cl bonds.",
+  take: [
+   "Breaking bonds is endothermic. Making bonds is exothermic.",
+   "Overall energy change = energy to break bonds − energy released making bonds.",
+   "A negative overall energy change means that the reaction is exothermic."
+  ]
+ },
+ "c6-rate": {
+  idea: "The rate of a reaction tells you how fast reactants are used up or products are made.",
+  parts: [
+   ["The calculation", "Mean rate of reaction = quantity of reactant used ÷ time taken, or = quantity of product formed ÷ time taken. The quantity may be a mass in grams or a volume in cm³. The units are g/s or cm³/s. If the quantity is in moles, the unit is mol/s. In the photograph, a conical flask is joined by a tube to a gas syringe, and a stop-clock stands beside it, so the volume of gas can be read at different times."],
+   ["Worked example", "50 cm³ of gas is collected in 25 seconds. Mean rate = 50 ÷ 25 = 2 cm³/s."],
+   ["Reading a graph", "On a graph of the amount of product against time, a steeper line means a faster reaction. When the line becomes flat, the reaction has stopped, because one of the reactants has been used up."],
+   ["Higher tier: the rate at one time", "To find the rate at a particular time, draw a tangent to the curve at that time. Then work out the gradient of the tangent, which is the change up ÷ the change across."]
+  ],
+  watch: "Check the units of time. Make sure they match the units of the rate that you are asked for.",
+  take: [
+   "Mean rate = quantity of reactant used or product formed ÷ time taken.",
+   "Rate is measured in g/s, cm³/s or mol/s.",
+   "On a graph, a steeper line is a faster rate, and a flat line shows that the reaction has finished."
+  ]
+ },
+ "c6-factors": {
+  idea: "The rate of a reaction depends on the temperature, the concentration (or pressure), the surface area of solids and the presence of a catalyst.",
+  parts: [
+   ["Four factors", "A higher temperature increases the rate. A higher concentration of a solution increases the rate. A higher pressure of a gas increases the rate. A larger surface area of a solid (smaller pieces) increases the rate. A catalyst increases the rate without being used up."],
+   ["Surface area", "A solid broken into small pieces has a larger surface area to volume ratio than the same mass in one lump. More of the solid is exposed to the other reactant, so the reaction is faster. Powders react much faster than lumps."],
+   ["Investigating", "To investigate one factor, change only that factor, which is the independent variable. Keep the other factors the same. You can measure the rate by the volume of gas made in a set time. You can also time how long it takes for a cross to disappear as a precipitate forms. In the photographs, a cross is drawn under a dish of liquid. In A the cross can be seen. In B the liquid has turned cloudy and the cross cannot be seen."]
+  ],
+  watch: "Describe the effect and then explain it with collision theory. 'Increases the rate' needs a reason.",
+  take: [
+   "Rate increases with temperature, concentration or pressure, surface area and a catalyst.",
+   "A smaller particle size gives a larger surface area to volume ratio.",
+   "To test one factor, change only that factor and keep the others the same."
+  ]
+ },
+ "c6-collision": {
+  idea: "Reactions happen when particles collide with enough energy. The rate depends on how often they collide and how many collisions are successful.",
+  parts: [
+   ["The theory", "Particles must collide to react. They also need at least the activation energy. A collision that has enough energy is a successful collision. The rate of reaction depends on the frequency of collisions, and on how many of them are successful."],
+   ["Temperature", "At a higher temperature, the particles move faster. They collide more often, and a bigger fraction of the collisions have enough energy to react. So the rate increases."],
+   ["Concentration, pressure and surface area", "In a more concentrated solution, or at a higher pressure of a gas, there are more particles in the same volume. They collide more often, so the rate increases. A larger surface area of a solid means that more particles are exposed to collisions, so the rate increases."]
+  ],
+  watch: "A good explanation says that collisions are more frequent, and for temperature it also says that more collisions have enough energy.",
+  take: [
+   "A reaction needs particles to collide with at least the activation energy.",
+   "Higher temperature: particles move faster, so collisions are more frequent and more have enough energy.",
+   "Higher concentration, pressure or surface area: collisions are more frequent."
+  ]
+ },
+ "c6-catalysts": {
+  idea: "A catalyst speeds up a reaction by giving a different pathway with a lower activation energy, and it is not used up.",
+  parts: [
+   ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. More collisions are then successful, so the reaction is faster."],
+   ["Reaction profile", "On a reaction profile, the curve with a catalyst has a lower peak than the curve without one. The reactants and the products stay at the same energy levels."],
+   ["Using catalysts", "Enzymes are biological catalysts. Different reactions need different catalysts. In industry, catalysts allow a lower temperature to be used, which saves energy and money."]
+  ],
+  watch: "A catalyst is not a reactant. It does not change the products or the amount of product that forms.",
+  take: [
+   "A catalyst speeds up a reaction and is not used up.",
+   "It provides an alternative pathway with a lower activation energy.",
+   "Enzymes are biological catalysts, and catalysts can save energy and money in industry."
+  ]
+ },
+ "c6-reversible": {
+  idea: "In a reversible reaction, the products can react to make the reactants again. In a closed system, it reaches equilibrium.",
+  parts: [
+   ["Reversible reactions", "A reversible reaction is shown with the symbol ⇌. The forward reaction makes the products and the reverse reaction makes the reactants. For example, ammonium chloride ⇌ ammonia + hydrogen chloride. Blue hydrated copper sulfate ⇌ white anhydrous copper sulfate + water."],
+   ["Energy", "If the forward reaction is exothermic, the reverse reaction is endothermic. The same amount of energy is transferred in each direction."],
+   ["Equilibrium", "In a closed system, where nothing can get in or out, a reversible reaction reaches equilibrium. At equilibrium, the forward and reverse reactions happen at exactly the same rate. The amounts of reactants and products stay constant, but the reactions have not stopped."]
+  ],
+  watch: "At equilibrium, both reactions continue. The amounts do not change, but the reactions have not stopped.",
+  take: [
+   "A reversible reaction is shown by ⇌. The products can react to make the reactants again.",
+   "If the forward reaction is exothermic, the reverse is endothermic.",
+   "At equilibrium, the forward and reverse reactions happen at the same rate in a closed system."
+  ]
+ },
+ "c6-lechat": {
+  idea: "If you change the conditions of a system at equilibrium, the system responds to oppose the change. This is Higher tier content.",
+  parts: [
+   ["The rule", "Le Chatelier's principle says that if a change is made to a system at equilibrium, the system moves to counteract the change."],
+   ["Concentration", "Increasing the concentration of a reactant makes the system move to make more products. Reducing the concentration of a product has the same effect."],
+   ["Temperature", "If the temperature is raised, the equilibrium moves in the endothermic direction, which takes in energy. If the temperature is lowered, it moves in the exothermic direction."],
+   ["Pressure", "For gases, if the pressure is increased, the equilibrium moves to the side with fewer gas molecules. If the pressure is decreased, it moves to the side with more gas molecules."],
+   ["Worked example", "N₂ + 3H₂ ⇌ 2NH₃. The forward reaction is exothermic. There are 4 gas molecules on the left and 2 on the right. A high pressure moves the equilibrium to the right, so more ammonia forms. A higher temperature moves it to the left, so less ammonia forms."]
+  ],
+  watch: "A catalyst does not change the position of equilibrium. It only makes the equilibrium be reached faster.",
+  take: [
+   "If a change is made to a system at equilibrium, the system moves to oppose the change.",
+   "A higher temperature favours the endothermic direction, and a lower temperature favours the exothermic direction.",
+   "A higher pressure favours the side with fewer gas molecules."
+  ]
+ },
+ "c7-crude": {
+  idea: "Crude oil is a mixture of hydrocarbons, and most of them are alkanes.",
+  parts: [
+   ["Where it comes from", "Crude oil is a finite resource. It formed from the remains of ancient marine organisms, mainly plankton, that were buried in mud and changed over millions of years."],
+   ["Hydrocarbons", "A hydrocarbon is a molecule that contains hydrogen and carbon atoms only. Most of the hydrocarbons in crude oil are alkanes. Alkanes are saturated, which means that all the bonds between the carbon atoms are single bonds."],
+   ["The alkanes", "The general formula of the alkanes is CₙH₂ₙ₊₂. Methane is CH₄, ethane is C₂H₆, propane is C₃H₈ and butane is C₄H₁₀. Each alkane has one more carbon atom than the one before."]
+  ],
+  watch: "A hydrocarbon contains hydrogen and carbon only. A compound with any other element is not a hydrocarbon.",
+  take: [
+   "Crude oil is a finite resource and a mixture of hydrocarbons, formed from ancient marine organisms.",
+   "A hydrocarbon contains only hydrogen and carbon atoms.",
+   "Alkanes are saturated hydrocarbons with the general formula CₙH₂ₙ₊₂."
+  ]
+ },
+ "c7-fractional": {
+  idea: "Fractional distillation separates crude oil into fractions, because the hydrocarbons have different boiling points.",
+  parts: [
+   ["How it works", "Crude oil is heated until most of it evaporates. The vapours enter a fractionating column. The column is hot at the bottom and cooler at the top. Each hydrocarbon rises until it reaches a part of the column that is cooler than its boiling point. There it condenses and is drawn off as part of a fraction."],
+   ["The fractions", "From the top of the column to the bottom, the fractions are refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen. Each fraction contains hydrocarbons with a similar number of carbon atoms."],
+   ["Pattern", "The longer the carbon chain, the higher the boiling point, the more viscous the liquid (the less easily it flows) and the less flammable it is. Short chains boil near the top of the column. Long chains stay liquid and are collected near the bottom."],
+   ["Uses", "The fractions are used as fuels, such as petrol, diesel and kerosene. They are also used as feedstock for the petrochemical industry, to make solvents, lubricants, polymers and detergents."]
+  ],
+  watch: "The separation uses boiling points, which is a physical property. The hydrocarbons are not changed chemically.",
+  take: [
+   "Crude oil is heated and the vapours condense at different levels in the fractionating column, depending on their boiling points.",
+   "Longer chain hydrocarbons have higher boiling points and are more viscous and less flammable.",
+   "The fractions are used as fuels and as feedstock for the petrochemical industry."
+  ]
+ },
+ "c7-props": {
+  idea: "The length of a hydrocarbon chain affects its properties, and hydrocarbons release energy when they burn.",
+  parts: [
+   ["Chain length", "Short chain hydrocarbons have lower boiling points, flow more easily and ignite more easily. Long chain hydrocarbons have higher boiling points, are more viscous and are harder to ignite."],
+   ["Complete combustion", "Hydrocarbons burn in plenty of oxygen to release energy. In complete combustion, the carbon and hydrogen in the fuel are oxidised. The products are carbon dioxide and water. For example, methane + oxygen → carbon dioxide + water, or CH₄ + 2O₂ → CO₂ + 2H₂O."],
+   ["Why this matters", "Hydrocarbons are widely used as fuels, because burning them releases a lot of energy."]
+  ],
+  watch: "In complete combustion, both the carbon and the hydrogen are oxidised. Write both products.",
+  take: [
+   "Shorter hydrocarbons have lower boiling points, are less viscous and are more flammable.",
+   "Complete combustion of a hydrocarbon makes carbon dioxide and water.",
+   "In combustion, the carbon and the hydrogen in the fuel are oxidised and energy is released."
+  ]
+ },
+ "c7-cracking": {
+  idea: "Cracking breaks large hydrocarbons into smaller, more useful ones, and it makes alkenes.",
+  parts: [
+   ["Why crack", "Fractional distillation gives more long-chain hydrocarbons than industry needs. There is more demand for short chain hydrocarbons, such as petrol. Cracking breaks long chains into shorter, more useful molecules."],
+   ["How", "In catalytic cracking, the hydrocarbon vapour is passed over a hot catalyst. In steam cracking, the vapour is mixed with steam at a high temperature. Cracking is a thermal decomposition reaction. It makes alkanes and alkenes. For example, C₁₀H₂₂ → C₈H₁₈ + C₂H₄."],
+   ["Alkenes", "Alkenes are hydrocarbons with a carbon–carbon double bond, C=C. They are unsaturated. Alkenes are more reactive than alkanes. The general formula is CₙH₂ₙ. The alkenes are ethene, propene, butene and pentene."],
+   ["Test", "Bromine water is orange. It turns colourless when it is shaken with an alkene, and it stays orange with an alkane."]
+  ],
+  watch: "An alkane is saturated and does not decolourise bromine water. An alkene is unsaturated, and it does.",
+  take: [
+   "Cracking breaks long-chain hydrocarbons into shorter alkanes and alkenes, using a catalyst or steam at a high temperature.",
+   "Alkenes have a C=C double bond, are unsaturated and are more reactive than alkanes.",
+   "Alkenes turn bromine water from orange to colourless."
+  ]
+ },
+ "c8-pure": {
+  idea: "In chemistry, a pure substance is a single element or compound, and a formulation is a mixture that is designed to be useful.",
+  parts: [
+   ["Pure substances", "A pure substance is a single element or compound that is not mixed with any other substance. In everyday language, 'pure' often means 'nothing added', such as pure milk, which is actually a mixture."],
+   ["Melting and boiling points", "A pure substance melts and boils at a specific, sharp temperature. A mixture melts over a range of temperatures. You can compare the melting point or boiling point with the data book value to test purity. The photographs show white crystals on a watch glass and a melting point apparatus, which is used to find the temperature at which a solid melts."],
+   ["Formulations", "A formulation is a mixture that is made in exact quantities, so that it has the properties that are needed. Examples are fuels, cleaning agents, paints, medicines, alloys, fertilisers and foods."]
+  ],
+  watch: "A substance that is pure in everyday language may still be a mixture in chemistry.",
+  take: [
+   "In chemistry, a pure substance is a single element or compound.",
+   "A pure substance has a sharp melting point and boiling point. A mixture melts over a range.",
+   "A formulation is a designed mixture with exact quantities, such as a paint, fuel or medicine."
+  ]
+ },
+ "c8-chroma": {
+  idea: "Chromatography separates a mixture by letting the substances move different distances with a solvent. The Rf value compares those distances.",
+  parts: [
+   ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper. In the photographs, a paper strip hangs in a beaker with four spots on a pencil line (A), and the finished chromatogram shows the colours that each spot has separated into (B)."],
+   ["Reading a chromatogram", "A pure substance gives one spot. A mixture gives more than one spot. If a spot is at the same height as a known substance, the two may be the same."],
+   ["Rf value", "Rf = distance moved by the substance ÷ distance moved by the solvent. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent."],
+   ["Worked example", "A spot moves 3.0 cm. The solvent moves 6.0 cm. Rf = 3.0 ÷ 6.0 = 0.5."]
+  ],
+  watch: "Measure the distance to the middle of each spot, and measure the solvent distance to the solvent front.",
+  take: [
+   "In chromatography, the substances separate because they dissolve in the solvent and stick to the paper to different extents.",
+   "A pure substance gives a single spot. A mixture gives more than one.",
+   "Rf = distance moved by the substance ÷ distance moved by the solvent."
+  ]
+ },
+ "c8-gases": {
+  idea: "Each common gas has a simple test with a clear positive result.",
+  parts: [
+   ["Hydrogen", "Hold a lit splint at the mouth of the test tube. Hydrogen burns with a squeaky pop."],
+   ["Oxygen", "Hold a glowing splint in the gas. Oxygen relights the splint."],
+   ["Carbon dioxide", "Bubble the gas through limewater. Carbon dioxide turns limewater cloudy (milky)."],
+   ["Chlorine", "Hold damp litmus paper in the gas. Chlorine bleaches the litmus paper white. It may turn red briefly first, because chlorine solution is acidic."]
+  ],
+  watch: "A glowing splint relights in oxygen. A lit splint pops in hydrogen. Do not mix the two up.",
+  take: [
+   "Hydrogen: a lit splint gives a squeaky pop.",
+   "Oxygen: a glowing splint relights.",
+   "Carbon dioxide turns limewater cloudy, and chlorine bleaches damp litmus paper."
+  ]
+ }
+};
