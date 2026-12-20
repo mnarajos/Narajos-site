@@ -331,6 +331,8 @@ const focusedLessons={
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
  "f170/3.1.2.monitoring":{area:"a3",section:"3.1.2",title:"What can a glucose monitor tell us?",practice:"3.1.2",lines:["Compare sample sites, timing and evidence of accuracy."]},
+ "f170/2.1.3.arteries":{area:"a2",section:"2.1.3",title:"How do narrowing and widening affect an artery?",practice:"2.1.3",lines:["Compare a plaque with a local bulge and follow the artery to the tissue it supplies."]},
+ "f170/2.1.3.defects":{area:"a2",section:"2.1.3",title:"How does a heart defect change the route of blood?",practice:"2.1.3",lines:["Use the connected chambers and their pressure difference to explain abnormal blood flow."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
