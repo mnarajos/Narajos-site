@@ -20,16 +20,17 @@ export async function checkHumanTransplantActivities(browser, base) {
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.goto(`${base}/human-biology/`);
     await f170();
-    await main.locator("details.hb-more-practice > summary").click();
-    await main.getByRole("link", {name: "Guided question sequences", exact: true}).click();
+    await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
-    await main.getByRole("link", {name: /Unit overview/}).click();
-    await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("heading", {name: kidneyTitle}).waitFor();
-    await main.getByRole("link", {name: /F170 skills practice/}).click();
-    await activity("Trace a transplanted kidney’s connections").waitFor();
+    await main.getByRole("link", {name: /Build understanding/}).click();
+    await activity(judgementTitle).waitFor();
+    await main.getByRole("link", {name: /Unit overview/}).click();
+    await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
+    assert.equal(await activity(kidneyTitle).count(), 0, "Transplant activities are not listed among the skills");
+    assert.equal(await activity("Trace a transplanted kidney’s connections").count(), 0, "The retired kidney connections page is not linked from skills");
 
     await page.getByRole("link", {name: "Overview", exact: true}).click();
     await f170();
@@ -92,9 +93,8 @@ export async function checkHumanTransplantActivities(browser, base) {
 
     await page.getByRole("link", {name: "Overview", exact: true}).click();
     await f170();
-    // The F170 unit page no longer lists transplant activities; they stay in Guided question sequences, lesson 2.1.4 and Skills.
-    await main.locator("details.hb-more-practice > summary").click();
-    await main.getByRole("link", {name: "Guided question sequences", exact: true}).click();
+    // The F170 unit page no longer lists transplant activities; they stay on Build Understanding, lesson 2.1.4 and Skills.
+    await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(judgementTitle).click();
     await main.getByRole("heading", {name: judgementTitle}).waitFor();
     for (const [conclusion, mechanism] of [["benefit", "waste"], ["risk", "water"]]) {

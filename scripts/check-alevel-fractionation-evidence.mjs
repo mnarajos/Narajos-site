@@ -109,8 +109,8 @@ try{
     /P1 is retained separately.*first supernatant.*more kinds of component may sediment together/is,
     /P2.*12 U mg⁻¹.*P3.*12 U mg⁻¹.*do not directly count/is,
     /12 U mg⁻¹ × 5 mg = 60 U/is,
-    /60 ÷ 120 × 100 = 50%.*not a percentage of intact mitochondria/is,
-    /120 U ÷ 25 mg = 4\.8 U mg⁻¹.*12 ÷ 4\.8 = 2\.5 times.*not a measure of purity/is,
+    /60\s+120\s*× 100 = 50%.*not a percentage of intact mitochondria/is,
+    /120 U\s+25 mg\s*= 4\.8 U mg⁻¹.*12\s+4\.8\s*= 2\.5 times.*not a measure of purity/is,
     /20 U.*20 U.*6 U.*106 U.*14 U/is,
     /10 U.*10 U.*48 U.*6 U.*74 U.*16 U.*difference alone does not establish/is,
     /50%.*other fractions also have activity.*does not count intact mitochondria.*lysosomal marker activity/is,
@@ -119,7 +119,7 @@ try{
    for(let i=1;i<=10;i++){
     const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);
     await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);
-    const text=await review.locator('..').innerText();assert.match(text,/Check:.*Model:/s);assert.match(text,models[i-1]);await review.press('Enter');
+    const text=await review.locator('..').innerText();assert.match(text,/Mark your answer.*Model answer/s);assert.match(text,models[i-1]);await review.press('Enter');
    }
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/106 U.*14 U/is);
    await page.getByLabel('Review answer 7',{exact:true}).press('Enter');

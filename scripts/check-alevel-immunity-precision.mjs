@@ -160,7 +160,7 @@ try {
 
     // The two-part memory comparison retains both keys and avoids claiming that
     // antibodies always disappear after the primary response.
-    await openQuestion(page, 'traps2', 'Which explanation describes how immune memory');
+    await openQuestion(page, 'humoral', 'Which explanation describes how immune memory');
     await choose(page, 'Memory B cells rapidly form plasma cells that release matching antibodies');
     await page.locator('#act').press('Enter');
     await choose(page, 'Memory B cells can rapidly form cells that make antibodies for that antigen');

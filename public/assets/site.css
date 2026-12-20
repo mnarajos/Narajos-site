@@ -307,3 +307,27 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 /* Tool pages: the same 8px panels and 6px fields. */
 .refine-pages main :is(.practice-card,.spo-intro,.writing-step,.writing-scaffold,.writing-purpose,.writing-sentence,.dp-stage,.dp-stage img,.dp-question,.tr-model,[class*="enzyme-choice"] > a,.practice-choices a){border-radius:var(--refine-radius-panel)}
 .refine-pages main textarea{border-radius:var(--refine-radius-control)}
+
+/* Model answer panel (owner decision, 17 December 2026): every model answer a learner
+   compares their own writing with, in every course. Light purple fill, near-black text,
+   purple label. See docs/learning-and-ui-standards.md. */
+.model-answer{margin:1rem 0 0;padding:.7rem .9rem;border:1px solid #b79ad8;border-radius:var(--skin-radius-option,.5rem);background:#efe6fa;color:#1b1b1f}
+.model-answer .model-answer-label{margin:0 0 .4rem;font-weight:700;color:#4a2a70}
+.model-answer p{margin:.3rem 0;color:inherit}
+.model-answer ul{margin:.3rem 0;padding-inline-start:1.2rem}
+.model-answer li{margin:.35rem 0}
+.model-answer u{text-decoration-thickness:2px;text-underline-offset:3px}
+.model-answer>:last-child{margin-bottom:0}
+/* Glossary terms inside the panel keep their dotted underline but take the panel text colour:
+   course accent colours do not have enough contrast on the purple fill. */
+.model-answer :is(.context-vocabulary-term,.ks3-term){color:inherit!important;background:transparent!important}
+/* Stacked fraction, as a student writes division by hand. Markup: <span class="frac" role="math" aria-label="1 over 60"><span aria-hidden="true">1</span><span aria-hidden="true">60</span></span> */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.frac>span{display:block;padding:0 .25em}
+.frac>span:first-child{border-bottom:.09em solid currentColor;padding-bottom:.05em}
+.frac>span:last-child{padding-top:.05em}
+.model-answer .working .step{display:block;white-space:nowrap}
+.model-answer .working .step:nth-child(even){margin-bottom:.35rem}
+.model-answer .working-title .frac{margin-left:0}
+.model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
+.model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #b79ad8;line-height:2.1;font-variant-numeric:tabular-nums}

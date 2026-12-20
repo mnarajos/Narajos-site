@@ -38,7 +38,7 @@ try {
     await page.waitForURL(url => url.searchParams.get('route') === 'learn' && url.searchParams.get('tier') === 'foundation');
 
     await page.goto(base + disease);
-    const flashcards = page.getByRole('navigation', {name: 'Practise the whole topic'}).getByRole('link', {name: 'Flashcards'});
+    const flashcards = page.getByRole('navigation', {name: 'Topic practice'}).getByRole('link', {name: 'Flashcards'});
     await flashcards.press('Enter');
     await page.getByRole('heading', {name: 'Recall the biology'}).waitFor();
     assert.match(page.url(), /#cards\/f171-a1$/);

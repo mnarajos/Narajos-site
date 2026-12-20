@@ -56,7 +56,7 @@ try{
  assert(await year9.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Year 9 table must not cause page overflow');
  await year9.close();
  const osmosis=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
- await osmosis.goto(base+'/alevel/#practical-3?route=challenge&task=challenge-interpret');
+ await osmosis.goto(base+'/alevel/#practical-3?route=learn&task=learn-graph');
  const osmTable=osmosis.getByRole('region',{name:'Osmosis data table'});
  await osmTable.first().waitFor();
  assert.equal(await osmTable.first().getAttribute('tabindex'),'0');

@@ -221,7 +221,7 @@ try{
   await card.getByRole("button",{name:"Check",exact:true}).click();
   await card.locator(".ks3-feedback").filter({hasText:expected}).waitFor();
  };
- await pick(osmosisCards.nth(0),"The net movement of particles from a region of higher concentration to a region of lower concentration.",/\S/);
+ await pick(osmosisCards.nth(0),"The dilute solution",/\S/);
  assert(await osmosisCards.nth(1).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
  assert.equal(await osmosisCards.nth(1).getByRole("textbox").count(),0);
  await pick(osmosisCards.nth(1),"Dissolved sugar",/Not quite/);
@@ -537,12 +537,10 @@ try{
  // Unit overview: step 1 topics, step 2 whole-unit Revise/Challenge links (no competing route tabs).
  assert.equal(await desktop.getByRole("navigation",{name:"Learning routes"}).count(),0);
  assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
- assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
- assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
- const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
- assert(await examFocus.isHidden(),"Secondary options start collapsed");
- await desktop.locator("details.hb-more-practice > summary").click();
- assert(await examFocus.isVisible());
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#challenge/f170/unit-revise"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href^="#unit/f170?route="]').count(),0,"Unit page has one Mixed questions button, not Revise and Challenge");
+ // The overview no longer carries a row of separate practice buttons.
+ for(const gone of [/Exam-style focus/,/Fix mistakes/,/Quick mix/,/Explanation practice/])assert.equal(await desktop.getByRole("link",{name:gone}).count(),0,"Overview should not list "+gone);
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
  await desktop.setViewportSize({width:1280,height:900});
@@ -752,12 +750,9 @@ try{
  }
  await mobile.goto(base+"/human-biology/#catchup/f175/a1/2",{waitUntil:"load"});
  await mobile.locator("#krp-model").waitFor({state:"visible"});
- assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"F175 diagram must scroll inside its container, not overflow the page");
- assert((await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth>el.clientWidth)),"F175 labelled diagram needs a scrollable phone viewport");
- await mobile.getByRole("button",{name:"Follow the current stage"}).click();
- assert.equal(await mobile.locator(".krp-diagram").getAttribute("viewBox"),"48 86 320 228");
- assert(await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth<=el.clientWidth+2),"The focused diagram should fit on a phone");
- await mobile.getByRole("button",{name:"Follow the current stage"}).click();
+ assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"F175 diagram must fit the page width");
+ assert((await mobile.locator(".krp-view").evaluate(el=>el.scrollWidth<=el.clientWidth+2)),"F175 labelled diagram must fit the phone screen without scrolling sideways");
+ assert.equal(await mobile.getByRole("button",{name:/follow the current stage|enlarge|zoom/i}).count(),0,"F175 diagram has no zoom or enlarge control");
  assert.equal(await mobile.locator(".krp-diagram").getAttribute("viewBox"),"0 0 900 600");
  await screen(mobile,"human-f175-mobile");
  await mobile.goto(base+"/human-biology/#skills");
@@ -856,7 +851,8 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Quiz length"]);
+ await setup.getByRole("button",{name:"Do Now",exact:true}).click();
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Course","Quiz length","Choose topics · 1 selected"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
@@ -868,6 +864,7 @@ try{
  await topic.selectOption({index:2});
  const remember=setup.getByRole("button",{name:"Remember",exact:true});
  const understanding=setup.getByRole("button",{name:"Check understanding",exact:true});
+ if(await understanding.getAttribute("aria-pressed")==="true") await understanding.click();
  await understanding.click();
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
@@ -1149,7 +1146,7 @@ try{
  await screen(navPage,"cardiac-optional-ecg-mobile");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
- await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f170/p-']").count(),29);
  assert.equal(await navPage.locator(".k-progression-area").count(),4);
  const labelledLink=navPage.locator("[href^='#challenge/f170/p-']").first();
@@ -1192,7 +1189,7 @@ try{
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.setViewportSize({width:390,height:844});
  await navPage.goto(base+"/human-biology/#challenge/f171/build");
- await navPage.getByRole("heading",{name:"Guided question sequences",exact:true}).waitFor();
+ await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f171/p-']").count(),21);
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Progression menu overflows phone width");
  await screen(navPage,"human-progressive-mobile");
@@ -1229,7 +1226,6 @@ try{
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
- await navPage.locator("details.hb-more-practice > summary").click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");
@@ -1581,7 +1577,7 @@ try{
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
   // Forces and Types of Reaction each have one extra check for their Big Picture Question.
-  const pilotCount={"fair-tests":4,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3};
+  const pilotCount={"fair-tests":4,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3,"forces":3,"chemical-reactions":3,"light-and-sound":4};
   const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});

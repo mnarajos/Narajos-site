@@ -32,15 +32,16 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await learningRoutes.count(), 0);
       assert(await main.getByRole("heading", { name: /Start with a topic/ }).isVisible());
       assert((await main.locator('.hb-unit-topics a[href^="#unit/' + unit + '/"]').count()) > 0);
-      await main.locator('.hb-practice-pills a[href="#unit/' + unit + '?route=revise"]').press("Enter");
-      await main.getByRole("link", { name: "Mixed questions across this unit", exact: true }).waitFor();
-      assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
-      assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
-      const more = main.locator("details.hb-more-practice");
-      assert.equal(await more.getAttribute("open"), null, "Secondary options start collapsed");
-      assert.equal(await more.getByRole("link").count(), 0);
-      await more.locator("summary").press("Enter");
-      assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
+      // Whole-unit practice is one Mixed questions button; lesson-level Revise and Challenge are on each lesson row and its tabs.
+      const pills = main.locator(".hb-practice-pills");
+      const mixed = pills.locator('a[href="#challenge/' + unit + "/" + (exam ? "unit-revise" : "all") + '"]');
+      assert.equal(await mixed.count(), 1, unit + " Mixed questions button");
+      assert.equal((await mixed.innerText()).trim(), "Mixed questions");
+      assert.equal(await pills.locator('a[href*="route="]').count(), 0, unit + " has no unit-level Revise or Challenge buttons");
+      const more = main.locator(".hb-more-practice");
+      const moreLinks = await more.getByRole("link").count();
+      assert(exam ? moreLinks >= 2 : moreLinks === 0, unit + " practice list");
+      for (const gone of ["Quick mix", "Fix mistakes", "Exam-style focus", "Explanation practice"]) assert.equal(await main.getByRole("link", { name: gone, exact: true }).count(), 0, gone);
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
         const skills = main.getByRole("link", { name: "Skills Practice", exact: true });
