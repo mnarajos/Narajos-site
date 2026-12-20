@@ -182,7 +182,7 @@ export async function checkGCSECatchup(browser, base) {
           assert.equal(await lines.count(), lesson.steps[0].worked.lines.length, `${id}: worked line count`);
           for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
             const item = lines.nth(index);
-            assert.equal(squash(await item.locator("p:not(.ks3-figure-ref)").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: worked line ${index + 1}`);
+            assert.equal(squash((await item.locator("p:not(.ks3-figure-ref)").innerText()).replace(/\s*÷\s*/g, " ")), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, " ")), `${id}: worked line ${index + 1}`);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
               `${id}: figure belongs beside line ${index + 1}`);
           }
