@@ -174,7 +174,7 @@ try {
       assert.equal(new URL(p.url()).hash, '#practical-11');
       if (viaTeaching) {
         await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
-        assert.equal(new URL(p.url()).hash, '#catchup-p3s-dilutions');
+        assert.equal(new URL(p.url()).hash, '#catchup-p3s-graphstats');
         await p.getByRole('link',{name:'Return to your question', exact:true}).press('Enter');
       } else {
         await p.getByRole('link',{name:'Return to your topic question', exact:true}).press('Enter');

@@ -21,7 +21,8 @@ for(const {q} of found){
  if(q.t==='flow')assert(gaps(q.steps).length>=3,'flow has 3+ gaps');
  if(q.t==='table')q.rows.forEach(r=>assert.equal(r.length,q.cols.length,'row length'));
 }
-const lessonOf=f=>f.topic==='p3s'&&['controls','methods','investwords','measwords','uncert'].includes(f.concept)?'practical':f.concept;
+const P3G={controls:'practical',methods:'practical',investwords:'practical',measwords:'practical',uncert:'practical',graphs:'graphstats',bstats:'graphstats',dilutions:'graphstats',usedata:'evidence',stock:'evidence',evidwords:'evidence',conclude:'evidence'};
+const lessonOf=f=>(f.topic==='p3s'||f.topic==='p3e')&&P3G[f.concept]?P3G[f.concept]:f.concept;
 const inject=f=>`;(function(){var c=DATA[${JSON.stringify(f.topic)}].concepts.find(function(x){return x.id===${JSON.stringify(lessonOf(f))}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});})();\n`;
 function served(f){const pos=html.indexOf('/* ---------- Prepare data ---------- */');assert(pos>0,'prepare-data marker');return html.slice(0,pos)+inject(f)+html.slice(pos);}
 const {server,base}=await servePublic();
