@@ -484,15 +484,31 @@ export function ionsInElectrolytes() {
     'Compare the ion types. In aqueous solutions, ions from water can also contribute to electrode products. The symbols do not show relative amounts.', 345);
 }
 function rulerControls() {
-  const trial=x=>circle(x,56,10,'#f2d4c3',rust)+line(x,67,x,97,ink,2)+line(x,77,x+28,91,ink,2)+
-    line(x+28,87,x+34,87,ink,2)+line(x+28,95,x+34,95,ink,2)+line(x-10,100,x+10,100,ink,2)+line(x,97,x+16,111,ink,2)+
-    '<rect x="'+(x+37)+'" y="53" width="14" height="58" fill="#fff4d9" stroke="'+ink+'" stroke-width="2"/>'+line(x+37,91,x+45,91,ink,2);
-  const clock=(x,second)=>circle(x,171,17,'#edf4f2',teal,2)+line(x,171,x,158,teal,2)+line(x,171,x+(second?10:5),171+(second?6:-8),teal,2);
+  // Each trial shows a plain seated pupil (not a stick figure) with the forearm resting on a desk beside the ruler,
+  // so posture and hand position are visibly the same. The hand is held level with the ruler's zero mark.
+  const top='#9bb7d4', topLine='#5f7fa3', legs='#5c6577', skin='#e3b58f', skinLine='#b8885f', hair='#4a3426', wood='#e6d7bb', woodLine='#9c8357';
+  const pupil=
+    '<path d="M4 96H32M6 96V58M8 96V122M30 96V122" fill="none" stroke="#8d969c" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M16 92H40V120" fill="none" stroke="'+legs+'" stroke-width="9" stroke-linejoin="round"/><path d="M35 121h11" stroke="#2f2f33" stroke-width="5" stroke-linecap="round"/>'+
+    '<rect x="38" y="84" width="34" height="5" rx="1" fill="'+wood+'" stroke="'+woodLine+'" stroke-width="1.5"/>'+line(66,89,66,122,woodLine,3)+
+    '<rect x="10" y="58" width="18" height="36" rx="7" fill="'+top+'" stroke="'+topLine+'" stroke-width="1.6"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+topLine+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M20 64L28 80H54" fill="none" stroke="'+top+'" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M55 80H66" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/>'+
+    '<rect x="16" y="49" width="7" height="10" fill="'+skin+'"/>'+
+    '<circle cx="20" cy="42" r="10" fill="'+skin+'" stroke="'+skinLine+'" stroke-width="1.3"/>'+
+    '<path d="M10 42C9 30 28 28 30 40C24 34 16 35 13 46Z" fill="'+hair+'"/>'+
+    '<rect x="72" y="34" width="10" height="78" fill="#fff4d9" stroke="'+ink+'" stroke-width="1.6"/>'+
+    line(72,80,78,80,ink,1.8)+line(72,66,76,66,ink,1.2)+line(72,52,76,52,ink,1.2)+line(72,38,76,38,ink,1.2);
+  // The zero label is drawn outside the scaled group so label checks measure it where it appears.
+  const trial=x=>'<g transform="translate('+x+' 8) scale(1.25)">'+pupil+'</g>'+text(x+111,113,'0',ink,14);
   return fig('Keep the ruler-drop start comparable',
-    'Two schematic trials show the same seated posture, hand position and gap beside the ruler zero. Clock hands differ to represent varying the delay before release, rather than releasing at a predictable count. The clocks do not show measured times.',
-    text(70,25,'Trial 1',ink,15)+text(225,25,'Trial 2',ink,15)+trial(50)+trial(205)+
-    text(160,135,'Same starting position',ink,15)+clock(120,false)+clock(200,true)+text(160,222,'Vary release delay',teal,15),
-    'Compare posture and the starting gap, then vary the release delay so the catcher cannot anticipate it. Use practice trials before collecting results.',240);
+    'Two trials show the same seated posture: the forearm rests on the desk beside the ruler, and the hand is held level with the ruler’s zero mark. The ruler is released after 2 seconds in trial 1 and after 5 seconds in trial 2, so the catcher cannot predict the moment of release.',
+    text(78,20,'Trial 1',ink,15)+text(240,20,'Trial 2',ink,15)+trial(22)+trial(184)+
+    text(160,192,'Same starting position',ink,15)+
+    text(78,222,'Release after',teal,15)+text(78,250,'2 s',teal,15)+text(240,222,'Release after',teal,15)+text(240,250,'5 s',teal,15)+
+    text(160,286,'Vary the delay before release',ink,15),
+    'Keep posture and the starting gap the same, but vary the delay before release so the catcher cannot anticipate it. Use practice trials before collecting results.',298);
 }
 function circuitMeters() {
   return fig('Measuring a component',
@@ -564,19 +580,30 @@ function neuron() {
       (i<4?arrow(160,93+i*64,160,109+i*64,ink,2):'')).join(''),
     'A receptor detects the hot object. Follow the arrows through the spinal cord to the muscle; signals can also reach the brain without delaying the reflex for a conscious decision.',370);
 }
+function synapseGap() {
+  const ves = (x,y) => circle(x,y,10,'#f3d9cc',rust,1.5)+circle(x-4,y-3,1.7,rust,rust,1)+circle(x+3,y-4,1.7,rust,rust,1)+circle(x,y+4,1.7,rust,rust,1);
+  const receptor = y => '<path d="M197 '+(y-9)+' H210 V'+(y+9)+' H197 Q203 '+y+' 197 '+(y-9)+' Z" fill="#fff" stroke="'+teal+'" stroke-width="2"/>';
+  const dot = (x,y) => circle(x,y,3,rust,rust,1);
+  return fig('Across a synapse',
+    'An electrical impulse reaches the swollen end of the first neurone. Vesicles in that end release neurotransmitters, which diffuse across the synapse and bind to receptors on the next neurone. This starts a new electrical impulse.',
+    '<path d="M-6 118 H62 Q80 118 84 100 Q86 84 100 84 H114 Q122 84 122 92 V196 Q122 204 114 204 H100 Q86 204 84 188 Q80 170 62 170 H-6 Z" fill="#dce9f8" stroke="'+blue+'" stroke-width="2"/>'+
+    '<path d="M208 92 Q208 84 216 84 H232 Q246 84 250 100 Q254 118 272 118 H326 V170 H272 Q254 170 250 188 Q246 204 232 204 H216 Q208 204 208 196 Z" fill="#d8eee6" stroke="'+teal+'" stroke-width="2"/>'+
+    arrow(6,144,60,144,blue,2.5)+arrow(280,144,312,144,teal,2.5)+
+    ves(98,100)+ves(112,128)+ves(98,154)+ves(112,184)+
+    photon(122,128,152,128,ink,2.5,10,1.4)+photon(122,184,152,184,ink,2.5,10,1.4)+
+    dot(160,100)+dot(176,116)+dot(190,98)+dot(168,150)+dot(184,138)+dot(158,172)+dot(190,170)+dot(176,196)+
+    receptor(104)+receptor(132)+receptor(160)+receptor(188)+
+    '<path d="M124 74 Q124 64 134 64 H150 Q163 64 165 54 Q167 64 180 64 H196 Q206 64 206 74" fill="none" stroke="'+ink+'" stroke-width="1.5"/>'+
+    text(165,34,'Synapse',ink,18)+
+    text(50,52,'Electrical',blue,18)+text(50,78,'impulse',blue,18)+
+    text(276,202,'New',teal,18)+text(276,228,'impulse',teal,18)+
+    text(4,262,'Neurotransmitters',ink,18,'start')+line(120,244,174,199,ink,1.3)+
+    text(200,262,'Receptors',ink,18,'start')+line(204,244,204,198,ink,1.3),
+    'Neurotransmitters leave the vesicles, diffuse across the synapse and bind to receptors on the next neurone. The wavy arrows show their direction.',290);
+}
 function reflexWithSynapse() {
   const group = node('div');
-  group.append(neuron(), fig('Across a synapse',
-    'An electrical impulse reaches the end of the first neurone. A chemical transmitter crosses the synaptic gap and binds to receptors on the next neurone, triggering a new electrical impulse. The circles represent transmitter molecules; arrows show the direction of the signal.',
-    text(160,25,'Transmitter crosses gap',rust,18)+
-    '<path d="M14 63 H103 Q117 63 117 77 V157 Q117 171 103 171 H14 Z" fill="#dce9f8" stroke="'+blue+'" stroke-width="2"/>'+
-    '<path d="M219 63 H306 V171 H219 Q203 171 203 157 V77 Q203 63 219 63 Z" fill="#d8eee6" stroke="'+teal+'" stroke-width="2"/>'+
-    text(65,89,'Impulse',blue,18)+arrow(28,110,101,110,blue,2)+
-    arrow(125,54,195,54,rust,2)+circle(137,105,4,rust,rust)+circle(159,120,4,rust,rust)+circle(181,105,4,rust,rust)+circle(191,145,4,rust,rust)+
-    '<path d="M203 137 l-8 8 l8 8" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
-    text(255,89,'Impulse',teal,18)+arrow(218,110,291,110,teal,2)+
-    text(160,199,'Receptor on next neurone',ink,18)+line(230,181,203,153,ink,1.5)+circle(203,153,3,'#fff',ink,1)+text(160,228,'Synaptic gap',ink,18),
-    'The circles represent transmitter molecules. The arrow above the gap shows their direction; they bind to receptors on the next neurone.',246));
+  group.append(neuron(), synapseGap());
   return group;
 }
 function emissions() {
@@ -588,11 +615,17 @@ function emissions() {
     'Compare the composition of each emission. The sketches are not to scale.',175);
 }
 function temperaturePractical() {
+  // A simple bulb thermometer: glass tube with a red liquid column rising from the bulb.
+  const glass='#7d8f99';
   return fig('Measure a temperature change',
-    'A thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
+    'A bulb thermometer is held in a reaction mixture in an insulated cup with a lid. The initial temperature and the highest or lowest temperature after mixing are recorded.',
     '<path d="M54 66 L67 155 H155 L168 66 Z" fill="#e2f0ee" stroke="'+teal+'" stroke-width="3"/>'+
-    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+line(115,19,115,120,rust,5)+circle(115,121,7,rust,rust)+
-    text(228,25,'Thermometer',ink,14)+line(125,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(170,89,189,89,ink,1.5)+
+    '<path d="M64 103 H158 L151 151 H71 Z" fill="#c7dfea"/>'+line(48,65,174,65,ink,5)+
+    '<rect x="109" y="12" width="12" height="108" rx="6" fill="#fff" stroke="'+glass+'" stroke-width="2"/>'+
+    '<circle cx="115" cy="127" r="10" fill="#c0392b" stroke="'+glass+'" stroke-width="2"/>'+
+    '<rect x="112.5" y="58" width="5" height="66" fill="#c0392b"/>'+
+    [30,44,58,72,86].map(y=>line(109,y,113,y,glass,1.2)).join('')+
+    text(228,25,'Thermometer',ink,14)+line(122,24,166,24,ink,1.5)+text(242,93,'Insulated cup',ink,13)+line(165,89,182,89,ink,1.5)+
     text(160,190,'Stir and record',ink,14)+text(160,222,'peak or minimum',ink,14),
     'Compare the starting temperature with the peak or minimum. Insulation reduces energy transfer to the surroundings.',240);
 }
@@ -1061,12 +1094,30 @@ function sulfateSalt() {
     'Match copper from copper oxide and sulfate from sulfuric acid to the name of the soluble salt.',200);
 }
 function xray() {
+  const hit = (y,x) => line(26,y,x-3,y,blue,2.5)+circle(x-3,y,4,blue,blue,1);
+  const pass = y => arrow(26,y,286,y,blue,2.5);
+  const bonePart = (stroke) => {
+    const st = stroke ? ' stroke="'+ink+'" stroke-width="4"' : '';
+    return '<polygon points="160,190 182,190 182,243 160,238" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
+      '<polygon points="160,254 182,259 182,290 160,290" fill="#f7f4e8"'+st+' stroke-linejoin="round"/>'+
+      '<polygon points="162,192 170,172 190,150 206,164 182,194" fill="#f7f4e8"'+st+'/>'+
+      '<circle cx="200" cy="158" r="16" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="158" cy="186" rx="10" ry="13" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="164" cy="290" rx="12" ry="12" fill="#f7f4e8"'+st+'/>'+
+      '<ellipse cx="180" cy="290" rx="12" ry="12" fill="#f7f4e8"'+st+'/>';
+  };
   return fig('X-rays and body tissue',
-    'X-rays passing through the body are absorbed by different amounts in different tissues. Bone absorbs more X-rays than soft tissue, so fewer X-rays reach the detector behind bone. X-rays are ionising radiation.',
-    text(66,22,'X-ray source',ink,14)+arrow(38,49,137,49,blue,2)+arrow(38,68,137,68,blue,2)+arrow(38,82,137,82,blue,2)+arrow(38,101,137,101,blue,2)+
-    '<rect x="140" y="33" width="55" height="90" rx="14" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/><rect x="157" y="43" width="18" height="70" rx="8" fill="#f7f4e8" stroke="'+ink+'" stroke-width="2"/>'+
-    arrow(196,49,250,49,blue,2)+arrow(196,68,250,68,blue,2)+arrow(196,101,250,101,blue,2)+'<rect x="257" y="33" width="15" height="90" fill="#9aaeb6"/>'+text(168,145,'Bone within tissue',ink,14)+text(264,175,'Detector',ink,13),
-    'Compare the X-rays reaching the detector where bone and soft tissue lie. This is an illustrative model, not a radiograph.',195);
+    'X-rays from a source pass through a limb that contains a bone and reach a detector. X-rays that pass through soft tissue only reach the detector. X-rays that meet the bone are absorbed by it and stop there. The bone has a break, and X-rays also pass through the gap in the bone and below the bone, so they reach the detector. X-rays are ionising radiation.',
+    '<rect x="4" y="62" width="18" height="272" fill="#cfd8dc" stroke="'+ink+'" stroke-width="1.5"/>'+
+    '<rect x="108" y="62" width="154" height="272" rx="12" fill="#ecd8cf" stroke="'+rust+'" stroke-width="2"/>'+
+    bonePart(true)+bonePart(false)+
+    pass(74)+pass(102)+pass(130)+pass(248)+pass(313)+hit(158,183)+hit(194,150)+hit(230,160)+hit(266,160)+
+    '<rect x="290" y="62" width="18" height="272" fill="#9aaeb6" stroke="'+ink+'" stroke-width="1.5"/>'+
+    text(150,24,'Soft tissue',ink,18)+line(150,32,150,67,ink,1.3)+
+    text(268,24,'Detector',ink,18)+line(299,32,299,62,ink,1.3)+
+    text(4,372,'X-ray source',ink,18,'start')+line(13,352,13,334,ink,1.3)+
+    text(206,286,'Bone',ink,18,'start')+line(204,282,194,287,ink,1.3),
+    'Arrows that reach the detector are X-rays that pass through soft tissue. Rays that end in a dot are absorbed by bone. Rays through the break in the bone, and below it, reach the detector. This is an illustrative model, not a radiograph.',386);
 }
 function transmission() {
   return fig('Different infection routes',
@@ -1334,21 +1385,36 @@ function magnesiumOxideMass() {
 function magnesiumYield(){return grouped(molarRatio,magnesiumOxideMass);}
 export function plantPaths() {
   return fig('Water and sugar transport',
-    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink.',
+    'Water enters roots and moves upwards in xylem to the leaf. Water vapour leaves the leaf. Sugars made in a mature source leaf are transported in phloem to a sink such as a growing root; phloem movement depends on source and sink. The stem is drawn as one continuous tube that carries on into the roots.',
     '<path d="M137 53 Q87 15 49 48 Q76 84 137 68 M183 53 Q233 15 271 48 Q244 84 183 68" fill="#d8eddb" stroke="'+teal+'" stroke-width="2"/>'+
-    '<rect x="137" y="47" width="46" height="131" fill="#e9efe0" stroke="'+teal+'" stroke-width="2"/><path d="M160 177 Q141 204 112 215 M160 177 Q179 204 208 215" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    arrow(149,166,149,65,blue,2)+arrow(171,72,171,167,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
+    '<defs><linearGradient id="pp-sg" gradientUnits="userSpaceOnUse" x1="0" y1="47" x2="0" y2="178"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-sg)"/></mask>'+
+    '<linearGradient id="pp-rg" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="220"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="pp-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#pp-rg)"/></mask></defs>'+
+    '<g mask="url(#pp-sm)"><rect x="137" y="47" width="46" height="131" fill="#e9efe0"/><path d="M137 47V178M183 47V178" fill="none" stroke="'+teal+'" stroke-width="2"/></g>'+
+    '<g mask="url(#pp-rm)" fill="none" stroke-linecap="butt"><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="'+teal+'" stroke-width="11"/><path d="M160 160 Q152 198 112 215 M160 160 Q168 198 208 215" stroke="#e9efe0" stroke-width="7"/></g>'+
+    arrow(149,150,149,65,blue,2)+arrow(171,72,171,150,rust,2)+arrow(69,40,49,17,blue,2)+arrow(239,40,259,17,blue,2)+
     text(84,100,'Xylem',blue,15)+text(84,132,'water up',blue,14)+text(239,98,'Phloem',rust,15)+text(239,130,'sugar to',rust,14)+text(239,162,'root sink',rust,14)+text(160,241,'Roots',ink,15),
     'Trace water up the xylem and sugar from the source leaf to a root sink. Phloem direction varies with source and sink.',255);
 }
 function rootHairOsmosis() {
+  // Cell drawn as on AQA papers: pale wall band, membrane close against it, pale cytoplasm,
+  // white irregular vacuole, solid nucleus in the body only. Labels and label lines are black.
+  const k = '#000', water = '#3f78b5';
+  const lab = (x,y,t,anchor) => text(x,y,t,k,18,anchor);
+  const lead = (x1,y1,x2,y2) => line(x1,y1,x2,y2,k,1.3);
   return fig('Water entering a root hair cell',
-    'A root hair cell extends into the soil. When the soil solution is more dilute than the cell contents, water enters the cell by osmosis through its partially permeable membrane. The outer boundary is the cell wall and the inner boundary is the membrane.',
-    text(75,25,'Soil solution',blue,15)+text(230,25,'Root hair cell',teal,15)+
-    '<path d="M145 44 H277 V128 H145 V100 H64 Q38 100 38 86 Q38 72 64 72 H145 Z" fill="#e4f2df" stroke="'+teal+'" stroke-width="3"/>'+
-    '<path d="M151 51 H270 V121 H151 V94 H64 Q45 94 45 86 Q45 78 64 78 H151 Z" fill="none" stroke="'+ink+'" stroke-width="1.5"/>'+arrow(15,86,115,86,blue,3)+
-    text(160,159,'Water enters',blue,15)+text(160,191,'by osmosis',blue,15),
-    'Follow water across the wall and the inner cell membrane. Net osmosis occurs when the soil solution is more dilute than the cell contents.',210);
+    'A root hair cell with a tall body and a long thin extension pointing right. The cell has a wall, a cell membrane close against the wall, cytoplasm, a white vacuole and a nucleus in the body. A wavy arrow shows water from the soil crossing the wall and membrane into the root hair. Water enters by osmosis when the soil solution is more dilute than the cell contents.',
+    '<g transform="translate(24 0)"><path d="M114 30 H170 Q176 30 176 36 V96 H244 A24 24 0 0 1 244 144 H176 V204 Q176 210 170 210 H114 Q108 210 108 204 V36 Q108 30 114 30 Z" fill="#efe6c8" stroke="#8a7a4a" stroke-width="1.6"/>'+
+    '<path d="M121 37 H163 Q169 37 169 43 V103 H244 A17 17 0 0 1 244 137 H169 V197 Q169 203 163 203 H121 Q115 203 115 197 V43 Q115 37 121 37 Z" fill="#e3f0dc" stroke="#5f8f55" stroke-width="1.6"/>'+
+    '<path d="M126 100 Q134 86 150 90 Q164 96 160 116 Q164 140 152 156 Q138 170 128 154 Q120 128 126 100 Z" fill="#fff" stroke="#8ab0cc" stroke-width="1.4"/>'+
+    '<ellipse cx="142" cy="62" rx="15" ry="12" fill="#9a86b8" stroke="#6e5a91" stroke-width="1.4"/></g>'+
+    photon(256,76,256,120,water,2.2,14,2.6)+
+    lab(256,66,'Water','middle')+
+    lab(204,40,'Cell wall','start')+lead(214,46,214,96)+
+    lab(312,236,'Cell membrane','end')+lead(255,218,255,137)+
+    lab(118,52,'Nucleus','end')+lead(123,48,151,58)+
+    lab(118,124,'Vacuole','end')+lead(123,120,150,118)+
+    lab(118,190,'Cytoplasm','end')+lead(123,186,156,186),
+    'Follow water across the wall and the cell membrane into the cytoplasm. Net osmosis occurs when the soil solution is more dilute than the cell contents.',250);
 }
 function leafVapourPath() {
   return fig('Water vapour leaves a leaf',
@@ -1360,8 +1426,8 @@ function leafVapourPath() {
 }
 function hollowXylem() {
   return fig('A hollow xylem vessel',
-    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown.',
-    text(160,25,'Water + mineral ions',blue,15)+'<rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+
+    'A simplified xylem vessel is a hollow tube with thickened walls. Water and dissolved mineral ions move up through the open lumen. No end wall blocks the section shown. The vessel is drawn as an open tube that fades at both ends where it carries on.',
+    text(160,25,'Water + mineral ions',blue,15)+'<defs><linearGradient id="gx-g" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="170"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff"/><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="gx-m" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="260"><rect width="320" height="260" fill="url(#gx-g)"/></mask></defs><g mask="url(#gx-m)"><rect x="100" y="42" width="120" height="128" fill="#e2f1f7"/>'+line(100,42,100,170,rust,6)+line(220,42,220,170,rust,6)+'</g>'+
     arrow(160,154,160,55,blue,3)+text(160,205,'Hollow vessel',ink,15),
     'Follow water up the open channel. The thick side walls represent lignin strengthening; the vessel section is simplified.',225);
 }
@@ -1780,12 +1846,16 @@ function infraredCamera() {
 }
 function ionisingRadiation() {
   return fig('Ionising electromagnetic radiation',
-    'An X-ray or gamma photon can transfer energy to an atom and remove an electron. The atom becomes a positive ion. Such ionisation can damage living cells.',
-    '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(68,70,98,70,blue,2)+
-    circle(130,70,31,'#e8efef',ink)+text(130,76,'Atom',ink,14)+arrow(165,70,195,70,rust,2)+
-    circle(225,70,25,'#e8efef',ink)+text(225,76,'+',ink,18)+arrow(251,57,271,48,blue,1.5)+circle(279,46,5,'#c9def1',blue)+text(279,29,'e⁻',blue,16)+
-    text(12,25,'X-ray / gamma',blue,14,'start')+text(225,125,'Positive ion',rust,15),
-    'Follow the radiation to the atom and the electron removed. This ionisation model is not to scale.',145);
+    'An ionising photon, such as an X-ray or gamma ray, hits an atom and knocks an electron off it. A dashed circle shows where the electron was. The atom has lost an electron, so it becomes a positive ion.',
+    photon(118,44,177,95,blue,5,18,2.5)+
+    '<circle cx="160" cy="150" r="52" fill="#eef3f3" stroke="'+ink+'" stroke-width="1.5"/>'+
+    circle(160,150,9,rust,rust,1.5)+circle(123,187,5,'#c9def1',blue,1.5)+circle(210,163,5,'#c9def1',blue,1.5)+
+    '<circle cx="190" cy="107" r="6" fill="none" stroke="'+ink+'" stroke-width="1.3" stroke-dasharray="2 2"/>'+
+    arrow(199,111,246,101,ink,1.5)+circle(256,99,5,'#c9def1',blue,1.5)+
+    text(62,20,'Ionising',blue,18)+text(62,46,'radiation',blue,18)+
+    text(252,52,'Electron',ink,18)+text(252,78,'knocked off',ink,18)+
+    text(160,238,'Atom becomes',ink,18)+text(160,264,'a positive ion',ink,18),
+    'Follow the radiation to the atom and the electron it knocks off. The atom is left as a positive ion. This model is not to scale.',278);
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
 function clinicalTrials() {
@@ -1832,13 +1902,18 @@ function rfWorked() {
 }
 function chromatographyWorked(){return grouped(()=>gcseVisual(['chromatogram']),rfWorked);}
 export function activationBarrier() {
+  // Reactant and product energy levels are colour-coded, and each label matches its level's colour and sits under it.
+  const reactCol = blue, prodCol = '#2f7d4f';
   return fig('Read activation energy',
-    'A reaction energy profile starts at a reactant energy level, rises to a peak, then falls to a lower product energy level. Activation energy is the vertical energy difference between the reactants and the peak.',
-    line(45,148,286,148)+line(45,148,45,35)+text(45,25,'Energy (arbitrary units)',ink,15,'start')+text(160,198,'Progress of reaction',ink,15)+
-    '<path d="M55 125 H100 C132 125 135 55 164 55 S202 136 247 136 H277" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    line(75,125,75,55,rust,2)+line(68,125,82,125,rust,2)+line(68,55,82,55,rust,2)+text(160,225,'Activation energy: red marker',rust,15)+
-    text(89,172,'Reactants',ink,14)+text(243,172,'Products',ink,14),
-    'Measure the energy difference from the reactant level to the peak. This example has lower-energy products.',246);
+    'An energy profile for a reaction plotted as energy against time. A blue horizontal line shows the energy of the reactants. The curve rises to a peak, then falls to a lower green horizontal line showing the energy of the products, so the products have less energy than the reactants. Activation energy is the vertical energy difference between the reactants and the peak.',
+    line(80,170,312,170,ink,2)+line(80,170,80,22,ink,2)+
+    text(74,72,'Energy',ink,15,'end')+text(196,196,'Time',ink,15)+
+    '<path d="M152 88C175 88 175 38 197 38S220 128 246 128" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
+    line(94,88,152,88,reactCol,4)+line(246,128,308,128,prodCol,4)+
+    text(123,110,'Reactants',reactCol,14)+text(274,150,'Products',prodCol,14)+
+    line(128,88,128,38,rust,2)+line(121,88,135,88,rust,2)+line(121,38,135,38,rust,2)+line(137,38,191,38,rust,1.5,'4 4')+
+    text(90,28,'Activation energy',rust,14,'start'),
+    'Measure the energy difference from the reactant level to the peak. The products have less energy than the reactants.',214);
 }
 function wireField() {
   return fig('Field around a straight wire',
@@ -1886,6 +1961,21 @@ export const gcseHigherVisuals = {
   'national-grid': transformerComparison,
   'electrode-evidence': halfEquations
 };
+// Model-layout lessons show one figure per section: the figure that the section's question depends on.
+// The other figures stay above in this file, for the routes that still use them.
+export const gcseLearnSingleFigures = {
+  'chromatography': {0: () => grouped(paperPhases)},
+  'prevention-and-medicines': {0: () => grouped(transmissionPrevention), 1: () => grouped(antibioticTargets), 2: () => grouped(resistanceSelection), 3: () => grouped(clinicalTrials)},
+  'electromagnet-switch': {0: () => grouped(coilWithCurrent), 1: () => grouped(reverseCoil), 2: () => grouped(ironCore)},
+  'inheritance-cross': {2: () => grouped(naturalSelection)},
+  'photosynthesis-limits': {0: () => grouped(gcseStepVisuals['photosynthesis-limits'][0]), 2: () => grouped(carbonDioxideComparison)},
+  'reaction-rate': {1: () => grouped(energyDistribution), 2: () => grouped(activationBarrier), 3: () => grouped(dynamicEquilibrium)},
+  'reflex-response': {1: () => grouped(neuron), 2: () => grouped(synapseGap), 3: () => grouped(reflexMeasure)},
+  'reproductive-hormones': {1: () => grouped(ovulationAndLining), 2: () => grouped(ovulationAndLining), 3: () => grouped(contraception)},
+  'electromagnetic-spectrum': {0: () => grouped(electromagneticWaves), 1: () => grouped(emSpectrum), 2: () => grouped(xray), 3: () => grouped(ionisingRadiation)},
+  'greenhouse': {2: () => grouped(pollutants), 3: () => grouped(pollutants)},
+  'crude-oil': {2: () => grouped(alkene), 3: () => grouped(bromineTest)}
+};
 export const moreGcseStepVisuals = {
   'food-web-change': {2:quadrat},
   'wave-motion': {1:waveMeasures,2:waveCompare},
@@ -1898,27 +1988,27 @@ export const moreGcseStepVisuals = {
   'salt-electrolysis': {2:brine},
   'reflex-response': {0:neuron,1:reflexWithSynapse,2:reflexMeasure},
   'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration},
-  'vaccine-memory': {0:barriersAndAntibodies,1:vaccineMemory,2:() => grouped(vaccineAndAntibiotics,
-    () => photo('vaccination-injection', 'A vaccine given by injection', 'The vaccine carries antigens from the pathogen, or instructions to make them, into the body.'),
-    () => photo('oral-polio-vaccine', 'A vaccine given as drops', 'Some vaccines, such as one polio vaccine, are swallowed instead of injected.'))},
+  'vaccine-memory': {0:gcseStepVisuals['vaccine-memory'][0],1:vaccineMemory,2:antibioticTargets},
   'selection-and-variation': {0:selectionAndInheritance,1:selectionAndInheritance,2:() => grouped(selectiveBreeding,naturalSelection,predationAndInheritance,
     () => photo('peppered-moth-morphs', 'Light and dark peppered moths', 'On pale, unpolluted bark the light moth is camouflaged and the dark one is easy for a bird to spot. Where bark is darkened by soot, the advantage is reversed.'))},
   'inheritance-cross': {0:genotypeAndPhenotype,2:selectionAndInheritance},
   'chromatography': {0:() => grouped(chromatographyPhases,
     () => photo('black-ink-chromatography', 'Black ink separated on paper', 'The water carries the ink up the paper. The ink is a mixture: its dyes travel different distances, so they separate into coloured bands.')),1:rfDistance,2:gasTests},
-  'latent-heat': {0:storedEnergy,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
+  'latent-heat': {0:heatParticles,1:() => grouped(heatingCurve, gcseStepVisuals['latent-heat'][1]),2:latentCalculation},
   'parallel-circuits': {2:parallelAndSeries},
   'reaction-profiles': {0:activationBarrier,2:temperatureAndDirection},
   'mass-conservation': {2:concentrationExample},
   'crude-oil': {0:methaneStructure,2:() => grouped(alkene,bromineTest)},
   'greenhouse': {0:greenhouse,1:emissionsSources,2:pollutants},
   'potable-water': {0:waterForDrinking,1:() => grouped(filtration,waterRoutes,
-    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
+    () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'The flat rectangles in the middle distance are filter beds. Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
   'electromagnet-switch': {0:wireAndCoil,1:currentMagnitudeAndDirection,2:ironCoreEffects},
   'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
   'prevention-and-medicines': {0:() => grouped(transmissionAndPrevention,
-    () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:antibioticsAndSelection,2:testingAndTrials},
+    () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:() => grouped(antibioticsAndSelection,
+      () => photo('antibiotic-capsules-dispensing-label', 'An antibiotic, dispensed for a course', 'These capsules contain an antibiotic. The label says to take them until the course is finished, unless told to stop. Antibiotics act on bacteria, not viruses.'),
+      () => photo('painkiller-suspension-box', 'A painkiller for children', 'This medicine contains paracetamol, a painkiller. It relieves symptoms such as pain, but it does not kill pathogens.')),2:testingAndTrials},
   'radiation-types': {0:emissions,1:() => grouped(shieldingAndIonisation,
     () => photo('alpha-cloud-chamber', 'Alpha tracks in a cloud chamber', 'Each bright streak marks the path of an alpha particle. The tracks are short and thick because alpha is strongly ionising and is stopped quickly.'),
     () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:alphaDecay},

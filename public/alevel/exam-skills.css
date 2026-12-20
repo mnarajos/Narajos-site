@@ -347,21 +347,7 @@ button.al-secondary {
 .al-drawing-conventions h3 { margin-bottom: .4rem; }
 .al-drawing-conventions ul { padding-inline-start: 1.25rem; }
 .al-drawing-conventions li { margin-block: .3rem; }
-.al-figure-dialog {
-  box-sizing: border-box;
-  width: min(92vw, 55rem);
-  max-height: 90vh;
-  color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  padding: 1rem;
-}
-.al-figure-dialog::backdrop { background: #151e28b9; }
-.al-figure-dialog svg { max-width: 100%; }
-.al-figure-dialog h2 { margin: .25rem 0; }
-.al-drawing-comparison [data-defect-overlay],
-.al-figure-dialog [data-defect-overlay] {
+.al-drawing-comparison [data-defect-overlay] {
   stroke: var(--acc);
   stroke-width: 3;
   stroke-dasharray: 5 3;
@@ -479,16 +465,6 @@ button.al-secondary {
 }
 .al-science-plot figcaption { margin-top: .4rem; }
 .al-science-plot .al-figure-key { margin-block: .4rem 0; }
-.al-plot-scroll {
-  overflow-x: auto;
-  padding-block: .45rem;
-}
-.al-figure-dialog .al-plot-scroll svg {
-  margin-inline: 0;
-  width: 100%;
-  min-width: 26rem;
-  max-width: none;
-}
 .al-catalogue-copy,
 .al-drawing-switch button,
 .al-journey-stage h3 {
@@ -794,24 +770,6 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-drawing-comparison details img { display:block; max-width:100%; height:auto; }
 .al-drawing-worked .al-figures { max-width: 58rem; }
 .al-drawing-worked .al-figures:has(figure:only-child) { grid-template-columns: minmax(0, 30rem); }
-.al-inspector-tools, .al-inspector-views { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
-.al-inspector-tools > button { margin-inline-start: auto; }
-.al-inspector-tools .btn { min-width: 44px; padding: .2em .4em; line-height: 1.2; }
-.al-inspector-views [aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
-.al-figure-dialog[open]:has(.al-drawing-zoom) {
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-  height: min(50rem, 94vh);
-  height: min(50rem, 94dvh);
-  max-height: none;
-  max-width: 96vw;
-  padding: .5rem;
-}
-.al-figure-dialog:has(.al-drawing-zoom) h2 { overflow-wrap: anywhere; }
-.al-drawing-zoom { flex: 1 1 auto; overflow: auto; max-width: 100%; min-height: 0; background: white; }
-.al-drawing-zoom svg { min-width:42rem; }
-.al-drawing-zoom:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
 
 .al-scale-practice { margin-block: 1rem; }
 .al-scale-practice summary { padding-block: .65rem; cursor: pointer; }
@@ -890,8 +848,33 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-step-check input[type="text"] { display: block; margin-top: .3rem; max-width: 10rem; min-height: 44px; }
 /* Keep the praise tick inline inside a step check (figure SVG rules would enlarge it). */
 .al-step-check .learning-feedback__icon { width: 1.9rem; height: 1.55rem; max-width: none; margin: 0 .22rem 0 0; display: inline-block; }
+/* Open worked example above a posed question: teaching, so it is as visible as the question. */
+.al-step-example { margin: 0 0 1.1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line, #97aaa5); }
+.al-step-example-title { margin: 0 0 .3rem; font-size: 1rem; }
+.al-step-example-question { margin: 0 0 .4rem; font-weight: 600; }
+.al-step-example ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+.al-step-example li { margin-bottom: .3rem; }
 /* Worked example attached to a posed question in a step-by-step lesson. */
 .al-step-worked { margin-top: .7rem; border-top: 1px solid var(--line, #97aaa5); padding-top: .5rem; }
 .al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
 .al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
 .al-step-worked li { margin-bottom: .35rem; }
+
+/* One-page lesson: generous space between sections keeps one idea on screen at a time. */
+.al-scroll-lesson .al-scroll-section {
+  margin-block: 0;
+  padding-block: 2rem;
+  border-top: 1px solid #d7e1e6;
+}
+.al-scroll-lesson .al-scroll-section:first-of-type { border-top: 0; padding-top: .5rem; }
+.al-scroll-lesson .al-step-heading { font-size: 1.1rem; margin-block: 0 .6rem; }
+.al-scroll-lesson .al-scroll-section > p { margin-block: 0 1rem; max-width: 40rem; }
+.al-scroll-lesson .al-scroll-section > .al-guided-visual,
+.al-scroll-lesson .al-scroll-section > figure { margin-block: 1rem 1.25rem; }
+.al-scroll-lesson .al-step-check-host:not(:empty) { margin-top: 1.5rem; }
+.al-scroll-lesson .al-scroll-finish { margin-top: 2rem; }
+
+/* Give the two-gene square the card space it needs on the narrowest phones. */
+@media (max-width: 360px) {
+  .al-model .al-step-check:has(.gen-two) { margin-inline: -.65rem; }
+}

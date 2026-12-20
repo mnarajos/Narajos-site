@@ -150,7 +150,8 @@ class ToyRamp extends HTMLElement {
       extra.append(summary, setup.querySelector(".tr-toys"), setup.querySelector(".tr-placement"),
         surface.closest("label"), point.closest("label"), setup.querySelector(".tr-extra"));
       setup.append(extra);
-      this.querySelector(".tr-model > p").textContent = "Roll the car. Change the ramp angle, then roll it again.";
+      // The "Start here" instruction beside the model already says this, so it is not repeated.
+      this.querySelector(".tr-model > p").hidden = true;
     }
     const apparatus = this.querySelector(".tr-apparatus svg");
     const support = apparatus.querySelector("[data-support]");

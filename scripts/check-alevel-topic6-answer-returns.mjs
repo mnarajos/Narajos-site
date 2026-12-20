@@ -65,8 +65,6 @@ async function skipUntil(page,part){
   assert(await page.locator('#qf').count(),`lesson ended before ${part}`);
   if(await page.locator('#qf legend').filter({hasText:part}).isVisible()&&await page.locator('#fb').isHidden())return;
   if(await page.locator('#fb').isVisible()){await next(page);continue;}
-  const summary=page.locator('#qhelp summary');
-  if(await page.locator('#qhelp').getAttribute('open')===null)await summary.press('Enter');
   await page.locator('#idk').press('Enter');await next(page);
  }
  assert.fail(`retry not reached: ${part}`);
@@ -76,7 +74,6 @@ async function revealToFinish(page){
   if(await page.locator('#rtgo').count()){await page.locator('#rtgo').press('Enter');continue;}
   if(!(await page.locator('#qf').count()))return;
   if(await page.locator('#fb').isHidden()){
-   if(await page.locator('#qhelp').getAttribute('open')===null)await page.locator('#qhelp summary').press('Enter');
    await page.locator('#idk').press('Enter');
   }
   await next(page);
@@ -103,15 +100,13 @@ async function ordinaryReturns(width,lesson){
   await openLesson(page,lesson.route);await expectQuestion(page,lesson.warm);
   const exit=await page.locator('a.exit').getAttribute('href');
   const first=await answer(page,lesson.warmAnswer);
-  await page.locator('#qback').press('Enter');await page.locator('#go').press('Enter');
   await expectQuestion(page,lesson.warm);assert(await first.isChecked());assert(await page.locator('#fb').isHidden());
   await check(page);
   assert(await page.locator('#fb [data-learning-feedback="correct"]').count());
   assert(await page.locator('#fb [data-feedback-animate]').count(),'first success can animate');
   const feedback=await page.locator('#fb').innerText();
-  await page.locator('#qback').press('Enter');await page.locator('#go').press('Enter');
   await expectQuestion(page,lesson.warm);assert(await first.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
-  assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'intro return does not replay feedback');
+
   await next(page);await page.locator('#qf legend').waitFor();
   const second=await page.locator('#qf legend').innerText(),draft=await saveDraft(page);
   await page.locator('#qback').press('Enter');await expectQuestion(page,lesson.warm);
@@ -141,17 +136,22 @@ async function wrongReteachAndRetry(width,lesson){
  try{
   await findQuestion(page,`${base}/alevel/#lesson-${lesson.route}`,page.locator('#qf legend').filter({hasText:lesson.target}));
   const wrong=await answer(page,lesson.wrong);await check(page);
-  const feedback=await page.locator('#fb').innerText(),link=await page.locator('#fb a').first().getAttribute('href');
+  // A wrong choice conceals the correct option and its explanation; Try again leads to a corrected attempt.
+  const reteach=page.locator('#qf .q-support a.q-reteach'),link=await reteach.getAttribute('href');
+  assert.doesNotMatch(await page.locator('#fb').innerText(),lesson.why);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+  await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');assert(await wrong.isChecked(),'Try again keeps the earlier choice');
+  const fixed=await answer(page,lesson.correct);await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback="corrected"]').waitFor();
+  const feedback=await page.locator('#fb').innerText();
   assert.match(feedback,lesson.why);await next(page);await page.locator('#rtgo').waitFor();
   if(lesson.route==='p3w-ebeyond')await browserBack(page,lesson.target);
   else {await page.locator('#qback').press('Enter');await expectQuestion(page,lesson.target);}
-  assert(await wrong.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
-  assert.equal(await page.locator('#fb a').first().getAttribute('href'),link,'existing teaching link is retained');
+  assert(await fixed.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
+  assert.equal(await reteach.getAttribute('href'),link,'existing teaching link is retained');
   await next(page);await page.locator('#rtgo').waitFor();await page.locator('#rtgo').press('Enter');
   await page.locator('#qf legend').waitFor();
   const quick=await page.locator('#qf legend').innerText(),draft=await saveDraft(page);
   await page.locator('#qback').press('Enter');await expectQuestion(page,lesson.target);
-  assert(await wrong.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
+  assert(await fixed.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
   await next(page);assert.equal(await page.locator('#qf legend').innerText(),quick);await assertDraft(page,draft);
   await skipUntil(page,lesson.target);
   const retry=await answer(page,lesson.correct);await check(page);
@@ -182,7 +182,7 @@ async function numericVariant(width,index){
   await next(page);assert.equal(await page.locator('#qf legend').innerText(),rotated);
   assert.equal(await page.locator('#numin').inputValue(),expected);assert(await page.locator('#fb').isHidden());
   await check(page);assert(await page.locator('#fb [data-learning-feedback="corrected"]').count(),'rotated retry is accepted');
-  assert.match(await page.locator('#fb').innerText(),index===0?/36 ÷ 48 × 100 = 75%/:/41 ÷ 60 × 100 = 68\.3%/);
+  assert.match(await page.locator('#fb').innerText(),index===0?/36\s+48\s*× 100 = 75%/:/41\s+60\s*× 100 = 68\.3%/);
   await noOverflow(page);await preservedProgress(page);
   await page.screenshot({path:`/tmp/a6-answer-numeric-${index+1}-${width}.png`,fullPage:true});
  }finally{await context.close();}

@@ -14,14 +14,20 @@ on:
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
 jobs:
-  chromium-checks:
+  human-biology-skin:
     runs-on: ubuntu-24.04
-    # The full route suite and fresh browser installation can exceed 18 minutes.
-    timeout-minutes: 35
+    # Kept apart from chromium-checks so that job stays inside its time limit.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,6 +36,57 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
+      - name: Check Human Biology skin contrast in dark and light
+        run: node scripts/check-human-biology-skin.mjs
+
+  course-skins:
+    runs-on: ubuntu-24.04
+    # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
+      - name: Check A-level, GCSE and KS3 skin contrast in dark and light
+        run: node scripts/check-course-skins.mjs
+      # Owner decision, 18 December 2026: these three existed but were never run on pull requests.
+      # They share this job's browser install; together they take under two minutes.
+      - name: Check Year 9 to 11 lesson layout, controls and language
+        run: node scripts/check-senior-language.mjs
+      - name: Check Key Stage 3 lesson layout, labels and control names
+        run: node scripts/check-ks3-language.mjs
+      - name: Check contrast in device dark mode
+        run: node scripts/check-dark-mode.mjs
+      # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
+      - name: Check numbers stay with their units
+        run: node scripts/check-units-together.mjs
+
+  chromium-checks-1:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
@@ -44,21 +101,29 @@ jobs:
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Check A-level Topic 1 scientific precision
-        run: node scripts/check-alevel-topic1-precision.mjs
+        run: |
+          node scripts/check-alevel-topic1-precision.mjs
+          node scripts/check-alevel-biochemical-inference.mjs
       - name: Check A-level ATP assay and synthase precision
         run: node scripts/check-alevel-atp-precision.mjs
+      - name: Test generated dilution reasoning hints
+        run: node scripts/check-alevel-dilution-hints.mjs
       - name: Test A-level polymer and enzyme evidence
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
-      - name: Test A-level immunity accuracy and returns
-        run: node scripts/check-alevel-immunity-precision.mjs
+      - name: Retain drafts before and after teaching hints
+        run: node scripts/check-alevel-teaching-hint-retention.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
+      - name: Test microscopy evidence
+        run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
@@ -71,6 +136,8 @@ jobs:
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test community diversity evidence
+        run: node scripts/check-alevel-diversity-evidence.mjs
       - name: Test Topic 4 strand-to-protein learning and evidence
         run: |
           node scripts/check-gene-expression-learn.mjs
@@ -88,6 +155,10 @@ jobs:
           node scripts/check-enzyme-integration.mjs
       - name: Test HIV intervention evidence
         run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Test data-driven lesson Challenges
+        run: node scripts/check-alevel-lesson-challenges.mjs
+      - name: Check Challenge figure text is legible on a phone
+        run: node scripts/check-alevel-challenge-figure-text.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -110,12 +181,40 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-1-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-2:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
       - name: Test neural signalling evidence practice
-        run: node scripts/check-alevel-neural-evidence.mjs
+        run: |
+          node scripts/check-alevel-neural-evidence.mjs
+          node scripts/check-alevel-glucose-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level speciation precision
@@ -147,12 +246,41 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP3 water potential simulation
         run: node scripts/check-rp3-simulation.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-2-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-3:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test RP4 membrane permeability revision
         run: |
           node scripts/check-membrane-pilot.mjs
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
-        run: node scripts/check-alevel-course-navigation.mjs
+        run: |
+          node scripts/check-alevel-course-navigation.mjs
+          node scripts/check-alevel-paper-topic-layout.mjs
+          node scripts/check-alevel-application-returns.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs
@@ -175,14 +303,52 @@ jobs:
         run: node scripts/alevel-cras-profile.mjs --check
       - name: Test A-level Punnett, flow-diagram and table questions
         run: node scripts/check-alevel-new-formats.mjs
+      - name: Check figures fit the screen width with no sideways scroll or enlarge button
+        run: node scripts/check-figures-fit-phone.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
+      - name: Check workbook sequencing and scoped recall
+        run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation
         run: |
+          node scripts/check-lesson-resume.mjs
+          node scripts/check-take-home.mjs
+          node scripts/check-alevel-take-home.mjs
+          node scripts/check-school-take-home.mjs
+          node scripts/check-activity-resume.mjs
+          node scripts/check-alevel-reteach.mjs
+          node scripts/check-alevel-direct-revise.mjs
+          node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-3-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-4:
+    runs-on: ubuntu-24.04
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
       - name: Test RP5 heart-dissection evidence
         run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation
@@ -222,6 +388,12 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE Learn text pages
+        run: node scripts/check-gcse-learn-text.mjs
+      - name: Test GCSE lesson Reteach
+        run: node scripts/check-gcse-lesson-reteach.mjs
+      - name: GCSE Learn questions
+        run: node scripts/check-gcse-learn-questions.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
@@ -300,7 +472,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chromium-checks-screenshots
+          name: chromium-checks-4-screenshots
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
@@ -317,13 +489,25 @@ jobs:
       - name: Install headless Chromium test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
+      - name: Test retrieval quiz sources and saved sets
+        run: node scripts/check-focused-progression.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
+      - name: Test A-level carbohydrate hints
+        run: |
+          node scripts/check-alevel-sugar-choice-hints.mjs
+          node scripts/check-alevel-sugar-format-hints.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test A-level polysaccharide hints
+        run: |
+          node scripts/check-alevel-polysaccharide-choice-hints.mjs
+          node scripts/check-alevel-polysaccharide-format-hints.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -333,16 +517,102 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  alevel-hint-interactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
+      - name: Test biochemical-test hints
+        run: |
+          node scripts/check-alevel-biochemical-choice-hints.mjs
+          node scripts/check-alevel-biochemical-format-hints.mjs
+          node scripts/check-alevel-biochemical-numeric-hints.mjs
+      - name: Test native keyboard activation for answer builders
+        run: node scripts/check-alevel-builder-keyboard.mjs
+
+      - name: Test enzyme reasoning hints
+        run: node scripts/check-alevel-enzyme-choice-hints.mjs
+
+      - name: Test enzyme-factor reasoning hints
+        run: node scripts/check-alevel-enzyme-factor-choice-hints.mjs
+
+      - name: Test initial-rate method hints and retries
+        run: node scripts/check-alevel-initial-rate-hints.mjs
+
+      - name: Test enzyme-factor part2 hints
+        run: |
+          node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
+          node scripts/check-alevel-enzyme-factor2-format-hints.mjs
+
+  chromium-lesson-support:
+    runs-on: ubuntu-24.04
+    # Keep lesson support and hub tests off the 45-minute route-check critical path.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          npx playwright install --with-deps chromium
+      - name: Test A-level immunity accuracy and returns
+        run: |
+          node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-mixed-memory-return.mjs
+          node scripts/check-alevel-lipid-attachment-hints.mjs
+          node scripts/check-alevel-lipid-choice-hints.mjs
+          node scripts/check-alevel-lipid-format-hints.mjs
+          node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-multi-hint-concealment.mjs
+          node scripts/check-alevel-matching-hint-concealment.mjs
+          node scripts/check-alevel-grid-hint-concealment.mjs
+          node scripts/check-alevel-nonempty-hint-stages.mjs
+          node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
+          node scripts/check-alevel-monomer-choice-hints.mjs
+          node scripts/check-alevel-monomer-format-hints.mjs
+          node scripts/check-alevel-lesson-hub.mjs
+          node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-lesson-activities.mjs
+          node scripts/check-gcse-lesson-dotx.mjs
+      - name: Retain lesson-support screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-lesson-support-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
   chromium-smoke:
     if: ${{ always() }}
-    needs: [chromium-checks, chromium-interactions]
+    needs: [chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
-      - name: Require both Chromium jobs to succeed
+      - name: Require all Chromium jobs to succeed
         env:
-          CHECKS_RESULT: ${{ needs.chromium-checks.result }}
+          CHECKS_1: ${{ needs.chromium-checks-1.result }}
+          CHECKS_2: ${{ needs.chromium-checks-2.result }}
+          CHECKS_3: ${{ needs.chromium-checks-3.result }}
+          CHECKS_4: ${{ needs.chromium-checks-4.result }}
           INTERACTIONS_RESULT: ${{ needs.chromium-interactions.result }}
-        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success
+          HINTS_RESULT: ${{ needs.alevel-hint-interactions.result }}
+          LESSON_SUPPORT_RESULT: ${{ needs.chromium-lesson-support.result }}
+        run: test "$CHECKS_1" = success && test "$CHECKS_2" = success && test "$CHECKS_3" = success && test "$CHECKS_4" = success && test "$INTERACTIONS_RESULT" = success && test "$HINTS_RESULT" = success && test "$LESSON_SUPPORT_RESULT" = success
 
 
   additional-browser-smoke:
@@ -362,6 +632,8 @@ jobs:
       - name: Install browser and test runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test RP11 glucose calibration simulation
         run: node scripts/check-rp11-simulation.mjs ${{ matrix.engine }}
@@ -389,6 +661,8 @@ jobs:
       - name: Install browser and audit runner
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Test A-level independent paper practice
         run: node scripts/check-alevel-paper-practice.mjs chromium
@@ -420,6 +694,8 @@ jobs:
       - name: Install the browser
         run: |
           npm install --no-save playwright@1.56.1
+          # The hosted runner's Microsoft apt feed can return 403 during Playwright dependency install.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           npx playwright install --with-deps chromium
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public

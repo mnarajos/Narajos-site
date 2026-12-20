@@ -26,11 +26,6 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 }
 .hb-teaching[data-common-support] .hb-targeted-teaching { margin-block: 1rem; }
 .hb-teaching[data-common-support] .hb-storage { margin: 0; font-size: .875rem; }
-.hb-teaching[data-common-support] .hb-pilot-scroll-cue {
-  margin: .5rem 0 0;
-  color: var(--muted, #52616c);
-  font-size: .875rem;
-}
 .hb-teaching [hidden] {
   display: none !important;
 }
@@ -138,6 +133,13 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
   min-height: 44px;
   padding-block: .6rem;
 }
+.hb-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: .5rem .75rem;
+  margin: .7rem 0;
+}
+.hb-photo-grid .hb-teach-photo { margin: 0; }
 .hb-teach-photo img {
   display: block;
   max-inline-size: min(100%, 40rem);
@@ -146,18 +148,15 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 }
 .hb-teaching-diagram {
   max-inline-size: 100%;
-  overflow-x: auto;
 }
 .hb-teaching-diagram img {
-  max-inline-size: none;
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
 }
 .hb-teaching-diagram-compact img {
   max-inline-size: min(100%, 320px);
   margin-inline: auto;
-}
-.hb-diagram-scroll-hint { display: none; }
-@media (max-width: 540px) {
-  .hb-diagram-scroll-hint { display: block; font-size: .85rem; margin-block-start: .35rem; }
 }
 .hb-teach-photo figcaption {
   margin-block-start: .4rem;
@@ -350,3 +349,16 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 .hb-compare-group { border-block-start: 1px solid var(--line, #a4a8af); padding-block: .55rem; }
 .hb-compare-group h4 { margin-block: .3rem .6rem; }
 .hb-compare-group p:last-child { margin-block-end: .25rem; }
+
+/* Take home messages: the lesson's essentials, before the full teaching. */
+.hb-teaching .hb-take-home {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid currentColor;
+  border-radius: 8px;
+}
+.hb-teaching .hb-take-home h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.hb-teaching .hb-take-home ul { margin: 0; padding-left: 1.25em; }
+.hb-teaching .hb-take-home li + li { margin-top: 0.35em; }
+.kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
