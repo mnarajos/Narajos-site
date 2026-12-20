@@ -28,9 +28,8 @@ export const gcseLearnTextB1 = {
   watch: "Magnification and resolution are different. An image can be made bigger without showing more detail.",
   take: [
    "A light microscope shows cells and larger structures. An electron microscope has a higher magnification and a higher resolving power, so it shows smaller structures such as ribosomes and the inside of mitochondria.",
-   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart.",
-   "Electron microscopes helped scientists to understand cell structures in much more detail.",
-   "Start with the lowest-power objective lens and the coarse focus knob, then use the fine focus knob. Total magnification = objective lens magnification × eyepiece magnification."
+   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart. Electron microscopes helped scientists to see cell structures in much more detail.",
+   "When using a light microscope, start with the lowest-power objective lens. Total magnification = objective lens magnification × eyepiece magnification."
   ]
  },
  "b1-micro2": {
