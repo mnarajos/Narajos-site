@@ -238,6 +238,7 @@ jobs:
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-no-raw-fraction-markers.mjs
           node scripts/check-alevel-topic6-precision.mjs
           node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
