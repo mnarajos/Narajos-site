@@ -6696,7 +6696,7 @@ function render(h,focus){
  window.ALevelTopicNavigation.clear();
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
- document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
+ document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");if(FCRET){if(/^#(?:lesson|catchup)-a1-/.test(location.hash))h='<p class="crumb"><a href="'+FCRET+'">← Back to your flashcards</a></p>'+h;else if(!/^#cards-/.test(location.hash))FCRET=null;}main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
@@ -8479,7 +8479,7 @@ function countdown(back,go,noKb,ex){cdStop();var n=3,h0=location.hash;ex=ex||{};
 function kbProxyOn(){if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches)return;var k=$("#kbproxy");if(!k){k=document.createElement("input");k.id="kbproxy";k.type="text";k.setAttribute("aria-hidden","true");k.tabIndex=-1;k.autocomplete="off";k.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";document.body.appendChild(k);}k.focus();}
 function kbProxyOff(){var k=$("#kbproxy");if(k&&k.parentNode)k.parentNode.removeChild(k);}
 function startCards(k,direct){
- stopTimer();L=null;
+ stopTimer();L=null;FCRET=null;
  var paper=PAPERS.find(function(p){return p.id===k;});
  var deck=paper?mixDeck(paperDecks(paper)):CARDS[k];
  F={k:k,q:shuffle(deck),n:deck.length,done:0,cur:null,phase:"q",hist:[],missed:new Set(),accepted:new Set(),direct:!!paper||direct===true};
@@ -8512,7 +8512,7 @@ function showRev(){
 }
 function showCard(){
  if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k,F.direct);};return;}
- F.cur=F.q.shift();F.phase="q";
+ F.cur=F.q.shift();F.phase="q";FCRET=null;
  var h='<p class="crumb">'+(F.hist.length?'<button type="button" class="qback" id="cback" aria-label="Back to the previous card">←</button> ':'')+'<a href="'+backHref(F.k)+'">✕ Leave flashcards</a></p><p class="spec">'+esc(deckName(F.k))+' · '+F.done+' of '+F.n+' done · '+(F.q.length+1)+' left in the queue</p>'+
   '<form id="fcf" novalidate><h1 class="fcq">'+fmt(F.cur[0])+'</h1>'+fcInput(F.cur)+'<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
   '<div class="actions"><button class="btn primary big" id="act" type="submit">Check</button><button class="btn big" id="pass" type="button">Pass</button></div></form>';
@@ -8520,12 +8520,17 @@ function showCard(){
  $("#pass").onclick=function(){if(F.phase!=="q")return;FNOTE="";cardResult("pass");};
  $("#fcf").onsubmit=function(e){e.preventDefault();if(F.phase!=="q"){showCard();return;}var v=inp.value.trim();if(!v){$("#msg").textContent="Type an answer, or press Pass.";return;}cardResult(fmatch(v,cardAns(F.cur))||"wrong");};
 }
+/* "Show me this word": card key word -> the Topic 1 lesson that teaches it */
+var FCLEARN={monopoly:["monomer","polymer","condensation","hydrolysis"],sugars:["glycosidic bond","sucrose","lactose","maltose","monosaccharide","isomers"],polysac:["glycogen","cellulose","starch","polysaccharide"],lipids:["ester bond","unsaturated","saturated","triglyceride","phospholipid"],proteins:["peptide bond","primary structure","disulfide bridge","amino acid","dipeptide","polypeptide","secondary structure","tertiary structure","quaternary structure"],enzymes:["active site","induced fit","activation energy","enzyme-substrate complex"],enzfactors:["competitive inhibitor","non-competitive inhibitor","denaturation"],tests:["benedict's reagent","biuret reagent"],nucleic:["phosphodiester bond","deoxyribose","uracil","nucleotide","complementary base pairing"],replication:["semi-conservative replication","dna polymerase"],atp:["atp hydrolase","phosphorylation"],water:["metabolite","solvent","surface tension","latent heat of vaporisation"]};
+var FCRET=null;
+function fcLearnConcept(k,c){if(k!=="a1"&&k!=="msw")return null;var w=String(c[1]).toLowerCase(),id;for(id in FCLEARN)if(FCLEARN[id].indexOf(w)>=0&&DATA.a1.byId[id])return DATA.a1.byId[id];return null;}
+function fcLearnHTML(k,c){var con=fcLearnConcept(k,c);return con?'<p class="fclearn"><a class="btn" href="#catchup-a1-'+con.id+'" data-fclearn="'+esc(con.id)+'">Show me this word: '+esc(con.title)+'</a></p>':'';}
 function cardResult(r){KSReview.trackExisting(F.k,F.cur,r==="exact"||r==="near",false);F.phase="a";F.hist.push({card:F.cur,ok:r==="exact"||r==="near"});var cb=$("#cback");if(cb)cb.hidden=true;var fb=$("#fb"),w=F.cur[1];$("#msg").textContent="";$("#fcin").readOnly=true;$("#pass").hidden=true;
  if(r==="exact"||r==="near"){
   var praise=KeystoneFeedback.markup(F.missed.has(F.cur)?"corrected":"correct",{key:F.accepted.size,animate:!F.accepted.has(F.cur)});
   F.accepted.add(F.cur);F.done++;fb.className="fb good";fb.innerHTML='<h2>'+praise+'</h2>'+(r==="near"?'<p>Check the spelling: <strong>'+esc(w)+'</strong></p>':'')+(FNOTE?'<p>'+esc(FNOTE)+'</p>':'')+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'');chime(TIER_CHIME[0]);}
- else{if(r==="wrong")F.missed.add(F.cur);F.q.push(F.cur);fb.className="fb bad";fb.innerHTML='<h2>'+(r==="pass"?'The answer':'✗ Not quite')+'</h2>'+(FNOTE&&r!=="pass"?'<p>'+esc(FNOTE)+'</p>':'')+'<p>The key word is <strong>'+esc(w)+'</strong>. This card will come back at the end.</p>'+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'')+mnemHTML(mnemFind(String(F.cur[0])+" "+F.cur[1],F.k));}
- fb.hidden=false;$("#act").textContent="Next card";$("#act").focus();}
+ else{if(r==="wrong")F.missed.add(F.cur);F.q.push(F.cur);fb.className="fb bad";fb.innerHTML='<h2>'+(r==="pass"?'The answer':'✗ Not quite')+'</h2>'+(FNOTE&&r!=="pass"?'<p>'+esc(FNOTE)+'</p>':'')+'<p>The key word is <strong>'+esc(w)+'</strong>. This card will come back at the end.</p>'+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'')+mnemHTML(mnemFind(String(F.cur[0])+" "+F.cur[1],F.k))+fcLearnHTML(F.k,F.cur);}
+ fb.hidden=false;FCRET=fb.querySelector("[data-fclearn]")?"#cards-"+F.k:null;$("#act").textContent="Next card";$("#act").focus();}
 
 /* Brainstorm: name as many as you can in a chosen time */
 function showBrainMenu(){stopTimer();L=null;
