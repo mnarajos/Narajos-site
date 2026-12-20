@@ -2,6 +2,8 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "f170-cheek-organelle-evidence":{"frame": ["The organelle is the …", "I can tell because one … region of the cell is stained …, which shows that … is concentrated there."], "hints": ["Ask what this stain binds to, then look for where that stain is strongest in the cell."]},
+ "f171-hearing-study-design":{"frame": ["I would use a … design, because the records already give the … at the start.", "To compare the risks, I would work out …, then compare …", "One limitation is that …, which could change …"], "hints": ["Ask whether you start from the exposure groups or from the people who already have the outcome.", "Think about what could make the noise recorded at work differ from the noise that reaches a person's ears."]},
  "cell-organoid":{"frame": ["One reason is that an organoid does not include …", "A second reason is that a patient's body also has …, which could change …"]},
  "phys-vsd":{"frame": ["Blood can flow from the … ventricle to the … ventricle because …", "This increases the flow to the …, so the patient may …"]},
  "phys-ecg-explanation":{"frame": ["An ECG is appropriate because it records …", "An abnormal rhythm would show on the trace as a change in …"], "hints": ["Decide first whether the problem is the heart's structure, its pumping pressure or its electrical activity.", "An ECG uses electrodes on the skin. Ask what signal those electrodes can pick up from the heart."]},
