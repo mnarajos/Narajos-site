@@ -107,6 +107,7 @@ Where a figure shows a tube that carries something (a nephron, a blood vessel, t
 - Direction must be unambiguous. Arrowheads must be clearly visible at phone size.
 - Draw arrows from the start of the process to the end.
 - **Rays and radiation that are absorbed or pass through (Dr Narajos, 19 December 2026, X-ray figure).** A ray that carries on ends in an arrowhead. A ray that is stopped, absorbed or blocked ends in a dot on the part that stops it, and nothing is drawn beyond that dot, so no dashed line continues past it. Show every case the diagram exists to teach: an X-ray figure needs rays that pass through soft tissue, rays stopped by bone, rays through a break in the bone and a ray that misses the bone, because finding a fracture is the use of the image.
+- **Water is always a blue wavy arrow (Dr Narajos, 19 December 2026, phloem and beetroot figures).** Water moving by osmosis, wherever it appears on the site, is drawn as a blue wavy arrow, so students read it as osmosis at once. The movement of other substances, such as sucrose, pigment, ions or gases, uses a different colour, never blue, and may be straight or wavy. Name the substance in a label or the caption. In one figure, keep one colour for water and one for the substance.
 - **A process label may take its arrow's colour.** A short name for a process, such as "Ionising radiation" on a wavy arrow, is written in the arrow's colour, placed at the start of the arrow, and has no leader line. This is the case-by-case choice described in section 3, and it keeps the process layer separate from the black labels.
 - Draw thickness or length to scale when they carry meaning, such as larger net movement, and say so.
 - Keep symbols consistent across the site, including polarity, charges and the symbols for the same particle or structure.
@@ -116,6 +117,7 @@ Where a figure shows a tube that carries something (a nephron, a blood vessel, t
 - Use colour to carry meaning, and use the same colour for the same thing across the site.
 - Never rely on colour alone. Add a label, shape or pattern, so the figure works in greyscale, for colour-blind students and in print.
 - Avoid red against green as the only difference. Avoid colours that suggest the wrong thing, such as red for cold.
+- Blue arrows are for water only (see section 4). Do not use blue for the arrow of any other substance.
 - Use few hues. Use saturated colour sparingly for the part the student should look at, and quieter colour for context.
 - Check text contrast against its background. Keep light text off pale fills.
 - Preserve the course colours for orientation. Do not reuse feedback colours for science.

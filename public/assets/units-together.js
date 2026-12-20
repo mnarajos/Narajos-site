@@ -10,22 +10,52 @@
 (function(){
 "use strict";
 if(typeof document==="undefined"||window.NarajosUnitsTogether)return;
-var CLASS="units-together",
- // Units a value is joined to. Longest first, so "mmol/L" wins over "mmol" and "min" over "m".
- UNITS=[
-  "mL/min/1.73 m²","µmol/L","μmol/L","mmol/L","nmol/L","pmol/L","mol/dm³","mol/L","mg/dL","mg/mL","mg/L","µg/mL","μg/mL","µg/L","μg/L","ng/mL","pg/mL","g/dm³","g/dL","g/L","IU/L","U/L",
-  "mL/min","mL/s","cm³/min","cm³/s","dm³/min","L/min","L/s","km/h","m/s","cm/s","mm/s","breaths per minute","beats per minute",
-  "mmHg","kPa","MPa","Pa","bpm","rpm","ppm","kcal","kJ","kDa","kHz","MHz","Hz","mmol","µmol","μmol","nmol","pmol","mol",
-  "mg","µg","μg","kg","ng","pg","mL","ml","dm³","cm³","mm³","m³","cm²","mm²","m²","µm","μm","nm","mm","cm","km","mV","mA","ms",
-  "minutes","minute","min","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
-  "°C","°F","%","Da","g","L","m","s","h","V","A","W","J","N"
- ].sort(function(a,b){return b.length-a.length;}),
- NUMBER="[+\\u2212-]?\\d+(?:[.,]\\d+)*(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?\\d+(?:[.,]\\d+)*)?",
- JOIN="[ \\u00a0\\u202f]",
- pattern=new RegExp("(^|[^\\p{L}\\d.,])("+NUMBER+JOIN+"(?:"+UNITS.map(function(u){return u.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}).join("|")+"))(?![\\p{L}\\d²³])","gu"),
+var CLASS="units-together",HOST="units-together-host",
+ // Units a value is joined to. Built from small parts so that compound units ("m/s²", "kJ/mol", "mol dm⁻³",
+ // "µL g⁻¹ min⁻¹") and spelled-out units ("24 centimetres", "0 degrees Celsius") are joined whole.
+ GRAMMAR=buildPattern(),pattern=GRAMMAR.pattern,EXPONENT=/^[−-]?\d+$/,
  SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,SELECT:1,CODE:1,PRE:1,TITLE:1,SVG:1,MATH:1},
  XHTML="http://www.w3.org/1999/xhtml";
 
+function buildPattern(){
+ function esc(u){return u.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");}
+ function longestFirst(list){return list.slice().sort(function(a,b){return b.length-a.length;}).map(esc).join("|");}
+ // Symbols that follow a number. A compound is a symbol plus "/symbol" or " symbol⁻¹" parts.
+ var ATOMS=longestFirst([
+  "mol","mmol","µmol","μmol","nmol","pmol","kmol","g","kg","mg","µg","μg","ng","pg","Da","kDa",
+  "L","mL","ml","µL","μL","dm³","cm³","mm³","m³","m","cm","mm","µm","μm","nm","km","dm","cm²","mm²","m²",
+  "s","ms","min","h","Pa","kPa","MPa","mmHg","Hz","kHz","MHz","J","kJ","MJ","N","kN","W","kW","MW","V","mV","kV","A","mA",
+  "Bq","kBq","bp","kbp","bpm","rpm","ppm","kcal","cal","IU","AU","M","mM","°C","°F","%","dL","U","Ω","kΩ","MΩ","lux","beats","breaths"
+ ]),
+  SUP="[⁻−]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\\^[-−]?\\d",
+  TERM="(?:"+ATOMS+")(?:"+SUP+")?",
+  TERMEXP="(?:"+ATOMS+")(?:"+SUP+")",
+  PER=" per (?:minute|second|hour|day|week|month|year|min|s|h|100 g|100 mL|100 cells|cm³|dm³|m²|cm²|kg|litre)",
+  COMPOUND="(?:/"+TERM+"|[ ]"+TERMEXP+")*",
+  WORDS=longestFirst([
+   "metres","metre","centimetres","centimetre","millimetres","millimetre","micrometres","micrometre","nanometres","nanometre","kilometres","kilometre",
+   "grams","gram","kilograms","kilogram","milligrams","milligram","micrograms","microgram","litres","litre","millilitres","millilitre",
+   "newtons","newton","joules","joule","kilojoules","kilojoule","watts","watt","kilowatts","kilowatt","volts","volt","amperes","ampere","amps","amp","ohms","ohm",
+   "moles","mole","hertz","pascals","pascal","kilopascals","kilopascal","degrees Celsius","cubic centimetres","cubic centimetre","cubic decimetres",
+   "arbitrary units","percentage points","per cent","percent",
+   "minutes","minute","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
+   "pixels","pixel","degrees","degree","breaths per minute","beats per minute"
+  ]),
+  UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
+  BASE="\\d+(?:[.,]\\d+)*",
+  NUMBER="[+\\u2212-]?"+BASE+"(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?"+BASE+")?(?:\\s?±\\s?"+BASE+")?(?:\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?";
+ var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]";
+ return {
+  pattern:new RegExp(PRE+"("+NUMBER+JOIN+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  // The page turns "mol dm^-3" into "mol dm<sup>−3</sup>" and "10^-9 m" into "10<sup>−9</sup> m", so the exponent sits in
+  // another element. These match the text before it (a number, then units whose last exponent is in the <sup>) ...
+  unitBeforeSup:new RegExp(PRE+"("+NUMBER+JOIN+TERM+"(?:[ ](?:"+ATOMS+")(?:"+SUP+")?)*)$","u"),
+  tenBeforeSup:new RegExp(PRE+"((?:"+NUMBER+"\\s?[×x]\\s?)?10)$","u"),
+  // ... the text after it, and the " s" between two exponents.
+  unitAfterSup:new RegExp("^"+JOIN+"(?:"+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","u"),
+  unitBetweenSups:new RegExp("^[ ](?:"+ATOMS+")$","u")
+ };
+}
 function skipped(node){
  for(var el=node.parentNode;el&&el.nodeType===1;el=el.parentNode){
   if(el.namespaceURI!==XHTML||SKIP[el.nodeName]||el.classList.contains(CLASS))return true;
@@ -33,24 +63,57 @@ function skipped(node){
  }
  return false;
 }
+/* "10 mmol dm<sup>−3</sup> glucose" and "1 × 10<sup>−10</sup> m": the exponent is its own element, so the pair is joined by
+   moving the end of the text, the <sup> and the units after it into one span. Not done inside a flex or grid box,
+   where the loose pieces would become separate items (the number still stays with the first part of the unit there). */
+function joinAcrossSup(node){
+ var sup=node.nextSibling;
+ if(!sup||sup.nodeType!==1||sup.nodeName!=="SUP"||sup.namespaceURI!==XHTML||!EXPONENT.test(sup.textContent))return;
+ var parent=node.parentNode,m,start,end=sup,endNode=null,endOffset=0;
+ if(!parent||/flex|grid/.test(window.getComputedStyle(parent).display))return;
+ if((m=GRAMMAR.unitBeforeSup.exec(node.nodeValue))){
+  start=m.index+m[1].length;
+  for(;;){
+   var gap=end.nextSibling,again=gap&&gap.nextSibling;
+   if(gap&&gap.nodeType===3&&GRAMMAR.unitBetweenSups.test(gap.nodeValue)&&again&&again.nodeName==="SUP"&&EXPONENT.test(again.textContent))end=again;
+   else break;
+  }
+ }else if((m=GRAMMAR.tenBeforeSup.exec(node.nodeValue))){
+  var after=sup.nextSibling,u=after&&after.nodeType===3?GRAMMAR.unitAfterSup.exec(after.nodeValue):null;
+  if(!u)return;
+  start=m.index+m[1].length;endNode=after;endOffset=u[0].length;
+ }else return;
+ var range=document.createRange(),span=document.createElement("span");
+ range.setStart(node,start);
+ if(endNode)range.setEnd(endNode,endOffset);else range.setEndAfter(end);
+ span.className=CLASS;span.style.whiteSpace="nowrap";
+ span.appendChild(range.extractContents());
+ range.insertNode(span);
+}
 function wrapText(node){
  var text=node.nodeValue;
  if(!text||text.length<3||skipped(node))return;
+ joinAcrossSup(node);
+ text=node.nodeValue;
+ if(!text||text.length<3)return;
  pattern.lastIndex=0;
- var found=null,m,last=0,frag=null;
+ var found=null,m,last=0,host=null;
  while((m=pattern.exec(text))){
   var start=m.index+m[1].length,end=start+m[2].length;
-  if(!frag)frag=document.createDocumentFragment();
-  if(start>last)frag.appendChild(document.createTextNode(text.slice(last,start)));
+  // The whole text node is replaced by one host span that holds the text and the joined pairs. Inside a flex or grid
+  // box (an answer option laid out as a row, say) each loose text run becomes its own item, with the gap between
+  // items and its trailing space trimmed; one host keeps the original single item, so the layout does not change.
+  if(!host){host=document.createElement("span");host.className=HOST;}
+  if(start>last)host.appendChild(document.createTextNode(text.slice(last,start)));
   var span=document.createElement("span");
   span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=m[2];
-  frag.appendChild(span);
+  host.appendChild(span);
   last=end;found=true;
   pattern.lastIndex=end;
  }
  if(!found)return;
- if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
- node.parentNode.replaceChild(frag,node);
+ if(last<text.length)host.appendChild(document.createTextNode(text.slice(last)));
+ node.parentNode.replaceChild(host,node);
 }
 function walk(root){
  if(!root||!root.parentNode&&root!==document.body)return;
