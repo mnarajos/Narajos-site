@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const site = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
@@ -52,7 +53,7 @@ try {
       await page.keyboard.press('Space');
     }
     await page.locator('#act').press('Enter');
-    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(`${width}px ${kind} (${id}): concealment, keyboard, teaching return and correction passed.`);
     await page.close();
