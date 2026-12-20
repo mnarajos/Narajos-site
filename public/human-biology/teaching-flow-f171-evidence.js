@@ -8,6 +8,50 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // OCR F171 §5.2. Choose evidence and resources before selecting a study design.
+  (function () {
+    const key = "f171/5.2.method";
+    const lesson = {
+      title: "Choosing a feasible research method",
+      goal: "Choose evidence that answers a healthcare question and explain what the team can realistically collect.",
+      revision: 1,
+      takeHome: [
+        "Qualitative evidence describes experiences and meanings. Quantitative evidence measures amounts, frequencies or differences.",
+        "Clinical research concerns patient care. Epidemiology studies patterns in populations. Experiments deliberately change a factor and compare outcomes.",
+        "A feasible plan fits the funding, staff skills and time available, and collects evidence relevant to the scientific question."
+      ],
+      explain: [
+        "A clinic asks why patients find a new wrist splint difficult to wear. In an interview, someone might describe a strap pressing on their thumb while they write. This is qualitative evidence. It reveals a problem the team might never have thought to put in a tick box.",
+        "A different question asks how often people remove the splint early. If 12 of 40 people who returned a diary did so, the proportion among respondents is 12 ÷ 40 = 30%. This is quantitative evidence. The number alone cannot tell the team why the splints came off."
+      ]
+    };
+    window.KeystoneHumanLessons[key] = lesson;
+    const k = kit.begin(key);
+    const apply = window.KeystoneHumanTeaching.written(
+      "A clinic has six weeks, one research nurse and funds for ten short interviews. It wants to find out what makes home blood-pressure monitoring difficult for people with limited hand movement. Choose a method, explain how to use the nurse’s time and give one conclusion the evidence could support.",
+      ["Choose a method that lets patients describe a specific difficulty.", "Explain a practical choice linked to staff, funding or the time available.", "Use the evidence to identify a reported barrier and qualify how widely the finding applies."],
+      "The nurse could interview up to ten patients who have tried home monitoring, using the same opening question and asking for examples. Scheduling short calls leaves time to compare accounts within six weeks. Repeated descriptions of difficulty fastening the cuff could identify a barrier worth investigating. Ten interviews would not establish how common the barrier is across all patients. Other feasible methods can work if they capture patients’ experiences.",
+      ["What could someone tell the nurse that a blood-pressure reading would never show?"]
+    );
+    k.finish([
+      {type: "input", key: "evidence", heading: "What sort of evidence would answer the question?", paragraphs: lesson.explain},
+      {type: "input", key: "approach", heading: "What makes an approach clinical, epidemiological or experimental?", paragraphs: [
+        "A clinical study could examine pain and hand function in patients receiving care for a wrist injury. An epidemiological study could compare the frequency of wrist injuries across age groups in a town. Its focus is the distribution of a health problem and factors associated with it.",
+        "An experimental study deliberately changes a factor. For example, researchers could allocate patients to two suitable splint designs and compare their grip strength after the same recovery period. This study is both clinical and experimental. Simply recording the splints people already use would be observational."
+      ]},
+      {type: "input", key: "worked", heading: "Which plan could this team carry out?", paragraphs: [
+        "A team wants to know whether larger strap tabs make a splint easier to fasten. The scientific basis is a testable idea: a larger tab may be easier to grip. Timing the same fastening task with each design directly tests that idea. Counting all hand injuries in town would answer a different question.",
+        "The budget pays for two prototype designs. One trained therapist can time short trials during existing visits. A year of home visits would need travel funding and more staff time. The short comparison is feasible, but it cannot show whether either design stays comfortable over months."
+      ]},
+      {type: "ask", id: "feasible-evidence", q: k.choice("feasible-evidence", "Interpret", "A service counts the missed appointments on each weekday. What additional evidence would best explain patients’ reasons for missing them?", 1, [
+        ["Counts for the same weekdays in the previous month.", "More counts can show whether the pattern repeats. They do not reveal why a person missed a visit."],
+        ["Patients’ accounts of what happened before their visit.", ""],
+        ["The proportion of appointments missed on each weekday.", "A proportion allows for different numbers of available appointments. It still cannot explain patients’ experiences."]
+      ], "Accounts can reveal barriers such as transport or work. Compare several accounts before deciding which explanations deserve further investigation.", ["What information is missing from the appointment record?"], "Revisit the splint diary and interview examples.")},
+      {type: "ask", id: "choose-method", heading: "Try it yourself", q: apply}
+    ]);
+  })();
+
   // OCR F171 §5.2. The area overview develops trial interpretation and analytics.
   (function () {
     const key = "f171/5.2";

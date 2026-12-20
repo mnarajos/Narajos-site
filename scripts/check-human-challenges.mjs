@@ -697,6 +697,7 @@ load("human-biology/f170-mitochondrial-origin.js");
 load("human-biology/teaching-flow-f170-systems.js");
 load("human-biology/f170-pregnancy-age.js");
 load("human-biology/f170-stomach-disease.js");
+load("human-biology/teaching-flow-f171-evidence.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],
