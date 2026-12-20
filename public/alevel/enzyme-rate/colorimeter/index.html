@@ -261,19 +261,12 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
 .endl{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 3;fill:none}
 .lab-t{fill:var(--ink);font:600 11.5px system-ui,sans-serif}.lab-s{fill:var(--muted);font:500 10.5px system-ui,sans-serif}
 .sim-badge{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--amb-ink,#7a4a00);background:var(--amb-soft);border:1.5px solid var(--amb);border-radius:999px;padding:.1rem .6rem;margin-left:.4rem;vertical-align:2px}
-#graph-dialog{box-sizing:border-box;width:min(46rem,96vw);max-height:94vh;padding:1rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-#graph-dialog::backdrop{background:rgba(0,0,0,.55)}
-#graph-dialog h2{margin:0}
-#graph-scroll{overflow:auto;max-height:55vh;margin:.5rem 0}
-#graph-scroll svg{display:block;width:100%;min-width:40rem;height:auto}
-#enlarge-graph[hidden]{display:none}
 #graph svg{max-width:none!important;width:100%;display:block}
 .col-app{display:block!important}
 .figh{margin:.2rem 0 .4rem}
 .task h3:focus{outline:none}
 @media(max-width:40rem){#graph .lab-t{font-size:14px}#graph .f-sm{font-size:13px}}
 @media(max-width:52rem){.lab{display:flex;flex-direction:column}.lab .col-app{order:-1;position:sticky;top:0;z-index:5;background:var(--bg)}.lab .col-app .fig{margin-bottom:.4rem}.lab .col-app .spec{display:none}}
-@media(max-width:52rem) and (max-height:42rem){.lab .col-app{position:static}}
 @media(prefers-color-scheme:dark){.sim-badge{color:#ffd08a;background:rgba(224,160,74,.18)}}
 .g-ghost{stroke:var(--muted);stroke-width:2;stroke-dasharray:2 4;fill:none}
 .colbody{fill:#e8edf1;stroke:var(--ink);stroke-width:1.5}.colslot{fill:#2b3138}.cuv{fill:#fbfdff;stroke:var(--ink);stroke-width:1.2}
@@ -298,7 +291,6 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
   <div class="lab">
   <div class="col-tasks"><div class="sechead"><p class="phase">Investigate further</p><h2>Initial rate from a progress curve</h2><p class="prog" id="prog"></p><div class="pbar"><span id="pbar"></span></div></div><section id="task" aria-live="polite"></section></div>
   <div class="col-app"><div class="fig app"><h3 class="figh"><span id="gtitle"></span><span class="sim-badge">Simulated</span></h3><div id="graph"></div>
-    <button type="button" class="btn" id="enlarge-graph" aria-haspopup="dialog">Enlarge graph</button>
     <p class="spec" id="gcap">Points every 20 s from a simulated colorimeter run. Dashed line: tangent at t = 0, drawn for you.</p></div></div>
   </div>
   <details class="note" id="assume">
@@ -312,12 +304,6 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
       <li><b>Kinetics.</b> This illustrative model differs from the RP1 practical simulation, so their numerical results need not agree. Here the rate slows as casein is used; we assume no loss of activity at 25–40 °C. For the 60 °C example we assume a starting rate 1.8 times that at 40 °C and rapid loss of most activity. These assumptions are not universal trypsin properties or experimental data.</li><li><b>Zeroing.</b> The blank's reading before zeroing (0.06) is invented for illustration.</li>
     </ul>
   </details>
-  <dialog id="graph-dialog" aria-labelledby="graph-dialog-title">
-    <h2 id="graph-dialog-title">Enlarged graph</h2>
-    <p id="pan-help">Scroll to explore the graph. You can also use the arrow keys.</p>
-    <div id="graph-scroll" role="region" aria-label="Graph detail" aria-describedby="pan-help" tabindex="0" autofocus></div>
-    <form method="dialog"><button class="btn">Close</button></form>
-  </dialog>
 </main>
 <footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
 <script src="/assets/learning-feedback.js"></script>
@@ -462,7 +448,6 @@ function render(focus){const i=Math.min(ST.step,STEPS.length-1),st=STEPS[i];
   else if(gk==="hot"){g={tmax:360,slope:HOT.slope,kd:HOT.kd,clab:"60 °C",ghost:{slope:W.slope,lab:"40 °C"},endp:st.endp?HT:null,aria:`Simulated absorbance against time over 360 s. At 60 °C it falls steeply at first, then slows sharply and only reaches 0.70 at ${HT} s; the 40 °C curve keeps falling to about 0.12. A tangent is drawn at time zero for the 60 °C curve.`};ttl="Simulated: 60 °C and 40 °C, 0.5% trypsin";}
   else{g={slope:W.slope,marks:st.marks?[[0,1.85],[60,.85]]:null,endp:st.endp?WT:null,aria:`Simulated absorbance against time for trypsin at 40 °C: the reading falls from 1.85 and levels off near 0.12. A tangent is drawn at time zero.`};ttl=`Simulated: ${W.lab}`;}
   $("#graph").innerHTML=graph(g);}
- $("#enlarge-graph").hidden=gk==="col";
  $("#gtitle").textContent=ttl;$(".sim-badge").hidden=gk==="col";const cap=$("#gcap");if(cap){cap.hidden=gk==="col";cap.textContent=`Points every ${gk==="hot"?30:20} s from a simulated colorimeter run. Dashed line: tangent at t = 0, drawn for you.`;}
  if(focus){const h=$("#task h3");if(h){h.tabIndex=-1;h.focus({preventScroll:false});}}}
 function setFb(id,ok,msg){ST.fb=ST.fb||{};ST.fb[id]={ok,msg};if(ok)ST.done[id]=1;ST.tries[id]=(ST.tries[id]||0)+(ok?0:1);save();render();}
@@ -495,20 +480,9 @@ $("#task").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
  if(b.id==="next"){if(ST.step<STEPS.length-1){ST.step++;history.replaceState(null,"",`#step-${ST.step+1}`);}else ST.finished=1;save();render(true);}
  if(b.id==="back"){ST.finished=0;ST.step=Math.max(0,ST.step-1);history.replaceState(null,"",`#step-${ST.step+1}`);save();render(true);}
  });
-const graphDialog = $("#graph-dialog");
-$("#enlarge-graph").addEventListener("click", () => {
-  const scroll = $("#graph-scroll");
-  scroll.replaceChildren($("#graph svg").cloneNode(true));
-  $("#graph-dialog-title").textContent = $("#gtitle").textContent;
-  graphDialog.showModal();
-  scroll.scrollTo(0, 0);
-});
-graphDialog.addEventListener("close", () => {
-  if (!graphDialog.open) $("#graph-scroll").replaceChildren();
-});
 /* Direct entry: each step may be opened independently. */
 function fromHash(){const m=/^#step-(\d+)$/.exec(location.hash);if(!m)return;const n=Math.max(1,Math.min(STEPS.length,+m[1]))-1;ST.step=n;ST.finished=0;save();}
-addEventListener("hashchange",()=>{if(graphDialog.open)graphDialog.close();fromHash();render(true);});
+addEventListener("hashchange",()=>{fromHash();render(true);});
 fromHash();render();
 window.__col={ST:()=>ST,V,WT,STEPS,check};
 }
