@@ -29,6 +29,8 @@
         var host = blocks.filter(function (e) { return re.test(e.textContent); })[0];
         if (!host) return;
         var anchor = host.closest("li") && host.tagName !== "LI" ? host.closest("li") : host;
+        // Notes for the same paragraph keep their order: each goes after the one before it.
+        while (anchor.nextElementSibling && anchor.nextElementSibling.hasAttribute("data-exam-note-key")) anchor = anchor.nextElementSibling;
         anchor.insertAdjacentHTML("afterend", noteHtml(n[0]));
         anchor.nextElementSibling.setAttribute("data-exam-note-key", key);
       });
