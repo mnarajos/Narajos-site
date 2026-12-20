@@ -48,6 +48,16 @@
    alt: "Three brown-shelled snails on a stone surface. Each has a small white dot stuck on its shell.",
    caption: "Marked individuals: each snail carries a small mark that does not harm it and stays visible."
   },
+  "succulent-toward-window": {
+   dir: "own-photos", file: "succulent-bent-toward-window", width: 960, height: 1280, own: true,
+   alt: "A dark purple-green succulent in a terracotta pot on a windowsill. Its stem curves over towards the window, and the rosette of pointed leaves at the top faces the light.",
+   caption: "A shoot growing towards the light from a window: positive phototropism. More IAA on the shaded side makes those cells elongate more."
+  },
+  "potometer-ruler": {
+   dir: "own-photos", file: "potometer-set-up-with-ruler", width: 960, height: 1280, own: true,
+   alt: "A leafy cutting held to a wooden board with rubber bands. A bent glass tube with a water-filled reservoir runs from the cutting, with a clip on the tube and a metal ruler beside it for measuring the movement of an air bubble.",
+   caption: "A potometer set up with a leafy cutting. The ruler measures how far the air bubble moves as the shoot takes up water."
+  },
   "clinostat-side": {
    dir: "own-photos", file: "clinostat-seedlings-side-view", width: 960, height: 720, own: true,
    alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft, a cork block against the disc and a dish of watercress seedlings held by a rubber band. The seedlings point outwards, at right angles to the dish.",
@@ -74,6 +84,8 @@
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],
   "a7/mrrc/0": ["marked-snails"],
+  "a6/tropisms/0": ["succulent-toward-window"],
+  "a3/xylem/1": ["potometer-ruler"],
   "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
  window.ALevelLessonPhotos = {
