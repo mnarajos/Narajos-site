@@ -389,6 +389,12 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE button row across question types
+        run: node scripts/check-gcse-button-row.mjs
+      - name: Test GCSE hint spacing
+        run: node scripts/check-gcse-hint-spacing.mjs
+      - name: Test division fractions
+        run: node scripts/check-fractions.mjs
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
