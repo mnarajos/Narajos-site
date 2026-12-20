@@ -21,6 +21,8 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 
 - **Model answers are purple (owner decision, 17 December 2026).** Every model answer a learner compares their own writing with, in every course, uses the shared `model-answer` panel: light purple fill `#efe6fa`, border `#b79ad8`, near-black text `#1b1b1f` and a purple "Model answer" label `#4a2a70`. This is a defining visual feature of the site. Model sentences and paragraphs in the Science writing practice tools use the same fill and text colours (class `model`), inside that tool's blue worked-example step. Keep this fill for model answers only. The rule and what goes inside the panel are in the [learning and UI standard](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026).
 
+- **The situation above a Human Biology question is as large as the question (owner request, 20 December 2026).** The shaded box that holds the situation or evidence a Human Biology question starts from (`.k-reading-context`) uses the same text size as the question heading beneath it, medium weight, the page ink colour and a 5px bar in the course accent on its edge. The question stays bold, so the situation is read first and the task is still the strongest line. Scope: the Human Biology question screen only. Other courses keep their own layouts until the owner asks for the same.
+
 ## Numbers and units
 
 **Agreed requirement (owner decision, 19 December 2026).** A number and its unit never split across two lines, anywhere on the site: `190 µmol/L`, `60–110 µmol/L`, `37 °C`, `120/80 mmHg`, `2 hours`. A value on one line and its unit on the next makes a learner reread, which is avoidable reading load.
