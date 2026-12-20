@@ -110,6 +110,7 @@ const diver = {
         { label: "It will rise.", feedback: "You predicted that the sachet will rise. Watch the clip and see." },
         { label: "It will stay where it is.", feedback: "You predicted that nothing will happen. Watch the clip and see." }
       ],
+      setOk: true, // sink, rise or stay is a complete set of predictions
       after: "The sachet sinks when the bottle is squeezed and rises again when the hand lets go. Now build the explanation."
     },
     {
@@ -185,7 +186,8 @@ const diver = {
         options: [
           { label: "Some of your squeeze compresses the air at the top, so the pressure inside rises less and the bubble in the sachet gets smaller by less.", correct: true, feedback: "Correct. Air can be compressed easily, so some of the squeeze is used up squashing the air at the top. The pressure rises less." },
           { label: "Water cannot be squeezed, so squeezing makes no difference at all.", feedback: "Not quite. The squeeze still raises the pressure, which is what shrinks the bubble. The air at the top changes how much it rises." },
-          { label: "The air at the top makes the sachet lighter, so it floats.", feedback: "Not quite. The air at the top is not inside the sachet. Think about what happens to a gas when it is squeezed into a smaller space." }
+          { label: "The air at the top makes the sachet lighter, so it floats.", feedback: "Not quite. The air at the top is not inside the sachet. Think about what happens to a gas when it is squeezed into a smaller space." },
+          { label: "The bottle is too light to squeeze when it is half full.", feedback: "Not quite. How heavy the bottle is does not change how you squeeze it. Think about where the squeeze goes." }
         ]
       }]
     }
@@ -204,7 +206,8 @@ const rainbow = {
       options: [
         { label: "Sunlight and tiny drops of water in the air.", feedback: "Yes. Sunlight is a mixture of colours, and the drops of water split it up." },
         { label: "Wind and cloud.", feedback: "Not quite. Rainbows can form with no wind, and the cloud is not needed. Look at the spray in the clip." },
-        { label: "Heat and dust.", feedback: "Not quite. Look at the clip again. What is in the air in front of the waterfall, and what is shining on it?" }
+        { label: "Heat and dust.", feedback: "Not quite. Look at the clip again. What is in the air in front of the waterfall, and what is shining on it?" },
+        { label: "Sunlight and a flat, shiny surface of water.", feedback: "Not quite. The light is bent and reflected inside the drops themselves, not off a flat surface of water." }
       ]
     },
     {
@@ -278,7 +281,8 @@ const rainbow = {
           options: [
             { label: "Towards the Sun.", feedback: "Not quite. The light is reflected back from the drops towards the Sun's direction, so the Sun has to be behind you, not in front." },
             { label: "Away from the Sun, in the direction your shadow points, where there are drops of water in the air.", correct: true, feedback: "Correct. The Sun is behind you and the drops are in front of you. The light enters each drop, is reflected at the back and returns towards you." },
-            { label: "Straight up above your head.", feedback: "Not quite. A rainbow appears in the part of the sky opposite the Sun, in front of you, not above your head." }
+            { label: "Straight up above your head.", feedback: "Not quite. A rainbow appears in the part of the sky opposite the Sun, in front of you, not above your head." },
+            { label: "To one side, at right angles to the Sun.", feedback: "Not quite. The rainbow is in the part of the sky opposite the Sun, not off to the side." }
           ]
         },
         {
@@ -286,7 +290,8 @@ const rainbow = {
           options: [
             { label: "There are no drops of water in the air in summer.", feedback: "Not quite. There can be rain or spray in summer. Think about where the Sun is in the sky." },
             { label: "The Sun is too high in the sky, so the rainbow would be below the horizon.", correct: true, feedback: "Correct. A rainbow is centred on the point opposite the Sun, and it is about 42° wide from there. When the Sun is higher than about 42°, the rainbow is below the horizon. You can see more of one early or late in the day." },
-            { label: "Sunlight is too weak in the middle of the day.", feedback: "Not quite. Sunlight is strongest at midday. Think about the position of the Sun, not its strength." }
+            { label: "Sunlight is too weak in the middle of the day.", feedback: "Not quite. Sunlight is strongest at midday. Think about the position of the Sun, not its strength." },
+            { label: "It is always too cloudy in summer.", feedback: "Not quite. Rainbows need sunshine and drops of water at the same time, and that can happen in summer. The problem at midday is where the Sun is in the sky." }
           ]
         }
       ]
