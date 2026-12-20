@@ -49,7 +49,7 @@ export const seniorHints = {
     "Power is energy transferred each second. Compare the power values for A and B.",
     "Energy = power × time. Work out the total for A and for B.",
     "Divide the useful energy (70 J) by the energy supplied (200 J), then change the decimal to a percentage.",
-    "Divide the useful energy by the energy supplied: 24 ÷ 60."
+    "Divide the useful energy by the energy supplied: ⟦24|60⟧."
   ]},
   "gas-exchange": {steps: [
     "Oxygen diffuses from a higher concentration to a lower concentration. Which is higher, the alveolus or the blood?",
@@ -108,7 +108,7 @@ export const seniorHints = {
   "mass-conservation": {steps: [
     "The flask is open. Think about where a gas could go, and whether the balance still weighs it.",
     "Add up the relative atomic masses for every atom in the formula: one C and two O.",
-    "Concentration = mass ÷ volume. Divide 5 g by 0.25 dm³.",
+    "Concentration = ⟦mass|volume⟧. Divide 5 g by 0.25 dm³.",
     "The metal reacts with something from the air. Is that substance still on the balance afterwards?"
   ], retry: "In a sealed flask nothing can leave. What does that say about what the balance weighs?"},
   "reaction-profiles": {steps: [
@@ -145,7 +145,7 @@ export const seniorHints = {
   ], retry: "Larger molecules have higher boiling points. Where in the column is it hotter?"},
   chromatography: {steps: [
     "A pure substance gives one spot. What does more than one spot suggest?",
-    "Rf = distance moved by the spot ÷ distance moved by the solvent front. Put 3 cm on top and 6 cm underneath.",
+    "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Put 3 cm on top and 6 cm underneath.",
     "Limewater is a test for one particular gas. Which gas turns it cloudy?",
     "Matching spots run under the same conditions suggest the same substance. Does that prove it?"
   ], retry: "Think about whether the baseline mark could dissolve in the solvent."},
@@ -164,7 +164,7 @@ export const seniorHints = {
   ], retry: "Filtration removes solid particles, not microbes. Which step deals with microbes?"},
   "forces-motion": {steps: [
     "Opposite forces along one line subtract. Subtract 40 N from 40 N.",
-    "Acceleration = force ÷ mass. Divide 10 N by 5 kg.",
+    "Acceleration = ⟦force|mass⟧. Divide 10 N by 5 kg.",
     "Braking distance depends on how well the tyres grip. Which factor changes the grip?",
     "Constant velocity means no change in speed or direction. What does that say about the resultant force?"
   ], retry: "The resultant force acts against the motion. What does that do to the speed?"},
@@ -187,10 +187,10 @@ export const seniorHints = {
     "Each birth is independent. Earlier children do not change the chance for the next child."
   ], retry: "An Aa parent has one recessive allele. Can that allele be in a gamete?"},
   "density-and-gas-pressure": {steps: [
-    "Density = mass ÷ volume. The volumes are equal, so compare the masses.",
+    "Density = ⟦mass|volume⟧. The volumes are equal, so compare the masses.",
     "Pressure on a wall comes from particles hitting it. What are the particles doing when they hit?",
     "The bottle is rigid, so the volume stays the same. What does heating do to the particles’ speed?"
-  ], retry: "Density = mass ÷ volume. The object’s volume equals the volume of water it displaces."},
+  ], retry: "Density = ⟦mass|volume⟧. The object’s volume equals the volume of water it displaces."},
   "salts-and-reactivity": {steps: [
     "The acid gives the second part of the salt’s name. Which acid makes a sulfate?",
     "An excess of the insoluble base means some solid is left over. How do you separate a solid from a liquid?",
@@ -232,7 +232,7 @@ export const seniorHints = {
   ], retry: "Gamma is electromagnetic radiation, not particles. Do protons leave the nucleus?"},
   "circuit-resistance": {steps: [
     "A voltmeter measures the potential difference across a component. Is it connected in series or in parallel?",
-    "Resistance = V ÷ I. If the current rises less for the same rise in voltage, what has happened to resistance?",
+    "Resistance = ⟦V|I⟧. If the current rises less for the same rise in voltage, what has happened to resistance?",
     "Use P = VI. Multiply 6 V by 2 A.",
     "Energy = power × time. Multiply 12 W by 5 s."
   ], retry: "At constant resistance, current is proportional to voltage. What happens to the current if voltage doubles?"},
@@ -256,7 +256,7 @@ export const seniorHints = {
   ], retry: "A person touching live provides a path to earth. What would the current do?"},
   "national-grid": {steps: [
     "Read what is the same in both comparisons. Which quantity is it?",
-    "Use I = P ÷ V. Divide 36 kW (36,000 W) by each potential difference.",
+    "Use I = ⟦P|V⟧. Divide 36 kW (36,000 W) by each potential difference.",
     "A step-up transformer raises the potential difference. What does that do to the current for the same power?"
   ], retry: "Heating power increases with current. Which cable carries the larger current?"},
   "solution-concentration": {steps: [
@@ -267,7 +267,7 @@ export const seniorHints = {
   "current-potential-difference": {steps: [
     "A voltmeter measures the potential difference across a component. Where does it connect?",
     "For an ohmic resistor, tripling the potential difference triples the current. Check which row does that.",
-    "Resistance = V ÷ I. Work it out for the first and last rows of the lamp. Does it stay the same?"
+    "Resistance = ⟦V|I⟧. Work it out for the first and last rows of the lamp. Does it stay the same?"
   ], retry: "An ammeter measures the current through a component. Where must it connect to do that?"},
   "dynamic-equilibrium": {steps: [
     "Read the row for minute 6. Compare the forward rate with the reverse rate.",
@@ -276,9 +276,9 @@ export const seniorHints = {
   ], retry: "Rates are equal at equilibrium. What stays unchanged for each substance?"},
   "motion-graphs": {steps: [
     "Read the vertical axis first. What is plotted, and what does a horizontal line mean for that quantity?",
-    "Acceleration = change in velocity ÷ time. Read the velocity at 0 s and at 4 s.",
+    "Acceleration = ⟦change in velocity|time⟧. Read the velocity at 0 s and at 4 s.",
     "Check the vertical axis of this graph. If it is velocity, what does a horizontal line mean?"
-  ], retry: "Speed = distance ÷ time. Divide 15 m by 3 s."},
+  ], retry: "Speed = ⟦distance|time⟧. Divide 15 m by 3 s."},
   "motor-effect": {steps: [
     "In the left-hand rule, each finger stands for one quantity. Which one does the first finger show?",
     "Convert 20 cm to metres first. Then multiply B × I × l.",

@@ -118,7 +118,7 @@
       prompt: "Supported attempt. Find the Rf of the highest clearly separated spot in the basswood lane. Round to two decimal places.",
       answer: 0.74,
       tolerance: 0.02,
-      feedback: "The highest green spot is about 560 image units above the baseline, giving 560 ÷ 760 ≈ 0.74.",
+      feedback: "The highest green spot is about 560 image units above the baseline, giving ⟦560|760⟧ ≈ 0.74.",
       retry: "Find the centre of the uppermost well-defined spot in the left lane, then divide its distance above the baseline by the solvent distance.",
       hint: "Look for the green spot at the top of the group of three. The measuring line should pass through the middle of the spot. Both readings come from the same image scale.",
       independent: false

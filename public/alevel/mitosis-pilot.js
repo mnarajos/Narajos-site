@@ -13,7 +13,7 @@
       intro:`<p>The mitotic index is a snapshot: cells in mitosis divided by all cells counted, including interphase. It is not the rate at which individual cells divide.</p><p><strong>Worked example:</strong> Of 100 clearly classified cells, 20 are in mitosis and 80 in interphase. The mitotic index is 20 ÷ 100 = 0.20, or 20%.</p><p>A larger index can reflect more cells entering mitosis or cells spending longer there. Comparing growth needs further evidence. Estimating time from the fraction also requires representative sampling and assumptions about cycling cells and their distribution through the cycle. For this teaching model, assume a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions.</p>` + window.ALevelCatchupFigures.render("a2","mitindex",2),
       prompt:"Which denominator should be used when 15 cells are in mitosis and 45 are in interphase?",kind:"choice",
       choices:[["all","60 cells"],["interphase","45 cells"],["mitosis","15 cells"]],answer:"all",
-      hints:["The denominator represents every clearly classified cell counted."],correct:"Use all 60 cells. The mitotic index is 15 ÷ 60 = 0.25.",retry:"Count both interphase and mitotic cells in the total.",model:"15 + 45 = 60; 15 ÷ 60 = 0.25.",next:"learn-rate"
+      hints:["The denominator represents every clearly classified cell counted."],correct:"Use all 60 cells. The mitotic index is ⟦15|60⟧ = 0.25.",retry:"Count both interphase and mitotic cells in the total.",model:"15 + 45 = 60; ⟦15|60⟧ = 0.25.",next:"learn-rate"
     },
     "learn-rate": {
       route:"learn",title:"Snapshot or rate?",
@@ -45,41 +45,41 @@
       route: "learn", title: "Estimate actual cell size", intro: `<p class="osm-eyebrow">Worked example</p>${sizeTeaching}<p>On a printed micrograph, an image of a root-tip cell is 18.0 mm long. The magnification is ×300 at this exact printed size.</p>`,
       prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 60, tolerance: 0.01,
       hints: ["If the image length is in millimetres, what unit will the calculated size be in, and what unit does the answer require?"],
-      correct: "Correct. 18.0 ÷ 300 = 0.060 mm; 0.060 × 1,000 = 60 µm.",
+      correct: "Correct. ⟦18.0|300⟧ = 0.060 mm; 0.060 × 1,000 = 60 µm.",
       retry: "Divide image size by magnification first. One millimetre is 1,000 micrometres.",
-      model: "18.0 mm ÷ 300 = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
+      model: "⟦18.0 mm|300⟧ = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
     },
     "learn-apply": {
       route: "learn", title: "Apply the counting rule", intro: `<p>A different illustrative field is described after applying the same boundary rule. It contains 36 clearly classified cells in interphase, 9 with chromosomes at the equator, and 3 with two chromosome groups moving apart. Four other cells are too unclear to classify and are recorded separately.</p><p>This description gives a counting practice; it is not a photograph or a representative estimate for a whole root tip.</p>`,
       prompt: "Calculate the mitotic index for the clearly classified cells. Enter the proportion as a decimal.", kind: "number", answer: 0.25, tolerance: 0.000001,
       hints: ["Which described cells are in mitosis, and which clearly classified cells belong in the denominator?"],
-      correct: "Correct. The 9 equator cells and 3 separating-group cells are in mitosis. There are 48 clearly classified cells, so the index is 12 ÷ 48 = 0.25. The four unclear cells are excluded.",
+      correct: "Correct. The 9 equator cells and 3 separating-group cells are in mitosis. There are 48 clearly classified cells, so the index is ⟦12|48⟧ = 0.25. The four unclear cells are excluded.",
       retry: "Include both described mitotic stages in the numerator and all clearly classified cells, including interphase, in the denominator. Exclude the unclear cells.",
-      model: "Nine cells at the equator and three with separating chromosome groups are in mitosis: 12 ÷ (36 + 9 + 3) = 0.25. The four unclear cells are excluded from both counts.", next: "learn-size"
+      model: "Nine cells at the equator and three with separating chromosome groups are in mitosis: ⟦12|36 + 9 + 3⟧ = 0.25. The four unclear cells are excluded from both counts.", next: "learn-size"
     },
     "revise-index": {
       route: "revise", title: "Calculate a mitotic index", intro: `<p>In an illustrative root-tip sample, 12 cells are in mitosis out of 80 clearly classified cells in total, including interphase.</p>`,
       prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.15, tolerance: 0.000001,
       hints: ["Divide the number of cells in mitosis by the total number of cells counted."],
-      correct: "Correct. The mitotic index is 12 ÷ 80 = 0.15. This is a proportion, equivalent to 15%.",
+      correct: "Correct. The mitotic index is ⟦12|80⟧ = 0.15. This is a proportion, equivalent to 15%.",
       retry: "Check that you divided the number in mitosis by all 80 clearly classified cells. Enter the proportion as a decimal.",
-      model: "12 ÷ 80 = 0.15. The numerator is the number in mitosis; the denominator is all clearly classified cells counted.", next: "revise-apply"
+      model: "⟦12|80⟧ = 0.15. The numerator is the number in mitosis; the denominator is all clearly classified cells counted.", next: "revise-apply"
     },
     "revise-apply": {
       route: "revise", title: "Apply the calculation again", intro: `<p>In another illustrative sample, 14 of 70 clearly classified root-tip cells are in mitosis.</p>`,
       prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.2, tolerance: 0.000001,
       hints: ["Use all 70 clearly classified cells as the denominator."],
-      correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
+      correct: "Correct. The mitotic index is ⟦14|70⟧ = 0.20, equivalent to 20%.",
       retry: "Which cells belong in the numerator, and which counted cells belong in the denominator? Enter a decimal proportion.",
-      model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
+      model: "⟦14|70⟧ = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
     },
     "revise-size": {
       route: "revise", title: "Calculate actual size", intro: `<p>On another printed micrograph, the image of a root-tip cell is 20.0 mm long at a stated magnification of ×400 for that exact printed size.</p>`,
       prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 50, tolerance: 0.01,
       hints: ["Divide the printed image size by the magnification and convert millimetres to micrometres."],
-      correct: "Correct. 20.0 ÷ 400 = 0.050 mm, which is 50 µm.",
-      retry: "Use actual size = image size ÷ magnification, then multiply millimetres by 1,000 to get micrometres.",
-      model: "20.0 mm ÷ 400 = 0.050 mm = 50 µm. The calculation uses the magnification for the stated print size.", next: "challenge-sample"
+      correct: "Correct. ⟦20.0|400⟧ = 0.050 mm, which is 50 µm.",
+      retry: "Use actual size = ⟦image size|magnification⟧, then multiply millimetres by 1,000 to get micrometres.",
+      model: "⟦20.0 mm|400⟧ = 0.050 mm = 50 µm. The calculation uses the magnification for the stated print size.", next: "challenge-sample"
     },
     "challenge-sample": {
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
@@ -95,7 +95,7 @@
       prompt: "Calculate each mitotic index and explain why these results alone cannot establish that the root tips differ in their underlying mitotic index. Write your reasoning, then review it against the criteria.", kind: "written",
       hints: ["First calculate each proportion, then consider how the fields were selected and what else could vary."],
       criteria: "Calculate A as 0.20 and B as 0.15; explain the difference in field selection and a source of uncertainty; avoid concluding that the root tips necessarily differ.",
-      model: "A: 12 ÷ 60 = 0.20. B: 15 ÷ 100 = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
+      model: "A: ⟦12|60⟧ = 0.20. B: ⟦15|100⟧ = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
     }
   };
   const previousTask = { "learn-squash":"learn-rate", "learn-rate":"learn-index", "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };

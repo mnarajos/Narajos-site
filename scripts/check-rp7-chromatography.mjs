@@ -230,14 +230,14 @@ try {
   assert.match(await page.locator("#tasks").innerText(), /spot 4/);
   assert.match(await page.locator("#p-task svg").getAttribute("aria-label"), /22 mm/);
   await page.locator("#in-a1").fill("0.28"); await page.locator('[data-act="num"]').click();
-  assert.match(await page.locator("#tasks .fb.good").innerText(), /22 ÷ 80 = 0.28/);
+  assert.match(await page.locator("#tasks .fb.good").innerText(), /22\s*(?:÷\s*)?80\s*=\s*0\.28/);
   data = await stored(); data.state.adv = { a1: true, a2: true, a3: true }; data.state.res = {}; data.state.vr = {}; data.state.wr = {};
   await seed(data); await page.locator("#in-a4").fill("0.1"); await page.locator('[data-act="num"]').click();
   await page.locator('[data-act="freshq"]').click();
   assert.match(await page.locator("#tasks").innerText(), /spot Q/);
   assert.match(await page.locator("#p-task svg").getAttribute("aria-label"), /55/);
   await page.locator("#in-a4").fill("0.65"); await page.locator('[data-act="num"]').click();
-  assert.match(await page.locator("#tasks .fb.good").innerText(), /55 ÷ 84 = 0.65/);
+  assert.match(await page.locator("#tasks .fb.good").innerText(), /55\s*(?:÷\s*)?84\s*=\s*0\.65/);
   data = await stored(); data.state.adv = { a1: true, a2: true }; data.state.res = {}; data.state.vr = {}; data.state.wr = {};
   await seed(data); assert.match(await page.locator("#p-task svg").getAttribute("aria-label"), /solvent above/);
   assert.equal(await page.getByText("The solvent is above the starting line", { exact: true }).count(), 1);

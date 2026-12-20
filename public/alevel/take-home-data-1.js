@@ -136,13 +136,13 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
 ],
 "a2-micro": [
-"Magnification = image size ÷ actual size, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+"Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
 "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
 "Convert both measurements to the same unit before calculating magnification."
 ],
 "a2-mitindex": [
 "Required practical 2: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
-"Mitotic index = number of cells in mitosis ÷ total number of cells counted.",
+"Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
@@ -320,7 +320,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
-"d = N(N − 1) ÷ Σn(n − 1), where N is the total number of organisms and n is the number of each species.",
+"d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
 "Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
 "Two communities can have the same species richness but a different index of diversity."
 ],
@@ -457,14 +457,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-chromat": [
 "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
 "Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-"Rf = distance moved by the pigment ÷ distance moved by the solvent, both from the origin, using the centre of the spot.",
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
 "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
 "If one step is blocked, follow what builds up and what runs out: no ATP and reduced NADP means GP is not reduced to triose phosphate.",
 "Anything that stops proton flow through ATP synthase, or lets protons leak back another way, means less ATP.",
-"Efficiency of energy transfer = energy in the next trophic level ÷ energy in the level before × 100."
+"Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
 "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
@@ -759,7 +759,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-hardy": [
 "Exam questions usually give the share with the recessive phenotype; that share is q², so work from q² to q, then to p, then to the term you need.",
-"Change a percentage to a decimal: 9% is 9 ÷ 100 = 0.09. A frequency of 1 is 100%.",
+"Change a percentage to a decimal: 9% is ⟦9|100⟧ = 0.09. A frequency of 1 is 100%.",
 "P + q = 1 and p² + 2pq + q² = 1."
 ],
 "a7-hweq": [
@@ -779,7 +779,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-mrrc": [
 "Mark–release–recapture estimates the size of a population of moving animals: capture and mark a sample, release it, then capture a second sample and find the fraction that is marked.",
-"The estimate is population size = (number in first sample × number in second sample) ÷ number marked in second sample.",
+"The estimate is population size = ⟦number in first sample × number in second sample|number marked in second sample⟧.",
 "It assumes the marked animals mix fully, marks are retained, and the population changes little between samples."
 ],
 "a7-pass7": [

@@ -53,19 +53,19 @@ function generate(id,level,seed){
   q.misconception="Check whether the answer needs more smaller units or fewer larger units.";
  }else if(id==="magnification"){
   a=int(2,35)*2;b=pick([100,200,400,500,1000]);n=a*b/1000;
-  if(level<3)q=number("A cell is "+a+" µm long. Its image is "+fmt(n)+" mm long. Calculate magnification.",b,"×","Convert image length: "+fmt(n)+" mm = "+(n*1000)+" µm. Magnification = image ÷ actual = "+(n*1000)+" ÷ "+a+" = "+b+".",[n/a,a/n,b/1000]);
-  else q=number("An image is "+fmt(n)+" mm long at ×"+b+" magnification. Calculate actual cell length in "+(level===4?"nm":"µm")+".",a*(level===4?1000:1),level===4?"nm":"µm","Actual length = image length ÷ magnification. "+fmt(n)+" × 1000 ÷ "+b+" = "+a+" µm"+(level===4?" = "+a*1000+" nm.":"."),[n*b,n/b,a/1000]);
-  q.hintCue="Put the image and actual length in the same unit before using magnification = image ÷ actual.";
+  if(level<3)q=number("A cell is "+a+" µm long. Its image is "+fmt(n)+" mm long. Calculate magnification.",b,"×","Convert image length: "+fmt(n)+" mm = "+(n*1000)+" µm. Magnification = ⟦image|actual⟧ = "+(n*1000)+" ÷ "+a+" = "+b+".",[n/a,a/n,b/1000]);
+  else q=number("An image is "+fmt(n)+" mm long at ×"+b+" magnification. Calculate actual cell length in "+(level===4?"nm":"µm")+".",a*(level===4?1000:1),level===4?"nm":"µm","Actual length = ⟦image length|magnification⟧. "+fmt(n)+" × 1000 ÷ "+b+" = "+a+" µm"+(level===4?" = "+a*1000+" nm.":"."),[n*b,n/b,a/1000]);
+  q.hintCue="Put the image and actual length in the same unit before using magnification = ⟦image|actual⟧.";
  }else if(id==="division"){
   a=pick([100,200,400,500]);b=int(2,16)*5;n=a*b/100;
-  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100 = "+n+" ÷ "+a+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
+  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100 = "+"⟦"+n+"|"+a+"⟧"+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
   q.hintCue=level<3?"A percentage compares the number dividing with the total, multiplied by 100.":"Convert the percentage to a fraction of the total; if asked for cells not dividing, subtract from the total.";
  }else if(id==="ventilation"||id==="cardiac"){
   var vent=id==="ventilation";a=vent?int(10,25):pick([60,70,80,90,100,120]);b=vent?int(4,10)*100:pick([50,60,70,80,90]);out=a*b;
   var equation=vent?"Ventilation = breathing rate × tidal volume.":"Cardiac output = heart rate × stroke volume.";
   var given=vent?"Breathing rate is "+a+" breaths/min; tidal volume is "+b+" cm³.":"Heart rate is "+a+" beats/min; stroke volume is "+b+" cm³/beat.";
   if(level<3)q=number(given+" Calculate "+(vent?"ventilation":"cardiac output")+" in "+(level===1?"cm³/min":"L/min")+". "+equation,level===1?out:out/1000,level===1?"cm³/min":"L/min",equation+" "+a+" × "+b+" = "+out+" cm³/min = "+fmt(out/1000)+" L/min.",[a+b,out/100,out*1000]);
-  else q=number((vent?"Ventilation":"Cardiac output")+" is "+fmt(out/1000)+" L/min. "+(vent?"Breathing":"Heart")+" rate is "+a+(vent?" breaths/min.":" beats/min.")+" Find "+(vent?"tidal":"stroke")+" volume in cm³. "+equation,b,"cm³",fmt(out/1000)+" L/min = "+out+" cm³/min. Volume = "+out+" ÷ "+a+" = "+b+" cm³.",[out*a,out/1000/a,out]);
+  else q=number((vent?"Ventilation":"Cardiac output")+" is "+fmt(out/1000)+" L/min. "+(vent?"Breathing":"Heart")+" rate is "+a+(vent?" breaths/min.":" beats/min.")+" Find "+(vent?"tidal":"stroke")+" volume in cm³. "+equation,b,"cm³",fmt(out/1000)+" L/min = "+out+" cm³/min. Volume = "+"⟦"+out+"|"+a+"⟧"+" = "+b+" cm³.",[out*a,out/1000/a,out]);
   q.hintCue=level<3?"Multiply the rate by the volume per breath or beat. For litres, convert from cm³ using 1000 cm³ per litre.":"Convert litres to cm³, then rearrange the supplied equation to divide output per minute by rate.";
  }else if(id==="growth"){
   a=pick([20,40,50,100,200]);b=int(2,level<3?5:8);n=pick([15,20,30,40]);out=a*Math.pow(2,b);
@@ -79,7 +79,7 @@ function generate(id,level,seed){
   q=number(stem,out,"%",why,[25,50,75]);q.tolerance=level===4?.05:1e-6;q.hintCue="Use the parental gametes; if extra information rules out an outcome, remove it before finding the proportion.";
  }else if(id==="uncertainty"){
   a=pick([10,20,25,40,50,80]);b=pick([.1,.2,.5]);n=level<3?1:2;out=b*n/a*100;
-  q=number((n===1?"A length is "+a+" mm, with stated absolute uncertainty ±"+b+" mm.":"A length of "+a+" mm is found by subtracting two readings, each with stated uncertainty ±"+b+" mm. Add the absolute uncertainties.")+" Calculate percentage uncertainty.",out,"%","Absolute uncertainty = "+n+" × "+b+" = "+fmt(n*b)+" mm. Percentage uncertainty = "+fmt(n*b)+" ÷ "+a+" × 100 = "+fmt(out)+"%.",[b/a*100,a/b,b/a]);
+  q=number((n===1?"A length is "+a+" mm, with stated absolute uncertainty ±"+b+" mm.":"A length of "+a+" mm is found by subtracting two readings, each with stated uncertainty ±"+b+" mm. Add the absolute uncertainties.")+" Calculate percentage uncertainty.",out,"%","Absolute uncertainty = "+n+" × "+b+" = "+fmt(n*b)+" mm. Percentage uncertainty = "+"⟦"+fmt(n*b)+"|"+a+"⟧"+" × 100 = "+fmt(out)+"%.",[b/a*100,a/b,b/a]);
   q.hintCue="First decide whether one stated uncertainty or the sum of two stated uncertainties applies.";
  }else if(id==="percentage"){
   a=int(10,80)*10;b=pick([10,20,25,40,50]);n=level<3?1:pick([-1,1]);out=a*(1+n*b/100);
@@ -92,7 +92,7 @@ function generate(id,level,seed){
   q.hintCue=level===4?"Order the measurements and locate the middle value.":"Add the separate measurements, then divide by how many measurements there are.";
  }else if(id==="graph"||id==="rate"){
   a=int(2,8)*10;b=int(1,4)*10;n=pick([2,4,5,10]);var vals=[a,a+b,a+3*b],times=[0,n,2*n];
-  q=number(id==="rate"?"Use the graph: calculate mean rate of increase from "+n+" to "+2*n+" days.":level<3?"Use the graph: what is the response at "+n+" days?":"Use the graph: how much does the response increase between "+n+" and "+2*n+" days?",id==="rate"?2*b/n:level<3?a+b:2*b,id==="rate"?"arbitrary units/day":"arbitrary units",id==="rate"?"Mean rate = change in response ÷ change in time = ("+(a+3*b)+" − "+(a+b)+") ÷ ("+2*n+" − "+n+") = "+fmt(2*b/n)+" arbitrary units/day.":level<3?"Read the response on the vertical axis at "+n+" days: "+(a+b)+" arbitrary units.":"Final − initial = "+(a+3*b)+" − "+(a+b)+" = "+2*b+" arbitrary units.",[a+3*b,2*b,3*b]);
+  q=number(id==="rate"?"Use the graph: calculate mean rate of increase from "+n+" to "+2*n+" days.":level<3?"Use the graph: what is the response at "+n+" days?":"Use the graph: how much does the response increase between "+n+" and "+2*n+" days?",id==="rate"?2*b/n:level<3?a+b:2*b,id==="rate"?"arbitrary units/day":"arbitrary units",id==="rate"?"Mean rate = ⟦change in response|change in time⟧ = ("+(a+3*b)+" − "+(a+b)+") ÷ ("+2*n+" − "+n+") = "+fmt(2*b/n)+" arbitrary units/day.":level<3?"Read the response on the vertical axis at "+n+" days: "+(a+b)+" arbitrary units.":"Final − initial = "+(a+3*b)+" − "+(a+b)+" = "+2*b+" arbitrary units.",[a+3*b,2*b,3*b]);
   q.graph={times:times,values:vals,xLabel:"Time / days",yLabel:"Antibody response / arbitrary units"};
   q.hintCue=id==="rate"?"Read the two response values. A rate uses the difference in response divided by the difference in time.":"Find the time on the horizontal axis, move to the plotted line, then read the vertical axis.";
  }else if(id==="variables"){
@@ -114,7 +114,7 @@ function generate(id,level,seed){
  }else if(id==="heartrate"){
   if(level<3){
    var t=pick([6,10,12,15,20,30]),k=60/t,lo=Math.ceil(50/k),hi=Math.floor(150/k);n=int(lo,hi);out=n*k;
-   q=number("An ECG strip shows "+n+" heartbeats in "+t+" seconds. Calculate the heart rate in beats per minute.",out,"beats per minute","Beats per second = "+n+" ÷ "+t+". There are 60 seconds in a minute, so heart rate = "+n+" ÷ "+t+" × 60 = "+fmt(out)+" beats per minute.",[n/t,t/n*60,n*t]);
+   q=number("An ECG strip shows "+n+" heartbeats in "+t+" seconds. Calculate the heart rate in beats per minute.",out,"beats per minute","Beats per second = "+"⟦"+n+"|"+t+"⟧"+". There are 60 seconds in a minute, so heart rate = "+"⟦"+n+"|"+t+"⟧"+" × 60 = "+fmt(out)+" beats per minute.",[n/t,t/n*60,n*t]);
    q.hintCue="The answer must be per minute, not per second. How many seconds are in a minute?";
    q.misconception="Dividing beats by seconds gives beats per second. Multiply by 60 to get beats per minute.";
   }else if(level===3){
@@ -143,7 +143,7 @@ function generate(id,level,seed){
    q=choice(table+" Which reading is anomalous?",opts.map(function(o){return o+" "+c[1];}),shown[spot]+" "+c[1]+" is far from all the other readings, which are close together. Leave it out of the mean.","An anomaly is a reading that does not fit the pattern of the others, not simply the biggest or smallest number.");
    q.hintCue="Most readings are close together. Which one is far away from the rest?";
   }else{
-   q=number(table+(level===2?" The anomalous reading is "+shown[spot]+" "+c[1]+". Leave it out and calculate the mean to 1 decimal place.":" One reading is anomalous. Leave it out and calculate the mean to 2 decimal places."),mean,c[1],"Leave out "+shown[spot]+" "+c[1]+". Add the other "+others.length+" readings: "+fmt(sum/10)+". Divide by "+others.length+" (not "+count+"): "+fmt(sum/10)+" ÷ "+others.length+" = "+fmt(round(sum/10/others.length))+". Rounded to "+dp+" decimal place"+(dp>1?"s":"")+": "+mean.toFixed(dp)+" "+c[1]+".",[allMean,cut!==mean?cut:round(mean+Math.pow(10,-dp)),round(sum/10/count)]);
+   q=number(table+(level===2?" The anomalous reading is "+shown[spot]+" "+c[1]+". Leave it out and calculate the mean to 1 decimal place.":" One reading is anomalous. Leave it out and calculate the mean to 2 decimal places."),mean,c[1],"Leave out "+shown[spot]+" "+c[1]+". Add the other "+others.length+" readings: "+fmt(sum/10)+". Divide by "+others.length+" (not "+count+"): "+"⟦"+fmt(sum/10)+"|"+others.length+"⟧"+" = "+fmt(round(sum/10/others.length))+". Rounded to "+dp+" decimal place"+(dp>1?"s":"")+": "+mean.toFixed(dp)+" "+c[1]+".",[allMean,cut!==mean?cut:round(mean+Math.pow(10,-dp)),round(sum/10/count)]);
    q.hintCue=level===2?"Remove the anomaly, then divide by the number of readings that are left.":"Find the reading that does not fit, remove it, divide by the number left, then look at the next digit to round.";
    q.misconception="Divide by the number of readings you kept, and round rather than cut off the digits.";
    q.model=mean.toFixed(dp)+" "+c[1];
@@ -158,7 +158,7 @@ function generate(id,level,seed){
    ["Describe how the number of measles cases changed between 2000 and 2010. [2]","Cases fell from about 900 to about 200, then stayed low.","Cases fell because more children were vaccinated.","The graph shows measles cases.","Measles is caused by a virus.","Describe asks what the data do, with values. Giving a reason is explaining, which the question did not ask for."],
    ["Identify one piece of evidence in the diagram that the cell is dividing by meiosis. [1]","Chromosomes are lined up in matching (homologous) pairs.","Meiosis makes four cells that are not identical.","The cell has a nucleus.","Meiosis happens in the testes and ovaries.","Identify from a diagram: point to something you can see in the picture, not a fact you have learned."],
    ["Justify which patient is most likely to have kidney disease. [2]","Patient 2, because their creatinine is above the normal range and higher than patient 1's.","Patient 2.","Patient 2 has kidney disease and needs dialysis.","Kidney disease means the kidneys do not filter the blood properly.","Justify needs your choice plus a reason based on the evidence."],
-   ["Calculate the magnification of an image 30 mm wide of a cell 60 µm wide. [2]","30 mm = 30 000 µm; 30 000 ÷ 60 = ×500","30 × 60 = 1800","60 ÷ 30 000 = 0.002","30 ÷ 60 = 0.5","Put both lengths in the same unit, then divide image by actual size. Showing the working keeps a method mark even if the final answer slips."]
+   ["Calculate the magnification of an image 30 mm wide of a cell 60 µm wide. [2]","30 mm = 30 000 µm; ⟦30 000|60⟧ = ×500","30 × 60 = 1800","⟦60|30 000⟧ = 0.002","⟦30|60⟧ = 0.5","Put both lengths in the same unit, then divide image by actual size. Showing the working keeps a method mark even if the final answer slips."]
   ];
   if(level===1){var w=pick(words),others2=words.filter(function(x){return x!==w;}),wrong=[];
    while(wrong.length<3){var x2=pick(others2);if(wrong.indexOf(x2[1])<0)wrong.push(x2[1]);}

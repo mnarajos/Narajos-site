@@ -188,7 +188,7 @@ function efficiencyNote() {
     ${Array.from({length:10},(_,i)=>`<rect x="${20+i*28}" y="44" width="24" height="34" rx="2" fill="${i<4?'#a9d3c9':'#e9eeee'}" stroke="${i<4?teal:ink}"/>`).join("")}
     ${text(76,101,"4 J useful",teal,14)}${text(216,101,"6 J other",ink,14)}
     ${text(160,140,"10 J total input",ink,15)}`,320,160),
-    "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is 4 ÷ 10 = 0.4, or 40%.");
+    "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is ⟦4|10⟧ = 0.4, or 40%.");
 }
 
 export function maintainedGradient() {

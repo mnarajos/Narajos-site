@@ -19,7 +19,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
-   ["Period", "The period is the time for one wave to pass a point. period = 1 ÷ frequency. If the frequency is 50 Hz, the period is 1 ÷ 50 = 0.02 s."]
+   ["Period", "The period is the time for one wave to pass a point. period = 1 ÷ frequency. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
   watch: "Amplitude is measured from the rest position to a crest, not from the bottom of a trough to the top of a crest.",
   take: [
@@ -33,7 +33,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
    ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. Wave speed = 5 × 2 = 10 m/s."],
-   ["Rearranging", "Frequency = wave speed ÷ wavelength. Wavelength = wave speed ÷ frequency."],
+   ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
   ],
   watch: "Check the units. Change kilohertz or megahertz into hertz, and centimetres into metres.",

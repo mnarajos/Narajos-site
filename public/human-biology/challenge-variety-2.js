@@ -409,7 +409,7 @@ var additions=[
  correct:32,tolerance:0,answerUnit:"kg/m²",
  numberFeedback:[[48,"You divided by the height without squaring it. BMI = mass ÷ height²."],[108,"You multiplied mass by height. BMI = mass ÷ height²."]],
  model:"32 kg/m²",
- explain:"BMI = mass ÷ height². Height² = 1.50 × 1.50 = 2.25. BMI = 72 ÷ 2.25 = 32 kg/m².",
+ explain:"BMI = mass ÷ height². Height² = 1.50 × 1.50 = 2.25. BMI = ⟦72|2.25⟧ = 32 kg/m².",
  misconception:"Height must be squared before dividing.",
  hintCue:"BMI = mass ÷ height². Work out height² first."
 },

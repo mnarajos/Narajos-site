@@ -221,7 +221,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
     await mitosisAnswer.fill("0.25");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /48.*12 ÷ 48.*unclear/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /48.*12\s*(?:÷\s*)?48.*unclear/is);
     await host.getByRole("link", { name: "Continue: Estimate actual cell size" }).press("Enter");
     await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
     await audit("#mitosis-pilot");

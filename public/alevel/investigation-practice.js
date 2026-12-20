@@ -11,7 +11,7 @@
   ],
   model: [
     "The batch numbers start again in each group. Batch 1 in one packet has no particular match in the other packet. I’ll compare the two groups as a whole.",
-    "The mean rates are (3.2 + 3.8 + 4.4) ÷ 3 = 3.8 and (4.2 + 4.9 + 3.8) ÷ 3 = 4.3 µL g⁻¹ min⁻¹. The stirred group took up 0.5 µL g⁻¹ min⁻¹ more on average. Individual batches varied. The lowest stirred rate was lower than the highest unstirred rate.",
+    "The mean rates are ⟦3.2 + 3.8 + 4.4|3⟧ = 3.8 and ⟦4.2 + 4.9 + 3.8|3⟧ = 4.3 µL g⁻¹ min⁻¹. The stirred group took up 0.5 µL g⁻¹ min⁻¹ more on average. Individual batches varied. The lowest stirred rate was lower than the highest unstirred rate.",
     "Could a property of the seeds account for the difference? If seeds from the second packet were further through germination, they might respire faster. Using a different packet for each treatment leaves that explanation open, even with equal masses and temperatures.",
     "Use several packets. Randomly split comparable batches from each packet between the two conditions. That gives a comparison of stirring within each packet. Include seed-free chambers in both conditions to check whether stirring changes the reading through the apparatus itself.",
   ],
@@ -89,7 +89,7 @@
         "Find the outcome and duration of the test, then compare them with the outcome and duration of the journey claim.",
       ],
       modelAnswer: [
-        "At 35% humidity the film group lost (5.1 − 3.2) ÷ 5.1 × 100 ≈ 37% less mass on average than the carrier group. At 80% the reduction was (2.1 − 1.9) ÷ 2.1 × 100 ≈ 10%. Both means suggest less water loss, but only the drier condition gave a reduction as large as a third.",
+        "At 35% humidity the film group lost ⟦5.1 − 3.2|5.1⟧ × 100 ≈ 37% less mass on average than the carrier group. At 80% the reduction was ⟦2.1 − 1.9|2.1⟧ × 100 ≈ 10%. Both means suggest less water loss, but only the drier condition gave a reduction as large as a third.",
         "At 80% humidity the difference of 0.2 g is small compared with the 0.5 g SD within each group. Those SDs describe variation among plants. To judge the precision of the percentage reductions we would need uncertainty estimates for those reductions. Finally the study measured mass loss for six hours. It did not record whether plants wilted over two days.",
       ],
     },
