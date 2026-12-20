@@ -699,6 +699,7 @@ load("human-biology/f170-pregnancy-age.js");
 load("human-biology/f170-stomach-disease.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");
+load("human-biology/f172-linkage-mapping.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],
