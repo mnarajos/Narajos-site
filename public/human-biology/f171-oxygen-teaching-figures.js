@@ -8,9 +8,9 @@
  'use strict';
  const lesson=window.KeystoneHumanLessons?.['f171/1.2.1.oxygen'];
  if(!lesson)return;
- const airway={src:'/human-biology/airway-narrowing.svg',width:220,height:280,compact:true,
-  alt:'Two airway cross-sections have equal outer widths. The second has a thicker mucus layer and a smaller open space for air.',
-  caption:'Compare the white openings. Thick secretions can narrow an airway and hinder airflow; the sections are schematic.'};
+ const airway={src:'/human-biology/airway-narrowing.svg',width:260,height:186,compact:true,
+  alt:'Two airway cross-sections with the same outer size. Each has a muscle ring and an airway wall around a white air passage. The airway in COPD has a thicker wall, deeper folds and mucus, leaving a much smaller air passage.',
+  caption:'Compare the white air passages. Thick secretions can narrow an airway and hinder airflow; the sections are schematic.'};
  const sickle={src:'/human-biology/f171-sickle-vessel.svg',width:280,height:335,compact:true,assessmentSensitive:true,
   alt:'A simplified small vessel with round red cells is compared with a vessel partly obstructed by rigid sickled red cells. The obstruction can reduce blood flow to nearby tissue. Sickled cells may also break down early, contributing to anaemia.',
   caption:'Compare the routes through the vessels. Rigid sickled cells can obstruct small vessels and reduce local blood flow; their early breakdown can also contribute to anaemia. The drawing is schematic.'};

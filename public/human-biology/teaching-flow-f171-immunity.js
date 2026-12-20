@@ -184,6 +184,14 @@
     const apply = lesson.apply;
     apply.reteach = "Say what memory cells change on a later exposure. Then say why the response still takes time, and why that does not clear an existing infection at once.";
 
+    const antibodyStructure = mc("antibody-structure", "Link", "Which parts of one IgG antibody form an antigen-binding site?", 1,
+      "Variable parts of a heavy and a light chain at an arm tip.",
+      [["Only the constant region at the base of the molecule.", "The base contains constant regions; the binding site is at an arm tip."],
+       ["A plasma cell joined to a phagocyte.", "These are cells, not the protein chains forming an antibody site."],
+       ["A disulfide bond alone with no variable region.", "Bonds link chains; variable regions form the binding site."]],
+      "At each arm tip, variable parts of one heavy and one light chain form a binding site. The two sites of one IgG have the same specificity.",
+      ["Look at the two chains meeting at an arm tip."], "Review the IgG structure and diagram.");
+
     const pre = mc("pre", "", "How does an antigen differ from an antibody?", 3,
       "An antigen is a target; an antibody is a protein that binds to it.",
       [["An antigen is a protein that binds to a specific target feature.", "That describes an antibody."],
@@ -264,6 +272,8 @@
       { type: "set", id: "innate", heading: "Connect each defence to its action", reteachInput: "innate", qs: innate },
       { type: "input", key: "adaptive", heading: "Who does what in an adaptive response", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "helper", heading: "Predict an interruption", reteachInput: "adaptive", qs: helper },
+      { type: "input", key: "igg-structure", heading: "The structure of one IgG antibody", paragraphs: [lesson.explain[4]], figures: [{src:"/human-biology/f171-igg-structure.svg",width:400,height:340,compact:true,alt:"A schematic Y-shaped IgG has two heavy chains and two shorter light chains linked by disulfide bonds. Each arm tip combines variable parts of one heavy and one light chain to form a binding site; the two sites have the same specificity. Heavy-chain constant regions form the lower stem.",caption:"One IgG molecule, shown schematically. Follow each heavy and light chain to an arm tip."}] },
+      { type: "ask", id: "antibody-structure", q: antibodyStructure },
       { type: "input", key: "effectors", heading: "Effectors and memory", paragraphs: [lesson.model[2], lesson.model[3], lesson.explain[1]], figures: () => flat(lesson.modelDiagrams, [2, 3]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "effectors", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }

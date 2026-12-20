@@ -114,7 +114,7 @@ try{
    const higher=frame.getByText('Higher Tier',{exact:true}).locator('..');
    assert(await higher.evaluate(el=>el.open),'Oxygen-debt support opens its Higher Tier note');
    assert.match(await higher.innerText(),/oxygen debt is the extra oxygen needed after exercise to support recovery/i);
-   if(index===11) assert.match(source.opts[source.a],/extra oxygen needed after exercise.*recover/i);
+   if(index===11) assert.match(source.opts[source.a],/extra oxygen needed after exercise.*lactic acid/i);
    if(index===12) assert.match(source.opts[source.a],/oxygen for recovery after exercise/i);
    assert.doesNotMatch(source.opts[source.a]+' '+(source.why||''),/oxygen (?:reacts?|is used to react) with (?:the )?lactic acid/i,'Avoid implying a direct oxygen–lactate reaction');
   }

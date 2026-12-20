@@ -12,6 +12,9 @@ const pages = [
   ["GCSE Diffusion Learn", "/gcse/?tier=foundation#subtopic-b1-diffusion?route=learn", ["diffusion-gas", "diffusion-oxygen-cell"]],
   ["GCSE Osmosis part 2 Learn", "/gcse/?tier=foundation#subtopic-b1-osmosis2?route=learn", ["osmosis-red-blood-cells"]],
   ["GCSE Metallic bonding Learn", "/gcse/?tier=foundation#subtopic-c2-metallic?route=learn", ["current-metal-wire"]],
+  ["KS3 Forces (own clip)", "/ks3/lesson/?topic=forces&guided=1", ["own-slinky-drop"]],
+  ["KS3 Reproduction (own clip)", "/ks3/lesson/?topic=reproduction&guided=1", ["own-bumblebee-on-blossom"]],
+  ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
   ["Year 9 Osmosis", "/science-catch-up/lesson/?topic=osmosis&year=9", ["osmosis-utube"]],
   // A-level and Human Biology: each animation is stacked directly above the still
@@ -22,8 +25,14 @@ const pages = [
   ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
   ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5"], "Compare the two movements"],
-  ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-binding"]],
-  ["A-level Enzymes catch-up", "/alevel/#catchup-a1-enzymes", ["enzyme-binding"]]
+  ["Year 9 Ionic compounds", "/science-catch-up/lesson/?topic=ionic-conduction&year=9", ["ionic-solid", "ionic-molten"]],
+  ["Year 9 Melting molecular substances", "/science-catch-up/lesson/?topic=molecular-melting&year=9", ["ice-melting"]],
+  ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-lock-and-key"]],
+  ["A-level Enzymes catch-up", "/alevel/#catchup-a1-enzymes", ["enzyme-binding"]],
+  ["A-level Tropisms catch-up (own clip)", "/alevel/#catchup-a6-tropisms", ["own-seedlings-turning-timelapse"]],
+  ["A-level Species catch-up (own clip)", "/alevel/#catchup-a4-species", ["own-fallow-deer-rut-new-forest"]],
+  ["A-level Homeostasis catch-up (own clip)", "/alevel/#catchup-a6-homeo", ["own-thermal-imaging-camera"]],
+  ["A-level Insect gas exchange catch-up (own clip)", "/alevel/#catchup-a3-insects", ["own-locust-on-glass-underside"]]
 ];
 const state = animation => animation.locator("video").first().evaluate(video => ({
   paused: video.paused, loop: video.loop, muted: video.muted, src: video.getAttribute("src"), time: video.currentTime
@@ -71,7 +80,7 @@ try {
       assert.equal(before.src, null, `${label}: video not loaded yet`);
       assert.equal(before.loop, true, `${label}: loops`);
       assert.equal(before.muted, true, `${label}: silent`);
-      assert.match(await first.locator("video").getAttribute("poster"), /-poster\.png$/);
+      assert.match(await first.locator("video").getAttribute("poster"), /-poster\.(png|webp)$/);
       assert((await first.locator("figcaption").textContent()).length > 40, `${label}: has a caption`);
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /, `${label}: named for screen readers`);
       assert.equal((await first.locator("#" + await picture.getAttribute("aria-describedby")).textContent()).length > 60, true, `${label}: text equivalent`);

@@ -43,6 +43,7 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 - `f175-fertilisation-steps.svg` (f175/a1, fertilisation): acrosome reaction, fusion, cortical reaction, zygote.
 - `f175-antenatal-tests.svg` (f175/a2, screening): screening and diagnostic tests on a timeline of weeks.
 - `f175-iui-ivf-icsi.svg` (f175/a4, compare): where sperm and oocyte meet in each method.
+- `hb-sperm-stained.webp` (f175/a3, causes): stained human sperm for semen quality testing, "Sperm stained.JPG" by Bobjgalindo on Wikimedia Commons, licensed CC BY-SA (also GFDL). Resized and converted to WebP.
 
 ## Marking notes
 
