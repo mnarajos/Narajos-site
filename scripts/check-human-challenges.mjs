@@ -705,6 +705,7 @@ load("human-biology/f173-graticule-lesson.js");
 load("human-biology/f173-sample-evidence.js");
 load("human-biology/teaching-flow-f173-gaps.js");
 load("human-biology/f173-reference-variation.js");
+load("human-biology/f173-laboratory-disciplines.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],

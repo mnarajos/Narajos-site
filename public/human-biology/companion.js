@@ -332,6 +332,7 @@ const focusedLessons={
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
  "f173/2.2.1":{area:"a2",section:"2.2.1",title:"What can a cell sample or a tissue section show?",practice:"a2",lines:["Compare cell features with the arrangement of a tissue."]},
  "f173/1.3":{area:"a1",section:"1.3",title:"Which reference values fit this result?",practice:"a1",lines:["Choose a suitable population and compare results collected under similar conditions."]},
+ "f173/1.1.2":{area:"a1",section:"1.1.2",title:"Why can one patient need several laboratory disciplines?",practice:"a1",lines:["Combine a measured result and a second source of evidence."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
