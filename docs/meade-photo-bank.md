@@ -350,3 +350,10 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet |
 | `meade-b3-132.webp` | 1000 x 760 | three panels: tubes and small bottles |
 | `meade-b3-133.webp` | 750 x 1000 | water bath at 90 C with a tube rack and stop-clock |
+
+## Identified by Dr Narajos (19 December 2026)
+- b3-047: four positive food tests (iodine blue-black, Benedict's yellow-brown, biuret purple, ethanol emulsion cloudy white). Used in GCSE Food tests.
+- b3-037 and b1-036: Benedict's test on a glucose series numbered 0, 2, 4, 6, 8, 10 (0 = no glucose, units unknown). b3-037 used in GCSE Food tests; b1-036 is for the A-level Biology required practical 11 (dilution series and calibration curve).
+- b3-036: an incubator, a microbiology practical. TRIPLE SCIENCE (AQA GCSE Biology) ONLY. Do not use in Combined Science Trilogy. Use when the separate-science material is added.
+- b3-096: potato osmosis (GCSE or A-level) with sodium chloride 0.0 to 1.0 mol/dm3. The cream blocks in the tubes are the potato cylinders. Not yet used.
+- b1-018, b1-035, b1-088, b1-093: tubes labelled Q, R and S. Believed to be an A-level Chemistry transition-metal ion test (unknown solutions Q, R and S). Not confirmed in AQA's own documents (only in a third-party write-up). Banked, unused.
