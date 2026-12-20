@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { createHintHelp } from "./school-catchup-revise-support.js";
 
 // Each entry corresponds to the authored, scaffolded question at that index.
@@ -79,7 +80,9 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       if (step.reference) guided.append(step.reference.render());
       if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
       const choices = el("ul", "", "ks3-choices");
-      for (const [label, feedback, correct] of [[step.answer, step.reasoning, true], ...step.options.map(option => [option.label, option.feedback, false])]) {
+      const authored = [[step.answer, step.reasoning, true], ...step.options.map(option => [option.label, option.feedback, false])];
+      const order = NarajosOptionOrder.stable(authored.map(o => o[0]), step.prompt || step.question || lesson.id + index);
+      for (const [label, feedback, correct] of order.map(i => authored[i])) {
         const item = el("li"), choice = el("button", label);
         choice.type = "button"; choice.dataset.feedback = feedback || step.reasoning;
         if (correct) choice.dataset.correct = "";
@@ -188,7 +191,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     else if (q.reference) panel.append(q.reference.render());
     const form = el("form"), choices = el("fieldset", "", "school-check-options"); choices.append(el("legend", "Choose your answer", "school-visually-hidden"));
     const options = [...q.options]; options.splice((task - 1) % (options.length + 1), 0, {label:q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = el("label"), input = el("input"); input.type = "radio"; input.name = "answer"; input.value = option.label; input.checked = state.selected === option.label; input.disabled = !!state.correct;
       label.append(input, document.createTextNode(option.label)); choices.append(label);
     }

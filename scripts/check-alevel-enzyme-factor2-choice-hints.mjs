@@ -70,6 +70,7 @@ try {
       } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
       await page.locator('#act').press('Enter');
     }
+    await page.locator('#fb.good').waitFor({state:'visible'});
     assert(await page.locator('#fb.good').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));

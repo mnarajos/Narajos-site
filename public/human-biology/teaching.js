@@ -178,9 +178,9 @@
     if (!question) return "";
     const id = "hb-" + stage;
     const choice = Array.isArray(question.options);
-    const inputs = choice ? question.options.map((option, i) =>
+    const inputs = choice ? NarajosOptionOrder.stable(question.options.map(o => o[0]), question.prompt).map(i =>
       '<label class="hb-teach-option"><input name="' + id + '" type="radio" value="' + i +
-      '" required> <span>' + escape(option[0]) + '</span></label>').join("") :
+      '" required> <span>' + escape(question.options[i][0]) + '</span></label>').join("") :
       '<textarea id="' + id + '" rows="4" maxlength="3000" aria-labelledby="' + id + '-prompt" required></textarea>';
     const tag = booklet ? "section" : "details";
     const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Hint</span></button>' : '') +

@@ -488,6 +488,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/gcse/dotx.css">
 <script src="/gcse/dotx.js"></script>
 <script src="/gcse/lesson-extras.js"></script>
+<script src="/assets/option-order.js"></script>
 </head>
 <body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -5957,14 +5958,13 @@ function showPractice(focus){
    Kept in order: labels (A, B, Cell X, Box A…) and numbers with the same unit (smallest first). */
 var PIN_LAST=/^(both|neither|all of|none of|they would score the same|they (are|have|would be|would have) (the same|equal|equally)|it depends|not during|no effect|the same\b|boxes |reactions |[A-Z] and [A-Z]\b)/i;
 function optLabelKey(o){var m=plain(o).match(/^(?:[A-Za-z]+ )?([A-Z]|[0-9]+)$/);return m?m[1]:null;}
-function optNum(o){var t=plain(o).replace(/−/g,"-").replace(/\s(?=\d{3}\b)/g,"");var m=t.match(/^(?:about\s+|×\s*)?(-?\d+(?:\.\d+)?)(?:\s*×\s*10\^(-?\d+))?\s*(.*)$/i);if(!m)return null;return {v:parseFloat(m[1])*Math.pow(10,m[2]?+m[2]:0),u:m[3].trim()};}
-function optOrder(opts,fixed){var ix=opts.map(function(_,i){return i;});if(fixed)return ix;
+function optOrder(opts,fixed){var ix=opts.map(function(_,i){return i;});var numeric=NarajosOptionOrder.natural(opts);if(numeric)return numeric;if(fixed)return ix;
  var last=ix.filter(function(i){return PIN_LAST.test(plain(opts[i]));}),rest=ix.filter(function(i){return last.indexOf(i)<0;});
  if(!rest.length||last.length>1&&rest.length<2)return shuffle(ix);
- if(rest.length>1&&rest.every(function(i){return optLabelKey(opts[i]);}))rest.sort(function(a,b){var x=optLabelKey(opts[a]),y=optLabelKey(opts[b]);return x<y?-1:x>y?1:0;});
- else{var ns=rest.map(function(i){return optNum(opts[i]);});
-  if(rest.length>1&&ns.every(function(n){return n;})&&ns.every(function(n){return n.u===ns[0].u;}))rest.sort(function(a,b){return optNum(opts[a]).v-optNum(opts[b]).v;});
-  else rest=shuffle(rest);}
+ var numericRest=NarajosOptionOrder.natural(rest.map(function(i){return opts[i];}));
+ if(numericRest)rest=numericRest.map(function(i){return rest[i];});
+ else if(rest.length>1&&rest.every(function(i){return optLabelKey(opts[i]);}))rest.sort(function(a,b){var x=optLabelKey(opts[a]),y=optLabelKey(opts[b]);return /^\d+$/.test(x)&&/^\d+$/.test(y)?Number(x)-Number(y):x<y?-1:x>y?1:0;});
+ else rest=shuffle(rest);
  return rest.concat(last);}
 function optHTML(name,opts,fixed){
  var ord=optOrder(opts,fixed);

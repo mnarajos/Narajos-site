@@ -86,6 +86,12 @@ try {
           loadedPoppins: Array.from(document.fonts).filter(font => font.family.includes("Poppins") && font.status === "loaded").length
         };
       });
+      // Retrieval now opens in quiz mode, where the Do Now regenerate button is hidden.
+      // Set up the measured interaction through the visible mode control in both revisions.
+      if (path === "/teacher/") {
+        await page.locator('#modes [data-v="donow"]').click();
+        await page.locator(action).first().waitFor({state:"visible"});
+      }
       const started = Date.now();
       await page.locator(action).first().click();
       if (result) await page.locator(result).first().waitFor({ state: "visible" });

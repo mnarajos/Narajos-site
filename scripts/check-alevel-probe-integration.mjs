@@ -60,7 +60,10 @@ try {
         const start=page.getByRole('button',{name:'Start questions',exact:true});
         if(await start.isVisible())await start.press('Enter');
         const answer=page.locator('#qf').getByRole('radio',{name:/^G(?:\s|$)/});
-        await answer.check();
+        // Keyboard selection keeps the unchecked detour intact; a correct pointer tap auto-checks.
+        await answer.focus();
+        await page.keyboard.press("Space");
+        assert(await answer.isChecked());
         if(checked) await page.locator('#qf').getByRole('button',{name:'Check',exact:true}).press('Enter');
         const feedback=checked ? await page.locator('#fb').innerText() : null;
         const question=await page.locator('#qf').innerText();

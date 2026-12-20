@@ -303,3 +303,26 @@ Where it applies: any written answer the site does not mark. Where the site chec
 - Younger year groups use the same idea in a lighter form: tick points in plain sentences after "Compare your answer" or "Show model answer" (Key Stage 3 plenary and "Try it yourself", Years 9 to 11 Learn written tasks). The purple model answer panel applies to them as well; the mark-scheme shorthand, bold marking points and bulleted layout inside it have been agreed for A-level only.
 - GCSE question app (owner decision, 17 December 2026): a written question with five or six marking points is an extended response and shows a model answer in the panel under its points, written as short connected paragraphs so the structure of a good answer is visible. Shorter written questions show the points only, because the points are the model.
 - Implementation and the list of converted pages are recorded in [big-picture-questions-ks3.md](big-picture-questions-ks3.md); this section is the rule.
+
+## Multiple-choice order and mathematical notation
+
+Owner instruction, 19 December 2026, scoped to KS3, GCSE, A-level and Human Biology,
+including generated questions and simulations: use a meaningful natural order where
+it helps the question, including increasing numerical quantities with their signs,
+units and equivalent forms. Keep purposeful shuffling for unordered alternatives.
+Review mixed or qualified options in context; keep “all of the above” after the
+alternatives it refers to. Do not infer a scientific sequence from a number at the
+start of a sentence. A sequence being assessed must still be presented as a task,
+not silently sorted into its answer.
+
+A display permutation must retain each option's authored identity, answer key and
+feedback. Preserve saved responses and any already saved display permutation;
+this task's explicit preservation instruction takes precedence over the development
+reset allowance. Numerical ordering must not depend on the correct-answer index.
+
+Use the maintained mathematical presentation components where they improve
+readability. Preserve grouping, powers, units and scientific conventions. Use a
+stacked fraction when it clarifies numerator and denominator; keep simple inline
+notation when stacking would make a choice harder to read. Check narrow layouts,
+keyboard selection and accessible output, and distinguish automated accessibility
+inspection from a screen-reader user test.
