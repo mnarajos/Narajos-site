@@ -33,6 +33,7 @@ try {
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
         await page.clock.fastForward(10001);
         await page.locator('#hint').press('Enter');
+        await page.waitForFunction(() => (document.querySelector('#hintbox')?.innerText || '').trim().split(/\s+/).length > 1, null, {timeout: 10000});
         const hint = await page.locator('#hintbox').innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));
         assert(hint.trim(), 'Hint contains support');
@@ -72,7 +73,7 @@ try {
       } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
       await page.locator('#act').press('Enter');
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

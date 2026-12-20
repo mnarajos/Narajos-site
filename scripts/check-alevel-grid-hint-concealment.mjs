@@ -61,7 +61,7 @@ try {
       }
     }
     await page.locator('#act').press('Enter');
-    assert(await page.locator('#fb.good').isVisible());
+    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, bank, index, hints, retained: true, correct: true }));
     await page.close();

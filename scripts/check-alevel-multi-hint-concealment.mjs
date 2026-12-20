@@ -52,7 +52,7 @@ try {
       await page.keyboard.press('Space');
     }
     await page.locator('#act').press('Enter');
-    assert(await page.locator('#fb.good').isVisible());
+    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(`${width}px ${kind} (${id}): concealment, keyboard, teaching return and correction passed.`);
     await page.close();

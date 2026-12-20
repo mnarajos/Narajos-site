@@ -63,7 +63,7 @@ try {
       await page.locator('#act').press('Enter');
       console.log(JSON.stringify({ width, step, viaRecap, responseAndHintsRetained: true }));
     }
-    assert(await page.locator('#fb.good').isVisible());
+    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     if (!viaRecap && await page.locator('.q-reteach').isVisible()) {
       const feedback = await page.locator('#fb').innerText();
