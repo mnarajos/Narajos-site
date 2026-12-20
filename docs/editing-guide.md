@@ -110,6 +110,7 @@ This table is a change/provenance record, not another full control specification
 | Big Picture Questions | Use the agreed standard, align teaching with the opening and return to it. | Agreed design convention with its practice/consolidation exception; no claim that one opener formula is empirically proven. |
 | New photo sources | Creative Commons and other open-licence sources, including Wikimedia Commons, may be used when the diagram standard and existing source records are met: scientific suitability, a compatible licence, credit and provenance. Commons may rate-limit automated requests, so expect to retrieve few images from it in one session and use another open source where needed. | Agreed (owner clarification, 16 December 2026). This replaces an earlier reading of #711 as “Do not use Wikimedia Commons”, which was not intended. Already reviewed images and their credits stay. |
 | Layout review and release | Named learner-visible design pilots remain for owner preview where commissioned that way. Explicit authorisation in the current task governs routine review, fixes, merge and deployment. | Do not turn a sample's review condition into an approval loop for every authorised correction, or merge an explicitly held pilot because CI is green. |
+| Numbers and units | 19 December 2026 owner decision, written into [visual conventions](visual-conventions.md#numbers-and-units): a number and its unit never split across two lines; one shared script does it on every page. | Agreed. Applies site-wide; new units go on the script's list. |
 
 ## 5. What the existing research supports—and does not settle
 
@@ -128,6 +129,17 @@ before making a new empirical claim or turning a recommendation into a rule.
 
 ## 6. Efficient editing and handover
 
+### How the owner reviews work (owner decision, 18 December 2026)
+
+The owner does not check every item. Each session makes review quick:
+
+- **Offer a small sample**, about three to five items, chosen to cover the different kinds of change and to include anything the session is unsure about. Do not send the whole list.
+- **For how something looks, send a screenshot** of the real page at phone width, with one line saying what to look for.
+- **For anything that involves clicking or interaction, always give an exact direct link** to the item itself (owner decision, 19 December 2026), with one line saying what to do and what should happen. A Human Biology question opens on its own at the preview or live address followed by `#challenge/<unit>/<question id>`, for example `/human-biology/#challenge/f171/xp-f171-compare-range`. Do not describe a route through the menus instead of giving the link.
+- **If the sample is fine, the session may treat the rest as approved** and say so. Bring more to the owner only where the sample shows a problem or the session is unsure.
+- **Say what the owner has not seen.** A sample is not a line-by-line review; record it as "sampled by owner", not "reviewed".
+- This does not replace the automated checks or the pull request evidence. It replaces asking the owner to read everything.
+
 - Inspect current main, recent merges, active PRs and ownership before editing.
   A summary from another chat may be stale. Keep concurrent shared-file work small.
 - Resolve a confirmed local problem with the smallest coherent change. A task to
@@ -141,6 +153,7 @@ before making a new empirical claim or turning a recommendation into a rule.
 - Run applicable repository checks and inspect relevant rendered states. Diagnose
   failures before rerunning. Review the final head and overlap with main; release
   only under existing authorisation and applicable protections, then verify production.
+- The [assessable rules](assessable-rules.md) page is the one permitted short list of rules (owner decision, 17 December 2026). It indexes the standards and adds no rule; where it differs from a standard, the standard governs and the list is corrected in the same change. Do not create another.
 - A handover should link this guide and the specific task/register/PR, not paste a
   new condensed set of rules that can drift from the sources.
 

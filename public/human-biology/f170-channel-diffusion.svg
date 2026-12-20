@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 290" role="img" aria-labelledby="title description">
 <title id="title">Diffusion through a membrane channel</title>
-<desc id="description">A permeant solute is more concentrated on the left than the right. It can cross through a membrane channel in both directions. More moves to the right overall, down the concentration gradient, without the channel using ATP.</desc>
+<desc id="description">A solute that can cross is more concentrated on the left than the right. It can cross through a membrane channel in both directions. More moves to the right overall, down the concentration gradient, without the channel using ATP.</desc>
 <rect width="280" height="290" rx="12" fill="#f5faf9"/>
 <g font-family="system-ui,sans-serif" font-size="16.5" fill="#263e4a" text-anchor="middle">
 <text x="140" y="24" font-weight="700">Facilitated diffusion</text>

@@ -18,7 +18,7 @@ export const gcseLearnTextC1 = {
   idea: "A mixture contains substances that are not chemically joined, so you can separate them by physical methods.",
   parts: [
    ["What a mixture is", "A mixture is two or more elements or compounds that are not chemically combined. Each substance keeps its own chemical properties. Air is a mixture of gases, and sea water is a mixture of salts and water."],
-   ["Physical methods of separation", "Filtration separates an insoluble solid from a liquid. Crystallisation separates a dissolved solid from its solution when the solvent is evaporated. Simple distillation separates a solvent from a solution. Fractional distillation separates a mixture of liquids with different boiling points. Chromatography separates substances that dissolve to different extents in a solvent."],
+   ["Physical methods of separation", "Filtration separates an insoluble solid from a liquid. Crystallisation separates a dissolved solid from its solution when the solvent is evaporated. Simple distillation separates a solvent from a solution. Fractional distillation separates a mixture of liquids with different boiling points. Chromatography separates substances that dissolve to different extents in a solvent. The photographs show a blue liquid being filtered (A), a blue solution in an evaporating dish on a tripod and gauze (B), and crystals that have formed in a dish (C)."],
    ["Why these are physical", "These methods do not make new substances. They use differences in physical properties, such as boiling point and solubility, so no chemical reaction takes place."]
   ],
   watch: "Choose the method from the physical property that is different, for example boiling point for distillation and particle size for filtration.",
@@ -179,7 +179,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons."],
    ["Explaining the properties", "Metals have high melting and boiling points because the forces are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
-   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel."]
+   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. The photo below shows a statue made of bronze."]
   ],
   watch: "Pure metals are soft because the layers slide easily. In an alloy, the different sized atoms stop the layers sliding.",
   take: [

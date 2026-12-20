@@ -14,7 +14,12 @@
   // Above "Follow the osmosis chain".
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
   // Above "Induced fit at the active site".
-  "a1/enzymes/1": ["enzyme-binding"]
+  "a1/enzymes/1": ["enzyme-binding"],
+  // The author's own clips (credit "Author's own video"). Tropisms: after the notes on IAA. Species: after the courtship notes.
+  "a6/tropisms/1": ["own-seedlings-turning-timelapse"],
+  "a6/homeo/0": ["own-thermal-imaging-camera"],
+  "a3/insects/1": ["own-locust-on-glass-underside"],
+  "a4/species/0": ["own-fallow-deer-rut-new-forest"]
  };
  window.ALevelLessonAnimations = {
   render(topic, concept, group) {

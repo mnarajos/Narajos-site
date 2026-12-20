@@ -210,9 +210,7 @@ function markup(reviewFigures){
  return '<section class="krp-root" id="krp-model" aria-label="Interactive ovulation and sperm transport model">'+
  '<div class="krp-intro"><h2>Explore ovulation and fertilisation</h2><p>Make a prediction or explore the diagram freely.</p></div>'+
  guideMarkup(reviewFigures)+
- '<button class="krp-btn krp-zoom" data-krp="zoom" type="button" aria-pressed="false" aria-controls="krp-view">Follow the current stage</button>'+
- '<div class="krp-view" id="krp-view" role="region" aria-label="Reproductive anatomy diagram" tabindex="0">'+svg()+'</div>'+
- '<p class="krp-swipe">Swipe to see the whole diagram, or select Follow the current stage.</p>'+
+ '<div class="krp-view" id="krp-view">'+svg()+'</div>'+
  '<details class="krp-anatomy-note"><summary>Look closer at the cervix</summary>'+
  '<p>The cervix is the narrow lower part of the uterus. It projects into the top of the vagina. The cervical canal is the passage through it, from the vagina into the uterine cavity.</p>'+
  '<p>Follow this route in the model: vagina → cervical canal → uterine cavity → oviduct.</p></details>'+
@@ -237,23 +235,13 @@ function mount(host,initialStep,returnLink){
  var q=function(sel){return root.querySelector(sel);};
  var btn={},group={"follicle":q("#krp-follicle"),"egg":q("#krp-egg"),"sperm":q("#krp-sperm"),"embryo":q("#krp-embryo"),"implant":q("#krp-implant")};
  root.querySelectorAll("[data-krp]").forEach(function(b){btn[b.dataset.krp]=b;});
- var state={side:"left",phase:"idle",sperm:"idle",spermSide:null,fertilised:false,paused:false,view:"ovary",viewSide:"left",zoom:false};
+ var state={side:"left",phase:"idle",sperm:"idle",spermSide:null,fertilised:false,paused:false};
  var animations=new Set();
- var diagram=q(".krp-diagram"),view=q(".krp-view"),progress=q(".krp-status");
+ var diagram=q(".krp-diagram"),progress=q(".krp-status");
  const seen = new Set();
  const guide = mountGuide(root,step=>seen.has(step),()=>state.phase==="complete"&&!state.fertilised,action=>{
   Object.entries(btn).forEach(([key,control])=>control.classList.toggle("krp-next",key===action));
  },initialStep,returnLink);
- var hotspots=root.querySelectorAll(".krp-ovary, .krp-entry");
- var areas={ovary:[48,86,320,228],oviduct:[75,73,390,242],sperm:[205,95,360,484],uterus:[250,102,390,445]};
- function frameView(area,side){
-  state.view=area;
-  state.viewSide=side;
-  if(!state.zoom)return;
-  var box=areas[area].slice();
-  if(side==="right")box[0]=900-box[0]-box[2];
-  diagram.setAttribute("viewBox",box.join(" "));
- }
  function moveFocus(from){
   if(document.activeElement===from)progress.focus({preventScroll:true});
  }
@@ -322,7 +310,6 @@ function mount(host,initialStep,returnLink){
   state.side=side;
   state.phase="growing";
   moveFocus(from);
-  frameView("ovary",side);
   var x=side==="left"?135:765;
   locate(group.follicle,x,212);show(group.follicle,true);
   q("#krp-follicle circle:first-child").setAttribute("r","13");
@@ -339,7 +326,6 @@ function mount(host,initialStep,returnLink){
  function ovulate(){
   if(state.phase!=="mature")return;
   moveFocus(btn.lh);
-  frameView("oviduct",state.side);
   state.phase="ovulating";show(group.follicle,false);show(group.egg,true);
   var path=q("#krp-egg-"+state.side);positionAt(group.egg,path,0);update();
   status("The secondary oocyte leaves the follicle near the opening of an oviduct. The fimbriae help receive it and cilia and muscular contractions help move it along.");
@@ -355,7 +341,6 @@ function mount(host,initialStep,returnLink){
   state.sperm="travelling";show(group.sperm,true);
   state.spermSide=state.side;
   moveFocus(from);
-  frameView("sperm",state.spermSide);
   var path=q("#krp-sperm-"+state.spermSide);positionAt(group.sperm,path,0);update();
   status("Follow one representative sperm from the vagina through the cervical canal and uterus. Many sperm do not reach an oviduct.");
   transport(group.sperm,path,3500,function(){
@@ -379,7 +364,6 @@ function mount(host,initialStep,returnLink){
  function fertilise(){
   if(!canFertilise())return;
   moveFocus(btn.fert);
-  frameView("uterus",state.side);
   state.fertilised=true;state.phase="embryo";
   show(group.sperm,false);show(group.egg,false);show(group.embryo,true);
   var divisions=q("#krp-divisions");show(divisions,false);
@@ -416,7 +400,6 @@ function mount(host,initialStep,returnLink){
   animations.forEach(function(animation){animation.stop();});animations.clear();
   state.paused=false;state.side="left";state.phase="idle";state.sperm="idle";state.spermSide=null;state.fertilised=false;
   Object.keys(group).forEach(function(k){show(group[k],false);});
-  frameView("ovary","left");
   seen.clear();guide.reset();
   update();status("Select an ovary or press FSH to begin.");
  }
@@ -435,16 +418,6 @@ function mount(host,initialStep,returnLink){
   state.paused=!state.paused;
   animations.forEach(function(animation){if(state.paused)animation.stop();else animation.play();});
   update();
- });
- btn.zoom.addEventListener("click",function(){
-  state.zoom=!state.zoom;
-  btn.zoom.setAttribute("aria-pressed",String(state.zoom));
-  view.classList.toggle("krp-follow",state.zoom);
-  if(state.zoom){
-   view.scrollLeft=0;
-   frameView(state.view,state.viewSide);
-  }else diagram.setAttribute("viewBox","0 0 900 600");
-  hotspots.forEach(function(control){control.setAttribute("tabindex",state.zoom?"-1":"0");});
  });
  function connectDiagramControl(control, action){
   control.addEventListener("click",action);
