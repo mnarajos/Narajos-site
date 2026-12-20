@@ -336,6 +336,7 @@ const focusedLessons={
  "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
  "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
  "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
+ "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
@@ -514,6 +515,7 @@ function areaLessons(unit,a,heading){
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
    if(unit==="f173"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f175"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
