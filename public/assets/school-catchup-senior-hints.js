@@ -194,6 +194,7 @@ export const seniorHints = {
   "salts-and-reactivity": {steps: [
     "The acid gives the second part of the salt’s name. Which acid makes a sulfate?",
     "An excess of the insoluble base means some solid is left over. How do you separate a solid from a liquid?",
+    "Reread “Compare metal reactivity”. A metal can only displace copper if it is more reactive than copper. Which option is above copper in the reactivity series?",
     "A more reactive metal displaces a less reactive one from solution. Which metal has formed on the iron?"
   ], retry: "Crystals form when the solution is concentrated and then cooled. Which observation shows solid has separated?"},
   "reflex-response": {steps: [
