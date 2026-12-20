@@ -543,7 +543,7 @@ export const curriculum = {
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the three foods and the nutrients each one contains.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
-       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs.",
+       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs. Fruit and vegetables, such as the broccoli and peppers in the photograph, supply vitamins, minerals and fibre.",
        "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
        "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to transfer energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
       [

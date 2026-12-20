@@ -11,6 +11,7 @@ import { ks3CatchupModel, sittingStill } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
+import { photo } from "./catchup-photos.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -181,7 +182,8 @@ function explanationVisual(lesson, index) {
       index === 3 ? particleAnimations(["gas"]) : null;
   }
   if (lesson.id === "health-and-lifestyle") {
-    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
+    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() :
+      index === 1 ? photo("broccoli-and-peppers", "Fruit and vegetables", "Broccoli and peppers. Fruit and vegetables supply vitamins, minerals and fibre.") : null;
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},

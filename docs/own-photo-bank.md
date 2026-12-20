@@ -14,7 +14,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Handling.** Files are WebP, long edge at most 1280 px, with all metadata removed. Names are `own-<number>.webp`; the number is the image's position when the uploads were sorted by original file name, after leaving out two screenshots that were not photographs.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (183)
+## Files (198)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -210,3 +210,11 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-190.webp` | 1280 x 960 | one shorn ewe standing by a wire fence and hedge with an udder visible, a ewe lying down at the right; dry grass; bright light |
 | `own-191.webp` | 1280 x 960 | group of shorn ewes and lambs resting in the shade beside a hedge and fence, some standing, most lying down; dry grass, sunshine and a light haze on the left |
 | `own-192.webp` | 1280 x 960 | the same group, closer, in the shade under the hedge; several lambs have ear tags and blue marker spots. Nos. 190 to 192 suit a behaviour or thermoregulation point (animals resting together in shade) but no lesson text yet says so, so they are not placed |
+| `own-193.webp` | 960 x 1280 | back of a basil seed packet on a grey worktop, with the sowing and harvest calendar and instructions (sow indoors, keep around 15 °C, cover with cling film, keep compost damp but not wet); barcode, QR code and batch code blurred (product packaging) |
+| `own-194.webp` | 960 x 1280 | a hand holds a cut plastic bottle upside down over a small pot containing one seedling, under a purple grow light, with other pots and trays behind |
+| `own-195.webp` | 960 x 1280 | a hand holds a head of broccoli wrapped in clear film; an orange pepper and a red pepper in a bag on a black worktop, a lemon juice bottle behind; barcodes on the label and bag blurred |
+| `own-196.webp` | 960 x 1280 | a stainless steel pan seen from above, with a patterned circle in the centre and a ring of slots around it |
+| `own-197.webp` | 960 x 1280 | the inside of a black cast iron frying pan on a hob, with a pouring lip at the left |
+| `own-198.webp` | 960 x 1280 | the programme dial of a washing machine set to Off, with drying and washing programmes around it (not placed on a lesson yet) |
+
+Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as panels A and B of `steel-and-cast-iron-pans.webp` (GCSE Chemistry alloys); nos. 193 and 194 as panels A and B of `seedling-conditions-packet-and-bottle.webp` (GCSE Biology abiotic factors); no. 195 as `broccoli-and-peppers.webp` (KS3 health and lifestyle). Two fairground photos with riders' faces were not banked.

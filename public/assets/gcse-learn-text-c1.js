@@ -179,7 +179,7 @@ export const gcseLearnTextC1 = {
   parts: [
    ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons."],
    ["Explaining the properties", "Metals have high melting and boiling points because the forces are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
-   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. The photo below shows a statue made of bronze."]
+   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. Steel is an alloy of iron. The first photo below shows a statue made of bronze. The second photo shows two pans: one made of stainless steel (A) and one made of cast iron (B)."]
   ],
   watch: "Pure metals are soft because the layers slide easily. In an alloy, the different sized atoms stop the layers sliding.",
   take: [
