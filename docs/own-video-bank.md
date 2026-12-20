@@ -9,10 +9,10 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 - **Places.** Clips carry no location data. A place appears below only where it is already part of the clip's file name from earlier work (Bardon Hill, New Forest, Marmore Falls, Cumbria, Ireland); those are region-level or named natural features. Museums, buildings, homes and gardens get no place. Do not add a place from memory.
 - **Captions** describe only what is visible. Species not named were not confirmed.
 - **Edits already made.** All clips are silent (no audio track), H.264 MP4, original frame size, with all metadata removed. Faces are blurred in `own-flammable-gas-bubbles-demo.mp4` (two people in a laboratory; tell Dr Narajos if either agreed to appear and the blur can be removed). The man in the Slinky clip agreed to appear and is not blurred. The pudding clip shows hands and torsos only. Four clips were trimmed to remove unusable parts: the deer herd (last 3 s were empty trees), the pudding (static end), the goldfinch clip (bird left the frame) and the hermit crab enclosure (exposure goes black). No other clip was cropped or changed.
-- **Posters.** Each clip has a poster frame, `own-<name>-poster.webp`, taken 30 percent of the way through the clip.
+- **Posters.** Each clip has a poster frame, `own-<name>-poster.webp`, taken 30 percent of the way through the clip (the fish tank reflection clip uses a frame 1.4 s in, where the reflection shows).
 - **Size.** About 70 MB in total (with posters).
 
-## Files (43)
+## Files (48)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -59,8 +59,15 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-pony-grazing-by-hedge.mp4` | 720 x 1280 | 9.8 s | a brown pony with a dark mane grazing grass beside a bramble hedge, woodland behind |
 | `own-mosquito-larvae-at-water-surface.mp4` | 720 x 1280 | 15.1 s | many small, thin, elongated larvae hanging at the surface of dark water in a container, some wriggling; probably mosquito larvae, not confirmed |
 | `own-chicks-under-heat-lamp.mp4` | 960 x 540 | 7.2 s | young chicks on wood shavings under a heat lamp in a blue-walled enclosure, with a feeder |
+| `own-uv-torch-fluorescence-in-tub.mp4` | 720 x 1280 | 6.4 s | a child's hand holds a black UV torch over a clear plastic tub held by an adult; a small animal that looks like a scorpion and some objects glow blue-green (hands and arms only; trimmed to remove the part where a child's head fills the frame; species not confirmed) |
+| `own-rope-lift-and-swing-by-net.mp4` | 720 x 1280 | 17.5 s | a person on a rope is lifted up to a large rope net with a yellow flag in a forest, then comes back down, more than once (trimmed to start after a close-up of a face) |
+| `own-zip-wire-ride.mp4` | 720 x 1280 | 16.5 s | a person in a harness rides a zip wire from a forest platform, speeds up, then slows near the end of the wire (trimmed to the ride) |
+| `own-crowd-shadows-stage-lights.mp4` | 960 x 540 | 8.0 s | a large crowd on a lit floor in a dim hall, each person casting a long dark shadow; only backs and heads are visible |
+| `own-fish-tank-surface-reflection.mp4` | 720 x 1280 | 2.2 s | a tall planted fish tank with small orange fish; the underside of the water surface at the top shows an upside-down reflection of the laboratory (total internal reflection) |
 
 ## Clips placed on lessons
+
+Added 20 December 2026, credit "Author's own video": zip wire ride and rope lift by a net (GCSE Physics energy transfers between gravitational potential and kinetic stores), UV torch fluorescence (GCSE Physics uses of ultraviolet), crowd shadows and fish tank surface reflection (KS3 light and sound). The people in the zip wire and rope clips are the site owner and a friend, who agreed to appear; they are not blurred. A museum site and a family garden appear in clips that were not banked; places are not recorded.
 
 Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.
 

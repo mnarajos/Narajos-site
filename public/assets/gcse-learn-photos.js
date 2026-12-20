@@ -52,6 +52,11 @@ export const gcseLearnPhotos = {
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
       note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
   ],
+  "p1-kegpe": [
+    {after: 0, animation: "own-zip-wire-ride"},
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+  ],
+  "p6-uses": {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
   "p5-resultant": [
     {after: 1, animation: "own-slinky-drop"},
     {after: 1, animation: "own-drone-hovering-and-descending"}

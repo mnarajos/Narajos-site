@@ -124,7 +124,7 @@ export const gcseLearnTextP6 = {
    ["Microwaves", "Microwaves are used for satellite communications and for cooking food. Microwaves pass through the atmosphere to a satellite. In cooking, water molecules in the food absorb them and the food heats up."],
    ["Infrared", "Infrared is used in electrical heaters, cooking food and infrared cameras."],
    ["Visible light", "Visible light is used in fibre optic communications and in photography."],
-   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning."],
+   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning. Some materials absorb ultraviolet and give out visible light. In the video below, a UV torch is shone into a tub and a small animal in it glows."],
    ["X-rays and gamma rays", "X-rays are used in medical imaging and treatments, because they pass through soft tissue but are absorbed by bones. Gamma rays are used to treat cancer and to sterilise equipment."],
    ["Higher tier", "This is Higher tier content. You should be able to give brief explanations of why each type of wave is suitable for its use."]
   ],

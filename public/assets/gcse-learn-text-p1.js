@@ -46,8 +46,8 @@ export const gcseLearnTextP1 = {
  "p1-kegpe": {
   idea: "As an object falls or rises, energy is transferred between the gravitational potential store and the kinetic store. The total energy is conserved.",
   parts: [
-   ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height."],
-   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height."],
+   ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
+   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person is lifted on a rope towards a net. As they rise, their gravitational potential store increases. When they come back down, energy is transferred from that store to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
    ["Worked example", "A 2 kg ball falls 5 m. Energy lost from the gravitational potential store = 2 × 10 × 5 = 100 J. This is transferred to the kinetic store, so 0.5 × 2 × v² = 100, so v² = 100 and v = 10 m/s."],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
