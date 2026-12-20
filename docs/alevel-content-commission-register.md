@@ -1723,3 +1723,31 @@ Scientific scope: [AQA 7402 gene expression](https://www.aqa.org.uk/subjects/bio
 The focused route covers the direction and explanation of regulation. A longer
 independently assignable transcription-factor task and the remaining
 statement-level genome and gene-technology audit are separate coverage decisions.
+
+### Topic 8 external visual references and assessment calibration · 20 December 2026
+
+**AQA §3.8.** Four existing Learn pages now link to optional visual references:
+YourGenome's DNA-to-protein animation for the prerequisite to transcription
+factors; OpenStax chromatin diagrams for epigenetics; the NCI cancer overview
+for invasion and spread; and NHGRI's electrophoresis reference for genetic
+fingerprinting. These are external pages opening in a new tab. The site's own
+explanations, figures, questions and route state remain the primary lesson.
+All four URLs returned HTTP 200 and their titles and media types were checked
+on 20 December 2026. Availability and content may change; no reuse of external
+media on the site is claimed.
+
+Assessment spot-checks against AQA Paper 2 [2019 Q8.3–8.5 and Q10.3–10.6](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-QP-JUN19.PDF),
+[2022 Q10.1–10.5](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-QP-JUN22.PDF) and
+[2023 Q9.4](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-QP-JUN23.PDF),
+with their [2019 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF),
+[2019 examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF),
+[2022 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-MS-JUN22.PDF),
+[2022 examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-WRE-JUN22.PDF),
+[2023 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF) and
+[2023 examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF),
+support these distinctions in the existing teaching: gel fragment length explains
+relative distance while phosphate charge explains direction; a complementary
+probe requires accessible target bases; DNA sequence change differs from
+epigenetic regulation; and invasion distinguishes malignant from localised
+growth. The 2019 single-stranded DNA drug question is not an siRNA example.
+This is a targeted source check, not a complete audit of every Topic 8 item.
