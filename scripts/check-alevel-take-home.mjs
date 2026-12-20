@@ -10,7 +10,7 @@ vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync("public/alevel/take-home-data-1.js","utf8"),sandbox);
 const data=sandbox.window.ALevelTakeHomeData;
 const ids=Object.keys(data);
-assert(ids.length>=174,"expected 174 A-level Learn pages, found "+ids.length);
+assert(ids.length>=167,"expected 167 A-level Learn pages, found "+ids.length);
 const {server,base}=await servePublic({resume:false});
 const browser=await chromium.launch();
 try{

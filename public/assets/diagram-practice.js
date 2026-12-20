@@ -26,14 +26,14 @@ function status() {
 const callouts = {
   "skin-warm": [[118, 51], [440, 318], [454, 167]],
   "cycle-curves": [[400, 60], [130, 96], [498, 121]],
-  "screening-grid": [[150, 180], [508, 180], [150, 280], [508, 280]],
+  "screening-grid": [[195, 180], [515, 180], [195, 330], [515, 330]],
   "simple-distillation": [[64, 73], [377, 87], [525, 313]],
   "glass-ray": [[58, 104], [407, 189], [545, 282], [156, 201]],
   "synapse-rest": [[530, 100], [530, 218], [530, 300]],
   "trolley-force": [[71, 55], [365, 55], [420, 270]],
   "inheritance-grid": [[252, 119], [416, 119], [252, 247], [416, 247]],
   "breath-in": [[355, 47], [58, 218], [432, 332]],
-  airway: [[72, 48], [272, 65], [492, 275]],
+  airway: [[72, 48], [272, 65], [568, 200]],
   cuff: [[224, 47], [382, 126], [536, 316]],
   cast: [[220, 56], [309, 285], [475, 252]],
   antibody: [[84, 124], [222, 47], [388, 286]],
@@ -43,7 +43,7 @@ const callouts = {
   "iv-circuit": [[548, 112, "bare"], [300, 316, "bare"], [300, 124, "bare"]],
   electrolysis: [[154, 119], [460, 121], [326, 309]],
   leaf: [[128, 64], [421, 177], [420, 420, null, [320, 330]], [500, 54]],
-  phloem: [[81, 190], [498, 161], [277, 233], [540, 309]],
+  phloem: [[85, 185, "bare"], [245, 185, "bare"], [335, 182], [448, 186]],
   nephron: [[70, 55], [254, 50], [345, 52], [553, 268]],
   "sarcomere-long": [[97, 44], [67, 275], [329, 85]],
   insulation: [[80, 70], [535, 65], [535, 270]],
@@ -59,8 +59,8 @@ function svgElement(name, attributes) {
 function draw(state, marks = [], tools = {}) {
   const figure = el("figure", "", "dp-figure");
   const stage = el("div", "", "dp-stage");
-  // Keep the 44px pore callout below the leaf without covering the tissue.
-  const height = state[0] === "leaf" ? 480 : 360;
+  // Keep the 44px pore callout below the leaf without covering the tissue, and give the screening grid rows tall enough for four 44px markers on a phone.
+  const height = state[0] === "leaf" ? 480 : state[0] === "screening-grid" ? 440 : 360;
   const image = el("img");
   image.src = "/assets/practice-diagrams/" + state[0] + ".svg";
   image.alt = state[3];
@@ -75,6 +75,8 @@ function draw(state, marks = [], tools = {}) {
     const [x, preferredY, bare, bend] = callouts[state[0]][/^\d+$/.test(key) ? Number(key) - 1 : key.charCodeAt(0) - 65];
     const y = Math.max(50, Math.min(height - 25, preferredY));
     // "bare" markers sit beside their part with no label line, e.g. in circuits, where a line could be mistaken for a wire.
+    // Bare markers in circuits are drawn smaller than the meter symbols, so they cannot be mistaken for components.
+    if (bare === "bare" && /circuit/.test(state[0])) node.classList.add("dp-marker-small");
     if (bare !== "bare") leaders.append(bend
       ? svgElement("path", { d: `M${x} ${y}L${bend[0]} ${bend[1]}L${part.x} ${part.y}` })
       : svgElement("line", { x1:x, y1:y, x2:part.x, y2:part.y }));
@@ -89,44 +91,9 @@ function draw(state, marks = [], tools = {}) {
     }
     stage.append(node);
   }
-  const inspect = button("Enlarge diagram", () => {
-    const dialog = el("dialog", "", "dp-inspect");
-    dialog.setAttribute("aria-label", "Enlarged diagram · " + state[1]);
-    const close = button("Close enlarged diagram", () => dialog.close());
-    const region = el("div", "", "dp-pan");
-    region.tabIndex = 0;
-    region.setAttribute("role","region");
-    region.setAttribute("aria-label","Diagram detail. Swipe or use arrow keys to pan.");
-    dialog.append(close, region);
-    figure.append(dialog);
-    const moved = [];
-    function move(node, target) {
-      if (!node) return;
-      const placeholder = document.createComment("diagram position");
-      node.before(placeholder);
-      moved.push([node,placeholder]);
-      target.append(node);
-    }
-    move(stage, region);
-    move(tools.bank, dialog);
-    move(tools.check, dialog);
-    move(tools.report, dialog);
-    dialog.addEventListener("close", () => {
-      for (const [node,placeholder] of moved) placeholder.replaceWith(node);
-      dialog.remove();
-      inspect.focus();
-    }, {once:true});
-    dialog.showModal();
-    region.focus();
-  });
-  if (state[0] === "screening-grid") {
-    figure.classList.add("dp-screening");
-    figure.tabIndex = 0;
-    figure.setAttribute("role", "region");
-    figure.setAttribute("aria-label", "Screening results diagram; scroll horizontally if needed");
-    figure.append(el("p", "Scroll across to view all columns if needed.", "dp-scroll-hint"));
-  }
-  figure.append(stage, inspect);
+  // Every diagram fits the screen width. Phone users can pinch to zoom, so there is no enlarge control and no sideways scrolling.
+  if (state[0] === "screening-grid") figure.classList.add("dp-screening");
+  figure.append(stage);
   return figure;
 }
 

@@ -26,6 +26,11 @@ try {
         assert(await intro.isVisible(), `${id}: key idea visible`);
         assert(await intro.evaluate(el => !!(el.compareDocumentPosition(el.parentElement.querySelector('.school-evidence-visual')) & Node.DOCUMENT_POSITION_FOLLOWING)), `${id}: idea precedes its opening model`);
       }
+      // Key points (text between ** in the lesson data) show as bold, underlined text, never as asterisks.
+      const wanted = year9[id].steps.filter(step => step.teach?.[1].includes('**')).length;
+      if (wanted) assert((await lesson.locator('strong.key-point').count()) >= wanted, `${id}: key points shown`);
+      assert.equal(await lesson.evaluate(el => el.textContent.includes('**')), false, `${id}: no stray asterisks`);
+      assert.equal(await lesson.locator('strong.key-point').first().evaluate(el => getComputedStyle(el).textDecorationLine).catch(() => 'underline'), 'underline', `${id}: key point underlined`);
       const cards = lesson.locator('[data-catchup-check]:not(details *)');
       assert.equal(await cards.count(), year9[id].steps.length, `${id}: checks retained`);
       for (const [index, card] of (await cards.all()).entries()) {
@@ -61,9 +66,9 @@ try {
       if (id === 'cell-structures') {
         const input = lesson.locator('.school-transfer textarea');
         await input.fill('Ribosomes make proteins.');
-        assert.equal(await lesson.getByText('Model explanation.', {exact: false}).count(), 0);
+        assert.equal(await lesson.locator('.model-answer').count(), 0);
         await lesson.getByRole('button', {name: 'Show model answer'}).click();
-        assert(await lesson.getByText('Model explanation.', {exact: false}).isVisible());
+        assert(await lesson.locator('.model-answer').first().isVisible());
       }
       if (id === 'periodic-table') {
         const reference = lesson.locator('details').filter({hasText: 'Explore the full periodic table (optional)'});

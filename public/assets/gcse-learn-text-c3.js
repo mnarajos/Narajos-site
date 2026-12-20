@@ -138,7 +138,7 @@ export const gcseLearnTextC3 = {
   idea: "The pH scale measures how acidic or alkaline a solution is, and neutralisation happens when acid and alkali react to make a salt and water.",
   parts: [
    ["Acids and alkalis", "Acids produce hydrogen ions, H⁺, when they dissolve in water. Alkalis produce hydroxide ions, OH⁻. The pH scale runs from 0 to 14. A solution with a pH below 7 is acidic, 7 is neutral, and above 7 is alkaline."],
-   ["Measuring pH", "Universal indicator changes colour with pH, and it gives a rough value. A pH probe gives a more precise reading."],
+   ["Measuring pH", "Universal indicator changes colour with pH, and it gives a rough value. A pH probe gives a more precise reading. In the photograph, three tubes labelled pH 2, pH 7 and pH 10 hold solutions of different colours, with a printed colour chart below them."],
    ["Neutralisation", "In neutralisation, an acid reacts with an alkali or base to make a salt and water. The hydrogen ions and hydroxide ions combine to form water: H⁺ + OH⁻ → H₂O. An acid also reacts with a metal carbonate to make a salt, water and carbon dioxide."],
    ["Result", "When the right amounts are mixed, the pH of the solution becomes 7."]
   ],
@@ -181,7 +181,7 @@ export const gcseLearnTextC3 = {
  "c4-halfeq": {
   idea: "A half equation shows what happens at one electrode, with electrons included. This is Higher tier content.",
   parts: [
-   ["At the negative electrode", "Positive ions are attracted to the negative electrode. They gain electrons, so they are reduced. For example, Al³⁺ + 3e⁻ → Al, and 2H⁺ + 2e⁻ → H₂."],
+   ["At the negative electrode", "Positive ions are attracted to the negative electrode. They gain electrons, so they are reduced. For example, Al³⁺ + 3e⁻ → Al, and 2H⁺ + 2e⁻ → H₂. In the photograph, leads join a power supply to two electrodes that dip into a blue solution."],
    ["At the positive electrode", "Negative ions are attracted to the positive electrode. They lose electrons, so they are oxidised. For example, 2Cl⁻ → Cl₂ + 2e⁻, and 2O²⁻ → O₂ + 4e⁻."],
    ["Balancing", "A half equation must balance in atoms and in charge. Write the electrons on the side where they are needed to balance the charge. The total charge on the left must equal the total charge on the right."],
    ["Remember", "Reduction happens at the negative electrode, and oxidation happens at the positive electrode. OIL RIG: Oxidation Is Loss, Reduction Is Gain."]

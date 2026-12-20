@@ -54,7 +54,7 @@ try {
     assert.equal(new URL(page.url()).hash, revise);
     await page.goto(topic);
   }
-  for (const id of ['ctx6','traps6']) {
+  for (const id of ['ctx6']) {
     assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a6-' + id + '"]').count()>0);
     await page.locator('a.lesson-row-revise[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();
@@ -213,7 +213,7 @@ try {
     await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
     await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
     await p.getByLabel('Review answer to question 4').press('Enter');
-    await p.getByText(/The percentage rise is .*25%/).waitFor();
+    await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }

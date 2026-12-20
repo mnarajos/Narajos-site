@@ -1,19 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="425" viewBox="0 0 280 425" role="img" aria-labelledby="title desc">
-<title id="title">A nephron filters and reabsorbs</title><desc id="desc">Blood reaches a glomerulus, where water and small solutes are filtered into the nephron. As fluid travels along a simplified tubule, some water and ions return to blood. Remaining fluid and wastes pass onwards as urine. The drawing omits secretion and detailed tubule regions.</desc>
+<title id="title">A nephron filters and reabsorbs</title><desc id="desc">Blood reaches a glomerulus inside the capsule at the start of the nephron, where water and small solutes are filtered into the nephron. The capsule opens straight into one continuous tubule that ends in the collecting duct. As fluid travels along the tubule, some water and ions return to blood capillaries. Remaining fluid and wastes pass onwards as urine. The colour fades from pale filtrate to yellow urine. The drawing omits secretion and detailed tubule regions.</desc>
+<defs>
+<linearGradient id="filtrate" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="172" y2="0"><stop offset="0" stop-color="#d3ece5"/><stop offset="0.5" stop-color="#e4f0c8"/><stop offset="1" stop-color="#f1dfa0"/></linearGradient>
+<linearGradient id="bwall" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="338"><stop offset="0" stop-color="#b44c4c"/><stop offset="1" stop-color="#b44c4c" stop-opacity="0"/></linearGradient>
+<linearGradient id="blume" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="338"><stop offset="0" stop-color="#f2c4bb"/><stop offset="1" stop-color="#f2c4bb" stop-opacity="0"/></linearGradient>
+</defs>
 <rect width="280" height="425" rx="12" fill="#f5faf9"/>
-<g font-family="system-ui,sans-serif" fill="#243e49" text-anchor="middle" font-size="16">
-<text x="140" y="24" font-weight="700">Nephron overview</text>
-<text x="140" y="44" font-size="15">Blood to glomerulus</text>
-<path d="M15 79h42m-8-6 8 6-8 6" fill="none" stroke="#b95e53" stroke-width="3"/>
-<circle cx="90" cy="80" r="30" fill="#fff" stroke="#806195" stroke-width="2"/><path d="M70 80q8-23 15 0t15 0 10 0" fill="none" stroke="#b95e53" stroke-width="3"/>
-<path d="M121 80h108q22 0 22 22v187" fill="none" stroke="#b95e53" stroke-width="5"/>
-<text x="200" y="128" font-size="15">Blood</text><text x="200" y="148" font-size="15">capillaries</text>
-<path d="M90 92v43H55v37m-6-7 6 7 6-7" fill="none" stroke="#286b73" stroke-width="2.5"/>
-<text x="105" y="156" font-size="15">Filtration</text>
-<path d="M55 180v88q0 30 25 30t25-30v-42q0-18 18-18h17v113" fill="none" stroke="#5586a0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="80" y="352" font-size="15">Tubule</text>
-<path d="M151 234h90m-8-6 8 6-8 6" fill="none" stroke="#286b73" stroke-width="2.5"/>
-<text x="190" y="185" font-size="15">Some water</text><text x="190" y="205" font-size="15">and ions</text><text x="195" y="263" font-size="15">reabsorbed</text>
-<path d="M140 322v33m-6-7 6 7 6-7" fill="none" stroke="#286b73" stroke-width="2.5"/>
-<text x="140" y="382" font-size="15">Remaining fluid and wastes</text><text x="140" y="404" font-size="15">continue as urine</text>
+<g font-family="system-ui,sans-serif" fill="#111" text-anchor="middle" font-size="15">
+<text x="140" y="24" font-weight="700" font-size="16">Nephron overview</text>
+<text x="140" y="44">Blood to glomerulus</text>
+</g>
+<!-- one continuous tubule: wall first, then a single lumen fill that fades from filtrate to urine -->
+<path d="M80 128V300A23 23 0 0 0 126 300V259A19 19 0 0 1 145 240H153A19 19 0 0 1 172 259V337" fill="none" stroke="#4a7f8c" stroke-width="21" stroke-linejoin="round"/>
+<circle cx="80" cy="104" r="30" fill="#d3ece5" stroke="#4a7f8c" stroke-width="3"/>
+<path d="M80 112V300A23 23 0 0 0 126 300V259A19 19 0 0 1 145 240H153A19 19 0 0 1 172 259V337" fill="none" stroke="url(#filtrate)" stroke-width="15" stroke-linejoin="round"/>
+<!-- blood: one continuous capillary that fades where it carries on -->
+<path d="M84 100Q100 92 100 76Q100 58 120 58H262V338" fill="none" stroke="url(#bwall)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 76Q34 78 56 90" fill="none" stroke="#b44c4c" stroke-width="10" stroke-linecap="round"/>
+<path d="M62 92C68 76 92 76 94 88C96 100 78 96 74 106C70 118 92 120 92 110C92 100 68 106 64 100C60 94 78 84 84 94C88 102 68 110 62 104" fill="none" stroke="#b44c4c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 100Q100 92 100 76Q100 58 120 58H262V338" fill="none" stroke="url(#blume)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 76Q34 78 56 90" fill="none" stroke="#f2c4bb" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M62 92C68 76 92 76 94 88C96 100 78 96 74 106C70 118 92 120 92 110C92 100 68 106 64 100C60 94 78 84 84 94C88 102 68 110 62 104" fill="none" stroke="#f2c4bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- flow of filtrate and the one-way trip back to blood -->
+<path d="M80 150V176" stroke="#1f5f66" stroke-width="2.5"/><path d="M74 176L80 186L86 176Z" fill="#1f5f66"/>
+<path d="M184 268H234" stroke="#1f5f66" stroke-width="2.5"/><path d="M236 262L246 268L236 274Z" fill="#1f5f66"/>
+<path d="M172 344V362" stroke="#1f5f66" stroke-width="2.5"/><path d="M166 362L172 372L178 362Z" fill="#1f5f66"/>
+<g font-family="system-ui,sans-serif" fill="#111" font-size="15">
+<text x="114" y="152">Filtration</text>
+<path d="M112 146L99 126" stroke="#111" stroke-width="1.3" fill="none"/>
+<text x="8" y="212">Tubule</text>
+<path d="M54 208H70" stroke="#111" stroke-width="1.3" fill="none"/>
+<text x="212" y="102" text-anchor="middle">Blood</text><text x="212" y="122" text-anchor="middle">capillaries</text>
+<text x="208" y="182" text-anchor="middle">Some water</text><text x="208" y="202" text-anchor="middle">and ions</text><text x="208" y="222" text-anchor="middle">reabsorbed</text>
+<text x="140" y="396" text-anchor="middle">Remaining fluid and wastes</text><text x="140" y="416" text-anchor="middle">continue as urine</text>
 </g></svg>

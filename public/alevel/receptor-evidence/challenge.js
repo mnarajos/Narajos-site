@@ -1,6 +1,17 @@
 (function () {
   'use strict';
-  const pressureData = '<p>In a simulated trace from one Pacinian corpuscle, a brief pressure stimulus A raises the membrane potential by 7 mV from rest. A stronger stimulus B raises it by 16 mV. The threshold for an action potential is 12 mV above rest.</p>';
+  const C = window.ALevelLessonChallenges;
+  const trace = peak => { const pts = []; for (let t = 0; t <= 10.001; t += 0.25) pts.push([+t.toFixed(1), +(peak * (t / 2) * Math.exp(1 - t / 2)).toFixed(2)]); return pts; };
+  const pressureGraph = C.graph('pacinian-trace-fig', 'Change in membrane potential of one Pacinian corpuscle after two pressure stimuli. Stimulus A raises it by 7 mV at the peak and stimulus B by 16 mV. A dashed line marks the threshold, 12 mV above rest.', {
+    x: {label: 'Time after stimulus / ms', min: 0, max: 10, step: 2},
+    y: {label: 'Change in membrane potential / mV', min: 0, max: 20, step: 4},
+    series: [
+      {name: 'Threshold', points: [[0, 12], [10, 12]], colour: '#555', dash: true, marks: false, labelAt: [7.2, 12.9]},
+      {name: 'B', points: trace(16), colour: '#c8553d', marks: false, labelAt: [2.4, 16.6]},
+      {name: 'A', points: trace(7), colour: '#3a78b0', marks: false, labelAt: [2.4, 7.6]}
+    ]
+  }, '', '28rem');
+  const pressureData = '<p>The graph shows a simulated trace from one Pacinian corpuscle after a brief pressure stimulus A and after a stronger stimulus B. The threshold for an action potential is 12 mV above rest.</p>' + pressureGraph;
   const pulseData = '<p>In this simplified model of a short-lived rise in arterial pressure, blood pH stays constant. The medulla can still receive impulses from pressure receptors and send autonomic impulses to the sinoatrial node (SAN).</p>';
   const lessons = {
     pacinian: {
