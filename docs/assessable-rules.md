@@ -33,6 +33,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | S4 | A Challenge uses only that lesson, earlier lessons and the course's stated prior knowledge. | Owner | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
 | S5 | Simulated or invented data is labelled as simulated. | Look | [Teaching content: sufficient provision](teaching-content-standards.md#sufficient-provision-decide-by-objective-not-resource-count) |
 | S6 | Online practical work is not described as hands-on competence, and one correct answer is not described as mastery. | Look | [Learning and UI: progress](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+| S7 | New invented data has realistic variation (uneven repeats, points off a perfect line), while the intended trend and answers stay clear and correct. | Owner | [Teaching content: invented data](teaching-content-standards.md#invented-data) |
 
 ## Lesson design (LRN-01)
 
