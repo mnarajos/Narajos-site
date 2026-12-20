@@ -150,7 +150,7 @@ export const gcseLearnQuestionsP1 = {
     ["Hydrogen", "Hydrogen is not released when fossil fuels burn."],
     ["Helium", "Helium is not released when fossil fuels burn."],
     ["Argon", "Argon is not released when fossil fuels burn."]],
-   ["Which resource is the most reliable?", "Tides", "Tides are predictable, so they are reliable.",
+   ["Which of these renewable resources is the most predictable?", "Tides", "Tides are predictable, so they are reliable.",
     ["Solar", "Solar cells work in daylight and depend on cloud."],
     ["Wind", "Wind turbines depend on the wind."],
     ["Waves", "Waves depend on the weather."]],

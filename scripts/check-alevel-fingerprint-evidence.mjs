@@ -82,7 +82,14 @@ try {
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/longest fragment.*shortest/is);
   await pilot.getByRole('link',{name:/Continue: When two candidates fit/}).press('Enter');
-  data=await rows(page,'Two candidates: fragment lengths (bp)');
+  // The three-locus gel picture (three gels stacked, one per locus) replaces the table. Read every band position back to a length and compare it with the SVG title.
+  const gel=pilot.locator('.lesson-challenge-figure svg').first();await gel.waitFor();
+  const titleText=await gel.locator('title').textContent();
+  const drawn=await gel.evaluate(svg=>[...svg.querySelectorAll('rect[fill="#2f4a66"]')].map(r=>{const x=+r.getAttribute('x'),y=+r.getAttribute('y')+2,panel=Math.floor((y-100)/96),lane=Math.round((x+12-58)/44),top=[180,280,380][panel],oy=[108,204,300][panel];return {panel,lane,len:Math.round(top-(y-oy-8)/0.85)};}));
+  const fromTitle={};for(const m of titleText.matchAll(/Locus ([ABC]): known parent (\d+) and (\d+), offspring (\d+) and (\d+), P (\d+) and (\d+), Q (\d+) and (\d+)/g))fromTitle[m[1]]=[[m[2],m[3]],[m[4],m[5]],[m[6],m[7]],[m[8],m[9]]].map(l=>l.map(Number));
+  assert.equal(Object.keys(fromTitle).length,3);assert.equal(drawn.length,24);
+  ['A','B','C'].forEach((locus,panel)=>fromTitle[locus].forEach((lens,lane)=>assert.deepEqual(drawn.filter(b=>b.panel===panel&&b.lane===lane).map(b=>b.len).sort((a,b)=>a-b),lens,`gel bands at locus ${locus}, lane ${lane}`)));
+  data=['A','B','C'].map(l=>[l,...fromTitle[l].map(x=>x.join(', '))]);
   assert(data.every(r=>parentFits(nums(r[1]),nums(r[2]),nums(r[3]))&&parentFits(nums(r[1]),nums(r[2]),nums(r[4]))));
   await pilot.getByRole('radio',{name:'Both are compatible at these loci'}).check();
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
@@ -185,7 +192,7 @@ try {
   assert(wood.slice(0,2).every(r=>offspring.every((o,i)=>parentFits(copies(egg[i+1]),o,copies(r[i+1])))));
   assert.deepEqual(union([...copies(egg[3]),...copies(wood[0][3])]),[300,340]);
   assert.deepEqual(union([...copies(egg[3]),...copies(wood[1][3])]),[300,320,340]);
-  const reviewKeys=[/Approximately 200 bp.*400 bp/s,/two P alleles.*120 bp/s,/4\/6.*66\.7%/s,/Fen has two lengths.*Wood has three/s,/P 140 bp, Q 240 bp and R 340 bp/s,/Both W1 and W2.*compatible/s,/rare mutation.*repeat/s,/F1 and W2.*300, 320 and 340 bp/s,/failed control.*140 bp allele/s,/contamination.*more loci/s];
+  const reviewKeys=[/Approximately 200 bp.*400 bp/s,/two P alleles.*120 bp/s,/4\s+6.*66\.7%/s,/Fen has two lengths.*Wood has three/s,/P 140 bp, Q 240 bp and R 340 bp/s,/Both W1 and W2.*compatible/s,/rare mutation.*repeat/s,/F1 and W2.*300, 320 and 340 bp/s,/failed control.*140 bp allele/s,/contamination.*more loci/s];
   for(let i=0;i<reviewKeys.length;i++){
     const review=page.getByLabel(`Review answer ${i+1}`,{exact:true});
     await review.press('Enter');
@@ -194,7 +201,7 @@ try {
     await review.press('Enter');
   }
   await page.getByLabel('Review answer 3').press('Enter');
-  assert.match(await page.locator('details.answer[open]').innerText(),/4\/6.*66\.7%/s);
+  assert.match(await page.locator('details.answer[open]').innerText(),/4\s+6.*66\.7%/s);
   assert.equal(await page.locator('details.answer[open]').count(),1);
   await audit(page,'main',`Independent ${width}`);
   await page.screenshot({path:`/tmp/fingerprint-practice-${width}.png`,fullPage:true});

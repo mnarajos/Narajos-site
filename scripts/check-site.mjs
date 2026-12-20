@@ -108,6 +108,7 @@ for(const full of htmlFiles){
  const relative=path.relative(root,full).replaceAll(path.sep,"/");
  const html=readFileSync(full,"utf8");
  requireTrue(html.includes('href="/assets/home-link.css"'),"Shared homepage control styles missing: "+relative);
+ requireTrue(html.includes('src="/assets/units-together.js"'),"Shared number-and-unit script missing (keeps a value with its unit on one line): "+relative);
  requireTrue(html.includes('href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage"'),"Canonical homepage control missing: "+relative);
  requireTrue(/<html\b[^>]*lang="en(?:-GB)?"/i.test(html),"Missing English language attribute: "+relative);
  requireTrue(/<title>[^<]+<\/title>/i.test(html),"Missing page title: "+relative);

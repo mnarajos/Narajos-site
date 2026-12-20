@@ -4,7 +4,8 @@
   const core = `<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>`;
   const compareFigure = window.ALevelGuidedFigures?.render("osmosis", 0) || "";
   const movementFigure = window.ALevelGuidedFigures?.render("osmosis", 1) || "";
-  const osmosisRP3Table = `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated potato results"><table><caption>Simulated results: change in mass after 24 hours (one potato cylinder per concentration)</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Change in mass / %</th></tr></thead><tbody><tr><th scope="row">0.0</th><td>+12</td></tr><tr><th scope="row">0.2</th><td>+5</td></tr><tr><th scope="row">0.4</th><td>−2</td></tr><tr><th scope="row">0.6</th><td>−8</td></tr></tbody></table></div>`;
+  const C = window.ALevelLessonChallenges;
+  const osmosisRP3Table = id => `<p>The graph shows the change in mass of potato cylinders after 24 hours in sucrose solutions of different concentrations. There was one potato cylinder at each concentration.</p>` + C.graph(id, "Graph of the change in mass of potato cylinders after 24 hours against sucrose concentration. The changes at 0.0, 0.2, 0.4 and 0.6 mol dm⁻³ are +12, +5, −2 and −8 per cent.", {x: {label: "Sucrose concentration / mol dm⁻³", min: 0, max: 0.6, step: 0.1, fmt: v => v.toFixed(1)}, y: {label: "Change in mass / %", min: -10, max: 15, step: 5, zeroLine: true, fmt: v => v > 0 ? "+" + v : String(v).replace("-", "−")}, series: [{points: [[0, 12], [0.2, 5], [0.4, -2], [0.6, -8]], colour: "#c8553d"}]}, "Simulated data.");
   const tasks = {
     "learn-compare": {
       route: "learn", title: "Compare water potentials", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea and worked example</p>${core}<p>For example, −200 kPa is higher than −600 kPa because −200 is closer to zero.</p></div>${compareFigure}</div>`,
@@ -95,15 +96,15 @@
     },
     "challenge-curve": {
       route: "challenge", title: "Find the no-change point",
-      intro: osmosisRP3Table,
-      prompt: "Assume the change is linear between 0.2 and 0.4 mol dm⁻³. Estimate the sucrose concentration that would give no change in mass. Give your answer to two decimal places.", unitLabel: "mol dm⁻³", kind: "number", answer: 0.34, tolerance: 0.005,
-      hints: ["Between 0.2 and 0.4 the change falls by 7 percentage points. How far along must it go to fall by 5?"],
+      intro: osmosisRP3Table('osm-curve-fig'),
+      prompt: "Assume the change is linear between 0.2 and 0.4 mol dm⁻³. Estimate the sucrose concentration that would give no change in mass. Give your answer to two decimal places.", unitLabel: "mol dm⁻³", kind: "number", answer: 0.34, tolerance: 0.02,
+      hints: ["Find where the line crosses zero. Or calculate: between 0.2 and 0.4 the change falls by 7 percentage points. How far along must it go to fall by 5?"],
       correct: "0.2 + 0.2 × 5 ÷ 7 = 0.34 mol dm⁻³.", retry: "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
       model: "0.34 mol dm⁻³ (0.2 + 0.2 × 5/7).", next: "challenge-explain"
     },
     "challenge-explain": {
       route: "challenge", title: "Explain the results",
-      intro: osmosisRP3Table,
+      intro: osmosisRP3Table('osm-explain-fig'),
       prompt: "Explain why the potato gained mass in pure water but lost mass in 0.6 mol dm⁻³ sucrose. (3 marks)", kind: "written",
       hints: ["Compare the water potential of the potato cells with each solution."],
       criteria: "<p>Mark points:</p><ul><li>In pure water, the water potential outside is higher than inside the potato cells, so water enters by osmosis and mass increases.</li><li>In 0.6 mol dm⁻³ sucrose, the water potential outside is lower than inside the cells, so water leaves by osmosis and mass decreases.</li><li>Osmosis is across a partially permeable (cell-surface) membrane.</li></ul>",
@@ -120,7 +121,7 @@
     },
     "challenge-evaluate": {
       route: "challenge", title: "Evaluate the conclusion",
-      intro: `${osmosisRP3Table}<p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>`,
+      intro: `${osmosisRP3Table('osm-evaluate-fig')}<p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>`,
       prompt: "Evaluate this conclusion. (3 marks)", kind: "written",
       hints: ["How was 0.34 found? How many concentrations and repeats were there?"],
       criteria: "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so it is hard to judge reliability.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",

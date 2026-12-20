@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://narajos.com/alevel/glucose-calibration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glucose calibration curve – Narajos Keystone"><meta name="twitter:description" content="Explore glucose calibration using guided practical models and unfamiliar questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -229,7 +229,6 @@ textarea:disabled{opacity:.85}
 .opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
 .tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
 select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
-.diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:70vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}
 
 </style>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
@@ -421,13 +420,19 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   </details>
 </main>
 <footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a><a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
-<dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><h2 id="zoom-title">Enlarged diagram</h2><p>Scroll sideways if needed.</p><div class="zoom-scroll" id="zoom-content"></div><button type="button" class="btn" id="zoom-close">Close diagram</button></dialog>
 
 
 <script>
 {
 const NS="http://www.w3.org/2000/svg";
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const controlPaths={
+ previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
+ next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
+ play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
+ pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
+};
+function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
 function rng(seed){const next=function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};next.copy=()=>rng(seed);return next;}
@@ -442,37 +447,6 @@ function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.flo
 function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
  const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
-let zoomSource=null,zoomResults=false;
-function syncZoom(){
- const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)return;
- // Results graphs are replaced as new readings arrive; follow the current graph.
- if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");
- if(!zoomSource||!zoomSource.isConnected)return;
- const copy=zoomSource.cloneNode(true),ids=new Map();
- for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
- // Keep SVG definitions local to the enlarged copy without duplicate document IDs.
- for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){
-  let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);
-  if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));
-  if(value!==attr.value)el.setAttribute(attr.name,value);
- }
- $("#zoom-content").replaceChildren(copy);
-}
-const controlPaths={
- magnify:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
- previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
- next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
- play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
- pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
-};
-function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.innerHTML=controlIcon("magnify");b.title="Magnify diagram";b.setAttribute("aria-label","Magnify diagram: "+(svg.getAttribute("aria-label")||"illustration"));b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
-$("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());
-$("#zoom-dialog").addEventListener("close",()=>{
- const trigger=zoomSource?.nextElementSibling;
- if(trigger?.classList.contains("diagram-zoom"))trigger.focus({preventScroll:true});
- zoomSource=null;zoomResults=false;
-});
 
 const r2=v=>Math.round(v*100)/100;
 function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
@@ -825,7 +799,7 @@ function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?40:56,x1=W-(o
  const tickSize=o.apply?13:(o.mini?9:10),titleSize=o.apply?14:(o.mini?9:11);
  const cmax=Math.max(...r.std.map(p=>p.c),1),XM=cmax<=3?3:cmax<=6?6:12,XS=XM===3?.5:XM===6?1:2,XN=XM===3?.1:XM===6?.2:.5;
  const vals=r.std.map(p=>yv(p.A,Y)).concat(r.unk.map(u=>yv(u.A,Y)));let lo,hi,step;
- if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);if(hi-lo>2.4)step=.4;}
+ if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);hi=Math.max(hi,o.minHi||0);if(hi-lo>2.4)step=.4;}
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
  const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply&&k===0?8:4)}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
@@ -975,9 +949,9 @@ const PAIRS={
   b:{s:NQ({}),seed:11,line:"curve",txt:"Quantitative Benedict's, 680 nm, zeroed with water. Absorbance falls as the blue Cu²⁺ is used up, in close to a straight line."}},
  dil:{same:"Qualitative Benedict's. In each set, one volume went wrong.",a:{s:N0({pip:"slip"}),seed:5,line:"curve",txt:"Proportional: the 2 tube got 0.2 cm³ of standard instead of 0.4 cm³ (plus 1.6 cm³ water), so it held 1.8 cm³ of 1.11 mmol dm⁻³. That point is low; the others are not affected."},
   b:{s:N0({dil:"serial",pip:"slip"}),seed:5,line:"curve",txt:"Serial: 1 cm³ of the 2 cm³ transfer into the 2.5 tube was spilled, so it held 1.67 mmol dm⁻³. That point, and every tube made from it (0.83 and 0.42 instead of 1.25 and 0.63), is low."}},
- blank:{same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
+ blank:{minHi:1.8,same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
   b:{s:N0({blank:"water"}),seed:3,line:"curve",txt:"Zeroed with distilled water, which does not cancel it: every reading is about 0.30 higher, because the blue Benedict's in every tube absorbs some light too."}},
- filt:{same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
+ filt:{minHi:1.0,same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
   b:{s:NQ({filt:"600"}),seed:8,line:"curve",txt:"Orange filter, 600 nm: absorbance falls only from about 0.30 to 0.04."}},
  trans:{same:"One set of qualitative Benedict's readings, plotted two ways.",a:{s:N0({}),seed:2,line:"curve",txt:"Absorbance against concentration."},
   b:{s:N0({}),seed:2,line:"curve",Y:"T",txt:"% transmission against concentration: the same data. More light absorbed means less transmitted."}},
@@ -987,8 +961,8 @@ const PAIRS={
   b:{s:N0({tech:"bad"}),seed:6,line:"curve",txt:"Not shaken: the precipitate settled, more in the tubes sampled later. Readings are lower and scattered."}}};
 const pairRun=x=>simRun(x.s,x.seed);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-try]");if(!b)return;cApply(b.dataset.try==="quant"?QSTD:CSTD);setPanel("lab");$("#ptabs [data-p=lab]").focus();});
-function pairCard(x,L){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
-function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
+function pairCard(x,L,minHi){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",minHi,aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
+function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A",P.minHi)}${pairCard(P.b,"B",P.minHi)}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gLine=x.line;gY=x.Y||"A";$$("#gctrls input").forEach(i=>i.checked=(i.name==="gline"?gLine:gY)===i.value);setPanel("lab");});
 /* fresh diagrams */
 const DCENT={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.81,.66,.53,.37,.25,.10][i]})),unk:[{n:"Sample S",A:.42}]};
@@ -1176,7 +1150,7 @@ function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
  const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
- renderNav();installZoom();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
+ renderNav();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
 
 function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -1490,7 +1464,7 @@ window.__rp11.SECTIONS=SECTIONS;
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
- if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}syncZoom();requestAnimationFrame(frame);}
+ if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}requestAnimationFrame(frame);}
 const query = new URLSearchParams(location.search);
 const activity = query.get("activity");
 const section = SECTIONS.findIndex(item => item.id === activity);
@@ -1499,7 +1473,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  $("#investigation").hidden = false;
  const state = ST.investigation ||= {method:"qual", prediction:"", runId:null};
  mountGlucoseInvestigation({
-   state, runs:cRuns, save, readOff, calSVG, installZoom,
+   state, runs:cRuns, save, readOff, calSVG,
    resumePractice: ST.sec != null || Object.keys(ST.txt).length > 0,
    measure(method) {
      const run = simRun(stdFor(method), Math.floor(mr()*1e9));
@@ -1516,7 +1490,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  panel = closeup;
  $("#p-lab").hidden = true;
  $("#p-"+closeup).hidden = false;
- zSync(); zReset(); lReset(); lSync(); lDraw(); installZoom();
+ zSync(); zReset(); lReset(); lSync(); lDraw();
  requestAnimationFrame(frame);
 } else {
  $("#method-work").hidden = false;
