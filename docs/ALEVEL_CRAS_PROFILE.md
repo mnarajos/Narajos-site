@@ -15,7 +15,7 @@ Rules in brief:
 |---|---|---|---|---|---|---|
 | a1 Biological molecules | 242 | 1.4 / 1.3 / 2.0 / 1.5 | 12% | 52% | 45 | none |
 | a2 Cells | 282 | 1.5 / 1.3 / 2.0 / 1.6 | 12% | 44% | 63 | none |
-| a3 Exchange and transport | 359 | 1.6 / 1.3 / 2.0 / 1.7 | 14% | 35% | 69 | none |
+| a3 Exchange and transport | 362 | 1.6 / 1.3 / 2.0 / 1.7 | 15% | 35% | 70 | none |
 | a4 Genetic information, variation, and relationships between organisms | 329 | 1.5 / 1.3 / 2.0 / 1.6 | 10% | 40% | 59 | none |
 | a5 Energy transfers in and between organisms | 297 | 1.6 / 1.3 / 1.9 / 1.6 | 11% | 41% | 57 | none |
 | a6 Organisms respond to changes in their internal and external environments | 358 | 1.5 / 1.2 / 1.9 / 1.6 | 8% | 45% | 69 | none |
