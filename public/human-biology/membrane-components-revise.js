@@ -20,8 +20,8 @@
     {
       title: '1. Follow a signal', type: 'choice',
       prompt: 'A signal binds to a site on the outside of an intact cell and an internal response follows. A different protein carries glucose across the membrane. A change prevents the signal binding, but glucose uptake continues. Which conclusion fits?',
-      options: ['The signal must pass through the lipid core to cause a response.', 'The signal-binding site may have changed while the glucose carrier still works.', 'All transport proteins have stopped working.'], answer: 1,
-      feedback: ['An external signal can bind to an accessible receptor and trigger a response inside without entering the cell.', 'The observations are consistent with a changed receptor binding site and a working, separate carrier. They do not establish that every other membrane function is normal.', 'Glucose uptake continues, so the evidence does not support failure of all transport proteins.'],
+      options: ['The signal passes through the lipid core to cause a response.', 'The signal-binding site may have changed while the glucose carrier still works.', 'Most transport proteins have stopped working.', 'The signal is broken down inside the cell before it can act.'], answer: 1,
+      feedback: ['An external signal can bind to an accessible receptor and trigger a response inside without entering the cell.', 'The observations are consistent with a changed receptor binding site and a working, separate carrier. They do not establish that every other membrane function is normal.', 'Glucose uptake continues, so the evidence does not support failure of transport proteins.', 'The change prevents the signal binding at the surface, so breakdown inside the cell is not the issue.'],
       hint: 'Consider the binding site: does binding at the surface require transport across the membrane?',
       words: [['binding site', 'A region of a molecule where another molecule can attach.']],
       help: 'The second answer fits. A receptor can receive a signal at an accessible outside site and trigger a response; a separate carrier can still move glucose.',
@@ -30,7 +30,7 @@
     },
     {
       title: '2. Interpret cholesterol measurements', type: 'written',
-      prompt: 'Two models of the blood-facing membrane of an endothelial cell use the same relevant ingredients, with cholesterol content varied. They are tested under the same conditions at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
+      prompt: 'Two models of the blood-facing membrane of an endothelial cell differ in cholesterol content and are tested at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
       table: true,
       hint: 'Describe each change first. What could tracer leakage and lateral lipid mobility each tell you?',
       words: [['tracer', 'A detectable substance used to follow movement.'], ['lateral lipid mobility', 'The ability of lipids to move sideways within the plane of the membrane.']],
@@ -43,8 +43,8 @@
     {
       title: '3. Infer membrane sidedness', type: 'choice',
       prompt: 'A large probe cannot cross an intact membrane. It binds a carbohydrate chain on intact cells. After cells are opened, a second probe binds a protein on the inner surface. Which arrangement fits?',
-      options: ['Both sites must face the extracellular fluid.', 'The chain is exposed outside and the second site faces the cytoplasm; the readings alone cannot show whether the second protein spans the bilayer.', 'The outer chain must be buried among the tails.'], answer: 1,
-      feedback: ['The second site became accessible only after the cell boundary was opened. Use that observation to distinguish the two faces.', 'Probe access supports an external carbohydrate chain and a cytoplasmic-facing protein site. It does not show whether the whole protein spans the membrane.', 'A site buried among the tails would not be accessible to the external probe on intact cells.'],
+      options: ['Both sites face the extracellular fluid.', 'The chain is exposed outside and the second site faces the cytoplasm; the readings alone cannot show whether the second protein spans the bilayer.', 'The outer chain is buried among the tails.', 'The second site is on the outside because the probe reached it.'], answer: 1,
+      feedback: ['The second site became accessible only after the cell boundary was opened. Use that observation to distinguish the two faces.', 'Probe access supports an external carbohydrate chain and a cytoplasmic-facing protein site. It does not show whether the whole protein spans the membrane.', 'A site buried among the tails would not be accessible to the external probe on intact cells.', 'The second site became accessible only after the cell boundary was opened, so it is not on the outer face.'],
       hint: 'Which site can the probe reach before the membrane is opened?',
       words: [['probe', 'A detectable molecule used to investigate or identify a particular site.']],
       help: 'The second answer fits: the chain is accessible outside, and the other site is exposed on the inner face. Access to a site alone does not establish whether the protein spans the membrane.',
@@ -54,12 +54,12 @@
     {
       title: '4. Apply the idea to vesicles', type: 'choice',
       prompt: 'A vesicle inside a cell fuses with its surface membrane and releases a protein outside. Which description best explains where the protein travels?',
-      options: ['The protein diffuses directly through the hydrophobic lipid tails.', 'The vesicle lumen opens to the outside as the membranes fuse; the protein need not cross the lipid core.', 'The cell membrane encloses the external protein in a vesicle moving inward.'], answer: 1,
-      feedback: ['Fusion provides a route for the contents without their diffusing through the hydrophobic core.', 'Fusion opens the vesicle lumen to the outside. The protein is released without passing through the lipid core: this is exocytosis.', 'That describes endocytosis. Here the vesicle fuses with the surface and releases its contents outside.'],
+      options: ['The protein diffuses directly through the hydrophobic (water-repelling) lipid tails.', 'The vesicle lumen opens to the outside as the membranes fuse; the protein need not cross the lipid core.', 'The cell membrane encloses the external protein in a vesicle moving inward.', 'The protein is released by diffusing through a channel protein in the membrane.'], answer: 1,
+      feedback: ['Fusion provides a route for the contents without their diffusing through the hydrophobic (water-repelling) core.', 'Fusion opens the vesicle lumen to the outside. The protein is released without passing through the lipid core: this is exocytosis.', 'That describes endocytosis. Here the vesicle fuses with the surface and releases its contents outside.', 'Vesicle fusion needs no channel: the contents are released as the vesicle lumen opens to the outside.'],
       hint: 'Follow the vesicle and its cargo separately. What happens to the lumen?',
       words: [['vesicle', 'A small membrane-bound sac.'], ['lumen', 'The interior space of a sac or tube.']],
       help: 'The second answer fits. In exocytosis the vesicle membrane fuses with the surface, opening the lumen to the outside without the protein crossing the lipid core.',
-      reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic core.',
+      reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic (water-repelling) core.',
       image: '/human-biology/f170-vesicle-traffic.svg', alt: 'Endocytosis encloses outside material in a vesicle; exocytosis fuses a vesicle with the surface and releases material outside.'
     }
   ];

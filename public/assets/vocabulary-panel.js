@@ -25,14 +25,19 @@
     const wide = window.matchMedia("(min-width: 64rem)");
     const layout = element("div", "vocabulary-layout");
     const toolbar = element("div", "vocabulary-toolbar");
-    const openButton = button("vocabulary-control vocabulary-open", "Word help");
+    const openButton = button("vocabulary-control vocabulary-open", "Glossary");
+    openButton.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle;margin-right:.4em"><path d="M12 5v15M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1z"/></svg>');
     const panel = element("dialog", "vocabulary-panel");
     const header = element("div", "vocabulary-panel-header");
-    const heading = element("h2", "", "Word help");
+    const heading = element("h2", "", "Glossary");
     const dismiss = button("vocabulary-control vocabulary-dismiss", "Close");
     const lookup = element("div", "vocabulary-lookup");
     const detail = element("div", "vocabulary-detail");
-    const relatedLookup = button("vocabulary-control vocabulary-lookup-again", "Look up another word");
+    // The Dictionary page is shared by every course; the link opens it on this course's terms.
+    const relatedLookup = element("a", "vocabulary-control vocabulary-lookup-again", "Dictionary");
+    const dictionaryCourse = { "course-ks3": "ks3", "course-gcse": "gcse", "course-alevel": "alevel-biology", "course-human-biology": "aaq" };
+    const courseClass = Object.keys(dictionaryCourse).find(name => document.body.classList.contains(name));
+    relatedLookup.href = "/dictionary/" + (courseClass ? "?course=" + dictionaryCourse[courseClass] : "");
     let lookupEntries = [];
     let restrictedLookup = false;
     let resultKey;
@@ -56,7 +61,7 @@
 
     const searchForm = element("form", "vocabulary-search-form");
     searchForm.setAttribute("role", "search");
-    searchForm.setAttribute("aria-label", "Word help");
+    searchForm.setAttribute("aria-label", "Glossary");
     const searchLabelElement = element("label", "", searchLabel);
     const search = element("input", "vocabulary-search");
     search.type = "search";
@@ -184,7 +189,7 @@
           return listItem;
         }));
       }
-      const status = !query ? (restrictedLookup ? "Word help is limited for this question." : "Search by term or synonym.")
+      const status = !query ? (restrictedLookup ? "Glossary is limited for this question." : "Search by term or synonym.")
         : !matches.length ? (restrictedLookup ? "No matching terms available for this question." : "No reviewed terms found.")
         : matches.length > shown.length ? "Showing " + shown.length + " matches. Keep typing to narrow your search."
         : matches.length + (matches.length === 1 ? " match." : " matches.");
@@ -200,7 +205,7 @@
     }
 
     function showLookup(target) {
-      setMode("lookup", "Word help");
+      setMode("lookup", "Glossary");
       updateResults();
       // Focus the heading on narrow screens so the keyboard opens only when requested.
       open(target, wide.matches ? search : heading);
@@ -213,7 +218,25 @@
       if (entry.example) detail.append(element("p", "vocabulary-example", entry.example));
       if (entry.dictionaryCard) {
         const [id, course] = entry.dictionaryCard;
-        const action = button("vocabulary-control", "Add flashcard");
+        const action = button("vocabulary-control vocabulary-flashcard", "Add to flashcards");
+        const setLabel = text => {
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("width", "18");
+          icon.setAttribute("height", "18");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "1.5");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          icon.setAttribute("aria-hidden", "true");
+          icon.setAttribute("focusable", "false");
+          icon.innerHTML = '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/>';
+          icon.style.flex = "none";
+          icon.style.marginInlineEnd = ".45rem";
+          action.replaceChildren(icon, text);
+        };
+        setLabel("Add to flashcards");
         const status = element("p", "vocabulary-context");
         status.setAttribute("role", "status");
         try {
@@ -222,9 +245,9 @@
           const saved = raw ? JSON.parse(raw) : { version: 1, cards: [] };
           if (saved.version !== 1 || !Array.isArray(saved.cards)) throw new Error("Invalid saved data");
           const existing = saved.cards.some(card => card.id === id && card.course === course);
-          action.textContent = existing ? "Remove flashcard" : "Add flashcard";
+          setLabel(existing ? "Remove from flashcards" : "Add to flashcards");
           action.addEventListener("click", async () => {
-            const shouldAdd = action.textContent === "Add flashcard";
+            const shouldAdd = action.textContent === "Add to flashcards";
             action.disabled = true;
             try {
               const storage = await import("/assets/dictionary-storage.js");
@@ -235,7 +258,7 @@
                 else return false;
               });
               const present = result.cards.some(card => card.id === id && card.course === course);
-              action.textContent = present ? "Remove flashcard" : "Add flashcard";
+              setLabel(present ? "Remove from flashcards" : "Add to flashcards");
               status.textContent = present ? "Flashcard saved on this device." : "Flashcard removed.";
             } catch (_) { status.textContent = "Flashcard could not be saved on this device."; }
             finally { action.disabled = false; }
@@ -243,13 +266,9 @@
           detail.append(action, status);
         } catch (_) { status.textContent = "Flashcards are unavailable on this device."; detail.append(status); }
       }
-      if (excerpt) {
-        const quote = element("blockquote", "vocabulary-excerpt", excerpt);
-        quote.setAttribute("aria-label", "From the passage");
-        detail.append(quote);
-      }
+      // The sentence the pupil tapped is not repeated here; it is still on the page.
       if (entry.catchup) {
-        const link = element("a", "vocabulary-control vocabulary-catchup", "Open catch-up lesson");
+        const link = element("a", "vocabulary-control vocabulary-catchup", "Open lesson");
         link.href = entry.catchup;
         detail.append(link);
       }
@@ -284,7 +303,6 @@
       else showLookup(openButton);
     });
     dismiss.addEventListener("click", () => close());
-    relatedLookup.addEventListener("click", () => showLookup(relatedLookup));
     search.addEventListener("input", updateResults);
     searchForm.addEventListener("submit", event => {
       event.preventDefault();

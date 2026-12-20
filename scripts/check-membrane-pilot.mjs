@@ -207,7 +207,7 @@ try {
     await nav.getByRole("link", { name: "Learn", exact: true }).press("Enter");
     await routes.locator("#rp-activity").waitFor();
     assert.match(new URL(routes.url()).hash, /^#practical-4(?:\?route=learn)?$/);
-    assert(await routes.getByRole("button", { name: "Word help", exact: true }).isVisible(), "existing practical retains its glossary");
+    assert(await routes.getByRole("button", { name: "Glossary", exact: true }).isVisible(), "existing practical retains its glossary");
     await routes.goto(app + "#practical-4?route=challenge");
     await routes.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     assert.match(await routes.locator("main").innerText(), /challenge/i);
@@ -279,7 +279,7 @@ try {
     ]) {
       await words.goto(`${app}#practical-4?route=revise&task=${task}`);
       await pilot.locator(".osm-task h2").waitFor();
-      assert.equal(await words.getByRole("button", { name: "Word help", exact: true }).isVisible(), false);
+      assert.equal(await words.getByRole("button", { name: "Glossary", exact: true }).isVisible(), false);
       assert.equal(await pilot.locator(".osm-hints [data-vocabulary-term]").count(), 0);
       if (protectedTerm) assert.equal(await pilot.locator(`[data-vocabulary-term="${protectedTerm}"]`).count(), 0, `${task} must not expose an answer-bearing definition`);
       await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -288,7 +288,7 @@ try {
       await term.press("Enter");
       const panel = words.locator("dialog.vocabulary-panel[open]");
       await panel.locator(".vocabulary-meaning").waitFor();
-      assert.equal(await panel.getByRole("button", { name: "Look up another word" }).isVisible(), false);
+      assert.equal(await panel.getByRole("link", { name: "Dictionary" }).isVisible(), false);
       if (task === "revise-barriers") assert.doesNotMatch(await panel.innerText(), /tonoplast|cell-surface membrane/i);
       if (task === "revise-evidence") assert.doesNotMatch(await panel.innerText(), /which membrane|tonoplast/i);
       await words.keyboard.press("Escape");

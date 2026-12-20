@@ -97,7 +97,8 @@ function addInlineSupport(model, hints, lessonId) {
       const label = document.createElement("p");
       label.className = "ks3-question-label";
       const position = main.findIndex(([item]) => item === card);
-      label.textContent = position >= 0 ? `Question ${position + 1} of ${total}` : "Extra question";
+      // No count: these questions are spread down the page (docs/course-skin-standard.md).
+      label.textContent = position >= 0 ? "Question" : "Extra question";
       card.prepend(label);
     }
     const hint = document.createElement("details"), summary = document.createElement("summary");
@@ -526,6 +527,14 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
   }
   // Every KS3 lesson keeps its teaching and checks together on one page.
   addWorkedExamples(model, scaffolded);
+  if (lesson.id === "the-body") {
+    // The first explanation and air-sac animation already support question 1.
+    // Follow it with the whole oxygen route before the next application.
+    const first = model.querySelector("#catchup-q1")?.closest("[data-catchup-check]");
+    const worked = [...model.querySelectorAll(".school-worked-example")]
+      .find(section => section.querySelector("h3")?.textContent === "Worked example: Follow oxygen from a breath to a muscle");
+    if (first && worked) first.after(worked);
+  }
   removeRepeatedFigures(model);
   addInlineSupport(model, inlineHints[lesson.id], lesson.id);
   mountKS3LearningRoutes(model, lesson, reviseSteps(lesson.id, scaffolded, item), undefined, () => {});
@@ -587,4 +596,14 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
   }
   addInlineSupport(model, inlineHints[id], id);
   mountKS3LearningRoutes(model, {...lesson, id}, reviseSteps(id, steps, item), undefined, () => {});
+  if (id === "particles") {
+    const panel = host.querySelector("[data-gas-diagram-practice]");
+    const openLinkedPractice = () => {
+      if (location.hash !== "#activity-syringe" && new URLSearchParams(location.search).get("activity") !== "syringe") return;
+      panel.open = true;
+      requestAnimationFrame(() => panel.querySelector("diagram-practice").scrollIntoView({block: "start"}));
+    };
+    openLinkedPractice();
+    window.addEventListener("hashchange", openLinkedPractice);
+  }
 }

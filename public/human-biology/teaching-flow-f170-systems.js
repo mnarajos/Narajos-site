@@ -22,7 +22,7 @@
     ],
     "f170/2.2.1/1": [
       null,
-      {"src": "/human-biology/f170-nephron-overview.svg", "width": 280, "height": 425, "compact": true, "alt": "Blood reaches a glomerulus, where fluid is filtered into the nephron. Some water and ions return from the tubule to blood; remaining fluid and wastes continue as urine. The pathway is simplified.", "caption": "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine; this overview omits secretion and detailed tubule regions."},
+      {"src": "/human-biology/f170-nephron-overview.svg", "width": 280, "height": 425, "compact": true, "alt": "Blood reaches a glomerulus inside the capsule, where fluid is filtered into the nephron. The capsule opens into one continuous tubule that ends in the collecting duct, with its fill fading from pale filtrate to yellow urine. Some water and ions return from the tubule to a blood capillary; remaining fluid and wastes continue as urine. The pathway is simplified.", "caption": "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine. The tube is one continuous passage, and its colour fades from pale filtrate to yellow urine (schematic colour). This overview omits secretion and detailed tubule regions."},
     ],
     "f170/3.2.2/1": [
       {"src": "/human-biology/f170-medulla-control.svg", "width": 280, "height": 350, "compact": true, "alt": "A side-view schematic highlights the medulla in the lower brainstem above the spinal cord. Arrows connect it to heart-rate regulation and the muscles of breathing. The arrows indicate functions, not anatomical nerve routes; other brainstem regions also contribute.", "caption": "Locate the medulla, then follow its contribution to heart-rate regulation and breathing muscles. The pons and other circuits also influence breathing; arrows are functional, not nerve maps."},
@@ -487,7 +487,15 @@
       { type: "input", key: "menopause", review: [1], heading: "Menopause", paragraphs: [lesson.explain[0]], figures: FIGS["f170/3.3.3/0"] },
       { type: "ask", id: "lining", q: lining },
       { type: "set", id: "menopause", heading: "Explain the changes", reteachInput: "menopause", qs: set1 },
-      { type: "input", key: "therapy", review: [2], heading: "Hormone therapy", paragraphs: [lesson.explain[1]], figures: FIGS["f170/3.3.3/1"] },
+      { type: "input", key: "therapy", review: [2], heading: "Hormone therapy", paragraphs: [
+        lesson.explain[1],
+        "The ovaries supply ovarian hormones. If both ovaries are removed before natural menopause, ovarian hormone levels fall abruptly and symptoms can start soon after surgery. Hormone replacement may be considered to relieve symptoms. Removing the uterus while retaining functioning ovaries stops menstrual bleeding because there is no uterine lining to shed, but the ovaries can continue to produce hormones."
+      ], figures: FIGS["f170/3.3.3/1"] },
+      { type: "ask", id: "hormone-source", q: k.choice("hormone-source", "Explain", "After surgery a patient has no uterus, but her ovaries still release oestrogen. Why can menstrual bleeding stop while ovarian hormone production continues?", 2, [
+        ["The ovaries need a uterine lining to produce hormones.", "Functioning ovaries can still release hormones when the uterus is absent."],
+        ["Oestrogen can only be released during menstrual bleeding.", "Oestrogen secretion and bleeding are different processes."],
+        ["The lining that would shed is in the uterus.", ""]
+      ], "Bleeding depends on tissue in the uterus. Ovarian hormone production depends on functioning ovarian tissue. The absence of bleeding alone does not establish that ovarian function has ended.", ["Which organ produces oestrogen? Which tissue would normally shed?"], "Revisit the different effects of surgery on the ovaries and uterus.") },
       { type: "set", id: "therapy", heading: "Weigh up a therapy", reteachInput: "therapy", qs: set2 },
       { type: "input", key: "ageing", review: [3], heading: "The prostate and fertility with age", paragraphs: [lesson.explain[2]], figures: FIGS["f170/3.3.3/2"] },
       { type: "set", id: "ageing", heading: "Ageing in males and in pregnancy", reteachInput: "ageing", qs: set3 },

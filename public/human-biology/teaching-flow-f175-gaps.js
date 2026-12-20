@@ -9,13 +9,17 @@
   if (!kit || !L) return;
   const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const FIGS = {
-    fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of one sperm, the cortical reaction that keeps other sperm out, and a zygote with 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
+    fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of the sperm and oocyte membranes, the cortical reaction that blocks additional sperm, and a zygote usually containing 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
-    contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; an IUD stops fertilisation or implantation; emergency contraception mainly delays ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
+    contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; a copper IUD impairs sperm function; emergency pills delay ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
     causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
-    compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus, gametes meet in an oviduct. IVF: oocytes mixed with sperm in a dish, embryo transferred. ICSI: one sperm injected per oocyte.", "The difference is where the sperm and oocyte meet.")]
+    compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus; gametes may meet in an oviduct. IVF: oocytes mixed with sperm in a dish; a suitable embryo may be transferred to the uterus. ICSI: one sperm injected per oocyte.", "The methods differ in where and how sperm and oocyte are brought together.")]
   };
-  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
+  const PHOTOS = {
+    screening: () => [].concat(window.KeystoneCourseworkPhotos?.ultrasound || []),
+    causes: () => [].concat(window.KeystoneCourseworkPhotos?.sperm || [])
+  };
+  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
   function add(key, items) {
     const lesson = L[key];
@@ -26,8 +30,10 @@
 
   // ------------------------------------------------------------ a1 conception and pregnancy
   add("f175/a1", mc => [
-    input("cycle", "Oestrogen and progesterone in the cycle", [
-      "The growing follicle releases oestrogen, which makes the uterine lining (endometrium) thicken. A surge of LH triggers ovulation. The empty follicle becomes the corpus luteum, which releases progesterone to keep the lining thick. If there is no pregnancy, the corpus luteum breaks down, progesterone falls and the lining is shed in menstruation. Irregular ovulation makes the fertile days harder to predict."
+    input("cycle", "How does the cycle create a fertile window?", [
+      "Day 1 is the first day of menstrual bleeding. In the follicular phase, FSH supports follicle development. Oestrogen from the growing follicle helps rebuild the lining of the uterus after menstruation. A surge of LH triggers ovulation, the release of an oocyte.",
+      "In the luteal phase, the remains of the follicle form the corpus luteum. Its progesterone maintains the uterine lining. If pregnancy does not occur, the corpus luteum breaks down, progesterone and oestrogen fall, and the lining is shed. Menstruation overlaps the start of the next follicular phase.",
+      "The fertile window includes the days leading up to ovulation. Sperm can remain capable of fertilising an oocyte for up to about five days, while the released oocyte normally remains viable for about a day. Calendar dates are estimates because the day of ovulation varies. When ovulation is irregular the window is harder to predict. In a cycle without ovulation there is no released oocyte to fertilise."
     ]),
     ask("x-progesterone", mc("x-progesterone", "Link", "What happens to the uterine lining if the corpus luteum breaks down?", 2,
       "Progesterone falls, so the lining is shed.",
@@ -36,19 +42,27 @@
        ["The lining becomes the placenta.", "The placenta forms only after implantation of an embryo."]],
       "Progesterone from the corpus luteum keeps the lining thick. When it falls, the lining is shed.",
       ["Which hormone does the corpus luteum release?"], "Read the paragraph on the cycle.")),
+    ask("fertile-window", mc("fertile-window", "Apply", "Intercourse takes place three days before ovulation, with no further intercourse that cycle. Why is fertilisation still possible?", 0,
+      "Viable sperm may still be present when the oocyte is released.",
+      [["The oocyte usually remains viable throughout the follicular phase.", "The oocyte is released at ovulation. Its short survival after release does not explain this example."],
+       ["Progesterone keeps the released oocyte alive until menstruation.", "Progesterone supports the uterine lining. It does not preserve the oocyte for the rest of the cycle."],
+       ["Ovulation always occurs three days earlier than the estimated date.", "Timing varies, but an earlier release is unnecessary to explain the overlap."]],
+      "The sperm and oocyte need to be viable at the same time. Sperm survival can bridge the days between intercourse and ovulation.",
+      ["Which gamete is already present before ovulation?"], "Review how long the gametes remain viable.")),
     input("fusion", "Fertilisation and early development", [
-      "When a sperm reaches the oocyte, its acrosome releases enzymes that digest a path through the outer layer (the zona pellucida). After one sperm fuses with the oocyte, a cortical reaction changes the outer layer so further sperm cannot enter. The fertilised cell is a zygote. It divides by mitosis (cleavage) as it travels down the oviduct and becomes a hollow ball of cells, the blastocyst, which implants in the endometrium.",
+      "When a sperm reaches the oocyte, its acrosome releases enzymes that digest a path through the outer layer (the zona pellucida). The sperm and oocyte cell membranes fuse. This triggers the cortical reaction in the oocyte, changing its outer coat and helping to block additional sperm. Each gamete normally contributes 23 chromosomes, giving the zygote 46.",
+      "The zygote divides by mitosis (cleavage) as it travels down the oviduct and becomes a hollow ball of cells, the blastocyst, which can implant in the endometrium.",
       "Until about eight weeks after fertilisation the developing human is called an embryo, and the main organs form. After that it is called a foetus, and it mostly grows and matures."
     ]),
     ask("x-cortical", mc("x-cortical", "Link", "Why does the cortical reaction matter after one sperm fuses with the oocyte?", 0,
-      "It stops more sperm entering, so the zygote has the right chromosome number.",
+      "It blocks an additional sperm from contributing another set of chromosomes.",
       [["It releases enzymes that let the first sperm in.", "That is the acrosome reaction, which happens before fusion."],
        ["It makes the zygote implant immediately.", "Implantation happens days later, as a blastocyst."],
        ["It doubles the chromosomes in the oocyte.", "It prevents extra chromosomes being added by more sperm."]],
-      "If more than one sperm fused, the zygote would have too many chromosomes. The cortical reaction prevents this.",
+      "A second sperm could add another set of chromosomes. Blocking that extra contribution helps maintain the usual number. It cannot correct a chromosome-number error already present in a gamete.",
       ["What would happen if a second sperm entered?"], "Read the paragraph on fertilisation.")),
     input("contraception", "Contraception", [
-      "Barrier methods, such as condoms, stop sperm reaching the oocyte; condoms also reduce the spread of sexually transmitted infections. Hormonal methods, such as the combined pill, mainly stop ovulation by reducing FSH and LH, and thicken cervical mucus. An intrauterine device (IUD) sits in the uterus and prevents fertilisation or implantation. Emergency contraception mainly delays ovulation. Sterilisation, by vasectomy or blocking the oviducts, is intended to be permanent. Natural methods avoid intercourse on the fertile days and are less reliable when cycles are irregular."
+      "Barrier methods, such as condoms, stop sperm reaching the oocyte; condoms also reduce the spread of sexually transmitted infections. Hormonal methods, such as the combined pill, mainly stop ovulation by reducing FSH and LH, and thicken cervical mucus. A copper intrauterine device (IUD) impairs sperm function and mainly prevents fertilisation. Emergency contraceptive pills delay ovulation. A copper IUD can also be used for emergency contraception. Sterilisation, by vasectomy or blocking the oviducts, is intended to be permanent. Natural methods avoid intercourse on the fertile days and are less reliable when cycles are irregular."
     ]),
     ask("x-pill", mc("x-pill", "Link", "How does the combined contraceptive pill mainly prevent pregnancy?", 1,
       "It reduces FSH and LH so ovulation does not happen.",
@@ -73,36 +87,48 @@
       "Screening gives a chance. CVS or amniocentesis can confirm, and the parents decide whether to have them.",
       ["Does screening give a definite answer?"], "Read the paragraph on screening.")),
     input("complications", "Complications in pregnancy", [
-      "An ectopic pregnancy implants outside the uterus, usually in an oviduct, and cannot continue safely. Gestational diabetes develops when placental hormones reduce the response to insulin, so blood glucose rises; it is screened for with a glucose test. Pre-eclampsia is raised blood pressure with protein in the urine after about 20 weeks, so blood pressure and urine are checked at each visit. Twins and other multiple pregnancies are monitored more closely, and babies born before 37 weeks are premature and may need support with breathing, feeding and temperature."
+      "In an ectopic pregnancy the embryo implants outside the uterine cavity, usually in an oviduct. A growing tubal pregnancy can cause serious internal bleeding. Ultrasound and clinical assessment help locate an early pregnancy.",
+      "During pregnancy, placental hormones reduce sensitivity to insulin. Gestational diabetes develops if insulin production cannot compensate sufficiently. Blood glucose testing helps identify it.",
+      "New high blood pressure after 20 weeks can prompt assessment for pre-eclampsia. Protein in the urine is one important finding. Other evidence of effects on maternal organs or the placenta can also support the diagnosis.",
+      "Twins and other multiple pregnancies need closer monitoring. Babies born before 37 completed weeks are premature and may need support with breathing, feeding or temperature."
     ]),
-    ask("x-pe", mc("x-pe", "Link", "Why are a pregnant woman's blood pressure and urine checked at every antenatal visit?", 0,
+    ask("x-pe", mc("x-pe", "Link", "Why are a pregnant woman's blood pressure and urine checked at routine face-to-face antenatal visits?", 0,
       "To look for signs of pre-eclampsia.",
       [["To find the date of conception.", "Dating uses an ultrasound scan, not blood pressure."],
        ["To check for an ectopic pregnancy.", "Ectopic pregnancy is found with a scan and symptoms early in pregnancy."],
        ["To measure the foetus's growth.", "Growth is measured on ultrasound scans."]],
-      "Pre-eclampsia shows as raised blood pressure with protein in the urine, so both are checked routinely.",
-      ["Which condition combines high blood pressure and protein in urine?"], "Read the paragraph on complications."))
+      "A rise in blood pressure and protein in the urine can alert the team to pre-eclampsia. Blood pressure, symptoms, other tests and the baby’s growth are considered together.",
+      ["Which complication can affect both blood pressure and kidney function?"], "Read the paragraph on complications."))
   ]);
 
   // ------------------------------------------------------------ a3 fertility and infertility
   add("f175/a3", mc => [
     input("causes", "Causes and investigations", [
       "Infertility can arise at any step. In males, sperm may be few, poorly moving or abnormally shaped. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
-      "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything."
+      "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything.",
+      "After ovulation, progesterone rises as the corpus luteum develops. Sampling about a week before the expected next period aims to capture that rise. For example, for a regular 35-day cycle this means about day 28. A sample taken on day 21 could miss the rise if ovulation occurs later. One low result, especially in an irregular cycle, cannot establish persistent anovulation.",
+      "Where anovulation is the problem, a fertility medicine may stimulate follicle development and ovulation. This can make an oocyte available for fertilisation. It does not remove a blockage that prevents sperm and oocyte from meeting."
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",
       [["The oviducts must be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
        ["The sperm count is low.", "A woman's progesterone gives no information about sperm."],
        ["She is certainly pregnant.", "Pregnancy keeps progesterone high, not low."]],
-      "After ovulation the corpus luteum releases progesterone. Low progesterone suggests no ovulation in that cycle.",
-      ["What releases progesterone after ovulation?"], "Read the paragraph on investigations."))
+      "A low value can suggest ovulation has not occurred. If the expected period date was wrong, the sample may have missed the rise. Timing and cycle history matter.",
+      ["What releases progesterone after ovulation?"], "Read the paragraph on investigations.")),
+    ask("progesterone-timing", mc("progesterone-timing", "Interpret", "A patient with irregular cycles has low progesterone on day 21. Her next period begins on day 38. Which interpretation is supported?", 1,
+      "The sample may have been taken before the usual progesterone rise.",
+      [["Day 21 is the best sampling day regardless of cycle length.", "The aim is to sample about a week before the next period. Here, day 21 was 17 days before it."],
+       ["The low value shows that the corpus luteum cannot make progesterone.", "A measurement taken before a corpus luteum has formed cannot test how well it will function."],
+       ["The result establishes that future cycles will also lack ovulation.", "One sample cannot predict future cycles or establish that ovulation was absent in this one."]],
+      "Day 21 was 17 days before the period. A later ovulation could give a low day-21 value followed by a progesterone rise. The result alone cannot establish whether ovulation occurred in that cycle.",
+      ["Count back from the next period. When would the sample ideally have been taken?"], "Review how cycle length changes the sampling day."))
   ]);
 
   // ------------------------------------------------------------ a4 assisted reproduction
   add("f175/a4", mc => [
     input("compare", "IUI, IVF and ICSI compared", [
-      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation still happens in an oviduct, so at least one oviduct must be open. In IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. In ICSI, one sperm is injected into each oocyte, which helps when sperm are few or move poorly. In both IVF and ICSI, an embryo is later transferred to the uterus.",
+      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation, if it happens, takes place in an oviduct, so at least one oviduct must be open. In conventional IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. ICSI is a form of IVF in which one sperm is injected into an oocyte, which helps when sperm are few or move poorly. After IVF or ICSI, if a suitable embryo develops, it may be transferred to the uterus.",
       "Success rates need a clear denominator: per cycle started, per egg collection or per embryo transfer give different percentages. Eligibility rules decide who is offered treatment; they are not the same as the chance of success. In the UK the Human Fertilisation and Embryology Authority (HFEA) licenses clinics, and written consent is needed for treatment and for storing gametes or embryos."
     ]),
     ask("x-iui", mc("x-iui", "Apply", "A woman has both oviducts blocked. Why is IUI unlikely to work for her?", 2,

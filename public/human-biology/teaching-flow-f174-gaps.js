@@ -20,9 +20,9 @@
       revision: 1,
       goal: "Explain how too little, too much or the wrong handling of a nutrient can cause a condition.",
       explain: [
-        "A deficiency happens when the body gets too little of a nutrient for a function that needs it. Too little iron means less haemoglobin can be made, so blood carries less oxygen (anaemia). Vitamin D helps the gut absorb calcium; a shortage in children softens growing bones (rickets). Vitamin C is needed to make collagen; a shortage causes scurvy, with bleeding gums and poor wound healing. Too little energy and protein over a long time leads to wasting of muscle and other tissues.",
-        "Some conditions come from how the body handles a food. In lactose intolerance, too little of the enzyme lactase is made, so lactose is not digested; gut bacteria ferment it, causing bloating and diarrhoea. In coeliac disease, the immune system reacts to gluten and damages the villi, so fewer nutrients are absorbed. A food allergy is an immune response to a food protein and can cause anaphylaxis, a rapid, life-threatening reaction treated with adrenaline. An intolerance does not involve this immune response.",
-        "Too much can also harm. A long-term excess of energy intake over use is stored as fat, raising the risk of obesity, type 2 diabetes, fatty liver and coronary heart disease. In phenylketonuria (PKU), an enzyme that converts the amino acid phenylalanine is missing, so phenylalanine builds up and harms the brain unless the diet limits it. Dehydration happens when water lost is greater than water taken in, for example in diarrhoea or hot weather.",
+        "A deficiency happens when the body gets too little of a nutrient for a function that needs it. Too little iron means less haemoglobin can be made, so blood carries less oxygen (anaemia). Vitamin D helps the gut absorb calcium; a shortage in children softens growing bones (rickets). Vitamin C is needed to make collagen; a shortage causes scurvy, with bleeding gums and poor wound healing. During starvation, the body uses stored fat and breaks down muscle protein to supply energy. Muscle mass falls and the person becomes weaker. Kwashiorkor is a form of severe malnutrition in which fluid collects in the tissues (oedema). This swelling can hide loss of muscle mass.",
+        "Some conditions come from how the body handles a food. Lactase normally breaks milk sugar (lactose) into sugars that can be absorbed in the small intestine. With low lactase activity, some lactose remains in the gut. It draws in water, which can cause diarrhoea. Bacteria in the large intestine ferment the remaining lactose and release gas, which can cause bloating. In coeliac disease, the immune system reacts to gluten and damages the villi, so fewer nutrients are absorbed. In a food allergy, the immune system reacts to a food protein. A severe reaction can narrow the airways and cause blood vessels to widen and leak fluid. Blood pressure can fall sharply, reducing blood flow to organs (anaphylactic shock). Anaphylaxis is a medical emergency. An intolerance does not involve this immune response.",
+        "Too much can also harm. A long-term excess of energy intake over use is stored as fat, raising the risk of obesity, type 2 diabetes, fatty liver and coronary heart disease. In phenylketonuria (PKU), the enzyme that normally converts the amino acid phenylalanine to tyrosine has little or no activity, so phenylalanine builds up and harms the brain unless the diet limits it. Dehydration happens when water lost is greater than water taken in, for example in diarrhoea or hot weather.",
         "Nutrition labels help compare foods. Values are usually given per 100 g and per portion. Traffic-light labels show red, amber or green for fat, saturated fat, sugars and salt. Dietary reference values describe how much most people need, and needs change with age, sex, pregnancy and activity."
       ],
       apply: T.written("A child has bowed legs and an X-ray shows soft, poorly mineralised bones. The child rarely goes outside and eats little oily fish or egg. Explain the likely cause.",
@@ -74,12 +74,12 @@
         ["What does vitamin D help the gut do?"], "Read the first paragraph.")
     ];
     const handling = [
-      mc("lactose", "Interpret", "After drinking milk, a person gets bloating and diarrhoea but no rash or breathing difficulty. Which explanation fits best?", 3,
+      mc("lactose", "Interpret", "A test shows low lactase activity in the small intestine. After drinking milk, the person develops bloating and diarrhoea. Which mechanism links the test result to these symptoms?", 3,
         "Lactose intolerance: too little lactase to digest lactose.",
         [["A milk allergy, because an immune reaction always causes bloating.", "An allergy is an immune response and can cause rash or breathing problems."],
          ["Coeliac disease, because milk contains gluten.", "Gluten is in wheat, barley and rye, not milk."],
          ["Scurvy, because milk contains no vitamin C.", "Scurvy is a vitamin C deficiency and does not follow one drink."]],
-        "Undigested lactose is fermented by gut bacteria, causing gas and diarrhoea. No immune reaction is involved.",
+        "Low lactase activity explains why lactose remains in the gut. Water drawn into the gut can cause diarrhoea, while bacterial fermentation produces gas. Symptoms alone would not distinguish an intolerance from an allergy.",
         ["Is the immune system involved?"], "Read the second paragraph."),
       mc("coeliac", "Link", "Why can coeliac disease cause weight loss and anaemia?", 0,
         "Damaged villi absorb fewer nutrients, including iron.",
@@ -106,10 +106,14 @@
 
     k.finish([
       ask("pre", pre, "Check your prior understanding"),
-      input("deficiency", "Deficiency", [lesson.explain[0]], { review: [1], figures: [RECAP.iron] }),
+      input("deficiency", "How does a missing nutrient affect a particular tissue?", [
+        lesson.explain[0],
+        "Vitamin A is needed to make the light-sensitive pigment used by rod cells in the retina. A deficiency can make it difficult to see in dim light even when daytime vision seems normal.",
+        "Folate supports cell division. Very early in pregnancy, the neural tube forms and closes as the nervous system develops. Low folate availability increases the risk that part of the tube will not close fully, which can result in spina bifida. Taking folic acid before conception helps ensure folate is available during this early stage."
+      ], { review: [1], figures: [RECAP.iron] }),
       ask("anaemia", anaemia),
       { type: "set", id: "deficiency", heading: "Link a deficiency to its signs", reteachInput: "deficiency", qs: deficiency },
-      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [fig("f174-coeliac-villi", 340, "Healthy small intestine has tall villi with a large surface. In coeliac disease the villi are flattened, leaving a small surface.", "Schematic, not to scale: flattened villi absorb fewer nutrients.")] }),
+      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [fig("f174-coeliac-villi", 340, "Healthy small intestine has tall villi with a large surface. In coeliac disease the villi are flattened, leaving a small surface.", "Schematic, not to scale: flattened villi absorb fewer nutrients.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
       { type: "set", id: "handling", heading: "Tell the conditions apart", reteachInput: "handling", qs: handling },
       input("excess", "Excess, PKU and dehydration", [lesson.explain[2]], { review: [3], figures: [RECAP.water, RECAP.body] }),
       ask("recap", recap, "Check the lesson"),
@@ -153,15 +157,23 @@
 
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
-      "The small intestine is lined with villi, finger-like folds covered in epithelial cells with microvilli. They give a large surface area, a thin barrier and a good blood supply. Glucose and amino acids enter the blood capillaries. Fatty acids and glycerol enter a lacteal, a lymph vessel in each villus. Assimilation is the use of absorbed molecules by cells, for example to build proteins."
-    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary; fatty acids and glycerol enter the lacteal.", "Simplified: microvilli are not shown.")] }),
-    ask("x-lacteal", mc("x-lacteal", "Link", "Into which vessel are the products of fat digestion mostly absorbed?", 3,
+      "A villus is a projection of the small-intestine lining. Its surface is one cell thick. Microvilli on the exposed surface of the epithelial cells add still more area for absorption. Capillaries carry absorbed glucose and amino acids away in the blood.",
+      "Most dietary fat takes a different route. After digestion, cells in the intestinal lining package much of the absorbed fat into small lipid-rich particles. These enter a lacteal, the lymph vessel inside the villus. Lymph later returns them to the blood.",
+      "Absorption moves nutrients across the intestinal lining into the body. Assimilation happens when cells incorporate or use absorbed nutrients. An amino acid entering the blood has been absorbed. Incorporating it into a new muscle protein is assimilation."
+    ], { figures: [fig("f174-villus-lacteal", 386, "One villus has an outer epithelial lining, a loop of blood capillaries and a central lacteal. Glucose and amino acids enter capillary blood. Particles carrying most dietary fat enter the lacteal.", "Trace the two transport routes. The microvilli are enlarged. Wavy arrows show the route taken by lipid-rich particles.")] }),
+    ask("x-lacteal", mc("x-lacteal", "Link", "Which vessel first carries particles containing most of the fat absorbed after a meal?", 3,
       "The lacteal, a lymph vessel in the villus.",
-      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter capillaries; fats enter the lacteal."],
-       ["The hepatic portal vein directly from the stomach.", "Fat products are absorbed in the small intestine, into lymph."],
-       ["The large intestine, which absorbs most fats.", "The large intestine mainly absorbs water."]],
-      "Fatty acids and glycerol pass into the lacteal and travel in the lymph before reaching the blood.",
+      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter the capillaries. Most absorbed fat travels first in lymph."],
+       ["The hepatic portal vein directly from the stomach.", "The particles leave the lining of the small intestine and first enter lymph."],
+       ["The large intestine, which absorbs most fats.", "The large intestine is an organ. The question asks for a vessel inside a villus."]],
+      "Lipid-rich particles leave intestinal epithelial cells and enter the lacteal. They travel in lymph before reaching the bloodstream.",
       ["Which vessel in a villus carries lymph?"], "Read the paragraph on villi.")),
+    ask("absorb-or-use", window.KeystoneHumanTeaching.written(
+      "After a meal, glucose from the intestine appears in the blood. Later, liver cells incorporate some of that glucose into glycogen. Identify where absorption ends in this example and explain which observation demonstrates assimilation.",
+      ["Link absorption to glucose crossing the intestinal lining and entering the blood.", "Explain that incorporation into glycogen shows the liver cells using absorbed glucose."],
+      "Glucose has been absorbed by the time it has crossed the intestinal lining into the blood. Transport to the liver moves that glucose around the body. Its incorporation into glycogen shows assimilation because the cells have used it to build a storage molecule.",
+      ["Which observation shows transport? Which shows the nutrient becoming part of a different molecule?"]
+    )),
     input("liver", "The liver in metabolism", [
       "The liver stores glucose as glycogen. When blood glucose falls, glucagon from the pancreas makes the liver break glycogen down and release glucose; insulin has the opposite effect. It stores fat-soluble vitamins (A, D, E and K) and iron. Excess amino acids are deaminated: the amino group is removed and turned into ammonia, then into urea, which the kidneys excrete. The liver makes bile, which is stored in the gall bladder and emulsifies fats in the small intestine. It also breaks down alcohol and many drugs.",
       "Hormones help control intake and balance. Ghrelin from the stomach increases hunger; leptin from fat tissue reduces appetite. When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."

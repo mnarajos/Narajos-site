@@ -229,6 +229,20 @@
       "links": []
     },
     {
+      "id": "SCI-1106",
+      "term": "activation energy",
+      "sense": "enzymes",
+      "definition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Enzyme sense. The chemistry entry describes activation energy in terms of collisions between particles.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0016",
       "term": "active site",
       "sense": "General",
@@ -236,7 +250,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -1108,6 +1123,20 @@
       "links": []
     },
     {
+      "id": "SCI-1117",
+      "term": "ATP hydrolase",
+      "sense": "ATP",
+      "definition": "The enzyme that catalyses the hydrolysis of ATP to ADP and inorganic phosphate.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0071",
       "term": "attenuation",
       "sense": "General",
@@ -1320,6 +1349,20 @@
       "links": []
     },
     {
+      "id": "SCI-1110",
+      "term": "Benedict's reagent",
+      "sense": "biochemical tests",
+      "definition": "A blue reagent that is heated with a sample to test for reducing sugars; a green to brick-red precipitate forms if they are present.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0085",
       "term": "benign tumour",
       "sense": "General",
@@ -1509,6 +1552,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1111",
+      "term": "biuret reagent",
+      "sense": "biochemical tests",
+      "definition": "A blue reagent that turns purple when protein is present.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -2188,6 +2245,20 @@
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1099",
+      "term": "cellulose",
+      "sense": "carbohydrates",
+      "definition": "A polysaccharide of β-glucose units that strengthens plant cell walls.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -2872,6 +2943,20 @@
       "term": "competitive inhibitor",
       "sense": "General",
       "definition": "A molecule that competes with the substrate for an enzyme's active site.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1115",
+      "term": "complementary base pairing",
+      "sense": "nucleic acids",
+      "definition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -3753,6 +3838,20 @@
       "links": []
     },
     {
+      "id": "SCI-1109",
+      "term": "denaturation",
+      "sense": "enzymes",
+      "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Not printed in the specification, but used in AQA mark schemes.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0239",
       "term": "denature",
       "sense": "General",
@@ -3794,6 +3893,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1113",
+      "term": "deoxyribose",
+      "sense": "nucleic acids",
+      "definition": "The pentose sugar in a DNA nucleotide.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -4022,6 +4135,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1104",
+      "term": "dipeptide",
+      "sense": "proteins",
+      "definition": "A molecule made of two amino acids joined by a peptide bond.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -4258,6 +4385,20 @@
       "links": []
     },
     {
+      "id": "SCI-1105",
+      "term": "disulfide bridge",
+      "sense": "proteins",
+      "definition": "A strong covalent bond between sulfur atoms in two R groups, helping to hold a protein's tertiary structure.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0269",
       "term": "DNA",
       "sense": "General",
@@ -4277,6 +4418,20 @@
       "term": "DNA ligase",
       "sense": "General",
       "definition": "An enzyme that joins DNA fragments by forming bonds in the sugar-phosphate backbone.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1116",
+      "term": "DNA polymerase",
+      "sense": "nucleic acids",
+      "definition": "The enzyme that joins nucleotides to make a new DNA strand during replication.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -5119,6 +5274,20 @@
       ]
     },
     {
+      "id": "SCI-1107",
+      "term": "enzyme–substrate complex",
+      "sense": "enzymes",
+      "definition": "The structure formed when a substrate binds to the active site of an enzyme.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-1049",
       "term": "epigenetic modification",
       "sense": "General",
@@ -5233,6 +5402,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1101",
+      "term": "ester bond",
+      "sense": "lipids",
+      "definition": "The bond between glycerol and a fatty acid in a triglyceride, formed by condensation.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -6387,7 +6570,8 @@
       "definition": "A storage carbohydrate made from glucose, found especially in liver and muscle cells.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -7302,6 +7486,20 @@
       "links": []
     },
     {
+      "id": "SCI-1108",
+      "term": "induced-fit model",
+      "sense": "enzymes",
+      "definition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0456",
       "term": "inference",
       "sense": "General",
@@ -7692,6 +7890,20 @@
       "links": []
     },
     {
+      "id": "SCI-1100",
+      "term": "isomers",
+      "sense": "carbohydrates",
+      "definition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0481",
       "term": "isotope",
       "sense": "General",
@@ -7850,6 +8062,20 @@
       "links": []
     },
     {
+      "id": "SCI-1096",
+      "term": "lactose",
+      "sense": "carbohydrates",
+      "definition": "A disaccharide made of glucose and galactose.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0491",
       "term": "latent heat",
       "sense": "General",
@@ -7860,6 +8086,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1121",
+      "term": "latent heat of vaporisation",
+      "sense": "water",
+      "definition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "The general entry for latent heat is GCSE.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -8339,6 +8579,20 @@
       "links": []
     },
     {
+      "id": "SCI-1097",
+      "term": "maltose",
+      "sense": "carbohydrates",
+      "definition": "A disaccharide made of two α-glucose molecules.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0523",
       "term": "management",
       "sense": "General",
@@ -8633,6 +8887,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1119",
+      "term": "metabolite",
+      "sense": "water",
+      "definition": "A substance involved in a metabolic reaction; water is a metabolite in condensation and hydrolysis reactions.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -8951,7 +9219,8 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -10680,6 +10949,20 @@
       "links": []
     },
     {
+      "id": "SCI-1112",
+      "term": "phosphodiester bond",
+      "sense": "nucleic acids",
+      "definition": "The covalent bond that joins nucleotides in a polynucleotide, linking the phosphate group of one nucleotide to the sugar of the next.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-1006",
       "term": "phospholipid",
       "sense": "General",
@@ -10698,6 +10981,20 @@
       "term": "phospholipid bilayer",
       "sense": "General",
       "definition": "Two layers of phospholipids with water-facing heads and inward-facing tails.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1118",
+      "term": "phosphorylation",
+      "sense": "ATP",
+      "definition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -11031,7 +11328,8 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -13154,6 +13452,20 @@
       "links": []
     },
     {
+      "id": "SCI-1102",
+      "term": "saturated",
+      "sense": "fatty acids",
+      "definition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Different from saturated organic compounds and saturated solutions: here it describes a fatty acid.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0813",
       "term": "scalar",
       "sense": "General",
@@ -13666,7 +13978,8 @@
       "subject": "Chemistry",
       "courses": [
         "ks3",
-        "alevel-chemistry"
+        "alevel-chemistry",
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -14017,6 +14330,20 @@
       "links": []
     },
     {
+      "id": "SCI-1098",
+      "term": "starch",
+      "sense": "carbohydrates",
+      "definition": "A storage polysaccharide in plants, made of many α-glucose units.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0863",
       "term": "Static",
       "sense": "General",
@@ -14353,6 +14680,7 @@
       "courses": [
         "ks3",
         "gcse",
+        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -14379,6 +14707,20 @@
       "term": "succession",
       "sense": "General",
       "definition": "The gradual change in species composition of a community over time.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1095",
+      "term": "sucrose",
+      "sense": "carbohydrates",
+      "definition": "A disaccharide made of glucose and fructose.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
@@ -14443,6 +14785,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1120",
+      "term": "surface tension",
+      "sense": "water",
+      "definition": "The tendency of a liquid's surface to resist being broken; in water it results from cohesion between water molecules.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },
@@ -15377,6 +15733,20 @@
       "links": []
     },
     {
+      "id": "SCI-1103",
+      "term": "unsaturated",
+      "sense": "fatty acids",
+      "definition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Different sense from the general chemistry entry: here it describes a fatty acid.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
       "id": "SCI-0946",
       "term": "unstable nucleus",
       "sense": "General",
@@ -15387,6 +15757,20 @@
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1114",
+      "term": "uracil",
+      "sense": "nucleic acids",
+      "definition": "The base in RNA that pairs with adenine in place of thymine.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
       "aliases": [],
       "links": []
     },

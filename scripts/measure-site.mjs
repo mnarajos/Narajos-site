@@ -9,7 +9,7 @@ const routes = [
   ["/gcse/", 'input[type="search"]', 'input[type="search"]', null],
   ["/alevel/", 'input[type="search"]', 'input[type="search"]', null],
   ["/human-biology/", ".k-home-unit", ".k-home-unit", "main h1"],
-  ["/teacher/", "#lesson option", "#newset", "#qlist .q"]
+  ["/teacher/", "#qlist .q", 'button:text-is("Do Now")', "#qlist .q"]
 ];
 const device = [
   { label: "desktop", width: 1280, height: 850, cpu: 1, bandwidth: 1000000, latency: 25 },
@@ -49,7 +49,12 @@ try {
           }).observe({ type, buffered: true, ...(type === "event" ? { durationThreshold: 16 } : {}) });
         }
       });
-      await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      try {
+        await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      } catch (error) {
+        if (error.name === "TimeoutError") error.performanceNavigationTimeout = true;
+        throw error;
+      }
       await page.locator(ready).first().waitFor({ state: ready === "#lesson option" ? "attached" : "visible", timeout: 15000 });
       const readyMs = await page.evaluate(() => performance.now());
       await page.waitForTimeout(650);
@@ -99,16 +104,29 @@ try {
     }
   }
 
+  async function sample(label, site, profile, route, fallbackFonts = false) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        return { ...await measure(site, profile, route, fallbackFonts), navigationAttempts: attempt };
+      } catch (error) {
+        // measure closes its context in finally. Retry only initial navigation,
+        // in a new cold context; readiness, interaction and second failures still fail.
+        if (!error.performanceNavigationTimeout || attempt === 2) throw error;
+        console.warn("Performance navigation timeout " + JSON.stringify({ label, path: route[0], profile: profile.label, attempt, timeoutMs: 30000, retry: "fresh context" }));
+      }
+    }
+  }
+
   for (const [label, directory] of [...(previous ? [["before", previous]] : []), ["candidate", "public"]]) {
     const site = await servePublic({ directory, compress: true });
     servers.push(site.server);
     for (const profile of device) {
       for (const route of routes) {
-        console.log("Performance sample " + JSON.stringify({ label, ...await measure(site, profile, route) }));
+        console.log("Performance sample " + JSON.stringify({ label, ...await sample(label, site, profile, route) }));
       }
     }
     if (label === "candidate") {
-      console.log("Performance sample " + JSON.stringify({ label, ...await measure(site, device[1], routes[0], true) }));
+      console.log("Performance sample " + JSON.stringify({ label, ...await sample(label, site, device[1], routes[0], true) }));
     }
   }
 } finally {

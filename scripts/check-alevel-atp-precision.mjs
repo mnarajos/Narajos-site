@@ -15,7 +15,7 @@ function questions(start, end) {
 // Positions and zero-based keys preserve the existing banks and lesson progress.
 const atp = questions('atp', 'water'), contexts = questions('ctx1', 'pass1');
 const essay = questions('efix2', 'erel');
-assert.equal(atp.length, 13);
+assert.equal(atp.length, 16);
 assert.equal(contexts.length, 14);
 assert.equal(essay.length, 7);
 const phosphorylation = atp[6], swab = atp[12], comparison = contexts[11];
@@ -30,9 +30,9 @@ assert.equal(swab.a, 0); assert.equal(swab.staticActions, true); assert.match(sw
 assert.match(swab.fb[1], /reading does not identify the source of the ATP/i);
 assert.match(swab.why, /microbes or food residues.*swab recovery.*does not establish a bacterial count/i);
 assert.match(swab.fb[3], /does not count viable bacteria/i);
-assert.equal(comparison.a, 0); assert.equal(comparison.staticActions, true); assert.match(comparison.opts[0], /food as well as microbes.*swab recovery/i);
+assert.equal(comparison.a, 0); assert.equal(comparison.staticActions, true); assert.match(comparison.opts[0], /food as well as microbes/i);
 assert.match(comparison.why, /ATP detected, not bacterial identity or count.*microbiological testing/i);
-assert.match(comparison.fb[3], /microbes and food residues/i);
+assert.match(comparison.fb[3], /swab recovery differs/i);
 assert.match(synthase.q, /ATP synthase pumps protons to make ATP/); assert.equal(synthase.a, 0); assert.equal(synthase.a2, 0);
 assert.match(synthase.q, /during oxidative phosphorylation/i);
 assert.match(synthase.opts[0], /when ATP is made.*protons flow down their gradient/i);
@@ -111,7 +111,7 @@ try {
       }, prior);
       for (const [topic, item, wrongIndex, wrongPattern, name] of [
         ['a1-atp', swab, 3, /does not count viable bacteria/i, 'swab'],
-        ['a1-ctx1', comparison, 3, /microbes and food residues may both contain ATP/i, 'comparison'],
+        ['a1-ctx1', comparison, 3, /swab recovery differs between surfaces/i, 'comparison'],
         ['a1-atp', phosphorylation, 2, /phosphorylation adds a phosphate group.*ATP formation/i, 'phosphorylation']
       ]) {
         await seek(page, topic, item.q);

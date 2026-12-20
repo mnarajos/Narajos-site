@@ -325,21 +325,47 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f170/3.3.3.pregnancy":{area:"a3",section:"3.3.3",title:"How can later pregnancy affect different people?",practice:"3.3.3",lines:["Compare biological changes with individual circumstances."]},
+ "f171/5.2.method": {area:"a5",section:"5.2",title:"Choosing a feasible research method",practice:"a5",lines:["Match the evidence collected to the question and the resources available."]},
+ "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
+ "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
+ "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
+ "f173/2.2.1":{area:"a2",section:"2.2.1",title:"What can a cell sample or a tissue section show?",practice:"a2",lines:["Compare cell features with the arrangement of a tissue."]},
+ "f173/1.3":{area:"a1",section:"1.3",title:"Which reference values fit this result?",practice:"a1",lines:["Choose a suitable population and compare results collected under similar conditions."]},
+ "f173/1.1.2":{area:"a1",section:"1.1.2",title:"Why can one patient need several laboratory disciplines?",practice:"a1",lines:["Combine a measured result and a second source of evidence."]},
+ "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
+ "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
+ "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
+ "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
+ "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
+ "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
- "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
-  "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
- ]},
+ "f170/3.1.2.monitoring":{area:"a3",section:"3.1.2",title:"What can a glucose monitor tell us?",practice:"3.1.2",lines:["Compare sample sites, timing and evidence of accuracy."]},
+ "f170/2.1.3.arteries":{area:"a2",section:"2.1.3",title:"How do narrowing and widening affect an artery?",practice:"2.1.3",lines:["Compare a plaque with a local bulge and follow the artery to the tissue it supplies."]},
+ "f170/2.1.3.defects":{area:"a2",section:"2.1.3",title:"How does a heart defect change the route of blood?",practice:"2.1.3",lines:["Use the connected chambers and their pressure difference to explain abnormal blood flow."]},
+ "f170/2.1.3.sections":{area:"a2",section:"2.1.3",title:"What can heart and lung sections tell us?",practice:"2.1.3",lines:["Compare visible tissue changes and infer their possible functional effects."]},
+ "f173/2.1.mounts":{area:"a2",section:"2.1",title:"Which mount suits the observation?",practice:"a2",lines:["Choose a specimen mount and separate observation errors from handling hazards."]},
+ "f174/1.2.processing":{area:"a1",section:"1.2",title:"How can preparation change the nutrients in a portion?",practice:"a1",lines:["Compare peeling, cooking and storage using the portion eaten."]},
+ "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
+ "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
+ "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
  ]},
+ "f170/3.1.2.water":{area:"a3",section:"3.1.2",title:"What can blood measurements tell us about water balance?",practice:"3.1.2",lines:["Compare the effects of water loss on plasma concentration and arterial pressure."]},
  "f171/1.2.1.pkd":{area:"a1",title:"Polycystic kidney disease and filtration",practice:"1.2.1",lines:[
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
   "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
  ]},
+ "f170/3.2.1.trace":{area:"a3",section:"3.2.1",title:"How do you read a nerve impulse trace?",practice:"3.2.1",lines:["Follow the voltage at one point on an axon over time."]},
+ "f174/1.1":{area:"a1",section:"1.1",title:"How do you draw glucose and an amino acid?",practice:"a1",lines:["Draw the units that form starch and proteins."]},
  "f171/1.2.1.hodgkin":{area:"a1",title:"Hodgkin lymphoma and lymph nodes",practice:"f171-hodgkin-mechanism-transfer",lines:[
   "Hodgkin lymphoma is a cancer of lymphatic tissue. Affected nodes may enlarge as tumour tissue and surrounding inflammatory cells accumulate.",
   "The effects depend on the sites involved. A swollen node or a report of night sweats alone cannot establish the diagnosis."
@@ -347,7 +373,7 @@ const focusedLessons={
 };
 function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
- const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
+ const area=key==="f173/2.1.calibration"?"a2":/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
   focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
@@ -449,8 +475,7 @@ function relatedLinks(unit,id,origin,practice,label,back){
   '<a href="#challenge/f170/'+activity.id+'?from=catchup/f170/2.1.4">'+esc(activity.title)+'</a>').join(""):"";
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
- if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>'+
-  '<a href="#catchup/f170/2.1.4.graft">Trace a transplanted kidney’s connections</a>';
+ if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -472,9 +497,9 @@ function showHome(render){
  h+='</div><p class="k-small-note">Guided lessons and short recaps cover selected content. NEA units use general examples for independent learning.</p></div>';
  render(h);
 }
-function focusedLessonLinks(unit,area){
+function focusedLessonLinks(unit,area,includeHeading=true){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+ return (includeHeading&&links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
   esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
@@ -491,8 +516,11 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f175"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
@@ -504,14 +532,20 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f172"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f172"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.2.1">Reading a child’s growth chart</a><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
    if(unit==="f174"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
    }
+   if(unit==="f175"&&a.code==="a4") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f175"&&a.code==="a2"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a></div>';
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a><a class="button secondary" href="#catchup/f175/2.4">Interpreting signs of pre-eclampsia</a></div>';
    }
    if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
@@ -531,7 +565,7 @@ const specTitles={
 const contextTitles={
  "f170/1.1.1.surfaces":"Cell surfaces","f170/1.1.1.signals":"Rod cells","f170/1.1.1.muscle":"Muscle cells","f170/1.1.2.counting":"Counting cells",
  "f170/1.1.3.evidence":"Organelle evidence","f170/1.1.4.surface":"Membrane components","f170/1.1.5.meiosis":"Chromosomes in meiosis",
- "f170/2.1.3.cirrhosis":"Cirrhosis","f170/2.1.4.graft":"Kidney transplant",
+ "f170/2.1.3.cirrhosis":"Cirrhosis",
  "f171/1.2.1.hiatus":"Reflux","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
  "f171/1.2.1.movement":"Motor neurone disease and Parkinson’s","f171/1.2.1.aorta":"Aortic aneurysm and hypertension","f171/1.2.1.airways":"Asthma and COPD",
  "f171/1.2.1.digestive":"Crohn’s disease and hiatus hernia","f171/1.2.1.renal":"Nephritis and polycystic kidney disease","f171/1.2.1.oxygen":"Cystic fibrosis and anaemia",
@@ -587,35 +621,116 @@ document.addEventListener("click",function(e){
  const b=e.target.closest&&e.target.closest("[data-hb-done]");if(!b)return;
  const [unit,id]=b.getAttribute("data-hb-done").split("|"),on=b.getAttribute("aria-pressed")!=="true";
  if(!setDone(unit,id,on)){b.nextElementSibling&&(b.nextElementSibling.textContent="Could not save on this device.");return;}
- b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=doneLabel(on);
+ document.querySelectorAll('[data-hb-done="'+b.getAttribute("data-hb-done")+'"]').forEach(x=>{x.setAttribute("aria-pressed",on?"true":"false");x.innerHTML=doneLabel(on);});
  const st=b.nextElementSibling;if(st)st.textContent=on?"Marked as done on this device.":"";
 });
 function doneLabel(on){return on?'<span aria-hidden="true">✓</span> Done':'Mark lesson as done';}
-function areaRows(unit,a){
+/* Lesson hub (docs/learning-and-ui-standards.md): one box per lesson. The whole box opens Learn, one Revise button
+   sits inside it, and icons under the title show what else the lesson has. The drawings match the A-level set. */
+const HUB_ICONS={
+ skill:["Maths skill",'<rect x="6" y="3.5" width="12" height="17" rx="2" fill="var(--hub-paper)"/><rect x="8.5" y="6" width="7" height="3.5" rx=".8" fill="#7fc59a"/><path d="M9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01" stroke-width="2.2"/>'],
+ simulation:["Simulation",'<rect x="3.5" y="5" width="17" height="14" rx="2" fill="var(--hub-paper)"/><path d="M7 10h10M7 14.5h10"/><circle cx="10" cy="10" r="1.9" fill="#3b82c4"/><circle cx="14.500" cy="14.500" r="1.9" fill="#3b82c4"/>'],
+ challenge:["Challenge",'<path d="M12 3.6l2.5 5.2 5.700.8-4.100 4 1 5.700L12 16.600 6.900 19.300l1-5.700-4.100-4 5.700-.8z" fill="#e8823f"/>'],
+ revise:["Revise",'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'],
+ practical:["Required practical",'<path d="M9.200 3h5.600M10 3v5.800L5.200 18.300A1.800 1.800 0 0 0 6.800 21h10.400a1.800 1.800 0 0 0 1.600-2.700L14 8.800V3z" fill="var(--hub-paper)"/><path d="M7.900 14.500h8.200l1.900 3.700a.9.9 0 0 1-.8 1.300H6.800a.9.9 0 0 1-.8-1.300z" fill="#2fa7a0" stroke="none"/>'],
+ practice:["Independent Practice",'<path d="M3.500 21h9"/><path d="M19.600 3.600a2 2 0 0 1 1.900 3.300L10 19.500l-4.600 1.400 1.200-4.700z" fill="#8a63d2"/><path d="M16.200 6.200l3 3"/>'],
+ exam:["Exam skill",'<rect x="5" y="4.500" width="14" height="16" rx="2" fill="var(--hub-paper)"/><rect x="9" y="2.800" width="6" height="3.400" rx="1.200" fill="#e0a526"/><path d="M8.500 13.200l2.400 2.400 4.600-5.200" stroke="#2f9e5b" stroke-width="2.200"/>'],
+ video:["Video",'<rect x="2.500" y="4.500" width="19" height="15" rx="3" fill="var(--hub-paper)"/><path d="M10 8.800l5.200 3.200-5.200 3.200z" fill="#d94f4f"/>'],
+ cards:["Flashcards",'<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>']
+};
+function hubIcon(kind){return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+HUB_ICONS[kind][1]+'</svg>';}
+function hubFinePointer(){return !!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);}
+/* What else a lesson has, always in this order: video, Independent Practice, required practical, simulation, maths skills, exam skill, Challenge last; Revise is the button at the far right. */
+function lessonExtras(unit,id){
+ const out=[],library=window.KeystoneHumanSkills;
+ /* A required practical shows only when the lesson has one: set practical:{href,name} on the lesson. None exist for Human Biology yet. */
+ const lesson=lessonFor(unit,id)||{},prac=lesson.practical;
+ /* Same rule for the other A-level kinds: each shows only when the lesson sets it. video:{href,name}, practice:{href,name}, exam:{href,name}. None exist for Human Biology yet. */
+ if(lesson.video?.href)out.push({kind:"video",label:"Video: "+(lesson.video.name||"this lesson"),text:"Video",href:lesson.video.href,newTab:true});
+ if(lesson.practice&&lesson.practice.href)out.push({kind:"practice",label:"Independent Practice: "+(lesson.practice.name||"this lesson"),text:"Independent Practice",href:lesson.practice.href});
+ if(prac?.href)out.push({kind:"practical",label:"Required practical: "+(prac.name||"this lesson"),text:"Required practical",href:prac.href});
+ if(lesson.exam?.href)out.push({kind:"exam",label:"Exam skill: "+(lesson.exam.name||"this lesson"),text:"Exam skill",href:lesson.exam.href});
+ if((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2"))out.push({kind:"simulation",label:"Simulation: bacteria and antibiotics",text:"Simulation",href:"/human-biology/bacteria-antibiotics/",newTab:true});
+ (lessonFor(unit,id)?.skills||[]).map(k=>library?.get(k)).filter(Boolean).forEach(skill=>out.push({kind:"skill",label:"Maths skill: "+skill.name,text:skill.name,href:"#skills/"+skill.unit+"/"+skill.id}));
+ const t=lessonRouteTargets(unit,id);
+ if(t.challenge)out.push({kind:"challenge",label:"Challenge",text:"Challenge",href:"#"+t.challenge,tab:true});
+ return {extras:out,targets:t};
+}
+function hubRowIcon(x,title,links){
+ const attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
+ return links?'<a'+attrs+' href="'+esc(x.href)+'"'+(x.newTab?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(x.label+": "+title)+(x.newTab?" (opens in a new tab)":"")+'">'+hubIcon(x.kind)+'</a>':
+  '<span'+attrs+'>'+hubIcon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
+}
+/* Section headings as printed in the OCR specification (Cambridge Advanced National in Human Biology, version 4, May 2025). */
+const SECTION_TITLES={
+ f170:{"1.1":"Key features of the cell and methods to observe them","1.2":"Tissue structure and function","2.1":"Human physiology","2.2":"Systems in the human body",
+  "3.1":"Key concepts of endocrinology","3.2":"Key concepts of neurobiology","3.3":"Key concepts of reproduction","4.1":"Key features of microbes","4.2":"Beneficial microbes"},
+ f171:{"1.1":"Definitions of health and disease","1.2":"The nature of physiological disorders/diseases","1.3":"The nature of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies",
+  "3.1":"The immune system","3.2":"Immune dysfunction and clinical immunology","4.1":"Diagnostic techniques","4.2":"Monitoring techniques"}
+};
+function areaRows(unit,a,compact=false){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
- const hasSpec=!!specTitles[unit];let n=0,current="",upNext="";
- // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
- return '<ul class="hb-lesson-rows">'+items.map(item=>{
-  let label=item.num,title=item.title,sub=item.sub;
-  let head="";
+ const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
+ const close=()=>{if(open){out+='</ul>';open=false;}};
+ items.forEach(item=>{
+  let label=item.num,title=item.title,sub=item.sub,head="";
   if(hasSpec){
    const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
    const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
-   if(r.main){n=0;current=section;}
+   if(r.main)current=section;
    else{
-    // An In context lesson whose specification section has no main lesson gets that section as an unlinked heading.
-    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;n=0;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
-    label="In context ("+(++n)+")";
+    // An applied lesson whose specification section has no main lesson gets that section as an unlinked heading.
+    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;head='<p class="hub-subhead"><span class="num">'+esc(section)+'</span> <strong>'+esc(mainSpecTitle(unit,section))+'</strong></p>';}
+    label="Applied:";
+   }
+   // Lessons sit under headings that follow the specification's own numbering (1.1, 1.2, …).
+   const part=(/^\d+\.\d+/.exec(item.id)||[""])[0];
+   if(part&&part!==group){
+    close();group=part;
+    // A section that is one lesson (its number is the lesson's number) needs no heading: the box carries the title.
+    const name=SECTION_TITLES[unit]?.[part];
+    if(item.id!==part)out+='<h3 class="hub-group" id="hub-group-'+esc(unit+"-"+part.replace(".","-"))+'">'+esc(part)+(name?' '+esc(name):'')+'</h3>';
    }
   }
+  // The unlinked heading for a group of applied lessons sits between lists, so it does not take a box's height.
+  if(head){close();out+=head;}
+  if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
-  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
-   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong>'+
-   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+
-   '<span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
- }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
+  const more=lessonExtras(unit,item.id);
+  if(compact){
+   const prefix=sub?'Lesson':label;
+   const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
+   out+='<li class="hb-topic-row'+(sub?' hb-topic-related':'')+'"><a class="hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'"><span>'+
+    (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
+    (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
+    more.extras.map(x=>hubRowIcon(x,title,true)).join('')+
+    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
+   return;
+  }
+  out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
+   '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
+   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
+   (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
+   '<p class="hub-row-icons">'+more.extras.map(x=>hubRowIcon(x,title,links)).join("")+'</p></li>';
+ });
+ close();
+ return out;
 }
+/* On a lesson page, one line under the tabs links what else the lesson has: icon, then the fewest words. */
+function lessonMoreLine(unit,id){
+ const list=lessonExtras(unit,id).extras.filter(x=>!x.tab);
+ if(!list.length)return "";
+ return '<nav class="hub-more" aria-label="More for this lesson"><span class="hub-more-label">More:</span><span class="hub-more-clip"><span class="hub-more-list">'+
+  list.map(x=>'<span class="hub-more-item"><a href="'+esc(x.href)+'" data-tip="'+esc(HUB_ICONS[x.kind][0])+'"'+(x.newTab?' target="_blank" rel="noopener"':'')+'>'+hubIcon(x.kind)+
+   (x.kind==="skill"?'<span class="sr-only">Maths skill: </span>':'')+esc(x.text)+(x.newTab?'<span class="sr-only"> (opens in a new tab)</span>':'')+'</a></span>').join("")+'</span></span></nav>';
+}
+/* A click on the empty part of a lesson box opens the lesson, like its title. */
+document.addEventListener("click",function(e){
+ const row=e.target.closest&&e.target.closest(".hub-row");if(!row||e.target.closest("a,button"))return;
+ const title=row.querySelector(".hub-row-title");if(title)title.click();
+});
 function lessonNextSteps(unit,id,resuming){
  const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
  const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
@@ -633,6 +748,10 @@ function withNextSteps(render,unit,id){
  return function(html){
   if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
    // While a question set is unfinished, the page already has one Resume link; do not add a second route back.
+   // A done toggle also sits under the route tabs at the top, for pupils who already know the lesson.
+   const top='<div class="hb-done-top"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span></div>';
+   const navAt=html.indexOf('aria-label="Learning routes"');
+   if(navAt>-1){const end=html.indexOf('</nav>',navAt);if(end>-1)html=html.slice(0,end+6)+lessonMoreLine(unit,id)+top+html.slice(end+6);}
    const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
    if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
   }
@@ -664,7 +783,7 @@ const nutritionRecap = function(file, alt, caption, height) { return {
 const recapFigureMap = {
  "f171/3.2.1/2": [["f171/3.2.1", "modelDiagrams", 0]],
  "f171/3.2.1/3": [["f171/3.2.1", "modelDiagrams", 1]],
- "f170/2.2.1/1": [["f174/a3", "teachingDiagram"], nutritionRecap("f170-nephron-overview", "Blood reaches a glomerulus, where fluid is filtered into the nephron. Some water and ions return from the tubule to blood; remaining fluid and wastes continue as urine. The pathway is simplified.", "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine; this overview omits secretion and detailed tubule regions.", 425)],
+ "f170/2.2.1/1": [["f174/a3", "teachingDiagram"], nutritionRecap("f170-nephron-overview", "Blood reaches a glomerulus inside the capsule, where fluid is filtered into the nephron. The capsule opens into one continuous tubule that ends in the collecting duct, with its fill fading from pale filtrate to yellow urine. Some water and ions return from the tubule to a blood capillary; remaining fluid and wastes continue as urine. The pathway is simplified.", "Follow filtration into the tubule, then reabsorption of some water and ions back to blood. Remaining fluid and wastes form urine. The tube is one continuous passage, and its colour fades from pale filtrate to yellow urine (schematic colour). This overview omits secretion and detailed tubule regions.", 425)],
  "f170/3.2.1/2": [nutritionRecap("f170-autonomic-cns-pns", "The brain and spinal cord regulate autonomic pathways. A schematic signal leaves the central nervous system, passes through an autonomic ganglion in the peripheral nervous system and can influence effectors such as cardiac muscle, smooth muscle or glands. The illustration simplifies many distinct circuits.", "Follow a simplified autonomic motor pathway from the CNS through a peripheral ganglion. Different pathways can influence cardiac muscle, smooth muscle or glands; feedback and circuit differences are omitted.", 390)],
  "f170/4.1.1/2": [nutritionRecap("f170-mesosome-artefact", "A conceptual bacterial membrane is shown before and after a possible alteration during chemical fixation. A membrane infolding is a possible preparation artefact; the drawing is not an actual observation and not every preparation causes it.", "Compare the membrane outlines: chemical fixation can create an infolding that was historically called a mesosome. This is a schematic possibility, not proof that all infoldings or preparations are artefacts.", 365)],
  "f175/2.1/1": [["f175/2.1", "explainDiagrams", 1]],
@@ -916,7 +1035,7 @@ function lessonRoutes(origin,revision,mode,revisionTitle,resume){
   const learnReturn=label==="Learn"&&mode!=="learn";
   const name=label==="Revise"&&revisionTitle&&!current?' aria-label="Revise: '+esc(revisionTitle)+'"':"";
   if(sameQuestionSet(href,resume))href=origin+"?route="+label.toLowerCase();
-  return '<a href="#'+esc(href)+'"'+(current?' aria-current="page"':"")+(learnReturn?' data-reteach-to="'+esc(origin)+'"':"")+name+'>'+label+
+  return '<a href="#'+esc(href)+'" data-route-icon="'+label.toLowerCase()+'"'+(current?' aria-current="page"':"")+(learnReturn?' data-reteach-to="'+esc(origin)+'"':"")+name+'>'+label+
    (missing?'<small>In development</small>':"")+'</a>';
  }).join("")+'</nav>';
 }
@@ -1077,7 +1196,10 @@ function reteachFor(q,answer){
  const foundationReview={
   "f170-gamete-contributions":[0,"Compare what the sperm and oocyte contribute"],
   "f170-blood-cell-evidence":[0,"Revisit blood-cell structures and functions"],
-  "f170-tubule-liver-evidence":[1,"Revisit the steps in reabsorption"],
+  "f170-tubule-microvilli-id":[1,"Revisit microvilli and reabsorption"],
+  "f170-tubule-liver-evidence":[1,"Revisit mitochondria and active transport"],
+  "f170-hepatocyte-rer-id":[1,"Revisit rough endoplasmic reticulum in liver cells"],
+  "f170-hepatocyte-rer-function":[1,"Revisit rough endoplasmic reticulum in liver cells"],
   "f170-ribosome-fractions":[0,"Revisit ribosome type and location"],
   "f170-nucleolus-export":[0,"Revisit assembly in the nucleolus and export"],
   "f170-lysosome-evidence":[2,"Revisit delivery and the conditions for digestion"],
