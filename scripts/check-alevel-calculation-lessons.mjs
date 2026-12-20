@@ -39,7 +39,7 @@ try {
           assert.doesNotMatch(wrong, /^\s*(Correct|✓)/, `${family} step ${i}: typical slip is not accepted`);
           assert.ok(wrong.length > 20, `${family} step ${i}: the slip gets feedback`);
         }
-        if (c.kind === 'choice') await box.locator('input[type=radio]').nth(c.answer).check();
+        if (c.kind === 'choice') await box.locator(`input[type="radio"][value="${c.answer}"]`).check();
         else await box.locator('input[name=number]').fill(String(c.answer));
         await box.getByRole('button', { name: /^(Check|Try again)$/ }).click();
         const status = await box.locator('[role=status]').innerText();

@@ -595,7 +595,7 @@ function skillRoute(r){
 function isQuickCheck(q){return !!(session&&session.quickCheckIds&&q&&session.quickCheckIds[q.id]);}
 function formChoice(q,answer){
  var selected=answer&&Array.isArray(answer.selected)?answer.selected:[];
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  return '<div class="k-options" role="group" aria-label="Answer choices">'+answer.optionOrder.map(function(i,pos){var o=q.options[i];
   var checked=selected.indexOf(i)!==-1;
   return '<label class="k-option'+(checked?" selected":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span></label>';
@@ -603,7 +603,7 @@ function formChoice(q,answer){
 }
 function bestForm(q,answer){
  answer=answer||{};
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
  var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';

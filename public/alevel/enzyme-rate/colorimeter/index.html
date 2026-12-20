@@ -274,6 +274,7 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
 .colctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
 @media(prefers-color-scheme:dark){.colbody{fill:#2b3238}.cuv{fill:#2a2f35}}
 </style>
+<script src="/assets/option-order.js"></script>
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -411,7 +412,7 @@ const STEPS=[
   why:"Here each initial rate is measured at the start, with the same modelled starting milk concentration. A fair real comparison also controls relevant conditions and the measurement method."}];
 
 /* ---------- rendering ---------- */
-function opts(st){const o=ST.ans[st.id];return st.opts.map((op,i)=>`<label class="opt${o!=null&&o==i?" sel":""}"><input type="radio" name="${st.id}" value="${i}"${o!=null&&o==i?" checked":""}${ST.done[st.id]?" disabled":""}> <span>${op[0]}</span></label>`).join("");}
+function opts(st){const o=ST.ans[st.id];return NarajosOptionOrder.stable(st.opts.map(o=>o[0]),st.id).map(i=>{const op=st.opts[i];return `<label class="opt${o!=null&&o==i?" sel":""}"><input type="radio" name="${st.id}" value="${i}"${o!=null&&o==i?" checked":""}${ST.done[st.id]?" disabled":""}> <span>${op[0]}</span></label>`;}).join("");}
 function fbHTML(st){const f=ST.fb&&ST.fb[st.id];if(!f)return"";return`<div class="fb ${f.ok?"good":"bad"}" role="status"><h3>${f.ok?(window.KeystoneFeedback?.markup("correct",{key:st.id})||"Correct!"):"Not yet"}</h3><p>${f.msg}</p></div>`;}
 function stepHTML(i){const st=STEPS[i],done=ST.done[st.id];let h=`<div class="task cur"><h3>${st.title}</h3>`;
  if(st.lead)h+=`<p>${st.lead}</p>`;

@@ -644,6 +644,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
+<script src="/assets/option-order.js"></script>
 </head>
 <body class="course-alevel" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -5541,12 +5542,10 @@ function rich(s){return sup(String(s));}
 function plain(s){return String(s).replace(/<[^>]+>/g,"").replace(/_/g,"").replace(/\^(-?\d+)/g," to the power $1");}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function plainTxt(o){return String(o).replace(/<[^>]+>/g,"").replace(/\*\*|__|\^|_/g,"").trim();}
-var NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,first:1,second:2,third:3,fourth:4,fifth:5,final:99,last:99};
-function numOf(o){var p=plainTxt(o).replace(/^the\s+/i,""),w=p.toLowerCase().match(/^[a-z]+/);if(w&&NUMW[w[0]]!==undefined&&/^[A-Za-z]+$/.test(p.split(/\s/)[0]))return NUMW[w[0]];var m=p.replace(/−/g,"-").replace(/,(?=\d{3})/g,"").match(/^[-]?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;}
 var KEEPSETS=[["Answer A","Answer B","They would score the same"],["Include","Revise","Exclude"]];
-var NEUTRAL=/^(they (would )?(are |score |move |have )?(the same|equally)|they would score the same|it (stays|is) (the same|unchanged|not affected)|it does not change|it has no effect|both|neither|no net|no change|nothing changes|none change|it depends|all three equally|it is impossible to tell|there is no|only |the same|no difference)/i;
+var NEUTRAL=/^(all of the above|none of the above|they (would )?(are |score |move |have )?(the same|equally)|they would score the same|it (stays|is) (the same|unchanged|not affected)|it does not change|it has no effect|both|neither|no net|no change|nothing changes|none change|it depends|all three equally|it is impossible to tell|there is no|only |the same|no difference)/i;
 function orderOpts(opts,fixed){var ord=opts.map(function(_,i){return i;});
- if(opts.length>1&&opts.every(function(o){return !isNaN(numOf(o));}))return ord.sort(function(x,y){return numOf(opts[x])-numOf(opts[y]);});
+ var numeric=NarajosOptionOrder.natural(opts);if(numeric)return numeric;
  var re=/^(.*?)\s*(\d+|[A-Z])$/,ms=opts.map(function(o){return plainTxt(o).match(re);});
  if(opts.length>1&&ms.every(function(m){return m&&m[1]===ms[0][1]&&m[1].split(" ").length<=3;})){return ord.sort(function(x,y){var u=ms[x][2],v=ms[y][2];return /\d/.test(u)&&/\d/.test(v)?(+u)-(+v):u<v?-1:u>v?1:0;});}
  var fw=opts.map(function(o){var w=plainTxt(o).split(/\s+/);return w.length<=4?w[0].toLowerCase().replace(/s$/,""):null;});
@@ -5554,7 +5553,7 @@ function orderOpts(opts,fixed){var ord=opts.map(function(_,i){return i;});
  if(fixed){var pl=opts.map(plainTxt);if(KEEPSETS.some(function(k){return k.length===pl.length&&k.every(function(x,i){return x===pl[i];});}))return ord;
   var neu=ord.filter(function(i){return NEUTRAL.test(pl[i]);}),rest=ord.filter(function(i){return !NEUTRAL.test(pl[i]);});
   return shuffle(rest).concat(neu);}
- return shuffle(ord);}
+ return NarajosOptionOrder.order(opts,function(){return shuffle(ord);});}
 function say(m){var l=$("#live");l.textContent="";setTimeout(function(){l.textContent=m;},50);}
 function bar(m,n,label,hide){var pct=n?Math.round(m/n*100):0;
  return hide?'<span class="bar" aria-hidden="true"><span style="width:'+pct+'%"></span></span>'
@@ -7494,7 +7493,7 @@ var pilotChecks={
 function pilotQuestion(key){var config=pilotChecks[key],concept=config&&DATA[config.topic].byId[config.concept];return concept&&concept.qs.find(function(q){return q.t==='mcq'&&q.q===config.question;});}
 function pilotCheckHTML(key){
  var q=pilotQuestion(key);if(!q)return '';
- return '<form class="pilot-check" data-word-help-scope data-pilot-check="'+key+'" novalidate><fieldset class="q"><legend><strong>Check your understanding</strong><br>'+fmt(q.q)+'</legend>'+(q.fig?figHTML(q.fig):'')+q.opts.map(function(option,i){return '<label class="pilot-option"><input type="radio" name="pilot-'+key+'" value="'+i+'"> <span>'+fmt(option)+'</span></label>';}).join('')+'</fieldset><div class="pilot-actions"><button class="btn" type="submit">Check</button> <button class="btn" type="button" data-pilot-hint>Hint</button></div><p data-pilot-clue hidden></p><span data-pilot-hint-status class="sr-only" role="status" aria-live="polite"></span><button class="btn" type="button" data-pilot-help hidden>Show answer</button><p data-pilot-feedback role="status" aria-live="polite"></p><button class="btn" type="button" data-pilot-reteach hidden>Reteach</button><p class="spec">This check is not saved.</p></form>';
+ return '<form class="pilot-check" data-word-help-scope data-pilot-check="'+key+'" novalidate><fieldset class="q"><legend><strong>Check your understanding</strong><br>'+fmt(q.q)+'</legend>'+(q.fig?figHTML(q.fig):'')+NarajosOptionOrder.stable(q.opts,q.q).map(function(i){var option=q.opts[i];return '<label class="pilot-option"><input type="radio" name="pilot-'+key+'" value="'+i+'"> <span>'+fmt(option)+'</span></label>';}).join('')+'</fieldset><div class="pilot-actions"><button class="btn" type="submit">Check</button> <button class="btn" type="button" data-pilot-hint>Hint</button></div><p data-pilot-clue hidden></p><span data-pilot-hint-status class="sr-only" role="status" aria-live="polite"></span><button class="btn" type="button" data-pilot-help hidden>Show answer</button><p data-pilot-feedback role="status" aria-live="polite"></p><button class="btn" type="button" data-pilot-reteach hidden>Reteach</button><p class="spec">This check is not saved.</p></form>';
 }
 function wirePilotChecks(scope){
  scope.querySelectorAll('[data-pilot-jump]').forEach(function(button){button.addEventListener('click',function(){var target=scope.querySelector('#'+button.dataset.pilotJump);if(target){target.tabIndex=-1;target.focus();target.scrollIntoView({block:'start'});}});});
