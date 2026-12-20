@@ -371,7 +371,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
 "A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
 "A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
-"A substitution may have no effect because the code is degenerate; a deletion shifts the reading frame."
+"A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
@@ -398,7 +398,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
 "The mean is the average; the standard deviation measures the spread of values around the mean.",
-"Overlap of spreads alone does not show whether a difference is statistically significant.",
+"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance.",
 "Random sampling (for example using a random number generator) avoids selection bias, and a larger sample reduces the effect of chance."
 ],
 "a4-selection": [
