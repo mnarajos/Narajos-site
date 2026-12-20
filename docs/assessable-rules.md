@@ -64,6 +64,9 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | A8 | Feedback on a wrong answer corrects the idea behind it in one or two sentences and offers a next step. | Owner | [Instructional language §4](instructional-language-standard.md#4-hints-clues-and-feedback) |
 | A9 | Feedback does not claim a misconception from one answer. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
 | A10 | A definition, alternative text or open example never gives away the answer being assessed. | Look | [Learning and UI: teaching and questions](learning-and-ui-standards.md#teaching-and-questions) |
+| A11 | Each marking point states what the student's own page would show (for example "0.0250"), not the name of a skill (for example "3 significant figures"). | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
+| A12 | A word or number is underlined only if it must be present for the point to earn its mark; a rounded result is not underlined when the unrounded value also earns the mark, and the required precision is its own point. | Look | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
+| A13 | Division is written as a stacked fraction, as a student writes it by hand, in marking points and in working; "/" is kept for alternatives only. | Look; Script (`check-alevel-fractions.mjs`: practice pages, and well-formed fraction markers in the apps) | [Learning and UI: marking points and model answers](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026) |
 
 ## Controls and layout (UI-01)
 

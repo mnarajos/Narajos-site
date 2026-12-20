@@ -126,10 +126,10 @@ const pass=questions('pass6','pass6b'),percentages=pass.filter(q=>q.alt==='p6pct
 assert.equal(percentages.length,2);
 assert.equal(pass[4],percentages[0]);assert.equal(pass[5],percentages[1]);
 assert.equal(percentages[0].a,68.3);assert(Math.abs(41/60*100-percentages[0].a)<.06);
-assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/41 ÷ 60 × 100 = 68\.3%/);
+assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/⟦41\|60⟧ × 100 = 68\.3%/);
 assert.equal(percentages[1].a,75);assert.equal(36/48*100,percentages[1].a);
 assert.match(percentages[1].q,/second hypothetical trial.*36 of 48/i);
-assert.match(percentages[1].why,/36 ÷ 48 × 100 = 75%/);
+assert.match(percentages[1].why,/⟦36\|48⟧ × 100 = 75%/);
 const evaluation=question(pass,'The company says the trial in lines 11–12 proves that the toxin relieves neck pain. Which is the best evaluation?');
 assert.equal(pass[7],evaluation);
 assert.equal(evaluation.a,0);assert.match(evaluation.opts[evaluation.a],/does not report a placebo group/i);
@@ -456,7 +456,7 @@ try {
      await variant.locator('#numin').fill(String(q.a));await variant.locator('#act').press('Enter');
      await variant.locator('#fb').waitFor({state:'visible'});
      assert(await variant.locator('#fb [data-learning-feedback="correct"]').count(),`percentage variant ${index+1} is accepted`);
-     assert.match(await variant.locator('#fb').innerText(),index===0?/41 ÷ 60 × 100 = 68\.3%/:/36 ÷ 48 × 100 = 75%/);
+     assert.match(await variant.locator('#fb').innerText(),index===0?/41\s+60\s*× 100 = 68\.3%/:/36\s+48\s*× 100 = 75%/);
      await reflows(variant);
      await variant.screenshot({path:`/tmp/narajos-a6-trial-percent-${index+1}-${width}.png`,fullPage:true});
     }finally{await variant.close();}
