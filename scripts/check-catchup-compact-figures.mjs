@@ -61,8 +61,10 @@ export async function checkCompactCatchupFigures(browser, base) {
       const speedBlocks = page.locator('.companion-chunk');
       assert.equal(await speedBlocks.count(), 2);
       assert.match(await speedBlocks.nth(0).innerText(), /speed of conduction/i);
-      assert.match(await speedBlocks.nth(1).innerText(), /sodium channels cannot be opened/i);
-      assert.match(await speedBlocks.nth(1).innerText(), /limits the frequency/i);
+      const refractoryTeaching = await speedBlocks.nth(1).innerText();
+      assert.match(refractoryTeaching, /sodium channels are inactivated.*that patch cannot generate another action potential/is);
+      assert.match(refractoryTeaching, /local current can spread in both directions.*the next action potential is generated ahead/is);
+      assert.match(refractoryTeaching, /limits their maximum frequency/i);
       assert.equal(await speedBlocks.nth(1).locator('figure').filter({hasText: 'The refractory region and impulse direction'}).count(), 1);
       assert.equal(await page.locator('figure').filter({hasText: 'The refractory region and impulse direction'}).count(), 1);
 
@@ -100,7 +102,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       const keyFigure = page.locator('.al-key figure').first();
       await keyFigure.waitFor();
       assert.equal(await page.locator('details.al-key-notes').count(), 0, 'step lessons have no second copy of the notes');
-      await page.getByRole('button', {name: 'Go straight to questions', exact: true}).click();
+      await page.getByRole('button', {name: 'Skip the worked example', exact: true}).click();
       assert.equal(await page.locator('.al-key figure').count(), 0, 'teaching figures should not remain in the independent question view');
 
       await page.goto(base + '/human-biology/#catchup/f175/a2');

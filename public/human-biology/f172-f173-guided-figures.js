@@ -12,7 +12,7 @@
   gene.skipModelTeachingDiagram=true;
   const diagram={src:'/human-biology/f172-gene-allele-locus.svg',width:280,height:410,compact:true,assessmentSensitive:true,
    alt:'A highlighted segment of DNA represents a gene and points to a functional RNA or protein product. Two homologous chromosomes carry alleles R and r at the same locus. Chromosomes, DNA and lengths are schematic.',
-   caption:'Locate the gene region in DNA, then compare the R and r versions at corresponding loci on the two homologues. A gene can produce a functional RNA or protein.'};
+   caption:'Locate the gene region in DNA, then compare the R and r versions at corresponding loci on the two homologous chromosomes. A gene can produce a functional RNA or protein.'};
   gene.explainDiagrams={...gene.explainDiagrams,0:[...(gene.explainDiagrams?.[0]||[]),diagram]};
  }
  const testing=lessons['f172/a3'];

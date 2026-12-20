@@ -6,6 +6,12 @@ on:
   pull_request:
     paths: ['public/alevel/enzyme-rate/**', 'public/alevel/root-tip-mitosis/**', 'scripts/check-rp1*.mjs', 'scripts/check-rp2*.mjs', '.github/workflows/rp1-rp2-regression.yml']
   workflow_dispatch:
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:

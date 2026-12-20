@@ -18,7 +18,7 @@
       route: "revise", title: "Compare temperature treatments", intro: `<p>Equal-sized beetroot discs are treated for 10 minutes in equal volumes of distilled water. These simulated results use the same wavelength and clean matched cuvettes. Assume comparable pigment stability and no interfering absorbers.</p><div class="osm-table-wrap" role="region" tabindex="0" aria-label="Temperature and disc preparation"><table><caption>Temperature and disc preparation</caption><thead><tr><th scope="col">Tube</th><th scope="col">Water bath / °C</th><th scope="col">Disc</th><th scope="col">Absorbance</th></tr></thead><tbody><tr><td>P</td><td>25</td><td>Rinsed</td><td>0.10</td></tr><tr><td>Q</td><td>55</td><td>Unrinsed</td><td>0.69</td></tr><tr><td>R</td><td>55</td><td>Rinsed</td><td>0.44</td></tr></tbody></table></div>`,
       prompt: "Which pair gives the fairest comparison of temperature?", kind: "choice",
       choices: [["pq", "P and Q"], ["pr", "P and R"], ["qr", "Q and R"]], answer: "pr",
-      hints: ["Find two different temperatures with the same disc preparation; the cuvettes are matched."],
+      hints: ["The cuvettes are matched. What should change, and what else could affect the pigment readings?"],
       correct: "P and R differ in temperature but both discs were rinsed. Rinsing removes pigment already released by cutting, which could otherwise add to the reading.",
       retry: "Choose different temperatures while keeping rinsing the same. Pigment released by cutting can affect an unrinsed disc's result.",
       model: "P and R: both discs were rinsed and their temperatures differ. P and Q also differ in rinsing, while Q and R have the same temperature.", next: "revise-evidence"

@@ -14,11 +14,11 @@
     'Microvilli increase the membrane area facing a lumen. Cilia extend from a lining and move mucus along it. A thin alveolar lining lies between air and blood, providing a short diffusion path.',
     'Compare movement at each surface: microvilli increase area for transport, cilia move material along the lining, and gas diffuses across a thin alveolar barrier. Diagrams are not to scale.');
   const tubule = figure('f170-tubule-transport', 395,
-    'At the filtrate-facing brush border of a proximal tubule cell, sodium and glucose enter together. A sodium pump uses ATP to move sodium out towards tissue fluid; glucose also leaves the cell towards the blood.',
-    'Follow Na⁺ and glucose from filtrate into the cell, then towards tissue fluid. The ATP-powered sodium pump maintains a gradient that supports glucose uptake; potassium movement and other transporters are omitted.');
+    'A renal tubule cell has microvilli on the surface that faces the filtrate. Glucose is reabsorbed through the cell into the blood by active transport, which needs energy released by a mitochondrion.',
+    'Follow glucose from the filtrate, through the cell, into the blood. Other steps in reabsorption are left out.');
   const limits = figure('f170-tubule-limits', 380,
-    'Two tubule cells face filtrate. One has a reduced brush border and less membrane for transport; the other retains its brush border but has little ATP for sodium pumping.',
-    'Compare the two changes. Either reduced brush-border area or impaired ATP-dependent pumping can limit reabsorption.');
+    'Two renal tubule cells face filtrate. One has few microvilli and less membrane surface area; the other has many microvilli but few mitochondria, so little energy for active transport.',
+    'Compare the two changes. Either less surface area or less energy for active transport can reduce reabsorption.');
   const liver = figure('f170-hepatocyte-features', 395,
     'A simplified hepatocyte contains ribosome-studded rough ER, smooth ER without ribosomes and glycogen granules. An arrow indicates proteins made on rough ER can be sent out of the cell.',
     'Locate rough and smooth ER and the stored glycogen. The route for protein secretion is simplified; the Golgi and vesicles are omitted.');

@@ -26,11 +26,11 @@ try {
    else assert.equal(await nav.locator('details').getAttribute('open'),null);
    if(width<1200)await nav.locator('summary').click();
    await nav.getByRole('link',{name:'Flashcards',exact:true}).click();
-   assert(await page.locator('#stfc').isVisible());
+   assert(await page.locator('#stfc').isVisible()||await page.locator('.topic-flash a').first().isVisible());
    assert.equal(await page.evaluate(()=>document.activeElement.id),'stfc');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.screenshot({path:`/tmp/topic-navigation-${topic}-${width}.png`});
-   await page.getByRole('link',{name:/Start flashcards/}).click();
+   await page.locator('main a[href^="#cards-"]').first().click();
    await page.locator('.topic-jump').waitFor({state:'detached'});
    await page.goBack();await nav.waitFor();
   }
