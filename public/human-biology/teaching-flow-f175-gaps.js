@@ -9,7 +9,7 @@
   if (!kit || !L) return;
   const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const FIGS = {
-    fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of one sperm, the cortical reaction that keeps other sperm out, and a zygote with 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
+    fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of the sperm and oocyte membranes, the cortical reaction that blocks additional sperm, and a zygote usually containing 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
     contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; a copper IUD impairs sperm function; emergency pills delay ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
     causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
@@ -50,15 +50,16 @@
       "The sperm and oocyte need to be viable at the same time. Sperm survival can bridge the days between intercourse and ovulation.",
       ["Which gamete is already present before ovulation?"], "Review how long the gametes remain viable.")),
     input("fusion", "Fertilisation and early development", [
-      "When a sperm reaches the oocyte, its acrosome releases enzymes that digest a path through the outer layer (the zona pellucida). After one sperm fuses with the oocyte, a cortical reaction changes the outer layer so further sperm cannot enter. The fertilised cell is a zygote. It divides by mitosis (cleavage) as it travels down the oviduct and becomes a hollow ball of cells, the blastocyst, which implants in the endometrium.",
+      "When a sperm reaches the oocyte, its acrosome releases enzymes that digest a path through the outer layer (the zona pellucida). The sperm and oocyte cell membranes fuse. This triggers the cortical reaction in the oocyte, changing its outer coat and helping to block additional sperm. Each gamete normally contributes 23 chromosomes, giving the zygote 46.",
+      "The zygote divides by mitosis (cleavage) as it travels down the oviduct and becomes a hollow ball of cells, the blastocyst, which can implant in the endometrium.",
       "Until about eight weeks after fertilisation the developing human is called an embryo, and the main organs form. After that it is called a foetus, and it mostly grows and matures."
     ]),
     ask("x-cortical", mc("x-cortical", "Link", "Why does the cortical reaction matter after one sperm fuses with the oocyte?", 0,
-      "It stops more sperm entering, so the zygote has the right chromosome number.",
+      "It blocks an additional sperm from contributing another set of chromosomes.",
       [["It releases enzymes that let the first sperm in.", "That is the acrosome reaction, which happens before fusion."],
        ["It makes the zygote implant immediately.", "Implantation happens days later, as a blastocyst."],
        ["It doubles the chromosomes in the oocyte.", "It prevents extra chromosomes being added by more sperm."]],
-      "If more than one sperm fused, the zygote would have too many chromosomes. The cortical reaction prevents this.",
+      "A second sperm could add another set of chromosomes. Blocking that extra contribution helps maintain the usual number. It cannot correct a chromosome-number error already present in a gamete.",
       ["What would happen if a second sperm entered?"], "Read the paragraph on fertilisation.")),
     input("contraception", "Contraception", [
       "Barrier methods, such as condoms, stop sperm reaching the oocyte; condoms also reduce the spread of sexually transmitted infections. Hormonal methods, such as the combined pill, mainly stop ovulation by reducing FSH and LH, and thicken cervical mucus. A copper intrauterine device (IUD) impairs sperm function and mainly prevents fertilisation. Emergency contraceptive pills delay ovulation. A copper IUD can also be used for emergency contraception. Sterilisation, by vasectomy or blocking the oviducts, is intended to be permanent. Natural methods avoid intercourse on the fertile days and are less reliable when cycles are irregular."
@@ -124,7 +125,7 @@
   // ------------------------------------------------------------ a4 assisted reproduction
   add("f175/a4", mc => [
     input("compare", "IUI, IVF and ICSI compared", [
-      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation, if it happens, takes place in an oviduct, so at least one oviduct must be open. In IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. In ICSI, one sperm is injected into each oocyte, which helps when sperm are few or move poorly. After IVF or ICSI, if a suitable embryo develops, it may be transferred to the uterus.",
+      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation, if it happens, takes place in an oviduct, so at least one oviduct must be open. In conventional IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. ICSI is a form of IVF in which one sperm is injected into an oocyte, which helps when sperm are few or move poorly. After IVF or ICSI, if a suitable embryo develops, it may be transferred to the uterus.",
       "Success rates need a clear denominator: per cycle started, per egg collection or per embryo transfer give different percentages. Eligibility rules decide who is offered treatment; they are not the same as the chance of success. In the UK the Human Fertilisation and Embryology Authority (HFEA) licenses clinics, and written consent is needed for treatment and for storing gametes or embryos."
     ]),
     ask("x-iui", mc("x-iui", "Apply", "A woman has both oviducts blocked. Why is IUI unlikely to work for her?", 2,
