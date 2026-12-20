@@ -130,8 +130,14 @@ export const gcseLearnPhotos = {
     {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
     note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."}
   ],
-  "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
+  "b1-micro": [
+    {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
     note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
+    {after: 3, id: "toluidine-blue-drop-on-slide", title: "A drop of stain on a slide",
+    note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
+    {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
+    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."}
+  ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
   "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",

@@ -31,6 +31,11 @@ const photos = {
     "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white."],
   "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 580,
     "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green."],
+  // Microscopy practical photos from Mr Meade (bank b3-063, b3-131, b3-076).
+  "toluidine-blue-drop-on-slide": ["", "", "meade", 960, 720,
+    "A glass microscope slide on a white surface. A drop of blue stain lies on the slide. Behind it is a bottle labelled Toluidine Blue with hazard symbols, and a mounted needle lies in front."],
+  "microscope-and-slide-on-stage": ["", "", "meade", 1089, 520,
+    "Two photos labelled A and B. A: a light microscope with an eyepiece, objective lenses, a stage with a clip and focusing knobs. B: a glass slide with a square cover slip over a small blue spot, resting on the stage under an objective lens."],
   "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.

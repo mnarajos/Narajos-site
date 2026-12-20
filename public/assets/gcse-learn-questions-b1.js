@@ -45,7 +45,15 @@ export const gcseLearnQuestionsB1 = {
    ["What did electron microscopes help scientists to understand?", "The inner structure of parts such as mitochondria", "Electron microscopes show the parts inside organelles, which helped scientists to understand how they work.",
     ["That plant cells have a nucleus inside each cell", "Scientists could already see the nucleus with a light microscope."],
     ["That living things are made of cells", "Light microscopes were enough to show that organisms are made of cells."],
-    ["That cells are generally larger than most bacteria are", "That did not need an electron microscope, and it does not explain how organelles work."]]
+    ["That cells are generally larger than most bacteria are", "That did not need an electron microscope, and it does not explain how organelles work."]],
+   ["Why is a cover slip lowered on to the slide at an angle?", "To avoid trapping air bubbles", "Lowering the cover slip slowly at an angle, with a mounted needle, stops air bubbles being trapped over the specimen.",
+    ["To make the stain dry faster", "The angle does not affect how fast the stain dries."],
+    ["To make the cells look larger", "The cover slip does not change the magnification."],
+    ["To stop the stain harming the lens", "The cover slip keeps the slide flat, but its angle is to avoid air bubbles."]],
+   ["Which objective lens should be used first when focusing on a slide?", "The lowest-power objective lens", "Start with the lowest-power objective lens, focus with the coarse knob and then the fine knob, and only then switch to a higher power.",
+    ["The highest-power objective lens", "Starting with the highest power makes it easy to hit the slide and hard to find the cells."],
+    ["Any objective lens, with the fine focus knob only", "Use the coarse focus knob first with the lowest power, then the fine focus knob."],
+    ["The objective lens with the highest resolving power", "Always begin with the lowest-power objective lens."]]
   ],
   apply: ["Two dots are 0.2 µm apart. Microscope A shows them as one dot. Microscope B shows them as two separate dots. What does this show?", "Microscope B has the higher resolving power", "Only a microscope with a higher resolving power can show two close points as separate points.",
    ["Microscope A has the higher resolving power", "A microscope with the higher resolving power shows the two points separately. Microscope A did not."],
