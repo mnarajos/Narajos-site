@@ -436,6 +436,8 @@ jobs:
         run: node scripts/check-ks3-practice-flow.mjs
       - name: Test longer KS3 lesson journeys
         run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test KS3 Challenges
+        run: node scripts/check-ks3-challenges.mjs
       - name: Test Year 9 lesson structure
         run: node scripts/check-ks3-year9-structure.mjs
       - name: Test Year 9 enquiries

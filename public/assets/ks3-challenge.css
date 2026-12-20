@@ -1,0 +1,34 @@
+.ks3c{display:grid;gap:.9rem}
+.ks3c h3,.ks3c h4{margin:0}
+.ks3c-meta{margin:0;color:#3d4f56;font-size:.95rem}
+.ks3c-status{margin:.35rem 0 0;min-height:1.2em}
+.ks3c-step{display:grid;gap:.65rem;padding-top:.9rem;border-top:1px solid var(--line,#c9d6d3)}
+.ks3c-step[hidden],.ks3c-sentence[hidden],.ks3c-finish[hidden]{display:none}
+.ks3c-time{font-weight:400;font-size:.88rem;color:#3d4f56}
+.ks3c-clip lesson-animation{margin:.25rem auto}
+.ks3c-label{margin:.4rem 0 .2rem;font-weight:600}
+.ks3c-chain{display:grid;gap:.4rem;margin:0;padding-left:1.6rem}
+.ks3c-chain li{min-height:2.75rem;padding:.35rem .6rem;border:1px dashed #78938f;border-radius:var(--narajos-control-radius,8px);background:#f6faf9}
+.ks3c-chain li[data-filled]{border-style:solid;border-color:#478d83;background:#dceeea}
+.ks3c-pool{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.ks3c-pool li[hidden]{display:none}
+.ks3c-card{width:100%;min-height:44px;text-align:left;padding:.5rem .7rem;font:inherit;color:#24343b;background:var(--narajos-choice-fill,#eff5f4);border:1px solid var(--narajos-choice-line,#78938f);border-radius:var(--narajos-control-radius,8px);cursor:pointer}
+.ks3c-card:hover{background:var(--narajos-choice-selected,#dceeea)}
+.ks3c-card:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.ks3c-sentence{display:grid;gap:.5rem;padding:.75rem;border-radius:.65rem;background:#f2f7f5}
+.ks3c-starter-note{margin:0;font-size:.92rem;color:#3d4f56}
+.ks3c-ideas{margin:.2rem 0;padding-left:1.1rem;display:grid;gap:.25rem}
+.ks3c-found strong{color:#146c69}
+.ks3c-missing strong{color:#8a4a12}
+.ks3c-model{margin:.2rem 0;padding:.6rem .75rem;border-left:4px solid #478d83;background:#eef6f4;border-radius:0 6px 6px 0}
+.ks3c-frame{display:grid;gap:.15rem;margin:0}
+.ks3c-frame dt{font-weight:700}
+.ks3c-frame dd{margin:0 0 .45rem}
+.ks3c-notes{margin:0;padding-left:1.4rem}
+.ks3c-after{margin:.2rem 0;font-weight:600}
+.ks3c-finish{display:grid;gap:.5rem;padding:.8rem;border-radius:.65rem;background:#eef6f4}
+.ks3c-figure{max-width:30rem;margin:.25rem auto}
+.ks3c-figure svg{display:block;width:100%;height:auto}
+.ks3c-figure figcaption{font-size:.9rem;color:#3d4f56}
+.ks3c-check{justify-self:start}
+@media (prefers-reduced-motion:no-preference){.ks3c-step{animation:ks3c-in .25s ease-out}@keyframes ks3c-in{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}}
