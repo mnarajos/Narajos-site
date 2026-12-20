@@ -1,0 +1,220 @@
+// Learn text for unfinished GCSE Chemistry lessons, C1 Atomic structure and the periodic table and C2 Bonding, structure and the properties of matter. Text only: diagrams and questions are added later.
+export const gcseLearnTextC1 = {
+ "c1-atoms": {
+  idea: "An element contains only one type of atom. A compound contains two or more elements that are chemically joined in a fixed ratio.",
+  parts: [
+   ["Atoms and elements", "Atoms are the smallest parts of an element that can exist. Each element has its own symbol in the periodic table, for example C for carbon and Na for sodium. There are about 100 different elements."],
+   ["Compounds", "Compounds are made when atoms of two or more elements join by chemical bonds. The elements are joined in a fixed proportion. For example, water, H₂O, always has two hydrogen atoms for each oxygen atom. A compound can only be split into its elements by a chemical reaction."],
+   ["Writing reactions", "A chemical reaction can be shown by a word equation, such as hydrogen + oxygen → water. It can also be shown by a symbol equation, which uses formulae. The atoms are rearranged in a reaction, so the number of each type of atom stays the same. This is why mass is conserved."]
+  ],
+  watch: "A compound has different properties from the elements that make it. Sodium and chlorine are dangerous, but sodium chloride is table salt.",
+  take: [
+   "An element contains only one type of atom. A compound contains two or more elements chemically joined in fixed proportions.",
+   "A compound can only be separated into its elements by a chemical reaction.",
+   "In a chemical reaction, atoms are rearranged, so the number of each type of atom stays the same."
+  ]
+ },
+ "c1-mixtures": {
+  idea: "A mixture contains substances that are not chemically joined, so you can separate them by physical methods.",
+  parts: [
+   ["What a mixture is", "A mixture is two or more elements or compounds that are not chemically combined. Each substance keeps its own chemical properties. Air is a mixture of gases, and sea water is a mixture of salts and water."],
+   ["Physical methods of separation", "Filtration separates an insoluble solid from a liquid. Crystallisation separates a dissolved solid from its solution when the solvent is evaporated. Simple distillation separates a solvent from a solution. Fractional distillation separates a mixture of liquids with different boiling points. Chromatography separates substances that dissolve to different extents in a solvent. The photographs show a blue liquid being filtered (A), a blue solution in an evaporating dish on a tripod and gauze (B), and crystals that have formed in a dish (C)."],
+   ["Why these are physical", "These methods do not make new substances. They use differences in physical properties, such as boiling point and solubility, so no chemical reaction takes place."]
+  ],
+  watch: "Choose the method from the physical property that is different, for example boiling point for distillation and particle size for filtration.",
+  take: [
+   "A mixture contains substances that are not chemically joined, and each substance keeps its own properties.",
+   "Mixtures are separated by physical methods: filtration, crystallisation, simple and fractional distillation, and chromatography.",
+   "Physical methods do not involve chemical reactions, so no new substances are made."
+  ]
+ },
+ "c1-model": {
+  idea: "The model of the atom has changed as new experimental evidence was found.",
+  parts: [
+   ["Early models", "John Dalton described atoms as solid spheres, and each element had its own type of sphere. After the discovery of the electron, J. J. Thomson suggested the plum pudding model. It had a ball of positive charge with negative electrons spread through it."],
+   ["The nuclear model", "In Rutherford's experiment, alpha particles were fired at thin gold foil. Most went straight through. A few were deflected, and a very few bounced back. This showed that the atom is mostly empty space, and that it has a very small, positively charged nucleus that contains most of the mass. This replaced the plum pudding model."],
+   ["Later changes", "Niels Bohr showed that electrons orbit the nucleus in shells at fixed distances. His model agreed with experimental results. Later experiments showed that the positive charge in the nucleus is shared between particles called protons. James Chadwick found that the nucleus also contains neutral particles called neutrons."],
+   ["Size", "An atom has a radius of about 0.1 nm, which is 1 × 10⁻¹⁰ m. The nucleus has a radius of about one ten-thousandth of that of the atom."]
+  ],
+  watch: "A model is replaced when new evidence does not fit it. The plum pudding model could not explain why alpha particles bounced back.",
+  take: [
+   "Dalton: solid spheres. Thomson: plum pudding model. Rutherford: a small, positive nucleus with most of the mass. Bohr: electrons in shells.",
+   "In the alpha scattering experiment, most particles passed through, so the atom is mostly empty space. A few bounced back, so the nucleus is small and positive.",
+   "Chadwick showed that the nucleus also contains neutrons. An atom's radius is about 0.1 nm."
+  ]
+ },
+ "c1-shells": {
+  idea: "Electrons are arranged in shells around the nucleus. The arrangement decides how the element reacts.",
+  parts: [
+   ["Filling the shells", "Electrons fill the lowest energy level (the shell closest to the nucleus) first. The first shell holds up to 2 electrons. The second and third shells each hold up to 8 electrons, for the first 20 elements."],
+   ["Writing it down", "You can show the electronic structure as numbers or as a diagram. Sodium has 11 electrons. It has 2 in the first shell, 8 in the second and 1 in the third, so its electronic structure is 2,8,1."],
+   ["Link to the periodic table", "The number of the group is the number of electrons in the outer shell. The number of the period is the number of occupied shells. So sodium, in Group 1 and Period 3, has 1 electron in its outer shell and 3 shells. Elements in the same group have similar chemical properties, because they have the same number of outer shell electrons."]
+  ],
+  watch: "Count the outer shell electrons, not the total number of electrons, to decide the group.",
+  take: [
+   "Electrons fill the shells closest to the nucleus first. The first shell holds 2 electrons, then 8 in each of the next two shells.",
+   "Sodium has the electronic structure 2,8,1.",
+   "The group number is the number of outer shell electrons, so elements in a group react in similar ways."
+  ]
+ },
+ "c1-metals": {
+  idea: "Metals and non-metals have different properties, and they form different ions.",
+  parts: [
+   ["Where they are", "Most elements are metals. Metals are on the left and in the middle of the periodic table. Non-metals are on the right, above the stepped line."],
+   ["Metals", "Metals are strong and malleable (they can be bent and hammered into shape). They are good conductors of heat and electricity, and they have high melting and boiling points. Metal atoms lose electrons from their outer shell to form positive ions."],
+   ["Non-metals", "Non-metals are usually dull and brittle when solid. They have lower melting and boiling points and lower densities than metals, and most do not conduct electricity. Non-metal atoms gain electrons when they react with metals, to form negative ions."]
+  ],
+  watch: "Carbon in the form of graphite does conduct electricity, even though carbon is a non-metal.",
+  take: [
+   "Metals are on the left and in the middle of the periodic table. Non-metals are on the right.",
+   "Metals are strong, malleable and good conductors with high melting points. They form positive ions by losing electrons.",
+   "Non-metals are dull and brittle with lower melting points. They form negative ions by gaining electrons when they react with metals."
+  ]
+ },
+ "c1-g0": {
+  idea: "The noble gases in Group 0 are unreactive, because their outer shells are full.",
+  parts: [
+   ["Unreactive", "The noble gases are helium, neon, argon, krypton, xenon and radon. They have full outer shells of electrons. This is a stable arrangement, so they do not easily gain, lose or share electrons. They do not form molecules, and they exist as single atoms."],
+   ["Trends", "The boiling points of the noble gases increase down the group. This goes with the increase in relative atomic mass."],
+   ["Why this matters", "Helium has two outer electrons, which is a full first shell. The other noble gases have eight. This explains why they are used where a gas that does not react is needed."]
+  ],
+  watch: "The noble gases do not react because their outer shells are full, not because they are 'lazy' or 'stuck'.",
+  take: [
+   "The noble gases are unreactive because their outer shells are full, so they do not need to gain, lose or share electrons.",
+   "They exist as single atoms.",
+   "The boiling points of the noble gases increase down the group."
+  ]
+ },
+ "c1-g1": {
+  idea: "The alkali metals in Group 1 react more as you go down the group, because the outer electron is lost more easily.",
+  parts: [
+   ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1."],
+   ["Reaction with water", "Alkali metals react with water to form a metal hydroxide and hydrogen. The hydroxide dissolves, and the solution is alkaline. For example, sodium + water → sodium hydroxide + hydrogen, or 2Na + 2H₂O → 2NaOH + H₂. Lithium fizzes and floats, sodium melts into a ball, and potassium burns with a lilac flame."],
+   ["The trend", "Reactivity increases down the group. As the atoms get larger, the outer electron is further from the nucleus and is held less strongly, so it is lost more easily. The melting points and boiling points decrease down the group."]
+  ],
+  watch: "Explain the trend in terms of the outer electron: it is further from the nucleus, so there is less attraction and it is lost more easily.",
+  take: [
+   "Alkali metals have 1 outer electron, form +1 ions and react with water to make a metal hydroxide and hydrogen.",
+   "Reactivity increases down the group, because the outer electron is further from the nucleus and is lost more easily.",
+   "The solutions formed are alkaline. Melting points decrease down the group."
+  ]
+ },
+ "c1-g7": {
+  idea: "The halogens in Group 7 become less reactive down the group, and a more reactive halogen displaces a less reactive one.",
+  parts: [
+   ["Properties", "The halogens are non-metals. They have 7 electrons in their outer shell, and they exist as molecules of two atoms (F₂, Cl₂, Br₂, I₂). Chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a dark grey solid. The melting points and boiling points increase down the group."],
+   ["Reactions", "Halogens react with metals to form ionic compounds that have a halide ion with a charge of −1. They react with non-metals to form molecules that have covalent bonds."],
+   ["Reactivity", "Reactivity decreases down the group. The outer shell is further from the nucleus in a larger atom, so it attracts an extra electron less strongly."],
+   ["Displacement", "A more reactive halogen displaces a less reactive halogen from a solution of its salt. For example, chlorine + potassium bromide → potassium chloride + bromine. The solution turns orange as bromine forms."]
+  ],
+  watch: "Group 1 gets more reactive down the group, but Group 7 gets less reactive. The reason is whether the atom loses or gains an electron.",
+  take: [
+   "Halogens have 7 outer electrons, exist as diatomic molecules and form −1 ions in ionic compounds.",
+   "Reactivity decreases down the group, and melting and boiling points increase.",
+   "A more reactive halogen displaces a less reactive one from a solution of its salt."
+  ]
+ },
+ "c2-bonds": {
+  idea: "There are three types of strong chemical bond: ionic, covalent and metallic.",
+  parts: [
+   ["Ionic bonding", "Ionic bonding happens between a metal and a non-metal. The metal atoms lose electrons to form positive ions. The non-metal atoms gain electrons to form negative ions. The oppositely charged ions attract each other strongly."],
+   ["Covalent bonding", "Covalent bonding happens between non-metal atoms. The atoms share pairs of electrons. Each shared pair is a covalent bond."],
+   ["Metallic bonding", "Metallic bonding happens in metals and alloys. The outer electrons of the metal atoms are delocalised, which means they are free to move. The metal ions are held together by the attraction to these electrons."],
+   ["Telling them apart", "Ask what the particles are. A metal and a non-metal gives ionic bonding. Two non-metals give covalent bonding. Only metal atoms give metallic bonding."]
+  ],
+  watch: "In ionic bonding, electrons are transferred. In covalent bonding, they are shared.",
+  take: [
+   "Ionic: electrons are transferred from a metal to a non-metal, and oppositely charged ions attract.",
+   "Covalent: non-metal atoms share pairs of electrons.",
+   "Metallic: positive metal ions are held together by delocalised electrons."
+  ]
+ },
+ "c2-states": {
+  idea: "The three states of matter differ in how the particles are arranged and move, and state symbols show the state in an equation.",
+  parts: [
+   ["The particle model", "In a solid, the particles are close together in a fixed pattern and vibrate in place. In a liquid, the particles are close together but can move past each other. In a gas, the particles are far apart and move quickly in all directions."],
+   ["State symbols", "In equations, (s) means solid, (l) means liquid, (g) means gas and (aq) means aqueous, which is dissolved in water."],
+   ["Changes of state", "Melting, boiling, freezing and condensing are changes of state. When a substance melts or boils, the particles gain enough energy to overcome the forces between them. The stronger the forces between the particles, the more energy is needed, so the higher the melting point or boiling point."],
+   ["Limits of the model", "The particle model shows the particles as solid spheres, and it does not show the forces between them, or the sizes of the spaces."]
+  ],
+  watch: "When a substance melts or boils, the forces between particles are overcome. The bonds inside the molecules stay the same.",
+  take: [
+   "Solid: fixed pattern, vibrating. Liquid: close and moving past each other. Gas: far apart and moving quickly.",
+   "State symbols: (s) solid, (l) liquid, (g) gas and (aq) aqueous.",
+   "The stronger the forces between particles, the higher the melting point and boiling point."
+  ]
+ },
+ "c2-ionic": {
+  idea: "An ionic compound is made of positive and negative ions held together by strong electrostatic attraction.",
+  parts: [
+   ["Making ions", "An atom becomes an ion when it loses or gains electrons. Metal atoms lose electrons and form positive ions. Non-metal atoms gain electrons and form negative ions. A sodium atom (2,8,1) loses one electron to become Na⁺ (2,8). A chlorine atom (2,8,7) gains one electron to become Cl⁻ (2,8,8). Both ions have a full outer shell."],
+   ["Charges in the groups", "The group number tells you the usual charge. Group 1 metals form 1+ ions, and Group 2 metals form 2+ ions. Group 6 non-metals form 2− ions, and Group 7 non-metals form 1− ions."],
+   ["The giant lattice", "In an ionic compound, the ions are arranged in a regular, repeating pattern that is called a giant ionic lattice. Strong electrostatic forces of attraction act between the oppositely charged ions in all directions. This is the ionic bond."],
+   ["Formulae", "The total positive charge equals the total negative charge. Magnesium chloride has Mg²⁺ and Cl⁻ ions, so there are two chloride ions for each magnesium ion, and the formula is MgCl₂."]
+  ],
+  watch: "A dot and cross diagram shows electrons moving from the metal to the non-metal. Show the charge of each ion, and give each ion a full outer shell.",
+  take: [
+   "Metal atoms lose electrons to form positive ions. Non-metal atoms gain electrons to form negative ions.",
+   "An ionic compound is a giant lattice with strong electrostatic forces between oppositely charged ions.",
+   "Balance the charges to get the formula, for example MgCl₂ from Mg²⁺ and Cl⁻."
+  ]
+ },
+ "c2-covalent2": {
+  idea: "Small covalent molecules have low melting and boiling points and do not conduct electricity.",
+  parts: [
+   ["Two kinds of force", "In a small molecule, such as water or methane, the atoms are joined by strong covalent bonds. Between the molecules, there are only weak forces, called intermolecular forces."],
+   ["Melting and boiling", "When a small molecular substance melts or boils, the weak intermolecular forces are overcome. The covalent bonds do not break. Little energy is needed, so the melting and boiling points are low, and many are gases or liquids at room temperature. The larger the molecule, the stronger the intermolecular forces, so the higher the melting and boiling points."],
+   ["Conducting", "Small molecules do not conduct electricity. They have no overall electric charge, so there are no charged particles that can move."],
+   ["Examples", "Examples of small molecules are hydrogen (H₂), oxygen (O₂), nitrogen (N₂), chlorine (Cl₂), hydrogen chloride (HCl), water (H₂O), ammonia (NH₃) and methane (CH₄)."]
+  ],
+  watch: "Do not say that covalent bonds are weak. The bonds inside molecules are strong. It is the forces between molecules that are weak.",
+  take: [
+   "Small molecules have strong covalent bonds inside them and weak forces between them.",
+   "They have low melting and boiling points, because only the weak forces between molecules are overcome.",
+   "They do not conduct electricity, because there are no free charged particles."
+  ]
+ },
+ "c2-metallic": {
+  idea: "The structure of a metal explains its properties, and mixing metals into alloys can make them harder.",
+  parts: [
+   ["The structure", "A metal has layers of positive ions in a regular pattern. The outer electrons are delocalised, so they move freely through the structure, like a sea of electrons. There are strong electrostatic forces between the positive ions and the electrons."],
+   ["Explaining the properties", "Metals have high melting and boiling points because the forces are strong. They conduct electricity and heat because the delocalised electrons carry the charge and the energy through the metal. They are malleable because the layers of ions can slide over each other."],
+   ["Alloys", "An alloy is a mixture of a metal with other elements. The atoms of the other elements have different sizes, so the layers of ions are disturbed and cannot slide as easily. This makes alloys harder than pure metals. Examples are bronze, brass and steel. The photo below shows a statue made of bronze."]
+  ],
+  watch: "Pure metals are soft because the layers slide easily. In an alloy, the different sized atoms stop the layers sliding.",
+  take: [
+   "A metal has positive ions in layers and delocalised electrons that move freely.",
+   "Metals conduct because the delocalised electrons carry charge and energy. They are malleable because the layers slide.",
+   "Alloys are harder than pure metals, because different sized atoms stop the layers sliding."
+  ]
+ },
+ "c2-giantcov": {
+  idea: "In giant covalent structures, atoms are joined by strong covalent bonds in a huge network, and carbon forms several of them.",
+  parts: [
+   ["Diamond", "In diamond, each carbon atom forms four covalent bonds in a rigid network. Diamond is very hard and has a very high melting point. It does not conduct electricity, because there are no free electrons."],
+   ["Graphite", "In graphite, each carbon atom forms three covalent bonds, in layers of hexagons. One electron from each atom is delocalised, so graphite conducts electricity. The layers are held by weak forces, so they can slide, and graphite is soft and slippery. The photo below shows graphite next to a diamond."],
+   ["Silicon dioxide", "Silicon dioxide (silica, the main part of sand) is also a giant covalent structure. It has a high melting point and is hard."],
+   ["Graphene and fullerenes", "Graphene is a single layer of graphite. It is very strong and conducts electricity. Fullerenes are molecules of carbon that form hollow shapes. The first fullerene was buckminsterfullerene (C₆₀), a ball of 60 carbon atoms. Carbon nanotubes are cylinders of carbon. They are very strong, and they conduct electricity."]
+  ],
+  watch: "Diamond and graphite are both pure carbon, but the bonding is different, so the properties are different.",
+  take: [
+   "Diamond: four bonds per carbon atom, very hard, high melting point, no conduction.",
+   "Graphite: three bonds per carbon atom, layers that slide, and delocalised electrons that conduct.",
+   "Graphene is a single layer of graphite. Fullerenes and nanotubes are hollow carbon structures."
+  ]
+ },
+ "c2-polymers": {
+  idea: "Polymers are very large molecules made of long chains of atoms joined by strong covalent bonds.",
+  parts: [
+   ["The structure", "In a polymer, the atoms are joined in very long chains. The atoms in each chain are held by strong covalent bonds. Poly(ethene) is an example."],
+   ["Why they are solid", "Between the long chains, the intermolecular forces are relatively strong, because the molecules are so large. More energy is needed to overcome them than for small molecules. So polymers are solids at room temperature."],
+   ["Where they come from", "Many polymers are made from small molecules that join together in a process called polymerisation. You can learn how addition polymers are made in the hydrocarbons topic."]
+  ],
+  watch: "Within a chain the bonds are strong covalent bonds. Between the chains, the forces are intermolecular forces, which are weaker, but still stronger than between small molecules.",
+  take: [
+   "A polymer is a very large molecule made of long chains of atoms joined by strong covalent bonds.",
+   "The intermolecular forces between polymer chains are relatively strong, so polymers are solids at room temperature.",
+   "Poly(ethene) is an example of a polymer."
+  ]
+ }
+};

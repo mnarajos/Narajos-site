@@ -49,13 +49,28 @@ try {
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('nucleic','nucleotide');
     alt = await svg.getAttribute('aria-label');
-    assert.match(alt, /Positions 1, 2 and 3 mark the circle, ring and rectangle/);
+    assert.match(alt, /Numbered leaders 1, 2 and 3 point to the circle, ring and rectangle/);
+    async function assertNucleotideTargetsClear() {
+      const collisions = await page.locator('#qf').evaluate(f => {
+        const shapes = [...f.querySelectorAll('svg .f-p,svg .f-cyto,svg .f-n')];
+        return [...f.querySelectorAll('.tgt')].flatMap((target, i) => {
+          const t = target.getBoundingClientRect();
+          return shapes.filter(shape => {
+            const s = shape.getBoundingClientRect();
+            return t.left < s.right && t.right > s.left && t.top < s.bottom && t.bottom > s.top;
+          }).map(shape => [i + 1, shape.tagName]);
+        });
+      });
+      assert.deepEqual(collisions, [], 'Nucleotide targets must leave its three components visible');
+    }
+    await assertNucleotideTargetsClear();
     assert.doesNotMatch(alt, /phosphate|sugar|base/i);
     for (const [i,name] of ['phosphate group','pentose sugar','organic base'].entries()) {
       await page.getByRole('button',{name,exact:true}).click();
       await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
     }
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    await assertNucleotideTargetsClear();
     for (const [index, position] of [[0,1],[1,2]]) {
       svg = await load('nucleic','dnaLadder',index);
       alt = await svg.getAttribute('aria-label');

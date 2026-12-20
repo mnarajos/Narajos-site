@@ -14,7 +14,7 @@
     "A respiring cell has more oxygen per volume outside than inside. Oxygen crosses its lipid bilayer both ways; a thicker arrow shows more crossing into the cell.",
     "Compare oxygen on each side and follow both arrows. More enters than leaves, so the net movement is inward; dots are an illustrative model.");
   const channel = figure("f170-channel-diffusion", 290,
-    "A permeant solute is more concentrated on the left than on the right. It crosses both ways through a channel protein, with net movement towards the lower concentration.",
+    "A solute that can cross is more concentrated on the left than on the right. It crosses both ways through a channel protein, with net movement towards the lower concentration.",
     "Follow the arrows through the channel. More solute crosses down the concentration gradient; facilitated diffusion does not require ATP from the channel.");
   const waterActive = figure("f170-water-active", 340,
     "Water crosses a partially permeable membrane both ways, with net movement from higher to lower water potential. A separate ion moves from lower to higher concentration through a transporter using energy.",
