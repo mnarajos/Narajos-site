@@ -342,6 +342,7 @@ const focusedLessons={
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
