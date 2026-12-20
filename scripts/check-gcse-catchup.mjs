@@ -180,7 +180,9 @@ export async function checkGCSECatchup(browser, base) {
           assert.equal(await lines.count(), lesson.steps[0].worked.lines.length, `${id}: worked line count`);
           for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
             const item = lines.nth(index);
-            assert.equal(await item.locator("p:not(.ks3-figure-ref)").innerText(), lesson.steps[0].worked.lines[index], `${id}: worked line ${index + 1}`);
+            // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
+            const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+            assert.equal(squash(await item.locator("p:not(.ks3-figure-ref)").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: worked line ${index + 1}`);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
               `${id}: figure belongs beside line ${index + 1}`);
           }
