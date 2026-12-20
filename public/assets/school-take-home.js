@@ -101,7 +101,8 @@ export const schoolTakeHome = {
  "respiration-exercise": [
   "Aerobic respiration: glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
   "Breathing rate rises with exercise, so the lungs take in more oxygen and remove more carbon dioxide.",
-  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid; yeast respire anaerobically too, but their products differ."
+  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid.",
+  "Anaerobic respiration in yeast cells is called fermentation: glucose → ethanol + carbon dioxide. It is used to make bread and alcoholic drinks."
  ],
  "density-and-gas-pressure": [
   "Density = mass ÷ volume, so equal volumes of different substances can have different masses.",

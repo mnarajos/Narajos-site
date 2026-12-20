@@ -893,6 +893,30 @@ function treatmentTesting() {
     arrow(174,85,200,85,rust,2)+person(215)+person(238)+person(261)+person(284)+text(249,151,'People',ink,13),
     'Follow the progression towards human trials. *Animal studies are used where appropriate; each stage has its own purpose.',170);
 }
+function yeastFermentation() {
+  const bub=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+teal+'" stroke-width="1.5"/>';
+  return fig('Fermentation in yeast',
+    'A flask of yeast in glucose solution with no oxygen supply. Bubbles of carbon dioxide rise from the yeast, and ethanol stays dissolved in the liquid.',
+    '<path d="M108 34 H140 V92 L190 196 Q194 206 184 206 H64 Q54 206 58 196 L108 92 Z" fill="#fff" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    '<path d="M90 132 H158 L188 196 Q190 202 184 202 H64 Q58 202 60 196 Z" fill="#f1e3bf"/>'+
+    [[86,188],[104,180],[124,190],[144,182],[162,191],[112,194],[96,170],[150,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
+    bub(118,150,4)+bub(132,126,5)+bub(124,104,4)+bub(130,80,5)+bub(124,56,4)+
+    text(206,74,'Carbon',ink,18,'start')+text(206,100,'dioxide',ink,18,'start')+line(204,90,135,80,ink,1.3)+
+    text(206,166,'Yeast in',ink,18,'start')+text(206,192,'glucose',ink,18,'start')+line(204,172,170,180,ink,1.3),
+    'Yeast respires anaerobically: glucose → ethanol + carbon dioxide. The bubbles are carbon dioxide. This model is not to scale.',224);
+}
+function metalDisplacement() {
+  return fig('A more reactive metal displaces a less reactive one',
+    'A strip of zinc stands in blue copper sulfate solution in a beaker. The part of the zinc in the solution is coated with reddish-brown copper.',
+    '<path d="M56 70 V198 Q56 208 66 208 H174 Q184 208 184 198 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<path d="M59 104 H181 V198 Q181 205 174 205 H66 Q59 205 59 198 Z" fill="#bcd9f1"/>'+
+    '<rect x="110" y="36" width="20" height="150" rx="2" fill="#c9cfd3" stroke="'+ink+'" stroke-width="2"/>'+
+    '<rect x="110" y="104" width="20" height="82" fill="#b5652f" stroke="'+ink+'" stroke-width="2"/>'+
+    text(200,44,'Zinc',ink,18,'start')+line(198,40,128,56,ink,1.3)+
+    text(200,138,'Copper',ink,18,'start')+line(198,134,126,140,ink,1.3)+
+    text(200,186,'Copper',ink,18,'start')+text(200,212,'sulfate',ink,18,'start')+line(198,182,170,188,ink,1.3),
+    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',228);
+}
 function respiratoryComparison() {
   return fig('Aerobic and anaerobic respiration',
     'Aerobic respiration uses glucose and oxygen and produces carbon dioxide and water. In the GCSE muscle model anaerobic respiration produces lactic acid. Yeast anaerobic respiration produces ethanol and carbon dioxide.',
@@ -1987,7 +2011,7 @@ export const moreGcseStepVisuals = {
   'reaction-rate': {1:collisionsAndEnergy,2:dynamicEquilibrium},
   'salt-electrolysis': {2:brine},
   'reflex-response': {0:neuron,1:reflexWithSynapse,2:reflexMeasure},
-  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration},
+  'respiration-exercise': {0:respiratoryComparison,1:muscleRespiration,2:yeastFermentation},
   'vaccine-memory': {0:gcseStepVisuals['vaccine-memory'][0],1:vaccineMemory,2:antibioticTargets},
   'selection-and-variation': {0:selectionAndInheritance,1:selectionAndInheritance,2:() => grouped(selectiveBreeding,naturalSelection,predationAndInheritance,
     () => photo('peppered-moth-morphs', 'Light and dark peppered moths', 'On pale, unpolluted bark the light moth is camouflaged and the dark one is easy for a bird to spot. Where bark is darkened by soot, the advantage is reversed.'))},
@@ -2003,7 +2027,7 @@ export const moreGcseStepVisuals = {
   'potable-water': {0:waterForDrinking,1:() => grouped(filtration,waterRoutes,
     () => photo('filter-beds-walthamstow', 'Filter beds at a water treatment works', 'The flat rectangles in the middle distance are filter beds. Water from a reservoir passes slowly through beds of sand and gravel, which trap solid particles. Sterilising comes afterwards.')),2:lifeCycle},
   'electromagnet-switch': {0:wireAndCoil,1:currentMagnitudeAndDirection,2:ironCoreEffects},
-  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
+  'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals,2:metalDisplacement},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
   'prevention-and-medicines': {0:() => grouped(transmissionAndPrevention,
     () => photo('handwashing-scrub', 'Washing hands before surgery', 'Hospital staff scrub with soap before an operation. The same idea at home, washing hands with soap, removes pathogens and interrupts spread by touch and from food.')),1:() => grouped(antibioticsAndSelection,
