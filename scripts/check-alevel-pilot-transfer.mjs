@@ -36,7 +36,9 @@ export async function checkPilotTransfer(browser, base) {
     let theory = page.locator("#osmosis-theory-pilot");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     await go("topic-a2");
-    await page.getByRole("link", { name: /^Learn\s*:\s*Osmosis and water potential \(RP3\)$/i }).press("Enter");
+    // Lesson hub: the row has the title and a Revise shortcut; the title is the way into Learn.
+    assert.equal(await page.getByRole("link", { name: /^Revise\s*:\s*Osmosis and water potential \(RP3\)$/i }).getAttribute("href"), "#lesson-a2-osmosis");
+    await page.getByRole("link", { name: "Osmosis and water potential (RP3)", exact: true }).press("Enter");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     assert.equal(await theory.locator('.osm-routes [aria-current="page"]').innerText(), "Learn");
     assert(await theory.getByRole("img", { name: /number line.*minus 600.*minus 200/i }).isVisible(), "the theory guide should reuse the labelled comparison visual");
@@ -70,17 +72,42 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
     await theory.getByRole("heading", { name: "Explain a mass gain" }).waitFor();
     assert.equal(await theory.getByRole("textbox").inputValue(), theoryExplanation, "targeted teaching should preserve a written revision response");
-    await go("theory-a2-osmosis?route=challenge&task=challenge-total");
-    await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
-    await theory.getByRole("textbox").fill("-650");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-percent");
+    await theory.getByRole("heading", { name: "Percentage change in mass" }).waitFor();
+    const signedPotential = theory.getByRole("textbox");
+    assert.equal(await signedPotential.getAttribute("inputmode"), "text", "Signed answers must not request the iOS keypad without a minus key");
+    await signedPotential.focus();
+    await page.keyboard.type("-8");
+    assert.equal(await signedPotential.inputValue(), "-8");
     await theory.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await theory.locator(".osm-feedback").innerText(), /−900 \+ 250 = −650/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /−8\.0%/);
     await page.getByRole("link", { name: "Explore required practical 3", exact: true }).press("Enter");
     await page.locator("#osmosis-pilot").getByRole("heading", { name: "Predict net water movement" }).waitFor();
     await page.getByRole("link", { name: "Back to osmosis learning" }).press("Enter");
-    await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
-    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-total/);
-    assert.equal(await theory.getByRole("textbox").inputValue(), "-650", "the theory-to-practical return should preserve the task and response");
+    await theory.getByRole("heading", { name: "Percentage change in mass" }).waitFor();
+    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-percent/);
+    assert.equal(await theory.getByRole("textbox").inputValue(), "-8", "the theory-to-practical return should preserve the task and response");
+    // The osmosis Challenge is its own 8-question sequence within AQA content.
+    await go("theory-a2-osmosis?route=challenge");
+    await theory.getByRole("heading", { name: "Which is highest?" }).waitFor();
+    assert.equal(await theory.locator(".osm-task > .osm-eyebrow").innerText(), "Challenge · 1 of 8");
+    assert.doesNotMatch(await theory.innerText(), /pressure potential|solute potential/i, "no beyond-specification components");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-curve");
+    await theory.locator("#osmosis-answer").fill("0.34");
+    await theory.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.equal(await theory.locator(".osm-feedback").getAttribute("data-outcome"), "correct");
+    assert(await theory.locator(".lesson-challenge-figure").evaluate(el => el.scrollWidth <= el.clientWidth + 2), "potato graph fits");
+    assert.equal(await theory.locator(".lesson-challenge-figure svg[role=img]").count(), 1, "potato results are shown as a graph");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-explain");
+    await theory.getByRole("textbox").fill("Water enters by osmosis in pure water.");
+    await theory.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.equal(await theory.locator(".osm-feedback .osm-criteria li").count(), 3);
+    await go("theory-a2-osmosis?route=challenge&task=challenge-evaluate");
+    await theory.getByRole("textbox").fill("The zero-change concentration is an estimate.");
+    await theory.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.match(await theory.locator(".osm-feedback").innerText(), /similar initial water potentials/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /do not establish exact equality/i);
+
 
     await go("practical-3?route=learn&task=learn-method");
     let host = page.locator("#osmosis-pilot");

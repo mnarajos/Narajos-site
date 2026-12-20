@@ -16,6 +16,8 @@ try {
  for (const width of [320,1280]) {
   const page = await browser.newPage({viewport:{width,height:900}});
   await page.goto(`${base}/science-catch-up/lesson/?year=8&topic=periodic-table`);
+  const reference = page.getByText('Explore the full periodic table (optional)', {exact:true});
+  await reference.focus(); await page.keyboard.press('Enter');
   const grid=page.locator('.catchup-periodic').first(); await grid.waitFor();
   assert(await page.getByText(/Key: In each box, the number at the top is the atomic number/).first().isVisible(), 'element key is visible');
   const cells=await grid.locator(':scope > span').evaluateAll(els=>els.map(e=>({symbol:e.dataset.symbol,number:+e.dataset.atomicNumber,row:+getComputedStyle(e).gridRowStart,column:+getComputedStyle(e).gridColumnStart,classes:e.className})));

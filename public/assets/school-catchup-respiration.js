@@ -41,7 +41,8 @@ function workedContent(container, worked) {
 }
 
 export function mountRespirationRevise(host, model, lesson) {
-  const {id, year, hook, code, steps, retry} = lesson;
+  const {id, year, hook, code, steps} = lesson;
+  const retry = lesson.retry ?? lesson.retiredRetry; // Learn no longer shows the extra question; Revise still uses it.
   const questions = retry ? [...steps, retry, lesson.exerciseApplication] : [...steps, lesson.exerciseApplication];
   const workedModel = null;
   const key = prefix + year + "." + id;

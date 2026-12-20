@@ -7,6 +7,8 @@ on:
       - 'public/**'
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
       - 'scripts/check-human-challenges.mjs'
@@ -19,6 +21,8 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   pull_request:
@@ -26,6 +30,8 @@ on:
       - 'public/**'
       - 'scripts/check-site.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
       - 'scripts/check-human-challenges.mjs'
@@ -38,9 +44,17 @@ on:
       - 'scripts/check-alevel-molecules-figures.mjs'
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
+      - 'scripts/check-option-counts.mjs'
+      - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
   workflow_dispatch:
+
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -54,13 +68,17 @@ jobs:
         run: |
           node scripts/check-site.mjs
           node scripts/check-flashcards.mjs
+          node scripts/check-alevel-topic1-key-terms.mjs
+          node scripts/check-alevel-flashcard-learn-links.mjs
           node scripts/check-human-biology.mjs
           node scripts/check-human-key-terms.mjs
           node scripts/check-human-challenges.mjs
           node scripts/check-human-skills.mjs
           node scripts/check-catchup-visual-integrity.mjs
           node scripts/check-alevel-catchup-figures.mjs
+          node scripts/check-alevel-fractions.mjs
           node scripts/check-alevel-molecules-figures.mjs
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
+          node scripts/check-option-counts.mjs
 

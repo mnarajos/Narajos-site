@@ -98,7 +98,8 @@ try {
   assert.deepEqual(await page.locator(".home-option--sim .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teaching/simulations/", "/teaching/enzyme-investigations/"]);
   assert.deepEqual(await page.locator(".home-option--questions .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teacher/", "/teaching/focused-writing/"]);
   assert.equal(await page.getByRole("link", { name: /Put digestive enzymes to the test/ }).count(), 1);
-  assert(await page.locator(".home-option--sim p").evaluate(p => parseFloat(getComputedStyle(p).fontSize) >= 16));
+  // The tool sections have no description line; their links are the text a visitor reads.
+  assert(await page.locator(".home-option--sim .home-links a").first().evaluate(a => parseFloat(getComputedStyle(a).fontSize) >= 16));
   await page.goto(base + "/ks3/");
   const year7 = page.locator("#year-7 summary");
   assert(await year7.isVisible());
@@ -127,11 +128,11 @@ try {
     assert.deepEqual(violations,[],name);
   }
   await page.goto(base+"/ks3/lesson/?topic=separating-techniques");
+  await page.getByText("More practice (optional)",{exact:true}).tap();
   const diagram=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await diagram.locator(":scope > summary").tap();
-  await diagram.getByRole("button",{name:"Enlarge diagram"}).tap();
-  await scanState("Enlarged diagram inspection");
-  await page.keyboard.press("Escape");
+  assert.equal(await diagram.getByRole("button",{name:"Enlarge diagram"}).count(),0,"Diagrams fit the page and are not enlarged in a dialog");
+  await scanState("Open diagram question");
   await page.goto(base+"/teaching/focused-writing/gcse/");
   await page.getByRole("button",{name:"Write my response"}).tap();
   await page.locator("#gcse-paragraph").fill("Water entered by osmosis.");

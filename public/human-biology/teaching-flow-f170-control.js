@@ -364,7 +364,7 @@
     ];
 
     const gametes = [
-      choice("sperm-mito", "Link", "Mitochondria in the midpiece of a sperm are damaged. Which function is most directly affected?", 1,
+      choice("sperm-mito", "Link", "Mitochondria in the middle section (midpiece) of a sperm are damaged. Which function is most directly affected?", 1,
         [["The acrosome releasing its contents.", "The acrosome is in the head and its contents help penetration."],
          ["Movement of the flagellum, which needs ATP.", ""],
          ["Carrying a haploid nucleus.", "The nucleus is in the head and is not powered by midpiece mitochondria."],

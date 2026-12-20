@@ -13,6 +13,12 @@
  const photo800 = (file, alt, caption) => ({ src: base + file + '.webp', width: 800, height: 800, compact: true, alt, caption });
  const photo = (file, alt, caption) => ({ src: base + file + '.webp', width: 640, height: 640, compact: true, alt, caption });
  const photos = {
+  kidneyCut: { src: '/assets/own-photos/kidney-cut-open-labelled.webp', width: 830, height: 790, compact: true,
+   alt: 'An animal kidney cut in half lengthways and laid open on paper. Labels point to the capsule, the thin outer skin; the cortex, the outer band of tissue; the medulla, the darker inner tissue around the pelvis; and the pale renal pelvis in the centre.',
+   caption: 'A kidney cut open lengthways. The nephrons lie in the cortex and medulla; urine drains into the pale renal pelvis.' },
+  earThermometer: { src: '/assets/own-photos/ear-thermometer-reading.webp', width: 720, height: 960, compact: true,
+   alt: 'A hand holds a white and silver digital ear thermometer. Its screen shows a reading of 37.9 degrees Celsius, with age-range symbols below it.',
+   caption: 'An ear thermometer. It measures the heat given off by the eardrum, which is close to core temperature.' },
   peas: photo800('pea-flowers-purple-white',
    'Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.',
    'Two flower colours in garden peas: two phenotypes of one characteristic.'),
@@ -47,9 +53,9 @@
    'In a dim room, a sonographer in navy scrubs holds an ultrasound probe on the abdomen of a smiling pregnant woman lying back. A monitor behind them shows a grey-blue scan image.'),
   fertilityConsult: photo800('fertility-consultation',
    'A doctor with a clipboard sits facing a man and a woman on a sofa. The couple listen with their hands clasped. A box of tissues stands on the table.'),
-  incubator: photo800('embryo-incubator',
+  incubator: photo800('laboratory-incubator',
    'A scientist in a hair cover, mask and gloves places a small clear dish containing pink liquid onto a shelf inside an open laboratory incubator.',
-   'Dishes with gametes or early embryos are kept in an incubator, where conditions are controlled.'),
+   'An incubator keeps cultures at a controlled temperature.'),
   stadiometer: photo800('height-stadiometer',
    'A nurse in navy scrubs reaches up to lower a flat headpiece onto the head of a woman who stands upright against a wall-mounted height measure.'),
   scales: photo800('weighing-scales',
@@ -130,16 +136,16 @@
   rollator: photo('rollator-walking',
    'A smiling older man walks along a bright corridor with a four-wheeled rollator that has a seat and a bag.',
    'A rollator: a wheeled walking aid with brakes and a seat.'),
-  hiatus: { ...photo('hiatus-hernia-diagram', 'Labelled diagram of a hiatus hernia. The upper stomach moves up through the opening in the diaphragm into the chest cavity, while the rest of the stomach stays in the abdomen.'), width: 800, height: 800 },
+  hiatus: { src: '/human-biology/f171-hiatus-hernia.svg', width: 360, height: 360, compact: true, alt: 'Side view of the chest and abdomen, divided by the diaphragm. The oesophagus comes down through a wide opening in the diaphragm. The upper part of the stomach has slid up through the opening and sits in the chest cavity. The rest of the stomach stays below the diaphragm in the abdominal cavity.' },
   polio: photo('oral-polio-vaccine',
    'A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.',
    'An oral vaccine given as drops.'),
   candida: photo('candida-yeast-illustration',
    'Illustration of round and chain-like yeast cells growing on a pink, moist body surface.',
    'Illustration of yeast cells and hyphae growing on a moist surface of the body.'),
-  fungalPlate: photo('fungal-colonies-plate',
-   'Rows of clear plastic wells each hold round, cream-coloured fungal colonies on a pale gel.',
-   'Fungal colonies growing in a laboratory culture plate.'),
+  organoids: photo('organoids-culture-plate',
+   'Rows of clear plastic wells each hold several small, round, cream-coloured clumps of cells in a pale liquid.',
+   'Organoids growing in the wells of a culture plate. Each clump is a small three-dimensional tissue model.'),
   tick: photo('tick-on-skin',
    'A brown tick with a dark shield and eight legs is attached to skin, with a small spot of blood at the bite.',
    'A tick attached to skin. In Lyme disease the tick is the vector.'),
@@ -256,7 +262,11 @@ place('f171/4.2.2', 0, photos.daily);
  placeAboveComparison('f171/4.2.1', photos.colon);
  place('f171/1.2.1.hiatus', 0, photos.hiatus);
  place('f171/1.3.1.fungi', 0, photos.candida);
- place('f171/1.3.1.fungi', 0, photos.fungalPlate);
+ // F170 Tissue cultures and organoids: cultures are kept at a controlled temperature; organoids in a culture plate.
+ place('f170/2.2.1', 1, photos.kidneyCut);
+ place('f170/3.1.2.temperature', 0, photos.earThermometer, 'cold');
+ place('f170/1.2.3', 0, photos.incubator);
+ place('f170/1.2.3', 1, photos.organoids);
  place('f171/1.3.1.bacteria', 0, photos.tick);
  place('f171/1.3.1.worms', 0, photos.fluke);
  place('f171/1.3.1.worms', 0, photos.farmer);
@@ -277,7 +287,7 @@ place('f171/4.2.2', 0, photos.daily);
  place('f174/4.3.3',0,photos.meditation);
  place('f175/2.1',0,photos.booking); place('f175/2.1',0,photos.bpPregnancy); place('f175/2.1',0,photos.ultrasound); place('f175/2.1',0,photos.bump);
  place('f175/a3',0,photos.fertilityConsult);
- place('f175/a4',0,photos.incubator); place('f175/a4',0,photos.icsi);
+ place('f175/a4',0,photos.icsi);
  place('f174/a1',0,photos.ironPlate);
  place('f174/3.1.2',1,photos.treadmill);
 }());

@@ -108,6 +108,7 @@ for(const full of htmlFiles){
  const relative=path.relative(root,full).replaceAll(path.sep,"/");
  const html=readFileSync(full,"utf8");
  requireTrue(html.includes('href="/assets/home-link.css"'),"Shared homepage control styles missing: "+relative);
+ requireTrue(html.includes('src="/assets/units-together.js"'),"Shared number-and-unit script missing (keeps a value with its unit on one line): "+relative);
  requireTrue(html.includes('href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage"'),"Canonical homepage control missing: "+relative);
  requireTrue(/<html\b[^>]*lang="en(?:-GB)?"/i.test(html),"Missing English language attribute: "+relative);
  requireTrue(/<title>[^<]+<\/title>/i.test(html),"Missing page title: "+relative);
@@ -150,7 +151,7 @@ requireTrue(alevel.includes('href="#catchup-')&&alevel.includes('if(h==="catchup
 requireTrue(home.includes('href="/human-biology/"'),"Human Biology link missing from homepage");
 requireTrue(read("human-biology/index.html").includes('/human-biology/app.js'),"Human Biology application script missing");
 requireTrue(read("human-biology/index.html").includes('href="/" id="site-home"'),"Human Biology site return link missing");
-requireTrue(home.includes("Focused Questions"),"Teacher tool not discoverable from homepage");
+requireTrue(home.includes("Retrieval questions"),"Teacher tool not discoverable from homepage");
 const sharedHeaderPages=["index.html","teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html"];
 for(const p of sharedHeaderPages){
  const html=read(p);
@@ -184,7 +185,7 @@ for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html"
 const teachingOverview=read("teaching/index.html");
 const learnerCards=[...teachingOverview.matchAll(/<a class="app-card[^"]*" href="(\/[^"]+)"/g)].map(m=>m[1]);
 requireTrue(learnerCards.join(",")==="/gcse/,/alevel/,/human-biology/","Teaching overview must show all three learner apps before educator tools");
-requireTrue(teachingOverview.includes('href="/teacher/"')&&teachingOverview.includes("For educators"),"Focused Questions needs a separate educator section");
+requireTrue(teachingOverview.includes('href="/teacher/"')&&teachingOverview.includes("For educators"),"Retrieval questions needs a separate educator section");
 requireTrue(home.includes("complement classroom teaching rather than replace it"),"Homepage missing teacher-complement rationale");
 requireTrue(home.includes("Learning &amp; Teaching in Science"),"Homepage title missing");
 requireTrue(home.includes("used freely for personal study and classroom teaching"),"Homepage missing educational permission");
@@ -196,7 +197,10 @@ requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Foote
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
 for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
- requireTrue(home.includes(`href="${route}">${label}</a>`),`Homepage course entrance missing: ${label}`);
+ // The card holds a decorative drawing, the exam-board line, the subject name and an arrow; its text must still read as the course label.
+ const card=home.match(new RegExp(`<a class="home-course[^"]*" href="${route}">([^]*?)</a>`));
+ const cardText=card?card[1].replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim():"";
+ requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
 requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
@@ -233,8 +237,8 @@ try{
  requireTrue(humanIndex.includes("reproduction-simulation.js")&&humanIndex.includes("reproduction-simulation.css"),"F175 interactive model assets missing");
  requireTrue(read("human-biology/reproduction-simulation.js").includes("LH surge")&&read("human-biology/companion.js").includes("KeystoneReproductionSimulation.mount"),"F175 hormone-sequence model must be available in catch-up");
 }catch(e){failures.push("Catch-up visual script failed to parse or render: "+e.message);}
-requireTrue(teacher.includes('class="narajos-home" aria-label="Narajos homepage"'),"Focused Questions return link missing");
-requireTrue(["printq","printms","printboth"].every(id=>teacher.includes('id="'+id+'"')),"Focused Questions print options missing");
+requireTrue(teacher.includes('class="narajos-home" aria-label="Narajos homepage"'),"Retrieval questions return link missing");
+requireTrue(["printq","printms","printboth"].every(id=>teacher.includes('id="'+id+'"')),"Retrieval questions print options missing");
 for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");

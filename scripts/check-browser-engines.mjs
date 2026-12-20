@@ -72,7 +72,7 @@ try {
   await open("/gcse/");
   const gcseSearch = page.getByRole("searchbox", { name: "Topic or keyword" });
   await gcseSearch.fill("organisation");
-  await page.getByRole("link", { name: "Learn and practise: Organisation", exact: true }).click();
+  await page.getByRole("link", { name: "Browse topic: Organisation", exact: true }).click();
   await page.getByRole("heading", { name: /Organisation/, level: 1 }).waitFor();
   await fits();
 
@@ -80,12 +80,12 @@ try {
   const rateGraph = page.getByRole("img", {name: /Graph of initial reaction rate against substrate concentration/});
   const diagram = page.locator(".kc-visual-art").filter({has: rateGraph});
   await rateGraph.waitFor({ state: "visible" });
-  assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), "A large diagram should scroll inside its panel");
+  assert(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "A large diagram should shrink to fit its panel, not scroll sideways");
   assert(await page.locator(".kc-simulation-link").count() > 0);
   await fits();
 
   await open("/alevel/?exam-check=1#exam-osmosis");
-  await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
+  await page.getByRole("button", { name: "Skip the worked example", exact: true }).press("Enter");
   const numeric = page.locator(".al-practice input[name=number]");
   await numeric.fill("−500");
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
@@ -169,6 +169,7 @@ try {
   await fits();
 
   await open("/teacher/");
+  await page.getByRole("button", { name: "Do Now", exact: true }).click();
   await page.getByRole("button", { name: "Year 9", exact: true }).click();
   const topic = page.locator("#lesson");
   await topic.selectOption({ index: 2 });

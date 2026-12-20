@@ -45,13 +45,17 @@ try {
     const topic = await cellTopic.locator("strong").innerText();
     await cellTopic.press("Enter");
     await main.getByRole("heading", {level: 1, name: topic, exact: true}).waitFor();
-    await selected("Learn");
+    // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. The topic header offers Flashcards; Revise and Challenge are on each lesson row.
+    const topicActions = main.getByRole("navigation", { name: "Topic practice" });
+    await topicActions.waitFor();
+    assert.equal(await routes.count(), 0, "no route tabs on a topic page");
+    await fits();
     await snapshot("learn");
-    await main.getByRole("link", { name: /Generalised human cell and cell specialisation/ }).press("Enter");
+    await main.locator('a.hub-row-title[href="#catchup/f170/1.1.1"]').press("Enter");
     await heading.filter({ hasText: "Human cells and specialisation" }).waitFor();
     await main.locator('.crumb a[href="#unit/f170/a1"]').press("Enter");
     await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();
-    await routes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await main.locator('li:has(a.hub-row-title[href="#catchup/f170/1.1.1"]) a.hub-row-revise').press("Enter");
     await selected("Revise");
     await snapshot("revise");
     const question = main.locator(".k-question-paper");
@@ -61,15 +65,14 @@ try {
     const hint = question.locator('[data-k-action="hint"]');
     await hint.press("Enter");
     await question.locator("[data-hint-content]").waitFor();
-    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/a1-revise")));
+    const draft = await page.evaluate(() => (()=>{const key=Object.keys(localStorage).find(k=>k.startsWith("narajos-human-challenge-v2-session-")&&k.includes("f170"));return key?JSON.parse(localStorage.getItem(key)):null;})());
     assert(draft?.queue.length);
     await main.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await main.locator(".k-catchup-concept").waitFor();
     await main.locator("[data-hb-resume]").press("Enter");
     await selected("Revise");
     await question.locator("[data-hint-content]").waitFor();
-    const returned = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/a1-revise")));
+    const returned = await page.evaluate(() => (()=>{const key=Object.keys(localStorage).find(k=>k.startsWith("narajos-human-challenge-v2-session-")&&k.includes("f170"));return key?JSON.parse(localStorage.getItem(key)):null;})());
     assert.deepEqual(returned.queue, draft.queue);
     assert.equal(returned.index, draft.index);
     assert.deepEqual(returned.answers, draft.answers);

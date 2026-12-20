@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420" role="img" aria-labelledby="title desc">
-<title id="title">Stem-cell activity and potential</title><desc id="desc">An adult stem cell may be quiescent, then respond to a local signal and divide. Some descendant cells can differentiate within its tissue lineage. A pluripotent stem cell is shown as able to form cells from several different body tissues; this is a simplified comparison of potential.</desc>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#285f68"/></marker></defs><rect width="280" height="420" rx="12" fill="#f4f9f8"/>
-<g font-family="system-ui,sans-serif" fill="#243e49" text-anchor="middle" font-size="15"><text x="140" y="24" font-weight="700">Stem-cell states</text><text x="140" y="50">Adult stem cell example</text>
-<circle cx="53" cy="98" r="19" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="53" cy="98" r="7" fill="#67877e"/>
-<path d="M78 98h50" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="103" y="80" font-size="13">Local signal</text>
-<circle cx="151" cy="88" r="15" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="151" cy="88" r="6" fill="#67877e"/><circle cx="151" cy="119" r="15" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="151" cy="119" r="6" fill="#67877e"/>
-<path d="M166 119L204 108" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><circle cx="225" cy="104" r="19" fill="#e8b79e" stroke="#a35d43" stroke-width="2"/><circle cx="225" cy="104" r="6" fill="#a35d43"/>
-<text x="53" y="150" font-size="14">Quiescent</text><text x="151" y="150" font-size="14">Division</text><text x="225" y="150" font-size="14">Specialised</text><text x="225" y="167" font-size="14">descendant</text>
-<path d="M20 185h240" stroke="#c0d6d2"/><text x="140" y="211">Pluripotent cell potential</text>
-<circle cx="140" cy="250" r="20" fill="#d8c8e2" stroke="#7b6289" stroke-width="2"/><circle cx="140" cy="250" r="7" fill="#7b6289"/>
-<path d="M122 267L67 307M140 272v35M158 267l55 40" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-<circle cx="55" cy="325" r="16" fill="#e5c3ae" stroke="#a16b4d" stroke-width="2"/><circle cx="140" cy="325" r="16" fill="#accfca" stroke="#438076" stroke-width="2"/><circle cx="225" cy="325" r="16" fill="#e2c2d1" stroke="#a76683" stroke-width="2"/>
-<text x="55" y="359" font-size="14">Nerve cell</text><text x="140" y="359" font-size="14">Gut cell</text><text x="225" y="359" font-size="14">Muscle cell</text>
-<text x="140" y="392" font-size="14">Examples, not a complete lineage.</text><text x="140" y="411" font-size="14">Cells are schematic.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" role="img" aria-labelledby="title desc">
+<title id="title">Stem-cell activity and potential</title><desc id="desc">An adult stem cell rests as a quiescent cell. After a local signal it divides by mitosis into two cells, shown on a horizontal arrow in a different colour. One of the two cells differentiates into a specialised cell, shown on a second horizontal arrow. A separate pluripotent stem cell has three arrows to examples of nerve, gut and muscle cells, a simplified comparison of potential.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#285f68"/></marker><marker id="arrm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#8a4b9c"/></marker></defs><rect width="320" height="420" rx="12" fill="#f4f9f8"/>
+<g font-family="system-ui,sans-serif" fill="#243e49" text-anchor="middle" font-size="16"><text x="160" y="24" font-weight="700">Stem-cell states</text><text x="160" y="50">Adult stem cell example</text>
+<circle cx="48" cy="108" r="19" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="48" cy="108" r="7" fill="#67877e"/>
+<path d="M72 108H110" stroke="#8a4b9c" stroke-width="3" fill="none" marker-end="url(#arrm)"/><text x="91" y="96" font-size="14" font-weight="700" fill="#8a4b9c">Mitosis</text>
+<circle cx="136" cy="92" r="14" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="136" cy="92" r="5.500" fill="#67877e"/><circle cx="136" cy="124" r="14" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="136" cy="124" r="5.500" fill="#67877e"/>
+<path d="M156 124H256" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="206" y="116" font-size="14" fill="#285f68">Differentiation</text>
+<circle cx="278" cy="124" r="19" fill="#e8b79e" stroke="#a35d43" stroke-width="2"/><circle cx="278" cy="124" r="6" fill="#a35d43"/>
+<text x="48" y="150">Quiescent</text><text x="136" y="158">Two cells</text><text x="268" y="156">Specialised</text><text x="268" y="176">descendant</text>
+<text x="136" y="178" font-size="13">A local signal starts</text><text x="136" y="194" font-size="13">the division</text>
+<path d="M20 205h280" stroke="#c0d6d2"/><text x="160" y="228">Pluripotent cell potential</text>
+<circle cx="160" cy="262" r="20" fill="#d8c8e2" stroke="#7b6289" stroke-width="2"/><circle cx="160" cy="262" r="7" fill="#7b6289"/>
+<path d="M145 275L88.500 325" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><path d="M160 284V317" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><path d="M175 275L231.500 325" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<circle cx="75" cy="337" r="16" fill="#e5c3ae" stroke="#a16b4d" stroke-width="2"/><circle cx="160" cy="337" r="16" fill="#accfca" stroke="#438076" stroke-width="2"/><circle cx="245" cy="337" r="16" fill="#e2c2d1" stroke="#a76683" stroke-width="2"/>
+<text x="75" y="371">Nerve cell</text><text x="160" y="371">Gut cell</text><text x="245" y="371">Muscle cell</text>
+<text x="160" y="396" font-size="14">Examples, not a complete lineage.</text><text x="160" y="412" font-size="14">Cells are schematic.</text></g></svg>

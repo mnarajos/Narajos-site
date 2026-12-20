@@ -1,0 +1,3 @@
+@media (max-width: 30rem) {
+  #rp8-evidence-pilot .osm-table-wrap :is(th, td) { padding-inline: .3rem; }
+}
