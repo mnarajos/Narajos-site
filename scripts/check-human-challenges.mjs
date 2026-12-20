@@ -697,6 +697,7 @@ load("human-biology/f170-mitochondrial-origin.js");
 load("human-biology/teaching-flow-f170-systems.js");
 load("human-biology/f170-pregnancy-age.js");
 load("human-biology/f170-stomach-disease.js");
+load("human-biology/f170-f171-spec-gaps.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");
 load("human-biology/f172-linkage-mapping.js");
