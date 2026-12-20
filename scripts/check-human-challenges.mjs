@@ -709,6 +709,7 @@ load("human-biology/f173-laboratory-disciplines.js");
 load("human-biology/f174-growth-reference.js");
 load("human-biology/f174-food-label-comparisons.js");
 load("human-biology/f174-nutrient-excess.js");
+load("human-biology/f175-pre-eclampsia.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],
