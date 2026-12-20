@@ -5,15 +5,23 @@
   const key = 'narajos-dictionary-cards-v1';
   let entries = [], cards = [], view = 'browse', session = null, loadFailed = false, unreadable = false, page = 0;
   const pageSize = 50, roundSize = 5;
-  const roundKey = 'narajos-dictionary-round-v1';
+  const roundKey = scope => 'narajos-dictionary-round-v1:' + scope;
   const courseKey = 'narajos-dictionary-course-v1';
-  let paused;
-  try { paused = JSON.parse(sessionStorage.getItem(roundKey)); } catch (_) {}
+  const pausedRounds = new Map();
+  function pausedRound(scope) {
+    if (!pausedRounds.has(scope)) {
+      let saved;
+      try { saved = JSON.parse(sessionStorage.getItem(roundKey(scope))); } catch (_) {}
+      pausedRounds.set(scope, saved?.scope === scope && Array.isArray(saved.queue) ? saved : null);
+    }
+    return pausedRounds.get(scope);
+  }
   function rememberRound(round) {
-    paused = round?.queue.length ? round : null;
+    const queued = round.queue.length ? round : null;
+    pausedRounds.set(round.scope, queued);
     try {
-      if (paused) sessionStorage.setItem(roundKey, JSON.stringify(paused));
-      else sessionStorage.removeItem(roundKey);
+      if (queued && !unreadable) sessionStorage.setItem(roundKey(round.scope), JSON.stringify(round));
+      else sessionStorage.removeItem(roundKey(round.scope));
     } catch (_) {
       warning('This review can continue now, but its place may be lost if you reload.');
     }
@@ -161,7 +169,8 @@
     const due = available.filter(c => c.review?.due <= now).sort((a,b) => a.review.due - b.review.due);
     const ready = [...due, ...available.filter(c => !c.review)].slice(0, roundSize);
     const actions = node('div'); actions.className = 'actions';
-    const canResume = paused?.scope === course.value && Array.isArray(paused.queue) && paused.queue.some(availableInCollection);
+    const paused = pausedRound(course.value);
+    const canResume = paused?.queue.some(availableInCollection);
     if (canResume) {
       const resumeAction = button('Continue review', resume);
       resumeAction.disabled = Boolean(paused.saving);
@@ -194,6 +203,7 @@
     showPrompt();
   }
   function resume() {
+    const paused = pausedRound(course.value);
     session = {...paused, queue: paused.queue.filter(availableInCollection), saving: false};
     session.total = session.completed + session.queue.filter(card => !card.retry).length;
     rememberRound(session);
@@ -265,11 +275,7 @@
       if (!good) active.later++;
     }
     active.saving = active.revealed = false;
-    if (paused === active && !unreadable) rememberRound(active);
-    else if (paused === active) {
-      paused = active.queue.length ? active : null;
-      try { sessionStorage.removeItem(roundKey); } catch (_) {}
-    }
+    if (pausedRound(active.scope) === active) rememberRound(active);
     if (session === active) showPrompt();
     else if (!session && view === 'collection') render();
   }

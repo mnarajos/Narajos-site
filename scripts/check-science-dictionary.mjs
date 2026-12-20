@@ -74,6 +74,40 @@ try {
     await page.getByRole('button', {name:'Review 1 ready card'}).waitFor();
     await page.close();
   }
+  {
+    const page = await browser.newPage();
+    await page.addInitScript(() => {
+      const key = 'narajos-dictionary-cards-v1';
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, JSON.stringify({version: 1, cards: [
+        {id: 'SCI-0253', course: 'gcse'},
+        {id: 'SCI-0622', course: 'gcse'},
+        {id: 'SCI-0253', course: 'ks3'}
+      ]}));
+    });
+    await page.goto(base + '/dictionary/?course=gcse');
+    const filter = page.locator('#course');
+    const collection = page.getByRole('button', {name:'My flashcards'});
+    await collection.press('Enter');
+    await page.getByRole('button', {name:'Review 2 ready cards'}).press('Enter');
+    await page.getByRole('button', {name:'Reveal answer'}).press('Enter');
+    await page.getByRole('button', {name:'Got it'}).press('Enter');
+    await page.getByRole('heading', {name:'osmosis',exact:true}).waitFor();
+    await page.getByRole('button', {name:'Pause review'}).press('Enter');
+    await filter.selectOption('ks3');
+    await page.getByRole('button', {name:'Review 1 ready card'}).press('Enter');
+    await page.getByRole('button', {name:'Pause review'}).press('Enter');
+    await page.reload();
+    await collection.press('Enter');
+    await page.getByRole('button', {name:'Continue review'}).press('Enter');
+    await page.getByRole('heading', {name:'osmosis',exact:true}).waitFor();
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /^osmosis$/);
+    await page.getByRole('button', {name:'Pause review'}).press('Enter');
+    await filter.selectOption('ks3');
+    await page.getByRole('button', {name:'Continue review'}).press('Enter');
+    await page.getByRole('heading', {name:'diffusion',exact:true}).waitFor();
+    await page.close();
+  }
   // Two tabs and Glossary must update the same collection without replacing
   // a newer snapshot or losing review history from another tab.
   {
