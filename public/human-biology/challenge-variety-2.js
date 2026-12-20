@@ -35,6 +35,16 @@ var additions=[
  hintCue:"Which part is shaped for absorbing nutrients, and which part ends with faeces?"
 },
 {
+ id:"var2-f170-gut-order",unit:"f170",area:2,section:"2.2.2",type:"order",level:"core",
+ register:"2.2.2-r06",
+ stem:"Put the parts of the gastrointestinal system in the order that food passes through them.",
+ items:["Buccal cavity (mouth)","Oesophagus","Stomach","Small intestine","Large intestine"],
+ model:"Buccal cavity → oesophagus → stomach → small intestine → large intestine.",
+ explain:"Food is chewed in the buccal cavity, passes down the oesophagus to the stomach, then through the small intestine, where most digested food is absorbed, and the large intestine.",
+ misconception:"The large intestine comes before the small intestine because it is larger.",
+ hintCue:"Follow the food from the mouth to where waste leaves the body."
+},
+{
  id:"var2-f170-urine-order",unit:"f170",area:2,section:"2.1.2",type:"order",level:"apply",
  register:"2.1.2-r18, r19",cras:"Complexity: link several stages of urine formation in one chain.",
  stem:"Put these stages of urine formation in order.",

@@ -205,6 +205,47 @@
     )}
   ]);
 
+  /* F170 3.3.2: hormones in pregnancy and birth */
+  add("f170/3.3.2.pregnancy", {
+    title: "What do hormones do in pregnancy and at birth?",
+    goal: "Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth.",
+    practice: "3.3.2", revision: 1,
+    explain: [
+      "After fertilisation, the embryo implants in the uterine lining. Progesterone, with oestrogen, keeps the lining in place, so it is not shed and there is no period. High levels of both hormones also stop FSH and LH being released, so no new follicle develops and no second egg is released.",
+      "Near the end of pregnancy the balance of hormones changes. Oestrogen rises compared with progesterone, which makes the muscle of the uterus more able to contract. A hormone from the pituitary gland called oxytocin, which is not one of the five hormones named in the specification, then stimulates strong contractions that push the baby out."
+    ],
+    takeHome: [
+      "In pregnancy, progesterone with oestrogen keeps the uterine lining in place, so there is no period.",
+      "High oestrogen and progesterone stop FSH and LH being released, so no new egg develops.",
+      "Near birth, oestrogen rises compared with progesterone, so the uterus muscle contracts more easily."
+    ]
+  }, kit => [
+    {type: "input", key: "pregnancy", heading: "Which hormones keep a pregnancy going?", paragraphs: [
+      "Before pregnancy, progesterone from the corpus luteum keeps the uterine lining in place for a short time. If no embryo implants, progesterone falls and the lining is shed in a period.",
+      "If an embryo implants, progesterone and oestrogen stay high. They keep the lining in place, so there is no period. They also stop FSH and LH being released, so no new follicle develops."
+    ]},
+    {type: "ask", id: "no-period", q: kit.choice("no-period", "Explain", "Why does a pregnant woman not have a period?", 0, [
+      ["Progesterone stays high and keeps the lining in place.", ""],
+      ["Progesterone falls, so the lining stays in place.", "A fall in progesterone makes the lining break down, which is what causes a period."],
+      ["FSH rises, so the lining is no longer needed.", "FSH helps follicles to develop. It does not hold the lining in place."]
+    ], "While progesterone stays high, the lining is kept in place, so it is not shed.", ["What does progesterone do to the uterine lining?"], "Review what happens to the lining when progesterone falls.")},
+    {type: "input", key: "birth", heading: "What helps to start birth?", paragraphs: [
+      "Near the end of pregnancy the muscle of the uterus must contract strongly to push the baby out. The hormone balance changes: oestrogen rises compared with progesterone, and the uterus muscle becomes more able to contract.",
+      "Oxytocin, a hormone from the pituitary gland, then stimulates strong contractions. It is not one of the five hormones named in the specification, so remember the oestrogen and progesterone change first."
+    ]},
+    {type: "ask", id: "birth-change", q: kit.choice("birth-change", "Interpret", "Which change near the end of pregnancy helps the uterus muscle to contract?", 1, [
+      ["Progesterone rises compared with oestrogen.", "A relatively high progesterone level keeps the uterus muscle quiet during pregnancy."],
+      ["Oestrogen rises compared with progesterone.", ""],
+      ["FSH rises and LH falls.", "FSH and LH are held down in pregnancy. They do not trigger birth."]
+    ], "Oestrogen rising compared with progesterone makes the uterus muscle more able to contract.", ["Which hormone keeps the uterus muscle relaxed during pregnancy?"], "Review which hormone changes near birth.")},
+    {type: "ask", id: "explain-pregnancy", heading: "Try it yourself", q: T.written(
+      "Explain how hormones prevent a period during pregnancy and how a change in hormones helps to start birth.",
+      ["Progesterone and oestrogen stay high, so the uterine lining is kept in place and is not shed.", "Near the end of pregnancy oestrogen rises compared with progesterone.", "This makes the muscle of the uterus more able to contract, which helps to start birth."],
+      "Progesterone and oestrogen stay high in pregnancy, so the uterine lining is kept in place and is not shed in a period. Near the end of pregnancy oestrogen rises compared with progesterone. This makes the muscle of the uterus more able to contract, which helps to start birth.",
+      ["Think about what happens to the lining, then about the balance of the two hormones near birth."]
+    )}
+  ]);
+
   /* F171 2.1: dietary programmes */
   add("f171/2.1.diet", {
     title: "Why is a dietary programme introduced?",

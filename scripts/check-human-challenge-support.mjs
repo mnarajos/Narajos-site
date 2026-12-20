@@ -228,5 +228,24 @@ try {
    assert.equal(await page.locator('[data-k-action="hint"]').count(),0,'no more hint buttons once everything is shown');
   } finally {await page.close();}
  }
+ // Long Learn pages: contents list, rules between topics and a way back, without leaving the lesson route.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  try{
+   await page.goto(base+'/human-biology/#catchup/f172/a1');
+   await page.waitForSelector('.hb-contents');
+   const links=page.locator('.hb-contents a');
+   assert((await links.count())>=6,'contents lists the reading sections');
+   assert.equal(await page.locator('hr.hb-seq-rule').count(),(await links.count())-1,'one rule between topics');
+   assert.equal(await page.locator('[data-hb-back-to-contents]').count(),(await links.count())-1,'one way back per topic');
+   await links.nth(4).click();
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','contents links keep the lesson route');
+   await page.locator('[data-hb-back-to-contents]').nth(3).click();
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','back link keeps the lesson route');
+   await page.goto(base+'/human-biology/#catchup/f170/1.1.3');
+   await page.waitForSelector('main h1');
+   assert.equal(await page.locator('.hb-contents').count(),0,'short lessons get no contents list');
+  } finally {await page.close();}
+ }
  console.log('Human challenge support passed: direct route, immediate Hint, timed Help, retry, honest Help continuation, keyboard, checked praise, Reteach and phone layouts.');
 } finally {await browser.close();server.close();}

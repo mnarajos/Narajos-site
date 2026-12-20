@@ -26,6 +26,16 @@ const photos = {
   // Third batch from Mr Meade, 19 December 2026 (resistance of a wire). Composite of two photos from the bank (b2-013, b2-012).
   "resistance-wire-apparatus-and-clip": ["", "", "meade", 960, 724,
     "Two photos labelled A and B. A: a metre rule lies along the front of a bench. Behind it on a wooden board are a digital ammeter reading 0.00, a digital voltmeter reading 1.58 and a yellow power supply, joined by red and black leads. A black lead with a crocodile clip hangs loose at the right. A second lead with a clip is at the left end of the rule. B: close view of a thin wire stretched along the metre rule beside the markings. A crocodile clip grips the wire near the 10 cm mark, and a wooden toothpick lies across the rule."],
+  // Food tests photos from Mr Meade, identified by Dr Narajos on 19 December 2026 (bank b3-047, b3-037).
+  "food-tests-four-positive-results": ["", "", "meade", 960, 720,
+    "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white."],
+  "benedicts-glucose-series-0-to-10": ["", "", "meade", 750, 580,
+    "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green."],
+  // Microscopy practical photos from Mr Meade (bank b3-063, b3-131, b3-076).
+  "toluidine-blue-drop-on-slide": ["", "", "meade", 960, 720,
+    "A glass microscope slide on a white surface. A drop of blue stain lies on the slide. Behind it is a bottle labelled Toluidine Blue with hazard symbols, and a mounted needle lies in front."],
+  "microscope-and-slide-on-stage": ["", "", "meade", 1089, 520,
+    "Two photos labelled A and B. A: a light microscope with an eyepiece, objective lenses, a stage with a clip and focusing knobs. B: a glass slide with a square cover slip over a small blue spot, resting on the stage under an objective lens."],
   "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
@@ -44,6 +54,10 @@ const photos = {
     "Two photos labelled A and B. A: a dark grey coot standing on a metal step, showing long grey toes with flat lobes along each toe. B: a greylag goose standing on concrete, showing pink feet with skin joining the toes."],
   "sheep-resting-in-shade": ["", "", "author", 960, 720,
     "A group of shorn ewes and lambs on dry grass beside a wire fence and a thick hedge. Most are lying down in the shade and a few are standing. Sunlight falls on the grass in the foreground. Some lambs have yellow or blue ear tags and blue marks on their backs."],
+  "insect-and-wind-pollination": ["", "", "author", 960, 640,
+    "Two photos labelled A and B. A: a hoverfly on the orange-red centre of a pink coneflower. B: oak twigs in spring against a blue sky, with new green leaves and small catkins opening."],
+  "frog-on-hand": ["", "", "author", 720, 960,
+    "A small yellow-orange frog with dark markings and a dark patch behind the eye, sitting on the back of a hand in front of green grass."],
   "steel-and-cast-iron-pans": ["", "", "author", 960, 640,
     "Two photos labelled A and B. A: a silver-grey stainless steel pan seen from above, with a patterned circle in the centre and a ring of slots around it. B: the inside of a black cast iron frying pan with a rough, matt surface and a pouring lip at the left."],
   "seedling-conditions-packet-and-bottle": ["", "", "author", 960, 640,
