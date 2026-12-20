@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
 const cases = [0,2,3,7,9,11].map(index=>({id:'sugar-choice-'+index,topic:'a1',bank:'sugars',index}));
 const { server, base } = await servePublic();
@@ -33,7 +34,7 @@ try {
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
         await page.clock.fastForward(10001);
         await page.locator('#hint').press('Enter');
-        await page.waitForFunction(() => (document.querySelector('#hintbox')?.innerText || '').trim().split(/\s+/).length > 1, null, {timeout: 10000});
+        await waitForHint(page);
         const hint = await page.locator('#hintbox').innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));
         assert(hint.trim(), 'Hint contains support');
@@ -76,7 +77,7 @@ try {
       } else await page.locator(`input[name="${name}"][value="${step ? q.a2 : q.a}"]`).press('Space');
       await page.locator('#act').press('Enter');
     }
-    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

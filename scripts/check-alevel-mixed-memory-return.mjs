@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const { server, base } = await servePublic();
 const options = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium')
@@ -63,14 +64,14 @@ try {
       await page.locator('#act').press('Enter');
       console.log(JSON.stringify({ width, step, viaRecap, responseAndHintsRetained: true }));
     }
-    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     if (!viaRecap && await page.locator('.q-reteach').isVisible()) {
       const feedback = await page.locator('#fb').innerText();
       await page.locator('.q-reteach').press('Enter');
       await page.locator('#immunity-pilot #osm-task-heading').waitFor();
       await page.getByRole('link', { name: 'Return to your question', exact: true }).press('Enter');
-      await page.locator('#fb.good').waitFor();
+      await waitForGood(page,30000);
       assert.equal(await page.locator('#fb').innerText(), feedback);
       console.log(JSON.stringify({ width, checkedFeedbackRetained: true }));
     }

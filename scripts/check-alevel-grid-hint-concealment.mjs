@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const cases = [
   { bank: 'euk', index: 2, kind: 'sort' },
@@ -61,7 +62,7 @@ try {
       }
     }
     await page.locator('#act').press('Enter');
-    await page.locator('#fb.good').waitFor({state:'visible',timeout:10000});
+    await waitForGood(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, bank, index, hints, retained: true, correct: true }));
     await page.close();
