@@ -31,4 +31,11 @@
 .ks3c-figure svg{display:block;width:100%;height:auto}
 .ks3c-figure figcaption{font-size:.9rem;color:#3d4f56}
 .ks3c-check{justify-self:start}
+/* On wide, tall screens the diagram sits in a second column and stays in view while the student writes. */
+@media (min-width:900px) and (min-height:560px){
+  .ks3c-with-figure{grid-template-columns:minmax(0,1fr) 19rem;column-gap:1.25rem;align-items:start}
+  .ks3c-with-figure>h4,.ks3c-with-figure>p{grid-column:1 / -1}
+  .ks3c-with-figure>.ks3c-sentence{grid-column:1}
+  .ks3c-with-figure>.ks3c-figure{grid-column:2;grid-row:3 / span 8;position:sticky;top:1rem;margin:0}
+}
 @media (prefers-reduced-motion:no-preference){.ks3c-step{animation:ks3c-in .25s ease-out}@keyframes ks3c-in{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}}

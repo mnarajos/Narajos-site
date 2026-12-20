@@ -112,6 +112,7 @@ const kinds = {
     host.append(el("p", config.prompt));
     let figure = null;
     if (config.figure) {
+      host.classList.add("ks3c-with-figure");
       figure = config.figure();
       host.append(figure.element);
     }

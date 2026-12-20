@@ -102,6 +102,13 @@ async function rainbow(page, width) {
     assert((await figure.getAttribute("aria-label")).length > 20);
   }
   assert.match(await figure.getAttribute("aria-label"), /leave the drop and bend again/);
+  if (width >= 900) {
+    // On a wide screen the diagram stays beside the sentences while the student works on the last one.
+    await challenge.locator(".ks3c-sentence").nth(3).locator("textarea").scrollIntoViewIfNeeded();
+    const box = await figure.boundingBox();
+    const viewport = page.viewportSize();
+    assert(box.y >= 0 && box.y + box.height <= viewport.height, "the diagram stays in view beside the last sentence");
+  }
   assert.equal(await visibleSteps(page), 3);
 
   const join = challenge.locator('[data-step="3"] textarea');
