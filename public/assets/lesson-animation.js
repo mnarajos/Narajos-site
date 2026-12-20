@@ -59,6 +59,13 @@
       caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
       description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
     },
+    "own-cartesian-diver-bottle": {
+      own: true, file: "/assets/own-photos/video-bank/own-cartesian-diver-bottle.mp4", poster: "/assets/own-photos/video-bank/own-cartesian-diver-bottle-poster.webp",
+      width: 720, height: 1280,
+      title: "A sauce sachet that sinks when a bottle is squeezed",
+      caption: "A hand squeezes a bottle of water. The sauce sachet with a bubble of air in it sinks, then rises again when the hand lets go.",
+      description: "A full plastic bottle of water with a small sauce sachet floating near the top. When a hand squeezes the bottle the sachet sinks to the bottom. When the hand lets go the sachet rises again."
+    },
     "own-marmore-falls-rainbow-valley": {
       own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
       width: 960, height: 540,
