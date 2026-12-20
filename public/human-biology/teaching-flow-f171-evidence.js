@@ -28,7 +28,7 @@
     window.KeystoneHumanLessons[key] = lesson;
     const k = kit.begin(key);
     const apply = window.KeystoneHumanTeaching.written(
-      "A clinic has six weeks, one research nurse and funds for ten short interviews. It wants to find out what makes home blood-pressure monitoring difficult for people with limited hand movement. Choose a method, explain how to use the nurse’s time and give one conclusion the evidence could support.",
+      "A clinic has six weeks, one nurse and funding for ten short interviews. Why might patients with limited hand movement struggle to monitor blood pressure at home? Choose a research method, explain how to use the nurse’s time and state one conclusion it could support.",
       ["Choose a method that lets patients describe a specific difficulty.", "Explain a practical choice linked to staff, funding or the time available.", "Use the evidence to identify a reported barrier and qualify how widely the finding applies."],
       "The nurse could interview up to ten patients who have tried home monitoring, using the same opening question and asking for examples. Scheduling short calls leaves time to compare accounts within six weeks. Repeated descriptions of difficulty fastening the cuff could identify a barrier worth investigating. Ten interviews would not establish how common the barrier is across all patients. Other feasible methods can work if they capture patients’ experiences.",
       ["What could someone tell the nurse that a blood-pressure reading would never show?"]

@@ -537,15 +537,12 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f172"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
-   if(unit==="f174"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.2.1">Reading a child’s growth chart</a><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
-   if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
    }
-   if(unit==="f172"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f175"&&a.code==="a4") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a><a class="button secondary" href="#catchup/f175/2.4">Interpreting signs of pre-eclampsia</a></div>';

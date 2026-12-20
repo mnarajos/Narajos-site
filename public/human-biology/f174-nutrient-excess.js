@@ -29,7 +29,7 @@
     ]},
     {type:"ask",id:"explain-energy",q:kit.choice("explain-energy","Interpret","A person’s liver contains excess fat. Which further finding most directly supports the proposed mechanism of persistent energy surplus?",1,[
       ["One recent meal was high in fat.","A meal does not establish the person’s usual energy balance."],
-      ["Average energy intake exceeded average energy use over many months.",""],
+      ["Energy intake exceeded use for months.",""],
       ["They report chest pain when walking uphill.","Chest pain does not measure energy balance or identify the cause of fat in the liver."]
     ],"The long-term comparison supports a contribution from surplus energy. Other causes of fatty liver are possible.",["Which observation compares both sides of the balance over time?"],"Revisit the explanation of energy storage.")},
     {type:"ask",id:"compare-build-up",heading:"Try it yourself",q:window.KeystoneHumanTeaching.written(
