@@ -2564,7 +2564,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     model: [
       "",
-      "Some species need open habitats such as heathland or meadow. Where shrubs and trees can establish, their shade can make conditions less suitable for species that need plenty of light.",
+      "Some species need open habitats such as heathland or meadow. Where shrubs and trees can establish, their shade can make conditions less suitable for species that need plenty of light. Which way to manage depends on the stage the rare species need: hold succession back for open habitats, and let it continue if the species need scrub or woodland.",
       "Managers can choose grazing, mowing, coppicing or controlled burning to maintain suitable habitat. The method depends on the site and the species they want to support.",
       "Conservation has costs, such as money, jobs or land use, as well as benefits. Evidence should compare managed and unmanaged sites, with repeats, before drawing conclusions.",
     ],
