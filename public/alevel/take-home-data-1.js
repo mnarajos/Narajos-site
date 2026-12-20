@@ -331,7 +331,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
-"In eukaryotes much nuclear DNA does not code for polypeptides, with repeated base sequences between genes.",
+"In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
 "Within a gene, exons code for amino acids and are separated by non-coding introns.",
 "The code is degenerate, so a change of one base may still give the same amino acid."
 ],
@@ -344,7 +344,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
 "A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"The locus is the fixed position of a gene on a DNA molecule."
+"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -365,7 +365,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
 "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
 "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
-"Crossing over exchanges sections between non-sister chromatids of a homologous pair, producing new combinations of alleles."
+"Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
@@ -376,7 +376,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
 "Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt.",
+"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
 "Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
 ],
 "a4-pass4": [
@@ -414,7 +414,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-taxonomy": [
 "Phylogenetic classification groups species by their evolutionary history and is hierarchical, with groups nested inside larger groups and no overlap: domain, kingdom, phylum, class, order, family, genus, species.",
 "Each species has a universal two-part (binomial) name: the genus with a capital letter, then the species in lower case, such as Homo sapiens.",
-"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are."
+"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
 ],
 "a4-transcription": [
 "In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
