@@ -4278,3 +4278,26 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 - Checked at 360 px in the real lessons. Passed locally: A-level practicals, chromatography pilot, chromatogram, Topic 2 routes and diagram clarity checks.
 - **Second round, from the teacher's review:** the beetroot cell is smaller, its vacuole is irregular and fills most of the cell, and the small nucleus sits in one corner, so the panel reads as pigment leaking from a vacuole rather than as a large nucleus. In the chromatography figure the rising solvent is now the same colour as the solvent, fainter, with a gentle front below the baseline, so the two read as one liquid. The "Solvent level" line now meets the surface at an angle from below and no longer runs along it.
 
+## Phloem practice figure redrawn with a companion cell (19 Dec 2026)
+
+`public/assets/practice-diagrams/phloem.svg`, used in the A-level mass flow practice (`/alevel/#catchup-a3-phloem`), redrawn from the teacher's sketch.
+- Water is now a blue wavy arrow crossing from the xylem into the sieve tube near the source, and back near the sink. Sucrose uses orange arrows: source to companion cell, companion cell to sieve tube, down the sieve tube, and out to the sink. The two colours are not used for anything else in the figure.
+- A companion cell with a nucleus sits beside the sieve tube. It replaces the lettered "Sink" marker D, which labelled something the figure already names in text. D now asks students to name the companion cell.
+- The markers moved off the drawing: A beside the xylem, B, C and D in the clear space to the right. None covers a part, an arrow or the Source and Sink labels at 360 px.
+- The practice text names the companion cell, the caption and alternative text describe the two colours, and a new multiple-choice question asks what the companion cell does at the source.
+- Checked at 360 px in the real practice view, with the diagram clarity, lesson activities, Topic 3 routes and A-level catch-up figure checks. The separate A-level catch-up phloem figures were not changed.
+- **Second round, from the teacher's sketch:** the layout now follows the sketch: two companion cells, one between the sieve tube and the source and one between the sieve tube and the sink, with Source and Sink drawn as boxes beside them. Sieve plates are dashed lines across the tube. Markers A and B sit inside the xylem and the sieve tube with no line. C's line meets the sieve plate at a clear angle, so it no longer runs along the plate, and D sits lower, in the clear space between source and sink. Checked at 360 px in the real practice view.
+
+## I–V circuit practice markers made smaller (19 Dec 2026)
+
+`public/assets/practice-diagrams/iv-circuit.svg` in the GCSE current and potential difference lesson. The earlier finding that markers covered circuit parts no longer holds at 320 px. On the teacher's request, the numbered circuit markers are now drawn smaller than the ammeter and voltmeter symbols (about 18 to 19 px across, against about 23 px for the meters), so they cannot be read as components. Question buttons keep a 44 px tap area around the smaller circle. The change applies to unlined markers in circuit figures only.
+
+## RP9 task diagrams: short black labels, explanations in the information box (20 Dec 2026)
+
+`public/alevel/respiration/index.html`, `DIAG.utube`, `DIAG.woodlice`, `DIAG.syringe` (both variants) and `DIAG.btb`. These were deferred as P1 because labels were small at 320 px.
+- Labels are now short names only, in sentence case and black, at 16 units, about 13 to 14 px at 320 px (from about 11 to 12 px in grey). Explanations moved into the information box under each figure, following the teacher's rule that a figure holds labels and the prose holds the explanation: the tap is closed during timing; the syringe resets the liquid; the glucose was boiled and cooled before the yeast was added; the indicator is bromothymol blue.
+- U-tube figure: the "Coloured fluid" line now meets the bottom of the U from below instead of crossing the right-hand tube. The labels "KOH" and "Water bath" sit beside their parts.
+- Woodlice figure: "Syringe" sits under the syringe side arm without touching the bung.
+- Gas syringe, air variant: the label "no oil layer", which pointed at nothing, is removed; the information box says there is no oil layer.
+- Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.- **Second round, from the teacher's review:** the "Nitrogen" label and line are removed from the gas syringe figure, because a nitrogen-only gas is not used in schools. Every label line now ends just inside its part: the coloured fluid, KOH, chemical X, the oil layer, the yeast suspensions, the indicator, and one woodlouse. "Glass beads" is now "Glass beads (control)".
+

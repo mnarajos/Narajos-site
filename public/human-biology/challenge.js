@@ -286,6 +286,7 @@ function routeNav(unit,current,area,choices={}){
   }).join("")+'</nav>';
 }
 function topicActions(unit,area){
+ if(isKnowledge(unit))return ""; // Coursework units have no topic flashcard decks.
  // Lesson-level Revise and Challenge live on each lesson row and its tabs (as in A-level); the topic header only offers Flashcards.
  const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
  const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
@@ -310,7 +311,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
- const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
+ const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
  // A short quiet list keeps the few other entries: mistakes (only when there are some), Explain the biology (F170),
  // Clinical case questions (F171) and Build Understanding.
