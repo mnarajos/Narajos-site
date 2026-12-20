@@ -343,6 +343,7 @@ const focusedLessons={
  "f170/2.1.3.defects":{area:"a2",section:"2.1.3",title:"How does a heart defect change the route of blood?",practice:"2.1.3",lines:["Use the connected chambers and their pressure difference to explain abnormal blood flow."]},
  "f170/2.1.3.sections":{area:"a2",section:"2.1.3",title:"What can heart and lung sections tell us?",practice:"2.1.3",lines:["Compare visible tissue changes and infer their possible functional effects."]},
  "f173/2.1.mounts":{area:"a2",section:"2.1",title:"Which mount suits the observation?",practice:"a2",lines:["Choose a specimen mount and separate observation errors from handling hazards."]},
+ "f174/1.2.processing":{area:"a1",section:"1.2",title:"How can preparation change the nutrients in a portion?",practice:"a1",lines:["Compare peeling, cooking and storage using the portion eaten."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
@@ -525,6 +526,7 @@ function areaLessons(unit,a,heading){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
    if(unit==="f172"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f172"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
