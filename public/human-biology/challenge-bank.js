@@ -1925,7 +1925,8 @@ window.KeystoneHumanChallenges={
       "section": "4.1.4",
       "type": "best",
       "level": "apply",
-      "stem": "Which interpretation of the stationary phase of a bacterial growth curve is most defensible?",
+      "stem": "On this bacterial growth curve, region C is the stationary phase. Which interpretation of this phase is most defensible?",
+      "figure": "growth",
       "options": [
         "Cell division may continue while the number of cells dying approximately balances new cells.",
         "Bacterial cells permanently stop dividing once the culture reaches stationary phase.",
