@@ -339,6 +339,7 @@ const focusedLessons={
  "f170/2.1.3.arteries":{area:"a2",section:"2.1.3",title:"How do narrowing and widening affect an artery?",practice:"2.1.3",lines:["Compare a plaque with a local bulge and follow the artery to the tissue it supplies."]},
  "f170/2.1.3.defects":{area:"a2",section:"2.1.3",title:"How does a heart defect change the route of blood?",practice:"2.1.3",lines:["Use the connected chambers and their pressure difference to explain abnormal blood flow."]},
  "f170/2.1.3.sections":{area:"a2",section:"2.1.3",title:"What can heart and lung sections tell us?",practice:"2.1.3",lines:["Compare visible tissue changes and infer their possible functional effects."]},
+ "f173/2.1.mounts":{area:"a2",section:"2.1",title:"Which mount suits the observation?",practice:"a2",lines:["Choose a specimen mount and separate observation errors from handling hazards."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
