@@ -48,7 +48,7 @@ const photos = {
   "broccoli-and-peppers": ["", "", "author", 720, 960,
     "A hand holds a head of broccoli wrapped in clear film with a green and yellow label. Behind it on a black worktop are an orange pepper and a red pepper in a clear bag, with a lemon juice bottle and a kettle at the back."],
   "reduce-reuse-recycle-shelf": ["", "", "author", 960, 720,
-    "A wooden shelf unit holding a green crate of bananas, a clear tray of satsumas, a basket of biscuits and a bin. A paper notice on the shelf is headed Reduce, Reuse, Recycle and asks people to reuse a bread bag and recycle it with soft plastics. A person with a face blurred holds a paper bag and a plastic bag at the right."],
+    "A wooden shelf unit holding a green crate of bananas, a clear tray of satsumas, a basket of biscuits and a bin. A paper notice on the shelf is headed Reduce, Reuse, Recycle and asks people to reuse a bread bag and recycle it with soft plastics, under a Field Studies Council logo. A person with a face blurred holds a paper bag and a plastic bag at the right."],
   "shredded-cardboard-box": ["", "", "author", 720, 960,
     "A torn and flattened cardboard box with ripped corrugated edges lying on a pale wooden floor, with a strip of black packaging tape across it."],
   "kerbside-recycling-boxes": ["", "", "author", 960, 720,

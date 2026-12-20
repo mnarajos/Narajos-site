@@ -48,6 +48,16 @@
    alt: "Three brown-shelled snails on a stone surface. Each has a small white dot stuck on its shell.",
    caption: "Marked individuals: each snail carries a small mark that does not harm it and stays visible."
   },
+  "clinostat-side": {
+   dir: "own-photos", file: "clinostat-seedlings-side-view", width: 960, height: 720, own: true,
+   alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft. A cork block is held against the disc by a rubber band, with a dish of cress seedlings beside it.",
+   caption: "A clinostat: a small motor turns the disc on a horizontal axis. Seedlings growing on the disc get gravity from all sides in turn when it rotates, so the clinostat can show whether growth direction depends on gravity."
+  },
+  "clinostat-tap": {
+   dir: "own-photos", file: "clinostat-seedlings-and-tap", width: 960, height: 720, own: true,
+   alt: "The same clinostat from the other side, beside a laboratory sink. Cress seedlings grow from a dish held on the blue disc with a rubber band, next to a cork block.",
+   caption: "The same apparatus from the other side. A seedling dish on a clinostat can be kept rotating or stationary, in the light or the dark, to test responses to light and to gravity."
+  },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
    alt: "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.",
@@ -63,7 +73,8 @@
   "a2/vaccines/0": ["vaccination-injection", "oral-polio"],
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],
-  "a7/mrrc/0": ["marked-snails"]
+  "a7/mrrc/0": ["marked-snails"],
+  "a6/tropisms/2": ["clinostat-side", "clinostat-tap"]
  };
  window.ALevelLessonPhotos = {
   render(topic, concept, group) {

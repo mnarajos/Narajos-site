@@ -13,7 +13,7 @@ export const gcseLearnPhotos = {
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
   "c10-recycle": [
     {after: 1, id: "reduce-reuse-recycle-shelf", title: "Reduce, reuse, recycle",
-    note: "The notice on the shelf asks people to reuse a bread bag for their lunch and then recycle it with soft plastics."},
+    note: "At the Field Studies Council centre at Slapton Ley nature reserve, there were no plastic bags. People were encouraged to bring their own, or use paper bags. The notice asks them to reuse a bread bag for their lunch and then recycle it with soft plastics."},
     {after: 2, id: "kerbside-recycling-boxes", title: "Recycling left for collection",
     note: "Boxes and bags of recycling at the kerb. It takes energy to collect, sort and transport the materials."}
   ],
