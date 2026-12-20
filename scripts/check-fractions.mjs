@@ -11,6 +11,14 @@ try {
  for(const width of [320,390,1024]) {
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/fraction-startup',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><script src="/assets/units-together.js" defer></script></head><body><p id="initial">⟦16 000 µm|8000⟧ = 2 µm</p><script src="/assets/fractions.js" defer></script></body></html>'}));
+  await page.goto(site.base+'/fraction-startup');
+  await page.locator('#initial .frac').waitFor();
+  await page.evaluate(()=>NarajosUnitsTogether.process(document.querySelector('#initial')));
+  assert.equal(await page.getByRole('math',{name:'16 000 µm over 8000',exact:true}).count(),1);
+  assert(await page.locator('#initial .frac .units-together').count()>0);
+  assert(!((await page.locator('#initial').textContent()).includes('⟦')));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(site.base+'/gcse/');
   await page.evaluate(()=>{
    const d=document.createElement('section');d.id='frac-test';

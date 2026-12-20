@@ -93,6 +93,9 @@ function joinAcrossSup(node){
 function wrapText(node){
  var text=node.nodeValue;
  if(!text||text.length<3||skipped(node))return;
+ // Let the explicit fraction renderer consume its complete marker first. Its new operand
+ // text nodes are observed below and receive the usual number/unit joining afterwards.
+ if(text.indexOf("⟦")!==-1&&/⟦(?!\s*\|)([^|⟦⟧]+)\|(?!\s*⟧)([^|⟦⟧]+)⟧/.test(text))return;
  joinAcrossSup(node);
  text=node.nodeValue;
  if(!text||text.length<3)return;

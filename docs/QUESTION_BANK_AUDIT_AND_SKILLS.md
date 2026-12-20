@@ -242,3 +242,13 @@ the same saved selection and fractional feedback. The direct numerical template
 comparison was rerun after completing all 11 numerical families: 35,200 tasks still
 match every baseline field except explanation layout. The component is loaded once
 per HTML page, including both generated agar pages.
+
+Startup interoperability was also checked with a static unit-bearing marker.
+Before the fix, units-together could split `⟦16 000 µm|8000⟧` into separate text
+nodes before the fraction renderer started, leaving the raw marker visible. Its
+wrapper now defers complete explicit markers until the fraction component consumes
+them; the existing observer then joins the number/unit inside the operand. A UTF-8
+startup fixture verifies the fraction, accessible name, retained units and reflow.
+The existing unit suite passed all 12 wording cases, 42 narrow widths (0 unit splits),
+late content, superscript cases and two real questions. No unit grammar or value
+was changed.
