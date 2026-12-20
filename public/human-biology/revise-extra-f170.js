@@ -613,6 +613,21 @@
   Q("inv-dexa-why", "2.1.3", "core", "Why is a DEXA scan used when osteoporosis is suspected?",
     ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It counts blood cells"], 0,
     "Osteoporosis lowers bone mineral density, which a DEXA scan estimates.", "What property of bone changes in osteoporosis?");
+  Q("inv-xray-osteo", "2.1.3", "apply", "Image 1 is an X-ray of the lower legs of a person with severe osteoporosis. Image 2 is an X-ray of a normal lower leg. Which difference in Image 1 fits low bone mineral density?",
+    ["The bones look greyer and fainter, with thinner outer edges", "The bones look whiter and thicker, with solid outer edges", "The bones look exactly as white as the bones in Image 2", "The bones look the same, but the muscles look larger"], 0,
+    "Less mineral lets more X-rays pass through, so the bones look greyer. An X-ray gives only an impression; a DEXA scan estimates bone mineral density.", "Does bone with less mineral look whiter or greyer on an X-ray?");
+  // Real radiographs (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  const OSTEO_FB = {
+    "The bones look whiter and thicker, with solid outer edges": "That describes the normal bone in Image 2. Less mineral makes bone look greyer, not whiter.",
+    "The bones look exactly as white as the bones in Image 2": "The two images differ. Image 1 shows bone with less mineral, which absorbs fewer X-rays.",
+    "The bones look the same, but the muscles look larger": "Osteoporosis changes bone, not muscle size, and the bones in Image 1 do look different."
+  };
+  { const oq = db.questions.find(q => q.id === "rx-inv-xray-osteo"); oq.optionFeedback = oq.options.map((o, i) => i === oq.correct ? null : OSTEO_FB[o]); }
+  const RP = (src, width, height, alt, credit, source, adaptation) => ({src: "/assets/micrographs/" + src + ".webp", width, height, alt, credit, licenceName: "CC BY-NC-SA 3.0", adaptation: adaptation || "Converted to WebP", source, licence: "https://radiopaedia.org/licence", site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"});
+  db.questions.find(q => q.id === "rx-inv-xray-osteo").figure = [
+    RP("radiopaedia-severe-osteoporosis-lower-legs-xray", 570, 630, "Image 1. A black and white X-ray of both lower legs and ankles seen from the front. The bones look grey and faint, with thin outer edges and a coarse, patchy pattern inside.", "Image 1: Case courtesy of Mohammad T. Niknejad", "https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease"),
+    RP("radiopaedia-normal-tibia-fibula-xray", 219, 521, "Image 2. A black and white X-ray of the lower part of one leg seen from the front, from the middle of the shin at the top to the ankle at the bottom, with a letter L at the lower right. The two bones look bright white with clear, solid outer edges.", "Image 2: Case courtesy of Ian Bickle", "https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph", "Cropped to the lower leg; converted to WebP")
+  ];
   Q("inv-ecg-choose", "2.1.3", "apply", "A patient reports an irregular heartbeat. Which investigation best matches the property to be measured?",
     ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A urine test"], 0,
     "An irregular rhythm is an electrical property of the heart, so an ECG records it.", "Which property is affected?");

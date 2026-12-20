@@ -87,7 +87,14 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 
 | File | Source | Contributor | Licence | Used in |
 |---|---|---|---|---|
-| `micrographs/radiopaedia-femoral-shaft-fracture-xray.webp` (524 x 630) | [Mid-shaft femoral shaft fracture, Radiopaedia](https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1) | Kevan English | CC BY-NC-SA 3.0 | F170 question `rx-ap-xray` (2.1.1, structure not function) |
+| `micrographs/radiopaedia-femoral-shaft-fracture-xray.webp` (524 x 630) | [Mid-shaft femoral shaft fracture, Radiopaedia](https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1) | Kevan English (rID 178889) | CC BY-NC-SA 3.0 | F170 question `rx-ap-xray` (2.1.1, structure not function) |
+| `micrographs/radiopaedia-normal-cervical-axial-mri.webp` (512 x 512) | [Normal MRI cervical spine, Radiopaedia](https://radiopaedia.org/cases/normal-mri-cervical-spine-1) | Mohd Radhwan Bin Abidin (rID 152535) | CC BY-NC-SA 3.0 | F170 lesson 3.2.2 planes, written task Image 2 (replaces the drawn cord section) |
+| `micrographs/radiopaedia-severe-osteoporosis-lower-legs-xray.webp` (570 x 630) | [Severe osteoporosis - end-stage renal disease, Radiopaedia](https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease) | Mohammad T. Niknejad (rID 20421) | CC BY-NC-SA 3.0 | F170 question `rx-inv-xray-osteo` (2.1.3), Image 1 |
+| `micrographs/radiopaedia-normal-tibia-fibula-xray.webp` (219 x 521) | [Normal AP tibia-fibula radiograph, Radiopaedia](https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph) | Ian Bickle (rID 46596) | CC BY-NC-SA 3.0 | `rx-inv-xray-osteo`, Image 2; cropped to the lower leg, converted to WebP |
+| `micrographs/radiopaedia-hydatid-liver-spleen-ct.webp` (471 x 365) | [Hepatic, splenic and pulmonary hydatid cysts, Radiopaedia](https://radiopaedia.org/cases/hepatic-splenic-and-pulmonary-hydatid-cysts) | Mohammad T. Niknejad (rID 20654) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, step "From a scan to a conclusion" |
+| `micrographs/radiopaedia-hydatid-cyst-liver-gross.webp` (630 x 630) | [Hydatid cyst of liver (gross pathology), Radiopaedia](https://radiopaedia.org/cases/hydatid-cyst-of-liver-gross-pathology-1) | Dharam Ramnani (rID 29673) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, same step |
+
+Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418); labelled normal mammogram (Stefano Pacifici, rID 25751); spiculated breast cancer mammogram (Frank Gaillard, rID 12608).
 
 Changes: converted to WebP, no other changes. The case number (rID) is not shown in the credit because it was not confirmed from the case page.
 

@@ -26,8 +26,10 @@
     source: "https://wellcomecollection.org/works/cxzcadnc", licence: "https://creativecommons.org/licenses/by/4.0/"
   }, caption ? { caption } : {});
   const CORD_CUT = (caption) => Object.assign({
-    src: "/human-biology/f170-cord-transverse-section.svg", width: 200, height: 230, compact: true,
-    alt: "A simplified round slice across the spinal cord. A pale outer ring surrounds a darker butterfly-shaped centre with a small hole in the middle. The label reads spinal cord."
+    src: "/assets/micrographs/radiopaedia-normal-cervical-axial-mri.webp", width: 512, height: 512,
+    alt: "A black and white MRI scan across the neck, seen from below, with the back of the neck at the bottom. In the middle, a round pale ring of fluid surrounds the grey, rounded spinal cord inside the bony canal. Muscles and blood vessels of the neck lie around it.",
+    credit: "Case courtesy of Mohd Radhwan Bin Abidin", licenceName: "CC BY-NC-SA 3.0", adaptation: "Converted to WebP", site: "https://radiopaedia.org/", siteName: "Radiopaedia.org",
+    source: "https://radiopaedia.org/cases/normal-mri-cervical-spine-1", licence: "https://radiopaedia.org/licence"
   }, caption ? { caption } : {});
 
   /* F170 2.1.3: colon and pancreas */
@@ -161,7 +163,7 @@
       ["A vertical section, because it cuts from top to bottom.", ""]
     ], "Several regions stacked one above another can appear together only in a cut from top to bottom.", ["Which cut can show structures stacked one above another?"], "Review what each kind of section cuts across."), {diagrams: [BRAIN_CUT()]})},
     {type: "ask", id: "two-images", heading: "Try it yourself", q: Object.assign(T.written(
-      "Image 1 is a scan of a cut through the brain and spinal cord. Image 2 is a drawing of a cut through the spinal cord. Name the kind of section in each image and explain why Image 1 shows several regions but Image 2 shows only one level.",
+      "Image 1 is a scan of a cut through the brain and spinal cord. Image 2 is a scan of a cut across the neck, through the spinal cord. Name the kind of section in each image and explain why Image 1 shows several regions but Image 2 shows only one level.",
       ["Image 1 is a vertical section and Image 2 is a transverse section.", "A vertical section cuts from top to bottom, so structures stacked one above another appear together.", "A transverse section cuts across, so it shows only the structures at one level."],
       "Image 1 is a vertical section and Image 2 is a transverse section. A vertical section cuts from top to bottom, so the cerebrum, cerebellum and brainstem, which lie one above another, can all appear. A transverse section cuts across, so it shows only what lies at that one level of the spinal cord.",
       ["Decide how each cut runs through the organ."]
