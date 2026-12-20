@@ -2054,6 +2054,17 @@ Shared enzyme-rate and aerobic-respiration supplements: inspected all three A-le
 
 Shared cardiac-cycle, reflex, vaccination and female-reproductive supplements: rendered their seven mapped A-level and Human Biology lesson contexts before and after at 320, 768 and 1280 px; inspected representative full-width figures and both ends of their narrow views. The cardiac caption retains overlapping relaxation; the reflex labels show the receptor-to-motor pathway and effector; vaccine text qualifies memory formation; the anatomy retains the labelled cervix, canal, uterus, ovary, oviduct and vagina. Added narrow-screen scroll instructions. Visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
+## Human Biology Challenge graphs from #1063
+
+These two original static SVGs in `public/assets/practice-diagrams/` are mounted by `figure(name)` in `public/human-biology/challenge.js`. The assessment bank selects each once. Reviewed in the ordinary question renderer using a saved Challenge session with the target question queued.
+
+| Source and question | What the pupil should notice | Outcome and GIF decision |
+| --- | --- | --- |
+| `ecg-trace.svg` · F170 area 2, `phys-ecg-explanation`, written response | Repeated P, QRS and T features provide a record of electrical activity over time. The displayed example has four regularly spaced complexes. The question asks why an ECG is useful for investigating rhythm. | **Updated and verified · P1.** At 320 px, the time label was about 10 px and the wave labels about 12 px. Enlarged all four to about 14 px. Preserved the trace geometry, grid and regular timing. Keep static so pupils can compare successive intervals. |
+| `bar-truncated-axis.svg` · F171 area 5, `health-review-charts`, single choice | Read the two counts from a common axis starting at 50 and judge how that baseline affects the comparison. | **Updated and verified · P1.** The smallest label increased from under 9 px to about 14 px on a 320 px phone. Moved the count title above the plot. Strengthened the horizontal guides from 1.33:1 to 3.11:1 against the background. The text alternative gives the baseline, scale interval and raw counts, leaving interpretation to the pupil. Keep static so the scale and both bars remain visible together. |
+
+**Verification.** Compared both actual questions before and after at 320, 390, 768 and 1280 CSS px in light and dark Chromium. Inspected grayscale phone renders. Checked the written ECG draft, keyboard opening of its model answer, the chart choice and its feedback. The clinic bars still start at 50 and end at 52 and 56. No question, answer key or marking point changed.
+
 ## Human Biology Challenge figure discovery
 
 `public/human-biology/challenge.js` generates these original assessment figures from `figure(name)`; the question banks associate the listed identifiers with the source. These are selected into Challenge sessions, and not every question ID is an exact-question route. Review the actual question and feedback without adding answer cues; verify route availability and reuse before closing discovery. The unused `antibiotic` branch has no production question reference in the Human Biology scripts and is not counted unless a use is found. Shared practice SVGs and credited photographs are already recorded separately.
