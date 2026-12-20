@@ -59,7 +59,7 @@
   S("a1-acrosome", "1.2", "core", "recognise", "f175/a1#fusion", "C:M R:M A:M S:L",
     "What does the acrosome of a sperm release?",
     [["Enzymes that digest a path through the oocyte's outer layer", ""],
-     ["Energy for the tail to move", "Mitochondria in the midpiece supply energy."],
+     ["Energy for the tail to move", "Mitochondria in the middle section of the sperm supply energy."],
      ["Progesterone to prepare the uterus", "Progesterone comes from the corpus luteum."],
      ["A second set of chromosomes", "The nucleus carries the chromosomes."]],
     "The acrosome holds enzymes that help the sperm get through the zona pellucida.", "Which part is at the tip of the head?");

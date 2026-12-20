@@ -3,7 +3,7 @@
 // one-page layout:
 // - teaching and labelled questions alternate on one page;
 // - every question has Check, a question-specific Hint, Show answer and Reteach;
-// - the "Start here" instruction does not ask a question;
+// - there is no "Start here" line;
 // - the same diagram is not drawn twice;
 // - none of the old control names remain.
 import assert from 'node:assert/strict';
@@ -80,8 +80,7 @@ try {
       assert(lesson.streamlined || index === total - 1 || report.before[index], `${id}: teaching or instruction comes before question ${index + 1}`);
     });
     // A streamlined lesson has no Start here line: the title, picture and key idea open it.
-    assert.equal(report.startHere.length, lesson.streamlined ? 0 : 1, `${id}: Start here instruction`);
-    if (!lesson.streamlined) assert(report.startHere[0].startsWith('Start here: ') && !report.startHere[0].includes('?'), `${id}: Start here is an instruction`);
+    assert.equal(report.startHere.length, 0, `${id}: Start here instruction`);
     assert.equal(report.repeatedFigures, 0, `${id}: a diagram is repeated`);
     assert(!oldControls.test(report.html), `${id}: old control names remain`);
     assert.equal(seniorHints[id].steps.length, lesson.steps.length, `${id}: one hint for each question`);

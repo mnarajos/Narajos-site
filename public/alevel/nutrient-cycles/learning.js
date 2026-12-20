@@ -133,20 +133,154 @@
     }
   };
 
+  /* Fuller lesson-scoped Challenges (17 December 2026): each lesson starts with a choice question,
+     mixes formats and ends with an evaluation. Existing tracer, fungal-barrier and stream tasks are kept. */
+  const marks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const yieldTable = `<div class="osm-table-wrap" tabindex="0" role="region" aria-label="Simulated wheat yields"><table><caption>Simulated mean wheat yield from comparable plots</caption><thead><tr><th scope="col">Plots</th><th scope="col">Yield / tonnes per hectare</th></tr></thead><tbody><tr><th scope="row">No fertiliser</th><td>6.0</td></tr><tr><th scope="row">Nitrate fertiliser</th><td>8.4</td></tr></tbody></table></div>`;
+  Object.assign(tasks, {
+    "challenge-n-ammonium": {
+      route: "challenge", concept: "nitrogen", title: "Breaking down dead leaves",
+      intro: `<p>Fallen leaves contain nitrogen in proteins. Fungi and bacteria in the soil break the leaves down.</p>`,
+      prompt: "What do these saprobionts release from the nitrogen in the proteins?", kind: "choice",
+      choices: [["ammonium", "Ammonium ions (ammonification)"], ["nitrate", "Nitrate ions directly"], ["gas", "Nitrogen gas"], ["protein", "Whole proteins, which roots absorb"]], answer: "ammonium",
+      hints: ["This is the first step in recycling nitrogen from dead organisms."],
+      correct: "Saprobionts hydrolyse the proteins and release ammonium ions: ammonification.", retry: "Nitrate is made from ammonium by other bacteria, later.",
+      model: "Ammonium ions: ammonification.", next: "challenge-n-nitrify"
+    },
+    "challenge-n-nitrify": {
+      route: "challenge", concept: "nitrogen", title: "Ammonium to nitrate",
+      intro: `<p>In well-aerated soil, ammonium ions are converted to nitrite ions and then to nitrate ions.</p>`,
+      prompt: "Which process is this, and what does it need?", kind: "choice",
+      choices: [["nitrification", "Nitrification, by nitrifying bacteria; it needs oxygen"], ["denitrification", "Denitrification, by denitrifying bacteria; it needs oxygen"], ["fixation", "Nitrogen fixation; it needs nitrogen gas"], ["nitrifyanaerobic", "Nitrification; it happens fastest without oxygen"]], answer: "nitrification",
+      hints: ["The ammonium is oxidised."],
+      correct: "Nitrifying bacteria oxidise ammonium to nitrite and then nitrate: nitrification, which needs oxygen.", retry: "Denitrification removes nitrate as nitrogen gas in low-oxygen soil.",
+      model: "Nitrification by nitrifying bacteria; it needs oxygen.", next: "challenge-n-clover"
+    },
+    "challenge-n-clover": {
+      route: "challenge", concept: "nitrogen", title: "Clover before wheat",
+      intro: `<p>Farmers sometimes grow clover in a field and plough it into the soil before sowing wheat. Clover has swellings called nodules on its roots.</p>`,
+      prompt: "Why does this increase the nitrogen available to the wheat?", kind: "choice",
+      choices: [["fix", "Nitrogen-fixing bacteria in the nodules convert nitrogen gas into ammonium, which ends up in the soil"], ["absorb", "Clover absorbs nitrate from the air through its leaves"], ["denitrify", "Bacteria in the nodules convert nitrate into nitrogen gas"], ["photo", "Clover makes nitrogen during photosynthesis"]], answer: "fix",
+      hints: ["What do bacteria in root nodules do with nitrogen gas?"],
+      correct: "Nitrogen-fixing bacteria in the nodules convert nitrogen gas to ammonium; when the clover is ploughed in and decomposed, this nitrogen is released into the soil.", retry: "Converting nitrate to nitrogen gas would remove nitrogen from the soil.",
+      model: "Nitrogen-fixing bacteria in the nodules convert nitrogen gas into ammonium.", next: "challenge-n-waterlog"
+    },
+    "challenge-n-waterlog": {
+      route: "challenge", concept: "nitrogen", title: "A waterlogged field",
+      intro: `<p>After weeks of heavy rain, a field becomes waterlogged and its soil has very little oxygen.</p>`,
+      prompt: "Which change in soil nitrate is most likely, and why?", kind: "choice",
+      choices: [["falls", "It falls, because denitrifying bacteria convert nitrate to nitrogen gas"], ["rises", "It rises, because nitrifying bacteria work faster without oxygen"], ["fixes", "It rises, because nitrogen fixation needs waterlogged soil"], ["same", "It stays the same, because bacteria do not affect nitrate"]], answer: "falls",
+      hints: ["Which bacteria are favoured in anaerobic soil?"],
+      correct: "In anaerobic soil, denitrifying bacteria convert nitrate to nitrogen gas, and nitrification (which needs oxygen) slows.", retry: "Nitrification needs oxygen.",
+      model: "It falls: denitrifying bacteria convert nitrate to nitrogen gas.", next: "challenge-tracer"
+    },
+    "challenge-n-explain": {
+      route: "challenge", concept: "nitrogen", title: "From leaf to nitrate",
+      intro: `<p>Nitrogen in the proteins of fallen leaves can later be absorbed by roots as nitrate.</p>`,
+      prompt: "Describe how the nitrogen in the leaf proteins becomes nitrate in the soil. (3 marks)", kind: "written",
+      hints: ["Two groups of microorganisms are involved, and one step needs oxygen."],
+      criteria: marks(["Saprobionts decompose the proteins / secrete enzymes and absorb the products.", "Ammonium ions are released (ammonification).", "Nitrifying bacteria oxidise ammonium to nitrite and then nitrate (nitrification), which needs oxygen."]),
+      model: "Saprobionts secrete enzymes that hydrolyse the proteins, and release ammonium ions: ammonification. In aerated soil, nitrifying bacteria oxidise the ammonium to nitrite and then to nitrate.", next: "challenge-n-evaluate"
+    },
+    "challenge-n-evaluate": {
+      route: "challenge", concept: "nitrogen", title: "Evaluate the explanation",
+      intro: `${tracer}<p>A student says: “Less labelled nitrogen ended up in nitrate in low-oxygen soil only because denitrifying bacteria removed it as nitrogen gas.”</p>`,
+      prompt: "Evaluate this explanation. (3 marks)", kind: "written",
+      hints: ["Which other step needs oxygen? What was actually measured?"],
+      criteria: marks(["For: denitrification is favoured in low-oxygen soil and converts nitrate to nitrogen gas.", "Against: nitrification needs oxygen, so less ammonium was converted to nitrate in the first place.", "Against: only nitrate was measured; nitrogen gas / other pools were not, so the cause cannot be separated.", "Limitation: simulated / one time point / no repeats given."]) + "<p>Any three, including at least one point for and one against.</p>",
+      model: "Denitrification is favoured in low-oxygen soil, so some nitrate may have been lost as nitrogen gas. But nitrification also needs oxygen, so less ammonium would have become nitrate in the first place. Only nitrate was measured, not nitrogen gas, so “only” cannot be supported. The data are simulated from one time point.", next: null
+    },
+    "challenge-p-molecule": {
+      route: "challenge", concept: "phosphorus", title: "Where phosphate is used",
+      intro: `<p>Plants absorb phosphate ions from the soil.</p>`,
+      prompt: "Which molecule does the plant NOT need phosphate to make?", kind: "choice",
+      choices: [["cellulose", "Cellulose"], ["atp", "ATP"], ["phospholipid", "Phospholipids"], ["dna", "DNA"]], answer: "cellulose",
+      hints: ["Which of these is made only of glucose?"],
+      correct: "Cellulose is a polymer of β-glucose and contains no phosphorus. ATP, phospholipids and DNA all contain phosphate.", retry: "ATP, phospholipids and nucleic acids all contain phosphate groups.",
+      model: "Cellulose.", next: "challenge-p-rock"
+    },
+    "challenge-p-rock": {
+      route: "challenge", concept: "phosphorus", title: "Where phosphate comes from",
+      intro: `<p>Unlike nitrogen, phosphorus has no common gas in the atmosphere.</p>`,
+      prompt: "What is the main original source of phosphate ions in soil?", kind: "choice",
+      choices: [["rock", "Weathering and erosion of rocks"], ["air", "Fixation of phosphorus gas by bacteria"], ["rain", "Lightning in the atmosphere"], ["photo", "Photosynthesis"]], answer: "rock",
+      hints: ["Where is most phosphate stored on Earth?"],
+      correct: "Phosphate ions are released from rocks by weathering and erosion; some phosphate forms sediments that become rock over long periods.", retry: "There is no phosphorus-fixing step from the air.",
+      model: "Weathering and erosion of rocks.", next: "challenge-fungi-predict"
+    },
+    "challenge-p-percent": {
+      route: "challenge", concept: "phosphorus", title: "How much more?",
+      intro: fungi,
+      prompt: "Calculate the percentage increase in labelled phosphorus when hyphae can pass. Give your answer to the nearest whole number.", unitLabel: "%", kind: "number", answer: 67, tolerance: 0.5,
+      hints: ["(2.0 − 1.2) ÷ 1.2 × 100."],
+      correct: "(2.0 − 1.2) ÷ 1.2 × 100 = 67%.", retry: "Divide the increase by the value without hyphae, then multiply by 100.",
+      model: "67%.", next: "challenge-p-explain"
+    },
+    "challenge-p-explain": {
+      route: "challenge", concept: "phosphorus", title: "Both partners benefit",
+      intro: `<p>Mycorrhizae are associations between fungi and plant roots.</p>`,
+      prompt: "Explain how both the plant and the fungus benefit. (3 marks)", kind: "written",
+      hints: ["What do the hyphae add to the root system? What does the plant give the fungus?"],
+      criteria: marks(["Fungal hyphae increase the surface area for absorption.", "So the plant takes up more water and inorganic ions such as phosphate.", "The fungus receives carbohydrates (e.g. sugars) from the plant."]),
+      model: "The fungal hyphae spread through the soil and increase the surface area for absorption, so the plant takes up more water and phosphate. In return, the fungus receives carbohydrates from the plant.", next: "challenge-fungi"
+    },
+    "challenge-f-harvest": {
+      route: "challenge", concept: "fertil", title: "Why add fertiliser?",
+      intro: `<p>In a natural grassland, plants die and decompose where they grew. In a wheat field, the crop is harvested and taken away.</p>`,
+      prompt: "Why can harvesting increase the need to replace nutrients in the wheat field?", kind: "choice",
+      choices: [["removed", "Harvesting removes nitrogen and phosphorus in the crop, so they are not returned to the soil by decomposition"], ["faster", "Wheat photosynthesises faster than grass"], ["bacteria", "Wheat fields contain no saprobionts"], ["water", "Wheat needs more water than grass"]], answer: "removed",
+      hints: ["What happens to the nutrients in each type of plant?"],
+      correct: "Harvesting transfers the crop’s nitrogen- and phosphorus-containing compounds out of the field, so adding fertiliser can help replace them.", retry: "Think about where the nutrients in the plants end up.",
+      model: "Harvesting removes nutrients in the crop, so they are not recycled into the soil.", next: "challenge-f-yield"
+    },
+    "challenge-f-yield": {
+      route: "challenge", concept: "fertil", title: "Calculate the gain",
+      intro: yieldTable,
+      prompt: "Calculate the percentage increase in yield with nitrate fertiliser.", unitLabel: "%", kind: "number", answer: 40, tolerance: 0.05,
+      hints: ["(8.4 − 6.0) ÷ 6.0 × 100."],
+      correct: "(8.4 − 6.0) ÷ 6.0 × 100 = 40%.", retry: "Divide the increase by the yield without fertiliser, then multiply by 100.",
+      model: "40%.", next: "challenge-f-leach"
+    },
+    "challenge-f-leach": {
+      route: "challenge", concept: "fertil", title: "Manure or artificial fertiliser?",
+      intro: `<p>Heavy rain is forecast the day after a farmer spreads fertiliser.</p>`,
+      prompt: "Which fertiliser is less likely to lose most of its nitrogen by leaching straight away?", kind: "choice",
+      choices: [["manure", "Manure, because much of its nitrogen is in organic compounds released slowly by decomposition"], ["artificial", "Soluble nitrate fertiliser, because it is absorbed immediately"], ["same", "Both lose the same amount, because rain affects all fertilisers equally"], ["neither", "Neither can be leached, because ions bind tightly to soil"]], answer: "manure",
+      hints: ["Which form is soluble straight away?"],
+      correct: "Soluble nitrate can be washed out before the crop absorbs it; much of the nitrogen in manure is released gradually as saprobionts decompose it.", retry: "Leaching removes soluble ions.",
+      model: "Manure: its nitrogen is released slowly by decomposition.", next: "challenge-f-explain"
+    },
+    "challenge-f-explain": {
+      route: "challenge", concept: "fertil", title: "Explain the fish deaths",
+      intro: `<p>Nitrate leached from fields into a lake. Some weeks later, many fish died.</p>`,
+      prompt: "Explain how the leached nitrate could lead to the fish deaths. (5 marks)", kind: "written",
+      hints: ["Algae → light → plants → saprobionts → oxygen → fish."],
+      criteria: marks(["Nitrate causes rapid growth of algae (an algal bloom).", "Algae block light, so plants below cannot photosynthesise and die.", "Saprobionts decompose the dead plants (and algae).", "Saprobionts use oxygen in aerobic respiration, so dissolved oxygen falls.", "Fish (and other aerobic organisms) die from lack of oxygen."]),
+      model: "Nitrate causes rapid growth of algae, an algal bloom. The algae block light, so plants below cannot photosynthesise and die. Saprobionts decompose the dead plants and use oxygen in aerobic respiration, so the dissolved oxygen falls and fish die.", next: "challenge-water-predict"
+    }
+  });
+
   // Keep each subtopic's routes and next actions within the selected concept.
   // The separate assignment brings the three concepts together afterwards.
   const sequences = {
-    nitrogen: { learn: ["learn-decomposition", "learn-oxygen", "learn-transfer"], challenge: ["challenge-tracer", "challenge-tracer-interpret"] },
-    phosphorus: { learn: ["learn-phosphate-flow", "learn-phosphorus"], challenge: ["challenge-fungi-predict", "challenge-fungi"] },
-    fertil: { learn: ["learn-fertiliser", "learn-water"], challenge: ["challenge-water-predict", "challenge-water"] }
+    nitrogen: { learn: ["learn-decomposition", "learn-oxygen", "learn-transfer"], challenge: ["challenge-n-ammonium", "challenge-n-nitrify", "challenge-n-clover", "challenge-n-waterlog", "challenge-tracer", "challenge-tracer-interpret", "challenge-n-explain", "challenge-n-evaluate"] },
+    phosphorus: { learn: ["learn-phosphate-flow", "learn-phosphorus"], challenge: ["challenge-p-molecule", "challenge-p-rock", "challenge-fungi-predict", "challenge-p-percent", "challenge-p-explain", "challenge-fungi"] },
+    fertil: { learn: ["learn-fertiliser", "learn-water"], challenge: ["challenge-f-harvest", "challenge-f-yield", "challenge-f-leach", "challenge-f-explain", "challenge-water-predict", "challenge-water"] }
   };
   const modeMatches = {
-    "learn-decomposition": { challenge: "challenge-tracer" }, "learn-oxygen": { challenge: "challenge-tracer" },
-    "learn-transfer": { challenge: "challenge-tracer-interpret" }, "challenge-tracer": { learn: "learn-oxygen" },
-    "challenge-tracer-interpret": { learn: "learn-oxygen" },
-    "learn-phosphate-flow": { challenge: "challenge-fungi-predict" }, "learn-phosphorus": { challenge: "challenge-fungi" },
-    "challenge-fungi-predict": { learn: "learn-phosphorus" }, "challenge-fungi": { learn: "learn-phosphorus" },
-    "learn-fertiliser": { challenge: "challenge-water-predict" }, "learn-water": { challenge: "challenge-water" },
+    "learn-decomposition": { challenge: "challenge-n-ammonium" }, "learn-oxygen": { challenge: "challenge-n-waterlog" },
+    "learn-transfer": { challenge: "challenge-n-evaluate" },
+    "challenge-n-ammonium": { learn: "learn-decomposition" }, "challenge-n-nitrify": { learn: "learn-decomposition" },
+    "challenge-n-clover": { learn: "learn-decomposition" }, "challenge-n-waterlog": { learn: "learn-oxygen" },
+    "challenge-tracer": { learn: "learn-oxygen" }, "challenge-tracer-interpret": { learn: "learn-oxygen" },
+    "challenge-n-explain": { learn: "learn-decomposition" }, "challenge-n-evaluate": { learn: "learn-transfer" },
+    "learn-phosphate-flow": { challenge: "challenge-p-molecule" }, "learn-phosphorus": { challenge: "challenge-fungi-predict" },
+    "challenge-p-molecule": { learn: "learn-phosphate-flow" }, "challenge-p-rock": { learn: "learn-phosphate-flow" },
+    "challenge-fungi-predict": { learn: "learn-phosphorus" }, "challenge-p-percent": { learn: "learn-phosphorus" },
+    "challenge-p-explain": { learn: "learn-phosphorus" }, "challenge-fungi": { learn: "learn-phosphorus" },
+    "learn-fertiliser": { challenge: "challenge-f-harvest" }, "learn-water": { challenge: "challenge-f-explain" },
+    "challenge-f-harvest": { learn: "learn-fertiliser" }, "challenge-f-yield": { learn: "learn-fertiliser" },
+    "challenge-f-leach": { learn: "learn-fertiliser" }, "challenge-f-explain": { learn: "learn-water" },
     "challenge-water-predict": { learn: "learn-water" }, "challenge-water": { learn: "learn-water" }
   };
   const pilots = {};
@@ -158,14 +292,14 @@
     });
     const routeInfo = {
       learn: { title: "Learn", description: "Build and apply understanding.", first: routes.learn[0] },
-      challenge: { title: "Challenge", description: "Use unfamiliar evidence to explain and evaluate.", first: routes.challenge[0] }
+      challenge: { title: "Challenge", description: "Apply this lesson to unfamiliar contexts and data.", first: routes.challenge[0] }
     };
     pilots[concept] = window.NarajosLearningPilot.create({
       practicalId: `nutrient-${concept}`, pageHeadingId: "nutrient-cycles-heading", topicHref: "#topic-a5",
       storagePrefix: "narajos.alevel.nutrient-cycles.v1.", tasks: scopedTasks, previousTask, routeInfo, modeMatches, singleReteach: true,
       targetedTeaching: (_route, id) => concept === "phosphorus" ? phosphorus : concept === "fertil" ? id === "learn-fertiliser" ? fertiliser : water : cycles,
       reteachTarget: () => concept === "phosphorus" ? "learn-phosphorus" : concept === "fertil" ? "learn-water" : "learn-decomposition",
-      invalidNumberMessage: () => "Enter the difference as a number in percentage points, without a % sign."
+      invalidNumberMessage: id => id === "challenge-tracer" ? "Enter the difference as a number in percentage points, without a % sign." : "Enter a number, without a % sign."
     });
   }
 

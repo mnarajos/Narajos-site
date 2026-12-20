@@ -11,7 +11,7 @@ function S(id,unit,area,lesson,stem,options,explain,fb,mis,hint){
 }
 var additions=[
 /* F172 Genetics */
-S("ls-f172-a1-challenge","f172",1,"a1","A section of DNA has the base sequence ATG CCA TTG. A mutation changes the second base of the second triplet from C to A. What happens to the protein?",
+S("ls-f172-a1-challenge","f172",1,"a1","A section of DNA has the base sequence ATG CCA TTG. A mutation changes the second base of the second triplet (group of three bases) from C to A. What happens to the protein?",
  ["One amino acid may change, which could alter the protein's shape and function.","The whole DNA molecule is destroyed, so no protein can be made from this section.","Nothing changes, because a change in one base is always repaired before translation.","Every amino acid after the change is altered, so the protein is longer or shorter."],
  "A substitution changes one triplet, so one amino acid may change. If it alters the protein's shape, function can be affected; sometimes the code gives the same amino acid.",
  ["Only one base changes.","Mutations can change any triplet, and not every change is repaired.","A substitution changes one base, so only one triplet is affected; the reading frame does not shift."],

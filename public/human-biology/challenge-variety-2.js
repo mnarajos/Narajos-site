@@ -189,7 +189,7 @@ var additions=[
  id:"var2-f170-adh-best",unit:"f170",area:3,section:"3.1.1",type:"best",level:"apply",
  register:"3.1.1-r08, r13",cras:"Abstractness: apply ADH to an everyday situation.",
  stem:"After a long run without drinking, what happens to the amount of ADH released, and why?",
- options:["More ADH is released","Less ADH is released","ADH release stops completely","ADH release stays the same"],
+ options:["More ADH is released","Less ADH is released","ADH release falls to almost nothing","ADH release stays the same"],
  correct:0,
  reasons:["The blood is more concentrated, so the kidneys reabsorb more water","The body has gained extra water and needs to lose it in the urine","ADH acts on the sweat glands to make them produce more sweat","ADH is released only when the blood glucose level becomes too high"],
  reasonCorrect:0,

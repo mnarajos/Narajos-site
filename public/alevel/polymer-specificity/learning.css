@@ -9,9 +9,14 @@
 .polymer-table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
 .polymer-pilot .osm-routes>a{min-width:0;padding-inline:.15rem;white-space:nowrap;overflow-wrap:normal}
 /* Diagrams always sit on a white panel with dark ink, in light and dark mode. */
-.polymer-diagram{margin:1rem 0;max-width:32rem}
-.polymer-diagram svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--osm-line,#cbd7d3);border-radius:6px;padding:.5rem;box-sizing:border-box}
+.polymer-diagram{margin:1rem 0;max-width:34rem}
+.polymer-diagram-panel{background:#fff;color:#000;border:1px solid var(--osm-line,#cbd7d3);border-radius:6px;padding:.5rem .6rem}
+.polymer-diagram svg:not(.polymer-key-icon){display:block;width:100%;height:auto}
+.polymer-key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;margin:.5rem 0 0;padding:.4rem 0 0;border-top:1px solid #e2e8e6;color:#000;font-size:.95rem}
+.polymer-key li{display:flex;align-items:center;gap:.35rem;margin:0}
+.polymer-key-icon{width:1.6rem;height:1.6rem;flex:none}
 .polymer-diagram figcaption{margin-top:.4rem;font-size:.95rem}
+@media (max-width:30rem){.polymer-diagram-panel{padding:.35rem .3rem}}
 .polymer-pilot .osm-criteria ul{margin:.25rem 0 .5rem;padding-left:1.25rem}
 .polymer-pilot .osm-criteria li{margin:.2rem 0}
 .polymer-table thead th,.polymer-table td{white-space:normal}

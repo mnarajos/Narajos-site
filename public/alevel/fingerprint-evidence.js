@@ -3,6 +3,26 @@
   'use strict';
   const gel = window.ALevelGeneRegulationFigures?.render('a8', 'fingerprint', 1) || '';
   const table = (caption, columns, rows) => `<p class="fingerprint-scroll-hint">Scroll the table sideways to see all columns.</p><div class="fingerprint-table-scroll" role="region" tabindex="0" aria-label="${caption}"><table class="fingerprint-table"><caption>${caption}</caption><thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((cell, i) => i ? `<td>${cell}</td>` : `<th scope="row">${cell}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const C = window.ALevelLessonChallenges;
+  /* Gel picture for three loci: lanes are known parent, offspring, candidate P and candidate Q. Longer fragments sit nearer the wells. */
+  const gelLanes = ['Known parent', 'Offspring', 'Candidate P', 'Candidate Q'];
+  const gelPanel = (oy, locus, top, lanes, withLabels) => {
+    const y = len => oy + 8 + (top - len) * 0.85;
+    const lx = k => 58 + 44 * k;
+    let out = `<rect x="36" y="${oy}" width="176" height="84" fill="#e7edf3" stroke="#8a97a6" stroke-width="1"/>`;
+    for (let v = top - 80; v <= top; v += 20) out += `<path d="M32 ${y(v)}h4" stroke="#000" stroke-width="1"/><text x="29" y="${y(v) + 5}" font-size="14" text-anchor="end" fill="#000">${v}</text>`;
+    lanes.forEach((bands, k) => {
+      const cx = lx(k);
+      out += `<rect x="${cx - 12}" y="${oy - 7}" width="24" height="5" fill="#8a97a6"/>`;
+      if (withLabels) out += `<text transform="translate(${cx + 5} ${oy - 12}) rotate(-90)" font-size="14" fill="#000">${gelLanes[k]}</text>`;
+      bands.forEach(b => { out += `<rect x="${cx - 12}" y="${y(b) - 2}" width="24" height="4" fill="#2f4a66"/>`; });
+    });
+    return out + `<text x="220" y="${oy + 47}" font-size="14" fill="#000">Locus ${locus}</text>`;
+  };
+  const gelFig = C.figure('fingerprint-parents-gel-fig', 'Fragment lengths in base pairs at three loci for the known parent, the offspring, candidate P and candidate Q. Locus A: known parent 110 and 130, offspring 110 and 150, P 150 and 170, Q 120 and 150. Locus B: known parent 210 and 230, offspring 230 and 250, P 250 and 270, Q 220 and 250. Locus C: known parent 310 and 330, offspring 330 and 350, P 340 and 350, Q 350 and 370.', '0 0 300 392',
+    gelPanel(108, 'A', 180, [[110, 130], [110, 150], [150, 170], [120, 150]], true)
+    + gelPanel(204, 'B', 280, [[210, 230], [230, 250], [250, 270], [220, 250]])
+    + gelPanel(300, 'C', 380, [[310, 330], [330, 350], [340, 350], [350, 370]]), '', '20rem');
   const assumptions = '<p>All profiles here are <strong>simulated</strong>. Each locus is an autosomal VNTR location in a diploid organism. Numbers are the lengths of the detected fragments in base pairs (bp), including the same flanking sequence at that locus. Each locus is analysed separately with the same method for all samples, and a suitable size marker is used. Compare lengths <em>within the same locus</em>. Unless a task says otherwise, samples are single-source, the fragments at each locus are resolved and both alleles are detected. One band at a locus can represent two alleles of the same length. In this model, equal lengths at the same locus represent the same allele; real fragments of the same length can have different sequences.</p>';
   const interpretation = '<p>Each offspring normally inherits one allele at each autosomal locus from each biological parent. Compare both alleles within each locus; a length absent from the known parent normally has to be supplied by the other parent. A rare mutation, a poor or mixed sample, or a laboratory error can make an apparent mismatch need investigation.</p><p>A compatible profile supports a possible relationship or source at the tested loci. A few matching lengths cannot establish unique identity, a parentage probability, or how or when DNA was deposited. Consider reference quality, additional loci and independent evidence.</p>';
   const travel = '<p>Negatively charged DNA moves towards the positive electrode. Under the same gel conditions, shorter fragments travel further from the wells. A size marker with known fragments helps estimate length; a band position is not itself a length unless it is compared with a suitable marker.</p>';
@@ -53,7 +73,7 @@
     },
     'challenge-parents': {
       route:'challenge',title:'When two candidates fit',
-      intro:`${assumptions}<p>Assume no mutation for this comparison.</p>${table('Two candidates: fragment lengths (bp)', ['Locus','Known parent','Offspring','Candidate P','Candidate Q'], [['A','110, 130','110, 150','150, 170','120, 150'],['B','210, 230','230, 250','250, 270','220, 250'],['C','310, 330','330, 350','340, 350','350, 370']])}`,
+      intro:`${assumptions}<p>Assume no mutation for this comparison. The picture shows the fragments at three loci, with the lanes in the same order at each locus.</p>${gelFig}`,
       prompt:'What can be concluded about P and Q from these three loci?',kind:'choice',choices:[['both','Both are compatible at these loci'],['p','P is the only possible parent'],['q','Q is the only possible parent']],answer:'both',
       hints:['Find the required length at each locus and check whether each candidate has it.'],
       correct:'Both P and Q have the required 150, 250 and 350 bp lengths at A, B and C. The three loci do not distinguish them.',
@@ -62,7 +82,7 @@
     },
     'challenge-mixture': {
       route:'challenge',title:'Interpret a model mixture',
-      intro:`<p>A simulated mixed trace at one separately analysed autosomal VNTR locus in diploid people contains fragments of 100, 140 and 160 bp. It is known in this model to contain DNA from exactly two people; all their alleles are detected and the fragments are resolved. A reliable reference for one contributor has 100 and 140 bp. Possible second contributors have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
+      intro:`<p>In this simulated trace, exactly two people contributed DNA and all their alleles at this VNTR locus were detected. The trace shows fragments of 100, 140 and 160 bp. One contributor has fragments of 100 and 140 bp. Two possible second contributors have these lengths:</p>${table('Possible contributors at the same locus (bp)', ['Reference','Detected lengths'], [['X','100, 160'],['Y','100, 180']])}`,
       prompt:'Which possible second contributor fits the stated mixture model?',kind:'choice',choices:[['x','X fits; Y would add a 180 bp band'],['y','Y fits; X would add a 160 bp band'],['certain','X is uniquely identified as the contributor']],answer:'x',
       hints:['Combine each candidate’s bands with those of the known contributor. Shared lengths appear at the same position.'],
       correct:'The union for the known contributor and X is 100, 140 and 160 bp. Y would also produce 180 bp in this complete-detection model. X is compatible, not uniquely identified.',
@@ -71,18 +91,18 @@
     },
     'challenge-incomplete': {
       route:'challenge',title:'A missing band',
-      intro:`<p>A simulated trace gives a complete profile at A. The B sample control failed, so whether the B profile is complete is unknown. A and B are separately analysed autosomal loci in diploid people; the numbers are fragment lengths in bp. Reference R is a reliable, complete single-source profile measured by the same methods.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; completeness unknown','200, 240']])}`,
-      prompt:'A student says “R is excluded because the trace has no 240 bp band at B.” Evaluate the claim and suggest a next step.',kind:'written',
+      intro:`<p>A trace is compared with suspect R at two VNTR loci, A and B. The control for locus B failed, so some B fragments may not have been detected.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; completeness unknown','200, 240']])}`,
+      prompt:'A student says: “R is excluded because the trace has no 240 bp band at B.” Evaluate this claim. (3 marks)',kind:'written',
       hints:['Is the trace known to show every allele at B?'],
-      criteria:'Recognise that the failed B control means the profile may be incomplete, so the undetected 240 bp cannot exclude R; state that A is compatible but does not establish a full match; suggest checking sample quality and repeating B or obtaining a fresh sample.',
+      criteria:'<p>Mark points:</p><ul><li>The B control failed, so the 240 bp fragment may be present but not detected; R cannot be excluded.</li><li>Locus A matches, but one locus is not enough to show a match.</li><li>Repeat the test at B with working controls / test more loci.</li></ul>',
       model:'R cannot be excluded on the basis of the undetected 240 bp band: the failed control means the allele could have been missed. Whether the B profile is complete is unknown. The A lengths agree, but they do not establish a full match. Investigate the failed control and repeat B or obtain another suitable sample.',next:'challenge-contamination'
     },
     'challenge-contamination': {
       route:'challenge',title:'Evaluate a reported match',
-      intro:'<p>A simulated run compares a trace and a reference at four separately analysed autosomal loci in diploid people. Fragment lengths measured by the same methods agree, but a negative control prepared without sample or reference DNA also produces a band. The reference was collected separately; there is no information about how the trace was deposited.</p>',
-      prompt:'Evaluate the statement “The trace proves the reference donor was at the scene.” Give a practical next step.',kind:'written',
+      intro:'<p>In a simulated investigation, a trace and a suspect’s reference sample show the same fragment lengths at four VNTR loci. A negative control prepared without sample or reference DNA also produced a band.</p>',
+      prompt:'A lawyer says: “The DNA proves the suspect was at the scene.” Evaluate this statement. (3 marks)',kind:'written',
       hints:['Consider both the failed negative control and what matching lengths can tell you about deposition.'],
-      criteria:'Identify the unexpected control band as possible contamination and a reason to investigate the run; distinguish compatibility from proof of identity or presence; suggest an independently collected reference and/or repeat with valid controls and more loci, plus other evidence.',
+      criteria:'<p>Mark points:</p><ul><li>The matching lengths are compatible with a shared source. Other people could share the same lengths.</li><li>The unexpected band suggests possible contamination or another problem with the run. Investigate it and repeat with valid controls.</li><li>Even a valid match does not show when or how DNA was deposited, so it cannot establish that the suspect was present.</li></ul>',
       model:'Matching lengths at four loci are compatible with a shared source, but the negative control suggests possible contamination, so the run needs investigation. Even a valid profile cannot establish when or how DNA was deposited or prove presence. Repeat with valid controls, check the reference and use more loci and independent evidence.',next:null
     }
   };

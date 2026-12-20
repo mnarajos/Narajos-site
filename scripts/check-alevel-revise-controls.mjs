@@ -13,7 +13,9 @@ const twoPart=site.base+'/alevel/#lesson-a5-chemios?task=proton-leak';
 async function open(width,url){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.clock.install();
+ // Keep the test clock paused between explicit advances, including while Playwright reads the controls.
+ await page.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+ await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
  await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';const state=JSON.parse(localStorage.getItem(key)||'{}');state.quick=false;localStorage.setItem(key,JSON.stringify(state));});
  await page.goto(url);await page.locator('#qf legend').waitFor();
  return {page,errors};
@@ -34,7 +36,9 @@ async function hintAfterTenSeconds(page){
  assert(await page.locator('#idk').isHidden(),'Show answer is not offered at the start');
  await noVisibleTimer(page);
  await page.clock.fastForward(9000);assert(await hint.isDisabled(),'Hint still waits at 9 seconds');await noVisibleTimer(page);
- await page.clock.fastForward(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
+ // The control refreshes every 150 ms. Run those ticks across the deadline
+ // instead of jumping over them with fastForward.
+ await page.clock.runFor(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
 }
 
 try{
