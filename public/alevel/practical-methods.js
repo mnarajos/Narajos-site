@@ -24,7 +24,7 @@
     image.src = "/assets/required-practicals/rp" + number + "-apparatus.svg";
     image.alt = alt;
     image.width = 460;
-    image.height = {1: 184, 3: 184, 4: 240, 11: 190}[number];
+    image.height = {1: 224, 3: 184, 4: 240, 11: 190}[number];
     const description = node("figcaption", "Apparatus schematic. " + caption);
     figure.append(image, description);
     host.append(figure);
