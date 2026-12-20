@@ -13,6 +13,23 @@
     kit.finish(steps(kit));
   }
 
+  // Original drawings (20 December 2026). The question pictures carry no caption, so they do not name the answer.
+  const GLANDS_FIGURE = {
+    src: "/human-biology/f170-named-hormone-glands.svg", width: 280, height: 308, compact: true,
+    alt: "Simplified front view of the head and trunk. The pituitary gland sits below the brain and releases ADH. The thyroid gland in the neck makes thyroxine and calcitonin. The adrenal glands sit on top of the two kidneys and make adrenaline. The kidneys make erythropoietin. The pancreas lies between the kidneys, and its islets make insulin and somatostatin.",
+    caption: "Simplified front view, not to scale. The pancreas lies behind the stomach, which is not drawn."
+  };
+  const BRAIN_CUT = (caption) => Object.assign({
+    src: "/assets/micrographs/wellcome-normal-brain-sagittal-mri.webp", width: 760, height: 762,
+    alt: "A black and white MRI scan of a head from the side, front to the left, cut down the middle. The large folded cerebrum fills the top of the skull, with the cerebellum, which has a branching pattern, at the back below it. The brainstem runs down from beneath the cerebrum and continues as the narrow spinal cord into the neck. The face and the throat are also in the image. A 5 centimetre scale bar is on the right.",
+    credit: "Normal brain. 6. Sagittal MRI scan, Wellcome Collection", licenceName: "CC BY 4.0", adaptation: "Resized and converted to WebP",
+    source: "https://wellcomecollection.org/works/cxzcadnc", licence: "https://creativecommons.org/licenses/by/4.0/"
+  }, caption ? { caption } : {});
+  const CORD_CUT = (caption) => Object.assign({
+    src: "/human-biology/f170-cord-transverse-section.svg", width: 200, height: 230, compact: true,
+    alt: "A simplified round slice across the spinal cord. A pale outer ring surrounds a darker butterfly-shaped centre with a small hole in the middle. The label reads spinal cord."
+  }, caption ? { caption } : {});
+
   /* F170 2.1.3: colon and pancreas */
   add("f170/2.1.3.bowel", {
     title: "How can disease of the colon or pancreas change what the organ does?",
@@ -63,7 +80,10 @@
       "Erythropoietin is made mainly by the kidneys. ADH is released by the pituitary gland and acts on the kidneys."
     ]
   }, kit => [
-    {type: "input", key: "glands", heading: "Where is each hormone made?", paragraphs: [
+    {type: "input", key: "map", heading: "Where are the named hormones made?", figures: [GLANDS_FIGURE], paragraphs: [
+      "Five organs make the seven named hormones. Find each organ in the diagram, then read what its hormones do."
+    ]},
+    {type: "input", key: "glands", heading: "What does each hormone do?", paragraphs: [
       "Adrenaline is made by the adrenal glands. It prepares the body for action, for example by raising heart rate. Thyroxine is made by the thyroid gland and controls how fast cells use energy. Calcitonin is also made by the thyroid gland and lowers the calcium concentration in the blood. Erythropoietin (EPO) is made mainly by the kidneys. It makes the bone marrow produce more red blood cells.",
       "Insulin is made by beta cells in the islets of Langerhans in the pancreas and lowers blood glucose. Somatostatin is made by delta cells in the same islets. It reduces the release of other hormones, including insulin and glucagon. ADH (antidiuretic hormone) is made in the hypothalamus and released by the pituitary gland. It makes the kidneys take back more water."
     ]},
@@ -135,17 +155,17 @@
       "A section is a slice used to look inside an organ. A vertical section (VS) cuts from top to bottom, so it can show structures stacked one above another. A transverse section (TS) cuts across, like slicing a cucumber, so it shows only the structures at one level.",
       "In a vertical section of the brain, the cerebrum can appear above the cerebellum, with the brainstem and medulla leading down into the spinal cord. A transverse section of the spinal cord shows the cord as a rounded disc cut across at one level."
     ]},
-    {type: "ask", id: "which-plane", q: kit.choice("which-plane", "Interpret", "An image shows the cerebrum above the cerebellum, with the brainstem leading down to the spinal cord. Which kind of section is it?", 2, [
+    {type: "ask", id: "which-plane", q: Object.assign(kit.choice("which-plane", "Interpret", "The scan shows a cut through the brain and spinal cord. Which kind of section is it?", 2, [
       ["A transverse section, because it cuts across at one level.", "A transverse section shows one level only, so it cannot show structures stacked from top to bottom."],
       ["A transverse section, because it shows several parts at once.", "Showing several stacked parts needs a cut from top to bottom, not across."],
       ["A vertical section, because it cuts from top to bottom.", ""]
-    ], "Several regions stacked one above another can appear together only in a cut from top to bottom.", ["Which cut can show structures stacked one above another?"], "Review what each kind of section cuts across.")},
-    {type: "ask", id: "two-images", heading: "Try it yourself", q: T.written(
-      "One image shows the cerebrum, cerebellum and medulla together. Another shows a round slice through the spinal cord. Name the kind of section in each image and explain why the first shows several regions but the second shows only one level.",
-      ["The first is a vertical section and the second is a transverse section.", "A vertical section cuts from top to bottom, so structures stacked one above another appear together.", "A transverse section cuts across, so it shows only the structures at one level."],
-      "The first image is a vertical section and the second is a transverse section. A vertical section cuts from top to bottom, so the cerebrum, cerebellum and medulla, which lie one above another, can all appear. A transverse section cuts across, so it shows only what lies at that one level of the spinal cord.",
+    ], "Several regions stacked one above another can appear together only in a cut from top to bottom.", ["Which cut can show structures stacked one above another?"], "Review what each kind of section cuts across."), {diagrams: [BRAIN_CUT()]})},
+    {type: "ask", id: "two-images", heading: "Try it yourself", q: Object.assign(T.written(
+      "Image 1 is a scan of a cut through the brain and spinal cord. Image 2 is a drawing of a cut through the spinal cord. Name the kind of section in each image and explain why Image 1 shows several regions but Image 2 shows only one level.",
+      ["Image 1 is a vertical section and Image 2 is a transverse section.", "A vertical section cuts from top to bottom, so structures stacked one above another appear together.", "A transverse section cuts across, so it shows only the structures at one level."],
+      "Image 1 is a vertical section and Image 2 is a transverse section. A vertical section cuts from top to bottom, so the cerebrum, cerebellum and brainstem, which lie one above another, can all appear. A transverse section cuts across, so it shows only what lies at that one level of the spinal cord.",
       ["Decide how each cut runs through the organ."]
-    )}
+    ), {diagrams: [BRAIN_CUT("Image 1"), CORD_CUT("Image 2")]})}
   ]);
 
   /* F170 3.3.1 and 3.3.2: variations in sex traits */

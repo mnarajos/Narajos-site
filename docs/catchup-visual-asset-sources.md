@@ -71,6 +71,16 @@ Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resi
 | `micrographs/wellcome-lung-alveoli-sem.webp` (640 x 474) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | A-level Topic 3 human gas exchange Challenge, route of air |
 | `micrographs/wellcome-sturgeon-gill.webp` (480 x 640) | [Sturgeon gill, photograph, Wellcome Collection](https://wellcomecollection.org/works/j987ugjq) | Michael Frank, Royal College of Surgeons | CC BY 4.0 | A-level Topic 3 fish Challenge, gill surface area |
 
+## Brain and spinal cord scan added 20 December 2026 (Human Biology F170, 3.2.2)
+
+Chosen by the site owner's request for a real scan of a healthy brain and spinal cord. Radiopaedia was checked first: its images are licensed CC BY-NC-SA 3.0, which the site does not use because it is public. The scan below is from Wellcome Collection under CC BY 4.0. Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resized to 760 px wide and converted to WebP; no other changes. The credit, licence and change appear under the picture.
+
+| File | Source | Creator | Licence | Used in |
+|---|---|---|---|---|
+| `micrographs/wellcome-normal-brain-sagittal-mri.webp` (760 x 762) | [Normal brain. 6. Sagittal MRI scan, Wellcome Collection](https://wellcomecollection.org/works/cxzcadnc) | Wellcome Collection (no named creator on the record) | CC BY 4.0 | F170 question `f170-cns-plane`; F170 lesson `f170/3.2.2.planes`, check-in and written task |
+
+Limits: the scan is a vertical section of the whole head, so it also shows the face and throat; the question names only the brain and spinal cord. It has no labels, because the question asks only which kind of section it is.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
