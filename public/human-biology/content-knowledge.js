@@ -386,7 +386,7 @@ window.KeystoneHumanKnowledge={
       "stem": "Which statement about targeted gene editing is accurate?",
       "options": [
         "It can alter a chosen DNA sequence.",
-        "It changes the genes in all cells of the body at once.",
+        "It changes the genes in many cells of the body at once.",
         "It avoids unintended changes elsewhere in the genome.",
         "It works without cellular processes."
       ],
@@ -1641,7 +1641,7 @@ window.KeystoneHumanKnowledge={
         "A substance used to treat or prevent disease",
         "A mineral that is needed to build strong bones",
         "A type of white blood cell that fights infection",
-        "A hormone that is always made inside the body"
+        "A hormone that is usually made inside the body"
       ],
       "correct": 0,
       "model": "A substance used medically",
@@ -2049,9 +2049,9 @@ window.KeystoneHumanKnowledge={
       "figure": "hb-trial",
       "options": [
         "Reduce selection bias between the groups",
-        "Guarantee the treatment works",
+        "Make the treatment more effective",
         "Remove the need for consent",
-        "Ensure every participant receives the drug"
+        "Make sure participants know which treatment they receive"
       ],
       "correct": 0,
       "model": "Reduce selection bias between the groups",
@@ -2072,8 +2072,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "Half are predicted to show both symbols and half to show squares.",
         "Half are predicted to show circles and half to show squares.",
-        "All are predicted to show both symbols, because one parent shows both.",
-        "All are predicted to show squares, because square is dominant."
+        "Offspring are predicted to show both symbols, because one parent shows both.",
+        "Offspring are predicted to show squares, because square is dominant."
       ],
       "correct": 0,
       "model": "Half are predicted to show both symbols and half to show squares.",
@@ -2101,7 +2101,7 @@ window.KeystoneHumanKnowledge={
         "The reading confirms that pressure has risen since the start of pregnancy.",
         "The history and reading supply context and a starting point for assessment.",
         "The history measures how fast the foetus is growing.",
-        "The reading confirms that no further assessment will be useful."
+        "The reading suggests that further assessment will not be useful."
       ],
       "correct": 1,
       "model": "The history and reading supply context and a starting point for assessment.",
@@ -2126,7 +2126,7 @@ window.KeystoneHumanKnowledge={
       "level": "apply",
       "stem": "A fictional relay neurone has a threshold of −50 mV. Its strongest response is −63 mV initially and −55 mV after an inhibitory input is removed. The excitatory input stays constant. Which conclusion fits?",
       "options": [
-        "The neurone now fires because any depolarisation crosses threshold.",
+        "The neurone now fires because a small depolarisation crosses threshold.",
         "The neurone now fires because excitatory input increased.",
         "The response moved closer to threshold and remained below it.",
         "The response moved further from threshold when inhibition fell."

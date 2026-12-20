@@ -26,7 +26,7 @@
     "Read the nucleus paragraph again and find where subunits are assembled.");
 
   const mito = [
-    choice("What do the cristae of a mitochondrion provide?", 2,
+    choice("What do the cristae (folds of the inner membrane) of a mitochondrion provide?", 2,
       [["Space to store the mitochondrion's DNA.", "Cristae are folds of the inner membrane. Their role is surface area."],
        ["A way for ribosomes to attach to the membrane.", "Mitochondria have their own ribosomes. Cristae are folds of the inner membrane."],
        ["A large surface for aerobic ATP production.", ""],
@@ -75,7 +75,7 @@
       [["In the Golgi, which receives more protein than usual.", "The enzyme cannot reach the Golgi if vesicles do not leave the rough ER."],
        ["In the rough ER, and the Golgi receives less protein than usual.", ""],
        ["In secretory vesicles, and the Golgi is unaffected.", "Secretory vesicles form from the Golgi, which would receive less enzyme."],
-       ["In the cytosol, because ribosomes stop making polypeptide.", "Ribosomes still make polypeptide and it still enters the rough ER. The blocked step is leaving it."]],
+       ["In the cytoplasm, because ribosomes stop making polypeptide.", "Ribosomes still make polypeptide and it still enters the rough ER. The blocked step is leaving it."]],
       "Making the polypeptide and its entry into the rough ER are not blocked. It stays there because carrier vesicles cannot take it on, so the Golgi receives less.",
       [lesson.model[1]],
       "Read the Golgi paragraph and the route in the table.", "Predict a blocked step"), {id: "trace-block"}),

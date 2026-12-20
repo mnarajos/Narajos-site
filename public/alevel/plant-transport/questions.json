@@ -424,9 +424,9 @@
       ],
       "table": [
         [
-          "Collection point",
-          "Distance below the leaf / cm",
-          "Time of peak radioactivity / h"
+          "Point",
+          "Distance below leaf / cm",
+          "Peak time / h"
         ],
         [
           "A",

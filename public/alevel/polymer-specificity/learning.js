@@ -23,70 +23,64 @@
       const a = -Math.PI / 2 + i * 2 * Math.PI / u.sides;
       pts.push((x + R * Math.cos(a)).toFixed(1) + ',' + (y + R * Math.sin(a)).toFixed(1));
     }
-    return `<polygon points="${pts.join(' ')}" fill="${u.fill}" stroke="${u.stroke}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="${type === 'Ga' ? 11 : 13}" font-weight="700" fill="#1d1d1d">${type}</text>`;
+    return `<polygon points="${pts.join(' ')}" fill="${u.fill}" stroke="${u.stroke}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1d">${type}</text>`;
   }
   function molecule(nodes, edges) {
     const bonds = edges.map(([a, b]) => `<line x1="${nodes[a][1]}" y1="${nodes[a][2]}" x2="${nodes[b][1]}" y2="${nodes[b][2]}" stroke="#6b6b6b" stroke-width="2.5"/>`).join('');
     return bonds + nodes.map(([t, x, y]) => poly(t, x, y)).join('');
   }
-  function title(text, x, y) { return `<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="#000">${text}</text>`; }
+  function title(text, x, y) { return `<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="#000">${text}</text>`; }
   function label(text, tx, ty, x2, y2, anchor = 'start') {
     const sx = anchor === 'start' ? tx - 3 : anchor === 'end' ? tx + 3 : tx;
     const sy = anchor === 'middle' ? (y2 > ty ? ty + 4 : ty - 14) : ty - 4;
-    return `<line x1="${sx}" y1="${sy}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="1"/><text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="13" fill="#000">${text}</text>`;
+    return `<line x1="${sx}" y1="${sy}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="1"/><text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="14" fill="#000">${text}</text>`;
   }
-  // Key: shapes then the bond, wrapping onto a new line when the width runs out.
-  function key(types, y, width) {
-    const items = types.map(t => ({w: 2 * R + 6 + UNIT[t].name.length * 6.8 + 20, draw: x => poly(t, x + R, 0) + `<text x="${x + 2 * R + 6}" y="4.5" font-size="13" fill="#000">${UNIT[t].name}</text>`}));
-    items.push({w: 140, draw: x => `<line x1="${x}" y1="0" x2="${x + 30}" y2="0" stroke="#6b6b6b" stroke-width="2.5"/><text x="${x + 38}" y="4.5" font-size="13" fill="#000">glycosidic bond</text>`});
-    let x = 12, line = 0, out = '';
-    for (const item of items) {
-      if (x + item.w > width && x > 12) { x = 12; line++; }
-      out += `<g transform="translate(0 ${y + line * 36})">${item.draw(x)}</g>`;
-      x += item.w;
-    }
-    return {svg: out, bottom: y + line * 36 + R + 6};
+  // Key: shown as normal-size text under the drawing, so it stays readable on phones.
+  function key(types) {
+    const icon = t => `<svg class="polymer-key-icon" viewBox="0 0 36 36" aria-hidden="true">${poly(t, 18, 18)}</svg>`;
+    return `<ul class="polymer-key" aria-label="Key">${types.map(t => `<li>${icon(t)}${UNIT[t].name}</li>`).join('')}<li><svg class="polymer-key-icon" viewBox="0 0 36 36" aria-hidden="true"><line x1="3" y1="18" x2="33" y2="18" stroke="#6b6b6b" stroke-width="2.5"/></svg>glycosidic bond</li></ul>`;
   }
-  function figure(caption, width, keyTypes, keyY, body, description) {
-    const k = key(keyTypes, keyY, width);
-    return `<figure class="polymer-diagram"><svg viewBox="0 0 ${width} ${Math.ceil(k.bottom + 4)}" role="img" aria-label="${description}" font-family="'Source Sans 3', Arial, sans-serif">${body}${k.svg}</svg><figcaption>${caption}</figcaption></figure>`;
+  // The viewBox is trimmed to the drawing so it is as large as possible on a phone.
+  function figure(caption, width, keyTypes, height, body, description) {
+    return `<figure class="polymer-diagram"><div class="polymer-diagram-panel"><svg viewBox="0 0 ${width} ${height}" style="max-width:${Math.round(width * 1.35)}px" role="img" aria-label="${description}" font-family="'Source Sans 3', Arial, sans-serif">${body}</svg>${key(keyTypes)}</div><figcaption>${caption}</figcaption></figure>`;
   }
   const row = (types, x0, y, gap = 44) => types.map((t, i) => [t, x0 + i * gap, y]);
   const chainEdges = n => Array.from({length: n - 1}, (_, i) => [i, i + 1]);
 
   // Learn (polysaccharides): raffinose and stachyose.
-  const figRaffinose = figure('Raffinose and stachyose are carbohydrates found in beans. Each shape is one monosaccharide; each line is a glycosidic bond.', 360, ['G', 'Ga', 'F'], 140,
+  const figRaffinose = figure('Raffinose and stachyose are carbohydrates found in beans. Each shape is one monosaccharide; each line is a glycosidic bond.', 290, ['G', 'Ga', 'F'], 122,
     title('Raffinose', 12, 49) + molecule(row(['Ga', 'G', 'F'], 120, 45), chainEdges(3)) + label('glycosidic bond', 186, 14, 186, 45, 'middle') +
     title('Stachyose', 12, 104) + molecule(row(['Ga', 'Ga', 'G', 'F'], 120, 100), chainEdges(4)),
     'Raffinose: galactose, glucose and fructose joined in a row by two glycosidic bonds. Stachyose: galactose, galactose, glucose and fructose joined in a row by three glycosidic bonds.');
 
   // Learn (polysaccharides): unbranched and branched glucose polymers.
-  const yNodes = row(['G', 'G', 'G', 'G', 'G'], 150, 110, 38).concat(row(['G', 'G', 'G'], 226, 158, 38));
-  const figBranch = figure('Two polysaccharides made of glucose. Each shape is one glucose unit. Molecule Y is branched.', 420, ['G'], 205,
-    title('Molecule X', 12, 38) + molecule(row(['G', 'G', 'G', 'G', 'G', 'G', 'G'], 150, 34, 38), chainEdges(7)) +
-    title('Molecule Y', 12, 114) + molecule(yNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [6, 7]]) +
-    label('branch point', 255, 80, 226, 95) + label('chain end', 345, 114, 317, 110),
+  // Drawn on a 300-unit canvas so the 14-unit labels are 14 px or more on a phone.
+  const yNodes = row(['G', 'G', 'G', 'G', 'G'], 112, 146, 40).concat(row(['G', 'G', 'G'], 192, 194, 40));
+  const figBranch = figure('Two polysaccharides made of glucose. Each shape is one glucose unit. Molecule Y is branched.', 300, ['G'], 222,
+    title('Molecule X', 12, 20) + molecule(row(['G', 'G', 'G', 'G', 'G', 'G', 'G'], 22, 50, 40), chainEdges(7)) +
+    title('Molecule Y', 12, 104) + molecule(yNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [6, 7]]) +
+    label('branch point', 106, 190, 180, 154, 'end') + label('chain end', 292, 116, 274, 132, 'end'),
     'Molecule X: seven glucose units in one unbranched chain, with two chain ends. Molecule Y: a chain of five glucose units with a branch of three glucose units joined to the middle unit, so it has three chain ends.');
 
   // Challenge (polysaccharides): inulin and agavins.
-  const agNodes = [['F', 70, 130], ['F', 114, 130], ['F', 158, 130], ['F', 202, 130], ['F', 246, 130], ['F', 290, 130],
-    ['F', 158, 172], ['F', 202, 172], ['F', 246, 172], ['F', 290, 172], ['F', 246, 88], ['F', 290, 88]];
-  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 430, ['G', 'F'], 215,
-    title('Inulin', 12, 18) + molecule([['G', 70, 40]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 114, 40)), chainEdges(7)) + '<text x="352" y="45" font-size="16" fill="#000">…</text>' +
-    title('Agavin', 12, 74) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
+  const agNodes = [['F', 24, 174], ['F', 64, 174], ['F', 104, 174], ['F', 144, 174], ['F', 184, 174], ['F', 224, 174],
+    ['F', 104, 216], ['F', 144, 216], ['F', 184, 216], ['F', 224, 216], ['F', 184, 132], ['F', 224, 132]];
+  const figInulin = figure('Part of an inulin molecule and part of an agavin molecule. The dots show that the inulin chain continues.', 300, ['G', 'F'], 240,
+    title('Inulin', 12, 20) + molecule([['G', 24, 50]].concat(row(['F', 'F', 'F', 'F', 'F', 'F'], 64, 50, 40)), chainEdges(7)) + '<text x="284" y="56" font-size="16" fill="#000">…</text>' +
+    title('Agavin', 12, 98) + molecule(agNodes, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 9], [3, 10], [10, 11]]) +
     '',
     'Inulin: one glucose unit followed by a long single chain of fructose units. Agavin: fructose units arranged as a main chain with two side chains joined to it part-way along.');
 
   // Learn (enzymes): sucrose and lactose.
-  const figSucLac = figure('Sucrose and lactose. Each shape is one monosaccharide; each line is a glycosidic bond.', 330, ['G', 'Ga', 'F'], 125,
+  const figSucLac = figure('Sucrose and lactose. Each shape is one monosaccharide; each line is a glycosidic bond.', 205, ['G', 'Ga', 'F'], 104,
     title('Sucrose', 12, 38) + molecule(row(['G', 'F'], 120, 34), [[0, 1]]) +
     title('Lactose', 12, 88) + molecule(row(['Ga', 'G'], 120, 84), [[0, 1]]),
     'Sucrose: glucose joined to fructose by one glycosidic bond. Lactose: galactose joined to glucose by one glycosidic bond.');
 
   // Challenge (enzymes): sucrose and the end of an inulin chain.
-  const figInvertase = figure('Sucrose and part of an inulin molecule. In both, a fructose unit at the end of the molecule is joined to the next unit by a glycosidic bond.', 420, ['G', 'F'], 190,
-    title('Sucrose', 12, 44) + molecule(row(['G', 'F'], 120, 40), [[0, 1]]) + label('fructose unit at the end', 205, 30, 178, 36) +
-    title('Inulin', 12, 114) + molecule([['G', 120, 110]].concat(row(['F', 'F', 'F', 'F'], 164, 110)), chainEdges(5)) + label('fructose unit at the end', 290, 156, 296, 122, 'end'),
+  const figInvertase = figure('Sucrose and part of an inulin molecule. In both, a fructose unit at the end of the molecule is joined to the next unit by a glycosidic bond.', 300, ['G', 'F'], 200,
+    title('Sucrose', 12, 20) + molecule(row(['G', 'F'], 30, 54), [[0, 1]]) + label('fructose unit at the end', 108, 46, 88, 50) +
+    title('Inulin', 12, 104) + molecule([['G', 30, 138]].concat(row(['F', 'F', 'F', 'F'], 74, 138)), chainEdges(5)) + label('fructose unit at the end', 206, 194, 206, 153, 'middle'),
     'Sucrose: glucose joined to fructose. Inulin: glucose joined to a chain of fructose units; the last fructose unit is at the end of the chain.');
 
   /* ---------- Tables ---------- */
@@ -167,10 +161,10 @@
       model: 'Inulin is a polymer, so the same mass is stored in far fewer molecules than as fructose. So it has much less effect on the water potential of the root cells and less water enters them by osmosis.', next: 'poly-challenge-branch'
     },
     'poly-challenge-branch': {
-      route: 'challenge', title: 'Branched or unbranched?',
+      route: 'challenge', title: 'Which releases fructose faster?',
       intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
       prompt: 'Which would release fructose more rapidly, and why?', kind: 'choice',
-      choices: [['agavin', 'Agavin, because it has more chain ends where fructose can be removed'], ['inulin', 'Inulin, because it has more chain ends where fructose can be removed'], ['mass', 'Agavin, because branched molecules contain more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
+      choices: [['agavin', 'Agavin, because it has more chain ends where fructose can be removed'], ['inulin', 'Inulin, because it has more chain ends where fructose can be removed'], ['mass', 'Agavin, because it contains more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
       answer: 'agavin', hints: ['The enzyme acts only at chain ends. Look at the shape of each molecule in the diagram: which has more ends?'],
       correct: 'The diagram shows agavin is branched, so it has more chain ends where the enzyme can remove fructose at the same time, as glycogen does with glucose.', retry: 'The enzyme acts only at chain ends. Which molecule has more ends?',
       model: 'Agavin, because it is branched, so it has more chain ends where fructose can be removed.', next: 'poly-challenge-rate'

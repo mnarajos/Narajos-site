@@ -84,11 +84,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
 "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
 ],
-"a1-traps1": [
-"Name the right bond: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand) and hydrogen (between DNA strands and in protein shape).",
-"Enzymes lower activation energy by forming enzyme–substrate complexes; they are denatured, not killed, and are not used up.",
-"Energy is released or transferred, never 'made' or 'produced'. A control gives a comparison; a control variable is kept the same."
-],
 "a1-water": [
 "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
 "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
@@ -186,12 +181,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
 "They have a murein cell wall and circular DNA, and may have plasmids and flagella.",
 "Viruses are not cells."
-],
-"a2-traps2": [
-"Viruses are acellular and non-living: they have genetic material, a capsid and attachment proteins, and they do not divide.",
-"DNA replicates in interphase, not in mitosis; mitosis separates sister chromatids, not homologous chromosomes.",
-"Facilitated diffusion is passive; the sodium–potassium pump uses ATP directly and sodium–glucose co-transport depends on ATP indirectly through the sodium gradient.",
-"Magnification is how much bigger the image is; resolution is how much detail can be seen. Antibodies bind to antigens; they do not kill, engulf or digest."
 ],
 "a2-vaccines": [
 "A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
@@ -305,12 +294,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
 "Compare surface area to volume ratios, not total surface areas."
 ],
-"a3-traps3": [
-"For a Topic 3 explanation, link the feature to its effect, such as a change in diffusion rate, pressure or water potential.",
-"Water moves by osmosis down a water potential gradient; do not write 'water concentration', and do not say tissue fluid or ions move by osmosis.",
-"Bile salts emulsify and lipase hydrolyses; villi are folds of the gut wall and microvilli are folds of one cell's membrane. Arteries do not pump: elastic tissue stretches and recoils.",
-"Xylem: water is pulled up by tension. Phloem: sugars move by mass flow down a pressure gradient, not by diffusion."
-],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
 "Expiration at rest is mainly passive: the muscles relax and the lungs recoil, so thorax volume decreases, pressure rises above atmospheric and air moves out.",
@@ -407,7 +390,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome is the complete set of genes in a cell; the proteome is the full range of proteins a cell can produce.",
+"The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
 "tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
 "The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
@@ -443,12 +426,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
 "A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
 "Translation continues until a stop codon is reached."
-],
-"a4-traps4": [
-"Say allele, not gene: selection changes allele frequencies. A base is not a nucleotide, and a DNA triplet is transcribed into an mRNA codon.",
-"Mutations are random: an antibiotic or environmental change does not cause them, and not every mutation changes the protein because the code is degenerate.",
-"Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids. Living species share common ancestors; one living species did not evolve from another.",
-"Species richness is the number of species; an index of diversity also uses the number of individuals of each."
 ],
 "a4-wordp1": [
 "One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
@@ -574,12 +551,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
 "Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
 "Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
-],
-"a5-traps5": [
-"NADP is used in photosynthesis; NAD in respiration. In the light-independent reaction, reduced NADP gives hydrogen and ATP gives energy to reduce GP to triose phosphate; ATP also regenerates RuBP.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the matrix; oxidative phosphorylation is at the inner mitochondrial membrane.",
-"Anaerobic respiration regenerates NAD so glycolysis can continue, but that step makes no ATP. Energy is transferred or released, never produced; ATP is produced.",
-"NPP = GPP − R. Faeces are egested, not excreted."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -729,12 +700,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
-"a6-traps6": [
-"Topic 6 is chains of events, and marks are lost by leaving out a link: say that sodium ions diffuse in and the membrane is depolarised, not just that channels open.",
-"Action potentials are all-or-nothing: a stronger stimulus gives a higher frequency, not bigger impulses. Hormones are not enzymes: glucagon binds to receptors and activates enzymes.",
-"Myosin heads bind to binding sites on actin, not active sites, and filaments slide; they do not shorten.",
-"ADH is made in the hypothalamus but released from the posterior pituitary, and water leaves the collecting duct by osmosis. The SAN starts the beat and the AVN delays it."
-],
 "a6-tropisms": [
 "Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
 "Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
@@ -754,7 +719,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-conserve": [
 "Conservation manages succession and habitats to maintain biodiversity, weighing ecological benefits against costs to people.",
 "Grazing or cutting can limit woody growth and maintain an open habitat needed by some species.",
-"Managing succession (for example by grazing) stops the habitat developing into woodland, so the open-habitat species survive."
+"On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
 "Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
@@ -843,14 +808,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Separated populations experience different selection pressures, so allele frequencies change until reproductive isolation prevents them breeding to produce fertile offspring."
 ],
 "a7-succession": [
-"In succession, each community changes the conditions, making them suitable for the next.",
-"Biodiversity usually increases until a climax community forms.",
+"During succession, organisms can change the conditions so other species can establish.",
+"Biodiversity often increases as new habitats develop. A community may become relatively stable under local conditions.",
 "Pioneer species colonise bare rock, and their activity and decomposition add organic matter and change conditions for later species."
-],
-"a7-traps7": [
-"Linked genes tend to be inherited together and crossing over can produce recombinants, so gamete frequencies need not match independent assortment. For X-linked inheritance, write the allele on the X chromosome and state the sex of each offspring.",
-"Hardy–Weinberg: q² is the frequency of the homozygous recessive genotype and 2pq is the frequency of heterozygotes; dominance alone does not make an allele more common.",
-"Mutations are random and selection changes allele frequencies; speciation needs gene pools to change until populations cannot interbreed to produce fertile offspring. Genetic drift is chance and matters most in small populations; succession is a change in a community over time, not selection or speciation."
 ],
 "a7-varsel": [
 "Individuals with alleles that help them survive and reproduce pass those alleles on more often, so the allele frequency rises over generations.",
@@ -858,9 +818,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours grow slowly, are usually surrounded by a capsule and do not spread; malignant tumours grow rapidly, are not encapsulated and can spread to other tissues (metastasis).",
-"Tumour suppressor genes slow cell division and repair DNA; a mutation that stops them working, or abnormal increased methylation, can lead to uncontrolled cell division.",
-"Proto-oncogenes stimulate cell division; a mutation can turn one into a permanently activated oncogene, and abnormal decreased methylation can over-activate it. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
+"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
 "A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
 ],
 "a8-ctx8": [
@@ -879,6 +839,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
 "DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
 ],
+"a8-endtx": [
+"Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
+"In bacteria, RNA polymerase comes off the DNA at a terminator sequence just after the gene.",
+"In human cells, the polymerase continues past the gene end. The transcript is cut at a signal sequence and a poly(A) tail is added to the mRNA.",
+"A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
+],
 "a8-fragments": [
 "DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
@@ -886,16 +852,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
 ],
 "a8-genome": [
-"Sequencing projects have read the genomes of a wide range of organisms, including humans; in simpler organisms the genome allows the proteome to be determined, which can identify potential antigens for vaccines.",
-"In more complex organisms, non-coding DNA and regulatory genes mean the genome cannot easily be translated into the proteome; for example liver and muscle cells share a genome but express different genes.",
+"Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
+"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
 "Sequencing methods are continuously updated and have become automated.",
-"The genome is the complete set of genes in a cell, and the proteome is the full range of proteins the cell can produce."
+"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
 ],
 "a8-invivo": [
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
 "The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
 "Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals."
+"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
@@ -905,7 +871,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
 "Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
 "A substitution does not cause a frame shift; an addition or deletion does."
 ],
 "a8-pass8": [
@@ -930,7 +896,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development they translate only part of their DNA, which leads to cell specialisation.",
+"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
 "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
 "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
 ],
@@ -938,11 +904,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
 "Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
 "A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
-],
-"a8-traps8": [
-"Keep four ideas apart: mutation (the base sequence changes), epigenetic change (expression changes, bases do not), control of transcription (transcription factors, methylation, acetylation) and control of translation (RNA interference).",
-"Methylation up means transcription down; acetylation down means transcription down. Say what is prevented, not 'switched off'.",
-"Restriction endonucleases cut and ligase joins; a probe is single-stranded and labelled; primers start PCR; marker genes identify transformed cells; in electrophoresis shorter fragments move further, towards the positive electrode."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",

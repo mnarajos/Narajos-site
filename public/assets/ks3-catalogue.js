@@ -1,5 +1,5 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints } from "./ks3-lessons.js";
-import { bigQuestionReview } from "./ks3-big-question-review.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
+import { bigQuestionReview, modelAnswerBox, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -176,16 +176,20 @@ function explanationVisual(lesson, index) {
   if (lesson.id === "states-of-matter") {
     // The interactive graph and particles above supply the melting evidence.
     // Do not use the legacy index mapping after resequencing these paragraphs.
-    return index === 0 ? ks3StepVisuals["states-of-matter"][0]() :
-      index === 2 ? ks3StepVisuals["states-of-matter"][1]() :
-      index === 3 ? ks3StepVisuals["states-of-matter"][2]() : null;
+    return index === 0 ? particleAnimations(["solid-cool", "solid-warm"]) :
+      index === 2 ? particleAnimations(["liquid"]) :
+      index === 3 ? particleAnimations(["gas"]) : null;
   }
   if (lesson.id === "health-and-lifestyle") {
     return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
-    forces: {0: () => ks3CatchupModel("forces"), 1: () => ks3CatchupModel("forces", true)},
+    forces: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("forces"), lessonAnimation("own-slinky-drop"));
+      return figures;
+    }, 1: () => ks3CatchupModel("forces", true)},
     "the-body": {0: () => lessonAnimation("gas-exchange-alveolus"), 1: () => {
       const figures = element("div");
       figures.append(labelledIllustration("the-body", "Follow oxygen from the lungs in the blood to the muscle."), ks3CatchupModel("respiration"));
@@ -193,9 +197,13 @@ function explanationVisual(lesson, index) {
     }},
     "energy-transfers": {1: () => renderVisual({...lesson.visual, reference: true})},
     "acids-and-alkalis": {0: () => renderVisual({...lesson.visual, reference: true})},
-    reproduction: {0: () => ks3CatchupModel("reproduction")},
+    reproduction: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("reproduction"), lessonAnimation("own-bumblebee-on-blossom"));
+      return figures;
+    }},
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
-    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true)},
+    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley")},
     space: {0: () => renderVisual(lesson.visual)},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
@@ -544,7 +552,6 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
-    if (lesson.id === "states-of-matter" && index === 3) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
@@ -570,9 +577,6 @@ function renderLesson(lesson, year, index) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
       element("p", "In your test, use the same toy in both runs.")));
   }
-  if (lesson.id === "states-of-matter") {
-    teaching.append(disclosure("Compare the three arrangements", renderVisual(lesson.visual)));
-  }
   if (lesson.id === "reproduction") {
     const sequence = element("science-sequence");
     sequence.setAttribute("kind", "pollen");
@@ -588,7 +592,10 @@ function renderLesson(lesson, year, index) {
   transfer.append(element("h3", "Try it yourself"), element("p", lesson.transfer));
   if (lesson.id === "health-and-lifestyle") transfer.append(renderVisual(lesson.visual));
   if (fairTests) transfer.append(fairTestPlan("sugar-investigation-plan", "Write your plan"));
-  transfer.append(disclosure("Compare your answer", element("p", lesson.model)));
+  // Inside the reveal, the pupil ticks the model points their answer makes, then reads the model.
+  const compared = disclosure("Compare your answer", modelAnswerBox(lesson.model));
+  if (Object.hasOwn(tryItPoints, lesson.id)) compared.querySelector("summary").after(modelPointTicks("try-" + lesson.id, tryItPoints[lesson.id]));
+  transfer.append(compared);
   const follow = linkForward(lesson.id);
   const finish = element("p", "", "catchup-finish");
   finish.append(link("Choose another Year " + year + " topic", yearLink.href));
@@ -621,7 +628,7 @@ function renderLesson(lesson, year, index) {
     closing.append(element("h3", "Back to the big question"), asked);
     // Pilot lessons: write an answer, then tick the model points it makes. Others: one model answer.
     if (Object.hasOwn(bigPicturePoints, lesson.id)) closing.append(bigQuestionReview(lesson.id, bigPicturePoints[lesson.id], bigPictureAnswers[lesson.id]));
-    else closing.append(disclosure("Compare your answer", element("p", bigPictureAnswers[lesson.id])));
+    else closing.append(disclosure("Compare your answer", modelAnswerBox(bigPictureAnswers[lesson.id])));
     checks.append(closing);
   }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
