@@ -4299,5 +4299,5 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 - U-tube figure: the "Coloured fluid" line now meets the bottom of the U from below instead of crossing the right-hand tube. The labels "KOH" and "Water bath" sit beside their parts.
 - Woodlice figure: "Syringe" sits under the syringe side arm without touching the bung.
 - Gas syringe, air variant: the label "no oil layer", which pointed at nothing, is removed; the information box says there is no oil layer.
-- Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.
+- Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.- **Second round, from the teacher's review:** the "Nitrogen" label and line are removed from the gas syringe figure, because a nitrogen-only gas is not used in schools. Every label line now ends just inside its part: the coloured fluid, KOH, chemical X, the oil layer, the yeast suspensions, the indicator, and one woodlouse. "Glass beads" is now "Glass beads (control)".
 
