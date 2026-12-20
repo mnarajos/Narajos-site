@@ -491,11 +491,9 @@ export async function checkALevelExam(browser, base) {
       if (round === 0) {
         assert.equal(await comparison.locator("figure:visible").count(), 1);
         await comparison.getByRole("button", { name: "Candidate drawing", exact: true }).press("Enter");
-        const enlarge = comparison.getByRole("button", { name: "Enlarge candidate drawing", exact: true });
-        await enlarge.press("Enter");
-        await page.getByRole("dialog", { name: "Candidate drawing" }).waitFor();
-        await page.keyboard.press("Escape");
-        assert(await enlarge.evaluate(el => el === document.activeElement));
+        // Drawings fit the screen and are zoomed by the student: there is no enlarge control.
+        assert.equal(await comparison.getByRole("button", { name: /enlarge/i }).count(), 0);
+        assert(await comparison.locator("svg:visible").first().evaluate(svg => svg.getBoundingClientRect().right <= innerWidth + 1), "Drawing should fit the screen width");
       }
       assert.equal(await comparison.locator("[data-defect-overlay]").count(), 0);
       const focused=item.scope==="focused";
@@ -591,16 +589,11 @@ export async function checkALevelExam(browser, base) {
     await page.getByRole("button", { name: "See worked example" }).press("Enter");
     // The opening step now explains valve mechanics; the graph begins at step two.
     await page.getByRole("button", { name: "Next step", exact: true }).press("Enter");
-    const enlarge = page.getByRole("button", { name: "Enlarge diagram", exact: true });
     const fontSize = await page.locator(".al-model-visual svg text").first().evaluate(label =>
       label.getScreenCTM().a * parseFloat(getComputedStyle(label).fontSize));
     assert(fontSize >= 14, "Graph text is too small at 320px");
-    await enlarge.press("Enter");
-    const plot = page.getByRole("dialog", { name: "Cardiac pressure graph" });
-    await plot.waitFor();
-    assert(await plot.getByRole("region").evaluate(region => region.scrollWidth > region.clientWidth));
-    await page.keyboard.press("Escape");
-    assert(await enlarge.evaluate(el => el === document.activeElement));
+    assert.equal(await page.getByRole("button", { name: /enlarge/i }).count(), 0, "Graphs have no enlarge control");
+    assert(await page.locator(".al-model-visual svg").first().evaluate(svg => svg.getBoundingClientRect().right <= innerWidth + 1), "Graph should fit the screen width");
     await page.addScriptTag({ content: axe.source });
     assert.deepEqual(await page.evaluate(async () => (await window.axe.run({
       runOnly: ["color-contrast", "aria-valid-attr-value"]

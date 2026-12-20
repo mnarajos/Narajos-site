@@ -409,7 +409,7 @@
 
   group(4, "rnas", ["dnachrom"], [biology + "15-1-the-genetic-code", biology + "17-3-whole-genome-sequencing", biology + "17-5-genomics-and-proteomics"], [
     word("genome", "Genome", "The complete set of genetic material in a cell or organism, including DNA that does not code for proteins.", { variants: ["genomes"], topics: [4, 8] }),
-    word("proteome", "Proteome", "The set of proteins a cell or organism can produce, or the proteins present in it under particular conditions.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Different cells can contain different proteins even though they have the same genome." }),
+    word("proteome", "Proteome", "The full range of proteins that a cell or organism can produce (or can code for). Which of them are present at a given time depends on the cell type and conditions.", { variants: ["proteomes"], support: "selective", topics: [4, 8], here: "Different cells can contain different proteins even though they have the same genome." }),
     word("messenger-rna", "Messenger RNA", "An RNA copy of genetic instructions that a ribosome can read to make a protein chain.", { variants: ["mRNA"], topics: [4, 8] }),
     word("transfer-rna", "Transfer RNA", "An RNA molecule that brings an amino acid to the ribosome and matches it to the messenger RNA instruction.", { variants: ["tRNA"], topics: [4, 8] }),
   ]);

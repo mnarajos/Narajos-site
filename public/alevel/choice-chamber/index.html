@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://narajos.com/alevel/choice-chamber/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta property="og:description" content="Explore simulated animal responses in a choice chamber."><meta property="og:url" content="https://narajos.com/alevel/choice-chamber/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta name="twitter:description" content="Explore simulated animal responses in a choice chamber."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -698,7 +698,14 @@ function renderNav(){$("#nav").innerHTML=AREAS.filter(([a])=>inArea(a).length).m
   const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
-function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+function goArea(a){
+ if(a!=="apply"&&new URLSearchParams(location.search).get("activity")==="apply"){
+  const url=new URL(location.href);
+  url.searchParams.delete("activity");
+  history.replaceState(history.state,"",url);
+ }
+ ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);
+}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
  return`<p class="need">${help?`Set-up: ${esc(d)}. `:""}${ok?`<span class="ok">Ready in the Practical tab.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
@@ -1046,7 +1053,15 @@ const SECTIONS=[
 window.__rp10={latestRun,find,goArea,cApply,doStep,cStep,nextRep,rng,newLice,liceStep,countAll,SCEN,st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,setPanel,renderTasks,at:()=>activeTask(),tr:()=>tr,TP,chiOf};
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);if(panel==="track")trStep(dt);requestAnimationFrame(frame);}
-cNew();renderTasks();cSync();requestAnimationFrame(frame);
+cNew();
+const applyEntry=new URLSearchParams(location.search).get("activity")==="apply";
+if(applyEntry){ST.area="apply";ST.sec=secIdx("apply");}
+renderTasks();cSync();requestAnimationFrame(frame);
+if(applyEntry){
+ const title=$("#tasks .sechead h2");
+ title.tabIndex=-1;
+ title.focus();
+}
 }
 
 </script>

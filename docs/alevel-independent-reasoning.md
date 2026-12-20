@@ -14,7 +14,7 @@ The review sampled the Paper 2 passages, Paper 3 evidence and essay lessons, Mat
 | Connect different topics | `linkp2` sorts processes by gradient. The written `exam-extended` task already links stomatal closure to root growth. | Change the title and remove suggested processes so pupils must select across topics and explain each contribution. |
 | Sustain a precise, coherent essay argument | `ewhw`, `eplan2`, `emini2` and `efull` develop paragraph construction, planning, mini-essays and full essays on paper. | Practise choosing and developing two areas from a bare title, then review each paragraph against the same biological theme. Use the full-essay route for breadth across four or more areas. |
 
-Batch 17 already teaches question interpretation, practical reasoning, precise language, data interpretation and extended answers. The intervention uses the paper routes to give pupils a fresh occasion to exercise those skills. [Batch 17 editorial register](alevel-batch-17-audit.md) · [Batch 17 lessons](alevel-batch-17-report.md)
+Batch 17 already teaches question interpretation, practical reasoning, precise language, data interpretation and extended answers. The intervention uses the paper routes to give pupils a fresh occasion to exercise those skills. [Batch 17 editorial register](archive/alevel-batch-17-audit.md) · [Batch 17 lessons](archive/alevel-batch-17-report.md)
 
 ## Examination evidence
 

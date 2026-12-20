@@ -3,8 +3,8 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 
 await checkTopic({
   topic:'a7',
-  concepts:'genterms codom sexlink dihybrid linkage epistasis chisq genepool hweq hardy pedigree varsel speciation ecosys interact fieldwork mrrc succession conserve'.split(' '),
-  mixed:['traps7','ctx7'], passages:[],
+  concepts:'genterms codom sexlink dihybrid linkage epistasis chisq genepool hweq hardy pedigree varsel speciation ecosys niche capacity interact fieldwork mrrc succession conserve'.split(' '),
+  mixed:['ctx7'], passages:[],
   targets:[
     ['#exam-hardy',/Hardy/], ['#exam-dihybrid',/Derive gametes and crosses/i], ['#practice-hw',/Hardy/],
     ['#practice-gratio',/ratio|probabilit/i], ['#practice-mrr',/recapture/i],
@@ -24,7 +24,7 @@ await checkTopic({
   await p.goto(course + '#topic-a7');
   const sections = p.locator('section.stage');
   for (const [heading, count] of [
-    ['7A Genetics',8], ['7B Populations and evolution',5], ['7C Populations in ecosystems',6]
+    ['7A Genetics',8], ['7B Populations and evolution',5], ['7C Populations in ecosystems',8]
   ]) {
     const section = sections.filter({has:p.getByRole('heading',{name:heading,exact:true})});
     assert.equal(await section.locator('.concept').count(),count,heading);

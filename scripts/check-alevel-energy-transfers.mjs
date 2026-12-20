@@ -20,51 +20,64 @@ try {
   await page.goto(app+'#catchup-a5-chemios');
   await page.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
   let host=page.locator('#energy-challenge');
-  await host.getByRole('heading',{name:'Follow a change in electron transfer'}).waitFor();
+  await host.getByRole('heading',{name:'Where are protons pumped?'}).waitFor();
   assert.equal(await host.locator('.learning-routes [aria-current="page"]').innerText(),'Challenge');
   assert.equal(await host.locator('.learning-routes small').count(),0);
-  const wrong=host.getByRole('radio',{name:/directly blocks it/});
+  const wrong=host.getByRole('radio',{name:'Into the intermembrane space'});
   await wrong.check();
   await host.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await host.locator('.osm-feedback').innerText(),/Not quite/i);
   assert.equal(await host.getByRole('link',{name:'Reteach',exact:true}).count(),0,'incorrect feedback does not duplicate inline Reteach');
   await host.getByRole('button',{name:'Try again'}).press('Enter');
   assert(await wrong.isChecked(),'retry keeps the response');
-  await host.getByRole('radio',{name:/gradient and ATP production/}).check();
+  await host.getByRole('radio',{name:'Into the thylakoid space'}).check();
   await host.getByRole('button',{name:'Check answer'}).press('Enter');
-  assert.match(await host.locator('.osm-feedback').innerText(),/less electron transfer/i);
+  assert.match(await host.locator('.osm-feedback').innerText(),/thylakoid space/i);
   await host.locator('.osm-teaching summary').press('Enter');
-  assert.match(await host.locator('.osm-teaching').innerText(),/electron transfer/i);
+  assert.match(await host.locator('.osm-teaching').innerText(),/proton gradient/i);
   await host.locator('.learning-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  await page.locator('.learning-routes [aria-current="page"]').filter({hasText:'Learn'}).waitFor();
   await page.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
   host=page.locator('#energy-challenge');
-  await host.getByRole('heading',{name:'Follow a change in electron transfer'}).waitFor();
-  assert(await host.getByRole('radio',{name:/gradient and ATP production/}).isChecked());
-  assert.match(await host.locator('.osm-feedback').innerText(),/less electron transfer/i);
-  await host.getByRole('link',{name:/Continue: Distinguish three interventions/}).press('Enter');
+  await host.getByRole('heading',{name:'Where are protons pumped?'}).waitFor();
+  assert(await host.getByRole('radio',{name:'Into the thylakoid space'}).isChecked(),'Challenge answer restored after Learn');
+
+  // Each lesson has its own Challenge: choice first, mixed formats, no later content.
+  const sets=await page.evaluate(()=>Object.fromEntries(Object.entries(window.ALevelEnergyActivities.lessonTasks).map(([c,t])=>[c,Object.values(t).map(x=>({kind:x.kind,text:[x.title,x.intro,x.prompt,(x.choices||[]).map(y=>y[1]).join(' '),x.model].join(' ')}))])));
+  for(const [c,t] of Object.entries(sets)){assert(t.length>=7,c);assert.equal(t[0].kind,'choice',c);assert(t.some(x=>x.kind==='number')&&t.some(x=>x.kind==='written'),c);}
+  assert(sets.lightdep.every(x=>!/rubisco|RuBP|\bGP\b|ATP synthase|proton gradient|glycolysis|mitochondri/i.test(x.text)),'light-dependent Challenge uses no later content');
+  assert(sets.chemios.every(x=>!/glycolysis|\bNAD\b|Krebs|pyruvate|rubisco|RuBP/i.test(x.text)),'chemiosmosis Challenge uses no later content');
+  for(const [concept,heading,hash,value] of [['lightdep','Where it happens','ld-calc','75'],['chemios','Where are protons pumped?','ch-ph','10000'],['calvin','Where it happens','cv-calc','80'],['oxphos','Where it happens','ox-calc','80']]){
+   await page.goto(app+`#challenge-a5-${concept}?route=challenge&task=${Object.keys(await page.evaluate(c=>window.ALevelEnergyActivities.lessonTasks[c],concept))[0]}`);
+   await page.locator('#energy-challenge').getByRole('heading',{name:heading}).waitFor();
+   await page.goto(app+`#challenge-a5-${concept}?route=challenge&task=${hash}`);
+   host=page.locator('#energy-challenge');
+   await host.locator('#osmosis-answer').fill(value);
+   await host.getByRole('button',{name:'Check answer'}).press('Enter');
+   assert.equal(await host.locator('.osm-feedback').getAttribute('data-outcome'),'correct',`${concept} number answer`);
+   if(await host.locator('.osm-table-wrap').count())assert(await host.locator('.osm-table-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+2),`${concept} table fits`);
+  }
+  await page.goto(app+'#challenge-a5-calvin?route=challenge&task=cv-explain');
   host=page.locator('#energy-challenge');
-  await host.getByRole('heading',{name:'Distinguish three interventions'}).waitFor();
-  assert(await host.locator('.osm-table-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'respiration table fits at narrow width');
-  const written=host.getByRole('textbox');
+  await host.getByRole('heading',{name:'Explain the changes'}).waitFor();
+  assert.doesNotMatch(await host.innerText(),/GP accumulates/i,'model hidden before review');
   if(width===320){
    await host.getByRole('button',{name:'Hint',exact:true}).press('Enter');
    assert.equal(await host.getByRole('button',{name:/Show answer/}).count(),0,'Help is not immediate');
    await host.getByRole('button',{name:/Show answer/}).waitFor({state:'visible',timeout:12000});
    await host.getByRole('button',{name:/Show answer/}).press('Enter');
    assert.equal(await host.locator('.osm-teaching summary').count(),1,'only one Reteach disclosure');
-   assert.equal(await host.locator('.osm-hints').getByRole('link',{name:'Reteach',exact:true}).count(),0,'Help does not duplicate Reteach');
   }
-  await written.fill('A inhibits electron transfer; B blocks ATP synthase; C is a leak.');
+  await host.getByRole('textbox').fill('Less ATP and reduced NADP, so GP builds up.');
   await host.getByRole('button',{name:'Review answer'}).press('Enter');
   assert.match(await host.locator('.osm-feedback').innerText(),/site has not marked your writing/i);
-  assert.match(await host.locator('.osm-feedback').innerText(),/gradient builds/i);
-  await host.getByRole('link',{name:'Back: Follow a change in electron transfer'}).press('Enter');
-  await page.locator('#energy-challenge').getByRole('link',{name:/Continue: Distinguish three interventions/}).press('Enter');
-  host=page.locator('#energy-challenge');
-  assert.equal(await host.getByRole('textbox').inputValue(),'A inhibits electron transfer; B blocks ATP synthase; C is a leak.');
-  assert.match(await host.locator('.osm-feedback').innerText(),/site has not marked your writing/i);
-  await host.locator('.learning-routes').getByRole('link',{name:'Revise',exact:true}).press('Enter');
-  assert.match(new URL(page.url()).hash,/lesson-a5-chemios/);
+  assert.equal(await host.locator('.osm-feedback .osm-criteria li').count(),4,'mark points listed one at a time');
+  await page.screenshot({path:`/tmp/narajos-energy-challenge-${width}.png`,fullPage:true});
+  await page.goto(app+'#challenge-a5-calvin?route=challenge&task=cv-evaluate');
+  await page.goto(app+'#challenge-a5-calvin?route=challenge&task=cv-explain');
+  assert.equal(await page.locator('#energy-challenge').getByRole('textbox').inputValue(),'Less ATP and reduced NADP, so GP builds up.','draft restored');
+  await page.locator('#energy-challenge .learning-routes').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+  assert.match(new URL(page.url()).hash,/lesson-a5-calvin/);
 
   // A checked Revise question is retained while using Challenge and its tasks.
   const question=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
@@ -77,38 +90,12 @@ try {
   await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await question.locator('#fb').waitFor({state:'visible'});
   await question.locator('.learning-routes').getByRole('link',{name:'Challenge',exact:true}).press('Enter');
-  await question.locator('#energy-challenge').getByRole('heading',{name:'Follow a change in electron transfer'}).waitFor();
+  await question.locator('#energy-challenge').getByRole('heading',{name:'Where are protons pumped?'}).waitFor();
   await question.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
   assert(await reason.isChecked(),'Revise selection restored');
   assert.match(await question.locator('#fb').innerText(),/gradient/i,'Revise feedback restored');
   await question.close();
-
-  await page.goto(app+'#challenge-a5-calvin');
-  host=page.locator('#energy-challenge');
-  await host.getByRole('heading',{name:'Follow the supply between reactions'}).waitFor();
-  assert.equal(await host.locator('.learning-routes a[aria-current="page"]').innerText(),'Challenge');
-  await host.getByRole('radio',{name:/supply of ATP and reduced NADP/}).check();
-  await host.getByRole('button',{name:'Check answer'}).press('Enter');
-  assert.match(await host.locator('.osm-feedback').innerText(),/less ATP and reduced NADP/i);
-  await page.goto(app+'#challenge-a5-calvin?route=challenge&task=photo-data');
-  await page.locator('#energy-challenge').getByRole('heading',{name:'Interpret a changing cycle'}).waitFor();
-  assert.equal(await page.getByRole('table',{name:'Simulated amounts in arbitrary units'}).count(),1);
-  assert(await page.locator('#energy-challenge .osm-table-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'photo table fits at narrow width');
-  assert.doesNotMatch(await page.locator('#energy-challenge').innerText(),/reduced light is more consistent/i);
-  await page.screenshot({path:`/tmp/narajos-energy-challenge-${width}.png`,fullPage:true});
-  await page.locator('#energy-challenge').getByRole('textbox').fill('Reduced light changes ATP and reduced NADP supply.');
-  await page.locator('#energy-challenge').getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await page.locator('#energy-challenge .osm-feedback').innerText(),/reduced light is more consistent/i);
-  await page.goto(app+'#challenge-a5-calvin?route=challenge&task=photo-dcpip');
-  assert.match(await page.locator('#energy-challenge').innerText(),/simulated investigation/i);
-  await page.locator('#energy-challenge').getByRole('textbox').fill('Use a dark control and compare absorbance change per second.');
-  await page.locator('#energy-challenge').getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await page.locator('#energy-challenge .osm-feedback').innerText(),/0\.006.*0\.003/s);
-  await page.goto(app+'#challenge-a5-chemios?route=challenge&task=resp-transfer');
-  assert(await page.locator('#energy-challenge .osm-table-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'anaerobic table fits at narrow width');
-  await page.locator('#energy-challenge').getByRole('textbox').fill('Less NAD is regenerated, so glycolysis slows.');
-  await page.locator('#energy-challenge').getByRole('button',{name:'Review answer'}).press('Enter');
-  assert.match(await page.locator('#energy-challenge .osm-feedback').innerText(),/less NAD.*glycolysis/s);
+  await page.goto(app+'#challenge-a5-chemios');
   assert.equal(await page.getByRole('link',{name:'Passage practice: less ATP, more oxygen'}).getAttribute('href'),'#lesson-a5-pass5');
 
   await page.goto(app+'#energy-practice?route=practice&task=ip-compartments');
@@ -181,9 +168,10 @@ try {
   return `@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:${weight}}`;
  }).join('\n');
  const tableRoutes = [
-  ['challenge-a5-chemios?route=challenge&task=resp-compare', 'respiration'],
-  ['challenge-a5-chemios?route=challenge&task=resp-transfer', 'anaerobic'],
-  ['challenge-a5-calvin?route=challenge&task=photo-data', 'photosynthesis'],
+  ['challenge-a5-oxphos?route=challenge&task=ox-brown', 'respiration'],
+  ['challenge-a5-chemios?route=challenge&task=ch-dark', 'chemiosmosis'],
+  ['challenge-a5-calvin?route=challenge&task=cv-calc', 'photosynthesis'],
+  ['challenge-a5-lightdep?route=challenge&task=ld-source', 'isotope'],
   ['energy-practice?route=practice&task=ip-compartments', 'assignment']
  ];
  for (const width of [320,1280]) {

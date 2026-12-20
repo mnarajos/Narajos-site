@@ -47,7 +47,7 @@ window.KeystoneHumanKeyTermData = [
   ["The organelle that contains DNA and controls cell activities","nucleus",[],1],
   ["The region inside the nucleus where ribosomal subunits are made","nucleolus",[],2],
   ["The size of ribosomes found in mitochondria and bacteria","70S",["70 S"],4],
-  ["The size of ribosomes in the cytosol and on the rough endoplasmic reticulum of human cells","80S",["80 S"],4],
+  ["The size of ribosomes in the cytoplasm and on the rough endoplasmic reticulum of human cells","80S",["80 S"],4],
   ["The organelle studded with ribosomes that makes proteins for secretion","rough endoplasmic reticulum",["RER","rough ER"],2],
   ["The organelle with no ribosomes that makes lipids","smooth endoplasmic reticulum",["SER","smooth ER"],2],
   ["Membrane-bound sacs that carry proteins between organelles","vesicles",["vesicle"],2],

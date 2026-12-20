@@ -242,7 +242,6 @@ main[tabindex="-1"]:focus{outline:none}
 .k-skill-table-scroll:focus-visible{outline:3px solid #175466;outline-offset:2px}
 .k-skill-graph table{border-collapse:collapse;width:100%;font-size:1rem}
 .k-skill-graph th,.k-skill-graph td{border:1px solid #ccd5d3;padding:.55rem;text-align:left}
-.hb-transplant-skill-links{margin-block-start:1rem}
 .hb-transplant-case [data-transplant-step]{margin-block-start:1.5rem}
 .hb-transplant-case .k-question-meta{margin-block-end:.45rem}
 .hb-transplant-form{display:grid;gap:1rem}
@@ -287,6 +286,19 @@ main[tabindex="-1"]:focus{outline:none}
   padding: .65rem .85rem;
   background: var(--k-teal-soft);
   border-radius: .6rem;
+}
+/* The situation is read first, so its text is as large as the question beneath it
+   (20 December 2026 owner request: the eye must land on it, not skip past it). The
+   question stays bold; the situation is medium weight with a solid bar on its edge. */
+.k-reading-prompt .k-reading-context {
+  font-size: clamp(1.19rem, 3vw, 1.52rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  padding: .8rem 1rem;
+  border-inline-start: 5px solid var(--k-teal);
+  border-start-start-radius: .3rem;
+  border-end-start-radius: .3rem;
 }
 .k-reading-prompt h1 { margin-block: 0 .55rem; }
 
@@ -619,3 +631,4 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 
 /* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
 body.course-human-biology{line-height:1.55}
+.kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }

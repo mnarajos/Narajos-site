@@ -10,7 +10,8 @@
 .dp-stage{position:relative;width:100%;border:1px solid #bfd3d2;border-radius:.55rem;background:#fafcfb}
 .dp-stage img{display:block;width:100%;height:auto;border-radius:inherit;pointer-events:none}
 .dp-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dp-leaders line{stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dp-leaders :is(line,path){stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dp-leaders path{fill:none}
 .dp-practice button{font:inherit;font-weight:650;border:1px solid #48787a;border-radius:.45rem;background:#fff;color:#203643;padding:.44rem .65rem;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
 .dp-practice button:disabled{opacity:.57;cursor:default}
 .dp-practice :is(summary,button,input,textarea):focus-visible{outline:3px solid #b25313;outline-offset:3px}
@@ -18,6 +19,9 @@
 .dp-practice .dp-marker{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid #215c5b;border-radius:50%;width:44px;height:44px;min-height:0;padding:0;line-height:1;background:#fff;color:#163d3b;font-weight:750;z-index:1}
 .dp-practice span.dp-marker{width:28px;height:28px;font-size:.9rem}
 .dp-practice .dp-marker[aria-pressed="true"],.dp-practice .dp-marker.dp-filled{background:#215c5b;color:#fff}
+.dp-practice .dp-marker.dp-marker-small{border:0;background:radial-gradient(circle,#fff 0 7.5px,#215c5b 7.5px 9.5px,transparent 10px);font-size:.75rem}
+.dp-practice span.dp-marker.dp-marker-small{width:18px;height:18px;font-size:.7rem}
+.dp-practice .dp-marker.dp-marker-small:is([aria-pressed="true"],.dp-filled){background:radial-gradient(circle,#215c5b 0 9.5px,transparent 10px);color:#fff}
 .dp-key{display:grid;gap:.45rem;margin:.6rem 0 0}
 .dp-key>div{padding:.25rem 0}
 .dp-key dt{display:inline;font-weight:700}
@@ -48,17 +52,7 @@
 .dp-write::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.12em;background:#246459;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 
 .dp-move{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.2rem .5rem}
-.dp-figure>button{margin-top:.35rem}
-.dp-inspect{box-sizing:border-box;width:min(96vw,60rem);max-height:94vh;max-height:94dvh;margin:auto;padding:.65rem;border:1px solid #6f9392;border-radius:.6rem;background:#fff;color:#203643;overflow:auto;overscroll-behavior:contain}
-.dp-inspect::backdrop{background:#172833ad}
-.dp-inspect .dp-pan{margin:.45rem 0;max-height:55vh;max-height:55dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #6f9392}
-.dp-pan .dp-stage{box-sizing:border-box;width:max(100%,46rem);border:0}
-.dp-pan:focus-visible{outline:3px solid #b25313;outline-offset:2px}
 .dp-selection{display:none}
 .dp-chip[aria-pressed=true] .dp-selection{display:inline}
 .dp-practice .dp-marker[aria-pressed=true]{outline:3px double #203643;outline-offset:2px}
 
-/* Keep screening values and 44px targets separate at narrow widths. */
-.dp-screening{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:auto;padding-bottom:.35rem}
-.dp-screening .dp-stage{min-width:600px}
-.dp-screening .dp-scroll-hint{margin:.25rem 0 .5rem}

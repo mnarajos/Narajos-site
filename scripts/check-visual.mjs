@@ -131,9 +131,8 @@ try {
   await page.getByText("More practice (optional)",{exact:true}).tap();
   const diagram=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await diagram.locator(":scope > summary").tap();
-  await diagram.getByRole("button",{name:"Enlarge diagram"}).tap();
-  await scanState("Enlarged diagram inspection");
-  await page.keyboard.press("Escape");
+  assert.equal(await diagram.getByRole("button",{name:"Enlarge diagram"}).count(),0,"Diagrams fit the page and are not enlarged in a dialog");
+  await scanState("Open diagram question");
   await page.goto(base+"/teaching/focused-writing/gcse/");
   await page.getByRole("button",{name:"Write my response"}).tap();
   await page.locator("#gcse-paragraph").fill("Water entered by osmosis.");

@@ -64,7 +64,33 @@ After every render, look for each of these and fix any you find:
 5. **Run the checks.** Run `check-site` and the relevant visual checks locally. CI runs the browser checks, including clipped labels on narrow screens.
 6. **Record it.** Add a dated entry to `docs/scientific-diagram-audit.md` saying what changed and how it was checked.
 
-## 7. When in doubt
+## 7. Working from the teacher's sketch
+
+- **Treat a sketch as support, not a template.** Use it for the layout, the parts and the story. Decide the exact placing of labels and lines yourself, so that nothing is in the way and the rules in `docs/diagram-standard.md` are met.
+- **Look for the feature that gives the diagram its purpose.** In the X-ray sketch the bone had a break, because finding fractures is why X-rays are used. A tidy bone with no break would have drawn the parts but missed the point. Ask "what is this picture used for?" and draw that case.
+- **Make the figure big enough to show the process.** If the sketch is tall or wide, draw it tall or wide rather than shrinking parts until they are hard to see. A taller figure is fine on a phone.
+- **Draw each ray, particle or signal to the end of its story.** Continuing rays end in an arrowhead on the detector. Stopped rays end in a dot on the part that stops them, with nothing beyond. Do not add dashed lines that suggest something continues.
+- **Draw structures from simple shapes, then check they read.** A femur drawn as a shaft, neck, head and two knobs, with a stroke pass under a fill pass, reads as a bone while staying diagrammatic.
+- **Send a render and expect a second round.** The first render usually shows label and line problems the plan did not. Check every figure at about 360 px, fix, and send again.
+
+### Figures with lettered markers
+
+- Do not put a letter on a part that the figure already names in text. The phloem figure had a lettered "sink" beside the words "Sink", which asked students to name something already named.
+- Show every structure the lesson's explanation relies on. The phloem lesson explains loading through companion cells, so the figure now draws a companion cell with a nucleus, and a lettered marker asks students to name it.
+- Keep markers clear of the parts and of each other: leave about 66 units between the centres of neighbouring markers in a 600-unit-wide figure, and end each marker's line on its part.
+
+### Label placing, from the redrawn X-ray, ionising radiation and synapse figures
+
+1. Put each label next to its part first. Add a line only when the label cannot sit beside the part.
+2. Take lines away that do no work: a name beside an electron or an ion needs none.
+3. Name a group by one member and choose the member with a clear path, such as the lowest dot.
+4. Start a label's text at its line's x position when the label is underneath the line.
+5. Where a margin label's line would cross a ray, move the label into a clear area of the larger shape.
+6. Write a process name in its arrow's colour at the arrow's start, with no line.
+7. Two-line labels need about 26 units between baselines, and every label needs a margin from the figure's edge so it is not clipped in the wider fallback fonts. The catch-up check tests this at 320 px in the native, DejaVu and Poppins fonts.
+8. When a figure changes, update the checks that encode its old wording or label text, such as `scripts/check-gcse-catchup.mjs`, and the take-home line and hint so the figure's terms match the lesson text.
+
+## 8. When in doubt
 
 - Simplify, then simplify again.
 - Ask the teacher for a quick sketch of how they would draw it. A hand-drawn layout settles most questions quickly.

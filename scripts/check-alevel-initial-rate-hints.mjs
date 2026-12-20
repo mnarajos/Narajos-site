@@ -43,11 +43,13 @@ try {
     const hints = [];
     for (let i = 0; i < 8 && await p.locator('#hint').isVisible(); i++) {
       await p.clock.fastForward(10001);
+      // Availability is polled by the page. A deadline can elapse before its next poll.
+      await p.waitForFunction(() => document.querySelector('#hint')?.disabled === false);
       await p.locator('#hint').press('Enter');
       hints.push(await p.locator('#hintbox').innerText());
       assert.equal(await p.locator('#numin').inputValue(), '11');
     }
-    if(c.index!==8){assert(hints[0].includes(q.hintPrompt));assert(hints.some(h=>h.includes('Initial rate = the gradient of the tangent: change in volume ÷ change in time.')));assert(!/Which equation|___/.test(hints.join(' ')));}
+    if(c.index!==8){assert(hints[0].includes(q.hintPrompt), JSON.stringify({width, ...c, expectedHint:q.hintPrompt, hints}));assert(hints.some(h=>h.includes('Initial rate = the gradient of the tangent: change in volume ÷ change in time.')));assert(!/Which equation|___/.test(hints.join(' ')));}
     const hintHTML = await p.locator('#hintbox').innerHTML();
     await p.locator('.q-reteach').press('Enter');
     await p.getByRole('link', { name: 'Return to your question', exact: true }).first().press('Enter');
