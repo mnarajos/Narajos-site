@@ -192,7 +192,7 @@ try {
   assert(wood.slice(0,2).every(r=>offspring.every((o,i)=>parentFits(copies(egg[i+1]),o,copies(r[i+1])))));
   assert.deepEqual(union([...copies(egg[3]),...copies(wood[0][3])]),[300,340]);
   assert.deepEqual(union([...copies(egg[3]),...copies(wood[1][3])]),[300,320,340]);
-  const reviewKeys=[/Approximately 200 bp.*400 bp/s,/two P alleles.*120 bp/s,/4\/6.*66\.7%/s,/Fen has two lengths.*Wood has three/s,/P 140 bp, Q 240 bp and R 340 bp/s,/Both W1 and W2.*compatible/s,/rare mutation.*repeat/s,/F1 and W2.*300, 320 and 340 bp/s,/failed control.*140 bp allele/s,/contamination.*more loci/s];
+  const reviewKeys=[/Approximately 200 bp.*400 bp/s,/two P alleles.*120 bp/s,/4\s+6.*66\.7%/s,/Fen has two lengths.*Wood has three/s,/P 140 bp, Q 240 bp and R 340 bp/s,/Both W1 and W2.*compatible/s,/rare mutation.*repeat/s,/F1 and W2.*300, 320 and 340 bp/s,/failed control.*140 bp allele/s,/contamination.*more loci/s];
   for(let i=0;i<reviewKeys.length;i++){
     const review=page.getByLabel(`Review answer ${i+1}`,{exact:true});
     await review.press('Enter');
@@ -201,7 +201,7 @@ try {
     await review.press('Enter');
   }
   await page.getByLabel('Review answer 3').press('Enter');
-  assert.match(await page.locator('details.answer[open]').innerText(),/4\/6.*66\.7%/s);
+  assert.match(await page.locator('details.answer[open]').innerText(),/4\s+6.*66\.7%/s);
   assert.equal(await page.locator('details.answer[open]').count(),1);
   await audit(page,'main',`Independent ${width}`);
   await page.screenshot({path:`/tmp/fingerprint-practice-${width}.png`,fullPage:true});

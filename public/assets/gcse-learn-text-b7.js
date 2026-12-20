@@ -5,7 +5,7 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Key words", "A habitat is the place where an organism lives. A population is all the organisms of one species in a habitat. A community is all the populations of different species living in the same habitat. An ecosystem is the community together with the non-living parts of the environment."],
    ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species."],
-   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The photo below shows a plant that depends on animals to spread its seeds."]
+   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The first photo below shows a plant that depends on animals to spread its seeds. The video shows a bumblebee on blossom. Insects that visit flowers carry pollen from one flower to another, so plants depend on them for pollination."]
   ],
   watch: "A population is one species. A community is all the species in the habitat.",
   take: [
