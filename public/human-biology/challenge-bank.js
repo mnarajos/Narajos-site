@@ -206,9 +206,9 @@ window.KeystoneHumanChallenges={
       "unit": "f170",
       "area": 1,
       "section": "1.1.5",
-      "type": "single",
+      "type": "diagram",
       "level": "apply",
-      "stem": "Two groups of sister chromatids are moving towards opposite spindle poles. What stage is shown?",
+      "stem": "Which stage of mitosis is shown in the diagram?",
       "options": [
         "Anaphase",
         "Metaphase",
@@ -220,7 +220,8 @@ window.KeystoneHumanChallenges={
       "explain": "In anaphase, sister chromatids separate and move towards opposite poles.",
       "misconception": "Cytokinesis divides the cytoplasm and is distinct from nuclear division.",
       "samAligned": true,
-      "hintCue": "Use what the chromatids are physically doing, rather than simply whether they are visible."
+      "hintCue": "Look at where the chromosomes are. Have they separated, and which way are they moving?",
+      "figure": "practice-mitosis"
     },
     {
       "id": "cell-s-phase",
