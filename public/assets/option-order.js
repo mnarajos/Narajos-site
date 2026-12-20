@@ -59,10 +59,10 @@
     const indices = natural(options) || (fallback ? fallback() : options.map((_, i) => i));
     return indices.filter(i => !tail(options[i])).concat(indices.filter(i => tail(options[i])));
   }
-  // A prompt-keyed permutation is repeatable on reload, independent of the answer key.
+  // A question-keyed permutation is repeatable on reload, independent of the answer key.
   function stable(options, key) {
     let seed = 2166136261;
-    for (const c of String(key)) seed = Math.imul(seed ^ c.codePointAt(0), 16777619) >>> 0;
+    for (const c of String(key) + "\u0000" + options.map(text).join("\u0000")) seed = Math.imul(seed ^ c.codePointAt(0), 16777619) >>> 0;
     return order(options, () => {
       const indices = options.map((_, i) => i);
       for (let i = indices.length - 1; i > 0; i--) {
