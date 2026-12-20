@@ -216,6 +216,7 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .sopts{display:flex;flex-wrap:wrap;gap:.4rem}.schip{position:relative}.schip input{position:absolute;opacity:0;width:1px;height:1px}
 .schip span{display:inline-block;min-height:40px;line-height:1.2;padding:.55rem .8rem;border:2px solid var(--line);border-radius:99px;cursor:pointer}
 .schip input:checked+span{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.schip input:focus-visible+span{outline:3px solid var(--focus,#f5b400);outline-offset:2px}
+.p3-contents ol{margin:.3rem 0 1rem;padding-left:1.3rem}.p3-contents li{margin:.25rem 0}.p3-contents .linkbtn{text-align:left}.p3-section{scroll-margin-top:4.5rem}
 .pick{font-size:1.08rem;line-height:2.1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
 .tok{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--line);padding:.05rem .12rem;margin:0;border-radius:4px;cursor:pointer}
 .tapwrap{position:relative;max-width:28rem;margin:0 auto}.tapwrap svg{max-width:none!important}
@@ -5521,6 +5522,27 @@ TF("bilTbl","A wire in a magnetic field.",["Quantity","Value"],[["Magnetic flux 
 TF("motTbl","Changes made to a simple electric motor.",["Change","Effect"],[["Larger current","Coil turns faster"],["Stronger magnets","Coil turns faster"],["Current reversed","X"]]);
 
 
+/* ---------- Paper 3 grouping ----------
+   Short Paper 3 lessons are grouped: one Learn page with a section per old lesson and a contents menu,
+   and one shared Revise quiz. Old lesson links keep working through P3ALIAS. */
+var P3ALIAS={};
+var P3GROUPS=[
+ {t:"p3s",id:"practical",title:"Practical methods",spec:"Practical skills",members:["controls","methods","investwords","measwords","uncert"],pick:19}
+];
+P3GROUPS.forEach(function(g){
+ var T=DATA[g.t],ms=g.members.map(function(id){return T.concepts.filter(function(c){return c.id===id;})[0];}).filter(Boolean);
+ if(ms.length!==g.members.length)return;
+ var first=ms[0],ids={};g.members.forEach(function(id){ids[id]=1;});
+ var needs=[];ms.forEach(function(m){m.needs.forEach(function(n){if(!ids[n]&&needs.indexOf(n)<0)needs.push(n);});});
+ var qs=[];ms.forEach(function(m){m.qs.forEach(function(q){if(q.warm&&!q.alt)q.alt=g.id+"-warmup";qs.push(q);});});
+ var merged={id:g.id,title:g.title,spec:g.spec,needs:needs,st:first.st,key:[].concat.apply([],ms.map(function(m){return m.key||[];})),
+  sections:ms.map(function(m){return {id:m.id,title:m.title,key:m.key||[],gate:m.gate||""};}),qs:qs};
+ if(g.pick)merged.pick=g.pick;
+ var at=T.concepts.indexOf(first);T.concepts=T.concepts.filter(function(c){return !ids[c.id];});T.concepts.splice(at,0,merged);
+ T.concepts.forEach(function(c){c.needs=c.needs.map(function(n){return ids[n]?g.id:n;}).filter(function(n,i,a){return a.indexOf(n)===i&&n!==c.id;});});
+ g.members.forEach(function(id){P3ALIAS[g.t+"-"+id]=g.id;});
+});
+
 /* ---------- Prepare data ---------- */
 Object.keys(DATA).forEach(function(t){
  var T=DATA[t];T.byId={};
@@ -7797,14 +7819,19 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  }
  var contents=pilotContents(t,c.id);h+=takeHomeBox(t,c.id)+contents;
  h+='<p class="spec">'+esc(DATA[t].code)+'</p>';
- h+='<section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+catchupChunks(notes,synapse,t,c.id)+(c.gate?'<details class="companion-why"><summary>Why it matters</summary><p>'+fmt(c.gate)+'</p></details>':'')+'</section>';
+ if(c.sections){
+  h+='<nav class="p3-contents" aria-label="In this lesson"><h2 id="p3c">In this lesson</h2><ol>'+c.sections.map(function(x){return '<li><button type="button" class="linkbtn" data-p3-jump="p3sec-'+x.id+'">'+esc(x.title)+'</button></li>';}).join('')+'</ol></nav>';
+  c.sections.forEach(function(x){h+='<section class="key companion-key p3-section" id="p3sec-'+x.id+'" aria-labelledby="p3h-'+x.id+'"><h2 id="p3h-'+x.id+'" tabindex="-1">'+esc(x.title)+'</h2>'+catchupChunks(Array.isArray(x.key)?x.key:[],false,t,x.id)+(x.gate?'<details class="companion-why"><summary>Why it matters</summary><p>'+fmt(x.gate)+'</p></details>':'')+(c.sections.length>1?'<p><button type="button" class="linkbtn" data-p3-jump="p3c">Back to contents</button></p>':'')+'</section>';});
+ }else h+='<section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+catchupChunks(notes,synapse,t,c.id)+(c.gate?'<details class="companion-why"><summary>Why it matters</summary><p>'+fmt(c.gate)+'</p></details>':'')+'</section>';
  var visual=window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'';
  var action='<div class="actions companion-lesson-actions">'+
  (ready?'<a class="btn primary" href="#lesson-'+t+'-'+c.id+'">Start questions</a>':'<a class="btn primary" href="#topic-'+t+'">Review prerequisites</a>')+'</div>';
  h+=(contents?'<p><button type="button" class="linkbtn" data-pilot-jump="pilot-contents">Back to lesson contents</button></p>':'')+(synapse?action+visual:visual+action);
  if(isPolymerConcept(t,c))h+='<p><a href="#polymer-'+c.id+'?route=learn">Continue: '+(c.id==='enzymes'?'enzyme specificity in unfamiliar contexts':'unfamiliar polymer structures')+'</a> · <a href="/alevel/independent-practice/polymer-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  render(h,focus);
+ if(window._p3Sec){var tgt=document.getElementById("p3sec-"+window._p3Sec);window._p3Sec="";if(tgt)setTimeout(function(){tgt.scrollIntoView();var hh=tgt.querySelector("h2");if(hh)hh.focus({preventScroll:true});},0);}
 }
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p3-jump]");if(!b)return;var el=document.getElementById(b.getAttribute("data-p3-jump"));if(!el)return;el.scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});var hh=el.matches("h2")?el:el.querySelector("h2");if(hh){hh.setAttribute("tabindex","-1");hh.focus({preventScroll:true});}});
 
 /* ---------- Lesson ---------- */
 /* Lesson order: recall first, then applying and data, then exam-style answers; free text last */
@@ -9015,6 +9042,8 @@ function suspendedPracticalMatches(saved,hash){
  return !!practical&&new RegExp("^practical-"+practical[0]+"(?:$|[?-])").test(hash);
 }
 function route(focus){
+ var p3a=/^(catchup|lesson|challenge|learn)-(p3[sew])-([a-z0-9]+)(.*)$/.exec(location.hash.slice(1));
+ if(p3a&&P3ALIAS[p3a[2]+"-"+p3a[3]]){window._p3Sec=p3a[1]==="catchup"?p3a[3]:"";history.replaceState(null,"","#"+p3a[1]+"-"+p3a[2]+"-"+P3ALIAS[p3a[2]+"-"+p3a[3]]+p3a[4]);}
  var nextHash=location.hash.slice(1);
  var taskRoute=/^(lesson-([a-z0-9]+)-([a-z0-9]+))\?task=([a-z0-9-]+)$/.exec(nextHash);
  var taskConcept=taskRoute&&DATA[taskRoute[2]]?.byId[taskRoute[3]];
