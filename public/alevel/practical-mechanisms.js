@@ -123,7 +123,7 @@
           tolerance: 0.005,
           feedback: "The initial reading was 0.80. Subtract " + absorbance.toFixed(2) + " and divide by 8 minutes. A larger fall per minute indicates faster dye reduction under these conditions.",
           retry: "Use the starting absorbance and the final reading for A. Divide the fall by the time.",
-          hint: "The elapsed time is 8 minutes. Find the difference between A’s initial reading of 0.80 and its reading now."
+          hint: "How can you use the change in A’s absorbance and the elapsed time to find the fall per minute?"
         });
         details(interpretation, "Explain what each control tests", "Compare A with B to test whether the reduction depends on light. Compare A with C to test whether the illuminated dye fades without chloroplast extract. The readout gives evidence about light-dependent electron transfer to the dye. Carbon fixation and glucose production would require different measurements.");
       }

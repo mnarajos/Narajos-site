@@ -3,7 +3,6 @@
 
   // The measurements below are invented for these questions, not published data.
   const respiratoryTeaching = `<p>Electron transfer releases energy used to pump protons across the inner mitochondrial membrane. Protons return down their electrochemical gradient through ATP synthase, driving ATP production. Oxygen is the final electron acceptor. A proton leak bypasses ATP synthase; blocking the enzyme and blocking electron transfer act at different steps.</p>`;
-  const anaerobicTeaching = `<p>Glycolysis occurs in the cytoplasm and needs oxidised NAD. When oxygen is unavailable, converting pyruvate to lactate oxidises reduced NAD back to NAD, allowing glycolysis to continue. Glycolysis makes a net gain of ATP; the conversion to lactate does not itself make ATP.</p>`;
   const photoTeaching = `<p>The light-dependent reactions supply ATP and reduced NADP for the reduction of GP to triose phosphate. ATP also supports RuBP regeneration. Initially, after a change in light or carbon dioxide, consider both the formation and use of each intermediate; later changes may differ.</p><p>DCPIP reduction in an illuminated chloroplast extract is evidence about electron transfer, not a direct measurement of carbon fixation.</p>`;
   const energyFigure = (id, group) => window.ALevelEnergyMechanismFigures?.render("a5", id, group) || "";
   const teachingForPractice = {
@@ -14,62 +13,307 @@
     'ip-compare': respiratoryTeaching + photoTeaching
   };
   const table = (caption, headings, rows) => `<div class="osm-table-wrap" role="region" tabindex="0" aria-label="${caption}"><table style="min-width:0;width:100%"><caption>${caption}</caption><thead><tr>${headings.map(x => `<th scope="col" style="padding:.5rem .2rem">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((x, i) => i ? `<td style="padding:.5rem .2rem">${x}</td>` : `<th scope="row" style="padding:.5rem .2rem">${x}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const respData = table("Simulated measurements relative to the untreated control (100)", ["Measurement", "A", "B", "C"], [["Oxygen uptake", "12", "22", "180"], ["Proton gradient", "8", "145", "10"], ["ATP synthesis", "5", "3", "4"]]);
-  const photoData = table("Simulated amounts in arbitrary units", ["Substance", "Before", "After"], [["GP", "40", "72"], ["RuBP", "65", "28"], ["Triose phosphate", "32", "15"]]);
-  const respiratoryTasks = {
-    "resp-predict": {
-      route: "challenge", title: "Follow a change in electron transfer",
-      intro: `<p>Isolated mitochondria receive oxygen and respiratory substrates. A treatment strongly reduces electron transfer. The membrane remains intact.</p>`,
-      prompt: "Which immediate explanation best links this treatment to ATP synthesis?", kind: "choice",
-      choices: [["gradient", "Less proton pumping reduces the gradient and ATP production"], ["direct", "Protons cannot move through ATP synthase because the treatment directly blocks it"], ["stronger", "The gradient increases because fewer electrons leave the chain"]], answer: "gradient",
-      hints: ["Separate the energy supply for proton pumping from the return path through ATP synthase."],
-      correct: "Less electron transfer supplies less energy for pumping. A smaller proton gradient supports less proton flow through ATP synthase and less oxidative phosphorylation.",
-      retry: "The treatment acts on electron transfer. Consider the consequence for pumping before deciding what happens at ATP synthase.",
-      model: "Less electron transfer releases less energy for proton pumping. The gradient falls and less ATP is made by oxidative phosphorylation.", next: "resp-compare"
-    },
-    "resp-compare": {
-      route: "challenge", title: "Distinguish three interventions",
-      intro: `<p>Three different treatments are applied separately to comparable mitochondria with oxygen and substrates available. One inhibits electron transfer; one prevents protons passing through ATP synthase; one increases proton leakage through the inner membrane. Rates and gradients are simulated steady-state values.</p>${respData}`,
-      prompt: "Match each treatment to A, B or C. Explain the pattern of oxygen uptake, gradient and ATP for each, and state one limitation of the evidence.", kind: "written",
-      hints: ["For each treatment, distinguish pumping protons, returning through ATP synthase and bypassing the enzyme."],
-      criteria: "Identify A as electron-transfer inhibition, B as ATP-synthase inhibition and C as a proton leak; link each to the three measurements; recognise that the values are consistent with the model but do not alone prove a unique molecular target.",
-      model: "A is consistent with inhibited electron transfer: oxygen uptake and proton pumping fall, so the gradient and ATP synthesis fall. B fits blocked ATP synthase: the gradient builds when proton return through the enzyme is restricted; the steep gradient opposes further pumping, so electron transfer and oxygen uptake fall. C fits a leak: protons bypass the enzyme and the gradient falls, so ATP synthesis falls while electron transfer and oxygen uptake can increase when oxygen and substrates are available. The patterns support these explanations but do not by themselves identify the molecular targets.", next: "resp-transfer"
-    },
-    "resp-transfer": {
-      route: "challenge", title: "When oxygen is unavailable",
-      intro: `<p>Two comparable groups of animal cells have glucose but no oxygen. Their initial glycolysis rates and oxidised NAD concentrations are the same. A treatment prevents conversion of pyruvate to lactate without directly inhibiting glycolytic enzymes. After five minutes, the simulated measurements are expressed relative to each group's starting value of 100.</p>${table("Simulated measurements after five minutes", ["Measure", "Control", "Treated"], [["Glycolysis<br>rate", "80", "15"], ["Oxidised<br>NAD", "70", "12"]])}`,
-      prompt: "Explain how the treatment could lead to both measurements. Why can the treated cells still make some ATP initially, and why does NAD concentration alone not establish the amount of ATP produced?", kind: "written",
-      hints: ["What happens to reduced NAD when pyruvate is converted to lactate? Which pathway can make ATP without oxygen?"],
-      criteria: "Connect reduced lactate formation to less regeneration of oxidised NAD and slower glycolysis; identify ATP from glycolysis while NAD remains available; distinguish an NAD concentration at one time from a rate of ATP production.",
-      model: "Reducing pyruvate to lactate normally oxidises reduced NAD back to NAD. The treatment limits this regeneration, so less NAD is available for oxidation steps in glycolysis and its rate falls. Some glycolysis and ATP production can continue initially while NAD remains available. The amount of NAD measured at one time is not itself a rate of ATP synthesis; measuring ATP production or glycolysis over time would give further evidence.", next: null
-    }
+  /* One Challenge per lesson (16 December 2026). Course order: light-dependent reaction →
+     chemiosmosis → light-independent reaction → … → glycolysis → anaerobic → link and Krebs →
+     oxidative phosphorylation. Each set uses only its lesson, earlier lessons and GCSE knowledge:
+     the light-dependent set needs no chemiosmosis detail or Calvin cycle, and the chemiosmosis
+     set needs no respiration stages. */
+  const marks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const lessonTeaching = {
+    lightdep: `<p>The light-dependent reaction happens on the <b>thylakoid membranes</b>. Light absorbed by chlorophyll causes <b>photoionisation</b>: electrons are excited and lost. Some of their energy is conserved in the production of <b>ATP</b> and <b>reduced NADP</b>.</p><p><b>Photolysis</b>: light splits water into protons, electrons and oxygen. The electrons replace those lost from chlorophyll.</p>`,
+    chemios: `<p>As electrons pass along an <b>electron transfer chain</b> they lose energy, which proton pumps use to move <b>protons</b> across a membrane, building a <b>proton gradient</b>. Protons diffuse back through <b>ATP synthase</b>, which makes ATP from ADP and Pi (chemiosmosis).</p><p>In chloroplasts, protons are pumped into the <b>thylakoid space</b>; in mitochondria, into the <b>intermembrane space</b>. The membrane’s phospholipid bilayer does not let protons pass freely.</p>`,
+    calvin: `<p>In the <b>stroma</b>, carbon dioxide reacts with <b>ribulose bisphosphate (RuBP)</b> to form two molecules of <b>glycerate 3-phosphate (GP)</b>, catalysed by <b>rubisco</b>. <b>ATP and reduced NADP</b> from the light-dependent reaction are used to reduce GP to <b>triose phosphate</b>. Some triose phosphate regenerates RuBP, using ATP; some is converted to glucose, amino acids and lipids.</p>`,
+    oxphos: `<p>Oxidative phosphorylation happens on the <b>inner mitochondrial membrane</b> (cristae). Reduced coenzymes such as reduced NAD deliver electrons to the electron transfer chain; energy from the electrons is used to pump protons into the <b>intermembrane space</b>. Protons diffuse back through <b>ATP synthase</b> into the matrix, producing ATP. <b>Oxygen is the final electron acceptor</b>, combining with electrons and protons to form water.</p>`
   };
-  const photoTasks = {
-    "photo-predict": {
-      route: "challenge", title: "Follow the supply between reactions",
-      intro: `<p>Light intensity is reduced sharply while carbon dioxide remains available. Consider the short interval immediately after the change.</p>`,
-      prompt: "Which change most directly slows the conversion of GP to triose phosphate?", kind: "choice",
-      choices: [["supply", "The supply of ATP and reduced NADP from the light-dependent reactions falls"], ["carbon", "Rubisco can no longer react with carbon dioxide because light is absent from the stroma"], ["oxygen", "Oxygen from photolysis is the carbon source for GP"]], answer: "supply",
-      hints: ["Which products from the light-dependent reactions are needed for the reduction of GP?"],
-      correct: "Less ATP and reduced NADP are supplied, so GP is reduced to triose phosphate more slowly. Carbon fixation can continue briefly while RuBP remains.",
-      retry: "Identify the substances supplied by the light-dependent reactions and used to reduce GP.",
-      model: "ATP and reduced NADP supply falls. GP reduction slows, even though some carbon fixation can continue briefly using existing RuBP.", next: "photo-data"
+  const C = window.ALevelLessonChallenges;
+  const ft = (x, y, text, anchor) => `<text x="${x}" y="${y}" font-size="14" text-anchor="${anchor || "middle"}" fill="#000">${text}</text>`;
+  const fl = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-width="1" fill="none"/>`;
+  // Thylakoid soaked at one pH and moved to another (Jagendorf experiment). The proton direction is left for the learner.
+  const vesicle = (cx, inner, label1, label2, withLabel) => `<rect x="${cx - 138}" y="44" width="276" height="165" rx="8" fill="#e8f0f7"/>`
+    + ft(cx, 16, label1) + ft(cx, 32, label2)
+    + `<ellipse cx="${cx}" cy="112" rx="60" ry="44" fill="#d8eacb" stroke="#6b8f5e" stroke-width="3"/>`
+    + `<rect x="${cx - 4}" y="148" width="8" height="12" fill="#b9a0c9" stroke="#7d6590" stroke-width="1"/>`
+    + `<circle cx="${cx}" cy="164" r="8" fill="#b9a0c9" stroke="#7d6590" stroke-width="1"/>`
+    + ft(cx, 116, `Inside: pH ${inner}`) + ft(cx + 8, 62, "Outside: pH 8", "start")
+    + (withLabel ? fl(cx - 45, 192, cx - 6.6, 168.6) + ft(cx - 95, 203, "ATP synthase", "start") : "");
+  const jagendorfFig = C.figure("energy-jagendorf-fig", "Two thylakoids in the dark. The first was soaked at pH 4 and moved to a solution at pH 8, so the pH is 4 inside and 8 outside. The control was soaked at pH 8 and moved to pH 8, so the pH is 8 both inside and outside. Each thylakoid has ATP synthase in its membrane.", "0 0 300 434",
+    vesicle(150, 4, "Soaked at pH 4,", "moved to pH 8", true) + `<g transform="translate(0 222)">${vesicle(150, 8, "Soaked at pH 8,", "moved to pH 8", false)}</g>`, "", "20rem");
+  const bubbleTable = table("Simulated oxygen bubbles released by pondweed in bright light", ["Treatment", "Bubbles per minute"], [["No herbicide", "48"], ["Herbicide", "12"]]);
+  const jagendorfTable = table("Simulated ATP made by thylakoids in the dark / arbitrary units", ["Thylakoids soaked at", "Then moved to", "ATP made"], [["pH 4", "pH 8", "100"], ["pH 8", "pH 8", "2"]]);
+  const calvinTable = table("Simulated amounts in arbitrary units", ["Substance", "Before", "After"], [["GP", "40", "72"], ["RuBP", "65", "28"]]);
+  const brownTable = table("Simulated measurements in mitochondria from two tissues", ["Tissue", "Oxygen uptake", "ATP made"], [["Muscle", "100", "100"], ["Brown fat", "160", "20"]]);
+  const lessonTasks = {
+    lightdep: {
+      "ld-where": {
+        route: "challenge", title: "Where it happens",
+        intro: `<p>A chloroplast contains stacks of thylakoid membranes surrounded by fluid called the stroma.</p>`,
+        prompt: "Where in the chloroplast are ATP and reduced NADP produced in the light-dependent reaction?", kind: "choice",
+        choices: [["thylakoid", "On the thylakoid membranes"], ["stroma", "In the stroma"], ["envelope", "In the outer chloroplast membrane"], ["ribosome", "On the chloroplast ribosomes"]], answer: "thylakoid",
+        hints: ["Where is chlorophyll found?"],
+        correct: "The light-dependent reaction happens on the thylakoid membranes, where chlorophyll absorbs light.", retry: "The stroma is where the light-independent reaction happens.",
+        model: "On the thylakoid membranes.", next: "ld-photoionise"
+      },
+      "ld-photoionise": {
+        route: "challenge", title: "When chlorophyll absorbs light",
+        intro: `<p>A molecule of chlorophyll absorbs light energy.</p>`,
+        prompt: "What happens to the chlorophyll?", kind: "choice",
+        choices: [["lose", "Electrons are excited and lost from the chlorophyll (photoionisation)"], ["gain", "The chlorophyll gains electrons from carbon dioxide"], ["split", "The chlorophyll splits into protons and oxygen"], ["store", "The chlorophyll stores the light as ATP"]], answer: "lose",
+        hints: ["Photo- means light; ionisation means losing electrons."],
+        correct: "Light excites electrons in chlorophyll and they are lost: photoionisation.", retry: "Chlorophyll is not split, and it does not take electrons from carbon dioxide.",
+        model: "Electrons are excited and lost: photoionisation.", next: "ld-source"
+      },
+      "ld-source": {
+        route: "challenge", title: "Where does the oxygen come from?",
+        intro: `<p>In 1941, researchers gave algae water containing a heavy form of oxygen, ¹⁸O, and ordinary carbon dioxide. Other algae got ordinary water and carbon dioxide containing ¹⁸O. They measured ¹⁸O in the oxygen gas the algae released.</p>${table("¹⁸O as a percentage of all oxygen atoms (the normal level is about 0.20)", ["Algae given", "In the labelled compound", "In oxygen released"], [["¹⁸O water", "0.85", "0.84"], ["¹⁸O carbon dioxide", "0.68", "0.20"]])}`,
+        prompt: "Which conclusion do the results support?", kind: "choice",
+        choices: [["water", "The oxygen released comes from water"], ["co2", "The oxygen released comes from carbon dioxide"], ["both", "Half of the oxygen comes from each"], ["neither", "The oxygen comes from glucose"]], answer: "water",
+        hints: ["Which group released oxygen with the same ¹⁸O percentage as its labelled compound?"],
+        correct: "The oxygen released matched the ¹⁸O level of the water (0.85 and 0.84), but stayed at the normal level (0.20) when only carbon dioxide was labelled: the oxygen comes from water.", retry: "Compare the ¹⁸O in each labelled compound with the ¹⁸O in the oxygen released.",
+        model: "The oxygen released comes from water.", next: "ld-photolysis"
+      },
+      "ld-photolysis": {
+        route: "challenge", title: "Explain the result",
+        intro: `<p>The oxygen released by the algae contained extra ¹⁸O only when the water was labelled.</p>`,
+        prompt: "Use your knowledge of the light-dependent reaction to explain this result. (3 marks)", kind: "written",
+        hints: ["Which reaction splits water, and what are its products? What are the electrons used for?"],
+        criteria: marks(["Photolysis: light splits water.", "Into protons, electrons and oxygen (so the oxygen released comes from water).", "The electrons replace those lost from chlorophyll (by photoionisation)."]) + "<p>Ignore “carbon dioxide is split”.</p>",
+        model: "In photolysis, light splits water into protons, electrons and oxygen, so the oxygen released comes from the labelled water. The electrons replace those lost from chlorophyll by photoionisation.", next: "ld-herbicide"
+      },
+      "ld-herbicide": {
+        route: "challenge", title: "A herbicide",
+        intro: `<p>A herbicide stops electrons passing from chlorophyll along the electron transfer chain in the thylakoid membrane.</p>`,
+        prompt: "Which products of the light-dependent reaction does the herbicide reduce?", kind: "choice",
+        choices: [["atp", "ATP and reduced NADP"], ["glucose", "Glucose and triose phosphate only"], ["co2", "Carbon dioxide"], ["water", "Water"]], answer: "atp",
+        hints: ["What is some of the energy from the electrons conserved in?"],
+        correct: "Energy from electrons moving along the chain is conserved in ATP and reduced NADP, so less of each is made.", retry: "Carbon dioxide and water are reactants, not products.",
+        model: "ATP and reduced NADP.", next: "ld-calc"
+      },
+      "ld-calc": {
+        route: "challenge", title: "Calculate the effect",
+        intro: bubbleTable,
+        prompt: "Calculate the percentage decrease in the rate of oxygen release with the herbicide.", unitLabel: "%", kind: "number", answer: 75, tolerance: 0,
+        hints: ["(48 − 12) ÷ 48 × 100."],
+        correct: "(48 − 12) ÷ 48 × 100 = 75%.", retry: "Find the decrease, divide by the original rate, then multiply by 100.",
+        model: "75%.", next: "ld-evaluate"
+      },
+      "ld-evaluate": {
+        route: "challenge", title: "Evaluate the conclusion",
+        intro: `${bubbleTable}<p>A student concludes: “The herbicide works by stopping light splitting water.”</p>`,
+        prompt: "Evaluate this conclusion. (3 marks)", kind: "written",
+        hints: ["Where does the herbicide act? If chlorophyll cannot pass on its electrons, are new electrons from water needed?"],
+        criteria: marks(["For: oxygen release fell by 75%, and oxygen comes from photolysis of water, so less photolysis occurred.", "Against: the herbicide acts on electron transfer from chlorophyll, not on water directly.", "If chlorophyll cannot pass on electrons, fewer electrons are needed to replace them, so photolysis slows as a consequence.", "Against: bubble counts are a rough measure / simulated / one concentration / no repeats."]) + "<p>Any three, including at least one point for and one against.</p>",
+        model: "Oxygen release fell by 75%, so less photolysis occurred. But the herbicide acts on electron transfer from chlorophyll: if chlorophyll cannot pass its electrons on, fewer electrons from water are needed, so photolysis slows as a consequence rather than being stopped directly. Bubble counts are a rough, simulated measure from one concentration.", next: null
+      }
     },
-    "photo-data": {
-      route: "challenge", title: "Interpret a changing cycle",
-      intro: `<p>Researchers change either light intensity or carbon dioxide availability in a photosynthesising sample. The table shows simulated amounts shortly before and immediately after the change.</p>${photoData}`,
-      prompt: "Which change is more consistent with the results: reduced light or reduced carbon dioxide? Explain all three changes, and why the timing matters.", kind: "written",
-      hints: ["Compare how formation and use of GP and RuBP initially change when ATP and reduced NADP supply falls."],
-      criteria: "Choose reduced light as the more consistent change; link less ATP and reduced NADP to slower GP reduction and less triose phosphate, and slower RuBP regeneration while fixation briefly continues; qualify that the table describes an initial response.",
-      model: "Reduced light is more consistent. Reduced supply of ATP and reduced NADP slows GP reduction, so GP accumulates and less triose phosphate forms. Less ATP and triose phosphate slow RuBP regeneration while existing RuBP can still be used in fixation, so RuBP falls. These are initial changes: as RuBP is depleted, fixation can slow and later measurements may differ. The pattern alone does not prove which treatment was used.", next: "photo-dcpip"
+    chemios: {
+      "ch-where": {
+        route: "challenge", title: "Where are protons pumped?",
+        intro: `<p>In a chloroplast, electrons pass along an electron transfer chain in the thylakoid membrane.</p>`,
+        prompt: "Where does the energy from the electrons move protons to?", kind: "choice",
+        choices: [["space", "Into the thylakoid space"], ["stroma", "Into the stroma"], ["cyto", "Into the cytoplasm"], ["inter", "Into the intermembrane space"]], answer: "space",
+        hints: ["In chloroplasts, the gradient forms across the thylakoid membrane."],
+        correct: "In chloroplasts, protons are pumped into the thylakoid space. (In mitochondria, they go into the intermembrane space.)", retry: "The intermembrane space is in mitochondria.",
+        model: "Into the thylakoid space.", next: "ch-why"
+      },
+      "ch-why": {
+        route: "challenge", title: "The way back",
+        intro: `<p>Protons build up in the thylakoid space.</p>`,
+        prompt: "Why do protons return to the stroma only through ATP synthase?", kind: "choice",
+        choices: [["bilayer", "The phospholipid bilayer does not let protons diffuse through it"], ["active", "Protons can only be actively transported"], ["size", "Protons are too large for the membrane"], ["atp", "ATP synthase pumps protons using ATP"]], answer: "bilayer",
+        hints: ["Can charged ions diffuse through the hydrophobic part of the bilayer?"],
+        correct: "Protons are charged, so they cannot diffuse through the hydrophobic core of the bilayer; they diffuse back through ATP synthase.", retry: "Protons move down their gradient by diffusion, through a protein.",
+        model: "The phospholipid bilayer does not let protons diffuse through it.", next: "ch-ph"
+      },
+      "ch-ph": {
+        route: "challenge", title: "How steep is the gradient?",
+        intro: `<p>In the light, the pH of the thylakoid space is 4 and the pH of the stroma is 8. pH = −log₁₀[H⁺].</p>`,
+        prompt: "How many times greater is the proton concentration in the thylakoid space than in the stroma?", kind: "number", answer: 10000, tolerance: 0,
+        hints: ["Each pH unit is a factor of 10. How many pH units apart are they?"],
+        correct: "4 pH units apart: 10⁴ = 10 000 times greater.", retry: "A difference of one pH unit is a tenfold difference in proton concentration.",
+        model: "10 000 (10⁴).", next: "ch-dark"
+      },
+      "ch-dark": {
+        route: "challenge", title: "ATP in the dark",
+        intro: `<p>In 1966, researchers soaked thylakoids in an acid solution at pH 4 in the dark, so the thylakoid space became acidic. They then moved them to a solution at pH 8 containing ADP and Pi, still in the dark.</p>${jagendorfFig}${jagendorfTable}`,
+        prompt: "Why was ATP made in the dark?", kind: "choice",
+        choices: [["gradient", "A proton gradient formed across the thylakoid membrane, and protons diffused through ATP synthase"], ["light", "Some light must have reached the thylakoids"], ["acid", "The acid supplied phosphate to make ATP"], ["electrons", "Electrons passed along the chain without light"]], answer: "gradient",
+        hints: ["After the move, where was the proton concentration higher?"],
+        correct: "The thylakoid space was at pH 4 and the solution at pH 8, so protons diffused out through ATP synthase, making ATP without light.", retry: "No light and no electron transfer: what was different across the membrane?",
+        model: "A proton gradient formed across the membrane, and protons diffused through ATP synthase.", next: "ch-explain"
+      },
+      "ch-explain": {
+        route: "challenge", title: "Explain the control",
+        intro: jagendorfTable,
+        prompt: "Explain why thylakoids soaked at pH 8 and moved to pH 8 made almost no ATP, and what this shows about ATP synthesis. (3 marks)", kind: "written",
+        hints: ["Was there a difference in proton concentration across the membrane?"],
+        criteria: marks(["No difference in pH / proton concentration across the membrane, so no proton gradient.", "So no protons diffuse through ATP synthase / no ATP made.", "Shows ATP synthesis depends on a proton gradient (not on light directly)."]),
+        model: "With pH 8 on both sides there was no proton gradient, so protons did not diffuse through ATP synthase and almost no ATP was made. This shows ATP synthesis depends on the proton gradient, not on light directly.", next: "ch-ratio"
+      },
+      "ch-ratio": {
+        route: "challenge", title: "Compare the results",
+        intro: jagendorfTable,
+        prompt: "How many times more ATP was made with the pH 4 to pH 8 transfer than in the control?", kind: "number", answer: 50, tolerance: 0,
+        hints: ["100 ÷ 2."],
+        correct: "100 ÷ 2 = 50 times more.", retry: "Divide the larger value by the smaller one.",
+        model: "50 times.", next: "ch-leak"
+      },
+      "ch-leak": {
+        route: "challenge", title: "A leaky membrane",
+        intro: `<p>A chemical makes the thylakoid membrane permeable to protons. Chloroplasts are kept in bright light.</p>`,
+        prompt: "What happens to ATP production, and why?", kind: "choice",
+        choices: [["falls", "It falls, because protons leak back across the membrane without passing through ATP synthase"], ["rises", "It rises, because protons move faster"], ["same", "It is unchanged, because electrons still pass along the chain"], ["stops", "It stops, because light can no longer be absorbed"]], answer: "falls",
+        hints: ["What happens to the proton gradient if protons can cross the membrane anywhere?"],
+        correct: "Protons leak back without passing through ATP synthase, so the gradient falls and less ATP is made.", retry: "Electrons still move, but what happens to the gradient?",
+        model: "It falls: protons leak back without passing through ATP synthase.", next: "ch-evaluate"
+      },
+      "ch-evaluate": {
+        route: "challenge", title: "Evaluate the claim",
+        intro: `${jagendorfTable}<p>A student says: “ATP synthase in chloroplasts can only make ATP when light is present.”</p>`,
+        prompt: "Use the data to evaluate this claim. (3 marks)", kind: "written",
+        hints: ["Were the thylakoids in light or dark? What did they need instead?"],
+        criteria: marks(["Against: ATP was made in the dark (100 units) when there was a pH difference.", "ATP synthase needs a proton gradient, not light directly.", "In a leaf, light is needed indirectly: it drives electron transfer, which builds the gradient.", "Limitation: simulated / isolated thylakoids / one experiment."]) + "<p>Any three.</p>",
+        model: "The data do not support the claim: thylakoids made 100 units of ATP in the dark when there was a pH difference, but almost none without one. ATP synthase needs a proton gradient, not light itself. In a leaf, light is needed indirectly, because it drives the electron transfer that builds the gradient. These are simulated results from isolated thylakoids.", next: null
+      }
     },
-    "photo-dcpip": {
-      route: "challenge", title: "Evaluate evidence from chloroplasts",
-      intro: `<p>In a simulated investigation, equivalent chloroplast extracts and DCPIP are exposed to bright or dim light for 50 seconds. Absorbance falls by 0.30 and 0.15 units respectively. Each has the same volume and starting conditions.</p>`,
-      prompt: "Calculate each mean change in absorbance per second. Explain what the comparison suggests, why it does not directly measure carbon fixation, and one suitable control.", kind: "written",
-      hints: ["Divide each change by the time. Consider which part of photosynthesis DCPIP can accept electrons from."],
-      criteria: "Calculate decreases of 0.006 and 0.003 absorbance units per second; relate DCPIP reduction to electron transfer rather than direct carbon fixation; propose a dark control or an extract-free/non-functional extract control and explain its purpose.",
-      model: "The mean decreases are 0.30 ÷ 50 = 0.006 and 0.15 ÷ 50 = 0.003 absorbance units per second. Under the stated conditions the larger bright-light decrease is consistent with faster reduction of DCPIP. DCPIP is an artificial electron acceptor, so this is not a direct measure of carbon dioxide fixation. A dark sample with the same extract and DCPIP helps check whether a decrease also occurs without illumination. Repeats and evidence that the readings remain in a suitable range would strengthen the comparison.", next: null
+    calvin: {
+      "cv-where": {
+        route: "challenge", title: "Where it happens",
+        intro: `<p>The light-independent reaction is also called the Calvin cycle.</p>`,
+        prompt: "Where in the chloroplast does the Calvin cycle take place?", kind: "choice",
+        choices: [["stroma", "In the stroma"], ["thylakoid", "On the thylakoid membranes"], ["space", "In the thylakoid space"], ["cyto", "In the cytoplasm outside the chloroplast"]], answer: "stroma",
+        hints: ["The light-dependent reaction uses the thylakoid membranes. Where are the enzymes of the cycle?"],
+        correct: "The Calvin cycle happens in the stroma, where rubisco is found.", retry: "The thylakoid membranes are where the light-dependent reaction happens.",
+        model: "In the stroma.", next: "cv-rubisco"
+      },
+      "cv-rubisco": {
+        route: "challenge", title: "Fixing carbon dioxide",
+        intro: `<p>Rubisco catalyses the first reaction of the Calvin cycle.</p>`,
+        prompt: "Which reaction does rubisco catalyse?", kind: "choice",
+        choices: [["fix", "Carbon dioxide + RuBP → two molecules of GP"], ["reduce", "GP → triose phosphate, using ATP and reduced NADP"], ["regen", "Triose phosphate → RuBP"], ["photo", "Water → protons, electrons and oxygen"]], answer: "fix",
+        hints: ["Rubisco fixes carbon dioxide."],
+        correct: "Rubisco catalyses the reaction of carbon dioxide with RuBP, forming two GP.", retry: "Reducing GP and regenerating RuBP come later in the cycle.",
+        model: "Carbon dioxide + RuBP → 2 GP.", next: "cv-count"
+      },
+      "cv-count": {
+        route: "challenge", title: "Count the molecules",
+        intro: `<p>Each molecule of carbon dioxide that reacts with RuBP forms two molecules of GP.</p>`,
+        prompt: "How many molecules of GP are formed when 6 molecules of carbon dioxide are fixed?", kind: "number", answer: 12, tolerance: 0,
+        hints: ["Two GP for each carbon dioxide."],
+        correct: "6 × 2 = 12 molecules of GP.", retry: "Each carbon dioxide gives two GP.",
+        model: "12.", next: "cv-reduce"
+      },
+      "cv-reduce": {
+        route: "challenge", title: "Products from the light-dependent reaction",
+        intro: `<p>GP is converted to triose phosphate.</p>`,
+        prompt: "Which products of the light-dependent reaction are used in this step?", kind: "choice",
+        choices: [["atp", "ATP and reduced NADP"], ["oxygen", "Oxygen and water"], ["co2", "Carbon dioxide and ATP"], ["glucose", "Glucose and reduced NADP"]], answer: "atp",
+        hints: ["GP is reduced. What supplies energy and what supplies hydrogen?"],
+        correct: "ATP and reduced NADP are used to reduce GP to triose phosphate.", retry: "Oxygen is a waste product of photolysis.",
+        model: "ATP and reduced NADP.", next: "cv-calvin"
+      },
+      "cv-calvin": {
+        route: "challenge", title: "The first labelled compound",
+        intro: `<p>In the 1950s, Calvin and colleagues gave algae carbon dioxide containing radioactive carbon, ¹⁴C, for a few seconds, then killed them quickly and identified which compounds contained ¹⁴C.</p>${table("Compounds containing ¹⁴C (simplified)", ["Time with ¹⁴C / s", "Labelled compounds"], [["5", "GP"], ["30", "GP, triose phosphate, sugar phosphates"]])}`,
+        prompt: "What do the results at 5 seconds show?", kind: "choice",
+        choices: [["gp", "Carbon dioxide is first incorporated into GP"], ["glucose", "Carbon dioxide is first incorporated into glucose"], ["tp", "Triose phosphate is made before GP"], ["rubp", "Carbon dioxide is first incorporated into RuBP"]], answer: "gp",
+        hints: ["Which compound was labelled first?"],
+        correct: "Only GP was labelled after 5 seconds, so carbon dioxide is first incorporated into GP; other compounds are made from it later.", retry: "Look at the 5-second row.",
+        model: "Carbon dioxide is first incorporated into GP.", next: "cv-calc"
+      },
+      "cv-calc": {
+        route: "challenge", title: "When the light is reduced",
+        intro: `<p>The light intensity on photosynthesising algae was reduced sharply. Carbon dioxide stayed the same. The table shows amounts just before and shortly after the change. The results are simulated.</p>${calvinTable}`,
+        prompt: "Calculate the percentage increase in GP.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
+        hints: ["(72 − 40) ÷ 40 × 100."],
+        correct: "(72 − 40) ÷ 40 × 100 = 80%.", retry: "Find the increase, divide by the original amount, then multiply by 100.",
+        model: "80%.", next: "cv-explain"
+      },
+      "cv-explain": {
+        route: "challenge", title: "Explain the changes",
+        intro: calvinTable,
+        prompt: "Explain why GP increased and RuBP decreased when the light intensity was reduced. (4 marks)", kind: "written",
+        hints: ["Less light means less of which products? Which steps need them?"],
+        criteria: marks(["Less light, so less ATP and reduced NADP from the light-dependent reaction.", "So less GP is reduced to triose phosphate, and GP builds up.", "Less triose phosphate (and less ATP), so less RuBP is regenerated.", "RuBP is still used to fix carbon dioxide, so RuBP falls."]),
+        model: "Less light means less ATP and reduced NADP are made. So less GP is reduced to triose phosphate and GP accumulates. With less triose phosphate and ATP, less RuBP is regenerated, while RuBP is still used to fix carbon dioxide, so RuBP falls.", next: "cv-evaluate"
+      },
+      "cv-evaluate": {
+        route: "challenge", title: "Evaluate the claim",
+        intro: `${calvinTable}<p>A student says: “The light-independent reaction does not need light, so it would continue at the same rate in the dark.”</p>`,
+        prompt: "Use the data and your knowledge to evaluate this claim. (3 marks)", kind: "written",
+        hints: ["Does light act on the Calvin cycle directly? What does the cycle need from the light-dependent reaction?"],
+        criteria: marks(["Agree in part: light does not act directly on the reactions of the Calvin cycle.", "But it needs ATP and reduced NADP from the light-dependent reaction, which needs light.", "The data show the cycle changed within a short time of reducing light (GP up 80%, RuBP down), so it would slow and stop in the dark.", "Limitation: simulated / short time after the change only."]) + "<p>Any three.</p>",
+        model: "Light does not act directly on the Calvin cycle, but the cycle needs ATP and reduced NADP from the light-dependent reaction. The data show GP rose by 80% and RuBP fell soon after the light was reduced, so the cycle slows and would stop in the dark once ATP and reduced NADP run out. The data are simulated and cover only a short time.", next: null
+      }
+    },
+    oxphos: {
+      "ox-where": {
+        route: "challenge", title: "Where it happens",
+        intro: `<p>A mitochondrion has an outer membrane, an inner membrane folded into cristae, and a fluid matrix.</p>`,
+        prompt: "Where does oxidative phosphorylation take place?", kind: "choice",
+        choices: [["inner", "On the inner mitochondrial membrane (cristae)"], ["matrix", "In the matrix"], ["outer", "On the outer mitochondrial membrane"], ["cyto", "In the cytoplasm"]], answer: "inner",
+        hints: ["Where are the electron transfer chain and ATP synthase?"],
+        correct: "The electron transfer chain and ATP synthase are in the inner membrane, folded into cristae.", retry: "The matrix is where the link reaction and Krebs cycle happen.",
+        model: "On the inner mitochondrial membrane.", next: "ox-acceptor"
+      },
+      "ox-acceptor": {
+        route: "challenge", title: "The end of the chain",
+        intro: `<p>Electrons reach the end of the electron transfer chain.</p>`,
+        prompt: "What accepts the electrons, and what is formed?", kind: "choice",
+        choices: [["oxygen", "Oxygen, which combines with electrons and protons to form water"], ["nad", "NAD, forming reduced NAD"], ["co2", "Carbon dioxide, forming glucose"], ["atp", "ADP, forming ATP"]], answer: "oxygen",
+        hints: ["What is the final electron acceptor in aerobic respiration?"],
+        correct: "Oxygen is the final electron acceptor; it combines with electrons and protons to form water.", retry: "Reduced NAD gives electrons to the chain; it does not accept them at the end.",
+        model: "Oxygen, forming water.", next: "ox-ph"
+      },
+      "ox-ph": {
+        route: "challenge", title: "How steep is the gradient?",
+        intro: `<p>In respiring mitochondria, the pH of the intermembrane space is 6.8 and the pH of the matrix is 7.8. pH = −log₁₀[H⁺].</p>`,
+        prompt: "How many times greater is the proton concentration in the intermembrane space than in the matrix?", kind: "number", answer: 10, tolerance: 0,
+        hints: ["One pH unit is a factor of 10."],
+        correct: "One pH unit apart: 10 times greater.", retry: "A difference of one pH unit is a tenfold difference in proton concentration.",
+        model: "10.", next: "ox-cyanide"
+      },
+      "ox-cyanide": {
+        route: "challenge", title: "Cyanide",
+        intro: `<p>Cyanide stops the last protein of the electron transfer chain passing electrons to oxygen.</p>`,
+        prompt: "What happens to oxygen uptake and ATP production by the mitochondria?", kind: "choice",
+        choices: [["both", "Both fall"], ["o2up", "Oxygen uptake rises and ATP production falls"], ["atpup", "Oxygen uptake falls and ATP production rises"], ["neither", "Neither changes, because glycolysis continues"]], answer: "both",
+        hints: ["If electrons cannot reach oxygen, can the chain keep moving?"],
+        correct: "Electrons cannot pass to oxygen, so less oxygen is used, the chain stops, no protons are pumped and ATP production falls.", retry: "Oxygen is used only when it accepts electrons.",
+        model: "Both fall.", next: "ox-explain"
+      },
+      "ox-explain": {
+        route: "challenge", title: "Explain the effect of cyanide",
+        intro: `<p>Cyanide stops the last protein of the electron transfer chain passing electrons to oxygen.</p>`,
+        prompt: "Explain why cyanide stops ATP production by oxidative phosphorylation. (4 marks)", kind: "written",
+        hints: ["Follow the chain backwards from oxygen, then the protons."],
+        criteria: marks(["Oxygen cannot act as the final electron acceptor / electrons cannot pass to oxygen.", "So electrons stop moving along the electron transfer chain.", "So no energy is released to pump protons into the intermembrane space / no proton gradient.", "So no protons diffuse through ATP synthase, so no ATP is made."]),
+        model: "Electrons cannot be passed to oxygen, the final acceptor, so electrons stop moving along the chain. No energy is released to pump protons into the intermembrane space, so there is no proton gradient. No protons diffuse through ATP synthase, so no ATP is made by oxidative phosphorylation.", next: "ox-brown"
+      },
+      "ox-brown": {
+        route: "challenge", title: "Brown fat",
+        intro: `<p>Brown fat cells help newborn babies and hibernating mammals keep warm. Their inner mitochondrial membrane contains a protein that lets protons pass back into the matrix without going through ATP synthase.</p>${brownTable}`,
+        prompt: "Which explanation fits the brown fat results?", kind: "choice",
+        choices: [["leak", "Protons leak back, so the gradient stays low: more electrons move and more oxygen is used, but less ATP is made"], ["slow", "Brown fat respires more slowly, so it uses less oxygen"], ["block", "The protein blocks the electron transfer chain"], ["atp", "More ATP is made because protons move faster"]], answer: "leak",
+        hints: ["Brown fat uses more oxygen but makes less ATP."],
+        correct: "The leak lowers the gradient, so the chain runs faster (more oxygen used) but fewer protons pass through ATP synthase; the energy is released as heat.", retry: "Check the oxygen uptake: it is higher in brown fat.",
+        model: "Protons leak back: more oxygen is used but less ATP is made.", next: "ox-calc"
+      },
+      "ox-calc": {
+        route: "challenge", title: "Calculate the difference",
+        intro: brownTable,
+        prompt: "Calculate the percentage decrease in ATP made by brown fat mitochondria compared with muscle mitochondria.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
+        hints: ["(100 − 20) ÷ 100 × 100."],
+        correct: "(100 − 20) ÷ 100 × 100 = 80%.", retry: "Find the decrease, divide by the muscle value, then multiply by 100.",
+        model: "80%.", next: "ox-evaluate"
+      },
+      "ox-evaluate": {
+        route: "challenge", title: "Evaluate the claim",
+        intro: `${brownTable}<p>A student says: “Brown fat mitochondria make less ATP because they respire more slowly.”</p>`,
+        prompt: "Use the data and your knowledge to evaluate this claim. (3 marks)", kind: "written",
+        hints: ["What does oxygen uptake tell you about the rate of electron transfer?"],
+        criteria: marks(["Against: oxygen uptake is higher in brown fat (160 vs 100), so electron transfer / respiration is faster, not slower.", "Less ATP because protons leak back without passing through ATP synthase.", "The energy is released as heat (keeping the animal warm).", "Limitation: simulated / one comparison / no repeats."]) + "<p>Any three.</p>",
+        model: "The data contradict the claim: brown fat mitochondria use more oxygen (160 vs 100), so electron transfer is faster, not slower. They make less ATP because protons leak back without passing through ATP synthase, and the energy is released as heat. These are simulated results from one comparison.", next: null
+      }
     }
   };
   const ipTasks = {
@@ -124,17 +368,15 @@
   const previous = tasks => Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.next).map(([id, t]) => [t.next, id]));
   const instances = Object.create(null);
   const last = Object.create(null);
-  function group(concept) { return ["calvin", "lightdep"].includes(concept) ? "photo" : "resp"; }
   function challenge(concept) {
     if (instances[concept]) return instances[concept];
-    const photo = group(concept) === "photo", tasks = photo ? photoTasks : respiratoryTasks;
+    const tasks = lessonTasks[concept] || lessonTasks.oxphos, first = Object.keys(tasks)[0];
     return instances[concept] = window.NarajosLearningPilot.create({
       practicalId: "challenge-a5-" + concept, pageHeadingId: "energy-challenge-heading", topicHref: "#topic-a5", showTopicLink: false,
-      storagePrefix: "narajos.energy-challenge." + concept + ".v1.", tasks, previousTask: previous(tasks),
-      routeInfo: {challenge: {title: "Challenge", description: "Apply the mechanism to new evidence.", first: photo ? "photo-predict" : "resp-predict"}},
-      hintTerms: { 'photo-predict': ['light-dependent-reaction', 'light-dependent reactions'], 'resp-compare': ['proton', 'protons'] },
-      targetedTeaching: (route, id) => photo ? photoTeaching + energyFigure("calvin", 1) : id === "resp-transfer" ? anaerobicTeaching : respiratoryTeaching + energyFigure("chemios", 0) + energyFigure("chemios", 1), singleReteach: true,
-      reteachTarget: () => photo ? "photo-predict" : "resp-predict"
+      storagePrefix: "narajos.energy-challenge." + concept + ".v2.", tasks, previousTask: previous(tasks),
+      routeInfo: {challenge: {title: "Challenge", description: "Apply this lesson to unfamiliar contexts and data.", first}},
+      targetedTeaching: () => (lessonTeaching[concept] || lessonTeaching.oxphos) + (["chemios", "oxphos"].includes(concept) ? energyFigure("chemios", 0) : concept === "calvin" ? energyFigure("calvin", 1) : ""),
+      singleReteach: true, reteachTarget: () => first
     });
   }
   let practice;
@@ -155,5 +397,5 @@
   function lastTask(key) {
     try { return sessionStorage.getItem("narajos.energy.last." + key) || last[key]; } catch (_) { return last[key]; }
   }
-  window.ALevelEnergyActivities = { challenge, independent, saveLast, lastTask };
+  window.ALevelEnergyActivities = { challenge, independent, saveLast, lastTask, lessonTasks };
 })();

@@ -9,11 +9,11 @@ try {
   const page=await browser.newPage({viewport:{width,height:850}});
   const errors=[]; page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base+'/science-catch-up/?year=7');
-  await page.getByText('How do we plan experiments scientifically?',{exact:true}).first().waitFor();
+  await page.getByText('What’s the best way to set up a science experiment?',{exact:true}).first().waitFor();
   await page.getByText('What do cells look like?',{exact:true}).first().waitFor();
   await page.getByText('Why doesn’t ice get warmer while it’s melting?',{exact:true}).first().waitFor();
   await page.goto(base+'/science-catch-up/?year=8');
-  for (const text of ['How do we gain nutrition from food?','How can we predict how elements behave?','Why is a blocked bicycle pump harder to push?']) await page.getByText(text,{exact:true}).first().waitFor();
+  for (const text of ['How does the protein in your lunch end up building the muscles in your body?','How can we predict how elements will react?','Why is a blocked bicycle pump harder to push?']) await page.getByText(text,{exact:true}).first().waitFor();
   await page.goto(base+'/ks3/lesson/?topic=states-of-matter&guided=1');
   assert.match(await page.locator('main').innerText(),/constant pressure[\s\S]*melting point[\s\S]*attractions between water particles/);
   await page.goto(base+'/ks3/lesson/?topic=health-and-lifestyle&guided=1');

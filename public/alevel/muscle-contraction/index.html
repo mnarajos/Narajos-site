@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://narajos.com/alevel/muscle-contraction/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Muscle contraction – Narajos Keystone"><meta name="twitter:description" content="Explore muscle contraction from nerve impulse to sliding filaments."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -364,7 +364,7 @@ body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.p
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
-  <p><a href="/alevel/#topic-a6">← Back to Topic 6</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
+  <p><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
   <p class="spec">AQA A-level Biology · 3.6.2.2 and 3.6.3 · Topic 6</p>
   <h1>Muscle contraction: from nerve impulse to sliding filaments</h1>
   <p class="lead">Follow a nerve impulse through to muscle contraction.</p>
@@ -1057,7 +1057,7 @@ function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),
   const st=done===ix.length?' <span class="tick" aria-label="complete">✓</span>':ix.length>1?` <span class="cnt">${done} of ${ix.length}</span>`:"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
-function goArea(a){ST.area=a;const ix=inArea(a);ST.sec=ix.find(i=>!secDone(i))??ix[0];openSec(ST.sec);save();renderTasks(true);}
+function goArea(a){const url=new URL(location.href);url.searchParams.set("route",a);history.replaceState(null,"",url);ST.area=a;const ix=inArea(a);ST.sec=ix.find(i=>!secDone(i))??ix[0];openSec(ST.sec);save();renderTasks(true);}
 function openSec(i){const s=SECTIONS[i];if(s.start&&!secStarted(i))applyStart(s);else if(s.model)setPanel(s.model);}
 
 function needLine(t,help){const ok=setOK(t.m,t.need);
@@ -1351,9 +1351,21 @@ let lastT=performance.now();
 function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;tick(dt);requestAnimationFrame(frame);}
 if(RM.matches){UI.speed="slow";$$("input[name=spd]").forEach(i=>i.checked=i.value==="slow");}
 validateEvidence();
+// An explicit route selects existing tasks without resetting saved answers or runs.
+const entry=new URLSearchParams(location.search),entryArea=entry.get("route");
+if(AREAS.some(([area])=>area===entryArea)){
+ ST.area=entryArea;
+ const ix=inArea(entryArea);
+ if(!ix.includes(ST.sec))ST.sec=ix.find(i=>!secDone(i))??ix[0];
+}
 BS=newB("single");BS.scen="single";BL=newB("sarc");BL.scen="live";B=BS;PB={play:false,stop:false,acc:0,SN:[],cur:stageOf(),shownStage:null};snapB();
 {const s=SECTIONS[ST.sec]||SECTIONS[0];setView(s.model);}
-renderTasks();requestAnimationFrame(frame);
+renderTasks();
+if(AREAS.some(([area])=>area===entryArea)){
+ const heading=document.querySelector("#tasks h2");heading.tabIndex=-1;
+ heading.style.scrollMarginTop="6rem";heading.focus();
+}
+requestAnimationFrame(frame);
 }
 
 </script>

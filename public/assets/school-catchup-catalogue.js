@@ -171,7 +171,7 @@ function learningTools(main) {
   });
   const finder = window.NarajosTopicFinder;
   if (finder) {
-    main.insertAdjacentHTML("beforeend", finder.markup);
+    main.insertAdjacentHTML("afterbegin", finder.markup);
     finder.mount(main, {groups: years.map(number => ({id: number, label: "Year " + number})), entries});
   }
 }
