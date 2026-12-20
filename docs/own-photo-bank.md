@@ -14,7 +14,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Handling.** Files are WebP, long edge at most 1280 px, with all metadata removed. Names are `own-<number>.webp`; the number is the image's position when the uploads were sorted by original file name, after leaving out two screenshots that were not photographs.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (203)
+## Files (205)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -216,10 +216,12 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 | `own-196.webp` | 960 x 1280 | a stainless steel pan seen from above, with a patterned circle in the centre and a ring of slots around it |
 | `own-197.webp` | 960 x 1280 | the inside of a black cast iron frying pan on a hob, with a pouring lip at the left |
 | `own-198.webp` | 960 x 1280 | the programme dial of a washing machine set to Off, with drying and washing programmes around it (not placed on a lesson yet) |
-| `own-199.webp` | 1280 x 960 | a wooden shelf with fruit, biscuits and a bin; a notice headed Reduce, Reuse, Recycle asks people to reuse a bread bag and recycle it with soft plastics; a man's face and the notice's organisation logo blurred |
+| `own-199.webp` | 1280 x 960 | a wooden shelf with fruit, biscuits and a bin; a notice headed Reduce, Reuse, Recycle asks people to reuse a bread bag and recycle it with soft plastics; a man's face and the notice's Field Studies Council logo left visible (the author asked for it to stay) |
 | `own-200.webp` | 960 x 1280 | a torn, flattened cardboard box with black packaging tape on a pale wooden floor; barcode and QR code on items at the edge blurred |
 | `own-201.webp` | 1280 x 960 | red recycling boxes, woven bags and a wheelie bin by a hedge at the roadside; address text on the bags blurred; no place named |
 | `own-202.webp` | 1280 x 960 | tyre tracks on a dark road with snow either side, brick buildings and trees behind |
 | `own-203.webp` | 960 x 1280 | black motorbike parked in a snowy street beside a white van and a dark car; the rider stopped because ice made the road too slippery. The motorbike's own plate is left visible (the user no longer owns it); the van's plate, lettering and contact details and the car's plate are blurred |
+| `own-204.webp` | 1280 x 960 | a swing-chair fairground ride with riders seated in chairs hanging from arms, in front of a decorated ride front on green mat; riders agreed to appear, so faces are not blurred (not placed) |
+| `own-205.webp` | 1280 x 960 | the inside of a fairground carousel at night with gilded horses and poles, riders on horses and motion blur; riders agreed to appear (not placed) |
 
-Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as panels A and B of `steel-and-cast-iron-pans.webp` (GCSE Chemistry alloys); nos. 193 and 194 as panels A and B of `seedling-conditions-packet-and-bottle.webp` (GCSE Biology abiotic factors); no. 195 as `broccoli-and-peppers.webp` (KS3 health and lifestyle). Nos. 199 to 203 were placed on 20 December 2026 on GCSE Chemistry recycling and life cycle assessment and GCSE Physics braking distance. Two fairground photos with riders' faces were not banked.
+Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as panels A and B of `steel-and-cast-iron-pans.webp` (GCSE Chemistry alloys); nos. 193 and 194 as panels A and B of `seedling-conditions-packet-and-bottle.webp` (GCSE Biology abiotic factors); no. 195 as `broccoli-and-peppers.webp` (KS3 health and lifestyle). Nos. 199 to 203 were placed on 20 December 2026 on GCSE Chemistry recycling and life cycle assessment and GCSE Physics braking distance. Nos. 204 and 205 (fairground) are banked unplaced; the riders agreed to appear.
