@@ -895,27 +895,31 @@ function treatmentTesting() {
 }
 function yeastFermentation() {
   const bub=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+teal+'" stroke-width="1.5"/>';
-  return fig('Fermentation in yeast',
-    'A flask of yeast in glucose solution with no oxygen supply. Bubbles of carbon dioxide rise from the yeast, and ethanol stays dissolved in the liquid.',
-    '<path d="M108 34 H140 V92 L190 196 Q194 206 184 206 H64 Q54 206 58 196 L108 92 Z" fill="#fff" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
-    '<path d="M90 132 H158 L188 196 Q190 202 184 202 H64 Q58 202 60 196 Z" fill="#f1e3bf"/>'+
-    [[86,188],[104,180],[124,190],[144,182],[162,191],[112,194],[96,170],[150,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
-    bub(118,150,4)+bub(132,126,5)+bub(124,104,4)+bub(130,80,5)+bub(124,56,4)+
-    text(206,74,'Carbon',ink,18,'start')+text(206,100,'dioxide',ink,18,'start')+line(204,90,135,80,ink,1.3)+
-    text(206,166,'Yeast in',ink,18,'start')+text(206,192,'glucose',ink,18,'start')+line(204,172,170,180,ink,1.3),
-    'Yeast respires anaerobically: glucose → ethanol + carbon dioxide. The bubbles are carbon dioxide. This model is not to scale.',224);
+  return fig('Anaerobic respiration (fermentation) in yeast',
+    'A flask of yeast in glucose solution under a layer of oil, which stops oxygen reaching the yeast. Bubbles of carbon dioxide form in the yeast suspension, under the oil.',
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="#fff"/>'+
+    '<path d="M79 126 H149 L182 196 Q186 206 176 206 H52 Q42 206 46 196 Z" fill="#f1e3bf"/>'+
+    '<path d="M84 115 H144 L149 126 H79 Z" fill="#f2cf5b"/>'+
+    '<path d="M98 30 H130 V86 L182 196 Q186 206 176 206 H52 Q42 206 46 196 L98 86 Z" fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    [[76,188],[94,182],[114,192],[136,184],[156,192],[104,196],[86,170],[146,170]].map(([x,y])=>circle(x,y,2.8,'#b08a3c','#b08a3c',1)).join('')+
+    bub(102,150,4)+bub(122,140,5)+bub(140,156,4)+bub(112,170,4)+bub(128,176,4)+
+    text(196,40,'Oil layer',ink,18,'start')+text(196,66,'blocks oxygen',ink,18,'start')+line(194,58,140,120,ink,1.3)+
+    text(196,122,'Carbon',ink,18,'start')+text(196,148,'dioxide',ink,18,'start')+line(194,140,126,140,ink,1.3)+
+    text(196,184,'Yeast in',ink,18,'start')+text(196,210,'glucose',ink,18,'start')+line(194,190,166,192,ink,1.3),
+    'Glucose → ethanol + carbon dioxide',224);
 }
 function metalDisplacement() {
   return fig('A more reactive metal displaces a less reactive one',
-    'A strip of zinc stands in blue copper sulfate solution in a beaker. The part of the zinc in the solution is coated with reddish-brown copper.',
-    '<path d="M56 70 V198 Q56 208 66 208 H174 Q184 208 184 198 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
-    '<path d="M59 104 H181 V198 Q181 205 174 205 H66 Q59 205 59 198 Z" fill="#bcd9f1"/>'+
-    '<rect x="110" y="36" width="20" height="150" rx="2" fill="#c9cfd3" stroke="'+ink+'" stroke-width="2"/>'+
-    '<rect x="110" y="104" width="20" height="82" fill="#b5652f" stroke="'+ink+'" stroke-width="2"/>'+
-    text(200,44,'Zinc',ink,18,'start')+line(198,40,128,56,ink,1.3)+
-    text(200,138,'Copper',ink,18,'start')+line(198,134,126,140,ink,1.3)+
-    text(200,186,'Copper',ink,18,'start')+text(200,212,'sulfate',ink,18,'start')+line(198,182,170,188,ink,1.3),
-    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',228);
+    'A zinc rod stands in blue copper sulfate solution in a beaker. The part of the rod in the solution has a reddish-brown deposit of copper on its surface, displaced from the solution.',
+    '<path d="M20 70 V218 Q20 228 30 228 H128 Q138 228 138 218 V70" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+    '<path d="M23 112 H135 V218 Q135 225 128 225 H30 Q23 225 23 218 Z" fill="#bcd9f1"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="#c9cfd3"/>'+
+    '<rect x="68" y="112" width="22" height="94" fill="#b5652f"/>'+
+    '<rect x="68" y="34" width="22" height="172" rx="2" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+    text(156,30,'More reactive',ink,18,'start')+text(156,56,'zinc rod',ink,18,'start')+line(154,48,86,70,ink,1.3)+
+    text(156,104,'Copper deposit',ink,18,'start')+text(156,130,'on the surface',ink,18,'start')+text(156,156,'(displaced from',ink,18,'start')+text(156,182,'solution)',ink,18,'start')+line(154,124,84,140,ink,1.3)+
+    text(156,226,'Copper sulfate',ink,18,'start')+text(156,252,'solution',ink,18,'start')+line(154,222,120,214,ink,1.3),
+    'Zinc is more reactive than copper, so zinc displaces copper from copper sulfate solution. Over time the blue colour fades.',262);
 }
 function respiratoryComparison() {
   return fig('Aerobic and anaerobic respiration',
