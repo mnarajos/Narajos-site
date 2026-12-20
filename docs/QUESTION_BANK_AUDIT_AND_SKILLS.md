@@ -97,13 +97,14 @@ small separate renderer/dependency changes; it neither replaces those heads nor
 claims their formatting work. Reconcile these exact locations and rerun both sets
 of checks when sequencing merges. Older content/diagram PRs retain their own scope.
 
-Main has no maintained shared fraction renderer yet. Existing GCSE/A-level `fmt`
-already renders authored caret powers as superscripts; it remains in use, including
-in the narrow-width specimen. The pending #1102 converter was source-reviewed
-along with its tests. Its automatic prose operand inference and broad rollout need
-separate review; this branch does not approve or deploy it. Fraction rendering,
-ratios, compound units and a complete item-by-item equation audit remain outstanding
-under the existing mathematical PRs, rather than a competing formatter here.
+Current main now includes the approved explicit fraction component from
+`ba2a3aa8` and #1126: authored `⟦numerator|denominator⟧` markers become the maintained
+accessible `.frac` component. The ordering helper recognises numeric markers and
+the component's two-part HTML without concatenating numerator and denominator.
+The old #1102 automatic prose parser is being replaced by this maintained component;
+its operand inference is not approved for release. Existing GCSE/A-level `fmt`
+continues to render caret powers. #1102 retains its page/generator hooks and focused
+math verification, while preserving current main's authored fractions and working.
 
 ### Verification and limits
 
@@ -187,3 +188,11 @@ baseline and candidate in desktop/slower-mobile profiles. A full local timing ru
 also encountered external-font/navigation timeouts on A-level in both revisions;
 no performance-budget pass is claimed from that interrupted run. Hosted checks
 remain the release gate.
+
+After the pause, refreshed main to `071cc141` and preserved #1126, the new explicit
+fraction-marker component (`ba2a3aa8`), #1129 lesson moves, teacher-check fixes and
+later unit/diagram/content changes. The teacher smoke conflict was reconciled with
+main's visible Do Now control. On this integrated source, dark-mode contrast passed
+all 91 pages, the probe journey passed, both enzyme part-two hint suites passed,
+and the focused ordering/browser checks passed. These reproduce the failed hosted
+steps without weakening their assertions.

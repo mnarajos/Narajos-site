@@ -47,3 +47,7 @@ for(const file of readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.
  if (/src=["'][^"']*(?:learning-pilot|required-practicals|exam-skills|human-biology\/teaching)\.js/.test(html))
   assert(html.includes('/assets/option-order.js'),file+': missing shared option dependency');
 }
+
+assert.deepEqual(sorted(['⟦1|2⟧','0.25','⟦3|4⟧']),[1,0,2]);
+assert.deepEqual(sorted(['<span class="frac" role="math" aria-label="1 over 4"><span aria-hidden="true">1</span><span aria-hidden="true">4</span></span>','0.1','0.5']),[1,0,2]);
+assert.equal(natural(['<span class="frac"><span>1 + 2</span><span>4</span></span>','0.1']),null);

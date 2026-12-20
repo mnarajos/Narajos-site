@@ -9,7 +9,13 @@
   };
   const supers = {"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-","⁺":"+"};
   function text(value) {
-    return String(value).replace(/<sup>(.*?)<\/sup>/gi, "^$1")
+    var source = String(value).trim();
+    // Match only the maintained two-part fraction component, never concatenate its operands.
+    var fraction = source.match(/^<span\b(?=[^>]*\bclass=["'][^"']*\bfrac\b[^"']*["'])[^>]*>\s*<span\b[^>]*>([^<>]+)<\/span>\s*<span\b[^>]*>([^<>]+)<\/span>\s*<\/span>$/i);
+    if (fraction) source = fraction[1] + "/" + fraction[2];
+    else if (/\bclass=["'][^"']*\bfrac\b/.test(source)) return source;
+    source = source.replace(/^⟦([^|⟧]+)\|([^⟧]+)⟧/, "$1/$2");
+    return source.replace(/<sup>(.*?)<\/sup>/gi, "^$1")
       .replace(/<[^>]*>/g, "").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, s => "^" + [...s].map(c => supers[c]).join(""))
       .replace(/−/g, "-").replace(/μ/g, "µ").trim();
   }
