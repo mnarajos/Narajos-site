@@ -97,10 +97,10 @@ try {
     // Lesson hub: on Topic 2 flashcards are two buttons under the topic title.
     assert(await main.locator('.topic-flash').getByRole('link',{name:'Flashcards',exact:true}).isVisible());
     assert.equal(await main.locator('.topic-exam-technique a[href="#lesson-a2-osmchain"]').count(),1,'Topic 2 retains its answer-construction activity');
-    const content=main.locator('.stage').filter({has:page.locator('a[href="#lesson-a2-traps2"]')});
+    const content=main.locator('.stage').filter({has:page.locator('a[href="#lesson-a2-ctx2"]')});
     assert.equal(await content.getByRole('heading',{name:'Mixed revision'}).count(),1);
-    assert(await content.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
-    assert(await content.locator('a.lesson-row-title[href="#catchup-a2-traps2"]').isVisible());
+    assert(await content.locator('a[href="#lesson-a2-ctx2"]').first().isVisible());
+    assert(await content.locator('a.lesson-row-title[href="#catchup-a2-ctx2"]').isVisible());
     await activate(crumb());
     await heading('A-level Biology');
     await activate(shortcuts.getByRole('link',{name:'Flashcards',exact:true}));

@@ -26,7 +26,8 @@ assert.equal(direction.opts[direction.a],'Acetylcholine is released from the pre
 assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on the postsynaptic membrane');
 assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
 
-const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
+// The exam-trap lesson is retired: its questions now sit in the lessons they apply to (speed of conduction, summation).
+const traps=[...speed,...summation], ctx=questions('ctx6','pass6');
 const summationKey=source.slice(source.indexOf('{id:"summation"'),source.indexOf('\n  qs:[',source.indexOf('{id:"summation"')));
 assert.match(summationKey,/if Cl⁻ enters or K⁺ leaves.*can become.*hyperpolarised.*depends on the gradients/is);
 const inhibitionPrompt='In a model inhibitory synapse, opening chloride channels makes the inside more negative. What happens to the postsynaptic membrane?';

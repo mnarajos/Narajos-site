@@ -28,8 +28,9 @@ try {
   }
   // Lesson hub: Topic 7 lessons sit under three headings for parts of the topic, which replace the older section links.
   assert.deepEqual((await page.locator('main > section.stage > h2').allInnerTexts()).slice(0,3).map(x=>x.toUpperCase()),['7A GENETICS','7B POPULATIONS AND EVOLUTION','7C POPULATIONS IN ECOSYSTEMS']);
+  // The lesson opens with one of two rotating GCSE warm-ups; either one works for this return-to-question check.
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
-  const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene/); const radio=page.locator('#qf').getByText('gametes',{exact:true}).locator('..').locator('input'); await radio.check();
+  const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene|two recessive alleles/); const radio=page.locator('#qf').getByText(/different versions/.test(question)?'gametes':'heterozygous',{exact:true}).locator('..').locator('input'); await radio.check();
   for(const checked of [false,true]) {
    if(checked) {await page.locator('#act').click();await page.locator('#fb').waitFor({state:'visible'});}
    const feedback=checked?await page.locator('#fb').innerText():'';
