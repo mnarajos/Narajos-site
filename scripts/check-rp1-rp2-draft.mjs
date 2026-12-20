@@ -163,7 +163,14 @@ try {
  for(let i=0;i<drawing.labels.length;i++)await page.locator(`#dl-${i}`).selectOption({label:drawing.labels[i]});
  await page.locator(`input[name="ann"][value="${['I','P','M','A','T'].indexOf(drawing.stage)}"]`).check();await page.locator('#task-c17 [data-a="s3"]').click();
  await page.locator('#in-c17-mm').fill('70');await page.locator('#in-c17-mg').fill(String(70000/drawing.real));await page.locator('#in-c17-bar').fill(String(700/drawing.real));await page.locator('#task-c17 [data-a="s4"]').click();
- assert.match(await page.locator('#task-c17').innerText(),/Check your paper drawing/);await page.locator('#task-c17 [data-a="save"]').click();await page.locator('#task-c17 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
+ assert.match(await page.locator('#task-c17').innerText(),/Check your paper drawing/);
+ for(const [name,stage] of [['Next drawing stage',2],['Previous drawing stage',1]]){
+  const button=page.getByRole('button',{name,exact:true});
+  await button.focus();await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),name);
+  assert.match(await page.locator('#announce').textContent(),new RegExp(`Drawing stage ${stage} of 4`));
+ }
+ await page.locator('#task-c17 [data-a="save"]').click();await page.locator('#task-c17 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.reload();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.getByRole('button',{name:'Apply',exact:true}).click();
  assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
