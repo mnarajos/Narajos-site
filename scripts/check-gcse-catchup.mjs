@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+// A division is drawn as a stacked fraction, so compare text without line breaks or the fraction marker.
+const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
 import {readFileSync} from "node:fs";
 import axe from "axe-core";
 import {completeInlineLesson, answerWrong} from "./senior-lesson-helpers.mjs";
@@ -180,8 +182,6 @@ export async function checkGCSECatchup(browser, base) {
           assert.equal(await lines.count(), lesson.steps[0].worked.lines.length, `${id}: worked line count`);
           for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
             const item = lines.nth(index);
-            // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
-            const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
             assert.equal(squash(await item.locator("p:not(.ks3-figure-ref)").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: worked line ${index + 1}`);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
               `${id}: figure belongs beside line ${index + 1}`);
@@ -214,7 +214,7 @@ export async function checkGCSECatchup(browser, base) {
         assert.equal(await items.count(), lesson.steps[0].worked.lines.length, `${id}: review line count`);
         for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
           const item = items.nth(index);
-          assert.equal(await item.locator("p").innerText(), lesson.steps[0].worked.lines[index], `${id}: review line ${index + 1}`);
+          assert.equal(squash(await item.locator("p").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: review line ${index + 1}`);
           assert.equal(Boolean(await item.locator("figure, table").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
             `${id}: review figure belongs beside line ${index + 1}`);
           for (const svg of await item.locator('svg[role="img"]').all()) {
@@ -460,7 +460,7 @@ export async function checkGCSECatchup(browser, base) {
             const hasVisual = Boolean(lesson.steps[0].worked.lineVisuals[index]);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), hasVisual,
               `${id} worked line ${index + 1}: incorrect adjacent visual`);
-            assert.equal(await item.locator(":scope > p:not(.ks3-figure-ref)").textContent(), lesson.steps[0].worked.lines[index]);
+            assert.equal(squash(await item.locator(":scope > p:not(.ks3-figure-ref)").textContent()), squash(lesson.steps[0].worked.lines[index]));
             if (hasVisual) assert(await item.evaluate(node => {
               const visual = node.querySelector("figure, table, .ks3-figure-ref");
               const explanation = node.querySelector(":scope > p:not(.ks3-figure-ref)");

@@ -124,7 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      assert((await model.locator(".hb-model-steps li").first().innerText()).includes(lesson.model[0]), key);
+      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
         assert(await model.locator(".hb-model-steps li").nth(1).isVisible(), key);
