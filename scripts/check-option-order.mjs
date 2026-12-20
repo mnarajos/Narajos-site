@@ -51,3 +51,12 @@ for(const file of readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.
 assert.deepEqual(sorted(['⟦1|2⟧','0.25','⟦3|4⟧']),[1,0,2]);
 assert.deepEqual(sorted(['<span class="frac" role="math" aria-label="1 over 4"><span aria-hidden="true">1</span><span aria-hidden="true">4</span></span>','0.1','0.5']),[1,0,2]);
 assert.equal(natural(['<span class="frac"><span>1 + 2</span><span>4</span></span>','0.1']),null);
+
+const sharedPromptPositions=new Set();
+for(let i=0;i<100;i++) {
+ const labels=['claim '+i,'alternative '+i,'another claim '+i,'fourth claim '+i];
+ const indices=Array.from(stable(labels,'Which statement is supported?'));
+ assert.deepEqual(indices,Array.from(stable(labels,'Which statement is supported?')));
+ sharedPromptPositions.add(indices.indexOf(0));
+}
+assert.equal(sharedPromptPositions.size,4,'Different questions sharing a generic prompt must not put the authored-first answer in one predictable position');
