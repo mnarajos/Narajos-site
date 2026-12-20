@@ -32,11 +32,7 @@ try {
       assert.ok(geometry.inside, 'all labels fit inside the graph');
       assert.equal(geometry.overlap, false, 'labels are separated');
 
-      const zoom = panel.getByRole('button', {name: /^Magnify diagram/});
-      await zoom.press('Enter');
-      await page.locator('#zoom-dialog[open]').waitFor();
-      await page.locator('#zoom-close').press('Enter');
-      assert.ok(await zoom.evaluate(button => document.activeElement === button));
+      assert.equal(await panel.getByRole('button', {name: /magnify|enlarge/i}).count(), 0);
 
       await panel.locator('summary').press('Enter');
       const table = panel.getByRole('table', {name: 'Glucose calibration standards'});
@@ -60,7 +56,7 @@ try {
     }
     await page.close();
   }
-  console.log('RP11 Apply graphs, plotted values, enlargement, feedback and progression passed.');
+  console.log('RP11 Apply graphs, plotted values, page fit, feedback and progression passed.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
