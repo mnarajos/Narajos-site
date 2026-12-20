@@ -19,7 +19,7 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Abiotic factors", "Abiotic factors are non-living. They include light intensity, temperature, moisture level, soil pH and mineral content, wind intensity and direction, carbon dioxide level for plants, and oxygen level for aquatic animals. The photo below shows how light intensity at ground level can affect where plants grow."],
    ["Biotic factors", "Biotic factors come from other living things. They include the availability of food, new predators arriving and new pathogens. They also include one species outcompeting another, so that the numbers of the other species fall too low to breed."],
-   ["Using the idea", "A change in an abiotic factor, such as a long dry period, can change the size of a population. A change in a biotic factor, such as a new predator, can do the same. Both can affect the distribution of organisms in a habitat."]
+   ["Using the idea", "A change in an abiotic factor, such as a long dry period, can change the size of a population. A change in a biotic factor, such as a new predator, can do the same. Both can affect the distribution of organisms in a habitat. Gardeners control abiotic factors for seedlings. The photos below show a seed packet that gives a sowing temperature and says to keep the compost damp (A), and a plastic bottle placed over a seedling to keep moist air around it (B)."]
   ],
   watch: "Food is a biotic factor, because it comes from living things.",
   take: [

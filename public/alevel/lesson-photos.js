@@ -48,6 +48,16 @@
    alt: "Three brown-shelled snails on a stone surface. Each has a small white dot stuck on its shell.",
    caption: "Marked individuals: each snail carries a small mark that does not harm it and stays visible."
   },
+  "clinostat-side": {
+   dir: "own-photos", file: "clinostat-seedlings-side-view", width: 960, height: 720, own: true,
+   alt: "A clinostat on a laboratory bench, seen from the side: a grey motor box on a black base with a blue disc on its shaft, a cork block against the disc and a dish of watercress seedlings held by a rubber band. The seedlings point outwards, at right angles to the dish.",
+   caption: "Rotating clinostat: a small motor turns the disc, so gravity acts on the seedlings from all sides in turn. The watercress seedlings grow outwards, at right angles to the dish, instead of upwards."
+  },
+  "clinostat-tap": {
+   dir: "own-photos", file: "clinostat-seedlings-and-tap", width: 960, height: 720, own: true,
+   alt: "The same clinostat from the other side, beside a laboratory sink. The disc is held still and the watercress seedlings on the dish point straight up, towards the ceiling.",
+   caption: "Stationary clinostat: gravity always acts from one direction, so the watercress shoots grow straight up, away from the pull of gravity (negative gravitropism)."
+  },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
    alt: "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.",
@@ -63,7 +73,8 @@
   "a2/vaccines/0": ["vaccination-injection", "oral-polio"],
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],
-  "a7/mrrc/0": ["marked-snails"]
+  "a7/mrrc/0": ["marked-snails"],
+  "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
  window.ALevelLessonPhotos = {
   render(topic, concept, group) {
