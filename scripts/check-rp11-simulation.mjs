@@ -212,12 +212,8 @@ async function checkBenchPlayback(width,method){
    assert.equal(await button.getAttribute('aria-pressed'),'true');
    assert(await p.locator('#p-'+panel).isVisible());
   }
-  const magnify=p.locator('#csvg + .diagram-zoom');
-  assert.match(await magnify.getAttribute('aria-label'),/^Magnify diagram/);
-  const size=await magnify.boundingBox();assert(size.width>=44&&size.height>=44,`Magnifier target at ${width}px was ${size.width} × ${size.height}`);
-  if(width<400)await magnify.tap();else await magnify.press('Enter');
-  await p.locator('#zoom-dialog[open]').waitFor();await p.keyboard.press('Escape');
-  assert(await magnify.evaluate(b=>b===document.activeElement));
+  assert.equal(await p.getByRole('button',{name:/magnify|enlarge|zoom/i}).count(),0,`No magnify or enlarge control at ${width}px`);
+  assert(await p.locator('#csvg').evaluate(svg=>svg.getBoundingClientRect().right<=innerWidth+1),`Apparatus fits the screen at ${width}px`);
   await chooseSetting(p,'ben',method);
   await p.locator('#call').press('Enter');
   const toggle=p.locator('#play-pause'),forward=p.locator('#step-forward'),back=p.locator('#step-back');
@@ -299,7 +295,12 @@ try {
  assert.equal((await state()).st.res.c3,'sup');await next();
  for(let i=0;i<6;i++)await page.locator(`#tasks input[data-multi="c4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();assert.equal((await state()).st.res.c4,'ind');await next();
- await chooseSetting(page,'gline','curve');await page.locator('[data-act="ctl"]').click();await next();
+ await page.locator('#task-c5 [data-act="hint"]').focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#task-c5 .hint').innerText(),/constant rate of change/);
+ await chooseSetting(page,'gline','curve');await page.reload();assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
+ await page.getByRole('link',{name:'Glucose calibration theory',exact:true}).click();await page.waitForURL('**/alevel/#catchup-a6-glucal');await page.goBack();
+ assert(await page.locator('input[name="gline"][value="curve"]').isChecked());await page.locator('[data-act="ctl"]').click();
+ assert.match(await page.locator('#task-c5').innerText(),/Correct/);await next();
  let s=await state(),first=s.st.bind.c6;assert.equal(first,1);
  const oldQuestion=await page.locator('#task-c6').innerText();
  await page.emulateMedia({reducedMotion:'no-preference'});await chooseSetting(page,'speed','fast');await page.locator('#call').click();
@@ -367,11 +368,18 @@ try {
   const answer=await page.evaluate(id=>window.__rp11.SECTIONS[10].tasks.find(t=>t.id===id).v[0].ans(),id);
   await page.locator(`#in-${id}`).fill(String(answer));await page.locator('[data-act="num"]').click();await next();
  }
+ await page.locator('#tasks input[data-multi="a4"][value="0"]').check();
+ await page.getByRole('button',{name:'Hint',exact:true}).focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#tasks').innerText(),/standards and samples/);assert(await page.locator('#tasks input[data-multi="a4"][value="0"]').isChecked());
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').check();await page.locator('[data-act="multi"]').click();
+ assert.match(await page.locator('#tasks .fb.bad').innerText(),/Some correct choices are still missing/);assert.match(await page.locator('#tasks .fb.bad').innerText(),/Not this one/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').uncheck();
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();await next();await page.locator('#in-a5').fill('0.02');await page.locator('[data-act="num"]').click();await next();
  for(const id of ['a6','a7']){await choose(`${id}:0`,0);await check();await next();}
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a8"][value="${i}"]`).check();await page.locator('[data-act="multi"]').click();await next();
  await page.locator('#wr-a9').fill('This is a partly written response about uncertainty.');await page.reload();assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
+ await page.getByRole('button',{name:'Hint',exact:true}).click();assert.match(await page.locator('#tasks').innerText(),/urine test measure/);assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
  await page.locator('[data-act="write"]').click();assert.match(await page.locator('#tasks').innerText(),/not marked automatically/);await page.locator('[data-self="a9"]').first().check();await page.locator('[data-act="selfdone"]').click();await next();
  assert.match(await page.locator('#tasks').innerText(),/complete/i);assert(!/all sections complete/i.test(await page.locator('#tasks').innerText()));assert.equal((await state()).runs.length,0);assert.equal((await state()).st.adv.c1,undefined);
 
@@ -385,12 +393,11 @@ try {
  assert.match(await page.locator('#tasks').innerText(),/complete/i);
  assert.equal((await state()).st.adv.a9,true,'Resuming keeps the previous practice result');
 
- // A real interruption preserves selected conditions and does not invent readings. The enlarged apparatus follows the live run.
+ // A real interruption preserves selected conditions and does not invent readings. The apparatus follows the live run.
  const live=await browser.newPage({viewport:{width:1000,height:850},reducedMotion:'no-preference'});const liveErrors=[];live.on('pageerror',e=>liveErrors.push(e.message));
  await live.goto(url);await live.bringToFront();await live.locator('#cadvw summary').click();await chooseSetting(live,'ben','quant');await chooseSetting(live,'dil','serial');
- await live.locator('#call').click();await live.locator('#csvg + .diagram-zoom').click();const before=await live.locator('#zoom-content svg').innerHTML();
- await live.waitForFunction(previous=>{const svg=document.querySelector('#zoom-content svg');return svg&&svg.innerHTML!==previous;},before,{timeout:5000});
- await live.keyboard.press('Escape');assert.equal(await live.locator('#zoom-dialog').evaluate(el=>el.open),false);
+ await live.locator('#call').click();const before=await live.locator('#csvg').innerHTML();
+ await live.waitForFunction(previous=>{const svg=document.querySelector('#csvg');return svg&&svg.innerHTML!==previous;},before,{timeout:5000});
  await live.reload();assert.match(await live.locator('#cnote').innerText(),/interrupted/);const interrupted=await live.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')));assert.equal(interrupted.runs.length,0);assert.equal(interrupted.ui.settings.ben,'quant');assert.equal(interrupted.ui.settings.dil,'serial');assert.deepEqual(liveErrors,[]);await live.close();
 
  // All authored MCQ distractors must show their own option-specific feedback, in every variant.
@@ -458,7 +465,7 @@ try {
  // Each course entry point reaches the canonical practical page and its simulation route.
  await page.goto(base+'/alevel/#practicals');await page.locator('a[href="#practical-11"]').click();
  assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
- await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+ await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
  assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/teaching/simulations/');
  const glucoseCard=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:'Glucose calibration',exact:true})});

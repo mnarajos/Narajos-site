@@ -9,6 +9,70 @@
 
   // width and height match the video, so the page does not jump as it loads.
   const animations = {
+    // Clips filmed by the author (files in the own-photos video bank). They carry the credit "Author's own video".
+    "own-seedlings-turning-timelapse": {
+      own: true, file: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse.mp4", poster: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse-poster.webp",
+      width: 720, height: 1280,
+      title: "Seedlings turning in a time-lapse",
+      caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
+      description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
+    },
+    "own-thermal-imaging-camera": {
+      own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
+      width: 720, height: 1280,
+      title: "A thermal imaging camera at work",
+      caption: "A thermal imaging camera shows surface temperature in colour. The face and hands are warmer than the cooler surroundings, because a mammal keeps its core temperature above that of the air.",
+      description: "A screen showing a thermal image of two people. Their faces and hands show as red, orange and yellow, and the background is blue. They wave, and the warm colours move with them."
+    },
+    "own-locust-on-glass-underside": {
+      own: true, file: "/assets/own-photos/video-bank/own-locust-on-glass-underside.mp4", poster: "/assets/own-photos/video-bank/own-locust-on-glass-underside-poster.webp",
+      width: 720, height: 1280,
+      title: "A locust on glass, seen from below",
+      caption: "A locust seen from below as it clings to glass. Its abdomen can be seen moving, which helps to move air through its tracheae.",
+      description: "A yellow-green locust clings upright to a pane of glass, filmed from the underside. Its legs shift and its body moves slightly as it breathes."
+    },
+    "own-fallow-deer-rut-new-forest": {
+      own: true, file: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest.mp4", poster: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest-poster.webp",
+      width: 960, height: 540,
+      title: "Fallow deer in the autumn rut",
+      caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
+      description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
+    },
+    "own-drone-hovering-and-descending": {
+      own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
+      width: 720, height: 1280,
+      title: "A drone hovering and descending",
+      caption: "A drone hovers above a person, then comes down towards their raised hands. While it hovers, its weight and the upward force from its propellers are equal. To start descending, the upward force has to become smaller for a while.",
+      description: "A small drone hovers in an evening sky above a field. A person seen from behind stands below with both arms raised. The drone stays at one height and then comes down towards the raised hands."
+    },
+    "own-bumblebee-on-blossom": {
+      own: true, file: "/assets/own-photos/video-bank/own-bumblebee-on-blossom.mp4", poster: "/assets/own-photos/video-bank/own-bumblebee-on-blossom-poster.webp",
+      width: 720, height: 1280,
+      title: "A bumblebee on blossom",
+      caption: "A bumblebee moves over clusters of white blossom. Insects that visit flowers can carry pollen from one flower to another, which is pollination.",
+      description: "A large dark bumblebee crawls and hovers around clusters of small white flowers on a branch against a cloudy sky."
+    },
+    "own-combustion-wood-stove": {
+      own: true, file: "/assets/own-photos/video-bank/own-combustion-wood-stove.mp4", poster: "/assets/own-photos/video-bank/own-combustion-wood-stove-poster.webp",
+      width: 720, height: 1280,
+      title: "Logs burning in a stove",
+      caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
+      description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
+    },
+    "own-marmore-falls-rainbow-valley": {
+      own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
+      width: 960, height: 540,
+      title: "A rainbow in the spray of a waterfall",
+      caption: "A rainbow in the spray at the foot of a waterfall. Sunlight is refracted and reflected inside tiny water droplets, and the colours spread out.",
+      description: "A wide view of a tall waterfall falling down a wooded hillside above a valley. In the mist beside the waterfall a faint arc shows the colours of a rainbow, from red on the outside to violet on the inside."
+    },
+    "own-slinky-drop": {
+      own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
+      width: 720, height: 1280,
+      title: "A Slinky let go from a balcony",
+      caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
+      description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",
@@ -57,6 +121,24 @@
       caption: "A metal has delocalised electrons that move randomly between positive ions. With a potential difference, more electrons move towards the positive end. This flow of charge is an electric current.",
       description: "A close-up of a metal wire showing positive metal ions in a regular pattern with delocalised electrons moving randomly between them. First there is no potential difference, so there is no net flow. Then a potential difference is applied, and more electrons move towards the positive end, which is a net flow of charge. Then the potential difference is reversed and the net flow reverses."
     },
+    "ionic-solid": {
+      width: 800, height: 450,
+      title: "Solid salt between two electrodes",
+      caption: "The ions in a solid are held in a regular lattice. They vibrate about fixed positions and cannot move through the solid, so there is no flow of charge.",
+      description: "A solid ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions alternate in a regular lattice. Every ion vibrates a little about its own position and none moves across the crystal. A label says there is no current."
+    },
+    "ionic-molten": {
+      width: 800, height: 450,
+      title: "Molten salt between two electrodes",
+      caption: "In the liquid the ions are free to move. Positive ions move towards the negative electrode and negative ions towards the positive electrode. The moving ions carry the charge.",
+      description: "A molten ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions are spread through the liquid and jostle as they move. Overall, the positive ions move left towards the negative electrode and the negative ions move right towards the positive electrode. A label says this net flow of ions is a current."
+    },
+    "ice-melting": {
+      width: 800, height: 450,
+      title: "Ice melting",
+      caption: "In ice, molecules vibrate in fixed positions and attractions hold each one to its neighbours. On melting, some attractions are overcome and molecules move past one another. The bonds inside each molecule stay.",
+      description: "Ten water molecules, each an oxygen atom joined by two bonds to two hydrogen atoms. In ice they sit in a regular pattern of hexagons, joined to their neighbours by dashed lines that show attractions between molecules, and they vibrate in place. Energy is transferred in, the molecules vibrate more, and then the pattern breaks up. In the liquid the molecules move past one another and only a few dashed lines remain. Each molecule is still H2O. Cooling reverses the change and the molecules settle back into the pattern."
+    },
     "circuit-single": {
       width: 800, height: 450,
       title: "A simple circuit with a switch",
@@ -80,6 +162,13 @@
       title: "How a substrate binds to an enzyme",
       caption: "Lock and key: the active site already has the shape of the substrate. Induced fit: the active site changes shape slightly as the substrate binds. In both models the substrate becomes products, the products leave, and the enzyme can act again.",
       description: "Two blue enzyme molecules side by side. The left one is labelled Lock and key and the right one Induced fit. An orange substrate molecule approaches the active site of each. In the lock and key enzyme the active site has the same shape as the substrate. In the induced fit enzyme the active site is a different, rounder shape that changes as the substrate binds. The substrate sits in the active site and is converted into two green product molecules. The products move away from each enzyme, and each active site is empty and ready for another substrate."
+    },
+    // GCSE and Year 9 to 11 catch-up: lock and key only (induced fit is A-level).
+    "enzyme-lock-and-key": {
+      width: 464, height: 540,
+      title: "How a substrate fits an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. The substrate fits into the active site and becomes products. The products leave, and the enzyme can act again.",
+      description: "A blue enzyme molecule labelled Lock and key. An orange substrate molecule approaches the active site. The active site has the same shape as the substrate. The substrate sits in the active site and is converted into two green product molecules. The products move away from the enzyme, and the active site is empty and ready for another substrate."
     },
     "greenhouse-steps": {
       width: 800, height: 500,
@@ -139,9 +228,10 @@
       if (this.firstElementChild) return;
       const name = this.getAttribute("resource");
       const info = animations[name];
+      if (info && info.own && info.height > info.width) this.setAttribute("data-portrait", "");
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
-      const file = base + name + ".mp4";
+      const file = info.file || base + name + ".mp4";
 
       const figure = make("figure", "lesson-animation");
 
@@ -160,7 +250,7 @@
       video.preload = "none";
       video.width = info.width;
       video.height = info.height;
-      video.poster = base + name + "-poster.png";
+      video.poster = info.poster || base + name + "-poster.png";
       video.setAttribute("aria-hidden", "true");
       video.disablePictureInPicture = true;
       video.disableRemotePlayback = true;
@@ -174,6 +264,13 @@
       description.id = id + "-description";
       description.hidden = true;
       const caption = make("figcaption", "", info.caption);
+      if (info.own) {
+        const credit = make("small", "own-work-credit-line");
+        const link = make("a", "own-work-credit", "Author\u2019s own video");
+        link.href = "/terms/";
+        credit.append(" ", link);
+        caption.append(credit);
+      }
       figure.append(picture, description, caption);
       this.append(figure);
 

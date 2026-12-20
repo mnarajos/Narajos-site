@@ -14,6 +14,12 @@ export async function checkBrowserZoom(base) {
     await writeFile(join(extension,"manifest.json"),JSON.stringify({name:"Local zoom regression",version:"1.0",manifest_version:3,permissions:["tabs"],background:{service_worker:"worker.js"}}));
     await writeFile(join(extension,"worker.js"),"chrome.runtime.onInstalled.addListener(() => {});");
     context=await chromium.launchPersistentContext("",{channel:"chromium",viewport:null,args:["--window-size=1280,900","--disable-extensions-except="+extension,"--load-extension="+extension]});
+    // Zoom assertions concern local resources, not availability of remote fonts.
+    await context.route("**/*",route=>{
+      const url=route.request().url();
+      return url.startsWith(base+"/") || !/^https?:/.test(url)
+        ? route.continue() : route.abort();
+    });
     const page=await context.newPage();
     await page.goto(base+"/teaching/focused-writing/order/");
     const before=await page.evaluate(()=>({width:innerWidth,ratio:devicePixelRatio}));
@@ -30,15 +36,10 @@ export async function checkBrowserZoom(base) {
     await page.goto(base+"/alevel/#exam-drawings");
     const worked=page.locator(".al-drawing-worked");
     await worked.getByRole("button",{name:"Show the worked drawing",exact:true}).press("Enter");
-    const inspect=worked.getByRole("button",{name:"Enlarge worked drawing",exact:true});
-    await inspect.press("Enter");
-    const dialog=page.getByRole("dialog");
-    await dialog.getByRole("region").focus();
-    await page.keyboard.press("ArrowRight");
+    // The worked drawing fits the zoomed screen; there is no enlarge control to open.
+    assert.equal(await worked.getByRole("button",{name:/enlarge/i}).count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
-    assert(await dialog.evaluate(el=>el.getBoundingClientRect().width<=innerWidth+1));
-    await page.keyboard.press("Escape");
-    assert(await inspect.evaluate(el=>el===document.activeElement));
+    assert(await worked.locator("svg:visible").first().evaluate(svg=>svg.getBoundingClientRect().right<=innerWidth+1));
 
     await page.goto(base+"/teaching-for-lasting-learning/");
     await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));

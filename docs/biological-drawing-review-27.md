@@ -19,7 +19,7 @@ Each of the six photographs was genuine. The reviewer inspected all eighteen ori
 | Stained cheek epithelium | The upper of two overlapping cells has an angular boundary and one distinct oval nucleus about one seventh of the cell width. The baseline outlines represent these structures well. Stain speckling supplies no further reliable organelle contours. No scale was supplied. |
 | Human erythrocyte | The fluorescent boundary surrounds one complete, slightly elongated cell. The brightness change within it does not enclose a distinct internal body. Its outline agrees with the photograph, and the source supplies a scale. |
 
-The baseline question IDs, photographs and selection criteria are preserved in the [Batch 24 drawing audit](alevel-drawing-batch-24.md) and the [Batch 26 assessment report](assessment-batch-26.md).
+The baseline question IDs, photographs and selection criteria are preserved in the [Batch 24 drawing audit](archive/alevel-drawing-batch-24.md) and the [Batch 26 assessment report](archive/assessment-batch-26.md).
 
 ## Independent check of retained calibration
 
@@ -73,7 +73,7 @@ The reviewer also submitted independently assigned verdicts and categories throu
 
 The readable descriptions and image names identify shapes, positions, relative sizes, label endpoints and bar values. They do not give the verdict or a list of faults. The cheek reference gives measurements for comparing nuclear proportions, and the carotid reference gives the basal wall thickness. A learner can therefore compare measurements using the two descriptions. Calibration-source notes are available while deciding. The additional teaching prompts and the marked feature overlays appear separately from the initial candidate.
 
-In a fresh Chromium session the reviewer inspected the revealed model, opened its enlarged view, switched back to the photograph in the same dialog, and checked that the controls and page width remained usable at 320 × 640, 390 × 844, 667 × 320, 768 × 1024 and 1280 × 830. I repeated the 390 px check with root text at 150%. The worked photograph and model were also visually inspected at 320 px. Accessibility and browser-zoom suite results are recorded in the [completion report](biological-drawing-batch-27.md).
+In a fresh Chromium session the reviewer inspected the revealed model, opened its enlarged view, switched back to the photograph in the same dialog, and checked that the controls and page width remained usable at 320 × 640, 390 × 844, 667 × 320, 768 × 1024 and 1280 × 830. I repeated the 390 px check with root text at 150%. The worked photograph and model were also visually inspected at 320 px. Accessibility and browser-zoom suite results are recorded in the [completion report](archive/biological-drawing-batch-27.md).
 
 The existing independent calculation uses a 246-unit section of the buttercup photograph. It represents 2 × 310 µm = 620 µm. Where that length is 36 mm on paper, a 100 µm bar should be 36 × 100 / 620 = 5.806… mm, or 5.8 mm to one decimal place. A proportional resize changes the bar’s drawn length and preserves the actual length it signifies.
 

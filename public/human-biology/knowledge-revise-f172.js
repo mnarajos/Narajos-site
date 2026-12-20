@@ -60,31 +60,31 @@
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
      ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
      ["They carry different genes in different positions along their length", "Homologous chromosomes carry the same genes at corresponding positions."],
-     ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologues come from different parents."]],
-    "Homologues match gene for gene, but the allele of each gene can differ between them.",
+     ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
+    "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
   X("a1-meiosis-order", "1.2", "core", "complete", "f172/a1#meiosis", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the events for one homologous pair in meiosis in order.",
-    items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologues separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
-    model: "Replication → homologues separate → sisters separate → four haploid nuclei",
-    explain: "Replication comes first. Meiosis I separates homologues and meiosis II separates sister chromatids, giving four haploid nuclei.",
-    misconception: "Sister chromatids do not separate in meiosis I; homologues do.",
+    items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologous chromosomes separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
+    model: "Replication → homologous chromosomes separate → sisters separate → four haploid nuclei",
+    explain: "Replication comes first. Meiosis I separates homologous chromosomes and meiosis II separates sister chromatids, giving four haploid nuclei.",
+    misconception: "Sister chromatids do not separate in meiosis I; homologous chromosomes do.",
     hintCue: "Which separation halves the number of chromosomes?" });
   S("a1-mitosis-alleles", "1.2", "core", "recognise", "f172/a1#mitosis", "C:M R:M A:M S:L",
     "A cell with alleles R and r divides by mitosis. Which alleles does each daughter nucleus receive?",
     [["Both R and r", ""],
-     ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologues do not separate."],
+     ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologous chromosomes do not separate."],
      ["Two copies of R and no r", "Each daughter receives one chromatid of each chromosome, so both alleles."],
      ["Neither, because alleles are lost in mitosis", "Mitosis keeps the full set of chromosomes and alleles."]],
-    "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologues, and so both alleles.",
-    "Do the homologues separate from each other in mitosis?");
+    "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologous chromosomes, and so both alleles.",
+    "Do the homologous chromosomes separate from each other in mitosis?");
   X("a1-sort-division", "1.2", "apply", "complete", "f172/a1#meiosis", "C:M R:H A:M S:M", {
     type: "sort", stem: "Sort each outcome into mitosis or meiosis.", groups: ["Mitosis", "Meiosis"],
-    rows: [["Daughter nuclei carry both R and r", 0], ["Each gamete carries R or r, not both", 1], ["Homologues separate from each other", 1], ["Used to replace cells in a growing tissue", 0], ["Halves the chromosome number", 1]],
-    model: "Mitosis keeps both alleles and the full number; meiosis separates homologues and halves the number.",
-    explain: "Separation of homologues in meiosis I is what puts R and r into different gametes.",
+    rows: [["Daughter nuclei carry both R and r", 0], ["Each gamete carries R or r, not both", 1], ["Homologous chromosomes separate from each other", 1], ["Used to replace cells in a growing tissue", 0], ["Halves the chromosome number", 1]],
+    model: "Mitosis keeps both alleles and the full number; meiosis separates homologous chromosomes and halves the number.",
+    explain: "Separation of homologous chromosomes in meiosis I is what puts R and r into different gametes.",
     misconception: "Both processes separate sister chromatids, so that alone does not tell them apart.",
-    hintCue: "Which process separates the homologues?" });
+    hintCue: "Which process separates the homologous chromosomes?" });
   S("a1-dna", "1.1", "core", "recognise", "f172/a1#dna", "C:L R:H A:M S:L",
     "One strand of DNA has the base sequence ATGC. What is the sequence on the complementary strand?",
     [["TACG", ""],

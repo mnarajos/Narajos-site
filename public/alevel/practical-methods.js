@@ -24,13 +24,8 @@
     image.src = "/assets/required-practicals/rp" + number + "-apparatus.svg";
     image.alt = alt;
     image.width = 460;
-    image.height = {1: 184, 3: 184, 4: 200, 11: 190}[number];
+    image.height = {1: 184, 3: 184, 4: 240, 11: 190}[number];
     const description = node("figcaption", "Apparatus schematic. " + caption);
-    const enlargement = node("a", "Open full-size diagram (new tab)");
-    enlargement.href = image.src;
-    enlargement.target = "_blank";
-    enlargement.rel = "noopener";
-    description.append(node("br"), enlargement);
     figure.append(image, description);
     host.append(figure);
   }
@@ -92,7 +87,7 @@
       svg("title", {}, description),
       svg("rect", {x: 1, y: 1, width: 392, height: 238, rx: 12, fill: "#f1f6f8", stroke: "#bdcdd5"})
     );
-    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 18, fill: "#203c4c"});
+    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 16, fill: "#203c4c"});
     yTicks.forEach(value => {
       marks.append(
         svg("path", {
@@ -110,7 +105,7 @@
     });
     marks.append(
       svg("path", {d: "M62 33V185H372", fill: "none", stroke: "#56707e", "stroke-width": 1.5}),
-      svg("text", {x: 20, y: 105, transform: "rotate(-90 20 105)", "text-anchor": "middle", "font-size": 16}, yLabel),
+      svg("text", {x: 20, y: 110, transform: "rotate(-90 20 110)", "text-anchor": "middle"}, yLabel),
       svg("text", {x: 218, y: 229, "text-anchor": "middle"}, xLabel),
       svg("polyline", {
         points: points.map(([a, b]) => x(a) + "," + y(b)).join(" "),
@@ -224,8 +219,8 @@
   practicals.register(4, function (host, ui) {
     const setup = section(host, "Trace pigment from beetroot to the cuvette");
     setup.append(node("p", "Cut equal beetroot discs and rinse away pigment already released by cutting. Put each in the same volume of distilled water for the same time, using different water-bath temperatures. Betalain, the red pigment, leaves the vacuole across its membrane (the tonoplast), then crosses the cell-surface membrane."));
-    apparatus(setup, 4, "Temperature treatments at 20 and 60 degrees Celsius. The warmer tube is darker. An arrow crosses the tonoplast and the cell-surface membrane. A colorimeter shows 530 nanometres.",
-      "Remove the discs and bring the liquids to the same measurement temperature. Zero with distilled water and read absorbance at 530 nm using clean, matched cuvettes.");
+    apparatus(setup, 4, "Beetroot discs in solvent at 20 and 60 degrees Celsius. The warmer tube is darker. In a plant cell with a vacuole and a nucleus, wavy arrows show pigment moving out of the vacuole across the tonoplast, the cell-surface membrane and the cell wall. A colorimeter shows 530 nanometres.",
+      "Remove the discs and bring the liquids to the same measurement temperature. Zero with distilled water and read absorbance at 530 nm using clean, matched cuvettes. Absorbance is related to membrane permeability: the more pigment in the liquid, the higher the absorbance.");
     const comparison = section(host, "Decide which comparison is valid");
     table(comparison, "Simulated observations after 10 minutes", ["Tube", "Bath", "Disc", "Liquid and absorbance"], [
       ["A", "20 °C", "Rinsed", "Pale pink · 0.12"],
