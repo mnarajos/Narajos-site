@@ -94,7 +94,10 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 | `micrographs/radiopaedia-hydatid-liver-spleen-ct.webp` (471 x 365) | [Hepatic, splenic and pulmonary hydatid cysts, Radiopaedia](https://radiopaedia.org/cases/hepatic-splenic-and-pulmonary-hydatid-cysts) | Mohammad T. Niknejad (rID 20654) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, step "From a scan to a conclusion" |
 | `micrographs/radiopaedia-hydatid-cyst-liver-gross.webp` (630 x 630) | [Hydatid cyst of liver (gross pathology), Radiopaedia](https://radiopaedia.org/cases/hydatid-cyst-of-liver-gross-pathology-1) | Dharam Ramnani (rID 29673) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, same step |
 
-Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418); labelled normal mammogram (Stefano Pacifici, rID 25751); spiculated breast cancer mammogram (Frank Gaillard, rID 12608).
+| `micrographs/radiopaedia-normal-mammogram-labelled.webp` (469 x 630) | [Labeled normal mammograms, Radiopaedia](https://radiopaedia.org/cases/25751) | Stefano Pacifici (rID 25751) | CC BY-NC-SA 3.0 | F171 question `f171-mammogram-pair` (4.1), Image 1; the picture carries the contributor's own muscle and lymph-node labels |
+| `micrographs/radiopaedia-mammogram-dense-spiky-patch.webp` (490 x 630) | [Spiculated breast cancer, Radiopaedia](https://radiopaedia.org/cases/12608) | Frank Gaillard (rID 12608) | CC BY-NC-SA 3.0 | `f171-mammogram-pair`, Image 2 |
+
+Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
 
 Changes: converted to WebP, no other changes. The case number (rID) is not shown in the credit because it was not confirmed from the case page.
 

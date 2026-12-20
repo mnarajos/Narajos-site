@@ -1340,6 +1340,20 @@ additions.push({
  hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
 });
 additions.push({
+ id:"f171-mammogram-pair",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
+ stem:"Image 1 is a mammogram with no abnormality. Image 2 is a mammogram from a person with a breast lump, showing a dense patch with spiky edges.\n\nWhat can Image 2 alone tell the doctors?",
+ figure:[
+  {src:"/assets/micrographs/radiopaedia-normal-mammogram-labelled.webp",width:469,height:630,alt:"Image 1. A black and white mammogram of the left breast, with the chest wall at the left. Pale lines point to the chest muscles and to lymph nodes near the armpit. The breast tissue looks mottled grey and white.",credit:"Image 1: Case courtesy of Stefano Pacifici",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/25751",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"},
+  {src:"/assets/micrographs/radiopaedia-mammogram-dense-spiky-patch.webp",width:490,height:630,alt:"Image 2. A black and white mammogram of the left breast, with the chest wall at the left. Near the middle is a bright, dense patch with spiky lines spreading out from it. Small bright dots are scattered through the tissue.",credit:"Image 2: Case courtesy of Frank Gaillard",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/12608",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"}
+ ],
+ options:["That the patch is cancer, because it looks unlike Image 1","That the patch is harmless, because mammograms miss cancers","The kind of cells in the patch, because X-rays show cell types","That the tissue has an abnormal area that needs a biopsy to examine"],
+ correct:3,model:"Image 2 shows an abnormal area of tissue. A biopsy is needed to examine its cells and find the cause.",
+ explain:"A mammogram is an X-ray image of tissue. It can show an abnormal area, but the image alone does not show which cells are present. A biopsy gives evidence from the tissue itself.",
+ optionFeedback:["A different appearance shows that something is abnormal. It does not on its own show whether the cells are cancerous.","Mammograms can show abnormal areas, so a patch like this needs further investigation, not reassurance.","X-ray images show density and shape, not the types of cells. Cells are examined in a biopsy sample.",""],
+ misconception:"An abnormal image shows that something differs, not what the cells are.",
+ hintCue:"Does an X-ray image show the cells themselves, or only the shape and density of the tissue?"
+});
+additions.push({
  id:"f171-infection-group-transfer",catchup:"1.3.1.fungi",unit:"f171",area:1,section:"1.3.1",type:"match",level:"apply",
  stem:"A public-health report groups infections by cause. Match each named cause to its broad group.",
  pairs:[["SARS-CoV-2 (COVID-19)","Virus"],["Borrelia (Lyme disease)","Bacterium"],["Candida (vaginal thrush)","Fungus"],["Toxoplasma (toxoplasmosis)","Protozoan"],["Liver fluke (fasciolosis)","Multicellular parasite"]],
