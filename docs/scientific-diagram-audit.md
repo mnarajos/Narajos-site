@@ -2070,6 +2070,21 @@ Human Biology Challenge growth, alleles, blood film and glucose figures: selecte
 
 Human Biology Challenge antibody, oviduct, brain and trial figures: inspected the existing questions selected through a local session fixture at 320, 768 and 1280 px. The antibody and brain pointers identify the intended regions without added answer cues. The oviduct figure's rounded tube ends visually meet the ovaries, which may imply direct continuity; defer a subject-reviewed correction that preserves the identification task. Trial-flow labels are very small at 320 px; defer a layout or enlargement that preserves the assessment demand. No source changes for these four. Contrast, colour-vision, zoom, feedback and manual screen-reader checks remain. See Git history.
 
+## Human Biology additions from #1145
+
+Four new site-authored SVG sources in `public/human-biology/`, reviewed in the released lesson content from `2be34a6d`. Each row covers all uses of that source in its listed lesson.
+
+| Source and lesson | What the learner must notice | Outcome and GIF decision |
+| --- | --- | --- |
+| `f170-membrane-potential.svg` · [F170 nerve impulse](https://narajos.com/human-biology/#catchup/f170/3.2.1.trace) | Voltage at one point on an axon rises, falls below its resting value, then returns to rest. Distinguish −70 mV from −80 mV. | **Updated and verified · P1.** Scale text was about 10 CSS px at a 320 px viewport. It is now about 14 px. Two short ticks connect the separated negative values to their respective levels. Keep static so students can compare voltages and times in either order. |
+| `f174-growth-reference.svg` · [F174 growth chart](https://narajos.com/human-biology/#catchup/f174/4.2.1), worked example and independent comparison | One child’s measured weight increases while her position relative to the reference curves falls. The dots are visits, the lines are population percentiles. | **Updated and verified · P1.** At 320 px, scale and curve labels increased from about 10 to 13 CSS px. Spaced the axis titles away from the ticks. Retained the plotted values, dashed and solid lines, labelled endpoints and fictional observations. Keep static for repeated comparisons. |
+| `f174-glucose-ring.svg` · [F174 biological molecules](https://narajos.com/human-biology/#catchup/f174/1.1) | Identify the ring oxygen and the attached groups in the glucose ring. | **Reviewed — no change.** The bonds and chemical symbols identify the groups without a colour key. The lesson and image alternative identify what the simplified structure represents. Keep static for inspection. |
+| `f174-amino-acid.svg` · [F174 biological molecules](https://narajos.com/human-biology/#catchup/f174/1.1) | Locate the amino group, carboxyl group, hydrogen and variable R group around the central carbon. | **Reviewed — no change.** Direct chemical labels and separated bonds work at phone width. The drawing and alternative describe the same general structure. Keep static for comparison. |
+
+**Verification.** Inspected Chromium renders in the lessons with their captions and questions at 320, 390, 768 and 1280 CSS px in light and dark themes. Compared both graphs before and after. Confirmed both growth-chart placements render, the page fits the viewport, and the graph questions accept a keyboard selection and show the correct feedback. The voltage trace, WHO reference values and fictional measurements retain the lesson authors’ coordinates. Curriculum references are F170 3.2.1-r03 and F174 4.2.1-r03. The latter includes the WHO source and limitations. Site, Human Biology challenge and catch-up visual-integrity checks passed.
+
+**Discovery to resume.** #1145 also revised four existing sources, `f174-villus-lacteal.svg`, `f175-fertilisation-steps.svg`, `f173-fluorescence.svg` and `f175-contraception.svg`. Their changed states still need an in-lesson review. Reconcile generated and embedded lesson figures added by that integration separately from this four-source SVG inventory.
+
 ## Human Biology shared graph generator
 
 Source: `public/human-biology/skills.js`, `graphHTML(g)`. The same renderer plots distinct authored datasets in teaching and assessment; preserve each question's demand. Rows group reused datasets. Other placements and seeded variants remain to be traced.

@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 246" role="img" aria-labelledby="title desc">
 <title id="title">Weight for age, girls aged six to twelve months</title><desc id="desc">Three WHO reference curves. The dots for one fictional child are 7.3 kilograms at six months, 7.7 at nine months and 7.9 at twelve months.</desc>
 <rect width="342" height="246" fill="#fff"/>
-<g font-family="system-ui,sans-serif" font-size="14" fill="#182732"><text x="8" y="19">Weight (kg)</text>
+<g font-family="system-ui,sans-serif" font-size="18" fill="#182732"><text x="42" y="22">Weight (kg)</text>
 <path d="M39 195 H245" stroke="#d7dee3"/><text x="31" y="200" text-anchor="end">6</text>
 <path d="M39 163 H245" stroke="#d7dee3"/><text x="31" y="168" text-anchor="end">7</text>
 <path d="M39 131 H245" stroke="#d7dee3"/><text x="31" y="136" text-anchor="end">8</text>
 <path d="M39 99 H245" stroke="#d7dee3"/><text x="31" y="104" text-anchor="end">9</text>
 <path d="M39 67 H245" stroke="#d7dee3"/><text x="31" y="72" text-anchor="end">10</text>
 <path d="M39 35 H245" stroke="#d7dee3"/><text x="31" y="40" text-anchor="end">11</text>
-<text x="41" y="216" text-anchor="middle">6</text>
-<text x="74" y="216" text-anchor="middle">7</text>
-<text x="107" y="216" text-anchor="middle">8</text>
-<text x="140" y="216" text-anchor="middle">9</text>
-<text x="173" y="216" text-anchor="middle">10</text>
-<text x="206" y="216" text-anchor="middle">11</text>
-<text x="239" y="216" text-anchor="middle">12</text>
+<text x="41" y="214" text-anchor="middle">6</text>
+<text x="74" y="214" text-anchor="middle">7</text>
+<text x="107" y="214" text-anchor="middle">8</text>
+<text x="140" y="214" text-anchor="middle">9</text>
+<text x="173" y="214" text-anchor="middle">10</text>
+<text x="206" y="214" text-anchor="middle">11</text>
+<text x="239" y="214" text-anchor="middle">12</text>
 <text x="141" y="239" text-anchor="middle">Age (months)</text>
 <polyline points="41,182.2 74,172.6 107,163.0 140,153.4 173,147.0 206,140.6 239,134.2" stroke="#477085" fill="none" stroke-width="2" stroke-dasharray="3 3"/><text x="251" y="139.2">15th</text>
 <polyline points="41,153.4 74,143.8 107,134.2 140,124.6 173,115.0 206,108.6 239,102.2" stroke="#477085" fill="none" stroke-width="2" stroke-dasharray="none"/><text x="251" y="107.2">50th</text>
