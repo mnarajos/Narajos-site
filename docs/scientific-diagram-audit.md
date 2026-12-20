@@ -147,7 +147,16 @@ Reviewed against main `2be34a6d`. The entries below describe the illustrations s
 
 **Verification and limits.** Compared actual lesson renders at 320, 390, 768 and 1280 CSS px in light and dark themes, including both shared plots and the surrounding explanation. Checked the mitotic-index figure, arithmetic, units and keyboard answers using the repository test. Some dense practical drawings still have small text at 320 px. A layout that gives those labels more space is deferred. The static representations support comparisons of positions, values, equipment and controls. A GIF would not address the remaining text-size issues.
 
-**Preserved concurrent work.** The beetroot and chromatography sources use the newer #1125 drawings. The milk-clearing endpoint belongs to #543. The three cell-figure scrolling prompts from the historical branch conflict with the current inline-diagram standard and were omitted. These figures require a fresh review against their current lesson if their small-screen clarity is revisited.
+**Follow-up on the #1125 drawings.** Compared three lesson placements before and after at 320, 390, 768 and 1280 CSS px in both themes. Retained the teacher’s plant-cell drawing, both tubes, the instrument, the chromatography plate, the faint front, baseline and spots.
+
+| Source and use | Outcome and GIF decision |
+| --- | --- |
+| `public/assets/required-practicals/rp4-apparatus.svg` · RP4 Independent Practice | **Updated and verified · P1, partial.** The two temperatures, short headings and 530 display were about 10.5–11.2 CSS px at a 320 px viewport. Enlarged them and separated the two temperature labels beneath their corresponding tubes. The smallest labels are now about 12.6–13.5 px there. Further enlargement on the narrowest layout would need more display space. Keep static so the pupil can compare the two baths and read the instrument setting. |
+| `public/assets/required-practicals/rp7-tlc.svg` · RP7 Learn setup and Independent Practice setup disclosure | **Updated and verified · P1.** Enlarged the five labels from 22 to 33 SVG units (about 9.5–10.2 to 14.2–15.3 CSS px at a 320 px viewport). Wrapped the plate label and changed the lid leader’s angle to keep the callouts distinct. Inspected the baseline above the solvent, the two sample spots and the separate rising-solvent arrow. The Learn origin-line question gave correct feedback. Opened, closed and reopened the practice disclosure by keyboard. Keep static for direct comparison of the sample and liquid levels. |
+
+Checked grayscale phone renders, text ink bounds, page reflow, site links and catch-up visual integrity. The lesson alternatives and questions retain their original wording.
+
+**Preserved concurrent work.** The milk-clearing endpoint belongs to #543. The three cell-figure scrolling prompts from the historical branch conflict with the current inline-diagram standard and were omitted. These figures require a fresh review against their current lesson if their small-screen clarity is revisited.
 
 ## Confirmed diagrams: A-level required practicals
 
