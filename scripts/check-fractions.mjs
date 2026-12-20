@@ -37,6 +37,23 @@ try {
   assert(await page.getByRole('math',{name:'1 over 60',exact:true}).count()>0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width===320)await review.screenshot({path:'docs/reviews/mcq-math/enzyme-working-320.png'});
+  await page.goto(site.base+'/human-biology/#skills/f170/magnification');
+  await page.locator('.k-skill-example .frac').first().waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===320)await page.locator('.k-skill-example').screenshot({path:'docs/reviews/mcq-math/human-magnification-320.png'});
+  await page.getByRole('button',{name:'Now try one',exact:true}).click();
+  const task=await page.evaluate(()=>{
+   const s=JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session'));
+   const g=s.generated[s.index],q=KeystoneHumanSkills.generate(s.skillId,g.level,g.seed);
+   return {id:q.id,correct:q.correct};
+  });
+  const input=page.locator('input[name="kchoice"][value="'+task.correct+'"]');
+  await input.focus();await page.keyboard.press('Space');
+  await page.getByRole('button',{name:'Check',exact:true}).click();
+  await page.locator('.k-feedback .frac').first().waitFor();
+  const selected=await page.evaluate(id=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')).answers[id].selected,task.id);
+  await page.reload();await page.locator('.k-feedback .frac').first().waitFor();
+  assert.deepEqual(await page.evaluate(id=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')).answers[id].selected,task.id),selected);
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Explicit fractions: grouping, units, dynamic choices, keyboard/accessible names, malformed/editable text and real enzyme working passed at 320/390/1024px.');

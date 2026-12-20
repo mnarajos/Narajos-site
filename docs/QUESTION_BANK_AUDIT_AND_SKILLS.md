@@ -210,8 +210,9 @@ hooks; both generated pages are rebuilt from their maintained source.
 
 The same accessible `.frac` component now renders authored divisions in seven
 Human Biology rotating numerical alternatives (magnification, actual size,
-percentage increase and a mean), four seeded skill families (magnification,
-dividing-cell percentages, percentage change and heart rate), and three KS3
+percentage increase and a mean), 11 seeded numerical skill families (magnification,
+dividing-cell percentages, ventilation, cardiac output, growth, uncertainty,
+percentage change, means, graph rates, heart rate and anomaly-adjusted means), and three KS3
 speed explanations. Numerator/denominator boundaries are explicit; brackets and
 multiplication by 100 or 60 retain their original meaning. Answer keys, units,
 distractors, hints, family IDs and seeds are unchanged. A baseline comparison of
@@ -233,3 +234,11 @@ Site, canonical A-level fraction checks (108 fractions / 342 markers), shared ag
 build consistency, Human Biology banks and all 35,200 seeded skill tasks passed.
 The original #1102 history is preserved with normal merge commits; no branch
 history was forced or another author's content replaced.
+
+The combined ordering/math check also exercises a real Human Biology magnification
+skill: renders the worked example, starts a fresh seeded question, selects the
+correct authored radio value with the keyboard, checks it, then reloads and verifies
+the same saved selection and fractional feedback. The direct numerical template
+comparison was rerun after completing all 11 numerical families: 35,200 tasks still
+match every baseline field except explanation layout. The component is loaded once
+per HTML page, including both generated agar pages.
