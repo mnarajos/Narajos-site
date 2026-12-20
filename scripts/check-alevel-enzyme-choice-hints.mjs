@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
-import { waitForGood, waitForHint } from './alevel-test-waits.mjs';
+import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
 const cases = [0,1,2,3,8,9,13].map(index=>({id:'enzyme-readonly-'+index,topic:'a1',bank:'enzymes',index}));
 const { server, base } = await servePublic();
@@ -33,7 +33,7 @@ try {
       const hints = [];
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
         await page.clock.fastForward(10001);
-        await page.locator('#hint').press('Enter');
+        await pressHint(page);
         await waitForHint(page);
         const hint = await page.locator('#hintbox').innerText();
         console.log(JSON.stringify({ width, id: c.id, step, hint }));

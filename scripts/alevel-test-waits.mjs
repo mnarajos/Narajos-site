@@ -37,3 +37,13 @@ export function waitForHint(page, timeout = 10000) {
       return !!box && !box.hidden && box.offsetParent !== null && (box.innerText || '').trim().split(/\s+/).length > 1;
     }, null, { timeout }));
 }
+
+// Press Hint with the keyboard, but only once the button really has focus. If focus is
+// elsewhere, Enter lands on the answer option and submits the question early.
+export async function pressHint(page) {
+  const hint = page.locator('#hint');
+  await hint.focus();
+  await withState(page, 'Waiting for the Hint button to take focus',
+    () => page.waitForFunction(() => document.activeElement?.id === 'hint', null, { timeout: 5000 }));
+  await page.keyboard.press('Enter');
+}
