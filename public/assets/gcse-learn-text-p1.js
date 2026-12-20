@@ -339,7 +339,7 @@ export const gcseLearnTextP1 = {
   idea: "Braking distance depends on speed, the condition of the brakes and tyres, and the road surface. Braking transfers kinetic energy to thermal energy.",
   parts: [
    ["Braking distance", "When the brakes are applied, a force is applied to the wheels. Friction between the brakes and wheels transfers kinetic energy to the thermal store of the brakes. The temperature of the brakes rises."],
-   ["Factors", "The braking distance is longer if the car is going faster or if the brakes or tyres are worn. It is also longer if the road is wet or icy, because there is less friction. A heavier car also needs a larger braking force."],
+   ["Factors", "The braking distance is longer if the car is going faster or if the brakes or tyres are worn. It is also longer if the road is wet or icy, because there is less friction. The first photo shows a parked motorbike on a snowy street. The rider had to stop because the ice made the road too slippery to ride on. The second photo shows tyre tracks on a snowy drive. A heavier car also needs a larger braking force."],
    ["Large decelerations", "A large braking force produces a large deceleration. This can cause brakes to overheat and the car to skid. It can also be dangerous for the people in the car."],
    ["Speed", "If the speed doubles, the braking distance is about four times bigger, because kinetic energy depends on speed squared."],
    ["Higher tier", "This is Higher tier content. You can estimate the forces involved in the deceleration of road vehicles in typical situations."]

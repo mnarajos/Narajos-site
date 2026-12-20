@@ -136,7 +136,7 @@ export const gcseLearnTextC9 = {
  "c10-lca": {
   idea: "A life cycle assessment (LCA) looks at the environmental impact of a product at every stage of its life.",
   parts: [
-   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging, use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
+   ["The four stages", "An LCA looks at extracting and processing raw materials, manufacturing and packaging (the photo shows a cardboard box used as packaging), use during the product's lifetime, and disposal at the end of its life. Transport and distribution at each stage are included."],
    ["What can be measured", "The use of water, resources and energy, and the amount of some wastes, can be measured fairly easily. Giving numbers to the effects of pollution is harder, because it needs value judgements. This means an LCA is not purely objective."],
    ["Misuse", "A selective or shortened LCA can be used to reach a conclusion that was decided in advance, for example in an advertisement."],
    ["Comparing bags", "You may compare shopping bags made from plastic and from paper. Compare each stage, such as the energy and water used to make them, how many times they can be reused, and how they are disposed of."]
@@ -152,8 +152,8 @@ export const gcseLearnTextC9 = {
   idea: "Reducing, reusing and recycling materials saves limited resources and energy, and reduces waste and damage to the environment.",
   parts: [
    ["Why reduce use", "Metals, glass, building materials, clay ceramics and most plastics are made from limited raw materials. Much of the energy used to make them comes from limited resources. Quarrying and mining also damage the environment."],
-   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
-   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. Some materials are hard to separate."]
+   ["Reuse and recycle", "Some products can be reused. Glass bottles can be washed and reused. The photo shows a shelf with a notice that asks people to reduce their impact, reuse a bread bag for their lunch, and recycle it with soft plastics when it can no longer be reused. Glass bottles can also be crushed and melted to make different glass products. Metals can be melted and made into new products."],
+   ["Benefits and limits", "Recycling saves raw materials and energy and reduces waste. However, it takes energy to collect, sort and transport the materials. The photo shows boxes and bags of recycling left at the kerb for collection. Some materials are hard to separate."]
   ],
   watch: "Reuse and recycle are different. Reusing keeps the same product. Recycling processes the material into something new.",
   take: [
