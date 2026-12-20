@@ -23,8 +23,11 @@ export const gcseLearnPhotos = {
     note: "Two clusters of breast cancer cells grown in a laboratory, seen with a scanning electron microscope. The colours are added by computer. Scientists use clusters like these as a model of a tumour."},
   "b6-dna": {after: 0, id: "dna-double-helix-model", title: "A computer model of DNA",
     note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
-  "c5-exoendo2": {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
+  "c5-exoendo2": [
+    {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
     note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
+    {after: 0, animation: "own-combustion-wood-stove"}
+  ],
   "p1-shc": {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
     note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
@@ -49,8 +52,15 @@ export const gcseLearnPhotos = {
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
       note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
   ],
-  "b7-communities": {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
+  "p5-resultant": [
+    {after: 1, animation: "own-slinky-drop"},
+    {after: 1, animation: "own-drone-hovering-and-descending"}
+  ],
+  "b7-communities": [
+    {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
+    {after: 2, animation: "own-bumblebee-on-blossom"}
+  ],
   "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
     note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."},
   "c1-mixtures": {after: 1, id: "separating-mixtures-filter-evaporate-crystals", title: "Three stages of separating a solid from a solution",
