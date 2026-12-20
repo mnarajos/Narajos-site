@@ -14,7 +14,7 @@
       [["the blastocyst attaches to and sinks into the uterus lining (endometrium)"], ["it sticks to the uterus"]],
       [["implantation lets the placenta form, so the embryo gets oxygen and nutrients from the mother"], ["it needs to grow"]]],
     "f172-r-a1-crossing": [
-      [["crossing over swaps sections of homologous chromosomes", "new combinations of alleles on one chromosome"], ["chromosomes mix", "DNA swaps (without saying between homologues)"]],
+      [["crossing over swaps sections of homologous chromosomes", "new combinations of alleles on one chromosome"], ["chromosomes mix", "DNA swaps (without saying between homologous chromosomes)"]],
       [["independent assortment: each pair lines up either way round", "each gamete gets a different mix of maternal and paternal chromosomes"], ["chromosomes are random"]],
       [["any sperm can fuse with any egg"], ["fertilisation (without saying it is random)"]]],
     "f172-r-a2-polygenic": [

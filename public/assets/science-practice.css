@@ -10,7 +10,7 @@
 /* Model writing uses the site-wide model answer colours (docs/visual-conventions.md). */
 .practice-card .model{background:#efe6fa;border:1px solid #b79ad8;border-radius:var(--skin-radius-option,.5rem);color:#1b1b1f;padding:.6rem .9rem}
 .practice-card label{display:block;font-weight:650;margin:.75rem 0 .22rem}
-.practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:var(--narajos-control-radius,.55rem);padding:.6rem;font:inherit;resize:vertical}
+.practice-card textarea{display:block;width:100%;color:#172b31;background:white;border:1px solid #879993;border-radius:6px;padding:.6rem;font:inherit;resize:vertical}
 .practice-card :is(a,summary,textarea):focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .practice-card a{font-weight:650;text-underline-offset:3px}
 
@@ -545,7 +545,7 @@ div.model-points ul{margin:.2rem 0 .6rem}
 .ks3-big-review legend{padding:0;font-weight:700;font-size:1.05rem}
 .ks3-big-review legend:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .practice-card .ks3-big-point{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;margin:.45rem 0;padding:.6rem .7rem;border:1px solid #879993;border-radius:var(--skin-radius-option,.55rem);background:#fff;font-weight:400;cursor:pointer}
-.practice-card .ks3-big-review textarea{border-radius:var(--skin-radius-option,.55rem)}
+.practice-card .ks3-big-review textarea{border-radius:6px}
 .ks3-big-point input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:#175e59}
 .ks3-big-point:has(input:checked){border-color:#175e59;background:#ebf5f4}
 .ks3-big-point:has(input:focus-visible){outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:2px}

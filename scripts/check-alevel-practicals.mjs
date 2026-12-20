@@ -119,14 +119,9 @@ try {
 
     await page.goto(course + "#practical-2");
     await page.locator(".rp-full-practical > summary").click();
-    const zoom = page.getByRole("button", { name: /enlarge/i }).first();
-    await zoom.press("Enter");
-    const imageDialog = page.getByRole("dialog");
-    await imageDialog.waitFor();
-    assert.equal(await imageDialog.locator("img").evaluate(img => img.decode().then(() => img.naturalWidth > 0)), true);
-    await page.keyboard.press("Escape");
-    await imageDialog.waitFor({ state: "hidden" });
-    await page.waitForFunction(() => document.activeElement.textContent.startsWith("Enlarge"));
+    // Photographs fit the screen; students zoom the page themselves, so there is no enlarge control.
+    assert.equal(await page.getByRole("button", { name: /enlarge/i }).count(), 0);
+    assert.equal(await page.locator(".rp-diagram img").first().evaluate(img => img.decode().then(() => img.naturalWidth > 0 && img.getBoundingClientRect().right <= innerWidth + 1)), true);
     await page.goto(course + "#lesson-a2-mitindex");
     await page.locator("#qf").waitFor();
     await page.getByRole("link",{name:"Learn",exact:true}).click();

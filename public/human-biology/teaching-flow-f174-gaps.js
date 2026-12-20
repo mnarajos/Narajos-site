@@ -158,7 +158,7 @@
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
       "The small intestine is lined with villi, finger-like folds covered in epithelial cells with microvilli. They give a large surface area, a thin barrier and a good blood supply. Glucose and amino acids enter the blood capillaries. Fatty acids and glycerol enter a lacteal, a lymph vessel in each villus. Assimilation is the use of absorbed molecules by cells, for example to build proteins."
-    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary; fatty acids and glycerol enter the lacteal.", "Simplified: microvilli are not shown.")] }),
+    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium, whose outer surface is covered in short microvilli, with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary. Wavy arrows show fatty acids and glycerol passing from the epithelium into the lacteal.", "Simplified: microvilli are drawn far larger than they really are, and the wavy arrows show the route of fatty acids and glycerol.")] }),
     ask("x-lacteal", mc("x-lacteal", "Link", "Into which vessel are the products of fat digestion mostly absorbed?", 3,
       "The lacteal, a lymph vessel in the villus.",
       [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter capillaries; fats enter the lacteal."],

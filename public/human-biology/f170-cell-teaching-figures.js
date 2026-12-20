@@ -19,7 +19,7 @@
     "A chamber has a ruled counting grid and a cover glass above the chamber floor. Grid area multiplied by the known liquid depth gives the sampled volume.",
     "Locate the counted grid area and the chamber depth. Their product gives the volume represented by the count; the cells are schematic.");
   const impedance = figure("cell-counting-impedance", 320,
-    "Particles in conducting liquid pass an aperture between electrodes, producing impedance pulses. The pulse count estimates particle count and pulse height relates to particle volume.",
+    "Cells and other particles in conducting liquid pass an aperture between electrodes, each producing a pulse as the electrical impedance (resistance to the current) rises briefly. The pulse count estimates particle count and pulse height relates to particle volume.",
     "Follow particles through the aperture, then read the illustrative pulses over time. Electrical pulses alone do not show whether a particle is alive.");
   const clumps = figure("cell-counting-clumps", 300,
     "Two separated cells can generate two pulses; a clump of two cells can generate one pulse. An electrical pulse does not establish whether cells are viable.",

@@ -65,7 +65,7 @@ export const gcseLearnTextP1 = {
    ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up."],
    ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
    ["Worked example", "How much energy heats 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/kg °C. ΔE = 2 × 4200 × 10 = 84 000 J."],
-   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity."]
+   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
   ],
   watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
   take: [
@@ -155,7 +155,7 @@ export const gcseLearnTextP1 = {
   idea: "The resultant force is the single force that has the same effect as all the forces acting on an object. It decides how the object moves.",
   parts: [
    ["Adding forces", "If forces act in the same direction, add them. If forces act in opposite directions, subtract the smaller from the larger. The result is the resultant force."],
-   ["Balanced and unbalanced", "If the resultant force is zero, the forces are balanced. If the resultant force is not zero, the forces are unbalanced, and the object's motion changes."],
+   ["Balanced and unbalanced", "If the resultant force is zero, the forces are balanced. If the resultant force is not zero, the forces are unbalanced, and the object's motion changes. The video below shows a Slinky let go from a balcony. At first the bottom of the Slinky stays where it is, because its weight acts down and the pull of the stretched coils above it acts up. These forces are balanced, so the resultant force on the bottom is zero and it does not move. It falls only when the coils above have collapsed down onto it. A hovering drone is another example. Its weight acts down and the upward force from its propellers acts up. While these forces are equal, the drone stays at the same height."],
    ["Worked example", "A car has a driving force of 800 N forward and a resistive force of 300 N backward. The resultant force is 800 − 300 = 500 N forward."],
    ["Work and moving objects", "A resultant force on an object in one direction can make it speed up in that direction. A resultant force in the opposite direction to its motion makes it slow down."]
   ],
@@ -203,7 +203,7 @@ export const gcseLearnTextP1 = {
    ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
    ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of 10 ÷ 25 = 0.4 m."],
    ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],
-   ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension."]
+   ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension. The photographs show the apparatus, with the spring, pointer and rule (A), and a close view of masses hanging from the spring (B)."]
   ],
   watch: "Extension is the change in length, not the total length.",
   take: [

@@ -6,6 +6,22 @@
   const num = (title, intro, prompt, answer, tolerance, unitLabel, hints, correct, retry, model) =>
     T(title, 'number', intro, prompt, answer, { tolerance, unitLabel, hints, correct, retry, model });
 
+  const C = window.ALevelLessonChallenges;
+  // Pedigree symbols: square = male, circle = female, diamond = sex not stated; filled = has cystic fibrosis.
+  const sym = (shape, x, y, filled) => {
+    const f = filled ? '#5d8ab5' : '#fff', st = 'stroke="#333" stroke-width="1.8"';
+    if (shape === 'sq') return `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" fill="${f}" ${st}/>`;
+    if (shape === 'ci') return `<circle cx="${x}" cy="${y}" r="14" fill="${f}" ${st}/>`;
+    return `<path d="M${x} ${y - 17}L${x + 17} ${y}L${x} ${y + 17}L${x - 17} ${y}Z" fill="${f}" ${st}/>`;
+  };
+  const pt = (x, y, text) => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" fill="#000">${text}</text>`;
+  const pl = d => `<path d="${d}" stroke="#333" stroke-width="1.6" fill="none"/>`;
+  const pedigreeFig = C.figure('pedigree-cf-fig', 'Pedigree of one family. Generation I: a healthy man I-1 and a healthy woman I-2. Generation II: their daughter II-1, who has cystic fibrosis, and their son II-2, who is healthy. II-2 and his partner, who has no family history of cystic fibrosis, have a child III-1.', '35 0 300 245',
+    pl('M124 40H176') + pl('M150 40V80M100 80H200M100 80V96M200 80V96') + pl('M214 110H256') + pl('M235 110V178')
+    + sym('sq', 110, 40) + sym('ci', 190, 40) + sym('ci', 100, 110, true) + sym('sq', 200, 110) + sym('ci', 270, 110) + sym('di', 235, 195)
+    + pt(110, 68, 'I-1') + pt(190, 68, 'I-2') + pt(100, 138, 'II-1') + pt(200, 138, 'II-2') + pt(270, 138, 'Partner') + pt(235, 228, 'III-1'),
+    '', '20rem');
+
   const sets = {
     genterms: {
       title: 'Monohybrid crosses: probability challenge',
@@ -64,7 +80,7 @@
     pedigree: {
       title: 'Pedigrees: carrier probability challenge',
       description: 'Work out the chance that a child is affected from a family history.',
-      stem: '<p>Cystic fibrosis is caused by a recessive allele. In one family, I-1 and I-2 are healthy. They have two children: II-1, who has cystic fibrosis, and II-2, who is healthy. II-2 has a child with a partner who has no family history of cystic fibrosis. In the population, 1 in 25 people is a carrier.</p>',
+      stem: '<p>Cystic fibrosis is caused by a recessive allele. The pedigree shows one family; shaded symbols show people who have cystic fibrosis. The partner of II-2 has no family history of cystic fibrosis. In the population, 1 in 25 people is a carrier.</p>' + pedigreeFig,
       tasks: {
         'challenge-parents': T('Step 1: Parents of an affected child', 'choice', null,
           'What are the genotypes of I-1 and I-2?', 'both-Aa', {

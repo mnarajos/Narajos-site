@@ -185,7 +185,11 @@ function explanationVisual(lesson, index) {
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
-    forces: {0: () => ks3CatchupModel("forces"), 1: () => ks3CatchupModel("forces", true)},
+    forces: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("forces"), lessonAnimation("own-slinky-drop"));
+      return figures;
+    }, 1: () => ks3CatchupModel("forces", true)},
     "the-body": {0: () => lessonAnimation("gas-exchange-alveolus"), 1: () => {
       const figures = element("div");
       figures.append(labelledIllustration("the-body", "Follow oxygen from the lungs in the blood to the muscle."), ks3CatchupModel("respiration"));
@@ -193,9 +197,13 @@ function explanationVisual(lesson, index) {
     }},
     "energy-transfers": {1: () => renderVisual({...lesson.visual, reference: true})},
     "acids-and-alkalis": {0: () => renderVisual({...lesson.visual, reference: true})},
-    reproduction: {0: () => ks3CatchupModel("reproduction")},
+    reproduction: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("reproduction"), lessonAnimation("own-bumblebee-on-blossom"));
+      return figures;
+    }},
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
-    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true)},
+    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley")},
     space: {0: () => renderVisual(lesson.visual)},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},

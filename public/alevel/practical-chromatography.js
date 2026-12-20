@@ -98,7 +98,7 @@
       <details>
         <summary>See the thin-layer chromatography setup</summary>
         <figure class="rp-diagram">
-          <img src="/assets/required-practicals/rp7-tlc.svg" width="540" height="300" loading="lazy" alt="A lid covers a chamber. A silica-coated plate touches the shallow solvent at its base. Two sample spots on the pencil baseline stay above the solvent level. An arrow shows solvent moving up the plate.">
+          <img src="/assets/required-practicals/rp7-tlc.svg" width="540" height="300" loading="lazy" alt="A lid covers a chamber. A silica-coated plate touches the shallow solvent at its base. Two sample spots on the pencil baseline stay above the solvent level. A faint wet line has started to rise up the plate but is still below the baseline. An arrow shows solvent moving up the plate.">
           <figcaption>Apparatus schematic. Each extract starts as a spot on the pencil baseline. Keeping the baseline above the solvent prevents the samples washing into the liquid. Mark the solvent front as soon as you remove the plate.</figcaption>
         </figure>
       </details>
