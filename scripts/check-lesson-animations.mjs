@@ -15,6 +15,8 @@ const pages = [
   ["KS3 Forces (own clip)", "/ks3/lesson/?topic=forces&guided=1", ["own-slinky-drop"]],
   ["KS3 Reproduction (own clip)", "/ks3/lesson/?topic=reproduction&guided=1", ["own-bumblebee-on-blossom"]],
   ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley", "own-crowd-shadows-stage-lights", "own-fish-tank-surface-reflection"]],
+  ["GCSE Chemistry recycling (own clip)", "/science-catch-up/lesson/?generic=1&topic=c10-recycle", ["own-paper-recycling-bin"]],
+  ["GCSE Physics stopping distance (own clip)", "/science-catch-up/lesson/?generic=1&topic=p5-stopping", ["own-snowy-road-at-dusk"]],
   ["GCSE Energy transfers falling and rising (own clips)", "/science-catch-up/lesson/?generic=1&topic=p1-kegpe", ["own-zip-wire-ride", "own-rope-lift-and-swing-by-net"]],
   ["GCSE Uses of electromagnetic waves (own clip)", "/science-catch-up/lesson/?generic=1&topic=p6-uses", ["own-uv-torch-fluorescence-in-tub"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],

@@ -11,6 +11,8 @@ export const gcseLearnPhotos = {
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
+  "c10-recycle": {after: 1, animation: "own-paper-recycling-bin"},
+  "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
   "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",

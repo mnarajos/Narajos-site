@@ -326,7 +326,7 @@ export const gcseLearnTextP1 = {
    ["Two parts", "Stopping distance = thinking distance + braking distance. The thinking distance is how far the car travels while the driver reacts. The braking distance is how far it travels while the brakes slow it down."],
    ["Thinking distance", "Thinking distance depends on the speed and on the reaction time. A typical reaction time is 0.2 to 0.9 seconds. It is longer if the driver is tired, has taken drugs or alcohol, or is distracted."],
    ["Measuring reaction time", "You can measure reaction time with the ruler drop test. A person catches a ruler dropped by someone else. The shorter the distance the ruler falls, the faster the reaction time."],
-   ["Speed", "At a higher speed, a car travels further in the same reaction time, so the thinking distance is greater."]
+   ["Speed", "At a higher speed, a car travels further in the same reaction time, so the thinking distance is greater. Snow and ice also make stopping harder, because there is less friction between the tyres and the road. The video shows snow settling on a road at dusk."]
   ],
   watch: "Reaction time changes the thinking distance, not the braking distance.",
   take: [

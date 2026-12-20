@@ -73,6 +73,20 @@
       caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
       description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
     },
+    "own-snowy-road-at-dusk": {
+      own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
+      width: 720, height: 1280,
+      title: "Snow falling on a road at dusk",
+      caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
+      description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
+    },
+    "own-paper-recycling-bin": {
+      own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
+      width: 720, height: 1280,
+      title: "A paper recycling bin",
+      caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
+      description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
+    },
     "own-zip-wire-ride": {
       own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
       width: 720, height: 1280,

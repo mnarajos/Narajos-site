@@ -12,7 +12,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 - **Posters.** Each clip has a poster frame, `own-<name>-poster.webp`, taken 30 percent of the way through the clip (the fish tank reflection clip uses a frame 1.4 s in, where the reflection shows).
 - **Size.** About 70 MB in total (with posters).
 
-## Files (48)
+## Files (50)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -64,8 +64,12 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-zip-wire-ride.mp4` | 720 x 1280 | 16.5 s | a person in a harness rides a zip wire from a forest platform, speeds up, then slows near the end of the wire (trimmed to the ride) |
 | `own-crowd-shadows-stage-lights.mp4` | 960 x 540 | 8.0 s | a large crowd on a lit floor in a dim hall, each person casting a long dark shadow; only backs and heads are visible |
 | `own-fish-tank-surface-reflection.mp4` | 720 x 1280 | 2.2 s | a tall planted fish tank with small orange fish; the underside of the water surface at the top shows an upside-down reflection of the laboratory (total internal reflection) |
+| `own-snowy-road-at-dusk.mp4` | 720 x 1280 | 6.1 s | snow falling at dusk on a curving residential road; snow settled on the pavement and a parked car, road surface dark and wet (no people) |
+| `own-paper-recycling-bin.mp4` | 720 x 1280 | 7.1 s | a grey bin with a blue lid and a label saying recycle paper here, sheets of paper in the slot, beside a desk (no people) |
 
 ## Clips placed on lessons
+
+Also placed 20 December 2026: paper recycling bin (GCSE Chemistry recycling) and snow falling on a road at dusk (GCSE Physics stopping distance).
 
 Added 20 December 2026, credit "Author's own video": zip wire ride and rope lift by a net (GCSE Physics energy transfers between gravitational potential and kinetic stores), UV torch fluorescence (GCSE Physics uses of ultraviolet), crowd shadows and fish tank surface reflection (KS3 light and sound). The people in the zip wire and rope clips are the site owner and a friend, who agreed to appear; they are not blurred. Snibston Discovery Park (a local heritage site, a former colliery museum) may be named in a caption: Dr Narajos asked for this on 20 December 2026 for his colliery clip, which is not banked yet. Other museums, buildings, homes and gardens still get no place.
 
