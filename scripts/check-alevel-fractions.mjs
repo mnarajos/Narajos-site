@@ -14,6 +14,7 @@ for (const dir of readdirSync(root, { withFileTypes: true })) {
   const html = readFileSync(file, 'utf8');
   const blocks = [...html.matchAll(/<div class="(?:model-points|model-answer)"[\s\S]*?<\/div>/g)].map((m) => m[0]);
   for (const block of blocks) {
+    if (block.startsWith('<div class="model-points"') && / \/ /.test(block.replace(/<[^>]+>/g, ''))) problems.push(`${dir.name}: " / " used for alternatives in a marking point; write "or"`);
     if (block.includes('÷')) problems.push(`${dir.name}: "÷" used in a marking point or model answer; use the stacked fraction`);
     for (const m of block.matchAll(/<li>([^<]*\d\/\d[^<]*)<\/li>/g)) problems.push(`${dir.name}: bare number/number in a point: ${m[1]}`);
     for (const m of block.matchAll(/<span class="frac"([^>]*)>/g)) {
