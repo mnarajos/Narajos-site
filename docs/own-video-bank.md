@@ -69,6 +69,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-fish-tank-surface-reflection.mp4` | 720 x 1280 | 2.2 s | a tall planted fish tank with small orange fish; the underside of the water surface at the top shows an upside-down reflection of the laboratory (total internal reflection) |
 | `own-snowy-road-at-dusk.mp4` | 720 x 1280 | 6.1 s | snow falling at dusk on a curving residential road; snow settled on the pavement and a parked car, road surface dark and wet (no people) |
 | `own-paper-recycling-bin.mp4` | 720 x 1280 | 7.1 s | a grey bin with a blue lid and a label saying recycle paper here, sheets of paper in the slot, beside a desk (no people) |
+| `own-pen-torch-light-on-wall.mp4` | 720 x 1280 | 12.3 s | a small pen torch held against a white wall, switched on and off; a cone of light spreads across the wall and a shadow of the hand and torch falls below. Possible use: light travels in straight lines, source and beam (KS3 light; GCSE Physics waves and light); also a light source versus an illuminated object. Fingers at the left edge only; no faces; audio removed. Home, no place. Credit when placed: "Author's own video". NOT PLACED. |
 
 ## Clips placed on lessons
 
