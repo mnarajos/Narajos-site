@@ -56,8 +56,12 @@ export const gcseLearnPhotos = {
     note: "The balance reads to two decimal places, 6.70 g here, so it can detect small changes in mass. Weigh each piece before and after it has been in the solution."},
   "b4-glucose": {after: 2, id: "leaf-starch-iodine", title: "A leaf tested for starch",
     note: "The green colour has been removed so that the iodine colour shows. Blue-black areas contain starch. The yellow-brown areas contain little or no starch."},
-  "b6-repro": {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
-    note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
+  "b6-repro": [
+    {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
+    note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
+    note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."}
+  ],
   "b6-classify": {after: 0, id: "echinoderms-and-cnidarian", title: "Same phylum or different?",
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
   "b7-factors": [
@@ -114,8 +118,12 @@ export const gcseLearnPhotos = {
     note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
   "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
-  "b6-variation": {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
-    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
+  "b6-variation": [
+    {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
+    note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
+    {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
+    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."}
+  ],
   "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
     note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
