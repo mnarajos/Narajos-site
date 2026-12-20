@@ -140,7 +140,8 @@
     {type: "ask", id: "red-pair", q: recallRed},
     {type: "input", heading: "Recognise a white blood cell", paragraphs: [
       "White blood cells have nuclei. A nuclear outline can help you recognise a cell."
-    ], figures: () => (lesson.explainDiagrams?.[1] || []).filter(d => /white-cell-nuclei/.test(d.src))},
+    ], figures: () => (lesson.explainDiagrams?.[1] || []).filter(d => /white-cell-nuclei/.test(d.src)),
+    photoGrid: true, photoNote: "Now compare the drawing with real stained blood films. Each photograph is at a different magnification, so do not compare cell sizes.", photos: () => lesson.whiteCellPhotos || []},
     {type: "ask", id: "q4-0", q: recallWhite},
     {type: "input", heading: "Link the feature to the job", paragraphs: [
       "To explain a white cell's function, look for the equipment it uses to recognise, engulf or release material."

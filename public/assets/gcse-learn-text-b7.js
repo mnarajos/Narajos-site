@@ -5,7 +5,7 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Key words", "A habitat is the place where an organism lives. A population is all the organisms of one species in a habitat. A community is all the populations of different species living in the same habitat. An ecosystem is the community together with the non-living parts of the environment."],
    ["Competition", "Organisms compete for the things they need. Plants compete for light, space, water and mineral ions from the soil. Animals compete for food, mates and territory. Organisms of different species compete, and so do organisms of the same species."],
-   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected."]
+   ["Interdependence", "Species depend on each other for food, shelter, pollination and seed dispersal. In a stable community, the species and the environmental factors are in balance, so the population sizes stay fairly constant. If one species is removed, other species in the community are affected. The first photo below shows a plant that depends on animals to spread its seeds. The video shows a bumblebee on blossom. Insects that visit flowers carry pollen from one flower to another, so plants depend on them for pollination."]
   ],
   watch: "A population is one species. A community is all the species in the habitat.",
   take: [
@@ -17,7 +17,7 @@ export const gcseLearnTextB7 = {
  "b7-factors": {
   idea: "Living things are affected by abiotic (non-living) factors and by biotic (living) factors.",
   parts: [
-   ["Abiotic factors", "Abiotic factors are non-living. They include light intensity, temperature, moisture level, soil pH and mineral content, wind intensity and direction, carbon dioxide level for plants, and oxygen level for aquatic animals."],
+   ["Abiotic factors", "Abiotic factors are non-living. They include light intensity, temperature, moisture level, soil pH and mineral content, wind intensity and direction, carbon dioxide level for plants, and oxygen level for aquatic animals. The photo below shows how light intensity at ground level can affect where plants grow."],
    ["Biotic factors", "Biotic factors come from other living things. They include the availability of food, new predators arriving and new pathogens. They also include one species outcompeting another, so that the numbers of the other species fall too low to breed."],
    ["Using the idea", "A change in an abiotic factor, such as a long dry period, can change the size of a population. A change in a biotic factor, such as a new predator, can do the same. Both can affect the distribution of organisms in a habitat."]
   ],
@@ -31,7 +31,7 @@ export const gcseLearnTextB7 = {
  "b7-adapt": {
   idea: "An adaptation is a feature that helps an organism to survive in its habitat. Adaptations can be structural, behavioural or functional.",
   parts: [
-   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water."],
+   ["Three types", "Structural adaptations are features of the body, such as the thick fur and white colour of a polar bear. Behavioural adaptations are ways that organisms act, such as birds migrating to a warmer place or animals resting in the shade to avoid overheating. Functional adaptations are to do with processes inside the body, such as a desert animal making very concentrated urine to save water. The first photo below shows structural adaptations in the feet of two water birds. The second photo shows sheep resting in the shade, which is a behavioural adaptation."],
    ["Extremophiles", "Some organisms live in extreme conditions, such as high temperature, high pressure or high salt concentration. They are called extremophiles. They survive because they have adaptations to the conditions."],
    ["Why adaptations matter", "Organisms with adaptations that suit their habitat are more likely to survive and reproduce. Over many generations, the species becomes better adapted."]
   ],
@@ -45,7 +45,7 @@ export const gcseLearnTextB7 = {
  "b7-chains": {
   idea: "In a food chain, energy and biomass pass from producers to consumers, and the populations in the chain depend on each other.",
   parts: [
-   ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers."],
+   ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers. The photo below shows sea lettuce, a green seaweed on the shore. It is a producer, because it makes glucose by photosynthesis."],
    ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall together, because the number of prey affects the number of predators that can be fed."],
    ["Starting to sample", "To find out how many organisms live in a habitat, scientists sample the habitat. A quadrat is a square frame, often 0.5 m or 1 m wide. Place it on the ground at random and count the organisms inside. Repeat many times to get a good estimate."]
   ],
@@ -75,7 +75,7 @@ export const gcseLearnTextB7 = {
   idea: "Materials such as carbon and water are recycled between living things and the environment.",
   parts: [
    ["The carbon cycle", "Plants and algae take carbon dioxide from the air in photosynthesis, and the carbon is built into glucose, starch and other compounds. Animals get carbon compounds by eating plants and other animals. Plants, animals and microorganisms release carbon dioxide back into the air in respiration. Burning fossil fuels and wood also releases carbon dioxide."],
-   ["Decay", "When organisms die, microorganisms (decomposers) break down their bodies. This releases carbon dioxide and returns mineral ions to the soil, where plants take them up again."],
+   ["Decay", "When organisms die, microorganisms (decomposers) break down their bodies. This releases carbon dioxide and returns mineral ions to the soil, where plants take them up again. The photo below shows fungi growing in tiers from the base of a tree trunk. Many fungi are decomposers."],
    ["The water cycle", "Energy from the Sun makes water evaporate from the sea, lakes and land. The water vapour rises, cools and condenses to form clouds. Water falls as precipitation (rain, hail or snow) onto land and sea. The water cycle provides fresh water for plants and animals on land before it drains into the sea."]
   ],
   watch: "Respiration releases carbon dioxide, and photosynthesis takes it in. Plants do both.",
@@ -88,7 +88,7 @@ export const gcseLearnTextB7 = {
  "b7-biodiv": {
   idea: "Biodiversity is the variety of species on Earth or in an ecosystem. Human activities, including waste, can reduce it.",
   parts: [
-   ["Why it matters", "A high biodiversity makes an ecosystem more stable, because the species depend on each other for food and shelter. A high biodiversity also keeps the resources we use, such as food and medicines."],
+   ["Why it matters", "Species depend on each other for food, shelter and keeping the physical environment stable. A high biodiversity makes an ecosystem more stable. Its food webs are more complex, so losing one species has a less harmful effect on the others. This reduces how much any one species depends on another. A high biodiversity also keeps the resources we use, such as food and medicines. The photo below shows a meadow with many different grasses and flowers growing next to new houses. A habitat like this gives food and shelter to many species."],
    ["Waste", "The human population is growing, and people are using more resources and making more waste. If waste is not handled properly, it causes pollution. Water is polluted by sewage, fertiliser and toxic chemicals. Air is polluted by smoke and acidic gases from burning fuels. Land is polluted by landfill and toxic chemicals."],
    ["The effect", "Pollution kills plants and animals, so it can reduce biodiversity. It can also spread, for example when fertiliser or toxic chemicals are washed into rivers."]
   ],
@@ -130,7 +130,7 @@ export const gcseLearnTextB7 = {
  "b7-maintain": {
   idea: "People can take action to reduce the loss of biodiversity, but there are costs and conflicts to weigh up.",
   parts: [
-   ["What can be done", "Breeding programmes help endangered species. Rare habitats are protected and regenerated. Farmers can reintroduce hedgerows and field margins where only one crop is grown, which gives more habitats. Some governments reduce deforestation and carbon dioxide emissions. People can recycle resources instead of dumping waste in landfill."],
+   ["What can be done", "Breeding programmes help endangered species. Rare habitats are protected and regenerated. Farmers can reintroduce hedgerows and field margins where only one crop is grown, which gives more habitats. Some governments reduce deforestation and carbon dioxide emissions. People can recycle resources instead of dumping waste in landfill. The photo below shows cattle in a field, with hedgerows and lines of trees between the fields beyond."],
    ["Weighing up", "These actions cost money and may reduce the land or income that people have. People may disagree, because their needs differ from the needs of wildlife. Decisions have to balance the benefits to people and to biodiversity."],
    ["Why it is worth it", "Protecting biodiversity keeps ecosystems stable, and it protects the resources that people use."]
   ],

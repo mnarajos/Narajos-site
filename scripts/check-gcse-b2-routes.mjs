@@ -108,7 +108,7 @@ try {
  // Finish a real gas-exchange lesson from GCSE and follow its specific destination.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
  await page.goto(base+'/science-catch-up/lesson/?topic=gas-exchange&from=gcse&revise=lungs');
- await completeInlineLesson(page,['Across the barrier at an air sac','More oxygen can cross in the same time.','Oxygen diffuses across it more slowly.']);
+ await completeInlineLesson(page,['From the air in the alveolus into the blood','There is more surface area for gases to cross at the same time.','They make the diffusion distance short.','It carries oxygen away, so a concentration difference is maintained.','Oxygen diffuses across it more slowly.']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Oxygen and the alveoli'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
  // Incomplete matches must not be presented as if they were relevant teaching.
  await loadQuestion('enzymes2','The graph shows the effect of pH on enzyme X. What is its optimum pH?');
@@ -126,9 +126,7 @@ try {
  const before=await page.locator('#fb').innerText();const prompt=await page.locator('#qf legend').innerText();
  await page.getByRole('button',{name:'Reteach: Oxygen diffusion and exchange surfaces'}).press('Enter');
  const frame=page.frameLocator('#gcse-learn-dialog iframe');
- await frame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
- await frame.getByRole('link',{name:'How blood carries oxygen to the muscles'}).press('Enter');
- await page.getByRole('heading',{name:/Learn: The body/i}).waitFor();
+ await frame.getByRole('heading',{name:'Gas exchange',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await chosen.isChecked(),'Prerequisite visit preserves selected response');

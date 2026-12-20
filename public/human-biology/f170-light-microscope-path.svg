@@ -10,15 +10,15 @@
 <rect x="55" y="125" width="170" height="40" rx="8" fill="#e7eef5" stroke="#456678" stroke-width="2"/>
 <text x="140" y="150" font-size="16">Objective lens</text>
 <rect x="55" y="218" width="170" height="32" rx="5" fill="#ffffff" stroke="#456678" stroke-width="2"/>
-<text x="140" y="240" font-size="15">Specimen on slide</text>
+<text x="140" y="240" font-size="16">Specimen on slide</text>
 <path d="M45 250h70v16H45z M165 250h70v16h-70z" fill="#cbded9" stroke="#397d75" stroke-width="2"/>
-<text x="78" y="286" font-size="15">Stage</text>
+<text x="78" y="286" font-size="16">Stage</text>
 <rect x="55" y="308" width="170" height="36" rx="8" fill="#f5e8cd" stroke="#8a6a35" stroke-width="2"/>
 <text x="140" y="332" font-size="16">Light source</text>
 <g fill="none" stroke="#285f68" stroke-width="2" marker-end="url(#arrow)">
 <path d="M140 304v-31"/><path d="M140 214v-42"/><path d="M140 121V91"/>
 </g>
-<text x="140" y="370" font-size="14">Focus changes the distance</text>
-<text x="140" y="390" font-size="14">between slide and objective.</text>
-<text x="140" y="414" font-size="13">Pathway model; not to scale.</text>
+<text x="140" y="370" font-size="16">Focus changes the distance</text>
+<text x="140" y="390" font-size="16">between slide and objective.</text>
+<text x="140" y="414" font-size="16">Pathway model; not to scale.</text>
 </g></svg>

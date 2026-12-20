@@ -40,7 +40,10 @@
     const parts = [];
     (item.paragraphs || []).forEach(text => window.KeystoneSplitParagraph(text).forEach(part => parts.push('<p>' + esc(part) + '</p>')));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
-    (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
+    const itemPhotos = (typeof item.photos === "function" ? item.photos() : item.photos || []).map(photo => T().renderPhoto(photo));
+    // `photoGrid: true` sets a short run of single-cell photographs side by side.
+    if (itemPhotos.length && item.photoNote) parts.push('<p>' + esc(item.photoNote) + '</p>');
+    if (itemPhotos.length) parts.push(item.photoGrid ? '<div class="hb-photo-grid">' + itemPhotos.join("") + '</div>' : itemPhotos.join(""));
     (item.explain || []).forEach(index => {
       window.KeystoneSplitParagraph(lesson.explain[index]).forEach(part => parts.push('<p>' + esc(part) + '</p>'));
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));

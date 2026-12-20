@@ -312,27 +312,12 @@ export async function checkDrawingObservations(browser,base,axeSource) {
     const worked=page.locator(".al-drawing-worked");
     const model=worked.locator(".al-worked-model");
     assert(!await model.isVisible());
-    const observation=worked.getByRole("button",{name:"Enlarge observation",exact:true});
-    await observation.tap();
-    const observed=page.getByRole("dialog");
-    await observed.getByRole("region").waitFor();
-    assert.equal(await observed.getByRole("button",{name:"Worked drawing",exact:true}).count(),0);
-    await audit("dialog[open]");
-    await page.keyboard.press("Escape");
-    assert(await observation.evaluate(el=>document.activeElement===el));
+    // Drawings and observations fit the screen; students zoom the page themselves, so no enlarge control exists.
+    assert.equal(await worked.getByRole("button",{name:/enlarge/i}).count(),0);
     await worked.getByRole("button",{name:"Show the worked drawing",exact:true}).press("Enter");
     assert(await model.isVisible());
-    const workedEnlarge=worked.getByRole("button",{name:"Enlarge worked drawing",exact:true});
-    await workedEnlarge.press("Enter");
-    const enlargedModel=page.getByRole("dialog",{name:"Worked drawing",exact:true});
-    await enlargedModel.getByRole("region").waitFor();
-    await enlargedModel.getByRole("button",{name:"Observation",exact:true}).tap();
-    const enlargedObservation=page.getByRole("dialog",{name:"Observation",exact:true});
-    assert(await enlargedObservation.locator(".al-drawing-zoom > svg[role=img]").isVisible());
-    await enlargedObservation.getByRole("button",{name:"Worked drawing",exact:true}).press("Enter");
-    assert.equal(await enlargedModel.getByRole("button",{name:"Worked drawing",exact:true}).getAttribute("aria-pressed"),"true");
-    await page.keyboard.press("Escape");
-    assert(await workedEnlarge.evaluate(el=>document.activeElement===el));
+    assert.equal(await worked.getByRole("button",{name:/enlarge/i}).count(),0);
+    assert(await worked.locator("svg:visible").evaluateAll(list=>list.every(svg=>svg.getBoundingClientRect().right<=innerWidth+1)),"worked drawings fit the screen width");
     await audit(".al-drawing-worked");
 
     const oldSet={round:2,index:1,ids:["epidermis.bar","privet.outline"],attempts:1,verdict:0};
@@ -463,32 +448,8 @@ export async function checkDrawingObservations(browser,base,axeSource) {
       await page.setViewportSize({width,height});
       await page.evaluate(size=>document.documentElement.style.fontSize=size,width===320||height===320?"200%":"150%");
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-      const enlarge=comparison.getByRole("button",{name:"Enlarge candidate drawing"});
-      if(width===320)await enlarge.tap();
-      else await enlarge.press("Enter");
-      const dialog=page.getByRole("dialog",{name:"Candidate drawing"});
-      assert(await dialog.isVisible());
-      assert(await dialog.evaluate(el=>el.getBoundingClientRect().width<=innerWidth+2 && el.getBoundingClientRect().height<=innerHeight));
-      const region=dialog.getByRole("region");
-      assert(await region.evaluate(el=>el.clientHeight>=80),"room to inspect the enlarged field at "+width+"×"+height);
-      await region.focus();
-      await page.keyboard.press("ArrowRight");
-      if(width<=390)assert(await region.evaluate(el=>el.scrollWidth>el.clientWidth),"expanded field can be panned at "+width);
-      await dialog.getByRole("button",{name:"Reference observation",exact:true}).press("Enter");
-      const reference=page.getByRole("dialog",{name:"Reference observation",exact:true});
-      assert(await reference.locator(".al-drawing-zoom > svg[role=img]").isVisible());
-      if(width===320||width===390) await reference.evaluate((inspector,opener)=>{
-        window.drawingFocusRestoredAtDismiss=false;
-        const eventTarget=innerWidth===320 ? inspector.querySelector('[aria-label="Close enlarged image"]') : inspector;
-        eventTarget.addEventListener(innerWidth===320 ? "click" : "cancel",()=>{
-          window.drawingFocusRestoredAtDismiss=document.activeElement===opener && !inspector.open;
-        },{once:true});
-      },await enlarge.elementHandle());
-      if(width===320)await reference.getByRole("button",{name:"Close enlarged image",exact:true}).tap();
-      else await page.keyboard.press("Escape");
-      if(width===320||width===390) assert(await page.evaluate(()=>window.drawingFocusRestoredAtDismiss),"Focus returns to the opener when the inspector closes at "+width+"px");
-      await reference.waitFor({state:"hidden"});
-      await page.waitForFunction(el=>el===document.activeElement,await enlarge.elementHandle(),{timeout:3000});
+      assert.equal(await comparison.getByRole("button",{name:/enlarge/i}).count(),0,"no enlarge control at "+width);
+      assert(await comparison.locator("svg:visible").evaluateAll(list=>list.every(svg=>svg.getBoundingClientRect().right<=innerWidth+1)),"candidate drawing fits the screen at "+width);
     }
     await page.getByText("Read the visual evidence",{exact:true}).click();
     await audit(".al-drawing");

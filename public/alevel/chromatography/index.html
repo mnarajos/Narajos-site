@@ -10,7 +10,7 @@
 <meta property="og:title" content="Chromatography of leaf pigments – Narajos Keystone"><meta property="og:description" content="Explore chromatography of leaf pigments with guided practical questions."><meta property="og:url" content="https://narajos.com/alevel/chromatography/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chromatography of leaf pigments – Narajos Keystone"><meta name="twitter:description" content="Explore chromatography of leaf pigments with guided practical questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -29,7 +29,6 @@ a{color:var(--acc)}
 [tabindex="-1"]:focus{outline:none}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden],.simple-hidden{display:none!important}.skip{position:absolute;left:-9999px;top:.5rem;background:var(--card);color:var(--ink);padding:.6rem;z-index:20}.skip:focus{left:1rem}.scroll{max-width:100%;overflow-x:auto}.fig{min-width:0}
-.diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:55vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}.zoom-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 header.top{background:var(--card);border-bottom:1px solid var(--line)}
 .top-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
 .brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
@@ -295,7 +294,6 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   </details>
 </main>
 <footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a></nav></div></footer>
-<dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><h2 id="zoom-title">Enlarged diagram</h2><p>Scroll sideways if needed. The diagram updates as the experiment runs.</p><div class="zoom-scroll" id="zoom-content"></div><div class="zoom-actions" id="zoom-actions" aria-label="Experiment controls"></div><button type="button" class="btn" id="zoom-close">Close diagram</button></dialog>
 
 <script>
 {
@@ -315,15 +313,7 @@ function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.flo
 function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
  const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
-let zoomSource=null,zoomResults=false,zoomLive=false;
-const zoomControls=["cstart","cpause","cremove","cmark","cdraw","cskipfront","cskipspots","cnew"];
-function syncZoom(){const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)return;
- if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");if(!zoomSource||!zoomSource.isConnected)return;
- const copy=zoomSource.cloneNode(true),ids=new Map();for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
- for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));if(value!==attr.value)el.setAttribute(attr.name,value);}
- $("#zoom-content").replaceChildren(copy);for(const b of $$("#zoom-actions button")){const original=$("#"+b.dataset.control);b.disabled=original.disabled;b.hidden=original.hidden;b.textContent=original.textContent;}}
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.textContent="Enlarge diagram";b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");zoomLive=!!svg.closest("#p-chr");const actions=$("#zoom-actions");actions.replaceChildren();actions.hidden=!zoomLive;if(zoomLive)for(const id of zoomControls){const control=document.createElement("button");control.type="button";control.className="btn small";control.dataset.control=id;control.onclick=()=>$("#"+id).click();actions.append(control);}const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
-$("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());$("#zoom-dialog").addEventListener("close",()=>{zoomSource=null;zoomResults=false;zoomLive=false;});
+const runControls=["cstart","cpause","cremove","cmark","cdraw","cskipfront","cskipspots","cnew"];
 const r2=v=>Math.round(v*100)/100;
 function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
 function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
@@ -438,10 +428,10 @@ function cText(){const F=curF();$("#current-run").textContent=cr.id?"Run "+cr.id
   cr.status==="done"?(!cr.frontMarked?cr.whyF:!cr.spotsDrawn?"No spots were recorded; no Rf can be calculated.":"Done. Measure the chromatogram below."):"";}
 function cUpdate(){const st=cr.status;
  if(!legacyOpen()){
-  for(const id of zoomControls)$("#"+id).hidden=true;
+  for(const id of runControls)$("#"+id).hidden=true;
   const id=st==="ready"||st==="paused"?"cstart":st==="running"?"cremove":st==="removed"?"cmark":st==="done"?"cnew":null;
   if(id)$("#"+id).hidden=st==="done"&&!J.correct&&!!cRuns.at(-1)?.front&&cRuns.at(-1).spots.some(o=>o.visible&&!o.overlap);
- }else for(const id of zoomControls)$("#"+id).hidden=false;
+ }else for(const id of runControls)$("#"+id).hidden=false;
  $("#measfig").hidden=!legacyOpen()&&st!=="done";
  $("#apparatus-fig").hidden=!legacyOpen()&&st==="done";
  $("#method-choice").disabled=!["ready","done"].includes(st);
@@ -499,7 +489,7 @@ function renderResults(){if(!cr)return;const R=cRuns;
  const strips=R.slice(-4).map(r=>`<figure class="mstrip">${miniStrip(r.s,Object.fromEntries(r.spots.map(o=>[o.p,o.d/Math.max(1,r.Ftrue)])),r.front,{Fhidden:r.Ftrue,spots:r.spots,aria:"Chromatogram for run "+r.id+(r.front==null?", solvent front not recorded":"")+(r.spots.some(o=>o.visible)?"":", no spots recorded")})}<figcaption>Run ${r.id}: ${esc(cshort(r.s))}</figcaption></figure>`).join("");
  const rows=R.map(r=>{const vis=r.spots.filter(o=>o.visible&&!o.overlap);return`<tr><td class="n">${r.id}</td><td>${esc(cshort(r.s))}</td><td class="n">${r.front??"not marked"}</td><td>${vis.length?vis.map(o=>`${PIG[o.p].col} spot: ${o.d} mm${rfShown&&r.front?` (Rf ${(o.d/r.front).toFixed(2)})`:""}`).join("<br>"):r.spots.some(o=>o.visible)?"no individually resolved spots":"no spots recorded"}${r.overlap?"<br><em>Overlapping spots cannot be measured separately.</em>":""}</td></tr>`;}).join("");
  $("#results").innerHTML=`<div class="res"><div class="fig"><div class="strips">${strips||'<p class="spec">Chromatograms you make appear here, side by side.</p>'}</div><p class="spec">Simulated. Up to four most recent runs.</p></div>
- <div class="fig"><div class="scroll" role="region" aria-label="Chromatography results" tabindex="0"><table><caption>Simulated results: distances from the starting line to the centre of each spot, and to the solvent front.${rfShown?"":" Rf values appear here after the Rf task."}</caption><thead><tr><th scope="col">Run</th><th scope="col" style="white-space:nowrap">Set-up</th><th scope="col">Front (mm)</th><th scope="col">Spots</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No chromatograms yet.</td></tr>'}</tbody></table></div></div></div>`;installZoom();}
+ <div class="fig"><div class="scroll" role="region" aria-label="Chromatography results" tabindex="0"><table><caption>Simulated results: distances from the starting line to the centre of each spot, and to the solvent front.${rfShown?"":" Rf values appear here after the Rf task."}</caption><thead><tr><th scope="col">Run</th><th scope="col" style="white-space:nowrap">Set-up</th><th scope="col">Front (mm)</th><th scope="col">Spots</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No chromatograms yet.</td></tr>'}</tbody></table></div></div></div>`;}
 
 /* ================= Close-up: partition between moving solvent and paper fibres =================
  A dissolved molecule moves up with the solvent. When it touches a fibre it may stick (chance p),
@@ -692,7 +682,7 @@ function renderTasks(scroll){if(!cr)return;{const gl=guidesLocked();$("#cguide")
  const raw=act&&act.panel?act.panel:null,tp=raw&&raw!=="close"?raw:null,want=act?(raw==="close"?"close":tp?"task":sec.model):sec.model;
  const shownKey=act?act.id+":"+(ST.vr[act.id]||0):null;
  if(shownKey!==taskShown){taskShown=shownKey;showTaskPanel(tp);setPanel(want);}else renderTabs();
- drawMeas();renderNav();installZoom();save();if(scroll){$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});$("#tasks").focus({preventScroll:true});}}
+ drawMeas();renderNav();save();if(scroll){$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});$("#tasks").focus({preventScroll:true});}}
 
 function resolveCheck(t,correct,usedSupport){if(correct){ST.res[t.id]=usedSupport||ST.hint[t.id]?"sup":"ind";}}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -978,7 +968,7 @@ function renderJourney(){if(!cr)return;const el=$("#journey"),st=cr.status;if(le
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
- if(panel==="close"){zStep(dt*(RM.matches?.5:1));zDraw();}syncZoom();requestAnimationFrame(frame);}
+ if(panel==="close"){zStep(dt*(RM.matches?.5:1));zDraw();}requestAnimationFrame(frame);}
 rfShown=!!ST.adv.l6;cSync();zSync();zReset();cNew();
 if(saved&&saved.version===2){
  if(saved.CS)CS=saved.CS;if(saved.speed)speed=saved.speed;if(Array.isArray(saved.zLane))zLane=saved.zLane;guides=!!saved.guides;rfShown=!!saved.rfShown;

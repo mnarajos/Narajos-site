@@ -85,7 +85,7 @@ try {
  // originating Efficiency destination rather than a generic topic link.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.energy-transfer'));
  await page.goto(base+'/science-catch-up/lesson/?topic=energy-transfer&from=gcse&revise=efficiency');
- await completeInlineLesson(page,['A, because its power is higher.','40%','35%, because 70 ÷ 200 = 0.35']);
+ await completeInlineLesson(page,['A, because its power is higher.','It runs for longer, enough to make up for its lower power.','35%, because 70 ÷ 200 = 0.35','0.4, or 40%']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Efficiency',exact:true}).getAttribute('href'),'/gcse/#lesson-p1-efficiency');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);await context.close();
 }finally{await browser?.close();server.close();}

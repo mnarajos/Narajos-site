@@ -522,7 +522,7 @@ var additions=[
     "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
     "options": [
       "To recognise changes in control and inform care decisions",
-      "To check that the readings are the same at every appointment",
+      "To check that the readings are the same at each appointment",
       "To show that the asthma has been cured",
       "To avoid asking about symptoms and triggers"
     ],
@@ -736,25 +736,25 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
-    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
+    "hintCue": "Which of these cell types has cilia on its surface?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
-    "stem": "Which cell made the layer above the cells with cilia?",
-    "model": "Goblet cell",
-    "explain": "Goblet cells secrete mucus, which forms the layer facing the airway.",
-    "misconception": "Cilia move the layer. They do not secrete it.",
+    "stem": "The mucus in this airway traps dust and pathogens. The cells below it move the mucus in the direction of the arrow, towards the throat.\n\nWhich type of cell lines this airway?",
+    "model": "Ciliated epithelial cell",
+    "explain": "Ciliated epithelial cells line the airway. Their cilia beat to move the mucus, with the trapped dust and pathogens, towards the throat.",
+    "misconception": "A lining cell that moves mucus has cilia. Flat and cube-shaped cells do not.",
     "level": "apply",
     "samAligned": false,
     "type": "diagram",
     "options": [
-      "Goblet cell",
+      "Ciliated epithelial cell",
       "Squamous epithelial cell",
-      "Red blood cell",
-      "Fibroblast"
+      "Cuboidal epithelial cell",
+      "Smooth muscle cell"
     ],
     "correct": 0,
-    "figure": "practice-airway"
+    "figure": "practice-airway-labelled"
   },
   {
     "id": "visual-f170-airway-alveolus",
@@ -838,7 +838,7 @@ additions.push(...[
     "figure": "practice-breath-in"
   },
   {
-    "id": "visual-f170-quiet-expiration",
+    "id": "visual-f170-quiet-expiration","figure":"practice-breath-out",
     "hintCue": "Consider the state of the breathing muscles and how a change in chest volume affects pressure.",
     "unit": "f170",
     "area": 2,
@@ -1265,7 +1265,7 @@ additions.push({
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
  stem:"Two small samples contain round intact cells and irregular fragments of similar volume. The aim is to estimate the concentration of the intact cells only. What approach provides the most useful evidence?",
- options:["Take a Coulter count and treat every pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in any area of an ordinary slide and report the total as cells per mL."],
+ options:["Take a Coulter count and treat each pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in one area of an ordinary slide and report the total as cells per mL."],
  correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
  optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
@@ -1273,7 +1273,7 @@ additions.push({
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
- id:"f171-hiatus-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
+ id:"f171-hiatus-mechanism-transfer",figure:"practice-hiatus",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
  stem:"A fictional image shows the stomach junction above the diaphragm. After a meal, stomach contents are detected in the lower oesophagus and the person reports a sour taste. Which mechanism best connects the findings?",
  options:["The shifted junction increases acid secretion, which explains the findings even with an effective reflux barrier.","The findings are better explained by a sensitive oesophagus, with no change in the movement of stomach contents.","The raised junction establishes that slowed gastric emptying is driving reflux after meals.","Displacement can weaken the barrier to backflow, allowing stomach contents to reach the oesophagus."],
  correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
@@ -1285,7 +1285,7 @@ additions.push({
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
  stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
+ options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing shows that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma mainly affects immunity, so the location of the nodes does not explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
@@ -1304,7 +1304,7 @@ additions.push({
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
  id:"f170-microvilli-transfer",unit:"f170",area:1,section:"1.1.1",type:"single",level:"apply",
- stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed cell membranes have many short projections. In sample Q the membranes are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
+ stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed membranes have many short projections; in sample Q they are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
  options:["P could transfer solute faster because more exposed membrane is available for transport.","P could transfer solute faster because the projections pump liquid along the surface.","Both must transfer solute at the same rate because cell number and footprint match.","Q could transfer solute faster because a flat surface provides more membrane per cell."],
  correct:0,model:"Microvilli increase the exposed cell membrane area and can increase transport capacity.",
  explain:"The projections are extensions of the membrane. They increase the area available for transport even when the cell count and footprint are unchanged.",
@@ -1331,7 +1331,7 @@ additions.push({
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign changes from malignant cells within that specific patch. Which test gives evidence directly relevant to that decision?",
+ stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
  options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
  correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
  explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
@@ -1351,7 +1351,7 @@ additions.push({
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
  stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to all viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
+ options:["Keep the claim because ventilation reduces exposure to airborne viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation does not guarantee that nobody will become infected."],
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
@@ -1377,10 +1377,10 @@ additions.push({
  misconception:"A low amount at the destination can reflect delivery even when assembly continues.",hintCue:"Where was the newly assembled material actually found?"
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytosolic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
+ stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytoplasmic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
  options:["Protein synthesis falls in X, while Y remains active.","Protein synthesis falls in Y, because attachment to human rough ER produces 70S particles.","Both peaks stop working because all ribosomes have the same sedimentation behaviour.","X loses the ability to make lipids, while Y can still assemble proteins."],correct:0,
- model:"The bacterial 70S preparation is affected. The human cytosolic 80S preparation remains active.",
- explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytosolic ribosome to ER does not make it 70S.",
+ model:"The bacterial 70S preparation is affected. The human cytoplasmic 80S preparation remains active.",
+ explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
  optionFeedback:["","This reverses the two preparations and confuses location with type.","A shared function does not make the two particles structurally identical.","Ribosomes join amino acids to make polypeptides."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
@@ -1393,7 +1393,7 @@ additions.push({
 },{
  id:"f170-graft-recognition",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"Recipient immune cells respond strongly to donor cells but weakly to the recipient's own cells. Masking particular external donor HLA proteins reduces the response. Donor cells remain alive and still take up glucose. Which conclusion fits?",
- options:["Masking the donor cells blocked all membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
+ options:["Masking the donor cells blocked most membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
  model:"Recognition of the donor's surface antigens contributes to immune activation and can lead to tissue rejection.",
  explain:"The response falls when the donor markers are masked while uptake of glucose continues. The experiment supports a role for surface recognition, without measuring the eventual outcome of a transplant.",
  optionFeedback:["Glucose uptake continues, so general transport failure does not fit.","The evidence links the protein to recognition and provides no evidence that it carries glucose.","A reduced response in this experiment cannot predict every immune pathway in a recipient.",""],
@@ -1401,20 +1401,20 @@ additions.push({
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
  stem:"In film A, a protein particle outside a cell becomes enclosed as the surface pinches inward. In film B, a sac of protein inside joins the surface and its contents appear outside. Explain how each protein changes location without passing through lipid tails.",
- markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic interior of the bilayer; the membrane bends or fuses instead."],
- model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic interior.",
+ markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic (water-repelling) interior of the bilayer; the membrane bends or fuses instead."],
+ model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic (water-repelling) interior.",
  explain:"Describe the direction, the membrane event and where the cargo ends up. A receptor may help select cargo, but binding alone cannot explain the movement.",
  misconception:"A macromolecule in a vesicle need not cross the phospholipid core.",hintCue:"Track the membrane around the cargo in each film."
 });
 additions.push({
  id:"f170-division-variation",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5.meiosis",type:"single",level:"apply",
- stem:"In a model germ cell, one homologue carries A and B together and the other carries a and b at the same two positions. After meiosis an intact chromosome carrying A and b is recovered. No mutations occurred. Which event explains that new combination on one chromosome?",
- options:["Independent orientation of intact homologues at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
+ stem:"In a cell that will form gametes, one chromosome of a homologous pair carries A and B together and its partner carries a and b. A gamete has a chromosome carrying A and b. No mutations occurred. Which event explains this new combination?",
+ options:["Independent orientation of intact homologous pairs at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
  model:"Crossing over between the loci can put A and b on the same chromatid.",
- explain:"Independent orientation changes which whole homologues from different pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between homologues can.",
+ explain:"Independent orientation changes which whole chromosomes from different homologous pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between the chromosomes of a homologous pair can.",
  optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
  safeOptionFeedback:[0],
- misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
+ misconception:"Recombination within a chromosome and assortment of entire homologous pairs can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
  id:"f170-blood-cell-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1",type:"match",level:"apply",
@@ -1424,16 +1424,48 @@ additions.push({
  explain:"Use the process as well as the outline. A lobed nucleus alone would not tell you where granule contents acted. Detecting a macrophage in a tissue does not by itself establish its origin.",
  misconception:"All white cells do not handle a target in the same way.",correctionHint:"Locate the target, identify whether it is taken inside and look for evidence of a change of cell type.",hintCue:"Which observation follows a cell over time? Which follows material across its surface?"
 },{
- id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
- stem:"In kidney sample K the proximal tubule cells retain their brush border, but ATP supply falls and less glucose is recovered from the filtrate. In liver sample L, pulse labelling shows new plasma protein accumulating in rough ER while less appears outside. Explain why intact microvilli in K and abundant rough ER in L are insufficient evidence of normal function.",
- markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
- model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
- explain:"Use the readout of solute recovery or protein release. The abundance of a structure cannot establish the rate of a process that needs several steps.",
- misconception:"Seeing the expected structures cannot establish that their whole pathway works.",hintCue:"After identifying each structure, ask which other step is needed for the measured output."
+ id:"f170-tubule-microvilli-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-ptec-microvilli-tem.webp",width:632,height:586,
+  alt:"An electron micrograph of the top surface of a kidney tubule cell. Many narrow, finger-like projections point upwards into a pale space, some branching or cut across. Below them the grey cytoplasm contains a few rounded profiles and thin membranes. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Homan and colleagues, Scientific Reports 2016",licenceName:"CC BY 4.0",adaptation:"Human kidney tubule cells grown in the lab; one panel, cropped",
+  source:"https://www.nature.com/articles/srep34845",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows a cell from a renal tubule. Its top surface faces the filtrate. Which feature gives extra surface area for reabsorption?",
+ options:["Microvilli","Cilia","Vesicles","Mitochondria"],correct:0,
+ model:"Microvilli are tiny finger-like folds of the cell surface membrane. They increase the surface area for reabsorption.",
+ explain:"Microvilli are short folds of the cell surface membrane. More membrane area means more substances can be reabsorbed from the filtrate.",
+ optionFeedback:["","Cilia are longer and beat to move material along a surface. The short finger-like folds here add membrane area.","Vesicles are small sacs inside the cytoplasm, so they cannot add surface area to the outside of the cell.","Mitochondria are inside the cell and release energy. They do not add surface area."],
+ misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
+},{
+ id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
+ stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
+ model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
+ explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
+ misconception:"Mitochondria release energy; they do not make it, and they do not move substances themselves.",hintCue:"Which organelle releases energy, and which process in the stem needs it?"
+},{
+ id:"f170-hepatocyte-rer-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
+  alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+  source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows part of a liver cell. The pale branching membranes have small dark dots, which are ribosomes. Which organelle is this?",
+ options:["Rough endoplasmic reticulum","Smooth endoplasmic reticulum","Golgi body","Mitochondrion"],correct:0,
+ model:"Membranes with ribosomes attached are rough endoplasmic reticulum.",
+ explain:"Rough endoplasmic reticulum has ribosomes on its surface, which look like small dark dots on the membranes. Smooth endoplasmic reticulum has none.",
+ optionFeedback:["","Smooth endoplasmic reticulum has no ribosomes attached to its membranes.","A Golgi body is a stack of flattened sacs. Ribosomes are not attached to it.","A mitochondrion has a double membrane and releases energy. Ribosomes are not attached to its outer surface."],
+ misconception:"Ribosomes on the membranes make it rough; smooth endoplasmic reticulum has no ribosomes attached.",hintCue:"What is attached to the membranes, and what does that make them?"
+},{
+ id:"f170-hepatocyte-rer-function",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ stem:"Liver cells make many proteins that are released into the blood. Why do they contain a lot of rough endoplasmic reticulum?",
+ options:["Ribosomes on it make proteins that the cell releases.","It releases the energy needed for active transport.","It makes the lipids used in the cell surface membrane.","It breaks down proteins the cell no longer needs."],correct:0,
+ model:"Ribosomes on rough endoplasmic reticulum make proteins. A cell that releases many proteins has a lot of it.",
+ explain:"The amount of an organelle matches the job of the cell. Ribosomes on rough endoplasmic reticulum make proteins, so a liver cell releasing many proteins has a lot of it.",
+ optionFeedback:["","Mitochondria release energy. Energy release is not the job of the rough endoplasmic reticulum.","Lipids are made on smooth endoplasmic reticulum, which has no ribosomes attached.","Lysosomes break down unwanted material."],
+ misconception:"Rough endoplasmic reticulum is linked to making proteins; smooth endoplasmic reticulum is linked to lipids.",hintCue:"What do the ribosomes on this organelle make?"
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
- stem:"A filtered cell homogenate is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
+ stem:"A filtered cell homogenate (mixture of broken cell parts) is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
  options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
@@ -1442,24 +1474,25 @@ additions.push({
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
- stem:"A laboratory spins a filtered homogenate. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
 });
 additions.push({
- id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",
- stem:"A student says that a build-up of bilirubin explains both jaundice and ascites in a person with cirrhosis. Choose the best correction and the reason for it.",
- options:["Bilirubin accumulation can explain jaundice. Reduced albumin production can help explain ascites.","Reduced albumin directly causes yellowing. Bilirubin accumulation makes fluid collect in the abdomen.","Liver damage explains both symptoms on its own. The changes in the blood are irrelevant.","Bilirubin accumulation can explain jaundice. Increased albumin production can help explain ascites."],
+ id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",stagedReasons:true,
+ stem:"A healthy liver breaks down bilirubin, a natural yellow pigment in the body. A healthy liver also makes albumin, a protein in the blood. Albumin helps stop water leaving blood vessels by osmosis.\n\nA student says that in a person with cirrhosis, jaundice (yellowing of the skin) and ascites (fluid moving from the blood into the abdomen) can both be explained by a build-up of bilirubin.\n\nChoose the best correction and the reason for it.",
+ stepLegends:["Choose the best correction","Which scientific reason supports your correction?"],
+ options:["Bilirubin explains the jaundice but not the ascites.","Bilirubin explains the ascites but not the jaundice.","Bilirubin explains both symptoms, so the student is correct.","Albumin explains the jaundice but not the ascites."],
  correct:0,
- reasons:["When plasma contains less albumin, its lower oncotic pressure can reduce the return of fluid to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin increases plasma oncotic pressure, forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
+ reasons:["Bilirubin is a pigment, so it does not affect osmosis. Less albumin lets more water leave the blood vessels.","Bilirubin is a protein in the blood, so it would stop water leaving the blood vessels by osmosis.","Albumin is a yellow pigment, so a build-up of it would explain the colour of the skin in jaundice.","Both substances are made by the liver, so damage to the liver must change them in the same way."],
  reasonCorrect:0,
- model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production can lower plasma oncotic pressure and contribute to fluid accumulation in the abdomen.",
- explain:"Identify the two different jobs of hepatocytes. Poor bilirubin processing can cause jaundice. Reduced albumin production can contribute to ascites through a change in fluid movement.",
- misconception:"Naming cirrhosis or liver damage leaves out the change in function between the damage and each symptom.",
- correctionHint:"Which substance causes the yellow colour? Which protein helps draw water into blood vessels?",
- hintCue:"Link each symptom to a specific function that damaged hepatocytes carry out less effectively."
+ model:"Bilirubin is a yellow pigment, so a build-up explains the yellow skin of jaundice. It does not affect osmosis, so it cannot explain the ascites. Less albumin lets more water leave the blood vessels by osmosis, which can help explain fluid collecting in the abdomen.",
+ explain:"Match each symptom to the substance that can explain it. The yellow colour comes from a pigment, bilirubin. Fluid leaving the blood depends on albumin, which helps keep water in the vessels by osmosis.",
+ misconception:"Using one substance to explain both symptoms misses that bilirubin is a pigment, while albumin is the protein that affects how water moves by osmosis.",
+ correctionHint:"Which substance is a yellow pigment? Which substance affects how much water leaves the blood vessels?",
+ hintCue:"Match each symptom to the one substance that can explain it."
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",
@@ -1491,7 +1524,7 @@ additions.push({
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
  stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group, since the groups differ in exposure.","Smoking cannot affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent every case of COPD in future."],correct:0,
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the main cause of COPD in the first group, since the groups differ in exposure.","Smoking is unlikely to affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent most cases of COPD in future."],correct:0,
  model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
  explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
  optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
@@ -1499,7 +1532,7 @@ additions.push({
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal must have passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor is probably the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal probably passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
  model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
  optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],

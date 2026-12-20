@@ -33,14 +33,25 @@ function toStep(entry, extra) {
   return {prompt, answer, reasoning, options: wrong.map(([label, feedback]) => ({label, feedback})), ...extra};
 }
 
-export function learnSteps(id, written, bank, makePhoto, photoAfter) {
+// makePhoto and photoAfter describe one photograph. A lesson with several photographs passes them as
+// "pictures": a list of {after, build} objects, which replaces makePhoto and photoAfter.
+export function learnSteps(id, written, bank, makePhoto, photoAfter, pictures = []) {
+  const extraPhotos = {};
+  pictures.forEach(({after, build}) => { (extraPhotos[after] ||= []).push(build); });
+  if (pictures.length) { makePhoto = null; }
   if (bank.parts.length !== written.parts.length) throw new Error("Question parts do not match the lesson text: " + id);
-  const steps = [toStep(bank.prior, {label: "Check of earlier learning", hint: "Think about what you learned earlier in GCSE science or at Key Stage 3. Rule out any answer you know does not fit."})];
+  const steps = [toStep(bank.prior, {label: "Prior learning check", hint: "Think about what you learned earlier in GCSE science or at Key Stage 3. Rule out any answer you know does not fit."})];
   written.parts.forEach(([heading, paragraph], index) => {
     steps.push(toStep(bank.parts[index], {
       teach: [heading, paragraph],
       hint: "Read “" + heading + "” above again. Rule out any answer that does not match what it says.",
-      ...(makePhoto && photoAfter === index ? {after: () => { const figure = makePhoto(); figure.style.marginBottom = "1.5rem"; return figure; }} : {})
+      ...(makePhoto && photoAfter === index ? {after: () => { const figure = makePhoto(); figure.style.marginBottom = "1.5rem"; return figure; }} : {}),
+      ...(extraPhotos[index] ? {after: () => {
+        // One or more photographs follow this part, each in its own figure.
+        const holder = document.createElement("div");
+        extraPhotos[index].forEach(make => { const figure = make(); figure.style.marginBottom = "1.5rem"; holder.append(figure); });
+        return holder;
+      }} : {})
     }));
   });
   steps.push(toStep(bank.apply, {label: "Try it yourself", frame: true, hint: "Use the key idea at the top of the lesson. Rule out any answer that does not follow from it."}));

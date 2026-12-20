@@ -180,5 +180,57 @@ try {
   await independent.locator('#fb').getByText(/Starch is made of many glucose molecules/i).waitFor();
   assert.deepEqual(await independent.evaluate(() => window.testOutcomes),['independent'],'later teaching does not change the earlier result');
   await independent.close();
+  for (const width of [320,1280]) {
+    const p = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    const atp = base+'/alevel/#catchup-a1-atp';
+    const kidney = '/alevel/independent-practice/co-transport/#kidney';
+    await p.goto(atp);
+    await p.getByText(/sodium–potassium pump uses ATP directly/).waitFor();
+    await p.locator(`.lesson-more a[href="${kidney}"]`).press('Enter');
+    await p.waitForURL(base+kidney);
+    const practice = p.locator('#kidney');
+    const answer = practice.getByText(/hydrolyses ATP directly/);
+    assert.equal(await answer.isVisible(),false);
+    await practice.getByText('Check and improve · question 3, then continue to question 4',{exact:true}).press('Enter');
+    await practice.getByText('Check and improve · question 4',{exact:true}).press('Enter');
+    assert.match(await answer.innerText(),/pump hydrolyses ATP directly.*carrier.*does not/i);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await practice.getByRole('link',{name:'ATP Learn',exact:true}).press('Enter');
+    await p.waitForURL(atp);
+
+    await p.goto(base+'/alevel/#lesson-a1-water');
+    const choice = p.getByRole('radio',{name:/^Water\b/});
+    await choice.press('Space');
+    await p.locator('#act').press('Enter');
+    const feedback = await p.locator('#fb.good').innerText();
+    await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+    const task = p.locator('#water-thermal-pilot');
+    await task.getByRole('radio',{name:'Higher specific latent heat of vaporisation',exact:true}).press('Space');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/Neither liquid changes state/);
+    await task.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    await task.getByRole('radio',{name:'Higher specific heat capacity',exact:true}).press('Space');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    await task.getByRole('link',{name:'Continue: Compare cooling by evaporation',exact:true}).press('Enter');
+    await task.getByRole('table').waitFor();
+    assert(await task.getByRole('region',{name:'Cooling measurements'}).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await task.getByRole('textbox').fill('1.8');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/2\.5 °C and 0\.7 °C/);
+    await task.getByRole('link',{name:'Continue: Test an explanation for cooling',exact:true}).press('Enter');
+    await task.locator('textarea').fill('Use matched dry pads as a comparison.');
+    await task.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/equivalent dry pads at both humidities/);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.waitForURL('**/#lesson-a1-water');
+    assert(await choice.isChecked());
+    assert.equal(await p.locator('#fb.good').innerText(),feedback);
+    await p.goto(base+'/alevel/#challenge-a1-water?route=challenge&task=water-claim');
+    await task.locator('textarea').waitFor();
+    await p.reload();
+    assert.equal(await task.locator('textarea').inputValue(),'Use matched dry pads as a comparison.');
+    await p.close();
+  }
   console.log(`Checked ${ids.length} Topic 1 Learn/Revise mappings and desktop/mobile keyboard Back journeys.`);
 } finally { await browser.close(); server.close(); }

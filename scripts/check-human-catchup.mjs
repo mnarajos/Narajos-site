@@ -74,7 +74,9 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
+    for (const area of await areas.all()) {
+      assert.equal(await area.getByRole("heading", {name: "Focused lessons", exact: true}).count(), 1);
+    }
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
@@ -241,10 +243,10 @@ export async function checkHumanCatchup(browser, base) {
 
     for (const [route, questionId, wrongAnswer, diagnosis] of [
       ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
-      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to all viruses/, /Viral classification does not imply a shared route/],
+      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to airborne viruses/, /Viral classification does not imply a shared route/],
       ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
       ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /effective reflux barrier/, /Increased secretion was not measured/],
-      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /only affect immunity/, /local effect on another structure/]
+      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /mainly affects immunity/, /local effect on another structure/]
     ]) {
       await open("catchup/" + route);
       if (route.endsWith(".hiatus")) {
@@ -530,7 +532,7 @@ export async function checkHumanCatchup(browser, base) {
       localStorage.setItem(key, JSON.stringify(run));
     }, f177Key);
     await page.reload();
-    await page.getByRole("radio", { name: "Guarantee the treatment works" }).check();
+    await page.getByRole("radio", { name: "Make the treatment more effective" }).check();
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
@@ -570,7 +572,6 @@ export async function checkHumanCatchup(browser, base) {
       assert.equal(await checkpoint.inputValue(), "transport");
       await guide.getByText("Review this stage", { exact: true }).press("Enter");
       await guide.getByText(/widest region of an oviduct, the ampulla/).first().waitFor();
-      await reproduction.getByRole("button", { name: "Follow the current stage" }).press("Enter");
       const reflow = await page.addStyleTag({ content: "html { zoom: 2; }" });
       assert(await widthFits(), "F175 diagram overflows at 200% zoom with viewport " + width);
       await reflow.evaluate(element => element.remove());
@@ -809,7 +810,7 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f170/1.1.1");
     const cellEvidence = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section =>
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src"))));
-    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg"], [], ["/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"], [], []]);
+    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/assets/micrographs/hb-wbc-neutrophil.webp", "/assets/micrographs/hb-wbc-monocyte.webp", "/assets/micrographs/hb-wbc-lymphocyte.webp"], [], ["/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"], [], []]);
 
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [
@@ -1115,7 +1116,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.5.meiosis");
-    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologues"});
+    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologous chromosomes"});
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-first-division.svg"]').count(), 1);
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-orientation.svg"]').count(), 1);
     assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f170-meiosis-orientation.svg"]').count(), 0);
