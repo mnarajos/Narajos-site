@@ -28,7 +28,8 @@ try {
     assert.equal(await page.locator('#ms').innerText(), '');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('#hint').click();
-    const hint = await page.locator('#hintbox').innerText();
+    await page.waitForFunction(() => (document.querySelector('#hintbox')?.innerText || '').trim().split(/\s+/).length > 1, null, {timeout: 10000});
+        const hint = await page.locator('#hintbox').innerText();
     assert(!/t-test|7\.82|5\.99|reject|significant|negative/i.test(hint));
     await page.locator('#sa').fill('My response');
     await page.locator('#act').click();
