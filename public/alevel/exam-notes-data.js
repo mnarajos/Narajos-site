@@ -13,8 +13,9 @@
     "a1-atp": [
       ["Energy is released or transferred, never ‘made’ or ‘produced’.", "Hydrolysis of ATP"]
     ],
-    "p3e-controls": [
-      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "@"]
+    "p3s-practical": [
+      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "is a separate test in which the factor"],
+      ["AQA defines valid, repeatable and reproducible. It does not define \u2018reliable\u2019, so say repeatable or reproducible, whichever you mean.", "a different person, or different equipment"]
     ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
