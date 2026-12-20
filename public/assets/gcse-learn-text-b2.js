@@ -1,7 +1,7 @@
 // Learn text for unfinished GCSE Biology lessons, B2 Organisation. Text only: diagrams and questions are added later.
 export const gcseLearnTextB2 = {
  "b2-foodtests": {
-  idea: "Food tests use a chemical reagent that changes colour when a nutrient is present. Each test is for one nutrient, so you choose the test that matches what you want to find.",
+  idea: "Food tests use a chemical reagent that changes colour when a nutrient is present. Each test is for one nutrient, so you choose the test that matches what you want to find. This shows which nutrients a food contains before it is digested.",
   parts: [
    ["Benedict’s test for reducing sugars", "Reducing sugars include glucose. Add a few drops of Benedict’s solution to the sample in a test tube, then heat it in a hot water bath for about five minutes. The solution starts blue. If a reducing sugar is present, it changes colour. The more sugar there is, the further the colour moves along this order: blue, green, yellow, orange and brick red. A sample that stays blue contains no reducing sugar that the test can detect. The photo below shows a series of tubes after the test. The tube numbered 0 is still blue, and the colour moves towards olive green in the tubes with increasing glucose concentration."],
    ["Iodine test for starch", "Add a few drops of iodine solution to the sample. Iodine solution is orange-brown. If starch is present, it turns blue-black. If there is no starch, it stays orange-brown."],
