@@ -71,6 +71,36 @@ Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resi
 | `micrographs/wellcome-lung-alveoli-sem.webp` (640 x 474) | [SEM alveoli in the lung, Wellcome Collection](https://wellcomecollection.org/works/qk73a8yn) | David Gregory and Debbie Marshall | CC BY 4.0 | A-level Topic 3 human gas exchange Challenge, route of air |
 | `micrographs/wellcome-sturgeon-gill.webp` (480 x 640) | [Sturgeon gill, photograph, Wellcome Collection](https://wellcomecollection.org/works/j987ugjq) | Michael Frank, Royal College of Surgeons | CC BY 4.0 | A-level Topic 3 fish Challenge, gill surface area |
 
+## Brain and spinal cord scan added 20 December 2026 (Human Biology F170, 3.2.2)
+
+Chosen by the site owner's request for a real scan of a healthy brain and spinal cord. Radiopaedia was checked first: its images are licensed CC BY-NC-SA 3.0, which the site does not use because it is public. The scan below is from Wellcome Collection under CC BY 4.0. Downloaded from the Wellcome Collection IIIF image service at 1000 px wide, resized to 760 px wide and converted to WebP; no other changes. The credit, licence and change appear under the picture.
+
+| File | Source | Creator | Licence | Used in |
+|---|---|---|---|---|
+| `micrographs/wellcome-normal-brain-sagittal-mri.webp` (760 x 762) | [Normal brain. 6. Sagittal MRI scan, Wellcome Collection](https://wellcomecollection.org/works/cxzcadnc) | Wellcome Collection (no named creator on the record) | CC BY 4.0 | F170 question `f170-cns-plane`; F170 lesson `f170/3.2.2.planes`, check-in and written task |
+
+Limits: the scan is a vertical section of the whole head, so it also shows the face and throat; the question names only the brain and spinal cord. It has no labels, because the question asks only which kind of section it is.
+
+## Radiopaedia images (from 20 December 2026)
+
+Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching site run by a state-school teacher, and its voluntary contribution option is not used, so the owner treats it as non-commercial. Radiopaedia images (CC BY-NC-SA 3.0, as modified by Radiopaedia's terms of use) may therefore be used. This is an exception to the rule above that non-commercial licences are not used because the site is public. Each image needs the contributor's name, a link to the case, a link to Radiopaedia.org and a link to the licence page, as the credit line under the picture shows. The images stay under their licence. Radiopaedia refuses automated downloads, so the owner downloads each image with the download button on the case page and sends it with the suggested attribution; Claude does not fetch Radiopaedia images. If in doubt about commercial use, the contact is license@radiopaedia.org. A shortlist of further places for Radiopaedia images is in the project document "Radiopaedia image opportunities, 20 December 2026".
+
+| File | Source | Contributor | Licence | Used in |
+|---|---|---|---|---|
+| `micrographs/radiopaedia-femoral-shaft-fracture-xray.webp` (524 x 630) | [Mid-shaft femoral shaft fracture, Radiopaedia](https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1) | Kevan English (rID 178889) | CC BY-NC-SA 3.0 | F170 question `rx-ap-xray` (2.1.1, structure not function) |
+| `micrographs/radiopaedia-normal-cervical-axial-mri.webp` (512 x 512) | [Normal MRI cervical spine, Radiopaedia](https://radiopaedia.org/cases/normal-mri-cervical-spine-1) | Mohd Radhwan Bin Abidin (rID 152535) | CC BY-NC-SA 3.0 | F170 lesson 3.2.2 planes, written task Image 2 (replaces the drawn cord section) |
+| `micrographs/radiopaedia-severe-osteoporosis-lower-legs-xray.webp` (570 x 630) | [Severe osteoporosis - end-stage renal disease, Radiopaedia](https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease) | Mohammad T. Niknejad (rID 20421) | CC BY-NC-SA 3.0 | F170 question `rx-inv-xray-osteo` (2.1.3), Image 1 |
+| `micrographs/radiopaedia-normal-tibia-fibula-xray.webp` (219 x 521) | [Normal AP tibia-fibula radiograph, Radiopaedia](https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph) | Ian Bickle (rID 46596) | CC BY-NC-SA 3.0 | `rx-inv-xray-osteo`, Image 2; cropped to the lower leg, converted to WebP |
+| `micrographs/radiopaedia-hydatid-liver-spleen-ct.webp` (471 x 365) | [Hepatic, splenic and pulmonary hydatid cysts, Radiopaedia](https://radiopaedia.org/cases/hepatic-splenic-and-pulmonary-hydatid-cysts) | Mohammad T. Niknejad (rID 20654) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, step "From a scan to a conclusion" |
+| `micrographs/radiopaedia-hydatid-cyst-liver-gross.webp` (630 x 630) | [Hydatid cyst of liver (gross pathology), Radiopaedia](https://radiopaedia.org/cases/hydatid-cyst-of-liver-gross-pathology-1) | Dharam Ramnani (rID 29673) | CC BY-NC-SA 3.0 | F171 lesson 1.3.1 worms, same step |
+
+| `micrographs/radiopaedia-normal-mammogram-low-density.webp` (512 x 630) | [Normal mammography (low density breasts), Radiopaedia](https://radiopaedia.org/cases/77169) | Ian Bickle (rID 77169) | CC BY-NC-SA 3.0 | F171 question `f171-mammogram-pair` (4.1), Image 1; chosen because dense normal tissue in other normal mammograms can look like a mass |
+| `micrographs/radiopaedia-mammogram-round-dense-mass.webp` (630 x 630) | [Malignant epithelial neoplasm of breast, Radiopaedia](https://radiopaedia.org/cases/31429) | Ayush Goel (rID 31429) | CC BY-NC-SA 3.0 | `f171-mammogram-pair`, Image 2 |
+
+Supplied but not yet placed: sagittal normal cervical spine MRI (Bruno Di Muzio, rID 38418).
+
+Changes: converted to WebP, no other changes. The case number (rID) is not shown in the credit because it was not confirmed from the case page.
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.

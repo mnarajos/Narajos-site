@@ -1340,6 +1340,20 @@ additions.push({
  hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
 });
 additions.push({
+ id:"f171-mammogram-pair",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
+ stem:"Image 1 is a mammogram with no abnormality. Image 2 is a mammogram from a person with a breast lump, showing a round, dense white patch.\n\nWhat can Image 2 alone tell the doctors?",
+ figure:[
+  {src:"/assets/micrographs/radiopaedia-normal-mammogram-low-density.webp",width:512,height:630,alt:"Image 1. A black and white mammogram of a breast seen from the side at an angle, with the chest wall at the right. The tissue is mostly dark grey with fine, thin white lines running through it and no bright patch.",credit:"Image 1: Case courtesy of Ian Bickle",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/77169",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"},
+  {src:"/assets/micrographs/radiopaedia-mammogram-round-dense-mass.webp",width:630,height:630,alt:"Image 2. A black and white mammogram of the right breast, with the chest wall at the right and the letters RMLO at the top left. Near the front of the breast is a round, bright white patch with a smooth edge, much brighter than the tissue around it.",credit:"Image 2: Case courtesy of Ayush Goel",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/31429",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"}
+ ],
+ options:["That the patch is cancer, because it looks unlike Image 1","That the patch is harmless, because mammograms miss cancers","The kind of cells in the patch, because X-rays show cell types","That the tissue has an abnormal area that needs a biopsy to examine"],
+ correct:3,model:"Image 2 shows an abnormal area of tissue. A biopsy is needed to examine its cells and find the cause.",
+ explain:"A mammogram is an X-ray image of tissue. It can show an abnormal area, but the image alone does not show which cells are present. A biopsy gives evidence from the tissue itself.",
+ optionFeedback:["A different appearance shows that something is abnormal. It does not on its own show whether the cells are cancerous.","Mammograms can show abnormal areas, so a patch like this needs further investigation, not reassurance.","X-ray images show density and shape, not the types of cells. Cells are examined in a biopsy sample.",""],
+ misconception:"An abnormal image shows that something differs, not what the cells are.",
+ hintCue:"Does an X-ray image show the cells themselves, or only the shape and density of the tissue?"
+});
+additions.push({
  id:"f171-infection-group-transfer",catchup:"1.3.1.fungi",unit:"f171",area:1,section:"1.3.1",type:"match",level:"apply",
  stem:"A public-health report groups infections by cause. Match each named cause to its broad group.",
  pairs:[["SARS-CoV-2 (COVID-19)","Virus"],["Borrelia (Lyme disease)","Bacterium"],["Candida (vaginal thrush)","Fungus"],["Toxoplasma (toxoplasmosis)","Protozoan"],["Liver fluke (fasciolosis)","Multicellular parasite"]],
@@ -1747,7 +1761,7 @@ additions.push({
  hintCue:"Compare the staining inside the cell with the surrounding cell material."
 },{
  id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
- stem:"All staff initially had normal hearing. Five years of noise measurements and hearing checks are available. Choose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
  markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
  model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
  explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
@@ -1831,7 +1845,11 @@ additions.push({
  catchup:"3.2.2.planes",
  type:"single",
  level:"apply",
- stem:"An image shows the cerebrum above the cerebellum, with the brainstem leading down into the spinal cord. Which kind of section is shown, and why?",
+ figure:{src:"/assets/micrographs/wellcome-normal-brain-sagittal-mri.webp",width:760,height:762,
+  alt:"A black and white MRI scan of a head from the side, front to the left, cut down the middle. The large folded cerebrum fills the top of the skull, with the cerebellum, which has a branching pattern, at the back below it. The brainstem runs down from beneath the cerebrum and continues as the narrow spinal cord into the neck. The face and the throat are also in the image. A 5 centimetre scale bar is on the right.",
+  credit:"Normal brain. 6. Sagittal MRI scan, Wellcome Collection",licenceName:"CC BY 4.0",adaptation:"Resized and converted to WebP",
+  source:"https://wellcomecollection.org/works/cxzcadnc",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The scan shows a cut through the brain and spinal cord. Which kind of section is shown, and why?",
  options:["Transverse, because it cuts across and shows one level only.", "Transverse, because it cuts from top to bottom through the brain.", "Vertical, because it cuts across the organ at a single level.", "Vertical, because it cuts from top to bottom through the organ."],
  correct:3,
  model:"Structures stacked one above another appear together only in a cut from top to bottom. That is a vertical section.",
