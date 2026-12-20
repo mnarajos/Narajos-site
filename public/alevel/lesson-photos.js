@@ -74,7 +74,7 @@
   "a7/genterms/0": ["pea-flowers"],
   "a7/succession/0": ["lichen-rock"],
   "a7/mrrc/0": ["marked-snails"],
-  "a6/tropisms/2": ["clinostat-side", "clinostat-tap"]
+  "a6/tropisms/1": ["clinostat-side", "clinostat-tap"]
  };
  window.ALevelLessonPhotos = {
   render(topic, concept, group) {
