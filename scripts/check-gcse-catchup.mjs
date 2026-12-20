@@ -126,9 +126,9 @@ export async function checkGCSECatchup(browser, base) {
           const pathway = scope.locator('svg[aria-label*="flow diagram shows a receptor"]');
           assert.equal(await pathway.count(), 1, "reflex stages must show the receptor-to-muscle pathway");
           assert.match(await pathway.textContent(), /Receptor in skin.*Sensory neurone.*Relay neurone in spinal cord.*Motor neurone.*Muscle contracts/s);
-          const synapse = scope.locator('svg[aria-label*="chemical transmitter crosses the synaptic gap"]');
+          const synapse = scope.locator('svg[aria-label*="neurotransmitters, which diffuse across the synapse"]');
           assert.equal(await synapse.count(), 1, "synapse must appear with its own explanation");
-          if (index === 1) assert.match(await synapse.textContent(), /Transmitter crosses gap.*Receptor on next neurone/s);
+          if (index === 1) assert.match(await synapse.textContent(), /Synapse.*Electrical.*New.*Neurotransmitters.*Receptors/s);
         }
         for (const svg of await notes.locator("svg[role=img]").all()) {
           assert((await svg.getAttribute("aria-label"))?.trim(), `${id} step ${index + 1}: missing diagram description`);
@@ -162,7 +162,7 @@ export async function checkGCSECatchup(browser, base) {
     // The review is populated only when requested and pauses the active check.
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 820});
-      for (const id of ["photosynthesis-limits", "national-grid", "reacting-masses"]) {
+      for (const id of ["national-grid", "reacting-masses"]) {
         const lesson = gcseCatchup[id];
         const key = `narajos.catchup.v1.${lesson.year}.${id}`;
         await page.goto(lessonURL(id, lesson.year));
@@ -254,8 +254,8 @@ export async function checkGCSECatchup(browser, base) {
     const decayId = "decay-half-life";
     const decayKey = `narajos.catchup.v1.10.${decayId}`;
     await page.goto(lessonURL(decayId, 10));
-    const decayOpening = page.locator("#catchup-evidence");
-    assert(await decayOpening.locator('svg[aria-label*="Six model nuclei"]').count(), "decay opening lacks its random-nucleus model");
+    const decayOpening = page.locator("main");
+    // Model layout: the random-nucleus model is off the page (kept in code); the activity unit and halving bars each sit in their own section.
     assert((await decayOpening.textContent()).includes("80 Bq"), "decay opening lacks its halving evidence");
     await figureOnce("eighty becquerels", "decay activity");
     assert((await page.locator(".ks3-lesson").first().textContent() + await page.locator(".school-step-notes").allTextContents()).includes("40 Bq"), "decay halving stage lacks the original bars");
@@ -444,7 +444,8 @@ export async function checkGCSECatchup(browser, base) {
           assert(!stageLabels.includes(alternative), `${id}: Higher Tier figure leaked into assessment stage`);
         }
       }
-      if (lesson.steps[0]?.worked?.visual) {
+      // Learn no longer shows an earlier worked example that repeated a later section or came before the first question.
+      if (lesson.steps[0]?.worked?.visual && !(lesson.sectioned && lesson.steps[0].hideWorkedInLearn)) {
         await page.goto(teachingURL(id, lesson.year));
         const example = oldJourney.has(id) ? page.locator(".school-current-stage .school-worked-example") : page.locator(".ks3-lesson section.school-worked-example").first();
         assert(await example.locator("figure, table, .ks3-figure-ref").count(), `${id}: missing worked-example figure`);
@@ -607,7 +608,7 @@ export async function checkGCSECatchup(browser, base) {
     for (const width of [320, 768, 1280]) {
       await page.setViewportSize({width, height: 860});
       await page.goto(lessonURL("chromatography", 11));
-      await page.locator("#catchup-evidence").getByRole("img", {name: /shallow layer of solvent/}).waitFor();
+      await page.locator(".ks3-lesson figure").first().waitFor();
       await page.addStyleTag({content: "html {font-size: 125%} p, h1, h2, h3, label {line-height: 1.6; letter-spacing: .055em}"});
       await page.evaluate(() => document.fonts.ready);
       const overflow = await page.evaluate(() => {

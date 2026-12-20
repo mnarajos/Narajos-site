@@ -302,7 +302,7 @@
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
     ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
-    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
+    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologous chromosome goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
   // 1.2.1 tissues, organs and systems
@@ -380,7 +380,7 @@
 
   // 1.2.2 tissue structure and function
   Q("ep-ciliated-damage", "1.2.2", "apply", "Smoking damages the cilia in the trachea. Which consequence is most likely?",
-    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Goblet cells stop making mucus in the trachea"], 0,
+    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Mucus stops being made in the trachea"], 0,
     "Cilia move mucus and trapped particles out of the airway. If they are damaged, clearance slows and infection becomes more likely.",
     "What do cilia normally move?");
   Q("ep-cuboidal", "1.2.2", "core", "Kidney tubules are lined by cuboidal cells with many mitochondria. Which function does this structure suggest?",
@@ -634,7 +634,7 @@
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
     ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
-  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine for life?",
+  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine (a drug that reduces blood clotting) for life?",
     ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
@@ -783,7 +783,7 @@
   Q("ga-acrosome", "3.3.1", "apply", "What is the role of the acrosome in a sperm cell?",
     ["It releases enzymes that help the sperm penetrate the egg's outer layers", "It provides the energy for the tail to beat and move the sperm", "It contains the sperm's chromosomes and delivers them to the egg", "It moves the sperm forward by beating from side to side"], 0,
     "The acrosome contains enzymes that digest a path through the layers around the egg.", "What must the sperm get through?");
-  Q("ga-mito", "3.3.1", "apply", "Why does the midpiece of a sperm contain many mitochondria?",
+  Q("ga-mito", "3.3.1", "apply", "Why does the middle section (midpiece) of a sperm contain many mitochondria?",
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
     "Mitochondria release energy by respiration, which powers the beating tail.", "What does the tail need?");
   Q("ga-egg-size", "3.3.1", "apply", "Why is the egg cell much larger than a sperm cell?",
@@ -1010,7 +1010,7 @@
   Q("mb-compete", "4.2", "apply", "How can a healthy gut microbiota protect against some pathogens?",
     ["By competing for nutrients and space", "By producing antibodies", "By killing human cells", "By raising stomach pH"], 0,
     "Established microbes occupy sites and use resources, leaving less for pathogens.", "What do microbes compete for?");
-  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile. Which explanation fits?",
+  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile (a gut bacterium). Which explanation fits?",
     ["Antibiotics reduced the normal microbiota that limited its growth", "Antibiotics produced the bacterium inside the gut of the patient", "The bacterium is a virus, so antibiotics make it spread", "The immune system increased and attacked the gut lining"], 0,
     "Disruption of the normal community can let resistant organisms grow.", "What do antibiotics do to gut bacteria?");
   Q("mb-claim", "4.2", "apply", "A study links a gut bacterium to better mood in mice. Which conclusion is justified?",

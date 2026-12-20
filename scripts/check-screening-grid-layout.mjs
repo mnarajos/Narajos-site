@@ -16,13 +16,11 @@ try {
       const question = host.locator('.dp-question').first();
       await question.locator('summary').click();
       const figure = question.locator('.dp-screening');
-      assert.equal(await figure.getAttribute('role'), 'region');
-      assert.ok((await figure.locator('.dp-stage').boundingBox()).width >= 600);
-      await figure.focus();
-      if (width === 320) {
-        await figure.press('ArrowRight');
-        await page.waitForFunction(() => document.querySelector('diagram-practice[topic=screening] .dp-question[open] .dp-screening').scrollLeft > 0);
-      }
+      // The grid fits the screen width, so it neither scrolls sideways nor needs an enlarge control.
+      assert.equal(await figure.getAttribute('role'), null);
+      assert.ok((await figure.locator('.dp-stage').boundingBox()).width <= width, 'Screening grid fits the screen at ' + width);
+      assert.equal(await figure.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, 'Screening grid does not scroll sideways at ' + width);
+      assert.equal(await question.getByRole('button', { name: /enlarge/i }).count(), 0);
       await question.getByRole('button', { name: 'True positive', exact: true }).dragTo(question.locator('[data-target=A]'));
       assert.match(await question.locator('.dp-placements').innerText(), /A · True positive/);
       for (const [key, label] of [['B', 'False positive'], ['C', 'False negative'], ['D', 'True negative']]) {
@@ -31,16 +29,15 @@ try {
       }
       await question.getByRole('button', { name: 'Check answer', exact: true }).press('Enter');
       assert.match(await question.locator('.dp-status').innerText(), /Correct|right/i);
+      const boxes = [];
       for (const target of await question.locator('.dp-marker').all()) {
         const box = await target.boundingBox();
         assert.ok(box.width >= 44 && box.height >= 44);
+        boxes.push(box);
       }
-      await question.getByRole('button', { name: 'Enlarge diagram', exact: true }).press('Enter');
-      const dialog = page.getByRole('dialog', { name: 'Enlarged diagram · Fictional results' });
-      await dialog.waitFor({ state: 'visible' });
-      await dialog.getByRole('button', { name: 'Close enlarged diagram' }).press('Enter');
-      await dialog.waitFor({ state: 'detached' });
-      assert.equal(await question.getByRole('button', { name: 'Enlarge diagram' }).evaluate(el => document.activeElement === el), true);
+      for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+        assert.ok(a.x + a.width <= b.x + 1 || b.x + b.width <= a.x + 1 || a.y + a.height <= b.y + 1 || b.y + b.height <= a.y + 1, 'Screening markers must not overlap at ' + width);
+      }
       const point = host.locator('.dp-question').nth(1);
       await point.locator('summary').click();
       await point.locator('[data-target=C]').press('Enter');

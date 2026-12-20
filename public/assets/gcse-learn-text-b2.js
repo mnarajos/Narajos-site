@@ -88,7 +88,7 @@ export const gcseLearnTextB2 = {
  "b2-cancer": {
   idea: "Cancer is the result of changes in cells that lead to uncontrolled growth and division.",
   parts: [
-   ["Tumours", "A tumour is a mass of abnormal cells. A benign tumour stays in one place, often inside a membrane, and does not spread to other parts of the body. A malignant tumour is cancer. Its cells invade nearby tissues and spread to other parts of the body in the blood, where they form secondary tumours."],
+   ["Tumours", "A tumour is a mass of abnormal cells. A benign tumour stays in one place, often inside a membrane, and does not spread to other parts of the body. A malignant tumour is cancer. Its cells invade nearby tissues and spread to other parts of the body in the blood, where they form secondary tumours. The photo below shows clusters of cancer cells grown in a laboratory, as a model of a tumour."],
    ["Risk factors", "Some risk factors for cancer are lifestyle factors. Smoking is linked to lung cancer. Obesity is linked to some types of cancer. UV exposure is linked to skin cancer. Some viruses can trigger cancer, for example the human papillomavirus (HPV) with cervical cancer. There are also genetic risk factors, which are passed on in families."],
    ["What this means", "Knowing the risk factors helps people to lower their risk, for example by not smoking and by protecting the skin from UV light. Treatment is easier when cancer is found early."]
   ],
@@ -103,7 +103,7 @@ export const gcseLearnTextB2 = {
   idea: "Plant organs, such as leaves, are made of tissues that each do a different job.",
   parts: [
    ["Tissues in a leaf", "Epidermal tissue covers the surfaces of the leaf. Palisade mesophyll tissue carries out most of the photosynthesis. Spongy mesophyll tissue has air spaces between its cells, so gases can diffuse through the leaf. Xylem and phloem tissues form the veins of the leaf."],
-   ["Transport tissues", "Xylem tissue carries water and mineral ions from the roots to the rest of the plant. Phloem tissue carries dissolved sugars from the leaves to the rest of the plant. Both have tubes made of specialised cells."],
+   ["Transport tissues", "Xylem tissue carries water and mineral ions from the roots to the rest of the plant. Phloem tissue carries dissolved sugars from the leaves to the rest of the plant. Both have tubes made of specialised cells. The photo below shows a thin slice cut across part of a plant, where each ring of small cells with large round vessels is a bundle of transport tissue."],
    ["Meristem tissue", "Meristem tissue is found at the growing tips of shoots and roots. Its cells can differentiate into many types of plant cell, which lets the plant grow."]
   ],
   watch: "Xylem carries water and minerals. Phloem carries sugars. Do not mix them up.",

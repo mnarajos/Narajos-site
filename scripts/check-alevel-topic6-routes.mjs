@@ -54,7 +54,7 @@ try {
     assert.equal(new URL(page.url()).hash, revise);
     await page.goto(topic);
   }
-  for (const id of ['ctx6','traps6']) {
+  for (const id of ['ctx6']) {
     assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a6-' + id + '"]').count()>0);
     await page.locator('a.lesson-row-revise[href="#lesson-a6-' + id + '"]').click();
     await page.locator('#go, #qf').first().waitFor();

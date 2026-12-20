@@ -268,6 +268,9 @@ try {
       await pilot.locator('textarea').fill('Memory cells divide rapidly into plasma cells.');
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.equal(await pilot.locator('.osm-feedback .osm-criteria li').count(),3,'mark points listed one at a time');
+      assert.equal(await pilot.locator('.lesson-challenge-figure svg[role=img]').count(),1,'antibody response graph is shown');
+      await page.goto(app+'#immunity-humoral?route=challenge&task=hu-ratio');
+      await pilot.getByRole('heading',{name:'Compare the responses'}).waitFor();
       await assertTable(page,'.immunity-table th,.immunity-table td');
 
       await page.goto(base+'/alevel/independent-practice/immunity-evidence/');
@@ -282,7 +285,7 @@ try {
       assert.match(await page.locator('details.answer[open]').innerText(),/8.75%.*15%.*6.25 percentage points/s);
       assert.equal(await page.getByLabel('Review answer 9').locator('..').evaluate(el=>el.open),false,'reviews reveal independently');
       await page.getByLabel('Review answer 3').press('Enter');
-      assert.match(await page.getByLabel('Review answer 3').locator('..').innerText(),/36 ÷ 12 = 3 times/);
+      assert.match(await page.getByLabel('Review answer 3').locator('..').innerText(),/36\s+12\s*= 3 times/);
       await page.getByLabel('Review answer 6').press('Enter');
       assert.match(await page.getByLabel('Review answer 6').locator('..').innerText(),/0.68 versus 0.21/);
       await assertTable(page,'.data th,.data td');

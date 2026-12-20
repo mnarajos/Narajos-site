@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://narajos.com/alevel/glucose-calibration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glucose calibration curve – Narajos Keystone"><meta name="twitter:description" content="Explore glucose calibration using guided practical models and unfamiliar questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -229,7 +229,6 @@ textarea:disabled{opacity:.85}
 .opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
 .tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
 select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
-.diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:70vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}
 
 </style>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
@@ -421,13 +420,19 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   </details>
 </main>
 <footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a><a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
-<dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><h2 id="zoom-title">Enlarged diagram</h2><p>Scroll sideways if needed.</p><div class="zoom-scroll" id="zoom-content"></div><button type="button" class="btn" id="zoom-close">Close diagram</button></dialog>
 
 
 <script>
 {
 const NS="http://www.w3.org/2000/svg";
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const controlPaths={
+ previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
+ next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
+ play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
+ pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
+};
+function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
 function rng(seed){const next=function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};next.copy=()=>rng(seed);return next;}
@@ -442,37 +447,6 @@ function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.flo
 function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
  const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
-let zoomSource=null,zoomResults=false;
-function syncZoom(){
- const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)return;
- // Results graphs are replaced as new readings arrive; follow the current graph.
- if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");
- if(!zoomSource||!zoomSource.isConnected)return;
- const copy=zoomSource.cloneNode(true),ids=new Map();
- for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
- // Keep SVG definitions local to the enlarged copy without duplicate document IDs.
- for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){
-  let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);
-  if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));
-  if(value!==attr.value)el.setAttribute(attr.name,value);
- }
- $("#zoom-content").replaceChildren(copy);
-}
-const controlPaths={
- magnify:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
- previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
- next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
- play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
- pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
-};
-function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.innerHTML=controlIcon("magnify");b.title="Magnify diagram";b.setAttribute("aria-label","Magnify diagram: "+(svg.getAttribute("aria-label")||"illustration"));b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
-$("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());
-$("#zoom-dialog").addEventListener("close",()=>{
- const trigger=zoomSource?.nextElementSibling;
- if(trigger?.classList.contains("diagram-zoom"))trigger.focus({preventScroll:true});
- zoomSource=null;zoomResults=false;
-});
 
 const r2=v=>Math.round(v*100)/100;
 function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
@@ -1167,7 +1141,7 @@ function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
  const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
- renderNav();installZoom();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
+ renderNav();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
 
 function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -1481,7 +1455,7 @@ window.__rp11.SECTIONS=SECTIONS;
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
- if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}syncZoom();requestAnimationFrame(frame);}
+ if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}requestAnimationFrame(frame);}
 const query = new URLSearchParams(location.search);
 const activity = query.get("activity");
 const section = SECTIONS.findIndex(item => item.id === activity);
@@ -1490,7 +1464,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  $("#investigation").hidden = false;
  const state = ST.investigation ||= {method:"qual", prediction:"", runId:null};
  mountGlucoseInvestigation({
-   state, runs:cRuns, save, readOff, calSVG, installZoom,
+   state, runs:cRuns, save, readOff, calSVG,
    resumePractice: ST.sec != null || Object.keys(ST.txt).length > 0,
    measure(method) {
      const run = simRun(stdFor(method), Math.floor(mr()*1e9));
@@ -1507,7 +1481,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  panel = closeup;
  $("#p-lab").hidden = true;
  $("#p-"+closeup).hidden = false;
- zSync(); zReset(); lReset(); lSync(); lDraw(); installZoom();
+ zSync(); zReset(); lReset(); lSync(); lDraw();
  requestAnimationFrame(frame);
 } else {
  $("#method-work").hidden = false;

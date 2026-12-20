@@ -97,9 +97,14 @@ export function airSac(detailed = false, thick = false) {
     <rect x="119" y="147" width="71" height="${top - 147}" fill="#efe6cf"/>
     <path d="M144 22V47 C104 36 67 61 64 96 C59 130 88 152 124 149 H196 C233 149 260 125 256 93 C252 62 219 38 176 47 V22"
       fill="#e2f3f6" stroke="${teal}" stroke-width="3"/>
-    <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${top} H190 Q249 ${top} 288 ${116 + offset}
-      L301 ${134 + offset} Q254 ${189 + offset} 194 ${190 + offset} H117 Q58 ${190 + offset} 17 ${136 + offset} Z"
-      fill="#f8e2de" stroke="${rust}" stroke-width="2.5"/>
+    <defs><linearGradient id="cap-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.14" stop-color="#fff"/><stop offset="0.86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="cap-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="400"><rect width="320" height="400" fill="url(#cap-fade)"/></mask></defs>
+    <g mask="url(#cap-mask)">
+      <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${top} H190 Q249 ${top} 288 ${116 + offset}
+        L301 ${134 + offset} Q254 ${189 + offset} 194 ${190 + offset} H117 Q58 ${190 + offset} 17 ${136 + offset} Z" fill="#f8e2de"/>
+      <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${top} H190 Q249 ${top} 288 ${116 + offset}" fill="none" stroke="${rust}" stroke-width="2.5"/>
+      <path d="M17 ${136 + offset} Q58 ${190 + offset} 117 ${190 + offset} H194 Q254 ${189 + offset} 301 ${134 + offset}" fill="none" stroke="${rust}" stroke-width="2.5"/>
+    </g>
     ${text(160, 88, detailed ? "Air in the alveolus" : "Air in the air sac", ink, 20)}
     ${text(160, 120, "Oxygen", blue, 20)}
     <path d="${wavy}" fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round"/>

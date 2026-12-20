@@ -19,7 +19,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Respiration", "Plants use some glucose in respiration. Respiration releases energy for the plant's life processes, such as making new substances and growth."],
    ["Making new substances", "Glucose is turned into cellulose, which strengthens the cell walls. Glucose is combined with nitrate ions from the soil to make amino acids, and the amino acids are used to make proteins. Glucose is also used to make fats and oils for storage."],
-   ["Storage", "Glucose is turned into starch for storage. Starch is insoluble, so it does not change the water balance of the cell. Plants can store starch in roots, stems and leaves. Fats and oils are stored in seeds, such as sunflower seeds, as an energy store for the new plant."]
+   ["Storage", "Glucose is turned into starch for storage. Starch is insoluble, so it does not change the water balance of the cell. Plants can store starch in roots, stems and leaves. Fats and oils are stored in seeds, such as sunflower seeds, as an energy store for the new plant. You can show that a leaf has stored starch by testing it with iodine solution, as in the photo below."]
   ],
   watch: "Plants respire all the time. They do not only photosynthesise in the light.",
   take: [
@@ -60,7 +60,7 @@ export const gcseLearnTextB3 = {
   idea: "Sexual reproduction joins two gametes, so the offspring vary. Asexual reproduction involves one parent, so the offspring are clones.",
   parts: [
    ["Sexual reproduction", "In sexual reproduction, a male gamete fuses with a female gamete. This is fertilisation. In animals, the gametes are sperm and egg cells. In flowering plants, they are the pollen nucleus and the egg cell in the ovule. Gametes carry genes from each parent, so the offspring have a mixture of genes and show variation."],
-   ["Asexual reproduction", "In asexual reproduction, only one parent is needed and there are no gametes. The cells divide by mitosis. The offspring are genetically identical to the parent, so they are clones. There is no mixing of genetic information."],
+   ["Asexual reproduction", "In asexual reproduction, only one parent is needed and there are no gametes. The cells divide by mitosis. The offspring are genetically identical to the parent, so they are clones. There is no mixing of genetic information. Many plants reproduce asexually, as the photo below shows."],
    ["Comparing the two", "Asexual reproduction is faster and uses less energy, and it produces identical offspring that suit the same conditions. Sexual reproduction makes variation, so some offspring may survive when conditions change. Some organisms use both. Strawberry plants make seeds and runners. Malarial parasites reproduce asexually in the human host and sexually in the mosquito."]
   ],
   watch: "Gametes are made by meiosis. Asexual reproduction uses mitosis.",
@@ -87,7 +87,7 @@ export const gcseLearnTextB3 = {
  "b6-dna": {
   idea: "DNA carries the genetic code. A gene is a section of DNA that codes for one protein, and the genome is all of an organism's genetic material.",
   parts: [
-   ["Structure", "DNA is a polymer. It is made of two strands that form a double helix. Each strand is a chain of nucleotides. A nucleotide has a sugar, a phosphate group and one of four bases: A, C, G or T."],
+   ["Structure", "DNA is a polymer. It is made of two strands that form a double helix. Each strand is a chain of nucleotides. A nucleotide has a sugar, a phosphate group and one of four bases: A, C, G or T. The picture below is a computer model of a short piece of DNA."],
    ["The code", "A gene is a section of DNA on a chromosome. A sequence of three bases codes for one amino acid. The order of the bases decides the order of the amino acids, and this decides which protein is made. Proteins carry out many jobs in the body, such as enzymes, hormones and structural proteins."],
    ["The genome", "The genome of an organism is the entire genetic material of that organism. The Human Genome Project mapped the whole human genome. This helps scientists to search for genes linked to diseases, to understand inherited disorders and to trace the migration of people."],
    ["Higher tier: making a protein", "Proteins are made on ribosomes. Carrier molecules bring specific amino acids in the order that the gene codes for. The chain of amino acids then folds to form the protein."]
@@ -104,7 +104,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Causes of variation", "Differences between individuals in a population are called variation. They may be due to the genes that they inherited. They may be due to the conditions in which they developed, such as diet or sunlight. Many characteristics are due to both."],
    ["Mutation", "A mutation is a change in the sequence of bases in DNA. Mutations happen continuously. Ionising radiation and some chemicals make them more likely. Most mutations have no effect on the protein, or only a small effect, so the characteristics do not change."],
-   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species."]
+   ["When a mutation matters", "Very rarely, a mutation changes the protein enough to give a new characteristic. If the new characteristic gives an advantage in the environment, the organism is more likely to survive and reproduce. It can then pass the mutation on, and this can lead to rapid change in the species. A moth whose colouring matches its background, like the one in the photo below, is harder for predators to see, so it is more likely to survive and reproduce."]
   ],
   watch: "Mutations are not caused by the organism needing to change. They are random, and the environment then 'selects' the ones that help.",
   take: [
@@ -145,7 +145,7 @@ export const gcseLearnTextB3 = {
  "b6-classify": {
   idea: "Scientists classify organisms into groups, and they name each species with two Latin words.",
   parts: [
-   ["The groups", "Linnaeus classified living things into groups: kingdom, phylum, class, order, family, genus and species. Each group becomes smaller, so the organisms in a species are the most similar to each other."],
+   ["The groups", "Linnaeus classified living things into groups: kingdom, phylum, class, order, family, genus and species. Each group becomes smaller, so the organisms in a species are the most similar to each other. The photo below shows animals from two different phyla."],
    ["Naming", "Organisms are named by the binomial system. The name has two parts: the genus first, then the species, for example Homo sapiens. This gives every species a name that scientists in all countries can use."],
    ["New evidence", "Better microscopes and an understanding of biochemistry led scientists to change classification. Carl Woese proposed the three-domain system: archaea, bacteria and eukaryota. It uses evidence from the chemical analysis of cells. Evolutionary trees show how scientists think that organisms are related and how they came from common ancestors."]
   ],
