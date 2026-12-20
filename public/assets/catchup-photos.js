@@ -26,6 +26,11 @@ const photos = {
   // Third batch from Mr Meade, 19 December 2026 (resistance of a wire). Composite of two photos from the bank (b2-013, b2-012).
   "resistance-wire-apparatus-and-clip": ["", "", "meade", 960, 724,
     "Two photos labelled A and B. A: a metre rule lies along the front of a bench. Behind it on a wooden board are a digital ammeter reading 0.00, a digital voltmeter reading 1.58 and a yellow power supply, joined by red and black leads. A black lead with a crocodile clip hangs loose at the right. A second lead with a clip is at the left end of the rule. B: close view of a thin wire stretched along the metre rule beside the markings. A crocodile clip grips the wire near the 10 cm mark, and a wooden toothpick lies across the rule."],
+  // Microscopy practical photos from Mr Meade (bank b3-063, b3-131, b3-076).
+  "toluidine-blue-drop-on-slide": ["", "", "meade", 960, 720,
+    "A glass microscope slide on a white surface. A drop of blue stain lies on the slide. Behind it is a bottle labelled Toluidine Blue with hazard symbols, and a mounted needle lies in front."],
+  "microscope-and-slide-on-stage": ["", "", "meade", 1089, 520,
+    "Two photos labelled A and B. A: a light microscope with an eyepiece, objective lenses, a stage with a clip and focusing knobs. B: a glass slide with a square cover slip over a small blue spot, resting on the stage under an objective lens."],
   "ripple-tank-and-string-waves": ["", "", "meade", 960, 1292,
     "Two photos labelled A and B. A: a dark bar with a small motor fixed to it is hung by blue elastic bands over a shallow tank of water. B: a thin string is stretched along a bench from a vibration generator on a block of white foam to a support on the right, and its middle is blurred into loops where it vibrates. A wooden rule lies along the front of the bench."],
   // Dr Narajos' own photographs, added 18 December 2026. Shown with the credit "Author's own photograph", linked to the terms of use.
