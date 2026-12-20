@@ -23,8 +23,11 @@ export const gcseLearnPhotos = {
     note: "Two clusters of breast cancer cells grown in a laboratory, seen with a scanning electron microscope. The colours are added by computer. Scientists use clusters like these as a model of a tumour."},
   "b6-dna": {after: 0, id: "dna-double-helix-model", title: "A computer model of DNA",
     note: "A computer model of a short piece of DNA, made from X-ray diffraction data. Each ball is an atom: carbon is white, nitrogen blue, oxygen red and phosphorus purple. The two strands twist around each other."},
-  "c5-exoendo2": {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
+  "c5-exoendo2": [
+    {after: 0, id: "bunsen-burning-paper", title: "Burning gives out energy",
     note: "A paper towel burning in the flame of a Bunsen burner. Combustion is an exothermic reaction: energy is transferred to the surroundings as heat and light."},
+    {after: 0, animation: "own-combustion-wood-stove"}
+  ],
   "p1-shc": {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
     note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
@@ -43,10 +46,21 @@ export const gcseLearnPhotos = {
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
   "b7-factors": {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
-  "b7-adapt": {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
-    note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
-  "b7-communities": {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
+  "b7-adapt": [
+    {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
+      note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
+    {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
+      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
+  ],
+  "p5-resultant": [
+    {after: 1, animation: "own-slinky-drop"},
+    {after: 1, animation: "own-drone-hovering-and-descending"}
+  ],
+  "b7-communities": [
+    {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
+    {after: 2, animation: "own-bumblebee-on-blossom"}
+  ],
   "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
     note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."},
   "c1-mixtures": {after: 1, id: "separating-mixtures-filter-evaporate-crystals", title: "Three stages of separating a solid from a solution",
@@ -63,4 +77,20 @@ export const gcseLearnPhotos = {
     note: "Leads join a power supply to two electrodes that dip into a blue solution. The bottle behind is labelled copper(II) chloride."},
   "c8-pure": {after: 1, id: "melting-point-apparatus-panels", title: "Testing a solid with a melting point apparatus",
     note: "White crystals sit on a watch glass (upper photographs). The lower photographs show a melting point apparatus with a thermometer. A pure solid melts at one sharp temperature."},
+  "b7-cycles": {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
+    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."},
+  "b7-chains": {after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
+    note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
+  "b7-biodiv": {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
+    note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
+  "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
+    note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
+  "b6-variation": {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
+    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
+  "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
+    note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
+  "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
+    note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
+  "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",
+    note: "A thin slice of plant tissue seen through a light microscope. Each ring of small cells contains large round vessels with red walls. These bundles carry water, mineral ions and sugars."},
 };

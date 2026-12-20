@@ -35,6 +35,28 @@ try{
   assert.equal(response.status(),200,`${path}: simulation opens`);
   assert.match(await page.locator('body').innerText(),heading);
  }
+ // In-lesson simulation links go to the matching bioenergetics page, beside text about that process; the key-idea box links the same page.
+ {
+  const simPage=await browser.newPage();const simErrors=[];simPage.on('pageerror',e=>simErrors.push(e.message));
+  const expected={lightdep:['ldr'],chemios:['ldr','oxphos'],calvin:['calvin'],glycolysis:['glycolysis'],anaerobic:['anaer-animal','anaer-plant'],krebs:['link','krebs'],oxphos:[],limiting:['calvin']};
+  for(const [id,pages] of Object.entries(expected)){
+   await simPage.goto(app+`#catchup-a5-${id}`);
+   const inLesson=await simPage.locator('.companion-chunk p.sim-link a').evaluateAll(a=>a.map(x=>x.getAttribute('href').split('#')[1]));
+   assert.deepEqual(inLesson,pages,`${id}: in-lesson simulation links`);
+  }
+  for(const [id,hash] of [['oxphos','oxphos'],['glycolysis','glycolysis'],['limiting','calvin']]){
+   await simPage.goto(app+`#catchup-a5-${id}`);
+   assert((await simPage.locator(`a[href="/teaching/simulations/bioenergetics/#${hash}"]`).count())>=1,`${id}: links to #${hash}`);
+  }
+  await simPage.goto(app+'#catchup-a5-glycolysis');
+  assert.equal(await simPage.locator('.companion-chunk p.sim-link a[href$="#anaer-animal"]').count(),0,'glycolysis lesson does not link to anaerobic respiration');
+  for(const hash of ['oxphos','calvin','ldr','glycolysis','link','krebs','anaer-animal','anaer-plant']){
+   await simPage.goto(base+'/teaching/simulations/bioenergetics/#'+hash);
+   await simPage.waitForTimeout(250);
+   assert.match(await simPage.locator('body').innerText(),/\S/,`${hash}: simulation page opens`);
+  }
+  assert.deepEqual(simErrors,[]);await simPage.close();
+ }
  assert.deepEqual(errors,[]);await page.close();
  // Cover every distinct question-specific destination, including worked-example query variants.
  const source=readFileSync('public/alevel/index.html','utf8');

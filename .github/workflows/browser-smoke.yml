@@ -67,6 +67,9 @@ jobs:
         run: node scripts/check-ks3-language.mjs
       - name: Check contrast in device dark mode
         run: node scripts/check-dark-mode.mjs
+      # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
+      - name: Check numbers stay with their units
+        run: node scripts/check-units-together.mjs
 
   chromium-checks-1:
     runs-on: ubuntu-24.04
@@ -549,6 +552,12 @@ jobs:
         run: |
           node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
           node scripts/check-alevel-enzyme-factor2-format-hints.mjs
+
+      - name: Test reconciled hint corrections 818
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
 
   chromium-lesson-support:
     runs-on: ubuntu-24.04

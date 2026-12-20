@@ -357,11 +357,11 @@ window.ALevelTeachingFamilies = {
       {"label": "Prior learning check", "kind": "choice", "prompt": "What is an allele?", "options": [["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."], ["A version of a gene", ""], ["A characteristic, such as eye colour", "That is the characteristic. Alleles are versions of the gene that affects it."], ["Two genes that are always inherited together", "That describes linked genes. An allele is one version of a gene."]], "answer": 1, "why": "An allele is a version of a gene. For example, a gene for flower colour can have a purple allele and a white allele.", "hints": ["Think of a gene with a dominant form and a recessive form."]},
       {"label": "Quick check", "kind": "choice", "prompt": "How many alleles of this gene does each person in the diagram carry?", "options": [["One", "Look under one person in the diagram: there are two circles, one from each parent."], ["Two", ""], ["Four", "Four would be two people's alleles. Each person has one from each parent."]], "answer": 1, "why": "Two: one from their mother and one from their father.", "hints": ["Count the circles under one person."]},
       {"label": "Quick check", "kind": "number", "prompt": "Five people each carry two alleles of the gene. How many copies of the gene are in the gene pool?", "answer": 10, "unit": "copies", "why": "5 × 2 = 10 copies. Count alleles, not people.", "hints": ["Each person adds two copies."], "numberFeedback": {"5": "That counts people. Each person carries two copies of the gene."}},
-      {"label": "Quick check", "kind": "number", "prompt": "What is the frequency of allele a in this gene pool? Give a decimal.", "answer": 0.3, "unit": "frequency", "why": "3 ÷ 10 = 0.3.", "hints": ["Copies of a ÷ all 10 copies."], "numberFeedback": {"3": "That is the number of copies. Divide by all 10 copies.", "0.6": "That divides by the 5 people. Divide by the 10 copies instead."}},
+      {"label": "Quick check", "kind": "number", "prompt": "What is the frequency of allele a in this gene pool? Give a decimal.", "answer": 0.3, "unit": "frequency", "why": "⟦3|10⟧ = 0.3.", "hints": ["Copies of a ÷ all 10 copies."], "numberFeedback": {"3": "That is the number of copies. Divide by all 10 copies.", "0.6": "That divides by the 5 people. Divide by the 10 copies instead."}},
       {"label": "Quick check", "kind": "number", "prompt": "The frequency of a is 0.3. What is the frequency of A?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7. Check: 7 of the 10 copies are A.", "hints": ["The two frequencies add up to 1."], "numberFeedback": {"1.3": "The two frequencies add up to 1, so subtract: 1 − 0.3."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What does the Hardy–Weinberg principle predict about allele frequencies from one generation to the next?", "options": [["Dominant alleles become more common", "Being dominant does not make an allele more common. The principle predicts no change."], ["They stay the same", ""], ["Recessive alleles slowly disappear", "Heterozygotes keep recessive alleles in the gene pool. The principle predicts no change."], ["They change at random", "A large population avoids chance changes. The principle predicts no change."]], "answer": 1, "why": "They stay the same, as long as all five conditions hold.", "hints": ["Read the first sentence of the text above."]},
-      {"label": "Try this question", "kind": "number", "prompt": "In a sample of 50 people, 18 are AA, 24 are Aa and 8 are aa. What is the frequency of allele a? Give a decimal.", "answer": 0.4, "why": "Copies of a = 24 + 2 × 8 = 40. All copies = 2 × 50 = 100. 40 ÷ 100 = 0.4.", "hints": ["Each aa person has two copies of a; each Aa person has one."], "numberFeedback": {"0.16": "That is the share of aa people (8 ÷ 50). Count alleles instead.", "0.32": "Each aa person has two copies of a: 24 + 2 × 8.", "0.8": "Divide by all copies (100), not by people (50)."}, "worked": ["Each person has two copies, so 50 people have 100 copies.", "Each Aa person has one a: 24 copies.", "Each aa person has two a: 2 × 8 = 16 copies.", "Copies of a = 24 + 16 = 40.", "Frequency of a = 40 ÷ 100 = 0.4."]},
-      {"label": "Try another", "kind": "number", "prompt": "In 40 people, 25 are AA, 10 are Aa and 5 are aa. What is the frequency of allele A?", "answer": 0.75, "why": "Copies of A = 2 × 25 + 10 = 60. All copies = 80. 60 ÷ 80 = 0.75.", "hints": ["Each AA person has two copies of A."], "numberFeedback": {"0.625": "That is the share of AA people. Count alleles.", "1.5": "Divide by all copies (80), not people (40)."}},
+      {"label": "Try this question", "kind": "number", "prompt": "In a sample of 50 people, 18 are AA, 24 are Aa and 8 are aa. What is the frequency of allele a? Give a decimal.", "answer": 0.4, "why": "Copies of a = 24 + 2 × 8 = 40. All copies = 2 × 50 = 100. ⟦40|100⟧ = 0.4.", "hints": ["Each aa person has two copies of a; each Aa person has one."], "numberFeedback": {"0.16": "That is the share of aa people (8 ÷ 50). Count alleles instead.", "0.32": "Each aa person has two copies of a: 24 + 2 × 8.", "0.8": "Divide by all copies (100), not by people (50)."}, "worked": ["Each person has two copies, so 50 people have 100 copies.", "Each Aa person has one a: 24 copies.", "Each aa person has two a: 2 × 8 = 16 copies.", "Copies of a = 24 + 16 = 40.", "Frequency of a = 40 ÷ 100 = 0.4."]},
+      {"label": "Try another", "kind": "number", "prompt": "In 40 people, 25 are AA, 10 are Aa and 5 are aa. What is the frequency of allele A?", "answer": 0.75, "why": "Copies of A = 2 × 25 + 10 = 60. All copies = 80. ⟦60|80⟧ = 0.75.", "hints": ["Each AA person has two copies of A."], "numberFeedback": {"0.625": "That is the share of AA people. Count alleles.", "1.5": "Divide by all copies (80), not people (40)."}},
     ],
     tasks: [
       {
@@ -546,9 +546,9 @@ window.ALevelTeachingFamilies = {
       "p and q are allele frequencies. p², 2pq and q² are genotype frequencies: they describe individuals. Mixing them up is the most common mistake.",
     ],
     checks: [
-      {"label": "Prior learning check", "kind": "number", "prompt": "A gene pool has 20 copies of a gene. 5 of them are allele a. What is the frequency of a? Give a decimal.", "answer": 0.25, "unit": "frequency", "why": "5 ÷ 20 = 0.25.", "hints": ["Copies of a ÷ all copies."], "numberFeedback": {"5": "That is the number of copies. Divide by all 20 copies.", "4": "That is 20 ÷ 5. Divide the other way: copies of a ÷ all copies."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "A gene pool has 20 copies of a gene. 5 of them are allele a. What is the frequency of a? Give a decimal.", "answer": 0.25, "unit": "frequency", "why": "⟦5|20⟧ = 0.25.", "hints": ["Copies of a ÷ all copies."], "numberFeedback": {"5": "That is the number of copies. Divide by all 20 copies.", "4": "That is 20 ÷ 5. Divide the other way: copies of a ÷ all copies."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Which equation is about genotypes?", "options": [["p + q = 1", "That one is about the alleles in the gene pool."], ["p² + 2pq + q² = 1", ""], ["Both of them", "Only one is about genotypes. p + q = 1 is about alleles."]], "answer": 1, "why": "p² + 2pq + q² = 1 is about genotypes. p + q = 1 is about alleles.", "hints": ["Which equation has a term for each genotype (AA, Aa, aa)?"]},
-      {"label": "Quick check", "kind": "number", "prompt": "What is p in this gene pool? Give a decimal.", "answer": 0.7, "unit": "frequency", "why": "7 ÷ 10 = 0.7, so p = 0.7.", "hints": ["p is the frequency of A: copies of A ÷ all copies."], "numberFeedback": {"0.3": "That is q, the frequency of the recessive allele a. p is for A.", "7": "That is the number of A copies. Divide by all 10 copies."}},
+      {"label": "Quick check", "kind": "number", "prompt": "What is p in this gene pool? Give a decimal.", "answer": 0.7, "unit": "frequency", "why": "⟦7|10⟧ = 0.7, so p = 0.7.", "hints": ["p is the frequency of A: copies of A ÷ all copies."], "numberFeedback": {"0.3": "That is q, the frequency of the recessive allele a. p is for A.", "7": "That is the number of A copies. Divide by all 10 copies."}},
       {"label": "Quick check", "kind": "number", "prompt": "q = 0.3. What is p?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7.", "hints": ["p + q = 1"], "numberFeedback": {"1.3": "p + q = 1, so take q away from 1: 1 − 0.3."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Which term is the frequency of heterozygous individuals (Aa)?", "options": [["p²", "p² is homozygous dominant (AA)."], ["pq", "The term is 2pq. The 2 is part of it."], ["2pq", ""], ["q²", "q² is homozygous recessive (aa)."]], "answer": 2, "why": "2pq is the frequency of heterozygotes (Aa).", "hints": ["Look at the middle box in the diagram."]},
       {"label": "Quick check", "kind": "number", "prompt": "p = 0.7 and q = 0.3. What is the frequency of heterozygotes (2pq)? Give a decimal.", "answer": 0.42, "unit": "frequency", "why": "2 × 0.7 × 0.3 = 0.42.", "hints": ["2pq means 2 × p × q."], "numberFeedback": {"0.21": "That is pq. Multiply by 2 as well: 2 × 0.7 × 0.3.", "1": "That adds p and q. 2pq means multiply: 2 × 0.7 × 0.3."}},
@@ -598,12 +598,12 @@ window.ALevelTeachingFamilies = {
     ],
     checks: [
       {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = image size ÷ magnification.", "hints": ["Start with magnification = image size ÷ actual size. How can you rearrange it?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = image size ÷ actual size. How can you rearrange it?"]},
       {"label": "Quick check", "kind": "number", "prompt": "Convert 2.5 mm into µm.", "answer": 2500, "why": "2.5 × 1000 = 2500 µm.", "hints": ["µm is the smaller unit, so multiply by 1000."], "unit": "µm", "numberFeedback": {"0.0025": "Going to a smaller unit, multiply by 1000.", "250": "Multiply by 1000, not 100."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."], ["Their lenses are made of better glass", "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which microscope gives a 3D image of a cell's surface?", "options": [["TEM", "TEM gives 2D images of thin sections."], ["SEM", ""], ["Light microscope", "Light microscopes do not give 3D surface images at this detail."]], "answer": 1, "why": "SEM scans the surface to give a 3D image.", "hints": ["Compare how the electron microscopes examine a specimen."]},
-      {"label": "Try this question", "kind": "number", "prompt": "An image of a mitochondrion is 30 mm long. The magnification is × 15 000. What is its actual length in µm?", "answer": 2, "why": "30 mm = 30 000 µm. 30 000 ÷ 15 000 = 2 µm.", "hints": ["Which relationship links image size, actual size and magnification? Make the size units match."], "unit": "µm", "numberFeedback": {"0.002": "That is in mm. Convert to µm: × 1000.", "450000": "Divide by the magnification; do not multiply.", "2000": "Convert the image size to µm first, then divide."}, "worked": ["Write the equation: actual size = image size ÷ magnification.", "Put the image size in µm: 30 mm × 1000 = 30 000 µm.", "Divide: 30 000 ÷ 15 000 = 2.", "The mitochondrion is 2 µm long."]},
-      {"label": "Try another", "kind": "number", "prompt": "A cell is 50 µm wide. In a drawing it is 25 mm wide. What is the magnification?", "answer": 500, "why": "25 mm = 25 000 µm. 25 000 ÷ 50 = × 500.", "hints": ["Which way round should you use image size and actual size to find magnification? Make their units match."], "numberFeedback": {"0.5": "Convert 25 mm to µm (25 000 µm) before dividing.", "0.002": "Magnification = image ÷ actual, not actual ÷ image."}},
+      {"label": "Try this question", "kind": "number", "prompt": "An image of a mitochondrion is 30 mm long. The magnification is × 15 000. What is its actual length in µm?", "answer": 2, "why": "30 mm = 30 000 µm. ⟦30 000|15 000⟧ = 2 µm.", "hints": ["Which relationship links image size, actual size and magnification? Make the size units match."], "unit": "µm", "numberFeedback": {"0.002": "That is in mm. Convert to µm: × 1000.", "450000": "Divide by the magnification; do not multiply.", "2000": "Convert the image size to µm first, then divide."}, "worked": ["Write the equation: actual size = image size ÷ magnification.", "Put the image size in µm: 30 mm × 1000 = 30 000 µm.", "Divide: 30 000 ÷ 15 000 = 2.", "The mitochondrion is 2 µm long."]},
+      {"label": "Try another", "kind": "number", "prompt": "A cell is 50 µm wide. In a drawing it is 25 mm wide. What is the magnification?", "answer": 500, "why": "25 mm = 25 000 µm. ⟦25 000|50⟧ = × 500.", "hints": ["Which way round should you use image size and actual size to find magnification? Make their units match."], "numberFeedback": {"0.5": "Convert 25 mm to µm (25 000 µm) before dividing.", "0.002": "Magnification = image ÷ actual, not actual ÷ image."}},
     ],
     tasks: [
       {"kind": "number", "guided": true, "prompt": "Convert 0.4 µm into nm.", "answer": 400, "unit": "nm", "hints": ["nm is the smaller unit, so multiply by 1000."], "why": "0.4 × 1000 = 400 nm.", "numberFeedback": {"0.0004": "Going to a smaller unit, multiply by 1000."}},
@@ -2078,9 +2078,9 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Prior learning check", "kind": "number", "prompt": "A quadrat is 0.5 m by 0.5 m. What is its area in m²?", "answer": 0.25, "why": "0.5 × 0.5 = 0.25 m².", "hints": ["Area = length × width."], "unit": "m²", "numberFeedback": {"1": "Multiply, don't add: 0.5 × 0.5.", "0.5": "Multiply both sides: 0.5 × 0.5."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why are quadrats placed at random coordinates?", "options": [["To avoid bias, so the sample represents the habitat", ""], ["To find the most plants", "Choosing places with most plants is biased."], ["To save time", "The reason is a fair sample."], ["To make sure the quadrats cover the whole habitat", "Random placement avoids bias. It does not make the quadrats cover the whole habitat."]], "answer": 0, "why": "Random placement avoids choosing places on purpose.", "hints": ["What would happen if you chose where to put them?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "When is a transect better than random quadrats?", "options": [["When conditions change across the habitat", ""], ["When the habitat is the same everywhere", "Then random sampling is better."], ["When counting animals that move", "Moving animals need mark–release–recapture."], ["When the species is rare", "Rarity does not decide this. A transect suits conditions that change along a line."]], "answer": 0, "why": "A transect shows how the distribution changes along a gradient.", "hints": ["Think about a gradient."]},
-      {"label": "Quick check", "kind": "number", "prompt": "A 0.5 m² quadrat has a mean of 3 plants. What is the density per m²?", "answer": 6, "why": "3 ÷ 0.5 = 6 plants per m².", "hints": ["Divide by the quadrat area."], "unit": "plants", "numberFeedback": {"1.5": "Divide by the area, don't multiply: 3 ÷ 0.5."}},
-      {"label": "Try this question", "kind": "number", "prompt": "In a 400 m² field, ten 0.25 m² quadrats contain a total of 20 daisies. Estimate the number of daisies in the field.", "answer": 3200, "why": "Mean = 2 per quadrat; density = 2 ÷ 0.25 = 8 per m²; 8 × 400 = 3200.", "hints": ["First find the mean per quadrat."], "numberFeedback": {"800": "That uses the mean per quadrat (2) × 400. Convert to per m² first: 2 ÷ 0.25.", "8000": "Use the mean per quadrat (20 ÷ 10 = 2), not the total."}, "worked": ["Mean per quadrat = 20 ÷ 10 = 2.", "Density = 2 ÷ 0.25 m² = 8 daisies per m².", "Population = 8 × 400 m² = 3200 daisies."]},
-      {"label": "Quick check", "kind": "number", "prompt": "In a 250 m² lawn, 0.5 m² quadrats have a mean of 4 clover plants. Estimate the population.", "answer": 2000, "why": "Density = 4 ÷ 0.5 = 8 per m²; 8 × 250 = 2000.", "hints": ["Density first, then × area."], "numberFeedback": {"1000": "Convert to per m² first: 4 ÷ 0.5 = 8."}},
+      {"label": "Quick check", "kind": "number", "prompt": "A 0.5 m² quadrat has a mean of 3 plants. What is the density per m²?", "answer": 6, "why": "⟦3|0.5⟧ = 6 plants per m².", "hints": ["Divide by the quadrat area."], "unit": "plants", "numberFeedback": {"1.5": "Divide by the area, don't multiply: 3 ÷ 0.5."}},
+      {"label": "Try this question", "kind": "number", "prompt": "In a 400 m² field, ten 0.25 m² quadrats contain a total of 20 daisies. Estimate the number of daisies in the field.", "answer": 3200, "why": "Mean = 2 per quadrat; density = ⟦2|0.25⟧ = 8 per m²; 8 × 400 = 3200.", "hints": ["First find the mean per quadrat."], "numberFeedback": {"800": "That uses the mean per quadrat (2) × 400. Convert to per m² first: 2 ÷ 0.25.", "8000": "Use the mean per quadrat (20 ÷ 10 = 2), not the total."}, "worked": ["Mean per quadrat = 20 ÷ 10 = 2.", "Density = 2 ÷ 0.25 m² = 8 daisies per m².", "Population = 8 × 400 m² = 3200 daisies."]},
+      {"label": "Quick check", "kind": "number", "prompt": "In a 250 m² lawn, 0.5 m² quadrats have a mean of 4 clover plants. Estimate the population.", "answer": 2000, "why": "Density = ⟦4|0.5⟧ = 8 per m²; 8 × 250 = 2000.", "hints": ["Density first, then × area."], "numberFeedback": {"1000": "Convert to per m² first: 4 ÷ 0.5 = 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A 0.5 m² quadrat contains a mean of 3 plants. Calculate the estimated density in plants per m².", answer:6, unit:"plants per m²", hints:["Divide the mean count by the area of one quadrat."], why:"3 ÷ 0.5 = 6 plants per m²."},
@@ -2111,12 +2111,12 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Prior learning check", "kind": "number", "prompt": "12 out of 60 animals are marked. What proportion is marked? Give your answer as a decimal.", "answer": 0.2, "why": "12 ÷ 60 = 0.2.", "hints": ["Divide the marked number by the total."], "unit": "decimal", "numberFeedback": {"5": "That is 60 ÷ 12. Divide the other way."}},
+      {"label": "Prior learning check", "kind": "number", "prompt": "12 out of 60 animals are marked. What proportion is marked? Give your answer as a decimal.", "answer": 0.2, "why": "⟦12|60⟧ = 0.2.", "hints": ["Divide the marked number by the total."], "unit": "decimal", "numberFeedback": {"5": "That is 60 ÷ 12. Divide the other way."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why can't quadrats be used to count fish in a lake?", "options": [["Fish move, so they would be missed or counted twice", ""], ["Fish are too large", "Size is not the issue."], ["Quadrats only work in water", "Quadrats are used on land and in shallow water."]], "answer": 0, "why": "Moving animals do not stay in one place to be counted.", "hints": ["Do fish stay still?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "80 animals are marked. In the second sample, ¼ are marked. Roughly how big is the population?", "options": [["320", ""], ["80", "That is just the marked number."], ["20", "That is ¼ of 80."]], "answer": 0, "why": "If 80 is ¼ of the population, the population is 80 × 4 = 320.", "hints": ["80 is what fraction of the population?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which assumption does the method need?", "options": [["Marks do not affect survival and are not lost", ""], ["The population changes a lot between samples", "It must stay about the same."], ["Marked animals stay in one place", "They must mix back into the population."], ["Every animal in the population has been marked", "Only a sample is marked. The method does not need every animal marked."]], "answer": 0, "why": "Marks must not change survival or fall off, and there must be no big births, deaths or migration.", "hints": ["What could make the marked fraction wrong?"]},
-      {"label": "Try this question", "kind": "number", "prompt": "80 animals are marked and released. Later, 60 are caught, of which 12 are marked. Estimate the population size.", "answer": 400, "why": "80 × 60 ÷ 12 = 400.", "hints": ["Use (marked × caught) ÷ recaptured marked."], "numberFeedback": {"16": "That divides 80 by 5 the wrong way round. Use 80 × 60 ÷ 12.", "9": "Use 80 × 60 ÷ 12."}, "worked": ["Marked first time: 80.", "Second sample: 60 caught, 12 marked.", "Population = 80 × 60 ÷ 12.", "= 4800 ÷ 12 = 400."]},
-      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × 40 ÷ 8 = 250.", "hints": ["(marked × caught) ÷ recaptured marked."], "numberFeedback": {"10": "Multiply first: 50 × 40, then ÷ 8."}},
+      {"label": "Try this question", "kind": "number", "prompt": "80 animals are marked and released. Later, 60 are caught, of which 12 are marked. Estimate the population size.", "answer": 400, "why": "80 × ⟦60|12⟧ = 400.", "hints": ["Use (marked × caught) ÷ recaptured marked."], "numberFeedback": {"16": "That divides 80 by 5 the wrong way round. Use 80 × 60 ÷ 12.", "9": "Use 80 × 60 ÷ 12."}, "worked": ["Marked first time: 80.", "Second sample: 60 caught, 12 marked.", "Population = 80 × 60 ÷ 12.", "= 4800 ÷ 12 = 400."]},
+      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × ⟦40|8⟧ = 250.", "hints": ["(marked × caught) ÷ recaptured marked."], "numberFeedback": {"10": "Multiply first: 50 × 40, then ÷ 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What proportion of the sample is marked? Give your answer as a decimal.", answer:0.2, unit: "decimal", hints:["Divide the number marked by the total caught in the second sample."], why:"12 ÷ 60 = 0.2."},
@@ -2204,9 +2204,9 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "Which gametes from this AaBb parent are recombinant?", "options": [["AB and ab", "Those are the non-recombinant gametes."], ["Ab and aB", ""], ["Aa and Bb", "A gamete has one allele of each gene, not two of one gene."]], "answer": 1, "why": "Ab and aB need a crossover between the genes, so they are recombinants.", "hints": ["Which gametes mix alleles from the two chromosomes?"]},
       {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Aabb + 9 aaBb = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the non-recombinant classes (42 + 40). Recombinants are Aabb and aaBb.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the recombinant/non-recombinant pattern."]], "answer": 0, "why": "Far more non-recombinant than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
-      {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. 6 ÷ 80 × 100 = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
-      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "(15 + 13) ÷ 200 × 100 = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = 28 ÷ 200 × 100 = 14%."]},
-      {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "(9 + 7) ÷ 100 × 100 = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
+      {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. ⟦6|80⟧ × 100 = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
+      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100 = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = 28 ÷ 200 × 100 = 14%."]},
+      {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "⟦9 + 7|100⟧ × 100 = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"A parent is AaBb, with A and B on one chromosome and a and b on the other. Which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original chromosomes."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
@@ -2322,7 +2322,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "A plant is Tt. Which describes it?", "options": [["Homozygous dominant", "That would be TT."], ["Heterozygous and tall", ""], ["Homozygous recessive and dwarf", "That would be tt."]], "answer": 1, "why": "Tt has two different alleles (heterozygous), and T is dominant, so it is tall.", "hints": ["Are the two alleles the same or different?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which gametes can a Tt parent make?", "options": [["T and t, in equal numbers", ""], ["Tt", "A gamete carries one allele, not two."], ["T only", "Tt also has a t allele to pass on."]], "answer": 0, "why": "The parent has one T and one t allele. Each gamete gets one of them, so half carry T and half carry t.", "hints": ["A gamete carries one allele of the gene."]},
       {"label": "Quick check", "kind": "square", "prompt": "Build the Punnett square for Tt × Tt. Press each box to choose its genotype.", "genes": ["Tt"], "top": ["T", "t"], "side": ["T", "t"], "given": [], "why": "Each box joins the allele from its column with the allele from its row: TT, Tt, Tt and tt.", "hints": ["Take one allele from the column and one from the row. Put the capital letter first."]},
-      {"label": "Quick check", "kind": "number", "prompt": "In the square, what proportion of the offspring are heterozygous (Tt)? Give your answer as a decimal.", "answer": 0.5, "unit": "decimal", "why": "Tt appears in two of the four boxes: 2 ÷ 4 = ½ = 0.5.", "hints": ["Count the boxes that show Tt."], "numberFeedback": {"0.25": "That is one box. How many boxes show one T and one t?", "0.75": "That is the fraction with at least one T (TT or Tt). Heterozygous means Tt only."}},
+      {"label": "Quick check", "kind": "number", "prompt": "In the square, what proportion of the offspring are heterozygous (Tt)? Give your answer as a decimal.", "answer": 0.5, "unit": "decimal", "why": "Tt appears in two of the four boxes: ⟦2|4⟧ = ½ = 0.5.", "hints": ["Count the boxes that show Tt."], "numberFeedback": {"0.25": "That is one box. How many boxes show one T and one t?", "0.75": "That is the fraction with at least one T (TT or Tt). Heterozygous means Tt only."}},
       {"label": "Quick check", "kind": "number", "prompt": "What proportion of the offspring are tall? Give your answer as a decimal.", "answer": 0.75, "unit": "decimal", "why": "TT and Tt are both tall: 3 of the 4 boxes, so ¾ = 0.75.", "hints": ["T is dominant, so tall is TT or Tt. Count those boxes."], "numberFeedback": {"0.25": "That is the dwarf fraction (tt). Which boxes have at least one dominant T?", "0.5": "That is the heterozygous fraction. Tall is TT as well as Tt."}},
       {"label": "Quick check", "kind": "number", "prompt": "Two Tt plants are crossed and produce 80 offspring. How many are expected to be dwarf?", "answer": 20, "why": "Dwarf is tt, 1 of the 4 boxes: ¼ × 80 = 20.", "hints": ["Find the fraction that are dwarf first, then multiply by 80."], "numberFeedback": {"60": "That is the number expected to be tall (¾ × 80). Dwarf is tt, ¼ of the offspring.", "0.25": "That is the fraction. The question asks for a number of offspring, so multiply by 80."}},
       {"label": "Try this question", "kind": "number", "prompt": "A heterozygous tall plant (Tt) is crossed with a dwarf plant (tt). What proportion of the offspring are expected to be dwarf? Give your answer as a decimal.", "answer": 0.5, "why": "Tt gives T or t; tt gives t. Offspring: Tt, Tt, tt, tt, so half are dwarf.", "hints": ["Write the gametes of each parent, then a Punnett square."], "unit": "decimal", "numberFeedback": {"0.25": "That is the answer for Tt × Tt. Here one parent is tt, so it only gives t.", "0.75": "That is the tall fraction for Tt × Tt."}, "worked": ["Gametes from Tt: T and t. Gametes from tt: t only.", "Combine them: T with t gives Tt; t with t gives tt.", "Half the offspring are Tt (tall) and half are tt (dwarf).", "Fraction dwarf = ½ = 0.5."]},
@@ -2413,12 +2413,12 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "What does the chi-squared test compare?", "options": [["Two means", "That is a t-test."], ["Observed and expected counts", ""], ["Two variables that may be correlated", "That is a correlation test."]], "answer": 1, "why": "Chi-squared compares observed counts with the counts expected from a ratio.", "hints": ["Look at the two columns in the table."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a correct null hypothesis for this cross?", "options": [["There is no significant difference between the observed and expected numbers", ""], ["The observed numbers are different from 3 : 1", "A null hypothesis says there is no significant difference."], ["The tall allele is dominant", "That is a fact about the alleles, not a null hypothesis."]], "answer": 0, "why": "The null hypothesis is always ‘no significant difference’.", "hints": ["A null hypothesis says there is ‘no …’."]},
       {"label": "Quick check", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. What is the expected count for each class?", "answer": 30, "why": "60 × ½ = 30 in each class.", "hints": ["Multiply the total by the fraction for each class."], "numberFeedback": {"60": "That is the total. Each class is half of it.", "0.5": "That is the fraction. Multiply it by 60."}},
-      {"label": "Quick check", "kind": "number", "prompt": "Second class: O = 12 and E = 10. What is (O − E)² ÷ E?", "answer": 0.4, "why": "(12 − 10)² ÷ 10 = 4 ÷ 10 = 0.4.", "hints": ["Subtract, square, then divide by E."], "numberFeedback": {"0.2": "Square the difference first: (12 − 10)² = 4.", "4": "Now divide by E: 4 ÷ 10.", "0.33": "Divide by E (10), not by O (12)."}},
+      {"label": "Quick check", "kind": "number", "prompt": "Second class: O = 12 and E = 10. What is (O − E)² ÷ E?", "answer": 0.4, "why": "(12 − 10)² ÷ 10 = ⟦4|10⟧ = 0.4.", "hints": ["Subtract, square, then divide by E."], "numberFeedback": {"0.2": "Square the difference first: (12 − 10)² = 4.", "4": "Now divide by E: 4 ÷ 10.", "0.33": "Divide by E (10), not by O (12)."}},
       {"label": "Quick check", "kind": "number", "prompt": "A 9 : 3 : 3 : 1 cross has 4 classes. How many degrees of freedom?", "answer": 3, "why": "4 − 1 = 3.", "hints": ["Classes − 1."], "numberFeedback": {"4": "Take away 1: 4 − 1.", "16": "Count the classes (4), not the boxes."}},
       {"label": "Quick check", "kind": "choice", "prompt": "χ² = 0.53. The critical value (1 degree of freedom, p = 0.05) is 3.84. What do you conclude?", "options": [["The difference is significant", "0.53 is smaller than 3.84, so the difference is not significant."], ["The difference is not significant and is due to chance", ""], ["The 3 : 1 ratio has been proved", "A statistical test cannot prove a ratio. It only shows the difference is likely due to chance."]], "answer": 1, "why": "0.53 < 3.84, so accept the null hypothesis: the difference is due to chance.", "hints": ["Is 0.53 bigger or smaller than 3.84?"]},
       {"label": "Try this question", "kind": "number", "prompt": "A 3 : 1 ratio is expected. A cross gives 84 tall and 16 dwarf plants. Calculate χ². Give your answer to 2 decimal places.", "answer": 4.32, "why": "Expected 75 and 25. (84 − 75)² ÷ 75 = 1.08 and (16 − 25)² ÷ 25 = 3.24. χ² = 4.32.", "hints": ["First find the expected counts from the 100 plants."], "numberFeedback": {"1.08": "That is only the tall class. Add the dwarf class (3.24).", "3.24": "That is only the dwarf class. Add the tall class (1.08).", "0": "Use the expected counts 75 and 25, not the ratio."}, "worked": ["Total = 84 + 16 = 100.", "Expected: 100 × ¾ = 75 tall and 100 × ¼ = 25 dwarf.", "Tall: (84 − 75)² ÷ 75 = 81 ÷ 75 = 1.08.", "Dwarf: (16 − 25)² ÷ 25 = 81 ÷ 25 = 3.24.", "χ² = 1.08 + 3.24 = 4.32."]},
       {"label": "Try this question", "kind": "choice", "prompt": "χ² = 4.32 with 1 degree of freedom. The critical value at p = 0.05 is 3.84. What do you conclude?", "options": [["The difference is not significant and is due to chance", "4.32 is bigger than 3.84, so the difference is significant."], ["The difference is significant, so reject the null hypothesis", ""], ["The 3 : 1 ratio is proved wrong", "A significant result suggests the ratio does not fit, but statistics never prove it."]], "answer": 1, "why": "4.32 > 3.84, so the difference is significant: it is unlikely to be due to chance.", "hints": ["Is 4.32 bigger or smaller than 3.84?"]},
-      {"label": "Try another", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. The counts are 36 and 24. Calculate χ².", "answer": 2.4, "why": "Expected 30 and 30. 36 ÷ 30 + 36 ÷ 30 = 1.2 + 1.2 = 2.4.", "hints": ["Expected counts: 60 × ½."], "numberFeedback": {"1.2": "That is one class. Add the other: 1.2 + 1.2."}},
+      {"label": "Try another", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. The counts are 36 and 24. Calculate χ².", "answer": 2.4, "why": "Expected 30 and 30. ⟦36|30⟧ + ⟦36|30⟧ = 1.2 + 1.2 = 2.4.", "hints": ["Expected counts: 60 × ½."], "numberFeedback": {"1.2": "That is one class. Add the other: 1.2 + 1.2."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A 3:1 model predicts counts in a sample of 120. How many are expected in the smaller class?", answer:30, unit:"offspring", hints:["The smaller class is one quarter of the total."], why:"¼ × 120 = 30."},
@@ -2609,7 +2609,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The nucleus contains chromosomes: long, linear DNA wound around proteins (histones). A nucleolus makes ribosomes. The nuclear envelope has pores that let mRNA out.",
       "Mitochondria are the site of aerobic respiration, which makes ATP. Chloroplasts, in plants and algae, are the site of photosynthesis.",
       "Ribosomes make proteins. Rough ER is covered in ribosomes and processes the proteins they make. Smooth ER has no ribosomes and makes and processes lipids.",
-      "The Golgi apparatus modifies proteins and lipids and packages them into vesicles. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
+      "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
       "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant and algal cells also have a cellulose cell wall outside the membrane, and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
       "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system.",
     ],
@@ -2709,14 +2709,14 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Prior learning check", "kind": "choice", "prompt": "In which stage are chromosomes lined up at the equator?", "options": [["Metaphase", ""], ["Anaphase", "In anaphase chromatids move apart."], ["Interphase", "In interphase chromosomes are not visible."]], "answer": 0, "why": "Metaphase: M for middle.", "hints": ["Compare chromosome alignment with what happens when chromatids separate."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why use the tip of a root?", "options": [["Many of its cells are dividing", ""], ["Its cells are largest", "Size is not the reason."], ["It has chloroplasts", "Root cells have no chloroplasts."]], "answer": 0, "why": "The meristem has many dividing cells.", "hints": ["Where does growth happen?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the root tip squashed?", "options": [["To make a single layer of cells", ""], ["To stain the chromosomes", "The stain does that."], ["To kill the cells", "Squashing spreads the cells out."]], "answer": 0, "why": "One layer lets light through and stops cells overlapping.", "hints": ["What would overlapping cells do?"]},
-      {"label": "Quick check", "kind": "number", "prompt": "In a field of view, 12 out of 80 cells are in mitosis. What is the mitotic index?", "answer": 0.15, "why": "12 ÷ 80 = 0.15.", "hints": ["Divide cells in mitosis by the total."], "numberFeedback": {"6.67": "That is 80 ÷ 12. Divide the other way.", "0.17": "Divide by the total (80), not by the cells not in mitosis."}},
+      {"label": "Quick check", "kind": "number", "prompt": "In a field of view, 12 out of 80 cells are in mitosis. What is the mitotic index?", "answer": 0.15, "why": "⟦12|80⟧ = 0.15.", "hints": ["Divide cells in mitosis by the total."], "numberFeedback": {"6.67": "That is 80 ÷ 12. Divide the other way.", "0.17": "Divide by the total (80), not by the cells not in mitosis."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why count cells in several fields of view?", "options": [["To get a representative sample", ""], ["To make the index larger", "Counting more does not aim to change the value."], ["Because cells move", "The cells are fixed and stained."]], "answer": 0, "why": "More fields give a more representative count.", "hints": ["One field might be unusual."]},
-      {"label": "Try this question", "kind": "number", "prompt": "A cell cycle lasts 20 hours. A student counts 200 cells, of which 30 are in mitosis. Estimate the time spent in mitosis, in hours.", "answer": 3, "why": "Index = 30 ÷ 200 = 0.15; 0.15 × 20 = 3 hours.", "hints": ["How can the fraction of cells in mitosis estimate the fraction of the cycle spent there?"], "unit": "hours", "numberFeedback": {"0.15": "That is the mitotic index. Multiply it by the cycle length.", "6.67": "Use 30 ÷ 200, then × 20."}, "worked": ["Mitotic index = 30 ÷ 200 = 0.15.", "The fraction of cells in mitosis estimates the fraction of the cycle in mitosis.", "Time in mitosis = 0.15 × 20 hours = 3 hours."]},
-      {"label": "Try another", "kind": "number", "prompt": "A cell cycle lasts 24 hours. 18 out of 150 cells are in mitosis. Estimate the time spent in mitosis, in hours.", "answer": 2.88, "why": "18 ÷ 150 = 0.12; 0.12 × 24 = 2.88 hours.", "hints": ["Mitotic index × cycle length."], "unit": "hours", "numberFeedback": {"0.12": "That is the index. Multiply by 24."}},
+      {"label": "Try this question", "kind": "number", "prompt": "A cell cycle lasts 20 hours. A student counts 200 cells, of which 30 are in mitosis. Estimate the time spent in mitosis, in hours.", "answer": 3, "why": "Index = ⟦30|200⟧ = 0.15; 0.15 × 20 = 3 hours.", "hints": ["How can the fraction of cells in mitosis estimate the fraction of the cycle spent there?"], "unit": "hours", "numberFeedback": {"0.15": "That is the mitotic index. Multiply it by the cycle length.", "6.67": "Use 30 ÷ 200, then × 20."}, "worked": ["Mitotic index = 30 ÷ 200 = 0.15.", "The fraction of cells in mitosis estimates the fraction of the cycle in mitosis.", "Time in mitosis = 0.15 × 20 hours = 3 hours."]},
+      {"label": "Try another", "kind": "number", "prompt": "A cell cycle lasts 24 hours. 18 out of 150 cells are in mitosis. Estimate the time spent in mitosis, in hours.", "answer": 2.88, "why": "⟦18|150⟧ = 0.12; 0.12 × 24 = 2.88 hours.", "hints": ["Mitotic index × cycle length."], "unit": "hours", "numberFeedback": {"0.12": "That is the index. Multiply by 24."}},
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "What is the purpose of the hydrochloric acid in a root-tip squash?", "options": ["To separate the cells", "To stain the chromosomes", "To stop the cells dividing"], "answer": 0, "hints": ["Think about the material between neighbouring root-tip cells."], "why": "Acid breaks down the material holding cells together."},
-      {"kind": "choice", "prompt": "40 out of 250 cells are in mitosis. What is the mitotic index?", "options": ["0.16", "0.625", "6.25"], "answer": 0, "hints": ["Cells in mitosis ÷ total."], "why": "40 ÷ 250 = 0.16."},
+      {"kind": "choice", "prompt": "40 out of 250 cells are in mitosis. What is the mitotic index?", "options": ["0.16", "0.625", "6.25"], "answer": 0, "hints": ["Cells in mitosis ÷ total."], "why": "⟦40|250⟧ = 0.16."},
       {"kind": "writing", "prompt": "Describe how to prepare a root-tip squash to observe mitosis.", "hints": ["How are the cells separated, made visible and spread for viewing?"], "points": ["Cut the tip of a root (the meristem).", "Put it in hydrochloric acid to separate the cells, then rinse.", "Stain it (for example with toluidine blue) to make chromosomes visible.", "Squash it under a coverslip, pressing straight down, to make a single layer of cells.", "Observe with an optical microscope at high power."]},
     ],
     catchup: "a2-mitindex",
@@ -3026,7 +3026,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "For the same sample, N(N − 1) = 90 and Σn(n − 1) = 36. Calculate d.",
         "answer": 2.5,
-        "why": "d = 90 ÷ 36 = 2.5.",
+        "why": "d = ⟦90|36⟧ = 2.5.",
         "hints": [
           "Divide the top (90) by the bottom (36)."
         ],
@@ -3064,7 +3064,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A sample of beetles contains four species with 7, 5, 3 and 1 individuals. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 3 significant figures.",
         "answer": 3.53,
-        "why": "N = 16, so N(N − 1) = 240. Σn(n − 1) = 42 + 20 + 6 + 0 = 68. d = 240 ÷ 68 = 3.53.",
+        "why": "N = 16, so N(N − 1) = 240. Σn(n − 1) = 42 + 20 + 6 + 0 = 68. d = ⟦240|68⟧ = 3.53.",
         "hints": [
           "Find N first, then N(N − 1), then each n(n − 1)."
         ],
@@ -3086,7 +3086,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A sample has four species with 9, 6, 3 and 2 individuals. Calculate d. Give your answer to 3 significant figures.",
         "answer": 3.45,
-        "why": "N = 20, so N(N − 1) = 380. Σn(n − 1) = 72 + 30 + 6 + 2 = 110. d = 380 ÷ 110 = 3.45.",
+        "why": "N = 20, so N(N − 1) = 380. Σn(n − 1) = 72 + 30 + 6 + 2 = 110. d = ⟦380|110⟧ = 3.45.",
         "hints": [
           "N(N − 1) ÷ Σn(n − 1), working out each part first."
         ],
@@ -3114,7 +3114,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "N = 15. Work out N(N − 1) and each n(n − 1)."
         ],
-        "why": "N = 15, so N(N − 1) = 210. Σn(n − 1) = 56 + 12 + 6 = 74. d = 210 ÷ 74 = 2.84."
+        "why": "N = 15, so N(N − 1) = 210. Σn(n − 1) = 56 + 12 + 6 = 74. d = ⟦210|74⟧ = 2.84."
       }
     ],
     "catchup": "a4-biodiv",
@@ -3267,7 +3267,7 @@ Object.assign(window.ALevelTeachingFamilies, {
           ]
         ],
         "answer": 0,
-        "why": "Efficiency = net production of the primary consumers ÷ net production of the producers × 100.",
+        "why": "Efficiency = ⟦net production of the primary consumers|net production of the producers⟧ × 100.",
         "hints": [
           "Which trophic level is the 'after' level?"
         ]
@@ -3277,7 +3277,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "The producers' net production is 20 000 kJ m⁻² year⁻¹. The primary consumers' net production is 1 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of transfer.",
         "answer": 8,
-        "why": "1 600 ÷ 20 000 × 100 = 8%.",
+        "why": "⟦1 600|20 000⟧ × 100 = 8%.",
         "hints": [
           "Divide the primary consumers' figure by the producers' figure, then × 100."
         ],
@@ -3340,7 +3340,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a grassland the gross primary production is 31 000 kJ m⁻² year⁻¹. The producers lose 19 000 kJ m⁻² year⁻¹ in respiration. The net production of the primary consumers is 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from the producers to the primary consumers.",
         "answer": 5,
-        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = 600 ÷ 12 000 × 100 = 5%.",
+        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = ⟦600|12 000⟧ × 100 = 5%.",
         "hints": [
           "First find the producers' net production. Then divide."
         ],
@@ -3362,7 +3362,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In another grassland the gross primary production is 25 000 kJ m⁻² year⁻¹ and the producers lose 15 500 kJ m⁻² year⁻¹ in respiration. The primary consumers' net production is 760 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
         "answer": 8,
-        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = 760 ÷ 9 500 × 100 = 8%.",
+        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = ⟦760|9 500⟧ × 100 = 8%.",
         "hints": [
           "Find the producers' NPP first."
         ],
@@ -3392,7 +3392,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Divide the primary consumers' figure by the producers' figure, then multiply by 100."
         ],
-        "why": "720 ÷ 9 000 × 100 = 8%."
+        "why": "⟦720|9 000⟧ × 100 = 8%."
       }
     ],
     "catchup": "a5-productivity",
@@ -3472,7 +3472,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "3 cm³ of stock solution is made up to 12 cm³ with water. Calculate the dilution factor.",
         "answer": 4,
-        "why": "Dilution factor = final volume ÷ stock volume = 12 ÷ 3 = 4.",
+        "why": "Dilution factor = ⟦final volume|stock volume⟧ = ⟦12|3⟧ = 4.",
         "hints": [
           "Divide the final volume by the volume of stock."
         ],
@@ -3486,7 +3486,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A stock solution has a concentration of 20 mmol dm⁻³. It is diluted by a dilution factor of 4. What is the new concentration?",
         "answer": 5,
-        "why": "20 ÷ 4 = 5 mmol dm⁻³.",
+        "why": "⟦20|4⟧ = 5 mmol dm⁻³.",
         "hints": [
           "Divide the stock concentration by the dilution factor."
         ],
@@ -3500,7 +3500,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A student needs 10 cm³ of solution at a dilution factor of 5. What volume of stock solution is needed?",
         "answer": 2,
-        "why": "Stock volume = final volume ÷ dilution factor = 10 ÷ 5 = 2 cm³.",
+        "why": "Stock volume = ⟦final volume|dilution factor⟧ = ⟦10|5⟧ = 2 cm³.",
         "hints": [
           "Divide the final volume by the dilution factor."
         ],
@@ -3561,7 +3561,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A student needs 25 cm³ of a 0.4 mmol dm⁻³ glucose standard. The stock solution is 10 mmol dm⁻³. What volume of stock solution is needed? Give your answer in cm³.",
         "answer": 1,
-        "why": "Dilution factor = 10 ÷ 0.4 = 25. Stock volume = 25 ÷ 25 = 1 cm³.",
+        "why": "Dilution factor = ⟦10|0.4⟧ = 25. Stock volume = ⟦25|25⟧ = 1 cm³.",
         "hints": [
           "Find the dilution factor from the two concentrations first."
         ],
@@ -3582,7 +3582,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A student needs 50 cm³ of a 0.5 mmol dm⁻³ glucose standard from a 20 mmol dm⁻³ stock. What volume of stock solution is needed? Give your answer in cm³.",
         "answer": 1.25,
-        "why": "Dilution factor = 20 ÷ 0.5 = 40. Stock volume = 50 ÷ 40 = 1.25 cm³.",
+        "why": "Dilution factor = ⟦20|0.5⟧ = 40. Stock volume = ⟦50|40⟧ = 1.25 cm³.",
         "hints": [
           "Dilution factor first, then final volume ÷ dilution factor."
         ],
@@ -3602,7 +3602,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Final volume = 5 + 20 = 25 cm³. Divide by the stock volume."
         ],
-        "why": "25 ÷ 5 = 5."
+        "why": "⟦25|5⟧ = 5."
       },
       {
         "kind": "number",
@@ -3612,7 +3612,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Dilution factor = 10 ÷ 2. Then final volume ÷ dilution factor."
         ],
-        "why": "Dilution factor 5. Stock volume = 20 ÷ 5 = 4 cm³."
+        "why": "Dilution factor 5. Stock volume = ⟦20|5⟧ = 4 cm³."
       }
     ],
     "catchup": "a6-glucal",
@@ -3793,7 +3793,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "The sarcomere shortens by 0.6 µm from a relaxed length of 2.4 µm. Calculate the percentage decrease in its length.",
         "answer": 25,
-        "why": "0.6 ÷ 2.4 × 100 = 25%.",
+        "why": "⟦0.6|2.4⟧ × 100 = 25%.",
         "hints": [
           "Divide the change by the relaxed length, then multiply by 100."
         ],
@@ -3809,7 +3809,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A sarcomere measures 36 mm on a micrograph with a magnification of ×15 000. Calculate its actual length in µm.",
         "answer": 2.4,
-        "why": "36 mm = 36 000 µm. Actual length = 36 000 ÷ 15 000 = 2.4 µm.",
+        "why": "36 mm = 36 000 µm. Actual length = ⟦36 000|15 000⟧ = 2.4 µm.",
         "hints": [
           "Change mm to µm first, then divide by the magnification."
         ],
@@ -3824,7 +3824,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A relaxed sarcomere measures 44 mm on a micrograph with a magnification of ×20 000. When the muscle contracts, the sarcomere is 1.7 µm long. Calculate the percentage decrease in the length of the sarcomere. Give your answer to 3 significant figures.",
         "answer": 22.7,
-        "why": "Relaxed length = 44 000 µm ÷ 20 000 = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = 0.5 ÷ 2.2 × 100 = 22.7%.",
+        "why": "Relaxed length = ⟦44 000 µm|20 000⟧ = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = ⟦0.5|2.2⟧ × 100 = 22.7%.",
         "hints": [
           "Find the actual relaxed length first. Then find the shortening, then the percentage."
         ],
@@ -3878,7 +3878,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Shortening = 0.5 µm. Divide by the relaxed length, then multiply by 100."
         ],
-        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. 0.5 ÷ 2.0 × 100 = 25%."
+        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. ⟦0.5|2.0⟧ × 100 = 25%."
       }
     ],
     "catchup": "a6-muscle",
@@ -4034,7 +4034,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "After 10 minutes, 8 of the 10 woodlice are on the damp side. Calculate the percentage on the damp side.",
         "answer": 80,
-        "why": "8 ÷ 10 × 100 = 80%.",
+        "why": "⟦8|10⟧ × 100 = 80%.",
         "hints": [
           "Divide the number on the damp side by the total number of woodlice and multiply by 100."
         ],
@@ -4074,7 +4074,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In three repeats, 6, 8 and 7 of 10 woodlice are on the damp side. Calculate the mean number on the damp side.",
         "answer": 7,
-        "why": "Total = 6 + 8 + 7 = 21. Mean = 21 ÷ 3 = 7.",
+        "why": "Total = 6 + 8 + 7 = 21. Mean = ⟦21|3⟧ = 7.",
         "hints": [
           "Add the three numbers and divide by 3."
         ],
@@ -4112,7 +4112,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A student puts 20 woodlice in a choice chamber with a damp side and a dry side. After 10 minutes, 14 woodlice are on the damp side. The student repeats the test twice. In the repeats there are 15 and 16 woodlice on the damp side. Calculate the mean percentage of the woodlice on the damp side.",
         "answer": 75,
-        "why": "Mean number on the damp side = (14 + 15 + 16) ÷ 3 = 15. Percentage = 15 ÷ 20 × 100 = 75%.",
+        "why": "Mean number on the damp side = ⟦14 + 15 + 16|3⟧ = 15. Percentage = ⟦15|20⟧ × 100 = 75%.",
         "hints": [
           "Find the mean number on the damp side first. Then change it to a percentage of 20."
         ],
@@ -4133,7 +4133,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
         "answer": 83.3,
-        "why": "Mean = (10 + 11 + 9) ÷ 3 = 10. Percentage = 10 ÷ 12 × 100 = 83.3%.",
+        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. Percentage = ⟦10|12⟧ × 100 = 83.3%.",
         "hints": [
           "Mean first, then the percentage of 12."
         ],
@@ -4155,7 +4155,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Divide 7 by 8, then multiply by 100."
         ],
-        "why": "7 ÷ 8 × 100 = 87.5%."
+        "why": "⟦7|8⟧ × 100 = 87.5%."
       },
       {
         "kind": "number",
@@ -4165,7 +4165,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Find the mean number first. Then divide by 10 and multiply by 100."
         ],
-        "why": "Mean = (7 + 9 + 8) ÷ 3 = 8. 8 ÷ 10 × 100 = 80%."
+        "why": "Mean = ⟦7 + 9 + 8|3⟧ = 8. ⟦8|10⟧ × 100 = 80%."
       }
     ],
     "catchup": "a6-taxes",

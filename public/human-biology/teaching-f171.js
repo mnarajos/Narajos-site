@@ -352,7 +352,8 @@
       revision: 1,
       goal: "Use repeated measurements and their conditions to judge whether an apparent trend is credible.",
       activate: ["Quick check: how do repeatability and accuracy differ?", "Repeated measurements may agree with one another but still differ from a trusted reference. That would show good repeatability and poor accuracy."],
-      explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings.",
+      explain: ["Check units, conditions and equipment before inferring change. A missing value is unknown.",
+        "Repeat readings can differ for two kinds of reason. Random variation and random error are chance differences. Blood pressure really changes a little from minute to minute, and no measurement is perfectly exact. Some readings come out higher and some lower, so repeating the test and using the mean reduces their effect. A systematic error, such as an offset, pushes every reading the same way, for example always 5 units too high. More readings do not remove it. Comparing the instrument with a trusted reference can show it.",
         "For a peak-flow diary, the usual method is three attempts, recording the highest valid reading under the agreed plan. Note the time, technique, symptoms and when any inhaler was used. Some inhaled medicines relax airway muscle and can improve airflow, but a change after use does not by itself establish its cause."],
       compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
         ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
@@ -485,7 +486,7 @@
       model: [
         "The outcome is change in reported nightly sleep after four weeks. Compare both groups: 35 minutes versus 15, a difference of 20 minutes. Improvement within one group alone cannot isolate an effect.",
         "People chose whether to attend. Motivation could influence both that choice and changes in sleep routine, providing another explanation.",
-        "The workshop group reported a larger gain. Self-selection prevents attributing that gain solely to the workshop. A randomised comparison under similar conditions could strengthen a causal inference. A larger sample and longer follow-up would address other limitations."
+        "The workshop group reported a larger gain. Self-selection means we cannot say the workshop alone caused that gain. A randomised comparison under similar conditions could strengthen a causal inference. A larger sample and longer follow-up would address other limitations."
       ],
       skills: ["variables", "evidence", "graph", "rate"],
       guided: choice("In the sleep study, workshop volunteers are also more likely to change their evening routine. How does this affect the conclusion?", 2,

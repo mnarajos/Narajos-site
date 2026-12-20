@@ -271,7 +271,7 @@ var additions=[
  id:"var-f171-disclosure-multi",unit:"f171",area:5,section:"5.3",type:"multi",level:"apply",
  register:"5.3-r04",cras:"Strategy: judge when the usual rule may be overridden.",
  stem:"Select TWO situations where sharing patient information without consent may be justified.",
- options:["A doctor must report a notifiable disease such as TB to public health","Sharing is needed to protect someone from serious harm","A concerned neighbour asks the surgery how the patient is getting on","A journalist asks the hospital for details about a well-known patient"],
+ options:["A doctor must report a notifiable disease (one that the law says must be reported) such as TB to public health","Sharing is needed to protect someone from serious harm","A concerned neighbour asks the surgery how the patient is getting on","A journalist asks the hospital for details about a well-known patient"],
  correct:[0,1],
  model:"Reporting a notifiable disease; protecting someone from serious harm.",
  explain:"Confidentiality can be set aside when the law requires it, as with notifiable diseases, or when sharing is needed to prevent serious harm. Curiosity or interest is never enough.",

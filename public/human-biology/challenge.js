@@ -237,7 +237,7 @@ function filter(unit,scope){
  else if(scope==="unit-revise")list=list.filter(function(q){return ["warmup","core","apply"].includes(q.level);});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
- else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
+ else if(scope==="f175-transport"||byId[scope]?.unit===unit||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;
@@ -286,6 +286,7 @@ function routeNav(unit,current,area,choices={}){
   }).join("")+'</nav>';
 }
 function topicActions(unit,area){
+ if(isKnowledge(unit))return ""; // Coursework units have no topic flashcard decks.
  // Lesson-level Revise and Challenge live on each lesson row and its tabs (as in A-level); the topic header only offers Flashcards.
  const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
  const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
@@ -310,7 +311,7 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
- const compactTopic=mode==="learn"&&f170&&area?.code==="a1";
+ const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
  // A short quiet list keeps the few other entries: mistakes (only when there are some), Explain the biology (F170),
  // Clinical case questions (F171) and Build Understanding.
@@ -604,9 +605,10 @@ function bestForm(q,answer){
  answer=answer||{};
  if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
- var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation')+'</legend><div class="k-options">';
+ var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
+ var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
  h+=answer.optionOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kbest" value="'+i+'"'+(answer.choice===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.options[i])+'</span></label>';}).join("");
- h+='</div></fieldset><fieldset'+(q.classification?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> Which scientific reason supports your choice?</legend><div class="k-options">';
+ h+='</div></fieldset><fieldset'+(staged?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> '+esc(legends[1]||'Which scientific reason supports your choice?')+'</legend><div class="k-options">';
  h+=answer.reasonOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kreason" value="'+i+'"'+(answer.reason===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.reasons[i])+'</span></label>';}).join("");
  return h+'</div></fieldset></div>';
 }
@@ -651,10 +653,12 @@ function evidenceTable(table,reveal){
   }).join("")+'</tbody></table></div>';
 }
 const practiceFigures={
- "practice-airway":["airway","Airway lining showing cilia and a mucus layer with trapped particles."],
+ "practice-airway":["airway","Airway lining: cells with cilia, a layer of mucus above them with dots in it, and a brown arrow showing the direction the mucus moves."],
+ "practice-airway-labelled":["airway-labelled","Airway lining: cells with cilia, a layer of mucus above them, and a brown arrow showing the direction the mucus moves. A black line from the label dust or pathogens trapped points to a dot in the mucus."],
  "practice-breath-in":["breath-in","Chest cavity in inspiration with a flattened diaphragm, expanded lungs, and outward rib movement."],
  "practice-cuff":["cuff","A cuff is wrapped around the upper arm, connected to a display reading 124 over 78."],
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
+ "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell towards the middle. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
  "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
@@ -799,6 +803,14 @@ function showHelp(){
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
 function questionPrompt(q){
+ // A stem written with blank lines between paragraphs shows each paragraph on its own line:
+ // the context first, then the task as the heading.
+ if(String(q.stem).indexOf("\n\n")!==-1){
+  var parts=String(q.stem).split(/\n{2,}/).map(function(t){return t.trim();}).filter(Boolean);
+  var task=parts.pop();
+  return '<div id="f170-prompt" class="k-reading-prompt">'+parts.map(function(t){return '<p class="reading-copy k-reading-context">'+esc(t)+'</p>';}).join("")+
+   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
+ }
  if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
  // a question follows a complete context sentence. Decimal points are untouched.

@@ -448,6 +448,7 @@ window.KeystoneHumanLessons = {
     },
     "f170/2.1.3": {
       further: [
+        ["catchup/f170/1.1.1.muscle", "Explain weakness after muscle deterioration"],
         ["catchup/f170/2.1.3.cirrhosis", "Complete the missing links in cirrhosis"],
         ["challenge/f170/f170-lung-diffusion-compare", "Compare emphysema with pulmonary fibrosis"],
         ["challenge/f170/f170-septal-openings", "Identify heart defects from diagrams"]
@@ -482,7 +483,7 @@ window.KeystoneHumanLessons = {
       prior: ["f170/2.1.3", "Return to When organs fail"],
       explain: [
         "Cirrhosis involves long-term scarring and changes to the structure and function of the liver. Hepatocytes are liver cells.",
-        "Hepatocytes normally process bilirubin, a pigment formed during the breakdown of red blood cells, so it can be excreted in bile. They also produce albumin, a plasma protein that helps draw water into blood vessels."
+        "Hepatocytes normally process bilirubin, a pigment formed during the breakdown of red blood cells, so it can be excreted in bile. They also produce albumin, a plasma protein that helps keep water in blood vessels by osmosis."
       ],
       modelMedia: {1: "clotting-proteins"},
       modelTitle: "Link altered liver function to easy bruising",

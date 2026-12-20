@@ -736,25 +736,25 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
-    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
+    "hintCue": "Which of these cell types has cilia on its surface?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
-    "stem": "Which cell made the layer above the cells with cilia?",
-    "model": "Goblet cell",
-    "explain": "Goblet cells secrete mucus, which forms the layer facing the airway.",
-    "misconception": "Cilia move the layer. They do not secrete it.",
+    "stem": "The mucus in this airway traps dust and pathogens. The cells below it move the mucus in the direction of the arrow, towards the throat.\n\nWhich type of cell lines this airway?",
+    "model": "Ciliated epithelial cell",
+    "explain": "Ciliated epithelial cells line the airway. Their cilia beat to move the mucus, with the trapped dust and pathogens, towards the throat.",
+    "misconception": "A lining cell that moves mucus has cilia. Flat and cube-shaped cells do not.",
     "level": "apply",
     "samAligned": false,
     "type": "diagram",
     "options": [
-      "Goblet cell",
+      "Ciliated epithelial cell",
       "Squamous epithelial cell",
-      "Red blood cell",
-      "Fibroblast"
+      "Cuboidal epithelial cell",
+      "Smooth muscle cell"
     ],
     "correct": 0,
-    "figure": "practice-airway"
+    "figure": "practice-airway-labelled"
   },
   {
     "id": "visual-f170-airway-alveolus",
@@ -1331,7 +1331,7 @@ additions.push({
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign changes from malignant cells within that specific patch. Which test gives evidence directly relevant to that decision?",
+ stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
  options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
  correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
  explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
@@ -1481,17 +1481,18 @@ additions.push({
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
 });
 additions.push({
- id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",
- stem:"A student says that a build-up of bilirubin explains both jaundice and ascites (fluid in the abdomen) in a person with cirrhosis. Albumin is a blood protein that holds water in the blood. Choose the best correction and the reason for it.",
- options:["Bilirubin accumulation can explain jaundice. Reduced albumin production can help explain ascites.","Reduced albumin directly causes yellowing. Bilirubin accumulation makes fluid collect in the abdomen.","Liver damage explains both symptoms on its own. The changes in the blood are irrelevant.","Bilirubin accumulation can explain jaundice. Increased albumin production can help explain ascites."],
+ id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",stagedReasons:true,
+ stem:"A healthy liver breaks down bilirubin, a natural yellow pigment in the body. A healthy liver also makes albumin, a protein in the blood. Albumin helps stop water leaving blood vessels by osmosis.\n\nA student says that in a person with cirrhosis, jaundice (yellowing of the skin) and ascites (fluid moving from the blood into the abdomen) can both be explained by a build-up of bilirubin.\n\nChoose the best correction and the reason for it.",
+ stepLegends:["Choose the best correction","Which scientific reason supports your correction?"],
+ options:["Bilirubin explains the jaundice but not the ascites.","Bilirubin explains the ascites but not the jaundice.","Bilirubin explains both symptoms, so the student is correct.","Albumin explains the jaundice but not the ascites."],
  correct:0,
- reasons:["When plasma contains less albumin, its lower oncotic pressure (weaker pull on water) can reduce the return of fluid to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin increases plasma oncotic pressure (the pull on water), forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
+ reasons:["Bilirubin is a pigment, so it does not affect osmosis. Less albumin lets more water leave the blood vessels.","Bilirubin is a protein in the blood, so it would stop water leaving the blood vessels by osmosis.","Albumin is a yellow pigment, so a build-up of it would explain the colour of the skin in jaundice.","Both substances are made by the liver, so damage to the liver must change them in the same way."],
  reasonCorrect:0,
- model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production can lower plasma oncotic pressure (the blood's pull on water) and contribute to fluid accumulation in the abdomen.",
- explain:"Identify the two different jobs of hepatocytes. Poor bilirubin processing can cause jaundice. Reduced albumin production can contribute to ascites through a change in fluid movement.",
- misconception:"Naming cirrhosis or liver damage leaves out the change in function between the damage and each symptom.",
- correctionHint:"Which substance causes the yellow colour? Which protein helps draw water into blood vessels?",
- hintCue:"Link each symptom to a specific function that damaged hepatocytes carry out less effectively."
+ model:"Bilirubin is a yellow pigment, so a build-up explains the yellow skin of jaundice. It does not affect osmosis, so it cannot explain the ascites. Less albumin lets more water leave the blood vessels by osmosis, which can help explain fluid collecting in the abdomen.",
+ explain:"Match each symptom to the substance that can explain it. The yellow colour comes from a pigment, bilirubin. Fluid leaving the blood depends on albumin, which helps keep water in the vessels by osmosis.",
+ misconception:"Using one substance to explain both symptoms misses that bilirubin is a pigment, while albumin is the protein that affects how water moves by osmosis.",
+ correctionHint:"Which substance is a yellow pigment? Which substance affects how much water leaves the blood vessels?",
+ hintCue:"Match each symptom to the one substance that can explain it."
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",
@@ -1729,6 +1730,29 @@ additions.push({
   "hintCue": "What changed in the readings and how comparable are the attempts?",
   "levelsNote": "These points illustrate possible lines of reasoning, rather than one required sentence per mark. Connect observations to their implications, qualify the causal claim and justify improved evidence. Other sound, well-linked analyses may be valid.",
   "samAligned": false
+});
+additions.push({
+ id:"f170-cheek-organelle-evidence", unit:"f170", area:1, section:"1.1.1", catchup:"1.1.3.evidence", type:"written", level:"apply",
+ figure:{
+  src:"/assets/micrographs/buccal-feulgen.webp", width:620, height:634,
+  alt:"A stained cheek cell has a broad, pale interior containing one much darker, rounded patch. A black scale bar lies outside the cell.",
+  credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
+  source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
+ },
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
+ model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
+ explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
+ misconception:"A dark patch alone does not identify an organelle in every preparation. Use the stain and the appearance of the region together.",
+ hintCue:"Compare the staining inside the cell with the surrounding cell material."
+},{
+ id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
+ stem:"All staff initially had normal hearing. Five years of noise measurements and hearing checks are available. Choose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
+ model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
+ explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
+ misconception:"Using old records does not make a study case-control. Look at how people enter the comparison.",
+ hintCue:"What starting group would you need for each proportion?"
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
