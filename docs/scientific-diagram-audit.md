@@ -8578,4 +8578,29 @@ Production verification: #947 merged as `db407ac470dc5cf35392f281ba123778bd1530c
 
 **RP1 milk-clearing endpoint, #543** (`6f08d707`). Retargeted the original fix to main, retaining the current practical layout and wording. The milk label previously crossed its tube. It now sits alongside the trypsin label. The right-hand panel and text alternative identify the visible cross as the endpoint. Compared the ordinary practice view at 320/390/768/1280 px in both themes and checked keyboard submission of the temperature-control question. The labels fit the viewBox. Keep static for identifying timing conditions. The small phone labels and manual screen-reader check remain open.
 
+**Production verification for the preceding source rows**
+
+- RP7 Apply chromatograms, #536 (`778d31c2`). The production build succeeded. Checked both plates in the five-question Apply journey at 320 and 1280 px, in light and dark. The millimetre ruler, front and spot positions gave the expected measurements, including the unmoved spot. The two leaders at the starting line were distinct. All five answers gave the expected feedback and the mobile labels measured at least 14.39 CSS px.
+- RP9 Apply indicator, #531 (`bed1aa70`), and woodlice respirometer, #532 (`b7e76b02`). The configured Cloudflare production trigger built `b7e76b02` successfully (`587377bd-60f2-4625-ac51-11849666b1c3`). The ordinary live lesson HTML matched the merged file byte for byte. Completed the six-question Apply sequence at 320 and 1280 px in light and dark. Blue and yellow were named beside their pH ranges. In the respirometer question the syringe and capillary connected to the gas space, with the woodlice on gauze above chemical X. Tested the incorrect numerical answer and successful fresh-question retry. Inspected the production figures and checked label bounds and page fit. The indicator question and its feedback also passed at native Chromium 200% and 400% zoom. Retain the stills for comparison while answering.
+- RP9 Apply yeast and gas syringe, #533 (`92fb9ea1`). Build `4d019b6e-8618-425b-b800-bbe05d74a5e1` succeeded and the ordinary live page matched the merge. Checked the oil-covered flask and the fresh air/no-oil question at 320 and 1280 px in both themes. The tube opens into the gas space and joins the syringe. The leaders identify the appropriate air, suspension or oil. Both questions gave the expected keyboard feedback. No label overlap or clipping in those eight placements.
+- RP11 Apply calibration graphs, #534 (`cbede476`). Completed the three production questions at 320, 768 and 1280 px. Checked graph values, the standards table, feedback and progression.
+- Year 9 gas exchange, `alveoliSurface()`, #952 (`b293010b`). Cloudflare production build `37a6c4fa-2ee9-4c65-8363-8712c11297e4` succeeded. The deployed source matched the merged file. In the live lesson at 320 and 1280 px in both system colour schemes, all four labels appeared beside their respective air spaces and the adjacent surface-area question gave correct keyboard feedback. At 320 px the label sizes measured 14.06–14.12 CSS px. Keep the comparison static so both surfaces can be inspected together.
+- Alveolus poster, #1021 (`3fa081bd`). In the KS3 The Body and Year 9 gas exchange lessons, checked the poster labels and played and paused the existing animation by keyboard at 320 and 1280 px in both themes.
+
 **Release dependencies.** Documentation-only #467 and #464 merged into their audit parents. #508 remains open with its historical commit preserved. On #531, #533 and #952, hosted hint, immunity-return and probe checks reported failures outside the diagram files. The reported tests passed locally on the respective PR heads. Keep hosted checks as release gates.
+
+
+## Bounded completion and priority backlog
+
+The owner narrowed this exercise to finishing the existing audit PRs and addressing serious problems in reachable learning journeys. The earlier census remains a historical discovery record. Exhaustive legacy discovery, cosmetic changes and speculative GIF cataloguing are outside the remaining work. Recheck unchanged figures only when integration, a failure or a new finding warrants it.
+
+| Remaining work | Priority and disposition |
+| --- | --- |
+| Deliver the existing diagram fixes | Complete current CI/review and verify the affected live journey after each eligible merge. Preserve parent order for #551, #568 and #569. The latest source rows and PRs contain the review evidence. |
+| Human Biology transplanted kidney, `kidney-graft.svg` in F170 2.1.4.graft | P1 deferred. The narrow overview has small route labels. A different arrangement needs subject and layout review, with blood and urine routes kept distinct. |
+| RP1 progress-curve graphs, `graph()` in the colorimeter activity | P1 delivery follow-up in #554. The earlier small-label findings have a verified local graph-enlargement candidate recorded above. Check the latest PR implementation and guidance before interpreting the historical entries as an unfixed source problem. |
+| Previously recorded Paper 3 Reteach/Back journey failure | P1 deferred to the journey owner. Trace the current route before a repair. Preserve the separate diagram fixes and other chats' current navigation changes. |
+| Division working in audited material | Use the maintained accessible fraction renderer and explicit numerator/denominator boundaries. Coordinate #1102 and #1143 before further conversions. Preserve operations, units and assessment demand. |
+| Shared files with concurrent or unpublished work | Check current main, full overlapping PR patches and visible worktrees before editing. Make targeted changes on isolated branches. Record uncertain ownership and progress independent items. |
+
+The remaining backlog supplies selective follow-up work. Completion of this bounded exercise does not require closing the whole-site census or every historic deferred recommendation.
