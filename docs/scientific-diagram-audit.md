@@ -4292,3 +4292,12 @@ Docs only. No figure changed. The lessons from redrawing the X-ray, ionising rad
 
 `public/assets/practice-diagrams/iv-circuit.svg` in the GCSE current and potential difference lesson. The earlier finding that markers covered circuit parts no longer holds at 320 px. On the teacher's request, the numbered circuit markers are now drawn smaller than the ammeter and voltmeter symbols (about 18 to 19 px across, against about 23 px for the meters), so they cannot be read as components. Question buttons keep a 44 px tap area around the smaller circle. The change applies to unlined markers in circuit figures only.
 
+## RP9 task diagrams: short black labels, explanations in the information box (20 Dec 2026)
+
+`public/alevel/respiration/index.html`, `DIAG.utube`, `DIAG.woodlice`, `DIAG.syringe` (both variants) and `DIAG.btb`. These were deferred as P1 because labels were small at 320 px.
+- Labels are now short names only, in sentence case and black, at 16 units, about 13 to 14 px at 320 px (from about 11 to 12 px in grey). Explanations moved into the information box under each figure, following the teacher's rule that a figure holds labels and the prose holds the explanation: the tap is closed during timing; the syringe resets the liquid; the glucose was boiled and cooled before the yeast was added; the indicator is bromothymol blue.
+- U-tube figure: the "Coloured fluid" line now meets the bottom of the U from below instead of crossing the right-hand tube. The labels "KOH" and "Water bath" sit beside their parts.
+- Woodlice figure: "Syringe" sits under the syringe side arm without touching the bung.
+- Gas syringe, air variant: the label "no oil layer", which pointed at nothing, is removed; the information box says there is no oil layer.
+- Checked at 320 px for clipped text, and with the RP9 review, resume and simulation checks and diagram clarity. The `PAIRS` respirometer drawings, which come from the simulation renderer, are not changed.
+
