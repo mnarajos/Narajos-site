@@ -485,7 +485,7 @@
       model: [
         "The outcome is change in reported nightly sleep after four weeks. Compare both groups: 35 minutes versus 15, a difference of 20 minutes. Improvement within one group alone cannot isolate an effect.",
         "People chose whether to attend. Motivation could influence both that choice and changes in sleep routine, providing another explanation.",
-        "The workshop group reported a larger gain. Self-selection prevents attributing that gain solely to the workshop. A randomised comparison under similar conditions could strengthen a causal inference. A larger sample and longer follow-up would address other limitations."
+        "The workshop group reported a larger gain. Self-selection means we cannot say the workshop alone caused that gain. A randomised comparison under similar conditions could strengthen a causal inference. A larger sample and longer follow-up would address other limitations."
       ],
       skills: ["variables", "evidence", "graph", "rate"],
       guided: choice("In the sleep study, workshop volunteers are also more likely to change their evening routine. How does this affect the conclusion?", 2,
