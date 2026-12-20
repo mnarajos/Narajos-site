@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="t d">
+<title id="t">A cell with chromosomes lined up across the middle</title>
+<desc id="d">An oval cell with fine fibres running from a small pair of rods at each end towards the middle. Four chromosomes, each shaped like an X, are lined up across the middle of the cell. They form two matching pairs: a longer chromosome in orange-brown beside a longer chromosome in blue, and above it, a shorter orange-brown chromosome beside a shorter blue one. Each pair sits side by side, one chromosome on each side of the middle line, and fibres from the left end reach the orange-brown chromosomes and fibres from the right end reach the blue ones.</desc>
+<rect width="600" height="360" fill="#fff"/>
+<ellipse cx="300" cy="182" rx="268" ry="150" fill="#e8f3f1" stroke="#23656c" stroke-width="4"/>
+<g fill="none" stroke="#6fa3a8" stroke-width="2.4" stroke-linecap="round"><path d="M60 182L256 118M60 182L256 250M540 182L344 118M540 182L344 250M60 182L244 182M540 182L356 182"/></g>
+<g stroke="#23656c" stroke-width="5" stroke-linecap="round"><path d="M43 170V194M61 170V194"/></g><g stroke="#23656c" stroke-width="5" stroke-linecap="round"><path d="M539 170V194M557 170V194"/></g>
+<g fill="none" stroke="#c0623a" stroke-width="14" stroke-linecap="round"><path d="M257 72L275 164M275 72L257 164"/></g><circle cx="266" cy="118" r="7.5" fill="#7a3318"/><g fill="none" stroke="#4d7fb5" stroke-width="14" stroke-linecap="round"><path d="M325 72L343 164M343 72L325 164"/></g><circle cx="334" cy="118" r="7.5" fill="#26486d"/><g fill="none" stroke="#c0623a" stroke-width="14" stroke-linecap="round"><path d="M257 220L275 280M275 220L257 280"/></g><circle cx="266" cy="250" r="7.5" fill="#7a3318"/><g fill="none" stroke="#4d7fb5" stroke-width="14" stroke-linecap="round"><path d="M325 220L343 280M343 220L325 280"/></g><circle cx="334" cy="250" r="7.5" fill="#26486d"/>
+</svg>
