@@ -3,7 +3,7 @@ const label = (parts, feedback) => ({
   type: "label", prompt: "Put each label where its line ends.", parts, feedback
 });
 const point = (prompt, answer, feedback) => ({ type: "point", prompt, answer, feedback });
-const choose = (prompt, options, answer, feedback) => ({ type: "choice", prompt, options, answer, feedback });
+const choose = (prompt, options, answer, feedback, optionFeedback) => ({ type: "choice", prompt, options, answer, feedback, optionFeedback });
 const trace = (prompt, options, answer, feedback, optionFeedback) => ({
   ...choose(prompt, options, answer, feedback), optionFeedback, showDiagram: true
 });
@@ -12,40 +12,6 @@ const number = (prompt, answer, unit, feedback) => ({ type: "number", prompt, an
 const written = (prompt, points) => ({ type: "written", prompt, points });
 
 export const topics = {
-  "kidney-graft": {
-    group: "Human Biology F170", title: "Trace the connections to a transplanted kidney",
-    cue: "Follow the arrows to distinguish blood entering, blood leaving and urine leaving. Each question can also be answered using the written routes.",
-    states: [["kidney-graft", "A donor kidney in the lower abdomen",
-      "Blood enters the donor kidney through its renal artery and returns to the recipient’s circulation through its renal vein. The donor ureter carries urine to the bladder.",
-      "Simplified lower abdomen with a donor kidney, bladder and three labelled tubes: donor renal artery, donor renal vein and donor ureter."]],
-    parts: {},
-    questions: [
-      trace("Which route brings blood into the donor kidney?", [
-        "Recipient’s circulation → donor renal vein → donor kidney",
-        "Recipient’s circulation → donor renal artery → donor kidney",
-        "Bladder → donor ureter → donor kidney"
-      ], 1, "Blood enters the donor kidney from the recipient’s circulation through the donor renal artery.", [
-        "The renal vein carries blood away from the kidney. Which blood vessel supplies it?", null,
-        "The ureter connects to the bladder. Which fluid does it carry?"
-      ]),
-      trace("Which route takes blood away from the donor kidney?", [
-        "Donor kidney → donor renal artery → recipient’s circulation",
-        "Donor kidney → donor ureter → bladder",
-        "Donor kidney → donor renal vein → recipient’s circulation"
-      ], 2, "Blood leaves the donor kidney through the donor renal vein and returns to the recipient’s circulation.", [
-        "The renal artery is the blood supply into the kidney. Follow the other blood vessel away from the kidney.",
-        "The ureter leads to the bladder. Which fluid travels along that tube?", null
-      ]),
-      trace("Which route carries urine from the donor kidney to the bladder?", [
-        "Donor kidney → donor ureter → bladder",
-        "Donor kidney → donor renal vein → bladder",
-        "Donor kidney → donor renal artery → bladder"
-      ], 0, "Urine leaves the donor kidney through the donor ureter and enters the bladder.", [
-        null, "Which fluid does the renal vein carry? Follow the separate tube that ends at the bladder.",
-        "The renal artery brings blood into the kidney. Which connection leads away from the kidney to the bladder?"
-      ])
-    ]
-  },
   breathing: {
     group: "Human Biology F170", title: "Breathing in and out",
     cue: "Compare the ribs and diaphragm in the two positions. Follow the change in chest volume.",
@@ -56,7 +22,7 @@ export const topics = {
     parts: {
       A: part(300, 82, "Upper central airway", "Trachea", "Carries air towards the two bronchi."),
       B: part(155, 157, "Curved bar outside a lung", "Rib cage", "Moves up and out during inhalation."),
-      C: part(301, 282, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
+      C: part(382, 289, "Curved muscle below the lungs", "Diaphragm", "Contracts and flattens during inhalation.")
     },
     questions: [
       label(["A", "B", "C"], "Use each leader line to distinguish an airway, bones and the muscle below the lungs."),
@@ -69,14 +35,14 @@ export const topics = {
   airway: {
     group: "Human Biology F170", title: "The lining of an airway",
     cue: "Look at the surface facing the air. Follow the trapped particles towards the throat.",
-    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections, a cup-shaped cell, a layer above the cells and dots in that layer."]],
+    states: [["airway", "Airway lining", "This enlarged cross-section shows mucus over ciliated cells, with smaller cells near the base. The arrow shows mucus movement towards the throat.", "Airway lining with hair-like projections on each cell, a layer above the cells and dots in that layer."]],
     parts: {
       A: part(118, 113, "Layer containing small dots", "Mucus", "Traps particles carried in inhaled air."),
       B: part(260, 139, "Hair-like projections on the cell surface", "Cilia", "Beat to move the mucus towards the throat."),
-      C: part(349, 191, "Cup-shaped cell between cells with projections", "Goblet cell", "Secretes mucus into the airway.")
+      C: part(512, 185, "Cell that carries the hair-like projections", "Ciliated epithelial cell", "Lines the airway. Its cilia beat to move the mucus.")
     },
     questions: [
-      label(["A", "B", "C"], "The goblet cell makes the mucus. The cilia move it."),
+      label(["A", "B", "C"], "The ciliated cell lines the airway. Its cilia move the mucus."),
       point("Which structure provides the movement that carries trapped dust towards the throat?", "B", "Cilia beat. Dust is carried in the mucus they move."),
       order("Put the steps in order from inhaling dusty air to clearing the dust.", ["Air containing dust enters the airway", "Dust sticks to the mucus", "Cilia move the mucus towards the throat"], "Dust sticks to mucus before the mucus is moved."),
       choose("A tissue section shows thin, flat cells and no cilia. Which job does this structure suit best?", ["Moving mucus towards the throat", "Providing a short diffusion distance", "Contracting to change airway diameter"], 1, "Thin, flat cells provide a short diffusion distance. This suits gas exchange at an alveolus."),
@@ -173,7 +139,7 @@ export const topics = {
     cue: "Follow the piston as it moves towards the sealed end. Think about what happens to the same gas particles.",
     states: [["gas-syringe", "A sealed syringe", "The arrow shows the direction of the applied push. This model assumes the gas stays at the same temperature.", "A capped syringe with gas particles trapped to the left of a piston. An arrow points from the handle towards the gas."]],
     parts: { A: part(460, 169, "Moving rectangle attached to the handle", "Piston", "Changes the volume of the trapped gas."),
-      B: part(72, 176, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
+      B: part(56, 177, "Closed tip at the far left", "Sealed end", "Keeps the gas inside."),
       C: part(276, 169, "Region containing the green dots", "Trapped gas", "Its particle number stays fixed.") },
     questions: [
       point("What moves to reduce the volume?", "A", "The piston moves into the gas space."),
@@ -185,13 +151,13 @@ export const topics = {
   "iv-circuit": {
     group: "GCSE Combined Science", title: "Measuring current and potential difference",
     cue: "Trace the main loop and the branch across the resistor. See which meter sits in each.",
-    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch joining the two sides of the resistor."]],
-    parts: { A: part(490, 202, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
-      B: part(300, 176, "Meter on the branch", "Voltmeter", "Measures potential difference across the resistor."),
-      C: part(298, 287, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
+    states: [["iv-circuit", "An I–V circuit", "The ammeter is in series with the component. The voltmeter is across it. The diagram shows the measurement connections.", "A cell and ammeter form a loop with a resistor at the bottom. A voltmeter lies on a branch below the resistor, joining its two sides."]],
+    parts: { 1: part(480, 112, "Meter in the outside loop", "Ammeter", "Measures current through the resistor."),
+      2: part(300, 255, "Meter on the branch below the resistor", "Voltmeter", "Measures potential difference across the resistor."),
+      3: part(300, 175, "Rectangle in the outside loop", "Resistor", "The component being tested.") },
     questions: [
-      label(["A", "B", "C"], "Ammeter in series. Voltmeter across the component."),
-      point("Where is the meter that measures charge passing through the component each second?", "A", "Charge per second is current, measured by the ammeter."),
+      label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
+      point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
       number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])
@@ -231,33 +197,34 @@ export const topics = {
   },
   phloem: {
     group: "A-level Biology", title: "The mass flow hypothesis",
-    cue: "Follow sucrose into the sieve tube at the source. Compare movement of water near the source and near the sink.",
-    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube. The side arrows show loading, unloading and the net movement of water between the tubes.", "Two adjacent tubes run from source to sink. Water moves from the blue tube into the green tube at the source and back near the sink."]],
-    parts: { A: part(208, 179, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
-      B: part(382, 178, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
-      C: part(377, 239, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
-      D: part(488, 276, "Tissue receiving sucrose", "Sink", "Uses or stores sucrose, keeping it moving out of the tube.") },
+    cue: "Follow sucrose into the sieve tube at the source, noting the cell that helps to load it. Compare movement of water near the source and near the sink.",
+    states: [["phloem", "One source-to-sink route", "The blue vessel is xylem. The green column is a sieve tube, with a companion cell beside it at the source and another at the sink. Blue wavy arrows show water moving by osmosis. Orange arrows show sucrose moving from the source through a companion cell into the sieve tube, down the tube, and out through a companion cell to the sink.", "Two adjacent tubes run from source to sink, with a small cell with a nucleus beside the green tube at the source and another at the sink. Blue wavy arrows show water moving from the blue tube into the green tube at the source and back near the sink. Orange arrows show sucrose loaded through the upper small cell, moving down the green tube and leaving through the lower small cell to the sink."]],
+    parts: { A: part(85, 185, "Blue water-conducting vessel", "Xylem", "Supplies water that can enter the phloem at the source."),
+      B: part(245, 185, "Green conducting column", "Sieve tube", "Transports sucrose in the phloem sap."),
+      C: part(270, 230, "Perforated cross-wall in the green column", "Sieve plate", "Has pores through which sap can pass."),
+      D: part(326, 122, "Small cell with a nucleus between the green column and the source", "Companion cell", "Helps load sucrose into the sieve tube at the source.") },
     questions: [
       label(["A", "B", "C", "D"], "Follow the direction of sucrose movement and find the route water takes between the vessels."),
       point("Which structure lets sap pass from one sieve tube element to the next?", "C", "Pores through the sieve plate connect neighbouring sieve tube elements."),
+      choose("What does the companion cell do at the source?", ["It helps to load sucrose into the sieve tube by active transport", "It lets water leave the sieve tube by osmosis", "It lets sap pass from one sieve tube element to the next"], 0, "Companion cells use energy from ATP to help move sucrose into the sieve tube, which lowers its water potential.", [null, "Which cell has a nucleus and is beside the sieve tube? What does it supply to the sieve tube?", "Which structure has the pores that connect neighbouring sieve tube elements?"]),
       order("Put these events near the source in order.", ["Sucrose is loaded into the sieve tube", "Water potential in the sieve tube decreases", "Water enters the sieve tube by osmosis", "Hydrostatic pressure at the source increases"], "The change in water potential precedes water entry and the rise in hydrostatic pressure."),
-      choose("A leaf becomes a net exporter while a growing root uses the sugars. What drives flow along this sieve tube?", ["A hydrostatic pressure difference between source and sink", "A difference in light intensity acting directly on the sap", "Water actively pumped from one sieve element to the next"], 0, "The pressure gradient drives bulk movement along the tube."),
-      choose("A leaf takes up labelled carbon dioxide. Labelled sugars are later detected below that leaf. Which conclusion fits the evidence?", ["Sugar produced in the leaf can move to another part of the plant", "The observation by itself establishes what drives mass flow", "Only water moved away from the leaf"], 0, "Labelled sugar traces transport. The observation alone cannot identify the force driving the transport."),
+      choose("A leaf becomes a net exporter while a growing root uses the sugars. What drives flow along this sieve tube?", ["A hydrostatic pressure difference between source and sink", "A difference in light intensity acting directly on the sap", "Water actively pumped from one sieve element to the next"], 0, "The pressure gradient drives bulk movement along the tube.", [null, "What kind of difference can drive fluid along a tube?", "What drives bulk movement along the sieve tube?"]),
+      choose("A leaf takes up labelled carbon dioxide. Labelled sugars are later detected below that leaf. Which conclusion fits the evidence?", ["Sugar produced in the leaf can move to another part of the plant", "The observation by itself establishes what drives mass flow", "Only water moved away from the leaf"], 0, "Labelled sugar traces transport. The observation alone cannot identify the force driving the transport.", [null, "What was observed, and was a driving force measured?", "Which labelled substance was detected below the leaf?"]),
       written("Predict how failing to unload sucrose at the sink could affect mass flow.", ["Sucrose may accumulate at the sink, lowering water potential there.", "Less water leaves the sieve tube at the sink.", "The hydrostatic pressure difference may decrease, slowing mass flow."])
     ]
   },
   nephron: {
     group: "A-level Biology", title: "The nephron and selective reabsorption",
     cue: "Trace the filtrate from the cup around the capillary knot to the collecting duct.",
-    states: [["nephron", "Blood and filtrate routes", "The red route shows vessels around the glomerulus. The blue route shows the tubule and collecting duct. The short red vessels alongside the tubule are examples of capillaries that receive reabsorbed substances. The arrows show filtration and selected movements out of the tubule.", "A red capillary knot sits inside a blue cup at upper left. A coiled tube leaves it, loops down, returns upwards and joins a straight collecting duct."]],
-    parts: { A: part(174, 94, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
-      B: part(133, 132, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
-      C: part(300, 146, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
-      D: part(505, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
+    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct: one continuous tube that opens out of the capsule, with its fill fading from pale blue to yellow as filtrate becomes urine, and an open end where it carries on. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
+    parts: { A: part(158, 124, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
+      B: part(188, 89, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
+      C: part(237, 150, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
+      D: part(520, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
     questions: [
       label(["A", "B", "C", "D"], "Keep the capillaries, the receiving capsule and the following tubule distinct."),
       point("Where does the filtrate first collect after crossing the filtration barrier?", "B", "The filtrate enters Bowman’s capsule before passing into the proximal tubule."),
-      choose("A large plasma protein is normally absent from filtrate. What best accounts for this?", ["It cannot cross the filtration barrier in appreciable amounts", "It cannot move along a concentration gradient anywhere in the body", "It was already reabsorbed in the collecting duct"], 0, "The barrier restricts passage of large proteins before selective reabsorption can occur."),
+      choose("A large plasma protein is normally absent from filtrate. What best accounts for this?", ["It cannot cross the filtration barrier in appreciable amounts", "It cannot move along a concentration gradient anywhere in the body", "It was already reabsorbed in the collecting duct"], 0, "The barrier restricts passage of large proteins before selective reabsorption can occur.", [null, "What property of the filtration barrier affects which molecules pass?", "At what stage must a substance enter the filtrate before it can be reabsorbed?"]),
       order("Order the events affecting a glucose molecule that is filtered and then reabsorbed.", ["The molecule crosses the filtration barrier", "Filtrate enters Bowman’s capsule", "Glucose moves from the proximal tubule into epithelial cells", "Glucose returns to the blood"], "Selective reabsorption follows filtration and returns glucose to the blood."),
       written("Explain how an increase in ADH can reduce water loss.", ["ADH increases collecting duct permeability to water.", "More water moves out of the filtrate by osmosis down a water potential gradient.", "Less water is lost in a smaller volume of more concentrated urine."])
     ]
@@ -275,13 +242,13 @@ export const topics = {
     questions: [
       label(["A", "B", "C"], "A Z line anchors thin filaments. Thick filaments are central."),
       point("Find the left-hand boundary that moves inwards during shortening.", "A", "The Z lines move closer together."),
-      choose("Which dimension remains constant as the sarcomere shortens in the model?", ["Distance between Z lines", "Width of the A band", "Width of the central region with no thin filaments"], 1, "The A band corresponds to the length of the thick filaments."),
-      choose("Why does the central region without actin become narrower?", ["Myosin shrinks along its length", "Actin and myosin both dissolve", "Actin moves farther into the central region"], 2, "Thin filaments slide inward, increasing the overlap with myosin."),
+      choose("Which dimension remains constant as the sarcomere shortens in the model?", ["Distance between Z lines", "Width of the A band", "Width of the central region with no thin filaments"], 1, "The A band corresponds to the length of the thick filaments.", ["Compare the Z-line positions and thick-filament endpoints in both states.", null, "Compare the overlap and the thick-filament endpoints in both states."]),
+      choose("Why does the central region without actin become narrower?", ["Myosin shrinks along its length", "Actin and myosin both dissolve", "Actin moves farther into the central region"], 2, "Thin filaments slide inward, increasing the overlap with myosin.", ["Compare each filament’s length and position in both states.", "What changes in overlap when filaments slide?", null]),
       written("Explain how the models show sliding rather than shortening of individual filaments.", ["The Z lines are closer together.", "The filaments keep their lengths.", "The overlap between the thin and thick filaments increases."])
     ]
   },
   insulation: {
-    group: "Focused Writing", title: "Explain a difference in cooling",
+    group: "Science writing practice", title: "Explain a difference in cooling",
     cue: "Compare the two cans. Find the one thing the experiment changes.",
     states: [["insulation", "Two cooling setups", "Each can starts at 60 °C. After ten minutes the bare can reads 47 °C and the felt-wrapped can reads 53 °C.", "Two metal cans each holding water and a thermometer. Only the right-hand can has a layer around its sides. Heat transfer is shown by arrows."]],
     parts: { A: part(219, 146, "Probe dipping into the first can", "Thermometer", "Measures the water temperature."),
@@ -295,7 +262,7 @@ export const topics = {
     ]
   },
   quadrats: {
-    group: "Focused Writing", title: "Evaluate a claim about mowing",
+    group: "Science writing practice", title: "Evaluate a claim about mowing",
     cue: "Compare the two patches and the size and spread of the squares used to sample them.",
     states: [["quadrats", "Sampling two meadow patches", "Each drawn grid is one quadrat of the same area. The drawing shows sampling positions. Use the supplied counts, rather than counting drawing marks.", "Two adjacent meadow patches. Six equal square grids sample locations in each patch."]],
     parts: { A: part(120, 123, "Square grid in the left patch", "Quadrat", "Defines a standard area to sample."),

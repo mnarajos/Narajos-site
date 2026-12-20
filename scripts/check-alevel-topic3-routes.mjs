@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','ctx3','bwater'];
+const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','bwater'];
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 const app=base+'/alevel/';
@@ -11,16 +11,21 @@ try {
   const page=await browser.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a3');
-  const rendered=await page.locator('.concept-links a[href^="#catchup-a3-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).sort());
+  const rendered=await page.locator('a.lesson-row-title[href^="#catchup-a3-"]').evaluateAll(links=>links.map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).filter(id=>!/^(traps|ctx)\d$/.test(id)).sort());
   assert.deepEqual(rendered,[...ids].sort(),'all Topic 3 mappings are covered');
+  assert(await page.locator('.stage').filter({has:page.getByRole('heading',{name:'Mixed revision'})}).locator('a[href="#lesson-a3-ctx3"]').count()>0,'mixed context remains in topic revision');
+  await page.goto(app+'#lesson-a3-ctx3');
+  assert(await page.locator('#qf, #go').count(),'mixed context direct URL remains available');
+  await page.goto(app+'#topic-a3');
   for(const id of ids){
     const learn='#catchup-a3-'+id,revise='#lesson-a3-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor({state:'attached'});
     assert.equal(await card.count(),1,`${id}: card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
-    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);
     await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
@@ -30,11 +35,9 @@ try {
     await page.goto(app+'#topic-a3');
   }
   for(const id of ['xylem','phloem']){
-    const card=page.locator('.concept').filter({has:page.locator(`.concept-links a[href="#lesson-a3-${id}"]`)});
+    const card=page.locator('.concept').filter({has:page.locator(`a.lesson-row-revise[href="#lesson-a3-${id}"]`)});
     assert.equal(await card.count(),1,`${id}: card`);
     assert.equal(await card.locator(`h3 a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: title`);
-    assert.equal(await card.locator(`.concept-links a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator('a[href="#plant-transport?route=learn"]').count(),1,`${id}: shared pilot`);
     await page.goto(app+`#plant-transport?route=learn&task=learn-${id}`);
     await page.locator('#plant-transport-pilot #osm-task-heading').waitFor();
     await page.goto(app+`#catchup-a3-${id}`);
@@ -43,16 +46,14 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
     await page.goto(app+'#topic-a3');
   }
-  for(const id of ['pass3','pass3b']){
-    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a3-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage`);
-    assert.equal(await card.locator(`a[href="#catchup-a3-${id}"]`).count(),1,`${id}: existing guidance`);
-    await page.goto(app+'#catchup-a3-'+id);
-    assert.match(await page.locator('main').innerText(),/passage/i);
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a3-pass3"], .topic-exam-technique a[href="#lesson-a3-pass3b"]').count(),0,'passages have no duplicate Exam technique rows');
+  assert.equal(await page.locator('.topic-challenge-activities a[href="#lesson-a3-pass3"]').count(),1,'geese are a Topic Challenge activity');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a3-pass3b"]').count(),1,'aphid passage is a named phloem Challenge activity');
+  for(const [id,title] of [['pass3','geese'],['pass3b','aphid']]){
     await page.goto(app+'#lesson-a3-'+id);
-    assert(await page.locator('#go, #qf').count(),`${id}: passage entry`);
-    await page.goto(app+'#topic-a3');
+    assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: old URL opens maintained content`);
   }
+  await page.goto(app+'#topic-a3');
   assert.deepEqual(errors,[]);
   await page.close();
 
@@ -77,7 +78,7 @@ try {
     await p.locator('main h1').filter({hasText:/surface area/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-    const answer=p.getByText('Diffusion through their outer surface would be too slow',{exact:true}).locator('..').locator('input');
+    const answer=p.getByText('They have a small surface area to volume ratio',{exact:true}).locator('..').locator('input');
     await answer.focus();await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -91,6 +92,47 @@ try {
     assert(await answer.isChecked(),'Back restores response');
     assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+
+    for(const [id, path, section, review, feedback, returnLabel] of [
+      ['fish','haemoglobin-evidence','fish-exchange','Review answer 9',/Each gradient is 3 kPa/,'Gas exchange in fish'],
+      ['heart','heart-dissection-evidence','function','Review answer 5',/Rising ventricular pressure above atrial pressure/,'The heart and the cardiac cycle']
+    ]){
+      await p.goto(app+'#catchup-a3-'+id);
+      const target=app+'independent-practice/'+path+'/#'+section;
+      await p.locator('.lesson-more a[href="/alevel/independent-practice/'+path+'/#'+section+'"]').press('Enter');
+      await p.waitForURL(target);
+      const practice=p.locator('article#'+section);
+      const answer=practice.getByLabel(review,{exact:true});
+      await answer.waitFor();
+      await p.waitForFunction(id=>{
+        const heading=document.getElementById(id)?.querySelector('h2');
+        if(!heading)return false;
+        const bounds=heading.getBoundingClientRect();
+        return bounds.top>=0&&bounds.bottom<=innerHeight;
+      },section);
+      await answer.press('Enter');
+      await practice.getByText(feedback).waitFor();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Linked assignment reflows');
+      await p.screenshot({path:`/tmp/narajos-exchange-bookwork-${id}-${await p.evaluate(()=>innerWidth)}.png`});
+      await practice.getByRole('link',{name:returnLabel,exact:true}).press('Enter');
+      await p.waitForURL(app+'#catchup-a3-'+id);
+    }
+
+    await p.goto(app+'#lesson-a3-circulation?task=ventricle-pressure');
+    await p.locator('#qf legend').filter({hasText:'pressure is higher in the left ventricle'}).waitFor();
+    const reverse=p.getByRole('radio',{name:'Some blood flows from the right ventricle to the left ventricle',exact:true});
+    await reverse.press('Space');
+    await p.locator('#act').press('Enter');
+    assert.match(await p.locator('#fb').innerText(),/flow through the opening is from left to right/);
+    await p.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    const downGradient=p.getByRole('radio',{name:'Some blood flows from the left ventricle to the right ventricle',exact:true});
+    await downGradient.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb.good').waitFor();
+    assert.match(await p.locator('#fb').innerText(),/extra blood through the lungs/);
+    await p.goto(app+'#catchup-a3-circulation');
+    await p.getByText(/from the higher-pressure ventricle to the lower-pressure one/).waitFor();
+
     // Both legacy plant banks open their matching Learn pilot task and preserve the draft.
     for(const id of ['xylem','phloem']){
       await p.goto(app+`#lesson-a3-${id}`);
@@ -117,7 +159,7 @@ try {
     }
     // RP5 remains linked from dissection teaching and returns to the original question.
     await p.goto(app+'#lesson-a3-dissect');
-    await p.locator('#go').press('Enter');
+    await p.locator("#qf").waitFor();
     const scalpel=p.getByText('Scalpel',{exact:true}).locator('..').locator('input');
     await scalpel.focus();await p.keyboard.press('Space');
     const dissectionQuestion=await p.locator('#qf legend').innerText();
@@ -126,7 +168,7 @@ try {
     const dissectionFeedback=await p.locator('#fb').innerText();
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Required practical \d+$/}).press('Enter');
     await p.locator('#rp-activity').waitFor();
     const backToLearn=p.getByRole('link',{name:/Back to Learn/});
     assert(await backToLearn.isVisible(),'RP5 offers visible Back to Learn');

@@ -53,7 +53,7 @@ try {
         assert.equal(before.phase,'feedback'); assert.deepEqual(before.answers[id].selected,[wrong]);
         const prompt=await page.locator('.k-question-paper h1').innerText();
         const feedback=await page.locator('.k-feedback').innerText();
-        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter'); await page.locator('#leave-confirm').press('Enter');
+        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
         await page.locator('.k-catchup-concept').waitFor();
         assert.equal(new URL(page.url()).hash,`#${item.target}`,`${item.section} opens targeted teaching`);
         const teaching=page.getByText(item.text).first(); await teaching.waitFor({state:'visible'});
@@ -69,7 +69,7 @@ try {
         assert.equal(await page.locator('.k-question-paper h1').innerText(),prompt); assert.equal(await page.locator('.k-feedback').innerText(),feedback);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'phone viewport fits');
         const learn=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
-        assert.equal(await learn.getAttribute('href'),`#${item.origin}`); await learn.press('Enter'); await page.locator('#leave-confirm').press('Enter');
+        assert.equal(await learn.getAttribute('href'),`#${item.origin}`); await learn.press('Enter');
         await page.locator('.k-catchup-concept').waitFor(); assert.equal(new URL(page.url()).hash,`#${item.origin}`,'Learn returns to the actual originating step');
       } finally {await page.close();}
     }
