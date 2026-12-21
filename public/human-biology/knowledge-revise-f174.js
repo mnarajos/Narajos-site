@@ -305,7 +305,7 @@
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
 
   // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
-  S("a3-transamination", "3.2.1", "apply", "produce", "learn-gap: 3.2.1", "C:H R:M A:H S:M",
+  S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
     "Which statement correctly separates transamination from deamination in the liver?",
     [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
      ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
