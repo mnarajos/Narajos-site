@@ -20,7 +20,7 @@ try {
     await page.locator('#search').fill('diffusion');
     const card = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})});
     await card.getByRole('button', {name:'Add flashcard',exact:true}).click();
-    await card.getByRole('button', {name:'Remove flashcard',exact:true}).waitFor();
+    await card.getByRole('button', {name:'Saved — remove flashcard',exact:true}).waitFor();
     await page.reload();
     await page.getByRole('button', {name:'My flashcards'}).click();
     await page.getByRole('heading', {name:'diffusion',exact:true}).waitFor();
@@ -52,9 +52,9 @@ try {
     await first.locator('#search').fill('diffusion');
     await second.locator('#search').fill('osmosis');
     await article(first,'diffusion').getByRole('button',{name:'Add flashcard',exact:true}).click();
-    await article(first,'diffusion').getByRole('button',{name:'Remove flashcard',exact:true}).waitFor();
+    await article(first,'diffusion').getByRole('button',{name:'Saved — remove flashcard',exact:true}).waitFor();
     await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).click();
-    await article(second,'osmosis').getByRole('button',{name:'Remove flashcard',exact:true}).waitFor();
+    await article(second,'osmosis').getByRole('button',{name:'Saved — remove flashcard',exact:true}).waitFor();
     const snapshot = () => first.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
     assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-0622']);
     await first.getByRole('button',{name:'My flashcards'}).click();
@@ -68,7 +68,7 @@ try {
     const panel=lesson.locator('dialog.vocabulary-panel[open]');
     await panel.getByRole('button',{name:'Add to flashcards',exact:true}).click();
     await panel.getByText('Flashcard saved on this device.').waitFor();
-    await article(second,'osmosis').getByRole('button',{name:'Remove flashcard',exact:true}).click();
+    await article(second,'osmosis').getByRole('button',{name:'Saved — remove flashcard',exact:true}).click();
     await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).waitFor();
     let saved=await snapshot();
     assert.deepEqual(saved.map(c=>c.id).sort(),['SCI-0253','SCI-0323']);
