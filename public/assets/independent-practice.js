@@ -199,26 +199,28 @@
     return Math.min(met, limit);
   }
 
+  // A question opens once the one before it is marked. One already opened stays open,
+  // and a link straight to a section (…#kidney) opens that section's first question.
+  var linked = document.getElementById(location.hash.slice(1));
+  function locked(i) {
+    var q = questions[i];
+    return i > 0 && !finished(questions[i - 1]) && !qState(q).open &&
+      !(linked && q.card === linked && questions[i - 1].card !== linked);
+  }
   function renderAll() {
-    var open = questions.length;
-    questions.some(function (q, i) { if (!finished(q)) { open = i; return true; } return false; });
+    var shut = questions.map(function (_, i) { return locked(i); });
+    Array.prototype.forEach.call(document.querySelectorAll('.ip-lock-note'), function (n) { n.remove(); });
     questions.forEach(function (q, i) {
-      q.el.classList.toggle('ip-q-locked', i > open);
+      q.el.classList.toggle('ip-q-locked', shut[i]);
       renderReview(q, i);
+      if (!shut[i] || shut[i - 1]) return;
+      // One note, at each point where the page currently stops.
+      var before = questions[i - 1], sameCard = before.card === q.card;
+      q.card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: (sameCard ? 'Q' + q.n + ' opens' : 'Opens') + ' after you have marked Q' + before.n + '.' }),
+        sameCard ? q.el : q.card.querySelector('h2').nextSibling);
     });
     cards.forEach(function (card) {
-      var mine = questions.filter(function (q) { return q.card === card; });
-      var first = questions.indexOf(mine[0]);
-      card.classList.toggle('ip-locked', first > open);
-      var note = card.querySelector('.ip-lock-note');
-      if (note) note.remove();
-      // One note, at the point where the page currently stops.
-      if (first <= open + 1 && first > open) {
-        card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: 'Opens after you have marked Q' + questions[open].n + '.' }), card.querySelector('h2').nextSibling);
-      } else {
-        var next = mine.filter(function (q) { return questions.indexOf(q) === open + 1; })[0];
-        if (next) card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: 'Q' + next.n + ' opens after you have marked Q' + questions[open].n + '.' }), next.el);
-      }
+      card.classList.toggle('ip-locked', questions.every(function (q, i) { return q.card !== card || shut[i]; }));
     });
     renderEnd();
   }
@@ -306,7 +308,7 @@
       choices.appendChild(button('ip-rate ip-rate-work', 'No', choose('no', 'No.')));
     } else if (step.kind === 'pick') {
       card.appendChild(el('p', { cls: 'ip-ask', text: fill(p.pick.text) }));
-      card.appendChild(el('ul', { cls: 'ip-pick' }, p.pick.options.map(function (o) { return el('li', { text: fill(o) }); })));
+      card.appendChild(el('ul', { cls: 'ip-pick' }, p.pick.credit.map(function (o) { return el('li', { text: fill(o) }); })));
       lines(card, p.pick);
       for (var n = p.marks; n >= 0; n--) {
         var label = n === 0 ? 'I got none' : 'I got ' + n;

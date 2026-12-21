@@ -44,11 +44,11 @@ for (const page of PAGES) {
       for (const p of q.parts) {
         const points = p.points || [];
         assert.ok(p.answer || p.pick || points.length >= p.marks, `${cfg.id} Q${p.id}: enough points for the marks`);
-        if (p.pick) assert.ok(p.pick.options.length >= p.marks, `${cfg.id} Q${p.id}: enough options`);
+        if (p.pick) assert.ok(p.pick.credit.length >= p.marks, `${cfg.id} Q${p.id}: enough options`);
         for (const item of [p.answer, p.pick, ...points]) {
           if (!item) continue;
           assert.ok(!/[()]/.test(item.text), `${cfg.id} Q${p.id}: no brackets ("${item.text}")`);
-          wording.push(item.text, ...(item.accept || []), ...(item.reject || []), ...(item.ignore || []), ...(item.options || []));
+          wording.push(item.text, ...(item.accept || []), ...(item.reject || []), ...(item.ignore || []), ...(item.credit || []));
         }
         if (p.learn) assert.match(p.learn.href, /^\/alevel\/#/);
       }
@@ -225,6 +225,12 @@ try {
   await end.getByRole('button', { name: 'Clear my marking and start again' }).click();
   await page.locator('#q1 .ip-primary').waitFor();
   assert.equal(await end.count(), 0);
+
+  // A link straight to a section opens its first question, not the ones after it.
+  const direct = await (await browser.newContext()).newPage();
+  await quiet(direct);
+  await direct.goto(base + PAGES[1].path + '#kidney');
+  assert.deepEqual(await direct.locator('.ip-q:visible').evaluateAll(a => a.map(x => x.id)), ['q1', 'q3']);
 
   // Without JavaScript every question and review is available, on set A.
   const still = await (await browser.newContext({ javaScriptEnabled: false })).newPage();

@@ -9,7 +9,7 @@ Work a learner does alone, usually at home, in one sitting of about 30 to 60 min
 ## Page structure
 
 1. **Start panel:** time, what you need, how it works, a Do now line with the title and date to copy, the problem set switch and a quiet print link.
-2. **Sections and questions.** Sections are headed "Section 1: …" and questions are labelled Q1, or Q1a and Q1b where a question has parts. Each part asks for one thing. A question stays hidden until the one before has been marked, so an early slip cannot run through the whole page. Printing shows every question.
+2. **Sections and questions.** Sections are headed "Section 1: …" and questions are labelled Q1, or Q1a and Q1b where a question has parts. Each part asks for one thing. A question stays hidden until the one before has been marked, so an early slip cannot run through the whole page. A link straight to a section, such as `#kidney`, opens that section's first question. Printing shows every question.
 3. **Commit, then the mark scheme:** "I've written my answers" opens that question's mark scheme. It does not mark anything. The mark scheme opens with "Switch to a different colour for marking", which goes away when tapped.
 4. **One mark point at a time:** "Did you say:", the point, then its Accept, Reject and Ignore lines. The learner chooses I got that or I didn't get that. There is no middle option: a point that is only partly there does not get the mark. A part with more points than marks says how many can count.
 5. **Calculations: final answer first.** "Is your answer 452 mm²?" Yes gives full marks and keeps the method points closed. No opens the method marks and error carried forward, with the values a common mistake would give.

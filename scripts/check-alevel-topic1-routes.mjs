@@ -189,11 +189,14 @@ try {
     await p.locator(`.lesson-more a[href="${kidney}"]`).press('Enter');
     await p.waitForURL(base+kidney);
     const practice = p.locator('#kidney');
-    const answer = practice.getByText(/hydrolyses ATP directly/);
-    assert.equal(await answer.isVisible(),false);
-    await practice.getByText('Check and improve · question 3, then continue to question 4',{exact:true}).press('Enter');
-    await practice.getByText('Check and improve · question 4',{exact:true}).press('Enter');
-    assert.match(await answer.innerText(),/pump hydrolyses ATP directly.*carrier.*does not/i);
+    // The link opens the kidney section itself; its answers open one point at a time.
+    const answer = practice.getByText('The sodium–potassium pump uses ATP directly.',{exact:true});
+    assert.equal(await answer.count(),0);
+    await practice.locator('#q3').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+    for (let point=0; point<3; point++) await practice.locator('#q3').getByRole('button',{name:'I got that',exact:true}).press('Enter');
+    await practice.getByRole('button',{name:'Continue to Q4',exact:true}).press('Enter');
+    await practice.locator('#q4').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
+    assert(await answer.isVisible());
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await practice.getByRole('link',{name:'ATP Learn',exact:true}).press('Enter');
     await p.waitForURL(atp);

@@ -189,7 +189,7 @@
       ] },
       { n: 8, parts: [
         { id: '8a', marks: 2, pick: { text: 'Did you say any two of these? You get 1 mark each, up to 2.',
-          options: ['Species of bacterium', 'Volume of bacterial culture spread on the plate', 'Concentration of penicillin solution', 'Diameter of the filter paper disc', 'Depth of the agar', 'Temperature the plates are kept at', 'Time the plates are kept for'],
+          credit: ['Species of bacterium', 'Volume of bacterial culture spread on the plate', 'Concentration of penicillin solution', 'Diameter of the filter paper disc', 'Depth of the agar', 'Temperature the plates are kept at', 'Time the plates are kept for'],
           reject: ['“type of agar”, because this is the variable she changes'],
           ignore: ['“amount” of anything, because you need to say volume or concentration'] } },
         { id: '8b', marks: 1, points: [
