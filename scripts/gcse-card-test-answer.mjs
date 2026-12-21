@@ -1,6 +1,8 @@
 // Typed-review fixtures must use the accepted source answer: a rendered fraction's
 // textContent joins numerator and denominator without the division operator.
-export function gcseCardTestAnswer(page, id) {
+export async function gcseCardTestAnswer(page, id) {
+  // Route clicks finish before the flashcard render and its saved queue exist.
+  await page.locator("#kr-input").waitFor({ state: "visible" });
   return page.evaluate(requested => {
     const key=requested||JSON.parse(localStorage.getItem('narajos-gcse-fc-active-v1')).queue[0];
     const [topic,n]=key.split('-');
