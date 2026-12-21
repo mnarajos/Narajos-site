@@ -23,7 +23,7 @@ Rules in brief:
 | a8 The control of gene expression | 197 | 1.5 / 1.3 / 2.2 / 1.5 | 17% | 45% | 41 | none |
 | p3s Practical and maths skills | 91 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
 | p3e Evaluating evidence | 93 | 1.6 / 1.3 / 1.7 / 1.7 | 9% | 35% | 17 | none |
-| p3w Essay | 150 | 1.8 / 1.4 / 1.8 / 1.6 | 23% | 38% | 32 | echecks, efix1, efix2, erel, ewhw |
+| p3w Essay | 153 | 1.7 / 1.4 / 1.8 / 1.6 | 22% | 39% | 32 | echecks, efix1, efix2, erel, ewhw |
 
 ## Lessons where every question has the method fixed by its format (Strategy 1 throughout, 6+ questions)
 

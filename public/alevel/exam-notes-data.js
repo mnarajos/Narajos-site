@@ -43,6 +43,22 @@
     "p3e-wordp3": [
       ["AQA reports repeat the same command-word faults. Students gave only a suggestion or only an explanation for ‘suggest and explain’ (2023 and 2025: about half scored nothing in 2025 Q05.3), and ignored ‘other than those stated’ or ‘apart from’ (2022, 2023, 2024).", "Evaluation marks depend on precise words"]
     ],
+    "p3w-drills": [
+      ["Most essays stall at 15. In June 2022, 68% of students scored no higher, and reports from 2022 to 2025 give the same reason: the importance was missing or only at GCSE depth.", "How the mark is decided"],
+      ["Every report from 2022 to 2025 says introductions and conclusions earn no marks and use up time. In 2024 and 2025 most essays ran to six to nine pages, more than 45 minutes allows.", "No introduction or conclusion"],
+      ["Wrong verbs cost marks. In June 2024 examiners saw water moving by active transport and ions moving by osmosis.", "One vague word"],
+      ["In June 2024 examiners saw reduced NADP described as providing energy like ATP, and ATP described as pumping hydrogen ions in the electron transfer chain.", "Every fix names"],
+      ["In June 2023, students wrote at length about a loosely linked topic, such as glycolysis after sodium–glucose co-transport. This was marked as irrelevant.", "does this help answer the title"],
+      ["In June 2022 examiners quoted ‘without respiration we would die’ as a theme point that was too shallow to credit at A-level.", "Longer is not deeper"],
+      ["June 2025 significant errors included hydrogen bonds or water being hydrolysed, and myosin heads binding to actin by condensation.", "AQA examiners report seeing"]
+    ],
+    "p3w-paragraph": [
+      ["In June 2022 many described protein synthesis at length and mentioned ATP only at the end. In June 2025 a page on synaptic transmission mentioned hydrolysis only in its last lines.", "must develop the biology"],
+      ["In June 2022 some tried to show importance by moving to another topic and describing it in detail, without ever linking back to the title. Make the link, then stop.", "Stop when the consequence"],
+      ["In June 2023, for the importance of membranes in cells, some wrote about the whole organism, such as running from predators, and not about the cell.", "only answer half the title"],
+      ["In June 2025 examiners reported that students wrote everything they knew about a topic instead of selecting. A precise first sentence tells you what to leave out.", "help because a precise claim"],
+      ["In June 2024, essays on phosphorus-containing substances that wrote only about ATP limited what they could show. Read every word of the title before choosing.", "Read the title word by word"]
+    ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
     ],
