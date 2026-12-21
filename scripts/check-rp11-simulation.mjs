@@ -423,7 +423,7 @@ try {
   await seedTask(q.si,q.ti,q.vi);
   if(q.run)await page.evaluate(q=>{const d=JSON.parse(localStorage.getItem('kst-rp11-v3'));const r={...q.run,id:++d.cid};d.runs.push(r);d.st.bind[q.id]=r.id;d.ui.settings=r.s;sessionStorage.setItem('rp11-test-seed',JSON.stringify(d));},q);
   if(q.run)await page.reload();await page.locator(`#in-${q.id}`).fill(String(value));await page.locator('[data-act="num"]').click();
-  const flat=t=>t.replace(/\s*÷\s*/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
+  const flat=t=>t.replace(/⟦([^|⟧]+)\|([^⟧]+)⟧/g,'$1 $2').replace(/\s*÷\s*/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
   assert(flat(await page.locator('#tasks .fb.bad').innerText()).includes(flat(expected)),`Wrong numerical feedback ${q.id} ${q.vi}: ${value}`);numericPaths++;
  }
  // Prediction distractors are observed before a checked correction can count.
