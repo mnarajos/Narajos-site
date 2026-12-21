@@ -31,6 +31,29 @@ var review=scheduler.open("ocr-human-biology-f170");
 var sessionKey="narajos-human-biology-session-v1",practiceKey="narajos-human-biology-practice-v1";
 var progress={};try{var raw=JSON.parse(localStorage.getItem(practiceKey)||"null");if(raw&&typeof raw==="object"&&!Array.isArray(raw))progress=raw;}catch(_){}
 var active=null,previousRoute="",previousEntry=0,pending=null;
+function hbHash(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
+/* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
+var runner=window.KeystoneFlashRunner?window.KeystoneFlashRunner.create({
+ engineId:"ocr-human-biology-f170",storageKey:sessionKey,modeKey:"narajos-human-biology-review-mode-v1",
+ render:render,esc:esc,fmt:esc,
+ lookup:function(id){var c=byCard[id];return c?{id:c.id,deck:"hbio",front:c.q,back:c.a,aliases:c.aliases||[],note:c.explain||""}:null;},
+ /* Long answers cannot be typed word for word, so those cards use Flip it even in Type it mode. */
+ typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
+ requireAttempt:function(base){return String(base.id).startsWith("f171-");},
+ get leaveHref(){return "#"+(active?flashcardReturn(active.scope)[0]:"flashcards");},
+ leaveLabel:"✕ Leave flashcards",
+ context:function(base){var c=byCard[base.id];return c?c.sectionId+" · "+(c.sectionTitle||(bySection[c.sectionId]||{}).title||""):"";},
+ reportsUrl:function(){return "/api/answer-reports";},
+ reportRef:function(base){return {deck:"hbio",id:"hbio:"+hbHash(String(base.id))};},
+ quips:["Well done, future clinician! 🩺","Another set secured! 🌟","Recall power activated! ⚡","That is learning sticking! 🧠"],
+ finishLinks:function(ctx){
+  var back="#"+(active?flashcardReturn(active.scope)[0]:"flashcards");
+  var fresh=cards.filter(function(c){return !review.get(c.id);}).length;
+  return {back:back,more:ctx.good&&fresh>0?{href:"#cards/new",label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
+ },
+ onFinish:function(){active=null;}
+}):null;
+function secureIds(){return cards.concat(f171Cards).filter(function(c){return review.secure(c.id);}).map(function(c){return c.id;});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x];});}
 function slugArea(id){return id==="all"?"all":(id||"").replace(/^area-/,"");}
 function shuffle(input){var a=input.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
@@ -144,11 +167,12 @@ function showLearn(id){
 }
 function cardsFor(scope){
  if(scope==="f171")return f171Cards.slice();
- if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id));
+ if(scope==="f171-due")return f171Cards.filter(c=>review.due(c.id)&&!review.secure(c.id));
  const topic=f171CardTopic(scope);
  if(topic)return f171Cards.filter(c=>c.sectionId.startsWith(topic+"."));
  if(scope.startsWith("f171-"))return f171Cards.filter(c=>c.sectionId===scope.slice(5));
- if(scope==="due")return cards.filter(function(c){return review.due(c.id);});
+ if(scope==="due")return cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);});
+ if(scope==="secure")return cards.filter(function(c){return review.secure(c.id)&&review.due(c.id);});
  if(scope==="weak")return cards.filter(function(c){return review.weak(c.id);});
  if(scope==="new")return cards.filter(function(c){return !review.get(c.id);});
  if(scope==="all")return cards.slice();
@@ -166,13 +190,26 @@ function chooserOptions(mode){
  return '<div class="grid">'+areas.map(function(a){var n=mode==="cards"?cardsFor(a.id).length:a.sections.length;return '<div class="paper area-card"><span class="number">TOPIC AREA '+a.number+'</span><h3>'+esc(a.title)+'</h3><p>'+n+' '+(mode==="cards"?"cards":"practice prompts")+'</p><div class="area-actions">'+link((mode==="cards"?"cards/":"practice/")+a.id,mode==="cards"?"Start flashcards":"Start practice","primary")+'</div></div>';}).join("")+'</div>';
 }
 function showFlashMenu(){
- var st=stats();
+ var due=cards.filter(function(c){return review.due(c.id)&&!review.secure(c.id);}).length;
+ var secure=cards.filter(function(c){return review.secure(c.id);});
+ var secDue=secure.filter(function(c){return review.due(c.id);}).length;
+ var st=stats(),old=restoreSession(),acts=[];
+ if(old&&old.type==="cards")acts.push({id:"resume",href:"#resume",label:"Resume your review ("+old.queue.length+" left)"});
+ if(due)acts.push({id:"due",href:"#cards/due",label:"Start today’s review ("+due+" due)"});
+ if(st.newCards)acts.push({id:"new",href:"#cards/new",label:"Learn new cards"});
+ if(secDue)acts.push({id:"secure",href:"#cards/secure",label:"Check secure cards ("+secDue+" ready)"});
+ if(st.weak)acts.push({id:"weak",href:"#cards/weak",label:"My weak cards"});
+ var lead=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
  var h=crumb("home","Overview")+'<div class="k-compact-hero"><div class="eyebrow">F170 · Active recall</div><h1>Flashcards</h1></div>';
- h+='<div class="k-mini-stats"><span><strong>'+st.due+'</strong> due today</span><span><strong>'+st.weak+'</strong> previously missed</span><span><strong>'+st.newCards+'</strong> new</span></div>';
- h+='<div class="k-action-grid"><a class="k-action teal" href="#cards/due"><span class="k-mini-symbol">↻</span><span><strong>Review due cards</strong><small>Spaced practice</small></span><span>›</span></a><a class="k-action orange" href="#cards/weak"><span class="k-mini-symbol">'+kIcon("alert")+'</span><span><strong>Weak cards</strong><small>Revisit errors</small></span><span>›</span></a><a class="k-action blue" href="#cards/new"><span class="k-mini-symbol">'+kIcon("layers")+'</span><span><strong>Learn new cards</strong><small>Try unfamiliar terms</small></span><span>›</span></a><a class="k-action purple" href="#cards/all"><span class="k-mini-symbol">▤</span><span><strong>Mixed revision</strong><small>Across F170</small></span><span>›</span></a></div>';
- h+='<p>'+(f171Cards.length?link("flashcards/f171","Open F171 flashcards")+" ":"")+link("keyterms/f170","Key-term rounds: Timed and Quick 2 minutes","primary")+'</p>';
- h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards")+'<p class="k-small-note">Type first, reveal, then self-assess equivalent scientific wording. Your review progress remains in this browser.</p>';
+ h+='<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secure.length+'</strong> secure</span></p>'+
+  (lead?'<div class="kr-actions"><a href="'+lead.href+'" class="btn primary">'+esc(lead.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow.</p>')+
+  '<details class="kr-more"><summary>More ways to practise</summary>'+(runner?runner.modeButtons():"")+
+  '<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+esc(a.label)+'</a>';}).join("")+'<a href="#cards/all" class="btn">Mixed revision across F170</a>'+(f171Cards.length?'<a href="#flashcards/f171" class="btn">F171 flashcards</a>':'')+'<a href="#keyterms/f170" class="btn">Key-term rounds: Timed and Quick 2 minutes</a></div>'+
+  '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Your progress stays in this browser.</p></details></section>';
+ h+='<h2 class="k-subhead">By topic</h2>'+chooserOptions("cards");
  render('<div class="k-wrap">'+h+'</div>');
+ var box=main.querySelector(".kr-mode");
+ if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;runner.setMode(b.getAttribute("data-krmode"));showFlashMenu();var d=main.querySelector(".kr-more");if(d)d.open=true;};
 }
 function showF171FlashMenu(){
  const groups=f171TopicTitles.map((title,index)=>{
@@ -193,6 +230,7 @@ function createSession(type,scope){
  var n=(areaById[scope]||scope==="all")?10:12;
  selected=shuffle(selected).slice(0,n);
  active={type:type,scope:scope,queue:selected,initial:selected.length,completed:0,phase:"question",draft:"",first:{},correctFirst:0,started:Date.now()};
+ if(type==="cards"&&runner)Object.assign(active,{route:"hb-"+scope,original:selected.slice(),complete:0,over:false,phase:"front",mode:runner.getMode(),secureAtStart:secureIds()});
  saveSession();drawSession();
 }
 function showCard(){
@@ -253,7 +291,16 @@ function rate(success){
  if(success){active.completed++;}else{active.queue.push(id);}
  active.phase="question";active.draft="";delete active.retrievalAttempt;saveSession();drawSession();
 }
-function drawSession(){if(!active)return showHome();if(!active.queue.length)return finish();if(active.type==="cards")showCard();else showPractice();}
+function drawSession(){
+ if(!active)return showHome();
+ if(active.type==="cards"&&runner){
+  /* A set saved before the shared review screens existed is converted so it can be resumed. */
+  if(!Array.isArray(active.original)){active.original=active.queue.slice();active.complete=active.completed||0;active.over=false;active.phase="front";active.mode="flip";active.first=active.first||{};}
+  return runner.adopt(active);
+ }
+ if(!active.queue.length)return finish();
+ if(active.type==="cards")showCard();else showPractice();
+}
 function finish(){
  var old=active;if(!old)return showHome();active=null;saveSession();
  const cards=old.type==="cards";

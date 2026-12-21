@@ -117,8 +117,8 @@ export async function checkLearningNavigation(browser, base) {
       await overview.press("Enter");
     }
     await go("cards/f171");
-    await main.getByRole("heading", { name: "Recall the biology" }).waitFor();
-    await main.locator("#typed").fill("A saved recall attempt");
+    await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
+    await main.locator("#kr-input").fill("A saved recall attempt");
     await overview.press("Enter");
     const saved = main.getByRole("region", { name: "Continue learning" });
     await saved.getByText("Other saved activities", { exact: true }).press("Enter");

@@ -12,6 +12,7 @@ const localStorage={getItem(k){return memory.has(k)?memory.get(k):null;},setItem
 const ctx=vm.createContext({window,document,location,localStorage,console,Date,Math});
 function load(p){vm.runInContext(read(p),ctx,{filename:p});}
 load("assets/spaced-review.js");
+load("assets/flashcard-runner.js");
 load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
 load("human-biology/cards-f171.js");
@@ -54,13 +55,13 @@ assert(main.innerHTML.includes("Measuring system activity")&&main.innerHTML.incl
 location.hash="#learn/3.2.1";listeners.hashchange();
 assert(/nodes of Ranvier/i.test(main.innerHTML)&&main.innerHTML.includes("Apply to a question"));
 location.hash="#flashcards";listeners.hashchange();
-assert(main.innerHTML.includes("Review due cards")&&main.innerHTML.includes("Learn new cards"));
+assert(main.innerHTML.includes("Flashcard review")&&main.innerHTML.includes("Learn new cards")&&main.innerHTML.includes("More ways to practise"));
 location.hash="#flashcards/f171";listeners.hashchange();
 assert(main.innerHTML.includes(`${f171Count} focused cards across all five topic areas.`),"Rendered F171 card count differs from source data");
 location.hash="#practice";listeners.hashchange();
 assert(main.innerHTML.includes("Varied exam questions")&&main.innerHTML.includes("Explanation-only practice"));
 location.hash="#cards/area-4";listeners.hashchange();
-assert(main.innerHTML.includes("Recall the biology"),"Flashcard session failed to start");
+assert(main.innerHTML.includes("Flashcard review")&&main.innerHTML.includes("kr-review-card"),"Flashcard session failed to start");
 assert(memory.has("narajos-human-biology-session-v1"),"Flashcard session is not saved");
 assert.equal(window.KeystoneHumanApp.stats().seen,0,"New cards should not be marked completed");
 const current=JSON.parse(memory.get("narajos-human-biology-session-v1"));
