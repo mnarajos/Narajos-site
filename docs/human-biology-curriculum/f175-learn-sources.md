@@ -37,6 +37,11 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f175-r-a3-weight | 3 | single | produce | C:M R:M A:M S:M | f175/a3#causes |
 | f175-r-a4-embryologist | 4 | single | recognise | C:M R:M A:M S:L | f175/a4#methods |
 | f175-r-a4-bypass | 4 | single | produce | C:M R:M A:M S:M | f175/a4#transfer |
+| f175-r-a1-blastocyst | 1 | single | produce | C:M R:M A:M S:M | f175/1.3.development#early |
+| f175-r-a1-fetus-week | 1 | single | produce | C:M R:M A:M S:M | f175/1.3.development#later |
+| f175-r-a2-obstetrician | 2 | single | produce | C:M R:M A:M S:M | f175/2.2.careplan#people |
+| f175-r-a2-icb | 2 | single | produce | C:M R:M A:M S:M | f175/2.5.regulators#icb |
+| f175-r-a3-counsellor | 3 | single | produce | C:M R:M A:M S:M | f175/3.4.fertilityplan#people |
 
 ## Diagrams for the added teaching
 
