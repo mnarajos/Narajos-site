@@ -28,3 +28,13 @@
 .kr-progress div{height:100%;background:var(--acc);transition:width .15s}
 .kr-empty{padding:23px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.kr-progress div{transition:none}}
+
+/* Simplified review home and end screen (flashcard standard) */
+.kr-metrics{font-size:1rem}
+.kr-more{margin-top:14px}
+.kr-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+.kr-more>summary::-webkit-details-marker{display:none}
+.kr-more>summary::after{content:"▾";font-size:.9em}
+.kr-more[open]>summary::after{content:"▴"}
+.kr-more>.kr-actions{margin:8px 0 12px}
+.kr-done{font-size:1.1rem;margin:0 0 14px}

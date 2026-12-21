@@ -103,8 +103,8 @@ const A=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=
 assert.equal(A.count(),2);
 A.trackExisting("a1",a1[0],false,false);
 assert.equal(A.progress().weak,1);
-A.route("spaced");assert(last.includes("Spaced flashcard review"));
-A.route("spaced");assert(!last.includes("Reverse")&&!last.includes("reverse"),"A-level review must not offer reverse definitions");assert(last.includes("Secure cards")&&last.includes("No cards are secure yet"),"The dashboard must explain the Secure pile before any card is secure");
+A.route("spaced");assert(last.includes("Flashcard review"));
+A.route("spaced");assert(!last.includes("Reverse")&&!last.includes("reverse"),"A-level review must not offer reverse definitions");assert(last.includes("More ways to practise")&&last.includes("A card becomes secure when you recall it on four separate days"),"The dashboard must explain the Secure pile before any card is secure");assert(!last.includes("Spaced flashcard review")&&last.includes("Flashcard review"),"The review home uses the shared heading");
 A.route("spaced-secure");assert(!A.isActive()&&last.includes("No secure cards are ready"),"An empty Secure check must say so");
 A.route("spaced-new");assert(A.isActive()&&last.includes("Reveal answer"));
 el("kr-reveal").click();el("kr-good").click();

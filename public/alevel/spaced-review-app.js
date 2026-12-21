@@ -28,23 +28,24 @@ function create(E){
  }
  function saveActive(){try{if(active&&!active.over)localStorage.setItem(storageKey,JSON.stringify(active));else localStorage.removeItem(storageKey);}catch(_){}}
  function restore(){try{var a=JSON.parse(localStorage.getItem(storageKey)||"null");if(a&&a.queue&&Array.isArray(a.queue)&&a.queue.length&&a.queue.every(function(id){return !!lookup(id);})&&Array.isArray(a.original)&&a.route&&!a.over)return a;}catch(_){}return null;}
- function secureSection(){
-  var sec=secureCards(),due=secureDue().length,body;
-  if(!sec.length)body='<p>No cards are secure yet. A card becomes secure after you recall it on four separate days. Secure cards are left out of your daily review and checked less often.</p>';
-  else if(due)body='<p><strong>'+sec.length+'</strong> secure '+(sec.length===1?'card':'cards')+'. <strong>'+due+'</strong> '+(due===1?'is':'are')+' ready for a check. Secure cards are left out of your daily review. If you miss one, it returns to your normal review.</p><p><a href="#spaced-secure" class="btn primary">Check secure cards</a></p>';
-  else{var d=nextSecureDays();body='<p><strong>'+sec.length+'</strong> secure '+(sec.length===1?'card':'cards')+'. They are left out of your daily review. The next check is in '+d+' '+(d===1?'day':'days')+'. If you miss one, it returns to your normal review.</p>';}
-  return '<section class="kr-entry" aria-labelledby="kr-secure-h"><h2 id="kr-secure-h">Secure cards</h2>'+body+'</section>';
- }
+ function newCards(){return cards.filter(function(c){return !engine.get(c.id);});}
+ function plural(n,one,many){return n+" "+(n===1?one:many);}
  function menu(){
-  active=null;var st=progress(),r=restore(),total=cards.length;
-  var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Spaced flashcard review</h1>'+
-   '<p class="lead">Cards you know return after increasingly long intervals. Cards you miss return during the session and are scheduled for further review. Progress is kept in this browser.</p>'+
-   '<section class="kr-entry"><h2>Review for today</h2><div class="kr-metrics">'+
-   '<span><strong>'+dueCards().length+'</strong> due</span><span><strong>'+st.seen+'</strong> practised</span><span><strong>'+st.weak+'</strong> needing attention</span><span><strong>'+st.retained+'</strong> at a longer review interval</span><span><strong>'+total+'</strong> in the bank</span></div>'+
-   '<div class="kr-actions"><a href="#spaced-due" class="btn primary">Review due cards</a>'+
-   '<a href="#spaced-new" class="btn">Learn new cards</a><a href="#spaced-weak" class="btn">My weak cards</a></div>'+
-   (r?'<p style="margin-top:14px"><a href="#spaced-resume" class="btn">Resume unfinished set ('+r.queue.length+' remaining)</a></p>':'')+
-   '<p class="kr-subtle" style="margin-top:12px">Existing topic and timed flashcard practice also contributes to this review history. You can continue using those modes.</p></section>'+secureSection();
+  active=null;var r=restore(),due=dueCards().length,sec=secureCards().length,secDue=secureDue().length,fresh=newCards().length;
+  var acts=[];
+  if(r)acts.push({id:"resume",href:"#spaced-resume",label:"Resume your review ("+r.queue.length+" left)"});
+  if(due)acts.push({id:"due",href:"#spaced-due",label:"Start today’s review ("+due+" due)"});
+  if(fresh)acts.push({id:"new",href:"#spaced-new",label:"Learn new cards"});
+  if(secDue)acts.push({id:"secure",href:"#spaced-secure",label:"Check secure cards ("+secDue+" ready)"});
+  if(engine.stats(allIds()).weak)acts.push({id:"weak",href:"#spaced-weak",label:"My weak cards"});
+  var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
+  var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
+   '<section class="kr-entry"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow for your next review.</p>')+'</section>'+
+   '<details class="kr-more"><summary>More ways to practise</summary>'+
+   (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
+   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+
+   '<p class="kr-subtle"><a href="#flashcards">Topic and timed flashcards</a> also count towards this review.</p></details>';
   E.render(h);
  }
  function pick(route){
@@ -61,7 +62,7 @@ function create(E){
   if(old&&old.route===route){active=old;if(E.guardOn)E.guardOn();return show();}
   var ids=pick(route);
   if(!ids.length)return empty(route==="spaced-due"?"No reviews are due today. You can study new cards instead.":route==="spaced-secure"?"No secure cards are ready for a check yet.":route==="spaced-weak"?"You have no recorded weak cards yet.":"No cards available in this selection.");
-  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front"};
+  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front",secureAtStart:cards.filter(function(c){return engine.secure(c.id);}).map(function(c){return c.id;})};
   saveActive();if(E.guardOn)E.guardOn();show();
  }
  function empty(message){
@@ -72,17 +73,17 @@ function create(E){
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
   var total=active.original.length;
-  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Spaced review</h1>'+
-    '<p class="kr-subtle">'+E.esc(base.deck.toUpperCase())+' · '+active.complete+' of '+total+' completed · '+active.queue.length+' in queue</p>'+
+  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+
+    '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
-    '<section class="kr-review-card"><p class="kr-label">'+"Recall the key term"+'</p>'+
+    '<section class="kr-review-card"><p class="kr-label">Recall the key term</p>'+
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
     '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
     '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
-    '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
+    '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
     (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
-    '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p><p class="kr-subtle">Mark your understanding honestly. Equivalent scientific wording may be acceptable.</p>'+
-    '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet — show again</button><button type="button" class="btn primary" id="kr-good">Record my recall</button><button type="button" class="btn" id="kr-reviewed">Finish as reviewed</button></div></div></section>';
+    '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+    '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>';
   E.render(h,false);
   root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,function(outcome){
    root.KeystoneReview.recordReview(active,engine,outcome);saveActive();
@@ -91,10 +92,16 @@ function create(E){
  }
  function finish(){
   if(!active)return menu();
-  var total=active.original.length;
+  var ids=active.original.filter(function(id){return !id.endsWith(":reverse");}),total=ids.length;
+  var right=ids.filter(function(id){return active.first&&active.first[id]===true;}).length;
+  var before=Array.isArray(active.secureAtStart)?active.secureAtStart:null;
+  var gained=before?ids.filter(function(id){return engine.secure(id)&&before.indexOf(id)<0;}).length:0;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
+  var breezing=total>=10&&right/total>=0.9&&newCards().length>0;
   active.over=true;saveActive();
-  E.render('<p class="crumb"><a href="#spaced">← Spaced review</a></p><h1>'+completion+'</h1><div class="kr-entry"><h2>'+total+' cards reviewed</h2><p>'+root.KeystoneReview.firstReviewText(active)+'</p><p>Successful cards will return after a delay.</p><div class="kr-actions"><a href="#spaced" class="btn primary">Review dashboard</a><a href="#flashcards" class="btn">Other flashcard modes</a></div></div>');
+  var line="Nicely done. "+plural(total,"card","cards")+" done, "+right+" right first time"+(gained?", "+plural(gained,"card","cards")+" now secure":"")+".";
+  E.render('<p class="crumb"><a href="#spaced">← Flashcard review</a></p><h1>'+completion+'</h1><div class="kr-entry"><p class="kr-done">'+E.esc(line)+'</p><div class="kr-actions">'+
+   (breezing?'<a href="#spaced-new" class="btn primary">Learn '+Math.min(12,newCards().length)+' new cards</a><a href="#spaced" class="btn">Back to review</a>':'<a href="#spaced" class="btn primary">Back to review</a>')+'</div></div>');
   active=null;
  }
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}

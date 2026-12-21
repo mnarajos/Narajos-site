@@ -64,6 +64,7 @@
   var input=document.getElementById("kr-input"),reveal=document.getElementById("kr-reveal");
   var result=document.getElementById("kr-result"),again=document.getElementById("kr-again");
   var good=document.getElementById("kr-good"),reviewed=document.getElementById("kr-reviewed");
+  var simple=!!(result&&result.dataset&&result.dataset.simple==="1");
   var graded=false;
   if(input){
    input.value=session.draftId===id?session.draft||"":"";
@@ -84,7 +85,7 @@
    if(matched&&root.KeystoneFeedback){
     comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:session.complete,animate:fresh})+" "+message;
    }else comparison.textContent=message;
-   good.textContent=matched?"Record typed match":"I recalled it before revealing";
+   good.textContent=simple?"I knew it":matched?"Record typed match":"I recalled it before revealing";
    good.onclick=function(){grade(matched?"matched":"self-rated");};
    (matched?good:again).focus();
   }
@@ -93,7 +94,7 @@
    session.draftId=id;session.draft=input?input.value:"";session.phase="back";save();showAnswer(true);
   };
   again.onclick=function(){grade("again");};
-  reviewed.onclick=function(){grade("revealed");};
+  if(reviewed)reviewed.onclick=function(){grade("revealed");};
   if(session.phase==="back")showAnswer(false);else (input||reveal).focus();
  }
  function recordReview(session, engine, outcome){

@@ -46,7 +46,7 @@ export async function checkExistingRoutes(browser, base) {
     await route("flashcards");
     await main.getByRole("heading", { name: "Flashcards", exact: true }).waitFor();
     await main.locator('a[href="#spaced"]').click();
-    await main.getByRole("heading", { name: "Spaced flashcard review" }).waitFor();
+    await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
     await main.locator('a[href="#spaced-new"]').click();
     const current = await main.locator(".kr-question").innerText();
     await page.reload();
