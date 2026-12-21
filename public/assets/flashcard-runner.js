@@ -129,7 +129,17 @@ function create(E){
    saveActive();
    if(active.queue.length)show();else finish();
   };
-  if(!typeMode)return root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
+  if(!typeMode){
+   root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
+   /* Some decks (Human Biology F171) never credit a blank reveal: "I knew it" stays hidden until something was typed. */
+   if(E.requireAttempt&&E.requireAttempt(base)){
+    var rv=document.getElementById("kr-reveal"),gd=document.getElementById("kr-good"),inp=document.getElementById("kr-input");
+    var gate=function(){if(active&&active.phase==="back"&&gd){var typed=!!(inp&&inp.value.trim());gd.hidden=!typed;var cmp=document.getElementById("kr-comparison");if(!typed&&cmp)cmp.textContent="Read the model, then try typing it from memory. Choose “Not yet” and it will come back.";}};
+    if(rv){var first=rv.onclick;rv.onclick=function(ev){first.call(this,ev);gate();};}
+    gate();
+   }
+   return;
+  }
   bindTyped(base,answer,advance);
  }
   function reportsOn(){return !!(E.reportsUrl&&E.reportsUrl());}
@@ -206,6 +216,7 @@ function create(E){
   E.render('<p class="crumb"><a href="'+E.esc(fl.back)+'">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
    (breezing?'<a href="'+E.esc(fl.more.href)+'" class="btn primary">'+E.esc(fl.more.label)+'</a><a href="'+E.esc(fl.back)+'" class="btn">Back to review</a>':'<a href="'+E.esc(fl.back)+'" class="btn primary">Back to review</a>')+'</div></div>');
   if(first)confetti();
+  if(E.onFinish)E.onFinish();
   active=null;
  }
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
