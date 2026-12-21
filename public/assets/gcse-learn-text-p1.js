@@ -217,7 +217,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Speed", "speed = ⟦distance|time⟧, using metres, seconds and metres per second. Typical speeds are walking about 1.5 m/s, running about 3 m/s, cycling about 6 m/s, a car about 25 m/s, and sound about 330 m/s."],
    ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
-   ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions."],
+   ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions, like the carousel horses in the photo below."],
    ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
    ["Worked example", "A runner covers 100 m in 20 s. Speed = ⟦100|20⟧ = 5 m/s."]
   ],
