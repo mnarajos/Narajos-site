@@ -570,6 +570,15 @@ jobs:
           node scripts/check-alevel-enzyme-remaining-format-hints.mjs
           node scripts/check-alevel-enzyme-order-hints.mjs
 
+      - name: Test integrated biological-molecule hint corrections
+        run: |
+          node scripts/check-alevel-enzyme-factor-formats-hints.mjs
+          node scripts/check-alevel-enzyme-factor-alternatives-hints.mjs
+          node scripts/check-alevel-enzyme-factor-sequence-hints.mjs
+          node scripts/check-alevel-nucleic-diagram-hints.mjs
+          node scripts/check-alevel-nucleic-choice-hints.mjs
+          node scripts/check-alevel-nucleic-format-hints.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.

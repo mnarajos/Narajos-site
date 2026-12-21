@@ -384,14 +384,14 @@
     hintCue: "Which points make the therapy less effective?" });
 
   // ---- NEA gap fixes (21 Dec): variants and evolution, comparisons with national statistics (1.3.1, 1.3.2)
-  S("a1-variants-evolution", "1.3.1", "core", "produce", "learn-gap: 1.3.1", "C:M R:M A:M S:M",
+  S("a1-variants-evolution", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M",
     "Why do gene variants and recombination matter for evolution?",
     [["They produce genetic variation that natural selection can act on", ""],
      ["They make all offspring identical to their parents", "Recombination and variants increase differences between individuals."],
      ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
      ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
-  S("a1-national-limits", "1.3.2", "apply", "produce", "learn-gap: 1.3.2", "C:M R:M A:M S:M",
+  S("a1-national-limits", "1.3.2", "apply", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M",
     "A sixth-form class compares its mean height with a national average. Which is a limit of the comparison?",
     [["Age, sex and ethnicity of the class may differ from the national group", ""],
      ["National statistics are always wrong for small groups", "National data are useful, but they may not match the group being studied."],
