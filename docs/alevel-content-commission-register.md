@@ -24,7 +24,7 @@ earlier objective entries and the open priorities below.
 | Receptor and heart-rate evidence | #862 merged as `9692194c`; all 13 final checks passed. Live Pacinian and heart-rate Challenge entry, draft reload, written self-review and continued application passed at both widths, as did the separate receptor evidence assignment. |
 | RP12 evidence access | #868 merged as `e2bebb56` after all 13 checks passed. Live transect questions, saved response and review, two model links and Revise verified at 320/1280 CSS pixels. |
 | RP8 DCPIP evidence | #874 merged as `3132f979` after all 13 checks passed. Cloudflare build `0b977a29-e7ed-4c89-9ac7-f8911696af95` succeeded. Live Challenge verified at 320/1280 CSS pixels, including numeric feedback, written review and reload, experimental design, and links to Learn and the maintained simulation. |
-| RP1, RP9 and RP10 | #883 merged as `48f1698f` after all 15 checks passed. Cloudflare build `ba7605ca-a7bb-4c95-9c4d-eff8e822beee` succeeded. Live checks at both widths covered the RP1 inhibitor comparison and assignment link, the RP9 index calculation and bound with written review and reload, and the RP10 model entry with saved selection and switch back to Core. All three practicals returned to Learn. |
+| RP1, RP9 and RP10 | #883 merged as `48f1698f` after all 16 checks passed. Cloudflare build `ba7605ca-a7bb-4c95-9c4d-eff8e822beee` succeeded. Live checks at both widths covered the RP1 inhibitor comparison and assignment link, the RP9 index calculation and bound with written review and reload, and the RP10 model entry with saved selection and switch back to Core. All three practicals returned to Learn. |
 | Circulation | #878 merged as `f913498b` after all 13 checks passed. The live ventricular-pressure question gave the expected wrong and correct feedback and restored the checked response after a Learn detour at 320/1280 CSS pixels. |
 | Topics 1–2 assessment | #867 merged as `e8d60206` after all 14 checks passed. Live checks at both widths covered enzyme rates and the inhibitor bookmark, replication evidence and Learn return, microscopy resolution, and fractionation calculation, reload and assignment review. |
 | Muscle Challenge access | #703 merged as `cbfe9420` after all 14 checks passed. All three lesson entrances opened the six existing Challenge tasks. Keyboard focus, checked and draft responses, and returns passed on production at both widths. |
@@ -36,7 +36,7 @@ earlier objective entries and the open priorities below.
 | Absorption, haemoglobin and diversity | #869 merged as `973130b9` after all 14 checks passed. At 320/1280 CSS pixels, checked lipid self-review and book-work, Bohr calculation and checked Learn return, and diversity review, reload, replication and margin-cost progression. |
 | Fish and heart book-work | #885 merged as `65f12b86` after all 14 checks passed. Both lessons opened the relevant part of the existing assignments. Keyboard self-review, return links and the heart photograph worked at both widths. |
 | Topics 7–8 genetics evidence | #871 merged as `3809c1dd` after all 14 checks passed. Live checks at both widths covered pedigree explanation, two-carrier probability, negative probe evidence, incomplete profiles and a negative-control band. Checked response and written drafts survived reload. |
-| Phloem tracer and pressure | #887 merged as `dd5dc613` after all 15 checks passed. Live checks at both widths covered all five restored aphid tracer bookmarks, the 10 cm h⁻¹ calculation, reload and the distinction between pressure near the cut and a measured source-to-sink difference. |
+| Phloem tracer and pressure | #887 merged as `dd5dc613` after all 16 checks passed. Live checks at both widths covered all five restored aphid tracer bookmarks, the 10 cm h⁻¹ calculation, reload and the distinction between pressure near the cut and a measured source-to-sink difference. |
 | Topic 6 neural signalling, glucose and ADH | #870 merged as `9cd882f6` after all 14 final-head checks passed. Live checks at both widths covered the neural bypass explanation, glucose written review, ADH draft reload and checked return from Learn. The post-merge Hint job exposed a clock-test failure. #898 stabilised the test clock in three Hint suites. All 13 final checks passed and Cloudflare deployed test-only merge `73f8d6fb`. |
 | Topic 8 transcription and protein evidence | #891 merged as `60906385` and #892 as `86cf7b77`, with 15 and 14 checks respectively. Live at both widths, the existing transcription-factor tasks opened from Challenge, with checked feedback, written review and draft reload. The UAA rendering and the existing same-DNA workbook review and return also passed. |
 | RP3 means and spread | #894 merged as `a103d24a` after all 14 checks passed. The live simulation accepted the interpretation of the opposite-sign means, rejected the inference about an individual cylinder, and retained the checked response after reload. The graph and accessible table agreed at both widths. |
@@ -1775,3 +1775,41 @@ resource standard. The focused regression checks are in
 and 1280 CSS px, including the canonical plant-transport destination and synapse
 timestamp. The legacy phloem recap was checked separately. The existing A-level
 lesson-hub regression suite also passed at those widths.
+
+## Teaching-video catalogue follow-up · 21 December 2026
+
+The owner commissioned a further comparison and explicitly asked not to force
+weak matches. The official Miss Estruch website identifies channel
+`UCN4caNO-iJ8-4jGB1WOdo9w`. Its linked video-directory pages and the normal channel
+feed were inaccessible in this environment; the public privacy-enhanced uploads
+playlist supplied the latest 200 long-form uploads. That returned set was compared,
+not claimed as exhaustive coverage of older channel history. The 200 individual
+selection decisions and source boundary are in the
+[catalogue audit](resource-data/catchup-video-catalogue-audit.json).
+
+Ten specific teaching videos add shortcuts to 16 maintained Learn lessons:
+root-tip squash/mitotic index; enzyme factors/inhibitors; surface-area-to-volume ratio; insect gas exchange;
+transcription/translation; meiosis/variation; energy transfer and productivity;
+blood glucose/second messengers; sliding-filament contraction; and population
+factors/competition. Exact IDs, publisher titles and fresh embed checks are in
+[the maintained link record](resource-data/alevel-catchup-video-shortcuts.json).
+Existing skills, simulations and Independent Practice mappings are retained. The
+translation lesson keeps its existing yourgenome inline clip alongside the new
+Miss Estruch alternative explanation. RP2 adds only its video in the More line;
+the practical’s own controls remain, without a duplicate practical self-link.
+
+Old-version-labelled uploads, different exam boards/qualifications, exam predictions,
+study advice and broad whole-paper/topic reviews are not forced into specific Learn
+lessons. The newer meiosis question-practice upload is not substituted for the
+older complete teaching explanation solely because it is newer. All ten selected
+IDs returned HTTP 200 embed metadata with titles and no unavailable-video error.
+The owner-authorised metadata/link-check scope from #1204 remains: no playback,
+caption, reception or exhaustive replacement-upload review is claimed.
+
+`scripts/check-video-catalogue-expansion.mjs` exercises all 16 canonical topic-to-Learn
+journeys at desktop/phone widths and checks that translation's original clip remains.
+Verification passed at 320/390/1280 CSS px, including the RP2 follow-up run with
+`VIDEO_ALEVEL_ONLY=1`. The existing A-level lesson-hub suite also passed at those
+widths after the RP2 change. The
+[phone-width insects screenshot](reviews/video-catalogue-expansion/alevel-insects-390.png)
+was inspected; no physical-phone or screen-reader user test is claimed.

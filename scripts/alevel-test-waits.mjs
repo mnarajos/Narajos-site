@@ -42,6 +42,9 @@ export function waitForHint(page, timeout = 10000) {
 // elsewhere, Enter lands on the answer option and submits the question early.
 export async function pressHint(page) {
   const hint = page.locator('#hint');
+  // Callers install a virtual clock. A deadline jump can leave its 150ms
+  // polling callback pending; run that tick before the readiness guard below.
+  if (await hint.isDisabled()) await page.clock.runFor(150);
   // hintWait updates availability on a 150ms interval. Advancing the fake
   // clock beyond the deadline does not guarantee that interval has run yet.
   // Focusing a disabled button is a no-op, so wait for readiness first.

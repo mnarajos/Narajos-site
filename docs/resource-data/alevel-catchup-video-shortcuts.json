@@ -126,5 +126,261 @@
       "metadata_available": true
     },
     "reviewLimit": "Existing maintained recommendation; link metadata checked without playback, captions, reception or replacement-upload review."
+  },
+  "a1/enzfactors": {
+    "id": "53lF5xi-eWk",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Factors Affecting Enzymes: Temperature, pH, substrate & Enzymes concentration and Inhibitors.",
+    "linkCheck": {
+      "id": "53lF5xi-eWk",
+      "embed": "https://www.youtube-nocookie.com/embed/53lF5xi-eWk",
+      "checked_at": "2026-12-21T11:05:08.933770+00:00",
+      "http": 200,
+      "title": "Factors Affecting Enzymes: Temperature, pH, substrate & Enzymes concentration and Inhibitors.",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a1/enzfactors2": {
+    "id": "53lF5xi-eWk",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Factors Affecting Enzymes: Temperature, pH, substrate & Enzymes concentration and Inhibitors.",
+    "linkCheck": {
+      "id": "53lF5xi-eWk",
+      "embed": "https://www.youtube-nocookie.com/embed/53lF5xi-eWk",
+      "checked_at": "2026-12-21T11:05:08.933770+00:00",
+      "http": 200,
+      "title": "Factors Affecting Enzymes: Temperature, pH, substrate & Enzymes concentration and Inhibitors.",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a3/sav": {
+    "id": "d8ZRi7mnCyo",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Surface area:Volume ratio calculation & the relevance in Biology.The importance in exchange surfaces",
+    "linkCheck": {
+      "id": "d8ZRi7mnCyo",
+      "embed": "https://www.youtube-nocookie.com/embed/d8ZRi7mnCyo",
+      "checked_at": "2026-12-21T11:05:15.079146+00:00",
+      "http": 200,
+      "title": "Surface area:Volume ratio calculation & the relevance in Biology.The importance in exchange surfaces",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a3/insects": {
+    "id": "Zpzhwdt-uWs",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Gas Exchange in Terrestrial Insects AQA A-level: Tracheal System & How Insects Reduce Water Loss",
+    "linkCheck": {
+      "id": "Zpzhwdt-uWs",
+      "embed": "https://www.youtube-nocookie.com/embed/Zpzhwdt-uWs",
+      "checked_at": "2026-12-21T11:05:14.344481+00:00",
+      "http": 200,
+      "title": "Gas Exchange in Terrestrial Insects AQA A-level: Tracheal System & How Insects Reduce Water Loss",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a4/transcription": {
+    "id": "7ghUcw1c9ws",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "PROTEIN SYNTHESIS: A-level Biology.  Transcription, translation and pre-mRNA modifications",
+    "linkCheck": {
+      "id": "7ghUcw1c9ws",
+      "embed": "https://www.youtube-nocookie.com/embed/7ghUcw1c9ws",
+      "checked_at": "2026-12-21T11:05:09.324757+00:00",
+      "http": 200,
+      "title": "PROTEIN SYNTHESIS: A-level Biology.  Transcription, translation and pre-mRNA modifications",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a4/translation": {
+    "id": "7ghUcw1c9ws",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "PROTEIN SYNTHESIS: A-level Biology.  Transcription, translation and pre-mRNA modifications",
+    "linkCheck": {
+      "id": "7ghUcw1c9ws",
+      "embed": "https://www.youtube-nocookie.com/embed/7ghUcw1c9ws",
+      "checked_at": "2026-12-21T11:05:09.324757+00:00",
+      "http": 200,
+      "title": "PROTEIN SYNTHESIS: A-level Biology.  Transcription, translation and pre-mRNA modifications",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a4/meiosis": {
+    "id": "EoA82wF_dhQ",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Meiosis A-level Biology - Everything you need to know | Revise Meiosis with me",
+    "linkCheck": {
+      "id": "EoA82wF_dhQ",
+      "embed": "https://www.youtube-nocookie.com/embed/EoA82wF_dhQ",
+      "checked_at": "2026-12-21T11:05:10.884969+00:00",
+      "http": 200,
+      "title": "Meiosis A-level Biology - Everything you need to know | Revise Meiosis with me",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a4/meiosisvar": {
+    "id": "EoA82wF_dhQ",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Meiosis A-level Biology - Everything you need to know | Revise Meiosis with me",
+    "linkCheck": {
+      "id": "EoA82wF_dhQ",
+      "embed": "https://www.youtube-nocookie.com/embed/EoA82wF_dhQ",
+      "checked_at": "2026-12-21T11:05:10.884969+00:00",
+      "http": 200,
+      "title": "Meiosis A-level Biology - Everything you need to know | Revise Meiosis with me",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a5/productivity": {
+    "id": "R8w7ALpBh34",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "ENERGY TRANSFER & PRODUCTIVITY: A-level Biology.  NPP = GPP-R",
+    "linkCheck": {
+      "id": "R8w7ALpBh34",
+      "embed": "https://www.youtube-nocookie.com/embed/R8w7ALpBh34",
+      "checked_at": "2026-12-21T11:05:13.604186+00:00",
+      "http": 200,
+      "title": "ENERGY TRANSFER & PRODUCTIVITY: A-level Biology.  NPP = GPP-R",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a6/glucose": {
+    "id": "4V83xLUxCWg",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Control of BLOOD GLUCOSE: The role of insulin, glucagon and adrenaline. The second messenger model",
+    "linkCheck": {
+      "id": "4V83xLUxCWg",
+      "embed": "https://www.youtube-nocookie.com/embed/4V83xLUxCWg",
+      "checked_at": "2026-12-21T11:05:08.912939+00:00",
+      "http": 200,
+      "title": "Control of BLOOD GLUCOSE: The role of insulin, glucagon and adrenaline. The second messenger model",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a6/secondmsg": {
+    "id": "4V83xLUxCWg",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Control of BLOOD GLUCOSE: The role of insulin, glucagon and adrenaline. The second messenger model",
+    "linkCheck": {
+      "id": "4V83xLUxCWg",
+      "embed": "https://www.youtube-nocookie.com/embed/4V83xLUxCWg",
+      "checked_at": "2026-12-21T11:05:08.912939+00:00",
+      "http": 200,
+      "title": "Control of BLOOD GLUCOSE: The role of insulin, glucagon and adrenaline. The second messenger model",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a6/sliding": {
+    "id": "_9slpKP_5kM",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Neuromuscular Junction & Muscle Contraction EXPLAINED (AQA A-Level Biology)| Exam Mistakes to Avoid!",
+    "linkCheck": {
+      "id": "_9slpKP_5kM",
+      "embed": "https://www.youtube-nocookie.com/embed/_9slpKP_5kM",
+      "checked_at": "2026-12-21T11:05:14.350460+00:00",
+      "http": 200,
+      "title": "Neuromuscular Junction & Muscle Contraction EXPLAINED (AQA A-Level Biology)| Exam Mistakes to Avoid!",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a6/sliding2": {
+    "id": "_9slpKP_5kM",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Neuromuscular Junction & Muscle Contraction EXPLAINED (AQA A-Level Biology)| Exam Mistakes to Avoid!",
+    "linkCheck": {
+      "id": "_9slpKP_5kM",
+      "embed": "https://www.youtube-nocookie.com/embed/_9slpKP_5kM",
+      "checked_at": "2026-12-21T11:05:14.350460+00:00",
+      "http": 200,
+      "title": "Neuromuscular Junction & Muscle Contraction EXPLAINED (AQA A-Level Biology)| Exam Mistakes to Avoid!",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a7/ecosys": {
+    "id": "g0QoqPGBEkk",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "POPULATIONS: Abiotic and Biotic factors A-level Biology. Competition and predator-prey relationships",
+    "linkCheck": {
+      "id": "g0QoqPGBEkk",
+      "embed": "https://www.youtube-nocookie.com/embed/g0QoqPGBEkk",
+      "checked_at": "2026-12-21T11:05:15.154409+00:00",
+      "http": 200,
+      "title": "POPULATIONS: Abiotic and Biotic factors A-level Biology. Competition and predator-prey relationships",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a7/interact": {
+    "id": "g0QoqPGBEkk",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "POPULATIONS: Abiotic and Biotic factors A-level Biology. Competition and predator-prey relationships",
+    "linkCheck": {
+      "id": "g0QoqPGBEkk",
+      "embed": "https://www.youtube-nocookie.com/embed/g0QoqPGBEkk",
+      "checked_at": "2026-12-21T11:05:15.154409+00:00",
+      "http": 200,
+      "title": "POPULATIONS: Abiotic and Biotic factors A-level Biology. Competition and predator-prey relationships",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised title/metadata/link selection without playback or caption review. Public playlist exposes the latest 200 long-form uploads; older channel history is not exhaustively checked."
+  },
+  "a2/mitindex": {
+    "id": "nKRT0zWEEGw",
+    "creator": "Miss Estruch Biology",
+    "source": "https://www.youtube-nocookie.com/embed/videoseries?list=UULFN4caNO-iJ8-4jGB1WOdo9w",
+    "catalogueTitle": "Mitosis root tip squash - Required practical A level Biology. Method explained & exam questions",
+    "linkCheck": {
+      "id": "nKRT0zWEEGw",
+      "embed": "https://www.youtube-nocookie.com/embed/nKRT0zWEEGw",
+      "checked_at": "2026-12-21T11:18:41.354756+00:00",
+      "http": 200,
+      "title": "Mitosis root tip squash - Required practical A level Biology. Method explained & exam questions",
+      "errors": [],
+      "metadata_available": true
+    },
+    "reviewLimit": "Owner-authorised metadata/link selection without playback or caption review; current public playlist scope."
   }
 }

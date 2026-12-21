@@ -34,7 +34,7 @@
   var foundation=tier==="foundation"||tier==="f";
   if(!tier)try{var saved=JSON.parse(localStorage.getItem("keystone-aqa-trilogy-v1")||"null");foundation=!!(saved&&saved.tierSet&&saved.tier==="F");}catch(error){}
   var videos=window.GcseLessonVideos?window.GcseLessonVideos.forLesson(teachingId||key,foundation):[];
-  var list=videos.map(function(v){return {kind:"video",text:v.name+" · Cognito",hash:"https://www.youtube.com/watch?v="+v.id};}).concat(extras(key));if(!list.length)return "";
+  var list=videos.map(function(v){return {kind:"video",text:v.name+" · Cognito",hash:"https://www.youtube.com/watch?v="+v.id+(v.start?"&t="+v.start+"s":"")};}).concat(extras(key));if(!list.length)return "";
   var tips={video:"Video",practical:"Required practical",skill:"Maths skill",practice:"Skill practice"};
   return '<nav class="hub-more" aria-label="More for this lesson"><span class="hub-more-label">More:</span><span class="hub-more-clip"><span class="hub-more-list">'+
    list.map(function(x){return '<span class="hub-more-item"><a href="'+esc(x.kind==="video"?x.hash:href(x.hash))+'"'+(x.kind==="video"?' target="_blank" rel="noopener noreferrer"':'')+' data-tip="'+tips[x.kind]+'">'+icon(x.kind)+(x.kind==="video"?'<span class="sr-only">Video: </span>':x.kind==="skill"?'<span class="sr-only">Maths skill: </span>':x.kind==="practice"?'<span class="sr-only">Skill practice: </span>':'')+esc(x.text)+(x.kind==="video"?'<span class="sr-only"> (opens YouTube in a new tab)</span>':'')+'</a></span>';}).join("")+'</span></span></nav>';

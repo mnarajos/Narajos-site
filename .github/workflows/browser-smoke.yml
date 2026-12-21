@@ -621,6 +621,7 @@ jobs:
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
           node scripts/check-catchup-video-links.mjs
+          node scripts/check-video-catalogue-expansion.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
       - name: Retain lesson-support screenshots for visual review

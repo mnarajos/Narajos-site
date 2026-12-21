@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 
 export async function checkAssessmentJourneys(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
@@ -308,9 +309,17 @@ export async function checkAssessmentJourneys(browser,base) {
       assert(await resumedDraft.evaluate(el=>el.readOnly));
       await page.getByRole("button",{name:"Finish as reviewed"}).press("Enter");
       const matchedId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
-      await resumedDraft.fill(await page.locator(".kr-answer").textContent());
+      // Fraction formatting removes the division glyph from DOM textContent.
+      // Type the accepted source answer, rather than copying the rendered fraction's two spans.
+      const typedAnswer=course==="gcse"
+        ? await gcseCardTestAnswer(page,matchedId)
+        : await page.locator(".kr-answer").textContent();
+      await resumedDraft.fill(typedAnswer);
       await resumedDraft.press("Enter");
-      await page.getByRole("button",{name:"Record typed match"}).press("Enter");
+      await page.getByRole("button",{name:"Record typed match"}).press("Enter").catch(async error=>{
+        const state=await page.evaluate(()=>({input:document.querySelector("#kr-input")?.value,answer:document.querySelector(".kr-answer")?.textContent,comparison:document.querySelector("#kr-comparison")?.textContent,button:document.querySelector("#kr-good")?.textContent,hash:location.hash}));
+        throw new Error("Typed-match review failed for "+course+" / "+matchedId+": "+JSON.stringify(state),{cause:error});
+      });
       const recalledId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
       await page.locator("#kr-reveal").tap();
       await page.getByRole("button",{name:"I recalled it before revealing"}).tap();
