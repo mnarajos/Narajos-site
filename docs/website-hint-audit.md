@@ -56,7 +56,7 @@ Current-main source `2b80518ef1aaa584acd00a89c9be2ce5ac44dc30` was rescanned aft
 
 Apply the already-validated mitotic-index method cue to both: identify the selected group, use total cells as the denominator, and keep the result as a unitless proportion unless a percentage is requested. Set `nomnem:true`; answers, counts, alternatives, explanations and the shared hint engine remain unchanged. The existing focused calculation check is extended to these two distinct applications rather than duplicating a generator audit.
 
-Verification: the focused real-question check reaches both Hint stages for these two variants at 320/1280, retains wrong numeric drafts through Hint and Reteach, keeps answer feedback concealed, completes 0.2/0.25 by keyboard and checks mobile reflow. Generated `mitidx` routes, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
+Verification (QA-01): the focused real-question check reaches both Hint stages for these two variants at 320/1280, retains wrong numeric drafts through Hint and Reteach, keeps answer feedback concealed, completes 0.2/0.25 by keyboard and checks mobile reflow. Generated `mitidx` routes, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
 
 ## Evidence rules
 
