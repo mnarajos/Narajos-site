@@ -1,26 +1,31 @@
 # Answer reports Worker
 
-Receives "My answer was right too" presses from the A-level flashcard review and emails one digest a day to
-`support@narajos.com`. It lives apart from the static site (`wrangler.jsonc` in the repository root), so deploying
-or breaking it cannot affect the site.
+Receives "My answer was right too" presses from the A-level flashcard review and emails one message per press to
+the site owner. It lives apart from the static site (`wrangler.jsonc` in the repository root), so deploying or
+breaking it cannot affect the site.
 
 ## What it collects
 
 The deck, the card, the clue, the expected answer and the word the student typed (capped at 80 characters).
-Identical reports are merged into one counter. It never reads or stores an IP address, cookie, user agent or
-referrer, and creates no identifier. Reports are deleted once emailed, and expire after 14 days regardless.
-A daily cap of 500 presses stops flooding.
+It never reads or stores an IP address, cookie, user agent or referrer, and creates no identifier. The email is the
+only record; the one stored value is a per-day counter that stops more than 100 emails a day.
 
 ## Status (21 December 2026)
 
-Deployed to Cloudflare as `narajos-answer-reports`, with route `narajos.com/api/answer-reports` and a daily
-cron at 07:00 UTC. The KV namespace is `narajos-answer-reports`. The digest recipient is the Worker secret `TO`
-(the verified Email Routing destination that `support@narajos.com` forwards to), kept out of this public
-repository. Email Routing only lets a Worker send to a verified destination address, not to the alias itself.
-A test report ("Setup test, please ignore") was left in storage so the first digest proves email delivery.
+Deployed to Cloudflare as `narajos-answer-reports`, route `narajos.com/api/answer-reports`. The KV namespace
+`narajos-answer-reports` holds only the daily counter. The recipient is the Worker secret `TO` (the verified Email
+Routing destination that `support@narajos.com` forwards to), kept out of this public repository. Email Routing
+only lets a Worker send to a verified destination address, not to the alias itself.
 
-Still to do: confirm the first digest arrives; add a Cloudflare rate-limiting rule for the route (optional; the
-Worker already has an origin check, size limits and a daily cap of 500); then switch the button on (below).
+An end-to-end test (the real flashcard page pressing the button, forwarded to the live Worker) returned 204, which
+means the email was handed to Cloudflare. Still to do: confirm the test email arrived; optionally add a Cloudflare
+rate-limiting rule; then switch the button on (below).
+
+## If the emails become too many
+
+The first version sent one digest a day instead (merged counts per answer, a cron trigger and KV storage). It is in
+this repository's history (commit "Flashcard answer rules: hints, My answer was right too, definite rejects, and the
+answer-reports digest Worker"), and can be restored with a small change.
 
 ## Deploying changes
 
