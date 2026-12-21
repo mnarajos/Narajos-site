@@ -583,6 +583,9 @@ jobs:
           node scripts/check-alevel-nucleic-choice-hints.mjs
           node scripts/check-alevel-nucleic-format-hints.mjs
 
+      - name: Test osmosis warm-up reasoning hint
+        run: node scripts/check-alevel-osmosis-warmup-hint.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
