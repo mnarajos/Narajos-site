@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
 assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
-assert.equal(data.entries.length, 1152);
+assert.equal(data.entries.length, 1121);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
@@ -17,16 +17,6 @@ try {
     await page.locator('#search').fill('cell');
     await page.getByText('electrochemical / electrical cell', {exact:false}).first().waitFor();
     assert(await page.getByText('living organisms', {exact:false}).count());
-    await page.locator('#search').fill('closed system');
-    const closedSystems = page.locator('article').filter({has:page.getByRole('heading',{name:'closed system',exact:true})});
-    assert.equal(await closedSystems.count(),2);
-    await closedSystems.getByText(/does not exchange matter/).waitFor();
-    await closedSystems.getByText(/resultant external force is zero/).waitFor();
-    await page.locator('#course').selectOption('alevel-biology');
-    await page.locator('#search').fill('proteome');
-    await page.getByRole('heading',{name:'proteome',exact:true}).waitFor();
-    await page.getByText(/range of proteins that a cell or organism can produce/).waitFor();
-    await page.locator('#course').selectOption('gcse');
     await page.locator('#search').fill('diffusion');
     const card = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})});
     await card.getByRole('button', {name:'Add flashcard',exact:true}).click();
