@@ -89,7 +89,7 @@
         "Find the outcome and duration of the test, then compare them with the outcome and duration of the journey claim.",
       ],
       modelAnswer: [
-        "At 35% humidity the film group lost ⟦5.1 − 3.2|5.1⟧ × 100 ≈ 37% less mass on average than the carrier group. At 80% the reduction was ⟦2.1 − 1.9|2.1⟧ × 100 ≈ 10%. Both means suggest less water loss, but only the drier condition gave a reduction as large as a third.",
+        "At 35% humidity the film group lost ⟦5.1 − 3.2|5.1⟧ × 100% ≈ 37% less mass on average than the carrier group. At 80% the reduction was ⟦2.1 − 1.9|2.1⟧ × 100% ≈ 10%. Both means suggest less water loss, but only the drier condition gave a reduction as large as a third.",
         "At 80% humidity the difference of 0.2 g is small compared with the 0.5 g SD within each group. Those SDs describe variation among plants. To judge the precision of the percentage reductions we would need uncertainty estimates for those reductions. Finally the study measured mass loss for six hours. It did not record whether plants wilted over two days.",
       ],
     },

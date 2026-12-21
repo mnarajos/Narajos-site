@@ -88,7 +88,7 @@
       prompt:'Evaluate the claim that vaccine A gives better protection because its mean antibody concentration is higher. Calculate the observed infection percentage for each group.',kind:'written',
       hints:['Divide each infection count by its own group total. Compare those results separately from the antibody means.'],
       criteria:'Calculate both infection percentages; compare these with the antibody levels; identify missing design or uncertainty information.',
-      model:'A has a higher mean antibody concentration (80 versus 50 arbitrary units). Observed infection was ⟦12|200⟧ × 100 = 6% for A and ⟦8|200⟧ × 100 = 4% for B: A is 2 percentage points higher in this sample. The figures do not establish why the groups differ or whether the difference is statistically significant. Exposure, allocation and antibody variation are unreported; neither illness severity nor transmission was measured.',next:'challenge-signal'
+      model:'A has a higher mean antibody concentration (80 versus 50 arbitrary units). Observed infection was ⟦12|200⟧ × 100% = 6% for A and ⟦8|200⟧ × 100% = 4% for B: A is 2 percentage points higher in this sample. The figures do not establish why the groups differ or whether the difference is statistically significant. Exposure, allocation and antibody variation are unreported; neither illness severity nor transmission was measured.',next:'challenge-signal'
     },
     'challenge-signal': {
       route:'challenge',title:'What does a stronger signal mean?',
@@ -301,7 +301,7 @@
         intro:`<p>The table shows measles cases in one country at two levels of vaccination coverage. The results are simulated.</p>${measlesTable}`,
         prompt:'Calculate the percentage decrease in measles cases.', unitLabel:'%', kind:'number', answer:97.5, tolerance:0.05,
         hints:['⟦12 000 − 300|12 000⟧ × 100.'],
-        correct:'⟦12 000 − 300|12 000⟧ × 100 = 97.5%.', retry:'Find the decrease, divide by the original number of cases, then multiply by 100.',
+        correct:'⟦12 000 − 300|12 000⟧ × 100% = 97.5%.', retry:'Find the decrease, divide by the original number of cases, then multiply by 100.',
         model:'97.5%.', next:'va-herd'
       },
       'va-herd': {

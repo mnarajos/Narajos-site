@@ -1296,7 +1296,7 @@ SECTIONS.push({id:"apply",area:"apply",name:"Apply",model:"lab",intro:"New antim
   why:()=>"r = 18 ÷ 2 = 9 mm = 0.9 cm. Area = 3.14 × 0.9² = <b>2.54 cm²</b>."},
  {id:"a3",type:"num",title:"Percentage increase",skill:"Calculate a percentage change in area",hint:"How do the diameters relate to the areas, and which area is the starting value for the percentage?",q:"Garlic extract gave a clear zone 12 mm across. Adding vinegar to the extract increased it to 18 mm. Calculate the percentage increase in the area of the clear zone.",unit:"%",tol:.6,
   ans:()=>125,errs:()=>[[50,"That is the increase in diameter. Use the areas: area depends on r²."],[55.6,"Divide the increase by the original area, not the new one."],[225,"That is the new area as a percentage of the old. Take away 100%."]],
-  why:()=>"Area ∝ r², so the areas are in the ratio 9² : 6² = 81 : 36. Increase = (81 − 36) ÷ 36 × 100 = <b>125%</b>."},
+  why:()=>"Area ∝ r², so the areas are in the ratio 9² : 6² = 81 : 36. Increase = (81 − 36) ÷ 36 × 100% = <b>125%</b>."},
  {id:"a4",type:"num",title:"Bacteria from a dilution",skill:"Calculate the number of bacteria in a culture",hint:"How can the count be scaled to 1 cm³ of the dilution, then back to the original culture?",q:"A culture was diluted to 10⁻³. 0.2 cm³ was spread on a plate and 85 colonies grew. Calculate the number of bacteria in 1 cm³ of the original culture.",unit:"per cm³",rel:.02,
   ans:()=>4.25e5,errs:()=>[[8.5e4,"Divide by the volume spread (0.2 cm³) to get the number per cm³."],[1.7e4,"Divide by 0.2; do not multiply by it."],[425,"Multiply by the dilution factor, 10³, too."]],
   why:()=>"85 ÷ 0.2 = 425 per cm³ of the dilution. × 10³ = <b>4.25 × 10⁵</b> per cm³ of the culture."},

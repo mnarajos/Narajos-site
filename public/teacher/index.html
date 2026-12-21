@@ -705,7 +705,7 @@ const GENS = [
    steps:[`power = energy transferred ÷ time`,`= ⟦${E}|${t}⟧`,`= ${P} W`]};}},
  {id:"g_eff",l:"p1",lv:2,t:"F",name:"Efficiency",eq:"efficiency = ⟦useful output energy|total input energy⟧",make(){const tot=pick([200,400,500,1000]);const e=pick([0.2,0.25,0.4,0.6,0.75,0.8]);const u=tot*e;
    return {q:`A lamp is supplied with ${tot} J. It transfers ${u} J usefully as light. Calculate its efficiency.`,a:`${Math.round(e*100)}%`,acc:`${e}`,why:`Efficiency = ⟦${u}|${tot}⟧ = ${e} (${Math.round(e*100)}%).`,
-   steps:[`efficiency = useful output ÷ total input`,`= ⟦${u}|${tot}⟧`,`= ${e}`,`× 100 = ${Math.round(e*100)}%`]};}},
+   steps:[`efficiency = useful output ÷ total input`,`= ⟦${u}|${tot}⟧`,`= ${e}`,`× 100% = ${Math.round(e*100)}%`]};}},
  {id:"g_mag",l:"b1",lv:2,t:"F",name:"Magnification",eq:"magnification = ⟦size of image|size of real object⟧",make(){const real=pick([0.01,0.02,0.05,0.1]);const mag=pick([40,100,200,400]);const img=+(real*mag).toFixed(2);
    return {q:`A cell is ${real} mm across. Its image is ${img} mm across. Calculate the magnification.`,a:`×${mag}`,why:`Magnification = image ÷ real = ⟦${img}|${real}⟧ = ×${mag}.`,
    steps:[`magnification = image size ÷ real size`,`= ⟦${img}|${real}⟧`,`= ×${mag}`]};}}

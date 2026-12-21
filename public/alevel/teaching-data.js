@@ -842,7 +842,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "number", "prompt": "q = 0.3. What is p?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7.", "hints": ["p + q = 1"], "numberFeedback": {"1.3": "p + q = 1, so take q away from 1: 1 − 0.3."}},
       {"label": "Quick check", "kind": "number", "prompt": "p = 0.7 and q = 0.3. What proportion of the population are carriers? Give your answer as a decimal.", "answer": 0.42, "unit": "frequency", "why": "2pq = 2 × 0.7 × 0.3 = 0.42, so 42% are carriers.", "hints": ["Carriers are Aa, so use 2pq."], "numberFeedback": {"0.21": "That is pq. Carriers are 2pq: 2 × 0.7 × 0.3."}},
       {"label": "Quick check", "kind": "number", "prompt": "0.42 of a population of 500 are carriers. How many people is that?", "answer": 210, "unit": "people", "why": "0.42 × 500 = 210 people.", "hints": ["Multiply the frequency by the population size."], "numberFeedback": {"0.42": "That is the frequency. Multiply it by the population size: 0.42 × 500."}},
-      {"label": "Try this question", "kind": "number", "prompt": "1 in 100 people has a recessive condition. What percentage of the population are carriers?", "answer": 18, "why": "q² = 0.01, so q = 0.1 and p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18 = 18%.", "hints": ["Start with q² = ⟦1|100⟧."], "unit": "%", "numberFeedback": {"9": "That is pq. Carriers are 2pq.", "1": "That is the percentage affected (q²).", "10": "That is q as a percentage. Find p, then 2pq."}, "worked": ["Affected people are aa, so q² = ⟦1|100⟧ = 0.01.", "q = √0.01 = 0.1.", "p = 1 − 0.1 = 0.9.", "Carriers are Aa: 2pq = 2 × 0.9 × 0.1 = 0.18.", "As a percentage: 0.18 × 100 = 18%."]},
+      {"label": "Try this question", "kind": "number", "prompt": "1 in 100 people has a recessive condition. What percentage of the population are carriers?", "answer": 18, "why": "q² = 0.01, so q = 0.1 and p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18 = 18%.", "hints": ["Start with q² = ⟦1|100⟧."], "unit": "%", "numberFeedback": {"9": "That is pq. Carriers are 2pq.", "1": "That is the percentage affected (q²).", "10": "That is q as a percentage. Find p, then 2pq."}, "worked": ["Affected people are aa, so q² = ⟦1|100⟧ = 0.01.", "q = √0.01 = 0.1.", "p = 1 − 0.1 = 0.9.", "Carriers are Aa: 2pq = 2 × 0.9 × 0.1 = 0.18.", "As a percentage: 0.18 × 100% = 18%."]},
       {"label": "Try another", "kind": "number", "prompt": "36% of a population show a recessive phenotype. What proportion of the population is heterozygous? Give your answer as a decimal.", "answer": 0.48, "why": "q = √0.36 = 0.6, p = 0.4, 2pq = 2 × 0.4 × 0.6 = 0.48.", "hints": ["q² = 0.36."], "numberFeedback": {"0.24": "That is pq. Heterozygotes are 2pq.", "0.6": "That is q. Find p, then 2pq."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Two surveys of the same population estimate q. Survey A sampled 50 individuals and survey B sampled 1000. Which estimate is likely to be closer to the true q?", "options": [["Survey B, because larger samples vary less by chance", ""], ["Survey A, because a small sample is easier to count accurately", "Counting is not the problem. A small sample can, by chance, contain more or fewer aa individuals than the population does."], ["Both equally, because the population has only one q", "The population has one q, but each sample is random, so small samples give estimates that vary more."]], "answer": 0, "why": "Each sample is random, so estimates vary around the true value by chance. Larger samples vary less, so their estimates are usually closer.", "hints": ["Take several samples of 50 and several of 1000. Which set of estimates is more spread out?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "In which situation would q = √(frequency of the recessive phenotype) give a wrong estimate?", "options": [["aa individuals leave fewer offspring than the others", ""], ["The population is very large", "A large population is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["Individuals mate at random", "Random mating is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["The sample is chosen at random", "A random sample is what you want: it avoids bias."]], "answer": 0, "why": "If aa individuals leave fewer offspring, there is selection, so the population is not in Hardy–Weinberg equilibrium and the genotype frequencies do not follow p², 2pq and q².", "hints": ["Which option breaks one of the Hardy–Weinberg conditions?"]},
@@ -1930,7 +1930,7 @@ window.ALevelTeachingFamilies.a2fractionation = {
     "Homogenise tissue in a cold, isotonic, buffered solution and filter. Spin the filtrate: retain the pellet separately and transfer the supernatant (the liquid above it) to the next, faster spin. Water crosses membranes in both directions in an isotonic solution, with no net movement when water potentials are equal.",
     "The table compares two fractions. Marker activity is measured per mg of total protein; one unit (U) converts 1 µmol of substrate per minute under the assay conditions. The mitochondrial marker is an enzyme associated with mitochondria; the lysosomal marker is associated with lysosomes.",
     "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria.",
-    "Now suppose pellet B contains 3 mg of total protein. Its total mitochondrial marker activity is 3 mg × 8 U mg⁻¹ = 24 U. If the starting homogenate had 60 U, the percentage recovered in B is ⟦24|60⟧ × 100 = 40%. This is activity recovered, not the percentage of mitochondria.",
+    "Now suppose pellet B contains 3 mg of total protein. Its total mitochondrial marker activity is 3 mg × 8 U mg⁻¹ = 24 U. If the starting homogenate had 60 U, the percentage recovered in B is ⟦24|60⟧ × 100% = 40%. This is activity recovered, not the percentage of mitochondria.",
     "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity was ⟦60|30⟧ = 2 U mg⁻¹. B has ⟦8|2⟧ = 4 times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
   ],
   evidence:["Worked comparison: pellet marker activity per mg total protein",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["A","2","6"],["B","8","1"]]],
@@ -2204,9 +2204,9 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "Which gametes from this AaBb parent are recombinant?", "options": [["AB and ab", "Those are the non-recombinant gametes."], ["Ab and aB", ""], ["Aa and Bb", "A gamete has one allele of each gene, not two of one gene."]], "answer": 1, "why": "Ab and aB need a crossover between the genes, so they are recombinants.", "hints": ["Which gametes mix alleles from the two chromosomes?"]},
       {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Aabb + 9 aaBb = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the non-recombinant classes (42 + 40). Recombinants are Aabb and aaBb.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the recombinant/non-recombinant pattern."]], "answer": 0, "why": "Far more non-recombinant than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
-      {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. ⟦6|80⟧ × 100 = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
-      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100 = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = ⟦28|200⟧ × 100 = 14%."]},
-      {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "⟦9 + 7|100⟧ × 100 = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
+      {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. ⟦6|80⟧ × 100% = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
+      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100% = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = ⟦28|200⟧ × 100% = 14%."]},
+      {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "⟦9 + 7|100⟧ × 100% = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"A parent is AaBb, with A and B on one chromosome and a and b on the other. Which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original chromosomes."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
@@ -3254,11 +3254,11 @@ Object.assign(window.ALevelTeachingFamilies, {
         "prompt": "The producers' net production is 8 000 and the primary consumers' net production is 800. Which calculation gives the percentage efficiency of transfer from producers to primary consumers?",
         "options": [
           [
-            "⟦800|8 000⟧ × 100",
+            "⟦800|8 000⟧ × 100%",
             ""
           ],
           [
-            "⟦8 000|800⟧ × 100",
+            "⟦8 000|800⟧ × 100%",
             "That divides the wrong way round. Divide the higher trophic level by the lower."
           ],
           [
@@ -3277,7 +3277,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "The producers' net production is 20 000 kJ m⁻² year⁻¹. The primary consumers' net production is 1 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of transfer.",
         "answer": 8,
-        "why": "⟦1 600|20 000⟧ × 100 = 8%.",
+        "why": "⟦1 600|20 000⟧ × 100% = 8%.",
         "hints": [
           "Divide the primary consumers' figure by the producers' figure, then × 100."
         ],
@@ -3340,7 +3340,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a grassland the gross primary production is 31 000 kJ m⁻² year⁻¹. The producers lose 19 000 kJ m⁻² year⁻¹ in respiration. The net production of the primary consumers is 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from the producers to the primary consumers.",
         "answer": 5,
-        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = ⟦600|12 000⟧ × 100 = 5%.",
+        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = ⟦600|12 000⟧ × 100% = 5%.",
         "hints": [
           "First find the producers' net production. Then divide."
         ],
@@ -3362,7 +3362,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In another grassland the gross primary production is 25 000 kJ m⁻² year⁻¹ and the producers lose 15 500 kJ m⁻² year⁻¹ in respiration. The primary consumers' net production is 760 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
         "answer": 8,
-        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = ⟦760|9 500⟧ × 100 = 8%.",
+        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = ⟦760|9 500⟧ × 100% = 8%.",
         "hints": [
           "Find the producers' NPP first."
         ],
@@ -3392,7 +3392,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Divide the primary consumers' figure by the producers' figure, then multiply by 100."
         ],
-        "why": "⟦720|9 000⟧ × 100 = 8%."
+        "why": "⟦720|9 000⟧ × 100% = 8%."
       }
     ],
     "catchup": "a5-productivity",
@@ -3793,7 +3793,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "The sarcomere shortens by 0.6 µm from a relaxed length of 2.4 µm. Calculate the percentage decrease in its length.",
         "answer": 25,
-        "why": "⟦0.6|2.4⟧ × 100 = 25%.",
+        "why": "⟦0.6|2.4⟧ × 100% = 25%.",
         "hints": [
           "Divide the change by the relaxed length, then multiply by 100."
         ],
@@ -3824,7 +3824,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A relaxed sarcomere measures 44 mm on a micrograph with a magnification of ×20 000. When the muscle contracts, the sarcomere is 1.7 µm long. Calculate the percentage decrease in the length of the sarcomere. Give your answer to 3 significant figures.",
         "answer": 22.7,
-        "why": "Relaxed length = ⟦44 000 µm|20 000⟧ = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = ⟦0.5|2.2⟧ × 100 = 22.7%.",
+        "why": "Relaxed length = ⟦44 000 µm|20 000⟧ = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = ⟦0.5|2.2⟧ × 100% = 22.7%.",
         "hints": [
           "Find the actual relaxed length first. Then find the shortening, then the percentage."
         ],
@@ -3838,7 +3838,7 @@ Object.assign(window.ALevelTeachingFamilies, {
           "Convert 44 mm to µm: 44 × 1000 = 44 000 µm.",
           "Actual relaxed length = ⟦44 000|20 000⟧ = 2.2 µm.",
           "Shortening = 2.2 − 1.7 = 0.5 µm.",
-          "Percentage decrease = ⟦0.5|2.2⟧ × 100 = 22.7% (3 significant figures)."
+          "Percentage decrease = ⟦0.5|2.2⟧ × 100% = 22.7% (3 significant figures)."
         ]
       },
       {
@@ -3878,7 +3878,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Shortening = 0.5 µm. Divide by the relaxed length, then multiply by 100."
         ],
-        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. ⟦0.5|2.0⟧ × 100 = 25%."
+        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. ⟦0.5|2.0⟧ × 100% = 25%."
       }
     ],
     "catchup": "a6-muscle",
@@ -4034,7 +4034,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "After 10 minutes, 8 of the 10 woodlice are on the damp side. Calculate the percentage on the damp side.",
         "answer": 80,
-        "why": "⟦8|10⟧ × 100 = 80%.",
+        "why": "⟦8|10⟧ × 100% = 80%.",
         "hints": [
           "Divide the number on the damp side by the total number of woodlice and multiply by 100."
         ],
@@ -4112,7 +4112,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "A student puts 20 woodlice in a choice chamber with a damp side and a dry side. After 10 minutes, 14 woodlice are on the damp side. The student repeats the test twice. In the repeats there are 15 and 16 woodlice on the damp side. Calculate the mean percentage of the woodlice on the damp side.",
         "answer": 75,
-        "why": "Mean number on the damp side = ⟦14 + 15 + 16|3⟧ = 15. Percentage = ⟦15|20⟧ × 100 = 75%.",
+        "why": "Mean number on the damp side = ⟦14 + 15 + 16|3⟧ = 15. Percentage = ⟦15|20⟧ × 100% = 75%.",
         "hints": [
           "Find the mean number on the damp side first. Then change it to a percentage of 20."
         ],
@@ -4125,7 +4125,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "worked": [
           "Total on the damp side = 14 + 15 + 16 = 45.",
           "Mean = ⟦45|3⟧ = 15 woodlice.",
-          "Percentage = ⟦15|20⟧ × 100 = 75%."
+          "Percentage = ⟦15|20⟧ × 100% = 75%."
         ]
       },
       {
@@ -4133,7 +4133,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
         "answer": 83.3,
-        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. Percentage = ⟦10|12⟧ × 100 = 83.3%.",
+        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. Percentage = ⟦10|12⟧ × 100% = 83.3%.",
         "hints": [
           "Mean first, then the percentage of 12."
         ],
@@ -4155,7 +4155,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Divide 7 by 8, then multiply by 100."
         ],
-        "why": "⟦7|8⟧ × 100 = 87.5%."
+        "why": "⟦7|8⟧ × 100% = 87.5%."
       },
       {
         "kind": "number",
@@ -4165,7 +4165,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "hints": [
           "Find the mean number first. Then divide by 10 and multiply by 100."
         ],
-        "why": "Mean = ⟦7 + 9 + 8|3⟧ = 8. ⟦8|10⟧ × 100 = 80%."
+        "why": "Mean = ⟦7 + 9 + 8|3⟧ = 8. ⟦8|10⟧ × 100% = 80%."
       }
     ],
     "catchup": "a6-taxes",

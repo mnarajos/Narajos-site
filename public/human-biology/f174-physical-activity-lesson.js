@@ -30,7 +30,7 @@
   },
   modelTitle: 'Compare energy needs on like terms',
   model: [
-   'Adults A and B have the same age, gender and mass of 70 kg. A has a seated job and an estimated need of 8,400 kJ per day. B has a physically active job and an estimated need of 11,000 kJ per day. The difference is 11,000 − 8,400 = 2,600 kJ per day. As a percentage increase: ⟦2,600|8,400⟧ × 100 = 31% to the nearest whole number. These numbers are fictional and are not recommended intakes.',
+   'Adults A and B have the same age, gender and mass of 70 kg. A has a seated job and an estimated need of 8,400 kJ per day. B has a physically active job and an estimated need of 11,000 kJ per day. The difference is 11,000 − 8,400 = 2,600 kJ per day. As a percentage increase: ⟦2,600|8,400⟧ × 100% = 31% to the nearest whole number. These numbers are fictional and are not recommended intakes.',
    'Put both on like terms. Per hour, A uses ⟦8,400|24⟧ = 350 kJ and B uses ⟦11,000|24⟧ = 458 kJ to the nearest whole number. Per kilogram per hour, A = ⟦350|70⟧ = 5.0 kJ and B = 6.5 kJ to one decimal place.',
    'Adult C has a mass of 55 kg, the same seated job as A and an estimated need of 6,600 kJ per day. C needs less per day than A. Per kilogram per hour, C = ⟦6,600|24⟧ ÷ 55 = 5.0 kJ, the same as A. The lower daily total reflects body size, not a lower rate per kilogram.'
   ],
