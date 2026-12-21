@@ -5,8 +5,8 @@ import { servePublic } from './browser-test-site.mjs';
 import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
 const cases = [
-  { id: 'binary', topic: 'p3w', bank: 'eacc', index: 0, elimination: [false] },
-  { id: 'three-options', topic: 'p3w', bank: 'ewhy', index: 0, elimination: [false] },
+  { id: 'binary', topic: 'p3w', bank: 'drills', pattern: 'Mitosis produces two genetically identical', elimination: [false] },
+  { id: 'three-options', topic: 'p3w', bank: 'paragraph', pattern: 'Which question has this sentence answered', elimination: [false] },
   { id: 'complete-set', topic: 'a2', bank: 'phago', index: 3, elimination: [false] },
   { id: 'two-three-options', topic: 'a2', bank: 'humoral', pattern: 'Which explanation describes how immune memory', elimination: [false, false] },
   { id: 'single-sentence', topic: 'a1', bank: 'proteins', index: 11, sentence: false },
