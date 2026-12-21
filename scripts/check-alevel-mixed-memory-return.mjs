@@ -87,8 +87,7 @@ try {
       assert(await page.locator('input[name="a"][value="1"]').isChecked());
       assert(await page.locator('#hint').isDisabled());
       assert(!await page.locator('#hintbox').isVisible());
-      await page.clock.fastForward(5001);
-      await page.clock.runFor(150); // Let the existing availability poll observe the expired deadline.
+      await page.clock.runFor(5151); // Run each availability poll across the original deadline.
       assert(!await page.locator('#hint').isDisabled(), 'Teaching return preserves the original silent-wait deadline');
       console.log(JSON.stringify({ width, immediateTeaching: true, waitDeadlineRetained: true }));
     }

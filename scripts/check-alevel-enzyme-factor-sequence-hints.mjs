@@ -33,7 +33,7 @@ try {
       const original = await draft();
       const hints = [];
       for (let i = 0; i < 8 && await page.locator('#hint').isVisible(); i++) {
-        await page.clock.fastForward(10001);
+        await page.clock.runFor(10150);
         await pressHint(page);
       await waitForHint(page);
         const hint = await page.locator('#hintbox').innerText();

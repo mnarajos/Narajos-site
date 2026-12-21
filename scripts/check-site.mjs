@@ -130,6 +130,7 @@ for(const full of htmlFiles){
  const footerHrefs=[...(footerLinks[0]?.[1]||"").matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
  requireTrue(JSON.stringify(footerHrefs)===JSON.stringify(["/about/","/about/#feedback","/privacy/","/terms/"]),"Incorrect footer links or order: "+relative);
  requireTrue(html.includes('/assets/site-footer.css'),"Missing shared footer styles: "+relative);
+ requireTrue(html.includes('/assets/coloured-overlay.js') && html.includes('/assets/coloured-overlay.css'),"Missing site-wide coloured overlay: "+relative);
  const copyright=footers.match(/<p\b[^>]*\bclass="[^"]*\bsite-copyright\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
  requireTrue(copyright?.replace(/\s+/g," ").trim()==="© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em>","Missing or incorrect footer copyright: "+relative);
  requireTrue((footers.match(/\/nerr-RA-hoss\//g)||[]).length===1,"Expected one footer pronunciation: "+relative);

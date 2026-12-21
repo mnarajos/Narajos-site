@@ -1115,8 +1115,7 @@ try{
  for(const level of [1,2,3]){await navPage.locator('button[data-level="'+level+'"]').click();assert(await ecg.isHidden(),"Detail level must not reveal optional ECG");}
  await navPage.locator("#btn-ecg").click();assert(await ecg.isVisible());assert(await mechanical.isVisible());
  assert.equal(await navPage.locator("#btn-ecg").getAttribute("aria-expanded"),"true");
- await navPage.waitForTimeout(120);
- assert(await navPage.locator("#ecg").evaluate(c=>c.width>100&&c.height>80),"Visible ECG canvas has no useful size");
+ await navPage.waitForFunction(()=>{const canvas=document.querySelector("#ecg");return canvas?.width>100&&canvas.height>80;},null,{timeout:5000});
  const heartBox=await navPage.locator(".heartbox").boundingBox(),ecgBox=await ecg.boundingBox();
  assert(ecgBox.x>=heartBox.x+heartBox.width,"Desktop ECG must sit beside heart");
  const pressureBox=await navPage.locator("#graph").boundingBox(),pressurePanel=await mechanical.boundingBox();
