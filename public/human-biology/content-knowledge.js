@@ -1892,7 +1892,7 @@ window.KeystoneHumanKnowledge={
       "tolerance": 0,
       "answerUnit": "%",
       "model": "4%",
-      "explain": "⟦8|200⟧ × 100 = 4%.",
+      "explain": "⟦8|200⟧ × 100% = 4%.",
       "misconception": "Count all participants in the denominator.",
       "hintCue": "Divide the number with nausea by the total, then multiply by 100.",
       "samAligned": false,

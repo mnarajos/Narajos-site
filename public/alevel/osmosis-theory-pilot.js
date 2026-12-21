@@ -91,7 +91,7 @@
       intro: `<p>In required practical 3, a potato cylinder of mass 2.50 g was left in 0.6 mol dm⁻³ sucrose solution. Its final mass was 2.30 g.</p>`,
       prompt: "Calculate the percentage change in mass. Enter a signed number.", unitLabel: "%", kind: "number", signed: true, answer: -8, tolerance: 0.05,
       hints: ["(final − initial) ÷ initial × 100. A loss is negative."],
-      correct: "⟦2.30 − 2.50|2.50⟧ × 100 = −8.0%.", retry: "Subtract the initial mass from the final mass first; a loss gives a negative value.",
+      correct: "⟦2.30 − 2.50|2.50⟧ × 100% = −8.0%.", retry: "Subtract the initial mass from the final mass first; a loss gives a negative value.",
       model: "−8.0%.", next: "challenge-curve"
     },
     "challenge-curve": {

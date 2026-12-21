@@ -260,6 +260,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .fd-mlab{fill:var(--ink);font:600 9.5px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}
 .g-lab{fill:var(--ink);font:700 10px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body data-tc="a7">
 <header class="top">
@@ -338,7 +339,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -912,13 +913,13 @@ const SECTIONS=[
  {id:"c5",type:"num",m:"lab",need:N({}),title:"Mean number per quadrat",skill:"Calculate a mean from quadrat counts",unit:"plants",tol:.051,missing:"You need a finished run with the core set-up.",
   hint:"Which counts belong to the open area, and how many quadrats contribute to the mean?",
   v:[{q:()=>"Calculate the mean number of daisy plants per quadrat in the open area, from the counts in your results table. Give your answer to 1 decimal place.",ans:r=>r1(mN(r,"open")),errs:r=>[[sumN(r,"open"),"That is the total. Divide it by the number of quadrats, 10."],[r1(mN(r,"shade")),"That is the shaded area. Use the open area's counts."]],
-   why:r=>`Total ${sumN(r,"open")} plants ÷ 10 quadrats = ${f1(mN(r,"open"))} plants per quadrat.`}],
+   why:r=>`Mean = ⟦${sumN(r,"open")} plants|10 quadrats⟧ = ${f1(mN(r,"open"))} plants per quadrat.`}],
   help:"Mean = ⟦total number of plants|number of quadrats⟧."},
  {id:"c6",type:"num",m:"lab",need:N({}),title:"Estimate the population",skill:"Estimate the size of a population from quadrat data",unit:"plants",rel:.02,missing:"You need a finished run with the core set-up.",
   hint:"How do the field area and quadrat area determine the scaling factor for the mean?",
   worked:"<p>A field 20 m × 20 m = 400 m². Each quadrat is 0.5 m × 0.5 m = 0.25 m², so ⟦400|0.25⟧ = 1600 quadrats would cover it. With a mean of 2.5 plants per quadrat: 2.5 × 1600 = 4000 plants.</p>",
   v:[{q:()=>"The open area is 10 m × 10 m and each quadrat is 0.5 m × 0.5 m. Estimate the number of daisy plants in the whole open area.",ans:r=>mN(r,"open")*400,errs:r=>{const m=mN(r,"open");return[[m*100,"You used the area in m². How does the quadrat's area affect how many fit into the field?"],[m*4,"That is the number per m². Multiply it by the area, 100 m²."],[m*25,"Does each quadrat cover a whole square metre or part of one? How does that affect the number needed for the field?"]];},
-   why:r=>{const z=zOf(r,"open");return`Each quadrat is 0.25 m², so 100 ÷ 0.25 = 400 quadrats fit in the area. ${f1(mN(r,"open"))} × 400 = about ${fmtN(mN(r,"open")*400)} plants. The simulation knows the actual number: ${fmtN(z.trueN)}.`;}}],
+   why:r=>{const z=zOf(r,"open");return`Each quadrat is 0.25 m², so ⟦100|0.25⟧ = 400 quadrats fit in the area. ${f1(mN(r,"open"))} × 400 = about ${fmtN(mN(r,"open")*400)} plants. The simulation knows the actual number: ${fmtN(z.trueN)}.`;}}],
   help:"Work out how many quadrats would fit in the area (area ÷ area of one quadrat), then multiply by the mean per quadrat."},
  {id:"c7",type:"mcq",title:"Counting or percentage cover?",skill:"Choose between counting and percentage cover",
   hint:"Can individual plants be reliably separated, and what other aspect of the quadrat could be estimated?",
@@ -972,7 +973,7 @@ const SECTIONS=[
  {id:"f2",type:"num",m:"lab",need:N({tool:"point"}),title:"Cover from hits",skill:"Calculate percentage cover from a point frame",unit:"%",tol:.51,missing:"You need a finished run with the point frame.",
   hint:"Which counts represent hits and total pins, and how can their ratio be expressed as a percentage?",
   v:[{q:()=>"Calculate the percentage cover of daisies in the open area from your point-frame results: 10 positions of 10 pins.",ans:r=>hitsOf(r,"open"),errs:r=>[[hitsOf(r,"open")/10,"That is the mean number of hits per position. Percentage cover = ⟦total hits|total pins⟧ × 100."]],
-   why:r=>`${hitsOf(r,"open")} hits ÷ 100 pins × 100 = ${hitsOf(r,"open")}%.`}],help:"Percentage cover = ⟦number of hits|number of pins⟧ × 100."},
+   why:r=>`⟦${hitsOf(r,"open")} hits|100 pins⟧ × 100% = ${hitsOf(r,"open")}%.`}],help:"Percentage cover = ⟦number of hits|number of pins⟧ × 100."},
  {id:"f3",type:"mcq",title:"Cover is not a count",skill:"Distinguish percentage cover from numbers of individuals",
   hint:"What does each pin contact record, and can one plant make more than one contact?",
   v:[{q:"Why can't point-frame results be used to estimate the number of daisy plants in the area?",opts:[K("A point frame measures how much ground the leaves cover, not how many separate plants there are"),O("Because 100 pins is too few","Would adding more pins change what each hit records?"),O("Because the pins might miss small plants","Can several pin contacts be assumed to represent several separate plants?")],

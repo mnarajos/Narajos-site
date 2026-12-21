@@ -677,7 +677,7 @@ window.KeystoneHumanChallenges={
       "correct": 18,
       "tolerance": 0,
       "model": "18%",
-      "explain": "Percentage increase = ⟦118 − 100|100⟧ × 100 = 18%.",
+      "explain": "Percentage increase = ⟦118 − 100|100⟧ × 100% = 18%.",
       "misconception": "Divide by the reference value, not the result.",
       "samAligned": true,
       "answerUnit": "%",

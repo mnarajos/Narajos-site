@@ -13,7 +13,7 @@
       </tbody>
     </table>
   </div>
-  <p>These data are simulated. Use 1 ÷ recorded time as a comparative index of dye reduction.</p>`;
+  <p>These data are simulated. Use ⟦1|recorded time⟧ as a comparative index of dye reduction.</p>`;
 
   const tasks = {
     'challenge-mean': {
@@ -21,7 +21,7 @@
       prompt: 'Calculate the mean of the three rate indices at the higher glucose concentration. Give your answer to two significant figures.',
       kind: 'number', answer: 0.26, tolerance: 0.0005, unitLabel: 'min⁻¹',
       hints: ['Find the reciprocal of the recorded time for each tube before calculating the mean.'],
-      correct: '(1 ÷ 3 + 1 ÷ 4 + 1 ÷ 5) ÷ 3 = 0.261… min⁻¹, or 0.26 min⁻¹ to two significant figures.',
+      correct: '⟦1|3⟧ + ⟦1|4⟧ + ⟦1|5⟧ = 0.333… + 0.25 + 0.20 = 0.783… min⁻¹. Mean = ⟦0.783…|3⟧ = 0.261… min⁻¹, or 0.26 min⁻¹ to two significant figures.',
       retry: 'Average the three individual indices. The reciprocal of the mean time is a different calculation.',
       model: 'The mean of 0.333…, 0.25 and 0.20 min⁻¹ is 0.261… min⁻¹. Round the mean to 0.26 min⁻¹.',
       next: 'challenge-bound'

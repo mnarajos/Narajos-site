@@ -4,6 +4,162 @@
    it reaches the page, including text added later. Nodes are built with textContent, never innerHTML. */
 (function () {
   'use strict';
+  /* Plain-text division that was not written as a marker (hints, feedback, prose): "÷" or a division "/" between two
+     things becomes the same stacked fraction. A bare instruction such as "then ÷ 8" or "divide by 1000" stays text.
+     Add data-no-frac to an element to keep plain text. */
+  var STOP = new Set(("and or so then but because if when to is are was were gives give means mean would will can could " +
+    "which that from for with using use divide divided dividing equals equal as than not get gets find calculate " +
+    "calculating work answer rearrange rearranged so, then,").split(" "));
+  var ARTICLES = new Set(["the", "a", "an"]);
+  var OPS = new Set(["=", "+", "−", "-", "≈", "<", ">", "≤", "≥", "→", "÷", "×", "·"]);
+  function unitish(w) { var b = w.replace(/[.,;:!?)]+$/, ""); return UNITS.has(b.replace(/[²³⁻¹]/g, "")) || /[²³]/.test(b) || /^[A-Za-zµ]{1,4}\/[A-Za-zµ]{1,4}$/.test(b) || b === "%"; }
+  var LEFT_MAX = 6, RIGHT_MAX = 5;
+
+  function lex(text) {
+    var m = text.match(/[^ \t\r\n÷]+|÷|[ \t\r\n]+/g) || [];
+    return m.map(function (s) {
+      return { s: s, k: s === "÷" ? "div" : /^[ \t\r\n]/.test(s) ? "ws" : "w" };
+    });
+  }
+  function bare(s) { return s.replace(/^[("“‘']+|[)"”’'.,;:!?]+$/g, "").toLowerCase(); }
+  function stopper(s) { return STOP.has(bare(s)) || OPS.has(s) && s !== "×"; }
+  function depth(s) { var d = 0, i; for (i = 0; i < s.length; i++) { if (s[i] === "(") d++; else if (s[i] === ")") d--; } return d; }
+
+  /* previous / next word token index, skipping whitespace */
+  function prevW(t, i) { for (i--; i >= 0; i--) if (t[i].k !== "ws") return i; return -1; }
+  function nextW(t, i) { for (i++; i < t.length; i++) if (t[i].k !== "ws") return i; return -1; }
+
+  function left(t, d, floor) {
+    var j = prevW(t, d), start, words = 0, bal, parts = [], i, tail = "";
+    if (j < floor || j < 0 || t[j].k !== "w") return null;
+    var e = j;
+    for (;;) {
+      var s = t[j].s;
+      if (parts.length === 0 && /^[.,;:!?]/.test(s)) return null;
+      if (s === "×") { /* include "× operand" in the numerator */
+        var p = prevW(t, j); if (p < floor || p < 0 || stopper(t[p].s)) return null;
+        j = p; words++; if (words > LEFT_MAX) return null; start = j; continue;
+      }
+      if (stopper(s)) break;
+      if (/[,;:.!?]$/.test(s) && j !== e) break;           /* previous clause ended */
+      if (/[=]$/.test(s)) break;
+      bal = depth(s);
+      if (bal < 0) {                                       /* ")" : walk back to its "(" */
+        var need = -bal, k = j;
+        while (need > 0) {
+          var q = prevW(t, k); if (q < floor || q < 0) return null;
+          k = q; need += depth(t[k].s) * -1; if (need < 0) return null;
+          if (need === 0) break;
+        }
+        j = k; start = j;
+      } else if (bal > 0) {                                /* unmatched "(" : drop it and stop */
+        start = j; tail = "("; break;
+      } else start = j;
+      words++; if (words > LEFT_MAX) return null;
+      var pj = prevW(t, j);
+      if (pj < floor || pj < 0) { j = pj; break; }
+      j = pj;
+      if (/[(]$/.test(t[j].s) && depth(t[j].s) > 0) { /* e.g. "(" token alone */ break; }
+    }
+    if (start === undefined) return null;
+    /* leading articles stay outside */
+    while (start < e && ARTICLES.has(bare(t[start].s)) ) start = nextW(t, start);
+    return { from: start, to: e };
+  }
+
+  function right(t, d) {
+    var j = nextW(t, d), end, words = 0, first = true, lead = "";
+    if (j < 0 || t[j].k !== "w") return null;
+    var s0 = t[j].s;
+    if (ARTICLES.has(bare(s0))) { var n0 = nextW(t, j); if (n0 < 0) return null; j = n0; }
+    var from = j, trail = "", numericStart = /^[(]?[\d.,−-]/.test(t[j].s);
+    for (;;) {
+      var s = t[j].s;
+      if (!first && numericStart && !unitish(s)) break; /* "6 ÷ 10 of the total": only a unit may follow a number */
+      if (!first && (stopper(s) || s === "×" || /^[(]/.test(s) && false)) break;
+      if (first && (stopper(s) || s === "×")) return null;
+      if (!first && /^\(/.test(s)) break;
+      if (first && depth(s) > 0) {                         /* "(" group : read to its ")" */
+        var need = depth(s), k = j;
+        while (need > 0) { var q = nextW(t, k); if (q < 0) return null; k = q; need += depth(t[k].s); }
+        j = k;
+      }
+      end = j; words++; if (words > RIGHT_MAX) return null;
+      var m = t[j].s.match(/[.,;:!?]+$/);
+      if (m) { trail = m[0]; break; }
+      if (depth(t[j].s) < 0) { trail = ")"; break; }       /* closing bracket of an outer group */
+      first = false;
+      var nj = nextW(t, j); if (nj < 0) break;
+      j = nj;
+    }
+    if (end === undefined) return null;
+    return { from: from, to: end, lead: lead };
+  }
+
+  function joinTok(t, a, b) { var o = "", i; for (i = a; i <= b; i++) o += t[i].s; return o; }
+
+  /* returns null (no change) or an array of strings and {n,d} */
+  function convertDivSign(text) {
+    if (text.indexOf("÷") < 0) return null;
+    var t = lex(text), out = [], pos = 0, did = false, i;
+    for (i = 0; i < t.length; i++) {
+      if (t[i].k !== "div") continue;
+      var L = left(t, i, pos ? pos : 0), R = right(t, i);
+      if (!L || !R || L.from < pos) continue;
+      var rTrail = "", rs = t[R.to].s;
+      var n = joinTok(t, L.from, L.to), d = joinTok(t, R.from, R.to);
+      /* peel trailing punctuation / unmatched ")" off the denominator */
+      var m = d.match(/[.,;:!?]+$/); if (m) { rTrail = m[0]; d = d.slice(0, -rTrail.length); }
+      while (depth(d) < 0 && /\)$/.test(d)) { rTrail = ")" + rTrail; d = d.slice(0, -1); }
+      var lead = "";
+      if (depth(n) > 0) { var lm = n.match(/^\(+/); if (lm) { lead = lm[0]; n = n.slice(lead.length); } }
+      if (!n || !d) continue;
+      out.push(joinTok(t, pos, L.from - 1) + lead);
+      out.push({ n: n, d: d });
+      pos = R.to + 1;
+      if (rTrail) { out.push(rTrail); }
+      did = true; i = R.to;
+    }
+    if (!did) return null;
+    out.push(joinTok(t, pos, t.length - 1));
+    return out.filter(function (x) { return x !== ""; });
+  }
+
+
+  /* "/" used as division: 1/4, 7/16, m/V, E/t, 1/time. Units (m/s, g/dm³, N/kg) and alternatives (a/an) are left alone. */
+  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t".split(" "));
+  var NOT_MATHS = new Set(["a/an", "A/An", "and/or", "w/o", "b/c"]);
+  var SLASH = /(?<![\w/.²³⁻])(\d+(?:[ ,]\d{3})*|[A-Za-zρΔ]{1,2})\/(\d+(?:[ ,]\d{3})*|[A-Za-z]{1,2}|time)(?![\w/²³⁻(]|\.\d)/g;
+  var MATHS = /[=×+−÷]|P\(|probab|ratio|fraction|chance/i;
+  function convertSlash(text) {
+    if (text.indexOf("/") < 0) return null;
+    var ok = MATHS.test(text), out = [], pos = 0, did = false, m;
+    SLASH.lastIndex = 0;
+    while ((m = SLASH.exec(text))) {
+      var n = m[1], d = m[2];
+      if (NOT_MATHS.has(n + "/" + d)) continue;
+      if (UNITS.has(n) && UNITS.has(d) && !(n.length === 1 && d.length === 1 && /(=|ratio|use) $/i.test(text.slice(Math.max(0, m.index - 6), m.index)))) continue;
+      if (/^\d/.test(n) !== /^\d/.test(d) && d !== "time" && !/^[A-Za-z]/.test(n + d)) continue;
+      if (!ok && d !== "time") continue;
+      if (/^[A-Za-z]{2}$/.test(n) && /^[A-Za-z]{2}$/.test(d) && !/^d[A-Za-z]$/.test(n)) continue;
+      if (m.index > pos) out.push(text.slice(pos, m.index));
+      out.push({ n: n, d: d, slash: true });
+      pos = m.index + m[0].length; did = true;
+    }
+    if (!did) return null;
+    if (pos < text.length) out.push(text.slice(pos));
+    return out;
+  }
+  function allParts(text) {
+    var a = convertDivSign(text), base = a || [text], out = [], did = !!a;
+    base.forEach(function (p) {
+      if (typeof p !== "string") { out.push(p); return; }
+      var q = convertSlash(p);
+      if (q) { did = true; out = out.concat(q); } else out.push(p);
+    });
+    return did ? out : null;
+  }
+
   var MARK = /⟦([^|⟧]+)\|([^⟧]+)⟧/;
   var MARK_ALL = /⟦([^|⟧]+)\|([^⟧]+)⟧/g;
   var ATTRS = ['aria-label', 'title', 'alt', 'placeholder'];
@@ -37,12 +193,171 @@
       text = text.slice(m.index + m[0].length);
     }
     if (text) frag.appendChild(document.createTextNode(text));
+    frag = equations(frag); pullPrev(frag, node);
     node.parentNode.replaceChild(frag, node);
+  }
+  /* A glossary term or other inline element just before "=" belongs to the equation, so it moves into the block. */
+  function pullPrev(frag, node) {
+    var box = null, i, kid;
+    for (i = 0; i < frag.childNodes.length; i++) {
+      kid = frag.childNodes[i];
+      if (kid.nodeType === 1 && kid.classList.contains("frac-eq")) { box = kid; break; }
+      if (!(kid.nodeType === 3 && !kid.nodeValue.trim())) return;
+    }
+    var prev = node.previousSibling;
+    if (!box || !prev || prev.nodeType !== 1 || prev.classList.contains("frac") || prev.classList.contains("frac-eq") || (prev.textContent || "").length > 30) return;
+    var nb = box.firstChild;
+    if (!nb || nb.nodeType !== 1 || !/^\s*=/.test(nb.textContent)) return;
+    while (frag.firstChild !== box) frag.removeChild(frag.firstChild);
+    box.insertBefore(document.createTextNode(" "), box.firstChild); box.insertBefore(prev, box.firstChild);
+  }
+  /* Reaction equations (word, symbol and nuclear) are read in one piece: the terms cannot break apart, a long one wraps only
+     before "+" or the arrow, and one longer than a few characters sits on its own line. */
+  var RXN_STOP = new Set(("and or so then but because if when to is are was were gives give means mean would will can could which that " +
+    "from for with using use as than not get gets find the a an written shown equation equations reaction reactions symbol word " +
+    "makes make becomes become forms form produces produce by in of it its this these into also example e.g. i.e.").split(" "));
+  var RXN_SKIP = /^(A|BUTTON|SUMMARY|LABEL|H1|H2|H3|H4|H5|H6|TH|OPTION|TITLE|LEGEND|CAPTION|TEXTAREA|INPUT|SELECT|SCRIPT|STYLE|CODE|PRE|SVG|TEXT|TSPAN|NOSCRIPT)$/;
+  function rxnSkip(n) {
+    for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      if (RXN_SKIP.test(p.nodeName.toUpperCase()) || p.hasAttribute("data-no-frac") || p.isContentEditable ||
+          (p.classList && (p.classList.contains("rxn-eq") || p.classList.contains("rxn-nb") || p.classList.contains("frac")))) return true;
+    }
+    return false;
+  }
+  function rxnOne(tn) {
+    var text = tn.nodeValue;
+    if (!tn.parentNode || !/[→⇌]/.test(text) || rxnSkip(tn)) return;
+    var re = /\S+/g, toks = [], m;
+    while ((m = re.exec(text))) toks.push({s: m[0], i: m.index, e: m.index + m[0].length});
+    var ai = -1, k;
+    for (k = 0; k < toks.length; k++) if (/^[→⇌]$/.test(toks[k].s)) { ai = k; break; }
+    if (ai < 1 || ai >= toks.length - 1) return;
+    function stop(t) { return RXN_STOP.has(bare(t.s)); }
+    var L = ai, R = ai;
+    while (L > 0 && ai - L < 8) {
+      var pt = toks[L - 1];
+      if (stop(pt) || /[.,;:!?]$/.test(pt.s) && !/^[(\[]|\)$/.test(pt.s)) break;
+      L--;
+    }
+    while (R < toks.length - 1 && R - ai < 8) {
+      var nt = toks[R + 1];
+      if (stop(nt)) break;
+      R++;
+      if (/[.,;:!?]$/.test(nt.s)) break;
+    }
+    if (R === ai || L === ai) return;
+    var start = toks[L].i, end = toks[R].e, core = text.slice(start, end), tail = core.match(/[.,;:!?]+$/), punct = "";
+    if (tail) { punct = tail[0]; core = core.slice(0, -punct.length); }
+    if (!/[+]|[₀-₉⁰-⁹]|[A-Z][a-z]?\d|\d[A-Z]/.test(core)) return; /* colour changes and memory cues ("Blue → green") are not reactions */
+    var pieces = core.split(/\s+([+→⇌])\s+/), visible = core.replace(/\s+/g, "").length, frag = document.createDocumentFragment(), box;
+    function nb(str) { var sp = document.createElement("span"); sp.className = "rxn-nb"; sp.appendChild(document.createTextNode(str)); return sp; }
+    function build(into) { /* same characters as the source; each term (with the sign before it) cannot break inside */
+      into.appendChild(nb(pieces[0]));
+      for (var q = 1; q < pieces.length; q += 2) { into.appendChild(document.createTextNode(" ")); into.appendChild(nb(pieces[q] + " " + pieces[q + 1])); }
+    }
+    if (start) frag.appendChild(document.createTextNode(text.slice(0, start)));
+    if (visible > SHORT_EQ) {
+      box = document.createElement("span"); box.className = "rxn-eq"; build(box); if (punct) box.appendChild(document.createTextNode(punct)); frag.appendChild(box);
+    } else {
+      box = document.createElement("span"); box.className = "rxn-nb"; box.appendChild(document.createTextNode(core)); frag.appendChild(box);
+      if (punct) frag.appendChild(document.createTextNode(punct));
+    }
+    var rest = text.slice(end); if (rest) frag.appendChild(document.createTextNode(visible > SHORT_EQ ? rest.replace(/^\s+/, "") : rest));
+    tn.parentNode.replaceChild(frag, tn);
+  }
+  var NOAUTO = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|TITLE|NOSCRIPT)$/;
+  function autoSkip(n) {
+    for (var p = n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      if (NOAUTO.test(p.nodeName.toUpperCase()) || (p.classList && p.classList.contains('frac')) || p.hasAttribute('data-no-frac') || p.isContentEditable) return true;
+    }
+    return false;
+  }
+  function autoOne(tn) {
+    if (!tn.parentNode || !/[÷\/]/.test(tn.nodeValue) || autoSkip(tn)) return;
+    var parts = allParts(tn.nodeValue);
+    if (!parts) return;
+    var f = document.createDocumentFragment();
+    parts.forEach(function (p) {
+      if (typeof p === 'string') f.appendChild(document.createTextNode(p));
+      else f.appendChild(fraction(p.n, p.d));
+    });
+    f = equations(f); pullPrev(f, tn);
+    if (/flex|grid/.test(getComputedStyle(tn.parentNode).display)) { /* stay one flex/grid item */
+      var run = document.createElement('span'); run.appendChild(f); f = run;
+    }
+    tn.parentNode.replaceChild(f, tn);
+  }
+
+  /* An equation that contains a fraction is kept in one piece: the spaces around "=" cannot break, and an equation longer
+     than a few characters sits on its own line instead of running on inside a paragraph. */
+  var HOLE = "\uE000", NODE = "\uE001", SHORT_EQ = 14, PH = /[\uE000\uE001]/;
+  function equations(frag) {
+    var kids = Array.prototype.slice.call(frag.childNodes), flat = "", holes = [];
+    kids.forEach(function (k) {
+      if (k.nodeType === 3) flat += k.nodeValue;
+      else { flat += (k.nodeType === 1 && k.classList.contains("frac")) ? HOLE : NODE; holes.push(k); }
+    });
+    if (flat.indexOf(HOLE) < 0 || flat.indexOf("=") < 0) return frag;
+    var cuts = [0], re = /(?<=[.;:])\s+|,\s+/g, m;
+    while ((m = re.exec(flat))) cuts.push(m.index + m[0].length);
+    cuts.push(flat.length);
+    var out = document.createDocumentFragment(), hi = 0, changed = false;
+    function emit(str, into) { /* text with holes -> nodes */
+      str.split(/([\uE000\uE001])/).forEach(function (piece) {
+        if (!piece) return;
+        if (PH.test(piece)) into.appendChild(holes[hi++]); else into.appendChild(document.createTextNode(piece));
+      });
+    }
+    for (var c = 0; c < cuts.length - 1; c++) {
+      var seg = flat.slice(cuts[c], cuts[c + 1]);
+      if (seg.indexOf("=") < 0 || seg.indexOf(HOLE) < 0) { emit(seg, out); continue; }
+      /* find the equation inside the clause: words to the left of "=" up to a linking word, then numbers, symbols,
+         fractions and units to the right */
+      var toks = seg.split(/(\s+)/), words = [], k;
+      for (k = 0; k < toks.length; k++) if (!/^\s+$/.test(toks[k]) && toks[k] !== "") words.push(k);
+      var eqAt = -1;
+      for (k = 0; k < words.length; k++) if (toks[words[k]].indexOf("=") > -1) { eqAt = k; break; }
+      if (eqAt < 0) { emit(seg, out); continue; }
+      var L = eqAt, R = eqAt, w;
+      while (L > 0 && eqAt - L < 6) {
+        w = toks[words[L - 1]];
+        if (STOP.has(bare(w)) || /[.,;:]$/.test(w) || ARTICLES.has(bare(w)) && false) break;
+        L--;
+      }
+      while (L < eqAt && ARTICLES.has(bare(toks[words[L]]))) L++;
+      while (R < words.length - 1) {
+        w = toks[words[R + 1]];
+        if (w.indexOf(HOLE) > -1 || /^[=×+−÷·≈()%\d.,−-]/.test(w) || OPS.has(w) || unitish(w)) R++; else break;
+        if (/[.,;:!?]$/.test(w) && w.indexOf(HOLE) < 0) break;
+      }
+      var startTok = words[L], endTok = words[R], i0 = 0, before, core, after;
+      before = toks.slice(0, startTok).join(""); core = toks.slice(startTok, endTok + 1).join(""); after = toks.slice(endTok + 1).join("");
+      var trail = core.match(/[.,;:!?]+$/); if (trail && core.indexOf(HOLE) < core.length - trail[0].length - 1) { core = core.slice(0, -trail[0].length); after = trail[0] + after; }
+      var nh = core.split(HOLE).length - 1;
+      if (!nh) { emit(seg, out); continue; }
+      var nodeLen = 0, ni = hi + (before.match(/[\uE000\uE001]/g) || []).length; (core.match(/[\uE000\uE001]/g) || []).forEach(function (ch, q) { if (ch === NODE) nodeLen += (holes[ni + q].textContent || "").length - 1; });
+      var visible = core.replace(new RegExp(HOLE, "g"), "").length + nodeLen, holeLen = 0, pre = (before.match(/[\uE000\uE001]/g) || []).length, hhs = holes.slice(hi + pre).filter(function (h) { return h.classList && h.classList.contains("frac"); }).slice(0, nh);
+      hhs.forEach(function (h) { var a2 = h.querySelectorAll("[aria-hidden]"); holeLen += Math.max(a2[0] ? a2[0].textContent.length : 0, a2[1] ? a2[1].textContent.length : 0); });
+      emit(before, out);
+      var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0;
+      function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
+      var wholeClause = !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
+      if (wholeClause || visible + holeLen > SHORT_EQ) {
+        var box = document.createElement("span"); box.className = "frac-eq";
+        emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt)));
+        var pm = after.match(/^[.,;:!?]+/); if (pm) { box.appendChild(document.createTextNode(pm[0])); after = after.slice(pm[0].length).replace(/^\s+/, ""); }
+        out.appendChild(box);
+      } else out.appendChild(nbSpan(core));
+      emit(after, out);
+      changed = true;
+    }
+    return out;
   }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
       if (root.nodeValue.indexOf('⟦') > -1 && root.parentNode && !SKIP.test(root.parentNode.nodeName)) convert(root);
+      else { autoOne(root); rxnOne(root); }
       return;
     }
     if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
@@ -51,6 +366,13 @@
       if (n.nodeValue.indexOf('⟦') > -1 && !SKIP.test(n.parentNode.nodeName)) hits.push(n);
     }
     hits.forEach(convert);
+    var plainHits = [];
+    walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while ((n = walker.nextNode())) if (/[÷\/]/.test(n.nodeValue)) plainHits.push(n);
+    plainHits.forEach(autoOne);
+    var rxnHits = []; walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while ((n = walker.nextNode())) if (/[→⇌]/.test(n.nodeValue)) rxnHits.push(n);
+    rxnHits.forEach(rxnOne);
     /* Names and tooltips cannot hold a stacked fraction, so they get the plain division sign. */
     var named = root.querySelectorAll('[aria-label*="⟦"],[title*="⟦"],[alt*="⟦"],[placeholder*="⟦"]');
     for (var i = 0; i < named.length; i++) ATTRS.forEach(function (a) {
@@ -64,7 +386,13 @@
     '.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center;max-width:100%;font-variant-numeric:tabular-nums}',
     '.frac>span{display:block;padding:0 .25em}',
     '.frac>span:first-child{border-bottom:.09em solid currentColor;padding-bottom:.05em}',
-    '.frac>span:last-child{padding-top:.05em}'
+    '.frac>span:last-child{padding-top:.05em}',
+    '.frac-eq{display:block;margin:.45em 0;max-width:100%}',
+    '.frac-nb{white-space:nowrap}',
+    '.rxn-eq{display:block;margin:.45em 0;max-width:100%}',
+    '.rxn-nb{white-space:nowrap}',
+    '.frac-eq .frac>span{align-self:stretch;padding-left:.9em;padding-right:.9em}',
+    '.frac-nb.frac-wide{white-space:normal}'
   ].join('\n');
   function ensureStyle() {
     var probe = document.createElement('span');
@@ -89,5 +417,7 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { convert: convertDivSign, allParts: allParts }; /* for scripts/check-fractions.mjs */
+  if (typeof document === 'undefined') return;
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

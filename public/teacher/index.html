@@ -248,6 +248,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 </style>
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
 <header class="brand">
@@ -356,15 +357,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   </section>
 </main>
 
-<footer>
-  <div class="keystone-lockup keystone-lockup-mini" role="img" aria-label="Narajos Keystone"><svg class="keystone-mark" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(0 20)"><path d="M36 10.5 L32.5 4.5" stroke="#F97316" stroke-linecap="round" stroke-width="3.4"></path><path d="M50 7.5 L50 0" stroke="#F97316" stroke-linecap="round" stroke-width="3.4"></path><path d="M64 10.5 L67.5 4.5" stroke="#F97316" stroke-linecap="round" stroke-width="3.4"></path><path class="lg-arch" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z" stroke-linejoin="round" stroke-width="2.6"></path><path d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z" fill="#F97316" stroke="#F97316" stroke-linejoin="round" stroke-width="2.6"></path><circle cx="42.4" cy="38.6" fill="none" r="5.2" stroke="#fff" stroke-width="3.9"></circle><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-linecap="round" stroke-width="3.9"></path><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-linecap="round" stroke-width="3.5"></path><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-linecap="round" stroke-width="3.5"></path></g></svg><span class="keystone-type"><span class="keystone-first">Narajos</span><span class="keystone-second">Keystone</span></span></div>
-  <div class="resource-footer-row">
-    <p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p>
-    <nav class="resource-footer-links" aria-label="Footer navigation">
-      <a href="/terms/">Terms of Use</a>
-    <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav>
-  </div>
-</footer>
+<footer class="narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <div id="stage" role="dialog" aria-modal="true" aria-label="Present">
   <div class="stagebar"><span class="where" id="where"></span><span class="clock" id="clock"></span><button class="btn x" id="close">Close</button></div>
@@ -705,7 +698,7 @@ const GENS = [
    steps:[`power = energy transferred ÷ time`,`= ⟦${E}|${t}⟧`,`= ${P} W`]};}},
  {id:"g_eff",l:"p1",lv:2,t:"F",name:"Efficiency",eq:"efficiency = ⟦useful output energy|total input energy⟧",make(){const tot=pick([200,400,500,1000]);const e=pick([0.2,0.25,0.4,0.6,0.75,0.8]);const u=tot*e;
    return {q:`A lamp is supplied with ${tot} J. It transfers ${u} J usefully as light. Calculate its efficiency.`,a:`${Math.round(e*100)}%`,acc:`${e}`,why:`Efficiency = ⟦${u}|${tot}⟧ = ${e} (${Math.round(e*100)}%).`,
-   steps:[`efficiency = useful output ÷ total input`,`= ⟦${u}|${tot}⟧`,`= ${e}`,`× 100 = ${Math.round(e*100)}%`]};}},
+   steps:[`efficiency = useful output ÷ total input`,`= ⟦${u}|${tot}⟧`,`= ${e}`,`× 100% = ${Math.round(e*100)}%`]};}},
  {id:"g_mag",l:"b1",lv:2,t:"F",name:"Magnification",eq:"magnification = ⟦size of image|size of real object⟧",make(){const real=pick([0.01,0.02,0.05,0.1]);const mag=pick([40,100,200,400]);const img=+(real*mag).toFixed(2);
    return {q:`A cell is ${real} mm across. Its image is ${img} mm across. Calculate the magnification.`,a:`×${mag}`,why:`Magnification = image ÷ real = ⟦${img}|${real}⟧ = ×${mag}.`,
    steps:[`magnification = image size ÷ real size`,`= ⟦${img}|${real}⟧`,`= ×${mag}`]};}}
@@ -1521,7 +1514,7 @@ LESSONS.push(
  {k:"mp2", y:8, unit:"Motion and pressure", name:"2. Pressure", sci:"Physics", today:true, connect:"Today: pressure depends on the force and the area it acts on – and gases and liquids exert pressure too."},
  {k:"mp3", y:8, unit:"Motion and pressure", name:"3. Forces recap", sci:"Physics", today:true, connect:"Today: resultant forces – balanced forces keep motion the same; unbalanced forces change it."},
  {k:"mp4", y:8, unit:"Motion and pressure", name:"4. Moments", sci:"Physics", today:true, connect:"Today: forces can make things turn. A moment depends on the force and how far it is from the pivot."},
- {k:"mp5", y:8, unit:"Motion and pressure", name:"5. Speed", sci:"Physics", today:true, connect:"Today: speed is how far something travels each second – distance ÷ time."},
+ {k:"mp5", y:8, unit:"Motion and pressure", name:"5. Speed", sci:"Physics", today:true, connect:"Today: speed is how far something travels each second – ⟦distance|time⟧."},
  {k:"mp6", y:8, unit:"Motion and pressure", name:"6. Distance–time graphs", sci:"Physics", today:true, connect:"Today: telling the story of a journey from a distance–time graph – the steeper the line, the faster."},
  {k:"ad1", y:8, unit:"Adaptation and inheritance", name:"1. Inheritance", sci:"Biology", today:true, connect:"Today: how characteristics are passed on from parents in DNA, genes, and chromosomes."},
  {k:"ad2", y:8, unit:"Adaptation and inheritance", name:"2. Types of variation", sci:"Biology", today:true, connect:"Today: why living things differ – genes, environment, or both – and continuous or discontinuous."},

@@ -931,7 +931,7 @@ modelLayout("decay-half-life", {
   worked: {title: "Find a half-life from two readings", lines: [
     "A source falls from 80 Bq to 20 Bq in 6 hours.",
     "80 → 40 → 20 is two halvings, so two half-lives have passed.",
-    "The half-life is 6 hours ÷ 2 = 3 hours."]}});
+    "The half-life is ⟦6 hours|2⟧ = 3 hours."]}});
 modelLayout("reaction-profiles", {
   together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
   worked: {title: "Classify a reaction from its profile", lines: [

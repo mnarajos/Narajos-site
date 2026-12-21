@@ -483,11 +483,15 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script defer src="/assets/lesson-media.js"></script>
 <script defer src="/assets/lesson-animation.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/exam-countdown.css">
+<script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
 <script src="/gcse/dotx.js"></script>
+<script src="/gcse/lesson-videos.js"></script>
 <script src="/gcse/lesson-extras.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -512,16 +516,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1"></main>
-<footer class="wrap">
-  <p class="small">Unofficial revision tool written for the AQA GCSE Combined Science: Trilogy (8464) specification. Not produced or endorsed by AQA.</p>
-  <div class="resource-footer-row">
-    <p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p>
-    <nav class="resource-footer-links" aria-label="Footer navigation">
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms of Use</a>
-    <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav>
-  </div>
-</footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 
 <script src="/assets/vocabulary-panel.js"></script>
@@ -648,7 +643,7 @@ DATA.b1={
    {"t":"order","tier":"F","q":"Put these in order of size, smallest first.","items":["Gene","Chromosome","Nucleus","Cell"],"why":"A gene is a section of a chromosome. Chromosomes are inside the nucleus, and the nucleus is inside the cell."},
    {"t":"mcq","tier":"F","q":"How are chromosomes normally arranged in body cells?","opts":["In pairs","As single copies","In groups of four","As one long loop"],"a":0,"fb":[null,"Single copies are found in sex cells, not body cells.","Body cells have chromosomes in pairs, not fours.","A single loop of DNA is found in bacteria."],"why":"Body cells have chromosomes in pairs."},
    {"t":"mcq","tier":"F","fixed":true,"q":"A human body cell has 46 chromosomes. How many pairs is that?","opts":["12","23","46","92"],"a":1,"fb":["Check your division: ⟦46|2⟧.",null,"46 is the total number of chromosomes, not pairs.","You multiplied by 2 instead of dividing."],"why":"⟦46|2⟧ = 23 pairs."},
-   {"t":"num","tier":"F","q":"Use the table. Chromosomes in body cells are found in pairs. How many pairs of chromosomes are in a body cell of a fruit fly?","a":4,"unit":"","why":"8 chromosomes ÷ 2 = 4 pairs.","fig":"chromTbl"}
+   {"t":"num","tier":"F","q":"Use the table. Chromosomes in body cells are found in pairs. How many pairs of chromosomes are in a body cell of a fruit fly?","a":4,"unit":"","why":"⟦8 chromosomes|2⟧ = 4 pairs.","fig":"chromTbl"}
   ]},
 
  {id:"mitosis",st:2,title:"Mitosis and the cell cycle",spec:"4.1.2.2",needs:["chrom"],key:["Cells divide in a series of stages called the <b>cell cycle</b>.","First the cell grows and increases the number of sub-cellular structures, such as ribosomes and mitochondria. Its <b>DNA replicates</b> to form two copies of each chromosome.","In <b>mitosis</b>, one set of chromosomes is pulled to each end of the cell and the nucleus divides.","Finally the cytoplasm and cell membrane divide to form <b>two identical cells</b>.","Mitosis is important for the growth and development of multicellular organisms."],gate:"Mitosis is how organisms grow and repair, and how stem cells make new cells.",
@@ -659,7 +654,7 @@ DATA.b1={
    {"t":"mcq","tier":"F","q":"How do the two cells made by mitosis compare with the parent cell?","opts":["They are genetically identical to it","They have half its number of chromosomes","They are genetically different from it","They have twice its number of chromosomes"],"a":0,"fb":[null,"Halving the chromosome number happens when sex cells are made, not in mitosis.","Mitosis copies the DNA exactly, so the cells are identical.","The DNA is copied and then shared equally, so the number stays the same."],"why":"Mitosis produces two genetically identical cells."},
    {"t":"mcq","tier":"F","q":"Why must the DNA replicate before the cell divides?","opts":["So each new cell gets a full set of chromosomes","So each new cell gets half of the chromosomes","So the cell has enough energy to divide in two","So the two new cells are genetically different"],"a":0,"fb":[null,"If the DNA were not copied, each cell would get half – that is the problem replication solves.","Energy comes from respiration, not from copying DNA.","Copying the DNA makes the cells identical, not different."],"why":"Copying the DNA first means both new cells get a complete set."},
    {"t":"multi","tier":"F","q":"Which three are uses of cell division by mitosis?","n":3,"opts":["Growth","Repair of damaged tissue","Development of an embryo","Making eggs and sperm"],"a":[0,1,2],"why":"Mitosis is for growth, development, and repair. Eggs and sperm are made by a different type of cell division."},
-   {"t":"num","tier":"F","fig":"mitosisBar","q":"The bar chart shows a count of 200 root tip cells. What percentage of the cells were in mitosis?","a":10,"tol":0.01,"unit":"%","why":"⟦20|200⟧ × 100 = 10%."},
+   {"t":"num","tier":"F","fig":"mitosisBar","q":"The bar chart shows a count of 200 root tip cells. What percentage of the cells were in mitosis?","a":10,"tol":0.01,"unit":"%","why":"⟦20|200⟧ × 100% = 10%."},
    {"t":"short","tier":"F","q":"Describe what happens during the cell cycle.","marks":["The cell grows and the number of sub-cellular structures (e.g. mitochondria, ribosomes) increases","The DNA replicates, forming two copies of each chromosome","One set of chromosomes is pulled to each end of the cell and the nucleus divides","The cytoplasm and cell membrane divide to form two identical cells"]},
    {"t":"pick","err":true,"tier":"F","q":"A student wrote this about the cell cycle.","text":"During the cell cycle, the genetic material is doubled. The cell then divides by meiosis to form two identical cells.","asks":[["Tap the word that is wrong.","meiosis"]],"why":"Body cells divide by mitosis to form two genetically identical cells. Meiosis makes gametes.","mt":"Wrong idea"},
    {"t":"num","tier":"H","fig":"mitosisBar","q":"Use the bar chart. The whole cell cycle takes 24 hours. Estimate how long mitosis takes, in hours.","a":2.4,"tol":0.05,"unit":"hours","why":"20 of the 200 cells (10%) are in mitosis. The proportion of cells in mitosis shows the proportion of time spent in mitosis: 0.1 × 24 = 2.4 hours."}
@@ -710,7 +705,7 @@ DATA.b1={
    {"t":"gen","tier":"H","g":"sav","h":true}
   ]},
 
- {id:"osmosis",st:2,title:"Osmosis (part 1)",spec:"4.1.3.2 · Required practical",needs:["diffusion"],key:["<b>Osmosis</b> is the movement of <b>water</b> from a <b>higher water concentration</b> to a <b>lower water concentration</b> through a <b>partially permeable membrane</b>. A dilute solution has a higher water concentration than a concentrated solution.","Plant tissue in a more concentrated solution loses water, so its mass goes down. In a more dilute solution it gains water, so its mass goes up.","Required practical: investigate how salt or sugar concentration affects the mass of plant tissue.","<b>Percentage change in mass = ⟦final mass − initial mass|initial mass⟧ × 100</b>. Use percentage change because the pieces start with different masses."],gate:"Osmosis comes back in plant water transport and in data-analysis questions on the required practical.",
+ {id:"osmosis",st:2,title:"Osmosis (part 1)",spec:"4.1.3.2 · Required practical",needs:["diffusion"],key:["<b>Osmosis</b> is the movement of <b>water</b> from a <b>higher water concentration</b> to a <b>lower water concentration</b> through a <b>partially permeable membrane</b>. A dilute solution has a higher water concentration than a concentrated solution.","Plant tissue in a more concentrated solution loses water, so its mass goes down. In a more dilute solution it gains water, so its mass goes up.","Required practical: investigate how salt or sugar concentration affects the mass of plant tissue.","<b>Percentage change in mass = ⟦final mass − initial mass|initial mass⟧ × 100%</b>. Use percentage change because the pieces start with different masses."],gate:"Osmosis comes back in plant water transport and in data-analysis questions on the required practical.",
   qs:[
     {"t":"mcq","tier":"F","q":"Required practical: before weighing the potato cylinders, the student sees the balance shows 0.02 g with nothing on it. What does this mean for her masses?","opts":["Each is 0.02 g too high – a zero error","Each is 0.02 g too low – a random error","Each is too high or low by a random amount","None of them is affected, as 0.02 g is tiny"],"a":0,"fb":[null,"The balance adds 0.02 g, so readings are too high, and the error is the same each time.","A zero error shifts every reading by the same amount, not a random amount.","0.02 g still shifts every reading – reset the balance to zero first."],"why":"A reading when nothing is on the balance is a zero error. Reset (tare) the balance to zero before weighing.","mt":[null,"Wrong idea","Mixed up","Wrong idea"]},
     {"t":"mcq","tier":"F","q":"Required practical: the student forgot to blot one cylinder dry before weighing it. Its percentage change is far above the pattern of the others. This result is…","opts":["An anomalous result","A systematic error","A zero error","The uncertainty"],"a":0,"fb":[null,"A systematic error would shift every result, not just one.","A zero error comes from the balance, and would affect every mass.","Uncertainty comes from the spread of repeat readings."],"why":"Surface water added mass to one cylinder, so its result does not fit the pattern: it is anomalous. Repeat it, and leave it out of the mean.","mt":[null,"Mixed up","Mixed up","Mixed up"]},
@@ -726,10 +721,10 @@ DATA.b1={
    {"t":"mcq","tier":"F","q":"Same idea, new context: a plant cell and a red blood cell are both placed in pure water. Only the red blood cell bursts. Why?","opts":["The red blood cell has no cell wall to stop it swelling","The plant cell has no membrane, so no water can enter","Red blood cells take in the water by active transport","The plant cell’s vacuole pumps all the water back out"],"a":0,"fb":[null,"Plant cells do have a cell membrane, and water enters by osmosis.","Water enters both cells by osmosis, not active transport.","The vacuole fills with water; it does not pump it out."],"mt":[null,"Wrong idea","Wrong process","Wrong idea"],"why":"Both cells take in water by osmosis. The plant cell’s cell wall stops it bursting (it becomes turgid); the red blood cell has no cell wall.","seq":"osm2"},
    {"t":"mcq","tier":"F","q":"Required practical: why are all the potato cylinders cut to the same length and diameter?","opts":["So they have the same surface area for osmosis","So they all have the same mass of sugar inside","So they fit inside the same size of test tube","So the percentage change can be worked out"],"a":0,"fb":[null,"Sugar content is not the reason – equal surface area means only the concentration of the solution affects the mass change.","This is a practical convenience – it does not explain how the results are affected.","Percentage change can be worked out for any size of cylinder."],"mt":[null,"Wrong idea","Off the question","Mixed up"],"why":"Surface area affects how quickly water moves in or out, so it is a control variable."}
   ]},
- {id:"osmosis2",st:2,title:"Osmosis (part 2)",spec:"4.1.3.2 · Required practical",needs:["osmosis"],key:["<b>Osmosis</b> is the movement of <b>water</b> from a <b>higher water concentration</b> to a <b>lower water concentration</b> through a <b>partially permeable membrane</b>. A dilute solution has a higher water concentration than a concentrated solution.","Plant tissue in a more concentrated solution loses water, so its mass goes down. In a more dilute solution it gains water, so its mass goes up.","Required practical: investigate how salt or sugar concentration affects the mass of plant tissue.","<b>Percentage change in mass = ⟦final mass − initial mass|initial mass⟧ × 100</b>. Use percentage change because the pieces start with different masses."],gate:"Osmosis comes back in plant water transport and in data-analysis questions on the required practical.",
+ {id:"osmosis2",st:2,title:"Osmosis (part 2)",spec:"4.1.3.2 · Required practical",needs:["osmosis"],key:["<b>Osmosis</b> is the movement of <b>water</b> from a <b>higher water concentration</b> to a <b>lower water concentration</b> through a <b>partially permeable membrane</b>. A dilute solution has a higher water concentration than a concentrated solution.","Plant tissue in a more concentrated solution loses water, so its mass goes down. In a more dilute solution it gains water, so its mass goes up.","Required practical: investigate how salt or sugar concentration affects the mass of plant tissue.","<b>Percentage change in mass = ⟦final mass − initial mass|initial mass⟧ × 100%</b>. Use percentage change because the pieces start with different masses."],gate:"Osmosis comes back in plant water transport and in data-analysis questions on the required practical.",
   qs:[
-   {"t":"num","tier":"F","q":"A potato cylinder starts at 2.0 g and ends at 2.5 g. What is the percentage change in mass?","a":25,"tol":0.1,"unit":"%","why":"⟦2.5 − 2.0|2.0⟧ × 100 = 25%."},
-   {"t":"num","tier":"F","q":"A potato cylinder starts at 4.0 g and ends at 3.0 g. By what percentage did its mass decrease?","a":25,"tol":0.1,"unit":"%","why":"⟦4.0 − 3.0|4.0⟧ × 100 = 25%. On a graph this would be plotted as −25%."},
+   {"t":"num","tier":"F","q":"A potato cylinder starts at 2.0 g and ends at 2.5 g. What is the percentage change in mass?","a":25,"tol":0.1,"unit":"%","why":"⟦2.5 − 2.0|2.0⟧ × 100% = 25%."},
+   {"t":"num","tier":"F","q":"A potato cylinder starts at 4.0 g and ends at 3.0 g. By what percentage did its mass decrease?","a":25,"tol":0.1,"unit":"%","why":"⟦4.0 − 3.0|4.0⟧ × 100% = 25%. On a graph this would be plotted as −25%."},
    {"t":"two","tier":"F","q":"A potato cylinder is placed in pure water. What happens to its mass?","opts":["It increases","It decreases","It stays the same"],"a":0,"q2":"Which is the best reason?","opts2":["Water moves into the cells by osmosis, as the water outside is more dilute","Water moves out of the cells by osmosis, as the cells are more dilute","Sugar moves into the cells by diffusion, as the cells are more concentrated","Water moves into the cells by active transport, using energy from respiration"],"a2":0,"why":"Pure water is more dilute than the cell contents, so water moves in through the partially permeable membranes."},
    {"t":"gen","tier":"F","g":"pct"},
    {"t":"sort","tier":"F","q":"Osmosis practical: potato cylinders are left in sugar solutions of different concentrations. Sort each variable into the right group.","cats":["Independent variable","Dependent variable","Control variable"],"items":[["Concentration of the sugar solution",0],["Percentage change in mass of the potato",1],["Volume of solution in each tube",2],["Time the potato is left in the solution",2],["Size of each potato cylinder at the start",2]],"why":"The independent variable is the one you change (concentration). The dependent variable is the one you measure (change in mass). Everything else must be kept the same.","mt":"Mixed up"},
@@ -1072,7 +1067,7 @@ DATA.p1={
    {"t":"num","tier":"F","fig":"sankey","q":"The diagram shows energy transfers in a lamp. Calculate its efficiency as a percentage.","a":20,"unit":"%","why":"Efficiency = ⟦useful|total⟧ = ⟦20|100⟧ = 0.2, or 20%."},
    {"t":"num","tier":"F","q":"A motor is supplied with 500 J. It transfers 400 J usefully. Calculate its efficiency as a percentage.","a":80,"unit":"%","why":"⟦400|500⟧ = 0.8, or 80%."},
    {"t":"mcq","tier":"F","q":"Why can efficiency never be more than 100%?","opts":["Energy can’t be created, so output can’t exceed input","Machines break down if their efficiency goes above 100%","Efficiency is measured in joules, not percentages","Wasted energy is at least half of the input"],"a":0,"fb":[null,"There is no such limit – the reason is conservation of energy.","Efficiency has no units: it is a ratio.","Wasted energy can be any amount – some machines are very efficient."],"why":"Useful output is part of the input, so it can’t be bigger than the input."},
-   {"t":"cloze","tier":"F","q":"Complete the efficiency equation and the sentence after it.","text":"Efficiency = {useful} output energy transfer ÷ {total} input energy transfer. Energy that is not transferred usefully is usually dissipated to the {thermal} store of the surroundings.","extra":["wasted","kinetic"],"why":"Useful out ÷ total in."},
+   {"t":"cloze","tier":"F","q":"Complete the efficiency equation and the sentence after it.","text":"Efficiency = {useful} output energy transfer ÷ {total} input energy transfer. Energy that is not transferred usefully is usually dissipated to the {thermal} store of the surroundings.","extra":["wasted","kinetic"],"why":"⟦Useful out|total in⟧."},
    {"t":"num","tier":"F","q":"A 60 W lamp has an efficiency of 0.25. Calculate its useful power output.","a":15,"unit":"W","why":"Useful power = efficiency × total power = 0.25 × 60 = 15 W."},
    {"t":"two","tier":"F","q":"Motor A wastes 30 J of every 100 J supplied. Motor B wastes 60 J of every 100 J supplied. Which is more efficient?","opts":["Motor A","Motor B","They are equally efficient"],"a":0,"q2":"Which is the best reason?","opts2":["It transfers a bigger fraction of its input usefully","It is supplied with more energy in total","It wastes more energy, so it must be doing more work","Efficiency depends on the total input energy alone"],"a2":0,"why":"Efficiency = ⟦useful output|total input⟧. A is 70% efficient; B is 40%."},
    {"t":"gen","tier":"F","g":"eff"},
@@ -4413,7 +4408,7 @@ function amodChoiceText(n){return n==="nuclear"?"A small dark centre with four m
 function dcOptSvg(q,i){var isCov=q.dc[i].k==="cov",description=isCov?q.opts[i]:q.dc.some(dcChoiceHasDots)?dcChoiceText(q.dc[i]):dcText(q.dc[i]),svg=dcSVG(q.dc[i],description);if(["cov","amod","atom","ionic","tgt","sym"].indexOf(q.dc[i].k)!==-1)svg=svg.replace("<svg ",'<svg aria-hidden="true" ');return svg+'<span class="sr-only">'+esc(description)+'</span>';}
 
 function eqSheet(){return '<div class="fig eqs"><details><summary>Physics equations</summary><div class="question-table-scroll" role="region" tabindex="0" aria-label="Physics equations"><table><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></div></details></div>';}
-var SKH={bond:"Bonding diagrams show only the outer shell. A metal ion has lost its outer electrons, so its outer shell is empty (or show the full shell underneath). A non-metal ion has 8 outer electrons, including the ones it gained. Each ion goes in square brackets with its charge.",ioncharge:"Groups 1, 2 and 3 lose electrons: charges 1+, 2+ and 3+. Groups 6 and 7 gain electrons: charges 2− and 1−. A Roman numeral gives the charge: iron(III) is Fe^3+. Learn: hydroxide OH^-, nitrate NO_3^-, sulfate SO_4^2-, carbonate CO_3^2-.",gastest:"Hydrogen: a burning splint gives a squeaky pop. Oxygen: a glowing splint relights. Carbon dioxide: limewater turns milky (cloudy). Chlorine: damp litmus paper is bleached white.",rxprod:"metal + acid → salt + hydrogen. acid + metal oxide or hydroxide → salt + water. acid + metal carbonate → salt + water + carbon dioxide. metal + oxygen → metal oxide. Group 1 metal + water → metal hydroxide + hydrogen. Complete combustion of a hydrocarbon → carbon dioxide + water.",circsym:"Lamp: circle with a cross. Resistor: rectangle. Fuse: rectangle with a line through. Diode: triangle and bar (LED adds arrows out). LDR: arrows pointing in. Thermistor: bent line. Ammeter A and voltmeter V in circles.",units:"Every quantity has an SI unit used in equations: metre (m), kilogram (kg), second (s), newton (N), joule (J), watt (W), ampere (A), volt (V), ohm (Ω), hertz (Hz), and units made from these such as m/s.",ptread:"On the AQA periodic table, the relative atomic mass is at the top and the atomic number at the bottom. The group is the column (outer-shell electrons); the period is the row (number of shells).",eqpick:"List what you are given and what you need to find. Choose the equation that links exactly those quantities.",dotx:"Electrons = atomic number (for an ion, take away the electrons lost or add the electrons gained). Fill the shells 2, 8, 8. Ions go in square brackets with the charge at the top right.",ions:"The total positive charge must equal the total negative charge.",prefix:"Convert to the base unit first. kilo = × 1000; centi = ÷ 100; milli = ÷ 1000. Higher: micro = × 10^-6; nano = × 10^-9; mega = × 10^6.",mag:"magnification = ⟦size of image|size of real object⟧",pct:"percentage change = ⟦change in mass|starting mass⟧ × 100",sav:"A cube has 6 faces. Surface area = 6 × side × side. Volume = side × side × side.",
+var SKH={bond:"Bonding diagrams show only the outer shell. A metal ion has lost its outer electrons, so its outer shell is empty (or show the full shell underneath). A non-metal ion has 8 outer electrons, including the ones it gained. Each ion goes in square brackets with its charge.",ioncharge:"Groups 1, 2 and 3 lose electrons: charges 1+, 2+ and 3+. Groups 6 and 7 gain electrons: charges 2− and 1−. A Roman numeral gives the charge: iron(III) is Fe^3+. Learn: hydroxide OH^-, nitrate NO_3^-, sulfate SO_4^2-, carbonate CO_3^2-.",gastest:"Hydrogen: a burning splint gives a squeaky pop. Oxygen: a glowing splint relights. Carbon dioxide: limewater turns milky (cloudy). Chlorine: damp litmus paper is bleached white.",rxprod:"metal + acid → salt + hydrogen. acid + metal oxide or hydroxide → salt + water. acid + metal carbonate → salt + water + carbon dioxide. metal + oxygen → metal oxide. Group 1 metal + water → metal hydroxide + hydrogen. Complete combustion of a hydrocarbon → carbon dioxide + water.",circsym:"Lamp: circle with a cross. Resistor: rectangle. Fuse: rectangle with a line through. Diode: triangle and bar (LED adds arrows out). LDR: arrows pointing in. Thermistor: bent line. Ammeter A and voltmeter V in circles.",units:"Every quantity has an SI unit used in equations: metre (m), kilogram (kg), second (s), newton (N), joule (J), watt (W), ampere (A), volt (V), ohm (Ω), hertz (Hz), and units made from these such as m/s.",ptread:"On the AQA periodic table, the relative atomic mass is at the top and the atomic number at the bottom. The group is the column (outer-shell electrons); the period is the row (number of shells).",eqpick:"List what you are given and what you need to find. Choose the equation that links exactly those quantities.",dotx:"Electrons = atomic number (for an ion, take away the electrons lost or add the electrons gained). Fill the shells 2, 8, 8. Ions go in square brackets with the charge at the top right.",ions:"The total positive charge must equal the total negative charge.",prefix:"Convert to the base unit first. kilo = × 1000; centi = ÷ 100; milli = ÷ 1000. Higher: micro = × 10^-6; nano = × 10^-9; mega = × 10^6.",mag:"magnification = ⟦size of image|size of real object⟧",pct:"percentage change = ⟦change in mass|starting mass⟧ × 100%",sav:"A cube has 6 faces. Surface area = 6 × side × side. Volume = side × side × side.",
  pne:"Protons = atomic number. Neutrons = mass number − atomic number. In an atom, electrons = protons.",estruct:"Fill the shells in order: up to 2, then 8, then 8.",ram:"Multiply each mass number by its percentage, add the results, then divide by 100.",
  mr:"Add up the relative atomic masses of every atom in the formula.",conc:"concentration = ⟦mass|volume⟧. 1 dm³ = 1000 cm³.",moles:"moles = ⟦mass|relative formula mass⟧",rmass:"Change the mass to moles, use the ratio in the equation, then change back to mass.",
  salts:"The acid gives the second part of the name: hydrochloric → chloride, sulfuric → sulfate, nitric → nitrate.",elec:"Cathode: hydrogen forms if the metal is more reactive than hydrogen. Anode: oxygen forms unless halide ions are present.",
@@ -4429,7 +4424,7 @@ var KW_SKH=[[/break bonds|bonds are made|bonds made/i,"energy change = energy ne
  [/alpha particle/i,"Alpha decay: the mass number goes down by 4 and the atomic number goes down by 2."],[/beta particle/i,"Beta decay: the mass number stays the same and the atomic number goes up by 1."],[/bond energ/i,"energy change = energy needed to break bonds − energy released making bonds"],[/conserv|reacts with .* oxygen\b.*product|decomposes to make/i,"total mass of reactants = total mass of products"],
  [/isotope|abundance|% of the .* atoms/i,"ram"],[/quadrat|population|estimate the number/i,"population = mean number per m² × total area in m²"],[/uncertainty/i,"uncertainty = range ÷ 2"],
  [/temperature (rises|falls|change)|change in temperature/i,"temperature change = final temperature − starting temperature"],[/rate of (water|blood)|flows|per (second|minute|hour)/i,"rate = ⟦amount|time⟧"],
- [/probability|Punnett/i,"probability = ⟦number of boxes with that outcome|total number of boxes⟧"],[/magnification|image/i,"mag"],[/percentage change/i,"pct"],[/surface area/i,"sav"],[/concentration/i,"conc"],[/relative formula mass|M_r/,"mr"],[/\bmoles?\b/i,"moles"],[/R_f/,"rf"],[/mean rate|rate of reaction/i,"rate"],[/half-li/i,"halflife"],[/kinetic energy/i,"ke"],[/gravitational potential/i,"gpe"],[/elastic potential/i,"epe"],[/specific heat/i,"shc"],[/efficiency/i,"eff"],[/density/i,"density"],[/latent heat/i,"latent"],[/momentum/i,"momentum"],[/wave speed|frequency|wavelength/i,"wave"],[/acceleration|accelerat/i,"accel"],[/work done/i,"work"],[/weight/i,"weight"],[/charge/i,"charge"],[/resistance|potential difference/i,"ohm"],[/power/i,"power"],[/speed|distance/i,"speed"],[/\bmean\b/i,"mean = ⟦total of the values|number of values⟧"],[/percentage|%/i,"percentage = ⟦part|whole⟧ × 100"],[/dm³|cm³/i,"1 dm³ = 1000 cm³"]];
+ [/probability|Punnett/i,"probability = ⟦number of boxes with that outcome|total number of boxes⟧"],[/magnification|image/i,"mag"],[/percentage change/i,"pct"],[/surface area/i,"sav"],[/concentration/i,"conc"],[/relative formula mass|M_r/,"mr"],[/\bmoles?\b/i,"moles"],[/R_f/,"rf"],[/mean rate|rate of reaction/i,"rate"],[/half-li/i,"halflife"],[/kinetic energy/i,"ke"],[/gravitational potential/i,"gpe"],[/elastic potential/i,"epe"],[/specific heat/i,"shc"],[/efficiency/i,"eff"],[/density/i,"density"],[/latent heat/i,"latent"],[/momentum/i,"momentum"],[/wave speed|frequency|wavelength/i,"wave"],[/acceleration|accelerat/i,"accel"],[/work done/i,"work"],[/weight/i,"weight"],[/charge/i,"charge"],[/resistance|potential difference/i,"ohm"],[/power/i,"power"],[/speed|distance/i,"speed"],[/\bmean\b/i,"mean = ⟦total of the values|number of values⟧"],[/percentage|%/i,"percentage = ⟦part|whole⟧ × 100%"],[/dm³|cm³/i,"1 dm³ = 1000 cm³"]];
 function kwMethod(t){for(var i=0;i<KW_SKH.length;i++)if(KW_SKH[i][0].test(t||""))return SKH[KW_SKH[i][1]]||(/\s/.test(KW_SKH[i][1])?KW_SKH[i][1]:"");return "";}
 /* Hint for choice questions (v1.1, 18 November; replaces "one wrong answer ruled out", which the teacher felt did not help
    pupils learn). Shows the lesson key idea that best matches the question, with its key words as letter blanks:
@@ -4775,15 +4770,17 @@ function hubIcon(kind){
   revise:'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'}[kind];
  return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 }
-/* A lesson box's icons: required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
-function hubRowIcons(t,c,shown){
+/* A lesson box's icons: video, required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
+function hubRowIcons(t,c,shown,pairs,learn){
  var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
  var list=window.GcseLessonExtras.extras(t+"-"+c.id).filter(function(x){
   if(x.kind==="skill"||x.kind==="practice"){var k=SKILLS.filter(function(y){return y.id===x.id;})[0];if(!k||(k.ht&&S.tier==="F"))return false;}
   shown[x.kind+"-"+x.id]=true;return true;});
+ var videoPair=(pairs||[]).find(function(pair){return window.GcseLessonVideos.forLesson(pair.id,S.tier==="F").length;});
+ if(videoPair||window.GcseLessonVideos.forLesson(t+"-"+c.id,S.tier==="F").length)list.unshift({kind:"video",label:"Video in this lesson",hash:videoPair?gcseLearnHref(videoPair,c.id):learn});
  return '<p class="hub-row-icons">'+list.map(function(x){
   var attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
-  return links?'<a'+attrs+' href="'+x.hash+'" aria-label="'+esc(x.label+": "+c.title)+'">'+window.GcseLessonExtras.icon(x.kind)+'</a>':'<span'+attrs+'>'+window.GcseLessonExtras.icon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
+  return links?'<a'+attrs+' href="'+esc(x.hash)+'" aria-label="'+esc(x.label+": "+c.title)+'">'+window.GcseLessonExtras.icon(x.kind)+'</a>':'<span'+attrs+'>'+window.GcseLessonExtras.icon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
  }).join("")+'</p>';
 }
 function gcseRouteNav(path, current, available, reviseHref) {
@@ -4816,9 +4813,14 @@ function gcseDevelopment(title, route, next) {
 function rpItem(r,withReasoning){
  var c=DATA[r[2]]&&DATA[r[2]].byId[r[3]];if(!c)return "";
  var practical=GCSE_PRACTICAL_LEARNING[r[0]];
- return '<li class="concept ready"><div class="chead"><h3><a href="#practical-'+r[0]+'">'+esc(r[1])+'</a></h3></div>'+
-   '<p class="spec">Trilogy practical '+r[0]+' · '+esc(DATA[r[2]].title)+'</p>'+
-   (withReasoning===true&&practical?.challenge?'<a class="rp-reasoning" href="/gcse/practicals/#'+practical.challenge+'">Practical reasoning</a>':'')+'</li>';
+ var hasVideo=window.GcseLessonVideos.forLesson("practical-"+r[0],S.tier==="F").length>0;
+ var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
+ var videoLabel="Video in this practical: "+r[1];
+ var videoAttrs=' class="hub-row-icon" data-icon="video" data-tip="Video"';
+ var videoIcon=hasVideo?'<p class="hub-row-icons">'+(links?'<a'+videoAttrs+' href="#practical-'+r[0]+'?route=learn" aria-label="'+esc(videoLabel)+'">'+window.GcseLessonExtras.icon("video")+'</a>':'<span'+videoAttrs+'>'+window.GcseLessonExtras.icon("video")+'<span class="sr-only">'+esc(videoLabel)+'</span></span>')+'</p>':'';
+ return '<li class="concept ready hub-row" data-practical="'+r[0]+'"><div class="chead"><h3><a class="hub-row-title" href="#practical-'+r[0]+'">'+esc(r[1])+'</a></h3></div>'+videoIcon+
+   '<p class="spec hub-row-notes">Trilogy practical '+r[0]+' · '+esc(DATA[r[2]].title)+
+   (withReasoning===true&&practical?.challenge?'<br><a class="rp-reasoning" href="/gcse/practicals/#'+practical.challenge+'">Practical reasoning</a>':'')+'</p></li>';
 }
 function showGcsePractical(r,route,focus) {
   L=null;
@@ -4835,7 +4837,8 @@ function showGcsePractical(r,route,focus) {
   if(practical.challenge)available.push("challenge");
   var h='<p class="crumb"><a href="#">GCSE Science</a> · <a href="#practicals-'+topic.charAt(0)+'">Required practicals</a></p>'+
     '<h1>'+esc(title)+'</h1><p class="spec">AQA Combined Science: Trilogy · Practical '+number+'</p>'+
-    gcseRouteNav(path,route,available);
+    gcseRouteNav(path,route,available)+
+    window.GcseLessonExtras.moreLine("practical-"+number,function(href){return href;});
   if(!available.includes(route)) {
     h+=gcseDevelopment(title,route==="learn"?"Learn":"Challenge",path+"?route=revise");
   } else if(route==="learn") {
@@ -4858,7 +4861,7 @@ function showGcsePractical(r,route,focus) {
 function showPaper(p,focus){
  L=null;
  var code=p.id.charAt(0);
- var h='<p class="crumb"><a href="#papers-'+code+'">← By paper</a></p><h1>'+esc(p.name)+'</h1>'+subjectShortcuts(code,"papers",p.id);
+ var h='<p class="crumb"><a href="#papers-'+code+'">← By paper</a></p><h1>'+esc(p.name)+'</h1><exam-countdown data-course="gcse" data-paper="'+esc(p.id)+'" hidden></exam-countdown>'+subjectShortcuts(code,"papers",p.id);
  h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+'</ul></section>';
  var sk=SKILLS.filter(function(x){return (x.all||p.topics.indexOf(x.t)>-1)&&!(x.ht&&S.tier==="F");});
  if(sk.length)h+='<section aria-labelledby="pp-s"><h2 id="pp-s">Skills practice</h2><p class="sklinks">'+sk.map(function(x){return '<a class="study-skill-link" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></section>';
@@ -5334,7 +5337,7 @@ GEN.mag=function(h){
 GEN.pct=function(){
  var s=pick([2,2.5,4,5,8]),p=pick([-30,-20,-10,10,20,25,40]),e=r6(s*(1+p/100)),up=p>0,d=r6(Math.abs(e-s));
  return numQ("A potato cylinder has a mass of "+s.toFixed(1)+" g at the start and "+e+" g at the end. By what percentage did its mass "+(up?"increase":"decrease")+"?",Math.abs(p),"%",
-  "Change in mass = "+d+" g. "+"⟦"+d+"|"+s.toFixed(1)+"⟧"+" × 100 = "+Math.abs(p)+"%"+(up?".":". On a graph this would be plotted as −"+Math.abs(p)+"%."),{abs:true});
+  "Change in mass = "+d+" g. "+"⟦"+d+"|"+s.toFixed(1)+"⟧"+" × 100% = "+Math.abs(p)+"%"+(up?".":". On a graph this would be plotted as −"+Math.abs(p)+"%."),{abs:true});
 };
 
 /* Physics calculations */
@@ -6271,7 +6274,7 @@ function toolSubjects(tool){
 }
 function showHome(focus){
  L=null;
- var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
+ var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
@@ -6285,7 +6288,7 @@ function showHome(focus){
 function showSubject(sci,focus){
  L=null;
  var code=sci.topics[0][0].charAt(0);
- var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1>'+
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1><exam-countdown data-course="gcse" data-subject="'+esc(code)+'" hidden></exam-countdown>'+
   subjectShortcuts(code,"topics")+
   '<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
  render(h,focus);
@@ -6776,7 +6779,7 @@ function gcseLearnPairs(t,c){
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="c2"||t==="p2")return CP2_TEACHING[t].filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
-function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse';return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'');return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
 // Reteach on every lesson question (14 December 2026). A question with its own reviewed teaching link opens that link.
 // Any other lesson question opens the lesson's Learn page: existing teaching, in-page teaching, or the written generic page.
 function lessonReteachPair(t,c){
@@ -6948,7 +6951,7 @@ function showTopic(t,focus,route="learn"){
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+esc(STN[d])+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var pairs=gcseLearnPairs(t,c.id),inline=inlineGcseLearn(t,c);
-   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':'/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse';
+   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':gcseLearnHref({generic:true,id:t+'-'+c.id,title:c.title,code:T.code},c.id);
    var notes=[];
    var lp=linkPaper(t,c.id);if(lp)notes.push(esc(linkNote(lp)));
    if(pairs.length){
@@ -6958,7 +6961,7 @@ function showTopic(t,focus,route="learn"){
    // Where the Learn lesson has its own title, the link's spoken name gives both: the lesson title shown, then the Learn lesson.
    var firstLabel=pairs.length?(pairs[0].label||pairs[0].title):'';if(firstLabel===c.title)firstLabel='';
    h+='<li class="concept ready hub-row" data-lesson="'+t+'-'+c.id+'"><div class="chead"><h3><a class="hub-row-title" href="'+esc(learn)+'"'+(firstLabel?' aria-label="'+esc(c.title)+'. Learn: '+esc(firstLabel)+'"':'')+'>'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3></div>'+
-    hubRowIcons(t,c,shown)+'<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
+    hubRowIcons(t,c,shown,pairs,learn)+'<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
     (notes.length||others.length?'<p class="hub-row-notes">'+notes.map(function(n){return '<span>'+n+'</span>';}).join("")+(others.length?'<span class="hub-row-alsos">Also learn: '+others.join(" · ")+'</span>':'')+'</p>':'');
    h+='</li>';
   });

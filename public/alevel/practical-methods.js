@@ -185,12 +185,12 @@
       ["0.20", "2.50", "2.60"],
       ["0.40", "2.40", "2.26"]
     ]);
-    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = ⟦2.60 − 2.50|2.50⟧ × 100 = +4.0%. Dividing by the starting mass makes changes comparable."));
+    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = ⟦2.60 − 2.50|2.50⟧ × 100% = +4.0%. Dividing by the starting mass makes changes comparable."));
     ui.number(masses, {
       prompt: "Calculate the percentage change in mass for the 0.40 mol dm⁻³ cylinder.",
       answer: -5.8, tolerance: 0.1, unit: "%", signed: true,
       hint: "Subtract initial mass from final mass, divide by initial mass, then multiply by 100. Keep the sign.",
-      feedback: "⟦2.26 − 2.40|2.40⟧ × 100 ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
+      feedback: "⟦2.26 − 2.40|2.40⟧ × 100% ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
       retry: "Use the initial mass as the denominator. A fall in mass gives a negative result."
     });
     const application = section(host, "Estimate the matching sucrose concentration");

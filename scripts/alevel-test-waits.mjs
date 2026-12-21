@@ -42,6 +42,17 @@ export function waitForHint(page, timeout = 10000) {
 // elsewhere, Enter lands on the answer option and submits the question early.
 export async function pressHint(page) {
   const hint = page.locator('#hint');
+  // Callers install a virtual clock. A deadline jump can leave its 150ms
+  // polling callback pending; run that tick before the readiness guard below.
+  if (await hint.isDisabled()) await page.clock.runFor(150);
+  // hintWait updates availability on a 150ms interval. Advancing the fake
+  // clock beyond the deadline does not guarantee that interval has run yet.
+  // Focusing a disabled button is a no-op, so wait for readiness first.
+  await withState(page, 'Waiting for the Hint button to be available',
+    () => page.waitForFunction(() => {
+      const button = document.querySelector('#hint');
+      return !!button && !button.disabled && !button.hidden;
+    }, null, { timeout: 5000 }));
   await hint.focus();
   await withState(page, 'Waiting for the Hint button to take focus',
     () => page.waitForFunction(() => document.activeElement?.id === 'hint', null, { timeout: 5000 }));

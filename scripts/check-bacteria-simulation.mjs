@@ -12,14 +12,14 @@ const COURSES = {
     path: '/alevel/antimicrobial-agar/', brand: 'AQA A-level Biology', titleHas: 'AQA A-level', chip: 'AQA A-level Biology',
     spec: 'Required practical 6', back: '/alevel/#practical-6',
     further: ['/human-biology/bacteria-antibiotics/', 'Cambridge OCR AAQ Human Biology'],
-    notEndorsed: 'AQA', discs: ['B', 'E', 'H'], counts: {core: 17, explore: 23, apply: 7}, lawnTask: 'c2', growTask: null,
+    discs: ['B', 'E', 'H'], counts: {core: 17, explore: 23, apply: 7}, lawnTask: 'c2', growTask: null,
     storage: 'nj-rp6-v1',
   },
   human: {
     path: '/human-biology/bacteria-antibiotics/', brand: 'Cambridge OCR AAQ Human Biology', titleHas: 'Cambridge OCR Human Biology', chip: 'Cambridge OCR AAQ Human Biology',
     spec: 'Unit F170 Topic Area 4', back: '/human-biology/#catchup/f170/4.1.4',
     further: ['/alevel/antimicrobial-agar/', 'AQA A-level Biology'],
-    notEndorsed: 'Cambridge OCR', discs: ['A', 'S', 'T'], counts: {core: 21, explore: 33, apply: 6}, lawnTask: 'c7', growTask: 'c14',
+    discs: ['A', 'S', 'T'], counts: {core: 21, explore: 33, apply: 6}, lawnTask: 'c7', growTask: 'c14',
     storage: 'nj-hb-micro-v1',
   },
 };
@@ -293,7 +293,10 @@ async function pageIdentity(name, c) {
     assert.equal(await further.locator('a').getAttribute('href'), c.further[0], `${name}: Going further link`);
     assert.ok((await further.innerText()).includes(c.further[1]));
     assert.doesNotMatch(await page.locator('main').innerText(), /\boptional\b/i, `${name}: the word "optional" is not used`);
-    assert.match(await page.locator('footer').innerText(), new RegExp(`not produced or endorsed by ${c.notEndorsed}`));
+    const footer = page.locator('footer');
+    assert.match(await footer.innerText(), /Use this simulation alongside hands-on practical work/);
+    assert.doesNotMatch(await footer.innerText(), /not produced or endorsed/i);
+    assert.equal(await footer.getByRole('link', {name: 'About', exact: true}).getAttribute('href'), '/about/');
     assert.match(await page.locator('main').innerText(), /simulated/i);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://narajos.com' + c.path);
     const overflow = await page.evaluate(() => ({width: document.documentElement.scrollWidth, viewport: innerWidth}));

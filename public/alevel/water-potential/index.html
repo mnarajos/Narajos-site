@@ -262,6 +262,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .secondary{margin:.5rem 0}.secondary>summary{color:var(--acc)}
 .related-links p{margin:.2rem 0 .6rem}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -367,7 +368,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -982,17 +983,17 @@ const SECTIONS=[
   extra:'<p class="spec">Open Osmosis cell to see why: water molecules cross the membrane in both directions all the time.</p>'},
  {id:"c4",type:"num",m:"lab",need:N({}),filt:full,hidePct:true,title:"Percentage change in mass",skill:"Calculate a percentage change in mass",missing:"You need a finished run with the AQA set-up.",unit:"%",tol:.051,
   hint:"Find the change in mass. Which mass should you compare it with to calculate percentage change?",
-  worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = ⟦−0.08|1.60⟧ × 100 = −5.0%.</p>",
+  worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = ⟦−0.08|1.60⟧ × 100% = −5.0%.</p>",
   q:r=>{const c=cyl(r,.6,0);return`Cylinder 1 in 0.6 mol dm⁻³: initial mass ${c.m0.toFixed(2)} g, final mass ${c.m1.toFixed(2)} g. Calculate the percentage change in mass, to 1 decimal place. Use a minus sign for a loss.`;},
   ans:r=>{const c=cyl(r,.6,0);return Math.round(pctOf(c.m0,c.m1)*10)/10;},
   errs:r=>{const c=cyl(r,.6,0),p=pctOf(c.m0,c.m1);return[[-Math.round(p*10)/10,"Check the sign: the cylinder lost mass, so the change is negative."],[Math.round((c.m1-c.m0)*100)/100,"That is the change in grams. Divide by the initial mass and multiply by 100."],[Math.round((c.m1-c.m0)/c.m1*1000)/10,"Divide by the initial mass, not the final mass."],[Math.round(c.m1/c.m0*1000)/10,"That is the final mass as a percentage of the initial mass. Subtract 100 to get the change."]];},
-  help:"Percentage change = ⟦final mass − initial mass|initial mass⟧ × 100.",why:r=>{const c=cyl(r,.6,0);return`(${c.m1.toFixed(2)} − ${c.m0.toFixed(2)}) ÷ ${c.m0.toFixed(2)} × 100 = ${sgn1(pctOf(c.m0,c.m1))}%. The table now shows every percentage change.`;}},
+  help:"Percentage change = ⟦final mass − initial mass|initial mass⟧ × 100.",why:r=>{const c=cyl(r,.6,0);return`(${c.m1.toFixed(2)} − ${c.m0.toFixed(2)}) ÷ ${c.m0.toFixed(2)} × 100% = ${sgn1(pctOf(c.m0,c.m1))}%. The table now shows every percentage change.`;}},
  {id:"c5",type:"mcq",title:"Why a percentage?",skill:"Explain why percentage change in mass is used",help:"Think about cylinders that start with different masses.",
   hint:"How does each cylinder’s change compare with the mass it started with?",
   v:[{q:"Why is the percentage change in mass plotted, rather than the change in mass in grams?",opts:[K("The cylinders start with slightly different masses, so percentage change makes them comparable"),O("It makes the changes larger, so they are easier to see","Does converting to a percentage change the actual gain or loss in grams?"),O("It cancels out any liquid left on the surface after blotting","Surface liquid adds to the final mass whether you use grams or percentages."),O("Percentage change is the same at every sucrose concentration","It differs: that difference is what the graph shows.")],
     why:"A heavier cylinder gains or loses more grams in the same solution. Dividing by each cylinder's initial mass gives a change that can be compared between cylinders."},
    {q:"Fresh question: two cylinders each gain 0.10 g. One started at 1.25 g, the other at 2.50 g. Which is true?",opts:[K("The 1.25 g cylinder changed by twice the percentage of the 2.50 g cylinder"),O("Both changed by the same percentage, because both gained 0.10 g","Compare each gain with its own starting mass."),O("The 2.50 g cylinder changed by the larger percentage","With the same gain, how does the starting mass affect the proportion?"),O("You cannot compare them without knowing the time","Which values do you need to calculate each percentage change?")],
-    why:"⟦0.10|1.25⟧ × 100 = 8%, but ⟦0.10|2.50⟧ × 100 = 4%. The same gain in grams is a bigger proportion of a smaller cylinder."}]},
+    why:"⟦0.10|1.25⟧ × 100% = 8%, but ⟦0.10|2.50⟧ × 100% = 4%. The same gain in grams is a bigger proportion of a smaller cylinder."}]},
  {id:"c6",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
   hint:"Which factor changes deliberately, and which others could affect the change or its measurement?",
   q:"Which must be kept the same for every cylinder? Select all that apply.",

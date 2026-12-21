@@ -229,6 +229,7 @@ Two existing resources are **design checks**, not verified implementations of th
 - Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does a checked correct answer make the appropriate next action prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
 - Are diagrams scientifically precise, useful, readable and accessible? Are questions and models reviewed for the intended course and exam board?
 - Are useful direct links and the no-account, no-personal-data approach preserved? Are save and progress descriptions truthful?
+- Is every division between two things a fraction (an instruction like "divide by 1000" may stay text), are blanked hint words whole and padded, and was any new text rule tested on real content at 320 px?
 - Have desktop, mobile, keyboard and relevant assistive technology been checked alongside the applicable course plan and existing conventions?
 
 ## Course plans and implementation sequence
@@ -261,6 +262,20 @@ steps or attainment groups. Do not replace coherent Challenge provision merely
 to reuse a supplementary set.
 
 - **Shared builders.** The dot and cross builder lives in `public/gcse/dotx.js` and `dotx.css`. The course's Skills practice page and the Electronic structure lesson both use it; the lesson's small host is `public/assets/school-catchup-dotx.js`. Change the builder once, in the shared file.
+
+### Division in hints, feedback and prose, and gap-fill hints (decided 20 December 2026)
+
+Marking points and working already use the stacked fraction (see "Marking points and model answers"). This extends the same idea to hints, feedback and lesson text, with one distinction: whether the division is the relationship or the working the student must read, or only an instruction.
+
+- **A division between two things or expressions is a stacked fraction**: "density = mass ÷ volume", "(final − initial) ÷ initial", "1200 ÷ 80", and a slash used for division ("m/V", "V/I", "1/4", "1/time"). A slash for division is never left as running text, because "m/V" reads as metres per volt or as "mass or volume".
+- **A bare instruction stays plain text**: "divide by 1000", "then ÷ 8". It does not teach the method and has no second quantity to show.
+- **A unit stays a unit** (m/s, g/dm³, N/kg, L/min), and "/" keeps its meaning of an alternative only in marking-point lists, as already written there.
+- The shared script `public/assets/fractions.js` applies this on every page, including text the apps write later such as hints and feedback, so authors can type "÷" or "m/V" in ordinary text; the marker ⟦top|bottom⟧ is still the exact way to force a fraction. When the script cannot tell the two sides apart, the "÷" stays as written, so write such a division as a marker or in words. Add `data-no-frac` to an element only when plain text is needed.
+- **An equation is read in one piece (hard preference).** An equation with an equals sign and a fraction is never split across two lines, and it is not treated as part of a paragraph. An equation longer than a few characters sits on its own line (`.frac-eq`); the last word before "=" and everything after it cannot break apart. Only a very short equation, such as "x = ½", may stay inside the sentence. The shared script does this for typed "÷" and "/" and for markers alike.
+- **Reaction equations follow the same rule.** Word, symbol and nuclear equations (with → or ⇌) are never split inside a formula or a term. One longer than a few characters sits on its own line and, if it must wrap, wraps only before a "+" or the arrow. The shared script does this for text; arrows in buttons, links and headings are left alone.
+- **A percentage calculation says "× 100%" (soft preference).** Write "⟦part|whole⟧ × 100% = 25%", not "× 100". Other uses of 100 (a magnification ×100, "per 100 g", "50 × 100 cm³") are not percentages and stay as they are.
+- **Gap-fill hints**: each blanked word is one unbreakable group, padded with an em space on both sides, so two neighbouring blanked words (for example "permanent vacuole") cannot read as one word and a word cannot split across a line.
+- **Testing**: a rule that rewrites learner-facing text is tested on the real content, not a made-up sample, and at 320 px with enlarged text. Pages built by a generator (for example the bacteria simulation) change in the generator, not in the committed page.
 
 ### Key idea and key points (decided 16 December 2026)
 

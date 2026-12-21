@@ -226,7 +226,7 @@
   X("a4-rate", "4.2", "apply", "produce", "f175/a4#compare", "C:M R:M A:M S:M", {
     type: "number", stem: "A clinic starts 200 cycles. 160 reach embryo transfer and 48 lead to a birth. What is the birth rate per cycle started, as a percentage?",
     correct: 24, tolerance: 0, answerUnit: "%", model: "24%",
-    explain: "⟦48|200⟧ × 100 = 24%. Per transfer it would be ⟦48|160⟧ = 30%.",
+    explain: "⟦48|200⟧ × 100% = 24%. Per transfer it would be ⟦48|160⟧ = 30%.",
     misconception: "Dividing by 160 gives the rate per transfer, not per cycle started.",
     hintCue: "Use the number of cycles started as the denominator." });
   S("a4-eligible", "4.2", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",

@@ -93,7 +93,7 @@
         intro: bubbleTable,
         prompt: "Calculate the percentage decrease in the rate of oxygen release with the herbicide.", unitLabel: "%", kind: "number", answer: 75, tolerance: 0,
         hints: ["⟦48 − 12|48⟧ × 100."],
-        correct: "⟦48 − 12|48⟧ × 100 = 75%.", retry: "Find the decrease, divide by the original rate, then multiply by 100.",
+        correct: "⟦48 − 12|48⟧ × 100% = 75%.", retry: "Find the decrease, divide by the original rate, then multiply by 100.",
         model: "75%.", next: "ld-evaluate"
       },
       "ld-evaluate": {
@@ -225,7 +225,7 @@
         intro: `<p>The light intensity on photosynthesising algae was reduced sharply. Carbon dioxide stayed the same. The table shows amounts just before and shortly after the change. The results are simulated.</p>${calvinTable}`,
         prompt: "Calculate the percentage increase in GP.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
         hints: ["⟦72 − 40|40⟧ × 100."],
-        correct: "⟦72 − 40|40⟧ × 100 = 80%.", retry: "Find the increase, divide by the original amount, then multiply by 100.",
+        correct: "⟦72 − 40|40⟧ × 100% = 80%.", retry: "Find the increase, divide by the original amount, then multiply by 100.",
         model: "80%.", next: "cv-explain"
       },
       "cv-explain": {
@@ -303,7 +303,7 @@
         intro: brownTable,
         prompt: "Calculate the percentage decrease in ATP made by brown fat mitochondria compared with muscle mitochondria.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
         hints: ["⟦100 − 20|100⟧ × 100."],
-        correct: "⟦100 − 20|100⟧ × 100 = 80%.", retry: "Find the decrease, divide by the muscle value, then multiply by 100.",
+        correct: "⟦100 − 20|100⟧ × 100% = 80%.", retry: "Find the decrease, divide by the muscle value, then multiply by 100.",
         model: "80%.", next: "ox-evaluate"
       },
       "ox-evaluate": {

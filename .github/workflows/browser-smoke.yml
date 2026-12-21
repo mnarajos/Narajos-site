@@ -159,6 +159,8 @@ jobs:
         run: node scripts/check-alevel-lesson-challenges.mjs
       - name: Check Challenge figure text is legible on a phone
         run: node scripts/check-alevel-challenge-figure-text.mjs
+      - name: Check practical figure text is legible on a phone
+        run: node scripts/check-alevel-practical-figure-text.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -389,6 +391,16 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE button row across question types
+        run: node scripts/check-gcse-button-row.mjs
+      - name: Test GCSE hint spacing
+        run: node scripts/check-gcse-hint-spacing.mjs
+      - name: Test division fractions
+        run: node scripts/check-fractions.mjs
+      - name: Test percentage calculations say × 100%
+        run: node scripts/check-percent-times-100.mjs
+      - name: Test reaction equations stay whole
+        run: node scripts/check-reaction-equations.mjs
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
@@ -562,6 +574,21 @@ jobs:
           node scripts/check-alevel-enzyme-remaining-format-hints.mjs
           node scripts/check-alevel-enzyme-order-hints.mjs
 
+      - name: Test integrated biological-molecule hint corrections
+        run: |
+          node scripts/check-alevel-enzyme-factor-formats-hints.mjs
+          node scripts/check-alevel-enzyme-factor-alternatives-hints.mjs
+          node scripts/check-alevel-enzyme-factor-sequence-hints.mjs
+          node scripts/check-alevel-nucleic-diagram-hints.mjs
+          node scripts/check-alevel-nucleic-choice-hints.mjs
+          node scripts/check-alevel-nucleic-format-hints.mjs
+
+      - name: Test osmosis warm-up reasoning hint
+        run: node scripts/check-alevel-osmosis-warmup-hint.mjs
+
+      - name: Test Topic 2 magnification reasoning hints
+        run: node scripts/check-alevel-context-magnification-hints.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
@@ -596,6 +623,9 @@ jobs:
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-catchup-video-links.mjs
+          node scripts/check-video-catalogue-expansion.mjs
+          node scripts/check-gcse-practical-videos.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
       - name: Retain lesson-support screenshots for visual review

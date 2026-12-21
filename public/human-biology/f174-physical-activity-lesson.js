@@ -30,9 +30,9 @@
   },
   modelTitle: 'Compare energy needs on like terms',
   model: [
-   'Adults A and B have the same age, gender and mass of 70 kg. A has a seated job and an estimated need of 8,400 kJ per day. B has a physically active job and an estimated need of 11,000 kJ per day. The difference is 11,000 − 8,400 = 2,600 kJ per day. As a percentage increase: ⟦2,600|8,400⟧ × 100 = 31% to the nearest whole number. These numbers are fictional and are not recommended intakes.',
+   'Adults A and B have the same age, gender and mass of 70 kg. A has a seated job and an estimated need of 8,400 kJ per day. B has a physically active job and an estimated need of 11,000 kJ per day. The difference is 11,000 − 8,400 = 2,600 kJ per day. As a percentage increase: ⟦2,600|8,400⟧ × 100% = 31% to the nearest whole number. These numbers are fictional and are not recommended intakes.',
    'Put both on like terms. Per hour, A uses ⟦8,400|24⟧ = 350 kJ and B uses ⟦11,000|24⟧ = 458 kJ to the nearest whole number. Per kilogram per hour, A = ⟦350|70⟧ = 5.0 kJ and B = 6.5 kJ to one decimal place.',
-   'Adult C has a mass of 55 kg, the same seated job as A and an estimated need of 6,600 kJ per day. C needs less per day than A. Per kilogram per hour, C = ⟦6,600|24⟧ ÷ 55 = 5.0 kJ, the same as A. The lower daily total reflects body size, not a lower rate per kilogram.'
+   'Adult C has a mass of 55 kg, the same seated job as A and an estimated need of 6,600 kJ per day. C needs less per day than A. Per kilogram per hour, C = ⟦6,600|24 × 55⟧ = 5.0 kJ, the same as A. The lower daily total reflects body size, not a lower rate per kilogram.'
   ],
   guided: window.KeystoneHumanTeaching.choice(
    'Two adults each use 300 kJ in one hour. One has a mass of 60 kg and the other 75 kg. Which comparison takes both mass and time into account?', 1,
@@ -44,7 +44,7 @@
   apply: window.KeystoneHumanTeaching.written(
    'On a study day, Arun (60 kg) uses 7,200 kJ and Mo (80 kg) uses 8,640 kJ. A student says Mo must have been more active because his daily total was higher. Compare the energy used per kilogram per hour and judge whether these measurements support that conclusion.',
    ['Use the same 24-hour period and divide each total by the corresponding mass.', 'Arun uses 5.0 and Mo uses 4.5 kJ per kilogram per hour.', 'Mo has the higher daily total but the lower rate per kilogram. Activity was not measured directly. Body composition or other differences can also affect energy use.'],
-   'Arun: ⟦7,200|24⟧ ÷ 60 = 5.0 kJ per kilogram per hour. Mo: ⟦8,640|24⟧ ÷ 80 = 4.5 in the same units. Mo used more energy overall, but less per kilogram. Neither measure isolates activity from other influences. A record of the time and intensity of their activity would help test the claim.',
+   'Arun: ⟦7,200|24 × 60⟧ = 5.0 kJ per kilogram per hour. Mo: ⟦8,640|24 × 80⟧ = 4.5 in the same units. Mo used more energy overall, but less per kilogram. Neither measure isolates activity from other influences. A record of the time and intensity of their activity would help test the claim.',
    ['What two quantities must each daily total be divided by?', 'Which variable would you need to measure to compare activity directly?'])
  };
 }());

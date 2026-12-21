@@ -17,10 +17,11 @@
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/assets/course-skin-learn-generated.css">
 <link rel="stylesheet" href="/assets/course-skin-learn.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body class="course-alevel" data-skin-learn><a class="skip" href="#main">Skip to main content</a><header class="topbar"><div class="wrap topbar-inner"><div class="narajos-header-start"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><a class="narajos-course" href="/alevel/">A-level Biology</a></div></div></header>
 <main id="main" class="wrap practice-page gene-challenge"><p><a href="/alevel/#topic-a4">← Topic 4</a></p><h1 id="gene-challenge-heading">DNA sequence and protein evidence</h1><p>Topic 4 · Challenge</p><p class="gene-links"><a href="/alevel/#catchup-a4-code">Learn: genetic code</a> · <a href="/alevel/#lesson-a4-code">Revise</a> · <a href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice</a></p><div id="gene-challenge"></div></main>
-<footer class="footer"><div class="wrap footer-inner"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><a href="/privacy/">Privacy</a></div></footer>
+<footer class="footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('gene-challenge');let stop;function show(moving=false){if(stop)stop();const hash=location.hash.slice(1), query=hash.startsWith('gene-expression-challenge?')?hash.split('?')[1]:'';const params=new URLSearchParams(query);stop=window.ALevelGeneExpressionChallenge.mount(host,{task:params.get('task')||undefined});if(moving)host.querySelector('#osm-task-heading')?.focus();}window.addEventListener('hashchange',()=>show(true));show();});
 </script></body></html>

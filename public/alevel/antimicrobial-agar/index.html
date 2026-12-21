@@ -333,6 +333,7 @@ html,body{overflow-x:hidden}
 main+footer.wrap{margin-top:1.2rem;padding-bottom:1.4rem;font-size:.86rem;color:var(--muted)}
 @media(max-width:560px){.cb-back{margin-left:0;flex-basis:100%}}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -372,7 +373,7 @@ main+footer.wrap{margin-top:1.2rem;padding-bottom:1.4rem;font-size:.86rem;color:
     </details>
   <aside class="going-further" aria-labelledby="gf-h"><h2 id="gf-h">Going further</h2><p>See how this investigation appears in <a href="/human-biology/bacteria-antibiotics/">Cambridge OCR AAQ Human Biology</a>, with growth curves and binary fission.</p></aside>
 </main>
-<footer class="wrap"><p>This simulation is an unofficial revision tool, not a substitute for practical work, and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Use this simulation alongside hands-on practical work.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -1296,7 +1297,7 @@ SECTIONS.push({id:"apply",area:"apply",name:"Apply",model:"lab",intro:"New antim
   why:()=>"r = 18 ÷ 2 = 9 mm = 0.9 cm. Area = 3.14 × 0.9² = <b>2.54 cm²</b>."},
  {id:"a3",type:"num",title:"Percentage increase",skill:"Calculate a percentage change in area",hint:"How do the diameters relate to the areas, and which area is the starting value for the percentage?",q:"Garlic extract gave a clear zone 12 mm across. Adding vinegar to the extract increased it to 18 mm. Calculate the percentage increase in the area of the clear zone.",unit:"%",tol:.6,
   ans:()=>125,errs:()=>[[50,"That is the increase in diameter. Use the areas: area depends on r²."],[55.6,"Divide the increase by the original area, not the new one."],[225,"That is the new area as a percentage of the old. Take away 100%."]],
-  why:()=>"Area ∝ r², so the areas are in the ratio 9² : 6² = 81 : 36. Increase = (81 − 36) ÷ 36 × 100 = <b>125%</b>."},
+  why:()=>"Area ∝ r², so the areas are in the ratio 9² : 6² = 81 : 36. Increase = (81 − 36) ÷ 36 × 100% = <b>125%</b>."},
  {id:"a4",type:"num",title:"Bacteria from a dilution",skill:"Calculate the number of bacteria in a culture",hint:"How can the count be scaled to 1 cm³ of the dilution, then back to the original culture?",q:"A culture was diluted to 10⁻³. 0.2 cm³ was spread on a plate and 85 colonies grew. Calculate the number of bacteria in 1 cm³ of the original culture.",unit:"per cm³",rel:.02,
   ans:()=>4.25e5,errs:()=>[[8.5e4,"Divide by the volume spread (0.2 cm³) to get the number per cm³."],[1.7e4,"Divide by 0.2; do not multiply by it."],[425,"Multiply by the dilution factor, 10³, too."]],
   why:()=>"85 ÷ 0.2 = 425 per cm³ of the dilution. × 10³ = <b>4.25 × 10⁵</b> per cm³ of the culture."},

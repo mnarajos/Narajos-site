@@ -237,6 +237,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 <link rel="stylesheet" href="/assets/learning-feedback.css">
 <script src="/assets/learning-feedback.js"></script>
 <script src="./investigation.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body data-tc="a6"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -420,7 +421,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a><a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Progress and experiment evidence are saved in this browser on this device.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 
 <script>
@@ -465,7 +466,7 @@ const CAP=11,PXC=15,TAU=1.25;
 const BEN={qual:"Qualitative Benedict's",quant:"Quantitative Benedict's"};
 const URN=[["Jo",0],["Sam",5],["Liv",8]];
 /* sample sets: [label, glucose in the tube (mmol dm⁻³), dilution factor]. Y and Z are for the planning challenge. */
-const SAMP={thd:URN,x:[...URN,["X",15]],x2:[...URN,["X ÷ 2",7.5,2]],yz:[["Y",1.3],["Z",17]],yz4:[["Y",1.3],["Z ÷ 4",4.25,4]],yz2:[["Y",1.3],["Z ÷ 2",8.5,2]]};
+const SAMP={thd:URN,x:[...URN,["X",15]],x2:[...URN,["X (1 in 2)",7.5,2]],yz:[["Y",1.3],["Z",17]],yz4:[["Y",1.3],["Z (1 in 4)",4.25,4]],yz2:[["Y",1.3],["Z (1 in 2)",8.5,2]]};
 const SAMPN={thd:"Jo, Sam and Liv",x:"Jo, Sam, Liv and patient X",x2:"Jo, Sam, Liv and patient X diluted 1 in 2",yz:"Patients Y and Z",yz4:"Patient Y, and Z diluted 1 in 4",yz2:"Patient Y, and Z diluted 1 in 2"};
 const CSTD={ben:"qual",filt:"600",blank:"zero",dil:"prop",cst:"0,0.5,1,1.5,2,2.5",pip:"ok",heat:"all",tech:"good",urine:"thd"};
 const QSTD={...CSTD,ben:"quant",filt:"680",blank:"water"};
@@ -481,7 +482,7 @@ const rgb=c=>`rgb(${c.join(",")})`;
 function techTxt(s){return s.tech==="good"?(s.ben==="qual"?"each tube shaken just before sampling":"precipitate left to settle; clear liquid sampled"):s.tech==="prints"?"fingerprints on some cuvettes":(s.ben==="qual"?"tubes not shaken, so the precipitate settles":"precipitate poured into the cuvettes");}
 const dilTxt=s=>s.dil==="prop"?"proportional dilutions (0 to 10 mmol dm⁻³), each made directly from the 10 mmol dm⁻³ standard and water":s.dil==="serial"?"serial 1 in 2 dilutions (10 down to 0.63 mmol dm⁻³), each made from the one before":"a narrow range ("+s.cst.replace(/,/g,", ")+" mmol dm⁻³), each made directly from the 10 mmol dm⁻³ standard and water";
 function cdesc(s){return `${BEN[s.ben].replace("Q","q")}, ${s.filt} nm filter, zeroed with ${s.blank==="zero"?"the heated 0 mmol dm⁻³ tube":"distilled water"}, ${dilTxt(s)}, ${s.pip==="ok"?"accurate volumes":"one volume wrong"}, ${s.heat==="all"?"all tubes 4 min at 90 °C":s.heat==="late"?"sample tubes heated for only 2 min":"not heated"}, ${techTxt(s)}, samples: ${SAMPN[s.urine]}`;}
-function cshort(s){return (s.ben==="qual"?"Qualitative":"Quantitative")+", "+s.filt+" nm"+(s.blank!==(s.ben==="qual"?"zero":"water")?(s.blank==="water"?", water blank":", 0 tube blank"):"")+(s.dil==="serial"?", serial":s.dil==="custom"?", standards 0 to "+s.cst.split(",").pop():"")+(s.pip==="slip"?", one volume wrong":"")+(s.heat==="late"?", urine heated 2 min":s.heat==="none"?", not heated":"")+(s.tech==="prints"?", fingerprints":s.tech==="bad"?(s.ben==="qual"?", not shaken":", precipitate in cuvette"):"")+({thd:"",x:", + patient X",x2:", + X diluted",yz:", Y and Z",yz4:", Y and Z ÷ 4",yz2:", Y and Z ÷ 2"}[s.urine]);}
+function cshort(s){return (s.ben==="qual"?"Qualitative":"Quantitative")+", "+s.filt+" nm"+(s.blank!==(s.ben==="qual"?"zero":"water")?(s.blank==="water"?", water blank":", 0 tube blank"):"")+(s.dil==="serial"?", serial":s.dil==="custom"?", standards 0 to "+s.cst.split(",").pop():"")+(s.pip==="slip"?", one volume wrong":"")+(s.heat==="late"?", urine heated 2 min":s.heat==="none"?", not heated":"")+(s.tech==="prints"?", fingerprints":s.tech==="bad"?(s.ben==="qual"?", not shaken":", precipitate in cuvette"):"")+({thd:"",x:", + patient X",x2:", + X diluted",yz:", Y and Z",yz4:", Y and Z (1 in 4)",yz2:", Y and Z (1 in 2)"}[s.urine]);}
 /* dilution steps: [from, to, cm³, spilled cm³]; from/to are "std", "water", "waste" or a tube index */
 function dilSteps(s){const st=[];
  if(s.dil!=="serial"){nomOf(s).forEach((c,i)=>{let a=Math.round(c/10*2*100)/100;const w=Math.round((2-a)*100)/100;if(s.pip==="slip"&&i===1)a=Math.round(a/2*1000)/1000;if(a)st.push(["std",i,a,0]);if(w)st.push(["water",i,w,0]);});}
@@ -1227,10 +1228,10 @@ const SECTIONS=[
  outro:'<p class="note">Next: compare qualitative and quantitative Benedict\'s in Explore methods. Each card there can be opened on its own.</p>',tasks:[
  {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">AQA handbook method, qualitative Benedict\'s. Wear eye protection: Benedict\'s is an irritant.</p>'},
  {id:"c2",type:"num",title:"Volumes for a standard",skill:"Calculate the volumes needed to make a standard by dilution",unit:"cm³",tol:.011,
-  worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = 4 ÷ 10 × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",
-  v:[{q:"Volume of the 10 mmol dm⁻³ standard needed for 2 cm³ of 6 mmol dm⁻³?",ans:()=>1.2,errs:()=>[[.8,"That is the volume of water. The standard is 6 ÷ 10 of the total."],[1.67,"That is 10 ÷ 6. The fraction of standard needed is 6 ÷ 10."],[.6,"That makes only 1 cm³. Multiply 6 ÷ 10 by the total, 2 cm³."]],why:()=>"6 ÷ 10 × 2 = 1.2 cm³ of standard, plus 0.8 cm³ of water."},
-   {q:"Fresh question: volume of the standard needed for 2 cm³ of 8 mmol dm⁻³?",ans:()=>1.6,errs:()=>[[.4,"That is the volume of water."],[1.25,"That is 10 ÷ 8. Use 8 ÷ 10."]],why:()=>"8 ÷ 10 × 2 = 1.6 cm³ of standard, plus 0.4 cm³ of water."}],
-  help:"Volume of standard = (concentration wanted ÷ 10) × 2 cm³. The rest is water."},
+  worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = ⟦4|10⟧ × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",
+  v:[{q:"Volume of the 10 mmol dm⁻³ standard needed for 2 cm³ of 6 mmol dm⁻³?",ans:()=>1.2,errs:()=>[[.8,"That is the volume of water. The standard is ⟦6|10⟧ of the total."],[1.67,"That is ⟦10|6⟧. The fraction of standard needed is ⟦6|10⟧."],[.6,"That makes only 1 cm³. Multiply ⟦6|10⟧ by the total, 2 cm³."]],why:()=>"⟦6|10⟧ × 2 = 1.2 cm³ of standard, plus 0.8 cm³ of water."},
+   {q:"Fresh question: volume of the standard needed for 2 cm³ of 8 mmol dm⁻³?",ans:()=>1.6,errs:()=>[[.4,"That is the volume of water."],[1.25,"That is ⟦10|8⟧. Use ⟦8|10⟧."]],why:()=>"⟦8|10⟧ × 2 = 1.6 cm³ of standard, plus 0.4 cm³ of water."}],
+  help:"Volume of standard = ⟦concentration wanted|10⟧ × 2 cm³. The rest is water."},
  {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain how absorbance changes with glucose concentration",
   q:"Run the method. Predict how absorbance changes from the 0 to the 10 mmol dm⁻³ standard.",
   out:[K("It rises quickly, then levels off"),O("It rises steadily in a straight line","Compare the rise from 0 to 2 with the rise from 8 to 10."),O("It falls steadily as glucose rises","More glucose makes more precipitate. Does that let more light through, or less?")],
@@ -1248,7 +1249,7 @@ const SECTIONS=[
   fb:{none:"Choose a line under the graph first.",straight:"A straight line misses the pattern: your points curve, so the line runs above some points and below others.",dots:"Joining the points copies every small error in the readings. A line of best fit shows the trend."},
   why:"Your points curve, so a smooth curve of best fit shows the trend without following every small error."},
  {id:"c6",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Read Sam's sample",skill:"Read a concentration from a calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.3,
-  worked:"<p><b>Published AQA readings:</b> 0.89 lies between 0.76 at 2 and 1.00 at 4 mmol dm⁻³. Straight-line interpolation gives 2 + (0.89 − 0.76) ÷ (1.00 − 0.76) × 2 ≈ 3.1 mmol dm⁻³. A smooth fitted curve may give a slightly different estimate.</p>",
+  worked:"<p><b>Published AQA readings:</b> 0.89 lies between 0.76 at 2 and 1.00 at 4 mmol dm⁻³. Straight-line interpolation gives 2 + ⟦0.89 − 0.76|1.00 − 0.76⟧ × 2 ≈ 3.1 mmol dm⁻³. A smooth fitted curve may give a slightly different estimate.</p>",
   q:r=>`Read Sam's glucose concentration from the curve of best fit (the sample’s absorbance: ${f2(uA(r,"Sam"))}). Give 1 decimal place.`,
   ans:r=>rdC(r,"Sam"),errs:r=>[[rdC(r,"Sam","straight","A",true),"That is from a straight line. Use the curve of best fit."],[rdC(r,"Liv"),"That is Liv's sample."],[rdC(r,"Sam","dots"),"That is from joined points. Use the curve."]],
   help:"Find Sam's absorbance on the y-axis, go across to the curve, then down.",why:r=>`Sam's sample reads ${f1(rdC(r,"Sam"))} mmol dm⁻³ (it was made at 5.0).`},
@@ -1287,7 +1288,7 @@ const SECTIONS=[
 {id:"dil",area:"explore",name:"Proportional or serial dilutions",card:"Make standards two ways, and see how a single mistake spreads.",start:N({dil:"serial"}),model:"lab",help:true,intro:"Proportional: each standard made directly from the stock. Serial: each made from the one before.",tasks:[
  {id:"s1",type:"num",title:"A serial dilution",skill:"Calculate concentrations in a serial dilution",unit:"mmol dm⁻³",tol:.006,
   worked:"<p>1 in 2 serial dilution: equal volumes of the previous solution and water, so each step halves the concentration: 10 → 5 → 2.5 …</p>",
-  v:[{q:"Starting from 10 mmol dm⁻³, what is the concentration after 3 steps of a 1 in 2 serial dilution?",ans:()=>1.25,errs:()=>[[2.5,"That is after 2 steps."],[.625,"That is after 4 steps."],[3.33,"Each step halves the concentration; it is not 10 ÷ 3."]],why:()=>"10 → 5 → 2.5 → 1.25 mmol dm⁻³."},
+  v:[{q:"Starting from 10 mmol dm⁻³, what is the concentration after 3 steps of a 1 in 2 serial dilution?",ans:()=>1.25,errs:()=>[[2.5,"That is after 2 steps."],[.625,"That is after 4 steps."],[3.33,"Each step halves the concentration; it is not ⟦10|3⟧."]],why:()=>"10 → 5 → 2.5 → 1.25 mmol dm⁻³."},
    {q:"Fresh question: a 1 in 10 serial dilution starts at 10 mmol dm⁻³. Concentration after 2 steps?",help:"Each 1 in 10 step divides the concentration by 10.",ans:()=>.1,errs:()=>[[1,"That is after 1 step."],[5,"Each step divides by 10."]],why:()=>"10 → 1 → 0.1 mmol dm⁻³."}],
   help:"Each 1 in 2 step halves the concentration."},
  {id:"s2",type:"run",m:"lab",need:N({dil:"serial"}),title:"Run serial standards",text:"Run the method with serial dilutions, then look at where the points sit on the graph.",
@@ -1359,7 +1360,7 @@ const SECTIONS=[
  {id:"t1",type:"mcq",panel:{pair:"trans"},title:"The same data, two ways",skill:"Interpret a calibration curve plotted as % transmission",
   v:[{q:"Why does B fall while A rises?",opts:[K("More light absorbed means less light transmitted"),O("Graph B was measured using a different set of tubes","It is the same data."),O("Transmission is measured at another wavelength","Same filter, same readings."),O("Transmission measures glucose, not the light","Both describe the light reaching the detector.")],
     why:"Transmission is the light that gets through the sample; absorbance rises as transmission falls."}],
-  extra:'<p class="note"><span class="badge">Beyond the spec</span> Absorbance = log₁₀(100 ÷ % transmission).</p>'},
+  extra:'<p class="note"><span class="badge">Beyond the spec</span> Absorbance = log₁₀(⟦100|% transmission⟧).</p>'},
  {id:"t2",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",gy:"T",title:"Read from % transmission",skill:"Read a concentration from a % transmission calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.35,
   q:r=>`The graph now shows % transmission. Read Sam's concentration from the curve of best fit (the sample’s transmission: ${gT(uA(r,"Sam")).toFixed(0)}%). 1 decimal place.`,
   ans:r=>rdC(r,"Sam","curve","T"),errs:r=>[[rdC(r,"Liv","curve","T"),"That is Liv's sample."]],
@@ -1388,10 +1389,10 @@ const SECTIONS=[
   why:[K("It is beyond the top standard, where Cu²⁺ runs out"),O("Benedict's does not react at very high glucose concentrations","It reacts until the Cu²⁺ is used up."),O("The colorimeter cannot read brick-red tubes","It reads them; the problem is the curve.")],
   res:r=>`X read ${f2(uA(r,"X"))}; the 10 standard read ${f2(sA(r,10))}.`,
   because:"In this model the reagent capacity limits the response around 11 mmol dm⁻³, so very different concentrations can give almost the same reading. The observed standards do not support extrapolation."},
- {id:"o2",type:"num",m:"lab",need:N({urine:"x2"}),filt:r=>uA(r,"X ÷ 2")!=null,read:true,line:"curve",title:"Dilute, then multiply",skill:"Use a dilution factor to find a concentration beyond the standards",missing:"You need a run with patient X diluted 1 in 2.",unit:"mmol dm⁻³",tol:.7,
-  q:r=>`X was diluted 1 in 2 (equal volumes of urine and water). Read "X ÷ 2" from the curve (absorbance ${f2(uA(r,"X ÷ 2"))}), then calculate X's concentration. 1 decimal place.`,
-  ans:r=>{const v=rdC(r,"X ÷ 2");return v==null?null:2*v;},errs:r=>[[rdC(r,"X ÷ 2"),"That is the diluted sample. Multiply by the dilution factor, 2."]],
-  help:"Check the diluted sample lies within the standards, read it from the curve, then multiply by 2.",why:r=>`The diluted sample reads ${f1(rdC(r,"X ÷ 2"))}, inside the 0 to 10 standards, so X contains about ${f1(2*rdC(r,"X ÷ 2"))} mmol dm⁻³.`},
+ {id:"o2",type:"num",m:"lab",need:N({urine:"x2"}),filt:r=>uA(r,"X (1 in 2)")!=null,read:true,line:"curve",title:"Dilute, then multiply",skill:"Use a dilution factor to find a concentration beyond the standards",missing:"You need a run with patient X diluted 1 in 2.",unit:"mmol dm⁻³",tol:.7,
+  q:r=>`X was diluted 1 in 2 (equal volumes of urine and water). Read "X (1 in 2)" from the curve (absorbance ${f2(uA(r,"X (1 in 2)"))}), then calculate X's concentration. 1 decimal place.`,
+  ans:r=>{const v=rdC(r,"X (1 in 2)");return v==null?null:2*v;},errs:r=>[[rdC(r,"X (1 in 2)"),"That is the diluted sample. Multiply by the dilution factor, 2."]],
+  help:"Check the diluted sample lies within the standards, read it from the curve, then multiply by 2.",why:r=>`The diluted sample reads ${f1(rdC(r,"X (1 in 2)"))}, inside the 0 to 10 standards, so X contains about ${f1(2*rdC(r,"X (1 in 2)"))} mmol dm⁻³.`},
  {id:"o3",type:"mcq",title:"How much to dilute",skill:"Choose a sensible dilution factor",
   v:[{q:"Why would a 1 in 100 dilution of X be a poor choice?",opts:[K("Any small reading error would be multiplied by 100"),O("Diluting X changes how much glucose it contains","The dilution factor corrects for that."),O("Benedict's cannot react with dilute glucose","It reacts at low concentrations too."),O("A 1 in 100 dilution cannot be made accurately","It can, for example by serial dilution.")],
     why:"X would read close to zero, and multiplying by 100 magnifies any error. Choose a dilution that should put the sample within the standards, then check that it actually does."}]}]},
@@ -1411,11 +1412,11 @@ const SECTIONS=[
     why:"Diluting brings Z into the range of the standards; the dilution factor converts the reading back."}]},
  {id:"h5",type:"mcq",title:"Which dilution?",skill:"Choose a dilution factor when the concentration is unknown",
   v:[{q:"You do not know how far above 10 mmol dm⁻³ Z is. Which dilution is the best first choice?",opts:[K("1 in 4: covers samples up to about 40"),O("1 in 2: covers samples up to about 20","It works only if Z is below 20, and it lands on the flattest part of the curve."),O("1 in 100: covers anything at all","Z would read close to zero, and errors are multiplied by 100."),O("No dilution: read Z twice instead","Repeats do not bring Z within the standards.")],
-    why:"A 1 in 4 dilution is a sensible first attempt: it would bring anything from 10 to 40 mmol dm⁻³ into 2.5 to 10. It is only a first attempt: after the run, check that Z ÷ 4 really falls within the standards, and dilute further if it does not. Your next run uses it."}]},
- {id:"h6",type:"num",m:"lab",need:N({urine:"yz4"}),filt:r=>uA(r,"Z ÷ 4")!=null,read:true,line:"curve",title:"Calculate Z",skill:"Use a dilution factor to find a concentration",missing:"Run the method with Z diluted 1 in 4.",unit:"mmol dm⁻³",tol:1.2,
-  q:r=>`Read "Z ÷ 4" from the curve (absorbance ${f2(uA(r,"Z ÷ 4"))}), then calculate Z's concentration. 1 decimal place.`,
-  ans:r=>{const v=rdC(r,"Z ÷ 4");return v==null?null:4*v;},errs:r=>{const v=rdC(r,"Z ÷ 4");return v==null?[]:[[v,"That is the diluted sample. Multiply by 4."],[2*v,"The dilution was 1 in 4, so multiply by 4, not 2."]];},
-  why:r=>`Z ÷ 4 reads ${f1(rdC(r,"Z ÷ 4"))}: inside the 0 to 10 standards, so the dilution worked. Z contains about ${f1(4*rdC(r,"Z ÷ 4"))} mmol dm⁻³.`},
+    why:"A 1 in 4 dilution is a sensible first attempt: it would bring anything from 10 to 40 mmol dm⁻³ into 2.5 to 10. It is only a first attempt: after the run, check that Z (1 in 4) really falls within the standards, and dilute further if it does not. Your next run uses it."}]},
+ {id:"h6",type:"num",m:"lab",need:N({urine:"yz4"}),filt:r=>uA(r,"Z (1 in 4)")!=null,read:true,line:"curve",title:"Calculate Z",skill:"Use a dilution factor to find a concentration",missing:"Run the method with Z diluted 1 in 4.",unit:"mmol dm⁻³",tol:1.2,
+  q:r=>`Read "Z (1 in 4)" from the curve (absorbance ${f2(uA(r,"Z (1 in 4)"))}), then calculate Z's concentration. 1 decimal place.`,
+  ans:r=>{const v=rdC(r,"Z (1 in 4)");return v==null?null:4*v;},errs:r=>{const v=rdC(r,"Z (1 in 4)");return v==null?[]:[[v,"That is the diluted sample. Multiply by 4."],[2*v,"The dilution was 1 in 4, so multiply by 4, not 2."]];},
+  why:r=>`Z (1 in 4) reads ${f1(rdC(r,"Z (1 in 4)"))}: inside the 0 to 10 standards, so the dilution worked. Z contains about ${f1(4*rdC(r,"Z (1 in 4)"))} mmol dm⁻³.`},
  {id:"h7",type:"write",title:"Justify your plan",skill:"Justify the choice of standards and dilution",
   q:"Explain your choice of standards for Y, and your plan for Z.",
   crit:[{t:"Y: standards closely spaced around Y, so the curve is well defined where it is read"},{t:"Z: above the top standard, so it cannot be read or extrapolated"},{t:"Standards above 10 cannot be made from the stock, and this model assumes limited Cu²⁺ above about 11 mmol dm⁻³"},{t:"Dilute Z by a known factor into the range of the standards, then multiply by that factor"}],

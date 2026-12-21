@@ -496,7 +496,7 @@ export const curriculum = {
     lesson("light-and-sound", "Light and Sound", "Why can you see lightning before you hear thunder?",
       { type: "flow", caption: "Two signals from the same lightning strike", panels: ["Lightning strike", "Light reaches you", "Thunder reaches you later"] },
       "Both signals start at the strike. Press “Flash reaches you”, then “Thunder reaches you”.",
-      ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
+      ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air. In the video, each firework gives out light and sound. Press the speaker button on the video to hear the bangs; this firework is close, so the delay between flash and bang is very short.",
        "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth.",
     "Light changes direction when it passes at an angle from one transparent material into another, such as from air into water. This bending of light is called [refraction].",
     "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way.",
@@ -1055,7 +1055,7 @@ export const extraChecks = {
   "journey-speed": [
     "A runner covers 120 m in 20 s. What is their average speed?",
     "6 m/s",
-    "Distance ÷ time = ⟦120|20⟧.",
+    "Speed = ⟦distance|time⟧ = ⟦120|20⟧.",
     [
       [
         "0.17 m/s",

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 
@@ -20,7 +21,7 @@ try {
   const feedback = result.locator('[data-learning-feedback="correct"]');
   const deckSize = Number(await page.getByRole("progressbar").getAttribute("aria-valuemax"));
   const enterExpectedAnswer = async () => {
-    await input.fill(await page.locator(".kr-answer").textContent());
+    await input.fill(await gcseCardTestAnswer(page));
     await reveal.click();
   };
 

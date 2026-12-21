@@ -1,0 +1,693 @@
+{
+  "specification": "https://filestore.aqa.org.uk/resources/science/specifications/AQA-8464-SP-2016.PDF",
+  "checkedAt": "2026-12-21T13:45:34.356119+00:00",
+  "reviewScope": "Owner-requested external links; metadata, creator and title/objective matching, not a full viewing, caption or playback review. Local teaching and questions retained.",
+  "excludedUnavailable": [
+    {
+      "id": "OY0lXHPo_nM",
+      "reason": "YouTube embed returned Video unavailable despite HTTP 200."
+    },
+    {
+      "id": "lvqu6JAbaKc",
+      "reason": "YouTube embed returned Video unavailable despite HTTP 200."
+    },
+    {
+      "id": "loeRLKNeUsc",
+      "reason": "YouTube embed returned Video unavailable despite HTTP 200."
+    }
+  ],
+  "practicals": [
+    {
+      "number": 1,
+      "title": "Microscopy",
+      "route": "/gcse/#practical-1",
+      "specification": "AQA 8464 §10.2.1",
+      "videos": [
+        {
+          "id": "SX6mow1AExI",
+          "name": "Using a microscope",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Microscopy - How to use a microscope - GCSE Science Required Practical",
+          "durationSeconds": 773,
+          "linkCheck": {
+            "id": "SX6mow1AExI",
+            "embed": "https://www.youtube-nocookie.com/embed/SX6mow1AExI",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.739210+00:00",
+            "title": "Microscopy - How to use a microscope - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=SX6mow1AExI"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 2,
+      "title": "Osmosis",
+      "route": "/gcse/#practical-2",
+      "specification": "AQA 8464 §10.2.2",
+      "videos": [
+        {
+          "id": "oieXYuQm_xE",
+          "name": "Osmosis in plant tissue",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Osmosis - GCSE Science Required Practical",
+          "durationSeconds": 734,
+          "linkCheck": {
+            "id": "oieXYuQm_xE",
+            "embed": "https://www.youtube-nocookie.com/embed/oieXYuQm_xE",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:21.778623+00:00",
+            "title": "Osmosis - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=oieXYuQm_xE"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 3,
+      "title": "Food tests",
+      "route": "/gcse/#practical-3",
+      "specification": "AQA 8464 §10.2.3",
+      "videos": [
+        {
+          "id": "akMLGbNA0gE",
+          "name": "Food tests",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Food Tests - GCSE Science Required Practical",
+          "durationSeconds": 782,
+          "linkCheck": {
+            "id": "akMLGbNA0gE",
+            "embed": "https://www.youtube-nocookie.com/embed/akMLGbNA0gE",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.136722+00:00",
+            "title": "Food Tests - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=akMLGbNA0gE"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 4,
+      "title": "Amylase and pH",
+      "route": "/gcse/#practical-4",
+      "specification": "AQA 8464 §10.2.4",
+      "videos": [
+        {
+          "id": "8Yqbu56ImXk",
+          "name": "Amylase and pH",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Enzymes - GCSE Science Required Practical",
+          "durationSeconds": 331,
+          "linkCheck": {
+            "id": "8Yqbu56ImXk",
+            "embed": "https://www.youtube-nocookie.com/embed/8Yqbu56ImXk",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.745433+00:00",
+            "title": "Enzymes - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=8Yqbu56ImXk"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 5,
+      "title": "Photosynthesis",
+      "route": "/gcse/#practical-5",
+      "specification": "AQA 8464 §10.2.5",
+      "videos": [
+        {
+          "id": "id0aO_OdFwA",
+          "name": "Measuring photosynthesis",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Rates Of Photosynthesis - GCSE Science Required Practical",
+          "durationSeconds": 414,
+          "linkCheck": {
+            "id": "id0aO_OdFwA",
+            "embed": "https://www.youtube-nocookie.com/embed/id0aO_OdFwA",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:21.758410+00:00",
+            "title": "Rates Of Photosynthesis - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=id0aO_OdFwA"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 6,
+      "title": "Reaction time",
+      "route": "/gcse/#practical-6",
+      "specification": "AQA 8464 §10.2.6",
+      "videos": [
+        {
+          "id": "Ws5qVXYHRnQ",
+          "name": "Ruler-drop reaction time",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Reaction Time - GCSE Science Required Practical",
+          "durationSeconds": 172,
+          "linkCheck": {
+            "id": "Ws5qVXYHRnQ",
+            "embed": "https://www.youtube-nocookie.com/embed/Ws5qVXYHRnQ",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:24.108744+00:00",
+            "title": "Reaction Time - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=Ws5qVXYHRnQ"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 7,
+      "title": "Field sampling",
+      "route": "/gcse/#practical-7",
+      "specification": "AQA 8464 §10.2.7",
+      "videos": [
+        {
+          "id": "RhMOCxXcDrQ",
+          "name": "Sampling with quadrats",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Sampling with Quadrats - GCSE Biology Required Practical",
+          "durationSeconds": 268,
+          "linkCheck": {
+            "id": "RhMOCxXcDrQ",
+            "embed": "https://www.youtube-nocookie.com/embed/RhMOCxXcDrQ",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.412578+00:00",
+            "title": "Sampling with Quadrats - GCSE Biology Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=RhMOCxXcDrQ"
+        }
+      ],
+      "selectionNote": "Quadrat sampling only is claimed for this clip; transect reasoning remains in the maintained local lesson."
+    },
+    {
+      "number": 8,
+      "title": "Making salts",
+      "route": "/gcse/#practical-8",
+      "specification": "AQA 8464 §10.2.8",
+      "videos": [
+        {
+          "id": "qIOMlwBoe_4",
+          "name": "Making salts",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Making Salts - GCSE Science Required Practical",
+          "durationSeconds": 336,
+          "linkCheck": {
+            "id": "qIOMlwBoe_4",
+            "embed": "https://www.youtube-nocookie.com/embed/qIOMlwBoe_4",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:21.721152+00:00",
+            "title": "Making Salts - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=qIOMlwBoe_4"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 9,
+      "title": "Electrolysis",
+      "route": "/gcse/#practical-9",
+      "specification": "AQA 8464 §10.2.9",
+      "videos": [
+        {
+          "id": "tCHE_7QeRUc",
+          "name": "Electrolysis practical",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Electrolysis - GCSE Science Required Practical",
+          "durationSeconds": 404,
+          "linkCheck": {
+            "id": "tCHE_7QeRUc",
+            "embed": "https://www.youtube-nocookie.com/embed/tCHE_7QeRUc",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:23.745471+00:00",
+            "title": "Electrolysis - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=tCHE_7QeRUc"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 10,
+      "title": "Temperature changes",
+      "route": "/gcse/#practical-10",
+      "specification": "AQA 8464 §10.2.10",
+      "videos": [
+        {
+          "id": "tKxcQYZ2YH8",
+          "name": "Temperature changes",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Temperature Changes - GCSE Science Required Practical",
+          "durationSeconds": 304,
+          "linkCheck": {
+            "id": "tKxcQYZ2YH8",
+            "embed": "https://www.youtube-nocookie.com/embed/tKxcQYZ2YH8",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:23.160892+00:00",
+            "title": "Temperature Changes - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=tKxcQYZ2YH8"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 11,
+      "title": "Rates of reaction",
+      "route": "/gcse/#practical-11",
+      "specification": "AQA 8464 §10.2.11",
+      "videos": [
+        {
+          "id": "Gl6LVl7oAlU",
+          "name": "Disappearing-cross method",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Rates Of Reaction - GCSE Science Required Practical",
+          "durationSeconds": 422,
+          "linkCheck": {
+            "id": "Gl6LVl7oAlU",
+            "embed": "https://www.youtube-nocookie.com/embed/Gl6LVl7oAlU",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.376990+00:00",
+            "title": "Rates Of Reaction - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=Gl6LVl7oAlU"
+        },
+        {
+          "id": "ssa3wh3RNt0",
+          "name": "Collecting-gas method",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Rates Of Reaction 2 (Collecting Gas) - GCSE Science Required Practical",
+          "durationSeconds": 303,
+          "linkCheck": {
+            "id": "ssa3wh3RNt0",
+            "embed": "https://www.youtube-nocookie.com/embed/ssa3wh3RNt0",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:23.650645+00:00",
+            "title": "Rates Of Reaction 2 (Collecting Gas) - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=ssa3wh3RNt0"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 12,
+      "title": "Chromatography",
+      "route": "/gcse/#practical-12",
+      "specification": "AQA 8464 §10.2.12",
+      "videos": [
+        {
+          "id": "pnTGNAfu6GE",
+          "name": "Paper chromatography",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Chromatography - GCSE Science Required Practical",
+          "durationSeconds": 617,
+          "linkCheck": {
+            "id": "pnTGNAfu6GE",
+            "embed": "https://www.youtube-nocookie.com/embed/pnTGNAfu6GE",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:22.703038+00:00",
+            "title": "Chromatography - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=pnTGNAfu6GE"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 13,
+      "title": "Water purification",
+      "route": "/gcse/#practical-13",
+      "specification": "AQA 8464 §10.2.13",
+      "videos": [
+        {
+          "id": "_UGHsbTEBvA",
+          "name": "Water purification and testing",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Water Purification & Testing - GCSE Science Required Practical (Triple)",
+          "durationSeconds": 406,
+          "linkCheck": {
+            "id": "_UGHsbTEBvA",
+            "embed": "https://www.youtube-nocookie.com/embed/_UGHsbTEBvA",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:24.537044+00:00",
+            "title": "Water Purification & Testing - GCSE Science Required Practical (Triple)",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=_UGHsbTEBvA"
+        }
+      ],
+      "selectionNote": "The publisher labels this Triple, but water analysis and purification are also Trilogy RP13 (§10.2.13); retain the local Trilogy scope."
+    },
+    {
+      "number": 14,
+      "title": "Specific heat capacity",
+      "route": "/gcse/#practical-14",
+      "specification": "AQA 8464 §10.2.14",
+      "videos": [
+        {
+          "id": "CpEdfQUAxZ4",
+          "name": "Specific heat capacity practical",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "SHC - Science GCSE Physics Required Practical - Specific Heat Capacity",
+          "durationSeconds": 417,
+          "linkCheck": {
+            "id": "CpEdfQUAxZ4",
+            "embed": "https://www.youtube-nocookie.com/embed/CpEdfQUAxZ4",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.353631+00:00",
+            "title": "SHC - Science GCSE Physics Required Practical - Specific Heat Capacity",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=CpEdfQUAxZ4"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 15,
+      "title": "Resistance of a wire",
+      "route": "/gcse/#practical-15",
+      "specification": "AQA 8464 §10.2.15",
+      "videos": [
+        {
+          "id": "m_3JrA-sDEg",
+          "name": "Resistance of a wire",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Resistance of a Wire - GCSE Science Required Practical",
+          "durationSeconds": 435,
+          "linkCheck": {
+            "id": "m_3JrA-sDEg",
+            "embed": "https://www.youtube-nocookie.com/embed/m_3JrA-sDEg",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:23.783144+00:00",
+            "title": "Resistance of a Wire - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=m_3JrA-sDEg"
+        },
+        {
+          "id": "51mSWRfAsAw",
+          "name": "Resistors in series and parallel",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Resistors in Series & Parallel - GCSE Science Required Practical",
+          "durationSeconds": 367,
+          "linkCheck": {
+            "id": "51mSWRfAsAw",
+            "embed": "https://www.youtube-nocookie.com/embed/51mSWRfAsAw",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:24.712347+00:00",
+            "title": "Resistors in Series & Parallel - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=51mSWRfAsAw"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 16,
+      "title": "I–V characteristics",
+      "route": "/gcse/#practical-16",
+      "specification": "AQA 8464 §10.2.16",
+      "videos": [
+        {
+          "id": "bp4T1Vqma3M",
+          "name": "Testing components",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "TESTING COMPONENTS - IV CHARACTERISTICS - Science GCSE Physics Required Practical",
+          "durationSeconds": 624,
+          "linkCheck": {
+            "id": "bp4T1Vqma3M",
+            "embed": "https://www.youtube-nocookie.com/embed/bp4T1Vqma3M",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.339253+00:00",
+            "title": "TESTING COMPONENTS - IV CHARACTERISTICS - Science GCSE Physics Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=bp4T1Vqma3M"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 17,
+      "title": "Density",
+      "route": "/gcse/#practical-17",
+      "specification": "AQA 8464 §10.2.17",
+      "videos": [
+        {
+          "id": "q4qhPs2U5S4",
+          "name": "Measuring density",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "DENSITY - Science GCSE Physics Required Practical",
+          "durationSeconds": 593,
+          "linkCheck": {
+            "id": "q4qhPs2U5S4",
+            "embed": "https://www.youtube-nocookie.com/embed/q4qhPs2U5S4",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.361479+00:00",
+            "title": "DENSITY - Science GCSE Physics Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=q4qhPs2U5S4"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 18,
+      "title": "Force and extension",
+      "route": "/gcse/#practical-18",
+      "specification": "AQA 8464 §10.2.18",
+      "videos": [
+        {
+          "id": "QQCJeAqBumE",
+          "name": "Force and extension practical",
+          "creator": "Malmesbury Education",
+          "source": "https://www.youtube.com/playlist?list=PLAd0MSIZBSsF3vV_uxzbcNHuDrQ6Hc-Ul",
+          "title": "Hooke's Law - GCSE Science Required Practical",
+          "durationSeconds": 919,
+          "linkCheck": {
+            "id": "QQCJeAqBumE",
+            "embed": "https://www.youtube-nocookie.com/embed/QQCJeAqBumE",
+            "http": 200,
+            "checked_at": "2026-12-21T13:42:23.303686+00:00",
+            "title": "Hooke's Law - GCSE Science Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=QQCJeAqBumE"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 19,
+      "title": "Acceleration",
+      "route": "/gcse/#practical-19",
+      "specification": "AQA 8464 §10.2.19",
+      "videos": [
+        {
+          "id": "i33CDBpZG9U",
+          "name": "Force, mass and acceleration",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "F=ma - Science GCSE Physics Required Practical - Newton's 2nd Law",
+          "durationSeconds": 442,
+          "linkCheck": {
+            "id": "i33CDBpZG9U",
+            "embed": "https://www.youtube-nocookie.com/embed/i33CDBpZG9U",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.708806+00:00",
+            "title": "F=ma - Science GCSE Physics Required Practical - Newton's 2nd Law",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=i33CDBpZG9U"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 20,
+      "title": "Measuring waves",
+      "route": "/gcse/#practical-20",
+      "specification": "AQA 8464 §10.2.20",
+      "videos": [
+        {
+          "id": "yFMOySAa7EM",
+          "name": "Measuring waves",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "WAVES - Science GCSE Physics Required Practical",
+          "durationSeconds": 775,
+          "linkCheck": {
+            "id": "yFMOySAa7EM",
+            "embed": "https://www.youtube-nocookie.com/embed/yFMOySAa7EM",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.731085+00:00",
+            "title": "WAVES - Science GCSE Physics Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=yFMOySAa7EM"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    },
+    {
+      "number": 21,
+      "title": "Radiation and absorption",
+      "route": "/gcse/#practical-21",
+      "specification": "AQA 8464 §10.2.21",
+      "videos": [
+        {
+          "id": "pLXkvhTZIR4",
+          "name": "Infrared radiation practical",
+          "creator": "Science Shorts",
+          "source": "https://www.youtube.com/channel/UCkNRdK0q5KZssogiS--R4pQ",
+          "title": "INFRA-RED RADIATION - Science GCSE Physics Required Practical",
+          "durationSeconds": 227,
+          "linkCheck": {
+            "id": "pLXkvhTZIR4",
+            "embed": "https://www.youtube-nocookie.com/embed/pLXkvhTZIR4",
+            "http": 200,
+            "checked_at": "2026-12-21T13:43:11.739689+00:00",
+            "title": "INFRA-RED RADIATION - Science GCSE Physics Required Practical",
+            "errors": [],
+            "metadata_available": true
+          },
+          "views": null,
+          "likes": null,
+          "receptionNote": "Counts unavailable in the accessible YouTube embed metadata; no popularity ranking claimed.",
+          "url": "https://www.youtube.com/watch?v=pLXkvhTZIR4"
+        }
+      ],
+      "selectionNote": "Specific GCSE practical title and publisher metadata match; selected for method support, not full syllabus coverage."
+    }
+  ]
+}
