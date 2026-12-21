@@ -308,7 +308,12 @@ export async function checkAssessmentJourneys(browser,base) {
       assert(await resumedDraft.evaluate(el=>el.readOnly));
       await page.getByRole("button",{name:"Finish as reviewed"}).press("Enter");
       const matchedId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
-      await resumedDraft.fill(await page.locator(".kr-answer").textContent());
+      // Fraction formatting removes the division glyph from DOM textContent.
+      // Type the accepted source answer, rather than copying the rendered fraction's two spans.
+      const typedAnswer=course==="gcse"
+        ? await page.evaluate(id=>{const [topic,n]=id.split("-");return window.KeystoneGcseDecks[topic][Number(n)-1][1];},matchedId)
+        : await page.locator(".kr-answer").textContent();
+      await resumedDraft.fill(typedAnswer);
       await resumedDraft.press("Enter");
       await page.getByRole("button",{name:"Record typed match"}).press("Enter").catch(async error=>{
         const state=await page.evaluate(()=>({input:document.querySelector("#kr-input")?.value,answer:document.querySelector(".kr-answer")?.textContent,comparison:document.querySelector("#kr-comparison")?.textContent,button:document.querySelector("#kr-good")?.textContent,hash:location.hash}));
