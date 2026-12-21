@@ -21,7 +21,7 @@ load("gcse/cards-biology.js");
 load("gcse/cards-chemistry.js");
 load("gcse/cards-physics.js");
 load("gcse/flashcards-app.js");
-load("alevel/spaced-review-app.js");
+load("assets/flashcard-runner.js");
 const decks=box.window.KeystoneGcseDecks;
 const topics=["b1","b2","b3","b4","b5","b6","b7","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","p1","p2","p3","p4","p5","p6","p7"];
 assert.deepEqual(Object.keys(decks).sort(),topics.slice().sort(),"All 24 Trilogy topics must have cards");
@@ -81,22 +81,34 @@ const GCSE=box.window.KeystoneGcseFlash.create({
 });
 assert.equal(GCSE.count(),count);
 GCSE.route("flashcards");
-assert(last.includes("Review for today")&&last.includes("paperflash-b1"));
+assert(last.includes("Flashcard review")&&last.includes("paperflash-b1")&&last.includes("More ways to practise"),"GCSE review home uses the shared layout");
+assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*Flip it[\s\S]*<\/details>/.test(last)&&last.includes('data-krmode="type" aria-pressed="true"'),"GCSE: modes sit under the disclosure and Type it is the default");
+assert(!last.includes("Type my answers")&&!last.includes("Review for today"),"GCSE: the old checkbox and heading are gone");
+const gNext=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;};
+const gAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1].replaceAll("&amp;","&").replaceAll("&lt;","<");
+const gFlipStep=()=>{el("kr-reveal").click();el("kr-good").click();};
+const gStep=()=>{if(last.includes('id="kr-reveal"'))return gFlipStep();el("kr-input").value=gAnswer();el("kr-form").onsubmit({preventDefault(){}});el("kr-next").click();gNext();};
 GCSE.route("cards-b1","#topic-b1");
-assert(GCSE.isActive()&&last.includes("Reveal answer"));
 assert.equal(box.history.state.deckReturn,"#topic-b1");
-el("kr-reveal").click();
-assert.equal(el("kr-result").hidden,false);
-el("kr-good").click();
+// Long definitions cannot be typed word for word, so those cards use Flip it; short answers use Type it.
+for(let i=0;i<40&&GCSE.isActive()&&!last.includes("Type your answer");i++)gFlipStep();
+assert(GCSE.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes('id="kr-reveal"'),"GCSE: a short-answer card uses Type it by default");
+el("kr-input").value="definitely not an answer";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-result").hidden,false,"GCSE: a wrong typed answer shows the expected answer");
+assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was right too");
+el("kr-next").click();gNext();
+gStep();
 assert(box.window.KeystoneReview.open("gcse-trilogy-8464").stats(Array.from({length:11},(_,i)=>"b1-"+String(i+1).padStart(3,"0"))).seen>=1);
 // Reverse definitions were removed: the review home must not offer them.
 GCSE.route("flashcards");assert(!last.includes("reverse")&&!last.includes("Reverse"),"GCSE review must not offer reverse definitions");
 GCSE.route("cards-b1");
-assert(last.includes("Flashcard review")&&GCSE.isActive());
-for(let i=0;i<decks.b1.length && GCSE.isActive();i++){
- el("kr-reveal").click();el("kr-good").click();
-}
-assert(last.includes("Review complete")&&last.includes('href="#topic-b1">Choose another set'));
+for(let i=0;i<300&&GCSE.isActive();i++)gStep();
+assert(last.includes("Review complete")&&last.includes('href="#topic-b1" class="btn">Back to review')||last.includes('href="#topic-b1" class="btn primary">Back to review'),"GCSE: end screen returns to the deck's origin");
+// Flip it still works in GCSE.
+box.localStorage.setItem("narajos-gcse-review-mode-v1","flip");
+GCSE.route("cards-b2");assert(GCSE.isActive()&&last.includes("Reveal answer"),"GCSE: Flip it shows Reveal answer");
+el("kr-reveal").click();assert.equal(el("kr-result").hidden,false);el("kr-good").click();
+box.localStorage.removeItem("narajos-gcse-review-mode-v1");data.delete("narajos-gcse-fc-active-v1");
 // A-level: previously existing deck references contribute to the same engine.
 const a1=[["Definition of mitochondrion","mitochondrion",[],1],["Definition of allele","allele",[],1]];
 const A=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn:()=>{guards++;}});
