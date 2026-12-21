@@ -362,6 +362,12 @@ const focusedLessons={
  "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
  "f171/3.2.1.cancer":{area:"a3",title:"Why is cancer a topic in clinical immunology?",practice:"a3",lines:["Link a weaker immune response to cancer and say how clinical immunology tests help."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/3.3.1.tests":{area:"a3",section:"3.3.1",title:"What do Fehling's, Benedict's, Sudan III and emulsion tests show?",practice:"a3",lines:["Choose a chemical test for a sugar, lipid or protein and say how far the result can be trusted."]},
+ "f173/3.4.blots":{area:"a3",section:"3.4",title:"Southern, Northern and Western blots: which molecule?",practice:"a3",lines:["Match each blot to DNA, RNA or protein and say where PCR fits."]},
+ "f173/3.5.1.titration":{area:"a3",section:"3.5.1",title:"How does a titration find a concentration?",practice:"a3",lines:["Calculate a concentration from titration volumes and choose an indicator or instrument."]},
+ "f174/3.2.1.aminogroups":{area:"a3",section:"3.2.1",title:"What does the liver do with the amino groups of amino acids?",practice:"a3",lines:["Distinguish transamination from deamination and explain why urea is made."]},
+ "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
+ "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
