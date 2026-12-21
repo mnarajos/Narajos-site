@@ -53,11 +53,11 @@ function osmosis(forQuestion = false) {
     ${water.map(([x,y]) => circle(x,y,4,"white",blue)).join("")}
     ${solute.map(([x,y]) => `<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="1" fill="${violet}"/>`).join("")}
     ${forQuestion ? "" : arrow(99,81,185,81,blue,3.5)+arrow(203,120,125,120,blue,1.4)}
-    ${text(77,23,"A · more dilute")}${text(237,23,"B · more concentrated",ink,14)}
-    ${text(160,207,"Partially permeable membrane",blue)}
-    ${circle(42,229,4,"white",blue)}${text(53,234,"Water",ink,15,"start")}
+    ${text(77,23,"A · more dilute",ink,17)}${text(237,23,"B · more concentrated",ink,17)}
+    ${text(160,207,"Partially permeable membrane",blue,17)}
+    ${circle(42,229,4,"white",blue)}${text(53,234,"Water",ink,17,"start")}
     <rect x="157" y="224" width="10" height="10" fill="${violet}"/>
-    ${text(173,234,"Dissolved particles",ink,14,"start")}`;
+    ${text(173,234,"Dissolved particles",ink,17,"start")}`;
   const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute, with more water particles and fewer dissolved particles. Side B is more concentrated, with fewer water particles and more dissolved particles.";
   return forQuestion ? picture("Sides A and B", diagram(description, drawing, 320, 244))
     : picture("Net water movement A → B",
