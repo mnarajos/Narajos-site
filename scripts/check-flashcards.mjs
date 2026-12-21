@@ -11,7 +11,7 @@ const box={
  window:{},localStorage:{
   getItem(k){return data.get(k)||null;},setItem(k,v){data.set(k,v);},removeItem(k){data.delete(k);}
  },
- document:{getElementById:el},console
+ document:{getElementById:el,querySelector(){return null;}},console
 };
 const context=vm.createContext(box);
 function load(path){vm.runInContext(read(path),context,{filename:path});}
@@ -106,7 +106,29 @@ assert.equal(A.progress().weak,1);
 A.route("spaced");assert(last.includes("Flashcard review"));
 A.route("spaced");assert(!last.includes("Reverse")&&!last.includes("reverse"),"A-level review must not offer reverse definitions");assert(last.includes("More ways to practise")&&last.includes("A card becomes secure when you recall it on four separate days"),"The dashboard must explain the Secure pile before any card is secure");assert(!last.includes("Spaced flashcard review")&&last.includes("Flashcard review"),"The review home uses the shared heading");
 A.route("spaced-secure");assert(!A.isActive()&&last.includes("No secure cards are ready"),"An empty Secure check must say so");
-A.route("spaced-new");assert(A.isActive()&&last.includes("Reveal answer"));
-el("kr-reveal").click();el("kr-good").click();
+A.route("spaced");assert(last.includes("Type it")&&last.includes("I check your answer")&&last.includes("Flip it")&&last.includes("Tap to see the answer then mark yourself"),"The two answer modes must be named in the disclosure");
+assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*<\/details>/.test(last),"The mode switch must sit inside the More ways to practise disclosure");
+assert(last.includes('data-krmode="type" aria-pressed="true"'),"Type it must be the default");
+// Type it (default): the site marks the answer, there is no self-rating.
+const ACTIVE="narajos-alevel-spaced-active-v1";
+const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;};
+const shownAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1];
+A.route("spaced-new");assert(A.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes("Reveal answer")&&!last.includes("I knew it"));
+el("kr-input").value="definitely not it";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-result").hidden,false,"A wrong typed answer must show the expected answer");
+const missed=shownAnswer();el("kr-next").click();nextCard();
+el("kr-input").value="";el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,true,"An empty answer must not be checked");
+el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
 assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
+assert(missed&&box.localStorage.getItem(ACTIVE)===null,"A finished set must be cleared");
+// "I don't know" counts as not yet and shows the answer.
+data.delete(ACTIVE);nextCard();A.route("spaced-weak");assert(A.isActive()&&last.includes("I don’t know"));
+el("kr-idk").onclick();assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
+data.delete(ACTIVE);
+// Flip it: reveal then mark yourself.
+box.localStorage.setItem("narajos-alevel-review-mode-v1","flip");
+A.route("spaced-weak");assert(A.isActive()&&last.includes("Reveal answer")&&!last.includes("Type your answer"));
+for(let n=0;n<5&&A.isActive();n++){el("kr-reveal").click();el("kr-good").click();}
+assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
+data.delete("narajos-alevel-review-mode-v1");
 console.log("Flashcard checks passed:",count,"GCSE cards across",topics.length,"topics; scheduler, aliases and review controls verified.");

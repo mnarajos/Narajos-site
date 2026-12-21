@@ -87,3 +87,12 @@ body.course-alevel .kr-tiles span{color:inherit}
  body.course-alevel[data-skin-dark] .kr-celebrate{background:linear-gradient(160deg,#1f3331,#33261a)}
  body.course-alevel[data-skin-dark] .kr-toast{color:#0f1a1e;background:linear-gradient(135deg,#5ccfc4,#7fe0d6)}
 }
+/* Answer mode switch, inside "More ways to practise" only */
+.kr-mode{display:grid;gap:10px;margin:10px 0}
+.kr-mode .kr-subtle{margin:0}
+.kr-modebtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:3.2rem}
+.kr-modebtn span{font-size:.9rem;font-weight:400}
+.kr-modebtn[aria-pressed="true"]{border:2px solid var(--skin-accent,var(--acc));background:var(--skin-accent-soft,var(--card))}
+.kr-modebtn[aria-pressed="true"] strong::after{content:" ✓"}
+#kr-form{display:grid;gap:12px;justify-items:center;width:100%}
+#kr-form .kr-grade{width:100%}

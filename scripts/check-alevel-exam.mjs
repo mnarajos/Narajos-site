@@ -8,6 +8,7 @@ import { checkQuestionInterpretation } from "./check-alevel-question-interpretat
 
 export async function checkExistingRoutes(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {

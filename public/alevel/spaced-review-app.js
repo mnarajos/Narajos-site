@@ -42,6 +42,13 @@ function create(E){
   root.document.body.appendChild(box);
   root.setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},4500);
  }
+ var modeKey="narajos-alevel-review-mode-v1";
+ function getMode(){try{return localStorage.getItem(modeKey)==="flip"?"flip":"type";}catch(_){return "type";}}
+ function setMode(m){try{localStorage.setItem(modeKey,m);}catch(_){}}
+ function modeButtons(){var m=getMode();
+  return '<div class="kr-mode" role="group" aria-label="How you answer"><p class="kr-subtle">How do you want to answer? This applies to your next set.</p>'+
+   '<button type="button" class="btn kr-modebtn" data-krmode="type" aria-pressed="'+(m==="type")+'"><strong>Type it</strong><span>I check your answer</span></button>'+
+   '<button type="button" class="btn kr-modebtn" data-krmode="flip" aria-pressed="'+(m==="flip")+'"><strong>Flip it</strong><span>Tap to see the answer then mark yourself</span></button></div>';}
  function newCards(){return cards.filter(function(c){return !engine.get(c.id);});}
  function plural(n,one,many){return n+" "+(n===1?one:many);}
  function menu(){
@@ -56,11 +63,13 @@ function create(E){
   var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
    '<section class="kr-entry kr-lively"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
    (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow for your next review.</p>')+'</section>'+
-   '<details class="kr-more"><summary>More ways to practise</summary>'+
+   '<details class="kr-more"><summary>More ways to practise</summary>'+modeButtons()+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
    '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review.</p>'+
    '<p class="kr-subtle"><a href="#flashcards">Topic and timed flashcards</a> also count towards this review.</p></details>';
   E.render(h);
+  var box=document.querySelector(".kr-mode");
+  if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;setMode(b.getAttribute("data-krmode"));menu();var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
  function pick(route){
   var list=cards;
@@ -76,7 +85,7 @@ function create(E){
   if(old&&old.route===route){active=old;if(E.guardOn)E.guardOn();return show();}
   var ids=pick(route);
   if(!ids.length)return empty(route==="spaced-due"?"No reviews are due today. You can study new cards instead.":route==="spaced-secure"?"No secure cards are ready for a check yet.":route==="spaced-weak"?"You have no recorded weak cards yet.":"No cards available in this selection.");
-  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front",secureAtStart:cards.filter(function(c){return engine.secure(c.id);}).map(function(c){return c.id;})};
+  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front",mode:getMode(),secureAtStart:cards.filter(function(c){return engine.secure(c.id);}).map(function(c){return c.id;})};
   saveActive();if(E.guardOn)E.guardOn();show();
  }
  function empty(message){
@@ -86,26 +95,69 @@ function create(E){
   if(!active||!active.queue.length)return finish();
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
-  var total=active.original.length,toast=active.toast;delete active.toast;
+  var typeMode=active.mode==="type",total=active.original.length,toast=active.toast;delete active.toast;
   var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
     '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
-    '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
-    '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
-    '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
-    (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
-    '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
-    '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>';
+    (typeMode?
+     '<form id="kr-form" novalidate><label for="kr-input" class="kr-subtle">Type your answer</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+     '<p class="kr-typed-feedback" id="kr-hint" aria-live="polite"></p>'+
+     '<div class="kr-grade" id="kr-checkrow"><button type="button" class="btn" id="kr-idk">I don’t know</button><button type="submit" class="btn primary" id="kr-check">Check</button></div></form>'+
+     '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
+     (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
+     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<div class="kr-grade"><button type="button" class="btn primary" id="kr-next">Next</button></div></div></section>':
+     '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
+     '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
+     '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
+     (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
+     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>');
   E.render(h,false);
-  root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,function(outcome){
+  var advance=function(outcome){
    var before=active.complete;root.KeystoneReview.recordReview(active,engine,outcome);
    var total2=active.original.length,mid=Math.ceil(total2/2);
    if(total2>=6&&!active.halfShown&&before<mid&&active.complete>=mid&&active.queue.length){active.halfShown=true;active.toast=pickOne(HALF,total2);}
    saveActive();
    if(active.queue.length)show();else finish();
-  });
+  };
+  if(!typeMode)return root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
+  bindTyped(base,answer,advance);
+ }
+ /* "Type it": the site marks the answer, so there is no self-rating. A near spelling counts as right with a spelling note. */
+ function bindTyped(base,answer,advance){
+  var input=document.getElementById("kr-input"),form=document.getElementById("kr-form"),hint=document.getElementById("kr-hint");
+  var result=document.getElementById("kr-result"),comparison=document.getElementById("kr-comparison"),row=document.getElementById("kr-checkrow"),next=document.getElementById("kr-next");
+  var id=active.queue[0],done=false;
+  function judge(typed){
+   var r=E.fmatch?E.fmatch(typed,[answer].concat(base.aliases)):(engine.matches(typed,answer,base.aliases)?"exact":"");
+   return {r:r,note:E.fnote?E.fnote():""};
+  }
+  function showChecked(fresh){
+   var ok=active.checked==="matched";
+   form.hidden=false;row.hidden=true;hint.textContent="";input.readOnly=true;result.hidden=false;
+   var j=active.checkedNear?"Check the spelling: "+answer+".":"";
+   var msg=active.skipped?"No problem. Here is the answer. This card will come back soon.":ok?j:"Not quite. This card will come back soon.";
+   if(active.checkedNote&&!active.skipped)msg+=" "+active.checkedNote;
+   if(ok&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
+   next.focus();
+  }
+  function record(matched,near,skipped,note){
+   active.phase="back";active.checked=matched?"matched":"again";active.checkedNear=!!near;active.skipped=!!skipped;active.checkedNote=note||"";active.draftId=id;active.draft=input.value;saveActive();showChecked(true);
+  }
+  input.value=active.draftId===id?active.draft||"":"";
+  input.oninput=function(){active.draftId=id;active.draft=input.value;saveActive();hint.textContent="";};
+  form.onsubmit=function(ev){
+   ev.preventDefault();if(active.phase==="back")return;
+   var typed=input.value.trim();
+   if(!typed){hint.textContent="Type an answer, or choose “I don’t know”.";input.focus();return;}
+   var j=judge(typed);record(!!j.r,j.r==="near",false,j.note);
+  };
+  document.getElementById("kr-idk").onclick=function(){if(active.phase==="back")return;record(false,false,true,"");};
+  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;delete active.checked;delete active.checkedNear;delete active.skipped;delete active.checkedNote;advance(o);};
+  if(active.phase==="back"&&active.checked)showChecked(false);else input.focus();
  }
  function finish(){
   if(!active)return menu();
