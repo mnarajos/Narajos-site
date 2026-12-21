@@ -4,7 +4,7 @@ For the chat (or person) that fills in the accepted answers, definite rejects, s
 
 ## What the engine already does
 
-When a student types an answer ("Type it" mode), `fmatch` in `public/alevel/index.html` decides one of four things:
+When a student types an answer ("Type it" mode), the shared matcher (`public/assets/flashcard-match.js`) decides one of four things:
 
 1. **Right** (exact, or an accepted alternative).
 2. **Right with a spelling note** ("near": a slip that is still clearly the word).
@@ -15,17 +15,29 @@ Each email from that button is a proposal: read it, decide, then add the wording
 
 ## Where the data lives
 
-All in `public/alevel/index.html`:
+Each course has its own wording file. These are data only: one entry per line, no code. Do not edit the engine files (`public/assets/flashcard-match.js`, `public/assets/flashcard-runner.js`, `public/assets/spaced-review.js`).
+
+| Course | Cards | Answer rules |
+|---|---|---|
+| A-level Biology | `public/alevel/flashcard-data.js` (`CARDS`, and `BRAIN` for brainstorm rounds) | the same file (`ALTS`, `STRICT`, `TWINS`, `FHINT_AUTO`) |
+| GCSE Combined Science | `public/gcse/cards-biology.js`, `cards-chemistry.js`, `cards-physics.js` | `public/gcse/flashcard-rules.js` |
+| Human Biology | F170 cards in `public/human-biology/content-f170.js`; F171 cards in `public/human-biology/cards-f171.js` | `public/human-biology/flashcard-rules.js` |
 
 | Name | Shape | Use |
 |---|---|---|
-| `CARDS` | `{deck: [[clue, answer, [aliases], note], ...]}` | The cards. The third item lists extra accepted answers for that one card. The fourth is a note shown under the answer. |
+| A card's own alternatives | the list after the answer in the card's row | Extra accepted answers for that one card. |
 | `ALTS.ok` | `[[answer, [accepted alternatives]], ...]` | Wordings accepted for every card whose answer is that term, for example `["antibody", ["antibodies", "immunoglobulin", "immunoglobulins"]]`. |
 | `ALTS.avoid` | `[[answer, [wordings]], ...]` | Accepted this time, with a note telling the student to use the full term when a question asks for the name. |
-| `ALTS.reject` | `[[answer, [wordings]], ...]` | Definite rejects: wordings the exam board does not credit. Shows "Not accepted: AQA does not credit ...". The claim button is hidden. |
+| `ALTS.reject` | `[[answer, [wordings]], ...]` | Definite rejects: wordings the exam board does not credit. The claim button is hidden. |
 | `STRICT` | `["glucose", ...]` | Words that must be spelt exactly. A near spelling is a definite reject. |
 | `TWINS` | `[["maltose", "maltase"], ...]` | Near-twin terms. Typing the twin is a definite reject, while an unambiguous slip ("moltose") is still accepted. |
-| `FHINT_AUTO` | `["clonal selection", ...]` | Answers whose card shows starting letters automatically ("c_____ s________") because several wordings are possible and one is wanted. Currently empty. |
+| `FHINT_AUTO` | `["clonal selection", ...]` | Answers whose card shows starting letters automatically ("c_____ s________") because several wordings are possible and one is wanted. |
+
+Rules that apply in every course without any data: a near spelling counts as right with a spelling note (one wrong character in a word of 5 to 7 letters, two in a longer one); answers of four letters or fewer, and any answer containing a digit, must be exact.
+
+One difference between courses: in A-level, typing a different real term from the course (another card's answer) is a definite reject. In GCSE and Human Biology it is only an ordinary miss for now, so the student can still press "my answer was right too", because their accepted-answer lists are empty. When a course's lists have been filled in, ask Claude in issue #1244 to switch this on for it.
+
+Never reorder or delete cards in a deck: saved progress refers to a card by its position. Add new cards at the end.
 
 ## What to do, per card
 
@@ -44,10 +56,10 @@ Use AQA's own papers, mark schemes and examiners' reports for the terms and phra
 ## Pull requests
 
 - Keep each pull request to one topic's cards so the sample for review is small.
-- Do not touch `public/assets/spaced-review.js` or `public/alevel/spaced-review-app.js`.
-- The flashcard check (`node scripts/check-flashcards.mjs`) must pass. Add a check line for any new definite reject you add, so it cannot be removed unnoticed.
+- Do not touch `public/assets/flashcard-match.js`, `public/assets/flashcard-runner.js` or `public/assets/spaced-review.js`.
+- `node scripts/check-flashcard-match.mjs` and `node scripts/check-flashcards.mjs` must pass. The first fails if a rule makes a card reject its own answer.
 - In the pull request body give, under "Verification", the cards you typed answers into, with what was accepted, what showed a spelling note and what was a definite reject.
 
-## What the same rules mean for GCSE and Human Biology
+## GCSE and Human Biology
 
-GCSE Combined Science and Human Biology use the same engine once their rollout pull requests merge. Their answer rules live beside their own cards (`public/gcse/cards-*.js` for GCSE; the Human Biology cards in `public/human-biology/`). Use the same five decisions per card, with AQA GCSE (or Cambridge OCR Level 3 Human Biology) wording in place of A-level wording.
+The same five decisions apply per card, with AQA GCSE (or Cambridge OCR Level 3 Human Biology) wording in place of A-level wording. Many of their answers are whole definitions; cards whose answer is longer than five words are never typed (they use Flip it), so they need no answer rules.

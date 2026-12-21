@@ -249,7 +249,7 @@ for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");
 }
-requireTrue(alevel.includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
+requireTrue(read("alevel/flashcard-data.js").includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
 const sitemap=[...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 requireTrue(new Set(sitemap).size===sitemap.length,"Sitemap contains duplicate URLs");
 requireTrue(sitemap.includes("https://narajos.com/science-catch-up/"),"Sitemap must contain the catch-up catalogue");
