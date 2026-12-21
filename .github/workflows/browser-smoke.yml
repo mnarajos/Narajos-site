@@ -399,6 +399,8 @@ jobs:
         run: node scripts/check-fractions.mjs
       - name: Test percentage calculations say × 100%
         run: node scripts/check-percent-times-100.mjs
+      - name: Test reaction equations stay whole
+        run: node scripts/check-reaction-equations.mjs
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
