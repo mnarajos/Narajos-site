@@ -36,6 +36,8 @@
    records[id]=n;persist();return n;
   }
   function due(id,when){var n=get(id);return !!(n&&n.seen&&n.due<=(Number.isFinite(when)?when:Date.now()));}
+  // Secure: recalled on four separate days, so the next gap is 14 days or more. A miss resets the stage, so the card leaves the pile.
+  function secure(id){var n=get(id);return !!(n&&n.seen&&n.stage>=4);}
   function weak(id){var n=get(id);return !!(n&&n.again>0&&(n.stage<3||n.good/Math.max(1,n.seen)<.8));}
   function stats(ids,when){
    var a={total:ids.length,seen:0,due:0,weak:0,retained:0,new:0};
@@ -54,7 +56,7 @@
    });
   }
   function snapshot(){return JSON.parse(JSON.stringify(records));}
-  return {get:get,mark:mark,due:due,weak:weak,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
+  return {get:get,mark:mark,due:due,weak:weak,secure:secure,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
  }
  // A revealed card stays revealed on resume. Only a typed match made before
  // that reveal can be recorded as a checked answer.
