@@ -1,0 +1,45 @@
+# Flashcard standard
+
+Status: **agreed by the teacher on 21 December 2026** as the target for every course with flashcards: GCSE Combined Science, A-level Biology and Human Biology. KS3 has no flashcards. This file records decisions. The code does not yet match all of it; the "Rollout" section says what is built. Where this file and the code differ, this file is the target and the difference is a to-do, not a licence to copy old behaviour.
+
+Related standards: [learning and UI standards](learning-and-ui-standards.md), [course skins](course-skin-standard.md), [instructional language](instructional-language-standard.md) and the [cognitive load brief](cognitive-load-and-overcrowding-brief.md).
+
+## Aim
+
+Flashcards should be the most inviting and least cluttered part of every course. A student opens the review, sees one thing to do, does it, and is told plainly what they achieved.
+
+## What is the same in every course
+
+Courses differ only in their course skin (colours, corners, heading font, the course's own praise wording). Structure, wording and behaviour are shared.
+
+1. **One main action per screen.** The review home has one filled button, "Start today's review (N due)". When nothing is due, the filled button is "Learn new cards". Other ways to practise sit under a closed "More ways to practise" disclosure.
+2. **Two or three numbers at most** on the review home, for example "12 due · 5 secure". No introduction paragraph and no footnote paragraph.
+3. **Card screen.** The heading is the same in every course ("Flashcard review"). The progress line is "3 of 12". The label is "Recall the key term". The answer box is optional; a typed answer is checked by the shared matcher.
+4. **After revealing:** the expected answer, then two buttons: "I knew it" and "Not yet". No explanatory paragraph about honesty.
+5. **The same typed-matching rules**, near-miss guards and accepted alternatives in every course.
+6. **Secure pile.** A card recalled on four separate days is secure (stage 4 or above in the spaced review engine). Secure cards are left out of daily review and checked in their own "Check secure cards" session when due. A miss returns a card to the normal pile.
+7. **"Show me this word"** link after a miss or pass, where the word has a Learn page. It opens that Learn page, with a "Back to your flashcards" link that resumes the deck.
+8. **Praise on the end screen**, specific and honest: what was done, how many were right first time and how many cards became secure. Use the course's own praise wording. No streaks, timers, lives or leaderboards (decided earlier and still in force).
+9. **More cards for students who are breezing.** After a set of at least 10 cards with at least 90% right first time, offer "Learn N new cards" as the main button. If none are left in that topic, offer the next topic. Never extend a session automatically. Count typed matches as stronger evidence than "I knew it".
+
+## Decided against
+
+- **Reverse definitions** (seeing the term and giving the definition) are removed from every course. A student's own wording cannot be checked, so marking would be self-report only. Existing reverse history stays in the browser unused and does no harm.
+- **Self-marking as the main evidence.** Typed matches are preferred. "I knew it" remains available because many cards cannot be typed.
+- **Confidence ratings, leaderboards, timers, lives and streaks** on the spaced review.
+
+## Rollout
+
+Each step is one pull request. Record the status here when a step merges.
+
+1. This standard (documents only).
+2. Remove Reverse definitions from every course.
+3. A-level Biology pilot: simplified review home, card screen and end screen; breezing offer.
+4. GCSE Combined Science, then Human Biology.
+
+Built so far: the Topic 1 "Show me this word" link (A-level) and the Secure pile on the A-level review page (pending merge when this was written).
+
+## Open points
+
+- Whether Human Biology's F170 and F171 decks should share one review home. Current default: one review home, with decks chosen under "More ways to practise".
+- Timed and Quick 2 minutes rounds stay under "More ways to practise". Their place is not decided.
