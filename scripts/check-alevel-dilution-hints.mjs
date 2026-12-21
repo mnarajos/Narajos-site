@@ -61,6 +61,13 @@ try {
       await p.clock.fastForward(10001);
       await p.locator('#hint').press('Enter');
       if(i===0)assert(await p.locator('#idk').isHidden(), 'Answer not available at first Hint');
+      /* Wait for this press to be drawn before reading the box. On a slow runner the box can still show the
+         previous hint when it is read, which made the "Method:" assertion fail now and then. */
+      const previousHint = hints.at(-1) || '';
+      await p.waitForFunction(prev => {
+        const box = document.querySelector('#hintbox');
+        return box && box.innerText.trim() && box.innerText !== prev;
+      }, previousHint, { timeout: 5000 });
       hints.push(await p.locator('#hintbox').innerText());
       assert(hints.at(-1).includes(q.hintPrompt));
       assert(!/Memory cue:|Which equation|___/.test(hints.at(-1)));

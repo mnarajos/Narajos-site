@@ -5,13 +5,13 @@ const root="public/";
 function read(path){return readFileSync(root+path,"utf8");}
 const data=new Map();
 const elements={};
-function el(id){return elements[id]||(elements[id]={checked:false,hidden:false,value:"",readOnly:false,focus(){},click(){if(this.onclick)this.onclick();}});}
+function el(id){return elements[id]||(elements[id]={checked:false,hidden:false,value:"",readOnly:false,focus(){},setAttribute(){},click(){if(this.onclick)this.onclick();}});}
 const box={
  history:{state:null,replaceState(state){this.state=state;}},
  window:{},localStorage:{
   getItem(k){return data.get(k)||null;},setItem(k,v){data.set(k,v);},removeItem(k){data.delete(k);}
  },
- document:{getElementById:el},console
+ document:{getElementById:el,querySelector(){return null;}},console
 };
 const context=vm.createContext(box);
 function load(path){vm.runInContext(read(path),context,{filename:path});}
@@ -50,6 +50,13 @@ assert.equal(engine.get("a").stage,2);
 engine.mark("a",true,t0+4*86400000+2000);
 assert.equal(engine.get("a").stage,3);
 assert.equal(engine.stats(["a"],t0+4*86400000+2000).retained,1);
+assert(!engine.secure("a"),"Stage 3 (next gap 7 days) must not count as secure");
+engine.mark("a",true,t0+12*86400000);
+assert.equal(engine.get("a").stage,4);
+assert(engine.secure("a"),"A card recalled on four separate days is secure");
+assert(!engine.secure("never-seen"),"Unseen cards are never secure");
+engine.mark("a",false,t0+30*86400000);
+assert(!engine.secure("a"),"A miss returns a secure card to the normal pile");
 assert(engine.matches("S","S phase",["S"]),"Explicitly approved alias not accepted");
 assert(!engine.matches("ion","iron",[]),"Unsafe fuzzy acceptance");
 assert(!engine.matches("H+","H-",[]),"Meaningful chemical charges should not be normalised away");
@@ -82,8 +89,8 @@ el("kr-reveal").click();
 assert.equal(el("kr-result").hidden,false);
 el("kr-good").click();
 assert(box.window.KeystoneReview.open("gcse-trilogy-8464").stats(Array.from({length:11},(_,i)=>"b1-"+String(i+1).padStart(3,"0"))).seen>=1);
-// Test reverse prompt generation as a real review session preference.
-GCSE.route("flashcards");el("kr-reverse").checked=true;el("kr-reverse").onchange();
+// Reverse definitions were removed: the review home must not offer them.
+GCSE.route("flashcards");assert(!last.includes("reverse")&&!last.includes("Reverse"),"GCSE review must not offer reverse definitions");
 GCSE.route("cards-b1");
 assert(last.includes("Flashcard review")&&GCSE.isActive());
 for(let i=0;i<decks.b1.length && GCSE.isActive();i++){
@@ -96,8 +103,64 @@ const A=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=
 assert.equal(A.count(),2);
 A.trackExisting("a1",a1[0],false,false);
 assert.equal(A.progress().weak,1);
-A.route("spaced");assert(last.includes("Spaced flashcard review"));
-A.route("spaced-new");assert(A.isActive()&&last.includes("Reveal answer"));
-el("kr-reveal").click();el("kr-good").click();
+A.route("spaced");assert(last.includes("Flashcard review"));
+A.route("spaced");assert(!last.includes("Reverse")&&!last.includes("reverse"),"A-level review must not offer reverse definitions");assert(last.includes("More ways to practise")&&last.includes("A card becomes secure when you recall it on four separate days"),"The dashboard must explain the Secure pile before any card is secure");assert(!last.includes("Spaced flashcard review")&&last.includes("Flashcard review"),"The review home uses the shared heading");
+A.route("spaced-secure");assert(!A.isActive()&&last.includes("No secure cards are ready"),"An empty Secure check must say so");
+A.route("spaced");assert(last.includes("Type it")&&last.includes("I check your answer")&&last.includes("Flip it")&&last.includes("Tap to see the answer then mark yourself"),"The two answer modes must be named in the disclosure");
+assert(/<details class="kr-more">[\s\S]*Type it[\s\S]*<\/details>/.test(last),"The mode switch must sit inside the More ways to practise disclosure");
+assert(last.includes('data-krmode="type" aria-pressed="true"'),"Type it must be the default");
+// Type it (default): the site marks the answer, there is no self-rating.
+const ACTIVE="narajos-alevel-spaced-active-v1";
+const nextCard=()=>{el("kr-result").hidden=true;el("kr-checkrow").hidden=false;el("kr-input").readOnly=false;};
+const shownAnswer=()=>/class="kr-answer">([^<]*)</.exec(last)[1];
+A.route("spaced-new");assert(A.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes("Reveal answer")&&!last.includes("I knew it"));
+el("kr-input").value="definitely not it";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-result").hidden,false,"A wrong typed answer must show the expected answer");
+const missed=shownAnswer();el("kr-next").click();nextCard();
+el("kr-input").value="";el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,true,"An empty answer must not be checked");
+el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
 assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
+assert(missed&&box.localStorage.getItem(ACTIVE)===null,"A finished set must be cleared");
+// "I don't know" counts as not yet and shows the answer.
+data.delete(ACTIVE);nextCard();A.route("spaced-weak");assert(A.isActive()&&last.includes("I don’t know"));
+el("kr-idk").onclick();assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
+data.delete(ACTIVE);
+// Hints, "My answer was right too", definite rejects and the reports switch.
+assert.equal(box.window.KeystoneAlevelReview.hintPattern("clonal selection"),"c_____ s________");
+assert.equal(box.window.KeystoneAlevelReview.hintPattern("ATP synthase"),"A__ s_______");
+const posts=[];box.window.fetch=(url,opts)=>{posts.push({url,opts});return Promise.resolve();};
+let rejectNext=false,reportsOn="/api/answer-reports";
+const A2=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},
+ fmatch:(t,a)=>a[0]===t?"exact":"",fnote:()=>"",freject:()=>rejectNext,fhintAuto:()=>false,reportsUrl:()=>reportsOn});
+const eng=()=>box.window.KeystoneReview.open("aqa-alevel-biology-7402");
+data.delete(ACTIVE);nextCard();A2.route("spaced-weak");assert(A2.isActive());
+el("kr-hintbtn").onclick();assert(el("kr-hintline").innerHTML.includes("_"),"The hint shows the starting letters");
+el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});
+assert.match(last,/kr-answer/);assert.equal(el("kr-claim").hidden,true,"A right answer never offers the claim button");
+const hintedId=(()=>{el("kr-next").click();return null;})();nextCard();
+data.delete(ACTIVE);nextCard();A2.route("spaced-weak");assert(A2.isActive());
+rejectNext=true;el("kr-input").value="mitosis";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,true,"A definite reject must not offer the claim button");el("kr-next").click();
+data.delete(ACTIVE);nextCard();rejectNext=false;A2.route("spaced-weak");assert(A2.isActive());
+el("kr-input").value="my own wording";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,false,"A miss that is not a reject offers the claim button");
+el("kr-claim").click();assert.equal(posts.length,1);
+const sent=JSON.parse(posts[0].opts.body);
+assert.deepEqual(Object.keys(sent).sort(),["answer","clue","deck","id","typed","v"],"Only the card, the answer and the typed word are sent");
+assert.equal(sent.typed,"my own wording");assert.equal(posts[0].opts.credentials,"omit");assert.equal(posts[0].opts.referrerPolicy,"no-referrer");
+assert.equal(el("kr-claim").hidden,true);el("kr-next").click();
+assert.equal(eng().get(sent.id).lastEvidence,"claimed");assert(!eng().secure(sent.id),"A claimed answer never makes a card secure");
+// With reports switched off the button stays hidden.
+data.delete(ACTIVE);nextCard();reportsOn="";A2.route("spaced-weak");assert(A2.isActive());
+el("kr-input").value="another wording";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,true,"No claim button until the reports endpoint is switched on");assert.equal(posts.length,1);
+data.delete(ACTIVE);nextCard();
+// Flip it: reveal then mark yourself.
+box.localStorage.setItem("narajos-alevel-review-mode-v1","flip");
+A.route("spaced-weak");assert(A.isActive()&&last.includes("Reveal answer")&&!last.includes("Type your answer"));
+for(let n=0;n<5&&A.isActive();n++){el("kr-reveal").click();el("kr-good").click();}
+assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
+data.delete("narajos-alevel-review-mode-v1");
+// The report button may only be switched on while the privacy page says so.
+if(/var ANSWER_REPORTS_URL="\/api\/answer-reports"/.test(read("alevel/index.html")))assert(read("privacy/index.html").includes("My answer was right too"),"Privacy page must describe the answer report before the button is switched on");
 console.log("Flashcard checks passed:",count,"GCSE cards across",topics.length,"topics; scheduler, aliases and review controls verified.");

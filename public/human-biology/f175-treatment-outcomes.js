@@ -1,0 +1,50 @@
+/* OCR F175 §4.2. All figures and the eligibility example are fictional. */
+(function () {
+  "use strict";
+  const key = "f175/4.2";
+  const lesson = {
+    title: "What does a fertility treatment success rate measure?",
+    goal: "Choose a denominator for a specific question and explain why a group rate cannot predict one person’s outcome.",
+    practice: "a4", revision: 1,
+    takeHome: [
+      "Name the outcome, the starting group and the follow-up period before comparing percentages.",
+      "A rate per transfer leaves out cycles that did not reach transfer. A rate per cycle started includes them.",
+      "Eligibility concerns access to treatment. Outcomes in a previous group cannot decide what will happen in an individual case."
+    ],
+    explain: [
+      "A fertility service can record pregnancies, live births or other outcomes. A pregnancy does not always result in a live birth. Two percentages describing different outcomes can therefore differ even if they use the same denominator.",
+      "For this fictional comparison, each started cycle is followed to its end. Each can lead to at most one transfer and one delivery. A cycle counts once if it results in a live birth. All three counts in the table come from this one group of cycles."
+    ],
+    table: {caption:"One fictional group of treatment cycles",head:["What was recorded","Count"],rows:[["Cycles started","60"],["Cycles reaching transfer","48"],["Cycles resulting in a live birth","12"]]}
+  };
+  window.KeystoneHumanLessons[key] = lesson;
+  const kit = window.KeystoneHumanFlowKit.begin(key);
+  const apply = window.KeystoneHumanTeaching.written(
+    "Two fictional services follow every started cycle to its end, with at most one transfer per cycle. Service A records 10 live-birth cycles from 50 starts and 40 transfers. Service B records 12 from 60 starts and 36 transfers. A leaflet says B gives everyone a better chance of a live birth. Evaluate the claim from the viewpoint of someone about to start a cycle.",
+    ["Use cycles started as the denominator for someone about to start.", "Compare rates using matching outcomes and explain how the per-transfer figures can differ.", "Qualify the inference about an individual or a clinic’s effectiveness."],
+    "A records ⟦10|50⟧ = 20% per start, and B records ⟦12|60⟧ = 20% per start. B has a higher rate among cycles that reached transfer, about 33% compared with A’s 25%. That comparison excludes cycles that stopped earlier. The per-start results give no evidence of an advantage for B in these groups. Differences in patient characteristics, such as age, and chance also limit what the figures can say about one person.",
+    ["Which cycles does the leaflet’s audience still have ahead of them? What would be left out by counting only transfers?"]
+  );
+  kit.finish([
+    {type:"input",key:"measure",heading:"Which cycles are being counted?",paragraphs:lesson.explain},
+    {type:"input",key:"worked",heading:"Why can the same births give two percentages?",table:true,paragraphs:[
+      "For a person asking about all cycles started, the observed rate is ⟦12|60⟧ × 100% = 20%. For someone asking about the group that reached transfer, it is ⟦12|48⟧ × 100% = 25%. The twelve outcomes are the same. The second denominator leaves out twelve cycles that never reached transfer.",
+      "A service may have eligibility criteria for offering treatment. Meeting them allows a person to be considered; it does not place that person in the group that will have a live birth. When using real figures, check the published definition, age group and reporting period."
+    ]},
+    {type:"ask",id:"next-data",q:kit.choice("next-data","Interpret","Another report gives pregnancies per transfer. What would you need to compare it with the worked example’s live births per start?",2,[
+      ["The total number of pregnancies in both groups.","Pregnancies and live births are different outcomes."],
+      ["The number of transfers and the year of publication.","A transfer count still leaves out cycles that did not reach transfer."],
+      ["Live-birth cycles and all starts for comparable follow-up.",""]
+    ],"Match both the outcome and the denominator, and allow comparable time for outcomes to be recorded.",["What event goes on top and what group goes underneath?"],"Revisit the two rates calculated from the table.")},
+    {type:"input",key:"hfea-rates",heading:"Which HFEA figures answer the same question?",paragraphs:[
+      "In the HFEA’s Choose a fertility clinic guide, two measures are births per egg collection and births per embryo transferred. Read the unit carefully. If two embryos are placed in the uterus in one transfer procedure, that is two embryos but one procedure. The worked example above counted procedures.",
+      "For a fair comparison, select the same outcome, denominator, age group and reporting period. Look at how many cases contributed and the reliability range alongside the estimate. A small number of extra births can move a small clinic’s percentage considerably. Differences in the people treated can also affect the figures."
+    ]},
+    {type:"ask",id:"embryo-count",q:kit.choice("embryo-count","Interpret","In a fictional report, 18 procedures each transferred one embryo and 2 procedures each transferred two. Four births were recorded. What is the birth rate per embryo transferred, to the nearest whole percent?",1,[
+      ["20%","Four divided by 20 uses the number of procedures."],
+      ["18%",""],
+      ["22%","Four divided by 18 leaves out all the embryos transferred in the two remaining procedures."]
+    ],"The denominator is 18 + (2 × 2) = 22 embryos. Four births divided by 22 embryos gives about 18%. Per procedure, the same four births would give ⟦4|20⟧ = 20%.",["Count embryos in both groups before you divide."],"Revisit the difference between an embryo and a transfer procedure.")},
+    {type:"ask",id:"service-claim",heading:"Try it yourself",q:apply}
+  ]);
+})();

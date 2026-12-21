@@ -21,15 +21,17 @@ for(const {q} of found){
  if(q.t==='flow')assert(gaps(q.steps).length>=3,'flow has 3+ gaps');
  if(q.t==='table')q.rows.forEach(r=>assert.equal(r.length,q.cols.length,'row length'));
 }
-const inject=f=>`;(function(){var c=DATA[${JSON.stringify(f.topic)}].concepts.find(function(x){return x.id===${JSON.stringify(f.concept)}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});})();\n`;
-function served(f){const at=html.search(/\nDATA\.p3w=\{/)+1,rest=html.slice(at),m=/\n(function |var |const |let |\(function|window|document)/.exec(rest),pos=at+m.index+1;return html.slice(0,pos)+inject(f)+html.slice(pos);}
+const P3G={controls:'practical',methods:'practical',investwords:'practical',measwords:'practical',uncert:'practical',graphs:'graphstats',bstats:'graphstats',dilutions:'graphstats',usedata:'evidence',stock:'evidence',evidwords:'evidence',conclude:'evidence',echecks:'drills',efix1:'drills',efix2:'drills',erel:'drills',edepth:'drills',eacc:'drills',ewhw:'paragraph',ewhy:'paragraph',elink:'paragraph',etopic:'paragraph',etitle:'paragraph'};
+const lessonOf=f=>(f.topic==='p3s'||f.topic==='p3e'||f.topic==='p3w')&&P3G[f.concept]?P3G[f.concept]:f.concept;
+const inject=f=>`;(function(){var c=DATA[${JSON.stringify(f.topic)}].concepts.find(function(x){return x.id===${JSON.stringify(lessonOf(f))}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});})();\n`;
+function served(f){const pos=html.indexOf('/* ---------- Prepare data ---------- */');assert(pos>0,'prepare-data marker');return html.slice(0,pos)+inject(f)+html.slice(pos);}
 const {server,base}=await servePublic();
 const browser=await chromium.launch();
 try{
  for(const f of found)for(const wrong of [false,true]){
   const page=await browser.newPage({viewport:{width:375,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/alevel/',r=>r.fulfill({body:served(f),contentType:'text/html'}));
-  await page.goto(`${base}/alevel/#lesson-${f.topic}-${f.concept}`);
+  await page.goto(`${base}/alevel/#lesson-${f.topic}-${lessonOf(f)}`);
   await page.locator('#qf, #go').first().waitFor();if(!await page.locator('#qf').count())await page.locator('#go').click();
   await page.locator('#qf').waitFor();
   const q=f.q;

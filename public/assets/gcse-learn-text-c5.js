@@ -32,14 +32,14 @@ export const gcseLearnTextC5 = {
  "c6-rate": {
   idea: "The rate of a reaction tells you how fast reactants are used up or products are made.",
   parts: [
-   ["The calculation", "Mean rate of reaction = quantity of reactant used ÷ time taken, or = quantity of product formed ÷ time taken. The quantity may be a mass in grams or a volume in cm³. The units are g/s or cm³/s. If the quantity is in moles, the unit is mol/s. In the photograph, a conical flask is joined by a tube to a gas syringe, and a stop-clock stands beside it, so the volume of gas can be read at different times."],
-   ["Worked example", "50 cm³ of gas is collected in 25 seconds. Mean rate = 50 ÷ 25 = 2 cm³/s."],
+   ["The calculation", "Mean rate of reaction = ⟦quantity of reactant used|time taken⟧, or = ⟦quantity of product formed|time taken⟧. The quantity may be a mass in grams or a volume in cm³. The units are g/s or cm³/s. If the quantity is in moles, the unit is mol/s. In the photograph, a conical flask is joined by a tube to a gas syringe, and a stop-clock stands beside it, so the volume of gas can be read at different times."],
+   ["Worked example", "50 cm³ of gas is collected in 25 seconds. Mean rate = ⟦50|25⟧ = 2 cm³/s."],
    ["Reading a graph", "On a graph of the amount of product against time, a steeper line means a faster reaction. When the line becomes flat, the reaction has stopped, because one of the reactants has been used up."],
    ["Higher tier: the rate at one time", "To find the rate at a particular time, draw a tangent to the curve at that time. Then work out the gradient of the tangent, which is the change up ÷ the change across."]
   ],
   watch: "Check the units of time. Make sure they match the units of the rate that you are asked for.",
   take: [
-   "Mean rate = quantity of reactant used or product formed ÷ time taken.",
+   "Mean rate = ⟦quantity of reactant used or product formed|time taken⟧.",
    "Rate is measured in g/s, cm³/s or mol/s.",
    "On a graph, a steeper line is a faster rate, and a flat line shows that the reaction has finished."
   ]
@@ -193,14 +193,14 @@ export const gcseLearnTextC5 = {
   parts: [
    ["How it works", "The stationary phase is the paper. The mobile phase is the solvent. Draw the start line in pencil, because pencil does not dissolve in the solvent. As the solvent moves up the paper, each substance moves at a different speed. This depends on how well it dissolves in the solvent, and how strongly it sticks to the paper. In the photographs, a paper strip hangs in a beaker with four spots on a pencil line (A), and the finished chromatogram shows the colours that each spot has separated into (B)."],
    ["Reading a chromatogram", "A pure substance gives one spot. A mixture gives more than one spot. If a spot is at the same height as a known substance, the two may be the same."],
-   ["Rf value", "Rf = distance moved by the substance ÷ distance moved by the solvent. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent."],
-   ["Worked example", "A spot moves 3.0 cm. The solvent moves 6.0 cm. Rf = 3.0 ÷ 6.0 = 0.5."]
+   ["Rf value", "Rf = ⟦distance moved by the substance|distance moved by the solvent⟧. Both distances are measured from the start line. The Rf value is always between 0 and 1. The same substance has the same Rf value in the same solvent."],
+   ["Worked example", "A spot moves 3.0 cm. The solvent moves 6.0 cm. Rf = ⟦3.0|6.0⟧ = 0.5."]
   ],
   watch: "Measure the distance to the middle of each spot, and measure the solvent distance to the solvent front.",
   take: [
    "In chromatography, the substances separate because they dissolve in the solvent and stick to the paper to different extents.",
    "A pure substance gives a single spot. A mixture gives more than one.",
-   "Rf = distance moved by the substance ÷ distance moved by the solvent."
+   "Rf = ⟦distance moved by the substance|distance moved by the solvent⟧."
   ]
  },
  "c8-gases": {

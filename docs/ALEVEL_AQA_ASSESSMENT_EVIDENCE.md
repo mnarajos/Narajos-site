@@ -39,6 +39,19 @@ The site teaches **murein** and **peptidoglycan** as two names for the same comp
 
 An exact-term search across the sample can show what was found in those documents. It cannot determine what an examiner will accept for a different future question. The individual mark schemes themselves make the same distinction. [2024 Paper 1 mark scheme, introductory guidance][24p1ms]
 
+**Accept or reject the null hypothesis.** June 2024 Paper 2 mark scheme (the atrial fibrillation risk-factor question) credits "reject the null hypothesis" for the factors with a significant difference and "accept the null hypothesis" for high LDL, and accepts "not due to chance" for "significant" and "due to chance" for "not significant". The June 2020 Paper 2 scheme also uses "accept the null". The site therefore teaches both wordings (reject when P is at or below the threshold; do not reject, or accept, when P is above it) and no longer bans the phrase. Checked 21 December 2026. [2024 Paper 2 mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74022-MS-JUN24_PDF/0ae7c878dc433df45240c28790aeb4dd05dec71e.pdf)
+
+**Paper 3 examiners' reports used for the Examiner's report boxes (June 2022 to June 2025).** Recurring faults: rote criticisms ("no stats test", "small sample size", "no control") when the question already gave the test, the sample size or a control (every year); ignoring command words such as "suggest and explain", "other than those stated" and "apart from"; weak control definitions ("to compare"); unconverted log values and misuse of dilution factors; misreading the time scale on an axis. The essay reports (2022 to 2025) say introductions and conclusions earn no marks, four well-developed topics are enough, and the modal mark is 15.
+
+## Paper 3 essay: sources for the essay pages (checked 21 December 2026)
+
+Used for "Essay checks and sentence drills" and "Building a paragraph":
+
+- [AQA notes and guidance, Paper 3 essay](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf): level descriptors and caps (three areas: no higher than 15; one significant error or irrelevant section: no higher than 20; no beyond-specification material: no higher than 23), four discrete areas, AO2 theme at A-level depth.
+- AQA Paper 3 reports on the examination: [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74023-WRE-JUN22.PDF), [June 2023](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74023-WRE-JUN23.PDF), June 2024 and [June 2025](https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvP4e2k/c6e12a04ae366bad118f5ceec823cd6264809d90.pdf). Yellow boxes paraphrase these; June 2024 was read from a mirrored copy.
+- [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
+- Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources

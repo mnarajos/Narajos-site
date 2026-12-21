@@ -8,10 +8,10 @@
     'challenge-decimal': T('Step 1: Write the frequency as a decimal', 'number', stem,
       'Cystic fibrosis only shows in homozygous recessive babies (aa). Write 1 in 2500 as a decimal. This is the frequency of aa, which is q².',
       0.0004, 0, 'q²',
-      ['Divide 1 by 2500.', 'Between 1 ÷ 1000 and 1 ÷ 10000, where should the result lie?'],
-      '1 ÷ 2500 = 0.0004, so q² = 0.0004.',
-      'Divide 1 by 2500. If you got 0.04, check how many zeros you need: 1 ÷ 100 is 0.01, 1 ÷ 1000 is 0.001, so 1 ÷ 2500 is smaller still.',
-      '1 in 2500 = 1 ÷ 2500 = 0.0004. Babies with cystic fibrosis are aa, so q² = 0.0004.', 'challenge-cases'),
+      ['Divide 1 by 2500.', 'Between ⟦1|1000⟧ and ⟦1|10000⟧, where should the result lie?'],
+      '⟦1|2500⟧ = 0.0004, so q² = 0.0004.',
+      'Divide 1 by 2500. If you got 0.04, check how many zeros you need: ⟦1|100⟧ is 0.01, ⟦1|1000⟧ is 0.001, so ⟦1|2500⟧ is smaller still.',
+      '1 in 2500 = ⟦1|2500⟧ = 0.0004. Babies with cystic fibrosis are aa, so q² = 0.0004.', 'challenge-cases'),
     'challenge-cases': T('Exam question (a): expected cases', 'number', stem + school,
       'Calculate the number of students in the school you would expect to have cystic fibrosis. Show your working on paper. Give your answer to the nearest whole number. (2 marks)',
       1, 0, 'students',
@@ -75,7 +75,7 @@
   const previous = Object.fromEntries(order.slice(1).map((id, i) => [id, order[i]]));
   previous['challenge-offspring'] = 'challenge-partner';
   const teaching = {
-    'challenge-decimal': '<p>A frequency is a fraction of the population written as a decimal. 1 in 2500 means 1 ÷ 2500. Only aa babies have cystic fibrosis, and the frequency of aa is q².</p>',
+    'challenge-decimal': '<p>A frequency is a fraction of the population written as a decimal. 1 in 2500 means ⟦1|2500⟧. Only aa babies have cystic fibrosis, and the frequency of aa is q².</p>',
     'challenge-cases': '<p>To turn a frequency into a number of people, multiply the frequency by the number of people. A result below 1 is an expected value, so it can be rounded.</p>',
     'challenge-q': '<p>q² is the frequency of aa. Take the square root to find q, the frequency of the recessive allele.</p>',
     'challenge-carriers': '<p>Use p + q = 1 to find p. Carriers are heterozygous (Aa), so their frequency is 2pq. Multiply the frequency by the number of students.</p>',

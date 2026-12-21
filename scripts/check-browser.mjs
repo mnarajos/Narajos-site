@@ -319,7 +319,7 @@ try{
    seniorLessonIds.add(id);
   }
  }
- assert.equal(seniorLessonIds.size,48);
+ assert.equal(seniorLessonIds.size,49);
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=vaccine-memory&year=10");
  await pilotPage.locator("[data-catchup-check]").first().waitFor();
  {
@@ -758,7 +758,7 @@ try{
  await mobile.goto(base+"/human-biology/#skills");
  await mobile.getByRole("heading",{name:"Skills practice",exact:true}).waitFor();
  assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"Skills menu overflows on phone");
- assert.equal(await mobile.getByRole("navigation",{name:"Human Biology app navigation"}).getByRole("link").count(),3);
+ assert.equal(await mobile.getByRole("navigation",{name:"Human Biology app navigation"}).count(),0);
  await screen(mobile,"human-skills-mobile");
  await mobile.locator('a[href="#skills/f171/rate"]').click();
  await mobile.locator(".k-skill-graph svg").waitFor();
@@ -783,7 +783,7 @@ try{
  await constrained.evaluate(style=>style.remove());
  assert.equal(await homeFooter.getByRole("link",{name:"Privacy",exact:true}).getAttribute("href"),"/privacy/");
  assert.equal(await homeFooter.getByRole("link",{name:"About",exact:true}).getAttribute("href"),"/about/");
- await homeFooter.getByRole("link",{name:"Feedback & Suggestions",exact:true}).click();
+ await homeFooter.getByRole("link",{name:"Feedback",exact:true}).click();
  await navPage.waitForURL(base+"/about/#feedback");
  assert(await navPage.getByRole("heading",{name:"Feedback and suggestions"}).isVisible());
  assert.equal(await navPage.getByRole("link",{name:"support@narajos.com"}).getAttribute("href"),"mailto:support@narajos.com");
@@ -1115,8 +1115,7 @@ try{
  for(const level of [1,2,3]){await navPage.locator('button[data-level="'+level+'"]').click();assert(await ecg.isHidden(),"Detail level must not reveal optional ECG");}
  await navPage.locator("#btn-ecg").click();assert(await ecg.isVisible());assert(await mechanical.isVisible());
  assert.equal(await navPage.locator("#btn-ecg").getAttribute("aria-expanded"),"true");
- await navPage.waitForTimeout(120);
- assert(await navPage.locator("#ecg").evaluate(c=>c.width>100&&c.height>80),"Visible ECG canvas has no useful size");
+ await navPage.waitForFunction(()=>{const canvas=document.querySelector("#ecg");return canvas?.width>100&&canvas.height>80;},null,{timeout:5000});
  const heartBox=await navPage.locator(".heartbox").boundingBox(),ecgBox=await ecg.boundingBox();
  assert(ecgBox.x>=heartBox.x+heartBox.width,"Desktop ECG must sit beside heart");
  const pressureBox=await navPage.locator("#graph").boundingBox(),pressurePanel=await mechanical.boundingBox();

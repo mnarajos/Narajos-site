@@ -119,7 +119,7 @@ export const gcseLearnQuestionsB7 = {
     ["Place one big quadrat at the start of the path", "One quadrat would not show how the plant changes across the habitat."],
     ["Place a net at regular intervals along the line", "A net catches animals. A quadrat is used to count plants."]]
   ],
-  apply: ["A student counts 12, 8, 10, 14 and 6 daisies in five 1 m² quadrats. The field is 100 m². What is the estimate of the population?", "1000 daisies", "The total is 50, so the mean is 50 ÷ 5 = 10. Then 10 × 100 = 1000.",
+  apply: ["A student counts 12, 8, 10, 14 and 6 daisies in five 1 m² quadrats. The field is 100 m². What is the estimate of the population?", "1000 daisies", "The total is 50, so the mean is ⟦50|5⟧ = 10. Then 10 × 100 = 1000.",
    ["10 daisies", "That is the mean per quadrat. Multiply it by 100."],
    ["50 daisies", "That is the total in the five quadrats. Find the mean, then multiply it by 100."],
    ["5000 daisies", "You multiplied the total by 100. Find the mean first, then multiply by 100."]]

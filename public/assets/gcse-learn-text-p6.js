@@ -19,13 +19,13 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
-   ["Period", "The period is the time for one wave to pass a point. period = 1 ÷ frequency. If the frequency is 50 Hz, the period is 1 ÷ 50 = 0.02 s."]
+   ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
   watch: "Amplitude is measured from the rest position to a crest, not from the bottom of a trough to the top of a crest.",
   take: [
    "Amplitude is the maximum displacement from the rest position. Wavelength is the distance between the same point on neighbouring waves.",
-   "Frequency is the number of waves per second, in hertz.",
-   "period = 1 ÷ frequency."
+   "Frequency is the number of waves per second, in hertz (Hz).",
+   "period = ⟦1|frequency⟧."
   ]
  },
  "p6-wavespeed": {
@@ -33,13 +33,13 @@ export const gcseLearnTextP6 = {
   parts: [
    ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
    ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. Wave speed = 5 × 2 = 10 m/s."],
-   ["Rearranging", "Frequency = wave speed ÷ wavelength. Wavelength = wave speed ÷ frequency."],
+   ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
   ],
   watch: "Check the units. Change kilohertz or megahertz into hertz, and centimetres into metres.",
   take: [
    "wave speed = frequency × wavelength.",
-   "Frequency is in hertz and wavelength is in metres.",
+   "Frequency is in hertz (Hz) and wavelength is in metres.",
    "The speed depends on the material the wave travels through."
   ]
  },
@@ -124,7 +124,7 @@ export const gcseLearnTextP6 = {
    ["Microwaves", "Microwaves are used for satellite communications and for cooking food. Microwaves pass through the atmosphere to a satellite. In cooking, water molecules in the food absorb them and the food heats up."],
    ["Infrared", "Infrared is used in electrical heaters, cooking food and infrared cameras."],
    ["Visible light", "Visible light is used in fibre optic communications and in photography."],
-   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning."],
+   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning. Some materials absorb ultraviolet and give out visible light. In the video below, a UV torch is shone into a tub and a small animal in it glows."],
    ["X-rays and gamma rays", "X-rays are used in medical imaging and treatments, because they pass through soft tissue but are absorbed by bones. Gamma rays are used to treat cancer and to sterilise equipment."],
    ["Higher tier", "This is Higher tier content. You should be able to give brief explanations of why each type of wave is suitable for its use."]
   ],

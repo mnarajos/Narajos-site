@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 308" role="img" aria-labelledby="title desc">
+<title id="title">Where the seven named hormones are made</title>
+<desc id="desc">Simplified front view of the head and trunk. The pituitary gland sits below the brain and releases ADH. The thyroid gland in the neck makes thyroxine and calcitonin. The adrenal glands sit on top of the two kidneys and make adrenaline. The kidneys make erythropoietin. The pancreas lies between the kidneys, and its islets make insulin and somatostatin.</desc>
+<defs>
+<path id="kidney" d="M32 181C22 180 20 192 21 202C22 214 26 220 32 219C38 218 36 210 36 200C36 192 38 183 32 181Z" fill="#e7b9ab" stroke="#a45f4e" stroke-width="1.5"/>
+<path id="adrenal" d="M22 186Q27 173 39 175Q37 183 32 187Q27 189 22 186Z" fill="#b8a6cc" stroke="#67517a" stroke-width="1.5"/>
+<path id="fold" d="M48 24Q52 27 49 31M54 18Q58 21 55 25" fill="none" stroke="#9fb0bb" stroke-width="1.2"/>
+</defs>
+<rect width="280" height="308" rx="12" fill="#f4f9f8"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M48 54V86L26 95Q14 101 14 119L17 208Q19 250 27 290H97Q105 250 107 208L110 119Q110 101 98 95L76 86V54Z" fill="#e9eff3" stroke="#7f95a3" stroke-width="2"/>
+<circle cx="62" cy="34" r="26" fill="#e9eff3" stroke="#7f95a3" stroke-width="2"/>
+<ellipse cx="62" cy="27" rx="18" ry="14" fill="#f8fafb" stroke="#9fb0bb" stroke-width="1.5"/>
+<path d="M62 13V41" stroke="#9fb0bb" stroke-width="1.2"/><use href="#fold"/><use href="#fold" transform="translate(124 0) scale(-1 1)"/>
+<ellipse cx="63" cy="47" rx="5" ry="4" fill="#b8a6cc" stroke="#67517a" stroke-width="1.5"/>
+<g fill="#b8a6cc" stroke="#67517a" stroke-width="1.5"><ellipse cx="56" cy="77" rx="5" ry="9"/><ellipse cx="68" cy="77" rx="5" ry="9"/></g>
+<rect x="57" y="75" width="10" height="6" fill="#b8a6cc"/>
+<use href="#kidney"/><use href="#kidney" transform="translate(124 0) scale(-1 1)"/>
+<use href="#adrenal"/><use href="#adrenal" transform="translate(124 0) scale(-1 1)"/>
+<path d="M43 214C42 205 48 200 56 200C62 200 66 198 72 194C77 190 82 190 83 193C84 197 78 202 72 205C66 208 64 212 63 217C61 225 54 228 48 225C45 223 43 219 43 214Z" fill="#b8a6cc" stroke="#67517a" stroke-width="1.5"/>
+</g>
+<g stroke="#111" stroke-width="1.25" fill="none">
+<path d="M120 47H68"/><path d="M120 80H73"/><path d="M120 178H96"/><path d="M120 210H103"/><path d="M120 257L58 223"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#111">
+<text x="124" y="40" font-weight="700">Pituitary gland</text><text x="124" y="58">ADH</text>
+<text x="124" y="86" font-weight="700">Thyroid gland</text><text x="124" y="104">thyroxine and</text><text x="124" y="122">calcitonin</text>
+<text x="124" y="172" font-weight="700">Adrenal glands</text><text x="124" y="190">adrenaline</text>
+<text x="124" y="214" font-weight="700">Kidneys</text><text x="124" y="232">erythropoietin</text>
+<text x="124" y="262" font-weight="700">Pancreas</text><text x="124" y="280">insulin and</text><text x="124" y="298">somatostatin</text>
+</g>
+</svg>
