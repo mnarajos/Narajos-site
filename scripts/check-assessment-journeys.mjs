@@ -308,7 +308,7 @@ export async function checkAssessmentJourneys(browser,base) {
       const resumedDraft=page.locator("#kr-input");
       assert.equal(await resumedDraft.inputValue(),"my first draft");
       assert(await resumedDraft.evaluate(el=>el.readOnly));
-      // The A-level review has two grading buttons; GCSE still offers "Finish as reviewed".
+      // Every course now has the same two grading buttons.
       await page.getByRole("button",{name:"Not yet"}).press("Enter");
       const matchedId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
       // Fraction formatting removes the division glyph from DOM textContent.
@@ -326,7 +326,7 @@ export async function checkAssessmentJourneys(browser,base) {
       await page.locator("#kr-reveal").tap();
       await page.getByRole("button",{name:"I knew it"}).tap();
       const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storage);
-      assert.equal(state.firstEvidence[id],course==="alevel"?"again":"revealed");
+      assert.equal(state.firstEvidence[id],"again");
       assert.equal(state.firstEvidence[matchedId],"matched");
       assert.equal(state.firstEvidence[recalledId],"self-rated");
       const history=await page.evaluate(course=>window.KeystoneReview.open(course==="gcse"?"gcse-trilogy-8464":"aqa-alevel-biology-7402").snapshot(),course);
