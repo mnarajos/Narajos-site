@@ -76,7 +76,7 @@
   "colorimeter-red-green": {
    dir: "own-photos", file: "colorimeter-red-and-green-readings", width: 1136, height: 720, own: true,
    alt: "Two views of one handheld colorimeter. On the left, red light shines on the sample and the screen shows R, 97.5 T. On the right, green light shines on the sample and the screen shows G, 74.0 T.",
-   caption: "One sample, two colours of light. R is red, G is green, and T is the percentage of light that passes through."
+   caption: "One sample of beetroot pigment, two colours of light. R is red, G is green, and T is the percentage of light that passes through."
   },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
