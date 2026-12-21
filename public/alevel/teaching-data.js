@@ -625,6 +625,7 @@ window.ALevelTeachingFamilies = {
     figureFamily: "hiv",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, 2, 2, null],
+    stepPhotos: {4: "lateral-flow"},
     stepHeadings: [
       "",
       "The structure of HIV",
@@ -2094,6 +2095,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Estimate the size of a population of moving animals from the fraction of marked animals in a second sample.",
     keyFigure: 1,
     stepFigures: [null, null, 1, 1, 1, 1],
+    stepPhotos: {1: "marked-snails"},
     stepHeadings: [
       "",
       "Why a different method",
@@ -2252,7 +2254,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
-    stepFigures: [null, 0, 0, 1, null],
+    stepFigures: [null, null, 0, 1, null],
+    stepPhotos: {1: "lichen-granite"},
     stepHeadings: [
       "",
       "Pioneer species",
@@ -2732,7 +2735,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "A membrane is a phospholipid bilayer with proteins scattered through it. Heat and solvents damage it and make it more permeable, which beetroot pigment leakage can measure.",
     keyFigure: "ALevelCatchupFigures:membrane/0",
-    stepFigures: [null, "ALevelCatchupFigures:membrane/0", "ALevelMembraneFluidity:membrane/0", "ALevelExchangeDiseaseFigures:membrane/1", null, null],
+    stepFigures: [null, "ALevelCatchupFigures:membrane/0", "ALevelMembraneFluidity:membrane/0", "ALevelExchangeDiseaseFigures:membrane/1", null, null, null],
+    stepPhotos: {6: "colorimeter-red-green"},
     stepHeadings: [
       "",
       "The phospholipid bilayer",
@@ -2740,6 +2744,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Other parts",
       "Measuring permeability (RP4)",
       "Controlling variables",
+      "Choosing the colour of light",
     ],
     model: [
       "",
@@ -2748,6 +2753,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Glycoproteins and glycolipids act as receptors and for cell recognition. Cholesterol restricts the movement of phospholipids, making the membrane more stable.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
       "For a fair test, keep everything else the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "A red solution lets most red light through and absorbs more green light. For beetroot pigment, use green light (a green filter). The reading then changes more as more pigment leaks out.",
     ],
     checks: [
       {"label": "Prior learning check", "kind": "choice", "prompt": "Which part of a phospholipid is hydrophobic?", "options": [["The fatty acid tails", ""], ["The phosphate head", "The phosphate head is hydrophilic."], ["Both parts", "The head is hydrophilic."]], "answer": 0, "why": "Fatty acid tails repel water.", "hints": ["Which part faces inwards in a bilayer?"]},
@@ -2756,6 +2762,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "What does cholesterol do in a membrane?", "options": [["Restricts phospholipid movement, making it more stable", ""], ["Acts as a receptor", "Glycoproteins act as receptors."], ["Carries ions across", "Carrier and channel proteins do that."]], "answer": 0, "why": "Cholesterol reduces fluidity and stabilises the membrane.", "hints": ["How might a molecule between phospholipids affect their movement?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Beetroot discs are kept at 70 °C. Why does the water turn redder than at 30 °C?", "options": [["Heat damages membrane proteins and makes the bilayer more fluid, so pigment leaks out", ""], ["Heat makes beetroot produce more pigment", "The pigment is already there; it leaks out."], ["Heat makes the water evaporate", "The colour comes from leaked pigment."]], "answer": 0, "why": "High temperature denatures proteins and disrupts the bilayer.", "hints": ["What happens to proteins at high temperature?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why rinse the beetroot discs before the experiment?", "options": [["To remove pigment released from cells cut during preparation", ""], ["To make them warmer", "Rinsing does not set temperature."], ["To make the membranes more permeable", "Rinsing removes surface pigment only."]], "answer": 0, "why": "Otherwise pigment from cut cells adds to the reading.", "hints": ["Where else could pigment come from?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "The same sample let 97.5% of red light and 74.0% of green light through. Which colour of light is better for comparing how much pigment is in samples like this?", "options": [["Green, because the sample absorbs more of it", ""], ["Red, because more of it passes through the sample", "Light that passes straight through tells you little about the pigment."], ["Either, because it is the same sample", "The two readings differ, so the colour of light matters."]], "answer": 0, "why": "26.0% of the green light did not pass through, compared with 2.5% of the red. A larger effect makes differences between samples easier to measure.", "hints": ["Work out how much of each colour did not pass through."]},
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "Which part of the membrane allows cells to recognise each other?", "options": ["Glycoproteins", "Cholesterol", "Phospholipid tails"], "answer": 0, "hints": ["How might an outward-facing part of the membrane carry a recognition signal?"], "why": "Glycoproteins act as recognition sites and receptors."},
