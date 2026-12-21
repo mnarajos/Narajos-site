@@ -108,6 +108,13 @@
       caption: "A person on a rope is lifted towards a rope net, then comes back down. While they rise, their gravitational potential store increases.",
       description: "In a forest, a person hangs from a rope beside a large rope net with a yellow flag. They are lifted up to the height of the net, hang there for a moment, and then come back down towards the ground, moving up and down more than once."
     },
+    "own-fireworks-display": {
+      own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
+      width: 720, height: 1280,
+      title: "Fireworks going off close by",
+      caption: "Fireworks give out light and sound. The video starts silent; press Sound on to hear the bangs.",
+      description: "Fireworks burst in the dark above a garden table, with bright sparks, red and white flashes and smoke. The bangs can be heard if the sound is turned on."
+    },
     "own-uv-torch-fluorescence-in-tub": {
       own: true, file: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub.mp4", poster: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub-poster.webp",
       width: 720, height: 1280,
@@ -328,6 +335,18 @@
         caption.append(credit);
       }
       figure.append(picture, description, caption);
+      // A clip with info.sound has an audio track. It starts muted; the learner can turn the sound on.
+      if (info.sound) {
+        const sound = make("button", "lesson-animation-sound", "Sound on");
+        sound.type = "button";
+        sound.setAttribute("aria-pressed", "false");
+        sound.addEventListener("click", () => {
+          video.muted = !video.muted;
+          sound.setAttribute("aria-pressed", String(!video.muted));
+          sound.textContent = video.muted ? "Sound on" : "Sound off";
+        });
+        figure.insertBefore(sound, caption);
+      }
       this.append(figure);
 
       let failed = false;
