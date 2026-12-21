@@ -578,8 +578,9 @@ const DIAG={
  autumn:()=>miniStrip(S0({leaf:"autumn"}),RF0(S0({})),90,{labels:"n",w:220,all:true,aria:"Chromatogram of an autumn leaf: strong carotene and xanthophyll spots, faint chlorophyll spots and a grey-olive spot."}),
  flawed:()=>{let g=`<path class="a-glass" d="M40 30 V210 A30 30 0 0 0 100 210 V30"/><path class="c-pool" d="M42 170 H98 V210 A28 28 0 0 1 42 210 Z"/>`;
   g+=`<rect class="c-paper" x="54" y="34" width="32" height="200"/><line class="c-ink" x1="54" y1="190" x2="86" y2="190"/><ellipse cx="70" cy="190" rx="9" ry="6" fill="rgba(38,136,116,.5)"/>`;
-  const lab=(x,y,a,b)=>`<text class="f-sm" style="font-size:15.5px" x="${x}" y="${y}">${a} <tspan x="${x}" dy="18">${b}</tspan></text>`;
-  g+=lab(136,38,"No bung:","tube open")+`<line class="f-thin" x1="94" y1="176" x2="131" y2="146"/>`+lab(136,142,"Solvent above","starting line")+`<line class="f-thin" x1="82" y1="190" x2="131" y2="201"/>`+lab(136,197,"Starting line","drawn in ink");
+  // Labels name the parts only, so the student has to spot the errors (open tube, solvent above the line, ink line).
+  const lab=(x,y,a,b)=>`<text class="f-sm" style="font-size:15.5px" x="${x}" y="${y}">${a}${b?` <tspan x="${x}" dy="18">${b}</tspan>`:""}</text>`,ln=(x1,y1,y2)=>`<line class="f-thin" x1="${x1}" y1="${y1}" x2="131" y2="${y2}"/>`;
+  g+=ln(99,44,44)+lab(136,49,"Boiling tube")+ln(84,100,100)+lab(136,105,"Paper")+ln(93,180,150)+lab(136,155,"Solvent")+ln(82,190,199)+lab(136,204,"Starting line","(ink)");
   return`<svg viewBox="16 0 274 250" role="img" aria-label="A student's set-up: an open boiling tube with no bung, and solvent above an ink starting line on the paper.">${g}</svg>`;}};
 const DIAGINFO={tlc:"A thin-layer plate (silica gel, a different stationary phase) run in a different solvent. Rf values for this plate and solvent, given for this question: carotene 0.94, chlorophyll a 0.55, chlorophyll b 0.43, xanthophyll 0.28.",
  unknown:"Paper with 1 propanone : 9 petroleum ether. Pearson reference Rf values for this paper and solvent: carotene 0.95, xanthophyll 0.71, chlorophyll a 0.65, chlorophyll b 0.45.",
