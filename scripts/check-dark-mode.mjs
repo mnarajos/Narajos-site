@@ -95,10 +95,10 @@ try {
   await contrast("Teacher presentation");
   // A page-level choice must win over the device preference in either direction.
   await page.evaluate(() => document.documentElement.dataset.theme = "light");
-  assert.equal(await page.locator(".keystone-second").evaluate(el => getComputedStyle(el).color), "rgb(164, 71, 13)");
+  assert.equal(await page.locator("header.brand h1").evaluate(el => getComputedStyle(el).color), "rgb(31, 41, 55)");
   await page.emulateMedia({ colorScheme: "light" });
   await page.evaluate(() => document.documentElement.dataset.theme = "dark");
-  assert.equal(await page.locator(".keystone-second").evaluate(el => getComputedStyle(el).color), "rgb(255, 155, 84)");
+  assert.equal(await page.locator("header.brand h1").evaluate(el => getComputedStyle(el).color), "rgb(230, 239, 238)");
   await page.emulateMedia({ colorScheme: "dark" });
 
   for (const path of ["enzyme-inhibition", "cardiac-cycle"]) {
