@@ -487,6 +487,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
 <script src="/gcse/dotx.js"></script>
+<script src="/gcse/lesson-videos.js"></script>
 <script src="/gcse/lesson-extras.js"></script>
 </head>
 <body class="course-gcse" data-skin-dark>
@@ -4775,15 +4776,17 @@ function hubIcon(kind){
   revise:'<path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900" stroke="#00a38a" stroke-width="2.800"/><path d="M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200" stroke="#00a38a" stroke-width="2.800"/>'}[kind];
  return '<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 }
-/* A lesson box's icons: required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
-function hubRowIcons(t,c,shown){
+/* A lesson box's icons: video, required practicals, then maths skills, then skill practice (drawing and recall), each a shortcut on a laptop and a hint on a touch screen. */
+function hubRowIcons(t,c,shown,pairs,learn){
  var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
  var list=window.GcseLessonExtras.extras(t+"-"+c.id).filter(function(x){
   if(x.kind==="skill"||x.kind==="practice"){var k=SKILLS.filter(function(y){return y.id===x.id;})[0];if(!k||(k.ht&&S.tier==="F"))return false;}
   shown[x.kind+"-"+x.id]=true;return true;});
+ var videoPair=(pairs||[]).find(function(pair){return window.GcseLessonVideos.forLesson(pair.id,S.tier==="F").length;});
+ if(videoPair||window.GcseLessonVideos.forLesson(t+"-"+c.id,S.tier==="F").length)list.unshift({kind:"video",label:"Video in this lesson",hash:videoPair?gcseLearnHref(videoPair,c.id):learn});
  return '<p class="hub-row-icons">'+list.map(function(x){
   var attrs=' class="hub-row-icon" data-icon="'+x.kind+'" data-tip="'+esc(x.label)+'"';
-  return links?'<a'+attrs+' href="'+x.hash+'" aria-label="'+esc(x.label+": "+c.title)+'">'+window.GcseLessonExtras.icon(x.kind)+'</a>':'<span'+attrs+'>'+window.GcseLessonExtras.icon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
+  return links?'<a'+attrs+' href="'+esc(x.hash)+'" aria-label="'+esc(x.label+": "+c.title)+'">'+window.GcseLessonExtras.icon(x.kind)+'</a>':'<span'+attrs+'>'+window.GcseLessonExtras.icon(x.kind)+'<span class="sr-only">'+esc(x.label)+'</span></span>';
  }).join("")+'</p>';
 }
 function gcseRouteNav(path, current, available, reviseHref) {
@@ -6958,7 +6961,7 @@ function showTopic(t,focus,route="learn"){
    // Where the Learn lesson has its own title, the link's spoken name gives both: the lesson title shown, then the Learn lesson.
    var firstLabel=pairs.length?(pairs[0].label||pairs[0].title):'';if(firstLabel===c.title)firstLabel='';
    h+='<li class="concept ready hub-row" data-lesson="'+t+'-'+c.id+'"><div class="chead"><h3><a class="hub-row-title" href="'+esc(learn)+'"'+(firstLabel?' aria-label="'+esc(c.title)+'. Learn: '+esc(firstLabel)+'"':'')+'>'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3></div>'+
-    hubRowIcons(t,c,shown)+'<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
+    hubRowIcons(t,c,shown,pairs,learn)+'<a class="hub-row-revise" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a>'+
     (notes.length||others.length?'<p class="hub-row-notes">'+notes.map(function(n){return '<span>'+n+'</span>';}).join("")+(others.length?'<span class="hub-row-alsos">Also learn: '+others.join(" · ")+'</span>':'')+'</p>':'');
    h+='</li>';
   });

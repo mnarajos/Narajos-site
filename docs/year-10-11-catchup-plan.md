@@ -31,3 +31,48 @@ The order below follows the school’s Year 10 and Year 11 science catalogues. C
 - School sources: Year 10 and Year 11 Curriculum Catalogues, and QEMS Science Essential Ideas for Years 7 to 11.
 
 Publish each group only when lessons and their practice work. Label partial coverage at topic level. Keep the course links and full syllabus revision available through the existing GCSE companion.
+
+## Catch-up video shortcuts · 21 December 2026
+
+Owner commission: add the shortlisted Cognito videos as top-of-Learn links with
+matching topic-page video icons, using the existing More line. The owner explicitly
+requested metadata/link checks without watching each video. This change is scoped
+to external links; it does not commission player embeds or replace local teaching.
+
+The `public/gcse/lesson-videos.js` registry maps 61 maintained structured teaching
+IDs to Cognito videos. It is not a mapping of every generic Learn fallback. The
+same registry also includes 35 explicit concept aliases, reusing selected videos
+on the existing generic/inline Learn destinations without changing those routes.
+It supplies the topic icons and Learn links, including direct entry
+without an earlier topic-page visit. The icon opens the relevant Learn page;
+Cognito links open YouTube in a new tab. Separate complementary videos remain
+separate links, but duplicate IDs within a lesson are collapsed. The National Grid
+selection omits the shortlisted transformer supplement, which adds unnecessary
+scope; the Higher-only equilibrium supplement is excluded in Foundation.
+
+Selection evidence is in [the resource record](resource-data/gcse-catchup-videos.json):
+92 distinct Cognito videos, exact creator-linked AQA source pages, current embed
+titles, upload dates, descriptions, durations and dated HTTP/title/error checks.
+Each selected ID returned an HTTP 200 privacy-enhanced YouTube embed response with
+a title and no unavailable-video error. Direct watch pages returned proxy 403, so
+playback is not claimed. These are the versions linked by Cognito at the check,
+not proof that no newer upload exists. Views/likes and captions were unavailable;
+no popularity ranking or full scientific review is claimed. The current owner
+instruction governs these metadata-selected links rather than the usual full
+external-content review. This is an explicit scoped exception to EXT-01, not a
+change to the shared standard for embedded teaching videos.
+
+Coverage limits from the shortlist remain: quadrat footage is not established as
+a transect method; I–V, Hooke’s law, trolley, wave-measurement and infrared candidates
+support their concepts but are not claimed to teach every local practical step.
+The existing explanations, practical instructions, questions, drafts, tier and
+return routes remain the teaching provision when YouTube is blocked.
+
+Verification: `scripts/check-catchup-video-links.mjs` passed at 320, 390 and
+1280 CSS px, covering every mapped structured Learn destination, all 24 GCSE
+topic pages, six representative generic/inline mappings, direct entry, explicit
+and saved Foundation filtering, keyboard/touch access and reflow. The existing
+GCSE and A-level lesson-hub suites passed at the same widths. The
+[topic screenshot](reviews/catchup-video-links/gcse-topic-390.png) and
+[Learn screenshot](reviews/catchup-video-links/gcse-learn-390.png) were inspected.
+These are browser viewport emulations, not physical-phone or screen-reader tests.
