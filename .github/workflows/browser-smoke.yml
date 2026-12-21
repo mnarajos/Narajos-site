@@ -589,6 +589,9 @@ jobs:
       - name: Test Topic 2 magnification reasoning hints
         run: node scripts/check-alevel-context-magnification-hints.mjs
 
+      - name: Test Topic 2 calculation reasoning hints
+        run: node scripts/check-alevel-topic2-calculation-hints.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
