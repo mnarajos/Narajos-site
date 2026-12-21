@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 
@@ -20,7 +21,7 @@ try {
   const feedback = result.locator('[data-learning-feedback="correct"]');
   const deckSize = Number(await page.getByRole("progressbar").getAttribute("aria-valuemax"));
   const enterExpectedAnswer = async () => {
-    await input.fill(await page.locator(".kr-answer").textContent());
+    await input.fill(await gcseCardTestAnswer(page));
     await reveal.click();
   };
 
@@ -94,6 +95,7 @@ try {
   assert.equal(await page.locator('[data-learning-feedback="correct"]').count(), 0);
 
   const reduced = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  await reduced.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   await reduced.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await reduced.goto(`${base}/alevel/#spaced-new`, { waitUntil: "domcontentloaded" });
   // The displayed answer is also the canonical term checked by this review mode.

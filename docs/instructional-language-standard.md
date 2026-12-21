@@ -14,7 +14,7 @@ Judge text by what it does, then by the learner's course.
 | Procedural | "Start here", model instructions, task steps | One main action per sentence. Start with a familiar action verb (Press, Move, Compare, Find, Choose, Write). Use the exact label of the control. Put the instruction next to the thing it refers to. Ask one question at a time. Say what to change, what to observe and what to record. |
 | Explanatory | Key ideas, worked examples, captions | Short sentences with explicit causal links ("so", "because", "this means"). One new idea per sentence. Explain a new term when it first appears, then use it. Refer to the diagram the pupil can see. |
 | Disciplinary | Scientific statements, vocabulary | Accurate and precise. Keep essential Tier 3 terms and useful Tier 2 words, and bridge from everyday language: "spread from where they are more concentrated (crowded) to where they are less concentrated". Use the same term for the same concept throughout a topic. |
-| Assessment | Questions, options, hints, feedback, model answers | Use the conventions of the course and exam board. Use only terms and representations that the linked teaching has taught. Feedback addresses the misconception behind the chosen option. Hints are specific to the question. |
+| Assessment | Questions, options, hints, feedback, model answers | Use the conventions of the course and exam board. Use the course's taught knowledge; supply unfamiliar contextual terms or representations needed for a new application rather than assuming off-specification knowledge. Feedback addresses the reasoning or error represented by the chosen option; one answer does not establish the learner's misconception. Hints are specific to the question. |
 
 ## 2. Expectations by course
 
@@ -68,7 +68,7 @@ Procedural and operational text stays accessible on every course, however hard t
 - Bridge in this order: everyday description, then the term, then use the term again in a check.
 - Bracketed glossary links (`[term]` in KS3 data) support the text. They do not replace an explanation in the text.
 - Keep one name for one object or concept within a topic (for example trolley, not trolley and cart; letters X and Y, not colours, when the lesson uses letters).
-- Avoid non-target sophisticated words in instructions (for example "intermediate", "insufficient", "omitted", "magnitude"). Keep them where they are the learning target.
+- Avoid non-target sophisticated words in instructions (for example "intermediate", "insufficient", "omitted", "magnitude", "attribute"; say "caused by", "put down to" or "assume ... caused" instead). Keep them where they are the learning target.
 
 ## 6. What not to do
 

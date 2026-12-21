@@ -33,7 +33,7 @@ const errors = [];
 
 const trigger = (page, id) => page.locator(`main button.context-vocabulary-term[data-vocabulary-term="${id}"]`);
 const panel = page => page.locator("dialog.vocabulary-panel[open]");
-const wordHelp = page => page.getByRole("button", { name: "Word help", exact: true });
+const wordHelp = page => page.getByRole("button", { name: "Glossary", exact: true });
 const closeHelp = page => panel(page).getByRole("button", { name: "Close word help" });
 const moreHelp = page => panel(page).getByRole("checkbox", { name: "More word help" });
 const search = page => panel(page).getByRole("searchbox", { name: "Find a biology term" });
@@ -60,19 +60,22 @@ async function checkOpenPanelAccessibility(page) {
 }
 
 async function checkPreference(page) {
-  await page.goto(course + "#lesson-a2-mitindex");
-  await page.getByRole("button", { name: "Start questions", exact: true }).waitFor();
+  await page.goto(course + "#catchup-a1-monopoly");
+  await page.locator("section.companion-key").waitFor();
+  await wordHelp(page).click();
+  assert.equal(await moreHelp(page).isChecked(),true,"Learn starts with fuller vocabulary support");
+  await moreHelp(page).uncheck();await closeHelp(page).click();
   const main = page.locator("main");
   const annotations = main.locator("button.context-vocabulary-term");
   const selectiveCount = await annotations.count();
   await capture(page, "selective");
   await wordHelp(page).press("Enter");
-  assert.equal(await moreHelp(page).isChecked(), false, "Ordinary revision starts with selective support");
-  assert.match(await panel(page).innerText(), /Activity default/);
-  assert.equal(await page.evaluate(key => localStorage.getItem(key), preferenceKey), null);
-  await search(page).fill("mitosis");
-  await panel(page).getByRole("button", { name: "Mitosis", exact: true }).click();
-  assert.match(await panel(page).innerText(), /chromosom|nucle/i, "Core terms can be found through lookup");
+  assert.equal(await moreHelp(page).isChecked(), false, "A saved selective preference applies to Learn");
+  assert.match(await panel(page).innerText(), /Saved preference/);
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), preferenceKey), "selective");
+  await search(page).fill("monomer");
+  await panel(page).getByRole("button", { name: "Monomer", exact: true }).click();
+  assert.match(await panel(page).innerText(), /small.*unit/i, "Core terms can be found through lookup");
   await page.keyboard.press("Escape");
   assert(await wordHelp(page).evaluate(button => button === document.activeElement));
 
@@ -81,7 +84,7 @@ async function checkPreference(page) {
   await moreHelp(page).check();
   const increasedCount = await annotations.count();
   assert(increasedCount > selectiveCount, "An explicit preference adds terms to the same passage");
-  console.log(`Root tip squash notes show ${selectiveCount} highlighted terms with selective support and ${increasedCount} with more word help.`);
+  console.log(`Monomers and polymers Learn notes show ${selectiveCount} highlighted terms with selective support and ${increasedCount} with more word help.`);
   assert.match(await panel(page).innerText(), /Saved preference/);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), preferenceKey), "more");
   assert.equal(await page.evaluate(key => localStorage.getItem(key), progressKey), progressBefore);
@@ -92,8 +95,8 @@ async function checkPreference(page) {
   assert.equal(await moreHelp(page).isChecked(), true);
   assert.match(await panel(page).innerText(), /Saved preference/);
   await panel(page).getByRole("button", { name: "Use activity default", exact: true }).click();
-  assert.equal(await moreHelp(page).isChecked(), false);
-  assert.equal(await annotations.count(), selectiveCount);
+  assert.equal(await moreHelp(page).isChecked(), true);
+  assert.equal(await annotations.count(), increasedCount);
   await closeHelp(page).click();
 
   await page.goto(course + "#catchup-a1-monopoly");
@@ -232,7 +235,7 @@ async function checkPhone(page) {
 
 async function checkAssessment(page) {
   await page.evaluate(({ key, state }) => localStorage.setItem(key, JSON.stringify(state)), {
-    key: progressKey, state: { tier: "F", quick: false, sound: false, best: {} }
+    key: progressKey, state: { tier: "F", best: {} }
   });
   await page.goto(course + "#lesson-a1-monopoly");
   await page.reload();
@@ -241,7 +244,7 @@ async function checkAssessment(page) {
   const check = page.locator("#act");
   for (let i = 0; i < 3; i++) {
     assert.doesNotMatch(await question.innerText(), /what is a hydrolysis reaction/i);
-    await correct.check();
+    await correct.press("Space");
     await check.click();
     await check.click();
   }
@@ -255,7 +258,7 @@ async function checkAssessment(page) {
   assert.equal(await reveal.count(), 1);
   assert.doesNotMatch(await panel(page).innerText(), /water.*break.*bond/i, "Lookup applies the target-knowledge gate");
   await closeHelp(page).click();
-  await correct.check();
+  await correct.press("Space");
   await trigger(page, "hydrolysis").first().press("Space");
   assert(await correct.isChecked(), "Opening help keeps the chosen answer");
   assert.doesNotMatch(await panel(page).innerText(), /water.*break.*bond/i, "Inline definition applies the same gate");
@@ -270,12 +273,12 @@ async function checkAssessment(page) {
   await trigger(page, "hydrolysis").first().press("Enter");
   assert(await reveal.isVisible());
   await closeHelp(page).click();
-  await correct.check();
+  await correct.press("Space");
   await check.click();
   assert.doesNotMatch(await page.locator("#fb").innerText(), /quick check is next/i, "Dismissing the gate does not report assistance");
 
   await page.goto(course + "#exam-evidence");
-  await page.getByRole("button", { name: "Go straight to questions", exact: true }).click();
+  await page.getByRole("button", { name: "Skip the worked example", exact: true }).click();
   const answer = page.getByRole("textbox", { name: "Your answer (%)", exact: true });
   await answer.fill("2");
   await wordHelp(page).click();

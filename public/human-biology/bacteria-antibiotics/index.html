@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://narajos.com/human-biology/bacteria-antibiotics/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Bacteria: growth and antibiotics – Narajos Keystone"><meta property="og:description" content="Grow a simulated lawn of E. coli, test antibiotics against a control and watch a population grow. Cambridge OCR AAQ Human Biology units F170 and F171."><meta property="og:url" content="https://narajos.com/human-biology/bacteria-antibiotics/"><meta property="og:image" content="https://narajos.com/assets/social/human-biology-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with Cambridge OCR AAQ Human Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bacteria: growth and antibiotics – Narajos Keystone"><meta name="twitter:description" content="Grow a simulated lawn of E. coli, test antibiotics against a control and watch a population grow. Cambridge OCR AAQ Human Biology units F170 and F171."><meta name="twitter:image" content="https://narajos.com/assets/social/human-biology-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with Cambridge OCR AAQ Human Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -270,7 +271,8 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 .dt th{background:var(--grey-soft);font-weight:600}.dt input{width:4.4rem;font:inherit;text-align:center;border:1.5px solid var(--acc);border-radius:6px;padding:.2rem;background:var(--card);color:var(--ink)}
 .dt .ok{color:var(--good);font-weight:700}
 #bench,#psvg,#msvg,#csvg{max-width:none!important;width:100%;height:auto;display:block;border-radius:12px;touch-action:none}
-.rcode{font:700 11px system-ui,sans-serif;fill:#3f3a2b}.rcode.big{font-size:16px}.ecode{font:700 13px system-ui,sans-serif;fill:#111}
+.rcode{font:700 11px system-ui,sans-serif;fill:#3f3a2b}.rcode.big{font-size:16px}.ecode{font:700 18px system-ui,sans-serif;fill:#111}
+.res-paper svg{background:#fff;border-radius:8px}
 .elab{font:500 14px Arial,sans-serif;fill:#111}.elab.small{font-size:12px}.hand{font:italic 15px 'Segoe Print','Comic Sans MS',cursive;fill:#1d2a6b}
 .lcd{font:700 9px ui-monospace,monospace;fill:#8ef0a4}.rnum{font:600 11px system-ui,sans-serif;fill:#222}
 .mol{fill:#2f6f9f;opacity:.8}.cell{fill:#cfae55;stroke:#8a6d24;stroke-width:.7}.dead{fill:none;stroke:#a8916a;stroke-dasharray:2 2}
@@ -329,6 +331,8 @@ html,body{overflow-x:hidden}
 @media(max-width:560px){.tg b{font-size:0;padding:.1rem .3rem}.tg b::before{content:"✓";font-size:.85rem}.tg:not(.on) b::before{content:"✗"}}
 @media(max-width:560px){.ptabs.n5{flex-wrap:wrap;overflow:visible}.ptabs.n5 .chip{flex:1 1 auto;justify-content:center}}
 .dgm.bact .elab.small{font-size:19px}
+.dgm.shapes .elab{font-size:26px}
+.ecode{font-size:18px}
 /* scene labels sit on fixed, light-coloured drawings: fixed dark ink plus a light halo, in both themes */
 #bench .lab-t,#bench .lab-s,#csvg .lab-t,#csvg .lab-s,.gsv .lab-s,.wsvg .lab-s{fill:#1f2a33!important;paint-order:stroke;stroke:#f6f3ea;stroke-width:3.5px;stroke-linejoin:round}
 .wsvg .rnum.red{fill:#a93226}
@@ -344,6 +348,9 @@ html,body{overflow-x:hidden}
 main+footer.wrap{margin-top:1.2rem;padding-bottom:1.4rem;font-size:.86rem;color:var(--muted)}
 @media(max-width:560px){.cb-back{margin-left:0;flex-basis:100%}}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="hb">
 <header class="top">
@@ -383,7 +390,7 @@ main+footer.wrap{margin-top:1.2rem;padding-bottom:1.4rem;font-size:.86rem;color:
     </details>
   <aside class="going-further" aria-labelledby="gf-h"><h2 id="gf-h">Going further</h2><p>See how this investigation appears in <a href="/alevel/antimicrobial-agar/">AQA A-level Biology</a>, with area calculations and statistics.</p></aside>
 </main>
-<footer class="wrap"><p>This simulation is an unofficial revision tool, not a substitute for practical work, and is not produced or endorsed by Cambridge OCR.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Use this simulation alongside hands-on practical work.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -1201,7 +1208,7 @@ function microHTML(){const R=rng(5);let rib="";for(let i=0;i<30;i++){let x,y;do{
  for(let i=0;i<10;i++){const a=-2.2+i*.48;f+=`<circle cx="${(250+17*Math.cos(a)).toFixed(1)}" cy="${(70+17*Math.sin(a)).toFixed(1)}" r="5.5" fill="#5f7d4a" stroke="#3e5a2e"/>`;}
  f+=ld(60,168,12,100,"start","Hypha")+ld(197,108,60,48,"start","Septum (cross-wall)")+ld(262,54,312,22,"end","Spores")+`</svg>`;
  return`<div class="fig app"><h3 class="figh">Bacterium <span class="spec">about 2 µm long</span></h3>${b}<div class="mgrid"><div><h3 class="figh">Virus <span class="spec">about 0.1 µm</span></h3>${v}</div><div><h3 class="figh">Fungus <span class="spec">hyphae about 5 µm wide</span></h3>${f}</div></div><p class="spec">Not to scale: a virus is about 20 times smaller than this bacterium.</p></div>`;}
-function shapesHTML(){let s=`<svg viewBox="0 0 480 170" role="img" aria-label="Three bacteria drawn as seen under a microscope. X: round cells in clusters. Y: rod-shaped cells. Z: spiral cells." class="dgm"><rect width="480" height="170" rx="10" class="dbg"/>`;
+function shapesHTML(){let s=`<svg viewBox="0 0 480 170" role="img" aria-label="Three bacteria drawn as seen under a microscope. X: round cells in clusters. Y: rod-shaped cells. Z: spiral cells." class="dgm shapes"><rect width="480" height="170" rx="10" class="dbg"/>`;
  [[70,60],[88,52],[82,74],[100,68],[64,80],[106,86],[90,92],[118,62]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="#c9b3e0" stroke="#6b4c8a" stroke-width="1.5"/>`);
  [[200,56,20],[246,74,-10],[214,98,8],[270,46,30]].forEach(([x,y,a])=>s+=`<rect x="${x-22}" y="${y-8}" width="44" height="16" rx="8" transform="rotate(${a} ${x} ${y})" fill="#c9b3e0" stroke="#6b4c8a" stroke-width="1.5"/>`);
  [[326,58],[338,100]].forEach(([x,y])=>{let d=`M${x} ${y}`;for(let i=0;i<4;i++)d+=` q8 -14 16 0 t16 0`;s+=`<path d="${d}" fill="none" stroke="#6b4c8a" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9b3e0" stroke-width="4" stroke-linecap="round"/>`;});
@@ -1211,10 +1218,10 @@ function streakHTML(){let s=`<svg viewBox="0 0 300 300" role="img" aria-label="S
  const R=rng(9),zig=(cx,cy,ang,n,w,h)=>{const P=[];for(let i=0;i<=n;i++){const u=i/n*w-w/2,v=(i%2?1:-1)*h/2,ca=Math.cos(ang),sa=Math.sin(ang);P.push([cx+u*ca-v*sa,cy+u*sa+v*ca]);}return P;};
  const along=(P,step,fn)=>{for(let k=0;k<P.length-1;k++){const[x0,y0]=P[k],[x1,y1]=P[k+1],L=Math.hypot(x1-x0,y1-y0);for(let d=0;d<L;d+=step)fn(x0+(x1-x0)*d/L,y0+(y1-y0)*d/L);}};
  const S1=zig(92,96,.6,6,80,34),S2=zig(214,100,1.9,6,80,30),S3=zig(206,214,2.6,6,80,30),S4=zig(92,206,-1.9+3.14,5,80,34);
- s+=`<path d="M${S1.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")}" fill="none" stroke="#d2bd6c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
- along(S2,3,(x,y)=>s+=`<circle cx="${(x+(R()-.5)*3).toFixed(1)}" cy="${(y+(R()-.5)*3).toFixed(1)}" r="${(2.6+R()).toFixed(1)}" fill="#d7c47c"/>`);
- along(S3,9,(x,y)=>{if(R()<.8)s+=`<circle cx="${(x+(R()-.5)*4).toFixed(1)}" cy="${(y+(R()-.5)*4).toFixed(1)}" r="3" fill="#dccb85" stroke="#b9a458" stroke-width=".8"/>`;});
- along(S4,24,(x,y)=>{if(R()<.85)s+=`<circle cx="${(x+(R()-.5)*6).toFixed(1)}" cy="${(y+(R()-.5)*6).toFixed(1)}" r="4.2" fill="#e0cf8a" stroke="#b9a458" stroke-width=".8"/>`;});
+ s+=`<path d="M${S1.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")}" fill="none" stroke="#826b24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+ along(S2,3,(x,y)=>s+=`<circle cx="${(x+(R()-.5)*3).toFixed(1)}" cy="${(y+(R()-.5)*3).toFixed(1)}" r="${(2.6+R()).toFixed(1)}" fill="#826b24"/>`);
+ along(S3,9,(x,y)=>{if(R()<.8)s+=`<circle cx="${(x+(R()-.5)*4).toFixed(1)}" cy="${(y+(R()-.5)*4).toFixed(1)}" r="3" fill="#826b24" stroke="#826b24" stroke-width=".8"/>`;});
+ along(S4,24,(x,y)=>{if(R()<.85)s+=`<circle cx="${(x+(R()-.5)*6).toFixed(1)}" cy="${(y+(R()-.5)*6).toFixed(1)}" r="4.2" fill="#826b24" stroke="#826b24" stroke-width=".8"/>`;});
  [[86,64,"1"],[244,48,"2"],[262,226,"3"],[58,240,"4"]].forEach(([x,y,t])=>s+=`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#333"/><text x="${x}" y="${y+5}" text-anchor="middle" class="elab small dl">${t}</text>`);
  return`<div class="fig app"><h3 class="figh">A streak plate after incubation</h3>${s}</svg><p class="spec">The loop is flamed between each section, then drawn from the end of the last section into the next.</p></div>`;}
 const KOCH=[['<circle cx="20" cy="22" r="9"/><circle cx="42" cy="22" r="9"/><path d="M12 40 h38"/>',"The microorganism is found in every person with the disease, and not in healthy people"],
@@ -1230,16 +1237,16 @@ function milkHTML(){const X=t=>50+t/72*320,Y=v=>190-(v-2)/7*170;let s=`<svg view
  s+=`<text x="${X(30)}" y="${Y(9)-8}" class="rnum ax" fill="#c0392b">20 °C</text><text x="${X(40)}" y="${Y(f5(40))+22}" class="rnum ax">5 °C (fridge)</text><text x="210" y="230" text-anchor="middle" class="rnum ax">Time / hours</text><text transform="translate(12,105) rotate(-90)" text-anchor="middle" class="rnum ax">Bacteria per cm³</text></svg>`;
  return`<div class="fig app"><h3 class="figh">Bacteria in milk at two temperatures</h3>${s}<p class="spec">Simulated data, log scale.</p></div>`;}
 function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg viewBox="0 0 ${opts.w||330} 220" role="img" aria-label="${esc(opts.aria||"Agar plate")}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#c9c9c9" stroke="#222" stroke-width="1.4"/>`;
- zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"/>`;});
+ zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"${opts.outline?' stroke="#555" stroke-width="1.5"':""}/>`;});
  (opts.cols||[]).forEach(([x,y])=>s+=`<circle cx="${cx+x*sc}" cy="${cy+y*sc}" r="2.6" fill="#8a8a8a" stroke="#555" stroke-width=".6"/>`);
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
 function diagHTML(k){
- if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:14}];
+ if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:18}];
   const cols=[[-21,13],[-4,27],[-18,27]];
-  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
- if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:15},{L:"S",x:18,y:-16,d:13},{L:"T",x:18,y:18,d:21},{L:"C",x:-18,y:18,d:12}];
-  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
+  return`<div class="fig app res-paper"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+ if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:23},{L:"S",x:18,y:-16,d:21},{L:"T",x:18,y:18,d:29},{L:"C",x:-18,y:18,d:20}];
+  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{outline:true,aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
  if(k==="micro")return microHTML();if(k==="shapes")return shapesHTML();if(k==="streak")return streakHTML();if(k==="koch")return kochHTML();if(k==="milk")return milkHTML();
  if(k==="anom")return anomHTML();if(k==="dilt")return diltHTML();
  return"";}

@@ -228,7 +228,7 @@
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
-    explain: "1.8² = 3.24, and 81 ÷ 3.24 = 25.0.",
+    explain: "1.8² = 3.24, and ⟦81|3.24⟧ = 25.0.",
     misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
     hintCue: "Square the height first." });
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
@@ -303,4 +303,13 @@
      ["A low-phenylalanine diet", "That is for PKU."],
      ["Iron supplements", "Iron treats iron deficiency, not fatty liver."]],
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
+
+  // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
+  S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
+    "Which statement correctly separates transamination from deamination in the liver?",
+    [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
+     ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
+     ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
+     ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
+    "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
 })();

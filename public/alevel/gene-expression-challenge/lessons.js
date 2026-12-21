@@ -1,0 +1,296 @@
+/* AQA Topic 4: one Challenge per gene expression lesson (16 December 2026).
+   Course order: DNA, genes and chromosomes → genetic code → mRNA and tRNA →
+   transcription → translation → gene mutations. Each sequence uses only its
+   lesson, earlier lessons and GCSE knowledge: the genetic code Challenge uses
+   DNA triplets only (no mRNA, codons or tRNA), and transcription does not need
+   translation. */
+(function () {
+  'use strict';
+
+  const marks = items => `<p>Mark points:</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const table = (caption, headers, rows) => `<div class="gene-table-scroll" role="region" tabindex="0" aria-label="${caption}"><table class="gene-table"><caption>${caption}</caption><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const key = (caption, rows) => table(caption, ['Amino acid', rows.label], rows.items);
+  const dnaKey = key('DNA triplets and the amino acids they code for', {label: 'DNA triplets', items: [
+    ['Methionine (Met)', 'ATG'], ['Phenylalanine (Phe)', 'TTT, TTC'], ['Lysine (Lys)', 'AAA, AAG'], ['Alanine (Ala)', 'GCT, GCC, GCA, GCG'], ['Glutamate (Glu)', 'GAA, GAG']]});
+  const mrnaKey = key('mRNA codons and the amino acids they code for', {label: 'mRNA codons', items: [
+    ['Methionine (Met)', 'AUG'], ['Proline (Pro)', 'CCU, CCC'], ['Lysine (Lys)', 'AAA, AAG'], ['Alanine (Ala)', 'GCU, GCC'], ['Phenylalanine (Phe)', 'UUU'], ['Glutamate (Glu)', 'GAA, GAG'], ['Valine (Val)', 'GUA, GUG'], ['Stop', 'UAA, UAG, UGA']]});
+
+  const teaching = {
+    code: '<p>A sequence of three DNA bases, a <b>triplet</b>, codes for a specific amino acid. The genetic code is <b>universal</b> (the same triplets code for the same amino acids in almost all organisms), <b>non-overlapping</b> (each base is read in only one triplet) and <b>degenerate</b> (more than one triplet codes for most amino acids).</p><p>In eukaryotes much nuclear DNA does not code for polypeptides. Within a gene, <b>exons</b> code for amino acids and are separated by non-coding <b>introns</b>.</p>',
+    transcription: '<p>In the nucleus, hydrogen bonds between the DNA strands break and one strand acts as the <b>template</b>. Free RNA nucleotides line up by complementary base pairing (A with U, T with A, C with G, G with C). <b>RNA polymerase</b> joins them, forming <b>phosphodiester bonds</b>.</p><p>Prokaryotes make mRNA directly. Eukaryotes make <b>pre-mRNA</b>, which is <b>spliced</b> to remove the introns, forming mRNA. RNA contains uracil instead of thymine.</p>',
+    translation: '<p>At a ribosome, a tRNA with an <b>anticodon</b> complementary to the first codon brings its specific amino acid. A second tRNA binds to the next codon and a <b>peptide bond</b> forms between the amino acids (condensation). The ribosome moves along the mRNA and the first tRNA leaves. <b>ATP</b> provides energy, for example to attach amino acids to tRNA. Translation continues until a <b>stop codon</b>.</p>',
+    mutation: '<p>A <b>gene mutation</b> is a change in the base sequence of DNA. A <b>substitution</b> may not change the amino acid, because the code is degenerate. An <b>addition or deletion</b> of a base causes a <b>frame shift</b>, changing how later bases are grouped into triplets, so many amino acids may change.</p><p>A change in the amino acid sequence (primary structure) can change the hydrogen, ionic and disulfide bonds that hold the <b>tertiary structure</b>, changing the protein’s shape and function. <b>Mutagenic agents</b>, such as ionising radiation and some chemicals, increase the mutation rate.</p>'
+  };
+
+  const genesTable = table('Two genes from the same organism', ['Gene', 'Length of gene / base pairs', 'Total length of exons / base pairs'], [['A', '3000', '900'], ['B', '1500', '1200']]);
+  const amanitinTable = table('Simulated results: labelled uracil built into RNA in isolated nuclei in 30 minutes / arbitrary units', ['Nuclei', 'Labelled RNA'], [['Without α-amanitin', '100'], ['With α-amanitin', '12']]);
+  const tetracyclineTable = table('Simulated results: protein synthesis with tetracycline, as a percentage of the rate without it', ['Cells', 'Protein synthesis / %'], [['Bacterial cells', '10'], ['Human cells', '95']]);
+  const mutagenTable = table('Simulated results: mutant colonies of bacteria on each plate', ['Plate', 'Mutant colonies'], [['No chemical', '20'], ['Chemical X', '180']]);
+
+  const sets = {
+    code: {
+      'code-read': {
+        route: 'challenge', title: 'Read the key',
+        intro: `<p>Use the key to read part of a gene. Read the bases in triplets from the left.</p>${dnaKey}<p class="sequence">DNA: ATG TTT AAG</p>`,
+        prompt: 'Which amino acid sequence does this DNA code for?', kind: 'choice',
+        choices: [['right', 'Met–Phe–Lys'], ['order', 'Met–Lys–Phe'], ['start', 'Phe–Met–Lys'], ['four', 'Met–Phe–Phe–Lys']],
+        answer: 'right', hints: ['Split the bases into triplets, then find each triplet in the key.'],
+        correct: 'ATG codes for methionine, TTT for phenylalanine and AAG for lysine.', retry: 'Read one triplet at a time, in order.',
+        model: 'Met–Phe–Lys.', next: 'code-insulin'
+      },
+      'code-insulin': {
+        route: 'challenge', title: 'How many bases?',
+        intro: '<p>Human insulin is made of two polypeptide chains containing 51 amino acids in total.</p>',
+        prompt: 'What is the minimum number of DNA bases needed to code for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
+        hints: ['How many bases code for one amino acid?'],
+        correct: 'Each amino acid is coded for by a triplet of three bases: 51 × 3 = 153.', retry: 'Each amino acid needs one triplet of bases.',
+        model: '153 (51 × 3).', next: 'code-score'
+      },
+      'code-score': {
+        route: 'challenge', title: 'Which answer scores more?',
+        intro: `${dnaKey}<p>Two students explained what “degenerate” means.</p><p><strong>Answer 1:</strong> “One triplet codes for more than one amino acid.”</p><p><strong>Answer 2:</strong> “More than one triplet codes for the same amino acid, for example GCT and GCC both code for alanine.”</p>`,
+        prompt: 'Which is the best judgement?', kind: 'choice',
+        choices: [['two', 'Answer 2 is correct; Answer 1 has the idea the wrong way round'], ['one', 'Answer 1 is correct; Answer 2 describes a different property'], ['both', 'Both are correct ways of saying the same thing'], ['neither', 'Neither is correct, because degenerate means non-overlapping']],
+        answer: 'two', hints: ['Look at the key: does any triplet appear against two amino acids?'],
+        correct: 'Several triplets code for the same amino acid; each triplet codes for only one amino acid.', retry: 'In the key, count the triplets for alanine, then check whether any triplet codes for two amino acids.',
+        model: 'Answer 2: more than one triplet codes for the same amino acid.', next: 'code-overlap'
+      },
+      'code-overlap': {
+        route: 'challenge', title: 'Read in triplets',
+        intro: '<p class="sequence">DNA: ATG TTT AAG</p><p>These nine bases code for three amino acids. If the code were read from every base in turn (ATG, TGT, GTT, and so on), the same bases would give seven triplets.</p>',
+        prompt: 'Which property of the genetic code means the nine bases give only three triplets?', kind: 'choice',
+        choices: [['non', 'It is non-overlapping: each base is read in only one triplet'], ['deg', 'It is degenerate: more than one triplet codes for most amino acids'], ['uni', 'It is universal: the same triplets are used in almost all organisms'], ['intron', 'Some of the bases are introns']],
+        answer: 'non', hints: ['How many triplets is each base part of?'],
+        correct: 'Each base belongs to only one triplet: the code is non-overlapping.', retry: 'The question is about how the bases are grouped, not which amino acids they code for.',
+        model: 'Non-overlapping: each base is read in only one triplet.', next: 'code-universal'
+      },
+      'code-universal': {
+        route: 'challenge', title: 'Human insulin from bacteria',
+        intro: '<p>Scientists put a copy of the human insulin gene, containing no introns, into bacteria. The bacteria make a polypeptide with the same amino acid sequence as human insulin.</p>',
+        prompt: 'Explain why the bacteria make the same amino acid sequence as human cells. (2 marks)', kind: 'written',
+        hints: ['Which property of the genetic code is shared by bacteria and humans?'],
+        criteria: marks(['The genetic code is universal.', 'So the same triplets code for the same amino acids in bacteria and in humans.']),
+        model: 'The genetic code is universal, so each triplet codes for the same amino acid in bacteria as in human cells.', next: 'code-exons'
+      },
+      'code-exons': {
+        route: 'challenge', title: 'Count the coding bases',
+        intro: '<p>A eukaryotic gene is 1800 base pairs long. Its exons have a total length of 450 base pairs; the rest of the gene is introns.</p>',
+        prompt: 'How many amino acids does this gene code for? Ignore any triplet that does not code for an amino acid.', kind: 'number', answer: 150, tolerance: 0,
+        hints: ['Only the exons code for amino acids.'],
+        correct: 'Only exons code for amino acids: ⟦450|3⟧ = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
+        model: '150 (⟦450|3⟧).', next: 'code-evaluate'
+      },
+      'code-evaluate': {
+        route: 'challenge', title: 'Evaluate the claim',
+        intro: `${genesTable}<p>A student says: “A longer gene always codes for a longer polypeptide.”</p>`,
+        prompt: 'Use the data to evaluate this claim. (3 marks)', kind: 'written',
+        hints: ['Work out how many amino acids each gene codes for.'],
+        criteria: marks(['Gene A is longer but codes for 300 amino acids; gene B is shorter but codes for 400 amino acids.', 'Introns do not code for amino acids / only exons code for amino acids.', 'So the length of the polypeptide depends on the length of the exons, not of the whole gene.']),
+        model: 'The data do not support the claim. Gene A is longer (3000 base pairs) but its exons code for only 300 amino acids, while gene B (1500 base pairs) codes for 400. Introns do not code for amino acids, so polypeptide length depends on the total length of the exons.', next: null
+      }
+    },
+    transcription: {
+      'tr-mrna': {
+        route: 'challenge', title: 'Transcribe the template',
+        intro: '<p class="sequence">DNA template strand: TAC GGA TTC</p>',
+        prompt: 'Which mRNA is transcribed from this template strand?', kind: 'choice',
+        choices: [['right', 'AUG CCU AAG'], ['thymine', 'ATG CCT AAG'], ['copy', 'UAC GGA UUC'], ['mixed', 'AUG CCT AAG']],
+        answer: 'right', hints: ['Pair each template base: A with U, T with A, C with G, G with C.'],
+        correct: 'mRNA is complementary to the template, with uracil in place of thymine.', retry: 'RNA contains U, not T, and is complementary to the template, not a copy of it.',
+        model: 'AUG CCU AAG.', next: 'tr-enzyme'
+      },
+      'tr-enzyme': {
+        route: 'challenge', title: 'Joining the nucleotides',
+        intro: '<p>During transcription, RNA nucleotides line up along the template strand.</p>',
+        prompt: 'Which enzyme joins the RNA nucleotides, and which bond does it form?', kind: 'choice',
+        choices: [['rnap', 'RNA polymerase; phosphodiester bonds'], ['dnap', 'DNA polymerase; phosphodiester bonds'], ['hbond', 'RNA polymerase; hydrogen bonds'], ['helicase', 'DNA helicase; phosphodiester bonds']],
+        answer: 'rnap', hints: ['The enzyme makes RNA. Which bond joins nucleotides in a strand?'],
+        correct: 'RNA polymerase joins RNA nucleotides by phosphodiester bonds. Hydrogen bonds hold base pairs together.', retry: 'Hydrogen bonds form between bases; the bond along the strand is different.',
+        model: 'RNA polymerase; phosphodiester bonds.', next: 'tr-percent'
+      },
+      'tr-percent': {
+        route: 'challenge', title: 'Predict the bases',
+        intro: table('Bases in one DNA template strand / %', ['Base', 'Percentage'], [['Adenine', '22'], ['Thymine', '30'], ['Cytosine', '28'], ['Guanine', '20']]),
+        prompt: 'What percentage of the bases in the mRNA transcribed from this strand are uracil?', unitLabel: '%', kind: 'number', answer: 22, tolerance: 0,
+        hints: ['Which template base pairs with uracil?'],
+        correct: 'Uracil pairs with adenine on the template, so the mRNA has 22% uracil.', retry: 'Uracil in mRNA pairs with one base in the template.',
+        model: '22%: uracil pairs with adenine.', next: 'tr-splice'
+      },
+      'tr-splice': {
+        route: 'challenge', title: 'Pre-mRNA and mRNA',
+        intro: '<p>In a eukaryotic cell, the pre-mRNA transcribed from one gene is 6000 nucleotides long. The mRNA that leaves the nucleus is 1500 nucleotides long.</p>',
+        prompt: 'Explain the difference. (2 marks)', kind: 'written',
+        hints: ['What is removed from pre-mRNA before it leaves the nucleus?'],
+        criteria: marks(['Pre-mRNA is spliced.', 'Introns / non-coding sequences are removed (so the mRNA contains only exons).']),
+        model: 'The pre-mRNA is spliced: the introns are removed, so the mRNA is shorter.', next: 'tr-bacteria'
+      },
+      'tr-bacteria': {
+        route: 'challenge', title: 'A gene in bacteria',
+        intro: '<p>Scientists put a human gene, including its introns, into bacteria. The bacteria do not make the human protein.</p>',
+        prompt: 'Which is the most likely explanation?', kind: 'choice',
+        choices: [['splice', 'Bacteria do not splice pre-mRNA, so the introns are not removed'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
+        answer: 'splice', hints: ['Prokaryotes make mRNA directly. What step do they not carry out?'],
+        correct: 'Prokaryotes produce mRNA directly and do not splice, so the introns stay in the mRNA.', retry: 'Bacteria do transcribe DNA and use the same code. What happens to introns in eukaryotes?',
+        model: 'Bacteria do not splice pre-mRNA, so the introns remain.', next: 'tr-uracil'
+      },
+      'tr-uracil': {
+        route: 'challenge', title: 'Choosing a label',
+        intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers measured transcription in isolated nuclei by supplying radioactively labelled uracil and measuring how much was built into RNA.</p>',
+        prompt: 'Why did they use labelled uracil rather than labelled thymine?', kind: 'choice',
+        choices: [['rna', 'Uracil is found in RNA but not DNA, so the label measures RNA made'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
+        answer: 'rna', hints: ['Which base is only in RNA?'],
+        correct: 'Only RNA contains uracil, so labelled uracil is built into new RNA, not DNA.', retry: 'RNA contains uracil instead of thymine.',
+        model: 'Uracil is only in RNA, so the label measures RNA made.', next: 'tr-calc'
+      },
+      'tr-calc': {
+        route: 'challenge', title: 'Calculate the effect',
+        intro: amanitinTable,
+        prompt: 'Calculate the percentage decrease in labelled RNA with α-amanitin.', unitLabel: '%', kind: 'number', answer: 88, tolerance: 0,
+        hints: ['⟦100 − 12|100⟧ × 100.'],
+        correct: '⟦100 − 12|100⟧ × 100% = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
+        model: '88%.', next: 'tr-evaluate'
+      },
+      'tr-evaluate': {
+        route: 'challenge', title: 'Evaluate the conclusion',
+        intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
+        prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
+        hints: ['What do the data show? What else could reduce the RNA made? How reliable are the results?'],
+        criteria: marks(['For: labelled RNA fell by 88%, so much less RNA was made / transcription was reduced.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Labelled RNA fell by 88%, so much less RNA was made, which fits inhibition of RNA polymerase. But the data only show that less RNA was made, not which step was affected: α-amanitin could, for example, reduce the supply of RNA nucleotides. The results are simulated, from one concentration, with no repeats.', next: null
+      }
+    },
+    translation: {
+      'tl-anticodon': {
+        route: 'challenge', title: 'Match the anticodon',
+        intro: '<p class="sequence">mRNA codon: AUG</p>',
+        prompt: 'Which anticodon does the tRNA that binds to this codon have?', kind: 'choice',
+        choices: [['uac', 'UAC'], ['tac', 'TAC'], ['aug', 'AUG'], ['gua', 'GUA']],
+        answer: 'uac', hints: ['The anticodon is complementary to the codon, and tRNA contains RNA bases.'],
+        correct: 'UAC is complementary to AUG: U with A, A with U, C with G.', retry: 'tRNA is RNA, so it contains U, not T. The anticodon pairs with the codon.',
+        model: 'UAC.', next: 'tl-read'
+      },
+      'tl-read': {
+        route: 'challenge', title: 'Read the mRNA',
+        intro: `${mrnaKey}<p class="sequence">mRNA: AUG CCU GCU AAG UUU UAA</p>`,
+        prompt: 'Which polypeptide is made?', kind: 'choice',
+        choices: [['right', 'Met–Pro–Ala–Lys–Phe'], ['stop', 'Met–Pro–Ala–Lys–Phe–Stop, with Stop as a sixth amino acid'], ['nomet', 'Pro–Ala–Lys–Phe'], ['order', 'Met–Ala–Pro–Lys–Phe']],
+        answer: 'right', hints: ['Read the codons in order. Does a stop codon add an amino acid?'],
+        correct: 'Five codons code for amino acids; UAA is a stop codon, which ends translation without adding an amino acid.', retry: 'A stop codon does not code for an amino acid.',
+        model: 'Met–Pro–Ala–Lys–Phe.', next: 'tl-bonds'
+      },
+      'tl-bonds': {
+        route: 'challenge', title: 'Count the bonds',
+        intro: '<p>A ribosome translates one mRNA to make a polypeptide of 120 amino acids.</p>',
+        prompt: 'How many peptide bonds are formed?', kind: 'number', answer: 119, tolerance: 0,
+        hints: ['How many bonds join 120 units in a chain?'],
+        correct: '120 amino acids in a chain are joined by 119 peptide bonds.', retry: 'Count the bonds between the amino acids, not the amino acids.',
+        model: '119.', next: 'tl-atp'
+      },
+      'tl-atp': {
+        route: 'challenge', title: 'The role of ATP',
+        intro: '<p>A cell is treated with a chemical that stops ATP production. Translation stops.</p>',
+        prompt: 'Which statement explains why translation needs ATP?', kind: 'choice',
+        choices: [['energy', 'ATP provides energy, for example to attach amino acids to tRNA'], ['base', 'ATP supplies the bases for the anticodons'], ['carry', 'ATP carries amino acids to the ribosome'], ['code', 'ATP is part of the codon that starts translation']],
+        answer: 'energy', hints: ['What does hydrolysis of ATP release?'],
+        correct: 'ATP provides the energy needed, for example to attach amino acids to tRNA and to form peptide bonds.', retry: 'tRNA carries the amino acids. What does ATP provide?',
+        model: 'ATP provides energy, for example to attach amino acids to tRNA.', next: 'tl-explain'
+      },
+      'tl-explain': {
+        route: 'challenge', title: 'Explain the first step',
+        intro: `${mrnaKey}<p class="sequence">mRNA: AUG CCU …</p>`,
+        prompt: 'Describe how a ribosome joins the first two amino acids of this polypeptide. (4 marks)', kind: 'written',
+        hints: ['Start with the tRNAs. What must match the codons, and what does each tRNA carry?'],
+        criteria: marks(['A tRNA with the anticodon UAC, complementary to the codon AUG, binds and brings methionine.', 'A second tRNA with an anticodon complementary to CCU (GGA) brings proline.', 'A peptide bond forms between the two amino acids (condensation reaction).', 'Using energy from ATP / the ribosome moves along to the next codon and the first tRNA leaves.']),
+        model: 'A tRNA with the anticodon UAC, complementary to AUG, binds and brings methionine. A second tRNA with anticodon GGA, complementary to CCU, brings proline. A peptide bond forms between methionine and proline by condensation, using energy from ATP. The ribosome moves along the mRNA and the first tRNA leaves.', next: 'tl-stop'
+      },
+      'tl-stop': {
+        route: 'challenge', title: 'An early stop',
+        intro: `${mrnaKey}<p class="sequence">mRNA: AUG GAA GCU UAG CCU AAG UUU UAA</p>`,
+        prompt: 'How many amino acids are in the polypeptide made from this mRNA?', kind: 'number', answer: 3, tolerance: 0,
+        hints: ['Read the codons in order until you reach the first stop codon.'],
+        correct: 'AUG, GAA and GCU code for Met–Glu–Ala; UAG is a stop codon, so translation ends there.', retry: 'Translation ends at the first stop codon.',
+        model: '3 (Met–Glu–Ala, then stop).', next: 'tl-calc'
+      },
+      'tl-calc': {
+        route: 'challenge', title: 'An antibiotic',
+        intro: `<p>Tetracycline is an antibiotic. It prevents tRNA from binding to bacterial ribosomes.</p>${tetracyclineTable}`,
+        prompt: 'By what percentage did tetracycline reduce protein synthesis in bacterial cells?', unitLabel: '%', kind: 'number', answer: 90, tolerance: 0,
+        hints: ['The rate without tetracycline is 100%.'],
+        correct: '100% − 10% = 90% reduction.', retry: 'Subtract the percentage with tetracycline from 100%.',
+        model: '90%.', next: 'tl-evaluate'
+      },
+      'tl-evaluate': {
+        route: 'challenge', title: 'Evaluate the claim',
+        intro: `${tetracyclineTable}<p>A student concludes: “Tetracycline cannot affect protein synthesis in humans.”</p>`,
+        prompt: 'Use the data and your knowledge of cells to evaluate this conclusion. (3 marks)', kind: 'written',
+        hints: ['Compare the two cell types. Are human ribosomes all the same type? How reliable are the data?'],
+        criteria: marks(['For: protein synthesis in human cells fell only to 95%, compared with 10% in bacteria.', 'For: bacterial (70S) ribosomes are smaller than human cytoplasmic (80S) ribosomes, so tRNA binding may be affected differently.', 'Against: synthesis in human cells still fell by 5%, so it was affected slightly.', 'Against: mitochondria contain 70S ribosomes, like bacteria.', 'Against: simulated data / one concentration / no repeats.']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Protein synthesis in human cells stayed at 95%, compared with 10% in bacteria, which fits tetracycline affecting bacterial 70S ribosomes more than human 80S ribosomes. But synthesis in human cells still fell by 5%, and mitochondria contain 70S ribosomes, so “cannot affect” is not shown. These are simulated results from one concentration.', next: null
+      }
+    },
+    mutation: {
+      'mu-type': {
+        route: 'challenge', title: 'Name the mutation',
+        intro: `<p>Sickle cell anaemia is caused by a mutation in the gene for one polypeptide of haemoglobin.</p>${mrnaKey}<p class="sequence">Normal mRNA codon 6: GAG<br>Sickle cell mRNA codon 6: GUG</p>`,
+        prompt: 'Which type of gene mutation is this?', kind: 'choice',
+        choices: [['sub', 'Substitution'], ['del', 'Deletion'], ['add', 'Addition'], ['frame', 'Frame shift']],
+        answer: 'sub', hints: ['Compare the two codons: has a base been added, lost or replaced?'],
+        correct: 'One base has been replaced by another (A by U in the mRNA): a substitution.', retry: 'Both codons have three bases. What has happened to the middle base?',
+        model: 'Substitution.', next: 'mu-effect'
+      },
+      'mu-effect': {
+        route: 'challenge', title: 'The effect on the polypeptide',
+        intro: `${mrnaKey}<p class="sequence">Normal mRNA codon 6: GAG<br>Sickle cell mRNA codon 6: GUG</p>`,
+        prompt: 'What is the effect on the polypeptide?', kind: 'choice',
+        choices: [['val', 'Glutamate is replaced by valine at one position'], ['all', 'Every amino acid after position 6 changes'], ['stop', 'Translation stops at codon 6'], ['none', 'No effect, because the code is degenerate']],
+        answer: 'val', hints: ['Use the key to translate both codons. Does a substitution shift the reading frame?'],
+        correct: 'GAG codes for glutamate and GUG for valine; a substitution changes only this codon.', retry: 'Translate both codons with the key. A substitution does not shift the reading frame.',
+        model: 'Glutamate is replaced by valine at one position.', next: 'mu-silent'
+      },
+      'mu-silent': {
+        route: 'challenge', title: 'A different substitution',
+        intro: `${mrnaKey}<p>In another person, mRNA codon 6 has changed from GAG to GAA.</p>`,
+        prompt: 'Why does this mutation have no effect on the polypeptide?', kind: 'choice',
+        choices: [['deg', 'The code is degenerate: GAA and GAG both code for glutamate'], ['non', 'The code is non-overlapping, so only one codon is read'], ['uni', 'The code is universal'], ['intron', 'Codon 6 is in an intron']],
+        answer: 'deg', hints: ['Look up GAA and GAG in the key.'],
+        correct: 'Both codons code for glutamate, so the amino acid sequence is unchanged.', retry: 'Check which amino acid each codon codes for.',
+        model: 'The code is degenerate: both codons code for glutamate.', next: 'mu-structure'
+      },
+      'mu-structure': {
+        route: 'challenge', title: 'From one amino acid to function',
+        intro: '<p>In sickle cell haemoglobin, one glutamate is replaced by valine. The haemoglobin molecules stick together at low oxygen concentration and carry less oxygen.</p>',
+        prompt: 'Explain how a change in one amino acid can change the haemoglobin molecule. (3 marks)', kind: 'written',
+        hints: ['Primary structure → bonds → tertiary structure.'],
+        criteria: marks(['Change in the primary structure / amino acid sequence (different R group).', 'Changes the hydrogen / ionic / disulfide bonds that form.', 'Changes the tertiary (and quaternary) structure / shape of the polypeptide.']),
+        model: 'Replacing glutamate with valine changes the primary structure. The different R group forms different hydrogen, ionic or disulfide bonds, so the tertiary (and quaternary) structure of haemoglobin changes shape.', next: 'mu-frame'
+      },
+      'mu-frame': {
+        route: 'challenge', title: 'Deletion or substitution?',
+        intro: '<p>Two different mutations occur near the start of the same gene: a substitution of one base, and a deletion of one base.</p>',
+        prompt: 'Which is more likely to change many amino acids, and why?', kind: 'choice',
+        choices: [['del', 'The deletion, because it causes a frame shift, so every later triplet is grouped differently'], ['sub', 'The substitution, because the new base changes every later triplet'], ['same', 'Both change exactly one amino acid'], ['delstop', 'The deletion, because a deletion always creates a stop codon']],
+        answer: 'del', hints: ['After a deletion, how are the following bases grouped into triplets?'],
+        correct: 'Deleting a base shifts the reading frame, so the triplets after it change; a substitution changes at most one triplet.', retry: 'A substitution affects one triplet. What does losing a base do to the grouping of all later bases?',
+        model: 'The deletion: it causes a frame shift, so later triplets are grouped differently.', next: 'mu-mutagen'
+      },
+      'mu-mutagen': {
+        route: 'challenge', title: 'Testing a chemical',
+        intro: `<p>Researchers spread equal numbers of bacteria on plates with and without chemical X, then counted colonies with a particular mutation.</p>${mutagenTable}`,
+        prompt: 'How many times more mutant colonies grew with chemical X?', kind: 'number', answer: 9, tolerance: 0,
+        hints: ['⟦180|20⟧.'],
+        correct: '⟦180|20⟧ = 9 times more.', retry: 'Divide the number with chemical X by the number without it.',
+        model: '9 times (⟦180|20⟧).', next: 'mu-evaluate'
+      },
+      'mu-evaluate': {
+        route: 'challenge', title: 'Evaluate the claim',
+        intro: `${mutagenTable}<p>A student concludes: “Chemical X is a mutagen in humans.”</p>`,
+        prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
+        hints: ['What do the data show, and in which organism? How reliable are they?'],
+        criteria: marks(['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
+      }
+    }
+  };
+
+  window.ALevelGeneExpressionLessonChallenges = {sets, teaching};
+})();

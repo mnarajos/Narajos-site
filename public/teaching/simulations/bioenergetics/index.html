@@ -142,8 +142,12 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <link rel="stylesheet" href="/assets/reading-support.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body class="sim-fullscreen">
 <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
@@ -234,7 +238,7 @@
     </div>
   </aside>
 </main>
-<footer class="sim-footer"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p></footer>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 "use strict";
@@ -2012,6 +2016,7 @@ function selectTop(top){
 }
 function selectSub(sub){
   S.sub=sub;
+  try{ if(location.hash!=="#"+sub) history.replaceState(null,"","#"+sub); }catch(e){}
   document.querySelectorAll(".subtab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sub===sub));
   resetStage(); refreshStatic(); selectView();
 }
@@ -2328,9 +2333,23 @@ guidePlay.addEventListener("click",()=>{
 });
 guideNext.addEventListener("click",()=>{guideTo(guideStep+1);guidePlay.focus();});
 guideBack.addEventListener("click",()=>{guideTo(guideStep-1);guidePlay.focus();});
+/* Deep links: /teaching/simulations/bioenergetics/#krebs opens that section. */
+function openFromHash(){
+  const id=decodeURIComponent((location.hash||"").slice(1));
+  for(const top in SUBS){
+    if(SUBS[top].some(([sub])=>sub===id)){
+      if(S.top!==top) selectTop(top);
+      if(S.sub!==id) selectSub(id);
+      return true;
+    }
+  }
+  return false;
+}
 function boot(){
   buildSubtabs();
   guideTo(0);
+  if(openFromHash()) document.querySelectorAll(".toptab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.top===S.top));
+  window.addEventListener("hashchange",openFromHash);
   new ResizeObserver(size).observe(cv.parentElement);
   requestAnimationFrame(frame);
 }

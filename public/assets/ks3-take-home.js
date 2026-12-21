@@ -3,7 +3,7 @@ export const ks3TakeHome = {
  "fair-tests": [
   "The independent variable is the factor you change on purpose; the dependent variable is the result you measure.",
   "Control variables are the other factors that could affect the result, so keep them the same (for the ramp: the same toy and load, ramp surface and release point).",
-  "A repeatable method uses the same starting point (0 cm at the foot of the ramp) each time, and repeating each setup shows whether the readings are similar."
+  "Repeating a setup and getting similar readings shows that a measurement is repeatable. A clear method, with the same 0 cm at the foot of the ramp each time, lets someone else repeat the test."
  ],
  "states-of-matter": [
   "In ice, particles vibrate around fixed positions, and they vibrate faster as the ice warms.",
@@ -16,6 +16,7 @@ export const ks3TakeHome = {
   "A mixture contains more than one substance that are not chemically bonded."
  ],
  "forces": [
+  "A still object has forces on it too. Gravity pulls you down and the floor pushes up just as hard.",
   "Balanced forces are equal and opposite, so the resultant force (the overall push or pull) is zero.",
   "A cyclist already moving straight ahead continues at the same speed when the forces balance.",
   "A non-zero resultant force can change the speed or the direction of movement."
@@ -43,7 +44,8 @@ export const ks3TakeHome = {
  "chemical-reactions": [
   "A chemical reaction rearranges atoms to form new substances, and bubbles can be evidence that a new gas has formed.",
   "In a sealed flask (a closed system) the gas stays inside, so the total mass is conserved.",
-  "In an open flask the gas can escape, so the balance reading falls even though the total mass is conserved."
+  "In an open flask the gas can escape, so the balance reading falls even though the total mass is conserved.",
+  "When steel rusts, oxygen from the air joins the iron, so its mass goes up."
  ],
  "light-and-sound": [
   "Light travels much faster through air than sound, so you see lightning before you hear thunder.",
@@ -101,7 +103,7 @@ export const ks3TakeHome = {
   "An iron strip gets a copper coating in copper sulfate solution because iron displaces copper, which is evidence that iron is more reactive than copper."
  ],
  "journey-speed": [
-  "Average speed = total distance ÷ total time, measured in metres per second (m/s) if the distance is in metres and the time in seconds.",
+  "Average speed = ⟦total distance|total time⟧, measured in metres per second (m/s) if the distance is in metres and the time in seconds.",
   "With equal times, the greater distance gives the higher average speed: 10 m in 5 s is 2 m/s and 20 m in 5 s is 4 m/s.",
   "A shorter journey can still be faster: 10 m in 2 s is 5 m/s, while 20 m in 10 s is 2 m/s."
  ],

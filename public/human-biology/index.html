@@ -27,7 +27,10 @@
 <link rel="stylesheet" href="/assets/spaced-review.css">
 <link rel="stylesheet" href="/assets/reading-support.css">
 <link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/exam-countdown.css">
+<script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/human-biology/human-biology.css">
+<link rel="stylesheet" href="/human-biology/lesson-hub.css">
 <link rel="stylesheet" href="/assets/stretch.css">
 <link rel="stylesheet" href="/human-biology/teaching.css">
 <link rel="stylesheet" href="/assets/lesson-animation.css">
@@ -50,10 +53,12 @@
 <script defer src="/human-biology/coursework-photos.js"></script>
 <script defer src="/human-biology/challenge-extension.js"></script>
 <script defer src="/human-biology/lesson-sets-f170.js"></script>
+<script defer src="/human-biology/lesson-sets-f170-explain.js"></script>
 <script defer src="/human-biology/lesson-sets-f171.js"></script>
 <script defer src="/human-biology/lesson-sets-nea.js"></script>
 <script defer src="/human-biology/photo-questions.js"></script>
 <script defer src="/human-biology/exam-precision-questions.js"></script>
+<script defer src="/human-biology/scaffolds-f170-f171.js"></script>
 <script defer src="/human-biology/revise-extra-f170.js"></script>
 <script defer src="/human-biology/question-families.js"></script>
 <script defer src="/human-biology/progressions.js"></script>
@@ -78,13 +83,18 @@
 <script defer src="/human-biology/teaching-flow-f170-115.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-121.js"></script>
 <script defer src="/human-biology/teaching-flow-kit.js"></script>
+<script defer src="/human-biology/f170-mitochondrial-origin.js"></script>
+<script defer src="/human-biology/f170-tissue-sections.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-circulation.js"></script>
+<script defer src="/human-biology/f170-impulse-trace.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-control.js"></script>
+<script defer src="/human-biology/f170-water-balance.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-membrane.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-cells.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-microbes.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-tissues.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-systems.js"></script>
+<script defer src="/human-biology/f170-pregnancy-age.js"></script>
 <script defer src="/human-biology/teaching-flow-f170-fungi-sampling.js"></script>
 <script defer src="/human-biology/f170-cns-myelin-figures.js"></script>
 <script defer src="/human-biology/f170-cell-teaching-figures.js"></script>
@@ -206,25 +216,54 @@
 <script defer src="/human-biology/teaching-flow-f171-monitoring.js"></script>
 <script defer src="/human-biology/teaching-flow-f171-immunity.js"></script>
 <script defer src="/human-biology/teaching-flow-f171-evidence.js"></script>
+<script defer src="/human-biology/f171-confidentiality.js"></script>
 <script defer src="/human-biology/teaching-flow-f172-genetics.js"></script>
 <script defer src="/human-biology/teaching-flow-f172-gaps.js"></script>
+<script defer src="/human-biology/f172-copying-and-expression.js"></script>
+<script defer src="/human-biology/f172-linkage-mapping.js"></script>
 <script defer src="/human-biology/teaching-flow-f173-methods.js"></script>
+<script defer src="/human-biology/f173-red-cell-count.js"></script>
+<script defer src="/human-biology/f173-tests-blots-titration.js"></script>
+<script defer src="/human-biology/f173-ions-strips-colorimetry.js"></script>
+<script defer src="/human-biology/f174-f172-nea-teaching-gaps.js"></script>
+<script defer src="/human-biology/f173-graticule-lesson.js"></script>
 <script defer src="/human-biology/teaching-flow-f173-gaps.js"></script>
+<script defer src="/human-biology/f173-specimen-mounts.js"></script>
+<script defer src="/human-biology/f173-sample-evidence.js"></script>
+<script defer src="/human-biology/f173-reference-variation.js"></script>
+<script defer src="/human-biology/f173-laboratory-disciplines.js"></script>
 <script defer src="/human-biology/teaching-flow-f174-nutrition.js"></script>
 <script defer src="/human-biology/teaching-flow-f174-gaps.js"></script>
+<script defer src="/human-biology/f174-food-processing.js"></script>
+<script defer src="/human-biology/f174-growth-reference.js"></script>
+<script defer src="/human-biology/f174-food-label-comparisons.js"></script>
 <script defer src="/human-biology/teaching-flow-f175-reproduction.js"></script>
 <script defer src="/human-biology/teaching-flow-f175-gaps.js"></script>
+<script defer src="/human-biology/f175-pre-eclampsia.js"></script>
+<script defer src="/human-biology/f175-treatment-outcomes.js"></script>
 <script defer src="/human-biology/teaching-flow-f176-nervous.js"></script>
 <script defer src="/human-biology/teaching-flow-f177-evidence.js"></script>
+<script defer src="/human-biology/f174-food-molecules.js"></script>
+<script defer src="/human-biology/f175-contraception-lesson.js"></script>
 <script defer src="/human-biology/f174-physical-activity-lesson.js"></script>
 <script defer src="/human-biology/f174-complementary-support-lesson.js"></script>
+<script defer src="/human-biology/f170-core-temperature.js"></script>
 <script defer src="/human-biology/clinical-photos-teaching-figures.js"></script>
+<script defer src="/human-biology/f170-glucose-monitoring.js"></script>
+<script defer src="/human-biology/f170-diabetes-effects.js"></script>
+<script defer src="/human-biology/f170-heart-defects.js"></script>
+<script defer src="/human-biology/f170-artery-changes.js"></script>
+<script defer src="/human-biology/f170-stomach-disease.js"></script>
+<script defer src="/human-biology/f170-f171-spec-gaps.js"></script>
+<script defer src="/human-biology/f172-complex-risk.js"></script>
+<script defer src="/human-biology/f174-nutrient-excess.js"></script>
 <script defer src="/human-biology/take-home-f170-f171.js"></script>
 <script defer src="/human-biology/take-home-f172-f177.js"></script>
 <script defer src="/human-biology/app.js"></script>
 <link rel="stylesheet" href="/human-biology/membrane-components-revise.css">
 <script defer src="/human-biology/membrane-components-route.js"></script>
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <link rel="stylesheet" href="/assets/lesson-media.css">
 <link rel="stylesheet" href="/assets/topic-finder.css">
 <script src="/assets/topic-finder.js"></script>
@@ -236,6 +275,10 @@
 <script defer src="/assets/lesson-media.js"></script>
 <script defer src="/assets/lesson-animation.js"></script>
 <link rel="stylesheet" href="/human-biology/human-biology-dark.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<script defer src="/assets/course-data-reset.js"></script>
 </head>
 <body class="course-human-biology" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -243,25 +286,11 @@
   <div class="container bar">
     <a class="brand" href="#home" aria-label="Human Biology overview"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>Human&nbsp;Biology</span></a>
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
-    <a class="header-dictionary" href="/dictionary/?course=aaq" aria-label="Science Dictionary" title="Science Dictionary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg></a>
-    <nav class="nav" aria-label="Human Biology app navigation">
-      <a href="#home">Overview</a><a href="#units">Units</a><a href="#find">Find a topic</a>
-    </nav>
+    <a class="header-dictionary" href="/dictionary/?course=aaq" aria-label="Dictionary and flashcards" title="Dictionary and flashcards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/></svg></a>
   </div>
 </header>
 <main id="main" class="container" tabindex="-1"><div class="loading">Loading Human Biology revision…</div></main>
-<footer class="foot">
-  <div class="container footinner">
-    <p>Independent study resource · Not endorsed by Cambridge OCR</p>
-    <div class="resource-footer-row">
-      <p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p>
-      <nav class="resource-footer-links" aria-label="Footer navigation">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms of Use</a>
-      <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav>
-    </div>
-  </div>
-</footer>
+<footer class="foot narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><details class="course-settings"><summary>Settings</summary><div data-overlay-settings></div><p><button type="button" class="learning-secondary" data-clear-course="human">Clear browser data for this course</button></p></details></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <div id="leave-dialog" class="modal-backdrop" hidden>
  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-desc">
   <h2 id="leave-title">Leave this activity?</h2>

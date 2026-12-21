@@ -3,7 +3,8 @@
   const storage = await import('/assets/dictionary-storage.js');
   const $ = id => document.getElementById(id), content = $('content'), notice = $('notice'), course = $('course'), search = $('search');
   const key = 'narajos-dictionary-cards-v1';
-  let entries = [], cards = [], view = 'browse', session = null, loadFailed = false, unreadable = false;
+  let entries = [], cards = [], view = 'browse', session = null, loadFailed = false, unreadable = false, page = 0;
+  const pageSize = 50;
   const warning = message => { $('storage-warning').hidden = false; $('storage-warning').textContent = message; };
   try { cards = storage.read(); } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   // Once a write fails, keep subsequent changes in memory: silently resuming
@@ -47,10 +48,49 @@
   }
   function render() {
     content.replaceChildren(); notice.textContent = '';
+    $('browse').setAttribute('aria-pressed', String(view === 'browse'));
+    $('collection').setAttribute('aria-pressed', String(view === 'collection'));
     if (loadFailed) { notice.textContent = 'The dictionary could not be loaded. Please try again later.'; return; }
     if (!entries.length) { notice.textContent = 'Dictionary entries are awaiting departmental review and are not yet available.'; return; }
     if (!course.value) { notice.textContent = 'Choose a course to see relevant terms, or select All sciences.'; return; }
-    if (view === 'browse') { const found = entries.filter(matches); notice.textContent = `${found.length} ${found.length === 1 ? 'meaning' : 'meanings'} found.${found.length > 50 ? ' Showing the first 50; refine your search to see more.' : ''}`; found.slice(0, 50).forEach(e => content.append(entryCard(e))); return; }
+    if (view === 'browse') {
+      const found = entries.filter(matches), pages = Math.ceil(found.length / pageSize);
+      page = Math.max(0, Math.min(page, pages - 1));
+      const first = page * pageSize, end = Math.min(first + pageSize, found.length);
+      notice.textContent = found.length ? `Showing ${first + 1}–${end} of ${found.length} meanings.` : 'No matching meanings. Try another term or course.';
+      function pager() {
+        const nav = node('nav'); nav.className = 'dictionary-pages'; nav.setAttribute('aria-label', 'Dictionary results pages');
+        const goTo = target => {
+          page = target;
+          render();
+          notice.tabIndex = -1;
+          notice.focus();
+          notice.scrollIntoView({block:'start'});
+        };
+        const previous = button('‹', () => goTo(page - 1));
+        const next = button('›', () => goTo(page + 1));
+        previous.setAttribute('aria-label', 'Previous page');
+        next.setAttribute('aria-label', 'Next page');
+        previous.title = 'Previous page';
+        next.title = 'Next page';
+        previous.disabled = page === 0;
+        next.disabled = page >= pages - 1;
+        const numbers = node('div');
+        numbers.className = 'dictionary-page-numbers';
+        for (let index = 0; index < pages; index++) {
+          const number = button(String(index + 1), () => goTo(index));
+          number.setAttribute('aria-label', `Page ${index + 1}`);
+          if (index === page) number.setAttribute('aria-current', 'page');
+          numbers.append(number);
+        }
+        nav.append(previous, numbers, next);
+        return nav;
+      }
+      if (pages > 1) content.append(pager());
+      found.slice(first, end).forEach(e => content.append(entryCard(e)));
+      if (pages > 1) content.append(pager());
+      return;
+    }
     if (session) { renderSession(); return; }
     const selected = cards.filter(c => course.value === 'all' || c.course === course.value);
     const actions = node('div'); actions.className = 'actions';
@@ -75,7 +115,8 @@
   }
   async function grade(good) { if (!session || session.saving) return; const active=session; active.saving=true; const c=active.queue.shift(); const updated=await change(latest => { const current=latest.find(x=>x.id===c.id && x.course===c.course); if (!current) return false; current.review=window.KeystoneReview.nextRecord(current.review,good,undefined,good ? 'self-rated' : 'again'); }); if (updated && !good) active.queue.push(c); if (!updated) warning('This flashcard was removed in another tab, so this review was not saved.'); active.saving=false; active.revealed=false; if (session===active) {render();content.querySelector('button')?.focus();} }
   $('browse').onclick=()=>{view='browse';session=null;render();}; $('collection').onclick=()=>{view='collection';session=null;render();};
-  course.onchange=()=>{session=null;render();}; search.oninput=()=>{if(view==='browse')render();};
+  course.onchange=()=>{session=null;page=0;render();}; search.oninput=()=>{page=0;if(view==='browse')render();};
   const requested = new URLSearchParams(location.search).get('course'); if ([...course.options].some(o=>o.value===requested)) course.value=requested;
   fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;render();}).catch(()=>{loadFailed=true;render();});
 })();
+

@@ -13,9 +13,9 @@ export async function checkMitosisPilot(browser, base) {
   try {
     await page.clock.install();
     await go("practical-2");
-    await pilot.getByRole("heading", { name: "Prepare cells to observe" }).waitFor();
+    await pilot.getByRole("heading", { name: "What does mitotic index measure?" }).waitFor();
     const practical = page.locator(".rp-full-practical");
-    const wordHelp = page.getByRole("button", { name: "Word help", exact: true });
+    const wordHelp = page.getByRole("button", { name: "Glossary", exact: true });
     assert.equal(await wordHelp.isVisible(), false, "the pilot uses contextual Hint vocabulary");
     await practical.locator(":scope > summary").press("Enter");
     assert(await wordHelp.isVisible(), "the full practical retains its existing glossary");
@@ -63,7 +63,7 @@ export async function checkMitosisPilot(browser, base) {
     assert.equal(await pilot.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
     await pilot.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
-    assert.match(await pilot.locator(".osm-hints").innerText(), /12\s*÷\s*80\s*=\s*0\.15/);
+    assert.match(await pilot.locator(".osm-hints").innerText(), /12\s*(?:÷\s*)?80\s*=\s*0\.15/);
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();

@@ -60,31 +60,31 @@
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
      ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
      ["They carry different genes in different positions along their length", "Homologous chromosomes carry the same genes at corresponding positions."],
-     ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologues come from different parents."]],
-    "Homologues match gene for gene, but the allele of each gene can differ between them.",
+     ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
+    "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
   X("a1-meiosis-order", "1.2", "core", "complete", "f172/a1#meiosis", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the events for one homologous pair in meiosis in order.",
-    items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologues separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
-    model: "Replication → homologues separate → sisters separate → four haploid nuclei",
-    explain: "Replication comes first. Meiosis I separates homologues and meiosis II separates sister chromatids, giving four haploid nuclei.",
-    misconception: "Sister chromatids do not separate in meiosis I; homologues do.",
+    items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologous chromosomes separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
+    model: "Replication → homologous chromosomes separate → sisters separate → four haploid nuclei",
+    explain: "Replication comes first. Meiosis I separates homologous chromosomes and meiosis II separates sister chromatids, giving four haploid nuclei.",
+    misconception: "Sister chromatids do not separate in meiosis I; homologous chromosomes do.",
     hintCue: "Which separation halves the number of chromosomes?" });
   S("a1-mitosis-alleles", "1.2", "core", "recognise", "f172/a1#mitosis", "C:M R:M A:M S:L",
     "A cell with alleles R and r divides by mitosis. Which alleles does each daughter nucleus receive?",
     [["Both R and r", ""],
-     ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologues do not separate."],
+     ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologous chromosomes do not separate."],
      ["Two copies of R and no r", "Each daughter receives one chromatid of each chromosome, so both alleles."],
      ["Neither, because alleles are lost in mitosis", "Mitosis keeps the full set of chromosomes and alleles."]],
-    "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologues, and so both alleles.",
-    "Do the homologues separate from each other in mitosis?");
+    "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologous chromosomes, and so both alleles.",
+    "Do the homologous chromosomes separate from each other in mitosis?");
   X("a1-sort-division", "1.2", "apply", "complete", "f172/a1#meiosis", "C:M R:H A:M S:M", {
     type: "sort", stem: "Sort each outcome into mitosis or meiosis.", groups: ["Mitosis", "Meiosis"],
-    rows: [["Daughter nuclei carry both R and r", 0], ["Each gamete carries R or r, not both", 1], ["Homologues separate from each other", 1], ["Used to replace cells in a growing tissue", 0], ["Halves the chromosome number", 1]],
-    model: "Mitosis keeps both alleles and the full number; meiosis separates homologues and halves the number.",
-    explain: "Separation of homologues in meiosis I is what puts R and r into different gametes.",
+    rows: [["Daughter nuclei carry both R and r", 0], ["Each gamete carries R or r, not both", 1], ["Homologous chromosomes separate from each other", 1], ["Used to replace cells in a growing tissue", 0], ["Halves the chromosome number", 1]],
+    model: "Mitosis keeps both alleles and the full number; meiosis separates homologous chromosomes and halves the number.",
+    explain: "Separation of homologous chromosomes in meiosis I is what puts R and r into different gametes.",
     misconception: "Both processes separate sister chromatids, so that alone does not tell them apart.",
-    hintCue: "Which process separates the homologues?" });
+    hintCue: "Which process separates the homologous chromosomes?" });
   S("a1-dna", "1.1", "core", "recognise", "f172/a1#dna", "C:L R:H A:M S:L",
     "One strand of DNA has the base sequence ATGC. What is the sequence on the complementary strand?",
     [["TACG", ""],
@@ -167,6 +167,22 @@
     explain: "A recessive condition can be carried by unaffected parents. A dominant one is usually visible in each generation.",
     misconception: "One pedigree feature on its own rarely proves the pattern.",
     hintCue: "Can an unaffected parent pass on the condition?" });
+  X("a2-family-models", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:H R:M A:M S:H", {
+    type: "written", stem: "Assume single-gene autosomal inheritance, full expression and no new mutation. Could dominant inheritance, recessive inheritance or both explain the pedigree? For each possible pattern, explain how these parents could have both an affected and an unaffected child.",
+    figure: {src: "/human-biology/f172-family-a.svg", width: 400, height: 204,
+      alt: "An unaffected father and an affected mother have an affected son and an unaffected daughter."},
+    markPoints: ["Both autosomal models fit the family.", "In the dominant model the mother must have one affected allele and one unaffected allele. The father has two unaffected alleles.", "In the recessive model the affected mother has two recessive alleles. The unaffected father must carry one recessive allele to have an affected child."],
+    model: "Both fit. For a dominant condition, the affected mother could pass the dominant allele to her son and the other allele to her daughter. For a recessive condition, both children receive a recessive allele from their mother. A carrier father could give their son a second recessive allele and their daughter the dominant allele.",
+    explain: "An affected parent and child are consistent with dominant inheritance. Testing the carrier-father possibility shows why that observation alone cannot settle the pattern.",
+    misconception: "Seeing the trait in successive generations does not rule out recessive inheritance.",
+    hintCue: "Try assigning two alleles to each parent under each model." });
+  X("a2-family-exclusion", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
+    type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Which inheritance pattern can you rule out, and why?",
+    markPoints: ["Autosomal recessive inheritance can be ruled out.", "If the condition were recessive, both affected parents would have two recessive alleles. Every child would inherit two recessive alleles and be affected."],
+    model: "Recessive inheritance cannot fit. Each affected parent would have only the recessive allele to pass on, so an unaffected child would be impossible under this model.",
+    explain: "Two affected parents can have an unaffected child under the dominant model if both parents are heterozygous and each passes on the recessive allele.",
+    misconception: "Affected parents need not have two copies of a dominant condition allele.",
+    hintCue: "Under a recessive model, which alleles could each affected parent pass on?" });
   S("a2-mutation", "2.2.1", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
     "A DNA sequence changes from TAC CGA to TAC CTA. What type of mutation is this?",
     [["Substitution", ""],
@@ -382,4 +398,20 @@
     explain: "Weigh the possible lasting effect against the practical limits of delivery.",
     misconception: "Gene therapy does not always reach every target cell.",
     hintCue: "Which points make the therapy less effective?" });
+
+  // ---- NEA gap fixes (21 Dec): variants and evolution, comparisons with national statistics (1.3.1, 1.3.2)
+  S("a1-variants-evolution", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M",
+    "Why do gene variants and recombination matter for evolution?",
+    [["They produce genetic variation that natural selection can act on", ""],
+     ["They make all offspring identical to their parents", "Recombination and variants increase differences between individuals."],
+     ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
+     ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
+    "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
+  S("a1-national-limits", "1.3.2", "apply", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M",
+    "A sixth-form class compares its mean height with a national average. Which is a limit of the comparison?",
+    [["Age, sex and ethnicity of the class may differ from the national group", ""],
+     ["National statistics are always wrong for small groups", "National data are useful, but they may not match the group being studied."],
+     ["Height is never affected by environment", "Environment, such as diet, can affect height."],
+     ["A larger national sample makes the class result invalid", "A large national sample is a strength; the issue is whether the groups are comparable."]],
+    "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
 })();

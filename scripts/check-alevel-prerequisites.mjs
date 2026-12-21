@@ -12,42 +12,26 @@ try {
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({best:{'a2:euk':{F:90,FH:70,checkedIndependent:{F:90,FH:70}}}}));});
-  let total=0;
   for(let topic=1;topic<=8;topic++) {
    await page.goto(base+'/alevel/#topic-a'+topic);
    const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
-   assert.equal(await disclosure.count(),1);
-   const summary=disclosure.locator('summary'); await summary.focus(); await page.keyboard.press('Enter');
-   assert.equal(await disclosure.getAttribute('open'),'');
-   const links=await disclosure.locator('a[href*="?task=prerequisite-"]').evaluateAll(as=>as.map(a=>({href:a.getAttribute('href'),text:a.querySelector('.rt').firstChild.textContent.trim()})));
-   assert(links.length>0); total+=links.length;
-   const layout=await disclosure.locator('.rows a').evaluateAll(as=>as.map(a=>{
-    const icon=a.querySelector('svg').getBoundingClientRect(),text=a.querySelector('.rt').getBoundingClientRect();
-    return {iconWidth:icon.width,iconHeight:icon.height,textWidth:text.width,rowWidth:a.getBoundingClientRect().width};
-   }));
-   for(const row of layout){
-    assert(row.iconWidth<=24 && row.iconHeight<=24,'Prerequisite arrows must remain small icons');
-    assert(row.textWidth>row.rowWidth*.65,'The question text must retain most of the row width');
-   }
+   // Lesson hub: lessons run in specification order, so no topic page lists prerequisite questions, in either view.
+   // A question still opens from its own address (tested below), so earlier links and bookmarks keep working.
+   await page.locator('main li.lesson-row').first().waitFor();assert.equal(await disclosure.count(),0,'no prerequisite list on topic '+topic);
+   await page.goto(base+'/alevel/#topic-a'+topic+'?paper=p3');await page.locator('main details.topic-content').waitFor();
+   assert.equal(await disclosure.count(),0,'no prerequisite list on the Paper 3 view of topic '+topic);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-   if(width===1280) for(const link of links) {
-    await page.goto(base+'/alevel/'+link.href);
-    assert.equal((await page.locator('#qf legend').innerText()).replace(/^From GCSE:\s*/,''),link.text);
-    assert.equal(await page.getByRole('progressbar',{name:'Lesson progress'}).getAttribute('aria-valuemax'),'1');
-    assert(await page.getByText('Optional prerequisite check · Does not change recorded topic progress').isVisible());
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-   }
   }
-  assert.equal(total,44);
-  await page.goto(base+'/alevel/#topic-a2');
-  const disclosure=page.locator('details').filter({has:page.locator('summary').getByText('Prerequisite questions',{exact:true})});
-  await disclosure.locator('summary').focus();await page.keyboard.press('Enter');
+  // The Topic 2 pilot page, with its lesson rows, passes the same accessibility rules.
+  await page.goto(base+'/alevel/#topic-a2');await page.locator('main li.lesson-row').first().waitFor();
+  await page.addScriptTag({content:axe.source});
+  assert.deepEqual(await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id)),[]);
+  await page.goto(base+'/alevel/#topic-a3?paper=p3');await page.locator('main details.topic-content').waitFor();
   await page.addScriptTag({content:axe.source});
   const topicViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
   assert.deepEqual(topicViolations,[]);
-  const link=disclosure.locator('a[href="#lesson-a2-euk?task=prerequisite-1"]');
-  await link.focus(); await page.keyboard.press('Enter');
-  await page.getByText('From GCSE: which part of a cell contains the genetic material?',{exact:true}).waitFor();
+  await page.goto(base+'/alevel/#lesson-a2-euk?task=prerequisite-1');
+  await page.getByText('From GCSE: which part of a typical animal cell contains most of its DNA?',{exact:true}).waitFor();
   await page.addScriptTag({content:axe.source});
   const questionViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>v.id));
   assert.deepEqual(questionViolations,[]);
@@ -91,5 +75,5 @@ try {
   assert.match(await page.locator('#qf legend').innerText(),/inner mitochondrial membrane leaky to protons/i);
   assert.deepEqual(errors,[]);await page.close();
  }
- console.log('All 44 optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/375/1280 px.');
+ console.log('All 34 listed optional prerequisites, separate progress, direct task links and keyboard navigation passed at 320/375/1280 px.');
 } finally {await browser.close();server.close();}

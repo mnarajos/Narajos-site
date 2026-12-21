@@ -7,7 +7,7 @@
     goal: "Relate chromosomes, genes and alleles to the outcomes of mitosis and meiosis.",
     activate: ["Where is most DNA found in a human cell?", "In the nucleus, organised into chromosomes. A small amount is also in mitochondria."],
     explain: ["A gene is a region of DNA with a functional product. Alleles are versions of a gene. Homologous chromosomes carry the same genes in corresponding positions and can carry different alleles."],
-    table: {caption: "Trace a homologous chromosome pair. Each letter represents one chromatid.", head: ["Stage", "Chromosome carrying R", "Homologue carrying r"], rows: [
+    table: {caption: "Trace a homologous chromosome pair. Each letter represents one chromatid.", head: ["Stage", "Chromosome carrying R", "Homologous chromosome carrying r"], rows: [
       ["Before replication", "R", "r"], ["After replication", "R and R joined", "r and r joined"],
       ["After meiosis I", "Joined R sisters in one cell", "Joined r sisters in the other cell"],
       ["After meiosis II", "An R chromatid in each of two cells", "An r chromatid in each of two cells"]
@@ -15,15 +15,15 @@
     focusCells: [["0:0", "0:1", "1:0", "1:1"], ["2:0", "2:1", "3:0", "3:1"], ["1:0", "1:1"]],
     model: [
       "Track one homologous pair. The two chromosomes carry the same gene, but one carries R and the other r. DNA replication copies each chromosome into a joined pair of sister chromatids.",
-      "In meiosis I the homologues move apart, taking their joined sisters with them. In meiosis II the sisters separate. This simplified example tracks a locus unaffected by crossing over.",
-      "In mitosis the two homologues do not pair up and separate as a pair. The sisters of each replicated chromosome separate so each daughter nucleus receives both R and r chromosomes."
+      "In meiosis I the homologous chromosomes move apart, taking their joined sisters with them. In meiosis II the sisters separate. This simplified example tracks a locus unaffected by crossing over.",
+      "In mitosis the two homologous chromosomes do not pair up and separate as a pair. The sisters of each replicated chromosome separate so each daughter nucleus receives both R and r chromosomes."
     ],
     guided: choice("In the model, one cell receives the chromosome carrying R at the end of meiosis I. What is it made of?", 1,
-      [["One R chromatid.", "Sister chromatids are still joined immediately after meiosis I."], ["Two joined R sister chromatids.", ""], ["An R chromatid joined to an r chromatid.", "The r was on the homologue that moved to the other cell."]],
+      [["One R chromatid.", "Sister chromatids are still joined immediately after meiosis I."], ["Two joined R sister chromatids.", ""], ["An R chromatid joined to an r chromatid.", "The r was on the homologous chromosome that moved to the other cell."]],
       "Meiosis I separates homologous chromosomes. The sister chromatids still share one centromere.", ["Which pair separates in this division?"]),
-    apply: choice("A starting cell has one homologue carrying E and one carrying e. An imaging sequence shows sister chromatids separating and each of two daughter nuclei receives both E and e. Which division fits?", 0,
-      [["Mitosis.", ""], ["Meiosis I.", "Meiosis I separates the E and e homologues before their sisters separate."], ["Meiosis II after normal meiosis I.", "The E and e homologues would already be in separate cells."]],
-      "Receiving both homologues while their sisters separate produces daughter nuclei with the original chromosome number, as in mitosis.")
+    apply: choice("A starting cell has one homologous chromosome carrying E and one carrying e. An imaging sequence shows sister chromatids separating and each of two daughter nuclei receives both E and e. Which division fits?", 0,
+      [["Mitosis.", ""], ["Meiosis I.", "Meiosis I separates the E and e homologous chromosomes before their sisters separate."], ["Meiosis II after normal meiosis I.", "The E and e homologous chromosomes would already be in separate cells."]],
+      "Receiving both homologous chromosomes while their sisters separate produces daughter nuclei with the original chromosome number, as in mitosis.")
   };
 
   window.KeystoneHumanLessons["f172/a2"] = {
@@ -93,7 +93,7 @@
       "TEM can resolve internal detail in thin sections.", ["Decide whether the feature is external or internal."]),
     apply: choice("A new image resolves a small vesicle inside a thin tissue section. Its width is 16 pixels and a 500 nm scale bar spans 40 pixels. Which image type and actual width best fit?", 1,
       [["SEM and 200 nm.", "The scale calculation works, but a thin section showing internal detail fits TEM."], ["TEM and 200 nm.", ""], ["TEM and 1,250 nm.", "This reverses the ratio. The vesicle is shorter than the bar, so its actual width must be less than 500 nm."]],
-      "TEM suits fine detail inside a thin section. The vesicle spans 16 ÷ 40 of the bar, giving 0.40 × 500 nm = 200 nm.", ["Choose based on the view, then compare the two pixel lengths."])
+      "TEM suits fine detail inside a thin section. The vesicle spans ⟦16|40⟧ of the bar, giving 0.40 × 500 nm = 200 nm.", ["Choose based on the view, then compare the two pixel lengths."])
   };
 
   window.KeystoneHumanLessons["f173/a3"] = {
@@ -101,13 +101,13 @@
     goal: "Use reference evidence to interpret biochemical tests and a chromatogram.",
     explain: ["A positive control shows that a method can detect a known substance. A negative control shows the expected result without it. In chromatography, compare spots with standards run under the same conditions."],
     table: {caption: "Fictional chromatogram measurements", head: ["Lane", "Distance from baseline"], rows: [["Standard X", "2 cm"], ["Standard Y", "4 cm"], ["Unknown: first spot", "2 cm"], ["Unknown: second spot", "5 cm"], ["Solvent front", "10 cm"]]},
-    model: ["Measure from the same baseline. Divide the spot distance by the solvent-front distance: 2 ÷ 10 = 0.20 for X.", "One unknown spot also gives 0.20, which is consistent with X under these conditions. Other substances may share an Rf, so this alone cannot establish identity.", "The second spot has Rf 0.50 and does not match either supplied reference in this run."],
+    model: ["Measure from the same baseline. Divide the spot distance by the solvent-front distance: ⟦2|10⟧ = 0.20 for X.", "One unknown spot also gives 0.20, which is consistent with X under these conditions. Other substances may share an Rf, so this alone cannot establish identity.", "The second spot has Rf 0.50 and does not match either supplied reference in this run."],
     skills: ["variables", "uncertainty"],
     guided: choice("Benedict's reagent remains blue in the unknown and in a known reducing-sugar sample after heating. What can be concluded?", 2,
       [["The unknown definitely contains no reducing sugar.", "The positive control failed, so this run cannot support that conclusion."], ["The unknown definitely contains reducing sugar.", "The expected positive colour was not produced."], ["The positive control failed and the unknown is inconclusive.", ""]],
       "A known positive needs to produce its expected result before the negative result is interpretable.", ["What should a valid positive control do?"]),
     apply: {...written("On this new chromatogram, positions were recorded from the bottom edge. Calculate the Rf of the unknown spot and explain what the run supports about its identity.",
-      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "The unknown Rf is 3 ÷ 6 = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
+      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "The unknown Rf is ⟦3|6⟧ = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
       "Subtract the baseline coordinate from each position before dividing. The unknown and A each have Rf 0.50 in the same run. A matching result is evidence consistent with A, rather than proof of identity.",
       ["Find the starting line before measuring travel."]),
       table: {caption: "Fictional dye chromatogram. Positions above the bottom edge.", head: ["Feature", "Position (cm)"], rows: [
@@ -441,7 +441,7 @@
       guided: choice("An investigator rates improvement on a five-point scale. Which change most directly limits bias in that rating?", 2,
         [["Allocate participants by chance.", "Random allocation helps with starting differences. The assessor could still know the groups."], ["Measure more participants using the same rating process.", "A larger sample reduces some uncertainty, but the ratings could still be biased."], ["Keep the investigator unaware of each participant's group.", ""]],
         "Blinding the investigator reduces the chance that knowledge of the allocation influences the judgement.", ["Who makes the rating, and what information might affect it?"]),
-      apply: written("In a new fictional trial, people are allocated at random. After two weeks an assessor records improvement in 16 of 25 people on a treatment and 12 of 25 in the comparison group. The assessor knew their groups. Explain what the results suggest and why blinding the assessor would help.",
+      apply: written("In a fictional randomised trial, an assessor who knows each person's group records improvement after two weeks in 16 of 25 on a treatment and 12 of 25 in the comparison group. Explain what this suggests and why blinding would help.",
         ["The observed improvement was 64% with treatment and 48% in the comparison group, or 4 more people out of 25.", "The difference is evidence about short-term improvement, with uncertainty in this small trial.", "Knowing the allocation may influence how the assessor judges improvement. Blinding reduces this risk, which random allocation alone does not address."],
         "More people were rated as improved in the treatment group. The small trial and potential rating bias limit how strongly the difference supports a treatment effect. Blinding would keep the assessor from knowing each participant's group.", ["Separate what random allocation changes at the start from what blinding changes during measurement."])
     }
@@ -451,7 +451,7 @@
 // Compact original diagrams for the named explanation and worked-example blocks.
 (function () {
   const figures = {
-    "f172/a1": {src:"/human-biology/meiosis.svg", alt:"One pair of homologous chromosomes carries alleles R and r. After DNA replication each homologue consists of two joined sister chromatids carrying the same allele.", caption:"Compare homologues carrying R and r, then follow replication to joined sisters. The table in the worked example follows their separation in meiosis.", compact:true},
+    "f172/a1": {src:"/human-biology/meiosis.svg", alt:"One pair of homologous chromosomes carries alleles R and r. After DNA replication each homologous chromosome consists of two joined sister chromatids carrying the same allele.", caption:"Compare homologous chromosomes carrying R and r, then follow replication to joined sisters. The table in the worked example follows their separation in meiosis.", compact:true},
     "f172/a2": {src:"/human-biology/punnett-cross.svg", alt:"Punnett square for Rr crossed with Rr. Both parents can produce R or r gametes. The four equally likely combinations are RR, Rr, Rr and rr.", caption:"Combine one gamete from each parent in each cell. In this fictional trait R is dominant; among the three dominant-phenotype cells, two are Rr.", compact:true},
     "f172/a3": {src:"/human-biology/genetic-test.svg", alt:"A schematic DNA region marks the sites of possible variants A and B. A test checks for variant A, while B is outside its scope. A is not detected; whether B is present remains unknown.", caption:"The dots mark possible variant sites, not results. The test checks for A; the result does not establish whether B is present.", compact:true},
     "f173/a3": {src:"/human-biology/chromatography.svg", alt:"Chromatography paper has a pencil baseline and solvent front. An arrow shows the solvent moving up the stationary paper. Standard X and one unknown spot travelled the same distance; standard Y and a second unknown spot travelled different distances.", caption:"Follow the solvent up the stationary paper, then compare the spots. A matching position in the same run is consistent with, but does not prove, identity.", compact:true},

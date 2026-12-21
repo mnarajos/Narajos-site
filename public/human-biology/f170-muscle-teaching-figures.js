@@ -26,7 +26,7 @@
       {
         src: '/human-biology/f170-muscle-cell-comparison.svg', width: 280, height: 370, compact: true,
         alt: 'A long skeletal fibre with several nuclei and bands, branched banded cardiac cells joined at a disc, and a spindle-shaped smooth muscle cell without bands.',
-        caption: 'Compare cell shape and banding. The dark line is an intercalated disc, which contains connections for transmitting force and electrical signals. The drawings are not to the same scale.'
+        caption: 'Compare cell shape and banding. The dark line is an intercalated disc, the join between two cardiac cells, which contains connections for transmitting force and electrical signals. The drawings are not to the same scale.'
       }
     ]
   };
@@ -39,8 +39,8 @@
     },
     1: {
       src: '/human-biology/f170-smooth-filaments.svg', width: 280, height: 275, compact: true,
-      alt: 'A spindle-shaped smooth muscle cell contains thin actin and thick myosin filaments, arranged without repeating sarcomeres.',
-      caption: 'Find thin actin and thick myosin in the same cell. The simplified arrangement lacks the repeating sarcomeres that produce striations.'
+      alt: 'A spindle-shaped smooth muscle cell contains thin and thick contractile filaments (actin and myosin), arranged without repeating sarcomeres.',
+      caption: 'Find the thin and thick filaments (actin and myosin) in the same cell. The simplified arrangement lacks the repeating sarcomeres that produce striations.'
     }
   };
 }());

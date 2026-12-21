@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://narajos.com/alevel/glucose-calibration/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glucose calibration curve – Narajos Keystone"><meta name="twitter:description" content="Explore glucose calibration using guided practical models and unfamiliar questions."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -229,7 +230,6 @@ textarea:disabled{opacity:.85}
 .opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
 .tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
 select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
-.diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:70vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}
 
 </style>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
@@ -237,6 +237,9 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 <link rel="stylesheet" href="/assets/learning-feedback.css">
 <script src="/assets/learning-feedback.js"></script>
 <script src="./investigation.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="a6"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -420,14 +423,20 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Progress and experiment evidence are saved in this browser on this device. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a><a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
-<dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><h2 id="zoom-title">Enlarged diagram</h2><p>Scroll sideways if needed.</p><div class="zoom-scroll" id="zoom-content"></div><button type="button" class="btn" id="zoom-close">Close diagram</button></dialog>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Progress and experiment evidence are saved in this browser on this device.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 
 <script>
 {
 const NS="http://www.w3.org/2000/svg";
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const controlPaths={
+ previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
+ next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
+ play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
+ pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
+};
+function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
 function rng(seed){const next=function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};next.copy=()=>rng(seed);return next;}
@@ -442,37 +451,6 @@ function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.flo
 function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
  const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
-let zoomSource=null,zoomResults=false;
-function syncZoom(){
- const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)return;
- // Results graphs are replaced as new readings arrive; follow the current graph.
- if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");
- if(!zoomSource||!zoomSource.isConnected)return;
- const copy=zoomSource.cloneNode(true),ids=new Map();
- for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
- // Keep SVG definitions local to the enlarged copy without duplicate document IDs.
- for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){
-  let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);
-  if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));
-  if(value!==attr.value)el.setAttribute(attr.name,value);
- }
- $("#zoom-content").replaceChildren(copy);
-}
-const controlPaths={
- magnify:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
- previous:'<path d="M5 5v14m13-14L8 12l10 7Z"/>',
- next:'<path d="M19 5v14M6 5l10 7-10 7Z"/>',
- play:'<path d="m7 4 13 8-13 8Z" fill="currentColor"/>',
- pause:'<path d="M8 4v16m8-16v16" stroke-width="4"/>'
-};
-function controlIcon(name){return '<svg class="control-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+controlPaths[name]+'</svg>';}
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.innerHTML=controlIcon("magnify");b.title="Magnify diagram";b.setAttribute("aria-label","Magnify diagram: "+(svg.getAttribute("aria-label")||"illustration"));b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
-$("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());
-$("#zoom-dialog").addEventListener("close",()=>{
- const trigger=zoomSource?.nextElementSibling;
- if(trigger?.classList.contains("diagram-zoom"))trigger.focus({preventScroll:true});
- zoomSource=null;zoomResults=false;
-});
 
 const r2=v=>Math.round(v*100)/100;
 function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
@@ -490,7 +468,7 @@ const CAP=11,PXC=15,TAU=1.25;
 const BEN={qual:"Qualitative Benedict's",quant:"Quantitative Benedict's"};
 const URN=[["Jo",0],["Sam",5],["Liv",8]];
 /* sample sets: [label, glucose in the tube (mmol dm⁻³), dilution factor]. Y and Z are for the planning challenge. */
-const SAMP={thd:URN,x:[...URN,["X",15]],x2:[...URN,["X ÷ 2",7.5,2]],yz:[["Y",1.3],["Z",17]],yz4:[["Y",1.3],["Z ÷ 4",4.25,4]],yz2:[["Y",1.3],["Z ÷ 2",8.5,2]]};
+const SAMP={thd:URN,x:[...URN,["X",15]],x2:[...URN,["X (1 in 2)",7.5,2]],yz:[["Y",1.3],["Z",17]],yz4:[["Y",1.3],["Z (1 in 4)",4.25,4]],yz2:[["Y",1.3],["Z (1 in 2)",8.5,2]]};
 const SAMPN={thd:"Jo, Sam and Liv",x:"Jo, Sam, Liv and patient X",x2:"Jo, Sam, Liv and patient X diluted 1 in 2",yz:"Patients Y and Z",yz4:"Patient Y, and Z diluted 1 in 4",yz2:"Patient Y, and Z diluted 1 in 2"};
 const CSTD={ben:"qual",filt:"600",blank:"zero",dil:"prop",cst:"0,0.5,1,1.5,2,2.5",pip:"ok",heat:"all",tech:"good",urine:"thd"};
 const QSTD={...CSTD,ben:"quant",filt:"680",blank:"water"};
@@ -506,7 +484,7 @@ const rgb=c=>`rgb(${c.join(",")})`;
 function techTxt(s){return s.tech==="good"?(s.ben==="qual"?"each tube shaken just before sampling":"precipitate left to settle; clear liquid sampled"):s.tech==="prints"?"fingerprints on some cuvettes":(s.ben==="qual"?"tubes not shaken, so the precipitate settles":"precipitate poured into the cuvettes");}
 const dilTxt=s=>s.dil==="prop"?"proportional dilutions (0 to 10 mmol dm⁻³), each made directly from the 10 mmol dm⁻³ standard and water":s.dil==="serial"?"serial 1 in 2 dilutions (10 down to 0.63 mmol dm⁻³), each made from the one before":"a narrow range ("+s.cst.replace(/,/g,", ")+" mmol dm⁻³), each made directly from the 10 mmol dm⁻³ standard and water";
 function cdesc(s){return `${BEN[s.ben].replace("Q","q")}, ${s.filt} nm filter, zeroed with ${s.blank==="zero"?"the heated 0 mmol dm⁻³ tube":"distilled water"}, ${dilTxt(s)}, ${s.pip==="ok"?"accurate volumes":"one volume wrong"}, ${s.heat==="all"?"all tubes 4 min at 90 °C":s.heat==="late"?"sample tubes heated for only 2 min":"not heated"}, ${techTxt(s)}, samples: ${SAMPN[s.urine]}`;}
-function cshort(s){return (s.ben==="qual"?"Qualitative":"Quantitative")+", "+s.filt+" nm"+(s.blank!==(s.ben==="qual"?"zero":"water")?(s.blank==="water"?", water blank":", 0 tube blank"):"")+(s.dil==="serial"?", serial":s.dil==="custom"?", standards 0 to "+s.cst.split(",").pop():"")+(s.pip==="slip"?", one volume wrong":"")+(s.heat==="late"?", urine heated 2 min":s.heat==="none"?", not heated":"")+(s.tech==="prints"?", fingerprints":s.tech==="bad"?(s.ben==="qual"?", not shaken":", precipitate in cuvette"):"")+({thd:"",x:", + patient X",x2:", + X diluted",yz:", Y and Z",yz4:", Y and Z ÷ 4",yz2:", Y and Z ÷ 2"}[s.urine]);}
+function cshort(s){return (s.ben==="qual"?"Qualitative":"Quantitative")+", "+s.filt+" nm"+(s.blank!==(s.ben==="qual"?"zero":"water")?(s.blank==="water"?", water blank":", 0 tube blank"):"")+(s.dil==="serial"?", serial":s.dil==="custom"?", standards 0 to "+s.cst.split(",").pop():"")+(s.pip==="slip"?", one volume wrong":"")+(s.heat==="late"?", urine heated 2 min":s.heat==="none"?", not heated":"")+(s.tech==="prints"?", fingerprints":s.tech==="bad"?(s.ben==="qual"?", not shaken":", precipitate in cuvette"):"")+({thd:"",x:", + patient X",x2:", + X diluted",yz:", Y and Z",yz4:", Y and Z (1 in 4)",yz2:", Y and Z (1 in 2)"}[s.urine]);}
 /* dilution steps: [from, to, cm³, spilled cm³]; from/to are "std", "water", "waste" or a tube index */
 function dilSteps(s){const st=[];
  if(s.dil!=="serial"){nomOf(s).forEach((c,i)=>{let a=Math.round(c/10*2*100)/100;const w=Math.round((2-a)*100)/100;if(s.pip==="slip"&&i===1)a=Math.round(a/2*1000)/1000;if(a)st.push(["std",i,a,0]);if(w)st.push(["water",i,w,0]);});}
@@ -821,36 +799,37 @@ function readOff(r,A,type,Y,allowPoor=false){if(!r||!Number.isFinite(A)||r.std.l
 const curRun=()=>{const at=typeof activeTask==="function"?activeTask():null,pinned=at&&at.m?((at.type==="predict"||at.type==="run")?ST.seen[at.id]:cRuns.find(r=>r.id===ST.bind[at.id])):null;if(pinned)return pinned;if(playback&&cr.status!=="done"&&cr.status!=="measuring")return null;if(cr&&cr.status==="measuring"){const T=cr.tubes;return{live:true,s:cr.s,std:T.map((t,i)=>[t,i]).filter(([t,i])=>t.k==="std"&&cr.read[i]!=null).map(([t,i])=>({c:t.nom,A:cr.read[i]})),unk:T.map((t,i)=>[t,i]).filter(([t,i])=>t.k==="urn"&&cr.read[i]!=null).map(([t,i])=>({n:t.lab,c:t.c,A:cr.read[i]}))};}
  return showRun||cRuns[cRuns.length-1];};
 /* graph drawing, shared by the live graph and the paired examples */
-function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?40:56,x1=W-(o.mini?14:62),y0=16,y1=H-(o.mini?36:46),Y=o.Y||"A",line=o.line||"none";
+function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?48:56,x1=W-(o.mini?16:62),y0=16,y1=H-(o.mini?42:46),Y=o.Y||"A",line=o.line||"none";
+ const tickSize=o.apply?16:(o.mini?12:10),titleSize=o.apply?16:(o.mini?12:11);
  const cmax=Math.max(...r.std.map(p=>p.c),1),XM=cmax<=3?3:cmax<=6?6:12,XS=XM===3?.5:XM===6?1:2,XN=XM===3?.1:XM===6?.2:.5;
  const vals=r.std.map(p=>yv(p.A,Y)).concat(r.unk.map(u=>yv(u.A,Y)));let lo,hi,step;
- if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);if(hi-lo>2.4)step=.4;}
+ if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);hi=Math.max(hi,o.minHi||0);if(hi-lo>2.4)step=.4;}
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
- const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${o.mini?9:10}px" x="${x0-4}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
- for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${o.mini?9:10}px" x="${X(c)}" y="${y1+13}" text-anchor="middle">${+c.toFixed(1)}</text>`;}
+ const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?8:o.mini?7:4)}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
+ for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?19:o.mini?16:13)}" text-anchor="middle">${+c.toFixed(1)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
  if(lo<0)g+=`<line class="f-zero" x1="${x0}" y1="${Yp(0)}" x2="${x1}" y2="${Yp(0)}"/>`;
- g+=`<text class="f-sm" style="font-size:${o.mini?9:11}px" x="${(x0+x1)/2}" y="${H-(o.mini?6:16)}" text-anchor="middle">Glucose concentration / mmol dm⁻³</text>`;
- g+=`<text class="f-sm" style="font-size:${o.mini?9:11}px" transform="translate(${o.mini?10:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${Y==="T"?"Transmission / %":"Absorbance"}</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${o.mini?W/2:(x0+x1)/2}" y="${H-(o.apply?5:o.mini?6:16)}" text-anchor="middle">Glucose concentration / mmol dm⁻³</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.mini?11:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${Y==="T"?"Transmission / %":"Absorbance"}</text>`;
  const f=r.std.length>=3&&line!=="none"?lineFn(r,line,Y):null;
  if(f){const cs=r.std.map(p=>p.c),a=Math.min(...cs),b=Math.max(...cs);let d="";for(let i=0;i<=80;i++){const c=a+(b-a)*i/80;d+=(i?" L":"M")+X(c).toFixed(1)+" "+Yp(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
  for(const p of r.std){const x=X(p.c),y=Yp(yv(p.A,Y));g+=`<path class="g-pt" d="M${x-4} ${y-4} L${x+4} ${y+4} M${x-4} ${y+4} L${x+4} ${y-4}"/>`;}
  // unknowns: marks on the right edge; construction lines when guides are on
  const U=(o.unk||r.unk).filter(u=>u.A!=null),lab=spreadLab(U.map(u=>({y:Yp(yv(u.A,Y)),t:u.n})),12);
- let lastC=-9,lift=0;U.map(u=>({u,c:o.guides&&f?readOff(r,u.A,line,Y,!!o.allowPoor):null})).sort((a,b)=>(a.c??-1)-(b.c??-1)).forEach(({u,c})=>{const y=Yp(yv(u.A,Y));g+=`<path class="g-umark" d="M${x1} ${y} l6 -4 v8 z"/>`;
-  if(o.guides&&f){if(c!=null){lift=c-lastC<1.3?(lift?0:12):0;lastC=c;g+=`<path class="g-guide" d="M${x1} ${y} H${X(c)} V${y1}"/><text class="f-sm g-gtxt" data-n="${esc(u.n)}" x="${X(c)+3}" y="${y1-4-lift}">${c.toFixed(1)}</text>`;}
+ let lastC=-9,lift=0;const UC=U.map(u=>({u,c:o.guides&&f?readOff(r,u.A,line,Y,!!o.allowPoor):null})).sort((a,b)=>(a.c??-1)-(b.c??-1));UC.forEach(({u,c},ui)=>{const nx=UC[ui+1],left=c!=null&&nx&&nx.c!=null&&nx.c-c<1.3;const y=Yp(yv(u.A,Y));g+=`<path class="g-umark" d="M${x1} ${y} l6 -4 v8 z"/>`;
+  if(o.guides&&f){if(c!=null){lift=0;lastC=c;g+=`<path class="g-guide" d="M${x1} ${y} H${X(c)} V${y1}"/><text class="f-sm g-gtxt"${o.mini?' style="font-size:12px"':""} data-n="${esc(u.n)}" x="${left?X(c)-3:X(c)+3}" y="${y1-4-lift}"${left?' text-anchor="end"':""}>${c.toFixed(1)}</text>`;}
    else g+=`<path class="g-guide" d="M${x1} ${y} H${x0}"/>`;}});
- if(!o.mini)lab.forEach(l=>g+=`<text class="f-sm" style="font-size:10px" x="${x1+10}" y="${l.ly+3}">${esc(l.t)}</text>`);
- else lab.forEach(l=>g+=`<text class="f-sm" style="font-size:9px" x="${x1+8}" y="${l.ly+3}">${esc(l.t[0])}</text>`);
- return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Calibration graph of "+(Y==="T"?"transmission":"absorbance")+" against glucose concentration")}">${g}</svg>`;}
+ if(!o.mini)lab.forEach(l=>g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x1+10}" y="${l.ly+3}">${esc(l.t)}</text>`);
+ else lab.forEach(l=>g+=`<text class="f-sm" style="font-size:12px" x="${x1+8}" y="${l.ly+4}">${esc(l.t[0])}</text>`);
+ return`<svg viewBox="${o.apply?"-4 0 384 310":`0 0 ${W} ${H}`}" role="img" aria-label="${esc(o.aria||"Calibration graph of "+(Y==="T"?"transmission":"absorbance")+" against glucose concentration")}">${g}</svg>`;}
 function spreadLab(items,gap){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;return a;}
 function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Measure the samples to plot the calibration graph.</text>`;$("#gnote").textContent="";return;}
  const gl=guidesLocked();$("#gsvg").innerHTML=calSVG(r,{line:gLine,Y:gY,guides:guides&&!gl}).replace(/^<svg[^>]*>|<\/svg>$/g,"");
  const issue=!r.live&&gLine!=="none"?calibrationIssue(r,gLine,gY):"";$("#gnote").textContent=(cr.status==="measuring"&&!r.live?"A new run is being measured; this graph remains linked to the current question. ":"")+(issue?issue+" Concentrations are withheld. ":gLine==="dots"?"Joined points can follow measurement noise; check the trend. ":"")+(r.live?"Plotting as each reading comes in. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(gLine==="none"?"Choose a line to draw through the standards.":gl?"Construction lines are switched off for this task: read the graph yourself.":guides?"Construction lines go across from each sample's reading to your line, then down to the concentration axis.":"Turn on construction lines to read each sample off your line.");}
 const GCTRL=[["gline","Line through the standards",[["none","No line"],["curve","Curve of best fit"],["straight","Straight line of best fit"],["dots","Join the points"]]],["gy","Plot",[["A","Absorbance"],["T","% transmission"]]]];
 $("#gctrls").innerHTML=GCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${(k==="gline"?gLine:gY)===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;gDraw();renderResults();save();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;const at=activeTask();if(at&&at.type==="control"){ST.graphPick=ST.graphPick||{};ST.graphPick[at.id]={line:gLine,axis:gY};}gDraw();renderResults();save();});
 $("#gguide").onclick=()=>{guides=!guides;renderTasks();};
 
 /* ---------- results ---------- */
@@ -974,9 +953,9 @@ const PAIRS={
   b:{s:NQ({}),seed:11,line:"curve",txt:"Quantitative Benedict's, 680 nm, zeroed with water. Absorbance falls as the blue Cu²⁺ is used up, in close to a straight line."}},
  dil:{same:"Qualitative Benedict's. In each set, one volume went wrong.",a:{s:N0({pip:"slip"}),seed:5,line:"curve",txt:"Proportional: the 2 tube got 0.2 cm³ of standard instead of 0.4 cm³ (plus 1.6 cm³ water), so it held 1.8 cm³ of 1.11 mmol dm⁻³. That point is low; the others are not affected."},
   b:{s:N0({dil:"serial",pip:"slip"}),seed:5,line:"curve",txt:"Serial: 1 cm³ of the 2 cm³ transfer into the 2.5 tube was spilled, so it held 1.67 mmol dm⁻³. That point, and every tube made from it (0.83 and 0.42 instead of 1.25 and 0.63), is low."}},
- blank:{same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
+ blank:{minHi:1.8,same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
   b:{s:N0({blank:"water"}),seed:3,line:"curve",txt:"Zeroed with distilled water, which does not cancel it: every reading is about 0.30 higher, because the blue Benedict's in every tube absorbs some light too."}},
- filt:{same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
+ filt:{minHi:1.0,same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
   b:{s:NQ({filt:"600"}),seed:8,line:"curve",txt:"Orange filter, 600 nm: absorbance falls only from about 0.30 to 0.04."}},
  trans:{same:"One set of qualitative Benedict's readings, plotted two ways.",a:{s:N0({}),seed:2,line:"curve",txt:"Absorbance against concentration."},
   b:{s:N0({}),seed:2,line:"curve",Y:"T",txt:"% transmission against concentration: the same data. More light absorbed means less transmitted."}},
@@ -986,20 +965,28 @@ const PAIRS={
   b:{s:N0({tech:"bad"}),seed:6,line:"curve",txt:"Not shaken: the precipitate settled, more in the tubes sampled later. Readings are lower and scattered."}}};
 const pairRun=x=>simRun(x.s,x.seed);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-try]");if(!b)return;cApply(b.dataset.try==="quant"?QSTD:CSTD);setPanel("lab");$("#ptabs [data-p=lab]").focus();});
-function pairCard(x,L){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
-function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
+function pairCard(x,L,minHi){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",minHi,aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
+function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A",P.minHi)}${pairCard(P.b,"B",P.minHi)}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gLine=x.line;gY=x.Y||"A";$$("#gctrls input").forEach(i=>i.checked=(i.name==="gline"?gLine:gY)===i.value);setPanel("lab");});
 /* fresh diagrams */
 const DCENT={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.81,.66,.53,.37,.25,.10][i]})),unk:[{n:"Sample S",A:.42}]};
 const DTRANS={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.80,.66,.52,.38,.25,.11][i]})),unk:[{n:"Sample W",A:-Math.log10(.5)}]};
 const DIAG={
- cent:()=>calSVG(DCENT,{line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."}),
- trans:()=>calSVG(DTRANS,{line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."}),
+ cent:()=>calSVG(DCENT,{apply:true,line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."}),
+ trans:()=>calSVG(DTRANS,{apply:true,line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."}),
  flawed:()=>`<ol class="steps meth"><li>Made glucose standards of 0, 2, 4, 6, 8 and 10 mmol dm⁻³ from a 10 mmol dm⁻³ stock.</li><li>Added 2 cm³ of Benedict's to each standard, and 1 cm³ to each urine sample.</li><li>Heated the standards at 90 °C for 4 minutes. The urine tubes went in 2 minutes after the standards and came out with them.</li><li>Zeroed the colorimeter (600 nm) with the heated 0 mmol dm⁻³ tube.</li><li>Held each cuvette by its clear sides while wiping it.</li><li>Read the standards, then left the urine tubes to stand for 30 minutes before reading them.</li></ol>`};
 const DINFO={cent:"Illustrative data, made up for this question. A student added quantitative Benedict's to glucose standards and a sample, heated them, then centrifuged each tube and measured the absorbance of the clear liquid (supernatant) at 680 nm.",
  trans:"Illustrative data, made up for this question. Quantitative Benedict's, 680 nm. This colorimeter shows % transmission instead of absorbance.",
  flawed:"A student's method for qualitative Benedict's and a calibration curve."};
-function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
+function applyReadings(id){
+ if(id!=="cent"&&id!=="trans")return "";
+ const transmission=id==="trans",data=transmission?DTRANS:DCENT;
+ const reading=A=>transmission?gT(A).toFixed(1):A.toFixed(2);
+ const sample=data.unk[0];
+ const rows=data.std.map(({c,A})=>`<tr><th scope="row">${c}</th><td>${reading(A)}</td></tr>`).join("");
+ return `<details class="fig"><summary class="sumh">Read the plotted values as a table</summary><table><caption>Glucose calibration standards</caption><thead><tr><th scope="col">Glucose concentration / mmol dm⁻³</th><th scope="col">${transmission?"Transmission / %":"Absorbance"}</th></tr></thead><tbody>${rows}</tbody></table><p>${esc(sample.n)}: ${reading(sample.A)}${transmission?"% transmission":" absorbance"}.</p></details>`;
+}
+function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div>${applyReadings(id)}<p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
 
 /* ================= Panel switching ================= */
 let panel="lab",curPair=null,curTaskPanel=null,taskShown=null;
@@ -1105,12 +1092,12 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?taskRun(t):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -1125,7 +1112,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+hintBtn(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
   h+=`<div class="crit"><p><b>Self-review (not marked automatically).</b> Tick each point you made.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Edit answer</button>`;
   if(res)return h+`<p class="spec">Review complete. You identified ${res.slice(5)} points in your answer.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -1149,7 +1136,7 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict"||at.type==="control"||at.type==="run")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.line&&at.id!==shownFor&&gLine!==at.line){gLine=at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
+ if(at&&at.line&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];gLine=saved?saved.line:at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
  const wantY=at&&(at.gy||(at.read?"A":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
  shownFor=at&&at.id;const lockedGraph=!!(at&&at.read&&tr);$$("#gctrls input").forEach(i=>i.disabled=lockedGraph);const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
@@ -1167,7 +1154,7 @@ function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
  const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
- renderNav();installZoom();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
+ renderNav();save();if(scroll){$("#tasks").focus({preventScroll:true});$("#tasks").scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
 
 function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -1203,7 +1190,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
-  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
   if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
   renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
@@ -1236,17 +1223,17 @@ const ICON={
  heat:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="6" y="18" width="48" height="22" rx="3"/><path d="M14 14 q3 -4 0 -8 M30 14 q3 -4 0 -8 M46 14 q3 -4 0 -8"/><text x="30" y="34" text-anchor="middle" class="ict">90 °C</text></g></svg>',
  col:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="10" width="44" height="30" rx="4"/><rect x="16" y="4" width="8" height="12" class="icb"/><rect x="30" y="18" width="16" height="10" rx="2"/></g></svg>',
  graph:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M10 6 V38 H54"/><path d="M10 38 C18 18 30 12 50 9" class="icc"/><path d="M30 13 V38" stroke-dasharray="3 2"/></g></svg>'};
-const STRIP=`<ol class="strip">${[["dil","Dilute the 10 mmol dm⁻³ standard: 0 to 10"],["ben","2 cm³ Benedict's in every tube"],["heat","All tubes together, 4 min"],["col","Zero with a blank, then read each tube"],["graph","Plot, draw the line, read the samples"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
+const STRIP=`<ol class="strip">${[["dil","Dilute the 10 mmol dm⁻³ standard: 0 to 10"],["ben","2 cm³ Benedict's in every tube"],["heat","Heat all tubes together at 90&nbsp;°C for 4 min"],["col","Zero with a blank, then read each tube"],["graph","Plot, draw the line, read the samples"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
 const SECTIONS=[
 /* ---------------- Core investigation ---------------- */
 {id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make standards, test them with Benedict's, measure absorbance, plot a calibration curve and read the urine samples.",
  outro:'<p class="note">Next: compare qualitative and quantitative Benedict\'s in Explore methods. Each card there can be opened on its own.</p>',tasks:[
  {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">AQA handbook method, qualitative Benedict\'s. Wear eye protection: Benedict\'s is an irritant.</p>'},
  {id:"c2",type:"num",title:"Volumes for a standard",skill:"Calculate the volumes needed to make a standard by dilution",unit:"cm³",tol:.011,
-  worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = 4 ÷ 10 × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",
-  v:[{q:"Volume of the 10 mmol dm⁻³ standard needed for 2 cm³ of 6 mmol dm⁻³?",ans:()=>1.2,errs:()=>[[.8,"That is the volume of water. The standard is 6 ÷ 10 of the total."],[1.67,"That is 10 ÷ 6. The fraction of standard needed is 6 ÷ 10."],[.6,"That makes only 1 cm³. Multiply 6 ÷ 10 by the total, 2 cm³."]],why:()=>"6 ÷ 10 × 2 = 1.2 cm³ of standard, plus 0.8 cm³ of water."},
-   {q:"Fresh question: volume of the standard needed for 2 cm³ of 8 mmol dm⁻³?",ans:()=>1.6,errs:()=>[[.4,"That is the volume of water."],[1.25,"That is 10 ÷ 8. Use 8 ÷ 10."]],why:()=>"8 ÷ 10 × 2 = 1.6 cm³ of standard, plus 0.4 cm³ of water."}],
-  help:"Volume of standard = (concentration wanted ÷ 10) × 2 cm³. The rest is water."},
+  worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = ⟦4|10⟧ × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",
+  v:[{q:"Volume of the 10 mmol dm⁻³ standard needed for 2 cm³ of 6 mmol dm⁻³?",ans:()=>1.2,errs:()=>[[.8,"That is the volume of water. The standard is ⟦6|10⟧ of the total."],[1.67,"That is ⟦10|6⟧. The fraction of standard needed is ⟦6|10⟧."],[.6,"That makes only 1 cm³. Multiply ⟦6|10⟧ by the total, 2 cm³."]],why:()=>"⟦6|10⟧ × 2 = 1.2 cm³ of standard, plus 0.8 cm³ of water."},
+   {q:"Fresh question: volume of the standard needed for 2 cm³ of 8 mmol dm⁻³?",ans:()=>1.6,errs:()=>[[.4,"That is the volume of water."],[1.25,"That is ⟦10|8⟧. Use ⟦8|10⟧."]],why:()=>"⟦8|10⟧ × 2 = 1.6 cm³ of standard, plus 0.4 cm³ of water."}],
+  help:"Volume of standard = ⟦concentration wanted|10⟧ × 2 cm³. The rest is water."},
  {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain how absorbance changes with glucose concentration",
   q:"Run the method. Predict how absorbance changes from the 0 to the 10 mmol dm⁻³ standard.",
   out:[K("It rises quickly, then levels off"),O("It rises steadily in a straight line","Compare the rise from 0 to 2 with the rise from 8 to 10."),O("It falls steadily as glucose rises","More glucose makes more precipitate. Does that let more light through, or less?")],
@@ -1254,15 +1241,17 @@ const SECTIONS=[
   res:r=>`absorbance rose from 0.00 to ${f2(sA(r,10))}: by ${f2(sA(r,2))} from 0 to 2 mmol dm⁻³, but by only ${f2(sA(r,10)-sA(r,8))} from 8 to 10.`,
   because:"Hot glucose reduces blue Cu²⁺ to copper(I), which forms a red-brown precipitate. More glucose makes more precipitate, which blocks more light. The simulated response is nonlinear; at high concentrations the limited reagent also restricts the response. A curve flattening alone does not prove which effect caused it."},
  {id:"c4",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
+  hint:"Which conditions apart from glucose concentration could affect the reaction or the reading?",
   q:"Which must be the same for every standard and every urine sample? Select all that apply.",
   opts:[{t:"Volume of sample (2 cm³)",ok:true,fb:"Less sample means less glucose."},{t:"Volume of Benedict's (2 cm³)",ok:true,fb:"More Benedict's means more Cu²⁺."},{t:"Water bath temperature",ok:true,fb:"Temperature changes how much reacts in the time."},{t:"Heating time",ok:true,fb:"Less time, less reaction."},{t:"Shaking and time before reading",ok:true,fb:"The precipitate settles."},{t:"Filter",ok:true,fb:"Absorbance depends on the wavelength."},{t:"Glucose concentration",ok:false,fb:"That is the independent variable: it must differ."},{t:"Colour after heating",ok:false,fb:"The colour is what you are measuring."}],
   why:"Keeping these conditions matched helps make the sample readings comparable with the standards. Random variation and other reducing sugars can still affect a reading."},
  {id:"c5",type:"control",m:"lab",need:N({}),filt:full,line:"none",title:"Choose the line",skill:"Choose a suitable line for a calibration graph",missing:"You need a run with the AQA set-up.",
+  hint:"Does the pattern follow a constant rate of change across the whole range?",
   q:"Under the graph, choose the line for your calibration graph, then press Check.",get:()=>gLine,ok:"curve",
   fb:{none:"Choose a line under the graph first.",straight:"A straight line misses the pattern: your points curve, so the line runs above some points and below others.",dots:"Joining the points copies every small error in the readings. A line of best fit shows the trend."},
   why:"Your points curve, so a smooth curve of best fit shows the trend without following every small error."},
  {id:"c6",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Read Sam's sample",skill:"Read a concentration from a calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.3,
-  worked:"<p><b>Published AQA readings:</b> 0.89 lies between 0.76 at 2 and 1.00 at 4 mmol dm⁻³. Straight-line interpolation gives 2 + (0.89 − 0.76) ÷ (1.00 − 0.76) × 2 ≈ 3.1 mmol dm⁻³. A smooth fitted curve may give a slightly different estimate.</p>",
+  worked:"<p><b>Published AQA readings:</b> 0.89 lies between 0.76 at 2 and 1.00 at 4 mmol dm⁻³. Straight-line interpolation gives 2 + ⟦0.89 − 0.76|1.00 − 0.76⟧ × 2 ≈ 3.1 mmol dm⁻³. A smooth fitted curve may give a slightly different estimate.</p>",
   q:r=>`Read Sam's glucose concentration from the curve of best fit (the sample’s absorbance: ${f2(uA(r,"Sam"))}). Give 1 decimal place.`,
   ans:r=>rdC(r,"Sam"),errs:r=>[[rdC(r,"Sam","straight","A",true),"That is from a straight line. Use the curve of best fit."],[rdC(r,"Liv"),"That is Liv's sample."],[rdC(r,"Sam","dots"),"That is from joined points. Use the curve."]],
   help:"Find Sam's absorbance on the y-axis, go across to the curve, then down.",why:r=>`Sam's sample reads ${f1(rdC(r,"Sam"))} mmol dm⁻³ (it was made at 5.0).`},
@@ -1301,7 +1290,7 @@ const SECTIONS=[
 {id:"dil",area:"explore",name:"Proportional or serial dilutions",card:"Make standards two ways, and see how a single mistake spreads.",start:N({dil:"serial"}),model:"lab",help:true,intro:"Proportional: each standard made directly from the stock. Serial: each made from the one before.",tasks:[
  {id:"s1",type:"num",title:"A serial dilution",skill:"Calculate concentrations in a serial dilution",unit:"mmol dm⁻³",tol:.006,
   worked:"<p>1 in 2 serial dilution: equal volumes of the previous solution and water, so each step halves the concentration: 10 → 5 → 2.5 …</p>",
-  v:[{q:"Starting from 10 mmol dm⁻³, what is the concentration after 3 steps of a 1 in 2 serial dilution?",ans:()=>1.25,errs:()=>[[2.5,"That is after 2 steps."],[.625,"That is after 4 steps."],[3.33,"Each step halves the concentration; it is not 10 ÷ 3."]],why:()=>"10 → 5 → 2.5 → 1.25 mmol dm⁻³."},
+  v:[{q:"Starting from 10 mmol dm⁻³, what is the concentration after 3 steps of a 1 in 2 serial dilution?",ans:()=>1.25,errs:()=>[[2.5,"That is after 2 steps."],[.625,"That is after 4 steps."],[3.33,"Each step halves the concentration; it is not ⟦10|3⟧."]],why:()=>"10 → 5 → 2.5 → 1.25 mmol dm⁻³."},
    {q:"Fresh question: a 1 in 10 serial dilution starts at 10 mmol dm⁻³. Concentration after 2 steps?",help:"Each 1 in 10 step divides the concentration by 10.",ans:()=>.1,errs:()=>[[1,"That is after 1 step."],[5,"Each step divides by 10."]],why:()=>"10 → 1 → 0.1 mmol dm⁻³."}],
   help:"Each 1 in 2 step halves the concentration."},
  {id:"s2",type:"run",m:"lab",need:N({dil:"serial"}),title:"Run serial standards",text:"Run the method with serial dilutions, then look at where the points sit on the graph.",
@@ -1373,7 +1362,7 @@ const SECTIONS=[
  {id:"t1",type:"mcq",panel:{pair:"trans"},title:"The same data, two ways",skill:"Interpret a calibration curve plotted as % transmission",
   v:[{q:"Why does B fall while A rises?",opts:[K("More light absorbed means less light transmitted"),O("Graph B was measured using a different set of tubes","It is the same data."),O("Transmission is measured at another wavelength","Same filter, same readings."),O("Transmission measures glucose, not the light","Both describe the light reaching the detector.")],
     why:"Transmission is the light that gets through the sample; absorbance rises as transmission falls."}],
-  extra:'<p class="note"><span class="badge">Beyond the spec</span> Absorbance = log₁₀(100 ÷ % transmission).</p>'},
+  extra:'<p class="note"><span class="badge">Beyond the spec</span> Absorbance = log₁₀(⟦100|% transmission⟧).</p>'},
  {id:"t2",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",gy:"T",title:"Read from % transmission",skill:"Read a concentration from a % transmission calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.35,
   q:r=>`The graph now shows % transmission. Read Sam's concentration from the curve of best fit (the sample’s transmission: ${gT(uA(r,"Sam")).toFixed(0)}%). 1 decimal place.`,
   ans:r=>rdC(r,"Sam","curve","T"),errs:r=>[[rdC(r,"Liv","curve","T"),"That is Liv's sample."]],
@@ -1402,10 +1391,10 @@ const SECTIONS=[
   why:[K("It is beyond the top standard, where Cu²⁺ runs out"),O("Benedict's does not react at very high glucose concentrations","It reacts until the Cu²⁺ is used up."),O("The colorimeter cannot read brick-red tubes","It reads them; the problem is the curve.")],
   res:r=>`X read ${f2(uA(r,"X"))}; the 10 standard read ${f2(sA(r,10))}.`,
   because:"In this model the reagent capacity limits the response around 11 mmol dm⁻³, so very different concentrations can give almost the same reading. The observed standards do not support extrapolation."},
- {id:"o2",type:"num",m:"lab",need:N({urine:"x2"}),filt:r=>uA(r,"X ÷ 2")!=null,read:true,line:"curve",title:"Dilute, then multiply",skill:"Use a dilution factor to find a concentration beyond the standards",missing:"You need a run with patient X diluted 1 in 2.",unit:"mmol dm⁻³",tol:.7,
-  q:r=>`X was diluted 1 in 2 (equal volumes of urine and water). Read "X ÷ 2" from the curve (absorbance ${f2(uA(r,"X ÷ 2"))}), then calculate X's concentration. 1 decimal place.`,
-  ans:r=>{const v=rdC(r,"X ÷ 2");return v==null?null:2*v;},errs:r=>[[rdC(r,"X ÷ 2"),"That is the diluted sample. Multiply by the dilution factor, 2."]],
-  help:"Check the diluted sample lies within the standards, read it from the curve, then multiply by 2.",why:r=>`The diluted sample reads ${f1(rdC(r,"X ÷ 2"))}, inside the 0 to 10 standards, so X contains about ${f1(2*rdC(r,"X ÷ 2"))} mmol dm⁻³.`},
+ {id:"o2",type:"num",m:"lab",need:N({urine:"x2"}),filt:r=>uA(r,"X (1 in 2)")!=null,read:true,line:"curve",title:"Dilute, then multiply",skill:"Use a dilution factor to find a concentration beyond the standards",missing:"You need a run with patient X diluted 1 in 2.",unit:"mmol dm⁻³",tol:.7,
+  q:r=>`X was diluted 1 in 2 (equal volumes of urine and water). Read "X (1 in 2)" from the curve (absorbance ${f2(uA(r,"X (1 in 2)"))}), then calculate X's concentration. 1 decimal place.`,
+  ans:r=>{const v=rdC(r,"X (1 in 2)");return v==null?null:2*v;},errs:r=>[[rdC(r,"X (1 in 2)"),"That is the diluted sample. Multiply by the dilution factor, 2."]],
+  help:"Check the diluted sample lies within the standards, read it from the curve, then multiply by 2.",why:r=>`The diluted sample reads ${f1(rdC(r,"X (1 in 2)"))}, inside the 0 to 10 standards, so X contains about ${f1(2*rdC(r,"X (1 in 2)"))} mmol dm⁻³.`},
  {id:"o3",type:"mcq",title:"How much to dilute",skill:"Choose a sensible dilution factor",
   v:[{q:"Why would a 1 in 100 dilution of X be a poor choice?",opts:[K("Any small reading error would be multiplied by 100"),O("Diluting X changes how much glucose it contains","The dilution factor corrects for that."),O("Benedict's cannot react with dilute glucose","It reacts at low concentrations too."),O("A 1 in 100 dilution cannot be made accurately","It can, for example by serial dilution.")],
     why:"X would read close to zero, and multiplying by 100 magnifies any error. Choose a dilution that should put the sample within the standards, then check that it actually does."}]}]},
@@ -1425,11 +1414,11 @@ const SECTIONS=[
     why:"Diluting brings Z into the range of the standards; the dilution factor converts the reading back."}]},
  {id:"h5",type:"mcq",title:"Which dilution?",skill:"Choose a dilution factor when the concentration is unknown",
   v:[{q:"You do not know how far above 10 mmol dm⁻³ Z is. Which dilution is the best first choice?",opts:[K("1 in 4: covers samples up to about 40"),O("1 in 2: covers samples up to about 20","It works only if Z is below 20, and it lands on the flattest part of the curve."),O("1 in 100: covers anything at all","Z would read close to zero, and errors are multiplied by 100."),O("No dilution: read Z twice instead","Repeats do not bring Z within the standards.")],
-    why:"A 1 in 4 dilution is a sensible first attempt: it would bring anything from 10 to 40 mmol dm⁻³ into 2.5 to 10. It is only a first attempt: after the run, check that Z ÷ 4 really falls within the standards, and dilute further if it does not. Your next run uses it."}]},
- {id:"h6",type:"num",m:"lab",need:N({urine:"yz4"}),filt:r=>uA(r,"Z ÷ 4")!=null,read:true,line:"curve",title:"Calculate Z",skill:"Use a dilution factor to find a concentration",missing:"Run the method with Z diluted 1 in 4.",unit:"mmol dm⁻³",tol:1.2,
-  q:r=>`Read "Z ÷ 4" from the curve (absorbance ${f2(uA(r,"Z ÷ 4"))}), then calculate Z's concentration. 1 decimal place.`,
-  ans:r=>{const v=rdC(r,"Z ÷ 4");return v==null?null:4*v;},errs:r=>{const v=rdC(r,"Z ÷ 4");return v==null?[]:[[v,"That is the diluted sample. Multiply by 4."],[2*v,"The dilution was 1 in 4, so multiply by 4, not 2."]];},
-  why:r=>`Z ÷ 4 reads ${f1(rdC(r,"Z ÷ 4"))}: inside the 0 to 10 standards, so the dilution worked. Z contains about ${f1(4*rdC(r,"Z ÷ 4"))} mmol dm⁻³.`},
+    why:"A 1 in 4 dilution is a sensible first attempt: it would bring anything from 10 to 40 mmol dm⁻³ into 2.5 to 10. It is only a first attempt: after the run, check that Z (1 in 4) really falls within the standards, and dilute further if it does not. Your next run uses it."}]},
+ {id:"h6",type:"num",m:"lab",need:N({urine:"yz4"}),filt:r=>uA(r,"Z (1 in 4)")!=null,read:true,line:"curve",title:"Calculate Z",skill:"Use a dilution factor to find a concentration",missing:"Run the method with Z diluted 1 in 4.",unit:"mmol dm⁻³",tol:1.2,
+  q:r=>`Read "Z (1 in 4)" from the curve (absorbance ${f2(uA(r,"Z (1 in 4)"))}), then calculate Z's concentration. 1 decimal place.`,
+  ans:r=>{const v=rdC(r,"Z (1 in 4)");return v==null?null:4*v;},errs:r=>{const v=rdC(r,"Z (1 in 4)");return v==null?[]:[[v,"That is the diluted sample. Multiply by 4."],[2*v,"The dilution was 1 in 4, so multiply by 4, not 2."]];},
+  why:r=>`Z (1 in 4) reads ${f1(rdC(r,"Z (1 in 4)"))}: inside the 0 to 10 standards, so the dilution worked. Z contains about ${f1(4*rdC(r,"Z (1 in 4)"))} mmol dm⁻³.`},
  {id:"h7",type:"write",title:"Justify your plan",skill:"Justify the choice of standards and dilution",
   q:"Explain your choice of standards for Y, and your plan for Z.",
   crit:[{t:"Y: standards closely spaced around Y, so the curve is well defined where it is read"},{t:"Z: above the top standard, so it cannot be read or extrapolated"},{t:"Standards above 10 cannot be made from the stock, and this model assumes limited Cu²⁺ above about 11 mmol dm⁻³"},{t:"Dilute Z by a known factor into the range of the standards, then multiply by that factor"}],
@@ -1438,29 +1427,38 @@ const SECTIONS=[
 /* ---------------- Apply: no runs needed ---------------- */
 {id:"apply",area:"apply",name:"Unfamiliar data and methods",model:"lab",help:false,intro:"New graphs, methods and plans, with less support. No simulation runs are needed.",tasks:[
  {id:"a1",type:"num",panel:{diag:"cent"},title:"Supernatant readings",skill:"Read an unfamiliar calibration graph",unit:"mmol dm⁻³",tol:.2,
+  hint:"Find the sample’s absorbance on the vertical axis. How can the line give a concentration?",
   v:[{q:"Use the calibration line to find the glucose concentration of sample S. 1 decimal place.",ans:()=>Math.round(readOff(DCENT,.42,"straight","A")*10)/10,errs:()=>[[10-Math.round(readOff(DCENT,.42,"straight","A")*10)/10,"Absorbance falls as concentration rises on this graph."]],why:()=>`About ${readOff(DCENT,.42,"straight","A").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a2",type:"mcq",panel:{diag:"cent"},title:"Why centrifuge?",skill:"Explain a method variant",
+  hint:"What does spinning separate, and what could suspended particles do to light?",
   v:[{q:"Why did the student centrifuge the tubes and measure the supernatant?",opts:[K("To remove precipitate that would scatter the light"),O("To mix the precipitate evenly through the liquid","Centrifuging separates; it does not mix."),O("To speed up the reaction with the glucose","The reaction happened in the water bath."),O("To cool the tubes down before they are read","That is not what a centrifuge does.")],
     why:"Centrifuging packs the precipitate at the bottom, so the reading of the clear supernatant measures the remaining blue Cu²⁺ without interference from suspended precipitate."}]},
  {id:"a3",type:"num",panel:{diag:"trans"},title:"Reading % transmission",skill:"Read a calibration curve plotted as % transmission",unit:"mmol dm⁻³",tol:.4,
+  hint:"Find the sample’s transmission on the vertical axis. How can the curve give a concentration?",
   v:[{q:"Sample W has 50% transmission. Use the curve to find its glucose concentration. 1 decimal place.",ans:()=>Math.round(readOff(DTRANS,DTRANS.unk[0].A,"curve","T")*10)/10,errs:()=>[],why:()=>`About ${readOff(DTRANS,DTRANS.unk[0].A,"curve","T").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a4",type:"multi",panel:{diag:"flawed"},title:"Diagnose a method",skill:"Identify errors in an unfamiliar method",
+  hint:"Compare how standards and samples are handled, and consider what might change a reading.",
   q:"Which steps would make the urine results unreliable? Select all that apply.",
   opts:[{t:"Different volumes of Benedict's for urine and standards",ok:true,fb:"Different amounts of Cu²⁺."},{t:"Urine tubes heated for 2 minutes less",ok:true,fb:"Less reaction than the standards had."},{t:"Holding cuvettes by the clear sides",ok:true,fb:"Fingerprints scatter light."},{t:"Leaving the urine tubes to stand for 30 minutes",ok:true,fb:"The precipitate settles."},{t:"Zeroing with the heated 0 mmol dm⁻³ tube",ok:false,fb:"That is the AQA handbook's blank."},{t:"Using a 600 nm filter",ok:false,fb:"The handbook's filter for qualitative Benedict's."}],
   why:"Four steps treat the urine differently from the standards, or add error to the readings."},
  {id:"a5",type:"num",title:"Another serial dilution",skill:"Calculate concentrations in an unfamiliar serial dilution",unit:"mmol dm⁻³",tol:.0011,
+  hint:"What happens to the concentration at each 1-in-10 step, and how many steps are there?",
   v:[{q:"A 20 mmol dm⁻³ stock is diluted 1 in 10 three times in a row. What is the final concentration?",ans:()=>.02,errs:()=>[[.2,"That is after 2 steps."],[2,"That is after 1 step."],[6.67,"Each step divides by 10."]],why:()=>"20 → 2 → 0.2 → 0.02 mmol dm⁻³."}]},
  {id:"a6",type:"mcq",title:"Glucose in urine",skill:"Link the practical to kidney function",
+  hint:"What normally happens to glucose in the filtrate, and could that process have a limit?",
   v:[{q:"Why can the urine of a person with untreated diabetes contain glucose?",opts:[K("Filtrate glucose exceeds what PCT carriers can reabsorb"),O("Glucose molecules are too large to pass into the filtrate","Glucose is small enough to be filtered."),O("Insulin is needed to filter glucose out of the blood","Filtration does not need insulin."),O("The loop of Henle secretes extra glucose","Glucose is normally all reabsorbed in the PCT.")],
     why:"Blood glucose is so high that the co-transport proteins in the proximal convoluted tubule are saturated, so some glucose stays in the filtrate."}]},
  {id:"a7",type:"mcq",title:"A different test",skill:"Apply the idea of a reagent blank to a new context",
+  hint:"What components are present in standards besides the substance being measured?",
   v:[{q:"Biuret reagent and a colorimeter are used to find the protein concentration in urine. Which blank cancels the reagent's own colour?",opts:[K("Water plus biuret reagent, treated like the standards"),O("Distilled water on its own, in a clean and dry cuvette","Water does not cancel the reagent's colour; that is included in every reading, though a calibration can still work if all readings share it."),O("The most concentrated of the protein standards","That would make the standards read below zero; it is not a reference for protein-free solution."),O("An empty cuvette, with no liquid in it at all","Air is not like the samples, and it cancels nothing.")],
     why:"A reagent blank (water plus biuret, treated like the standards) cancels the reagent's own colour, as the heated 0 tube does for Benedict's. Distilled water is a different reference: it leaves the reagent's colour in every reading."}]},
  {id:"a8",type:"multi",title:"Plan an investigation",skill:"Plan a reliable calibration for an unfamiliar sample",
+  hint:"How could the sample be brought within the standards, and how would the result be converted back?",
   q:"A sample is expected to contain 20 to 40 mmol dm⁻³ glucose. Which steps belong in a reliable plan? Select all that apply.",
   opts:[{t:"Dilute the sample 1 in 4 as a first attempt",ok:true,fb:"20 to 40 should become 5 to 10; check the reading really is within the standards."},{t:"Treat the diluted sample exactly like the standards",ok:true,fb:"Same volumes, heating and reading."},{t:"Check the diluted reading is within the standards, then multiply by the dilution factor",ok:true,fb:"Converts back to the original sample, once you know the reading can be trusted."},{t:"Repeat the test and use a mean",ok:true,fb:"Repeats reduce the effect of random error."},{t:"Make standards up to 40 from the 10 mmol dm⁻³ stock",ok:false,fb:"Dilution cannot make anything above 10."},{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],
   why:"Dilute into range, treat identically, convert back and repeat."},
  {id:"a9",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion drawn from calibration data",
+  hint:"What does this urine test measure, and what else affects how confidently it can support a diagnosis?",
   q:"In a hypothetical case, a student uses qualitative Benedict's to estimate a urine sample at 7.0 mmol dm⁻³. The calibration curve flattens at higher concentrations. The student concludes that the person has diabetes. Evaluate this conclusion.",
   crit:[{t:"Glucose in urine may be consistent with diabetes, but there are other possible causes"},{t:"It is one sample: repeat it"},{t:"The reading is uncertain (the curve is flatter here; method errors)"},{t:"Benedict’s also responds to other reducing sugars"},{t:"Diagnosis needs further tests, such as blood glucose"}],
   model:"Glucose in urine may be consistent with diabetes but can have other causes, so it warrants further investigation rather than a diagnosis. Benedict’s also detects other reducing sugars. It is one sample, and the reading is uncertain because the curve is flatter at higher concentrations and the method has errors. Repeats and further tests, such as blood glucose measurements, would be needed before diagnosing diabetes."}]}];
@@ -1470,7 +1468,7 @@ window.__rp11.SECTIONS=SECTIONS;
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
- if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}syncZoom();requestAnimationFrame(frame);}
+ if(panel==="rx"&&!RM.matches){zStep(dt);zDraw();}if(panel==="light"&&!RM.matches){lStep(dt);lDraw();}requestAnimationFrame(frame);}
 const query = new URLSearchParams(location.search);
 const activity = query.get("activity");
 const section = SECTIONS.findIndex(item => item.id === activity);
@@ -1479,7 +1477,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  $("#investigation").hidden = false;
  const state = ST.investigation ||= {method:"qual", prediction:"", runId:null};
  mountGlucoseInvestigation({
-   state, runs:cRuns, save, readOff, calSVG, installZoom,
+   state, runs:cRuns, save, readOff, calSVG,
    resumePractice: ST.sec != null || Object.keys(ST.txt).length > 0,
    measure(method) {
      const run = simRun(stdFor(method), Math.floor(mr()*1e9));
@@ -1496,7 +1494,7 @@ if (section < 0 && activity !== "practice" && !closeup) {
  panel = closeup;
  $("#p-lab").hidden = true;
  $("#p-"+closeup).hidden = false;
- zSync(); zReset(); lReset(); lSync(); lDraw(); installZoom();
+ zSync(); zReset(); lReset(); lSync(); lDraw();
  requestAnimationFrame(frame);
 } else {
  $("#method-work").hidden = false;

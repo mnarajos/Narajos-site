@@ -9,8 +9,8 @@ const cases = [
   ['sexlink', 'carrier', '0.5', /half receive Xʰ/i],
   ['pedigree', 'Which family evidence', /Two unaffected parents have an affected daughter/, /Both parents are unshaded/i],
   ['varsel', 'resistant insects', /resistance allele may increase/i, /pass the allele/i],
-  ['fieldwork', '0.5 m² quadrat', '6', /3 ÷ 0.5 = 6/],
-  ['mrrc', 'second sample', '0.2', /12 ÷ 60 = 0.2/],
+  ['fieldwork', '0.5 m² quadrat', '6', /3\s+0\.5\s*= 6/],
+  ['mrrc', 'second sample', '0.2', /12\s+60\s*= 0\.2/],
   ['codom', 'gametes', /Iᴬ or Iᴼ/, /either Iᴬ or Iᴼ/],
   ['linkage', 'recombinant allele', /Ab and aB/, /different homologues/],
   ['speciation', 'river separates', /Gene flow between/, /reducing gene flow/],
@@ -38,8 +38,25 @@ try {
         assert.match(await figure.innerText(), /one sperm fuses with one egg/i);
       }
       await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).click();
-      while (await host.getByRole('button',{name:'Next step'}).count())
+      while (await host.getByRole('button',{name:'Next step'}).count()) {
+        if (route === 'succession' && await host.getByRole('heading',{name:'Towards a climax community',exact:true}).isVisible()) {
+          assert.match(await host.innerText(),/Woodland is one possible outcome/);
+          const check = host.locator('.al-step-check');
+          await check.getByRole('radio',{name:'One species out-competes all the others'}).check();
+          await check.getByRole('button',{name:'Check',exact:true}).press('Enter');
+          assert.match(await check.getByRole('status').innerText(),/species richness falls/);
+          await check.getByRole('radio',{name:'The site develops a wider range of habitats'}).check();
+          await check.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+          assert.match(await check.getByRole('status').innerText(),/outcome depends on the site/);
+        }
+        if (route === 'conserve' && await host.getByRole('heading',{name:'Why manage succession',exact:true}).isVisible()) {
+          const check = host.locator('.al-step-check');
+          await check.getByRole('radio',{name:'Shrubs compete with the flowers for light'}).check();
+          await check.getByRole('button',{name:'Check',exact:true}).press('Enter');
+          assert.match(await check.getByRole('status').innerText(),/limiting their photosynthesis and growth/);
+        }
         await host.getByRole('button',{name:'Next step'}).click();
+      }
       await host.getByRole('button',{name:'Try with support'}).click();
       assert.match(await host.innerText(), new RegExp(question, 'i'));
       if (route === 'sexlink') {

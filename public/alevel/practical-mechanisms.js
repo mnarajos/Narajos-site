@@ -88,7 +88,7 @@
     diagram(setup, "rp8-hill", "A lamp illuminates tubes A and C. Tube B is wrapped in foil. All three are held at the same temperature in a water bath. Samples go into a red-filter colorimeter. When light-driven electron transfer reduces DCPIP, the blue dye fades and red absorbance falls.",
       "Original apparatus schematic. A contains extract in light, B contains extract in darkness, and C contains buffer instead of extract in light. All receive the same amount of DCPIP.", 310);
     details(setup, "Prepare the extract and compare readings", "Grind spinach in cold, isotonic buffer, filter off debris and use a chloroplast-rich suspension. Isotonic means the medium limits net water movement into or out of the organelles. Illuminate A and C equally, keep the samples at the same monitored temperature and match total volume, dye and pH. Use a red filter to follow the blue dye. Zero the colorimeter with the same chloroplast suspension and buffer but no dye for A and B. For C use the equivalent buffer-only blank. A blank sets the reference reading and accounts for background absorbance. Keep B covered between rapid readings and minimise its exposure. Compare the change from each tube’s own starting reading.");
-    details(setup, "Worked example", "One illuminated sample fell from 0.64 to 0.40 absorbance units in 3 minutes. Its mean fall was (0.64 − 0.40) ÷ 3 = 0.08 absorbance units per minute. For an initial rate from a curved trace, find the magnitude of its starting gradient instead.");
+    details(setup, "Worked example", "One illuminated sample fell from 0.64 to 0.40 absorbance units in 3 minutes. Its mean fall was ⟦0.64 − 0.40|3⟧ = 0.08 absorbance units per minute. For an initial rate from a curved trace, find the magnitude of its starting gradient instead.");
 
     const trial = card(host, "Predict and compare three treatments");
     add(trial, "p", "Illustrative simulation. A and C receive the selected light intensity. The water bath holds all three at the same temperature. The example intensities are below the range where the initial response levels off.");
@@ -123,7 +123,7 @@
           tolerance: 0.005,
           feedback: "The initial reading was 0.80. Subtract " + absorbance.toFixed(2) + " and divide by 8 minutes. A larger fall per minute indicates faster dye reduction under these conditions.",
           retry: "Use the starting absorbance and the final reading for A. Divide the fall by the time.",
-          hint: "The elapsed time is 8 minutes. Find the difference between A’s initial reading of 0.80 and its reading now."
+          hint: "How can you use the change in A’s absorbance and the elapsed time to find the fall per minute?"
         });
         details(interpretation, "Explain what each control tests", "Compare A with B to test whether the reduction depends on light. Compare A with C to test whether the illuminated dye fades without chloroplast extract. The readout gives evidence about light-dependent electron transfer to the dye. Carbon fixation and glucose production would require different measurements.");
       }
@@ -181,7 +181,7 @@
     diagram(setup, "rp9-yeast", "Glass water baths with thermometers hold one live yeast tube at the cooler temperature and two tubes at the warmer temperature, including a control with no viable yeast. A timer is used to record the first observation without visible blue.",
       "Original apparatus schematic. Observe the mixtures through the glass; standardise lighting and use the same endpoint for every tube.", 244);
     details(setup, "Set up a fair comparison", "Bring the yeast and glucose mixtures to their assigned bath temperatures first. Start timing when the dye is added. Use the same starting yeast concentration in the live tubes, and match glucose, dye, volumes and mixing at the start. Leave the tubes undisturbed after that. Oxygen exposure can affect dye colour, so handle the tubes in the same way. Use an otherwise matched tube of heat-killed yeast at the warmer temperature as a comparison. The timed dye change is an indirect comparison of respiration under these conditions. It does not directly measure oxygen uptake or carbon dioxide output.");
-    details(setup, "Worked example", "For the same starting dye amount and same endpoint, a shorter time means a faster comparative rate. If blue first disappears at 5 minutes, 1 ÷ 5 gives 0.20 min⁻¹. This is a reciprocal time, with no measurement of gas volume or amount of dye converted.");
+    details(setup, "Worked example", "For the same starting dye amount and same endpoint, a shorter time means a faster comparative rate. If blue first disappears at 5 minutes, ⟦1|5⟧ gives 0.20 min⁻¹. This is a reciprocal time, with no measurement of gas volume or amount of dye converted.");
 
     const trial = card(host, "Find the first reading without visible blue");
     add(trial, "p", "Illustrative simulation. Check the first colour reading now and then at each one-minute interval. Record the first observed endpoint separately for both live tubes.");
@@ -208,7 +208,7 @@
           answer: 0.25,
           unit: "min⁻¹",
           tolerance: 0.005,
-          feedback: "Blue was first absent at 4 minutes in the 35 °C tube. The reciprocal is 1 ÷ 4 = 0.25 min⁻¹. At 25 °C, 1 ÷ 6 ≈ 0.17 min⁻¹. The control remained blue over the reading period.",
+          feedback: "Blue was first absent at 4 minutes in the 35 °C tube. The reciprocal is ⟦1|4⟧ = 0.25 min⁻¹. At 25 °C, ⟦1|6⟧ ≈ 0.17 min⁻¹. The control remained blue over the reading period.",
           retry: "Identify when blue was first absent from the live 35 °C tube. Take the reciprocal of that time.",
           hint: "The endpoint is the first reading with blue absent, even though the yeast itself is still cloudy. Divide 1 by that time in minutes."
         });

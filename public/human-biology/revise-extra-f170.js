@@ -99,6 +99,45 @@
     model: options[correct], explain, hintCue, misconception: misconception || explain, samAligned: false
   });
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-stem-culture-source",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.1",
+  "catchup": "1.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
+  "markPoints": [
+    "Stem cells can self-renew and expand under conditions that maintain them undifferentiated.",
+    "Changed signals can induce differentiation in the separate group, producing the specialised cells needed for study."
+  ],
+  "model": "The first population can keep multiplying as stem cells, preserving a source for later work. Changed signals can guide cells in the separate group to differentiate, providing the specialised cells for the current investigations.",
+  "explain": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "markNotes": [
+    {
+      "accept": [
+        "Stem cells make more stem cells, preserving a supply."
+      ],
+      "notEnough": [
+        "They grow, without saying the source remains stem cells."
+      ]
+    },
+    {
+      "accept": [
+        "Signals guide specialisation into the needed type."
+      ],
+      "notEnough": [
+        "They change, without linking this to the specialised cell type."
+      ]
+    }
+  ],
+  "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
@@ -112,6 +151,26 @@
     ["It can make new proteins throughout its life", "It cannot divide to make new red blood cells", "It carries less oxygen than a cell with a nucleus", "It can differentiate into a white blood cell"], 1,
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-microscope-final-magnification",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.1.2",
+  "catchup": "1.1.2",
+  "type": "number",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A student locates a specimen using a ×4 objective, then changes to a ×40 objective. The eyepiece stays at ×10. What is the final total lens magnification?",
+  "correct": 400,
+  "answerUnit": "times",
+  "tolerance": 1e-06,
+  "model": "×400",
+  "explain": "Use the final objective and the eyepiece: 40 × 10 = 400, so the final magnification is ×400. The earlier ×4 objective is no longer in use. Multiplying all three numbers would incorrectly include two objectives. Magnification is a ratio and has no length unit.",
+  "misconception": "Only the objective currently in use combines with the eyepiece; an earlier lens setting is not an extra magnifying lens in the final path.",
+  "hintCue": "Choose the two lenses in use for the final observation."
+});
 
   // 1.1.3 organelles and protein secretion
   Q("route-order", "1.1.3", "core", "Which sequence shows the route of a secreted protein?",
@@ -243,7 +302,7 @@
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
     ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
-    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
+    "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologous chromosome goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
   // 1.2.1 tissues, organs and systems
@@ -280,9 +339,48 @@
     "Blood is made of several kinds of cell in plasma that work together for transport and defence, so it is a tissue.",
     "What are the components of blood?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-epithelial-repair-support",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.2.2",
+  "catchup": "1.2.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "After a shallow injury to an epithelial lining, viable epithelial cells remain beside the gap and the basement membrane is intact. Explain how these features can help the lining to be restored.",
+  "markPoints": [
+    "Surviving epithelial cells can spread and divide to replace lost cells.",
+    "The basement membrane supports attachment and organisation of the replacement epithelial sheet."
+  ],
+  "model": "The surviving cells can spread into the gap and divide to supply replacement cells. The intact basement membrane provides support for attachment, helping rebuild a continuous epithelial sheet.",
+  "explain": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "markNotes": [
+    {
+      "accept": [
+        "Remaining cells spread or migrate and divide to replace lost cells."
+      ],
+      "notEnough": [
+        "The cells heal, without describing replacement."
+      ]
+    },
+    {
+      "accept": [
+        "The basement membrane anchors or supports the new sheet."
+      ],
+      "notEnough": [
+        "The basement membrane divides to make epithelial cells."
+      ]
+    }
+  ],
+  "misconception": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.2.2 tissue structure and function
   Q("ep-ciliated-damage", "1.2.2", "apply", "Smoking damages the cilia in the trachea. Which consequence is most likely?",
-    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Goblet cells stop making mucus in the trachea"], 0,
+    ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Mucus stops being made in the trachea"], 0,
     "Cilia move mucus and trapped particles out of the airway. If they are damaged, clearance slows and infection becomes more likely.",
     "What do cilia normally move?");
   Q("ep-cuboidal", "1.2.2", "core", "Kidney tubules are lined by cuboidal cells with many mitochondria. Which function does this structure suggest?",
@@ -293,6 +391,45 @@
     ["It is hard and contains a mineral matrix like bone", "It is firm but flexible and reduces friction", "It contracts to move the joint", "It carries blood to the bone"], 1,
     "Cartilage has a firm but flexible matrix, which cushions the joint and gives smooth surfaces that reduce friction.",
     "Compare cartilage with bone.");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-culture-maintenance-needs",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.2.3",
+  "catchup": "1.2.3",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Suggest two maintenance changes and explain how each could help continued growth.",
+  "markPoints": [
+    "Transfer some cells to another suitable vessel or provide additional suitable growth surface, reducing crowding.",
+    "Supply suitable fresh medium to replenish nutrients; replacement also helps remove accumulated waste."
+  ],
+  "model": "Subculture some cells into a suitable fresh vessel to provide more growth space. Replace the medium appropriately to replenish nutrients and help remove waste. Conditions and handling must still suit the cells.",
+  "explain": "Connect each change to a stated need. Accept an equivalent way of providing suitable growth space and nutrient supply; a detailed laboratory protocol or fixed schedule is not required.",
+  "markNotes": [
+    {
+      "accept": [
+        "Passage or transfer some cells to provide more space."
+      ],
+      "notEnough": [
+        "Move the vessel, without providing more growth space."
+      ]
+    },
+    {
+      "accept": [
+        "Refresh suitable medium to replace used nutrients."
+      ],
+      "notEnough": [
+        "Add any liquid, without suitable nutrients."
+      ]
+    }
+  ],
+  "misconception": "Connect each change to a stated need. Accept an equivalent way of providing suitable growth space and nutrient supply; a detailed laboratory protocol or fixed schedule is not required.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 1.2.3 cultures and organoids
   Q("cul-aseptic", "1.2.3", "core", "Why is aseptic technique used when growing human cells in culture?",
@@ -325,13 +462,69 @@
     "What does the organoid lack?");
 
   // ---------------------------------------------------------------- Area 2
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-physiologist-setting-purpose",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.1",
+  "catchup": "2.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "markPoints": [
+    "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
+    "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
+    "Individual circumstances, goals and other relevant findings are needed; the same measurement can serve overlapping purposes."
+  ],
+  "model": "The clinic could use the response to help plan suitable activity for the person. The sports team could use it to review training and discuss adjustments. Health, goals and other findings differ between people, so one response cannot determine a universal plan.",
+  "explain": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "markNotes": [
+    {
+      "accept": [
+        "Suitable activity or health support matched to the person."
+      ],
+      "notEnough": [
+        "They measure pulse, without saying how it is used."
+      ]
+    },
+    {
+      "accept": [
+        "Review of training or performance with athlete and coach."
+      ],
+      "notEnough": [
+        "Sport makes heart rate better, without a role for the measurements."
+      ]
+    },
+    {
+      "accept": [
+        "Different needs, conditions or goals require individual interpretation."
+      ],
+      "notEnough": [
+        "A single result proves everyone needs the same programme."
+      ]
+    }
+  ],
+  "misconception": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "hintCue": "Consider how each setting could use the result, then what else would be needed to choose a suitable plan."
+});
+
   // 2.1.1 anatomy and physiology
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
     "An ECG measures electrical activity as the heart works, which is function. Shape and position are anatomy.", "Does the ECG measure a structure or an activity?");
-  Q("ap-xray", "2.1.1", "core", "An X-ray shows a broken femur. Which statement is correct?",
+  Q("ap-xray", "2.1.1", "core", "The X-ray shows a broken femur. Which statement is correct?",
     ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It measures the person's heart rate"], 0,
     "An X-ray image shows structure. Measuring a rate of repair or contraction would investigate function.", "Is an image of a bone about structure or function?");
+  // A real radiograph (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  db.questions.find(q => q.id === "rx-ap-xray").figure = {
+    src: "/assets/micrographs/radiopaedia-femoral-shaft-fracture-xray.webp", width: 524, height: 630,
+    alt: "A black and white X-ray of the upper left thigh and hip. The thigh bone runs from the hip joint at the top towards the knee at the bottom. Part way down, the bone is broken into several pieces, with the lower part shifted out of line and small fragments lying beside the break. A letter L marks the left side.",
+    credit: "Case courtesy of Kevan English", licenceName: "CC BY-NC-SA 3.0", adaptation: "Converted to WebP",
+    source: "https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1", licence: "https://radiopaedia.org/licence",
+    site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"
+  };
   Q("ap-posture", "2.1.1", "apply", "A person's blood pressure is measured lying down and then standing. The readings differ. What should be recorded with each reading?",
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
@@ -350,6 +543,45 @@
   Q("ap-both", "2.1.1", "apply", "A scan shows a narrowed artery and a test shows reduced blood flow through it. Why are both useful?",
     ["The scan shows structure and the test shows the effect on function", "Both show exactly the same information", "Only the scan is needed to diagnose a problem", "Only the flow test shows where the artery is"], 0,
     "Anatomy and physiology together show what is changed and what effect it has.", "What does each test add?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-cardiac-delay-timing",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.2",
+  "catchup": "2.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Electrical activity starts normally in the SA node and reaches the AV node. The signal still passes through the AV node, but with a longer delay. Other conduction intervals are unchanged. Explain the expected change in the timing of ventricular contraction, and why this does not show that a heart valve has failed.",
+  "markPoints": [
+    "Ventricular contraction follows atrial activation after a longer interval because the AV-node delay has increased.",
+    "The observation concerns electrical conduction; valves control blood flow in response to pressure differences, so changed timing alone does not establish valve failure."
+  ],
+  "model": "With the other intervals unchanged, the ventricles contract later relative to atrial activation. The AV node carries an electrical signal. A heart valve opens or closes with pressure differences, so evidence about the node delay does not by itself show a faulty valve.",
+  "explain": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "markNotes": [
+    {
+      "accept": [
+        "A longer atrial-to-ventricular interval under the stated conditions."
+      ],
+      "notEnough": [
+        "The heart changes, without specifying the relative timing."
+      ]
+    },
+    {
+      "accept": [
+        "Electrical conduction and pressure-driven valve function are different, so more evidence is needed for valve failure."
+      ],
+      "notEnough": [
+        "The valve delays the electrical signal."
+      ]
+    }
+  ],
+  "misconception": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
@@ -381,6 +613,21 @@
   Q("inv-dexa-why", "2.1.3", "core", "Why is a DEXA scan used when osteoporosis is suspected?",
     ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It counts blood cells"], 0,
     "Osteoporosis lowers bone mineral density, which a DEXA scan estimates.", "What property of bone changes in osteoporosis?");
+  Q("inv-xray-osteo", "2.1.3", "apply", "Image 1 is an X-ray of the lower legs of a person with severe osteoporosis. Image 2 is an X-ray of a normal lower leg. Which difference in Image 1 fits low bone mineral density?",
+    ["The bones look greyer and fainter, with thinner outer edges", "The bones look whiter and thicker, with solid outer edges", "The bones look exactly as white as the bones in Image 2", "The bones look the same, but the muscles look larger"], 0,
+    "Less mineral lets more X-rays pass through, so the bones look greyer. An X-ray gives only an impression; a DEXA scan estimates bone mineral density.", "Does bone with less mineral look whiter or greyer on an X-ray?");
+  // Real radiographs (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  const OSTEO_FB = {
+    "The bones look whiter and thicker, with solid outer edges": "That describes the normal bone in Image 2. Less mineral makes bone look greyer, not whiter.",
+    "The bones look exactly as white as the bones in Image 2": "The two images differ. Image 1 shows bone with less mineral, which absorbs fewer X-rays.",
+    "The bones look the same, but the muscles look larger": "Osteoporosis changes bone, not muscle size, and the bones in Image 1 do look different."
+  };
+  { const oq = db.questions.find(q => q.id === "rx-inv-xray-osteo"); oq.optionFeedback = oq.options.map((o, i) => i === oq.correct ? null : OSTEO_FB[o]); }
+  const RP = (src, width, height, alt, credit, source, adaptation) => ({src: "/assets/micrographs/" + src + ".webp", width, height, alt, credit, licenceName: "CC BY-NC-SA 3.0", adaptation: adaptation || "Converted to WebP", source, licence: "https://radiopaedia.org/licence", site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"});
+  db.questions.find(q => q.id === "rx-inv-xray-osteo").figure = [
+    RP("radiopaedia-severe-osteoporosis-lower-legs-xray", 570, 630, "Image 1. A black and white X-ray of both lower legs and ankles seen from the front. The bones look grey and faint, with thin outer edges and a coarse, patchy pattern inside.", "Image 1: Case courtesy of Mohammad T. Niknejad", "https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease"),
+    RP("radiopaedia-normal-tibia-fibula-xray", 219, 521, "Image 2. A black and white X-ray of the lower part of one leg seen from the front, from the middle of the shin at the top to the ankle at the bottom, with a letter L at the lower right. The two bones look bright white with clear, solid outer edges.", "Image 2: Case courtesy of Ian Bickle", "https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph", "Cropped to the lower leg; converted to WebP")
+  ];
   Q("inv-ecg-choose", "2.1.3", "apply", "A patient reports an irregular heartbeat. Which investigation best matches the property to be measured?",
     ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A urine test"], 0,
     "An irregular rhythm is an electrical property of the heart, so an ECG records it.", "Which property is affected?");
@@ -410,7 +657,7 @@
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
     ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
-  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine for life?",
+  Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine (a drug that reduces blood clotting) for life?",
     ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
@@ -559,7 +806,7 @@
   Q("ga-acrosome", "3.3.1", "apply", "What is the role of the acrosome in a sperm cell?",
     ["It releases enzymes that help the sperm penetrate the egg's outer layers", "It provides the energy for the tail to beat and move the sperm", "It contains the sperm's chromosomes and delivers them to the egg", "It moves the sperm forward by beating from side to side"], 0,
     "The acrosome contains enzymes that digest a path through the layers around the egg.", "What must the sperm get through?");
-  Q("ga-mito", "3.3.1", "apply", "Why does the midpiece of a sperm contain many mitochondria?",
+  Q("ga-mito", "3.3.1", "apply", "Why does the middle section (midpiece) of a sperm contain many mitochondria?",
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
     "Mitochondria release energy by respiration, which powers the beating tail.", "What does the tail need?");
   Q("ga-egg-size", "3.3.1", "apply", "Why is the egg cell much larger than a sperm cell?",
@@ -588,6 +835,27 @@
   Q("hm-fall", "3.3.2", "apply", "If no pregnancy occurs, progesterone falls. What follows?",
     ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "FSH stops permanently"], 0,
     "Without progesterone, the lining is not maintained, so it is shed.", "What did progesterone maintain?");
+  Q("cell-endosym", "1.1.1", "apply", "Why can a mitochondrion be seen as a prokaryote living inside a eukaryotic cell?",
+    ["It has its own DNA and ribosomes, similar to those of bacteria", "It has a nucleus and linear chromosomes like the host cell", "It is surrounded by a single membrane and makes no ATP", "It is much larger than the cell that contains it"], 0,
+    "This is the endosymbiotic idea. A mitochondrion has its own DNA and ribosomes, which are like those of bacteria, and it divides inside the cell.", "Which features of a mitochondrion look like a bacterium?");
+  Q("gen-monohybrid", "1.1.5", "apply", "Two parents are both carriers of a recessive allele (Ff). What is the probability that their child has the recessive condition?",
+    ["1 in 4", "1 in 2", "3 in 4", "None, because both parents are unaffected"], 0,
+    "A Punnett square for Ff × Ff gives FF, Ff, Ff and ff. Only ff, one box in four, has the recessive condition.", "Draw a Punnett square for Ff × Ff and count the ff boxes.");
+  Q("gen-dihybrid", "1.1.5", "apply", "A person has the genotype AaBb, and the two genes are on different chromosomes. How many types of gamete can they make?",
+    ["Four: AB, Ab, aB and ab", "Two: AB and ab", "Three: AB, Ab and ab", "Sixteen: every possible pairing"], 0,
+    "The alleles of each gene separate into gametes independently (random assortment), so each gamete gets A or a and B or b. That gives four combinations.", "Each gamete gets one allele of each gene. List the combinations.");
+  Q("asep-record", "4.1.4", "apply", "Which entry belongs in a health and safety record for aseptic technique?",
+    ["A risk, such as spilled culture, and the step that controls it", "The colour and shape of each colony on the plate", "The number of cells counted on each plate each day", "The final growth graph drawn from the results"], 0,
+    "A health and safety record lists risks and the steps that control them, such as disinfecting the bench or sealing used plates.", "A safety record is about hazards and how they are controlled, not results.");
+  Q("hm-preg-period", "3.3.2", "apply", "Why does a woman who is pregnant not have a period?",
+    ["Progesterone stays high and keeps the uterine lining in place", "Progesterone falls, so the uterine lining stays in place", "FSH rises, so the uterine lining is no longer needed", "Oestrogen stops being made, so no lining builds up"], 0,
+    "While progesterone, with oestrogen, stays high, the lining is kept in place, so it is not shed.", "What happens to the lining when progesterone falls?");
+  Q("hm-preg-feedback", "3.3.2", "apply", "In pregnancy, high oestrogen and progesterone stop FSH and LH being released. What does this prevent?",
+    ["A new egg developing and being released", "The embryo implanting in the uterine lining", "The placenta forming around the embryo", "The corpus luteum forming after ovulation"], 0,
+    "FSH helps follicles to develop and LH triggers ovulation. If both are held down, no new egg is released.", "Which hormones start follicle development and ovulation?");
+  Q("hm-birth", "3.3.2", "apply", "Which change in hormone levels near the end of pregnancy helps to start labour?",
+    ["Oestrogen rises compared with progesterone, so the uterus muscle contracts more easily", "Progesterone rises compared with oestrogen, so the uterus muscle stays relaxed", "FSH rises sharply, so the uterus muscle starts to contract", "Testosterone rises in the mother, so the uterus muscle contracts"], 0,
+    "Before birth the balance shifts towards oestrogen, which helps the uterus muscle to contract. Oxytocin, from the pituitary gland, then stimulates strong contractions.", "Which hormone keeps the uterus muscle relaxed in pregnancy, and what happens to the balance near birth?");
   Q("hm-pill", "3.3.2", "apply", "Combined contraceptive pills contain oestrogen and progesterone. How do they prevent pregnancy?",
     ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly in the vagina before they reach the egg", "They block the oviduct so sperm cannot reach the egg", "They increase LH to cause many ovulations"], 0,
     "High levels of these hormones inhibit FSH and LH, so follicles do not mature and no egg is released.", "Which hormones trigger ovulation?");
@@ -650,6 +918,45 @@
   Q("bc-gram-use", "4.1.1", "apply", "Why is Gram staining useful before choosing an antibiotic?",
     ["Gram-positive and Gram-negative bacteria differ in which antibiotics work well", "Gram staining kills the bacteria so the patient needs no antibiotic", "It identifies the exact species and strain in every case", "It measures the number of bacteria in the sample, so the dose can be chosen"], 0,
     "Wall structure affects which antibiotics can act, so the Gram result helps guide early treatment.", "Why might wall structure matter for a drug?");
+
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-fungal-pore-consequences",
+  "unit": "f170",
+  "area": 4,
+  "section": "4.1.2",
+  "catchup": "4.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Three hyphal compartments, A–B–C, lie in a row. B is damaged. The pore between B and C closes, but the pore between A and B stays open. Explain how this affects movement of material and isolation of the damage.",
+  "markPoints": [
+    "Closing the B–C pore restricts movement of molecules and ions through it and can help isolate C from the damaged compartment.",
+    "A remains connected to B through the open pore, so the same isolation is not provided on that side."
+  ],
+  "model": "The closed B–C pore restricts exchange and can help protect C from material in damaged B. The open A–B pore still allows movement between A and B, so B has not been isolated from A.",
+  "explain": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "markNotes": [
+    {
+      "accept": [
+        "C has a closed connection to B; exchange through it is restricted."
+      ],
+      "notEnough": [
+        "C is protected, without linking protection to the closed connection."
+      ]
+    },
+    {
+      "accept": [
+        "A is still linked to B, so damage has not been isolated on that side."
+      ],
+      "notEnough": [
+        "All compartments are isolated, despite the open A–B pore."
+      ]
+    }
+  ],
+  "misconception": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
 
   // 4.1.2 fungi
   Q("fg-yeast", "4.1.2", "core", "Yeast is a fungus. How does its body form differ from most moulds?",
@@ -747,7 +1054,7 @@
   Q("mb-compete", "4.2", "apply", "How can a healthy gut microbiota protect against some pathogens?",
     ["By competing for nutrients and space", "By producing antibodies", "By killing human cells", "By raising stomach pH"], 0,
     "Established microbes occupy sites and use resources, leaving less for pathogens.", "What do microbes compete for?");
-  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile. Which explanation fits?",
+  Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile (a gut bacterium). Which explanation fits?",
     ["Antibiotics reduced the normal microbiota that limited its growth", "Antibiotics produced the bacterium inside the gut of the patient", "The bacterium is a virus, so antibiotics make it spread", "The immune system increased and attacked the gut lining"], 0,
     "Disruption of the normal community can let resistant organisms grow.", "What do antibiotics do to gut bacteria?");
   Q("mb-claim", "4.2", "apply", "A study links a gut bacterium to better mood in mice. Which conclusion is justified?",
@@ -760,3 +1067,4 @@
     ["Diet, environment, age and medicines affect it", "It is fixed at birth by the genes inherited from the parents", "It depends only on blood group", "It never changes after birth"], 0,
     "Many factors shape the microbiota, so communities vary between people and over time.", "What affects which microbes live in the gut?");
 })();
+

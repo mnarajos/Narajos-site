@@ -1,10 +1,11 @@
 // Checks the shared Independent Practice component and the pages that use it.
-//  1. Data: every problem set gives sensible numbers, and every mark point is
-//     complete, with no unfilled {placeholder} after its set's values go in.
-//  2. Browser: start panel, problem set from ?set=, values in the tables,
-//     blocks opening in order, commit then one point at a time, saved progress
-//     after a reload, next steps at the end, print layout, accessibility and
-//     no overflow at 320 px.
+//  1. Data: every problem set gives sensible numbers, the antimicrobial
+//     answers are recalculated here from the plate values, and every mark
+//     point is complete, with no unfilled {placeholder}.
+//  2. Browser: start panel, default and chosen problem sets, values in the
+//     tables and figure, questions opening in order, one-point marking,
+//     answer-first calculations, saved progress, next steps, print layout,
+//     accessibility and no overflow at 320 px.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
@@ -12,176 +13,227 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
-const PAGES = [
-  { path: '/alevel/independent-practice/antimicrobial-evidence/', data: 'public/alevel/independent-practice/antimicrobial-evidence/marking.js' },
-  { path: '/alevel/independent-practice/co-transport/', data: 'public/alevel/independent-practice/co-transport/marking.js' }
-];
-
-async function loadConfig(file) {
+const PAGES = ['antimicrobial-evidence', 'co-transport'].map(name => ({
+  path: `/alevel/independent-practice/${name}/`, dir: `public/alevel/independent-practice/${name}/`
+}));
+async function loadConfig(page) {
   const sandbox = { window: {} };
-  vm.runInNewContext(await readFile(file, 'utf8'), sandbox);
+  vm.runInNewContext(await readFile(page.dir + 'marking.js', 'utf8'), sandbox);
   return sandbox.window.NARAJOS_IP;
 }
 const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 // ---------- 1. data ----------
 for (const page of PAGES) {
-  const cfg = await loadConfig(page.data);
-  assert.ok(cfg && cfg.id && cfg.blocks.length, `${page.data}: config`);
-  const sets = cfg.problemSets || [null];
-  for (const set of sets) {
+  const cfg = await loadConfig(page);
+  const html = await readFile(page.dir + 'index.html', 'utf8');
+  assert.ok(cfg && cfg.id && cfg.questions.length, `${page.dir}: config`);
+  assert.deepEqual([...cfg.questions].map(q => q.n), [...cfg.questions].map((_, i) => i + 1), 'questions run in order');
+  // The page shows the same parts and marks as the mark scheme.
+  const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
+  assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), `${cfg.id}: parts and marks match the page`);
+  for (const set of cfg.problemSets || [null]) {
     const values = cfg.derive ? cfg.derive(set) : {};
     for (const [k, v] of Object.entries(values)) {
       assert.equal(typeof v, 'string', `${cfg.id} ${set} ${k} is text`);
       assert.ok(!/NaN|Infinity|e[+-]/.test(v), `${cfg.id} ${set} ${k} = ${v}`);
     }
-    const seenN = new Set();
-    for (const block of cfg.blocks) {
-      for (const q of block.questions) {
-        assert.ok(!seenN.has(q.n), `${cfg.id}: question ${q.n} appears once`); seenN.add(q.n);
-        assert.ok(q.marks >= 1 && q.marks <= q.points.length, `${cfg.id} Q${q.n}: marks fit the points`);
-        for (const p of q.points) {
-          const lines = [p.text, ...(p.accept || []), ...(p.reject || []), ...(p.ignore || [])];
-          for (const line of lines) {
-            const filled = fill(line, values);
-            assert.ok(filled.trim().length > 0, `${cfg.id} Q${q.n}: empty line`);
-            assert.ok(!/\{\w+\}/.test(filled), `${cfg.id} ${set} Q${q.n}: unfilled value in "${filled}"`);
-            assert.ok(!/[()]/.test(p.text), `${cfg.id} Q${q.n}: mark points use no brackets ("${p.text}")`);
-          }
-          if (p.learn) assert.match(p.learn.href, /^\/alevel\/#/, `${cfg.id} Q${q.n}: learn link`);
+    for (const q of cfg.questions) {
+      const wording = [...(q.model || [])];
+      for (const p of q.parts) {
+        const points = p.points || [];
+        assert.ok(p.answer || p.pick || points.length >= p.marks, `${cfg.id} Q${p.id}: enough points for the marks`);
+        if (p.pick) assert.ok(p.pick.options.length >= p.marks, `${cfg.id} Q${p.id}: enough options`);
+        for (const item of [p.answer, p.pick, ...points]) {
+          if (!item) continue;
+          assert.ok(!/[()]/.test(item.text), `${cfg.id} Q${p.id}: no brackets ("${item.text}")`);
+          wording.push(item.text, ...(item.accept || []), ...(item.reject || []), ...(item.ignore || []), ...(item.options || []));
         }
+        if (p.learn) assert.match(p.learn.href, /^\/alevel\/#/);
+      }
+      for (const line of wording) {
+        const filled = fill(line, values);
+        assert.ok(filled.trim() && !/\{\w+\}/.test(filled), `${cfg.id} ${set} Q${q.n}: unfilled value in "${filled}"`);
       }
     }
     if (cfg.id === 'alevel/antimicrobial-evidence') {
-      const n = k => Number(values[k]);
-      assert.ok(n('Y') > 8 && n('X') > n('Y'), `${set}: X larger than Y, both larger than the well`);
-      assert.equal(n('meet'), n('Y') + 2, `${set}: ranges touch`);
-      assert.equal(Number(n('areaX').toPrecision(3)), n('areaX'), `${set}: area X to 3 sf`);
-      assert.ok(Math.abs(n('factor') - n('areaX') / n('areaY')) < 0.006, `${set}: factor matches the areas`);
-      const exact = (r) => 3.142 * (r * r - 16);
-      assert.ok(Math.abs(exact(n('X') / 2) - n('areaX')) < 1, `${set}: area X from the rule`);
-      for (const wrong of ['sqdiffX', 'nowellX', 'areaX1']) assert.notEqual(values[wrong], values.areaX, `${set}: ${wrong} differs from the answer`);
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      const pen = [1, 2, 3, 4, 5].map(i => n('P' + i)), str = [1, 2, 3, 4, 5].map(i => n('S' + i));
+      const mean = a => a.reduce((t, v) => t + v, 0) / a.length;
+      const sd = a => Math.sqrt(a.reduce((t, v) => t + (v - mean(a)) ** 2, 0) / (a.length - 1));
+      const area = d => 3.142 * (d / 2) ** 2;
+      assert.ok(n('P') === pen[0] && n('S') === str[0] && n('S') > 6, `${set}: Table 1 is plate 1, and both zones are wider than the disc`);
+      assert.equal(n('areaP'), sf3(area(pen[0]))); assert.equal(n('areaS'), sf3(area(str[0])));
+      assert.equal(n('factor'), sf3(area(pen[0]) / area(str[0])));
+      assert.equal(n('factor'), sf3(n('areaP') / n('areaS')), `${set}: rounded areas give the same factor`);
+      assert.equal(n('meanP'), sf3(mean(pen))); assert.equal(n('meanS'), sf3(mean(str)));
+      assert.equal(values.sdP, sd(pen).toFixed(1)); assert.equal(values.sdS, sd(str).toFixed(1));
+      for (const [lo, hi, m, s] of [['loP', 'hiP', 'meanP', 'sdP'], ['loS', 'hiS', 'meanS', 'sdS']]) {
+        assert.equal(values[lo], (n(m) - 2 * n(s)).toFixed(1)); assert.equal(values[hi], (n(m) + 2 * n(s)).toFixed(1));
+      }
+      assert.ok(n('hiS') > n('loP'), `${set}: the ranges overlap`);
+      const t = (mean(pen) - mean(str)) / Math.sqrt(sd(pen) ** 2 / 5 + sd(str) ** 2 / 5);
+      assert.ok(t < 2.306, `${set}: a t-test agrees that the difference is not significant`);
+      assert.ok(str[1] > pen[1] && pen[3] === str[3] && [0, 2, 4].every(i => pen[i] > str[i]), `${set}: plates 2 and 4 fit the Q6 mark points`);
+      for (const wrong of ['areaP1', 'diamP']) assert.notEqual(values[wrong], values.areaP);
+      if (set === 'A') {
+        // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
+        for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `page value ${m[1]}`);
+        const review = plain(html);
+        for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points || []) assert.ok(review.includes(fill(pt.text, values).replace(/\?$/, '')), `no-JavaScript review has "${pt.text}"`);
+      }
     }
   }
-  // Different problem sets must give different answers.
-  if (cfg.problemSets && cfg.problemSets.length > 1) {
-    const answers = cfg.problemSets.map(s => JSON.stringify(cfg.derive(s)));
-    assert.equal(new Set(answers).size, answers.length, `${cfg.id}: problem sets differ`);
-  }
+  if (cfg.problemSets) assert.equal(new Set([...cfg.problemSets].map(s => JSON.stringify(cfg.derive(s)))).size, cfg.problemSets.length, `${cfg.id}: problem sets differ`);
 }
 
 // ---------- 2. browser ----------
 const { server, base } = await servePublic();
 let browser;
-try {
-  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
-  for (const width of [1280, 320]) {
-    for (const def of PAGES) {
-      const cfg = await loadConfig(def.data);
-      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
-      const page = await context.newPage();
-      const errors = [];
-      page.on('pageerror', e => errors.push(e.message));
-      await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, r => r.abort());
-      const set = cfg.problemSets ? cfg.problemSets[cfg.problemSets.length - 1] : null;
-      await page.goto(base + def.path + (set ? `?set=${set}` : ''));
-      const start = page.locator('.ip-start');
-      await start.waitFor();
-      const startText = await start.innerText();
-      assert.match(startText, /You need:/);
-      assert.match(startText, /Do now:/);
-      assert.match(startText, /\d\d\/\d\d\/\d\d/);
-      if (set) assert.match(startText, new RegExp(`problem set ${set}\\b`));
-      assert.equal(await page.locator('.ip-legacy:visible').count(), 0, 'legacy instructions hidden');
-      if (set) {
-        const v = cfg.derive(set);
-        assert.deepEqual(await page.locator('#measure table tbody td').allTextContents(), [v.X, v.Y, '8']);
-      }
-      // Later blocks are closed until the earlier one is marked.
-      assert.equal(await page.locator('.practice-card.ip-locked').count(), cfg.blocks.length - 1);
-      assert.equal(await page.locator('details.answer').count(), 0, 'old reviews replaced');
+const quiet = page => page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, r => r.abort());
+const openScheme = q => q.getByRole('button', { name: /^I've written my answers?$/ }).click();
 
-      if (width === 320) {
-        await page.addScriptTag({ content: axe.source });
-        const bad = await page.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => v.id + ': ' + v.help));
-        assert.deepEqual(bad, []);
-      }
-
-      // Print shows every block's questions and no mark scheme.
-      await page.emulateMedia({ media: 'print' });
-      for (const b of cfg.blocks) assert.equal(await page.locator(`#${b.section} ol`).first().isVisible(), true, `${b.section} questions print`);
-      assert.equal(await page.locator('.ip-review button:visible').count(), 0, 'no controls in print');
-      await page.emulateMedia({ media: 'screen' });
-
-      // Mark every block: first point of each question "I didn't get that", the rest "I got that".
-      let reloaded = false;
-      for (const [bi, block] of cfg.blocks.entries()) {
-        const card = page.locator(`#${block.section}`);
-        await card.getByRole('button', { name: "I've written my answers" }).click();
-        for (const q of block.questions) {
-          for (let i = 0; i < q.points.length; i++) {
-            const current = card.locator('.ip-point-current');
-            assert.match(await current.locator('.ip-point-count').innerText(), new RegExp(`Point ${i + 1} of ${q.points.length}`));
-            const values = cfg.derive ? cfg.derive(set) : {};
-            assert.equal(await current.locator('.ip-point-text').innerText(), fill(q.points[i].text, values));
-            await current.getByRole('button', { name: i === 0 ? "I didn't get that" : 'I got that', exact: true }).click();
-          }
-          const summary = card.locator('.ip-summary').last();
-          const met = Math.min(q.points.length - 1, q.marks);
-          assert.match(await summary.innerText(), new RegExp(`Write ${met}/${q.marks} next to question ${q.n}`));
-        }
-        if (bi === 0 && !reloaded) {
-          await page.reload();
-          await page.locator('.ip-start').waitFor();
-          assert.equal(await card.locator('.ip-point-done').count(), block.questions.reduce((a, q) => a + q.points.length, 0), 'ratings kept after reload');
-          reloaded = true;
-        }
-        const next = cfg.blocks[bi + 1];
-        await card.getByRole('button', { name: next ? `Continue to ${next.label.toLowerCase()}` : 'Finish' }).click();
-        if (next) assert.equal(await page.locator(`#${next.section}`).evaluate(el => el.classList.contains('ip-locked')), false, 'next block opens');
-      }
-      const end = page.locator('#ip-end');
-      await end.waitFor();
-      assert.match(await end.innerText(), /Go over these next/);
-      for (const href of await end.locator('.ip-next a').evaluateAll(a => a.map(x => x.getAttribute('href')))) assert.match(href, /^\/alevel\/#/);
-      if (cfg.problemSets) assert.equal(await end.getByRole('link', { name: /^Try problem set / }).count(), 1);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${def.path} overflow at ${width}px`);
-
-      // Changing a rating asks the rest of that question again, in order.
-      const first = page.locator(`#${cfg.blocks[0].section}`);
-      await first.getByRole('button', { name: /Change your rating for question \d+, point 1$/ }).first().click();
-      assert.equal(await first.locator('.ip-point-current').count(), 1);
-      assert.equal(await page.locator('#ip-end').count(), 0, 'end panel waits for the change');
-
-      assert.deepEqual(errors, []);
-      await context.close();
+// Marks one question. `right` chooses full marks; otherwise every step gets the lower choice.
+async function markQuestion(page, q, values, right) {
+  const box = page.locator(`#q${q.n}`), current = box.locator('.ip-point-current');
+  await openScheme(box);
+  for (const p of q.parts) {
+    if (p.answer) {
+      assert.equal(await current.locator('.ip-ask').innerText(), fill(p.answer.text, values));
+      await current.getByRole('button', { name: right ? 'Yes' : 'No', exact: true }).click();
+      if (right) continue;
+    }
+    if (p.pick) { await current.getByRole('button', { name: right ? `I got ${p.marks}` : 'I got none', exact: true }).click(); continue; }
+    for (const [i, pt] of (p.points || []).entries()) {
+      if (p.points.length > 1) assert.equal(await current.locator('.ip-point-count').innerText(), `Point ${i + 1} of ${p.points.length}`);
+      assert.equal(await current.locator('.ip-point-text').innerText(), fill(pt.text, values));
+      await current.getByRole('button', { name: right ? 'I got that' : "I didn't get that", exact: true }).click();
     }
   }
+  assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${right ? p.marks : 0}/${p.marks}`).join(', '));
+  assert.equal(await box.locator('.model-answer').count(), q.model ? 1 : 0);
+}
 
-  // All points included: the next steps offer practice and, where there is one, the video.
-  const cfg = await loadConfig(PAGES[0].data);
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await context.newPage();
-  await page.goto(base + PAGES[0].path + '?set=A');
-  for (const block of cfg.blocks) {
-    const card = page.locator(`#${block.section}`);
-    await card.getByRole('button', { name: "I've written my answers" }).click();
-    for (const q of block.questions) for (let i = 0; i < q.points.length; i++) await card.locator('.ip-point-current').getByRole('button', { name: 'I got that', exact: true }).click();
-    await card.locator('.ip-block-end button').click();
+try {
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+  for (const width of [1280, 320]) for (const def of PAGES) {
+    const cfg = await loadConfig(def), qs = cfg.questions;
+    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await quiet(page);
+    const set = cfg.problemSets ? 'C' : null, values = cfg.derive ? cfg.derive(set) : {};
+    await page.goto(base + def.path + (set ? `?set=${set}` : ''));
+    const startText = await page.locator('.ip-start').innerText();
+    assert.match(startText, /You need:/);
+    assert.match(startText, /Do now: write the title and date/);
+    assert.match(await page.locator('.ip-title-line').innerText(), new RegExp(`^${cfg.title}${set ? ', problem set ' + set : ''} · \\d\\d/\\d\\d/\\d\\d$`));
+    assert.equal(await page.locator('.ip-legacy:visible').count(), 0, 'no-JavaScript instructions hidden');
+    assert.equal(await page.locator('details.answer').count(), 0, 'no-JavaScript reviews replaced');
+    if (set) {
+      assert.deepEqual(await page.locator('#q2 table tbody td').allTextContents(), [values.P, values.S, '0']);
+      assert.equal(await page.locator('#plate-p').getAttribute('r'), String(Number(values.P) * 2), 'the figure is redrawn to scale');
+      assert.equal(await page.locator('#plate-s-mm').textContent(), values.S + ' mm');
+    }
+    assert.equal(await page.locator('.ip-q:visible').count(), 1, 'only the first question is open');
+    assert.equal(await page.locator('.ip-lock-note').count(), 1, 'one note says when the next question opens');
+
+    const audit = async stage => {
+      if (width !== 320) return;
+      await page.addScriptTag({ content: axe.source });
+      const bad = await page.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => v.id + ': ' + v.nodes[0].html));
+      assert.deepEqual(bad, [], `${def.path} ${stage}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${def.path} overflow, ${stage}`);
+    };
+    await audit('start');
+
+    // Print shows every question and no controls or mark scheme.
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.ip-q:visible').count(), qs.length, 'every question prints');
+    assert.equal(await page.locator('.ip-review:visible, #main button:visible').count(), 0, 'no controls in print');
+    await page.emulateMedia({ media: 'screen' });
+
+    // The marking-colour reminder goes away when tapped, and stays away.
+    const first = page.locator('#q1');
+    await openScheme(first);
+    const pen = first.getByRole('button', { name: 'Switch to a different colour for marking' });
+    await pen.click(); assert.equal(await pen.count(), 0);
+    await audit('marking');
+    // A mark-scheme word opens its meaning.
+    await first.locator('.ip-term').first().click();
+    assert.equal(await first.locator('.ip-term-def:visible').count(), 1);
+    await page.reload();
+    assert.equal(await first.locator('.ip-point-current').count(), 1, 'the open mark scheme is kept after a reload');
+    assert.equal(await pen.count(), 0);
+    await page.evaluate(() => { localStorage.clear(); }); await page.reload();
+
+    for (const [i, q] of qs.entries()) {
+      await markQuestion(page, q, values, false);
+      await audit(`Q${q.n} marked`);
+      await page.locator(`#q${q.n}`).getByRole('button', { name: qs[i + 1] ? `Continue to Q${qs[i + 1].n}` : 'Finish', exact: true }).click();
+      if (qs[i + 1]) assert.equal(await page.locator(`#q${qs[i + 1].n}`).isVisible(), true, 'the next question opens');
+      if (i === 0) { await page.reload(); assert.equal(await page.locator('#q2').isVisible(), true, 'progress kept after a reload'); }
+    }
+    const end = page.locator('#ip-end');
+    assert.match(await end.innerText(), /Go over these next/);
+    for (const href of await end.locator('.ip-next a').evaluateAll(a => a.map(x => x.getAttribute('href')))) assert.match(href, /^\/alevel\/#/);
+    await audit('end');
+    // Changing a mark asks the rest of that question again.
+    await first.getByRole('button', { name: /^Change your marking for Q1/ }).first().click();
+    assert.equal(await first.locator('.ip-point-current').count(), 1);
+    assert.equal(await end.count(), 0, 'the end panel waits for the change');
+    assert.deepEqual(errors, []);
+    await context.close();
   }
+
+  // Full marks, the default set, the switch, and partial credit.
+  const cfg = await loadConfig(PAGES[0]), url = base + PAGES[0].path;
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })).newPage();
+  await quiet(page);
+  await page.goto(url);
+  assert.equal(await page.locator('.ip-sets [aria-current]').innerText(), 'A', 'a first visit opens on set A');
+  for (const q of cfg.questions) { await markQuestion(page, q, cfg.derive('A'), true); await page.locator(`#q${q.n} .ip-block-end button`).click(); }
   const end = page.locator('#ip-end');
-  assert.match(await end.innerText(), /You included every point/);
+  assert.match(await end.innerText(), /25\/25[\s\S]*You got every mark/);
   assert.equal(await end.getByRole('link', { name: cfg.next.practice.label }).getAttribute('href'), cfg.next.practice.href);
-  const video = end.locator('a.ip-video');
-  assert.equal(await video.getAttribute('target'), '_blank');
-  assert.match(await video.innerText(), /opens YouTube in a new tab/);
-  // A teacher link to another set keeps each set's progress apart.
-  await page.goto(base + PAGES[0].path + '?set=B');
-  assert.equal(await page.locator('.ip-point-done').count(), 0);
-  await page.goto(base + PAGES[0].path + '?set=A');
-  assert.ok(await page.locator('#ip-end').count() === 1, 'set A progress kept');
-  await context.close();
-  console.log('Independent Practice passed: problem-set data, start panel, ordered blocks, one-point marking, saved progress, next steps, print and 320px accessibility.');
+  assert.equal(await end.locator('a.ip-video').getAttribute('target'), '_blank');
+  assert.match(await end.locator('a.ip-video').innerText(), /opens YouTube in a new tab/);
+
+  await page.getByRole('link', { name: 'Problem set B', exact: true }).click();
+  await page.locator('.ip-title-line', { hasText: 'problem set B' }).waitFor();
+  assert.equal(await page.locator('#q1 .ip-point-done').count(), 0, 'each set keeps its own progress');
+  await page.goto(url);
+  assert.equal(await page.locator('.ip-sets [aria-current]').innerText(), 'B', 'the chosen set is remembered');
+  const values = cfg.derive('B'), pick = async (n, names) => { await openScheme(page.locator(`#q${n}`)); for (const name of names) await page.locator(`#q${n} .ip-point-current`).getByRole('button', { name, exact: true }).click(); };
+  const got = 'I got that', not = "I didn't get that";
+  await pick(1, [got, not, got]);
+  assert.equal(await page.locator('#q1 .ip-summary strong').innerText(), 'Q1a: 1/2, Q1b: 1/1');
+  await page.locator('#q1 .ip-block-end button').click();
+  await pick(2, ['No', got, 'No', got, 'Yes']); // a method mark, then error carried forward
+  assert.equal(await page.locator('#q2 .ip-summary strong').innerText(), 'Q2a: 1/2, Q2b: 1/1, Q2c: 1/1');
+  assert.match(await page.locator('#q2 .model-answer').innerText(), new RegExp(values.areaP + ' mm²'));
+  assert.equal(await page.locator('#q2 .model-answer .frac').count(), 1, 'division is a stacked fraction');
+  for (const n of [2, 3, 4, 5]) {
+    if (n > 2) await markQuestion(page, cfg.questions[n - 1], values, true);
+    await page.locator(`#q${n} .ip-block-end button`).click();
+  }
+  await pick(6, [not, got, got, got]); // a one-sided evaluation cannot get full marks
+  assert.equal(await page.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
+  await page.goto(url + '?set=A');
+  assert.equal(await end.count(), 1, 'set A progress kept');
+  await end.getByRole('button', { name: 'Clear my marking and start again' }).click();
+  await page.locator('#q1 .ip-primary').waitFor();
+  assert.equal(await end.count(), 0);
+
+  // Without JavaScript every question and review is available, on set A.
+  const still = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  for (const def of PAGES) {
+    await still.goto(base + def.path);
+    assert.equal(await still.locator('.ip-q:visible').count(), (await loadConfig(def)).questions.length);
+    assert.ok(await still.locator('details.answer').count() >= 3);
+  }
+  console.log('Independent Practice passed: problem-set data, start panel, set switch, ordered questions, one-point and answer-first marking, saved progress, next steps, print, no-JavaScript and 320px accessibility.');
 } finally {
   await browser?.close();
   server.close();

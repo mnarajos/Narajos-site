@@ -47,7 +47,7 @@ try {
         if (set !== 'traps') {
           assert.equal(await page.locator(`a[href="${lessonPath}&from=gcse&revise=${set}"]`).count(), 1);
         } else {
-          const extra = page.locator('.topic-more-practice').filter({hasText: 'More revision'});
+          const extra = page.locator('.topic-more-practice').filter({hasText: 'Exam technique'});
           assert.equal(await extra.locator(`a[href="#lesson-${topic}-traps"]`).count(), 1);
           assert.equal(await page.locator(`a[href="${lessonPath}&from=gcse&revise=traps"]`).count(), 0);
         }
@@ -98,7 +98,7 @@ try {
       if (checked) await activate(page.locator('#act'));
       const fb = page.locator('#fb');
       const feedback = checked ? await fb.innerText() : '';
-      if (checked) assert.match(feedback,/20 Ω/);
+      if (checked) assert.match(feedback,/20\s*Ω/);
       await activate(learn);
       await frame.getByRole('heading',{name:lesson,exact:true}).waitFor();
       await activate(close);

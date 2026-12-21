@@ -237,7 +237,7 @@ function filter(unit,scope){
  else if(scope==="unit-revise")list=list.filter(function(q){return ["warmup","core","apply"].includes(q.level);});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
- else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
+ else if(scope==="f175-transport"||byId[scope]?.unit===unit||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;
@@ -281,9 +281,22 @@ function routeNav(unit,current,area,choices={}){
    const target=choices[mode]?.route||learningLocation(unit,mode,area);
    const reteach=choices[mode]?.reteach?(' data-reteach-to="'+esc(target)+'"'):"";
    const development=mode==="challenge"&&!filter(unit,area?area+"-challenge":"stretch").length;
-   return '<a href="#'+esc(target)+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
+   return '<a href="#'+esc(target)+'" data-route-icon="'+mode+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
     (development?'<small>In development</small>':"")+'</a>';
   }).join("")+'</nav>';
+}
+function topicActions(unit,area){
+ if(isKnowledge(unit))return ""; // Coursework units have no topic flashcard decks.
+ // Lesson-level Revise and Challenge live on each lesson row and its tabs (as in A-level); the topic header only offers Flashcards.
+ const icon=d=>'<svg class="hub-icon-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const cards=icon('<rect x="7.500" y="4" width="12" height="13" rx="2" fill="var(--hub-paper)"/><rect x="4.500" y="7" width="12" height="13" rx="2" fill="#f2c94c"/><path d="M7.500 12h6M7.500 15.500h4"/>');
+ const topicNumber=/^a([1-5])$/.exec(area)?.[1];
+ const flashcards=unit==="f171"
+  ? ((window.KeystoneF171Recall||[]).some(([section,,items])=>section.startsWith(topicNumber+".")&&items.length)
+    ? "cards/f171-"+area : "flashcards/f171")
+  : (topicNumber?"cards/area-"+topicNumber:"flashcards");
+ return '<nav class="hub-topic-actions" aria-label="Topic practice">'+
+  '<a class="button secondary" href="#'+flashcards+'">'+cards+'Flashcards</a></nav>';
 }
 function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
@@ -298,21 +311,26 @@ function intro(unit,mode="learn",areaCode){
  const titleText=meta.title.replace(/^F17[01] /,"");
  const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
- const shortcuts=knowledge?[
-  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
- ]:[
-  ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
-  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
-  ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
-  [prefix+"sam","Exam-style focus"]
+ const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
+ // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
+ // A short quiet list keeps the few other entries: mistakes (only when there are some),
+ // Clinical case questions (F171) and Build Understanding.
+ const weakCount=unitStats(unit).weak;
+ const shortcuts=[
+  ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
+  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[]),
+  ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
-  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&(unit==="f170"||unit==="f171")?'<exam-countdown data-course="human" data-paper="'+esc(unit)+'" hidden></exam-countdown>':'')+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
-  (area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
- if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note"><strong>Work down the list.</strong> Each lesson opens on Learn. The tabs above practise the whole topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
+  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(compactTopic){
+  h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2></div>'+companion.areaRows(unit,area,true)+'</section>';
+ }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
@@ -339,12 +357,12 @@ function intro(unit,mode="learn",areaCode){
  if(!area&&mode==="learn"){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
-   pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
+   pill(prefix+(knowledge?"all":"unit-revise"),"Mixed questions","layers")+
    (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">Other ways to practise</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+"More ways to practise"+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
   // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
@@ -544,8 +562,6 @@ function skillsMenu(unit){
    var saved=old&&old.skillId===s.id?old:restore(contextualKey(s.id));
    h+='<article class="paper k-skill-card"><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p>'+(p.checked?'<p class="k-source">'+p.independent+' of '+p.checked+' checked responses answered independently</p>':'')+'<a class="button primary" href="#'+(saved?esc(saved.route):'skills/'+u+'/'+s.id)+'">'+(saved?'Resume':'Practise')+'<span class="sr-only"> '+esc(s.name)+'</span></a></article>';
   });h+='</div>';
-  if(u==="f170"&&transplantActivities)h+='<ul class="hb-link-list hb-transplant-skill-links">'+
-   transplantRows("skills/f170",["kidney-evidence"])+unitRow("catchup/f170/2.1.4.graft","Trace a transplanted kidney’s connections")+'</ul>';
  });
  h+='<p class="k-source">Calculations vary numbers and, where appropriate, the unknown quantity. Reasoning questions rotate through authored contexts. Repeats are possible. These skills support F170/F171; they are not complete knowledge coverage.</p>'+source()+'</div>';show(h);
 }
@@ -588,9 +604,10 @@ function bestForm(q,answer){
  answer=answer||{};
  if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
- var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation')+'</legend><div class="k-options">';
+ var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
+ var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
  h+=answer.optionOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kbest" value="'+i+'"'+(answer.choice===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.options[i])+'</span></label>';}).join("");
- h+='</div></fieldset><fieldset'+(q.classification?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> Which scientific reason supports your choice?</legend><div class="k-options">';
+ h+='</div></fieldset><fieldset'+(staged?' data-k-classification-reasons'+(!Number.isInteger(answer.choice)?' hidden':''):'')+'><legend><span class="k-step-num">2</span> '+esc(legends[1]||'Which scientific reason supports your choice?')+'</legend><div class="k-options">';
  h+=answer.reasonOrder.map(function(i,pos){return '<label class="k-option"><input type="radio" name="kreason" value="'+i+'"'+(answer.reason===i?' checked':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(q.reasons[i])+'</span></label>';}).join("");
  return h+'</div></fieldset></div>';
 }
@@ -635,19 +652,27 @@ function evidenceTable(table,reveal){
   }).join("")+'</tbody></table></div>';
 }
 const practiceFigures={
- "practice-airway":["airway","Airway lining showing cilia and a mucus layer with trapped particles."],
+ "practice-airway":["airway","Airway lining: cells with cilia, a layer of mucus above them with dots in it, and a brown arrow showing the direction the mucus moves."],
+ "practice-airway-labelled":["airway-labelled","Airway lining: cells with cilia, a layer of mucus above them, and a brown arrow showing the direction the mucus moves. A black line from the label dust or pathogens trapped points to a dot in the mucus."],
  "practice-breath-in":["breath-in","Chest cavity in inspiration with a flattened diaphragm, expanded lungs, and outward rib movement."],
  "practice-cuff":["cuff","A cuff is wrapped around the upper arm, connected to a display reading 124 over 78."],
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
+ "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell towards the middle. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
+ "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
+ "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
  "practice-chromatogram":["chromatogram","Three lanes share a baseline at 2 cm and a solvent front at 10 cm. Standard J has a spot at 4 cm, K at 8 cm. The unknown has spots at 6 cm and 8 cm."]
 };
 function figure(name,reveal){
+ if(Array.isArray(name))return name.map(function(n){return figure(n,reveal)}).join("");
  if(typeof name==="object"){
-  // A photograph without a credit shows the picture only: no caption in questions.
+  // Questions carry no caption. An image the owner generated shows only its linked credit.
   return '<figure class="k-figure k-question-photo"><img width="'+name.width+'" height="'+name.height+'" src="'+esc(name.src)+'" alt="'+esc(name.alt)+'">'+
-   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':'')+'</figure>';
+   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · '+(name.site?'<a href="'+esc(name.site)+'">'+esc(name.siteName)+'</a> · ':'')+'<a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':
+   (/^\/assets\/clinical-photos\//.test(name.src)?'<figcaption><a class="own-work-credit" href="/terms/">Image generated by author</a></figcaption>':''))+'</figure>';
  }
  var art=practiceFigures[name];
  if(art)return '<figure class="k-figure"><img width="600" height="360" style="width:100%;height:auto;max-width:600px" src="/assets/practice-diagrams/'+art[0]+'.svg" alt="'+esc(art[1])+'"></figure>';
@@ -720,6 +745,30 @@ function hintFor(q){
  if(Array.isArray(q.hints))return q.hints.find(function(h){return typeof h==="string"&&h.trim()&&!/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i.test(h);})||null;
  return null;
 }
+/* Support steps, shown one at a time: the first hint, then up to two more graded hints, then (written answers only) sentence starters. */
+var GENERIC_HINT=/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i;
+function hintSteps(q){
+ var steps=[],first=hintFor(q),extra=(window.KeystoneHumanScaffolds||{})[q.id]||{};
+ if(first)steps.push(first);
+ (Array.isArray(q.hints)?q.hints:[]).concat(Array.isArray(extra.hints)?extra.hints:[]).forEach(function(h){if(typeof h==="string"&&h.trim()&&h!==first&&!GENERIC_HINT.test(h)&&steps.length<3)steps.push(h);});
+ var frame=Array.isArray(q.frame)?q.frame:extra.frame;
+ if(Array.isArray(frame)&&frame.length&&q.type==="written")steps.push({frame:frame});
+ return steps;
+}
+function nextHintLabel(q,state){
+ var steps=hintSteps(q),level=state.hintLevel||1;
+ if(level>=steps.length)return "";
+ return steps[level]&&steps[level].frame?"Sentence starters":"Another hint";
+}
+function hintBoxHTML(q,state){
+ var steps=hintSteps(q),level=Math.min(state.hintLevel||1,Math.max(steps.length,1));
+ if(!steps.length)return '<div class="k-hint-box" role="note" data-hint-content tabindex="-1"><strong>Hint</strong><p>A question-specific hint is not available yet. Review the relevant teaching if you need support.</p></div>';
+ var shown=steps.slice(0,level),hints=shown.filter(function(x){return typeof x==="string";}),frame=shown.find(function(x){return x&&x.frame;});
+ var h='<div class="k-hint-box" role="note" data-hint-content tabindex="-1"><strong>Hint</strong>';
+ hints.forEach(function(t,i){h+='<p>'+(hints.length>1?'<span class="k-hint-step">'+(i+1)+'. </span>':'')+esc(t)+'</p>';});
+ if(frame)h+='<p class="k-frame-title"><strong>Start your answer like this</strong></p><ul class="k-frame">'+frame.frame.map(function(f){return '<li>'+esc(f)+'</li>';}).join("")+'</ul>';
+ return h+'</div>';
+}
 /* Show answer needs a Hint, the wait after it, and one checked attempt. */
 function helpReady(state){return !!state.openedAt&&!!state.attempted&&Date.now()-state.openedAt>=HINT_DELAY;}
 function updateHintButton(){
@@ -740,7 +789,8 @@ function noteAnswerActivity(){} // Activity does not postpone support.
 function showNextHint(){
  if(!session||session.phase!=="ask")return;
  readForm();var state=supportState();
- if(!state.openedAt)state.openedAt=Date.now();
+ if(!state.openedAt){state.openedAt=Date.now();state.hintLevel=1;}
+ else if(nextHintLabel(current(),state))state.hintLevel=(state.hintLevel||1)+1;
  // A missing-cue notice is not instructional support; it still starts the Help clock.
  if(hintFor(current()))session.hintsUsed[current().id]=1;
  save();drawQuestion();
@@ -753,6 +803,14 @@ function showHelp(){
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
 function questionPrompt(q){
+ // A stem written with blank lines between paragraphs shows each paragraph on its own line:
+ // the context first, then the task as the heading.
+ if(String(q.stem).indexOf("\n\n")!==-1){
+  var parts=String(q.stem).split(/\n{2,}/).map(function(t){return t.trim();}).filter(Boolean);
+  var task=parts.pop();
+  return '<div id="f170-prompt" class="k-reading-prompt">'+parts.map(function(t){return '<p class="reading-copy k-reading-context">'+esc(t)+'</p>';}).join("")+
+   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
+ }
  if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
  // a question follows a complete context sentence. Decimal points are untouched.
@@ -903,7 +961,7 @@ function drawQuestion(animateFeedback=false){
  if(isQuickCheck(q))h+='<p class="k-quick-label"><strong>Quick check:</strong> Apply the same idea independently.</p>';
  if(!showing){if(a.correction)h+='<h2 class="k-correction-title" data-correction-heading tabindex="-1">Review and try again</h2>';
   h+=inputForm(q,a);
-  if(state.openedAt)h+='<div class="k-hint-box" role="note" data-hint-content tabindex="-1"><strong>Hint</strong><p>'+esc(hint||"A question-specific hint is not available yet. Review the relevant teaching if you need support.")+'</p></div>';
+  if(state.openedAt)h+=hintBoxHTML(q,state);
   if(state.help)h+='<div class="k-hint-box" role="note" data-help-content tabindex="-1"><strong>Answer and explanation</strong><div>'+answerKey(q)+'</div><p>'+esc(q.explain)+'</p></div>';
  }
  else if(q.type==="written"&&!session.wasSkipped)h+=writtenReview(q,a);
@@ -954,7 +1012,7 @@ function drawQuestion(animateFeedback=false){
  var reteachButton=catchup&&!((tissue||learning)&&showing&&session.lastResult===true)?'<a class="button secondary k-reteach-button" href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a>':'';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':(nextHintLabel(q,state)&&!state.help?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">'+nextHintLabel(q,state)+'</button>':''))+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
  else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button>'+reteachButton+'</div>';
  else if(session.lastResult===false&&!session.wasSkipped)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint-retry">Hint</button>':'')+reteachButton+(state.openedAt?'<button class="button secondary" type="button" data-k-action="help-reveal"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button>'+reteachButton+'</div>';

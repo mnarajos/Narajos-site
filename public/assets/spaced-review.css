@@ -28,3 +28,82 @@
 .kr-progress div{height:100%;background:var(--acc);transition:width .15s}
 .kr-empty{padding:23px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.kr-progress div{transition:none}}
+
+/* Simplified review home and end screen (flashcard standard) */
+.kr-metrics{font-size:1rem}
+.kr-more{margin-top:14px}
+.kr-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+.kr-more>summary::-webkit-details-marker{display:none}
+.kr-more>summary::after{content:"▾";font-size:.9em}
+.kr-more[open]>summary::after{content:"▴"}
+.kr-more>.kr-actions{margin:8px 0 12px}
+.kr-done{font-size:1.1rem;margin:0 0 14px}
+
+/* Livelier A-level review: bigger type and buttons, halfway message, end celebration */
+.kr-lively .btn{min-height:3.4rem;padding:.7rem 1.4rem;font-size:1.12rem;font-weight:700;border-radius:14px}
+.kr-lively .kr-metrics{font-size:1.15rem;gap:10px 24px}
+.kr-lively .kr-metrics strong{font-size:1.6rem}
+.kr-review-card.kr-lively .kr-question{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.kr-review-card.kr-lively .kr-answer{font-size:clamp(1.45rem,4vw,2.1rem)}
+.kr-review-card.kr-lively .kr-grade{gap:14px}
+.kr-review-card.kr-lively .kr-grade{flex-wrap:nowrap}
+.kr-review-card.kr-lively .kr-grade .btn{flex:1 1 0;min-width:0;max-width:15rem;padding-left:.6rem;padding-right:.6rem}
+.kr-review-card.kr-lively{min-height:0;padding:clamp(16px,4vw,32px)}
+.kr-review-card.kr-lively input.kr-typed{font-size:1.2rem;min-height:3.2rem}
+.kr-toast{margin:10px 0 0;padding:12px 16px;border-radius:14px;background:var(--accent,#0f766e);color:#fff;font-weight:800;font-size:1.2rem;text-align:center}
+.kr-celebrate{text-align:center}
+.kr-cheer{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;margin:0 0 6px}
+.kr-celebrate .kr-done{font-size:1.25rem;font-weight:650}
+.kr-celebrate .kr-actions{justify-content:center}
+.kr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 18px}
+.kr-tiles>div{min-width:7.5rem;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.kr-tiles strong{display:block;font-size:2.2rem;line-height:1.1}
+.kr-tiles span{font-size:.95rem;color:var(--muted)}
+.kr-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.kr-confetti span{position:absolute;top:-14px;width:10px;height:16px;border-radius:2px;opacity:.95;animation:kr-fall linear forwards}
+@keyframes kr-fall{to{top:105%;margin-left:40px;opacity:.9}}
+@media(prefers-reduced-motion:reduce){.kr-confetti{display:none}}
+
+/* A-level colour: the course teal from the skin, plus the Keystone logo orange (#e97620) for fills and borders.
+   Orange is never used as text colour on a light panel; text uses the darker ink below. */
+body.course-alevel{--kr-orange:#e97620;--kr-orange-soft:#fff0e0;--kr-orange-ink:#8a3f00;--kr-sand-soft:#fbf3d6;--kr-sand-ink:#6b5200;--kr-teal-soft:var(--skin-accent-soft,#e1f0ee);--kr-teal-ink:var(--skin-accent,#0a6b66)}
+body.course-alevel .kr-progress div{background:linear-gradient(90deg,var(--skin-accent,#0a6b66),var(--kr-orange))}
+body.course-alevel .kr-review-card.kr-lively{border-top:6px solid var(--skin-accent,#0a6b66)}
+body.course-alevel .kr-review-card.kr-lively .kr-label{display:inline-block;align-self:center;padding:4px 12px;border-radius:999px;background:var(--kr-teal-soft);color:var(--kr-teal-ink)}
+body.course-alevel .kr-review-card.kr-lively .kr-answer{padding:10px 16px;border-radius:12px;background:var(--kr-teal-soft)}
+body.course-alevel .kr-review-card.kr-lively #kr-again{border:2px solid var(--kr-orange);color:var(--kr-orange-ink);background:var(--kr-orange-soft)}
+body.course-alevel .kr-toast{background:linear-gradient(135deg,var(--skin-accent,#0a6b66),#0c7a73);border-bottom:4px solid var(--kr-orange)}
+body.course-alevel .kr-celebrate{background:linear-gradient(160deg,var(--kr-teal-soft),var(--kr-orange-soft));border-color:var(--kr-orange)}
+body.course-alevel .kr-cheer{color:var(--kr-teal-ink)}
+body.course-alevel .kr-tiles>div:nth-child(1){background:var(--kr-teal-soft);border-color:var(--skin-accent,#0a6b66)}
+body.course-alevel .kr-tiles>div:nth-child(1) strong{color:var(--kr-teal-ink)}
+body.course-alevel .kr-tiles>div:nth-child(2){background:var(--kr-orange-soft);border-color:var(--kr-orange)}
+body.course-alevel .kr-tiles>div:nth-child(2) strong{color:var(--kr-orange-ink)}
+body.course-alevel .kr-tiles>div:nth-child(3){background:var(--kr-sand-soft);border-color:#e0b93a}
+body.course-alevel .kr-tiles>div:nth-child(3) strong{color:var(--kr-sand-ink)}
+body.course-alevel .kr-tiles span{color:inherit}
+@media (prefers-color-scheme:dark){
+ body.course-alevel[data-skin-dark]{--kr-orange-soft:#33261a;--kr-orange-ink:#ffb470;--kr-sand-soft:#2e2a16;--kr-sand-ink:#f2d36b;--kr-teal-soft:#1f3331;--kr-teal-ink:#5ccfc4}
+ body.course-alevel[data-skin-dark] .kr-celebrate{background:linear-gradient(160deg,#1f3331,#33261a)}
+ body.course-alevel[data-skin-dark] .kr-toast{color:#0f1a1e;background:linear-gradient(135deg,#5ccfc4,#7fe0d6)}
+}
+/* Answer mode switch, inside "More ways to practise" only */
+.kr-mode{display:grid;gap:10px;margin:10px 0}
+.kr-mode .kr-subtle{margin:0}
+.kr-modebtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:3.2rem}
+.kr-modebtn span{font-size:.9rem;font-weight:400}
+.kr-modebtn[aria-pressed="true"]{border:2px solid var(--skin-accent,var(--acc));background:var(--skin-accent-soft,var(--card))}
+.kr-modebtn[aria-pressed="true"] strong::after{content:" ✓"}
+#kr-form{display:grid;gap:12px;justify-items:center;width:100%}
+#kr-form .kr-grade{width:100%}
+/* Hint (starting letters) and "My answer was right too" */
+.kr-hintline{margin:0;font-size:1.05rem}
+.kr-pattern{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;font-weight:700;white-space:pre-wrap}
+.kr-linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--skin-accent,var(--acc));font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.kr-actions{display:grid;gap:10px;margin-top:12px}
+.kr-actions .btn{width:100%;box-sizing:border-box;margin:0}
+.kr-claim{font-weight:500}
+/* Claim button: same width as Next, but clearly secondary (shorter, regular weight, hairline border). */
+.kr-actions .kr-claim{min-height:46px;height:auto;padding:10px 16px;font-weight:400;font-size:1rem;border:1px solid var(--skin-line,var(--line,#d3d1c8));background:transparent;color:var(--skin-accent,var(--acc))}
+.kr-actions .kr-claim:hover,.kr-actions .kr-claim:focus-visible{border-color:var(--skin-accent,var(--acc));text-decoration:underline}
+.kr-result .kr-typed-feedback{margin:10px 0 14px}

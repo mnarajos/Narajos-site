@@ -85,12 +85,12 @@ window.KeystoneHumanChallenges={
         "Cell-surface membrane",
         "Nuclear envelope",
         "Cytoplasm",
-        "Mitochondrion"
+        "Cell wall"
       ],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "The thin boundary encloses the cytoplasm and regulates exchange with the environment.",
-      "misconception": "A nuclear envelope surrounds the nucleus, not the entire cell.",
+      "misconception": "Human cells have no cell wall, and a nuclear envelope surrounds only the nucleus. The outer boundary of a human cell is the cell-surface membrane.",
       "samAligned": true,
       "hintCue": "Follow the arrow to the precise boundary of the whole cell, not the boundary of its nucleus."
     },
@@ -129,7 +129,7 @@ window.KeystoneHumanChallenges={
       "correct": 3000,
       "tolerance": 0,
       "model": "×3000",
-      "explain": "36 mm = 36 000 µm; 36 000 ÷ 12 = 3000.",
+      "explain": "36 mm = 36 000 µm; ⟦36 000|12⟧ = 3000.",
       "misconception": "Convert image size and actual size to the same unit first.",
       "samAligned": true,
       "answerUnit": "×",
@@ -146,7 +146,7 @@ window.KeystoneHumanChallenges={
       "correct": 4,
       "tolerance": 0,
       "model": "4 µm",
-      "explain": "24 mm = 24 000 µm; actual size = 24 000 ÷ 6000 = 4 µm.",
+      "explain": "24 mm = 24 000 µm; actual size = ⟦24 000|6000⟧ = 4 µm.",
       "misconception": "Do not multiply image size by magnification.",
       "samAligned": false,
       "answerUnit": "µm",
@@ -206,9 +206,9 @@ window.KeystoneHumanChallenges={
       "unit": "f170",
       "area": 1,
       "section": "1.1.5",
-      "type": "single",
+      "type": "diagram",
       "level": "apply",
-      "stem": "Two groups of sister chromatids are moving towards opposite spindle poles. What stage is shown?",
+      "stem": "Which stage of mitosis is shown in the diagram?",
       "options": [
         "Anaphase",
         "Metaphase",
@@ -220,7 +220,8 @@ window.KeystoneHumanChallenges={
       "explain": "In anaphase, sister chromatids separate and move towards opposite poles.",
       "misconception": "Cytokinesis divides the cytoplasm and is distinct from nuclear division.",
       "samAligned": true,
-      "hintCue": "Use what the chromatids are physically doing, rather than simply whether they are visible."
+      "hintCue": "Look at where the chromosomes are. Have they separated, and which way are they moving?",
+      "figure": "practice-mitosis"
     },
     {
       "id": "cell-s-phase",
@@ -341,7 +342,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": ["It omits some whole-body physiology","Cultured cells never respond to drugs","Cultured cells are always cancerous, so results are never valid","Cultured cells cannot be kept alive for more than a few minutes"],
+      "options": ["It omits some whole-body physiology","Cultured cells respond to drugs in exactly the same way as the whole body","Cultured cells usually contain different DNA from the patient","Cultured cells take up drugs from the culture medium too slowly to respond"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -516,7 +517,7 @@ window.KeystoneHumanChallenges={
       "hintCue": "Consider what reaches the liver immediately after nutrients have crossed the intestinal wall."
     },
     {
-      "id": "phys-ecg-explanation",
+      "id": "phys-ecg-explanation","figure":"practice-ecg",
       "unit": "f170",
       "area": 2,
       "section": "2.2.3",
@@ -676,7 +677,7 @@ window.KeystoneHumanChallenges={
       "correct": 18,
       "tolerance": 0,
       "model": "18%",
-      "explain": "Percentage increase = (118 − 100) ÷ 100 × 100 = 18%.",
+      "explain": "Percentage increase = ⟦118 − 100|100⟧ × 100% = 18%.",
       "misconception": "Divide by the reference value, not the result.",
       "samAligned": true,
       "answerUnit": "%",
@@ -831,14 +832,14 @@ window.KeystoneHumanChallenges={
       "stem": "Where do sperm typically mature after leaving the testes?",
       "options": [
         "Epididymis",
-        "Ureter",
+        "Vas deferens",
         "Prostate gland",
         "Seminal vesicle"
       ],
       "correct": 0,
       "model": "Epididymis",
       "explain": "Sperm transit and mature within the epididymis.",
-      "misconception": "The ureter carries urine from kidney to bladder.",
+      "misconception": "The vas deferens carries sperm from the epididymis towards the urethra; sperm mature before they reach it.",
       "samAligned": false,
       "hintCue": "The sperm leave their site of production before they are fully mature."
     },
@@ -956,7 +957,7 @@ window.KeystoneHumanChallenges={
       "correct": 0.5,
       "tolerance": 0.0001,
       "model": "0.5 log10 units h⁻¹",
-      "explain": "Gradient = (7 − 3) ÷ 8 = 0.5 log10 units h⁻¹.",
+      "explain": "Gradient = ⟦7 − 3|8⟧ = 0.5 log10 units h⁻¹.",
       "misconception": "This is a log-scale gradient, not a change of 0.5 cells per hour.",
       "samAligned": true,
       "answerUnit": "log10 units h⁻¹",
@@ -1172,7 +1173,7 @@ window.KeystoneHumanChallenges={
       "figure": null,
       "options": [
         "B had the larger zone in this test. The difference alone does not rank clinical effectiveness.",
-        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at any site.",
+        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at that site.",
         "The carrier result establishes that differences in diffusion played no role.",
         "The zone sizes alone classify the sample as resistant to A and susceptible to B."
       ],
@@ -1425,7 +1426,7 @@ window.KeystoneHumanChallenges={
         "Antigen-specific memory cells can respond and multiply rapidly",
         "The vaccine supplies antibodies that keep multiplying after vaccination",
         "Antigen remains in the blood and directly neutralises the pathogen",
-        "Memory cells engulf matching pathogens before any other cells respond"
+        "Memory cells engulf matching pathogens before other cells respond"
       ],
       "correct": 0,
       "model": "Antigen-specific memory lymphocytes enable a faster response",
@@ -1494,7 +1495,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Every bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
+      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Each bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
       "correct": 0,
       "model": "Selection of resistant variants",
       "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
@@ -1575,7 +1576,7 @@ window.KeystoneHumanChallenges={
       "hintCue": "Consider whether identifying information is essential and who needs permission to view it."
     },
     {
-      "id": "health-review-charts",
+      "id": "health-review-charts","figure":"practice-bar-axis",
       "unit": "f171",
       "area": 5,
       "section": "5.2",
@@ -1604,11 +1605,11 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which structure controls movement into and out of a human cell?",
-      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Mitochondrial matrix"],
+      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Cell wall"],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "Its lipid bilayer and proteins support selective exchange.",
-      "misconception": "Distinguish the defining function from related but different biological ideas.",
+      "misconception": "Human cells have no cell wall; the cell-surface membrane is the boundary that controls what crosses.",
       "hints": [
         "Recall the main function before checking the options.",
         "Think about the boundary between the whole cell and its environment."
@@ -1678,7 +1679,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "warmup",
       "warmup": true,
-      "stem": "Which structure is not present in viruses as a group?",
+      "stem": "Which structure found in all living cells is missing from viruses as a group?",
       "options": [
         "Ribosomes",
         "Protein capsid",
@@ -1843,7 +1844,7 @@ window.KeystoneHumanChallenges={
         "Magnification compares the image and specimen by adding their lengths."
       ],
       "reasonCorrect": 0,
-      "model": "Magnification = image size ÷ actual size.",
+      "model": "Magnification = ⟦image size|actual size⟧.",
       "explain": "Both sizes must be in the same unit before calculating a dimensionless ratio.",
       "misconception": "Dividing actual size by image size produces the reciprocal.",
       "hints": [
@@ -1927,8 +1928,8 @@ window.KeystoneHumanChallenges={
       "stem": "Which interpretation of the stationary phase of a bacterial growth curve is most defensible?",
       "options": [
         "Cell division may continue while the number of cells dying approximately balances new cells.",
-        "Every bacterial cell permanently stops dividing once the culture reaches stationary phase.",
-        "The population stops rising because all bacterial cells have been destroyed.",
+        "Bacterial cells permanently stop dividing once the culture reaches stationary phase.",
+        "The population stops rising because most bacterial cells have been destroyed.",
         "The total number rises steadily but the graph appears flat because time stops."
       ],
       "correct": 0,
@@ -1959,9 +1960,9 @@ window.KeystoneHumanChallenges={
       "stem": "Which clinical conclusion follows from a large zone of inhibition around an antibiotic disc?",
       "options": [
         "Growth was inhibited under test conditions; treating a patient needs more evidence.",
-        "The antibiotic is guaranteed to cure infections caused by every strain of that species.",
-        "The largest zone proves that the disc contains the greatest dose of drug.",
-        "The zone confirms the exact antibiotic dose needed for every patient."
+        "The antibiotic will cure infections caused by other strains of that species.",
+        "The largest zone shows that the disc contains the greatest dose of drug.",
+        "The zone confirms the exact antibiotic dose needed for a patient."
       ],
       "correct": 0,
       "reasons": [
@@ -1992,8 +1993,8 @@ window.KeystoneHumanChallenges={
       "options": [
         "The result may require diagnostic confirmation because false positives can occur.",
         "A positive screen definitively establishes disease regardless of prevalence.",
-        "A positive screening result has no value until symptoms develop.",
-        "A positive screening result is proof that treatment must start immediately."
+        "A positive screening result has little value until symptoms develop.",
+        "A positive screening result is proof that treatment should start immediately."
       ],
       "correct": 0,
       "reasons": [
@@ -2052,7 +2053,7 @@ window.KeystoneHumanChallenges={
         "ADH increases collecting-duct water permeability and reduces urine volume.",
         "ADH decreases collecting-duct water permeability and reduces urine volume.",
         "ADH makes water move by active transport directly into the urine.",
-        "ADH acts only in the bladder, where the urine is stored."
+        "ADH acts in the bladder, where the urine is stored."
       ],
       "correct": 0,
       "model": "ADH increases reabsorption of water by the collecting ducts.",

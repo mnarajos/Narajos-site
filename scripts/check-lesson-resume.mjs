@@ -17,7 +17,9 @@ try{
   await page.locator("#qf input[type=radio]").first().check();
   await page.locator("#act").click();
   await page.locator("#fb").waitFor();
+  await page.evaluate(()=>{window.testLessonExit=new Promise(resolve=>addEventListener("hashchange",()=>resolve(),{once:true}));});
   await page.locator("a.exit").first().click();
+  await page.evaluate(()=>window.testLessonExit);
   await page.waitForURL("**/"+app+"/"+topic);
   assert.equal(await page.locator(".navleave-overlay").count(),0,app+": no leave box when saved");
   const saved=await page.evaluate(k=>localStorage.getItem(k),key);

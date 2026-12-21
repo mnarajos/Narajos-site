@@ -53,6 +53,9 @@ try {
         await card.locator('button[data-correct]').click();
         await card.getByRole('button', {name: 'Check', exact: true}).click();
         assert.equal(await card.locator('[data-learning-feedback="correct"]').count(), 1, `${id}: retry checked`);
+        // Questions in one frame show one at a time: Continue brings in the next.
+        const proceed = card.getByRole('button', {name: 'Continue', exact: true});
+        if (await proceed.isVisible()) await proceed.click();
       }
       const savedAnswer = await cards.first().locator('[role=radio][aria-checked=true]').innerText();
       await page.reload();

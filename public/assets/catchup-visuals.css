@@ -3,8 +3,8 @@
 .kc-visual{border:1px solid var(--line,#d8dedb);border-radius:14px;padding:15px 15px 12px;background:var(--card,var(--paper,#fff));margin:0}
 .kc-visual-heading{display:flex;align-items:center;gap:.55rem;font-size:1rem;line-height:1.45;margin-bottom:.65rem}
 .kc-visual-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#e9f1ff;color:#3b649b;font-size:18px;flex:none}
-.kc-visual-art{background:#fff;border-radius:10px;border:1px solid #e4e9e9;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
-.kc-visual-art svg{display:block;width:100%;height:auto;min-width:455px}
+.kc-visual-art{background:#fff;border-radius:10px;border:1px solid #e4e9e9}
+.kc-visual-art svg{display:block;width:100%;height:auto;min-width:0}
 .kc-visual-art-compact svg{min-width:0;max-width:320px;margin:auto}
 /* The art panel is white in every theme, so diagram labels always use dark ink (beats the themed text colour in exam-skills.css). */
 .al-teaching .kc-visual-art svg text{fill:#233e4c}
@@ -50,3 +50,6 @@
 .num-table thead th{background:#eef3f1;font-weight:700}
 .num-table tbody th{font-weight:700}
 .num-table tfoot th,.num-table tfoot td{font-weight:700;background:#f3f6f4}
+.kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
+.sim-link{margin:.5rem 0 0;font-size:.92rem;line-height:1.6}
+.sim-link a{display:inline-block;padding:.35rem 0;font-weight:600}

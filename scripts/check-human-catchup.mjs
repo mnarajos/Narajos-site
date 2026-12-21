@@ -74,7 +74,9 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
+    for (const area of await areas.all()) {
+      assert.equal(await area.getByRole("heading", {name: "Focused lessons", exact: true}).count(), 1);
+    }
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
@@ -122,7 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      assert((await model.locator(".hb-model-steps li").first().innerText()).includes(lesson.model[0]), key);
+      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
         assert(await model.locator(".hb-model-steps li").nth(1).isVisible(), key);
@@ -241,10 +245,10 @@ export async function checkHumanCatchup(browser, base) {
 
     for (const [route, questionId, wrongAnswer, diagnosis] of [
       ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
-      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to all viruses/, /Viral classification does not imply a shared route/],
+      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to airborne viruses/, /Viral classification does not imply a shared route/],
       ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
       ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /effective reflux barrier/, /Increased secretion was not measured/],
-      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /only affect immunity/, /local effect on another structure/]
+      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /mainly affects immunity/, /local effect on another structure/]
     ]) {
       await open("catchup/" + route);
       if (route.endsWith(".hiatus")) {
@@ -361,7 +365,7 @@ export async function checkHumanCatchup(browser, base) {
 
     await open("cards/f171-2.3");
     await page.getByRole("textbox").fill("A saved flashcard draft.");
-    await page.getByRole("link", { name: "Overview", exact: true }).click();
+    await page.getByRole("link", { name: "Human Biology overview", exact: true }).click();
     await page.getByRole("region", { name: "Continue learning" }).getByRole("link", { name: /Resume F171 Flashcards/ }).click();
     assert.equal(await page.getByRole("textbox").inputValue(), "A saved flashcard draft.");
 
@@ -530,7 +534,7 @@ export async function checkHumanCatchup(browser, base) {
       localStorage.setItem(key, JSON.stringify(run));
     }, f177Key);
     await page.reload();
-    await page.getByRole("radio", { name: "Guarantee the treatment works" }).check();
+    await page.getByRole("radio", { name: "Make the treatment more effective" }).check();
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
@@ -570,7 +574,6 @@ export async function checkHumanCatchup(browser, base) {
       assert.equal(await checkpoint.inputValue(), "transport");
       await guide.getByText("Review this stage", { exact: true }).press("Enter");
       await guide.getByText(/widest region of an oviduct, the ampulla/).first().waitFor();
-      await reproduction.getByRole("button", { name: "Follow the current stage" }).press("Enter");
       const reflow = await page.addStyleTag({ content: "html { zoom: 2; }" });
       assert(await widthFits(), "F175 diagram overflows at 200% zoom with viewport " + width);
       await reflow.evaluate(element => element.remove());
@@ -736,7 +739,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/2.2.3/1", "Spirometry measures volumes and flow; peak flow measures maximal expiratory flow; FeNO can indicate airway inflammation in an appropriate clinical context.", ["f171-expired-volume-time.svg", "peak-flow-method.svg", "f170-feno-measurement.svg"]],
       ["f170/1.1.5/2", "Punnett squares model allele transmission. Most mitochondrial DNA is maternally inherited; mitochondrial replacement can reduce transmission of some mtDNA disorders.", ["punnett-cross.svg", "f170-mitochondrial-donation.svg"]],
       ["f170/2.2.1/1", "The gastrointestinal system digests and absorbs; the renal/excretory system removes wastes and regulates water and ions.", ["digestion.svg", "f170-nephron-overview.svg"]],
-      ["f170/1.1.2/3", "Magnification = image size ÷ actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume.", ["f170-print-magnification.svg", "f170-fractionation-spins.svg", "cell-counting-chamber.svg"]],
+      ["f170/1.1.2/3", "Magnification = image size actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume.", ["f170-print-magnification.svg", "f170-fractionation-spins.svg", "cell-counting-chamber.svg"]],
       ["f170/3.2.2/1", "The hypothalamus regulates aspects of homeostasis and influences the pituitary; the medulla contains centres important in cardiovascular and respiratory control.", ["hypothalamus-pituitary.svg", "f170-medulla-control.svg"]],
       ["f170/1.2.2/2", "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets.", ["connective-tissue-comparison.svg", "blood-components.svg"]],
       ["f170/2.1.3/1", "Atherosclerotic plaques narrow arteries and may restrict blood supply. COPD can reduce effective ventilation and gas exchange.", ["artery-plaque-comparison.svg", "airway-narrowing.svg"]],
@@ -809,7 +812,7 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f170/1.1.1");
     const cellEvidence = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section =>
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src"))));
-    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"]]);
+    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/assets/micrographs/hb-wbc-neutrophil.webp", "/assets/micrographs/hb-wbc-monocyte.webp", "/assets/micrographs/hb-wbc-lymphocyte.webp"], [], ["/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"], [], []]);
 
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [
@@ -1115,7 +1118,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.5.meiosis");
-    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologues"});
+    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologous chromosomes"});
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-first-division.svg"]').count(), 1);
     assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-orientation.svg"]').count(), 1);
     assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f170-meiosis-orientation.svg"]').count(), 0);
@@ -1266,6 +1269,7 @@ export async function checkHumanCatchup(browser, base) {
     // deliberately scrolled before the review alignment can run.
     for (const mode of ["focus", "scroll"]) {
       const guardPage = await browser.newPage({viewport: {width: 320, height: 800}});
+      await guardPage.emulateMedia({reducedMotion: "reduce"});
       await guardPage.addInitScript(() => {
         const held = new Promise(resolve => { window.__releaseReviewFonts = resolve; });
         Object.defineProperty(document.fonts, "ready", {get: () => held, configurable: true});

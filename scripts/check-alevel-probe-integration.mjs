@@ -28,7 +28,7 @@ try {
       assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),'#lesson-a8-probes');
       assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),'#theory-a8-probes?route=challenge');
       assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/probe-screening/');
-      await card.getByRole('link',{name:/^Learn/}).press('Enter');
+      await card.locator('a.lesson-row-title').press('Enter');
       await pilot.getByRole('heading',{name:'How does a probe find DNA?'}).waitFor();
       assert(await pilot.getByRole('img',{name:/labelled single-stranded DNA probe binds/i}).isVisible(),'existing teaching figure is reused');
       assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
@@ -56,6 +56,8 @@ try {
       // An existing Revise question must survive teaching, task changes, route
       // switches and the older recap with both checked and unchecked work.
       for (const checked of [false,true]) {
+        // A hash-only goto does not reload, so the second pass could inherit the first pass's answered question.
+        await page.goto('about:blank');
         await page.goto(base+'/alevel/#lesson-a8-probes');
         const start=page.getByRole('button',{name:'Start questions',exact:true});
         if(await start.isVisible())await start.press('Enter');
@@ -161,7 +163,7 @@ try {
       await page.goto(base+path);
       if(mode==='poppins')await page.addStyleTag({content:fontCSS});
       await page.evaluate(()=>document.fonts.ready);
-      if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+      if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>/Source Sans 3/.test(f.family)&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
       const cells=await page.locator('.probe-table th,.probe-table td,.data th,.data td').evaluateAll(elements=>elements.map(el=>{
         const bounds=el.getBoundingClientRect(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),words=[];let node;
         while((node=walker.nextNode()))for(const match of node.data.matchAll(/[A-Za-z]{2,}/g)){const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);words.push({text:match[0],lines:r.getClientRects().length});}

@@ -10,6 +10,16 @@ lesson-animation .lesson-animation {
   margin: 0;
 }
 
+/* The lock-and-key clip is tall and narrow, so it is kept to a modest width. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation {
+  max-width: 19rem;
+}
+
+/* The author's own portrait clips are kept to a phone-sized width. */
+lesson-animation[data-portrait] .lesson-animation {
+  max-width: 22rem;
+}
+
 /* The whole picture is the play and pause control. It keeps the video's own
    proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {
@@ -63,6 +73,12 @@ lesson-animation .lesson-animation-badge {
   pointer-events: none;
 }
 
+/* Keep the active site and the approaching substrate visible on the still. */
+lesson-animation[resource="enzyme-lock-and-key"] .lesson-animation-badge {
+  inset: auto .75rem .75rem auto;
+  transform: none;
+}
+
 lesson-animation .lesson-animation-badge::before {
   content: "";
   position: absolute;
@@ -88,6 +104,53 @@ lesson-animation figcaption {
 
 @media print {
   lesson-animation .lesson-animation-badge {
+    display: none;
+  }
+}
+
+/* Leave the gas labels and both diffusion arrows visible before playback. */
+lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge {
+  inset: .5rem .5rem auto auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: none;
+}
+
+lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge::before {
+  border-width: .55rem 0 .55rem .85rem;
+}
+
+lesson-animation .lesson-animation-stage {
+  position: relative;
+}
+
+/* Speaker button on the corner of the picture, as on an ordinary video player. */
+lesson-animation .lesson-animation-sound {
+  position: absolute;
+  inset-block-end: .625rem;
+  inset-inline-end: .625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(16, 38, 32, .84);
+  border: 2px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+lesson-animation .lesson-animation-sound:focus-visible {
+  outline: 3px solid var(--narajos-focus-ring, #1a5fb4);
+  outline-offset: 3px;
+}
+
+@media print {
+  lesson-animation .lesson-animation-sound {
     display: none;
   }
 }

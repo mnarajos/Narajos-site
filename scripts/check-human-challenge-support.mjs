@@ -208,5 +208,44 @@ try {
    }
   } finally {await casePage.close();}
  }
+ // Graded support on a written question: Hint, then Another hint, then Sentence starters; the frame never appears before the hints.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  try{
+   await page.addInitScript(()=>{
+    localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a2',route:'challenge/f170/a2',queue:['phys-ecg-explanation'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()}));
+   });
+   await page.goto(base+'/human-biology/#challenge/f170/a2');
+   await page.getByRole('button',{name:'Hint',exact:true}).click();
+   assert.equal(await page.locator('[data-hint-content] p').count(),1,'first Hint shows one hint');
+   assert.equal(await page.locator('.k-frame').count(),0,'no sentence starters on the first Hint');
+   await page.getByRole('button',{name:'Another hint',exact:true}).click();
+   await page.getByRole('button',{name:'Another hint',exact:true}).click();
+   assert.equal(await page.locator('[data-hint-content] p:not(.k-frame-title)').count(),3,'three graded hints');
+   assert.equal(await page.locator('.k-frame').count(),0,'sentence starters wait until the hints are used');
+   await page.getByRole('button',{name:'Sentence starters',exact:true}).click();
+   assert((await page.locator('.k-frame li').count())>=2,'sentence starters listed');
+   assert.equal(await page.locator('[data-k-action="hint"]').count(),0,'no more hint buttons once everything is shown');
+  } finally {await page.close();}
+ }
+ // Long Learn pages: contents list, rules between topics and a way back, without leaving the lesson route.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  try{
+   await page.goto(base+'/human-biology/#catchup/f172/a1');
+   await page.waitForSelector('.hb-contents');
+   const links=page.locator('.hb-contents a');
+   assert((await links.count())>=6,'contents lists the reading sections');
+   assert.equal(await page.locator('hr.hb-seq-rule').count(),(await links.count())-1,'one rule between topics');
+   assert.equal(await page.locator('[data-hb-back-to-contents]').count(),(await links.count())-1,'one way back per topic');
+   await links.nth(4).click();
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','contents links keep the lesson route');
+   await page.locator('[data-hb-back-to-contents]').nth(3).click();
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','back link keeps the lesson route');
+   await page.goto(base+'/human-biology/#catchup/f170/1.1.3');
+   await page.waitForSelector('main h1');
+   assert.equal(await page.locator('.hb-contents').count(),0,'short lessons get no contents list');
+  } finally {await page.close();}
+ }
  console.log('Human challenge support passed: direct route, immediate Hint, timed Help, retry, honest Help continuation, keyboard, checked praise, Reteach and phone layouts.');
 } finally {await browser.close();server.close();}

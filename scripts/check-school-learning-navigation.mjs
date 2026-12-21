@@ -28,17 +28,17 @@ try {
   await page.locator('main a[href="/gcse/"]').tap();
   await page.getByRole("navigation", {name: "GCSE Science subjects"}).getByRole("link", {name: "Biology"}).tap();
   await page.locator('a[href="#topic-b2"]').first().press("Enter");
-  await selected("Learn");
-  await page.locator("details.gcse-teaching > summary").click();
-  await page.locator(".gcse-teaching-links").getByRole("link", {name: "Measuring amylase activity at different pH values"}).tap();
+  // Lesson hub: a GCSE topic page has lesson boxes and no Learn / Revise / Challenge tabs.
+  await page.locator("main li.hub-row").first().waitFor();
+  assert.equal(await routes.count(), 0);
+  await page.locator("main li.hub-row").getByRole("link", {name: "Amylase pH practical and data", exact: true}).first().tap();
   await page.locator(".resource-breadcrumb").getByRole("link", {name: "Organisation", exact: true}).press("Enter");
-  await routes.getByRole("link", {name: /Challenge/}).tap();
+  await page.goto(base + "/gcse/#topic-b2?route=challenge");
   await selected(/Challenge/);
   await page.getByRole("heading", {name: "Site in development", exact: true}).waitFor();
   assert.match(await page.getByRole("main").innerText(), /Organisation · Challenge/);
   await page.getByRole("link", {name: "Back to Revise"}).press("Enter");
-  await selected("Revise");
-  await page.getByRole("heading", {name: "Choose a question set"}).waitFor();
+  await page.locator("main li.hub-row a.hub-row-revise").first().waitFor();
   await fitsPhone();
 
   // The Learn directory draws all topic teaching from the existing lesson data.
@@ -46,7 +46,7 @@ try {
     for (let i = 1; i <= count; i++) {
       const fragment = "#topic-" + subject + i + "?route=learn";
       await page.goto(base + "/gcse/" + fragment);
-      await routes.locator('a[aria-current="page"][href="' + fragment + '"]').waitFor();
+      await page.locator("main li.hub-row").first().waitFor();
       await page.locator(".gcse-teaching-links a").first().waitFor({state: "attached"});
     }
   }
@@ -64,9 +64,16 @@ try {
     await selected(isLearn ? "Learn" : "Revise");
     const contentLink = page.getByRole("link", {name: isLearn ? "Open lesson" : "Open questions", exact: true});
     if (isLearn) {
+      const courseLesson = (await contentLink.getAttribute("href")).startsWith("#subtopic-");
       await contentLink.click();
-      await page.getByRole("link", {name: "Back to the practical", exact: true}).waitFor();
-      assert(await page.locator(".ks3-lesson").count(), page.url());
+      if (courseLesson) {
+        // The practical opens the course Learn page for its subtopic (for example Microscopy), which has its own heading and Learn tab.
+        await page.getByRole("link", {name: "Learn", exact: true}).first().waitFor();
+        assert.match(page.url(), /#subtopic-/);
+      } else {
+        await page.getByRole("link", {name: "Back to the practical", exact: true}).waitFor();
+        assert(await page.locator(".ks3-lesson").count(), page.url());
+      }
     } else {
       assert.match(await contentLink.getAttribute("href"), /^#lesson-/);
     }

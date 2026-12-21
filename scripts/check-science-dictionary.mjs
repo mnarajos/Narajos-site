@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
 assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
-assert.equal(data.entries.length, 1094);
+assert.equal(data.entries.length, 1121);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
@@ -40,7 +40,7 @@ try {
     assert.deepEqual(results.violations.map(v => v.id), []);
     await page.close();
   }
-  // Two tabs and Word help must update the same collection without replacing
+  // Two tabs and Glossary must update the same collection without replacing
   // a newer snapshot or losing review history from another tab.
   {
     const context = await browser.newContext();

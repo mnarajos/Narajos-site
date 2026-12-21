@@ -13,8 +13,9 @@ const twoPart=site.base+'/alevel/#lesson-a5-chemios?task=proton-leak';
 async function open(width,url){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.clock.install();
- await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';const state=JSON.parse(localStorage.getItem(key)||'{}');state.quick=false;localStorage.setItem(key,JSON.stringify(state));});
+ // Keep the test clock paused between explicit advances, including while Playwright reads the controls.
+ await page.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+ await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
  await page.goto(url);await page.locator('#qf legend').waitFor();
  return {page,errors};
 }
@@ -34,7 +35,9 @@ async function hintAfterTenSeconds(page){
  assert(await page.locator('#idk').isHidden(),'Show answer is not offered at the start');
  await noVisibleTimer(page);
  await page.clock.fastForward(9000);assert(await hint.isDisabled(),'Hint still waits at 9 seconds');await noVisibleTimer(page);
- await page.clock.fastForward(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
+ // The control refreshes every 150 ms. Run those ticks across the deadline
+ // instead of jumping over them with fastForward.
+ await page.clock.runFor(1500);assert(await hint.isEnabled(),'Hint is available after 10 seconds');
 }
 
 try{
@@ -47,7 +50,7 @@ try{
    await page.locator('#hint').press('Enter');
    assert(await page.locator('#hintbox').isVisible());assert.equal((await page.locator('#hint').innerText().catch(()=>'Hint')).trim(),'Hint','Hint keeps its name');
    await page.clock.fastForward(11000);
-   assert(await page.locator('#idk').isHidden(),'Show answer on a multiple-choice question also needs one checked attempt');
+   assert(await page.locator('#idk').isHidden(),'Show answer on a multiple-choice question also needs two wrong attempts');
    const wrong=await choose(page,'Cell membrane');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    const feedback=await page.locator('#fb').innerText();
@@ -58,7 +61,7 @@ try{
    assert(await page.locator('#qf .q-support a.q-reteach').isVisible(),'Reteach is offered after a wrong answer');
    assert.equal(await page.locator('#fb a').count(),0,'Reteach is not duplicated in the feedback');
    await page.clock.fastForward(50);
-   assert(await page.locator('#idk').isVisible(),'Show answer follows Hint, the wait and a checked attempt');
+   assert(await page.locator('#idk').isHidden(),'One wrong attempt is not enough for Show answer');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'controls fit the page');
    const support=await page.locator('#qf .q-support .btn:visible').evaluateAll(bs=>bs.map(b=>b.getBoundingClientRect().toJSON()));
    assert(support.every(b=>Math.abs(b.y-support[0].y)<2&&b.height>=44),'Hint, Reteach and Show answer share one row of touch-sized buttons');
@@ -71,6 +74,7 @@ try{
    await choose(page,'Cell wall').catch(async()=>{await wrong.focus();});
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    assert.match(await page.locator('#fb').innerText(),/^Not quite\./);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+   await page.clock.fastForward(50);assert(await page.locator('#idk').isVisible(),'Show answer follows two wrong attempts, Hint and the wait');
    await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
    const right=await choose(page,'Nucleus');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
@@ -87,8 +91,10 @@ try{
    const {page,errors}=await open(width,mcq);
    await choose(page,'Cell membrane');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    await page.clock.fastForward(30000);
-   assert(await page.locator('#idk').isHidden(),'an attempt alone does not offer Show answer');
+   assert(await page.locator('#idk').isHidden(),'two wrong attempts alone do not offer Show answer');
    await page.locator('#hint').press('Enter');
    assert(await page.locator('#fb').isHidden()&&await page.locator('#hintbox').isVisible(),'Hint returns to the question with the hint open');
    await page.clock.fastForward(9000);assert(await page.locator('#idk').isHidden(),'Show answer still waits 9 seconds after Hint');

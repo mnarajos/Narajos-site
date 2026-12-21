@@ -9,6 +9,133 @@
 
   // width and height match the video, so the page does not jump as it loads.
   const animations = {
+    // Clips filmed by the author (files in the own-photos video bank). They carry the credit "Author's own video".
+    "own-seedlings-turning-timelapse": {
+      own: true, file: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse.mp4", poster: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse-poster.webp",
+      width: 720, height: 1280,
+      title: "Seedlings turning in a time-lapse",
+      caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
+      description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
+    },
+    "own-thermal-imaging-camera": {
+      own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
+      width: 720, height: 1280,
+      title: "A thermal imaging camera at work",
+      caption: "A thermal imaging camera shows surface temperature in colour. The face and hands are warmer than the cooler surroundings, because a mammal keeps its core temperature above that of the air.",
+      description: "A screen showing a thermal image of two people. Their faces and hands show as red, orange and yellow, and the background is blue. They wave, and the warm colours move with them."
+    },
+    "own-locust-on-glass-underside": {
+      own: true, file: "/assets/own-photos/video-bank/own-locust-on-glass-underside.mp4", poster: "/assets/own-photos/video-bank/own-locust-on-glass-underside-poster.webp",
+      width: 720, height: 1280,
+      title: "A locust on glass, seen from below",
+      caption: "A locust seen from below as it clings to glass. Its abdomen can be seen moving, which helps to move air through its tracheae.",
+      description: "A yellow-green locust clings upright to a pane of glass, filmed from the underside. Its legs shift and its body moves slightly as it breathes."
+    },
+    "own-fallow-deer-rut-new-forest": {
+      own: true, file: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest.mp4", poster: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest-poster.webp",
+      width: 960, height: 540,
+      title: "Fallow deer in the autumn rut",
+      caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
+      description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
+    },
+    "own-drone-hovering-and-descending": {
+      own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
+      width: 720, height: 1280,
+      title: "A drone hovering and descending",
+      caption: "A drone hovers above a person, then comes down towards their raised hands. While it hovers, its weight and the upward force from its propellers are equal. To start descending, the upward force has to become smaller for a while.",
+      description: "A small drone hovers in an evening sky above a field. A person seen from behind stands below with both arms raised. The drone stays at one height and then comes down towards the raised hands."
+    },
+    "own-bumblebee-on-blossom": {
+      own: true, file: "/assets/own-photos/video-bank/own-bumblebee-on-blossom.mp4", poster: "/assets/own-photos/video-bank/own-bumblebee-on-blossom-poster.webp",
+      width: 720, height: 1280,
+      title: "A bumblebee on blossom",
+      caption: "A bumblebee moves over clusters of white blossom. Insects that visit flowers can carry pollen from one flower to another, which is pollination.",
+      description: "A large dark bumblebee crawls and hovers around clusters of small white flowers on a branch against a cloudy sky."
+    },
+    "own-combustion-wood-stove": {
+      own: true, file: "/assets/own-photos/video-bank/own-combustion-wood-stove.mp4", poster: "/assets/own-photos/video-bank/own-combustion-wood-stove-poster.webp",
+      width: 720, height: 1280,
+      title: "Logs burning in a stove",
+      caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
+      description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
+    },
+    "own-cartesian-diver-bottle": {
+      own: true, file: "/assets/own-photos/video-bank/own-cartesian-diver-bottle.mp4", poster: "/assets/own-photos/video-bank/own-cartesian-diver-bottle-poster.webp",
+      width: 720, height: 1280,
+      title: "A sauce sachet that sinks when a bottle is squeezed",
+      caption: "A hand squeezes a bottle of water. The sauce sachet with a bubble of air in it sinks, then rises again when the hand lets go.",
+      description: "A full plastic bottle of water with a small sauce sachet floating near the top. When a hand squeezes the bottle the sachet sinks to the bottom. When the hand lets go the sachet rises again."
+    },
+    "own-marmore-falls-rainbow-valley": {
+      own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
+      width: 960, height: 540,
+      title: "A rainbow in the spray of a waterfall",
+      caption: "A rainbow in the spray at the foot of a waterfall. Sunlight is refracted and reflected inside tiny water droplets, and the colours spread out.",
+      description: "A wide view of a tall waterfall falling down a wooded hillside above a valley. In the mist beside the waterfall a faint arc shows the colours of a rainbow, from red on the outside to violet on the inside."
+    },
+    "own-slinky-drop": {
+      own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
+      width: 720, height: 1280,
+      title: "A Slinky let go from a balcony",
+      caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
+      description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
+    "own-snowy-road-at-dusk": {
+      own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
+      width: 720, height: 1280,
+      title: "Snow falling on a road at dusk",
+      caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
+      description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
+    },
+    "own-paper-recycling-bin": {
+      own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
+      width: 720, height: 1280,
+      title: "A paper recycling bin",
+      caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
+      description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
+    },
+    "own-zip-wire-ride": {
+      own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
+      width: 720, height: 1280,
+      title: "A person riding a zip wire",
+      caption: "A person sets off from a high platform on a zip wire. They speed up as they lose height, then slow down near the end of the wire.",
+      description: "In a forest, a person in a harness leaves a tree platform and slides down a steel cable. They move faster as they go down and are close to the ground, slowing, as they reach the end of the cable."
+    },
+    "own-rope-lift-and-swing-by-net": {
+      own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
+      width: 720, height: 1280,
+      title: "A person lifted on a rope beside a rope net",
+      caption: "A person on a rope is lifted towards a rope net, then comes back down. While they rise, their gravitational potential store increases.",
+      description: "In a forest, a person hangs from a rope beside a large rope net with a yellow flag. They are lifted up to the height of the net, hang there for a moment, and then come back down towards the ground, moving up and down more than once."
+    },
+    "own-fireworks-display": {
+      own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
+      width: 720, height: 1280,
+      title: "Fireworks going off close by",
+      caption: "Fireworks give out light and sound. The video starts silent; press the speaker button to hear the bangs.",
+      description: "Fireworks burst in the dark above a garden table, with bright sparks, red and white flashes and smoke. The bangs can be heard if the sound is turned on."
+    },
+    "own-uv-torch-fluorescence-in-tub": {
+      own: true, file: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub.mp4", poster: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub-poster.webp",
+      width: 720, height: 1280,
+      title: "A small animal glowing under an ultraviolet torch",
+      caption: "A UV torch is shone into a clear tub. A small animal that looks like a scorpion glows blue-green, although the torch light itself is invisible. Some materials absorb ultraviolet and give out visible light. This is fluorescence.",
+      description: "A child's hand holds a black torch above a clear plastic tub held by an adult. The tub is lit purple. A small pale animal and some objects in it glow blue-green while the torch is shone on them."
+    },
+    "own-crowd-shadows-stage-lights": {
+      own: true, file: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights.mp4", poster: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights-poster.webp",
+      width: 960, height: 540,
+      title: "Shadows of a crowd from several lights",
+      caption: "Many people stand in front of bright lights. Each person blocks the light, so each makes a dark shadow behind them. Light travels in straight lines, so the shadows are the same shape as the people.",
+      description: "A dim, misty hall seen from above and behind. A large crowd stands on a floor lit by bright lamps. Long dark shadows of the people stretch across the floor in several directions, overlapping each other."
+    },
+    "own-fish-tank-surface-reflection": {
+      own: true, file: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection.mp4", poster: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection-poster.webp",
+      width: 720, height: 1280,
+      title: "The underside of the water surface in a fish tank",
+      caption: "Seen from the side through the glass, the underside of the water surface in a fish tank acts like a mirror and shows an upside-down reflection of the room. Light travelling in water reflects back from the surface at a shallow angle. This is total internal reflection.",
+      description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
+    },
     "diffusion-gas": {
       width: 800, height: 450,
       title: "Diffusion of a gas",
@@ -57,6 +184,24 @@
       caption: "A metal has delocalised electrons that move randomly between positive ions. With a potential difference, more electrons move towards the positive end. This flow of charge is an electric current.",
       description: "A close-up of a metal wire showing positive metal ions in a regular pattern with delocalised electrons moving randomly between them. First there is no potential difference, so there is no net flow. Then a potential difference is applied, and more electrons move towards the positive end, which is a net flow of charge. Then the potential difference is reversed and the net flow reverses."
     },
+    "ionic-solid": {
+      width: 800, height: 450,
+      title: "Solid salt between two electrodes",
+      caption: "The ions in a solid are held in a regular lattice. They vibrate about fixed positions and cannot move through the solid, so there is no flow of charge.",
+      description: "A solid ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions alternate in a regular lattice. Every ion vibrates a little about its own position and none moves across the crystal. A label says there is no current."
+    },
+    "ionic-molten": {
+      width: 800, height: 450,
+      title: "Molten salt between two electrodes",
+      caption: "In the liquid the ions are free to move. Positive ions move towards the negative electrode and negative ions towards the positive electrode. The moving ions carry the charge.",
+      description: "A molten ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions are spread through the liquid and jostle as they move. Overall, the positive ions move left towards the negative electrode and the negative ions move right towards the positive electrode. A label says this net flow of ions is a current."
+    },
+    "ice-melting": {
+      width: 800, height: 450,
+      title: "Ice melting",
+      caption: "In ice, molecules vibrate in fixed positions and attractions hold each one to its neighbours. On melting, some attractions are overcome and molecules move past one another. The bonds inside each molecule stay.",
+      description: "Ten water molecules, each an oxygen atom joined by two bonds to two hydrogen atoms. In ice they sit in a regular pattern of hexagons, joined to their neighbours by dashed lines that show attractions between molecules, and they vibrate in place. Energy is transferred in, the molecules vibrate more, and then the pattern breaks up. In the liquid the molecules move past one another and only a few dashed lines remain. Each molecule is still H2O. Cooling reverses the change and the molecules settle back into the pattern."
+    },
     "circuit-single": {
       width: 800, height: 450,
       title: "A simple circuit with a switch",
@@ -80,6 +225,13 @@
       title: "How a substrate binds to an enzyme",
       caption: "Lock and key: the active site already has the shape of the substrate. Induced fit: the active site changes shape slightly as the substrate binds. In both models the substrate becomes products, the products leave, and the enzyme can act again.",
       description: "Two blue enzyme molecules side by side. The left one is labelled Lock and key and the right one Induced fit. An orange substrate molecule approaches the active site of each. In the lock and key enzyme the active site has the same shape as the substrate. In the induced fit enzyme the active site is a different, rounder shape that changes as the substrate binds. The substrate sits in the active site and is converted into two green product molecules. The products move away from each enzyme, and each active site is empty and ready for another substrate."
+    },
+    // GCSE and Year 9 to 11 catch-up: lock and key only (induced fit is A-level).
+    "enzyme-lock-and-key": {
+      width: 464, height: 540,
+      title: "How a substrate fits an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. The substrate fits into the active site and becomes products. The products leave, and the enzyme can act again.",
+      description: "A blue enzyme molecule labelled Lock and key. An orange substrate molecule approaches the active site. The active site has the same shape as the substrate. The substrate sits in the active site and is converted into two green product molecules. The products move away from the enzyme, and the active site is empty and ready for another substrate."
     },
     "greenhouse-steps": {
       width: 800, height: 500,
@@ -139,9 +291,10 @@
       if (this.firstElementChild) return;
       const name = this.getAttribute("resource");
       const info = animations[name];
+      if (info && info.own && info.height > info.width) this.setAttribute("data-portrait", "");
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
-      const file = base + name + ".mp4";
+      const file = info.file || base + name + ".mp4";
 
       const figure = make("figure", "lesson-animation");
 
@@ -160,7 +313,7 @@
       video.preload = "none";
       video.width = info.width;
       video.height = info.height;
-      video.poster = base + name + "-poster.png";
+      video.poster = info.poster || base + name + "-poster.png";
       video.setAttribute("aria-hidden", "true");
       video.disablePictureInPicture = true;
       video.disableRemotePlayback = true;
@@ -174,7 +327,37 @@
       description.id = id + "-description";
       description.hidden = true;
       const caption = make("figcaption", "", info.caption);
-      figure.append(picture, description, caption);
+      if (info.own) {
+        const credit = make("small", "own-work-credit-line");
+        const link = make("a", "own-work-credit", "Author\u2019s own video");
+        link.href = "/terms/";
+        credit.append(" ", link);
+        caption.append(credit);
+      }
+      // A clip with info.sound has an audio track. It starts muted. A speaker button sits on the
+      // corner of the picture, as on an ordinary video player, and switches the sound on or off.
+      if (info.sound) {
+        const stage = make("div", "lesson-animation-stage");
+        const sound = make("button", "lesson-animation-sound");
+        sound.type = "button";
+        const speaker = (on) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>' +
+          (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+        const showSound = () => {
+          sound.innerHTML = speaker(!video.muted);
+          sound.setAttribute("aria-label", video.muted ? "Sound on" : "Sound off");
+          sound.setAttribute("aria-pressed", String(!video.muted));
+        };
+        sound.addEventListener("click", () => {
+          video.muted = !video.muted;
+          showSound();
+        });
+        showSound();
+        stage.append(picture, sound);
+        figure.append(stage, description, caption);
+      } else {
+        figure.append(picture, description, caption);
+      }
       this.append(figure);
 
       let failed = false;

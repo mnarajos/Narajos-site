@@ -162,7 +162,11 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
-<link rel="stylesheet" href="/assets/home-link.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body class="booting sim-fullscreen" data-level="1">
 <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
@@ -307,7 +311,7 @@
     </details>
   </aside>
 </main>
-<footer class="sim-footer"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p></footer>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script src="/assets/graph-series.js"></script>
 <script>
@@ -346,7 +350,7 @@ let W=800,H=500,DPR=1,VS=1,VOX=0,VOY=0;
 function sizeCanvas(){
   const r=chamber.parentElement.getBoundingClientRect();
   DPR=Math.min(window.devicePixelRatio||1,2);
-  W=Math.max(320,r.width); H=Math.max(220,r.height);
+  W=Math.max(200,r.width); H=Math.max(220,r.height);
   chamber.width=W*DPR; chamber.height=H*DPR;
   chamber.style.width=W+"px"; chamber.style.height=H+"px";
   ctx.setTransform(DPR,0,0,DPR,0,0);

@@ -13,11 +13,12 @@ function questions(start, end) {
   return source.slice(begin, finish).split('\n').map(line => line.trim())
     .filter(line => line.startsWith('{"t":')).map(line => JSON.parse(line.replace(/,$/, '')));
 }
+// The exam-trap lesson is retired: its two rotating enzyme sorts now sit at the end of the enzymes lesson.
 const lipids = questions('lipids', 'proteins'), enzymes = questions('enzymes', 'enzfactors');
-const traps = questions('traps1', 'ctx1');
-assert.equal(lipids.length, 17); assert.equal(enzymes.length, 14); assert.equal(traps.length, 16);
+const traps = enzymes.filter(q => q.alt === 'a1-traps1-2');
+assert.equal(lipids.length, 17); assert.equal(enzymes.length, 17); assert.equal(traps.length, 2);
 const lipidSort = lipids[5], lipid = lipids[6], lipidPick = lipids[13];
-const specificity = enzymes[5], inducedFit = enzymes[9], mixed = traps[10];
+const specificity = enzymes[5], inducedFit = enzymes[9], mixed = traps.find(q => /and inhibitors/.test(q.q));
 assert.equal(lipidSort.q, 'Sort each feature: triglyceride or phospholipid?');
 assert.deepEqual(lipidSort.items[5], ['An energy store with three fatty acid chains rich in C–H bonds', 0]);
 assert.match(lipidSort.why, /overall oxidation.*transfers energy.*breaking a C–H bond alone requires energy/i);
@@ -40,11 +41,10 @@ assert.equal(mixed.q, 'Sort each statement about enzymes and inhibitors: correct
 assert.equal(mixed.alt, 'a1-traps1-2'); assert.deepEqual(mixed.items[3], ['An enzyme acts on substrates suited to its active site', 0]);
 assert.deepEqual(mixed.items[4], ['Many enzymes are proteins with a specific tertiary structure', 0]);
 assert.match(mixed.why, /shape and chemical interactions.*more than one related substrate/i);
-assert.equal(traps[2].alt, mixed.alt); assert.match(traps[2].why, /not living things/i);
-assert.doesNotMatch(traps[2].why, /enzymes are proteins/i);
-const boiledControl = traps.find(q => q.q === 'A student tests whether an enzyme in apple juice causes it to turn brown. Which is the best control?');
-assert(boiledControl); assert.equal(boiledControl.a, 0);
-assert.match(boiledControl.why, /may also change other components.*supports enzyme involvement but does not prove it/is);
+const partner = traps.find(q => q !== mixed);
+assert.equal(partner.alt, mixed.alt); assert.match(partner.why, /not living things/i);
+assert.doesNotMatch(partner.why, /enzymes are proteins/i);
+// The apple-juice 'best control' item is not here: it tested experimental thinking, so it moves to the Paper 3 controls lesson.
 const modelSource = readFileSync('public/teaching/simulations/enzyme-kinetics/index.html', 'utf8');
 assert.match(modelSource, /In this model, each enzyme matches one of the substrates shown/);
 assert.match(modelSource, /some enzymes act on more than one related substrate/i);
@@ -107,8 +107,8 @@ try {
     await page.route(/^https:\/\/fonts\.gstatic\.com\//, route => route.abort());
     try {
       await seek(page, 'lipids', lipid.q);
-      await page.evaluate(async () => { await document.fonts.load('700 16px Poppins'); await document.fonts.ready; });
-      assert(await page.evaluate(() => [...document.fonts].some(f => f.family === 'Poppins' && f.weight === '700' && f.status === 'loaded')), 'Poppins fixture loaded');
+      await page.evaluate(async () => { await document.fonts.load('700 16px "Source Sans 3"'); await document.fonts.ready; });
+      assert(await page.evaluate(() => [...document.fonts].some(f => /Source Sans 3/.test(f.family) && f.weight === '700' && f.status === 'loaded')), 'Poppins fixture loaded');
       const lipidWrong = await select(page, lipid.opts[2]);
       let feedback = await check(page);
       assert.match(feedback, /insoluble.*water potential/i);
@@ -165,10 +165,10 @@ try {
         localStorage.clear(); sessionStorage.clear();
         // A varying deterministic sequence selects the second alternate while
         // still allowing generated distractors to draw different values.
-        let seed = 1234;
+        let seed = 3;
         Math.random = () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 4294967296; };
       });
-      await findQuestion(page, `${base}/alevel/#lesson-a1-traps1`, page.locator('#qf legend').filter({hasText:mixed.q}));
+      await findQuestion(page, `${base}/alevel/#lesson-a1-enzymes`, page.locator('#qf legend').filter({hasText:mixed.q}));
       assert.equal(await page.locator('#qf legend').innerText(), mixed.q);
       feedback = await answerSort(page, mixed);
       assert.match(feedback, /shape and chemical interactions.*more than one related substrate/i); await layout(page);

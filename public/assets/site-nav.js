@@ -3,25 +3,6 @@
  */
 (function(){
  "use strict";
- var footer=document.querySelector("footer.footer .footer-inner");
- if(footer){
-  var footerLinks=footer.querySelector(".footer-links, .school-footer-links");
-  if(!footerLinks){
-   footerLinks=document.createElement("nav");
-   footerLinks.className="footer-links";
-   footerLinks.setAttribute("aria-label","Footer navigation");
-   var privacy=footer.querySelector('a[href="/privacy/"]');
-   if(privacy)footerLinks.append(privacy);
-   footer.append(footerLinks);
-  }
-  [["/terms/","Terms of Use"],["/about/","About"],["/about/#feedback","Feedback & Suggestions"]].forEach(function(item){
-   if(footer.querySelector('a[href="'+item[0]+'"]'))return;
-   var link=document.createElement("a");
-   link.href=item[0];
-   link.textContent=item[1];
-   footerLinks.append(link);
-  });
- }
  var header=document.querySelector(".topbar .topbar-inner");
  if(!header)return;
  var nav=document.createElement("nav");
@@ -45,7 +26,7 @@
    </div>
   </details>
   <details class="teacher-menu"><summary>Teaching Tools</summary>
-   <div class="site-dropdown"><a href="/teacher/">Focused Questions</a><a href="/teaching/focused-writing/">Focused Writing</a></div></details>`;
+   <div class="site-dropdown"><a href="/teacher/">Retrieval questions</a><a href="/teaching/focused-writing/">Science writing practice</a></div></details>`;
  header.append(nav);
  if(location.pathname.indexOf("/ks3/")===0&&!header.querySelector(".header-dictionary")){
   var dict=document.createElement("a");
@@ -53,7 +34,7 @@
   dict.href="/dictionary/?course=ks3";
   dict.setAttribute("aria-label","Science Dictionary");
   dict.title="Science Dictionary";
-  dict.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg>';
+  dict.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/></svg>';
   header.append(dict);
  }
 

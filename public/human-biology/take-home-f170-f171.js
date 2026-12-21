@@ -45,7 +45,7 @@
     "A flat count can hide cells dividing and dying at the same rate."
   ],
   "f170/1.1.2": [
-    "Magnification = image size ÷ actual size.",
+    "Magnification = ⟦image size|actual size⟧.",
     "Resolution is the ability to tell two nearby points apart; enlarging a blurred image does not improve it.",
     "Thin sections and stains help you see structures, but a preparation that kills cells cannot show movement."
   ],
@@ -336,4 +336,8 @@
   ]
 };
   Object.keys(TH).forEach(key => { if (L[key]) L[key].takeHome = TH[key]; });
+  // These F170 lessons follow the lesson standard: Take home messages come after the final practice, not above the opening check.
+  for (const id of ["f170/1.1.1", "f170/1.1.3"]) {
+    if (L[id]) L[id].takeHomeAtEnd = true;
+  }
 })();

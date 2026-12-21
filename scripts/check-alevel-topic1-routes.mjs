@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 // These are the reviewed Topic 1 mappings, not all available question sets.
-const ids = ['monopoly','sugars','polysac','tests','lipids','proteins','enzymes','enzfactors','enzfactors2','nucleic','replication','atp','water','ctx1'];
+const ids = ['monopoly','sugars','polysac','tests','lipids','proteins','enzymes','enzfactors','enzfactors2','nucleic','replication','atp','water'];
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
@@ -12,16 +12,17 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base+'/alevel/#topic-a1');
-  const renderedIds = await page.locator('.concept-links a[href^="#catchup-a1-"]').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn')).map(a => a.getAttribute('href').slice('#catchup-a1-'.length)).sort());
+  const renderedIds = await page.locator('a.lesson-row-title[href^="#catchup-a1-"]').evaluateAll(links=>links.map(a=>a.getAttribute('href').slice('#catchup-a1-'.length)).filter(id=>!/^(traps|ctx)\d$/.test(id)).sort());
   assert.deepEqual(renderedIds,[...ids].sort(),'every rendered Learn mapping must be covered');
   for (const id of ids) {
     const learn = '#catchup-a1-'+id, revise = '#lesson-a1-'+id;
     const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    await card.waitFor();
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title = (await card.locator('h3 a').textContent()).trim();
-    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn link`);
-    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise link`);
+    assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn link`);
+    assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise link`);
     await page.goto(base+'/alevel/'+learn);
     await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
@@ -30,21 +31,21 @@ try {
     assert(await page.locator('#qf, #go').count(),`${id}: direct question entry`);
     await page.goto(base+'/alevel/#topic-a1');
   }
-  for (const [id,title] of [['pass1','Lactose intolerance'],['pass1b','Spider silk']]) {
-    const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a1-${id}"]`)});
-    assert.equal(await card.count(),1,`${id}: direct passage activity remains available`);
-    assert.equal(await card.locator(`.concept-links a[href="#catchup-a1-${id}"]`).count(),1,`${id}: existing reading guidance remains accessible`);
-    await page.goto(base+'/alevel/#catchup-a1-'+id);
-    assert.match(await page.locator('main').innerText(),/read the whole passage once/i,`${id}: reading guidance`);
-    assert.equal(await page.getByRole('link',{name:'Start questions'}).getAttribute('href'),`#lesson-a1-${id}`);
-    await page.goto(base+'/alevel/#lesson-a1-'+id);
-    assert.match(await page.locator('#psg summary').innerText(),new RegExp(title,'i'),`${id}: matching passage opens`);
-    await page.locator('#go').click();
-    assert(await page.locator('#qf').count(),`${id}: questions start`);
-    await page.goto(base+'/alevel/#topic-a1');
-  }
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a1-pass1"]').count(),0,'lactose has no duplicate Exam technique row');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a1-pass1"]').count(),1,'lactose is a named enzyme Challenge activity');
+  await page.goto(base+'/alevel/#lesson-a1-pass1');
+  assert.match(await page.locator('#psg summary').innerText(),/lactose intolerance/i,'old lactose URL opens maintained content');
+  await page.goto(base+'/alevel/#topic-a1');
+  assert.equal(await page.locator('.topic-exam-technique a[href="#lesson-a1-pass1b"]').count(),0,'spider silk is not listed twice');
+  assert.equal(await page.locator('a.lesson-icon[href="#lesson-a1-pass1b"]').count(),1,'spider silk is a named proteins Challenge activity');
+  await page.goto(base+'/alevel/#lesson-a1-pass1b');
+  assert.match(await page.locator('#psg summary').innerText(),/spider silk/i,'old passage URL opens its maintained content');
+  await page.goto(base+'/alevel/#lesson-a1-ctx1');
+  assert(await page.locator('#qf, #go').count(),'mixed context legacy URL still opens');
+  await page.goto(base+'/alevel/#topic-a1');
   // Older numbered teaching anchors still open the underlying teaching.
   await page.goto(base+'/alevel/#catchup-a1-monopoly-1');
+  await page.locator('main h1').filter({hasText:/monomers/i}).waitFor();
   assert.match(await page.locator('main h1').first().innerText(),/monomers/i);
   assert.deepEqual(errors,[],'mapped destinations should not throw');
   await page.close();
@@ -94,7 +95,7 @@ try {
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     assert.match(p.url(),/#catchup-a1-enzfactors2$/);
-    await p.getByRole('link',{name:/Explore the practical/}).first().press('Enter');
+    await p.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Required practical 1',exact:true}).press('Enter');
     await p.waitForURL('**/#practical-1');
     await p.goBack();
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
@@ -179,5 +180,57 @@ try {
   await independent.locator('#fb').getByText(/Starch is made of many glucose molecules/i).waitFor();
   assert.deepEqual(await independent.evaluate(() => window.testOutcomes),['independent'],'later teaching does not change the earlier result');
   await independent.close();
+  for (const width of [320,1280]) {
+    const p = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    const atp = base+'/alevel/#catchup-a1-atp';
+    const kidney = '/alevel/independent-practice/co-transport/#kidney';
+    await p.goto(atp);
+    await p.getByText(/sodium–potassium pump uses ATP directly/).waitFor();
+    await p.locator(`.lesson-more a[href="${kidney}"]`).press('Enter');
+    await p.waitForURL(base+kidney);
+    const practice = p.locator('#kidney');
+    const answer = practice.getByText(/hydrolyses ATP directly/);
+    assert.equal(await answer.isVisible(),false);
+    await practice.getByText('Check and improve · question 3, then continue to question 4',{exact:true}).press('Enter');
+    await practice.getByText('Check and improve · question 4',{exact:true}).press('Enter');
+    assert.match(await answer.innerText(),/pump hydrolyses ATP directly.*carrier.*does not/i);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await practice.getByRole('link',{name:'ATP Learn',exact:true}).press('Enter');
+    await p.waitForURL(atp);
+
+    await p.goto(base+'/alevel/#lesson-a1-water');
+    const choice = p.getByRole('radio',{name:/^Water\b/});
+    await choice.press('Space');
+    await p.locator('#act').press('Enter');
+    const feedback = await p.locator('#fb.good').innerText();
+    await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+    const task = p.locator('#water-thermal-pilot');
+    await task.getByRole('radio',{name:'Higher specific latent heat of vaporisation',exact:true}).press('Space');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/Neither liquid changes state/);
+    await task.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    await task.getByRole('radio',{name:'Higher specific heat capacity',exact:true}).press('Space');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    await task.getByRole('link',{name:'Continue: Compare cooling by evaporation',exact:true}).press('Enter');
+    await task.getByRole('table').waitFor();
+    assert(await task.getByRole('region',{name:'Cooling measurements'}).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await task.getByRole('textbox').fill('1.8');
+    await task.getByRole('button',{name:'Check answer'}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/2\.5 °C and 0\.7 °C/);
+    await task.getByRole('link',{name:'Continue: Test an explanation for cooling',exact:true}).press('Enter');
+    await task.locator('textarea').fill('Use matched dry pads as a comparison.');
+    await task.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+    assert.match(await task.locator('.osm-feedback').innerText(),/equivalent dry pads at both humidities/);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.waitForURL('**/#lesson-a1-water');
+    assert(await choice.isChecked());
+    assert.equal(await p.locator('#fb.good').innerText(),feedback);
+    await p.goto(base+'/alevel/#challenge-a1-water?route=challenge&task=water-claim');
+    await task.locator('textarea').waitFor();
+    await p.reload();
+    assert.equal(await task.locator('textarea').inputValue(),'Use matched dry pads as a comparison.');
+    await p.close();
+  }
   console.log(`Checked ${ids.length} Topic 1 Learn/Revise mappings and desktop/mobile keyboard Back journeys.`);
 } finally { await browser.close(); server.close(); }

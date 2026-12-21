@@ -1,0 +1,196 @@
+// Learn text for unfinished GCSE Chemistry lessons, C3 Quantitative chemistry and C4 Chemical changes. Text only: diagrams and questions are added later.
+export const gcseLearnTextC3 = {
+ "c3-measure": {
+  idea: "Every measurement has an uncertainty, and repeating a measurement helps you to judge how reliable it is.",
+  parts: [
+   ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why."],
+   ["Range and uncertainty", "The range is the largest value minus the smallest value. On this course, the uncertainty in the mean is taken as half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
+   ["Accuracy and precision", "A result is accurate if it is close to the true value. Results are precise if they are close to each other. A small range shows that the repeat results are precise. Results can be precise but still not accurate."],
+   ["Using the uncertainty", "The uncertainty shows how far the readings spread either side of the mean. A smaller uncertainty means the results are more precise. For example, 18.4 ± 0.1 cm³ is more precise than 18.4 ± 0.3 cm³. It does not show that either mean is accurate."]
+  ],
+  watch: "Do not average an anomalous result without checking it. Repeat it if you can, and say why you left it out.",
+  take: [
+   "Mean = ⟦total of readings|number of readings⟧, and range = largest − smallest.",
+   "On this course, the uncertainty in a mean is taken as half the range, and you write it as mean ± uncertainty.",
+   "Accurate means close to the true value. Precise means that repeat results are close to each other."
+  ]
+ },
+ "c3-moles": {
+  idea: "A mole is a fixed number of particles, and you can convert between mass and moles using the relative formula mass. This is Higher tier content.",
+  parts: [
+   ["What a mole is", "Chemical amounts are measured in moles. One mole of a substance contains 6.02 × 10²³ particles. This number is the Avogadro constant. The particles may be atoms, molecules, ions or electrons."],
+   ["Link to mass", "The relative atomic mass or relative formula mass (Mr) of a substance, in grams, contains one mole. For carbon, the relative atomic mass is 12, so 12 g of carbon is one mole of carbon atoms. For carbon dioxide, Mr is 12 + 16 + 16 = 44, so 44 g is one mole of CO₂."],
+   ["The equation", "number of moles = mass (g) ÷ relative formula mass (Mr). Rearranged: mass = number of moles × Mr."],
+   ["Worked example", "How many moles are there in 4.4 g of carbon dioxide? Mr of CO₂ = 44. Moles = ⟦4.4|44⟧ = 0.1 mol. To find the number of molecules, multiply by the Avogadro constant: 0.1 × 6.02 × 10²³ = 6.02 × 10²² molecules."]
+  ],
+  watch: "Work out the relative formula mass of the whole formula first. Add up the relative atomic masses of every atom in it.",
+  take: [
+   "One mole contains 6.02 × 10²³ particles, which is the Avogadro constant.",
+   "number of moles = ⟦mass in g|Mr⟧.",
+   "The relative formula mass in grams is the mass of one mole."
+  ]
+ },
+ "c3-eqmoles": {
+  idea: "The numbers in a balanced equation show the ratio of moles of each substance, so you can use them to work out masses. This is Higher tier content.",
+  parts: [
+   ["Reading the equation", "In a balanced equation, the big numbers in front of the formulae show the ratio of moles. In 2Mg + O₂ → 2MgO, 2 moles of magnesium react with 1 mole of oxygen to make 2 moles of magnesium oxide."],
+   ["Method", "Step 1: work out the moles of the substance you know, using moles = ⟦mass|Mr⟧. Step 2: use the ratio in the equation to find the moles of the substance you want. Step 3: convert those moles to a mass, using mass = moles × Mr."],
+   ["Worked example", "What mass of magnesium oxide forms from 12 g of magnesium? Moles of Mg = ⟦12|24⟧ = 0.5 mol. The ratio of Mg to MgO is 2 : 2, so 0.5 mol of MgO forms. Mr of MgO = 24 + 16 = 40. Mass of MgO = 0.5 × 40 = 20 g."],
+   ["Balancing from masses", "If you know the masses of the reactants and products, work out the moles of each. Divide all the numbers by the smallest number to get the simplest ratio. The ratio gives the numbers to use in the balanced equation."]
+  ],
+  watch: "Use the ratio from the balanced equation. Do not assume that the ratio is 1 : 1.",
+  take: [
+   "The numbers in a balanced equation show the ratio of moles of reactants and products.",
+   "Method: moles of the known substance, then the ratio from the equation, then mass of the wanted substance.",
+   "mass = moles × Mr, and moles = ⟦mass|Mr⟧."
+  ]
+ },
+ "c3-limiting": {
+  idea: "The limiting reactant is the reactant that is used up first, so it decides how much product forms. This is Higher tier content.",
+  parts: [
+   ["Excess and limiting", "In many reactions, one reactant is used in excess so that all of the other reactant is used up. The reactant that is completely used up is the limiting reactant. It limits the amount of product that can form."],
+   ["Finding the limiting reactant", "Work out the moles of each reactant. Compare them with the ratio in the balanced equation. The reactant that runs out first, relative to the ratio, is the limiting reactant."],
+   ["Worked example", "12 g of magnesium (0.5 mol) reacts with 0.5 mol of oxygen molecules, O₂. The equation is 2Mg + O₂ → 2MgO. 0.5 mol of Mg needs 0.25 mol of O₂. There is 0.5 mol of O₂, so the oxygen is in excess and magnesium is the limiting reactant. The amount of MgO formed depends on the magnesium."],
+   ["Why it matters", "The amount of product depends on the limiting reactant, so if you use more of the limiting reactant, you get more product. Using an excess of a cheap reactant makes sure that all of an expensive reactant is used."]
+  ],
+  watch: "The limiting reactant is not the one with the smaller mass. You have to compare moles with the ratio in the equation.",
+  take: [
+   "The limiting reactant is the reactant that is completely used up, and it limits the amount of product.",
+   "To find it, calculate the moles of each reactant and compare them with the ratio in the equation.",
+   "The reactant that is not used up is in excess."
+  ]
+ },
+ "c3-conc": {
+  idea: "Concentration tells you how much solute is dissolved in a given volume of solution.",
+  parts: [
+   ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in."],
+   ["The equation", "concentration (g/dm³) = mass of solute (g) ÷ volume of solution (dm³). Volumes are often in cm³, so convert first: 1 dm³ = 1000 cm³, so divide cm³ by 1000 to get dm³."],
+   ["Worked example", "25 g of sugar is dissolved in 500 cm³ of solution. Convert the volume: ⟦500|1000⟧ = 0.5 dm³. Concentration = ⟦25|0.5⟧ = 50 g/dm³."],
+   ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."]
+  ],
+  watch: "A volume in cm³ has to be changed to dm³ before you use the equation.",
+  take: [
+   "concentration (g/dm³) = mass of solute (g) ÷ volume (dm³).",
+   "1 dm³ = 1000 cm³, so divide a volume in cm³ by 1000 to get dm³.",
+   "A more concentrated solution has more solute in the same volume."
+  ]
+ },
+ "c4-oxides": {
+  idea: "Oxidation is the gain of oxygen and reduction is the loss of oxygen.",
+  parts: [
+   ["Oxidation", "Metals react with oxygen to form metal oxides. The metal is oxidised, because it gains oxygen. Magnesium + oxygen → magnesium oxide, or 2Mg + O₂ → 2MgO."],
+   ["Reduction", "A metal oxide is reduced when it loses oxygen. Iron oxide + carbon → iron + carbon dioxide. The iron oxide is reduced, because it loses oxygen. The carbon is oxidised, because it gains oxygen."],
+   ["Two changes together", "Oxidation and reduction happen at the same time in a reaction. When one substance gains oxygen, another substance loses it."]
+  ],
+  watch: "In a reaction, say which substance is oxidised and which is reduced. Give the evidence: gain or loss of oxygen.",
+  take: [
+   "Oxidation is the gain of oxygen. Reduction is the loss of oxygen.",
+   "When a metal reacts with oxygen, it is oxidised and forms a metal oxide.",
+   "Oxidation and reduction happen together in the same reaction."
+  ]
+ },
+ "c4-extraction": {
+  idea: "How a metal is extracted from its ore depends on its position in the reactivity series.",
+  parts: [
+   ["Ores", "A few unreactive metals, such as gold, are found as the metal itself. Most metals are found as compounds in ores. An ore is a rock that contains enough metal to make it worth extracting."],
+   ["The reactivity series", "The reactivity series lists metals in order of their reactivity: potassium, sodium, calcium, magnesium, aluminium, then carbon, zinc, iron, hydrogen, copper, silver and gold. A more reactive metal can displace a less reactive metal from its compound."],
+   ["Using carbon", "Metals that are less reactive than carbon can be extracted by reduction with carbon. The carbon takes the oxygen from the metal oxide. For example, iron oxide + carbon → iron + carbon dioxide."],
+   ["More reactive than carbon", "Metals that are more reactive than carbon, such as aluminium, cannot be extracted with carbon. They are extracted by electrolysis, which needs a lot of energy and is expensive."]
+  ],
+  watch: "Carbon can only remove oxygen from metals that are below it in the reactivity series.",
+  take: [
+   "An ore is a rock that contains enough metal to make it worth extracting.",
+   "Metals that are less reactive than carbon are extracted by reduction with carbon.",
+   "Metals that are more reactive than carbon are extracted by electrolysis."
+  ]
+ },
+ "c4-redoxe": {
+  idea: "Oxidation is the loss of electrons and reduction is the gain of electrons. This is Higher tier content.",
+  parts: [
+   ["OIL RIG", "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons. When a metal atom forms a positive ion, it loses electrons, so it is oxidised."],
+   ["Displacement", "In a displacement reaction, a more reactive metal displaces a less reactive metal from a solution of its compound. Iron + copper sulfate → iron sulfate + copper. The ionic equation is Fe + Cu²⁺ → Fe²⁺ + Cu."],
+   ["Reading the ionic equation", "Fe → Fe²⁺: the iron atoms lose two electrons, so iron is oxidised. Cu²⁺ → Cu: the copper ions gain two electrons, so they are reduced. The sulfate ions do not change. They are spectator ions, and they are left out of the ionic equation."],
+   ["Reactivity", "A more reactive metal has a greater tendency to form positive ions. This is why it displaces a less reactive metal."]
+  ],
+  watch: "Oxidation can be loss of electrons or gain of oxygen. Use the definition that fits the equation you are given.",
+  take: [
+   "Oxidation is loss of electrons. Reduction is gain of electrons.",
+   "In Fe + Cu²⁺ → Fe²⁺ + Cu, iron is oxidised and copper ions are reduced.",
+   "Spectator ions do not change, so they are left out of an ionic equation."
+  ]
+ },
+ "c4-acidmetal": {
+  idea: "Acids react with metals to make a salt and hydrogen.",
+  parts: [
+   ["The reaction", "metal + acid → salt + hydrogen. For example, magnesium + sulfuric acid → magnesium sulfate + hydrogen. The reaction happens with metals that are more reactive than hydrogen. Copper does not react."],
+   ["Naming the salt", "The salt takes its name from the metal and the acid. Hydrochloric acid makes chlorides, sulfuric acid makes sulfates and nitric acid makes nitrates."],
+   ["Test for hydrogen", "Hold a lit splint at the mouth of the test tube. Hydrogen burns with a squeaky pop."],
+   ["Reactivity", "The more reactive the metal, the faster the bubbles of hydrogen form. This can be used to put metals in order of reactivity. The ionic equation is metal + hydrogen ions → metal ions + hydrogen, so the metal atoms lose electrons, and they are oxidised."]
+  ],
+  watch: "Sulfuric acid makes sulfates. A common mistake is to write sulfides or sulfites.",
+  take: [
+   "metal + acid → salt + hydrogen.",
+   "Hydrochloric acid makes chlorides, sulfuric acid makes sulfates and nitric acid makes nitrates.",
+   "Hydrogen is tested with a lit splint, which gives a squeaky pop."
+  ]
+ },
+ "c4-ph": {
+  idea: "The pH scale measures how acidic or alkaline a solution is, and neutralisation happens when acid and alkali react to make a salt and water.",
+  parts: [
+   ["Acids and alkalis", "Acids produce hydrogen ions, H⁺, when they dissolve in water. Alkalis produce hydroxide ions, OH⁻. The pH scale runs from 0 to 14. A solution with a pH below 7 is acidic, 7 is neutral, and above 7 is alkaline."],
+   ["Measuring pH", "Universal indicator changes colour with pH, and it gives a rough value. A pH probe gives a more precise reading. In the photograph, three tubes labelled pH 2, pH 7 and pH 10 hold solutions of different colours, with a printed colour chart below them."],
+   ["Neutralisation", "In neutralisation, an acid reacts with an alkali or base to make a salt and water. The hydrogen ions and hydroxide ions combine to form water: H⁺ + OH⁻ → H₂O. An acid also reacts with a metal carbonate to make a salt, water and carbon dioxide."],
+   ["Result", "When the right amounts are mixed, the pH of the solution becomes 7."]
+  ],
+  watch: "Hydrogen ions make a solution acidic. Hydroxide ions make it alkaline.",
+  take: [
+   "Acids form H⁺ ions in water. Alkalis form OH⁻ ions.",
+   "pH below 7 is acidic, pH 7 is neutral and pH above 7 is alkaline.",
+   "Neutralisation: acid + alkali → salt + water, and H⁺ + OH⁻ → H₂O."
+  ]
+ },
+ "c4-strong": {
+  idea: "Strong acids ionise completely in water. Weak acids ionise only partly.",
+  parts: [
+   ["Strong acids", "Hydrochloric, nitric and sulfuric acids are strong acids. They ionise completely in water, so every molecule releases its hydrogen ion."],
+   ["Weak acids", "Ethanoic, citric and carbonic acids are weak acids. They only partly ionise in solution, so most of the molecules stay as molecules. The reaction is reversible, which is shown by the equilibrium arrow ⇌."],
+   ["Strength and concentration", "Strength is about the amount of ionisation. Concentration is the amount of acid in a given volume. You can have a dilute solution of a strong acid or a concentrated solution of a weak acid."],
+   ["Higher tier: pH and hydrogen ions", "The lower the pH, the higher the concentration of hydrogen ions. When the pH of a solution decreases by one unit, the hydrogen ion concentration increases by a factor of 10."]
+  ],
+  watch: "Strong does not mean concentrated, and weak does not mean dilute.",
+  take: [
+   "A strong acid ionises completely in water. A weak acid ionises only partly, in a reversible reaction.",
+   "Strength is the degree of ionisation. Concentration is the amount of acid in a given volume.",
+   "Higher tier: one pH unit lower means ten times the hydrogen ion concentration."
+  ]
+ },
+ "c4-alu": {
+  idea: "Aluminium is extracted from aluminium oxide by electrolysis, because aluminium is more reactive than carbon.",
+  parts: [
+   ["The process", "Aluminium oxide is ionic, and it has a very high melting point. It is dissolved in molten cryolite, which lowers the temperature that is needed and saves energy. The mixture is melted so that the ions can move, and an electric current is passed through it."],
+   ["At the electrodes", "Positive aluminium ions move to the negative electrode, where aluminium forms. Negative oxide ions move to the positive electrode, where oxygen forms."],
+   ["Carbon electrodes", "The electrodes are made of carbon. The oxygen reacts with the carbon of the positive electrodes to form carbon dioxide. So the positive electrodes wear away, and they have to be replaced regularly."]
+  ],
+  watch: "The role of cryolite is to lower the melting temperature, not to take part in the products.",
+  take: [
+   "Aluminium oxide is dissolved in molten cryolite to lower the temperature that is needed.",
+   "Aluminium forms at the negative electrode and oxygen forms at the positive electrode.",
+   "The carbon positive electrodes react with oxygen to form carbon dioxide, so they are replaced regularly."
+  ]
+ },
+ "c4-halfeq": {
+  idea: "A half equation shows what happens at one electrode, with electrons included. This is Higher tier content.",
+  parts: [
+   ["At the negative electrode", "Positive ions are attracted to the negative electrode. They gain electrons, so they are reduced. For example, Al³⁺ + 3e⁻ → Al, and 2H⁺ + 2e⁻ → H₂. In the photograph, leads join a power supply to two electrodes that dip into a blue solution."],
+   ["At the positive electrode", "Negative ions are attracted to the positive electrode. They lose electrons, so they are oxidised. For example, 2Cl⁻ → Cl₂ + 2e⁻, and 2O²⁻ → O₂ + 4e⁻."],
+   ["Balancing", "A half equation must balance in atoms and in charge. Write the electrons on the side where they are needed to balance the charge. The total charge on the left must equal the total charge on the right."],
+   ["Remember", "Reduction happens at the negative electrode, and oxidation happens at the positive electrode. OIL RIG: Oxidation Is Loss, Reduction Is Gain."]
+  ],
+  watch: "Electrons appear on the left for the negative electrode and on the right for the positive electrode.",
+  take: [
+   "At the negative electrode, positive ions gain electrons (reduction), for example Al³⁺ + 3e⁻ → Al.",
+   "At the positive electrode, negative ions lose electrons (oxidation), for example 2Cl⁻ → Cl₂ + 2e⁻.",
+   "A half equation must balance in atoms and in charge."
+  ]
+ }
+};

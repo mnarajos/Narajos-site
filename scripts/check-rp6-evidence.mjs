@@ -122,12 +122,10 @@ try {
     const [assignment]=await Promise.all([page.waitForEvent('popup'),link.press('Enter')]);
     await assignment.getByRole('heading', { name: 'Antimicrobial evidence' }).waitFor();
     assert.match(assignment.url(), /\/alevel\/independent-practice\/antimicrobial-evidence\/$/);
-    assert.match(await assignment.locator('.page-hero').innerText(), /data below are simulated/i);
-    assert.match(await assignment.locator('#measure figcaption').innerText(), /illustrative schematic/i);
-    for(const caption of await assignment.locator('.data-table caption').all())assert.match(await caption.innerText(),/simulated/i);
+    assert.match(await assignment.locator('#measure figcaption').innerText(), /drawn to scale.*invented for practice/i);
     assert.equal(await assignment.locator('details.answer[open]').count(), 0);
-    // The page chooses one of three problem sets (A 24/20, B 26/22, C 20/16 mm); the control well is always 8 mm.
-    assert.match(await assignment.locator('#measure table tbody td').allTextContents().then(a => a.join(',')), /^(24,20|26,22|20,16),8$/);
+    // The page opens on problem set A.
+    assert.deepEqual(await assignment.locator('#q2 table tbody td').allTextContents(), ['24', '20', '0']);
     for(const table of await assignment.locator('.data-table').all())assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,`Assignment data must fit at ${width}px`);
     if(width===320){
       await assignment.addScriptTag({content:axe.source});
@@ -136,7 +134,7 @@ try {
     }
     // Self-marking opens only after the learner says the answers are written, one point at a time.
     await assignment.locator('#measure').getByRole('button', { name: "I've written my answers" }).press('Enter');
-    assert.match(await assignment.locator('#measure .ip-point-current').innerText(), /Point 1 of 3[\s\S]*clear zone beyond the edge of well X/);
+    assert.match(await assignment.locator('#measure .ip-point-current').innerText(), /Point 1 of 2[\s\S]*clear zone around the penicillin disc/);
     assert.equal(await assignment.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `Independent Practice overflow at ${width}px`);
     assert.equal(await oldFeedback.getAttribute('data-outcome'),'independent','assignment must not discard the open practical answer');
     await assignment.getByRole('link', { name: /Return to required practical 6/ }).click();

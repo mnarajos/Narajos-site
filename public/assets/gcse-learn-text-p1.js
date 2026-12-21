@@ -1,0 +1,369 @@
+// Learn text for unfinished GCSE Physics lessons, P1 Energy, P4 Atomic structure and P5 Forces. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
+export const gcseLearnTextP1 = {
+ "p1-ke": {
+  idea: "Kinetic energy is the energy stored in a moving object. The faster and heavier the object, the more kinetic energy it has.",
+  parts: [
+   ["What kinetic energy depends on", "Any moving object has energy in its kinetic energy store. The store gets bigger when the mass is bigger. It gets much bigger when the speed is bigger."],
+   ["The equation", "kinetic energy = 0.5 × mass × speed². In symbols, Ek = ½ m v². Kinetic energy is in joules (J), mass is in kilograms (kg) and speed is in metres per second (m/s)."],
+   ["Worked example", "A 2 kg ball moves at 3 m/s. Ek = 0.5 × 2 × 3² = 0.5 × 2 × 9 = 9 J."],
+   ["Why speed matters most", "The speed is squared. If the speed doubles, the kinetic energy becomes four times bigger."]
+  ],
+  watch: "Square the speed first, then multiply. Do not multiply the mass by the speed and then square.",
+  take: [
+   "Kinetic energy is the energy in the kinetic store of a moving object.",
+   "kinetic energy = 0.5 × mass × speed², with energy in joules, mass in kg and speed in m/s.",
+   "Doubling the speed makes the kinetic energy four times bigger."
+  ]
+ },
+ "p1-gpe": {
+  idea: "An object lifted above the ground gains energy in its gravitational potential store. The higher and heavier it is, the bigger the store.",
+  parts: [
+   ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground."],
+   ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is 10 N/kg, unless the question gives a different value."],
+   ["Worked example", "A 3 kg book is lifted 2 m. Ep = 3 × 10 × 2 = 60 J."]
+  ],
+  watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
+  take: [
+   "Gravitational potential energy is the energy stored in an object because of its height above the ground.",
+   "gravitational potential energy = mass × gravitational field strength × height.",
+   "The energy rises if the mass or the height rises."
+  ]
+ },
+ "p1-epe": {
+  idea: "A stretched or squashed spring stores energy in its elastic potential store. The bigger the extension, the more energy is stored.",
+  parts: [
+   ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far."],
+   ["The equation", "elastic potential energy = 0.5 × spring constant × extension². In symbols, Ee = ½ k e². The spring constant is in N/m and the extension is in metres."],
+   ["Worked example", "A spring has a spring constant of 40 N/m and is stretched by 0.1 m. Ee = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J."]
+  ],
+  watch: "Extension is the change in length, not the total length. Change centimetres into metres before using the equation.",
+  take: [
+   "Stretching or squashing an elastic object stores energy in its elastic potential store.",
+   "elastic potential energy = 0.5 × spring constant × extension².",
+   "Extension is the new length minus the original length, in metres."
+  ]
+ },
+ "p1-kegpe": {
+  idea: "As an object falls or rises, energy is transferred between the gravitational potential store and the kinetic store. The total energy is conserved.",
+  parts: [
+   ["Falling", "When an object falls, energy is transferred from its gravitational potential store to its kinetic store. So the object speeds up as it loses height. In the video below, a person on a zip wire speeds up as they lose height. Near the end of the wire they slow down."],
+   ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person is lifted on a rope towards a net. As they rise, their gravitational potential store increases. When they come back down, energy is transferred from that store to their kinetic store."],
+   ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
+   ["Worked example", "A 2 kg ball falls 5 m. Energy lost from the gravitational potential store = 2 × 10 × 5 = 100 J. This is transferred to the kinetic store, so 0.5 × 2 × v² = 100, so v² = 100 and v = 10 m/s."],
+   ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
+  ],
+  watch: "Energy is not 'used up'. It is transferred to other stores, and the total stays the same.",
+  take: [
+   "A falling object transfers energy from the gravitational potential store to the kinetic store.",
+   "Energy is conserved. It is transferred, not created or destroyed.",
+   "With air resistance, some energy is transferred to the thermal store of the surroundings."
+  ]
+ },
+ "p1-shc": {
+  idea: "Specific heat capacity is the amount of energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+  parts: [
+   ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up."],
+   ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
+   ["Worked example", "How much energy heats 2 kg of water by 10 °C? The specific heat capacity of water is 4200 J/kg °C. ΔE = 2 × 4200 × 10 = 84 000 J."],
+   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
+  ],
+  watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
+  take: [
+   "Specific heat capacity is the energy needed to raise 1 kg of a substance by 1 °C.",
+   "change in thermal energy = mass × specific heat capacity × temperature change.",
+   "Insulation reduces energy losses and makes the practical results more accurate."
+  ]
+ },
+ "p1-resources": {
+  idea: "Energy resources are renewable or non-renewable. Each has advantages and disadvantages, such as cost, reliability and effects on the environment.",
+  parts: [
+   ["Non-renewable", "Fossil fuels (coal, oil and gas) and nuclear fuel will run out. Burning fossil fuels releases carbon dioxide, and coal and oil also release sulfur dioxide. Nuclear power does not release carbon dioxide, but it makes radioactive waste."],
+   ["Renewable", "Renewable resources will not run out. They include the Sun (solar), wind, water waves, tides, hydroelectricity, geothermal energy, and biofuel. Most do not release carbon dioxide when they generate electricity. The photo below shows a wind farm at sea."],
+   ["Reliability", "Some renewable resources depend on the weather or the time of day. Wind turbines work only when there is wind, and solar cells work only in daylight. Tides are predictable, so they are reliable."],
+   ["Comparing", "When comparing, think about reliability, cost and how much pollution is caused. Also think about the effect on wildlife and the landscape, and how quickly the power can be turned on and off."]
+  ],
+  watch: "Do not say renewable resources have no environmental effects. For example, wind turbines can spoil views and harm birds.",
+  take: [
+   "Non-renewable resources, such as fossil fuels and nuclear fuel, will run out. Renewable resources will not.",
+   "Burning fossil fuels releases carbon dioxide, which adds to global warming.",
+   "Some renewable resources, such as wind and solar, are not always available, so they are less reliable."
+  ]
+ },
+ "p4-atom": {
+  idea: "An atom has a tiny nucleus of protons and neutrons, with electrons around it in energy levels. Atoms of the same element can have different numbers of neutrons. These are isotopes.",
+  parts: [
+   ["Size and structure", "Atoms are very small, with a radius of about 0.1 nanometres (1 × 10⁻¹⁰ m). The nucleus is much smaller, with a radius less than 1/10 000 of the atom. Almost all of the mass of an atom is in the nucleus."],
+   ["Particles", "Protons have a relative charge of +1 and a relative mass of 1. Neutrons have a charge of 0 and a relative mass of 1. Electrons have a charge of −1 and a very small mass. In an atom, the number of protons equals the number of electrons, so the atom has no overall charge."],
+   ["Atomic number and mass number", "The atomic number is the number of protons. The mass number is the number of protons plus neutrons. Number of neutrons = mass number − atomic number."],
+   ["Isotopes and ions", "Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. Electrons can be lost from the outer shell when an atom absorbs electromagnetic radiation. The atom then becomes a positive ion."]
+  ],
+  watch: "The number of protons decides the element. Isotopes have the same number of protons, not the same number of neutrons.",
+  take: [
+   "An atom has a small nucleus of protons and neutrons, with electrons around it. Most of the mass is in the nucleus.",
+   "Atomic number is the number of protons. Mass number is protons plus neutrons.",
+   "Isotopes have the same number of protons but different numbers of neutrons."
+  ]
+ },
+ "p4-model": {
+  idea: "The model of the atom changed as new evidence was found. The plum pudding model was replaced by the nuclear model after the alpha scattering experiment.",
+  parts: [
+   ["Early ideas", "Before the electron was discovered, atoms were thought to be tiny spheres that could not be divided."],
+   ["Plum pudding model", "The discovery of the electron led to the plum pudding model. It said that the atom is a ball of positive charge with negative electrons embedded in it."],
+   ["Alpha scattering", "In the alpha particle scattering experiment, most alpha particles went straight through a thin gold foil. A few were deflected and a very few bounced back. This showed that the mass of the atom is concentrated at the centre, in a small nucleus, and that the nucleus is positively charged. This nuclear model replaced the plum pudding model."],
+   ["Later changes", "Niels Bohr suggested that electrons orbit the nucleus at specific distances. Later experiments showed that the nucleus contains protons. James Chadwick provided evidence for neutrons in the nucleus."],
+   ["Why models change", "Scientists change a model when new evidence does not fit it. New models are tested by experiments."]
+  ],
+  watch: "Most alpha particles went straight through because the atom is mostly empty space. A few were deflected because they came near the small, positive nucleus.",
+  take: [
+   "The plum pudding model was a ball of positive charge with electrons embedded in it.",
+   "The alpha scattering experiment showed a small, dense, positive nucleus, so the nuclear model replaced the plum pudding model.",
+   "Bohr added electron orbits at specific distances, and Chadwick provided evidence for neutrons."
+  ]
+ },
+ "p5-vectors": {
+  idea: "A scalar has only size. A vector has size and direction. A force is a vector, and can be a contact force or a non-contact force.",
+  parts: [
+   ["Scalars and vectors", "Scalar quantities have only a size, such as speed, distance, mass and energy. Vector quantities have a size and a direction, such as velocity, displacement, force and acceleration. A vector is drawn as an arrow. The length shows the size and the direction of the arrow shows the direction."],
+   ["Contact forces", "Contact forces happen when objects touch. Examples are friction, air resistance, tension and normal contact force."],
+   ["Non-contact forces", "Non-contact forces act without touching. Examples are gravity, magnetic force and electrostatic force."],
+   ["Interactions", "A force is a push or pull that acts on an object because of an interaction with another object."]
+  ],
+  watch: "Speed is a scalar and velocity is a vector. Velocity needs a direction.",
+  take: [
+   "Scalars have size only. Vectors have size and direction.",
+   "Contact forces need the objects to touch. Non-contact forces act at a distance.",
+   "Forces are vectors, so they are drawn as arrows."
+  ]
+ },
+ "p5-weight": {
+  idea: "Weight is the force of gravity on an object. It depends on the mass and on the gravitational field strength.",
+  parts: [
+   ["Mass and weight", "Mass is the amount of matter in an object. It is measured in kilograms and does not change. Weight is a force, measured in newtons (N). It is the force of gravity on the object and it acts towards the centre of the Earth."],
+   ["The equation", "weight = mass × gravitational field strength. In symbols, W = m g. On Earth, g is about 10 N/kg."],
+   ["Worked example", "A 5 kg object on Earth has a weight of 5 × 10 = 50 N. On the Moon, g is smaller, so the weight is smaller but the mass is still 5 kg."],
+   ["Measuring weight", "Weight is measured with a newtonmeter. Weight and mass are directly proportional."],
+   ["Centre of mass", "The weight of an object acts as if it is all at one point, called the centre of mass."]
+  ],
+  watch: "Weight and mass are different. Mass is in kg and does not change with place. Weight is in newtons and does change.",
+  take: [
+   "Weight is the force of gravity on an object, in newtons. Mass is the amount of matter, in kilograms.",
+   "weight = mass × gravitational field strength.",
+   "Weight is directly proportional to mass."
+  ]
+ },
+ "p5-resultant": {
+  idea: "The resultant force is the single force that has the same effect as all the forces acting on an object. It decides how the object moves.",
+  parts: [
+   ["Adding forces", "If forces act in the same direction, add them. If forces act in opposite directions, subtract the smaller from the larger. The result is the resultant force."],
+   ["Balanced and unbalanced", "If the resultant force is zero, the forces are balanced. If the resultant force is not zero, the forces are unbalanced, and the object's motion changes. The video below shows a Slinky let go from a balcony. At first the bottom of the Slinky stays where it is, because its weight acts down and the pull of the stretched coils above it acts up. These forces are balanced, so the resultant force on the bottom is zero and it does not move. It falls only when the coils above have collapsed down onto it. A hovering drone is another example. Its weight acts down and the upward force from its propellers acts up. While these forces are equal, the drone stays at the same height."],
+   ["Worked example", "A car has a driving force of 800 N forward and a resistive force of 300 N backward. The resultant force is 800 − 300 = 500 N forward."],
+   ["Work and moving objects", "A resultant force on an object in one direction can make it speed up in that direction. A resultant force in the opposite direction to its motion makes it slow down."]
+  ],
+  watch: "Give the direction as well as the size of the resultant force.",
+  take: [
+   "The resultant force is the single force that has the same effect as all the forces acting.",
+   "For forces in a line, add forces in the same direction and subtract forces in opposite directions.",
+   "A zero resultant force means the forces are balanced."
+  ]
+ },
+ "p5-freebody": {
+  idea: "A free body diagram shows all the forces on one object as arrows. This is Higher tier content for resolving a force into components.",
+  parts: [
+   ["Drawing the diagram", "Draw the object as a box or dot. Draw each force as an arrow starting from the object. Make longer arrows for bigger forces. Label each arrow, such as weight, normal contact force, drive and friction."],
+   ["Finding the resultant", "In a straight line, add and subtract the forces. If the forces are at an angle, you can draw a scale diagram to find the resultant force."],
+   ["Higher tier: resolving a force", "This is Higher tier content. A single force can be resolved into two components at right angles to each other. The two components together have the same effect as the original force."],
+   ["Higher tier: vector diagrams", "Use a vector diagram, drawn to scale, to find the resultant force when forces act at right angles. Draw the forces head to tail and measure the resultant."]
+  ],
+  watch: "Draw the arrow from the object, and make sure the arrow length matches the size of the force.",
+  take: [
+   "A free body diagram shows all the forces on one object as labelled arrows.",
+   "Longer arrows show bigger forces.",
+   "Higher tier: a force can be resolved into two components at right angles, and vector diagrams can find the resultant."
+  ]
+ },
+ "p5-work": {
+  idea: "Work is done when a force moves an object through a distance. Work done is the energy transferred.",
+  parts: [
+   ["The idea", "When a force makes an object move, energy is transferred. The work done is equal to the energy transferred."],
+   ["The equation", "work done = force × distance moved along the line of action of the force. In symbols, W = F s. Work is in joules (J), force is in newtons (N) and distance is in metres (m). One joule is the work done when a force of one newton moves an object one metre."],
+   ["Worked example", "A force of 20 N pushes a box 3 m. Work done = 20 × 3 = 60 J."],
+   ["Friction", "When you do work against friction, the energy is transferred to the thermal store of the object and the surroundings. This is why surfaces get warm when they rub together."]
+  ],
+  watch: "Use the distance moved in the direction of the force. If the object does not move, no work is done.",
+  take: [
+   "Work done is the energy transferred when a force moves an object.",
+   "work done = force × distance moved along the line of action of the force.",
+   "Work done against friction makes the object and surroundings warmer."
+  ]
+ },
+ "p5-springs": {
+  idea: "Stretching a spring needs a force. For a spring within its limit of proportionality, the extension is directly proportional to the force.",
+  parts: [
+   ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it is permanently changed, which is inelastic distortion."],
+   ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
+   ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of ⟦10|25⟧ = 0.4 m."],
+   ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],
+   ["Required practical", "Hang masses on a spring. Measure the extension for each weight and plot a graph of force against extension. The photographs show the apparatus, with the spring, pointer and rule (A), and a close view of masses hanging from the spring (B)."]
+  ],
+  watch: "Extension is the change in length, not the total length.",
+  take: [
+   "For a spring within its limit of proportionality, force = spring constant × extension.",
+   "A straight line on a force–extension graph shows direct proportion.",
+   "Extension is the new length minus the original length."
+  ]
+ },
+ "p5-speed": {
+  idea: "Speed is how fast something moves. Velocity is speed in a given direction. Displacement is distance in a straight line in a given direction.",
+  parts: [
+   ["Speed", "speed = ⟦distance|time⟧, using metres, seconds and metres per second. Typical speeds are walking about 1.5 m/s, running about 3 m/s, cycling about 6 m/s, a car about 25 m/s, and sound about 330 m/s."],
+   ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
+   ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions."],
+   ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
+   ["Worked example", "A runner covers 100 m in 20 s. Speed = ⟦100|20⟧ = 5 m/s."]
+  ],
+  watch: "Speed is a scalar and velocity is a vector. A change of direction is a change of velocity, even at constant speed.",
+  take: [
+   "speed = ⟦distance|time⟧. Velocity is speed in a given direction.",
+   "Distance is a scalar. Displacement is a vector.",
+   "On a distance–time graph, the gradient is the speed."
+  ]
+ },
+ "p5-accel": {
+  idea: "Acceleration is the rate of change of velocity. A negative acceleration is a deceleration.",
+  parts: [
+   ["The equation", "acceleration = ⟦change in velocity|time taken⟧. In symbols, a = ⟦Δv|t⟧. Acceleration is in metres per second squared (m/s²)."],
+   ["Worked example", "A car speeds up from 0 to 20 m/s in 5 s. Acceleration = ⟦20|5⟧ = 4 m/s²."],
+   ["Constant acceleration", "For an object with constant acceleration, final speed² − initial speed² = 2 × acceleration × distance. In symbols, v² − u² = 2 a s."],
+   ["Velocity–time graphs", "On a velocity–time graph, the gradient is the acceleration. A horizontal line means constant velocity. A straight sloping line means constant acceleration."],
+   ["Higher tier", "This is Higher tier content. The area under a velocity–time graph is the distance travelled. Also, you can measure the gradient of a curved graph with a tangent to find the acceleration at one moment."]
+  ],
+  watch: "Use change in velocity, which is final velocity minus starting velocity. A negative answer means slowing down.",
+  take: [
+   "acceleration = ⟦change in velocity|time taken⟧, in m/s².",
+   "On a velocity–time graph, the gradient is the acceleration.",
+   "Higher tier: the area under a velocity–time graph is the distance travelled."
+  ]
+ },
+ "p5-terminal": {
+  idea: "A falling object speeds up until air resistance equals its weight. Then the resultant force is zero and it falls at terminal velocity.",
+  parts: [
+   ["Starting to fall", "At first, the only big force is weight, so the object accelerates downwards at about 10 m/s²."],
+   ["Air resistance increases", "As the object speeds up, the air resistance increases. So the resultant force gets smaller, and the acceleration gets smaller."],
+   ["Terminal velocity", "Eventually, the air resistance equals the weight. The resultant force is zero, so the object stops accelerating and falls at a constant speed. This is terminal velocity."],
+   ["Parachutes", "When a parachute opens, the air resistance becomes much bigger than the weight. The skydiver slows down. As the speed falls, so does air resistance, until the forces balance again at a smaller terminal velocity."]
+  ],
+  watch: "At terminal velocity the object is still falling. It has stopped accelerating, not stopped moving.",
+  take: [
+   "A falling object speeds up because its weight is bigger than the air resistance.",
+   "Air resistance rises with speed until it equals the weight. The resultant force is then zero and the speed is constant.",
+   "A parachute increases air resistance, so the terminal velocity is smaller."
+  ]
+ },
+ "p5-newton1": {
+  idea: "Newton's first law says that an object stays at rest or keeps moving at a constant velocity unless a resultant force acts on it.",
+  parts: [
+   ["The law", "If the resultant force on an object is zero, a stationary object stays stationary. A moving object keeps moving at the same speed in a straight line."],
+   ["Inertia", "This tendency to keep the same motion is called inertia. A bigger mass has more inertia, so it is harder to change its motion."],
+   ["Everyday examples", "A car travelling at a steady speed has a driving force equal to the resistive forces. A passenger moves forward when the car brakes suddenly because their body tends to keep moving."],
+   ["Higher tier", "This is Higher tier content. Inertia is a measure of how difficult it is to change the velocity of an object. The mass of an object is a measure of its inertia."]
+  ],
+  watch: "A constant speed does not need a resultant force. A resultant force is needed to change the speed or direction.",
+  take: [
+   "With a zero resultant force, a stationary object stays still and a moving object keeps a constant velocity.",
+   "Inertia is the tendency of an object to keep its motion.",
+   "A force is needed to change speed or direction, not to keep moving."
+  ]
+ },
+ "p5-newton": {
+  idea: "Newton's second law says the acceleration of an object is proportional to the resultant force and inversely proportional to its mass.",
+  parts: [
+   ["The law", "A bigger resultant force gives a bigger acceleration. A bigger mass gives a smaller acceleration for the same force."],
+   ["The equation", "resultant force = mass × acceleration. In symbols, F = m a. Force is in newtons, mass in kilograms and acceleration in m/s²."],
+   ["Worked example", "A 1000 kg car has a resultant force of 3000 N. Acceleration = ⟦3000|1000⟧ = 3 m/s²."],
+   ["Rearranging", "Acceleration = ⟦force|mass⟧. Mass = ⟦force|acceleration⟧."]
+  ],
+  watch: "Use the resultant force, not just one force.",
+  take: [
+   "resultant force = mass × acceleration.",
+   "For the same force, a bigger mass has a smaller acceleration.",
+   "For the same mass, a bigger force gives a bigger acceleration."
+  ]
+ },
+ "p5-accelrp": {
+  idea: "In the required practical, you investigate how the acceleration of an object depends on the resultant force and on its mass.",
+  parts: [
+   ["The set-up", "A trolley on a runway is pulled by a string over a pulley, with a hanging weight on the end. The weight on the string provides the force. A light gate or a ticker timer measures the acceleration."],
+   ["Changing the force", "To investigate force, keep the mass of the whole system the same by moving masses from the trolley to the hanging weight. Measure the acceleration for each force."],
+   ["Changing the mass", "To investigate mass, keep the force the same and add masses to the trolley. Measure the acceleration for each mass."],
+   ["Results", "Acceleration is directly proportional to force when the mass is constant. Acceleration is inversely proportional to mass when the force is constant."],
+   ["Improving accuracy", "Repeat the measurements and calculate a mean. Reduce friction by tilting the runway slightly. Use light gates instead of a stopwatch to reduce human error."]
+  ],
+  watch: "Only change one variable at a time, and keep the other the same.",
+  take: [
+   "Acceleration is directly proportional to the resultant force when mass is constant.",
+   "Acceleration is inversely proportional to mass when the force is constant.",
+   "Repeat the readings and use light gates to improve accuracy."
+  ]
+ },
+ "p5-newton3": {
+  idea: "Newton's third law says that when two objects interact, the forces they exert on each other are equal in size and opposite in direction.",
+  parts: [
+   ["The law", "Whenever two objects interact, the forces they exert on each other are equal and opposite."],
+   ["Examples", "If you push a wall, the wall pushes back on you with the same size of force. A book on a table pushes down on the table, and the table pushes up on the book."],
+   ["Why objects still move", "The two forces act on different objects. This is why they do not cancel out. Forces cancel only when they act on the same object."],
+   ["Pairs of forces", "Equal and opposite forces in a pair are the same type of force. For example, the Earth pulls on you with gravity, and you pull on the Earth with gravity."]
+  ],
+  watch: "A third-law pair acts on two different objects. Balanced forces act on the same object.",
+  take: [
+   "When two objects interact, they exert equal and opposite forces on each other.",
+   "The forces in a pair act on different objects, so they do not cancel.",
+   "The two forces in a pair are the same type, such as both gravity."
+  ]
+ },
+ "p5-stopping": {
+  idea: "The stopping distance is the thinking distance plus the braking distance. Many factors can make it longer.",
+  parts: [
+   ["Two parts", "Stopping distance = thinking distance + braking distance. The thinking distance is how far the car travels while the driver reacts. The braking distance is how far it travels while the brakes slow it down."],
+   ["Thinking distance", "Thinking distance depends on the speed and on the reaction time. A typical reaction time is 0.2 to 0.9 seconds. It is longer if the driver is tired, has taken drugs or alcohol, or is distracted."],
+   ["Measuring reaction time", "You can measure reaction time with the ruler drop test. A person catches a ruler dropped by someone else. The shorter the distance the ruler falls, the faster the reaction time."],
+   ["Speed", "At a higher speed, a car travels further in the same reaction time, so the thinking distance is greater. Snow and ice also make stopping harder, because there is less friction between the tyres and the road. The video shows snow settling on a road at dusk."]
+  ],
+  watch: "Reaction time changes the thinking distance, not the braking distance.",
+  take: [
+   "Stopping distance = thinking distance + braking distance.",
+   "Tiredness, drugs, alcohol and distractions increase reaction time and so the thinking distance.",
+   "A higher speed makes the thinking distance bigger."
+  ]
+ },
+ "p5-braking": {
+  idea: "Braking distance depends on speed, the condition of the brakes and tyres, and the road surface. Braking transfers kinetic energy to thermal energy.",
+  parts: [
+   ["Braking distance", "When the brakes are applied, a force is applied to the wheels. Friction between the brakes and wheels transfers kinetic energy to the thermal store of the brakes. The temperature of the brakes rises."],
+   ["Factors", "The braking distance is longer if the car is going faster or if the brakes or tyres are worn. It is also longer if the road is wet or icy, because there is less friction. The first photo shows a parked motorbike on a snowy street. The rider had to stop because the ice made the road too slippery to ride on. The second photo shows tyre tracks on a snowy drive. A heavier car also needs a larger braking force."],
+   ["Large decelerations", "A large braking force produces a large deceleration. This can cause brakes to overheat and the car to skid. It can also be dangerous for the people in the car."],
+   ["Speed", "If the speed doubles, the braking distance is about four times bigger, because kinetic energy depends on speed squared."],
+   ["Higher tier", "This is Higher tier content. You can estimate the forces involved in the deceleration of road vehicles in typical situations."]
+  ],
+  watch: "Braking distance is not the same as stopping distance. It does not include the reaction time.",
+  take: [
+   "Braking transfers kinetic energy to thermal energy in the brakes by friction.",
+   "Braking distance increases with speed, worn brakes or tyres, and wet or icy roads.",
+   "Doubling the speed makes the braking distance about four times bigger."
+  ]
+ },
+ "p5-momentum": {
+  idea: "This is Higher tier content. Momentum is mass × velocity. In a closed system the total momentum before an event equals the total momentum after it.",
+  parts: [
+   ["What momentum is", "This is Higher tier content. Momentum is a property of moving objects. momentum = mass × velocity. In symbols, p = m v. It is measured in kilogram metres per second (kg m/s). Momentum is a vector, so it has a direction."],
+   ["Worked example", "A 2 kg trolley moves at 3 m/s. Momentum = 2 × 3 = 6 kg m/s."],
+   ["Conservation", "In a closed system, the total momentum before an event is equal to the total momentum after the event. This is called conservation of momentum."],
+   ["Collisions", "A 1 kg trolley moving at 4 m/s hits a stationary 1 kg trolley and they stick together. Momentum before = 1 × 4 = 4 kg m/s. After, the combined mass is 2 kg, so 2 × v = 4, so v = 2 m/s."]
+  ],
+  watch: "Momentum has a direction. Choose one direction as positive, and give the other direction a negative sign.",
+  take: [
+   "Higher tier: momentum = mass × velocity, in kg m/s.",
+   "In a closed system, total momentum before an event equals total momentum after.",
+   "Momentum is a vector, so direction matters."
+  ]
+ }
+};

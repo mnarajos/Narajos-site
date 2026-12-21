@@ -9,8 +9,8 @@ function ramp(angle, label, measurement = false) {
       <rect x="${carX}" y="${carY}" width="32" height="10" rx="3" fill="#eab776" stroke="${rust}"/>
       ${circle(carX+6,carY+11,3,"#fff",ink)}${circle(carX+26,carY+11,3,"#fff",ink)}
     </g>
-    ${line(20,135,300,135,ink,2)}${line(145,160,180,135,teal,1.5)}${circle(180,135,2.5,teal,teal)}${text(115,178,"Ramp foot",teal,18)}
-    ${measurement ? `${line(180,147,292,147,blue,2)}${arrow(180,147,292,147,blue,2)}${arrow(292,147,180,147,blue,2)}${line(292,131,292,153,blue,2)}${text(280,125,"Stop",blue,17)}` : ""}`;
+    ${line(20,135,300,135,ink,2)}${line(145,160,171.6,141,"#000",1.5)}${text(115,178,"Ramp foot","#000",19)}
+    ${measurement ? `${line(180,147,292,147,blue,2)}${arrow(180,147,292,147,blue,2)}${arrow(292,147,180,147,blue,2)}${line(292,131,292,153,blue,2)}${text(280,125,"Stop",blue,19)}` : ""}`;
   return picture(label, diagram(`${label}: a toy starts near the top and rolls towards the ramp foot, where the ramp meets the floor${measurement ? "; distance is measured from this junction to where the toy stops" : ""}.`, shape, 320, 190),
     measurement ? "Measure from the foot of the ramp to the stopping point." : "The same toy starts at the same release point on each ramp.");
 }
@@ -19,13 +19,13 @@ function fairTest(index) {
   if (index === 0) return compare(ramp("shallow", "Shallow ramp"), ramp("steep", "Steeper ramp"));
   if (index === 1) return ramp("shallow", "Measure the outcome", true);
   return picture("Keep the other conditions the same", diagram("Two ramp tests use the same toy, surface and release point; only the ramp angle changes.",
-    `${text(160,28,"Same in both runs",teal,17)}
+    `${text(160,28,"Same in both runs",ink,19)}
     <rect x="42" y="52" width="42" height="15" rx="4" fill="#eab776" stroke="${rust}"/>
     ${circle(51,70,5,"white",ink)}${circle(75,70,5,"white",ink)}
     ${line(132,67,188,67,teal,5)}${line(136,56,142,62,teal)}${line(155,56,161,62,teal)}${line(174,56,180,62,teal)}
     ${line(231,52,282,76,teal,3)}${circle(240,56,5,"#eab776",rust)}${arrow(240,39,240,50,rust,2)}
-    ${text(64,99,"Toy",ink,18)}${text(160,99,"Surface",ink,18)}${text(255,99,"Release",ink,17)}${text(255,119,"point",ink,17)}
-    ${text(160,155,"Change only the angle",rust,16)}`), "Compare the controls before linking a change in distance to angle.");
+    ${text(64,99,"Toy",ink,19)}${text(160,99,"Surface",ink,19)}${text(255,99,"Release",ink,19)}${text(255,121,"point",ink,19)}
+    ${text(160,155,"Change only the angle",ink,19)}`), "Compare the controls before linking a change in distance to angle.");
 }
 
 function particles(title, positions, note, description, motion = "") {
@@ -71,16 +71,17 @@ function earthOrbit() {
 }
 
 function electromagnet() {
+  const labelInk = "#171717";
   return picture("An electromagnet in a complete circuit", diagram(
     "A cell, closed switch and wire coil around an iron core make a complete loop. An iron paper clip is attracted near the core while current flows.", `
     <path data-role="circuit-wire" d="M55 47H100M111 47H170M205 47H245V119H225 M130 119H55V47" fill="none" stroke="${ink}" stroke-width="3"/>
-    ${circle(171,47,2.5,"white",ink)}${circle(204,47,2.5,"white",ink)}${line(174,47,201,47,ink,2.5)}${text(188,27,"Closed switch",ink,17)}
+    ${circle(171,47,2.5,"white",ink)}${circle(204,47,2.5,"white",ink)}${line(174,47,201,47,ink,2.5)}${text(188,27,"Closed switch",labelInk,17)}
     ${line(100,34,100,60,ink,2)}${line(111,27,111,67,ink,4)}
     <rect x="140" y="103" width="75" height="32" rx="4" fill="#d2dddd" stroke="${ink}"/>
     <path data-role="coil-wire" d="M130 119 C130 97 146 97 146 119 C146 141 134 141 134 119 C134 97 158 97 158 119 C158 141 146 141 146 119 C146 97 170 97 170 119 C170 141 158 141 158 119 C158 97 182 97 182 119 C182 141 170 141 170 119 C170 97 194 97 194 119 C194 141 182 141 182 119 C182 97 206 97 206 119 C206 141 194 141 194 119 C194 97 225 97 225 119" fill="none" stroke="${rust}" stroke-width="3"/>
-    ${text(55,20,"Cell",ink,17)}${line(75,23,100,34,ink,1.5)}${circle(100,34,2,"white",ink,1)}${text(115,178,"Coil on iron",rust,17)}
+    ${text(55,20,"Cell",labelInk,17)}${line(75,23,100,34,labelInk,1.25)}${text(178,158,"Coil on iron",labelInk,17)}
     <path d="M228 133q12-7 17 2t-3 17q-7 7-11 1l10-11" fill="none" stroke="${blue}" stroke-width="3"/>
-    ${text(260,178,"Iron clip",blue,17)}`,320,195),
+    ${text(253,178,"Iron clip",labelInk,17)}`,320,195),
     "Trace the complete loop through the coil. When the switch opens, current stops and the electromagnet releases the clip.");
 }
 
@@ -88,8 +89,9 @@ function neutralisation() {
   return picture("pH while alkali is added", diagram(
     "On a pH scale, the reading increases from pH 3 to pH 6 after alkali is added. Both readings are below neutral pH 7.", `
     ${line(35,90,285,90,ink,3)}${[3,6,7,10].map((v,i) => line([65,155,185,275][i],82,[65,155,185,275][i],98,ink,2)+text([65,155,185,275][i],118,String(v),ink,17)).join("")}
-    ${circle(65,90,5,rust,rust)}${circle(155,90,5,blue,blue)}${arrow(72,63,148,63,teal,2.5)}
-    ${text(110,48,"Add alkali",teal,17)}${text(87,149,"Still acidic",rust,17)}${text(224,149,"Neutral at 7",ink,17)}`,320,170),
+    ${circle(65,90,5,teal,teal)}${circle(155,90,5,teal,teal)}${arrow(65,44,155,44,teal,2.5)}
+    ${text(110,30,"Add alkali",ink,17)}${text(65,72,"Start",ink,17)}${text(155,72,"Finish",ink,17)}
+    ${text(185,145,"Neutral",ink,17)}`,320,160),
     "Compare the final reading with 7: pH 6 is less acidic than pH 3, but it is still acidic.");
 }
 
@@ -152,7 +154,7 @@ function speedTimeline() {
   return picture("Average speed for 10 m in 5 s", diagram(
     "A line marks 10 metres over 5 seconds. Five equal intervals represent an average of 2 metres for each second.", `
     ${line(35,90,285,90,blue,3)}${[0,1,2,3,4,5].map(i=>line(35+i*50,80,35+i*50,100,ink,2)+text(35+i*50,122,String(i*2),ink,17)).join("")}
-    ${text(160,27,"10 m ÷ 5 s = 2 m/s",ink,17)}${text(60,51,"1 s",teal,17)}
+    ${text(160,27,"⟦10 m|5 s⟧ = 2 m/s",ink,17)}${text(60,51,"1 s",teal,17)}
     ${arrow(37,61,82,61,teal,2)}${text(160,153,"Distance (m)",blue,17)}`,320,170),
     "Divide total distance by total time. Equal 2 m sections illustrate an average of 2 m per second; the real speed need not have been constant.");
 }
@@ -163,19 +165,21 @@ function proteinForRepair() {
     "Bread and oil represent sources of carbohydrate and lipid. After digestion and processing, their components can be used in respiration to transfer energy for muscle activity.", `
     <path d="M22 61q8-27 42-19q27 7 22 32H22Z" fill="#e9c39a" stroke="${rust}" stroke-width="2"/>
     <path d="M104 42h17v8h6v27h-29V50h6Z" fill="#f1d889" stroke="${rust}" stroke-width="2"/>
-    ${arrow(134,67,183,67,teal,2.5)}${text(158,26,"Digest, then",ink,17)}${text(158,46,"respire",ink,17)}
+    ${arrow(134,67,183,67,teal,2.5)}${text(158,29,"After digestion",ink,17)}
     <path d="M200 69q14-23 45-20 24 2 40 20-16 18-40 20-31 3-45-20Z" fill="#c4e0db" stroke="${teal}" stroke-width="2"/>
-    ${text(75,125,"Bread / oil",ink,17)}${text(241,125,"Muscle activity",ink,17)}`,320,145),
+    ${text(54,113,"Bread",ink,17)}${text(112,113,"Oil",ink,17)}
+    ${text(244,112,"Muscle cells",ink,17)}${text(244,134,"respire",ink,17)}`,320,145),
     "Bread supplies carbohydrate and oil supplies lipid. After digestion and processing, substances from food can be used in respiration to transfer energy for muscle activity."));
   host.append(picture("Protein provides building blocks", diagram(
     "Protein in lentils is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair. The circles are a simplified model, not to scale.", `
     <path d="M16 66q5 48 46 48t46-48Z" fill="#e9d1ad" stroke="${rust}" stroke-width="2"/>
     ${[[37,70],[56,66],[76,71],[50,81],[71,84]].map(([x,y])=>circle(x,y,5,"#b18c60",rust,1)).join("")}
-    ${arrow(112,87,143,87,teal,2)}${text(128,59,"Digest",ink,17)}
+    ${arrow(112,87,143,87,teal,2)}${text(124,48,"Digestion",ink,17)}
     ${[[161,72],[179,86],[160,101]].map(([x,y])=>circle(x,y,6,"#d9c7e8",violet,1)).join("")}
-    ${arrow(192,87,216,87,teal,2)}${text(220,40,"Cells make proteins",ink,15)}
+    ${arrow(192,87,216,87,teal,2)}
     ${[[236,68],[260,68],[236,92],[260,92]].map(([x,y])=>circle(x,y,10,"#c4e0db",teal,1)).join("")}
-    ${text(57,139,"Lentils",ink,16)}${text(57,158,"(protein)",ink,16)}${text(168,145,"Amino acids",ink,16)}${text(263,145,"Cells",ink,16)}`,320,175),
+    ${text(57,138,"Lentils",ink,17)}${text(57,161,"(protein)",ink,17)}
+    ${text(165,138,"Amino acids",ink,17)}${text(263,138,"Cells make",ink,17)}${text(263,161,"proteins",ink,17)}`,320,175),
     "Protein in lentils is digested into amino acids. Cells use these to build proteins for growth and repair. The circles are a simplified model, not to scale."));
   return host;
 }
@@ -214,9 +218,9 @@ function repeatedRuns() {
   const stops = [210, 214, 206];
   return picture("Repeat the same setup", diagram(
     "Three illustrative runs begin at the same ramp foot and end at similar stopping points. Double arrows show the measured distance each time.", `
-    ${line(95,22,95,141,teal,2)}${text(95,18,"Ramp foot: 0",teal,17)}
-    ${stops.map((x,i)=>{const y=44+i*45;return text(35,y+5,"Run "+(i+1),ink,17)+arrow(99,y,x,y,blue,2)+arrow(x,y,99,y,blue,2)+line(x,y-10,x,y+10,rust,2);}).join("")}
-    ${text(249,35,"Stop",rust,17)}`,320,165),
+    ${line(95,29,95,141,teal,2)}${text(95,21,"Ramp foot: 0","#000",19)}
+    ${stops.map((x,i)=>{const y=44+i*45;return text(35,y+5,"Run "+(i+1),ink,19)+arrow(95,y,x,y,blue,2)+arrow(x,y,95,y,blue,2)+line(x,y-10,x,y+10,rust,2);}).join("")}
+    ${text(249,35,"Stop","#000",19)}`,320,165),
     "Use the same zero for each run and compare the distances. The endpoints here are illustrative, not measured results.");
 }
 

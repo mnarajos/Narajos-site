@@ -102,7 +102,7 @@ export async function checkChromatographyPilot(browser, base) {
     await answer.fill("0.6");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer gets shared praise");
-    assert.match(await feedback.innerText(), /36\s*÷\s*60\s*=\s*0\.60/i, "Feedback explains the Rf calculation");
+    assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Feedback explains the Rf calculation");
     assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success feedback does not duplicate Reteach");
     assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
     assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/);
@@ -111,7 +111,7 @@ export async function checkChromatographyPilot(browser, base) {
     await pilot.getByRole("link", { name: "Back: Calculate an Rf value" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate an Rf value" }).waitFor();
     assert.equal(await answer.inputValue(), "0.6");
-    assert.match(await feedback.innerText(), /36\s*÷\s*60\s*=\s*0\.60/i, "Back restores scientific feedback");
+    assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Back does not replay praise");
     await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "0.6");

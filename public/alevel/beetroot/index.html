@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://narajos.com/alevel/beetroot/">
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Membrane permeability in beetroot – Narajos Keystone"><meta name="twitter:description" content="Explore beetroot membrane permeability using a guided practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -243,6 +244,9 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 <link rel="stylesheet" href="./investigation.css">
 <script src="/assets/learning-feedback.js"></script>
 <link rel="stylesheet" href="/alevel/practical-route-shell.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="a2"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -364,7 +368,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Completed runs use this device’s browser storage when available. An interrupted experiment must be started again. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Completed runs use this device’s browser storage when available. An interrupted experiment must be started again.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -601,13 +605,13 @@ function readE(r,A,type){const f=calFn(r,type);let pv=f(0)-A;if(Math.abs(pv)<1e-
 const curRun=()=>{if(cr&&cr.status==="measuring")return{live:true,id:"",s:cr.s,std:STDE.map((E,i)=>({c:E,A:cr.std[i]})).filter(p=>p.A!=null),samp:cr.tubes.map((t,i)=>({x:t.x,A:cr.read[i]})).filter(p=>p.A!=null)};return showRun;};
 let gN=0;
 function axes(o){const{x0,x1,y0,y1,xl,xh,xs,yl,yh,ys,xlab,ylab,mini}=o,X=v=>x0+(x1-x0)*(v-xl)/(xh-xl),Y=v=>y1-(y1-y0)*(v-yl)/(yh-yl);let g="";
- for(let k=0;k<=Math.round((xh-xl)/(xs/4));k++){const v=xl+k*xs/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${X(v)}" y="${y1+13}" text-anchor="middle">${+v.toFixed(1)}</text>`;}
- for(let k=0;k<=Math.round((yh-yl)/(ys/4));k++){const v=yl+k*ys/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${x0-4}" y="${Y(v)+3}" text-anchor="end">${ys<1?v.toFixed(1):Math.round(v)}</text>`;}
+ for(let k=0;k<=Math.round((xh-xl)/(xs/4));k++){const v=xl+k*xs/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/>`;if(mj&&(!mini||X(v+xs)-X(v)>=30||Math.abs(v/(2*xs)-Math.round(v/(2*xs)))<1e-6))g+=`<text class="f-sm" style="font-size:${mini?13.5:10}px" x="${X(v)}" y="${y1+(mini?15:13)}" text-anchor="middle">${+v.toFixed(1)}</text>`;}
+ for(let k=0;k<=Math.round((yh-yl)/(ys/4));k++){const v=yl+k*ys/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?13.5:10}px" x="${x0-4}" y="${Y(v)+(mini?5:3)}" text-anchor="end">${ys<1?v.toFixed(1):Math.round(v)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
- g+=`<text class="f-sm" style="font-size:${mini?9:11}px" x="${(x0+x1)/2}" y="${y1+(mini?26:30)}" text-anchor="middle">${xlab}</text><text class="f-sm" style="font-size:${mini?9:11}px" transform="translate(${mini?10:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;return{g,X,Y};}
+ g+=`<text class="f-sm" style="font-size:${mini?13.5:11}px" x="${(x0+x1)/2}" y="${y1+(mini?33:30)}" text-anchor="middle">${xlab}</text><text class="f-sm" style="font-size:${mini?13.5:11}px" transform="translate(14 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;return{g,X,Y};}
 const cross=(x,y)=>`<path class="g-pt" d="M${x-4} ${y-4} L${x+4} ${y+4} M${x-4} ${y+4} L${x+4} ${y-4}"/>`;
 /* calibration graph: absorbance (y) against % extract (x); samples marked on the right with optional construction lines */
-function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?16:64),y0=14,y1=H-(mini?36:44);
+function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?47:52,x1=W-(mini?16:64),y0=14,y1=H-(mini?42:44);
  const yh=Math.max(1.6,Math.ceil((Math.max(...r.std.map(p=>p.A),...(r.samp||[]).map(p=>p.A||0))+.05)/.4)*.4),A=axes({x0,x1,y0,y1,xl:0,xh:100,xs:20,yl:r.std.concat(r.samp||[]).some(p=>p.A<0)?-.4:0,yh,ys:.4,xlab:"Extract / %",ylab:"Absorbance",mini});
  const cid="rc"+(++gN);let g=A.g+`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  const line=o.line||"curve",f=r.std.length>=3&&line!=="none"?calFn(r,line):null;
@@ -620,12 +624,12 @@ function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:
 function spread(items,gap,max){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;
  if(max!=null&&a.length&&a[a.length-1].ly>max){a[a.length-1].ly=max;for(let i=a.length-2;i>=0;i--)if(a[i+1].ly-a[i].ly<gap)a[i].ly=a[i+1].ly-gap;}return a;}
 /* results graph: absorbance or % extract (read from the calibration) against the independent variable, points joined */
-function resSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?14:24),y0=14,y1=H-(mini?36:44),iv=r.s.iv,xs=xsOf(r.s),Y=o.Y||"E";
+function resSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?47:52,x1=W-(mini?14:24),y0=14,y1=H-(mini?42:44),iv=r.s.iv,xs=xsOf(r.s),Y=o.Y||"E";
  const xl=iv==="temp"?(r.s.range==="fine"?40:10):0,xh=iv==="temp"?(r.s.range==="fine"?60:80):100,xst=iv==="temp"?(r.s.range==="fine"?4:10):20;
  const val=p=>Y==="A"?p.A:readE(r,p.A,o.line),vs=r.samp.filter(p=>p.A!=null).map(p=>[p.x,val(p)]);
  const yh=Y==="A"?Math.max(1.6,Math.ceil((Math.max(0,...vs.map(v=>v[1]||0))+.05)/.4)*.4):100,A=axes({x0,x1,y0,y1,xl,xh,xs:xst,yl:Y==="A"&&vs.some(v=>v[1]<0)?-.4:0,yh,ys:Y==="A"?.4:20,xlab:IV[iv].ax,ylab:Y==="A"?"Absorbance at "+r.s.filt+" nm":"Extract / %",mini});
  let g=A.g,d="";vs.forEach(([x,v],i)=>{if(v==null)return;d+=(d?" L":"M")+A.X(x).toFixed(1)+" "+A.Y(v).toFixed(1);});
- if(vs.length>1)g+=`<path class="g-join" d="${d}"/>`;vs.forEach(([x,v])=>{if(v!=null)g+=cross(A.X(x),A.Y(v));else g+=`<text class="f-sm" x="${A.X(x)}" y="${y0+10}" text-anchor="middle">?</text>`;});
+ if(vs.length>1)g+=`<path class="g-join" d="${d}"/>`;vs.forEach(([x,v])=>{if(v!=null)g+=cross(A.X(x),A.Y(v));else g+=`<text class="f-sm" style="font-size:${mini?13.5:12}px" x="${A.X(x)}" y="${y0+(mini?12:10)}" text-anchor="middle">?</text>`;});
  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Results graph: "+(Y==="A"?"absorbance":"% extract")+" against "+IV[iv].n.toLowerCase())}">${g}</svg>`;}
 function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Measure the standards and samples to plot the graphs.</text>`;$("#gnote").textContent="";$("#gtitle").textContent="Graphs";return;}
  const gl=guidesLocked(),cal=gY==="cal";$("#gtitle").textContent=cal?"Calibration graph":"Results graph";
@@ -636,7 +640,7 @@ function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm
 const GCTRL=[["gy","Show",[["cal","Calibration graph"],["res","Results graph"]]]];
 $("#gctrls").innerHTML=GCTRL.map(segHTML).join("")+`<div id="gline">${segHTML(["gline","Calibration line",[["curve","Curve of best fit"],["straight","Straight line"]]])}</div><div id="gres">${segHTML(["gres","Results: plot",[["E","% extract"],["A","Absorbance"]]])}</div>`;
 function gSync(){$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);$$("#gctrls input[name=gres]").forEach(i=>i.checked=i.value===gR);}
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline")gLine=i.value;if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline"){gLine=i.value;ST.calibrationFit=gLine;save();}if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
 $("#gguide").onclick=()=>{guides=!guides;if(extensionId)renderTasks();else {gDraw();renderResults();} $("#gguide").setAttribute("aria-pressed",String(guides));$("#gguide").textContent=guides?"Hide construction lines":"Show construction lines";};
 
 /* ---------- results table ---------- */
@@ -816,9 +820,9 @@ const N0=o=>({...CSTD,...o});
 const PUB={s:N0({iv:"eth"}),std:[0,20,40,60,80,100].map((c,i)=>({c,A:[0,.32,.61,.95,1.23,1.47][i]})),samp:[0,20,40,60,80,100].map((x,i)=>({x,A:[0,.37,.65,.90,1.04,1.31][i]}))};
 const PAIRS={
  rinse:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:3,txt:"Rinsed in several changes of water: almost no pigment at 20 and 30 °C."},b:{s:N0({rinse:"no"}),seed:3,txt:"Not rinsed: every reading is about 9% extract higher, from pigment released by the cells cut open when the discs were made."}},
- size:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:7,txt:"All discs 2 mm thick: the points follow a smooth trend."},b:{s:N0({size:"uneven"}),seed:7,txt:"Uneven thicknesses: thicker discs contain more cells, so the points scatter about the trend."}},
+ size:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:7,txt:"All discs 2 mm thick: the points follow a smooth trend."},b:{s:N0({size:"uneven"}),seed:7,txt:"Uneven thicknesses: the points scatter about the trend."}},
  time:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:5,txt:"5 minutes in the tubes."},b:{s:N0({time:"10"}),seed:5,txt:"10 minutes: more pigment leaks wherever membranes are damaged, so the high-temperature readings are higher."}},
- warm:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:9,txt:"Water warmed to each temperature before the discs went in."},b:{s:N0({warm:"no"}),seed:9,txt:"Water not warmed first: the discs spend part of the time below the stated temperature, so less pigment leaks at 50 to 70 °C."}},
+ warm:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:9,txt:"Water warmed to each temperature before the discs went in."},b:{s:N0({warm:"no"}),seed:9,txt:"Water not warmed first: the readings are lower at 50 to 70 °C."}},
  filt:{same:"The same colour standards, read with two filters.",g:"cal",a:{s:N0({}),seed:2,txt:"520 nm (green): absorbance rises from 0 to about 1.5 across the standards."},b:{s:N0({filt:"470"}),seed:2,txt:"470 nm (blue): about half the absorbance for the same extract, so the calibration is less steep."}},
  eth:{same:"Ethanol at 30 °C, two discs, 5 minutes.",g:"res",Y:"A",a:{pub:true,txt:"<b>Published AQA example</b> (handbook sample results, absorbance at 520 nm)."},b:{s:N0({iv:"eth"}),seed:4,txt:"Simulated: this page's model, fitted to the published results, with random reading error."}}};
 let curPair=null;
@@ -857,6 +861,7 @@ let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},t
 const SKEY="kst-rp4-v1";
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);
 }}catch(e){}
+if(ST.calibrationFit==="curve"||ST.calibrationFit==="straight")gLine=ST.calibrationFit;
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId,ethanolCore:true}));}catch(e){$("#save-warning").hidden=false;}}
 function setOK(m,n){return cmatch(cr.s,n);}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
@@ -884,13 +889,13 @@ const nw=id=>fresh===id?" new":"";
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>`;
 const praise=t=>window.KeystoneFeedback.markup("correct",{key:t.id,animate:fresh===t.id});
 const taskHints={
- p1:"Consider pigment already released at the cut surfaces.",p2:"Compare the amount of tissue in each tube.",p3:"Think about the amount of tissue releasing pigment into the same volume.",
- t1:"Consider how long pigment can pass into solution.",t2:"Compare actual exposure temperatures when the discs first enter.",t3:"Think about when the exposure should end.",
+ p1:"What do cutting and rinsing do before the discs enter the tubes?",p2:"Compare the amount of tissue in each tube.",p3:"Think about the amount of tissue releasing pigment into the same volume.",
+ t1:"How could a longer exposure affect the amount of pigment that has crossed the membranes?",t2:"Compare actual exposure temperatures when the discs first enter.",t3:"What might continue to happen between the end of the timed period and taking the reading?",
  f1:"Compare the beams reaching the detector.",f2:"Compare the change in absorbance for the same change in extract concentration.",
- m1:"Use the two nearest standards.",m2:"Think about how the reading is obtained.",x2:"Check the captions beneath both graphs.",
+ m1:"Use the two nearest standards.",m2:"How is a result obtained with each method, and what intermediate values does the visual scoring rule permit?",x2:"How was each dataset produced, and what does that mean about whether its readings were measured?",
  h2:"Which part of the first graph needs more detail?",h4:"What would show how much independent samples vary?",h5:"Relate the chosen intervals to the first readings.",
- k1:"Think about what an absorbance value measures directly.",a1:"Compare low and high temperature intervals separately.",a2:"Use the earlier reading as the denominator.",
- a3:"The reading was taken after thawing.",a4:"Compare tissue preparation and exposure across tubes.",a6:"Which effects of the buffers could alter the reading even without discs?",a7:"Distinguish what the instrument measured from the proposed mechanism."
+ k1:"Think about what an absorbance value measures directly.",a1:"Compare low and high temperature intervals separately.",a2:"Find the change between the readings. Which reading should be the starting value for a percentage increase?",
+ a3:"What physical changes during freezing could disrupt membranes and affect pigment release on thawing?",a4:"Compare tissue preparation and exposure across tubes.",a6:"Which effects of the buffers could alter the reading even without discs?",a7:"Distinguish what the instrument measured from the proposed mechanism."
 };
 function supportFor(t){
  if(ST.res[t.id]||t.type==="run"|| (t.type==="write"&&ST.self[t.id]&&!ST.self[t.id].rev) ||(t.type==="num"&&t.m&&!taskRun(t)))return "";
@@ -1092,7 +1097,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
   if(issues.length){ST.wr[t.id]=["Reconsider the selected steps and the comparison they would allow."];ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
-  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+  renderTasks();say(issues.length?"Not quite. Reconsider the selected steps and the comparison they would allow.":"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
  if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
   if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
@@ -1123,26 +1128,26 @@ const SECTIONS=[
  {id:"prep",name:"Disc preparation",area:"Method investigation",intro:"Compare the same temperature series with and without rinsing.",start:N({rinse:"no"}),model:"lab",tasks:[
   {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
   q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
-  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","Cut cells release pigment straight away.")],
-  why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","Rinsing removes pigment; it does not change membranes.")],
+  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","What happens to material released from cut cells when rinsing is skipped?")],
+  why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","What is rinsing intended to remove from the cut surfaces before the discs enter the tubes?")],
   res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
   because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
   {id:"p2",type:"mcq",panel:{pair:"size"},title:"Uneven discs",skill:"Explain why the discs must be the same size",
-  v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","The cells are the same: the number differs.")],
+  v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","How might disc thickness affect the total number of cells in each disc?")],
     why:"Disc size sets how many cells can leak, so it must be controlled: cut with the same cork borer to the same thickness."}]},
   {id:"p3",type:"mcq",title:"Number of discs",skill:"Explain why the number of discs is controlled",
-  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","More cells, more pigment."),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
+  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","How does pigment concentration affect the absorbance reading?"),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
     why:"With comparable discs, more tissue can release more pigment into the same volume. Keep the number of discs constant."}]}
  ]},
  {id:"time",name:"Exposure time and warming",area:"Method investigation",intro:"Compare a longer exposure with the five-minute method.",start:N({time:"10"}),model:"lab",tasks:[
   {id:"t1",type:"predict",m:"lab",need:N({time:"10"}),title:"10 minutes instead of 5",skill:"Predict the effect of a longer time",
   q:"Leave the discs for 10 minutes. Predict the readings compared with 5 minutes.",
-  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","More time, more leakage."),O("No different from the 5-minute readings","Pigment keeps leaking while the discs are in the water.")],
+  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","How does the amount of pigment released relate to the absorbance reading?"),O("No different from the 5-minute readings","Would leakage necessarily finish as soon as the five minutes has elapsed?")],
   why:[K("Pigment keeps leaking for as long as the discs are in"),O("Longer times let the membranes repair themselves","Damaged membranes do not repair in minutes."),O("The water evaporates, making the pigment more concentrated","In 5 extra minutes, evaporation is tiny.")],
   res:r=>`the 70 °C tube read ${f2(aAt(r,70))}; after 5 minutes it reads about ${f2(aAt(BASE,70))}.`,
   because:"Leakage goes on while damaged cells are in the water, so the time must be the same for every tube and the discs must be removed at the end."},
   {id:"t2",type:"mcq",panel:{pair:"warm"},title:"Not warming the water first",skill:"Explain the effect of not pre-warming the water",
-  v:[{q:"Why does B have less leakage at 50 to 70 °C?",opts:[K("The discs spent part of the time below that temperature"),O("The pigment dissolves more slowly in water that started cold","Pigment dissolves readily once it has leaked out."),O("The water baths in B were set to lower temperatures","The baths were set the same; the tubes started cool."),O("Warming the water first damages the membranes","The water, not the warming, is what matters.")],
+  v:[{q:"Why does B have less leakage at 50 to 70 °C?",opts:[K("The discs spent part of the time below that temperature"),O("The pigment dissolves more slowly in water that started cold","Pigment dissolves readily once it has leaked out."),O("The water baths in B were set to lower temperatures","The baths were set the same; the tubes started cool."),O("Warming the water first damages the membranes","How does starting with cool water affect the discs’ exposure during the timed period?")],
     why:"Tubes added cool take time to reach the bath temperature, so the discs are not at the stated temperature for the whole time."}]},
   {id:"t3",type:"mcq",title:"Removing the discs",skill:"Explain why the discs are removed at the end",
   v:[{q:"Why are the discs removed as soon as the time is up?",opts:[K("So no more pigment leaks after the time is up"),O("So the discs do not block the colorimeter light","The solution is poured into a cuvette anyway."),O("So the discs can be reused for another test","The handbook says to discard them."),O("So that the water cools down more quickly","Cooling is not the purpose.")],
@@ -1164,7 +1169,7 @@ const SECTIONS=[
   {id:"m2",type:"mcq",title:"By eye or by colorimeter?",skill:"Compare the colorimeter with colour standards",
   v:[{q:"What advantage does absorbance measurement have over matching colours by eye?",opts:[K("It gives a number without judging the colour"),O("It can only be used with red-purple pigments","Colorimeters work with many coloured solutions."),O("It removes the need for any colour standards","The standards are still needed for the calibration."),O("It does not need the discs to be rinsed first","Rinsing is needed with either method.")],
     why:"Matching colours by eye involves judgement. The handbook scale permits halfway scores. The instrument gives a numerical reading under a defined filter and blank."},
-   {q:"Fresh question: with standards every 20% extract, what is the smallest step recorded with this scoring convention?",opts:[K("10 percentage points of stock extract (halfway between)"),O("About 1% extract (the nearest whole number)","The eye cannot judge colour that finely."),O("About 20% extract (one standard apart)","You can record the value halfway between."),O("About 50% extract (half the range)","Much finer than that is possible.")],
+   {q:"Fresh question: with standards every 20% extract, what is the smallest step recorded with this scoring convention?",opts:[K("10 percentage points of stock extract (halfway between)"),O("About 1% extract (the nearest whole number)","What increments does the stated scoring convention allow?"),O("About 20% extract (one standard apart)","What scores can the stated convention record between two standards?"),O("About 50% extract (half the range)","How does that interval compare with the spacing between neighbouring standards?")],
     why:"This scoring rule allows a halfway label, equivalent to 10 percentage points of the stock extract."}]}
  ]},
  {id:"cal",name:"Read the calibration",area:"Measurement",intro:"Use measured extract standards to estimate the relative concentration of a sample.",start:N({}),model:"lab",tasks:[
@@ -1174,12 +1179,12 @@ const SECTIONS=[
   {id:"k2",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the 50 °C sample",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   q:r=>`Read the 50 °C sample's % extract using your selected calibration fit (absorbance ${f2(aAt(r,50))}). Whole number.`,
   ans:r=>eAt(r,50),errs:r=>[[eAt(r,60),"That is the 60 °C sample."]],
-  help:"Across from the 50 °C mark to the curve, then down.",why:r=>estimateFeedback("k2",r,50)},
+  help:"Which reading locates this sample on the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("k2",r,50)},
   {id:"c5",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the calibration graph",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
   q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract using your selected calibration fit. Give a whole number.`,
   ans:r=>eAt(r,60),errs:r=>[[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
-  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>estimateFeedback("c5",r,60)}
+  help:"Which quantity enters the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("c5",r,60)}
  ]},
  {id:"published",name:"Compare published and simulated results",area:"Measurement",intro:"Compare the handbook’s ethanol example with model output.",start:N({iv:"eth"}),model:"lab",tasks:[
   {id:"x2",type:"mcq",panel:{pair:"eth"},title:"Published or simulated?",skill:"Distinguish published data from simulated data",
@@ -1198,7 +1203,7 @@ const SECTIONS=[
   errs:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return[[r.samp[b+1].x,"That is the upper of the two temperatures."]];},
   help:"Subtract each reading from the next one, and find the biggest difference.",why:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return`The biggest rise was from ${r.samp[b].x} to ${r.samp[b+1].x} °C (${f2(r.samp[b].A)} to ${f2(r.samp[b+1].A)}).`;}},
   {id:"h4",type:"mcq",title:"More reliable",skill:"Suggest how to make results more reliable",
-  v:[{q:"How could you make the 40 to 60 °C results more reliable?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Every temperature needs repeats.")],
+  v:[{q:"How could you make the 40 to 60 °C results more reliable?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Would one carefully read temperature show variation among measurements across the full range?")],
     why:"Repeats let you spot anomalies and reduce the effect of random error."}]},
   {id:"h5",type:"write",title:"Justify the design",skill:"Justify the choice of range and interval",
   q:"Explain why you chose temperatures every 4 °C from 40 to 60 °C, and what else you would do.",
@@ -1207,10 +1212,10 @@ const SECTIONS=[
  ]},
  {id:"data",name:"Interpret unfamiliar beetroot data",area:"Independent Practice",intro:"These illustrative data and method describe a different investigation.",start:null,model:"lab",tasks:[
   {id:"a1",type:"mcq",panel:{diag:"tdata"},title:"Describe the data",skill:"Describe a trend from a table",
-  v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","There is a clear rise above 40 °C.")],
+  v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","Do the absorbance values change equally between successive temperature intervals?")],
     why:"Absorbance stays low (0.06 to 0.15) up to 40 °C, then rises steeply to 0.85 at 60 °C and 1.12 at 80 °C."}]},
   {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
-  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"(0.85 − 0.15) ÷ 0.15 × 100 = 467%."}]},
+  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"⟦0.85 − 0.15|0.15⟧ × 100% = 467%."}]},
   {id:"a3",type:"mcq",panel:{diag:"tdata"},title:"The frozen discs",skill:"Explain an unexpected result",
   v:[{q:"The discs were frozen at −20 °C, then thawed before measurement. Which mechanism could explain the high reading?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","Cold does not denature them in this way."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
     why:"Ice crystals formed during freezing can disrupt membranes. Pigment can then leak during thawing. The absorbance alone does not establish that mechanism."}],
@@ -1222,10 +1227,10 @@ const SECTIONS=[
  ]},
  {id:"change",name:"Percentage change in your run",area:"Independent Practice",intro:"Use your measured absorbances from the standard temperature investigation.",start:N({}),model:"lab",tasks:[
   {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,
-  worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
+  worked:"<p>Percentage increase = ⟦new − original|original⟧ × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
-  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
-  help:"(60 °C reading − 40 °C reading) ÷ 40 °C reading × 100.",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
+  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Have you divided the change by the starting reading and converted the result to a percentage?"],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
+  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100% = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
   {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",
@@ -1236,8 +1241,8 @@ const SECTIONS=[
  {id:"evaluate",name:"Evaluate a conclusion about membrane damage",area:"Challenge",intro:"Use the illustrative temperature data to assess what the evidence supports.",start:null,model:"lab",tasks:[
   {id:"a7",type:"write",panel:{diag:"tdata"},title:"Evaluate a conclusion",skill:"Evaluate a conclusion about membrane damage",
   q:"A student says their results prove that membrane proteins denature at exactly 50 °C. Evaluate this conclusion.",
-  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"10 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
-  model:"Absorbance rises steeply between 40 and 60 °C. With comparable samples and measurement conditions this supports greater pigment release. Changes in proteins or bilayer organisation could contribute; the reading does not identify which barrier or molecule changed. With 10 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}
+  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"20 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
+  model:"Absorbance rises steeply between 40 and 60 °C. With comparable samples and measurement conditions this supports greater pigment release. Changes in proteins or bilayer organisation could contribute; the reading does not identify which barrier or molecule changed. With 20 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}
  ]},
 ];
 window.__rp4.SECTIONS=SECTIONS;

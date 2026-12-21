@@ -68,7 +68,7 @@ S("ls-f171-hiatus-challenge",1,"1.2.1","1.2.1.hiatus","A fictional patient with 
  "In a hiatus hernia part of the stomach is above the diaphragm, weakening the barrier to reflux. Gravity normally helps keep acid down; lying flat removes that help.",
  ["The stomach makes acid, not alkali.","Heartburn is acid irritating the oesophagus, not the heart.","Breathing still continues normally."],
  "Heartburn is acid reflux, not a heart problem.","What does gravity do when you stand up?"),
-S("ls-f171-pkd-challenge",1,"1.2.1","1.2.1.pkd","A fictional patient with polycystic kidney disease still passes normal amounts of urine, but blood tests show rising creatinine. Which explanation fits?",
+S("ls-f171-pkd-challenge",1,"1.2.1","1.2.1.pkd","A fictional patient with polycystic kidney disease still passes normal amounts of urine, but blood tests show rising creatinine (a waste substance that working kidneys remove). Which explanation fits?",
  ["Cysts damage working kidney tissue, so less waste is filtered out of the blood even though urine is still made.","Normal urine volume proves the kidneys are healthy, so the rising creatinine must be a laboratory error.","Creatinine rises because the patient drinks too much fluid, and the extra water raises the waste in the blood.","Cysts make extra creatinine, so the blood level rises while the kidneys keep passing urine normally."],
  "Urine volume alone does not show filtering ability. Rising creatinine shows the kidneys clear waste less well as cysts replace functioning tissue.",
  ["Volume and filtering are different measures.","Drinking more would dilute, not raise, blood waste.","Creatinine comes from muscle, not cysts."],

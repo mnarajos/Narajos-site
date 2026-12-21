@@ -4,11 +4,13 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 const checks = [
+  ['choice', 'Both genes had a dominant allele', 'The two genes were on different chromosome pairs, which separate independently in meiosis I'],
   ['choice', 'A gene on the X chromosome', 'Two genes on the same autosome'],
   ['choice', 'Ab and aB', 'AB and ab'],
   ['choice', 'AB and ab', 'Ab and aB'],
   ['number', '82', '18'],
-  ['choice', 'The genes assort independently', 'The genes are linked']
+  ['choice', 'The genes assort independently', 'The genes are linked'],
+  ['number', '6', '7.5']
 ];
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
@@ -18,11 +20,14 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion: 'reduce' });
       await page.goto(base + '/alevel/#' + route);
       await page.getByRole('button', { name: 'Start step by step', exact: true }).press('Enter');
-      for (let step = 0; step < 5; step++) {
+      for (let step = 0; step < 7; step++) {
         await page.getByRole('button', { name: 'Next step', exact: true }).press('Enter');
         const figure = page.locator('.al-model-visual figure.kc-visual');
-        await figure.waitFor({ state: 'visible' });
-        if (step === 2) {
+        const hasFigure = step >= 1 && step <= 5;
+        if (!hasFigure) assert.equal(await figure.count(), 0, 'the context and percentage steps have no figure');
+        if (hasFigure) await figure.waitFor({ state: 'visible' });
+        if (hasFigure) {
+        if (step === 3) {
           assert.match(await figure.locator('figcaption').innerText(), /Two non-sister chromatids.*sisters are omitted.*possible gamete types.*not their relative frequencies/);
           assert.match(await figure.locator('svg').getAttribute('aria-label'), /non-sister chromatids.*sister chromatids are omitted/);
         }
@@ -41,11 +46,12 @@ try {
         });
         assert.ok(geometry.labels.every(t => t.size >= 14 && t.inside), 'Labels must fit and meet the 14px target');
         assert.equal(geometry.overlaps, false, 'Scientific labels must not overlap');
-        if (step === 4) assert.ok((await figure.locator('svg text').allTextContents()).includes('Number of offspring'));
-        if (step === 3 || step === 4) {
+        if (step === 5) assert.ok((await figure.locator('svg text').allTextContents()).includes('Number of offspring'));
+        if (step === 4 || step === 5) {
           const text = await figure.locator('svg text').allTextContents();
           for (const value of ['42', '40', '9']) assert.ok(text.includes(value));
-          for (const gamete of ['AB', 'ab', 'Ab', 'aB']) assert.ok(text.includes(gamete));
+          for (const label of step === 4 ? ['AB', 'ab', 'Ab', 'aB'] : ['AaBb', 'aabb', 'Aabb', 'aaBb']) assert.ok(text.includes(label), label);
+        }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         const card = page.locator('.al-step-check'), [kind, wrong, right] = checks[step];
@@ -68,5 +74,5 @@ try {
       await page.close();
     }
   }
-  console.log('Linkage model limits, legible labels, unchanged data, five checks and step returns passed in both routes.');
+  console.log('Linkage model limits, legible labels, unchanged data, seven checks and step returns passed in both routes.');
 } finally { await browser.close(); server.close(); }

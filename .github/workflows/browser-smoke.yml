@@ -14,55 +14,90 @@ on:
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
+# A newer push to a pull request cancels that pull request's older run of this workflow.
+# Runs on main are grouped by commit, so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
 jobs:
-  human-biology-skin:
+  scope:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      browser_required: ${{ steps.scope.outputs.browser_required }}
+      scope: ${{ steps.scope.outputs.scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the change-selection and result-gate contracts
+        run: node scripts/check-browser-change-scope.mjs
+      - name: Decide whether browser journeys can be affected
+        id: scope
+        run: node scripts/browser-change-scope.mjs
+
+  human-biology-skin:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install headless Chromium test runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
       - name: Check Human Biology skin contrast in dark and light
         run: node scripts/check-human-biology-skin.mjs
 
   course-skins:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install headless Chromium test runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
       - name: Check A-level, GCSE and KS3 skin contrast in dark and light
         run: node scripts/check-course-skins.mjs
+      # Owner decision, 18 December 2026: these three existed but were never run on pull requests.
+      # They share this job's browser install; together they take under two minutes.
+      - name: Check Year 9 to 11 lesson layout, controls and language
+        run: node scripts/check-senior-language.mjs
+      - name: Check Key Stage 3 lesson layout, labels and control names
+        run: node scripts/check-ks3-language.mjs
+      - name: Check contrast in device dark mode
+        run: node scripts/check-dark-mode.mjs
+      # Owner decision, 19 December 2026: a number never splits from its unit (docs/visual-conventions.md).
+      - name: Check numbers stay with their units
+        run: node scripts/check-units-together.mjs
 
-  chromium-checks:
+  chromium-checks-1:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
-    # The full route suite and fresh browser installation can exceed 18 minutes.
-    timeout-minutes: 35
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install headless Chromium test runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
       - name: Check diagram practice clarity
@@ -81,21 +116,24 @@ jobs:
           node scripts/check-alevel-biochemical-inference.mjs
       - name: Check A-level ATP assay and synthase precision
         run: node scripts/check-alevel-atp-precision.mjs
+      - name: Test generated dilution reasoning hints
+        run: node scripts/check-alevel-dilution-hints.mjs
       - name: Test A-level polymer and enzyme evidence
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
-      - name: Test A-level immunity accuracy and returns
-        run: |
-          node scripts/check-alevel-immunity-precision.mjs
-          node scripts/check-alevel-support-layout.mjs
-          node scripts/check-alevel-revise-controls.mjs
+      - name: Retain drafts before and after teaching hints
+        run: node scripts/check-alevel-teaching-hint-retention.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test lipid evidence
+        run: node scripts/check-lipid-evidence.mjs
+      - name: Test microscopy evidence
+        run: node scripts/check-microscopy-evidence.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
@@ -127,6 +165,12 @@ jobs:
           node scripts/check-enzyme-integration.mjs
       - name: Test HIV intervention evidence
         run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Test data-driven lesson Challenges
+        run: node scripts/check-alevel-lesson-challenges.mjs
+      - name: Check Challenge figure text is legible on a phone
+        run: node scripts/check-alevel-challenge-figure-text.mjs
+      - name: Check practical figure text is legible on a phone
+        run: node scripts/check-alevel-practical-figure-text.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -149,6 +193,29 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-1-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-2:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
       - name: Test replication evidence practice
@@ -180,6 +247,7 @@ jobs:
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-no-raw-fraction-markers.mjs
           node scripts/check-alevel-topic6-precision.mjs
           node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
@@ -188,12 +256,38 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP3 water potential simulation
         run: node scripts/check-rp3-simulation.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-2-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-3:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test RP4 membrane permeability revision
         run: |
           node scripts/check-membrane-pilot.mjs
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
-        run: node scripts/check-alevel-course-navigation.mjs
+        run: |
+          node scripts/check-alevel-course-navigation.mjs
+          node scripts/check-alevel-paper-topic-layout.mjs
+          node scripts/check-alevel-application-returns.mjs
       - name: Test sixth-form selection and links
         run: |
           node scripts/check-sixth-form-improvements.mjs
@@ -216,20 +310,50 @@ jobs:
         run: node scripts/alevel-cras-profile.mjs --check
       - name: Test A-level Punnett, flow-diagram and table questions
         run: node scripts/check-alevel-new-formats.mjs
+      - name: Check figures fit the screen width with no sideways scroll or enlarge button
+        run: node scripts/check-figures-fit-phone.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
+      - name: Check workbook sequencing and scoped recall
+        run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation
         run: |
           node scripts/check-lesson-resume.mjs
           node scripts/check-take-home.mjs
           node scripts/check-alevel-take-home.mjs
           node scripts/check-school-take-home.mjs
+          node scripts/check-activity-resume.mjs
+          node scripts/check-alevel-reteach.mjs
+          node scripts/check-alevel-direct-revise.mjs
           node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
           node scripts/check-independent-practice.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-3-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-checks-4:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # run side by side; as one job the suite took about 39 minutes). Add a new check to the
+    # shortest group. Every group is required by chromium-smoke below.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test RP5 heart-dissection evidence
         run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation
@@ -269,6 +393,22 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE button row across question types
+        run: node scripts/check-gcse-button-row.mjs
+      - name: Test GCSE hint spacing
+        run: node scripts/check-gcse-hint-spacing.mjs
+      - name: Test division fractions
+        run: node scripts/check-fractions.mjs
+      - name: Test percentage calculations say × 100%
+        run: node scripts/check-percent-times-100.mjs
+      - name: Test reaction equations stay whole
+        run: node scripts/check-reaction-equations.mjs
+      - name: Test GCSE Learn text pages
+        run: node scripts/check-gcse-learn-text.mjs
+      - name: Test GCSE lesson Reteach
+        run: node scripts/check-gcse-lesson-reteach.mjs
+      - name: GCSE Learn questions
+        run: node scripts/check-gcse-learn-questions.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
@@ -311,6 +451,8 @@ jobs:
         run: node scripts/check-ks3-practice-flow.mjs
       - name: Test longer KS3 lesson journeys
         run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test KS3 Challenges
+        run: node scripts/check-ks3-challenges.mjs
       - name: Test Year 9 lesson structure
         run: node scripts/check-ks3-year9-structure.mjs
       - name: Test Year 9 enquiries
@@ -347,30 +489,39 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chromium-checks-screenshots
+          name: chromium-checks-4-screenshots
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
 
 
   chromium-interactions:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install headless Chromium test runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test retrieval quiz sources and saved sets
+        run: node scripts/check-focused-progression.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
+      - name: Test A-level carbohydrate hints
+        run: |
+          node scripts/check-alevel-sugar-choice-hints.mjs
+          node scripts/check-alevel-sugar-format-hints.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test A-level polysaccharide hints
+        run: |
+          node scripts/check-alevel-polysaccharide-choice-hints.mjs
+          node scripts/check-alevel-polysaccharide-format-hints.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -380,22 +531,131 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  alevel-hint-interactions:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test biochemical-test hints
+        run: |
+          node scripts/check-alevel-biochemical-choice-hints.mjs
+          node scripts/check-alevel-biochemical-format-hints.mjs
+          node scripts/check-alevel-biochemical-numeric-hints.mjs
+      - name: Test native keyboard activation for answer builders
+        run: node scripts/check-alevel-builder-keyboard.mjs
+
+      - name: Test enzyme reasoning hints
+        run: node scripts/check-alevel-enzyme-choice-hints.mjs
+
+      - name: Test enzyme-factor reasoning hints
+        run: node scripts/check-alevel-enzyme-factor-choice-hints.mjs
+
+      - name: Test initial-rate method hints and retries
+        run: node scripts/check-alevel-initial-rate-hints.mjs
+
+      - name: Test enzyme-factor part2 hints
+        run: |
+          node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
+          node scripts/check-alevel-enzyme-factor2-format-hints.mjs
+
+      - name: Test reconciled hint corrections 818
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
+
+      - name: Test integrated biological-molecule hint corrections
+        run: |
+          node scripts/check-alevel-enzyme-factor-formats-hints.mjs
+          node scripts/check-alevel-enzyme-factor-alternatives-hints.mjs
+          node scripts/check-alevel-enzyme-factor-sequence-hints.mjs
+          node scripts/check-alevel-nucleic-diagram-hints.mjs
+          node scripts/check-alevel-nucleic-choice-hints.mjs
+          node scripts/check-alevel-nucleic-format-hints.mjs
+
+      - name: Test osmosis warm-up reasoning hint
+        run: node scripts/check-alevel-osmosis-warmup-hint.mjs
+
+      - name: Test Topic 2 magnification reasoning hints
+        run: node scripts/check-alevel-context-magnification-hints.mjs
+
+      - name: Test Topic 2 calculation reasoning hints
+        run: node scripts/check-alevel-topic2-calculation-hints.mjs
+
+  chromium-lesson-support:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # Keep lesson support and hub tests off the 45-minute route-check critical path.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test A-level immunity accuracy and returns
+        run: |
+          node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-mixed-memory-return.mjs
+          node scripts/check-alevel-lipid-attachment-hints.mjs
+          node scripts/check-alevel-lipid-choice-hints.mjs
+          node scripts/check-alevel-lipid-format-hints.mjs
+          node scripts/check-alevel-support-layout.mjs
+          node scripts/check-alevel-multi-hint-concealment.mjs
+          node scripts/check-alevel-matching-hint-concealment.mjs
+          node scripts/check-alevel-grid-hint-concealment.mjs
+          node scripts/check-alevel-nonempty-hint-stages.mjs
+          node scripts/check-alevel-revise-controls.mjs
+          node scripts/check-alevel-hydrolysis-calculation-hints.mjs
+          node scripts/check-alevel-monomer-choice-hints.mjs
+          node scripts/check-alevel-monomer-format-hints.mjs
+          node scripts/check-alevel-lesson-hub.mjs
+          node scripts/check-human-lesson-hub.mjs
+          node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-catchup-video-links.mjs
+          node scripts/check-video-catalogue-expansion.mjs
+          node scripts/check-gcse-practical-videos.mjs
+          node scripts/check-lesson-activities.mjs
+          node scripts/check-gcse-lesson-dotx.mjs
+      - name: Retain lesson-support screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-lesson-support-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
   chromium-smoke:
     if: ${{ always() }}
-    needs: [chromium-checks, chromium-interactions]
+    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
-      - name: Require both Chromium jobs to succeed
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require success or an explicitly approved scope skip
         env:
-          CHECKS_RESULT: ${{ needs.chromium-checks.result }}
-          INTERACTIONS_RESULT: ${{ needs.chromium-interactions.result }}
-        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success
-
+          BROWSER_JOB_RESULTS: ${{ toJSON(needs) }}
+        run: node scripts/browser-job-results.mjs
 
   additional-browser-smoke:
     name: ${{ matrix.engine }} smoke
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
-    # WebKit installs substantial system dependencies on a fresh runner.
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # Browser binaries and OS dependencies are preinstalled in the pinned image.
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -403,13 +663,9 @@ jobs:
         engine: [firefox, webkit]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./scripts/actions/browser-test-environment
         with:
-          node-version: '22'
-      - name: Install browser and test runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps ${{ matrix.engine }}
+          browser: ${{ matrix.engine }}
       - name: Test RP11 glucose calibration simulation
         run: node scripts/check-rp11-simulation.mjs ${{ matrix.engine }}
       - name: Test RP11 Catch up return
@@ -425,18 +681,17 @@ jobs:
 
   visual-audit:
     name: Readability and accessibility checks
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
-    # Allow for browser installation as well as the full accessibility audit.
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    # Allow for the full accessibility audit.
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install browser and audit runner
-        run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test A-level independent paper practice
         run: node scripts/check-alevel-paper-practice.mjs chromium
       - name: Audit representative pages and touch journeys
@@ -452,8 +707,12 @@ jobs:
 
   performance-sample:
     name: Synthetic performance sample
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && needs.scope.outputs.browser_required == 'true'
+    needs: scope
     runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -461,12 +720,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: perf-baseline
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install the browser
-        run: |
-          npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+      - uses: ./scripts/actions/browser-test-environment
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public

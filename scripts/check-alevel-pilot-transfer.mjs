@@ -36,7 +36,9 @@ export async function checkPilotTransfer(browser, base) {
     let theory = page.locator("#osmosis-theory-pilot");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     await go("topic-a2");
-    await page.getByRole("link", { name: /^Learn\s*:\s*Osmosis and water potential \(RP3\)$/i }).press("Enter");
+    // Lesson hub: the row has the title and a Revise shortcut; the title is the way into Learn.
+    assert.equal(await page.getByRole("link", { name: /^Revise\s*:\s*Osmosis and water potential \(RP3\)$/i }).getAttribute("href"), "#lesson-a2-osmosis");
+    await page.getByRole("link", { name: "Osmosis and water potential (RP3)", exact: true }).press("Enter");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     assert.equal(await theory.locator('.osm-routes [aria-current="page"]').innerText(), "Learn");
     assert(await theory.getByRole("img", { name: /number line.*minus 600.*minus 200/i }).isVisible(), "the theory guide should reuse the labelled comparison visual");
@@ -49,7 +51,7 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("heading", { name: "Apply the idea to a new membrane" }).waitFor();
     await theory.getByRole("radio", { name: /crosses both ways, with no net movement/ }).check();
     await theory.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await theory.locator(".osm-feedback").innerText(), /no net water movement.*both directions/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /no net water movement.*both directions/is);
     await go("theory-a2-osmosis?route=learn&task=learn-movement");
     await theory.getByRole("heading", { name: "Predict net movement" }).waitFor();
     await theory.getByRole("radio", { name: "Out of the cell into the solution" }).check();
@@ -70,17 +72,42 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
     await theory.getByRole("heading", { name: "Explain a mass gain" }).waitFor();
     assert.equal(await theory.getByRole("textbox").inputValue(), theoryExplanation, "targeted teaching should preserve a written revision response");
-    await go("theory-a2-osmosis?route=challenge&task=challenge-total");
-    await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
-    await theory.getByRole("textbox").fill("-650");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-percent");
+    await theory.getByRole("heading", { name: "Percentage change in mass" }).waitFor();
+    const signedPotential = theory.getByRole("textbox");
+    assert.equal(await signedPotential.getAttribute("inputmode"), "text", "Signed answers must not request the iOS keypad without a minus key");
+    await signedPotential.focus();
+    await page.keyboard.type("-8");
+    assert.equal(await signedPotential.inputValue(), "-8");
     await theory.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await theory.locator(".osm-feedback").innerText(), /−900 \+ 250 = −650/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /−8\.0%/);
     await page.getByRole("link", { name: "Explore required practical 3", exact: true }).press("Enter");
     await page.locator("#osmosis-pilot").getByRole("heading", { name: "Predict net water movement" }).waitFor();
     await page.getByRole("link", { name: "Back to osmosis learning" }).press("Enter");
-    await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
-    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-total/);
-    assert.equal(await theory.getByRole("textbox").inputValue(), "-650", "the theory-to-practical return should preserve the task and response");
+    await theory.getByRole("heading", { name: "Percentage change in mass" }).waitFor();
+    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-percent/);
+    assert.equal(await theory.getByRole("textbox").inputValue(), "-8", "the theory-to-practical return should preserve the task and response");
+    // The osmosis Challenge is its own 8-question sequence within AQA content.
+    await go("theory-a2-osmosis?route=challenge");
+    await theory.getByRole("heading", { name: "Which is highest?" }).waitFor();
+    assert.equal(await theory.locator(".osm-task > .osm-eyebrow").innerText(), "Challenge · 1 of 8");
+    assert.doesNotMatch(await theory.innerText(), /pressure potential|solute potential/i, "no beyond-specification components");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-curve");
+    await theory.locator("#osmosis-answer").fill("0.34");
+    await theory.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.equal(await theory.locator(".osm-feedback").getAttribute("data-outcome"), "correct");
+    assert(await theory.locator(".lesson-challenge-figure").evaluate(el => el.scrollWidth <= el.clientWidth + 2), "potato graph fits");
+    assert.equal(await theory.locator(".lesson-challenge-figure svg[role=img]").count(), 1, "potato results are shown as a graph");
+    await go("theory-a2-osmosis?route=challenge&task=challenge-explain");
+    await theory.getByRole("textbox").fill("Water enters by osmosis in pure water.");
+    await theory.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.equal(await theory.locator(".osm-feedback .osm-criteria li").count(), 3);
+    await go("theory-a2-osmosis?route=challenge&task=challenge-evaluate");
+    await theory.getByRole("textbox").fill("The zero-change concentration is an estimate.");
+    await theory.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.match(await theory.locator(".osm-feedback").innerText(), /similar initial water potentials/i);
+    assert.match(await theory.locator(".osm-feedback").innerText(), /do not establish exact equality/i);
+
 
     await go("practical-3?route=learn&task=learn-method");
     let host = page.locator("#osmosis-pilot");
@@ -99,7 +126,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
     await host.getByRole("radio", { name: /remove surface solution/ }).check();
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /surface solution.*final/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /surface solution.*final/is);
     await host.getByRole("link", { name: "Continue: Interpret a mass-change graph" }).press("Enter");
     await host.getByRole("heading", { name: "Interpret a mass-change graph" }).waitFor();
     assert(await host.getByRole("table", { name: "Simulated mean mass change for the graph" }).isVisible());
@@ -116,7 +143,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
     await graphAnswer.fill("0.275");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /concentration.*not a water potential/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /concentration.*not a water potential/is);
     await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
     assert.doesNotMatch(await host.locator(".osm-mode-overview").innerText(), /No exact activity matches/i);
@@ -180,7 +207,7 @@ export async function checkPilotTransfer(browser, base) {
     await tissueAnswer.fill("-540");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await host.locator(".osm-feedback").getAttribute("data-outcome"), "correct", "Keyboard hyphen-minus is accepted");
-    assert.match(await host.locator(".osm-feedback").innerText(), /0\.225.*−540.*equilibrium/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.225.*−540.*equilibrium/is);
     await host.getByRole("link", { name: "Back: Interpret a mass-change graph" }).press("Enter");
     await host.getByRole("heading", { name: "Interpret a mass-change graph" }).waitFor();
     assert.equal(await host.getByRole("textbox").inputValue(), "0.275", "Back should restore the previous answer");
@@ -194,7 +221,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
     await mitosisAnswer.fill("0.25");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /48.*12 ÷ 48.*unclear/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /48.*12\s*(?:÷\s*)?48.*unclear/is);
     await host.getByRole("link", { name: "Continue: Estimate actual cell size" }).press("Enter");
     await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
     await audit("#mitosis-pilot");
@@ -204,7 +231,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i, "the answer in millimetres is not the answer in micrometres");
     await sizeAnswer.fill("60");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /0\.060 mm.*60 µm/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.060 mm[\s\S]*60 µm/i);
     await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
     assert.equal(await host.locator(".osm-mode-overview").count(), 0);
@@ -258,7 +285,7 @@ export async function checkPilotTransfer(browser, base) {
     }
     await host.getByRole("textbox").fill("50");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /0\.050 mm.*50 µm/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.050 mm[\s\S]*50 µm/i);
     await go("practical-2?route=learn&task=learn-size&return=revise-size");
     await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
     await host.getByRole("link", { name: "Continue: Calculate a mitotic index" }).press("Enter");
@@ -283,14 +310,14 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
     await host.getByRole("radio", { name: /support a possible match/ }).check();
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/is);
     const [simulationPage] = await Promise.all([
       page.waitForEvent("popup"),
       page.getByRole("link", { name: "Open simulation", exact: true }).press("Enter")
     ]);
     await simulationPage.locator("#cstart").waitFor();
     assert.match(new URL(simulationPage.url()).pathname, /\/alevel\/chromatography\/$/);
-    assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/i);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/is);
     await simulationPage.close();
 
     // The older water-potential figure offers its plotted evidence and line

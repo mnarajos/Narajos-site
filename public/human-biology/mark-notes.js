@@ -143,10 +143,8 @@ var notes={
  [["vesicle joins the surface membrane and releases its contents outside"],["it leaves the cell"]],
  [["the protein is carried in a vesicle and never crosses the lipid tails"],["the protein goes through the membrane"]]],
 "f170-tubule-liver-evidence":[
- [["microvilli give a large surface area for uptake"],[]],
- [["less ATP means pumps maintain a weaker gradient, so less glucose is reabsorbed"],["not enough energy"]],
- [["protein is still being made in the rough ER, so the ER does not show that the whole pathway works"],[]],
- [["protein builds up and less is released, which points to a later step such as transport or secretion"],["secretion is faulty (with no evidence)"]]],
+ [["mitochondria release energy","mitochondria make ATP","mitochondria carry out aerobic respiration"],["mitochondria make energy","mitochondria are the powerhouse"]],
+ [["active transport needs energy, so these cells need many mitochondria","reabsorbing glucose by active transport needs a lot of energy"],["they need a lot of energy (with no link to active transport)"]]],
 "f170-fractionation-transfer":[
  [["organelles stayed in the liquid after the first spin and were carried into the second spin"],[]],
  [["the stronger spin made them sediment into pellet B"],[]],
@@ -472,8 +470,8 @@ var notes={
  [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
- [["the kidneys stay damaged", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
- [["it has to be repeated regularly", "waste builds up again between sessions"],["it takes a long time"]]],
+ [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
+ [["it must be repeated while kidney function remains inadequate", "waste builds up again between sessions while the kidneys cannot remove enough"],["it takes a long time", "every patient needs dialysis for life"]]],
 "var3-f171-screening-vaccination":[
  [["both are used before symptoms appear", "both aim to reduce harm from disease"],["both help people"]],
  [["vaccination prevents an infection", "screening finds disease early so treatment can start sooner"],["they work in different ways"]]],

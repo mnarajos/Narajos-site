@@ -1,14 +1,16 @@
-/* Independent Practice: commit, then self-mark one point at a time.
+/* Independent Practice: write an answer, then self-mark it one point at a time.
  *
  * A page supplies window.NARAJOS_IP before this script runs (see
- * docs/independent-practice.md). The page's own HTML stays usable without
- * JavaScript: each <article class="practice-card"> keeps its questions and its
- * <details class="answer"> review. With JavaScript, this script:
- *   - adds the start panel (materials, how it works, Do now, print);
- *   - chooses and remembers a problem set, and fills in its values;
- *   - replaces each review with "I've written my answers", then the mark
- *     scheme one point at a time (I got that / I didn't get that);
- *   - opens each block only after the one before has been marked;
+ * docs/independent-practice.md). Each question is a <section class="ip-q"
+ * id="q1"> inside a <article class="practice-card">, and each card keeps a
+ * <details class="answer"> review for use without JavaScript. This script:
+ *   - adds the start panel (materials, how it works, Do now, problem set, print);
+ *   - opens on problem set A, or the set chosen earlier, and fills in its values;
+ *   - replaces each review with "I've written my answers", then the mark scheme
+ *     for that question, one point at a time (I got that / I didn't get that);
+ *   - for a calculation, asks about the final answer first, so that a correct
+ *     answer gets full marks and the method points stay closed;
+ *   - opens each question only after the one before has been marked;
  *   - saves progress on this device, and ends with next steps.
  * It never claims to have marked the learner's work.
  */
@@ -17,10 +19,7 @@
   var cfg = window.NARAJOS_IP;
   if (!cfg || !document.querySelector) return;
 
-  var RATINGS = [
-    ['met', 'I got that'],
-    ['work', "I didn't get that"]
-  ];
+  var RATINGS = { met: 'I got that', work: "I didn't get that" };
   var TERMS = {
     accept: ['Accept', "This isn't the usual mark scheme wording, but you can get the mark for saying this."],
     allow: ['Allow', 'Means the same as accept.'],
@@ -31,9 +30,10 @@
     ecf: ['Error carried forward', 'If you used your own wrong answer from an earlier step correctly, you can still get the marks for the later step.']
   };
   var DICTIONARY = '/dictionary/?course=alevel';
+  var questions = cfg.questions;
 
   /* ---------- storage ---------- */
-  var KEY = 'narajos-ip:' + cfg.id;
+  var KEY = 'narajos-ip2:' + cfg.id;
   var storageOk = true;
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
@@ -45,25 +45,24 @@
     catch (e) { storageOk = false; }
   }
 
-  /* ---------- problem set ---------- */
+  /* ---------- problem set: from ?set=, else the last one used here, else the first ---------- */
   var sets = cfg.problemSets || null;
   function chooseSet() {
     if (!sets) return null;
     var asked = (new URLSearchParams(location.search).get('set') || '').toUpperCase();
     if (sets.indexOf(asked) > -1) return asked;
-    if (store.current && sets.indexOf(store.current) > -1) return store.current;
-    return sets[Math.floor(Math.random() * sets.length)];
+    if (sets.indexOf(store.current) > -1) return store.current;
+    return sets[0];
   }
   var setLetter = chooseSet();
+  var stateKey = setLetter || 'only';
   store.current = setLetter;
   store.sets = store.sets || {};
-  var stateKey = setLetter || 'only';
   var state = store.sets[stateKey] = store.sets[stateKey] || {};
-  state.ratings = state.ratings || {};
-  state.committed = state.committed || {};
-  state.done = state.done || {};
   if (!state.started) state.started = today();
+  state.q = state.q || {};
   save();
+  function qState(q) { return state.q[q.n] = state.q[q.n] || { r: {} }; }
 
   var values = cfg.derive ? cfg.derive(setLetter) : {};
   function fill(text) {
@@ -88,271 +87,340 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
+  // Text with **bold** marking points, used in model answers.
+  function rich(tag, text) {
+    return el(tag, {}, fill(text).split('**').map(function (part, i) {
+      return i % 2 ? el('strong', { text: part }) : part;
+    }));
+  }
+  function button(cls, text, onclick) {
+    var b = el('button', { type: 'button', cls: cls, text: text });
+    b.addEventListener('click', onclick);
+    return b;
+  }
+  function marksText(n) { return n + (n === 1 ? ' mark' : ' marks'); }
   var live = el('p', { cls: 'ip-sr', 'aria-live': 'polite' });
   document.body.appendChild(live);
   function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
 
+  var termId = 0;
   function termButton(key) {
-    var t = TERMS[key];
-    var id = 'ip-term-' + key + '-' + Math.random().toString(36).slice(2, 7);
-    var btn = el('button', { type: 'button', cls: 'ip-term', 'aria-expanded': 'false', 'aria-controls': id, text: t[0] });
+    var t = TERMS[key], id = 'ip-term-' + (++termId);
     var def = el('span', { cls: 'ip-term-def', id: id, hidden: '' }, [
-      el('strong', { text: t[0] + ': ' }), t[1] + ' ',
-      el('a', { href: DICTIONARY, text: 'Dictionary' })
+      el('strong', { text: t[0] + ': ' }), t[1] + ' ', el('a', { href: DICTIONARY, text: 'Dictionary' })
     ]);
-    btn.addEventListener('click', function () {
+    var btn = button('ip-term', t[0], function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      if (open) def.setAttribute('hidden', ''); else def.removeAttribute('hidden');
+      def.hidden = open;
     });
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
     return [btn, def];
   }
 
-  /* ---------- values in the page ---------- */
+  /* ---------- the set's values in the page ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-ip-v]'), function (n) {
     var k = n.getAttribute('data-ip-v');
     if (Object.prototype.hasOwnProperty.call(values, k)) n.textContent = values[k];
   });
+  if (cfg.draw) cfg.draw(values, document);
 
   /* ---------- start panel ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.ip-legacy'), function (n) { n.hidden = true; });
   var hero = document.querySelector('.page-hero');
   if (hero) {
-    var how = el('ol', { cls: 'ip-how' }, [
-      el('li', { text: 'Answer each group of questions in your book, without your notes.' }),
-      el('li', { text: "Tick “I've written my answers” to open the mark scheme." }),
-      el('li', { text: 'Self-mark one point at a time in your marking colour.' }),
-      el('li', { text: 'Correct your answer underneath, without rubbing anything out.' })
-    ]);
     var title = cfg.title + (setLetter ? ', problem set ' + setLetter : '');
     var start = el('section', { cls: 'ip-start', 'aria-label': 'Before you start' }, [
       el('p', { cls: 'ip-time', text: 'Independent Practice · ' + cfg.time }),
       el('p', {}, [el('strong', { text: 'You need: ' }), cfg.materials]),
-      el('p', { cls: 'ip-label' }, [el('strong', { text: 'How it works:' })]),
-      how,
-      el('p', { cls: 'ip-donow' }, [el('strong', { text: 'Do now: ' }), 'write the date and title in your book: ',
-        el('span', { cls: 'ip-title-line', text: state.started + ' ' + title })]),
-      cfg.note ? el('p', { cls: 'ip-note', text: cfg.note }) : null
+      el('p', { cls: 'ip-label ip-noprint' }, [el('strong', { text: 'How it works:' })]),
+      el('ol', { cls: 'ip-how ip-noprint' }, [
+        'Answer one question in your book, without your notes.',
+        'Tap “I’ve written my answers” to open its mark scheme.',
+        'Self-mark one point at a time in your marking colour.',
+        'Correct your answer underneath, without rubbing anything out.'
+      ].map(function (t) { return el('li', { text: t }); })),
+      el('div', { cls: 'ip-donow' }, [
+        el('p', { cls: 'ip-donow-lead', text: 'Do now: write the title and date in your book.' }),
+        el('p', { cls: 'ip-title-line', text: title + ' · ' + state.started })
+      ])
     ]);
-    var printBtn = el('button', { type: 'button', cls: 'ip-secondary ip-noprint', text: 'Print the questions' });
-    printBtn.addEventListener('click', function () { window.print(); });
-    start.appendChild(el('p', { cls: 'ip-noprint' }, [printBtn]));
+    if (sets && sets.length > 1) {
+      start.appendChild(el('p', { cls: 'ip-sets ip-noprint' }, ['Problem set: '].concat(sets.map(function (s) {
+        var a = el('a', { href: location.pathname + '?set=' + s, text: s, 'aria-label': 'Problem set ' + s });
+        if (s === setLetter) a.setAttribute('aria-current', 'true');
+        return a;
+      }))));
+    }
+    start.appendChild(el('p', { cls: 'ip-noprint ip-print' }, [button('ip-link-btn', 'Print the questions', function () { window.print(); })]));
     if (!storageOk) start.appendChild(el('p', { cls: 'ip-warn', role: 'status', text: "Your progress can't be saved on this device, so it will be lost if you close this page." }));
     var h1 = hero.querySelector('h1');
     hero.insertBefore(start, h1 ? h1.nextSibling : hero.firstChild);
   }
 
-  /* ---------- blocks ---------- */
-  var cards = cfg.blocks.map(function (b) { return document.getElementById(b.section); });
-  var reviewEls = [];
-
-  cfg.blocks.forEach(function (block, bi) {
-    var card = cards[bi];
-    if (!card) return;
+  /* ---------- questions ---------- */
+  var cards = [];
+  questions.forEach(function (q) {
+    q.el = document.getElementById('q' + q.n);
+    q.card = q.el.closest('.practice-card');
+    if (cards.indexOf(q.card) < 0) cards.push(q.card);
+    q.review = el('div', { cls: 'ip-review' });
+    q.el.appendChild(q.review);
+  });
+  cards.forEach(function (card) {
     var old = card.querySelector('details.answer');
-    if (old) old.remove();
-    var review = el('div', { cls: 'ip-review', 'data-block': block.id });
-    card.appendChild(review);
-    reviewEls[bi] = review;
+    while (old) { old.remove(); old = card.querySelector('details.answer'); }
   });
 
-  function blockFinished(bi) { return !!state.done[cfg.blocks[bi].id]; }
-  function firstOpen() {
-    for (var i = 0; i < cfg.blocks.length; i++) if (!blockFinished(i)) return i;
-    return cfg.blocks.length;
+  function finished(q) { return !!qState(q).done; }
+
+  // The marking steps for a question depend on the answers so far: a "No" to a
+  // calculation's final answer opens that part's method points.
+  function stepsFor(q) {
+    var r = qState(q).r, steps = [];
+    q.parts.forEach(function (p) {
+      var points = p.points || [];
+      if (p.answer) {
+        steps.push({ key: p.id + ':answer', kind: 'answer', part: p });
+        if (r[p.id + ':answer'] !== 'no') return;
+      }
+      if (p.pick) { steps.push({ key: p.id + ':pick', kind: 'pick', part: p }); return; }
+      points.forEach(function (pt, i) { steps.push({ key: p.id + ':' + i, kind: 'point', part: p, i: i }); });
+    });
+    return steps;
+  }
+  function score(q, p) {
+    var r = qState(q).r;
+    if (p.answer && r[p.id + ':answer'] === 'yes') return p.marks;
+    if (p.pick) return Math.min(Number(r[p.id + ':pick']) || 0, p.marks);
+    var met = (p.points || []).filter(function (_, i) { return r[p.id + ':' + i] === 'met'; }).length;
+    var limit = p.needs && r[p.id + ':' + p.needs.point] !== 'met' ? p.needs.otherwiseMax : p.marks;
+    return Math.min(met, limit);
   }
 
   function renderAll() {
-    var open = firstOpen();
-    cfg.blocks.forEach(function (block, bi) {
-      var card = cards[bi];
-      if (!card) return;
-      var locked = bi > open;
-      card.classList.toggle('ip-locked', locked);
-      var lockNote = card.querySelector('.ip-lock-note');
-      if (locked && !lockNote) {
-        var prev = cfg.blocks[bi - 1];
-        lockNote = el('p', { cls: 'ip-lock-note ip-noprint', text: block.label + ' open after you have marked ' + prev.label.toLowerCase() + '.' });
-        card.insertBefore(lockNote, card.querySelector('h2') ? card.querySelector('h2').nextSibling : card.firstChild);
-      } else if (!locked && lockNote) lockNote.remove();
-      renderReview(bi);
+    var open = questions.length;
+    questions.some(function (q, i) { if (!finished(q)) { open = i; return true; } return false; });
+    questions.forEach(function (q, i) {
+      q.el.classList.toggle('ip-q-locked', i > open);
+      renderReview(q, i);
+    });
+    cards.forEach(function (card) {
+      var mine = questions.filter(function (q) { return q.card === card; });
+      var first = questions.indexOf(mine[0]);
+      card.classList.toggle('ip-locked', first > open);
+      var note = card.querySelector('.ip-lock-note');
+      if (note) note.remove();
+      // One note, at the point where the page currently stops.
+      if (first <= open + 1 && first > open) {
+        card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: 'Opens after you have marked Q' + questions[open].n + '.' }), card.querySelector('h2').nextSibling);
+      } else {
+        var next = mine.filter(function (q) { return questions.indexOf(q) === open + 1; })[0];
+        if (next) card.insertBefore(el('p', { cls: 'ip-lock-note ip-noprint', text: 'Q' + next.n + ' opens after you have marked Q' + questions[open].n + '.' }), next.el);
+      }
     });
     renderEnd();
   }
 
-  function renderReview(bi) {
-    var block = cfg.blocks[bi], review = reviewEls[bi];
-    if (!review) return;
-    review.textContent = '';
-    if (cards[bi].classList.contains('ip-locked')) return;
-    if (!state.committed[block.id]) {
-      var go = el('button', { type: 'button', cls: 'ip-primary', text: "I've written my answers" });
-      go.addEventListener('click', function () {
-        state.committed[block.id] = true; save(); renderReview(bi);
-        var first = review.querySelector('.ip-point-current');
-        if (first) first.focus();
-        say('Mark scheme open for ' + block.label.toLowerCase() + '.');
-      });
-      review.appendChild(el('p', { cls: 'ip-commit-help', text: 'Answer ' + block.label.toLowerCase() + ' in your book first. The mark scheme opens when you tick this.' }));
-      review.appendChild(go);
-      return;
-    }
-    review.appendChild(el('h3', { cls: 'ip-review-h', text: 'Mark scheme · ' + block.label.toLowerCase() }));
-    if (block.answerFigure) {
-      var fig = el('figure', { cls: 'ip-answer-figure' }, [
-        el('img', { src: block.answerFigure.src, alt: block.answerFigure.alt }),
-        el('figcaption', { text: block.answerFigure.caption })
-      ]);
-      review.appendChild(fig);
-    }
-    var current = null;
-    block.questions.forEach(function (q) {
-      if (current) return;
-      var qBox = el('section', { cls: 'ip-question', 'aria-label': 'Question ' + q.n });
-      review.appendChild(qBox);
-      var marks = q.marks + (q.marks === 1 ? ' mark' : ' marks');
-      qBox.appendChild(el('h4', { text: 'Question ' + q.n + ' · ' + marks }));
-      if (q.points.length > q.marks) {
-        var maxLine = el('p', { cls: 'ip-max' }, ['Worth ' + marks + '. There are ' + q.points.length + ' points; you can count up to ' + q.marks + '. ']);
-        termButton('max').forEach(function (n) { maxLine.appendChild(n); });
-        qBox.appendChild(maxLine);
-      }
-      var r = state.ratings[q.n] = state.ratings[q.n] || {};
-      for (var pi = 0; pi < q.points.length; pi++) {
-        if (!r[pi]) { current = { q: q, pi: pi, box: qBox }; break; }
-        qBox.appendChild(pointDone(q, pi, r[pi], bi));
-        (q.notes || []).forEach(function (note) {
-          if (note.after === pi + 1) qBox.appendChild(el('p', { cls: 'ip-feedback-note', text: fill(note.text) }));
-        });
-      }
-      if (!current) qBox.appendChild(questionSummary(q, r));
-    });
-    if (current) {
-      current.box.appendChild(pointCard(current.q, current.pi, bi));
-      return;
-    }
-    var finished = el('div', { cls: 'ip-block-end' });
-    var next = cfg.blocks[bi + 1];
-    if (!blockFinished(bi)) {
-      var btn = el('button', { type: 'button', cls: 'ip-primary', text: next ? 'Continue to ' + next.label.toLowerCase() : 'Finish' });
-      btn.addEventListener('click', function () {
-        state.done[block.id] = true; save(); renderAll();
-        var target = next ? cards[bi + 1] : document.getElementById('ip-end');
-        if (target) {
-          target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-          var h = target.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-        }
-      });
-      finished.appendChild(btn);
-    }
-    review.appendChild(finished);
+  function focusOn(node) {
+    if (!node) return;
+    if (node.tagName !== 'BUTTON' && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
+    node.focus();
   }
 
-  function pointText(q, pi) { return fill(q.points[pi].text); }
+  function renderReview(q, qi) {
+    var s = qState(q), review = q.review;
+    review.textContent = '';
+    if (q.el.classList.contains('ip-q-locked')) return;
+    if (!s.open) {
+      var label = q.parts.length > 1 ? "I've written my answers" : "I've written my answer";
+      review.appendChild(button('ip-primary', label, function () {
+        s.open = true; save(); renderReview(q, qi);
+        focusOn(review.querySelector('.ip-point-current'));
+        say('Mark scheme open for question ' + q.n + '.');
+      }));
+      return;
+    }
+    if (!s.pen && !s.done) {
+      review.appendChild(button('ip-pen', 'Switch to a different colour for marking', function () {
+        s.pen = true; save(); renderReview(q, qi);
+        focusOn(review.querySelector('.ip-point-current') || review.querySelector('.ip-summary'));
+      }));
+    }
+    review.appendChild(el('h3', { cls: 'ip-review-h', text: 'Mark scheme for Q' + q.n }));
+    var steps = stepsFor(q), lastPart = null, current = null;
+    steps.some(function (step, i) {
+      var p = step.part;
+      if (p !== lastPart) {
+        lastPart = p;
+        if (q.parts.length > 1) review.appendChild(el('h4', { cls: 'ip-part-h', text: 'Q' + p.id + ' · ' + marksText(p.marks) }));
+        if ((p.points || []).length > p.marks) {
+          var max = el('p', { cls: 'ip-max' }, ['Worth ' + marksText(p.marks) + '. There are ' + p.points.length + ' points; you can count up to ' + p.marks + '. ' + (p.needs ? p.needs.text + ' ' : '')]);
+          termButton('max').forEach(function (n) { max.appendChild(n); });
+          review.appendChild(max);
+        }
+      }
+      if (s.r[step.key] === undefined) { current = step; review.appendChild(stepCard(q, qi, step)); return true; }
+      review.appendChild(stepDone(q, qi, step, steps.slice(i)));
+      var lastOfPart = !steps[i + 1] || steps[i + 1].part !== p;
+      if (lastOfPart && p.note) review.appendChild(el('p', { cls: 'ip-feedback-note', text: fill(p.note) }));
+      return false;
+    });
+    if (!current) questionEnd(q, qi);
+  }
 
-  function pointCard(q, pi, bi) {
-    var p = q.points[pi];
-    var card = el('div', { cls: 'ip-point ip-point-current', tabindex: '-1', role: 'group', 'aria-label': 'Question ' + q.n + ', point ' + (pi + 1) + ' of ' + q.points.length });
-    card.appendChild(el('p', { cls: 'ip-point-count', text: 'Point ' + (pi + 1) + ' of ' + q.points.length }));
-    card.appendChild(el('p', { cls: 'ip-ask', text: q.ask || 'Did you say:' }));
-    card.appendChild(el('p', { cls: 'ip-point-text', text: pointText(q, pi) }));
-    [['accept', p.accept], ['reject', p.reject], ['ignore', p.ignore]].forEach(function (pair) {
-      if (!pair[1] || !pair[1].length) return;
-      var line = el('p', { cls: 'ip-line ip-line-' + pair[0] });
-      var t = termButton(pair[0]);
-      line.appendChild(t[0]);
-      line.appendChild(document.createTextNode(' ' + pair[1].map(fill).join('; ')));
-      card.appendChild(line);
+  function lines(card, item) {
+    ['accept', 'reject', 'ignore'].forEach(function (kind) {
+      if (!item[kind] || !item[kind].length) return;
+      var t = termButton(kind);
+      card.appendChild(el('p', { cls: 'ip-line ip-line-' + kind }, [t[0], ' ' + item[kind].map(fill).join('; ')]));
       card.appendChild(t[1]);
     });
-    var choices = el('div', { cls: 'ip-ratings', role: 'group', 'aria-label': 'Did your answer include this point?' });
-    RATINGS.forEach(function (rt) {
-      var b = el('button', { type: 'button', cls: 'ip-rate ip-rate-' + rt[0], text: rt[1] });
-      b.addEventListener('click', function () {
-        state.ratings[q.n][pi] = rt[0]; save(); renderReview(bi);
-        var nextCard = reviewEls[bi].querySelector('.ip-point-current') || reviewEls[bi].querySelector('.ip-summary:last-of-type') || reviewEls[bi].querySelector('.ip-block-end button');
-        if (nextCard) { if (!nextCard.hasAttribute('tabindex') && nextCard.tagName !== 'BUTTON') nextCard.setAttribute('tabindex', '-1'); nextCard.focus(); }
-        say(rt[1] + '.');
-      });
-      choices.appendChild(b);
-    });
+  }
+
+  function stepText(step) {
+    var p = step.part;
+    if (step.kind === 'answer') return p.answer.text;
+    if (step.kind === 'pick') return p.pick.text;
+    var pt = p.points[step.i];
+    return pt.ask ? 'Did you ' + pt.text.charAt(0).toLowerCase() + pt.text.slice(1) : pt.text;
+  }
+
+  function stepCard(q, qi, step) {
+    var p = step.part, card, choices;
+    function choose(value, spoken) {
+      return function () {
+        qState(q).r[step.key] = value; save(); renderReview(q, qi);
+        focusOn(q.review.querySelector('.ip-point-current') || q.review.querySelector('.ip-summary'));
+        say(spoken);
+      };
+    }
+    card = el('div', { cls: 'ip-point ip-point-current', tabindex: '-1', role: 'group', 'aria-label': 'Q' + p.id + ' mark scheme' });
+    choices = el('div', { cls: 'ip-ratings' });
+    if (step.kind === 'answer') {
+      card.appendChild(el('p', { cls: 'ip-ask', text: fill(p.answer.text) }));
+      if (p.answer.help) card.appendChild(el('p', { cls: 'ip-help', text: fill(p.answer.help) }));
+      lines(card, p.answer);
+      choices.appendChild(button('ip-rate ip-rate-met', 'Yes', choose('yes', 'Yes.')));
+      choices.appendChild(button('ip-rate ip-rate-work', 'No', choose('no', 'No.')));
+    } else if (step.kind === 'pick') {
+      card.appendChild(el('p', { cls: 'ip-ask', text: fill(p.pick.text) }));
+      card.appendChild(el('ul', { cls: 'ip-pick' }, p.pick.options.map(function (o) { return el('li', { text: fill(o) }); })));
+      lines(card, p.pick);
+      for (var n = p.marks; n >= 0; n--) {
+        var label = n === 0 ? 'I got none' : 'I got ' + n;
+        choices.appendChild(button('ip-rate ' + (n === p.marks ? 'ip-rate-met' : n ? '' : 'ip-rate-work'), label, choose(n, label + '.')));
+      }
+    } else {
+      var pt = p.points[step.i];
+      if (p.points.length > 1) card.appendChild(el('p', { cls: 'ip-point-count', text: 'Point ' + (step.i + 1) + ' of ' + p.points.length }));
+      if (pt.ecf) termButton('ecf').forEach(function (node, i) { card.appendChild(i ? node : el('p', { cls: 'ip-line' }, [node])); });
+      card.appendChild(el('p', { cls: 'ip-ask', text: pt.ask || 'Did you say:' }));
+      card.appendChild(el('p', { cls: 'ip-point-text', text: fill(pt.text) }));
+      lines(card, pt);
+      ['met', 'work'].forEach(function (k) { choices.appendChild(button('ip-rate ip-rate-' + k, RATINGS[k], choose(k, RATINGS[k] + '.'))); });
+    }
     card.appendChild(choices);
     return card;
   }
 
-  function pointDone(q, pi, rating, bi) {
-    var label = RATINGS.filter(function (r) { return r[0] === rating; })[0][1];
-    var row = el('div', { cls: 'ip-point-done ip-done-' + rating }, [
-      el('span', { cls: 'ip-done-text', text: (pi + 1) + '. ' + pointText(q, pi) }),
+  function stepDone(q, qi, step, later) {
+    var value = qState(q).r[step.key], good, label;
+    if (step.kind === 'answer') { good = value === 'yes'; label = good ? 'Yes' : 'No'; }
+    else if (step.kind === 'pick') { good = value === step.part.marks; label = value + ' of ' + step.part.marks; }
+    else { good = value === 'met'; label = RATINGS[value]; }
+    var row = el('div', { cls: 'ip-point-done ip-done-' + (good ? 'met' : 'work') }, [
+      el('span', { cls: 'ip-done-text', text: fill(stepText(step)) }),
       el('span', { cls: 'ip-done-rating', text: label })
     ]);
-    var change = el('button', { type: 'button', cls: 'ip-link-btn', text: 'Change', 'aria-label': 'Change your rating for question ' + q.n + ', point ' + (pi + 1) });
-    change.addEventListener('click', function () {
-      // Clear this point and the ones after it in this question, so they are asked again in order.
-      for (var i = pi; i < q.points.length; i++) delete state.ratings[q.n][i];
-      delete state.done[cfg.blocks[bi].id];
+    var change = button('ip-link-btn', 'Change', function () {
+      // Ask this step and the ones after it in this question again, in order.
+      later.forEach(function (st) { delete qState(q).r[st.key]; });
+      delete qState(q).done;
       save(); renderAll();
-      var c = reviewEls[bi].querySelector('.ip-point-current'); if (c) c.focus();
+      focusOn(q.review.querySelector('.ip-point-current'));
     });
+    change.setAttribute('aria-label', 'Change your marking for Q' + step.part.id + (step.kind === 'point' ? ', point ' + (step.i + 1) : ''));
     row.appendChild(change);
     return row;
   }
 
-  function questionSummary(q, r) {
-    var met = 0, work = 0;
-    q.points.forEach(function (_, i) { if (r[i] === 'met') met++; else work++; });
-    var score = Math.min(met, q.marks);
-    var box = el('div', { cls: 'ip-summary', tabindex: '-1' });
-    var lead = q.points.length > q.marks && met > q.marks
-      ? 'You included ' + met + ' points; you can count up to ' + q.marks + '.'
-      : 'You included ' + met + ' of ' + q.points.length + ' points.';
-    box.appendChild(el('p', {}, [lead + ' Write ', el('strong', { text: score + '/' + q.marks }), ' next to question ' + q.n + ' in your marking colour.']));
-    if (work) box.appendChild(el('p', { text: 'Correct your answer underneath in your marking colour.' }));
-    return box;
+  function questionEnd(q, qi) {
+    var s = qState(q), full = true;
+    var marks = q.parts.map(function (p) {
+      var got = score(q, p);
+      if (got < p.marks) full = false;
+      return 'Q' + p.id + ': ' + got + '/' + p.marks;
+    });
+    q.review.appendChild(el('div', { cls: 'ip-summary', tabindex: '-1' }, [
+      el('p', {}, ['Write in your marking colour: ', el('strong', { text: marks.join(', ') })]),
+      full ? null : el('p', { text: 'Then correct your answer underneath.' })
+    ]));
+    if (q.answerFigure) {
+      q.review.appendChild(el('figure', { cls: 'ip-answer-figure' }, [
+        el('img', { src: q.answerFigure.src, alt: q.answerFigure.alt }),
+        el('figcaption', { text: q.answerFigure.caption })
+      ]));
+    }
+    if (q.model) {
+      q.review.appendChild(el('div', { cls: 'model-answer' }, [
+        el('p', { cls: 'model-answer-label', text: 'Model answer' }),
+        el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
+      ]));
+    }
+    if (s.done) return;
+    var next = questions[qi + 1];
+    q.review.appendChild(el('p', { cls: 'ip-block-end' }, [button('ip-primary', next ? 'Continue to Q' + next.n : 'Finish', function () {
+      s.done = true; save(); renderAll();
+      var target = next ? (next.card === q.card ? next.el : next.card) : document.getElementById('ip-end');
+      var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      var h = target.querySelector('h2, h3');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    })]));
   }
 
   /* ---------- end ---------- */
   function renderEnd() {
     var end = document.getElementById('ip-end');
-    var all = cfg.blocks.every(function (_, i) { return blockFinished(i); });
-    if (!all) { if (end) end.remove(); return; }
+    if (!questions.every(finished)) { if (end) end.remove(); return; }
     if (!end) {
       end = el('section', { id: 'ip-end', cls: 'practice-card ip-end ip-noprint' });
       var last = cards[cards.length - 1];
       last.parentNode.insertBefore(end, last.nextSibling);
     }
     end.textContent = '';
-    end.appendChild(el('h2', { text: 'Finished' }));
-    end.appendChild(el('p', { text: 'Check you have marked every point in your marking colour and corrected at least one answer.' }));
-    var goOver = [], seen = {};
-    cfg.blocks.forEach(function (b) {
-      b.questions.forEach(function (q) {
-        q.points.forEach(function (p, i) {
-          var r = (state.ratings[q.n] || {})[i];
-          if (r !== 'met' && p.learn && !seen[p.learn.href]) { seen[p.learn.href] = 1; goOver.push(p.learn); }
-        });
+    var got = 0, total = 0, goOver = [], seen = {};
+    questions.forEach(function (q) {
+      q.parts.forEach(function (p) {
+        var mine = score(q, p), link = p.learn || cfg.learn;
+        got += mine; total += p.marks;
+        if (mine < p.marks && link && !seen[link.href]) { seen[link.href] = 1; goOver.push(link); }
       });
     });
-    var allMet = cfg.blocks.every(function (b) {
-      return b.questions.every(function (q) { return q.points.every(function (_, i) { return (state.ratings[q.n] || {})[i] === 'met'; }); });
-    });
+    var full = got === total;
+    end.appendChild(el('h2', { text: 'Finished' }));
+    end.appendChild(el('p', {}, ['Write your total in your marking colour: ', el('strong', { text: got + '/' + total }), '. This is your own marking; the site has not marked your work.']));
     if (goOver.length) {
       end.appendChild(el('h3', { text: 'Go over these next' }));
       end.appendChild(el('ul', { cls: 'ip-next' }, goOver.map(function (l) { return el('li', {}, [el('a', { href: l.href, text: l.label })]); })));
     }
-    if (allMet || (!goOver.length && cfg.next)) {
-      end.appendChild(el('h3', { text: allMet ? 'You included every point' : 'Next' }));
+    if (full && cfg.next) {
+      end.appendChild(el('h3', { text: 'You got every mark. Try next' }));
       var list = el('ul', { cls: 'ip-next' });
-      if (cfg.next && cfg.next.practice) list.appendChild(el('li', {}, [el('a', { href: cfg.next.practice.href, text: cfg.next.practice.label })]));
-      if (allMet && cfg.next && cfg.next.video) list.appendChild(el('li', {}, [videoLink(cfg.next.video)]));
-      if (list.children.length) end.appendChild(list);
+      if (cfg.next.practice) list.appendChild(el('li', {}, [el('a', { href: cfg.next.practice.href, text: cfg.next.practice.label })]));
+      if (cfg.next.video) list.appendChild(el('li', {}, [videoLink(cfg.next.video)]));
+      end.appendChild(list);
     }
     if (sets && sets.length > 1) {
       var other = sets[(sets.indexOf(setLetter) + 1) % sets.length];
-      var again = el('a', { cls: 'ip-secondary', href: location.pathname + '?set=' + other, text: 'Try problem set ' + other });
-      end.appendChild(el('p', { text: 'For revision later, the same questions with different data: ' }, []));
-      end.lastChild.appendChild(again);
+      end.appendChild(el('p', {}, ['For revision later, the same questions with different data: ',
+        el('a', { href: location.pathname + '?set=' + other, text: 'Try problem set ' + other })]));
     }
+    end.appendChild(el('p', {}, [button('ip-link-btn', 'Clear my marking and start again', function () {
+      delete store.sets[stateKey]; save(); location.reload();
+    })]));
     if (cfg.back) end.appendChild(el('p', {}, [el('a', { href: cfg.back.href, text: cfg.back.label })]));
   }
 

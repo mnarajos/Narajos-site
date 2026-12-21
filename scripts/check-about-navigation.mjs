@@ -70,7 +70,7 @@ export async function checkAboutNavigation(browser, base) {
  await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
  await page.goto(base+"/gcse/#topic-b1");
- const learn=page.getByRole("link",{name:"Learn: Cell structures",exact:true});
+ const learn=page.locator('li.hub-row a.hub-row-title[href="/science-catch-up/lesson/?topic=cell-structures&from=gcse"]').first();
  assert.equal(await learn.getAttribute("href"),"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
  await learn.click();
  await page.waitForURL(base+"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
@@ -78,7 +78,11 @@ export async function checkAboutNavigation(browser, base) {
  await page.goto(base+"/science-catch-up/?year=9");
  assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
  await page.goto(base+"/about/");
- assert.deepEqual(await page.locator("main h2").allTextContents(),["About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ assert.match(await page.locator("main").innerText(),/not produced or endorsed by AQA or Cambridge OCR/);
+ for(const [route,code] of [["/gcse/","8464"],["/alevel/","7401.*7402"],["/human-biology/","H049.*H149"]]) {
+  assert.match(await page.locator(`main a[href="${route}"]`).innerText(),new RegExp(code));
+ }
  const support=page.getByRole("complementary",{name:"Support the development of these resources"});
  assert(await support.isVisible());
  assert.match(await support.innerText(),/cost money to produce.*educator.*optional contribution.*neither requested nor accepted from students/s);
@@ -93,8 +97,9 @@ export async function checkAboutNavigation(browser, base) {
  for(const path of ["/","/about/","/privacy/","/science-catch-up/","/gcse/","/alevel/","/human-biology/","/teacher/","/alevel/respiration/"]) {
   await page.goto(base+path);
   const footer=page.locator("footer");
+  assert.doesNotMatch(await footer.innerText(),/unofficial revision tool|not (?:produced or )?endorsed/i,path);
   assert.equal(await footer.getByRole("link",{name:"About",exact:true}).getAttribute("href"),"/about/",path);
-  assert.equal(await footer.getByRole("link",{name:"Feedback & Suggestions",exact:true}).getAttribute("href"),"/about/#feedback",path);
+  assert.equal(await footer.getByRole("link",{name:"Feedback",exact:true}).getAttribute("href"),"/about/#feedback",path);
  }
  await page.goto(base+"/teaching/simulations/");
  assert.equal(await page.locator(".site-nav [aria-current=page]").textContent(),"Models and simulations");

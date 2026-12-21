@@ -81,7 +81,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-interpret/);
     assert.equal(await interpolation.inputValue(), "0.3");
     await go("practical-3?route=challenge&task=challenge-loss");
-    await pilot.getByRole("radio", { name: /−1% at 0.30/ }).check();
+    await pilot.getByRole("radio", { name: /The result at 0\.30/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await pilot.locator(".osm-feedback").innerText(), /water loss/i);
     assert.equal(await pilot.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1);
@@ -89,7 +89,7 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Identify water loss" }).press("Enter");
     await pilot.getByRole("heading", { name: "Identify water loss" }).waitFor();
-    assert(await pilot.getByRole("radio", { name: /−1% at 0.30/ }).isChecked());
+    assert(await pilot.getByRole("radio", { name: /The result at 0\.30/ }).isChecked());
     await page.evaluate(() => sessionStorage.removeItem("narajos.osmosis-rp3.pilot.v1.revise-mass"));
     await page.reload(); // Clear the module's in-memory fallback for this fresh timing scenario.
     await go("practical-3?route=revise&task=revise-mass");
@@ -336,7 +336,7 @@ export async function checkOsmosisPilot(browser, base) {
     await words.goto(app + "#practical-3?route=learn&task=learn-water");
     const host = words.locator("#osmosis-pilot");
     const panel = words.locator("dialog.vocabulary-panel[open]");
-    assert.equal(await words.getByRole("button", { name: "Word help", exact: true }).isVisible(), false);
+    assert.equal(await words.getByRole("button", { name: "Glossary", exact: true }).isVisible(), false);
     assert.equal(await host.locator('.osm-hints [data-vocabulary-term]').count(), 0);
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     const term = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="sucrose"]');
@@ -346,6 +346,14 @@ export async function checkOsmosisPilot(browser, base) {
     await words.keyboard.press("Escape");
     assert(await term.evaluate(el => el === document.activeElement), "closing a definition returns focus to its trigger");
     assert.equal(await host.locator('.osm-hints [data-vocabulary-term="water-potential"], .osm-hints [data-vocabulary-term="osmosis"]').count(), 0);
+    await words.evaluate(() => { location.hash = "#practical-3?route=learn&task=learn-results"; });
+    await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    const sucrose = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="sucrose"]');
+    await sucrose.press("Enter");
+    assert(await panel.locator(".vocabulary-meaning").isVisible());
+    await panel.getByRole("button", { name: "Close word help" }).press("Enter");
+    assert(await sucrose.evaluate(el => el === document.activeElement));
     await words.evaluate(() => { location.hash = "#practical-3?route=challenge&task=challenge-interpret"; });
     await host.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -356,7 +364,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert(await estimate.evaluate(el => el === document.activeElement));
     await words.goto(app + "#practical-10");
     await words.getByRole("heading", { name: "Follow an animal’s track" }).waitFor();
-    assert(await words.getByRole("button", { name: "Word help", exact: true }).isVisible());
+    assert(await words.getByRole("button", { name: "Glossary", exact: true }).isVisible());
   } finally {
     await words.close();
   }

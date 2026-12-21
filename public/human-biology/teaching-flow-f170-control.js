@@ -264,7 +264,7 @@
          ["About 56 s longer.", "That subtracts the speeds. Time is distance divided by speed."],
          ["About 0.225 s longer.", "That is the time in the demyelinated axon, not the extra time."],
          ["About 0.21 s longer.", ""]],
-        "Time is distance divided by speed: 0.9 ÷ 60 = 0.015 s and 0.9 ÷ 4 = 0.225 s. The difference is 0.225 − 0.015 = 0.21 s.",
+        "Time is distance divided by speed: ⟦0.9|60⟧ = 0.015 s and ⟦0.9|4⟧ = 0.225 s. The difference is 0.225 − 0.015 = 0.21 s.",
         ["Work out each time, then subtract."], "Go back to the paragraph on myelin and conduction speed.")
     ];
 
@@ -364,7 +364,7 @@
     ];
 
     const gametes = [
-      choice("sperm-mito", "Link", "Mitochondria in the midpiece of a sperm are damaged. Which function is most directly affected?", 1,
+      choice("sperm-mito", "Link", "Mitochondria in the middle section (midpiece) of a sperm are damaged. Which function is most directly affected?", 1,
         [["The acrosome releasing its contents.", "The acrosome is in the head and its contents help penetration."],
          ["Movement of the flagellum, which needs ATP.", ""],
          ["Carrying a haploid nucleus.", "The nucleus is in the head and is not powered by midpiece mitochondria."],

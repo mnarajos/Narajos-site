@@ -3,7 +3,7 @@
 // one-page layout:
 // - teaching and labelled questions alternate on one page;
 // - every question has Check, a question-specific Hint, Show answer and Reteach;
-// - the "Start here" instruction does not ask a question;
+// - there is no "Start here" line;
 // - the same diagram is not drawn twice;
 // - none of the old control names remain.
 import assert from 'node:assert/strict';
@@ -67,7 +67,9 @@ try {
     const total = report.checks.length;
     assert(total >= 3 || id === 'energy-stores', `${id}: at least three questions`);
     report.checks.forEach((check, index) => {
-      assert.equal(check.label, "Question", `${id}: question ${index + 1} is labelled`);
+      // A streamlined lesson (Enzymes sample) keeps its questions in one frame, which labels each "Question n of m".
+      if (lesson.streamlined) assert.match(check.label, /^Question( \d+ of \d+)?$/, `${id}: question ${index + 1} is labelled`);
+      else assert.equal(check.label, "Question", `${id}: question ${index + 1} is labelled`);
       assert.equal(check.check, 'Check', `${id}: question ${index + 1} has Check`);
       assert.equal(check.hint, 'Hint', `${id}: question ${index + 1} has Hint`);
       assert(check.hintText.length > 20, `${id}: question ${index + 1} has hint text`);
@@ -75,10 +77,10 @@ try {
       assert(check.answer, `${id}: question ${index + 1} has Show answer`);
       assert.equal(check.reteach, 'Reteach', `${id}: question ${index + 1} has Reteach`);
       assert(check.choices >= 2, `${id}: question ${index + 1} has choices`);
-      assert(index === total - 1 || report.before[index], `${id}: teaching or instruction comes before question ${index + 1}`);
+      assert(lesson.streamlined || index === total - 1 || report.before[index], `${id}: teaching or instruction comes before question ${index + 1}`);
     });
-    assert.equal(report.startHere.length, 1, `${id}: one Start here instruction`);
-    assert(report.startHere[0].startsWith('Start here: ') && !report.startHere[0].includes('?'), `${id}: Start here is an instruction`);
+    // A streamlined lesson has no Start here line: the title, picture and key idea open it.
+    assert.equal(report.startHere.length, 0, `${id}: Start here instruction`);
     assert.equal(report.repeatedFigures, 0, `${id}: a diagram is repeated`);
     assert(!oldControls.test(report.html), `${id}: old control names remain`);
     assert.equal(seniorHints[id].steps.length, lesson.steps.length, `${id}: one hint for each question`);

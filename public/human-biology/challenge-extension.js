@@ -51,8 +51,8 @@ var additions=[
     "options": [
       "It forms a physical barrier to pathogen entry",
       "It produces a unique antibody to each new infection",
-      "It stores all the body's memory B cells",
-      "It replaces the need for white blood cells"
+      "It makes memory B cells that remember each pathogen",
+      "It engulfs pathogens by phagocytosis"
     ],
     "correct": 0,
     "model": "It forms a physical barrier to pathogen entry.",
@@ -163,9 +163,9 @@ var additions=[
     "stem": "What happens in an autoimmune disease?",
     "options": [
       "An immune response targets the body's own tissues",
-      "The immune system stops recognising all microbes",
-      "The body acquires antibodies only through injection",
-      "The skin becomes completely impermeable to antigens"
+      "Harmless substances in the environment trigger an immune response",
+      "The body fails to make antibodies after an infection or vaccine",
+      "The body gains antibodies from its mother or from an injection"
     ],
     "correct": 0,
     "model": "The immune response mistakenly targets self tissues.",
@@ -281,9 +281,9 @@ var additions=[
     "stem": "What is the main role of mRNA delivered by an mRNA vaccine?",
     "options": [
       "It instructs some recipient cells to make a selected antigen",
-      "It directly supplies ready-made antibodies to every pathogen",
+      "It directly supplies ready-made antibodies to the recipient",
       "It acts as a living attenuated bacterium in the body",
-      "It replaces the recipient's chromosomal DNA"
+      "It inserts itself into the recipient's chromosomal DNA"
     ],
     "correct": 0,
     "model": "Instructions for making a selected antigen",
@@ -318,9 +318,9 @@ var additions=[
     "stem": "Which statement best describes the purpose of palliative care?",
     "options": [
       "Improve quality of life by relieving distressing symptoms",
-      "Guarantee a cure for the underlying disease",
-      "Replace all treatment immediately after diagnosis",
-      "Provide care only during the final hours of life"
+      "Slow the disease until it is cured",
+      "Treat the physical symptoms but not emotional needs",
+      "Provide care once all other treatments have failed"
     ],
     "correct": 0,
     "model": "Improve quality of life and relieve suffering.",
@@ -369,9 +369,9 @@ var additions=[
     "stem": "Why are measurements repeated under similar conditions when monitoring a chronic condition?",
     "options": [
       "To compare change over time more meaningfully",
-      "To guarantee the condition has been cured",
-      "To ensure every reading has exactly the same value",
-      "To remove the need to interpret symptoms"
+      "To check whether the condition has been cured",
+      "To find the single reading closest to the true value",
+      "To avoid asking the patient about symptoms"
     ],
     "correct": 0,
     "model": "To make changes over time more comparable.",
@@ -423,8 +423,8 @@ var additions=[
     "stem": "Why is routine vaccination primarily a preventative intervention?",
     "options": [
       "It prepares specific immune responses before a later infection",
-      "It removes all symptoms immediately after any infection",
-      "It replaces antibiotics in every bacterial illness",
+      "It treats the symptoms once an infection has started",
+      "It kills the pathogens already inside the body",
       "It restores organs already damaged by a disease"
     ],
     "correct": 0,
@@ -522,9 +522,9 @@ var additions=[
     "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
     "options": [
       "To recognise changes in control and inform care decisions",
-      "To guarantee identical results at every appointment",
-      "To establish that asthma can never change over time",
-      "To replace every discussion of symptoms with one number"
+      "To check that the readings are the same at each appointment",
+      "To show that the asthma has been cured",
+      "To avoid asking about symptoms and triggers"
     ],
     "correct": 0,
     "model": "Monitor changes and help guide care.",
@@ -736,25 +736,25 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
-    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
+    "hintCue": "Which of these cell types has cilia on its surface?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
-    "stem": "Which cell made the layer above the cells with cilia?",
-    "model": "Goblet cell",
-    "explain": "Goblet cells secrete mucus, which forms the layer facing the airway.",
-    "misconception": "Cilia move the layer. They do not secrete it.",
+    "stem": "The mucus in this airway traps dust and pathogens. The cells below it move the mucus in the direction of the arrow, towards the throat.\n\nWhich type of cell lines this airway?",
+    "model": "Ciliated epithelial cell",
+    "explain": "Ciliated epithelial cells line the airway. Their cilia beat to move the mucus, with the trapped dust and pathogens, towards the throat.",
+    "misconception": "A lining cell that moves mucus has cilia. Flat and cube-shaped cells do not.",
     "level": "apply",
     "samAligned": false,
     "type": "diagram",
     "options": [
-      "Goblet cell",
+      "Ciliated epithelial cell",
       "Squamous epithelial cell",
-      "Red blood cell",
-      "Fibroblast"
+      "Cuboidal epithelial cell",
+      "Smooth muscle cell"
     ],
     "correct": 0,
-    "figure": "practice-airway"
+    "figure": "practice-airway-labelled"
   },
   {
     "id": "visual-f170-airway-alveolus",
@@ -838,7 +838,7 @@ additions.push(...[
     "figure": "practice-breath-in"
   },
   {
-    "id": "visual-f170-quiet-expiration",
+    "id": "visual-f170-quiet-expiration","figure":"practice-breath-out",
     "hintCue": "Consider the state of the breathing muscles and how a change in chest volume affects pressure.",
     "unit": "f170",
     "area": 2,
@@ -1028,7 +1028,7 @@ additions.push(...[
     "type": "diagram",
     "options": [
       "Complementarity at its antigen-binding site",
-      "The length of its stem alone",
+      "The length of its stem",
       "The colour of the molecule in the diagram",
       "The antigen having the same mass as the antibody"
     ],
@@ -1200,7 +1200,7 @@ additions.push({
  id:"f171-method-baseline-change",unit:"f171",area:5,section:"5.1.2",methodOrder:2,type:"number",level:"apply",
  stem:"A fictional monitoring service recorded 80 late reports at baseline and 68 after a reminder. What percentage of the baseline count was the fall? Give your answer to the nearest whole percent.",
  correct:15,answerUnit:"%",tolerance:1e-6,model:"15%",
- explain:"The fall is 80 − 68 = 12. Relative to the original count, 12 ÷ 80 × 100 = 15%.",
+ explain:"The fall is 80 − 68 = 12. Relative to the original count, ⟦12|80⟧ × 100% = 15%.",
  numberFeedback:[[12,"12 is the number of reports, not the percentage."],[18,"This uses 68 as the denominator. The baseline count is 80."],[85,"This is the proportion that remained. Use the amount of change."]],
  safeNumberFeedback:[1],
  misconception:"The baseline is the denominator.",
@@ -1210,7 +1210,7 @@ additions.push({
  stem:"Use the whole fictional activity record in the graph. What value should go in the box labelled beats per minute?",
  graph:{times:[0,30,60,90],values:[0,43,90,135],xLabel:"Time (s)",yLabel:"Cumulative beats",caption:"Fictional cumulative heartbeat count"},
  correct:90,answerUnit:"beats/min",tolerance:1e-6,model:"90 beats/min",
- explain:"90 seconds is 1.5 minutes. 135 ÷ 1.5 gives 90 beats per minute.",
+ explain:"90 seconds is 1.5 minutes. ⟦135|1.5⟧ gives 90 beats per minute.",
  numberFeedback:[[135,"This is the total over 90 seconds. Convert to a one-minute rate."],[1.5,"Dividing by 90 gives beats per second. Convert the time to minutes before dividing."],[202.5,"You multiplied by the duration. Divide the count by the time in minutes."]],
  misconception:"The duration must be in minutes to report beats per minute.",
  hintCue:"Check that the time has the unit requested by the rate."
@@ -1227,7 +1227,7 @@ additions.push({
  stem:"A fictional record has four slots for resting systolic pressure but only three observed readings. Report the mean of the observed readings to the nearest whole mmHg.",
  evidenceTable:{caption:"Rested readings",columns:["Slot","Systolic pressure (mmHg)"],rows:[["1","134"],["2","131"],["3","Missing"],["4","132"]],focus:[[0,1],[1,1],[3,1]]},
  correct:132,answerUnit:"mmHg",tolerance:1e-6,model:"132 mmHg from three observations",
- explain:"(134 + 131 + 132) ÷ 3 = 132.33, which rounds to 132. The missing observation contributes no value and no count.",
+ explain:"⟦134 + 131 + 132|3⟧ = 132.33, which rounds to 132. The missing observation contributes no value and no count.",
  numberFeedback:[[99,"Dividing by four treats the unobserved value as zero. Only three readings were observed."],[132.33,"The calculation is right. Report the mean rounded to the nearest whole mmHg."],[397,"397 is the total. Divide it by the number of observed values."]],
  misconception:"A missing observation contributes neither a value nor a count.",
  hintCue:"Count observed values before choosing the denominator."
@@ -1265,7 +1265,7 @@ additions.push({
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
  stem:"Two small samples contain round intact cells and irregular fragments of similar volume. The aim is to estimate the concentration of the intact cells only. What approach provides the most useful evidence?",
- options:["Take a Coulter count and treat every pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in any area of an ordinary slide and report the total as cells per mL."],
+ options:["Take a Coulter count and treat each pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in one area of an ordinary slide and report the total as cells per mL."],
  correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
  optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
@@ -1273,7 +1273,7 @@ additions.push({
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
- id:"f171-hiatus-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
+ id:"f171-hiatus-mechanism-transfer",figure:"practice-hiatus",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
  stem:"A fictional image shows the stomach junction above the diaphragm. After a meal, stomach contents are detected in the lower oesophagus and the person reports a sour taste. Which mechanism best connects the findings?",
  options:["The shifted junction increases acid secretion, which explains the findings even with an effective reflux barrier.","The findings are better explained by a sensitive oesophagus, with no change in the movement of stomach contents.","The raised junction establishes that slowed gastric emptying is driving reflux after meals.","Displacement can weaken the barrier to backflow, allowing stomach contents to reach the oesophagus."],
  correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
@@ -1285,7 +1285,7 @@ additions.push({
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
  stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
+ options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing shows that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma mainly affects immunity, so the location of the nodes does not explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
@@ -1304,7 +1304,7 @@ additions.push({
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
  id:"f170-microvilli-transfer",unit:"f170",area:1,section:"1.1.1",type:"single",level:"apply",
- stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed cell membranes have many short projections. In sample Q the membranes are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
+ stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed membranes have many short projections; in sample Q they are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
  options:["P could transfer solute faster because more exposed membrane is available for transport.","P could transfer solute faster because the projections pump liquid along the surface.","Both must transfer solute at the same rate because cell number and footprint match.","Q could transfer solute faster because a flat surface provides more membrane per cell."],
  correct:0,model:"Microvilli increase the exposed cell membrane area and can increase transport capacity.",
  explain:"The projections are extensions of the membrane. They increase the area available for transport even when the cell count and footprint are unchanged.",
@@ -1324,20 +1324,64 @@ additions.push({
  id:"f171-bmi-interpretation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
  stem:"A fictional adult has a mass of 75.0 kg and a height of 1.65 m. The adult asks whether BMI shows how much of their mass is body fat. Which result and interpretation are appropriate?",
  options:["45.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass that is fat rather than muscle.","1.4 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
- correct:3,model:"75.0 ÷ (1.65 × 1.65) ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
+ correct:3,model:"⟦75.0|1.65 × 1.65⟧ ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
  explain:"Use height squared in metres. The result represents mass relative to height. It can be used alongside other evidence but it does not measure body composition directly.",
  optionFeedback:["The limitation is right, but this value uses the height only once.","The number is right, but BMI and percentage body fat are different quantities.","Square the height alone, then divide the mass by it.",""],
  misconception:"Correct calculation and appropriate interpretation are separate steps.",
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign changes from malignant cells within that specific patch. Which test gives evidence directly relevant to that decision?",
+ stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
  options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
  correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
  explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
  optionFeedback:["Further images can show persistence or change, but they do not directly inspect the cell types in the patch.","","A blood count is useful for different questions. It does not directly show the cells in the patch.","Urine protein measures a different biological feature and cannot characterise the patch."],
  misconception:"A test must provide the evidence needed for the inference, even when another test can measure a related change.",
  hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
+});
+additions.push({
+ id:"f171-polypharmacy-meaning",unit:"f171",area:1,section:"1.2.2",type:"single",level:"core",
+ stem:"What does polypharmacy mean?",
+ options:["A person takes several medicines at the same time", "One medicine treats several different diseases", "A medicine is made from several chemicals", "A person takes one medicine several times a day"],
+ correct:0,model:"A person takes several medicines at the same time.",
+ explain:"Polypharmacy means one person taking several medicines at once, often for different conditions.",
+ optionFeedback:["", "One medicine treating several diseases is not polypharmacy. The word is about the number of medicines a person takes.", "How a medicine is made is not what the word describes. It describes the number of medicines taken.", "Taking one medicine several times a day is a dosing pattern, not polypharmacy."],
+ misconception:"Polypharmacy is about how many different medicines a person takes, not how often.",
+ hintCue:"Think poly (many) and pharmacy (medicines)."
+});
+additions.push({
+ id:"f171-polypharmacy-benefit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
+ stem:"A patient has diabetes, high blood pressure and arthritis. Why may taking several medicines be justified?",
+ options:["Each medicine treats a different condition", "Taking more medicines always cures the diseases", "The medicines never affect one another", "It means fewer check-ups are ever needed"],
+ correct:0,model:"Each medicine treats a different condition.",
+ explain:"Several conditions may need several treatments, so taking more than one medicine can be the right choice.",
+ optionFeedback:["", "Medicines can manage conditions, but more medicines do not always cure them.", "Medicines can interact, so this is not a reason to take several.", "Regular reviews are still needed to check that the medicines are working and safe."],
+ misconception:"Several medicines can be justified when each treats a different condition.",
+ hintCue:"Ask what each medicine is for."
+});
+additions.push({
+ id:"f171-polypharmacy-limit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
+ stem:"An older patient takes eight medicines. Which is a limitation of this polypharmacy?",
+ options:["The medicines may interact and cause side effects", "Each medicine works faster when taken with others", "The patient is certain to be cured", "Fewer doctors then need to see the patient"],
+ correct:0,model:"The medicines may interact and cause side effects.",
+ explain:"Taking many medicines increases the chance of interactions and side effects, so the medicines need regular review.",
+ optionFeedback:["", "Taking medicines together does not make each one work faster, and it can change how they act.", "Several medicines do not make a cure certain.", "Taking more medicines usually means more reviews, not fewer."],
+ misconception:"More medicines mean a higher chance of interactions and side effects.",
+ hintCue:"Think about what can happen when different medicines act in the same body."
+});
+additions.push({
+ id:"f171-mammogram-pair",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
+ stem:"Image 1 is a mammogram with no abnormality. Image 2 is a mammogram from a person with a breast lump, showing a round, dense white patch.\n\nWhat can Image 2 alone tell the doctors?",
+ figure:[
+  {src:"/assets/micrographs/radiopaedia-normal-mammogram-low-density.webp",width:512,height:630,alt:"Image 1. A black and white mammogram of a breast seen from the side at an angle, with the chest wall at the right. The tissue is mostly dark grey with fine, thin white lines running through it and no bright patch.",credit:"Image 1: Case courtesy of Ian Bickle",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/77169",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"},
+  {src:"/assets/micrographs/radiopaedia-mammogram-round-dense-mass.webp",width:630,height:630,alt:"Image 2. A black and white mammogram of the right breast, with the chest wall at the right and the letters RMLO at the top left. Near the front of the breast is a round, bright white patch with a smooth edge, much brighter than the tissue around it.",credit:"Image 2: Case courtesy of Ayush Goel",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",source:"https://radiopaedia.org/cases/31429",licence:"https://radiopaedia.org/licence",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org"}
+ ],
+ options:["That the patch is cancer, because it looks unlike Image 1","That the patch is harmless, because mammograms miss cancers","The kind of cells in the patch, because X-rays show cell types","That the tissue has an abnormal area that needs a biopsy to examine"],
+ correct:3,model:"Image 2 shows an abnormal area of tissue. A biopsy is needed to examine its cells and find the cause.",
+ explain:"A mammogram is an X-ray image of tissue. It can show an abnormal area, but the image alone does not show which cells are present. A biopsy gives evidence from the tissue itself.",
+ optionFeedback:["A different appearance shows that something is abnormal. It does not on its own show whether the cells are cancerous.","Mammograms can show abnormal areas, so a patch like this needs further investigation, not reassurance.","X-ray images show density and shape, not the types of cells. Cells are examined in a biopsy sample.",""],
+ misconception:"An abnormal image shows that something differs, not what the cells are.",
+ hintCue:"Does an X-ray image show the cells themselves, or only the shape and density of the tissue?"
 });
 additions.push({
  id:"f171-infection-group-transfer",catchup:"1.3.1.fungi",unit:"f171",area:1,section:"1.3.1",type:"match",level:"apply",
@@ -1351,7 +1395,7 @@ additions.push({
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
  stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to all viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
+ options:["Keep the claim because ventilation reduces exposure to airborne viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation does not guarantee that nobody will become infected."],
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
@@ -1377,10 +1421,10 @@ additions.push({
  misconception:"A low amount at the destination can reflect delivery even when assembly continues.",hintCue:"Where was the newly assembled material actually found?"
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytosolic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
+ stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytoplasmic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
  options:["Protein synthesis falls in X, while Y remains active.","Protein synthesis falls in Y, because attachment to human rough ER produces 70S particles.","Both peaks stop working because all ribosomes have the same sedimentation behaviour.","X loses the ability to make lipids, while Y can still assemble proteins."],correct:0,
- model:"The bacterial 70S preparation is affected. The human cytosolic 80S preparation remains active.",
- explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytosolic ribosome to ER does not make it 70S.",
+ model:"The bacterial 70S preparation is affected. The human cytoplasmic 80S preparation remains active.",
+ explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
  optionFeedback:["","This reverses the two preparations and confuses location with type.","A shared function does not make the two particles structurally identical.","Ribosomes join amino acids to make polypeptides."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
@@ -1393,7 +1437,7 @@ additions.push({
 },{
  id:"f170-graft-recognition",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"Recipient immune cells respond strongly to donor cells but weakly to the recipient's own cells. Masking particular external donor HLA proteins reduces the response. Donor cells remain alive and still take up glucose. Which conclusion fits?",
- options:["Masking the donor cells blocked all membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
+ options:["Masking the donor cells blocked most membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
  model:"Recognition of the donor's surface antigens contributes to immune activation and can lead to tissue rejection.",
  explain:"The response falls when the donor markers are masked while uptake of glucose continues. The experiment supports a role for surface recognition, without measuring the eventual outcome of a transplant.",
  optionFeedback:["Glucose uptake continues, so general transport failure does not fit.","The evidence links the protein to recognition and provides no evidence that it carries glucose.","A reduced response in this experiment cannot predict every immune pathway in a recipient.",""],
@@ -1401,20 +1445,20 @@ additions.push({
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
  stem:"In film A, a protein particle outside a cell becomes enclosed as the surface pinches inward. In film B, a sac of protein inside joins the surface and its contents appear outside. Explain how each protein changes location without passing through lipid tails.",
- markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic interior of the bilayer; the membrane bends or fuses instead."],
- model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic interior.",
+ markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic (water-repelling) interior of the bilayer; the membrane bends or fuses instead."],
+ model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic (water-repelling) interior.",
  explain:"Describe the direction, the membrane event and where the cargo ends up. A receptor may help select cargo, but binding alone cannot explain the movement.",
  misconception:"A macromolecule in a vesicle need not cross the phospholipid core.",hintCue:"Track the membrane around the cargo in each film."
 });
 additions.push({
  id:"f170-division-variation",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5.meiosis",type:"single",level:"apply",
- stem:"In a model germ cell, one homologue carries A and B together and the other carries a and b at the same two positions. After meiosis an intact chromosome carrying A and b is recovered. No mutations occurred. Which event explains that new combination on one chromosome?",
- options:["Independent orientation of intact homologues at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
+ stem:"In a cell that will form gametes, one chromosome of a homologous pair carries A and B together and its partner carries a and b. A gamete has a chromosome carrying A and b. No mutations occurred. Which event explains this new combination?",
+ options:["Independent orientation of intact homologous pairs at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
  model:"Crossing over between the loci can put A and b on the same chromatid.",
- explain:"Independent orientation changes which whole homologues from different pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between homologues can.",
+ explain:"Independent orientation changes which whole chromosomes from different homologous pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between the chromosomes of a homologous pair can.",
  optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
  safeOptionFeedback:[0],
- misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
+ misconception:"Recombination within a chromosome and assortment of entire homologous pairs can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
  id:"f170-blood-cell-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1",type:"match",level:"apply",
@@ -1424,16 +1468,48 @@ additions.push({
  explain:"Use the process as well as the outline. A lobed nucleus alone would not tell you where granule contents acted. Detecting a macrophage in a tissue does not by itself establish its origin.",
  misconception:"All white cells do not handle a target in the same way.",correctionHint:"Locate the target, identify whether it is taken inside and look for evidence of a change of cell type.",hintCue:"Which observation follows a cell over time? Which follows material across its surface?"
 },{
- id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
- stem:"In kidney sample K the proximal tubule cells retain their brush border, but ATP supply falls and less glucose is recovered from the filtrate. In liver sample L, pulse labelling shows new plasma protein accumulating in rough ER while less appears outside. Explain why intact microvilli in K and abundant rough ER in L are insufficient evidence of normal function.",
- markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
- model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
- explain:"Use the readout of solute recovery or protein release. The abundance of a structure cannot establish the rate of a process that needs several steps.",
- misconception:"Seeing the expected structures cannot establish that their whole pathway works.",hintCue:"After identifying each structure, ask which other step is needed for the measured output."
+ id:"f170-tubule-microvilli-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-ptec-microvilli-tem.webp",width:632,height:586,
+  alt:"An electron micrograph of the top surface of a kidney tubule cell. Many narrow, finger-like projections point upwards into a pale space, some branching or cut across. Below them the grey cytoplasm contains a few rounded profiles and thin membranes. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Homan and colleagues, Scientific Reports 2016",licenceName:"CC BY 4.0",adaptation:"Human kidney tubule cells grown in the lab; one panel, cropped",
+  source:"https://www.nature.com/articles/srep34845",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows a cell from a renal tubule. Its top surface faces the filtrate. Which feature gives extra surface area for reabsorption?",
+ options:["Microvilli","Cilia","Vesicles","Mitochondria"],correct:0,
+ model:"Microvilli are tiny finger-like folds of the cell surface membrane. They increase the surface area for reabsorption.",
+ explain:"Microvilli are short folds of the cell surface membrane. More membrane area means more substances can be reabsorbed from the filtrate.",
+ optionFeedback:["","Cilia are longer and beat to move material along a surface. The short finger-like folds here add membrane area.","Vesicles are small sacs inside the cytoplasm, so they cannot add surface area to the outside of the cell.","Mitochondria are inside the cell and release energy. They do not add surface area."],
+ misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
+},{
+ id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
+ stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
+ model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
+ explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
+ misconception:"Mitochondria release energy; they do not make it, and they do not move substances themselves.",hintCue:"Which organelle releases energy, and which process in the stem needs it?"
+},{
+ id:"f170-hepatocyte-rer-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ figure:{src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
+  alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
+  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+  source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The micrograph shows part of a liver cell. The pale branching membranes have small dark dots, which are ribosomes. Which organelle is this?",
+ options:["Rough endoplasmic reticulum","Smooth endoplasmic reticulum","Golgi body","Mitochondrion"],correct:0,
+ model:"Membranes with ribosomes attached are rough endoplasmic reticulum.",
+ explain:"Rough endoplasmic reticulum has ribosomes on its surface, which look like small dark dots on the membranes. Smooth endoplasmic reticulum has none.",
+ optionFeedback:["","Smooth endoplasmic reticulum has no ribosomes attached to its membranes.","A Golgi body is a stack of flattened sacs. Ribosomes are not attached to it.","A mitochondrion has a double membrane and releases energy. Ribosomes are not attached to its outer surface."],
+ misconception:"Ribosomes on the membranes make it rough; smooth endoplasmic reticulum has no ribosomes attached.",hintCue:"What is attached to the membranes, and what does that make them?"
+},{
+ id:"f170-hepatocyte-rer-function",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
+ stem:"Liver cells make many proteins that are released into the blood. Why do they contain a lot of rough endoplasmic reticulum?",
+ options:["Ribosomes on it make proteins that the cell releases.","It releases the energy needed for active transport.","It makes the lipids used in the cell surface membrane.","It breaks down proteins the cell no longer needs."],correct:0,
+ model:"Ribosomes on rough endoplasmic reticulum make proteins. A cell that releases many proteins has a lot of it.",
+ explain:"The amount of an organelle matches the job of the cell. Ribosomes on rough endoplasmic reticulum make proteins, so a liver cell releasing many proteins has a lot of it.",
+ optionFeedback:["","Mitochondria release energy. Energy release is not the job of the rough endoplasmic reticulum.","Lipids are made on smooth endoplasmic reticulum, which has no ribosomes attached.","Lysosomes break down unwanted material."],
+ misconception:"Rough endoplasmic reticulum is linked to making proteins; smooth endoplasmic reticulum is linked to lipids.",hintCue:"What do the ribosomes on this organelle make?"
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
- stem:"A filtered cell homogenate is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
+ stem:"A filtered cell homogenate (mixture of broken cell parts) is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
  options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
@@ -1442,24 +1518,25 @@ additions.push({
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
- stem:"A laboratory spins a filtered homogenate. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
 });
 additions.push({
- id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",
- stem:"A student says that a build-up of bilirubin explains both jaundice and ascites in a person with cirrhosis. Choose the best correction and the reason for it.",
- options:["Bilirubin accumulation can explain jaundice. Reduced albumin production can help explain ascites.","Reduced albumin directly causes yellowing. Bilirubin accumulation makes fluid collect in the abdomen.","Liver damage explains both symptoms on its own. The changes in the blood are irrelevant.","Bilirubin accumulation can explain jaundice. Increased albumin production can help explain ascites."],
+ id:"f170-cirrhosis-missing-links",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3.cirrhosis",type:"best",level:"apply",stagedReasons:true,
+ stem:"A healthy liver breaks down bilirubin, a natural yellow pigment in the body. A healthy liver also makes albumin, a protein in the blood. Albumin helps stop water leaving blood vessels by osmosis.\n\nA student says that in a person with cirrhosis, jaundice (yellowing of the skin) and ascites (fluid moving from the blood into the abdomen) can both be explained by a build-up of bilirubin.\n\nChoose the best correction and the reason for it.",
+ stepLegends:["Choose the best correction","Which scientific reason supports your correction?"],
+ options:["Bilirubin explains the jaundice but not the ascites.","Bilirubin explains the ascites but not the jaundice.","Bilirubin explains both symptoms, so the student is correct.","Albumin explains the jaundice but not the ascites."],
  correct:0,
- reasons:["When plasma contains less albumin, its lower oncotic pressure can reduce the return of fluid to blood vessels.","Bilirubin is the main plasma protein that draws water into blood vessels.","A fall in albumin increases plasma oncotic pressure, forcing fluid out of blood vessels.","Changes in plasma protein concentration have no effect on fluid exchange."],
+ reasons:["Bilirubin is a pigment, so it does not affect osmosis. Less albumin lets more water leave the blood vessels.","Bilirubin is a protein in the blood, so it would stop water leaving the blood vessels by osmosis.","Albumin is a yellow pigment, so a build-up of it would explain the colour of the skin in jaundice.","Both substances are made by the liver, so damage to the liver must change them in the same way."],
  reasonCorrect:0,
- model:"Impaired bilirubin processing can allow this yellow pigment to accumulate and cause jaundice. Lower albumin production can lower plasma oncotic pressure and contribute to fluid accumulation in the abdomen.",
- explain:"Identify the two different jobs of hepatocytes. Poor bilirubin processing can cause jaundice. Reduced albumin production can contribute to ascites through a change in fluid movement.",
- misconception:"Naming cirrhosis or liver damage leaves out the change in function between the damage and each symptom.",
- correctionHint:"Which substance causes the yellow colour? Which protein helps draw water into blood vessels?",
- hintCue:"Link each symptom to a specific function that damaged hepatocytes carry out less effectively."
+ model:"Bilirubin is a yellow pigment, so a build-up explains the yellow skin of jaundice. It does not affect osmosis, so it cannot explain the ascites. Less albumin lets more water leave the blood vessels by osmosis, which can help explain fluid collecting in the abdomen.",
+ explain:"Match each symptom to the substance that can explain it. The yellow colour comes from a pigment, bilirubin. Fluid leaving the blood depends on albumin, which helps keep water in the vessels by osmosis.",
+ misconception:"Using one substance to explain both symptoms misses that bilirubin is a pigment, while albumin is the protein that affects how water moves by osmosis.",
+ correctionHint:"Which substance is a yellow pigment? Which substance affects how much water leaves the blood vessels?",
+ hintCue:"Match each symptom to the one substance that can explain it."
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",
@@ -1491,7 +1568,7 @@ additions.push({
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
  stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group, since the groups differ in exposure.","Smoking cannot affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent every case of COPD in future."],correct:0,
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the main cause of COPD in the first group, since the groups differ in exposure.","Smoking is unlikely to affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent most cases of COPD in future."],correct:0,
  model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
  explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
  optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
@@ -1499,7 +1576,7 @@ additions.push({
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal must have passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor is probably the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal probably passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
  model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
  optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
@@ -1539,7 +1616,7 @@ additions.push({
  stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
  correct:15,answerUnit:"times",tolerance:0.001,
  model:"15 times",
- explain:"The bacterium spans 144 ÷ 24 = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: 1200 ÷ 80 = 15. This is a comparison of linear dimensions, not volumes.",
+ explain:"The bacterium spans ⟦144|24⟧ = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: ⟦1200|80⟧ = 15. This is a comparison of linear dimensions, not volumes.",
  misconception:"Use the ratio between the bacterium and the scale bar in the same image; do not compare image units directly with nanometres.",
  hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
 },{
@@ -1697,6 +1774,239 @@ additions.push({
   "hintCue": "What changed in the readings and how comparable are the attempts?",
   "levelsNote": "These points illustrate possible lines of reasoning, rather than one required sentence per mark. Connect observations to their implications, qualify the causal claim and justify improved evidence. Other sound, well-linked analyses may be valid.",
   "samAligned": false
+});
+additions.push({
+ id:"f170-cheek-organelle-evidence", unit:"f170", area:1, section:"1.1.1", catchup:"1.1.3.evidence", type:"written", level:"apply",
+ figure:{
+  src:"/assets/micrographs/buccal-feulgen.webp", width:620, height:634,
+  alt:"A stained cheek cell has a broad, pale interior containing one much darker, rounded patch. A black scale bar lies outside the cell.",
+  credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
+  source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
+ },
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
+ model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
+ explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
+ misconception:"A dark patch alone does not identify an organelle in every preparation. Use the stain and the appearance of the region together.",
+ hintCue:"Compare the staining inside the cell with the surrounding cell material."
+},{
+ id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
+ stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
+ model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
+ explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
+ misconception:"Using old records does not make a study case-control. Look at how people enter the comparison.",
+ hintCue:"What starting group would you need for each proportion?"
+});
+/* 20 December 2026: questions for specification statements with no earlier coverage (F170 2.1.3, 2.2.2, 2.2.3, 3.1.1, 3.2.2, 3.3.1, 4.1.4; F171 2.1, 2.2, 3.2.1). */
+additions.push({
+ id:"f170-colon-narrowing",
+ unit:"f170",
+ area:2,
+ section:"2.1.3",
+ catchup:"2.1.3.bowel",
+ type:"single",
+ level:"apply",
+ stem:"A growth in the colon wall narrows the passage through the colon. Which finding would this most directly explain?",
+ options:["Blood glucose stays high because less insulin is released.", "Faeces pass through more slowly, so the person may be constipated.", "Fat is digested less well because enzymes cannot reach the small intestine.", "The stomach makes less acid after meals."],
+ correct:1,
+ model:"A narrowed colon makes it harder for faeces to pass, so they move more slowly and the person may be constipated.",
+ explain:"Match the organ to its job. The colon forms and moves faeces, so a narrowing in its wall most directly affects how faeces pass.",
+ optionFeedback:["Insulin comes from the islets of the pancreas. A growth in the colon wall does not change it directly.", "", "That fits a blocked pancreatic duct. The colon comes after the small intestine.", "Acid is made by the stomach lining. A narrowed colon does not change it."],
+ misconception:"A symptom follows from where the tissue change is. A change in the colon does not directly affect enzymes made in the pancreas or acid made in the stomach.",
+ correctionHint:"Which organ is the growth in, and what does that organ move?",
+ hintCue:"Name the organ with the growth, then say what normally passes through it."
+},{
+ id:"f170-pancreas-duct-block",
+ unit:"f170",
+ area:2,
+ section:"2.1.3",
+ catchup:"2.1.3.bowel",
+ type:"single",
+ level:"apply",
+ stem:"A fictional tumour blocks the duct from the pancreas to the small intestine. The islets still work normally. Which change is most likely?",
+ options:["Blood glucose rises because the islets cannot release insulin.", "Red blood cells fall because less erythropoietin is made.", "Fat is digested less well because enzymes cannot reach the small intestine.", "The colon takes back less water from the faeces."],
+ correct:2,
+ model:"Digestive enzymes reach the small intestine along the duct. If it is blocked, fewer enzymes arrive, so fat is digested less well.",
+ explain:"The pancreas has two outputs. Enzymes go along a duct to the small intestine. Hormones from the islets go into the blood. A blocked duct affects the enzymes.",
+ optionFeedback:["The islets still work normally, and insulin goes into the blood, not along the duct.", "Erythropoietin is made by the kidneys, not the pancreas.", "", "Water is taken back in the colon. A blocked pancreatic duct changes digestion earlier in the gut."],
+ misconception:"Pancreatic disease can affect enzymes, hormones or both. Decide which output the tumour blocks or damages.",
+ correctionHint:"Which output of the pancreas travels along the duct?",
+ hintCue:"The islets still work, so ask what travels along the duct."
+},{
+ id:"f170-somatostatin-source",
+ unit:"f170",
+ area:3,
+ section:"3.1.1",
+ catchup:"3.1.1.sources",
+ type:"single",
+ level:"apply",
+ stem:"Which row correctly gives where somatostatin is made and one thing it does?",
+ options:["Thyroid gland; it lowers the concentration of calcium in the blood.", "Kidneys; it makes the bone marrow produce more red blood cells.", "Adrenal glands; it raises heart rate to prepare the body for action.", "Pancreatic islets; it reduces the release of other hormones."],
+ correct:3,
+ model:"Somatostatin is made by delta cells in the islets of Langerhans in the pancreas. It reduces the release of other hormones, including insulin and glucagon.",
+ explain:"Match each hormone to its gland and job. The other three rows describe calcitonin, erythropoietin and adrenaline.",
+ optionFeedback:["That describes calcitonin, which the thyroid gland makes.", "That describes erythropoietin, which the kidneys make.", "That describes adrenaline, which the adrenal glands make.", ""],
+ misconception:"Each named hormone has its own gland and job. Do not match a hormone to a job from another hormone.",
+ correctionHint:"Which of the seven named hormones is made in the pancreatic islets besides insulin?",
+ hintCue:"Somatostatin is made in the same clusters of cells as insulin."
+},{
+ id:"f170-variation-hormones",
+ unit:"f170",
+ area:3,
+ section:"3.3.1",
+ catchup:"3.3.1.variation",
+ type:"single",
+ level:"apply",
+ stem:"A person has a variation in sex traits (intersex). Which statement about how this could arise is best supported?",
+ options:["It happens only when a person produces too many gametes after puberty.", "Hormone levels, or cell responses to them, differ from the usual pattern in development.", "It is always caused by an infection that begins after birth.", "It means the person can never develop any secondary sexual characteristics."],
+ correct:1,
+ model:"During development, hormone levels or the way cells respond to hormones can differ from the usual pattern. This can change which reproductive structures form.",
+ explain:"Hormones help to direct development before birth and affect secondary sexual characteristics and gamete production later. Differences in them can lead to differences in structures.",
+ optionFeedback:["Variations in sex traits are linked to development, not to how many gametes are made after puberty.", "", "Variations in sex traits are present from development. A later infection is not the usual cause.", "Hormone levels can affect secondary sexual characteristics, but that does not mean they cannot develop."],
+ misconception:"A variation in sex traits is not an illness, and it arises from differences in development, not from a later infection.",
+ correctionHint:"Think about what hormones do during development.",
+ hintCue:"Ask what hormones do before birth and which structures they help to direct."
+},{
+ id:"f170-cns-plane",
+ unit:"f170",
+ area:3,
+ section:"3.2.2",
+ catchup:"3.2.2.planes",
+ type:"single",
+ level:"apply",
+ figure:{src:"/assets/micrographs/wellcome-normal-brain-sagittal-mri.webp",width:760,height:762,
+  alt:"A black and white MRI scan of a head from the side, front to the left, cut down the middle. The large folded cerebrum fills the top of the skull, with the cerebellum, which has a branching pattern, at the back below it. The brainstem runs down from beneath the cerebrum and continues as the narrow spinal cord into the neck. The face and the throat are also in the image. A 5 centimetre scale bar is on the right.",
+  credit:"Normal brain. 6. Sagittal MRI scan, Wellcome Collection",licenceName:"CC BY 4.0",adaptation:"Resized and converted to WebP",
+  source:"https://wellcomecollection.org/works/cxzcadnc",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ stem:"The scan shows a cut through the brain and spinal cord. Which kind of section is shown, and why?",
+ options:["Transverse, because it cuts across and shows one level only.", "Transverse, because it cuts from top to bottom through the brain.", "Vertical, because it cuts across the organ at a single level.", "Vertical, because it cuts from top to bottom through the organ."],
+ correct:3,
+ model:"Structures stacked one above another appear together only in a cut from top to bottom. That is a vertical section.",
+ explain:"Decide how the cut runs. A cut from top to bottom shows structures stacked in one image. A cut across shows only one level.",
+ optionFeedback:["Several regions stacked one above another cannot all appear in a cut across at one level.", "A cut from top to bottom is a vertical section, not a transverse one.", "A cut across at a single level is a transverse section.", ""],
+ misconception:"Transverse means cut across, and vertical means cut from top to bottom. Use the cut to decide what the image can show.",
+ correctionHint:"Which cut can show structures stacked one above another?",
+ hintCue:"Ask whether the image shows one level or several levels stacked together."
+},{
+ id:"f170-sex-pili",
+ unit:"f170",
+ area:4,
+ section:"4.1.4",
+ catchup:"4.1.4",
+ type:"single",
+ level:"apply",
+ stem:"Two bacterial cells are joined by a sex pilus and DNA passes from one cell to the other. Why is this not binary fission?",
+ options:["Binary fission is a process that only happens in human cells.", "Binary fission makes two cells from one, but no new cell forms here.", "DNA cannot pass from one bacterial cell to another by any route.", "Binary fission makes daughter cells that differ a lot from the parent."],
+ correct:1,
+ model:"Binary fission makes two cells from one. Passing DNA through a sex pilus makes no new cell, so it is not reproduction.",
+ explain:"Reproduction makes new individuals. Binary fission does that. A sex pilus joins two existing cells so DNA can pass between them, so the number of cells does not change.",
+ optionFeedback:["Binary fission is how bacteria divide. It does not happen in human cells.", "", "A sex pilus is a route by which DNA can pass between bacterial cells.", "Binary fission is asexual, so daughter cells are identical to the parent unless a mutation occurs."],
+ misconception:"Passing DNA between bacteria through a sex pilus is not reproduction, because no new cell is made.",
+ correctionHint:"Count the cells before and after each process.",
+ hintCue:"Compare the number of cells before and after the process."
+},{
+ id:"f170-radial-pulse-rate",
+ unit:"f170",
+ area:2,
+ section:"2.2.3",
+ catchup:"2.2.3.tools",
+ type:"single",
+ level:"core",
+ stem:"A nurse counts 21 beats at the wrist in 15 seconds. What is the pulse rate in beats per minute?",
+ options:["21 beats per minute", "42 beats per minute", "84 beats per minute", "105 beats per minute"],
+ correct:2,
+ model:"There are four 15-second periods in a minute, so 21 × 4 = 84 beats per minute.",
+ explain:"Scale the count to one minute. Four 15-second periods make a minute, so multiply by 4.",
+ optionFeedback:["This is the count for 15 seconds. Scale it up to one minute.", "This scales the count to 30 seconds. A minute is twice as long again.", "", "This multiplies by 5. There are four 15-second periods in a minute."],
+ misconception:"A pulse count for part of a minute must be scaled to a full minute.",
+ correctionHint:"How many 15-second periods are there in one minute?",
+ hintCue:"How many 15-second periods make one minute?"
+},{
+ id:"f170-colonoscopy-reason",
+ unit:"f170",
+ area:2,
+ section:"2.2.3",
+ catchup:"2.2.3.tools",
+ type:"single",
+ level:"apply",
+ stem:"A doctor suspects bleeding from the lining of the colon. Why might a colonoscopy be chosen rather than a radial pulse reading?",
+ options:["It measures how fast the heart beats and whether the rhythm is regular.", "It needs no preparation of the bowel and carries no risk at all.", "It shows the oxygen concentration in the blood leaving the lungs.", "It shows the colon lining directly and allows a tissue sample."],
+ correct:3,
+ model:"A colonoscopy lets the doctor see the lining of the colon directly and take a biopsy. A radial pulse gives only heart rate and rhythm.",
+ explain:"Choose the tool that can show the colon. A radial pulse cannot show where bleeding is. A colonoscopy can.",
+ optionFeedback:["That describes a radial pulse reading, which does not show the colon.", "A colonoscopy needs the bowel emptied first and has a small risk of damaging the bowel wall.", "Oxygen concentration is not what a colonoscopy shows.", ""],
+ misconception:"A tool must be able to show the part of the body in question. A pulse reading cannot locate bleeding in the colon.",
+ correctionHint:"Which tool can show the inside of the colon?",
+ hintCue:"Ask which tool can show the inside of the colon."
+},{
+ id:"f170-skin-vessels-heat",
+ unit:"f170",
+ area:2,
+ section:"2.2.2",
+ catchup:"3.1.2.temperature",
+ type:"single",
+ level:"apply",
+ stem:"On a hot day, the blood vessels supplying the skin widen. How does this help thermoregulation?",
+ options:["Less blood flows near the skin, so less heat is lost to the air.", "More heat is made in the skin cells by increased respiration.", "More blood flows near the skin, so more heat can be lost to the surroundings.", "Sweat glands stop working, so less water is lost from the body."],
+ correct:2,
+ model:"Widening of the skin blood vessels (vasodilation) increases blood flow near the surface, so more heat can be lost to the surroundings.",
+ explain:"The blood carries heat from the body to the skin. More blood near the surface means more heat can be transferred to cooler surroundings.",
+ optionFeedback:["Widening vessels increase the blood flow near the surface.", "Widening vessels carry more heat to the skin. They do not make heat.", "", "Sweating is a separate response. Widening vessels do not switch sweat glands off."],
+ misconception:"The circulatory system helps thermoregulation by changing how much blood flows near the skin surface.",
+ correctionHint:"What does the blood carry to the skin when the vessels widen?",
+ hintCue:"Ask what the blood carries and where more of it flows."
+},{
+ id:"f171-diet-iron-role",
+ unit:"f171",
+ area:2,
+ section:"2.1",
+ catchup:"2.1.diet",
+ type:"single",
+ level:"apply",
+ stem:"A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?",
+ options:["It removes the need to look for the cause of the anaemia.", "It works just as well whether or not the person follows it.", "It cures the underlying cause of every type of anaemia.", "It helps replace a nutrient the body lacks, alongside other treatment."],
+ correct:3,
+ model:"A dietary programme can help replace a missing nutrient, such as iron, and supports other treatment. The cause of the anaemia still needs to be found.",
+ explain:"Reasons for a dietary programme include replacing a missing nutrient and supporting treatment. It does not by itself cure a cause, and it works only if the person can follow it.",
+ optionFeedback:["The cause still needs to be found. Diet alone may not address it.", "A programme only helps if the person can follow it.", "A dietary programme supports other treatment. It cannot cure the cause of every anaemia.", ""],
+ misconception:"A dietary programme supports treatment. It does not by itself cure a disease or replace the search for a cause.",
+ correctionHint:"What is the programme replacing, and does it remove the cause?",
+ hintCue:"Ask what the diet adds and what it leaves unchanged."
+},{
+ id:"f171-cognitive-therapy-benefit",
+ unit:"f171",
+ area:2,
+ section:"2.2",
+ catchup:"2.2.therapies",
+ type:"single",
+ level:"apply",
+ stem:"A person with a long-term illness has cognitive therapy to help with worry. What is the most reasonable benefit to expect?",
+ options:["The illness is cured and no further treatment is needed.", "Damaged nerve tissue is repaired and works again.", "Better coping strategies for daily life, though the illness remains.", "The immune system stops attacking the person's own tissues."],
+ correct:2,
+ model:"Cognitive therapy can help a person cope with worry and manage daily life. It does not cure the illness.",
+ explain:"Management therapies aim to improve how a person lives with a disease. Cognitive therapy works on thinking and coping, not on the cause of the disease.",
+ optionFeedback:["Cognitive therapy helps with coping. It does not cure the illness.", "It helps with thinking and coping. It does not repair nerve tissue.", "", "It helps with coping and thinking. It does not change the immune response."],
+ misconception:"Management therapies change how a person copes with a disease. They do not remove its cause.",
+ correctionHint:"Is the therapy aimed at the cause of the disease or at coping with it?",
+ hintCue:"Ask what the therapy works on: the cause of the illness or how the person copes."
+},{
+ id:"f171-cancer-immune-escape",
+ unit:"f171",
+ area:3,
+ section:"3.2.1",
+ catchup:"3.2.1.cancer",
+ type:"single",
+ level:"apply",
+ stem:"Which statement about cancer and the immune system is best supported?",
+ options:["The immune system always destroys every abnormal cell.", "Cancer is caused by too many antibodies in the blood.", "An immunodeficiency never changes the risk of cancer.", "Some abnormal cells can escape the immune system and keep dividing."],
+ correct:3,
+ model:"The immune system can remove some abnormal cells, but some escape and keep dividing, which is how cancer can develop.",
+ explain:"Cancer develops when abnormal cells divide without control and are not removed. An immunodeficiency can raise the risk of some cancers.",
+ optionFeedback:["Some abnormal cells escape the immune system, which is why cancer can develop.", "Cancer is a growth of abnormal cells. It is not caused by a high antibody count.", "An immunodeficiency can raise the risk of some cancers as well as infections.", ""],
+ misconception:"The immune system removes many abnormal cells but not all of them, so cancer can still develop.",
+ correctionHint:"Does the immune system remove every abnormal cell?",
+ hintCue:"Ask whether the immune system removes every abnormal cell."
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});

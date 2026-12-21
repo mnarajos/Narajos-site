@@ -1,4 +1,5 @@
-import { curriculum, motionLessons, extraChecks, rampAngleQuestion } from "./ks3-lessons.js";
+import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
+import { bigQuestionReview, modelAnswerBox, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
@@ -6,10 +7,11 @@ import { scienceParagraph } from "./ks3-words.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
 import { addKS3Journey } from "./school-catchup-ks3.js";
-import { ks3CatchupModel } from "./ks3-catchup-models.js";
+import { ks3CatchupModel, sittingStill } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
+import { photo } from "./catchup-photos.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -62,6 +64,19 @@ function topicItem(topic) {
 for (const list of document.querySelectorAll("[data-ks3-year]")) {
   const year = list.dataset.ks3Year;
   for (const topic of topicsForYear(year)) list.append(topicItem(topic));
+}
+
+const finderHost = document.querySelector("[data-ks3-year]") && document.getElementById("main");
+if (finderHost && window.NarajosTopicFinder) {
+  const entries = ["7", "8"].flatMap(year => topicsForYear(year).map(topic => {
+    const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
+    url.searchParams.set("guided", "1");
+    return {key: year + "." + (topic.id || topic.href), group: year, groups: [year], title: activityName(topic),
+      context: "Year " + year + (topic.title ? " · " + topic.title : ""), keywords: String(topic.id || "").replaceAll("-", " "),
+      actions: [["Learn", url.pathname + url.search]]};
+  }));
+  finderHost.insertAdjacentHTML("afterbegin", window.NarajosTopicFinder.markup);
+  window.NarajosTopicFinder.mount(finderHost, {groups: [{id: "7", label: "Year 7"}, {id: "8", label: "Year 8"}], entries});
 }
 
 function openLinkedYear() {
@@ -162,16 +177,21 @@ function explanationVisual(lesson, index) {
   if (lesson.id === "states-of-matter") {
     // The interactive graph and particles above supply the melting evidence.
     // Do not use the legacy index mapping after resequencing these paragraphs.
-    return index === 0 ? ks3StepVisuals["states-of-matter"][0]() :
-      index === 2 ? ks3StepVisuals["states-of-matter"][1]() :
-      index === 3 ? ks3StepVisuals["states-of-matter"][2]() : null;
+    return index === 0 ? particleAnimations(["solid-cool", "solid-warm"]) :
+      index === 2 ? particleAnimations(["liquid"]) :
+      index === 3 ? particleAnimations(["gas"]) : null;
   }
   if (lesson.id === "health-and-lifestyle") {
-    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
+    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() :
+      index === 1 ? photo("broccoli-and-peppers", "Fruit and vegetables", "Broccoli and peppers. Fruit and vegetables supply vitamins, minerals and fibre.") : null;
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
-    forces: {0: () => ks3CatchupModel("forces"), 1: () => ks3CatchupModel("forces", true)},
+    forces: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("forces"), lessonAnimation("own-slinky-drop"));
+      return figures;
+    }, 1: () => ks3CatchupModel("forces", true)},
     "the-body": {0: () => lessonAnimation("gas-exchange-alveolus"), 1: () => {
       const figures = element("div");
       figures.append(labelledIllustration("the-body", "Follow oxygen from the lungs in the blood to the muscle."), ks3CatchupModel("respiration"));
@@ -179,9 +199,17 @@ function explanationVisual(lesson, index) {
     }},
     "energy-transfers": {1: () => renderVisual({...lesson.visual, reference: true})},
     "acids-and-alkalis": {0: () => renderVisual({...lesson.visual, reference: true})},
-    reproduction: {0: () => ks3CatchupModel("reproduction")},
+    reproduction: {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("reproduction"), lessonAnimation("own-bumblebee-on-blossom"));
+      return figures;
+    }},
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
-    "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true)},
+    "light-and-sound": {0: () => {
+      const figures = element("div");
+      figures.append(ks3CatchupModel("light-and-sound"), lessonAnimation("own-fireworks-display"));
+      return figures;
+    }, 1: () => ks3CatchupModel("light-and-sound", true), 3: () => lessonAnimation("own-marmore-falls-rainbow-valley"), 4: () => lessonAnimation("own-crowd-shadows-stage-lights"), 5: () => lessonAnimation("own-fish-tank-surface-reflection")},
     space: {0: () => renderVisual(lesson.visual)},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
@@ -376,6 +404,20 @@ function modelReport() {
   return output;
 }
 
+// Teaching added so a lesson can answer its Big Picture Question: a heading, a figure or table,
+// a paragraph, one check and, for an opening step, the question that leads into the main model.
+function bigPictureStep(step, renderVisual) {
+  const section = element("section", "", "ks3-explanation");
+  section.dataset.ks3BigStep = step.place;
+  section.append(element("h3", step.heading));
+  if (step.figure === "sitting-still") section.append(sittingStill());
+  if (step.table) section.append(renderVisual(step.table));
+  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big", 1));
+  const parts = [section];
+  if (step.bridge) parts.push(element("h3", step.bridge, "ks3-big-bridge"));
+  return parts;
+}
+
 function renderQuestion(question, number, offset) {
   const article = element("article", "", "practice-card");
   article.dataset.catchupCheck = "";
@@ -438,7 +480,7 @@ function renderLesson(lesson, year, index) {
   // Each check sits straight after the explanation it depends on. By default
   // check n follows paragraph n; extra checks follow the last paragraph.
   const inlineChecks = {
-    "fair-tests": [0, 1, 2],
+    "fair-tests": [0, 1, 2, 3],
     "states-of-matter": [0, 2, 1],
     "health-and-lifestyle": [0, 1, 2, 3],
     "periodic-table": [1, 2, 3],
@@ -447,10 +489,12 @@ function renderLesson(lesson, year, index) {
     "earth-structure": [0, 0, 1]
   }[lesson.id] || lesson.questions.map((_, i) => Math.min(i, lesson.explain.length - 1));
   teaching.append(element("h2", lesson.title, "school-opening-hook"));
+  const bigStep = Object.hasOwn(bigPictureSteps, lesson.id) ? bigPictureSteps[lesson.id] : null;
   // Activate prior knowledge before the new material.
   teaching.append(recallFor(lesson.id));
+  // The take home messages close the lesson, just before the return to the Big Picture Question,
+  // so they do not answer the opening question before the teaching.
   const takeHome = ks3TakeHomeBox(lesson.id);
-  if (takeHome) teaching.append(takeHome);
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -462,12 +506,13 @@ function renderLesson(lesson, year, index) {
     ramp.dataset.catchupFirstEvidence = "";
     ramp.tabIndex = -1;
     const setup = element("p", "", "ks3-ramp-setup ks3-instruction");
-    setup.append(element("strong", "Start here: "), "Release the toy from the ramp. Use the ruler to measure how far it rolls from the foot of the ramp. Then try a shallow ramp and a steep ramp with the same toy. Change only the angle.");
+    setup.append(element("strong", "Start here: "), "Roll the same toy down a shallow ramp and then a steep ramp. Change only the angle, and measure how far it rolls from the foot of the ramp.");
     teaching.append(setup, ramp);
     import("./toy-ramp.js");
     explanation.classList.add("ks3-fair-example");
     explanation.append(aim, element("p", lesson.notice), renderVisual(lesson.visual));
   } else {
+    if (bigStep?.place === "opening") teaching.append(...bigPictureStep(bigStep, renderVisual));
     teaching.append(cue);
     const predictions = {
       "balanced-moments": "If you move the right weight further from the pivot, which end will drop? Then press “3 m” to check."
@@ -513,7 +558,6 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
-    if (lesson.id === "states-of-matter" && index === 3) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
@@ -534,12 +578,10 @@ function renderLesson(lesson, year, index) {
     });
   });
   teaching.append(explanation);
+  if (bigStep?.place === "closing") teaching.append(...bigPictureStep(bigStep, renderVisual));
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
       element("p", "In your test, use the same toy in both runs.")));
-  }
-  if (lesson.id === "states-of-matter") {
-    teaching.append(disclosure("Compare the three arrangements", renderVisual(lesson.visual)));
   }
   if (lesson.id === "reproduction") {
     const sequence = element("science-sequence");
@@ -556,7 +598,10 @@ function renderLesson(lesson, year, index) {
   transfer.append(element("h3", "Try it yourself"), element("p", lesson.transfer));
   if (lesson.id === "health-and-lifestyle") transfer.append(renderVisual(lesson.visual));
   if (fairTests) transfer.append(fairTestPlan("sugar-investigation-plan", "Write your plan"));
-  transfer.append(disclosure("Compare your answer", element("p", lesson.model)));
+  // Inside the reveal, the pupil ticks the model points their answer makes, then reads the model.
+  const compared = disclosure("Compare your answer", modelAnswerBox(lesson.model));
+  if (Object.hasOwn(tryItPoints, lesson.id)) compared.querySelector("summary").after(modelPointTicks("try-" + lesson.id, tryItPoints[lesson.id]));
+  transfer.append(compared);
   const follow = linkForward(lesson.id);
   const finish = element("p", "", "catchup-finish");
   finish.append(link("Choose another Year " + year + " topic", yearLink.href));
@@ -579,6 +624,19 @@ function renderLesson(lesson, year, index) {
     element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension) : null;
   if (extensionPanel && !additionalPractice.length) checks.append(extensionPanel);
   checks.append(transfer);
+  if (takeHome) checks.append(takeHome);
+  // Close the lesson by returning to its Big Picture Question (the opening heading).
+  if (Object.hasOwn(bigPictureAnswers, lesson.id)) {
+    const closing = element("article", "", "practice-card");
+    closing.dataset.ks3BigQuestion = "";
+    const asked = element("p");
+    asked.append(element("strong", lesson.title));
+    closing.append(element("h3", "Back to the big question"), asked);
+    // Pilot lessons: write an answer, then tick the model points it makes. Others: one model answer.
+    if (Object.hasOwn(bigPicturePoints, lesson.id)) closing.append(bigQuestionReview(lesson.id, bigPicturePoints[lesson.id], bigPictureAnswers[lesson.id]));
+    else closing.append(disclosure("Compare your answer", modelAnswerBox(bigPictureAnswers[lesson.id])));
+    checks.append(closing);
+  }
   const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
   if (practicePanel) checks.append(practicePanel);
   if (extensionPanel && additionalPractice.length) checks.append(extensionPanel);

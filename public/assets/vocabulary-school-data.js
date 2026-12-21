@@ -1951,7 +1951,7 @@ window.SiteVocabularyData.push({
 
   group("physics", ["p3"], "/science-catch-up/lesson/?topic=density-and-gas-pressure", [
     {id:"gcse-density", term:"Density",
-      meaning:"Mass per unit volume.", here:"Density = mass ÷ volume."},
+      meaning:"Mass per unit volume.", here:"Density = ⟦mass|volume⟧."},
     {id:"gcse-specific-latent-heat", term:"Specific latent heat", support:"selective",
       meaning:"The energy needed to change the state of one kilogram of a substance without changing its temperature."},
     {id:"gcse-internal-energy", term:"Internal energy",
@@ -2294,4 +2294,309 @@ window.SiteVocabularyData.push({
       if (!topics.includes(unit)) topics.push(unit);
     }
   }
+})();
+
+/* GCSE glossary additions for the written Learn pages (14 Dec 2026).
+   Definitions are from public/dictionary/data.json, reworded where needed so
+   they read at about age 14. Topics list only the lessons whose text uses the word. */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
+  const added = [
+    {"id":"gcse-genetic-engineering","term":"Genetic engineering","subjects":["biology"],"topics":["b6"],"meaning":"Changing the genes of an organism by moving a gene from one organism into another."},
+    {"id":"gcse-gamma-ray","term":"Gamma ray","variants":["gamma rays"],"subjects":["physics"],"topics":["p6"],"meaning":"A very high-energy wave that comes from the nucleus of an unstable atom."},
+    {"id":"gcse-biotic-factor","term":"Biotic factor","variants":["biotic factors"],"subjects":["biology"],"topics":["b7"],"meaning":"A living thing that affects other organisms, such as a predator or a competitor."},
+    {"id":"gcse-alkane","term":"Alkane","variants":["alkanes"],"subjects":["chemistry"],"topics":["c7"],"meaning":"A hydrocarbon with only single bonds between its carbon atoms."},
+    {"id":"gcse-acid-rain","term":"Acid rain","subjects":["chemistry"],"topics":["c9"],"meaning":"Rain that is more acidic than normal because of gases such as sulfur dioxide in the air."},
+    {"id":"gcse-ultraviolet","term":"Ultraviolet","subjects":["physics"],"topics":["p6"],"meaning":"A type of electromagnetic wave with a shorter wavelength than visible light."},
+    {"id":"gcse-classification","term":"Classification","subjects":["biology"],"topics":["b6"],"meaning":"Sorting living things into groups based on what they have in common."},
+    {"id":"gcse-species","term":"Species","subjects":["biology"],"topics":["b6","b7"],"meaning":"A group of living things that can breed together to produce fertile offspring."},
+    {"id":"gcse-virus","term":"Virus","variants":["viruses"],"subjects":["biology"],"topics":["b1","b2","b6"],"meaning":"A tiny particle that can only reproduce inside the cells of a living organism."},
+    {"id":"gcse-evolution","term":"Evolution","subjects":["biology"],"topics":["b6"],"meaning":"A slow change in the features of a species over many generations."},
+    {"id":"gcse-periodic-table","term":"Periodic table","subjects":["chemistry"],"topics":["c1"],"meaning":"A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column."},
+    {"id":"gcse-renewable-resource","term":"Renewable resource","variants":["renewable resources"],"subjects":["chemistry"],"topics":["c10"],"meaning":"A resource that is replaced as fast as we use it, so it will not run out."},
+    {"id":"gcse-gravitational-potential-energy","term":"Gravitational potential energy","subjects":["physics"],"topics":["p1"],"meaning":"The energy an object has because of its height above the ground."},
+    {"id":"gcse-conservation","term":"Conservation","subjects":["biology"],"topics":["b7"],"meaning":"Protecting living things, their habitats and natural resources."},
+    {"id":"gcse-sustainable-development","term":"Sustainable development","subjects":["chemistry"],"topics":["c10"],"meaning":"Meeting the needs of people today without harming the chance of future generations to meet theirs."},
+    {"id":"gcse-incomplete-combustion","term":"Incomplete combustion","subjects":["chemistry"],"topics":["c9"],"meaning":"Burning without enough oxygen, which makes carbon monoxide or soot as well as water."},
+    {"id":"gcse-metallic-bonding","term":"Metallic bonding","subjects":["chemistry"],"topics":["c2"],"meaning":"The strong attraction between positive metal ions and the free electrons around them."},
+    {"id":"gcse-ionic-lattice","term":"Ionic lattice","variants":["ionic lattices"],"subjects":["chemistry"],"topics":["c2"],"meaning":"The regular pattern of positive and negative ions in an ionic compound."},
+    {"id":"gcse-clone","term":"Clone","variants":["clones"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"An organism that has exactly the same genes as the organism it came from."},
+    {"id":"gcse-crude-oil","term":"Crude oil","subjects":["chemistry"],"topics":["c10","c7","c9"],"meaning":"A mixture of hydrocarbons, made from the remains of ancient sea creatures, that we separate into useful fuels."},
+    {"id":"gcse-surface-area-to-volume-ratio","term":"Surface area to volume ratio","subjects":["biology"],"topics":["b1"],"meaning":"How big the outside surface of something is compared with its volume. A bigger ratio makes it easier to exchange substances."},
+    {"id":"gcse-random-sampling","term":"Random sampling","subjects":["biology"],"topics":["b7"],"meaning":"Choosing where to take samples by chance, so that every place has an equal chance of being picked."},
+    {"id":"gcse-combustion","term":"Combustion","subjects":["chemistry"],"topics":["c5","c7","c9"],"meaning":"Burning. A substance reacts with oxygen and transfers energy to the surroundings."},
+    {"id":"gcse-meiosis","term":"Meiosis","variants":["meiosises"],"subjects":["biology"],"topics":["b6"],"meaning":"A type of cell division that makes sex cells (gametes) with half the usual number of chromosomes."},
+    {"id":"gcse-abiotic-factor","term":"Abiotic factor","variants":["abiotic factors"],"subjects":["biology"],"topics":["b7"],"meaning":"A non-living factor that affects organisms, such as light, temperature or water."},
+    {"id":"gcse-climate-change","term":"Climate change","subjects":["chemistry"],"topics":["c9"],"meaning":"A long-term change in the weather patterns of the Earth, such as rising average temperatures."},
+    {"id":"gcse-magnetic-field-line","term":"Magnetic field line","variants":["magnetic field lines"],"subjects":["physics"],"topics":["p7"],"meaning":"A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field."},
+    {"id":"gcse-selective-breeding","term":"Selective breeding","subjects":["biology"],"topics":["b6"],"meaning":"Breeding only the organisms with the features we want, over many generations."},
+    {"id":"gcse-fraction","term":"Fraction","variants":["fractions"],"subjects":["chemistry"],"topics":["c6","c7"],"meaning":"A group of hydrocarbons with similar boiling points that are collected together during distillation.","match":{"cue":"crude|hydrocarbon|boil|distill|oil"}},
+    {"id":"gcse-strong-acid","term":"Strong acid","variants":["strong acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that splits up (ionises) completely when it dissolves in water.","tiers":["FH"]},
+    {"id":"gcse-collision-theory","term":"Collision theory","subjects":["chemistry"],"topics":["c6"],"meaning":"Particles can only react if they collide with enough energy."},
+    {"id":"gcse-bacterium","term":"Bacterium","variants":["bacteria"],"subjects":["biology"],"topics":["b1"],"meaning":"A single-celled organism with no nucleus. Some bacteria cause disease."},
+    {"id":"gcse-statin","term":"Statin","variants":["statins"],"subjects":["biology"],"topics":["b2"],"meaning":"A medicine that lowers the level of cholesterol in the blood."},
+    {"id":"gcse-cancer","term":"Cancer","variants":["cancers"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease where cells divide in an uncontrolled way."},
+    {"id":"gcse-transverse-wave","term":"Transverse wave","variants":["transverse waves"],"subjects":["physics"],"topics":["p6"],"meaning":"A wave where the vibrations are at right angles to the direction the wave travels."},
+    {"id":"gcse-permanent-magnet","term":"Permanent magnet","variants":["permanent magnets"],"subjects":["physics"],"topics":["p7"],"meaning":"A magnet that always has its own magnetic field."},
+    {"id":"gcse-solvent-front","term":"Solvent front","subjects":["chemistry"],"topics":["c8"],"meaning":"The highest point the solvent reaches on the paper in chromatography."},
+    {"id":"gcse-energy-level","term":"Energy level","variants":["energy levels"],"subjects":["chemistry"],"topics":["c1","c6"],"meaning":"A shell in an atom where electrons are found. On a reaction profile it shows how much energy the chemicals have.","match":{"cue":"electron|shell|reaction|profile|atom"}},
+    {"id":"gcse-recycling","term":"Recycling","subjects":["chemistry"],"topics":["c10"],"meaning":"Processing waste materials so they can be used again to make new things."},
+    {"id":"gcse-interdependence","term":"Interdependence","subjects":["biology"],"topics":["b7"],"meaning":"When living things rely on each other for food, shelter or other needs."},
+    {"id":"gcse-temperature","term":"Temperature","subjects":["physics"],"topics":["p1","p5","p6"],"meaning":"How hot or cold something is. It is linked to the average energy of the particles."},
+    {"id":"gcse-toxin","term":"Toxin","variants":["toxins"],"subjects":["biology"],"topics":["b3"],"meaning":"A poison made by a living organism, such as a bacterium."},
+    {"id":"gcse-carbon-cycle","term":"Carbon cycle","subjects":["biology"],"topics":["b7"],"meaning":"The way carbon moves between living things, the air, the oceans and rocks."},
+    {"id":"gcse-finite-resource","term":"Finite resource","variants":["finite resources"],"subjects":["chemistry"],"topics":["c10","c7"],"meaning":"A resource that will run out because it cannot be replaced quickly enough."},
+    {"id":"gcse-electron-microscope","term":"Electron microscope","variants":["electron microscopes"],"subjects":["biology"],"topics":["b1"],"meaning":"A microscope that uses a beam of electrons, so it can show much smaller details than a light microscope."},
+    {"id":"gcse-cell-differentiation","term":"Cell differentiation","subjects":["biology"],"topics":["b1"],"meaning":"How a cell changes to become specialised for a particular job."},
+    {"id":"gcse-genome","term":"Genome","subjects":["biology"],"topics":["b6"],"meaning":"All of the genetic material of an organism."},
+    {"id":"gcse-boiling-point","term":"Boiling point","variants":["boiling points"],"subjects":["chemistry"],"topics":["c1","c2","c7","c8"],"meaning":"The temperature at which a liquid boils and turns into a gas."},
+    {"id":"gcse-electrode","term":"Electrode","variants":["electrodes"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A solid conductor that carries current into or out of an electrolyte."},
+    {"id":"gcse-greenhouse-effect","term":"Greenhouse effect","subjects":["chemistry"],"topics":["c9"],"meaning":"Warming of the Earth because gases such as carbon dioxide trap heat in the atmosphere."},
+    {"id":"gcse-glycogen","term":"Glycogen","variants":["glycogens"],"subjects":["biology"],"topics":["b4"],"meaning":"A carbohydrate that the body stores in the liver and muscles, made from glucose."},
+    {"id":"gcse-biomass","term":"Biomass","subjects":["biology"],"topics":["b7"],"meaning":"The mass of living material, such as plants and animals, in an area."},
+    {"id":"gcse-limit-of-proportionality","term":"Limit of proportionality","subjects":["physics"],"topics":["p5"],"meaning":"The point where a spring stops stretching in direct proportion to the force on it."},
+    {"id":"gcse-coronary-heart-disease","term":"Coronary heart disease","variants":["coronary heart diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease where the coronary arteries become narrow, so less blood reaches the heart muscle."},
+    {"id":"gcse-electronic-structure","term":"Electronic structure","subjects":["chemistry"],"topics":["c1"],"meaning":"The way the electrons in an atom are arranged in shells."},
+    {"id":"gcse-period","term":"Period","variants":["periods"],"subjects":["chemistry"],"topics":["c1"],"meaning":"A row of the periodic table.","match":{"cue":"group|element|table|row|column"}},
+    {"id":"gcse-weak-acid","term":"Weak acid","variants":["weak acids"],"subjects":["chemistry"],"topics":["c4"],"meaning":"An acid that only partly splits up (ionises) when it dissolves in water.","tiers":["FH"]},
+    {"id":"gcse-longitudinal-wave","term":"Longitudinal wave","variants":["longitudinal waves"],"subjects":["physics"],"topics":["p6"],"meaning":"A wave where the vibrations are in the same direction as the wave travels."},
+    {"id":"gcse-decomposer","term":"Decomposer","variants":["decomposers"],"subjects":["biology"],"topics":["b7"],"meaning":"A living thing, such as a fungus or bacterium, that breaks down dead material and returns nutrients to the soil."},
+    {"id":"gcse-magnetic-flux","term":"Magnetic flux","subjects":["physics"],"topics":["p7"],"meaning":"A measure of the amount of magnetic field passing through an area.","tiers":["FH"]},
+    {"id":"gcse-diabetes","term":"Diabetes","subjects":["biology"],"topics":["b1","b2","b6"],"meaning":"A disease where the body cannot control the level of glucose in the blood properly."},
+    {"id":"gcse-red-blood-cell","term":"Red blood cell","variants":["red blood cells"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood cell that carries oxygen around the body using haemoglobin."},
+    {"id":"gcse-unsaturated","term":"Unsaturated","variants":["unsaturateds"],"subjects":["chemistry"],"topics":["c7"],"meaning":"Containing at least one carbon–carbon double bond."},
+    {"id":"gcse-mobile-phase","term":"Mobile phase","subjects":["chemistry"],"topics":["c8"],"meaning":"The liquid that moves through the paper or column and carries the substances with it in chromatography."},
+    {"id":"gcse-desalination","term":"Desalination","subjects":["chemistry"],"topics":["c10"],"meaning":"Removing the salt from seawater to make drinking water."},
+    {"id":"gcse-thinking-distance","term":"Thinking distance","subjects":["physics"],"topics":["p5"],"meaning":"The distance a vehicle travels while the driver reacts to a hazard, before the brakes are used."},
+    {"id":"gcse-newton-s-second-law","term":"Newton's second law","subjects":["physics"],"topics":["p5"],"meaning":"The bigger the resultant force on an object, the bigger its acceleration. Force = mass × acceleration."},
+    {"id":"gcse-water-cycle","term":"Water cycle","subjects":["biology"],"topics":["b7"],"meaning":"The way water moves between the sea, the air and the land."},
+    {"id":"gcse-ionic-compound","term":"Ionic compound","variants":["ionic compounds"],"subjects":["chemistry"],"topics":["c1","c2"],"meaning":"A compound made of positive and negative ions held together by strong electrostatic attraction."},
+    {"id":"gcse-reaction-profile","term":"Reaction profile","subjects":["chemistry"],"topics":["c6"],"meaning":"A diagram showing the energy of the chemicals before, during and after a reaction."},
+    {"id":"gcse-decay","term":"Decay","subjects":["biology"],"topics":["b6","b7"],"meaning":"The breakdown of dead plants and animals by microorganisms.","match":{"cue":"microb|bacteria|fung|dead|nutrient|soil|compost"}},
+    {"id":"gcse-competition","term":"Competition","subjects":["biology"],"topics":["b7"],"meaning":"When living things try to get the same limited resources, such as food, light or space."},
+    {"id":"gcse-deforestation","term":"Deforestation","subjects":["biology"],"topics":["b7"],"meaning":"Cutting down large areas of forest."},
+    {"id":"gcse-salt","term":"Salt","variants":["salts"],"subjects":["chemistry"],"topics":["c1","c10","c4"],"meaning":"A compound made when the hydrogen in an acid is replaced by a metal.","match":{"cue":"acid|metal|ion|compound|neutral|crystal|base"}},
+    {"id":"gcse-group-7","term":"Group 7","subjects":["chemistry"],"topics":["c1","c2"],"meaning":"The halogens: reactive non-metals in the same column of the periodic table."},
+    {"id":"gcse-graphene","term":"Graphene","variants":["graphenes"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A single layer of graphite, one atom thick."},
+    {"id":"gcse-avogadro-constant","term":"Avogadro constant","subjects":["chemistry"],"topics":["c3"],"meaning":"The number of particles in one mole of a substance: 6.02 × 10²³.","tiers":["FH"]},
+    {"id":"gcse-relative-formula-mass","term":"Relative formula mass","subjects":["chemistry"],"topics":["c3"],"meaning":"The sum of the relative atomic masses of all the atoms in a formula."},
+    {"id":"gcse-displacement-reaction","term":"Displacement reaction","variants":["displacement reactions"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A reaction where a more reactive element takes the place of a less reactive element in a compound."},
+    {"id":"gcse-specific-heat-capacity","term":"Specific heat capacity","subjects":["physics"],"topics":["p1"],"meaning":"The energy needed to raise the temperature of 1 kg of a substance by 1 °C."},
+    {"id":"gcse-newton-s-first-law","term":"Newton's first law","subjects":["physics"],"topics":["p5"],"meaning":"An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it."},
+    {"id":"gcse-fleming-s-left-hand-rule","term":"Fleming's left-hand rule","subjects":["physics"],"topics":["p7"],"meaning":"A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.","tiers":["FH"]},
+    {"id":"gcse-plasmid","term":"Plasmid","variants":["plasmids"],"subjects":["biology"],"topics":["b1","b6"],"meaning":"A small, circular DNA molecule found in some bacteria."},
+    {"id":"gcse-resolving-power","term":"Resolving power","subjects":["biology"],"topics":["b1"],"meaning":"How well a microscope can show two points that are close together as separate points."},
+    {"id":"gcse-precipitate","term":"Precipitate","variants":["precipitates"],"subjects":["chemistry"],"topics":["c6"],"meaning":"An insoluble solid produced when ions in solution react."},
+    {"id":"gcse-wave-speed","term":"Wave speed","subjects":["physics"],"topics":["p6"],"meaning":"Distance travelled by a wave per second; equal to frequency times wavelength."},
+    {"id":"gcse-group-0","term":"Group 0","subjects":["chemistry"],"topics":["c1"],"meaning":"The noble gases, which have full outer electron shells and are usually unreactive."},
+    {"id":"gcse-newton-s-third-law","term":"Newton's third law","subjects":["physics"],"topics":["p5"],"meaning":"When two objects interact, they exert equal and opposite forces on each other."},
+    {"id":"gcse-phagocytosis","term":"Phagocytosis","variants":["phagocytosises"],"subjects":["biology"],"topics":["b2","b3"],"meaning":"The process in which certain white blood cells engulf and digest particles or pathogens."},
+    {"id":"gcse-vector","term":"Vector","variants":["vectors"],"subjects":["biology"],"topics":["b6"],"meaning":"An organism that carries and transmits a pathogen between hosts.","match":{"cue":"disease|mosquito|pathogen|infect|carry|spread"}},
+    {"id":"gcse-light-intensity","term":"Light intensity","subjects":["biology"],"topics":["b7"],"meaning":"The amount of light energy reaching a surface per unit area per unit time."},
+    {"id":"gcse-group-1","term":"Group 1","subjects":["chemistry"],"topics":["c1","c2"],"meaning":"The alkali metals, which typically form 1+ ions and become more reactive down the group."},
+    {"id":"gcse-graphite","term":"Graphite","variants":["graphites"],"subjects":["chemistry"],"topics":["c1","c2"],"meaning":"A form of carbon made of sheets of atoms, with delocalised electrons and weak forces between sheets."},
+    {"id":"gcse-giant-covalent-structure","term":"Giant covalent structure","subjects":["chemistry"],"topics":["c2"],"meaning":"A huge network of atoms joined by covalent bonds, such as diamond or silicon dioxide."},
+    {"id":"gcse-saturated","term":"Saturated","variants":["saturateds"],"subjects":["chemistry"],"topics":["c7"],"meaning":"Describes a compound with no carbon–carbon double or triple bonds."},
+    {"id":"gcse-pure-substance","term":"Pure substance","variants":["pure substances"],"subjects":["chemistry"],"topics":["c8"],"meaning":"A single element or compound, not mixed with another substance."},
+    {"id":"gcse-field","term":"Field","variants":["fields"],"subjects":["physics"],"topics":["p1","p5","p7"],"meaning":"A region of space in which an object with a suitable property experiences a force.","match":{"cue":"magnet|gravit|electric|force|line"}},
+    {"id":"gcse-work","term":"Work","subjects":["physics"],"topics":["p1","p5","p7"],"meaning":"Energy transferred when a force causes movement through a distance in the direction of that force.","match":{"cue":"force|energy|joule|distance|done"}},
+    {"id":"gcse-alpha-particle","term":"Alpha particle","variants":["alpha particles"],"subjects":["physics"],"topics":["p4"],"meaning":"A particle made of two protons and two neutrons emitted during some nuclear decays."},
+    {"id":"gcse-successful-collision","term":"Successful collision","variants":["successful collisions"],"subjects":["chemistry"],"topics":["c6"],"meaning":"A collision that results in a chemical reaction."},
+    {"id":"gcse-contact-force","term":"Contact force","variants":["contact forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"A force acting between objects in physical contact."},
+    {"id":"gcse-fullerene","term":"Fullerene","subjects":["chemistry"],"topics":["c2"],"meaning":"A form of carbon with molecules containing hollow cages or tubes."},
+    {"id":"gcse-rf-value","term":"Rf value","variants":["rf values"],"subjects":["chemistry"],"topics":["c8"],"meaning":"The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line."},
+    {"id":"gcse-gravitational-field-strength","term":"Gravitational field strength","variants":["gravitational field strengths"],"subjects":["physics"],"topics":["p1","p5"],"meaning":"Force per unit mass acting on an object in a gravitational field."},
+    {"id":"gcse-non-communicable-disease","term":"Non-communicable disease","variants":["non-communicable diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease that is not passed from one organism to another by infection."},
+    {"id":"gcse-metabolism","term":"Metabolism","subjects":["biology"],"topics":["b4"],"meaning":"The sum of all the chemical reactions occurring in an organism or cell."},
+    {"id":"gcse-mixture","term":"Mixture","variants":["mixtures"],"subjects":["chemistry"],"topics":["c1","c2","c4","c7","c8"],"meaning":"Two or more substances mixed together but not chemically joined."},
+    {"id":"gcse-alloy","term":"Alloy","variants":["alloys"],"subjects":["chemistry"],"topics":["c2","c8"],"meaning":"A mixture of a metal with one or more other elements to change its properties."},
+    {"id":"gcse-le-chatelier-s-principle","term":"Le Chatelier's principle","subjects":["chemistry"],"topics":["c6"],"meaning":"A change in conditions can shift an equilibrium to partly oppose that change.","tiers":["FH"]},
+    {"id":"gcse-non-contact-force","term":"Non-contact force","variants":["non-contact forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"A force acting without objects touching, such as gravity."},
+    {"id":"gcse-malignant-tumour","term":"Malignant tumour","variants":["malignant tumours"],"subjects":["biology"],"topics":["b2"],"meaning":"A cancerous growth that can invade surrounding tissues and spread."},
+    {"id":"gcse-mutation","term":"Mutation","variants":["mutations"],"subjects":["biology"],"topics":["b6"],"meaning":"A change in DNA sequence that may affect a characteristic."},
+    {"id":"gcse-fossil","term":"Fossil","variants":["fossils"],"subjects":["biology"],"topics":["b6","b7"],"meaning":"Preserved remains, traces or impressions of organisms from the past."},
+    {"id":"gcse-particulate","term":"Particulate","variants":["particulates"],"subjects":["chemistry"],"topics":["c9"],"meaning":"A tiny solid or liquid particle suspended in the air."},
+    {"id":"gcse-elastic-potential-energy","term":"Elastic potential energy","subjects":["physics"],"topics":["p1"],"meaning":"Energy stored when an elastic object is stretched or compressed."},
+    {"id":"gcse-stopping-distance","term":"Stopping distance","subjects":["physics"],"topics":["p5"],"meaning":"The total distance travelled during thinking time and braking time."},
+    {"id":"gcse-cell-cycle","term":"Cell cycle","subjects":["biology"],"topics":["b1"],"meaning":"The series of stages in which a cell grows, copies its DNA and divides."},
+    {"id":"gcse-benign-tumour","term":"Benign tumour","variants":["benign tumours"],"subjects":["biology"],"topics":["b2"],"meaning":"A growth of abnormal cells that does not invade neighbouring tissues."},
+    {"id":"gcse-acid","term":"Acid","variants":["acids"],"subjects":["chemistry"],"topics":["c4","c5","c9"],"meaning":"A substance that produces hydrogen ions, H⁺, when dissolved in water."},
+    {"id":"gcse-balanced-equation","term":"Balanced equation","variants":["balanced equations"],"subjects":["chemistry"],"topics":["c3"],"meaning":"A chemical equation with the same number of each kind of atom on both sides."},
+    {"id":"gcse-limiting-reactant","term":"Limiting reactant","variants":["limiting reactants"],"subjects":["chemistry"],"topics":["c3"],"meaning":"The reactant that is used up first, so it limits how much product forms.","tiers":["FH"]},
+    {"id":"gcse-light-microscope","term":"Light microscope","variants":["light microscopes"],"subjects":["biology"],"topics":["b1"],"meaning":"A microscope that uses visible light and lenses to form an enlarged image."},
+    {"id":"gcse-extinction","term":"Extinction","subjects":["biology"],"topics":["b6"],"meaning":"The disappearance of all members of a species."},
+    {"id":"gcse-kinetic-energy","term":"Kinetic energy","subjects":["physics"],"topics":["p1","p5"],"meaning":"Energy held by a moving object, calculated as half its mass times speed squared."},
+    {"id":"gcse-delocalised-electron","term":"Delocalised electron","variants":["delocalised electrons"],"subjects":["chemistry"],"topics":["c2"],"meaning":"An electron that is not attached to just one atom or bond and can move through a structure."},
+    {"id":"gcse-diamond","term":"Diamond","variants":["diamonds"],"subjects":["chemistry"],"topics":["c2"],"meaning":"A form of carbon where each atom bonds to four others in a rigid giant structure."},
+    {"id":"gcse-white-blood-cell","term":"White blood cell","variants":["white blood cells"],"subjects":["biology"],"topics":["b2","b3"],"meaning":"A blood cell that helps defend the body against pathogens."},
+    {"id":"gcse-communicable-disease","term":"Communicable disease","variants":["communicable diseases"],"subjects":["biology"],"topics":["b2"],"meaning":"A disease that can spread from one organism to another."},
+    {"id":"gcse-closed-system","term":"Closed system","variants":["closed systems"],"subjects":["chemistry"],"topics":["c6"],"meaning":"A system that does not exchange matter with its surroundings.","tiers":["FH"]},
+    {"id":"gcse-force","term":"Force","variants":["forces"],"subjects":["physics"],"topics":["p5","p7"],"meaning":"An interaction that can change an object's motion or shape.","match":{"cue":"push|pull|object|newton|resultant|motion|gravity|weight"}},
+    {"id":"gcse-scalar","term":"Scalar","subjects":["physics"],"topics":["p5"],"meaning":"A quantity with magnitude only, such as mass or speed."},
+    {"id":"gcse-prokaryotic-cell","term":"Prokaryotic cell","variants":["prokaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell without a nucleus; its DNA is not enclosed by a nuclear membrane."},
+    {"id":"gcse-digestive-system","term":"Digestive system","variants":["digestive systems"],"subjects":["biology"],"topics":["b2"],"meaning":"Organs that break down food and absorb nutrients into the body."},
+    {"id":"gcse-terminal-velocity","term":"Terminal velocity","variants":["terminal velocities"],"subjects":["physics"],"topics":["p5"],"meaning":"A constant speed reached when resistive forces balance the driving force."},
+    {"id":"gcse-braking-distance","term":"Braking distance","subjects":["physics"],"topics":["p5"],"meaning":"The distance travelled while brakes slow a vehicle to a stop."},
+    {"id":"gcse-negative-feedback","term":"Negative feedback","subjects":["biology"],"topics":["b5"],"meaning":"A control process in which a change triggers responses that reduce that change."},
+    {"id":"gcse-stationary-phase","term":"Stationary phase","subjects":["chemistry"],"topics":["c8"],"meaning":"The part of chromatography that stays in place as substances move through it."},
+    {"id":"gcse-distribution","term":"Distribution","subjects":["biology"],"topics":["b7"],"meaning":"Where organisms are found across an area.","match":{"cue":"organism|habitat|area|quadrat|transect|species"}},
+    {"id":"gcse-base","term":"Base","variants":["bases"],"subjects":["chemistry"],"topics":["c4"],"meaning":"A substance that can neutralise an acid.","match":{"cue":"acid|neutral|alkali|salt|pH"}},
+    {"id":"gcse-speed","term":"Speed","subjects":["physics"],"topics":["p1","p5","p6"],"meaning":"The distance travelled divided by the time taken.","match":{"cue":"distance|time|velocity|metre|m/s|car|travel|fast"}},
+    {"id":"gcse-alkali","term":"Alkali","variants":["alkalis"],"subjects":["chemistry"],"topics":["c1","c4"],"meaning":"A soluble base that produces OH− ions in water."},
+    {"id":"gcse-plasma","term":"Plasma","variants":["plasmas"],"subjects":["biology"],"topics":["b1","b2"],"meaning":"The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.","match":{"cue":"blood|cell|platelet"}},
+    {"id":"gcse-solution","term":"Solution","variants":["solutions"],"subjects":["chemistry"],"topics":["c1","c10","c3","c4","c5","c6","c8"],"meaning":"A mixture formed when a solute dissolves in a solvent.","match":{"cue":"dissolv|solvent|solute|water"}},
+    {"id":"gcse-atmosphere","term":"Atmosphere","subjects":["chemistry"],"topics":["c9"],"meaning":"The layer of gases surrounding Earth."},
+    {"id":"gcse-solenoid","term":"Solenoid","variants":["solenoids"],"subjects":["physics"],"topics":["p7"],"meaning":"A coil of wire that makes a magnetic field when current flows through it."},
+    {"id":"gcse-platelet","term":"Platelet","variants":["platelets"],"subjects":["biology"],"topics":["b2"],"meaning":"A small cell fragment involved in blood clotting."},
+    {"id":"gcse-stent","term":"Stent","variants":["stents"],"subjects":["biology"],"topics":["b2"],"meaning":"A small mesh tube used to hold open a narrowed blood vessel."},
+    {"id":"gcse-distance","term":"Distance","subjects":["physics"],"topics":["p1","p4","p5","p6"],"meaning":"How far an object travels along its route.","match":{"cue":"speed|time|travel|metre|journey|stopping|braking"}},
+    {"id":"gcse-cell-division","term":"Cell division","subjects":["biology"],"topics":["b1","b6"],"meaning":"The process by which one cell produces new daughter cells."},
+    {"id":"gcse-artery","term":"Artery","variants":["arteries"],"subjects":["biology"],"topics":["b2"],"meaning":"A blood vessel that carries blood away from the heart."},
+    {"id":"gcse-vein","term":"Vein","variants":["veins"],"subjects":["biology"],"topics":["b2"],"match":{"cue":"blood|heart|artery|arteries|vessel|circulat|capillar"},"meaning":"A blood vessel that carries blood towards the heart."},
+    {"id":"gcse-eukaryotic-cell","term":"Eukaryotic cell","variants":["eukaryotic cells"],"subjects":["biology"],"topics":["b1"],"meaning":"A cell whose DNA is enclosed in a nucleus."}
+  ];
+  for (const word of added) {
+    entries.push({
+      courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased",
+      sources: [refs[word.subjects[0]]],
+      ...word
+    });
+  }
+  const extend = {"gcse-enzyme":["b1","b6"],"gcse-chromosome":["b1"],"gcse-gene":["b1"],"gcse-hormone":["b2","b6"],"gcse-pathogen":["b2","b7"],"gcse-photosynthesis":["b2","b7"],"gcse-mitosis":["b6"],"gcse-insulin":["b6"],"gcse-chromatography":["c1"],"gcse-fractional-distillation":["c1"],"gcse-hydrocarbon":["c2","c9"],"gcse-polymer":["c7"],"gcse-catalyst":["c7"],"gcse-electrolysis":["c10"],"gcse-endothermic":["c6"],"gcse-exothermic":["c6"],"gcse-alternating-current":["p6"],"gcse-ionising-radiation":["p6"],"gcse-density":["p7"],"gcse-mass":["p1","p4"],"gcse-mole":["c6"],"gcse-electric-current":["p6"],"gcse-activation-energy":["c6"]};
+  for (const [id, topics] of Object.entries(extend)) {
+    const entry = entries.find(item => item.id === id);
+    for (const topic of topics) if (!entry.topics.includes(topic)) entry.topics.push(topic);
+  }
+})();
+
+/* Hand-written definitions for words that are not in the science dictionary (and for physics senses of words the dictionary lists under biology or chemistry)
+   (added 14 Dec 2026 for the written c8, c9 and p1 Learn pages). */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
+  const added = [
+    {id:"gcse-limewater", term:"Limewater", subjects:["chemistry"], topics:["c8"], meaning:"A clear solution that turns cloudy when carbon dioxide is bubbled through it."},
+    {id:"gcse-litmus-paper", term:"Litmus paper", variants:["litmus"], subjects:["chemistry"], topics:["c8"], meaning:"Paper that changes colour in acids and alkalis. Damp litmus paper is used to test for chlorine because it is bleached white."},
+    {id:"gcse-noble-gases", term:"Noble gas", variants:["noble gases"], subjects:["chemistry"], topics:["c9"], meaning:"One of the very unreactive gases in Group 0, such as helium, neon and argon."},
+    {id:"gcse-water-vapour", term:"Water vapour", subjects:["chemistry"], topics:["c9"], meaning:"Water as a gas. It is found in the air."},
+    {id:"gcse-fossil-fuel", term:"Fossil fuel", variants:["fossil fuels"], subjects:["physics"], topics:["p1"], meaning:"A fuel such as coal, oil or natural gas, made from the remains of living things over millions of years. It will run out."},
+    {id:"gcse-non-renewable", term:"Non-renewable", variants:["non-renewable resource","non-renewable resources"], subjects:["physics"], topics:["p1"], meaning:"Describes an energy resource that will run out because we use it faster than it forms."},
+    {id:"gcse-biofuel", term:"Biofuel", variants:["biofuels"], subjects:["physics"], topics:["p1"], meaning:"A fuel made from plant or animal waste, which can be grown again."},
+    {id:"gcse-vector-physics", term:"Vector (physics)", variants:["vector","vectors"], subjects:["physics"], topics:["p5"], match:{cue:"force|velocity|direction|scalar|displacement|magnitude|arrow|size"}, meaning:"A quantity that has both size and direction, such as force, velocity or displacement."},
+    {id:"gcse-period-wave", term:"Period (waves)", variants:["period"], subjects:["physics"], topics:["p6"], match:{cue:"wave|frequency|time|pass|hertz"}, meaning:"The time taken for one complete wave to pass a point."},
+    {id:"gcse-geothermal", term:"Geothermal energy", variants:["geothermal"], subjects:["physics"], topics:["p1"], meaning:"Energy from the heat of hot rocks deep underground."}
+  ];
+  for (const word of added) {
+    entries.push({ courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased", sources: [refs[word.subjects[0]]], ...word });
+  }
+  const renewable = entries.find(entry => entry.id === "gcse-renewable-resource");
+  if (!renewable.topics.includes("p1")) renewable.topics.push("p1");
+})();
+
+/* Second pass for GCSE Learn pages with few glossary links (14 Dec 2026).
+   Definitions are hand-written at about reading age 14 and have not been through dictionary approval. */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content", science: spec };
+  const added = [
+    {id:"gcse-amino-acid", term:"Amino acid", variants:["amino acids"], subjects:["biology"], topics:["b4"], meaning:"A small molecule that is a building block of proteins."},
+    {id:"gcse-cell-wall", term:"Cell wall", variants:["cell walls"], subjects:["biology"], topics:["b4"], meaning:"A strong outer layer that supports plant cells and many other cells."},
+    {id:"gcse-cellulose", term:"Cellulose", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of glucose that strengthens plant cell walls."},
+    {id:"gcse-protein", term:"Protein", variants:["proteins"], subjects:["biology"], topics:["b4"], meaning:"A large molecule made of amino acids. Proteins are used for growth and repair, and to make enzymes."},
+    {id:"gcse-starch", term:"Starch", subjects:["biology"], topics:["b4"], meaning:"A carbohydrate made of many glucose molecules. Plants use it to store energy."},
+    {id:"gcse-organism", term:"Organism", variants:["organisms"], subjects:["biology"], topics:["b6","b7"], meaning:"A living thing."},
+    {id:"gcse-adaptation", term:"Adaptation", variants:["adaptations","adapted"], subjects:["biology"], topics:["b7"], meaning:"A feature that helps an organism to survive in its environment."},
+    {id:"gcse-habitat", term:"Habitat", variants:["habitats"], subjects:["biology"], topics:["b7"], meaning:"The place where an organism lives."},
+    {id:"gcse-proton", term:"Proton", variants:["protons"], subjects:["science"], topics:["c1","p4"], meaning:"A positive particle found in the nucleus of an atom."},
+    {id:"gcse-neutron", term:"Neutron", variants:["neutrons"], subjects:["science"], topics:["c1","p4"], meaning:"A particle in the nucleus of an atom that has no charge."},
+    {id:"gcse-solid", term:"Solid", variants:["solids"], subjects:["chemistry"], topics:["c2"], meaning:"A state of matter with a fixed shape and a fixed volume."},
+    {id:"gcse-liquid", term:"Liquid", variants:["liquids"], subjects:["chemistry"], topics:["c2"], meaning:"A state of matter with a fixed volume that flows to take the shape of its container."},
+    {id:"gcse-melting", term:"Melting", variants:["melts","melt"], subjects:["chemistry"], topics:["c2"], meaning:"A change of state from solid to liquid."},
+    {id:"gcse-freezing", term:"Freezing", variants:["freezes","freeze"], subjects:["chemistry"], topics:["c2"], meaning:"A change of state from liquid to solid."},
+    {id:"gcse-molecule", term:"Molecule", variants:["molecules"], subjects:["chemistry"], topics:["c2","c3","c4","c5"], meaning:"Two or more atoms joined together by covalent bonds."},
+    {id:"gcse-particle", term:"Particle", variants:["particles"], subjects:["chemistry"], topics:["c1","c2","c10"], meaning:"A very small piece of matter, such as an atom, a molecule or an ion."},
+    {id:"gcse-product", term:"Product", variants:["products"], subjects:["chemistry"], topics:["c3","c5","c7","c9","c10"], meaning:"A substance that is made in a chemical reaction."},
+    {id:"gcse-metal", term:"Metal", variants:["metals"], subjects:["chemistry"], topics:["c4","c10"], meaning:"An element that conducts electricity well and forms positive ions when it reacts."},
+    {id:"gcse-fuel", term:"Fuel", variants:["fuels"], subjects:["chemistry"], topics:["c7","c9"], meaning:"A substance that is burned to release useful energy."},
+    {id:"gcse-distillation", term:"Distillation", variants:["distil","distilling"], subjects:["chemistry"], topics:["c10"], meaning:"Separating a liquid from a mixture by evaporating it and then condensing the vapour."},
+    {id:"gcse-joule", term:"Joule", variants:["joules"], subjects:["physics"], topics:["p1"], meaning:"The unit of energy. Its symbol is J."},
+    {id:"gcse-thermal-energy", term:"Thermal energy", subjects:["physics"], topics:["p1"], meaning:"Energy stored in the moving particles of an object. A hotter object stores more."},
+    {id:"gcse-air-resistance", term:"Air resistance", subjects:["physics"], topics:["p1","p5"], meaning:"The force of the air pushing against a moving object and slowing it down."},
+    {id:"gcse-newton", term:"Newton", variants:["newtons"], subjects:["physics"], topics:["p5"], meaning:"The unit of force. Its symbol is N."},
+    {id:"gcse-gravity", term:"Gravity", subjects:["physics"], topics:["p5"], meaning:"The force of attraction between objects that have mass."},
+    {id:"gcse-balanced-forces", term:"Balanced forces", subjects:["physics"], topics:["p5"], meaning:"Forces that cancel each other out, so the resultant force is zero."},
+    {id:"gcse-north-pole", term:"North pole", variants:["north poles"], subjects:["physics"], topics:["p7"], meaning:"The end of a magnet that points north when the magnet is free to swing."},
+    {id:"gcse-south-pole", term:"South pole", variants:["south poles"], subjects:["physics"], topics:["p7"], meaning:"The end of a magnet that points south when the magnet is free to swing."},
+    {id:"gcse-radiation", term:"Radiation", subjects:["physics"], topics:["p4","p6"], meaning:"Energy that travels away from a source as waves or particles."},
+    {id:"gcse-wave", term:"Wave", variants:["waves"], subjects:["physics"], topics:["p6"], match:{cue:"energy|vibrat|frequency|wavelength|transfer|sound|light"}, meaning:"A way of transferring energy without moving matter from place to place."},
+    {id:"gcse-sound", term:"Sound", subjects:["physics"], topics:["p6"], match:{cue:"wave|vibrat|ear|hear|air"}, meaning:"A vibration that travels as a longitudinal wave through a material."},
+    {id:"gcse-light", term:"Light", subjects:["physics"], topics:["p6"], match:{cue:"wave|spectrum|visible|eye|ray|colour"}, meaning:"An electromagnetic wave that we can see."},
+    {id:"gcse-vibration", term:"Vibration", variants:["vibrations","vibrate","vibrates"], subjects:["physics"], topics:["p6"], meaning:"A repeated back-and-forth movement."}
+  ];
+  for (const word of added) {
+    entries.push({ courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased", sources: [refs[word.subjects[0]]], ...word });
+  }
+  const extend = { "fossil": ["b7"], "mole": ["c3"], "reactant": ["c3", "c5", "c6"], "solute": ["c3"], "solvent": ["c3"], "acid": ["c4"], "solution": ["c4", "c6", "c8", "c10"], "atom": ["c4"], "oxidation": ["c4"], "compound": ["c10"], "boiling point": ["c7"], "energy store": ["p1"], "conservation of energy": ["p1"], "mass": ["p1", "p4"], "momentum": ["p5"] };
+  for (const [term, topics] of Object.entries(extend)) {
+    const entry = entries.find(item => item.courses.includes("gcse") && item.term.toLowerCase() === term);
+    if (!entry) throw new Error("No GCSE glossary entry for " + term);
+    for (const topic of topics) if (!entry.topics.includes(topic)) entry.topics.push(topic);
+  }
+})();
+
+/* Third pass: the nine written GCSE Learn pages that still had fewer than three glossary links (14 Dec 2026).
+   Definitions are hand-written at about reading age 14 and have not been through dictionary approval. */
+(function () {
+  "use strict";
+  const entries = window.SiteVocabularyData;
+  const spec = "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/";
+  const refs = { biology: spec + "biology-subject-content", chemistry: spec + "chemistry-subject-content", physics: spec + "physics-subject-content" };
+  const added = [
+    {id:"gcse-micrometre", term:"Micrometre", variants:["micrometres","µm"], subjects:["biology"], topics:["b1"], meaning:"A unit of length. One micrometre (µm) is one thousandth of a millimetre."},
+    {id:"gcse-order-of-magnitude", term:"Order of magnitude", variants:["orders of magnitude"], subjects:["biology"], topics:["b1"], meaning:"A way of comparing sizes using powers of ten. One order of magnitude means ten times bigger."},
+    {id:"gcse-standard-form", term:"Standard form", subjects:["biology"], topics:["b1"], meaning:"A way of writing a very large or very small number as a number between 1 and 10 multiplied by a power of ten."},
+    {id:"gcse-thyroxine", term:"Thyroxine", subjects:["biology"], topics:["b5"], meaning:"A hormone made by the thyroid gland. It increases the metabolic rate."},
+    {id:"gcse-adrenaline", term:"Adrenaline", subjects:["biology"], topics:["b5"], meaning:"A hormone made by the adrenal glands in times of fear or stress. It increases the heart rate."},
+    {id:"gcse-metabolic-rate", term:"Metabolic rate", subjects:["biology"], topics:["b5"], meaning:"The speed at which the chemical reactions in the body happen."},
+    {id:"gcse-thyroid-gland", term:"Thyroid gland", subjects:["biology"], topics:["b5"], meaning:"A gland in the neck that makes thyroxine."},
+    {id:"gcse-adrenal-gland", term:"Adrenal gland", variants:["adrenal glands"], subjects:["biology"], topics:["b5"], meaning:"A gland above each kidney that makes adrenaline."},
+    {id:"gcse-heart-rate", term:"Heart rate", subjects:["biology"], topics:["b5"], meaning:"The number of times the heart beats in one minute."},
+    {id:"gcse-mean", term:"Mean", subjects:["chemistry"], topics:["c3"], match:{cue:"reading|result|total|divid|average|repeat"}, meaning:"The total of the readings divided by the number of readings."},
+    {id:"gcse-range", term:"Range", subjects:["chemistry"], topics:["c3"], match:{cue:"largest|smallest|value|reading|result|uncertain"}, meaning:"The largest value minus the smallest value."},
+    {id:"gcse-uncertainty", term:"Uncertainty", subjects:["chemistry"], topics:["c3"], meaning:"How far a result could be from the true value. Half the range is a simple estimate."},
+    {id:"gcse-accuracy", term:"Accuracy", variants:["accurate"], subjects:["chemistry"], topics:["c3"], meaning:"How close a result is to the true value."},
+    {id:"gcse-precision", term:"Precision", variants:["precise"], subjects:["chemistry"], topics:["c3"], meaning:"How close repeated results are to each other."},
+    {id:"gcse-ratio", term:"Ratio", variants:["ratios"], subjects:["chemistry"], topics:["c3"], meaning:"A comparison of two amounts, such as 2 : 1."},
+    {id:"gcse-hydrogen", term:"Hydrogen", subjects:["chemistry"], topics:["c8"], meaning:"A gas that burns with a squeaky pop. Its formula is H₂."},
+    {id:"gcse-oxygen", term:"Oxygen", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas that is needed for burning and respiration. About one-fifth of the air is oxygen. Its formula is O₂."},
+    {id:"gcse-carbon-dioxide", term:"Carbon dioxide", subjects:["chemistry"], topics:["c8","c9"], meaning:"A gas made by burning and respiration. It turns limewater cloudy. Its formula is CO₂."},
+    {id:"gcse-chlorine", term:"Chlorine", subjects:["chemistry"], topics:["c8"], meaning:"A poisonous green gas in Group 7. It bleaches damp litmus paper. Its formula is Cl₂."},
+    {id:"gcse-nitrogen", term:"Nitrogen", subjects:["chemistry"], topics:["c9"], meaning:"The most common gas in the air, about four-fifths of it. It is very unreactive. Its formula is N₂."},
+    {id:"gcse-glowing-splint", term:"Glowing splint", subjects:["chemistry"], topics:["c8"], meaning:"A wooden splint that is glowing but not burning with a flame. It relights in oxygen."},
+    {id:"gcse-lit-splint", term:"Lit splint", subjects:["chemistry"], topics:["c8"], meaning:"A wooden splint with a flame on it. It makes a squeaky pop in hydrogen."},
+    {id:"gcse-sewage", term:"Sewage", subjects:["chemistry"], topics:["c10"], meaning:"Waste water and human waste that are carried away from homes and industry in drains."},
+    {id:"gcse-sedimentation", term:"Sedimentation", subjects:["chemistry"], topics:["c10"], meaning:"Letting solids settle to the bottom of a liquid."},
+    {id:"gcse-effluent", term:"Effluent", subjects:["chemistry"], topics:["c10"], meaning:"The liquid that is left after the solids have settled out of sewage."},
+    {id:"gcse-sludge", term:"Sewage sludge", variants:["sludge"], subjects:["chemistry"], topics:["c10"], meaning:"The solid material that settles out of sewage."},
+    {id:"gcse-anaerobic", term:"Anaerobic", variants:["anaerobic digestion"], subjects:["chemistry"], topics:["c10"], meaning:"Happening without oxygen."},
+    {id:"gcse-aerobic", term:"Aerobic", subjects:["chemistry"], topics:["c10"], meaning:"Happening with oxygen."},
+    {id:"gcse-microbe", term:"Microbe", variants:["microbes"], subjects:["chemistry"], topics:["c10"], meaning:"A living thing too small to see without a microscope, such as a bacterium."},
+    {id:"gcse-ground-water", term:"Ground water", variants:["groundwater"], subjects:["chemistry"], topics:["c10"], meaning:"Water found underground in rocks."},
+    {id:"gcse-raw-material", term:"Raw material", variants:["raw materials"], subjects:["chemistry"], topics:["c10"], meaning:"A natural material that is used to make a product."},
+    {id:"gcse-resistive-force", term:"Resistive force", variants:["resistive forces"], subjects:["physics"], topics:["p5"], meaning:"A force that opposes motion, such as friction or air resistance."},
+    {id:"gcse-driving-force", term:"Driving force", subjects:["physics"], topics:["p5"], meaning:"A force that makes an object move forwards."},
+    {id:"gcse-unbalanced-forces", term:"Unbalanced forces", variants:["unbalanced"], subjects:["physics"], topics:["p5"], meaning:"Forces that do not cancel out, so there is a resultant force."}
+  ];
+  for (const word of added) {
+    entries.push({ courses: ["gcse"], tiers: ["F", "FH"], status: "core", support: "increased", sources: [refs[word.subjects[0]]], ...word });
+  }
+  const respiration = entries.find(item => item.id === "gcse-respiration");
+  if (!respiration.topics.includes("c9")) respiration.topics.push("c9");
 })();

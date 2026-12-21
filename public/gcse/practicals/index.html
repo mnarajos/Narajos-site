@@ -25,7 +25,8 @@
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
  <link rel="stylesheet" href="/assets/site.css">
- <link rel="stylesheet" href="/assets/home-link.css">
+ <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
  <link rel="stylesheet" href="/assets/science-practice.css">
 
  <script defer src="/assets/site-nav.js"></script>
@@ -38,11 +39,14 @@
 <link rel="stylesheet" href="/assets/course-skins.css">
 <link rel="stylesheet" href="/assets/course-skin-learn-generated.css">
 <link rel="stylesheet" href="/assets/course-skin-learn.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body class="course-gcse" data-skin-learn>
  <a class="skip" href="#main">Skip to main content</a>
  <header class="topbar"><div class="wrap topbar-inner">
-  <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  <div class="narajos-header-start"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><a class="narajos-course" href="/gcse/">GCSE Biology</a></div>
  </div></header>
  <main id="main" class="wrap practice-page">
   <div class="page-hero">
@@ -65,7 +69,14 @@
     <p><a href="#chromatography">Direct link to Chemistry · Chromatography</a></p>
     <p>On a paper chromatogram, the solvent front travels 8.0 cm. Two spots from one ink sample travel 2.0 cm and 6.0 cm from the baseline.</p>
     <p>Calculate each R<sub>f</sub> value. Explain why the baseline should be drawn in pencil and start above the solvent.</p>
-    <details><summary>Review answer</summary><p>R<sub>f</sub> = distance moved by the spot ÷ distance moved by the solvent front: 0.25 and 0.75. Graphite does not dissolve in the usual solvent and form extra spots. The ink starts above the solvent so it moves up with the solvent front instead of dissolving into the solvent reservoir.</p></details>
+    <details><summary>Review answer</summary>
+     <p>Rf = ⟦spot distance|solvent front distance⟧</p>
+     <p>Measure both distances from the baseline, using the same units. Calculate a separate Rf value for each spot.</p>
+     <p>2.0 cm spot: Rf = ⟦2.0|8.0⟧ = 0.25.</p>
+     <p>6.0 cm spot: Rf = ⟦6.0|8.0⟧ = 0.75.</p>
+     <p>Rf has no units because the distance units cancel.</p>
+     <p>Graphite does not dissolve in the usual solvent and form extra spots. The ink starts above the solvent so it moves up with the solvent front instead of dissolving into the solvent reservoir.</p>
+    </details>
     <a href="/gcse/#practical-12">Back to Chromatography</a> · <a href="/gcse/#topic-c8">Practise Chemical analysis</a>
    </article>
    <article class="practice-card" data-vocabulary-topic="p2">
@@ -78,6 +89,6 @@
    </article>
   </div>
  </main>
- <footer class="footer"><div class="wrap footer-inner"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><a href="/privacy/">Privacy</a></div></footer>
+ <footer class="footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 </body>
 </html>

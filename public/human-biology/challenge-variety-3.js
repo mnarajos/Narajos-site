@@ -240,11 +240,11 @@ var additions=[
 },
 {
  id:"var3-f170-action-potential-order",unit:"f170",area:3,section:"3.2.1",type:"order",level:"apply",
- register:"3.2.1-r03",cras:"Complexity: link ion movements to changes in membrane potential.",
+ register:"3.2.1-r03",cras:"Complexity: sequence voltage changes relative to the resting level.",
  stem:"Put these stages of an action potential in order.",
- items:["At rest, the inside of the neurone is negative compared with the outside","Sodium ions enter and the membrane depolarises","Potassium ions leave and the membrane repolarises","The membrane briefly becomes more negative than at rest (hyperpolarisation)","The resting potential is restored"],
- model:"Resting potential → depolarisation (sodium in) → repolarisation (potassium out) → hyperpolarisation → resting potential restored.",
- explain:"Each step depends on the movement of ions across the membrane. After the action potential, the neurone returns to its resting state.",
+ items:["At rest, the inside of the neurone is negative compared with the outside","The inside becomes less negative, then briefly positive","The potential falls from its peak towards the resting level","The membrane briefly becomes more negative than at rest (hyperpolarisation)","The resting potential is restored"],
+ model:"Resting potential → depolarisation → repolarisation → hyperpolarisation → resting potential restored.",
+ explain:"Follow the change from the negative resting level to the positive peak, back towards rest, briefly below it and then back to rest.",
  misconception:"Depolarisation means the inside becomes less negative, not more.",
  hintCue:"The neurone must be at rest before anything changes."
 },
@@ -318,7 +318,7 @@ var additions=[
  correct:75,tolerance:0,answerUnit:"%",
  numberFeedback:[[0.75,"This is the fraction. Multiply by 100 to give a percentage."],[25,"This is the percentage who still had the disease. The question asks for those free of it."]],
  model:"75%",
- explain:"Percentage = (45 ÷ 60) × 100 = 75%.",
+ explain:"Percentage = (⟦45|60⟧) × 100% = 75%.",
  misconception:"Divide the number who were free of disease by the total, then multiply by 100.",
  hintCue:"Divide the part by the whole, then multiply by 100."
 },
@@ -338,9 +338,9 @@ var additions=[
  id:"var3-f171-outcome-match",unit:"f171",area:2,section:"2.2",type:"match",level:"core",
  register:"2.2-r01, r02",
  stem:"Match each term to its meaning.",
- pairs:[["Cure","The disease is gone and is not expected to return"],["Remission","Symptoms reduce or disappear for a time, but the disease may return"],["Management","Treatment that controls symptoms of a long-term condition"],["Palliative care","Care that aims to improve comfort and quality of life when a cure is not possible"]],
+ pairs:[["Cure","The disease is gone and is not expected to return"],["Remission","Symptoms reduce or disappear for a time, but the disease may return"],["Management","Treatment that controls symptoms of a long-term condition"],["Palliative care","Care focused on relief of suffering and quality of life in serious illness"]],
  model:"Cure → disease gone; remission → symptoms reduce but may return; management → controls a long-term condition; palliative care → comfort and quality of life.",
- explain:"Not every treatment aims to cure. Many long-term conditions are managed instead.",
+ explain:"Palliative care addresses symptoms and wider support needs. It can accompany treatment intended to cure or control disease; it is not restricted to the end of life. These care aims can overlap.",
  misconception:"Remission does not mean cure.",
  hintCue:"Which term means the disease might come back?"
 },
@@ -358,8 +358,8 @@ var additions=[
  id:"var3-f171-dialysis-management",unit:"f171",area:2,section:"2.2",type:"written",level:"stretch",
  register:"2.2-r03",cras:"Abstractness: explain why a treatment is management, not a cure.",
  stem:"Dialysis is described as management of kidney failure, not a cure. Explain why.",
- markPoints:["Dialysis removes waste and extra water from the blood, doing part of the kidneys' work.","It does not repair the damaged kidneys.","It has to be repeated regularly, or the waste builds up again."],
- model:"Dialysis removes waste and extra water from the blood, doing part of the kidneys' job, but it does not repair the kidneys. It must be repeated regularly or waste builds up again.",
+ markPoints:["Dialysis removes waste and extra water from the blood, doing part of the kidneys' work.","It does not repair the damaged kidneys.","While kidney function remains inadequate, dialysis must be repeated to prevent waste and excess water building up again."],
+ model:"Dialysis removes waste and extra water from the blood, doing part of the kidneys' job, but it does not repair the kidneys. While kidney function remains inadequate, dialysis must be repeated to prevent waste and excess water building up again. Some people need it temporarily while their kidneys recover from an acute injury; dialysis itself does not repair the kidneys.",
  explain:"Management controls the effects of a condition. A transplant can replace the failed organ, but dialysis cannot.",
  misconception:"Dialysis does not cure kidney disease; it replaces some of the kidneys' work.",
  hintCue:"Does dialysis repair the kidneys, or does it replace some of what they do?"

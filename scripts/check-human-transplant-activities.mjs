@@ -23,14 +23,16 @@ export async function checkHumanTransplantActivities(browser, base) {
     await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
-    await main.getByRole("link", {name: /Unit overview/}).click();
-    await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("heading", {name: kidneyTitle}).waitFor();
-    await main.getByRole("link", {name: /F170 skills practice/}).click();
-    await activity("Trace a transplanted kidney’s connections").waitFor();
+    await main.getByRole("link", {name: /Build understanding/}).click();
+    await activity(judgementTitle).waitFor();
+    await main.getByRole("link", {name: /Unit overview/}).click();
+    await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
+    assert.equal(await activity(kidneyTitle).count(), 0, "Transplant activities are not listed among the skills");
+    assert.equal(await activity("Trace a transplanted kidney’s connections").count(), 0, "The retired kidney connections page is not linked from skills");
 
-    await page.getByRole("link", {name: "Overview", exact: true}).click();
+    await page.getByRole("link", {name: "Human Biology overview", exact: true}).click();
     await f170();
     await main.getByRole("link", {name: /Human physiology, organs, and systems/}).click();
     await main.getByRole("link", {name: /2\.1\.4.*Transplanted and artificial organs/}).click();
@@ -89,7 +91,7 @@ export async function checkHumanTransplantActivities(browser, base) {
     await advance();
     await main.getByText("Patient B evidence selection: correct. Conclusion: correct.").waitFor();
 
-    await page.getByRole("link", {name: "Overview", exact: true}).click();
+    await page.getByRole("link", {name: "Human Biology overview", exact: true}).click();
     await f170();
     // The F170 unit page no longer lists transplant activities; they stay on Build Understanding, lesson 2.1.4 and Skills.
     await main.getByRole("link", {name: "Build Understanding", exact: true}).click();

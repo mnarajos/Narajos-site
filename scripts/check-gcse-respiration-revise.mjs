@@ -96,13 +96,13 @@ try {
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
   await task.getByRole('button', {name: 'Try again', exact: true}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
-  await page.goto(url + '&task=5');
+  await page.goto(url + '&task=6');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await task.getByRole('radio', {name: 'To deliver more oxygen to working muscles'}).check();
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
   assert.match(await feedback.innerText(), /aerobic respiration.*energy for contraction/i);
   await page.goto(url + '&route=learn');
-  assert(await page.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
+  assert(await page.getByText('Compare a sprinter and bread dough').first().isVisible());
   assert(await page.getByText('Higher Tier', {exact: true}).first().isVisible());
   await page.goto(url + '&route=challenge');
   assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
@@ -131,7 +131,7 @@ try {
 
   // Completing Revise must not report the distinct Learn checks as complete.
   const completion = await browser.newPage();
-  const answers = ['Oxygen', 'Lactic acid', 'Carbon dioxide', 'Glucose is only partly broken down.', 'To deliver more oxygen to working muscles'];
+  const answers = ['Oxygen', 'Lactic acid', 'Ethanol and carbon dioxide', 'Carbon dioxide', 'Glucose is only partly broken down.', 'To deliver more oxygen to working muscles'];
   for (let index = 0; index < answers.length; index++) {
     await completion.goto(url + '&task=' + (index + 1));
     const card = completion.locator('.school-check');
@@ -145,7 +145,7 @@ try {
   assert.notEqual(completedRecord.done, true, 'Revise must not mark the Learn checks complete');
   await completion.goto(url + '&route=learn');
   assert.equal(await completion.getByText('Guided checks complete', {exact: true}).count(), 0);
-  assert(await completion.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
+  assert(await completion.getByText('Compare a sprinter and bread dough').first().isVisible());
   await completion.close();
 
   // Learn and Revise ask related questions, but the learner must make a fresh
@@ -242,7 +242,7 @@ try {
     await capture.close();
   }
   const glossary = await browser.newPage({viewport: {width: 390, height: 844}});
-  for (const n of [3, 4]) {
+  for (const n of [3, 4, 5]) {
     await glossary.goto(url + '&task=' + n);
     const card = glossary.locator('.school-check');
     await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');

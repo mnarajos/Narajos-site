@@ -47,8 +47,14 @@ try {
       assert.equal(new URL(page.url()).hash, hash);
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
+      if(index===1){
+        await page.locator('#mitosis-pilot').getByRole('heading',{name:'What does mitotic index measure?',exact:true}).waitFor();
+        assert.equal(await page.locator('h1').innerText(),'Root-tip squash and mitotic index');
+        await page.goto(course+'#practicals');continue;
+      }
       await page.getByRole("link", { name: index === 2 ? "Osmosis theory" : index === 3 ? "Review membrane structure and permeability" : "Review key ideas", exact: true }).click();
-      const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : "Explore the practical", exact: true });
+      // On Topic 2 Learn pages the practical link is in the "More for this lesson" line.
+      const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : /^(Explore the practical|Required practical \d+)$/ }).first();
       await returnLink.waitFor();
       const learnHash = index === 2 ? "#theory-a2-osmosis" : "#catchup-" + concept;
       assert.equal(new URL(page.url()).hash, learnHash);
@@ -113,18 +119,18 @@ try {
 
     await page.goto(course + "#practical-2");
     await page.locator(".rp-full-practical > summary").click();
-    const zoom = page.getByRole("button", { name: /enlarge/i }).first();
-    await zoom.press("Enter");
-    const imageDialog = page.getByRole("dialog");
-    await imageDialog.waitFor();
-    assert.equal(await imageDialog.locator("img").evaluate(img => img.decode().then(() => img.naturalWidth > 0)), true);
-    await page.keyboard.press("Escape");
-    await imageDialog.waitFor({ state: "hidden" });
-    await page.waitForFunction(() => document.activeElement.textContent.startsWith("Enlarge"));
+    // Photographs fit the screen; students zoom the page themselves, so there is no enlarge control.
+    assert.equal(await page.getByRole("button", { name: /enlarge/i }).count(), 0);
+    assert.equal(await page.locator(".rp-diagram img").first().evaluate(img => img.decode().then(() => img.naturalWidth > 0 && img.getBoundingClientRect().right <= innerWidth + 1)), true);
     await page.goto(course + "#lesson-a2-mitindex");
-    await page.getByRole("button", { name: "Start questions" }).waitFor();
-    await page.getByRole("link", { name: "Explore the practical", exact: true }).click();
-    await page.waitForURL("**/#practical-2");
+    await page.locator("#qf").waitFor();
+    await page.getByRole("link",{name:"Learn",exact:true}).click();
+    await page.getByRole("heading",{name:"What does mitotic index measure?",exact:true}).waitFor();
+    assert.match(new URL(page.url()).hash,/^#practical-2(?:\?|$)/);
+    assert.equal(await page.locator('.lesson-more a:not([href^="https://www.youtube.com/watch?"])').count(),0,"Unified practical must not duplicate lesson-hub resource controls");
+    const practicalVideo=page.locator('.lesson-more a[href="https://www.youtube.com/watch?v=nKRT0zWEEGw"]');
+    assert.equal(await practicalVideo.count(),1,"RP2 Learn exposes only its curated video shortcut");
+    assert.equal(await practicalVideo.getAttribute("target"),"_blank");
     assert.equal(await page.getByRole("dialog").count(), 0);
     await page.close();
   }
