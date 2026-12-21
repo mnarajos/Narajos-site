@@ -42,6 +42,10 @@ export function waitForHint(page, timeout = 10000) {
 // elsewhere, Enter lands on the answer option and submits the question early.
 export async function pressHint(page) {
   const hint = page.locator('#hint');
+  // These callers install the virtual clock and jump past the ten-second wait.
+  // Let its 150 ms polling interval run once before focusing a disabled button.
+  // A genuinely restarted wait still stays disabled and fails the focus check.
+  if (await hint.isDisabled()) await page.clock.runFor(150);
   await hint.focus();
   await withState(page, 'Waiting for the Hint button to take focus',
     () => page.waitForFunction(() => document.activeElement?.id === 'hint', null, { timeout: 5000 }));
