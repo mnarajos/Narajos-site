@@ -24,13 +24,24 @@
       if (view === 'browse') content.querySelectorAll('[data-card-id]').forEach(action => {
         const saved = Boolean(findCard(action.dataset.cardId, action.dataset.cardCourse));
         const suffix = action.dataset.courseSuffix || '';
-        action.textContent = (saved ? 'Remove flashcard' : 'Add flashcard') + suffix;
+        updateFlashcardButton(action, saved, suffix);
       });
       else if (!session && !content.contains(document.activeElement)) render();
     } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   });
   const node = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
   function button(text, handler) { const el = node('button', text); el.type = 'button'; el.addEventListener('click', handler); return el; }
+  function updateFlashcardButton(action, saved, suffix) {
+    const icon = node('span', saved ? '✓' : '+');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.className = 'flashcard-icon';
+    action.replaceChildren(icon, node('span', (saved ? 'Saved' : 'Flashcard') + suffix));
+    action.className = 'flashcard-toggle';
+    action.setAttribute('aria-pressed', String(saved));
+    const label = (saved ? 'Saved — remove flashcard' : 'Add flashcard') + suffix;
+    action.setAttribute('aria-label', label);
+    action.title = label;
+  }
   const norm = s => String(s || '').normalize('NFKC').toLocaleLowerCase('en-GB').replace(/[‐‑–—]/g, '-').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
   function label(c) { return [...course.options].find(o => o.value === c)?.textContent || c; }
   function matches(e) { const q = norm(search.value); return (!q || [e.term, ...(e.aliases || [])].some(s => norm(s).includes(q))) && (course.value === 'all' || e.courses.includes(course.value)); }
@@ -39,11 +50,21 @@
   async function toggle(e, c, shouldAdd) { if (!c) return; await change(latest => { const index = latest.findIndex(x => x.id === e.id && x.course === c); if (shouldAdd && index < 0) latest.push({id:e.id,course:c}); else if (!shouldAdd && index >= 0) latest.splice(index,1); else return false; }); render(); const action = [...content.querySelectorAll('[data-card-id]')].find(el => el.dataset.cardId === e.id && el.dataset.cardCourse === c); action?.focus(); }
   function conceal(text, term) { const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return String(text).replace(new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'), '…'); }
   function entryCard(e) {
-    const a = node('article'), title = node('h2', e.term), meta = node('p', `${e.subject} · ${e.sense}`); meta.className = 'meta'; a.append(title, meta, node('p',e.definition));
+    const a = node('article'), title = node('h2', e.term), meta = node('p', `${e.subject} · ${e.sense}`);
+    a.className = 'dictionary-word-card';
+    meta.className = 'meta'; a.append(title, meta, node('p',e.definition));
     if (e.note) a.append(node('p',e.note));
     (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
     const choices = course.value === 'all' ? e.courses : [course.value];
-    choices.forEach(c => { const action = button((findCard(e.id,c) ? 'Remove flashcard' : 'Add flashcard') + (choices.length > 1 ? ` · ${label(c)}` : ''), () => toggle(e,c, !action.textContent.startsWith('Remove'))); action.dataset.cardId = e.id; action.dataset.cardCourse = c; action.dataset.courseSuffix = choices.length > 1 ? ` · ${label(c)}` : ''; a.append(action); });
+    choices.forEach(c => {
+      const suffix = choices.length > 1 ? ` · ${label(c)}` : '';
+      const action = button('', () => toggle(e, c, !findCard(e.id, c)));
+      action.dataset.cardId = e.id;
+      action.dataset.cardCourse = c;
+      action.dataset.courseSuffix = suffix;
+      updateFlashcardButton(action, Boolean(findCard(e.id, c)), suffix);
+      a.append(action);
+    });
     return a;
   }
   function render() {
