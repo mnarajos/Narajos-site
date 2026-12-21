@@ -198,4 +198,47 @@
     explain: "Electrophoresis separates by size. A match is evidence of a source, not of an action.",
     misconception: "Do not credit 'larger fragments move further' — smaller fragments move further.",
     hintCue: "Which fragments travel furthest, and what does a match actually show?" });
+
+  // ---- NEA gap fixes (21 Dec): chemical tests, blotting and titration (specification 3.3.1, 3.4, 3.5.1)
+  S("a3-benedict-negative", "3.3.1", "core", "produce", "learn-gap: 3.3.1", "C:M R:M A:M S:M",
+    "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
+    [["No reducing sugar was detected at the sensitivity of this test", ""],
+     ["There is definitely no sugar of any kind in the urine", "The test only detects reducing sugars, and only above a certain concentration."],
+     ["The reagent has turned positive for protein", "Biuret detects protein; Benedict's does not."],
+     ["The sample must be starch, so it needs iodine", "A blue result does not identify starch. It means no reducing sugar was detected."]],
+    "Benedict's turns from blue to green, yellow, orange or brick-red as reducing sugar increases. Blue means none detected, not none present.", "What does the test detect, and how sensitive is it?");
+  S("a3-fehling-aldehyde", "3.3.1", "core", "recognise", "learn-gap: 3.3.1", "C:M R:M A:M S:L",
+    "Fehling's test on a sample gives a brick-red precipitate. What does this show?",
+    [["A reducing sugar or aldehyde is present", ""],
+     ["A lipid is present", "Lipids are detected by the emulsion test or Sudan III."],
+     ["A protein is present", "Protein turns biuret reagent purple."],
+     ["Starch is present", "Starch turns iodine blue-black."]],
+    "Fehling's and Benedict's reagents are reduced by aldehydes and reducing sugars, forming a brick-red copper(I) oxide precipitate.", "Which compounds reduce copper(II) ions?");
+  S("a3-lipid-tests", "3.3.1", "core", "produce", "learn-gap: 3.3.1", "C:M R:M A:M S:M",
+    "A sample is shaken with ethanol, then water is added. A cloudy white layer forms. A Sudan III test on another portion would show what?",
+    [["Red-stained lipid droplets", ""],
+     ["A blue-black colour", "Blue-black is iodine with starch."],
+     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble stain for lipids, not sugars."],
+     ["A purple solution", "Purple is the biuret test for protein."]],
+    "A cloudy emulsion shows lipid. Sudan III dissolves in lipid and stains it red, so both tests point to the same compound.", "What does Sudan III dissolve in?");
+  S("a3-blot-choice", "3.4", "apply", "produce", "learn-gap: 3.4", "C:H R:M A:H S:M",
+    "A laboratory wants to know whether a gene is being transcribed in liver cells. Which blot detects the molecule that shows this?",
+    [["Northern blot, which detects RNA", ""],
+     ["Southern blot, which detects DNA", "Southern blots show the gene is present, not that it is being transcribed."],
+     ["Western blot, which detects protein", "A Western blot shows the protein product, not transcription itself."],
+     ["Any of the three, because they all detect the same molecule", "Each blot detects a different molecule: DNA, RNA or protein."]],
+    "Transcription makes mRNA, so a Northern blot is used. Southern detects DNA and Western detects protein.", "Which molecule is made when a gene is transcribed?");
+  S("a3-titration-indicator", "3.5.1", "apply", "produce", "learn-gap: 3.5.1", "C:M R:M A:H S:M",
+    "A weak acid is titrated with a strong base. The endpoint is above pH 7. Which choice of indicator is best?",
+    [["One that changes colour above pH 7, such as phenolphthalein", ""],
+     ["One that changes colour below pH 4, such as methyl orange", "That would change colour well before the equivalence point."],
+     ["Any indicator, because the colour change is the same", "The indicator must change colour over the pH range at the endpoint."],
+     ["Universal indicator, because it covers every pH", "Its gradual colour change makes the endpoint hard to judge."]],
+    "The indicator should change colour sharply over the pH range that includes the endpoint. A pH meter can replace an indicator.", "Where does the colour change need to happen?");
+  X("a3-titration-calc", "3.5.1", "apply", "produce", "learn-gap: 3.5.1", "C:M R:M A:M S:M", {
+    type: "number", stem: "A 25.0 cm³ sample of acid is neutralised by 20.0 cm³ of 0.100 mol/dm³ sodium hydroxide, reacting 1 to 1. Calculate the acid concentration in mol/dm³.",
+    correct: 0.08, tolerance: 0.0005, answerUnit: "", model: "0.0800",
+    explain: "Moles of alkali = ⟦20.0|1000⟧ × 0.100 = 0.00200. Moles of acid are the same, so concentration = ⟦0.00200|0.0250⟧ = 0.0800 mol/dm³.",
+    misconception: "Using 25.0 cm³ for the alkali and 20.0 cm³ for the acid gives 0.125.",
+    hintCue: "Find moles of alkali first, then divide by the acid volume in dm³." });
 })();

@@ -313,12 +313,11 @@ function intro(unit,mode="learn",areaCode){
  const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
  const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
- // A short quiet list keeps the few other entries: mistakes (only when there are some), Explain the biology (F170),
+ // A short quiet list keeps the few other entries: mistakes (only when there are some),
  // Clinical case questions (F171) and Build Understanding.
  const weakCount=unitStats(unit).weak;
  const shortcuts=[
   ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
-  ...(f170&&!knowledge?[["practice","Explain the biology"]]:[]),
   ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[]),
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];

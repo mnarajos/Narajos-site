@@ -21,13 +21,15 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail. The photo below was taken through a light microscope. It shows stained cells, and a round, darker nucleus can be seen in each one."],
    ["Magnification and resolution", "Magnification is how many times bigger the image is than the real object. Resolution (resolving power) is the smallest distance between two points that you can still see as two separate points. A higher resolution gives a sharper, more detailed image."],
-   ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."]
+   ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."],
+   ["Required practical: preparing a slide", "To look at cells under a light microscope, put a thin piece of tissue on a clean slide. Add a drop of stain, such as the blue stain in the photo below, so that the parts of the cells are easier to see. Lower a cover slip on to the tissue at an angle, using a mounted needle, so that air bubbles are not trapped under it. Stains can be harmful, so wear eye protection and follow the safety instructions."],
+   ["Required practical: viewing the slide and drawing", "Place the slide on the stage. Select the lowest-power objective lens. Look from the side as you lower the lens towards the slide, then look through the eyepiece and use the coarse focus knob to bring the cells into view. Sharpen the image with the fine focus knob. To see more detail, switch to a higher-power objective lens and focus again with the fine focus knob. Make a clear, labelled drawing in pencil, and write the magnification beneath it. The total magnification is the objective lens magnification multiplied by the eyepiece magnification."]
   ],
   watch: "Magnification and resolution are different. An image can be made bigger without showing more detail.",
   take: [
    "A light microscope shows cells and larger structures. An electron microscope has a higher magnification and a higher resolving power, so it shows smaller structures such as ribosomes and the inside of mitochondria.",
-   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart.",
-   "Electron microscopes helped scientists to understand cell structures in much more detail."
+   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart. Electron microscopes helped scientists to see cell structures in much more detail.",
+   "When using a light microscope, start with the lowest-power objective lens. Total magnification = objective lens magnification × eyepiece magnification."
   ]
  },
  "b1-micro2": {

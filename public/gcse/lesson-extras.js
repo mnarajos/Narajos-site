@@ -9,6 +9,7 @@
  /* Skills that are drawing, recall or choosing rather than a calculation get the pencil, not the calculator. */
  var PRACTICE={balance:1,ions:1,estruct:1,dotx:1,ptread:1,bond:1,ioncharge:1,salts:1,elec:1,halfeq:1,gastest:1,rxprod:1,circsym:1,eqpick:1,units:1,ws:1};
  var DRAW={
+  video:'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="var(--hub-paper)"/><path d="M10 8.8l5.2 3.2-5.2 3.2z" fill="#d94f4f"/>',
   practical:'<path d="M9.500 3.500h5M10.500 3.500v5.200L5.800 17.600A2 2 0 0 0 7.600 20.500h8.800a2 2 0 0 0 1.800-2.900L13.500 8.700V3.500" fill="var(--hub-paper)"/><path d="M8 15h8l1.700 3.200a.900.900 0 0 1-.8 1.300H7.100a.900.900 0 0 1-.8-1.300z" fill="#2fa7a0" stroke="none"/>',
   skill:'<rect x="6" y="3.500" width="12" height="17" rx="2" fill="var(--hub-paper)"/><rect x="8.500" y="6" width="7" height="3.500" rx=".8" fill="#7fc59a"/><path d="M9 13h.01M12 13h.01M15 13h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01" stroke-width="2.200"/>',
   practice:'<path d="M5 19l.9-4L16.300 4.600a1.800 1.800 0 0 1 2.500 0l.6.6a1.800 1.800 0 0 1 0 2.500L9 18.100z" fill="#f4a261"/><path d="M14.500 6.400l3.100 3.100M5 19l4-.9" /><path d="M5 19l.9-4 3.100 3.100z" fill="var(--hub-paper)"/>',
@@ -28,11 +29,15 @@
   return out.concat(maths,drawn);
  }
  /* The "More:" line for a Learn lesson page. href turns a course address such as "#practical-1" into a full link. */
- function moreLine(key,href){
-  var list=extras(key);if(!list.length)return "";
-  var tips={practical:"Required practical",skill:"Maths skill",practice:"Skill practice"};
+ function moreLine(key,href,teachingId){
+  var tier=(new URLSearchParams(location.search).get("tier")||"").toLowerCase();
+  var foundation=tier==="foundation"||tier==="f";
+  if(!tier)try{var saved=JSON.parse(localStorage.getItem("keystone-aqa-trilogy-v1")||"null");foundation=!!(saved&&saved.tierSet&&saved.tier==="F");}catch(error){}
+  var videos=window.GcseLessonVideos?window.GcseLessonVideos.forLesson(teachingId||key,foundation):[];
+  var list=videos.map(function(v){return {kind:"video",text:v.name+" · Cognito",hash:"https://www.youtube.com/watch?v="+v.id};}).concat(extras(key));if(!list.length)return "";
+  var tips={video:"Video",practical:"Required practical",skill:"Maths skill",practice:"Skill practice"};
   return '<nav class="hub-more" aria-label="More for this lesson"><span class="hub-more-label">More:</span><span class="hub-more-clip"><span class="hub-more-list">'+
-   list.map(function(x){return '<span class="hub-more-item"><a href="'+esc(href(x.hash))+'" data-tip="'+tips[x.kind]+'">'+icon(x.kind)+(x.kind==="skill"?'<span class="sr-only">Maths skill: </span>':x.kind==="practice"?'<span class="sr-only">Skill practice: </span>':'')+esc(x.text)+'</a></span>';}).join("")+'</span></span></nav>';
+   list.map(function(x){return '<span class="hub-more-item"><a href="'+esc(x.kind==="video"?x.hash:href(x.hash))+'"'+(x.kind==="video"?' target="_blank" rel="noopener noreferrer"':'')+' data-tip="'+tips[x.kind]+'">'+icon(x.kind)+(x.kind==="video"?'<span class="sr-only">Video: </span>':x.kind==="skill"?'<span class="sr-only">Maths skill: </span>':x.kind==="practice"?'<span class="sr-only">Skill practice: </span>':'')+esc(x.text)+(x.kind==="video"?'<span class="sr-only"> (opens YouTube in a new tab)</span>':'')+'</a></span>';}).join("")+'</span></span></nav>';
  }
  window.GcseLessonExtras={sections:SECTIONS,practicals:PRACTICALS,skills:SKILLS,extras:extras,icon:icon,moreLine:moreLine};
 })();

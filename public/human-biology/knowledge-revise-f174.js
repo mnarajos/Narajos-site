@@ -303,4 +303,13 @@
      ["A low-phenylalanine diet", "That is for PKU."],
      ["Iron supplements", "Iron treats iron deficiency, not fatty liver."]],
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
+
+  // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
+  S("a3-transamination", "3.2.1", "apply", "produce", "learn-gap: 3.2.1", "C:H R:M A:H S:M",
+    "Which statement correctly separates transamination from deamination in the liver?",
+    [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
+     ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
+     ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
+     ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
+    "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
 })();

@@ -1,6 +1,12 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
 export const gcseLearnPhotos = {
+  "b2-foodtests": [
+    {after: 0, id: "benedicts-glucose-series-0-to-10", title: "Benedict’s test on a series of glucose solutions",
+    note: "Six tubes after the Benedict’s test, numbered 0, 2, 4, 6, 8 and 10. The colour changes from bright blue in the first tube, through green, to olive green in the last. The glucose concentration increases from left to right, and the tube numbered 0 has no glucose."},
+    {after: 3, id: "food-tests-four-positive-results", title: "Four positive food tests",
+    note: "Four tubes, left to right: blue-black (iodine test for starch), yellow-brown (Benedict’s test), purple (biuret test for protein) and cloudy white (ethanol emulsion test for lipid)."}
+  ],
   "b6-fossils": {after: 0, id: "ammonite", title: "A fossil ammonite",
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
   "c2-giantcov": {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
@@ -124,8 +130,14 @@ export const gcseLearnPhotos = {
     {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
     note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."}
   ],
-  "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
+  "b1-micro": [
+    {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
     note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
+    {after: 3, id: "toluidine-blue-drop-on-slide", title: "A drop of stain on a slide",
+    note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
+    {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
+    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."}
+  ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
   "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",

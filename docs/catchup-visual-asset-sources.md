@@ -157,6 +157,10 @@ Source: a second set of 70 practical-equipment photographs from Mr Meade, suppli
 | `spring-extension-apparatus-and-masses.webp` (960 x 618) | whole apparatus, close view with masses | P5 Springs, after "Required practical" |
 | `ripple-tank-and-string-waves.webp` (960 x 1292) | ripple tank bar and motor, vibrating string | P6 Waves practical, after "Waves on a string" |
 | `resistance-wire-apparatus-and-clip.webp` (960 x 724) | A: whole set-up with metre rule, ammeter, voltmeter and supply (bank b2-013, resized); B: clip on the wire against the rule (bank b2-012, cropped) | Resistance of a wire lesson (`resistance-wire-length`), practical 15. In A the ammeter reads 0.00 because the second clip is not yet on the wire; the caption says so |
+| `food-tests-four-positive-results.webp` (960 x 720) | bank b3-047, resized | GCSE Food tests Learn lesson (b2-foodtests). Dr Narajos identified it as positive iodine, Benedict's, biuret and ethanol emulsion tests; the tubes are not labelled, so the caption describes colours only |
+| `benedicts-glucose-series-0-to-10.webp` (750 x 580) | bank b3-037, cropped | GCSE Food tests Learn lesson. A glucose series with Benedict's, 0 = no glucose, units not known. Caption says increasing concentration without units. The same series is b1-036 (A-level Biology practical 11) |
+| `toluidine-blue-drop-on-slide.webp` (960 x 720) | bank b3-063, resized | GCSE Microscopy Learn lesson (b1-micro), preparing a slide. Caption describes only the drop of stain, the bottle and the needle |
+| `microscope-and-slide-on-stage.webp` (1089 x 520) | A: microscope (bank b3-131); B: slide with cover slip on the stage (bank b3-076), side by side | GCSE Microscopy Learn lesson, viewing the slide. B is described only as a slide with a cover slip over a small blue spot, not as a model of a perfect slide |
 
 Not used: photographs of circuits and meters without a Learn lesson that shows the whole set-up, hand-drawn graphs and tables, a circuit diagram, an unlabelled prism and glass block, and near-duplicates of the spring photographs. These may suit later Physics lessons or question photos.
 
@@ -169,3 +173,7 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
 
 His own video clips (silent, trimmed where needed, with poster frames) are kept in `public/assets/own-photos/video-bank/`, listed in [own-video-bank.md](own-video-bank.md). No clip is on a page yet; the credit wording for a playing clip is not yet agreed.
+
+### Human Biology F173 titration lesson (21 December 2026)
+
+Two photographs by Mr R Meade, with permission, from the bank (`meade-b1-107`, `meade-b1-037`), resized with no crop and saved as `public/assets/contributed-photos/titration-pipette-in-flask-with-reagent-bottles.webp` and `titration-swirled-pink-flask-under-burette.webp`. Used in `f173/3.5.1.titration`. The Benedict's glucose series and the four food tests composites are reused in `f173/3.3.1.tests`.
