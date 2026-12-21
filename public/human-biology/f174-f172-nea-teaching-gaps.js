@@ -96,9 +96,9 @@
         "A group of sixteen-year-old students is not the same as the national group of all adults, so a difference in mean height may reflect age rather than anything about the group itself. A better comparison uses national data for the same age and sex."
       ] },
       { type: "ask", id: "fair", q: kit.choice("fair", "Choose", "A Year 13 class compares its mean height with a national mean for all adults. What is the main limit of this comparison?", 0, [
-        ["The class may differ from the national group in age, sex or ethnicity.", ""],
-        ["National statistics cannot be used for small groups.", "National data can be used, but the groups must be compared with care."],
-        ["Height is not affected by diet or environment.", "Environment such as diet can affect height."]
+        ["The groups may differ in age, sex or ethnicity.", ""],
+        ["National data cannot be used to compare small groups.", "National data can be used, but the groups must be compared with care."],
+        ["Height is not affected by diet or any other environment.", "Environment such as diet can affect height."]
       ], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") }
     ]);
   })();
