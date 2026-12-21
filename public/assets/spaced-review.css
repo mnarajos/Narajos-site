@@ -103,3 +103,7 @@ body.course-alevel .kr-tiles span{color:inherit}
 .kr-actions{display:grid;gap:10px;margin-top:12px}
 .kr-actions .btn{width:100%;box-sizing:border-box;margin:0}
 .kr-claim{font-weight:500}
+/* Claim button: same width as Next, but clearly secondary (shorter, regular weight, hairline border). */
+.kr-actions .kr-claim{min-height:46px;height:auto;padding:10px 16px;font-weight:400;font-size:1rem;border:1px solid var(--skin-line,var(--line,#d3d1c8));background:transparent;color:var(--skin-accent,var(--acc))}
+.kr-actions .kr-claim:hover,.kr-actions .kr-claim:focus-visible{border-color:var(--skin-accent,var(--acc));text-decoration:underline}
+.kr-result .kr-typed-feedback{margin:10px 0 14px}
