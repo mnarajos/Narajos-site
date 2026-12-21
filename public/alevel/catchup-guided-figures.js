@@ -373,6 +373,18 @@
    caption: "More glucose leaves a paler solution, so the absorbance falls as the concentration rises.",
    html: numTable("Absorbance of treated glucose standards", ["Glucose concentration (mmol dm⁻³)", "Absorbance"], [[0, "0.90"], [2, "0.72"], [4, "0.54"], [6, "0.36"], [8, "0.18"]])
   },
+  "dil/1": {
+   title: "Six glucose standards",
+   alt: "",
+   caption: "Each tube has 2 cm³ in total. The stock solution is 10 mmol dm⁻³ glucose.",
+   html: numTable("Volumes for the six standards", ["Glucose (mmol dm⁻³)", "Stock (cm³)", "Water (cm³)"], [[0, "0.0", "2.0"], [2, "0.4", "1.6"], [4, "0.8", "1.2"], [6, "?", "?"], [8, "1.6", "0.4"], [10, "2.0", "0.0"]])
+  },
+  "dil/2": {
+   title: "The six standards after Benedict’s test",
+   alt: "",
+   caption: "Glucose concentrations 0, 2, 4, 6, 8 and 10 mmol dm⁻³. The colour changes from blue through green to olive-brown as the concentration rises. Photo: Mr R Meade, with permission.",
+   html: `<img src="/assets/contributed-photos/benedicts-standards-0-to-10.webp" width="750" height="1000" loading="lazy" style="display:block;margin:auto;width:100%;max-width:300px;height:auto" alt="Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10. The liquids change from bright blue, through blue-green and green, to olive-brown.">`
+  },
   "sarc/0": {
    h: 336,
    title: "A relaxed and a contracted sarcomere",

@@ -86,7 +86,7 @@ try {
     await contrast(`Expanded diagram activity at ${width}px`);
 
     await open("/gcse/#flashcards");
-    await page.getByLabel("Type my answers (optional)").check();
+    await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
     await page.locator('a[href="#cards-b1"]').click();
     await page.locator("#kr-input").fill(await gcseCardTestAnswer(page));
     await page.locator("#kr-reveal").click();

@@ -42,8 +42,8 @@ Each step is one pull request. Record the status here when a step merges.
 Status on 21 December 2026:
 
 - **A-level Biology: built and live.** Single start button, Type it / Flip it, starting-letter hints, "my answer was right too" with the anonymous email, Secure pile, specific end screen, halfway and end celebration, skin-matched colour, no Reverse definitions. The answer rules (accepted wordings, definite rejects, spelling tiers, automatic hints) are still being filled in card by card by a separate chat: see [flashcard wording instructions](flashcard-wording-instructions.md).
-- **GCSE Combined Science:** see the rollout pull request; this line is updated when it merges.
-- **Human Biology:** see the rollout pull request; this line is updated when it merges.
+- **GCSE Combined Science: built and live** (21 December 2026). Same review screens as A-level, from the shared `public/assets/flashcard-runner.js`. Cards whose answer is longer than five words use Flip it even in Type it mode. Typed answers match a card's own alternatives exactly: no spelling tolerance, accepted-wording lists or definite rejects yet.
+- **Human Biology (F170 and F171): built and live** (21 December 2026). As GCSE. For F171, "I knew it" in Flip it stays hidden until something has been typed.
 - **Not built anywhere yet:** the breezing offer to the next topic, rotating course-specific praise lists, skin-coloured confetti in dark mode, and keyboard, desktop and real-device testing. Each course picks its own second colour matched to its skin; A-level topic pages stay without colour variety for now.
 
 ## Open points

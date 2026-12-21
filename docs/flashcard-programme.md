@@ -30,13 +30,14 @@ Wording comes from exam-board papers, mark schemes and examiners' reports, with 
 
 1. **Automatic, on every pull request**: broken links between card, glossary and dictionary; a glossary definition that differs from its dictionary row; a card difference with no reason recorded; a clue that contains its answer; two cards in a deck with the same clue; an answer that another card rejects; a missing source.
 2. **Every item read**: Codex reads every item in a batch and marks it sure or unsure, with its source. Claude reviews the batch independently.
-3. **Owner's sample**: the owner sees everything marked unsure or disputed, plus 10 random items from the rest. One science error in the 10 sends the whole batch back. The 10 are picked by the review page, not by either assistant.
+3. **Owner's sample**: the owner sees everything marked unsure or disputed, plus 10 random items from the rest. One science error in the 10 sends the whole batch back. The 10 are picked by the review page, not by either assistant. The owner gives verdicts and edits to Codex in its chat (or as an `[Owner]` comment on issue #1244), and Codex records them.
+4. **The owner's edits are proposals.** Codex checks each one against the exam-board wording before saving it and says so if it conflicts with a mark scheme or mixes two meanings. The owner then decides.
 
 Limit: ten clean items do not prove a batch is right; a problem affecting about a quarter of items can still slip through. The sample checks the process. Steps 1 and 2 carry the rest.
 
-An item counts as approved only after the owner has approved its batch. Approval is recorded against the exact text, so changing approved wording clears its approval.
+An item counts as approved only after the owner has approved its batch. Codex records the approval against the exact text, so changing approved wording clears its approval.
 
-**Wording review page (to design):** one page showing dictionary, glossary and flashcard wording side by side, filtered by course, topic and status, with "Give me 10 to check". It must work on a phone. How it is kept private on a public site is to be proposed to the owner before building.
+**Wording review page (agreed 21 December 2026, not yet built):** a read-only page that does two things: it picks the 10 random items, and it shows dictionary, glossary and flashcard wording side by side, filtered by course, topic and status. It must work on a phone. It has no sign-in and no approve button, because most items so far have needed an edit or a discussion (the owner changed 43 of the first 60 glossary definitions reviewed). The wording it shows is already public. Approve and send-back buttons behind a sign-in can be added later if batches become mostly straight approvals.
 
 ## Order of work
 

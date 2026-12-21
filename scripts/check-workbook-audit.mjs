@@ -40,24 +40,25 @@ try {
     await page.goto(base + disease);
     const flashcards = page.getByRole('navigation', {name: 'Topic practice'}).getByRole('link', {name: 'Flashcards'});
     await flashcards.press('Enter');
-    await page.getByRole('heading', {name: 'Recall the biology'}).waitFor();
+    await page.getByRole('heading', {name: 'Flashcard review'}).waitFor();
     assert.match(page.url(), /#cards\/f171-a1$/);
     const key = 'narajos-human-biology-session-v1';
     const queue = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)).queue, key);
     const initial = await queue();
     assert(initial.length > 0 && initial.every(id => id.startsWith('f171-1.')));
     await page.reload();
-    await page.getByRole('heading', {name: 'Recall the biology'}).waitFor();
+    await page.getByRole('heading', {name: 'Flashcard review'}).waitFor();
     assert.deepEqual(await queue(), initial);
-    const back = page.getByRole('link', {name: '← Causes and effects of disease'});
+    const back = page.getByRole('link', {name: '✕ Leave flashcards'});
     await back.press('Enter');
     await page.waitForURL(base + disease);
     await flashcards.press('Enter');
     for (let i = 0; i < initial.length; i++) {
-      await page.getByRole('button', {name: 'I recalled it without typing'}).press('Enter');
-      await page.getByRole('button', {name: 'Got it', exact: true}).click();
+      await page.locator('#kr-input').fill('my attempt');
+      await page.getByRole('button', {name: 'Reveal answer'}).press('Enter');
+      await page.getByRole('button', {name: 'I knew it', exact: true}).click();
     }
-    await page.getByRole('link', {name: 'Back to Causes and effects of disease'}).click();
+    await page.getByRole('link', {name: 'Back to review'}).click();
     await page.waitForURL(base + disease);
 
     await page.goto(base + '/human-biology/#catchup/f170/1.1.3');

@@ -588,7 +588,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Phosphocreatine regenerates ATP by transferring a phosphate to ADP, so it works without oxygen."
 ],
 "a6-glucal": [
-"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine.",
+"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
 "Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving a paler solution. Let the precipitate settle and measure the liquid above it, blanking the colorimeter with distilled water.",
 "Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
 ],
