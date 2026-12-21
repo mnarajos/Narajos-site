@@ -483,6 +483,8 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script defer src="/assets/lesson-media.js"></script>
 <script defer src="/assets/lesson-animation.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/exam-countdown.css">
+<script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
@@ -4866,7 +4868,7 @@ function showGcsePractical(r,route,focus) {
 function showPaper(p,focus){
  L=null;
  var code=p.id.charAt(0);
- var h='<p class="crumb"><a href="#papers-'+code+'">← By paper</a></p><h1>'+esc(p.name)+'</h1>'+subjectShortcuts(code,"papers",p.id);
+ var h='<p class="crumb"><a href="#papers-'+code+'">← By paper</a></p><h1>'+esc(p.name)+'</h1><exam-countdown data-course="gcse" data-paper="'+esc(p.id)+'" hidden></exam-countdown>'+subjectShortcuts(code,"papers",p.id);
  h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+'</ul></section>';
  var sk=SKILLS.filter(function(x){return (x.all||p.topics.indexOf(x.t)>-1)&&!(x.ht&&S.tier==="F");});
  if(sk.length)h+='<section aria-labelledby="pp-s"><h2 id="pp-s">Skills practice</h2><p class="sklinks">'+sk.map(function(x){return '<a class="study-skill-link" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></section>';
@@ -6279,7 +6281,7 @@ function toolSubjects(tool){
 }
 function showHome(focus){
  L=null;
- var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
+ var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
@@ -6293,7 +6295,7 @@ function showHome(focus){
 function showSubject(sci,focus){
  L=null;
  var code=sci.topics[0][0].charAt(0);
- var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1>'+
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1><exam-countdown data-course="gcse" data-subject="'+esc(code)+'" hidden></exam-countdown>'+
   subjectShortcuts(code,"topics")+
   '<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
  render(h,focus);

@@ -643,6 +643,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/learning-publication.css">
 <script defer src="/assets/lesson-media.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/exam-countdown.css">
+<script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
 </head>
@@ -6938,7 +6940,7 @@ function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=docu
  list.forEach(function(t){var v=t.nodeValue.replace(/(\d)\s*([–—])\s*(?=\d)/g,"$1⁠$2⁠").replace(/(\d) to (?=\d)/g,"$1 to ").replace(/([A-Za-z]) (\d+(?:\.\d+)?(?:⁠[–—]⁠| to )\d)/g,"$1 $2");if(v!==t.nodeValue)t.nodeValue=v;});}
 var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
 function courseOverview(current){
- return '<h1>A-level Biology</h1><nav class="course-content-tabs course-content-tabs-all" aria-label="Course content">'+
+ return '<h1>A-level Biology</h1>'+(current==="topics"?'<exam-countdown data-course="alevel" hidden></exam-countdown>':'')+'<nav class="course-content-tabs course-content-tabs-all" aria-label="Course content">'+
   [["topics","Topics"],["practicals","Practicals"],["flashcards","Flashcards"],["exam","Exam Skills"],["papers","By paper"]].map(function(item){
    return '<a href="#'+item[0]+'"'+(item[0]===current?' aria-current="page"':'')+'>'+item[1]+'</a>';
   }).join("")+'</nav>';
@@ -6988,7 +6990,7 @@ function studyShortcut(href,label,kind){
 }
 function showPaper(p,focus){
  L=null;
- var h='<p class="crumb"><a href="#papers">← By paper</a></p><h1>'+esc(p.name)+'</h1><p class="spec">'+esc(p.d)+'</p>';
+ var h='<p class="crumb"><a href="#papers">← By paper</a></p><h1>'+esc(p.name)+'</h1><exam-countdown data-course="alevel" data-paper="'+esc(p.id)+'" hidden></exam-countdown><p class="spec">'+esc(p.d)+'</p>';
  h+='<nav class="study-shortcuts paper-shortcuts" aria-label="Paper study shortcuts">'+
   studyShortcut("#cards-"+p.id,"Flashcards","flashcards")+studyShortcut("#questions-"+p.id,"Questions","papers")+
   studyShortcut("#exam-"+p.id,"Exam Skills","exam")+'</nav>';
