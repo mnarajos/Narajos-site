@@ -161,4 +161,6 @@ A.route("spaced-weak");assert(A.isActive()&&last.includes("Reveal answer")&&!las
 for(let n=0;n<5&&A.isActive();n++){el("kr-reveal").click();el("kr-good").click();}
 assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
 data.delete("narajos-alevel-review-mode-v1");
+// The report button may only be switched on while the privacy page says so.
+if(/var ANSWER_REPORTS_URL="\/api\/answer-reports"/.test(read("alevel/index.html")))assert(read("privacy/index.html").includes("My answer was right too"),"Privacy page must describe the answer report before the button is switched on");
 console.log("Flashcard checks passed:",count,"GCSE cards across",topics.length,"topics; scheduler, aliases and review controls verified.");

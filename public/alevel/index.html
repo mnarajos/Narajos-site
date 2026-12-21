@@ -8502,7 +8502,7 @@ var TERMBANK=null;function termBank(){if(TERMBANK)return TERMBANK;var t={};
  STRICT.forEach(function(w){t[w]=1;});TWINS.forEach(function(g){g.forEach(function(w){t[fnorm(w)]=1;});});TERMBANK=Object.keys(t);return TERMBANK;}
 /* returns "exact", "near" or "" */
 /* Set to "/api/answer-reports" once the Cloudflare Worker in workers/answer-reports is deployed; empty keeps the "My answer was right too" button hidden. */
-var ANSWER_REPORTS_URL="";
+var ANSWER_REPORTS_URL="/api/answer-reports";
 /* Answers that always show their starting letters (C_____ d_______): a card whose clue could be answered several ways but wants one term. */
 var FHINT_AUTO=[];var FREJ=false;function freject(){return FREJ;}
 function fhintAuto(answer){return FHINT_AUTO.indexOf(fnorm(answer))>=0;}
