@@ -639,6 +639,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/learning-publication.css">
 <script defer src="/assets/lesson-media.js"></script>
 <link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/assets/question-return.css">
+<script defer src="/assets/question-return.js"></script>
 <link rel="stylesheet" href="/assets/exam-countdown.css">
 <script defer src="/assets/exam-countdown.js"></script>
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
@@ -8002,7 +8004,7 @@ function saveTopicOneQuestion(){
 }
 // Used when a student opens the matching teaching page from a question.
 function suspendTopicOneLesson(){
- if(!topicLessonRestorable(L))return null;
+ if(!topicLessonRestorable(L)&&!(L&&!L.slop&&PAPER3_TEACHING[L.t]))return null;
  // A teaching visit before checking is support for this attempt.
  if((L.phase==="q"||L.phase==="retry")&&L.cur&&$("#qf"))L.cur.teachingViewed=true;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
@@ -8035,12 +8037,12 @@ function restoreTopicOneQuestion(){
 }
 /* Reteach: the question's own teaching link where it has one, otherwise the Learn page of the lesson it belongs to. The label is set here once. */
 var RETEACH_LABEL="Reteach";
+var PAPER3_TEACHING={p3w:"#exam-essaywriting",p3e:"#exam-investigations"};
 function reteachTarget(q){
  if(!L||L.slop)return null;
  if(q.teaching)return {href:q.teaching,label:q.teachingLabel||RETEACH_LABEL};
  if(L.t&&L.c&&window.ALevelTakeHomeData&&window.ALevelTakeHomeData[L.t+"-"+L.c.id])return {href:"#catchup-"+L.t+"-"+L.c.id,label:RETEACH_LABEL,fallback:true};
  // Paper 3 writing and investigation lessons have no Learn page; their teaching is the exam-skills page for that paper.
- var PAPER3_TEACHING={p3w:"#exam-essaywriting",p3e:"#exam-investigations"};
  if(L.t&&PAPER3_TEACHING[L.t])return {href:PAPER3_TEACHING[L.t],label:RETEACH_LABEL,fallback:true};
  return null;
 }
@@ -9014,6 +9016,8 @@ function isLessonTeachingRoute(lesson,hash){
  if(lesson.t==="a2"&&lesson.c.id==="traps2"&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
+ // Paper 3 lessons: Reteach opens that paper's exam-skills page, so keep the question for the way back.
+ if(PAPER3_TEACHING[lesson.t]&&PAPER3_TEACHING[lesson.t]==="#"+hash)return true;
  var concept=lesson.t+"-"+lesson.c.id;
  if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
  if(isGeneExpressionConcept(lesson.t,lesson.c)&&new RegExp('^gene-expression-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -9055,6 +9059,7 @@ function isLessonTeachingRoute(lesson,hash){
  return lesson.t==="a5"&&lesson.cur&&lesson.cur.q&&lesson.cur.q.teaching==="#"+hash&&/^(?:practice-(?:rf|respvol|prodeff\?example=(?:npp|consumer|eff))|practical-(?:7(?:\?route=learn&task=learn-(?:setup|rf))?|8(?:-simulation)?|9))$/.test(hash);
 }
 function suspendedPracticalMatches(saved,hash){
+ if(/^exam-(?:essaywriting|investigations)$/.test(saved.teaching)&&hash.indexOf(saved.teaching+"-")===0)return true;
  if(!saved)return false;
  if(mixedMemoryTeachingReturn(saved,hash))return true;
  var practicalLesson=/^lesson-(a[1-8])-([a-z0-9]+)$/.exec(saved.lesson);
@@ -9203,7 +9208,7 @@ function route(focus){
  }
  if(h==="exam"||/^exam-[a-z0-9-]+$/.test(h)){
   L=null;
-  var returnLink=suspendedA1Lesson&&suspendedA1Lesson.teaching===h?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'';
+  var returnLink=suspendedA1Lesson&&(suspendedA1Lesson.teaching===h||suspendedPracticalMatches(suspendedA1Lesson,h))?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'';
   render(returnLink+'<div id="exam-host"></div>',false);window.ALevelExamSkills.route($("#exam-host"),h.slice(5));var eh=$("#exam-host h1");if(eh){eh.tabIndex=-1;eh.focus();}return;}
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
