@@ -17,6 +17,27 @@ This is a first pass. The screen can miss prompts split across lines, image-only
 
 The dictionary currently groups AS content in the A-level Biology filter and uses a shared GCSE science filter. Course-specific notes distinguish assessment conventions where needed. No lesson or assessment answers were changed. The mechanics entry for *closed system* has its own ID so the existing chemistry card keeps its intended meaning.
 
+## Course scope for review
+
+The current teaching priority is AQA AS and A-level Biology (7401/7402) and
+AQA GCSE Combined Science: Trilogy (8464). The paper codes in the table identify
+the source qualification: `7401` is AS Biology, `7402` is A-level Biology,
+`8464` is Combined Science: Trilogy, and `8461`, `8462` and `8463` are GCSE
+Separate Biology, Chemistry and Physics respectively. The latter material is
+held for later review. An entry's existing course flags may cover additional
+courses; a source from one course does not verify its wording for every flag.
+The current dictionary has a single GCSE flag, so it cannot distinguish
+Combined from Separate Science entries.
+
+Physics & Maths Tutor's [AQA A-level Biological Molecules definitions](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf)
+provide a secondary cross-check and a way to discover key terms. For example,
+its enzyme entry describes a protein acting as a biological catalyst that
+increases the rate of biochemical reactions. The existing entry SCI-0323 says
+“A biological catalyst that speeds up a reaction without being used up.” The
+PMT entry supports the catalyst and rate aspects. The cited GCSE Separate
+Biology mark scheme is the source recorded below; the PMT entry is A-level
+Biology material and does not independently establish GCSE mark-scheme wording.
+
 ## Applied changes
 
 | Term and ID | Paper, question | Dictionary decision |
