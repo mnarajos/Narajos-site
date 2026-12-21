@@ -18,7 +18,7 @@ export const gcseLearnTextP1 = {
  "p1-gpe": {
   idea: "An object lifted above the ground gains energy in its gravitational potential store. The higher and heavier it is, the bigger the store.",
   parts: [
-   ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground."],
+   ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows water falling from a height."],
    ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is 10 N/kg, unless the question gives a different value."],
    ["Worked example", "A 3 kg book is lifted 2 m. Ep = 3 × 10 × 2 = 60 J."]
   ],
@@ -140,7 +140,7 @@ export const gcseLearnTextP1 = {
   parts: [
    ["Mass and weight", "Mass is the amount of matter in an object. It is measured in kilograms and does not change. Weight is a force, measured in newtons (N). It is the force of gravity on the object and it acts towards the centre of the Earth."],
    ["The equation", "weight = mass × gravitational field strength. In symbols, W = m g. On Earth, g is about 10 N/kg."],
-   ["Worked example", "A 5 kg object on Earth has a weight of 5 × 10 = 50 N. On the Moon, g is smaller, so the weight is smaller but the mass is still 5 kg."],
+   ["Worked example", "A 5 kg object on Earth has a weight of 5 × 10 = 50 N. On the Moon, g is smaller, so the weight is smaller but the mass is still 5 kg. The photo below shows an astronaut jumping on the Moon."],
    ["Measuring weight", "Weight is measured with a newtonmeter. Weight and mass are directly proportional."],
    ["Centre of mass", "The weight of an object acts as if it is all at one point, called the centre of mass."]
   ],
@@ -309,7 +309,7 @@ export const gcseLearnTextP1 = {
   idea: "Newton's third law says that when two objects interact, the forces they exert on each other are equal in size and opposite in direction.",
   parts: [
    ["The law", "Whenever two objects interact, the forces they exert on each other are equal and opposite."],
-   ["Examples", "If you push a wall, the wall pushes back on you with the same size of force. A book on a table pushes down on the table, and the table pushes up on the book."],
+   ["Examples", "If you push a wall, the wall pushes back on you with the same size of force. A book on a table pushes down on the table, and the table pushes up on the book. The photo below shows another example: a rocket pushes gases down, and the gases push the rocket up."],
    ["Why objects still move", "The two forces act on different objects. This is why they do not cancel out. Forces cancel only when they act on the same object."],
    ["Pairs of forces", "Equal and opposite forces in a pair are the same type of force. For example, the Earth pulls on you with gravity, and you pull on the Earth with gravity."]
   ],
