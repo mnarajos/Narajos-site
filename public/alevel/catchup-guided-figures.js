@@ -275,7 +275,7 @@
    h: 292,
    title: "The magnification triangle",
    alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
-   caption: "Cover the one you want: M = I ÷ A, A = ⟦I|M⟧, I = A × M.",
+   caption: "Cover the one you want: M = ⟦I|A⟧, A = ⟦I|M⟧, I = A × M.",
    art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
   },
   "micro/1": {

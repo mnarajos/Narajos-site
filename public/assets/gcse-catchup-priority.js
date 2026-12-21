@@ -173,7 +173,7 @@ export const priorityCatchup = {
       retry: ["Two equal-resistance cables carry 4 A and 8 A. Which has greater heating power?","The 8 A cable.","Heating power increases with I² at fixed R.",
         ["The 4 A cable.","Lower current reduces heating at the same resistance."]],
       higher: ["Higher Tier","An ideal transformer has a 500 V primary carrying 12 A and a 3,000 V secondary. Find the secondary current. If each current flowed in an identical cable, compare the heating powers.",
-        "Primary power equals secondary power in this model. The secondary current is ⟦500 × 12|3,000⟧ = 2 A. At equal cable resistance, 12 A would produce 12² ÷ 2² = 36 times as much heating power."]
+        "Primary power equals secondary power in this model. The secondary current is ⟦500 × 12|3,000⟧ = 2 A. At equal cable resistance, 12 A would produce ⟦12²|2²⟧ = 36 times as much heating power."]
     }),
 
   "solution-concentration": sequence(10,"C3","Concentration in g/dm³",
@@ -217,7 +217,7 @@ export const priorityCatchup = {
         ["In series with the lamp","That is the position of the ammeter."],["Across the switch only","That would measure across the wrong component."]]],
       guide: ["Check whether multiplying potential difference by a factor multiplies current by the same factor.",
         ["Which evidence is consistent with an ohmic resistor at constant temperature?",
-          "From 1 to 3 V, current rises from 0.10 to 0.30 A.","Both quantities treble and V ÷ I stays at 10 Ω.",
+          "From 1 to 3 V, current rises from 0.10 to 0.30 A.","Both quantities treble and ⟦V|I⟧ stays at 10 Ω.",
           ["From 1 to 3 V, current rises from 0.10 to 0.15 A.","Potential difference trebles but current increases by less."],
           ["From 1 to 3 V, current remains at 0.10 A.","The resistance inferred from V ÷ I would increase."]]],
       independent: [["What conclusion is supported for the sealed lamp in the table as the potential difference increases?",

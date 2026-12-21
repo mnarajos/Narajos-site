@@ -24,7 +24,7 @@
       model: "The tissue initially had a higher water potential than the surrounding solution. Water moved net out of the potato cells through partially permeable cell membranes by osmosis, so the cylinder lost mass.", criteria: "Compare the initial water potentials; state the direction of net water movement through partially permeable membranes; connect this to the fall in mass.", next: "learn-method"
     },
     "learn-method": {
-      route: "learn", title: "Prepare a fair comparison", intro: `${methodTeaching}<p><strong>Worked dilution:</strong> To make 20 cm³ of 0.20 mol dm⁻³ solution from a 0.50 mol dm⁻³ stock, mix 8 cm³ of stock with 12 cm³ of water. The final volume is 20 cm³: 0.50 × 8 ÷ 20 = 0.20 mol dm⁻³.</p>`,
+      route: "learn", title: "Prepare a fair comparison", intro: `${methodTeaching}<p><strong>Worked dilution:</strong> To make 20 cm³ of 0.20 mol dm⁻³ solution from a 0.50 mol dm⁻³ stock, mix 8 cm³ of stock with 12 cm³ of water. The final volume is 20 cm³: ⟦0.50 × 8|20⟧ = 0.20 mol dm⁻³.</p>`,
       prompt: "Why is each cylinder gently blotted before its final weighing?", kind: "choice",
       choices: [["surface", "To remove surface solution that would otherwise add to the measured mass"], ["inside", "To remove all the water from inside the cells"], ["equal", "To make every cylinder's initial mass equal"]], answer: "surface",
       hints: ["What might the balance measure as well as the tissue if liquid remains on the outside?"],

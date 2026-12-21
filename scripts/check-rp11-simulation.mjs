@@ -332,7 +332,7 @@ try {
   const m=window.__rp11,base=m.CSTD,q=m.QSTD;
   const run=(o,seed=44)=>m.simRun({...base,...o},seed);
   const normal=run({}),serial=run({dil:'serial'}),spill=run({dil:'serial',pip:'slip'}),mistake=run({pip:'slip'}),narrow=run({dil:'custom',urine:'yz'}),quant=m.simRun(q,44),orange=m.simRun({...q,filt:'600'},44),zero=m.simRun({...q,blank:'zero'},44),water=run({blank:'water'}),bad=m.simRun({...q,tech:'bad'},44),late=run({heat:'late'}),high=run({urine:'x'}),x2=run({urine:'x2'}),z4=run({urine:'yz4'});
-  const poor=structuredClone(normal);poor.std[2].A+=.6;const sample=normal.unk.find(x=>x.n==='Sam');return {normal,serial,spill,mistake,narrow,quant,orange,zero,water,bad,late,high,x2,z4,T:m.gT(.3),poorResult:m.readOff(poor,sample.A,'curve','A'),straightResult:m.readOff(normal,sample.A,'straight','A'),readA:m.readOff(normal,sample.A,'curve','A'),readT:m.readOff(normal,sample.A,'curve','T'),highResult:m.readOff(high,high.unk.find(x=>x.n==='X').A,'curve','A'),badResult:m.readOff(bad,bad.unk[1].A,'curve','A'),xResult:m.readOff(x2,x2.unk.find(x=>x.n==='X ÷ 2').A,'curve','A'),zResult:m.readOff(z4,z4.unk.find(x=>x.n==='Z ÷ 4').A,'curve','A')};
+  const poor=structuredClone(normal);poor.std[2].A+=.6;const sample=normal.unk.find(x=>x.n==='Sam');return {normal,serial,spill,mistake,narrow,quant,orange,zero,water,bad,late,high,x2,z4,T:m.gT(.3),poorResult:m.readOff(poor,sample.A,'curve','A'),straightResult:m.readOff(normal,sample.A,'straight','A'),readA:m.readOff(normal,sample.A,'curve','A'),readT:m.readOff(normal,sample.A,'curve','T'),highResult:m.readOff(high,high.unk.find(x=>x.n==='X').A,'curve','A'),badResult:m.readOff(bad,bad.unk[1].A,'curve','A'),xResult:m.readOff(x2,x2.unk.find(x=>x.n==='X (1 in 2)').A,'curve','A'),zResult:m.readOff(z4,z4.unk.find(x=>x.n==='Z (1 in 4)').A,'curve','A')};
  });
  const close=(a,b,t=1e-6)=>assert(Math.abs(a-b)<=t,`${a} not close to ${b}`);
  facts.normal.std.forEach(p=>{close(p.conc,p.c);close(p.vol,2)});
@@ -423,7 +423,7 @@ try {
   await seedTask(q.si,q.ti,q.vi);
   if(q.run)await page.evaluate(q=>{const d=JSON.parse(localStorage.getItem('kst-rp11-v3'));const r={...q.run,id:++d.cid};d.runs.push(r);d.st.bind[q.id]=r.id;d.ui.settings=r.s;sessionStorage.setItem('rp11-test-seed',JSON.stringify(d));},q);
   if(q.run)await page.reload();await page.locator(`#in-${q.id}`).fill(String(value));await page.locator('[data-act="num"]').click();
-  const flat=t=>t.replace(/\s*÷\s*/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
+  const flat=t=>t.replace(/⟦([^|⟧]+)\|([^⟧]+)⟧/g,'$1 $2').replace(/\s*÷\s*/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
   assert(flat(await page.locator('#tasks .fb.bad').innerText()).includes(flat(expected)),`Wrong numerical feedback ${q.id} ${q.vi}: ${value}`);numericPaths++;
  }
  // Prediction distractors are observed before a checked correction can count.

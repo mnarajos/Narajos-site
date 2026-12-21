@@ -323,7 +323,7 @@ export const gcseLearnQuestionsP6 = {
     ["A wire becomes shiny and smooth", "That is not the effect."],
     ["A wire stops conducting current", "That is not the effect."]],
    ["Which equation gives the force on a wire in a field?", "F = B × I × l", "Force is flux density multiplied by current multiplied by length.",
-    ["F = B ÷ I ÷ l", "You multiply the three quantities together."],
+    ["F = ⟦B|I × l⟧", "You multiply the three quantities together."],
     ["F = B + I + l", "You multiply the three quantities together."],
     ["F = m × a", "That is Newton's second law."]]
   ],
