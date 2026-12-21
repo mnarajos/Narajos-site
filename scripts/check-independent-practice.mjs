@@ -179,10 +179,12 @@ try {
     assert.match(await end.innerText(), /Go over these next/);
     for (const href of await end.locator('.ip-next a').evaluateAll(a => a.map(x => x.getAttribute('href')))) assert.match(href, /^\/alevel\/#/);
     await audit('end');
-    // Changing a mark asks the rest of that question again.
-    await first.getByRole('button', { name: /^Change your marking for Q1/ }).first().click();
-    assert.equal(await first.locator('.ip-point-current').count(), 1);
-    assert.equal(await end.count(), 0, 'the end panel waits for the change');
+    // Tapping the other choice on a marked point changes it, with no separate Change control.
+    await first.locator('.ip-point-done').first().getByRole('button', { name: 'I got that', exact: true }).click();
+    assert.match(await first.locator('.ip-summary strong').innerText(), /^Q1a?: 1\//);
+    assert.equal(await first.locator('.ip-point-done [aria-pressed="true"]').first().innerText(), 'I got that');
+    assert.equal(await end.count(), 1, 'the total stays in view');
+    assert.equal(await page.getByRole('button', { name: /^Change/ }).count(), 0);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -197,6 +199,14 @@ try {
   const end = page.locator('#ip-end');
   assert.match(await end.innerText(), /25\/25[\s\S]*You got every mark/);
   assert.equal(await end.getByRole('link', { name: cfg.next.practice.label }).getAttribute('href'), cfg.next.practice.href);
+  // Changing a calculation's answer to No opens its method point; Yes closes it again.
+  const q2a = page.locator('#q2 .ip-point-done').first();
+  await q2a.getByRole('button', { name: 'No', exact: true }).click();
+  assert.equal(await page.locator('#q2 .ip-point-current').count(), 1);
+  assert.equal(await end.count(), 0, 'the end panel waits for the new point');
+  await q2a.getByRole('button', { name: 'Yes', exact: true }).click();
+  await page.locator('#q2 .ip-block-end button').click();
+  assert.match(await end.innerText(), /25\/25/);
   assert.equal(await end.locator('a.ip-video').getAttribute('target'), '_blank');
   assert.match(await end.locator('a.ip-video').innerText(), /opens YouTube in a new tab/);
 

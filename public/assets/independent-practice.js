@@ -142,7 +142,7 @@
         'Correct your answer underneath, without rubbing anything out.'
       ].map(function (t) { return el('li', { text: t }); })),
       el('div', { cls: 'ip-donow' }, [
-        el('p', { cls: 'ip-donow-lead', text: 'Do now: write the title and date in your book.' }),
+        el('p', { cls: 'ip-donow-lead' }, [el('strong', { text: 'Do now:' }), ' write the title and date in your book.']),
         el('p', { cls: 'ip-title-line', text: title + ' · ' + state.started })
       ])
     ]);
@@ -264,7 +264,7 @@
         }
       }
       if (s.r[step.key] === undefined) { current = step; review.appendChild(stepCard(q, qi, step)); return true; }
-      review.appendChild(stepDone(q, qi, step, steps.slice(i)));
+      review.appendChild(stepDone(q, qi, step));
       var lastOfPart = !steps[i + 1] || steps[i + 1].part !== p;
       if (lastOfPart && p.note) review.appendChild(el('p', { cls: 'ip-feedback-note', text: fill(p.note) }));
       return false;
@@ -327,25 +327,28 @@
     return card;
   }
 
-  function stepDone(q, qi, step, later) {
-    var value = qState(q).r[step.key], good, label;
-    if (step.kind === 'answer') { good = value === 'yes'; label = good ? 'Yes' : 'No'; }
-    else if (step.kind === 'pick') { good = value === step.part.marks; label = value + ' of ' + step.part.marks; }
-    else { good = value === 'met'; label = RATINGS[value]; }
-    var row = el('div', { cls: 'ip-point-done ip-done-' + (good ? 'met' : 'work') }, [
-      el('span', { cls: 'ip-done-text', text: fill(stepText(step)) }),
-      el('span', { cls: 'ip-done-rating', text: label })
-    ]);
-    var change = button('ip-link-btn', 'Change', function () {
-      // Ask this step and the ones after it in this question again, in order.
-      later.forEach(function (st) { delete qState(q).r[st.key]; });
-      delete qState(q).done;
-      save(); renderAll();
-      focusOn(q.review.querySelector('.ip-point-current'));
+  // A marked step keeps its choices, so tapping the other one changes the marking.
+  function stepDone(q, qi, step) {
+    var s = qState(q), p = step.part, value = s.r[step.key], options = [];
+    if (step.kind === 'answer') options = [['yes', 'Yes', 'met'], ['no', 'No', 'work']];
+    else if (step.kind === 'pick') {
+      for (var n = p.marks; n >= 0; n--) options.push([n, n === 0 ? 'I got none' : 'I got ' + n, n === p.marks ? 'met' : n ? 'part' : 'work']);
+    } else options = [['met', RATINGS.met, 'met'], ['work', RATINGS.work, 'work']];
+    var choices = el('div', { cls: 'ip-done-choices', role: 'group', 'aria-label': 'Your marking for Q' + p.id + (step.kind === 'point' ? ', point ' + (step.i + 1) : '') });
+    options.forEach(function (o) {
+      var b = button('ip-done-btn ip-done-' + o[2], o[1], function () {
+        if (s.r[step.key] === o[0]) return;
+        s.r[step.key] = o[0];
+        // A changed answer can open method points that still need marking.
+        if (stepsFor(q).some(function (st) { return s.r[st.key] === undefined; })) delete s.done;
+        save(); renderAll();
+        focusOn(q.review.querySelector('.ip-point-current') || q.review.querySelector('[data-step="' + step.key + '"] [aria-pressed="true"]'));
+        say(o[1] + '.');
+      });
+      b.setAttribute('aria-pressed', value === o[0] ? 'true' : 'false');
+      choices.appendChild(b);
     });
-    change.setAttribute('aria-label', 'Change your marking for Q' + step.part.id + (step.kind === 'point' ? ', point ' + (step.i + 1) : ''));
-    row.appendChild(change);
-    return row;
+    return el('div', { cls: 'ip-point-done', 'data-step': step.key }, [el('span', { cls: 'ip-done-text', text: fill(stepText(step)) }), choices]);
   }
 
   function questionEnd(q, qi) {

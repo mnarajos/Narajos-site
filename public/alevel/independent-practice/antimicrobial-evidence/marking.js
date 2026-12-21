@@ -91,7 +91,7 @@
         'Times larger = ⟦{areaP}|{areaS}⟧ = {factor}'
       ], parts: [
         { id: '2a', marks: 2, answer: { text: 'Is your answer {areaP} mm²?' },
-          note: 'If you left out mm², add it in your marking colour.',
+          note: 'If you left out mm², add this as a correction.',
           points: [
             { ask: 'You can still get 1 mark. Did you:', text: 'Write 3.142 × {rP}² in your working?',
               accept: ['{areaP1} or {areaPraw}, which are not to 3 significant figures', '{diamP}, from using the diameter instead of the radius'] }

@@ -193,7 +193,7 @@ try {
     const answer = practice.getByText('The sodium–potassium pump uses ATP directly.',{exact:true});
     assert.equal(await answer.count(),0);
     await practice.locator('#q3').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
-    for (let point=0; point<3; point++) await practice.locator('#q3').getByRole('button',{name:'I got that',exact:true}).press('Enter');
+    for (let point=0; point<3; point++) await practice.locator('#q3 .ip-point-current').getByRole('button',{name:'I got that',exact:true}).press('Enter');
     await practice.getByRole('button',{name:'Continue to Q4',exact:true}).press('Enter');
     await practice.locator('#q4').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
     assert(await answer.isVisible());
