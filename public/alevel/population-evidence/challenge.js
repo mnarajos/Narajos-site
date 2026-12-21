@@ -65,7 +65,7 @@
         intro: `<p>In 1953, Bernard Kettlewell released marked dark and pale moths in a polluted wood, then caught moths again on later nights.</p>${kettlewellTable}`,
         prompt: 'Calculate the percentage of released dark moths that were recaptured. Give your answer to the nearest whole number.', unitLabel: '%', kind: 'number', answer: 53, tolerance: 0.5,
         hints: ['⟦82|154⟧ × 100.'],
-        correct: '⟦82|154⟧ × 100 = 53%. For pale moths, ⟦16|64⟧ × 100 = 25%.', retry: 'Divide the number recaptured by the number released, then multiply by 100.',
+        correct: '⟦82|154⟧ × 100% = 53%. For pale moths, ⟦16|64⟧ × 100% = 25%.', retry: 'Divide the number recaptured by the number released, then multiply by 100.',
         model: '53% (pale: 25%).', next: 'vs-clean'
       },
       'vs-clean': {

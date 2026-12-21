@@ -1212,7 +1212,7 @@ const SECTIONS=[
   v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","Do the absorbance values change equally between successive temperature intervals?")],
     why:"Absorbance stays low (0.06 to 0.15) up to 40 °C, then rises steeply to 0.85 at 60 °C and 1.12 at 80 °C."}]},
   {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
-  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"⟦0.85 − 0.15|0.15⟧ × 100 = 467%."}]},
+  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"⟦0.85 − 0.15|0.15⟧ × 100% = 467%."}]},
   {id:"a3",type:"mcq",panel:{diag:"tdata"},title:"The frozen discs",skill:"Explain an unexpected result",
   v:[{q:"The discs were frozen at −20 °C, then thawed before measurement. Which mechanism could explain the high reading?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","Cold does not denature them in this way."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
     why:"Ice crystals formed during freezing can disrupt membranes. Pigment can then leak during thawing. The absorbance alone does not establish that mechanism."}],
@@ -1227,7 +1227,7 @@ const SECTIONS=[
   worked:"<p>Percentage increase = ⟦new − original|original⟧ × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
   ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Have you divided the change by the starting reading and converted the result to a percentage?"],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
-  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
+  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100% = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
   {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",

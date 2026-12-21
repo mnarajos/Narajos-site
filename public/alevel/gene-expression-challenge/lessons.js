@@ -147,7 +147,7 @@
         intro: amanitinTable,
         prompt: 'Calculate the percentage decrease in labelled RNA with α-amanitin.', unitLabel: '%', kind: 'number', answer: 88, tolerance: 0,
         hints: ['⟦100 − 12|100⟧ × 100.'],
-        correct: '⟦100 − 12|100⟧ × 100 = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
+        correct: '⟦100 − 12|100⟧ × 100% = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
         model: '88%.', next: 'tr-evaluate'
       },
       'tr-evaluate': {

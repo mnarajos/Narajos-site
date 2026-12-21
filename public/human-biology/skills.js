@@ -58,7 +58,7 @@ function generate(id,level,seed){
   q.hintCue="Put the image and actual length in the same unit before using magnification = ⟦image|actual⟧.";
  }else if(id==="division"){
   a=pick([100,200,400,500]);b=int(2,16)*5;n=a*b/100;
-  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100 = "+"⟦"+n+"|"+a+"⟧"+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
+  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100% = "+"⟦"+n+"|"+a+"⟧"+" × 100% = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
   q.hintCue=level<3?"A percentage compares the number dividing with the total, multiplied by 100.":"Convert the percentage to a fraction of the total; if asked for cells not dividing, subtract from the total.";
  }else if(id==="ventilation"||id==="cardiac"){
   var vent=id==="ventilation";a=vent?int(10,25):pick([60,70,80,90,100,120]);b=vent?int(4,10)*100:pick([50,60,70,80,90]);out=a*b;
@@ -79,11 +79,11 @@ function generate(id,level,seed){
   q=number(stem,out,"%",why,[25,50,75]);q.tolerance=level===4?.05:1e-6;q.hintCue="Use the parental gametes; if extra information rules out an outcome, remove it before finding the proportion.";
  }else if(id==="uncertainty"){
   a=pick([10,20,25,40,50,80]);b=pick([.1,.2,.5]);n=level<3?1:2;out=b*n/a*100;
-  q=number((n===1?"A length is "+a+" mm, with stated absolute uncertainty ±"+b+" mm.":"A length of "+a+" mm is found by subtracting two readings, each with stated uncertainty ±"+b+" mm. Add the absolute uncertainties.")+" Calculate percentage uncertainty.",out,"%","Absolute uncertainty = "+n+" × "+b+" = "+fmt(n*b)+" mm. Percentage uncertainty = "+"⟦"+fmt(n*b)+"|"+a+"⟧"+" × 100 = "+fmt(out)+"%.",[b/a*100,a/b,b/a]);
+  q=number((n===1?"A length is "+a+" mm, with stated absolute uncertainty ±"+b+" mm.":"A length of "+a+" mm is found by subtracting two readings, each with stated uncertainty ±"+b+" mm. Add the absolute uncertainties.")+" Calculate percentage uncertainty.",out,"%","Absolute uncertainty = "+n+" × "+b+" = "+fmt(n*b)+" mm. Percentage uncertainty = "+"⟦"+fmt(n*b)+"|"+a+"⟧"+" × 100% = "+fmt(out)+"%.",[b/a*100,a/b,b/a]);
   q.hintCue="First decide whether one stated uncertainty or the sum of two stated uncertainties applies.";
  }else if(id==="percentage"){
   a=int(10,80)*10;b=pick([10,20,25,40,50]);n=level<3?1:pick([-1,1]);out=a*(1+n*b/100);
-  q=number("A study count changes from "+a+" to "+fmt(out)+". Calculate the percentage change, using a minus sign for a decrease.",n*b,"%","(Final − initial) ÷ initial × 100 = ("+fmt(out)+" − "+a+") ÷ "+a+" × 100 = "+n*b+"%.",[(out-a)/out*100,out-a,out/a*100]);
+  q=number("A study count changes from "+a+" to "+fmt(out)+". Calculate the percentage change, using a minus sign for a decrease.",n*b,"%","(Final − initial) ÷ initial × 100% = ("+fmt(out)+" − "+a+") ÷ "+a+" × 100% = "+n*b+"%.",[(out-a)/out*100,out-a,out/a*100]);
   q.hintCue="Calculate the change first; divide by the starting value, then multiply by 100.";
  }else if(id==="averages"){
   a=int(10,30);b=int(2,6);var values=[a-b,a,a+b];

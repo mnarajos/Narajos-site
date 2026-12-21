@@ -28,7 +28,7 @@
   kit.finish([
     {type:"input",key:"measure",heading:"Which cycles are being counted?",paragraphs:lesson.explain},
     {type:"input",key:"worked",heading:"Why can the same births give two percentages?",table:true,paragraphs:[
-      "For a person asking about all cycles started, the observed rate is ⟦12|60⟧ × 100 = 20%. For someone asking about the group that reached transfer, it is ⟦12|48⟧ × 100 = 25%. The twelve outcomes are the same. The second denominator leaves out twelve cycles that never reached transfer.",
+      "For a person asking about all cycles started, the observed rate is ⟦12|60⟧ × 100% = 20%. For someone asking about the group that reached transfer, it is ⟦12|48⟧ × 100% = 25%. The twelve outcomes are the same. The second denominator leaves out twelve cycles that never reached transfer.",
       "A service may have eligibility criteria for offering treatment. Meeting them allows a person to be considered; it does not place that person in the group that will have a live birth. When using real figures, check the published definition, age group and reporting period."
     ]},
     {type:"ask",id:"next-data",q:kit.choice("next-data","Interpret","Another report gives pregnancies per transfer. What would you need to compare it with the worked example’s live births per start?",2,[

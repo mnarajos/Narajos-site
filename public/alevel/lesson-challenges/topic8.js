@@ -123,7 +123,7 @@
         choices: [['sticky', 'So their sticky ends are complementary and can base-pair'], ['fast', 'So the cutting is faster'], ['marker', 'So the marker gene is removed'], ['none', 'It does not matter']], answer: 'sticky',
         hints: ['Each enzyme cuts at its own recognition sequence.'], correct: 'The same enzyme gives complementary sticky ends, so the gene can pair with the plasmid ends.', retry: 'Think about the sticky ends.', model: 'Complementary sticky ends.'},
       {id: 'iv-rate', title: 'Transformation efficiency', intro: '<p>1 µg of plasmid was added to bacteria. 2,400 transformed colonies grew. Only cells that took up the plasmid can grow on the antibiotic plate.</p>', prompt: 'If 100 million cells were treated, what percentage were transformed?', kind: 'number', answer: 0.0024, tolerance: 0.00001, unitLabel: '%',
-        hints: ['⟦2,400|100,000,000⟧ × 100.'], correct: '⟦2,400|100,000,000⟧ × 100 = 0.0024%.', retry: 'Divide colonies by cells treated, then multiply by 100.', model: '0.0024%.'},
+        hints: ['⟦2,400|100,000,000⟧ × 100.'], correct: '⟦2,400|100,000,000⟧ × 100% = 0.0024%.', retry: 'Divide colonies by cells treated, then multiply by 100.', model: '0.0024%.'},
       {id: 'iv-marker', title: 'Marker genes', intro: `<p>The diagram shows the recombinant plasmid.</p>${plasmidFig}<p>After transformation, bacteria are grown on a plate containing ampicillin.</p>`, prompt: 'Explain how this identifies bacteria that took up the plasmid. (2 marks)', kind: 'written',
         hints: ['Which bacteria survive?'],
         criteria: marks(['Only bacteria that took up the plasmid have the ampicillin-resistance (marker) gene.', 'So only they survive / form colonies on ampicillin; untransformed bacteria are killed.']),

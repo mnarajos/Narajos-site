@@ -43,12 +43,23 @@ try {
     // Text written after the page loaded (as hints and feedback are) is converted too.
     await page.evaluate(() => {
       const d = document.createElement('div'); d.id = 'frac-test';
-      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="e">Chance = 1/4 and m/s stays</p>';
+      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="e">Chance = 1/4 and m/s stays</p>';
       document.body.prepend(d);
     });
     await page.waitForSelector('#a .frac');
+    await page.waitForSelector('#eqlong .frac');
+    assert.equal(await page.locator('#eqlong .frac-eq').count(), 1, 'a long equation with a fraction sits on its own line');
+    assert.equal(await page.locator('#eqshort .frac-eq').count(), 0, 'a very short equation stays in the sentence');
+    const row = await page.evaluate(() => {
+      const eq = document.querySelector('#eqlong .frac-eq'), f = eq.querySelector('.frac'), r = f.getBoundingClientRect();
+      const t = eq.querySelector('.frac-nb').firstChild, i = t.nodeValue.indexOf('='), rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 1);
+      const e = rg.getBoundingClientRect(), b = eq.getBoundingClientRect();
+      return {sameRow: e.top + e.height / 2 > r.top && e.top + e.height / 2 < r.bottom, ownLine: b.height >= r.height - 1, noOverflow: eq.scrollWidth <= eq.clientWidth + 1};
+    });
+    assert(row.sameRow, 'the = and its fraction stay on one row at ' + width);
+    assert(row.noOverflow, 'equation fits its box at ' + width);
     assert.equal(await page.locator('#e .frac').count(), 1, 'one slash fraction, units left alone');
-    assert.equal(await page.locator('#frac-test .frac').count(), 3, 'two fractions made');
+    assert.equal(await page.locator('#frac-test .frac').count(), 5, 'two fractions made');
     assert.equal(await page.locator('#c .frac').count(), 0, 'opt-out respected');
     assert.equal(await page.locator('#a .frac').getAttribute('aria-label'), '(final mass minus initial mass) over initial mass', 'the fraction is read aloud');
     const n = await page.locator('#a .frac > span:first-child').boundingBox(), dn = await page.locator('#a .frac > span:last-child').boundingBox();

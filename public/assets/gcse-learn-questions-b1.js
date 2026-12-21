@@ -234,7 +234,7 @@ export const gcseLearnQuestionsB1 = {
     ["So that the pieces lose water by the process of osmosis", "Blotting only removes water on the outside. It does not make water leave the cells."],
     ["So that sugar cannot move into the potato cells", "Blotting is done to remove surface water from the mass, not to stop sugar moving."],
     ["So that the starting mass is made smaller", "The starting mass is measured before the piece goes into the solution."]],
-   ["A piece of potato has a mass of 4.0 g at the start and 4.4 g at the end. What is the percentage change in mass?", "+10%", "Change in mass = 4.4 − 4.0 = 0.4 g. ⟦0.4|4.0⟧ × 100 = +10%. The mass went up, so the change is positive.",
+   ["A piece of potato has a mass of 4.0 g at the start and 4.4 g at the end. What is the percentage change in mass?", "+10%", "Change in mass = 4.4 − 4.0 = 0.4 g. ⟦0.4|4.0⟧ × 100% = +10%. The mass went up, so the change is positive.",
     ["−10%", "The piece gained mass, so the percentage change is positive."],
     ["+0.4%", "You did not divide the change by the starting mass. Work out ⟦0.4|4.0⟧ × 100."],
     ["+110%", "You divided the final mass by the starting mass. Divide the change in mass by the starting mass."]],
@@ -247,7 +247,7 @@ export const gcseLearnQuestionsB1 = {
     ["The time that each piece is left in the solution", "Time is a control variable. It is kept the same for every piece."],
     ["The volume of solution in each beaker", "The volume is a control variable. It is kept the same for every beaker."]]
   ],
-  apply: ["A piece of potato has a mass of 5.0 g at the start and 4.5 g at the end. Which is correct?", "−10%; water moved out of the potato by osmosis", "Change = 4.5 − 5.0 = −0.5 g. ⟦−0.5|5.0⟧ × 100 = −10%. A loss of mass means water left the potato.",
+  apply: ["A piece of potato has a mass of 5.0 g at the start and 4.5 g at the end. Which is correct?", "−10%; water moved out of the potato by osmosis", "Change = 4.5 − 5.0 = −0.5 g. ⟦−0.5|5.0⟧ × 100% = −10%. A loss of mass means water left the potato.",
    ["+10%; water moved into the potato by osmosis", "The mass fell, so the change is negative and water left the potato."],
    ["−10%; water moved into the potato by osmosis", "The percentage is correct, but a loss of mass means water left the potato."],
    ["−0.5%; water moved out of the potato by osmosis", "You did not divide by the starting mass. Work out ⟦−0.5|5.0⟧ × 100."]]
