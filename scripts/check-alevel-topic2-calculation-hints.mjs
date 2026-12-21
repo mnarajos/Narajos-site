@@ -21,6 +21,20 @@ const cases = [
     forbidden: /Which equation links them\?|Write down the values you are given|\b0\.12\b/,
   },
   {
+    id: 'mitotic-index-150-30', concept: 'mitindex', index: 2, answer: '0.2',
+    prompt: /selected group as a fraction of the whole sample/i,
+    method: /mitotic index = cells in mitosis ÷ total cells counted/i,
+    renderedMethod: /mitotic index\s*=\s*cells in mitosis.*total cells counted/i,
+    forbidden: /Which equation links them\?|Write down the values you are given|\b0\.2\b/,
+  },
+  {
+    id: 'mitotic-index-200-50', concept: 'mitindex', index: 13, answer: '0.25',
+    prompt: /selected group as a fraction of the whole sample/i,
+    method: /mitotic index = cells in mitosis ÷ total cells counted/i,
+    renderedMethod: /mitotic index\s*=\s*cells in mitosis.*total cells counted/i,
+    forbidden: /Which equation links them\?|Write down the values you are given|\b0\.25\b/,
+  },
+  {
     id: 'percentage-change', concept: 'osmosis', index: 23, answer: '-12',
     prompt: /starting mass as the reference/i,
     method: /percentage change = \(final mass − initial mass\) ÷ initial mass × 100/i,
