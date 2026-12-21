@@ -126,3 +126,88 @@ was inspected. These are viewport emulations, not physical-phone/screen-reader
 tests. This is a
 video-link availability audit, not a claim that the website or selected videos
 fully teach or assess every point of the specification.
+
+## GCSE required-practical video links · 21 December 2026
+
+**Owner commission:** extend the existing external-video links to required
+practicals, preferably using Malmesbury Science, with a matching video icon on
+practical-list cards. This is the same metadata-and-working-link selection scope
+as the catch-up-video commission above; it does not introduce embedded players or
+claim a full viewing/caption review. A video is optional method support: local
+teaching, questions, practical reasoning and simulations remain available.
+
+All 21 existing **Combined Science: Trilogy** practical pages now have a top
+**More:** line linking to 23 specific practical videos. The subject practical
+lists, all-practicals list and paper practical lists use that same mapping to show
+the existing screen/play icon. On desktop it opens the practical's Learn route;
+on touch it is a hint within the tappable practical card. The practical page
+retains its existing Learn/Revise/Challenge availability and destinations. No
+video is treated as proof of hands-on competence or complete practical coverage.
+
+The authoritative scope is [AQA 8464 specification §10.2](https://filestore.aqa.org.uk/resources/science/specifications/AQA-8464-SP-2016.PDF).
+Use Trilogy's numbers rather than the separate-science numbers in some videos.
+
+| Trilogy practical | Selected method support | Creator |
+| --- | --- | --- |
+| 1 Microscopy | Using a light microscope | Malmesbury Education |
+| 2 Osmosis | Osmosis in plant tissue | Malmesbury Education |
+| 3 Food tests | Food-test demonstrations | Malmesbury Education |
+| 4 Amylase and pH | Amylase, starch and pH | Malmesbury Education |
+| 5 Photosynthesis | Measuring the rate of photosynthesis | Malmesbury Education |
+| 6 Reaction time | Ruler-drop method | Malmesbury Education |
+| 7 Field sampling | Sampling with quadrats | Malmesbury Education |
+| 8 Making salts | Preparing a salt | Malmesbury Education |
+| 9 Electrolysis | Electrolysis practical | Malmesbury Education |
+| 10 Temperature changes | Temperature-change investigation | Malmesbury Education |
+| 11 Rates of reaction | Disappearing-cross and gas-collection methods, separately linked | Malmesbury Education |
+| 12 Chromatography | Paper chromatography | Malmesbury Education |
+| 13 Water purification | Water purification and testing | Malmesbury Education |
+| 14 Specific heat capacity | Specific-heat-capacity practical | Science Shorts |
+| 15 Resistance | Wire length and resistor combinations, separately linked | Malmesbury Education |
+| 16 I–V characteristics | Testing components | Science Shorts |
+| 17 Density | Measuring density | Science Shorts |
+| 18 Force and extension | Hooke's-law practical | Malmesbury Education |
+| 19 Acceleration | Force, mass and acceleration | Science Shorts |
+| 20 Measuring waves | Waves practical | Science Shorts |
+| 21 Radiation and absorption | Infrared-radiation practical | Science Shorts |
+
+**Selection and attribution evidence.** Seventeen videos are from Malmesbury
+Education's public GCSE practical playlist; six are current specific GCSE physics
+practical uploads from Science Shorts. Thirteen IDs are newly added to the site;
+ten were already linked from Learn lessons through Cognito's catalogue. Those
+ten are now correctly credited to **Malmesbury Education**, with their existing
+destinations retained. The amylase clip is labelled for pH, rather than claiming
+that it demonstrates temperature and concentration as well.
+
+All 23 selected IDs returned HTTP 200, a matching title/creator and no
+unavailable-video error in YouTube's privacy-enhanced embed metadata. Three
+older Malmesbury physics candidates (specific heat capacity, density and waves)
+returned an explicit **Video unavailable** error despite HTTP 200 and were
+excluded. The available specific Science Shorts alternatives are used instead.
+The publisher playlist comparison found no newer same-method Malmesbury
+replacement within the returned catalogue; this is not an exhaustive newest-video
+claim across YouTube. The six Science Shorts alternatives are found in its
+current returned long-form upload list.
+
+RP7's clip is labelled **Sampling with quadrats**; no complete transect coverage
+is claimed. The existing lesson retains transect reasoning. RP13's publisher title
+includes **Triple**, but its water-analysis/purification objective also belongs
+to Trilogy §10.2.13; this does not import the other Triple-only practicals.
+Views and likes were unavailable in accessible metadata and are recorded as null,
+not inferred from channel reputation. No playback, captions, geographical or
+school-network review is claimed. Core resources still work if YouTube is blocked.
+
+Exact IDs, titles, creator sources, durations, check times, scope notes and rejected
+IDs are in [the practical resource record](resource-data/gcse-practical-videos.json).
+The existing [catch-up video record](resource-data/gcse-catchup-videos.json) also
+contains the new IDs and corrected attribution. No external request is introduced
+before following the link; links open YouTube in a new tab and viewing is not
+tracked.
+
+**QA:** the focused practical-video check covers all 21 pages at 320/390/1280 CSS
+px, both tiers, all/subject/paper lists, desktop keyboard links, touch-card entry,
+Learn/Revise/Challenge entry, retained creator-link destinations, reflow and no
+pre-click YouTube requests. Phone-width screenshots of the chemistry list and
+rates practical are retained under `docs/reviews/gcse-practical-videos/`. Local
+viewport emulation is not a physical-phone or screen-reader user test. The owner
+has not sampled these changes yet.

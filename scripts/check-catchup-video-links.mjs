@@ -32,9 +32,9 @@ try {
    await more.waitFor({timeout:10000}).catch(async e=>{throw new Error(id+" at "+width+": "+(await page.locator("main").innerText()).slice(0,700)+"; "+e.message);});
    const links=more.locator('a[target="_blank"]');
    assert.deepEqual(await links.evaluateAll(as=>as.map(a=>new URL(a.href).searchParams.get('v'))),Array.from(expected,v=>v.id),id);
-   for(const a of await links.all()){
+   for(const [index,a] of (await links.all()).entries()){
     assert.equal(await a.getAttribute('rel'),'noopener noreferrer');
-    assert.match(await a.innerText(),/Cognito/);
+    assert((await a.innerText()).includes(expected[index].creator||"Cognito"));
     assert.equal(await a.locator('svg').count(),1);
     assert(await a.evaluate(a=>a.getBoundingClientRect().right<=innerWidth+1),id+': video link fits');
    }
