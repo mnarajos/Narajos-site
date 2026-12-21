@@ -50,6 +50,15 @@ try{
  // On the board a clicker (Page Down) moves one step on, once.
  await page.click('#start');await page.keyboard.press('PageDown');
  assert.match(await page.locator('#where').textContent(),/answers|Question 1/);await page.keyboard.press('Escape');assert(!(await page.locator('#stage').evaluate(e=>e.classList.contains('open'))));
+ // The lessons added on 21 December exist, with a reteach card for every question.
+ assert.equal(await page.evaluate(()=>QS.filter(q=>/^(f7[1-4]|sp[1-6]|pe\d+|wv\d)$/.test(q.l)&&!reteachFor(q)).length),0);
+ assert(await page.evaluate(()=>['f71','sp1','pe1','wv9'].every(k=>Object.values(TODAY).flat().includes(k))));
+ // Teacher view lists answers; a board link opens on the board without showing the answer page; a settings link restores the choice.
+ await page.click('#teacherview');assert.match(await page.locator('#where').textContent(),/Teacher view/);assert(await page.locator('.tv .tv-a').count()>0);await page.keyboard.press('Escape');
+ const link=await page.evaluate(()=>{S.year=11;S.lesson='wv5';S.mode='quiz';S.count=10;S.sources=null;return settingsLink(true);});
+ await page.goto(link);assert(await page.locator('#stage').evaluate(e=>e.classList.contains('open')));assert.match(await page.locator('#where').textContent(),/MWB quiz/);
+ assert.equal(await page.evaluate(()=>location.search),'');assert.deepEqual(await page.evaluate(()=>[S.year,S.lesson,S.mode,S.count]),[11,'wv5','quiz',10]);
+ await page.keyboard.press('Escape');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
  console.log('Topic selection, related questions, courses, recovery and mobile checks passed.');
 }finally{await browser.close();server.close();}
