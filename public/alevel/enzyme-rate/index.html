@@ -565,7 +565,7 @@ function checkData(){const r=coreRun();if(!r)return;const dv=ST.dval||{},dc=ST.d
  r.d.rows.forEach(row=>{const T=row.T,C=rowCalc(row);if(!C.n)return;const c=dc[T]=dc[T]||{};
   const m=parseNum(dv[T+"m"]),q=parseNum(dv[T+"r"]);
   if(!c.m&&dv[T+"m"]!=null&&dv[T+"m"]!==""){if(Math.abs(m-C.mean)<=.6)c.m=1;else{const all=row.times.filter(t=>t!=null);msgs.push(row.times.includes(null)&&Math.abs(m-(all.reduce((a,b)=>a+b,0)+600)/3)<2?`${T} °C: leave out the tube that did not clear; it has no time to average.`:`${T} °C: check your mean (add the times, divide by how many there are).`);}}
-  if(!c.r&&dv[T+"r"]!=null&&dv[T+"r"]!==""){const ref=1/(c.m?m:C.mean);if(Math.abs(q-ref)/ref<=.02){c.r=1;}else if(Math.abs(q-C.mean)<1)msgs.push(`${T} °C: rate = 1 ÷ mean time, not the mean time itself.`);else msgs.push(`${T} °C: rate = 1 ÷ mean time. For example, 1 ÷ 80 = 0.0125 s⁻¹.`);}});
+  if(!c.r&&dv[T+"r"]!=null&&dv[T+"r"]!==""){const ref=1/(c.m?m:C.mean);if(Math.abs(q-ref)/ref<=.02){c.r=1;}else if(Math.abs(q-C.mean)<1)msgs.push(`${T} °C: rate = ⟦1|mean time⟧, not the mean time itself.`);else msgs.push(`${T} °C: rate = ⟦1|mean time⟧. For example, ⟦1|80⟧ = 0.0125 s⁻¹.`);}});
  ST.dmsg=msgs.length?msgs.slice(0,2).join(" "):"";save();renderData();if(typeof renderTasks==="function")renderTasks();}
 function dataDone(){const r=coreRun();return!!r&&ST.dataRun===r.id&&r.d.rows.every(row=>!rowCalc(row).n||rowOK(row.T));}
 function graphSVG(rows){const W=420,H=260,x0=58,y0=218,x1=405,y1=18,ymax=Math.max(.016,Math.ceil(Math.max(0,...rows.map(row=>{const C=rowCalc(row);return C.n?1/C.min:0;}))/.004)*.004);
@@ -889,7 +889,7 @@ const SECTIONS=[
   res:r=>`All 15 tubes recorded. Open the Data tab.`},
  {id:"c10",type:"control",title:"Mean time and rate",skill:"Calculate means and rates",panel:"data",m:"x",need:{ev:"all15",scen:"core"},missing:"Record all 15 tubes first.",
   hint:"Which tubes have an observed clearing time? How can you combine those times before finding the rate?",
-  q:"In the Data tab, work out each mean time and rate = 1 ÷ mean time, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
+  q:"In the Data tab, work out each mean time and rate = ⟦1|mean time⟧, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
   why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate."},
  {id:"c11",type:"mcq",title:"Tubes that did not clear",skill:"Handle a result with no end point",panel:"data",hint:"What was actually observed, and what should be checked before using a reading in a mean?",v:[
   {q:"A tube at 60 °C did not clear within 10 minutes. What should you do?",opts:[K("Record “did not clear within 600 s”, and leave it out of the mean"),O("Record 600 s and include it in the mean","It did not clear at 600 s, so 600 s is not its time; including it makes the mean wrong."),O("Delete it without recording it","Record it: the end point is later than the observation period; several factors could explain that outcome."),O("Record 0 s","0 s would mean it cleared at once.")],why:"Record what happened and say how the mean was worked out. It still contains information: the endpoint was not observed by 600 s. A mean of only cleared tubes does not represent all three, and denaturation is one possible explanation."},

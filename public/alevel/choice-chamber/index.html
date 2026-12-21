@@ -925,7 +925,7 @@ const SECTIONS=[
   because:"In this model, woodlice are not directed towards damp air. They move faster in dry air and slow down or stop more in damp air, so over time more tend to accumulate on the damp side. Individual runs vary."},
  {id:"c6",type:"num",title:"Follow one woodlouse",skill:"Calculate mean speed from a track",panel:"track",
   hint:"Which distances and time periods belong to the damp half, and how can they give a mean speed?",
-  worked:`<p>Dry half: 3 periods of 10 s. Distance = 41 + 38 + 41 = 120 mm. Time = 30 s.</p><p>Mean speed = distance ÷ time = 120 ÷ 30 = <b>4.0 mm s⁻¹</b></p>`,
+  worked:`<p>Dry half: 3 periods of 10 s. Distance = 41 + 38 + 41 = 120 mm. Time = 30 s.</p><p>Mean speed = ⟦distance|time⟧ = ⟦120|30⟧ = <b>4.0 mm s⁻¹</b></p>`,
   q:`The Track tab shows one woodlouse. Use the distances under the track to calculate its mean speed in the damp half.`,unit:"mm s⁻¹",tol:.05,
   ans:()=>TRD()/TRT(),
   errs:()=>[[TRD(),`That is the total distance in the damp half. Divide it by the time: ${TRK.damp.length} periods × 10 s = ${TRT()} s.`],[TRD()/TRK.damp.length,"That is the mean distance per 10 s period. Divide the total distance by the time in seconds instead."],[TRD()/10,"Divide by the total time in the damp half, not by 10."],[TRD()/(TRT()+30),"Use only the time spent in the damp half."]],

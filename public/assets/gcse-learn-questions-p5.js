@@ -307,8 +307,8 @@ export const gcseLearnQuestionsP5 = {
     ["A bigger mass with the same force", "That gives a smaller acceleration."],
     ["A longer time", "That does not change the force."]],
    ["What is the equation for Newton's second law?", "F = m × a", "Resultant force is mass multiplied by acceleration.",
-    ["F = m ÷ a", "You multiply the mass by the acceleration."],
-    ["F = a ÷ m", "You multiply the mass by the acceleration."],
+    ["F = ⟦m|a⟧", "You multiply the mass by the acceleration."],
+    ["F = ⟦a|m⟧", "You multiply the mass by the acceleration."],
     ["F = m + a", "You multiply the mass by the acceleration."]],
    ["A 1000 kg car has a resultant force of 3000 N. What is its acceleration?", "3 m/s²", "a = ⟦F|m⟧ = ⟦3000|1000⟧ = 3 m/s².",
     ["0.33 m/s²", "You divided the mass by the force."],
@@ -319,15 +319,15 @@ export const gcseLearnQuestionsP5 = {
     ["Mass = ⟦acceleration|force⟧", "This is upside down."],
     ["Mass = force − acceleration", "You divide the force by the acceleration."]]
   ],
-  apply: ["A force of 12 N gives a trolley an acceleration of 4 m/s². What is its mass?", "3 kg", "m = F ÷ a = ⟦12|4⟧ = 3 kg.",
+  apply: ["A force of 12 N gives a trolley an acceleration of 4 m/s². What is its mass?", "3 kg", "m = ⟦F|a⟧ = ⟦12|4⟧ = 3 kg.",
    ["48 kg", "You multiplied the numbers."],
    ["0.33 kg", "You divided the acceleration by the force."],
    ["8 kg", "You subtracted the numbers."]]
  },
  "p5-accelrp": {
   prior: ["Which equation links force, mass and acceleration?", "F = m × a", "Resultant force is mass multiplied by acceleration.",
-   ["F = m ÷ a", "You multiply the mass by the acceleration."],
-   ["F = a ÷ m", "You multiply the mass by the acceleration."],
+   ["F = ⟦m|a⟧", "You multiply the mass by the acceleration."],
+   ["F = ⟦a|m⟧", "You multiply the mass by the acceleration."],
    ["F = m + a", "You multiply the mass by the acceleration."]],
   parts: [
    ["What provides the force in the trolley experiment?", "The hanging weight", "The weight on the string pulls the trolley.",

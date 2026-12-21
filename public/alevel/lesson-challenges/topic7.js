@@ -270,7 +270,7 @@
 
   /* Mark–release–recapture */
   C.add('a7', 'mrrc', {
-    teaching: '<p>Mark–release–recapture estimates the population of a motile species. Catch, mark and release a sample; allow time to mix; catch a second sample. Population estimate = number marked and released × total caught in second sample ÷ number marked in second sample. Assumptions: marked animals mix fully; marks stay visible and do not affect survival or capture; marked and unmarked animals are equally likely to be caught; and births, deaths and migration are negligible.</p>',
+    teaching: '<p>Mark–release–recapture estimates the population of a motile species. Catch, mark and release a sample; allow time to mix; catch a second sample. Population estimate = ⟦number marked and released × total caught in second sample|number marked in second sample⟧. Assumptions: marked animals mix fully; marks stay visible and do not affect survival or capture; marked and unmarked animals are equally likely to be caught; and births, deaths and migration are negligible.</p>',
     tasks: [
       {id: 'mr-use', title: 'Which method?', intro: '<p>An ecologist wants to estimate the number of woodlice in a garden.</p>', prompt: 'Why is mark–release–recapture used rather than quadrats?', kind: 'choice',
         choices: [['motile', 'Woodlice move around, so they cannot be counted reliably in fixed quadrats'], ['plant', 'Woodlice are plants'], ['small', 'Woodlice are too small for quadrats'], ['many', 'Quadrats only work for animals that move']], answer: 'motile',

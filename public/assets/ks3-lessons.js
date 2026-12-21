@@ -1055,7 +1055,7 @@ export const extraChecks = {
   "journey-speed": [
     "A runner covers 120 m in 20 s. What is their average speed?",
     "6 m/s",
-    "Distance ÷ time = ⟦120|20⟧.",
+    "Speed = ⟦distance|time⟧ = ⟦120|20⟧.",
     [
       [
         "0.17 m/s",

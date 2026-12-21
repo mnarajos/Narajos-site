@@ -57,7 +57,7 @@
       {id: 'gl-net', title: 'Net ATP', intro: '<p>A muscle cell breaks down 50 glucose molecules by glycolysis.</p>', prompt: 'What is the net gain of ATP?', kind: 'number', answer: 100, tolerance: 0, unitLabel: 'ATP',
         hints: ['Net gain is 2 per glucose.'], correct: '50 × 2 = 100 ATP.', retry: '4 made − 2 used = 2 per glucose.', model: '100 ATP.'},
       {id: 'gl-carbon', title: 'Counting carbons', intro: '<p>Glucose has 6 carbon atoms.</p>', prompt: 'How many pyruvate molecules, each with 3 carbon atoms, are made from one glucose?', kind: 'number', answer: 2, tolerance: 0, unitLabel: 'pyruvate',
-        hints: ['Glucose phosphate is split into two triose phosphates.'], correct: 'Each glucose (6C) gives 2 triose phosphate (3C) and so 2 pyruvate (3C).', retry: '6 carbons ÷ 3.', model: '2.'},
+        hints: ['Glucose phosphate is split into two triose phosphates.'], correct: 'Each glucose (6C) gives 2 triose phosphate (3C) and so 2 pyruvate (3C).', retry: '⟦6 carbons|3⟧.', model: '2.'},
       {id: 'gl-why', title: 'Why use ATP?', intro: '<p>Glycolysis uses 2 ATP at the start, even though the cell needs ATP.</p>', prompt: 'Explain why using ATP at the start is worthwhile. (2 marks)', kind: 'written',
         hints: ['What does phosphorylation do to glucose?'],
         criteria: marks(['Phosphorylation makes glucose more reactive / allows it to be split into triose phosphate.', 'Overall, 4 ATP are made, so there is a net gain of 2 ATP.']),

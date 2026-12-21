@@ -104,7 +104,7 @@
       </details>
       <details>
         <summary>See a worked Rf example</summary>
-        <p>The solvent front is the furthest point the solvent reached. Measure from the same baseline to the front and to the centre of the pigment spot. If a spot moved 24 mm and the solvent moved 40 mm, Rf = 24 ÷ 40 = 0.60. The distances use the same units, which cancel.</p>
+        <p>The solvent front is the furthest point the solvent reached. Measure from the same baseline to the front and to the centre of the pigment spot. If a spot moved 24 mm and the solvent moved 40 mm, Rf = ⟦24|40⟧ = 0.60. The distances use the same units, which cancel.</p>
       </details>`;
     const evidence = document.createElement("section");
     evidence.className = "rp-card";

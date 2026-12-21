@@ -58,7 +58,7 @@ function generate(id,level,seed){
   q.hintCue="Put the image and actual length in the same unit before using magnification = ⟦image|actual⟧.";
  }else if(id==="division"){
   a=pick([100,200,400,500]);b=int(2,16)*5;n=a*b/100;
-  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100% = "+"⟦"+n+"|"+a+"⟧"+" × 100% = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
+  q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","⟦cells in mitosis|total cells⟧ × 100% = "+"⟦"+n+"|"+a+"⟧"+" × 100% = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
   q.hintCue=level<3?"A percentage compares the number dividing with the total, multiplied by 100.":"Convert the percentage to a fraction of the total; if asked for cells not dividing, subtract from the total.";
  }else if(id==="ventilation"||id==="cardiac"){
   var vent=id==="ventilation";a=vent?int(10,25):pick([60,70,80,90,100,120]);b=vent?int(4,10)*100:pick([50,60,70,80,90]);out=a*b;
