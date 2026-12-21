@@ -100,4 +100,6 @@ body.course-alevel .kr-tiles span{color:inherit}
 .kr-hintline{margin:0;font-size:1.05rem}
 .kr-pattern{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;font-weight:700;white-space:pre-wrap}
 .kr-linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--skin-accent,var(--acc));font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
-.kr-claim{width:100%;margin:6px 0}
+.kr-actions{display:grid;gap:10px;margin-top:12px}
+.kr-actions .btn{width:100%;box-sizing:border-box;margin:0}
+.kr-claim{font-weight:500}

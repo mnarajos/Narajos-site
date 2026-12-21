@@ -113,8 +113,8 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
-     '<button type="button" class="btn kr-claim" id="kr-claim" hidden>My answer was right too</button>'+
-     '<div class="kr-grade"><button type="button" class="btn primary" id="kr-next">Next</button></div></div></section>':
+     '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
+     '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
      '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
      '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
      '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
