@@ -68,6 +68,70 @@ These checks are not a replacement for browser testing.
 
 `node scripts/check-dark-mode.mjs` runs browser contrast checks with a dark device preference across the site's pages, representative learning routes and interactive states. It also checks phone and desktop views and explicit theme overrides. It requires the same Playwright and axe-core dependencies as the other browser checks.
 
+### CI scope and browser environment
+
+The 21 December 2026 CI commission keeps the existing browser tests for code
+changes. Prose/docs-only PRs retain the separate **Browser checks gate** fast path.
+For PRs that trigger the browser workflow, a cheap scope check can also approve
+**new, unreferenced bank assets** plus documentation. This is limited to newly
+added numbered WebP photos and inert SVGs in the two bank directories. Modifying,
+deleting or renaming an asset, changing runtime data/code/tests/workflows, finding
+a runtime bank-directory reference, or failing to establish non-use keeps the full browser suite.
+Main-branch and manual runs still use full coverage. Editorial/scientific review
+of a bank asset remains necessary; passing CI does not place or approve it for a
+lesson.
+
+The scope decision and the final Chromium result check fail closed. A failed or
+missing scope result, missing suite, unexpected skip, cancellation or test failure
+cannot be treated as an approved skip. The existing **Browser checks gate** still
+reads the overall browser workflow result; its workflow and main-protection
+settings are maintained separately and are not replaced by this selection logic.
+
+Browser jobs use the official Playwright 1.56.1 Ubuntu Noble image pinned by digest,
+Node 22, Playwright 1.56.1 and axe-core 4.10.3. The image contains full Chromium
+(including the binary used by real browser zoom), headless Chromium, Firefox,
+WebKit and their system dependencies. Jobs check readiness before long tests.
+The image is large and needs pulling on a fresh runner; it trades repeated APT
+installs and variable system packages for a reproducible environment. Keep the
+image digest, JavaScript package version and readiness check aligned when upgrading.
+`--ipc=host` supplies enough shared memory for Chromium on the isolated CI runner.
+The CI container uses UID/GID 1001 to match the runner-owned checkout and home
+folder; running Firefox as root against a runner-owned home fails its startup check.
+
+Local policy checks need Node 22 and Python 3 (for the SVG fast-path eligibility
+check):
+
+```sh
+node scripts/check-browser-change-scope.mjs
+```
+
+For a full, isolated local browser run with the same installed binaries, Docker
+can copy the checkout into a disposable container; it leaves host dependencies
+and generated files alone:
+
+```sh
+docker run --rm --ipc=host --mount "type=bind,src=$PWD,dst=/source,readonly" \
+  mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2 \
+  bash -lc 'mkdir /work; tar -C /source --exclude=.git --exclude=node_modules -cf - . | tar -C /work -xf -
+    cd /work
+    npm install --no-save playwright@1.56.1 axe-core@4.10.3
+    node scripts/check-browser-environment.mjs chromium
+    node scripts/check-browser.mjs'
+```
+
+Use an isolated worktree per chat. Refresh an older PR when shared code or CI fixes
+it depends on have changed, when it conflicts, and once after this CI rollout to
+pick up the new workflow. Age alone is not a reason for repeated rebases. Prefer
+merging current main into the owned branch; do not rewrite or force-push another
+chat's commits. Recheck the final head and overlap with current main before merging.
+
+A failing test should have its log inspected before a retry. Stale navigation
+selectors should follow the maintained accessible control. A virtual-clock timeout
+is not evidence that student timing should change. Retire a test only when its
+behaviour is obsolete or another reliable test demonstrably covers the same risk;
+keep the real zoom/keyboard and dedicated Hint timing checks. This first CI change
+removes no browser tests and introduces no automatic retry-to-green policy.
+
 ### Manual release checks
 
 1. On mobile and desktop, navigate between the homepage, the revision applications, Retrieval questions and the simulation catalogue.
