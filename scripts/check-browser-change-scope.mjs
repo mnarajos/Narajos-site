@@ -36,6 +36,7 @@ try{
   put('public/index.html','<script>const dirs=["own-photos","bank"]; dirs.join("/");</script>');scope([{status:'A',path:image}],'full');
   put('public/index.html','<ul class="bank" aria-label="Word bank"></ul>');scope([{status:'A',path:image}],'unused-bank');
   put('public/index.html','<h1>Unrelated page</h1>');
+  put('public/data.csv','picture,own-999.webp');scope([{status:'A',path:image}],'full');rmSync(join(root,'public/data.csv'));
   for(const svg of ['not XML','<svg><script>alert(1)</script></svg>','<svg onload="run()"/>','<svg><set attributeName="onload" to="run()"/></svg>','<svg><image href="https://example.org/x.png"/></svg>']){
     put(diagram,svg);scope([{status:'A',path:diagram}],'full');
   }
@@ -90,6 +91,7 @@ try{
     const name=jobs[i][1],block=workflow.slice(jobs[i].index,jobs[i+1]?.index);
     if(['scope','chromium-smoke'].includes(name))continue;
     assert.match(block,/needs: scope/);assert.match(block,/needs.scope.outputs.browser_required == 'true'/);
+    assert.match(block,/options: --ipc=host --user 1001:1001/);
     assert.match(block,/image: mcr\.microsoft\.com\/playwright:v1\.56\.1-noble@sha256:/);
     assert.match(block,/uses: \.\/scripts\/actions\/browser-test-environment/);
     assert(!block.includes('playwright install --with-deps'));

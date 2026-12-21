@@ -48,7 +48,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
@@ -63,7 +63,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
     timeout-minutes: 30
@@ -89,7 +89,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
@@ -207,7 +207,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
@@ -270,7 +270,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
@@ -344,7 +344,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
@@ -499,7 +499,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     timeout-minutes: 12
     steps:
@@ -535,7 +535,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     timeout-minutes: 15
     steps:
@@ -592,7 +592,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
     timeout-minutes: 20
@@ -652,7 +652,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # Browser binaries and OS dependencies are preinstalled in the pinned image.
     timeout-minutes: 30
@@ -684,7 +684,7 @@ jobs:
     if: needs.scope.outputs.browser_required == 'true'
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     # Allow for the full accessibility audit.
     timeout-minutes: 25
@@ -710,7 +710,7 @@ jobs:
     needs: scope
     runs-on: ubuntu-24.04
     container:
-      options: --ipc=host
+      options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
     timeout-minutes: 12
     steps:

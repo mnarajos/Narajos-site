@@ -65,7 +65,7 @@ export function classifyChanges(changes,root=process.cwd()) {
     }
     const names=assets.map(c=>basename(c.path));
     for(const file of files(resolve(root,'public'))){
-      if(added.has(file)||!['.html','.js','.mjs','.css','.json','.svg'].includes(extname(file)))continue;
+      if(added.has(file)||!['.html','.htm','.js','.mjs','.cjs','.css','.json','.svg','.csv','.txt','.xml','.webmanifest','.ts','.tsx','.jsx'].includes(extname(file)))continue;
       const source=readFileSync(file,'utf8');
       if(names.some(name=>source.includes(name)||source.includes(encodeURIComponent(name))))return full('A new bank asset is referenced by the site.');
       // First-pass policy: do not optimise a bank directory used by runtime code at all.

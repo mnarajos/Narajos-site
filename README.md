@@ -95,6 +95,8 @@ The image is large and needs pulling on a fresh runner; it trades repeated APT
 installs and variable system packages for a reproducible environment. Keep the
 image digest, JavaScript package version and readiness check aligned when upgrading.
 `--ipc=host` supplies enough shared memory for Chromium on the isolated CI runner.
+The CI container uses UID/GID 1001 to match the runner-owned checkout and home
+folder; running Firefox as root against a runner-owned home fails its startup check.
 
 Local policy checks need Node 22 and Python 3 (for the SVG fast-path eligibility
 check):
