@@ -62,8 +62,7 @@ Figures checked on 10 December 2026:
 ## Site footer
 
 Owner request, 21 December 2026. Every public page uses the shared footer layout in
-`public/assets/site-footer.css`, with the copyright followed by About, Feedback &
-Suggestions, Privacy, and Terms of Use. Keep these as underlined text links with
+`public/assets/site-footer.css`, with the copyright followed by About, Feedback, Privacy, and Terms of Use. Keep these as underlined text links with
 44px touch targets, wrapping at narrow widths. Put page-specific settings and
 progress information above the shared row. Include the links in the HTML so they
 work without JavaScript. Generated pages use the same markup in their source.
