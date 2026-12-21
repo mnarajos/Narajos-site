@@ -1,5 +1,6 @@
 /* Contrast regression checks for device dark mode and interactive learning states. */
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 import { readdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import axe from "axe-core";
@@ -77,7 +78,7 @@ try {
     await open("/gcse/#flashcards");
     await page.getByLabel("Type my answers (optional)").check();
     await page.locator('a[href="#cards-b1"]').click();
-    await page.locator("#kr-input").fill(await page.locator(".kr-answer").textContent());
+    await page.locator("#kr-input").fill(await gcseCardTestAnswer(page));
     await page.locator("#kr-reveal").click();
     assert(await page.locator('[data-learning-feedback="correct"]').isVisible());
     await contrast(`GCSE revealed flashcard at ${width}px`);

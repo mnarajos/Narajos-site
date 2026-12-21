@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 
 export async function checkAssessmentJourneys(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
@@ -311,7 +312,7 @@ export async function checkAssessmentJourneys(browser,base) {
       // Fraction formatting removes the division glyph from DOM textContent.
       // Type the accepted source answer, rather than copying the rendered fraction's two spans.
       const typedAnswer=course==="gcse"
-        ? await page.evaluate(id=>{const [topic,n]=id.split("-");return window.KeystoneGcseDecks[topic][Number(n)-1][1];},matchedId)
+        ? await gcseCardTestAnswer(page,matchedId)
         : await page.locator(".kr-answer").textContent();
       await resumedDraft.fill(typedAnswer);
       await resumedDraft.press("Enter");
