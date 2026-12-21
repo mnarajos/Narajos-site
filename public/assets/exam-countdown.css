@@ -30,7 +30,17 @@ exam-countdown[hidden],
   gap: .2rem;
 }
 
-.exam-countdown-name { font-size: .9rem; font-weight: 700; }
+exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-countdown-item {
+  flex: 0 1 min(7.5rem, calc((100% - 1.1rem) / 3));
+  min-width: 0;
+}
+
+.exam-countdown-name {
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
 .exam-countdown-trigger { position: relative; }
 
 exam-countdown .exam-countdown-clock {

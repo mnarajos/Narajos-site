@@ -123,7 +123,9 @@
         : humanSeries.find(series => series.some(([, , date]) => date >= today)) ?? [];
       let next = exams.filter(([id, , date]) => date >= today
         && (!paper || paper === id) && (!subject || id.startsWith(subject)));
-      if (!paper && course === "gcse") next = next.slice(0, 1);
+      if (!paper && course === "gcse") {
+        next = ["b", "c", "p"].map(code => next.find(([id]) => id.startsWith(code))).filter(Boolean);
+      }
 
       this.innerHTML = next.map(exam => paperMarkup(exam, today, !paper)).join("");
       this.hidden = next.length === 0;
