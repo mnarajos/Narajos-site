@@ -100,7 +100,6 @@ a.topic:hover{border-color:var(--acc)}
 .key ul{padding-left:1.2rem;margin:.3rem 0}
 .key li{margin:.45rem 0}
 .gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
-#ovl{position:fixed;inset:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;display:none}#ovl.on{display:block}@media (prefers-color-scheme:dark){#ovl{mix-blend-mode:normal}}.ovsw{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.ovsw label{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .6rem .25rem .3rem;cursor:pointer;font-size:.92em}.ovsw input{position:absolute;opacity:0;width:1px;height:1px}.ovsw .sw{width:1.2rem;height:1.2rem;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}.ovsw input:checked+.sw{outline:3px solid var(--acc);outline-offset:1px}.ovsw input:focus-visible+.sw{outline:3px solid var(--acc);outline-offset:3px}
 .mnem{border-left:4px solid #8e6bbf;background:rgba(142,107,191,.09);border-radius:8px;padding:.45rem .7rem;margin:.6rem 0}.mnemh{font-size:1rem;margin:.8rem 0 .2rem}
 .passage{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.6rem 1rem;margin:.6rem 0 1rem}.passage summary{font-weight:700;cursor:pointer}.passage ol{margin:.6rem 0 .2rem;padding:.3rem .4rem 0 2.4em;line-height:1.5;max-height:42vh;overflow-y:auto;border-top:1px solid var(--line)}.passage .psh{color:var(--muted);font-size:.85em;margin:.2rem 0 0}.passage li{padding-left:.2em;margin:0 0 .7em}.passage li::marker{color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}.passage .psrc{color:var(--muted);font-size:.85em;margin:.3rem 0 0}
 .worked{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}.worked h2{margin-top:0;font-size:1.05rem}.wx summary{font-weight:700;cursor:pointer;min-height:32px}.wx{margin:.6rem 0 1rem}.worked h3{font-size:.95rem;margin:.8rem 0 .2rem}
@@ -287,7 +286,6 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}
 .settings label{display:flex;gap:.6rem;align-items:center;margin:.5rem 0;color:var(--ink);min-height:36px}
 .settings input{width:1.25rem;height:1.25rem;accent-color:var(--acc)}
 .settings input[type=checkbox]{flex:none}.settings label{align-items:flex-start}.settings label input[type=checkbox]{margin-top:.15rem}
-.settings fieldset.ovset{border:0;padding:0;margin:.8rem 0 0}.settings fieldset.ovset legend{padding:0;margin-bottom:.5rem;color:var(--ink)}
 .settings .btn{font-size:.95rem}
 .confirm{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem;color:var(--ink)}
 .small{font-size:.86rem;color:var(--muted)}
@@ -646,6 +644,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 <script defer src="/assets/course-data-reset.js"></script>
 </head>
 <body class="course-alevel" data-skin-dark>
@@ -662,11 +662,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <main id="main" class="wrap" tabindex="-1"></main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><details class="settings" id="setbox">
     <summary>Settings</summary>
-    <label><input type="checkbox" id="opt-quick"> Quick tapping: a right first tap is marked straight away (if it is not marked, you can change your answer freely, then press Check)</label>
-    <fieldset class="ovset"><legend>Coloured overlay (can make reading more comfortable, for example for pupils with dyslexia or visual stress)</legend>
-      <div class="ovsw" id="ovsw"></div>
-      <label>Strength <select id="ovstr"><option value="1">Light</option><option value="2">Medium</option><option value="3">Strong</option></select></label>
-    </fieldset>
+    <div data-overlay-settings></div>
     <div>
       <button type="button" class="btn" id="reset">Clear browser data for this course</button>
       <div class="confirm" id="reset-confirm" hidden>
@@ -678,7 +674,6 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
     <p class="small">Progress is saved in this browser only. There is no login and nothing is sent anywhere.</p>
   </details></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <div id="hold" hidden></div>
-<div id="ovl" aria-hidden="true"></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 
 <script src="/assets/science-answer.js"></script>
@@ -5598,7 +5593,7 @@ Object.keys(DATA).forEach(function(t){
 /* ---------- State ---------- */
 var KEY="keystone-aqa-alevel-biology-v1";
 var S={tier:"FH",tierSet:false,guided:false,best:{},slop:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","guided","best","slop","intro","tf","quick","fcTimed","ov","ovs","fcSel","fcMode"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","guided","best","slop","intro","tf","fcTimed","fcSel","fcMode"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
 S.guided=false;
 S.tier="FH";
 if(!S.best||typeof S.best!=="object")S.best={};
@@ -8094,7 +8089,7 @@ function showQ(){
  if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="pairs")wirePairs(q);
  $("#hint").onclick=function(){if(L.phase==="retry")retryQ();showHint();};hintWait();
  $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else if(L.phase==="retry")retryQ();else next();};
- if(S.quick!==false)wireQuick(q);
+ wireQuick(q);
  var idb=$("#idk");if(idb)idb.onclick=function(){if(L.phase==="q"||L.phase==="retry"){L.phase="q";L.cur.idk=true;check();}};
 }
 /* Quick answer: a tap (not a keyboard press) on a single-choice answer checks it at once. */
@@ -9292,17 +9287,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 /* ---------- Controls ---------- */
 (function(){var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e)hold.appendChild(e);});})();
-
-/* Coloured overlay: a tinted layer over the whole page, like a coloured reading overlay. Taps pass through it. */
-var OV=[["off","Off",""],["cream","Cream","#fff1c1"],["yellow","Yellow","#ffe94a"],["peach","Peach","#ffc898"],["pink","Pink","#ffb3c7"],["lilac","Lilac","#d6bff0"],["blue","Blue","#a6d2ff"],["aqua","Aqua","#93ecea"],["green","Green","#b5efa8"],["grey","Grey","#c9c9c9"]];
-function applyOverlay(){var o=OV.filter(function(x){return x[0]===S.ov;})[0],el=$("#ovl");if(!o||o[0]==="off"){el.className="";return;}
- var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches,a=[.22,.36,.5][(S.ovs||2)-1]*(dark?.45:1);
- var h=o[2],r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);el.style.background="rgba("+r+","+g+","+b+","+a+")";el.className="on";}
-$("#ovsw").innerHTML=OV.map(function(o){return '<label><input type="radio" name="ov" value="'+o[0]+'"'+((S.ov||"off")===o[0]?" checked":"")+'><span class="sw" style="background:'+(o[2]||"linear-gradient(135deg,#fff 45%,#c33 47%,#c33 53%,#fff 55%)")+'"></span>'+o[1]+'</label>';}).join("");
-$$("#ovsw input").forEach(function(r){r.onchange=function(){S.ov=r.value;save();applyOverlay();say(r.value==="off"?"Overlay off.":"Overlay: "+r.parentNode.textContent+".");};});
-var ovs=$("#ovstr");ovs.value=String(S.ovs||2);ovs.onchange=function(){S.ovs=+ovs.value;save();applyOverlay();};
-applyOverlay();
-var oqk=$("#opt-quick");oqk.checked=S.quick!==false;oqk.onchange=function(){S.quick=oqk.checked;save();};
 
 $("#reset").onclick=function(){$("#reset-confirm").hidden=false;$("#reset-yes").focus();};
 $("#reset-no").onclick=function(){$("#reset-confirm").hidden=true;$("#reset").focus();};
