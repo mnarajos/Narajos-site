@@ -53,6 +53,9 @@ exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-count
   text-align: center;
   text-wrap: balance;
 }
+
+exam-countdown[data-course="gcse"] .exam-countdown-name { line-height: 1.15; }
+
 .exam-countdown-trigger { position: relative; }
 
 exam-countdown .exam-countdown-clock {
