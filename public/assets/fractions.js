@@ -277,7 +277,7 @@
       emit(after, out);
       changed = true;
     }
-    return changed ? out : frag;
+    return out;
   }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
