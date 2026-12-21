@@ -331,6 +331,7 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 .model-answer .working-title .frac{margin-left:0}
 .frac-eq{display:block;margin:.45em 0;max-width:100%}
 .frac-nb{white-space:nowrap}
+.frac-eq .frac>span{align-self:stretch;padding-left:.9em;padding-right:.9em}
 .frac-nb.frac-wide{white-space:normal}
 .model-answer .working-title{margin:.6rem 0 .1rem;font-weight:700}
 .model-answer .working{margin:0 0 .5rem;padding-inline-start:.9rem;border-inline-start:2px solid #b79ad8;line-height:2.1;font-variant-numeric:tabular-nums}

@@ -193,8 +193,23 @@
       text = text.slice(m.index + m[0].length);
     }
     if (text) frag.appendChild(document.createTextNode(text));
-    frag = equations(frag);
+    frag = equations(frag); pullPrev(frag, node);
     node.parentNode.replaceChild(frag, node);
+  }
+  /* A glossary term or other inline element just before "=" belongs to the equation, so it moves into the block. */
+  function pullPrev(frag, node) {
+    var box = null, i, kid;
+    for (i = 0; i < frag.childNodes.length; i++) {
+      kid = frag.childNodes[i];
+      if (kid.nodeType === 1 && kid.classList.contains("frac-eq")) { box = kid; break; }
+      if (!(kid.nodeType === 3 && !kid.nodeValue.trim())) return;
+    }
+    var prev = node.previousSibling;
+    if (!box || !prev || prev.nodeType !== 1 || prev.classList.contains("frac") || prev.classList.contains("frac-eq") || (prev.textContent || "").length > 30) return;
+    var nb = box.firstChild;
+    if (!nb || nb.nodeType !== 1 || !/^\s*=/.test(nb.textContent)) return;
+    while (frag.firstChild !== box) frag.removeChild(frag.firstChild);
+    box.insertBefore(document.createTextNode(" "), box.firstChild); box.insertBefore(prev, box.firstChild);
   }
   var NOAUTO = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|TITLE|NOSCRIPT)$/;
   function autoSkip(n) {
@@ -212,7 +227,7 @@
       if (typeof p === 'string') f.appendChild(document.createTextNode(p));
       else f.appendChild(fraction(p.n, p.d));
     });
-    f = equations(f);
+    f = equations(f); pullPrev(f, tn);
     if (/flex|grid/.test(getComputedStyle(tn.parentNode).display)) { /* stay one flex/grid item */
       var run = document.createElement('span'); run.appendChild(f); f = run;
     }
@@ -221,21 +236,22 @@
 
   /* An equation that contains a fraction is kept in one piece: the spaces around "=" cannot break, and an equation longer
      than a few characters sits on its own line instead of running on inside a paragraph. */
-  var HOLE = "\uE000", SHORT_EQ = 14;
+  var HOLE = "\uE000", NODE = "\uE001", SHORT_EQ = 14, PH = /[\uE000\uE001]/;
   function equations(frag) {
     var kids = Array.prototype.slice.call(frag.childNodes), flat = "", holes = [];
     kids.forEach(function (k) {
-      if (k.nodeType === 3) flat += k.nodeValue; else { flat += HOLE; holes.push(k); }
+      if (k.nodeType === 3) flat += k.nodeValue;
+      else { flat += (k.nodeType === 1 && k.classList.contains("frac")) ? HOLE : NODE; holes.push(k); }
     });
-    if (!holes.length || flat.indexOf("=") < 0) return frag;
+    if (flat.indexOf(HOLE) < 0 || flat.indexOf("=") < 0) return frag;
     var cuts = [0], re = /(?<=[.;:])\s+|,\s+/g, m;
     while ((m = re.exec(flat))) cuts.push(m.index + m[0].length);
     cuts.push(flat.length);
     var out = document.createDocumentFragment(), hi = 0, changed = false;
     function emit(str, into) { /* text with holes -> nodes */
-      str.split(HOLE).forEach(function (piece, i, a) {
-        if (piece) into.appendChild(document.createTextNode(piece));
-        if (i < a.length - 1) into.appendChild(holes[hi++]);
+      str.split(/([\uE000\uE001])/).forEach(function (piece) {
+        if (!piece) return;
+        if (PH.test(piece)) into.appendChild(holes[hi++]); else into.appendChild(document.createTextNode(piece));
       });
     }
     for (var c = 0; c < cuts.length - 1; c++) {
@@ -265,14 +281,18 @@
       var trail = core.match(/[.,;:!?]+$/); if (trail && core.indexOf(HOLE) < core.length - trail[0].length - 1) { core = core.slice(0, -trail[0].length); after = trail[0] + after; }
       var nh = core.split(HOLE).length - 1;
       if (!nh) { emit(seg, out); continue; }
-      var visible = core.replace(new RegExp(HOLE, "g"), "").length, holeLen = 0, hhs = holes.slice(hi + before.split(HOLE).length - 1, hi + before.split(HOLE).length - 1 + nh);
+      var nodeLen = 0, ni = hi + (before.match(/[\uE000\uE001]/g) || []).length; (core.match(/[\uE000\uE001]/g) || []).forEach(function (ch, q) { if (ch === NODE) nodeLen += (holes[ni + q].textContent || "").length - 1; });
+      var visible = core.replace(new RegExp(HOLE, "g"), "").length + nodeLen, holeLen = 0, pre = (before.match(/[\uE000\uE001]/g) || []).length, hhs = holes.slice(hi + pre).filter(function (h) { return h.classList && h.classList.contains("frac"); }).slice(0, nh);
       hhs.forEach(function (h) { var a2 = h.querySelectorAll("[aria-hidden]"); holeLen += Math.max(a2[0] ? a2[0].textContent.length : 0, a2[1] ? a2[1].textContent.length : 0); });
       emit(before, out);
       var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0;
       function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
-      if (visible + holeLen > SHORT_EQ) {
+      var wholeClause = !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
+      if (wholeClause || visible + holeLen > SHORT_EQ) {
         var box = document.createElement("span"); box.className = "frac-eq";
-        emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt))); out.appendChild(box);
+        emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt)));
+        var pm = after.match(/^[.,;:!?]+/); if (pm) { box.appendChild(document.createTextNode(pm[0])); after = after.slice(pm[0].length).replace(/^\s+/, ""); }
+        out.appendChild(box);
       } else out.appendChild(nbSpan(core));
       emit(after, out);
       changed = true;
@@ -312,6 +332,7 @@
     '.frac>span:last-child{padding-top:.05em}',
     '.frac-eq{display:block;margin:.45em 0;max-width:100%}',
     '.frac-nb{white-space:nowrap}',
+    '.frac-eq .frac>span{align-self:stretch;padding-left:.9em;padding-right:.9em}',
     '.frac-nb.frac-wide{white-space:normal}'
   ].join('\n');
   function ensureStyle() {
