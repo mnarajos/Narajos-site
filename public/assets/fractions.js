@@ -269,7 +269,7 @@
       hhs.forEach(function (h) { var a2 = h.querySelectorAll("[aria-hidden]"); holeLen += Math.max(a2[0] ? a2[0].textContent.length : 0, a2[1] ? a2[1].textContent.length : 0); });
       emit(before, out);
       var eqi = core.indexOf("="), lastWord = core.slice(0, eqi).match(/\S+\s*$/), cutAt = lastWord ? lastWord.index : 0;
-      function nbSpan(txt) { var nb = document.createElement("span"); nb.className = visible + holeLen > 34 ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
+      function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
       if (visible + holeLen > SHORT_EQ) {
         var box = document.createElement("span"); box.className = "frac-eq";
         emit(core.slice(0, cutAt), box); box.appendChild(nbSpan(core.slice(cutAt))); out.appendChild(box);
