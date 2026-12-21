@@ -1,5 +1,5 @@
 /* Human Biology key-term cards: one clue, one word, typed and marked automatically.
-   Used by Timed, Reverse and Quick 2 minutes rounds. Sentence cards (content-f170.js, cards-f171.js) are unchanged.
+   Used by Untimed, Timed and Quick 2 minutes rounds. Sentence cards (content-f170.js, cards-f171.js) are unchanged.
    Shape: [unit, sectionId, sectionTitle, [[clue, term, [alternatives], difficulty 1-5], ...]]
    Starter set: written against the OCR Cambridge Advanced National in Human Biology specification (version 8); extend section by section. */
 window.KeystoneHumanKeyTermData = [

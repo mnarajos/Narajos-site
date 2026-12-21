@@ -8,6 +8,7 @@ import { checkQuestionInterpretation } from "./check-alevel-question-interpretat
 
 export async function checkExistingRoutes(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {
@@ -46,7 +47,7 @@ export async function checkExistingRoutes(browser, base) {
     await route("flashcards");
     await main.getByRole("heading", { name: "Flashcards", exact: true }).waitFor();
     await main.locator('a[href="#spaced"]').click();
-    await main.getByRole("heading", { name: "Spaced flashcard review" }).waitFor();
+    await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
     await main.locator('a[href="#spaced-new"]').click();
     const current = await main.locator(".kr-question").innerText();
     await page.reload();
