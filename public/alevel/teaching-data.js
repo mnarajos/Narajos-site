@@ -2205,7 +2205,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Aabb + 9 aaBb = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the non-recombinant classes (42 + 40). Recombinants are Aabb and aaBb.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the recombinant/non-recombinant pattern."]], "answer": 0, "why": "Far more non-recombinant than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
       {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. ⟦6|80⟧ × 100% = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
-      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100% = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = ⟦28|200⟧ × 100% = 14%."]},
+      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100% = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "So ⟦28|200⟧ × 100% = 14%."]},
       {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "⟦9 + 7|100⟧ × 100% = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
     ],
     tasks:[
@@ -3415,6 +3415,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null,
       null,
+      "dil/1",
+      "dil/2",
+      "ALevelColorimeterPreparation:glucal/1",
+      "ALevelMetabolismPracticals:glucal/1",
       "dil/0",
       null,
       null,
@@ -3426,6 +3430,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "New concentration",
       "Volume of stock",
       "A dilution series",
+      "Make the six standards",
+      "Carry out Benedict’s test",
+      "Measure with the colorimeter",
+      "Plot the calibration curve",
       "Read from the standards",
       "If the sample was diluted",
       "Put it together",
@@ -3437,6 +3445,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Concentration after dilution = ⟦stock concentration|dilution factor⟧. A dilution factor of 5 makes the solution five times weaker.",
       "To make a standard, work out the volume of stock: stock volume = ⟦final volume|dilution factor⟧. Then add water to reach the final volume. Water volume = final volume − stock volume.",
       "In a dilution series each solution is made from the one before. In a twofold series each solution is half the concentration of the one before it: 8, 4, 2, 1 and so on.",
+      "AQA’s method starts with a 10 mmol dm⁻³ glucose stock solution and makes six standards: 0, 2, 4, 6, 8 and 10 mmol dm⁻³. Each tube holds 2 cm³, so volume of stock = 2 cm³ × ⟦concentration needed|10⟧. Water makes up the rest.",
+      "Add 2 cm³ of Benedict’s reagent to every tube, heat them all in a water bath at 90 °C for four minutes, then let them cool. With ordinary (qualitative) Benedict’s, more glucose gives more precipitate: blue changes through green, yellow and orange to a brick-red precipitate. Quantitative Benedict’s, used for the calibration here, gives a white precipitate and leaves less blue colour.",
+      "Let the precipitate settle and move the clear liquid to a cuvette. Choose a red filter (680 nm for quantitative Benedict’s). Set the colorimeter to zero with the blank, here distilled water, then read every standard and the unknown sample in the same way.",
+      "Plot glucose concentration on the x-axis, because you chose it, and absorbance on the y-axis, because you measured it. Plot the six points and draw a line or smooth curve of best fit. Only read values within the range of the standards.",
       "In the glucose practical you treat each standard with Benedict's reagent and measure absorbance in a colorimeter. More glucose leaves a paler solution, so the absorbance falls as the concentration rises. Read the unknown's concentration from the standards.",
       "If you diluted the unknown sample before testing it, the concentration you read off is for the diluted sample. Multiply it by the dilution factor to get the concentration of the original sample.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
@@ -3524,6 +3536,105 @@ Object.assign(window.ALevelTeachingFamilies, {
           "4": "That is the third solution. Halve once more.",
           "1": "That is the fifth solution. The first solution is the 16."
         }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "What volume of stock solution is needed for 2 cm³ of the 6 mmol dm⁻³ standard? Give your answer in cm³.",
+        "answer": 1.2,
+        "why": "2 × ⟦6|10⟧ = 1.2 cm³ of stock, made up with 0.8 cm³ of water.",
+        "hints": [
+          "6 is what fraction of 10?"
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "0.8": "That is the volume of water. The question asks for the stock solution.",
+          "6": "That is the concentration. Find 6 tenths of 2 cm³."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why are all the tubes given the same volume of Benedict’s and the same heating?",
+        "options": [
+          [
+            "So that colour differences are caused by glucose concentration",
+            ""
+          ],
+          [
+            "So that every tube ends up with the same amount of precipitate",
+            "More glucose should still give more precipitate."
+          ],
+          [
+            "So that the glucose stays unreacted until it is measured",
+            "Heating is what makes glucose react."
+          ],
+          [
+            "So that the precipitate settles equally fast in every tube",
+            "Settling speed is not what is being compared."
+          ]
+        ],
+        "answer": 0,
+        "why": "Only the glucose concentration should differ between tubes.",
+        "hints": [
+          "Which one variable is meant to change?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why is the colorimeter set to zero with a blank before the readings?",
+        "options": [
+          [
+            "So that the readings start from the same reference",
+            ""
+          ],
+          [
+            "So that the glucose in each sample reacts completely",
+            "Zeroing changes the instrument, not the reaction."
+          ],
+          [
+            "So that every standard gives an identical absorbance",
+            "The standards should give different readings."
+          ],
+          [
+            "So that the precipitate dissolves before each reading",
+            "Zeroing does not change the contents of a cuvette."
+          ]
+        ],
+        "answer": 0,
+        "why": "The blank sets the reference that all readings are compared with.",
+        "hints": [
+          "What would happen to your readings without a shared starting point?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which variable goes on the x-axis of the calibration curve?",
+        "options": [
+          [
+            "Glucose concentration of the standards",
+            ""
+          ],
+          [
+            "Absorbance measured by the colorimeter",
+            "Absorbance is what you measure, so it goes on the y-axis."
+          ],
+          [
+            "Volume of Benedict’s reagent in each tube",
+            "That volume is kept the same, so it is not plotted."
+          ],
+          [
+            "Temperature of the water bath used to heat",
+            "The temperature is kept the same, so it is not plotted."
+          ]
+        ],
+        "answer": 0,
+        "why": "The independent variable goes on the x-axis.",
+        "hints": [
+          "Which value did you decide before the experiment?"
+        ]
       },
       {
         "label": "Quick check",
@@ -4133,7 +4244,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
         "answer": 83.3,
-        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. Percentage = ⟦10|12⟧ × 100% = 83.3%.",
+        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. So ⟦10|12⟧ × 100% = 83.3%.",
         "hints": [
           "Mean first, then the percentage of 12."
         ],
