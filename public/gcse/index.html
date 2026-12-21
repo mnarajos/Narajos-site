@@ -4819,9 +4819,14 @@ function gcseDevelopment(title, route, next) {
 function rpItem(r,withReasoning){
  var c=DATA[r[2]]&&DATA[r[2]].byId[r[3]];if(!c)return "";
  var practical=GCSE_PRACTICAL_LEARNING[r[0]];
- return '<li class="concept ready"><div class="chead"><h3><a href="#practical-'+r[0]+'">'+esc(r[1])+'</a></h3></div>'+
-   '<p class="spec">Trilogy practical '+r[0]+' · '+esc(DATA[r[2]].title)+'</p>'+
-   (withReasoning===true&&practical?.challenge?'<a class="rp-reasoning" href="/gcse/practicals/#'+practical.challenge+'">Practical reasoning</a>':'')+'</li>';
+ var hasVideo=window.GcseLessonVideos.forLesson("practical-"+r[0],S.tier==="F").length>0;
+ var links=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
+ var videoLabel="Video in this practical: "+r[1];
+ var videoAttrs=' class="hub-row-icon" data-icon="video" data-tip="Video"';
+ var videoIcon=hasVideo?'<p class="hub-row-icons">'+(links?'<a'+videoAttrs+' href="#practical-'+r[0]+'?route=learn" aria-label="'+esc(videoLabel)+'">'+window.GcseLessonExtras.icon("video")+'</a>':'<span'+videoAttrs+'>'+window.GcseLessonExtras.icon("video")+'<span class="sr-only">'+esc(videoLabel)+'</span></span>')+'</p>':'';
+ return '<li class="concept ready hub-row" data-practical="'+r[0]+'"><div class="chead"><h3><a class="hub-row-title" href="#practical-'+r[0]+'">'+esc(r[1])+'</a></h3></div>'+videoIcon+
+   '<p class="spec hub-row-notes">Trilogy practical '+r[0]+' · '+esc(DATA[r[2]].title)+
+   (withReasoning===true&&practical?.challenge?'<br><a class="rp-reasoning" href="/gcse/practicals/#'+practical.challenge+'">Practical reasoning</a>':'')+'</p></li>';
 }
 function showGcsePractical(r,route,focus) {
   L=null;
@@ -4838,7 +4843,8 @@ function showGcsePractical(r,route,focus) {
   if(practical.challenge)available.push("challenge");
   var h='<p class="crumb"><a href="#">GCSE Science</a> · <a href="#practicals-'+topic.charAt(0)+'">Required practicals</a></p>'+
     '<h1>'+esc(title)+'</h1><p class="spec">AQA Combined Science: Trilogy · Practical '+number+'</p>'+
-    gcseRouteNav(path,route,available);
+    gcseRouteNav(path,route,available)+
+    window.GcseLessonExtras.moreLine("practical-"+number,function(href){return href;});
   if(!available.includes(route)) {
     h+=gcseDevelopment(title,route==="learn"?"Learn":"Challenge",path+"?route=revise");
   } else if(route==="learn") {

@@ -1,4 +1,4 @@
-/* Owner-requested catch-up links, selected from Cognito’s AQA course metadata.
+/* Owner-requested catch-up links, selected from Cognito’s AQA catalogue and public creator metadata.
    See docs/year-10-11-catchup-plan.md for selection scope and verification limits. */
 (function(){
  "use strict";
@@ -16,7 +16,8 @@
     },
     {
       "id": "oieXYuQm_xE",
-      "name": "Osmosis in plant tissue"
+      "name": "Osmosis in plant tissue",
+      "creator": "Malmesbury Education"
     }
   ],
   "active-transport": [
@@ -48,13 +49,15 @@
     },
     {
       "id": "8Yqbu56ImXk",
-      "name": "Effect of pH, temperature & concentration on enzyme activity"
+      "name": "Amylase and pH",
+      "creator": "Malmesbury Education"
     }
   ],
   "amylase-endpoint": [
     {
       "id": "8Yqbu56ImXk",
-      "name": "Effect of pH, temperature & concentration on enzyme activity"
+      "name": "Amylase and pH",
+      "creator": "Malmesbury Education"
     }
   ],
   "plant-transport": [
@@ -98,7 +101,8 @@
     },
     {
       "id": "id0aO_OdFwA",
-      "name": "Rate of photosynthesis"
+      "name": "Rate of photosynthesis",
+      "creator": "Malmesbury Education"
     }
   ],
   "respiration-exercise": [
@@ -136,7 +140,8 @@
   "ruler-drop": [
     {
       "id": "Ws5qVXYHRnQ",
-      "name": "Reaction time"
+      "name": "Reaction time",
+      "creator": "Malmesbury Education"
     }
   ],
   "inheritance-cross": [
@@ -166,7 +171,8 @@
     },
     {
       "id": "RhMOCxXcDrQ",
-      "name": "Field sampling with quadrats"
+      "name": "Field sampling with quadrats",
+      "creator": "Malmesbury Education"
     }
   ],
   "carbon-cycling": [
@@ -182,7 +188,8 @@
   "quadrat-evidence": [
     {
       "id": "RhMOCxXcDrQ",
-      "name": "Field sampling with quadrats"
+      "name": "Field sampling with quadrats",
+      "creator": "Malmesbury Education"
     }
   ],
   "atomic-number": [
@@ -276,7 +283,8 @@
     },
     {
       "id": "tCHE_7QeRUc",
-      "name": "Electrolysis of aqueous solutions"
+      "name": "Electrolysis of aqueous solutions",
+      "creator": "Malmesbury Education"
     }
   ],
   "reaction-profiles": [
@@ -292,7 +300,8 @@
   "temperature-evidence": [
     {
       "id": "tKxcQYZ2YH8",
-      "name": "Temperature changes in reacting solutions"
+      "name": "Temperature changes in reacting solutions",
+      "creator": "Malmesbury Education"
     },
     {
       "id": "hNNvIsQLSV8",
@@ -345,7 +354,8 @@
     },
     {
       "id": "pnTGNAfu6GE",
-      "name": "Paper chromatography & rf values"
+      "name": "Paper chromatography & rf values",
+      "creator": "Malmesbury Education"
     }
   ],
   "greenhouse": [
@@ -425,7 +435,8 @@
   "resistance-wire-length": [
     {
       "id": "m_3JrA-sDEg",
-      "name": "Resistance of a wire"
+      "name": "Resistance of a wire",
+      "creator": "Malmesbury Education"
     }
   ],
   "latent-heat": [
@@ -543,7 +554,8 @@
     },
     {
       "id": "RhMOCxXcDrQ",
-      "name": "Field sampling with quadrats"
+      "name": "Field sampling with quadrats",
+      "creator": "Malmesbury Education"
     }
   ],
   "b7-chains2": [
@@ -553,7 +565,8 @@
     },
     {
       "id": "RhMOCxXcDrQ",
-      "name": "Field sampling with quadrats"
+      "name": "Field sampling with quadrats",
+      "creator": "Malmesbury Education"
     }
   ],
   "b7-cycles": [
@@ -678,7 +691,8 @@
     },
     {
       "id": "pnTGNAfu6GE",
-      "name": "Paper chromatography & rf values"
+      "name": "Paper chromatography & rf values",
+      "creator": "Malmesbury Education"
     }
   ],
   "c9-greenhouse": [
@@ -788,7 +802,8 @@
     },
     {
       "id": "SX6mow1AExI",
-      "name": "Using a light microscope"
+      "name": "Using a light microscope",
+      "creator": "Malmesbury Education"
     }
   ],
   "b1-micro2": [
@@ -1384,8 +1399,167 @@
     }
   ]
 };
+ var PRACTICAL_VIDEOS={
+  "practical-1": [
+    {
+      "id": "SX6mow1AExI",
+      "name": "Using a microscope",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-2": [
+    {
+      "id": "oieXYuQm_xE",
+      "name": "Osmosis in plant tissue",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-3": [
+    {
+      "id": "akMLGbNA0gE",
+      "name": "Food tests",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-4": [
+    {
+      "id": "8Yqbu56ImXk",
+      "name": "Amylase and pH",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-5": [
+    {
+      "id": "id0aO_OdFwA",
+      "name": "Measuring photosynthesis",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-6": [
+    {
+      "id": "Ws5qVXYHRnQ",
+      "name": "Ruler-drop reaction time",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-7": [
+    {
+      "id": "RhMOCxXcDrQ",
+      "name": "Sampling with quadrats",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-8": [
+    {
+      "id": "qIOMlwBoe_4",
+      "name": "Making salts",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-9": [
+    {
+      "id": "tCHE_7QeRUc",
+      "name": "Electrolysis practical",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-10": [
+    {
+      "id": "tKxcQYZ2YH8",
+      "name": "Temperature changes",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-11": [
+    {
+      "id": "Gl6LVl7oAlU",
+      "name": "Disappearing-cross method",
+      "creator": "Malmesbury Education"
+    },
+    {
+      "id": "ssa3wh3RNt0",
+      "name": "Collecting-gas method",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-12": [
+    {
+      "id": "pnTGNAfu6GE",
+      "name": "Paper chromatography",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-13": [
+    {
+      "id": "_UGHsbTEBvA",
+      "name": "Water purification and testing",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-14": [
+    {
+      "id": "CpEdfQUAxZ4",
+      "name": "Specific heat capacity practical",
+      "creator": "Science Shorts"
+    }
+  ],
+  "practical-15": [
+    {
+      "id": "m_3JrA-sDEg",
+      "name": "Resistance of a wire",
+      "creator": "Malmesbury Education"
+    },
+    {
+      "id": "51mSWRfAsAw",
+      "name": "Resistors in series and parallel",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-16": [
+    {
+      "id": "bp4T1Vqma3M",
+      "name": "Testing components",
+      "creator": "Science Shorts"
+    }
+  ],
+  "practical-17": [
+    {
+      "id": "q4qhPs2U5S4",
+      "name": "Measuring density",
+      "creator": "Science Shorts"
+    }
+  ],
+  "practical-18": [
+    {
+      "id": "QQCJeAqBumE",
+      "name": "Force and extension practical",
+      "creator": "Malmesbury Education"
+    }
+  ],
+  "practical-19": [
+    {
+      "id": "i33CDBpZG9U",
+      "name": "Force, mass and acceleration",
+      "creator": "Science Shorts"
+    }
+  ],
+  "practical-20": [
+    {
+      "id": "yFMOySAa7EM",
+      "name": "Measuring waves",
+      "creator": "Science Shorts"
+    }
+  ],
+  "practical-21": [
+    {
+      "id": "pLXkvhTZIR4",
+      "name": "Infrared radiation practical",
+      "creator": "Science Shorts"
+    }
+  ]
+};
  function forLesson(id,foundation){
-  var videos=Object.hasOwn(VIDEOS,id)?VIDEOS[id]:Object.hasOwn(CONCEPTS,id)?CONCEPTS[id]:[];
+  var videos=Object.hasOwn(PRACTICAL_VIDEOS,id)?PRACTICAL_VIDEOS[id]:Object.hasOwn(VIDEOS,id)?VIDEOS[id]:Object.hasOwn(CONCEPTS,id)?CONCEPTS[id]:[];
   return videos.filter(function(video){return !(foundation&&video.higher);});
  }
  window.GcseLessonVideos={forLesson:forLesson};
