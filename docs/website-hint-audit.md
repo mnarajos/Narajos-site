@@ -38,6 +38,8 @@ Add the same concise authored pair to both variants: first make the image and ac
 
 Verification: the focused real-question check reaches both Hint stages for both variants at320/1280, enters a retained wrong numeric draft by keyboard, confirms Help timing without answer feedback, returns through Reteach with the draft and Hint text intact, completes the correct calculation and checks page reflow. The generated `amag` applications, ordinary preceding journey, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
 
+Disposition: merged in PR #1218 at `858102c30cc9a6595a663047ad7ff7bead7f0831`. The public `/alevel/` deployment was checked after merge: both `c2mag` records match the merged authored records, and neither uses the generic fallback. This closes only the two fixed variants; generated `amag` and other Topic2 variants remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.
