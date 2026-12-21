@@ -1,16 +1,24 @@
 # Website hint-quality audit register
 
-This is the maintained register, updated 16 December 2026. Prioritise A-level Biology Topic 2, then Topics 1–7 and other courses. **Topic 8 content remains paused.** This is a partial website audit, not a claim that a course, question bank or all variants are complete.
+This is the maintained register, updated 20 December 2026. Prioritise A-level Biology Topic 2, then Topics 1–8 and other courses. **Topic 8 is active: the user lifted its earlier content pause.** This is a partial website audit, not a claim that a course, question bank or all variants are complete.
 
 Start with [the editing guide](editing-guide.md) and [editing checklist](editing-checklist.md). Follow [the teaching/UI standard](learning-and-ui-standards.md), [teaching content guidance](teaching-content-standards.md) and the applicable course plan. A hint should enable a relevant reasoning step without completing the answer. Keep effective cues; use authored prompts when recap selection is unreliable. Review a generator once, then its distinct applications. Keep shared-engine work separate from content corrections.
 
 ## Current coordination and next batch
 
-- Topic8 content stays paused. #478/#715 merged; #707 is no longer open. Recheck active ownership before edits.
+- Topic8 content is active under the current user instruction. #478/#715 merged; #707 is no longer open. Recheck active ownership before edits.
 - #625/#718/#730/#767/#770/#771/#772/#774/#776/#783/#792/#793 merged; release/deployment evidence is in the current table. #795’s thirteen remaining protein corrections are merged and live; #794 is superseded.
 - #728/#731/#732/#733/#735/#766/#768/#769 merged and verified live, following earlier released batches. #496 retains its font/panel hold. No check or science requirement was waived.
 - Shared #708/#491/#723/#792 merged: complete-set, pair, sorting and tick-row disclosures addressed in their tested scope. #566 evidence and #572 diagram retention remain separate. Dynamic empty actions, repeated stage prompts and unrelated post-answer cues remain shared issues; native Enter is fixed in #816’s tested scope.
-- #800/#802/#803/#805 are merged and verified live. #808 sugars, #809 polysaccharides and #810 biochemical tests are also merged and verified live; #812 dilution methods are merged and verified live. #816 keyboard and #817 enzyme choices are merged/live; #818 remaining enzyme formats and #822/#826 await current-head hosted checks; #820 calculation prompts merged; #821 five factor prompts merged. All14core-enzyme fixed definitions reviewed; the factor banks have their own reviewed scopes below, while other banks/generated applications and journeys remain unreviewed. Finish remaining Topic2 generator/variant checks; continue Topic1 and other courses alongside CI. Counts of fixed definitions do not imply generated/route coverage.
+- #800/#802/#803/#805 are merged and verified live. #808 sugars, #809 polysaccharides and #810 biochemical tests are also merged and verified live; #812 dilution methods are merged and verified live. #816 keyboard and #817 enzyme choices are merged/live; #818 remaining enzyme formats merged and verified live (ca1820ec); #826 merged; #822 awaits integration release; #820 calculation prompts merged; #821 five factor prompts merged. All14core-enzyme fixed definitions reviewed; the factor banks have their own reviewed scopes below, while other banks/generated applications and journeys remain unreviewed. Finish remaining Topic2 generator/variant checks; continue Topic1 and other courses alongside CI. Counts of fixed definitions do not imply generated/route coverage.
+
+### Pending biological-molecule hint integration (#834)
+
+Current main c2d547fe is retained, including other chats’ feedback/focus test waits, fraction formatting, new questions and lesson work. #834 integrates the reviewed support changes from #822/#831/#834/#835: nine enzyme-factor format records and all fourteen fixed nucleic-acid definitions (three diagrams, six choices, five formats). Only 23 support records change; answers, science, model points, figures and every other application line remain current main. Each original PR head is retained in the integration history.
+
+Concrete corrections include replacing “read the axis labels” on DNA bond-identification diagrams with a comparison of links along and between strands, and replacing generic format prompts/unrelated bond mnemonics with component, reaction, feature-comparison or causal-planning cues. Diagram hints give no target number, side, line style or assessed name. Effective earlier graph and marking cues remain. Six focused regressions cover all reachable stages at 320/1280, keyboard response, retained response/exact Hint through teaching return, completion or honest written self-review, and reflow. Generated base-frequency Skills applications, ordinary sort/Venn entry selection, physical devices and manual assistive-technology use remain unreviewed. Shared base-frequency source and eight deterministic bank branch/width cases were reviewed separately, without a generator correction yet.
+
+Release gate: fresh integrated-head CI and final current-main review, then public-source verification. This candidate is not a claim that the four source PRs are already merged or live. #818 separately merged/live with exact public HTML parity; previous head-specific pending notes below are historical evidence. Broader audit work is held while this backlog is cleared.
 
 ## Evidence rules
 

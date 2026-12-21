@@ -13,21 +13,27 @@
  /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
+  replication:{video:{id:"QNZmc5aJgSI",name:"DNA replication"}},
   nucleic:{skill:sk("basefreq","Base frequencies in DNA")},tests:{skill:sk("dil","Dilution series")},
   atp:{practice:{href:"/alevel/independent-practice/co-transport/#kidney",name:"ATP use in active transport"}},
   enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
  },a3:{
+  lungs:{video:{id:"Wyer9wvaxmM",name:"Ventilation and gas exchange"}},
+  phloem:{video:{id:"JmyD6G0tyXU",name:"Sucrose translocation"}},
   sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
   fish:{exam:ex("countercurrent","Countercurrent exchange"),practice:{href:"/alevel/independent-practice/haemoglobin-evidence/#fish-exchange",name:"fish-gill gradients and flow"}},
-  heart:{exam:ex("pressures","Explain cardiac valve movements"),practice:{href:"/alevel/independent-practice/heart-dissection-evidence/#function",name:"pressure and heart valves"}}
+  heart:{video:{id:"2iimVfz1RYI",name:"The cardiac cycle"},exam:ex("pressures","Explain cardiac valve movements"),practice:{href:"/alevel/independent-practice/heart-dissection-evidence/#function",name:"pressure and heart valves"}}
  },a4:{
   meiosis:{skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
   aseptic:{skills:[sk("zone","Area of a clear zone"),sk("logs","Logarithms")]},investdiv:{skill:sk("stats","Choosing and using a statistical test")},
   sampling:{skill:sk("sdbar","Standard deviation bars")},translation:{video:true}
  },a5:{
+  lightdep:{video:{id:"vLcKRiE6sHE",name:"Light-dependent reaction"}},
+  oxphos:{video:{id:"gh1GybbRcRU",name:"Oxidative phosphorylation"}},
   chromat:{skill:sk("rf","Rf values")},respiro:{skill:sk("respvol","Rate of respiration from a respirometer")},
-  productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{exam:ex("calvin","Follow the Calvin cycle")}
+  productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{video:{id:"KM61NKYvphQ",name:"The Calvin cycle"},exam:ex("calvin","Follow the Calvin cycle")}
  },a6:{
+  synapse:{video:{id:"DVqHoZTZedw",name:"Synaptic transmission",start:1872}},
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
   secondmsg:{practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
@@ -248,9 +254,10 @@
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{skills:[]};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
-  var key=lesson&&nav&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
+  var anchor=nav||(x.video&&x.video.id?main.querySelector("h1"):null);
+  var key=lesson&&anchor&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";
   var old=main.querySelector(".lesson-more");
-  if(old&&old.dataset.lesson===key&&old.previousElementSibling===nav)return;
+  if(old&&old.dataset.lesson===key&&old.previousElementSibling===anchor)return;
   main.querySelectorAll(".lesson-more,.lesson-next").forEach(function(el){el.remove();});
   if(!key)return;
   var links=[];
@@ -258,11 +265,11 @@
   if(x.practical)links.push('<a class="al-quiet-link" href="#practical-'+x.practical+'">'+moreIcon("practical")+'Required practical '+x.practical+'</a>');
   if(x.simulation&&!x.inPage)links.push('<a class="al-quiet-link" href="'+esc(x.simulation)+'"'+(sameTab(x.simulation)?'':' target="_blank" rel="noopener noreferrer"')+'>'+moreIcon("simulation")+'Simulation'+(sameTab(x.simulation)?'':'<span class="sr-only"> (opens in a new tab)</span>')+'</a>');
   /* A curated video: the same icon as on the topic page, then a short title. This replaces the older "play, title, name, arrow" link. */
-  if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
+  if(x.video&&x.video.id)links.push('<a class="al-quiet-link" href="https://www.youtube.com/watch?v='+x.video.id+(x.video.start?'&amp;t='+x.video.start+'s':'')+'" target="_blank" rel="noopener noreferrer">'+moreIcon("video")+'<span class="sr-only">Video: </span>'+esc(x.video.name)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a>');
   x.skills.forEach(function(k){links.push('<a class="al-quiet-link" href="#practice-'+k.id+'">'+moreIcon("skill")+'<span class="sr-only">Maths skill: </span>'+esc(k.name)+'</a>');});
   if(x.activity)links.push('<a class="al-quiet-link" href="'+esc(x.activity.href)+'">'+moreIcon("challenge")+'<span class="sr-only">Challenge activity: </span>'+esc(x.activity.name)+'</a>');
   if(x.exam)links.push('<a class="al-quiet-link" href="'+esc(x.exam.href)+'">'+moreIcon("exam")+'<span class="sr-only">Exam skill: </span>'+esc(x.exam.name)+'</a>');
-  nav.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
+  anchor.insertAdjacentHTML("afterend",'<nav class="lesson-more" data-lesson="'+key+'" aria-label="More for this lesson"><span class="lesson-more-label">More:</span><span class="lesson-more-clip"><span class="lesson-more-list">'+links.map(function(l){return '<span class="lesson-more-item">'+l+'</span>';}).join("")+'</span></span></nav>');
   /* The page's own one-line links to the same places are replaced by the line above, so nothing is offered twice. */
   if(x.video&&x.video.id)main.querySelectorAll("ul.al-extra-links a.al-video").forEach(function(a){var li=a.closest("li"),ul=a.closest("ul");li.remove();if(!ul.children.length)ul.remove();});
   /* As on the topic page, hovering over or focusing a link shows what its icon means. */

@@ -1,0 +1,49 @@
+// Shared waits for the A-level question tests. They wait for the thing the test
+// means (hint box showing, correct feedback showing) and, if the wait times out,
+// say what the page looked like, so a slow CI run is told apart from a real fault.
+export async function pageState(page) {
+  return page.evaluate(() => {
+    const q = s => document.querySelector(s);
+    const text = e => e ? (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 160) : null;
+    const hidden = e => e ? e.hidden : null;
+    return {
+      hash: location.hash, act: text(q('#act')), feedbackClass: q('#fb')?.className ?? null,
+      feedbackHidden: hidden(q('#fb')), feedbackText: text(q('#fb')),
+      part1Hidden: hidden(q('#p1')), part2Hidden: hidden(q('#p2')),
+      hintButtonHidden: hidden(q('#hint')), hintButtonDisabled: q('#hint')?.disabled ?? null,
+      hintBoxHidden: hidden(q('#hintbox')), message: text(q('#msg')), question: text(q('#qf'))
+    };
+  }).catch(error => ({ unreadable: String(error.message) }));
+}
+
+async function withState(page, label, wait) {
+  try { return await wait(); } catch (error) {
+    throw new Error(`${label} timed out; page state: ${JSON.stringify(await pageState(page))}`, { cause: error });
+  }
+}
+
+// Correct-answer feedback is showing.
+export function waitForGood(page, timeout = 10000) {
+  return withState(page, 'Waiting for correct-answer feedback',
+    () => page.locator('#fb.good').waitFor({ state: 'visible', timeout }));
+}
+
+// The hint box is showing (not only filled in) and has words in it. A hidden element
+// reports its text without line breaks, so reading it earlier gave "HintText".
+export function waitForHint(page, timeout = 10000) {
+  return withState(page, 'Waiting for the hint box to show',
+    () => page.waitForFunction(() => {
+      const box = document.querySelector('#hintbox');
+      return !!box && !box.hidden && box.offsetParent !== null && (box.innerText || '').trim().split(/\s+/).length > 1;
+    }, null, { timeout }));
+}
+
+// Press Hint with the keyboard, but only once the button really has focus. If focus is
+// elsewhere, Enter lands on the answer option and submits the question early.
+export async function pressHint(page) {
+  const hint = page.locator('#hint');
+  await hint.focus();
+  await withState(page, 'Waiting for the Hint button to take focus',
+    () => page.waitForFunction(() => document.activeElement?.id === 'hint', null, { timeout: 5000 }));
+  await page.keyboard.press('Enter');
+}

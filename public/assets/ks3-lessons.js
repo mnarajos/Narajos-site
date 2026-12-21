@@ -255,8 +255,8 @@ export const tryItPoints = {
     "Iron displaces copper, so iron is more reactive than copper."
   ],
   "journey-speed": [
-    "The first pupil averages 60 ÷ 30 = 2 m/s.",
-    "The second pupil averages 100 ÷ 50 = 2 m/s.",
+    "The first pupil averages ⟦60|30⟧ = 2 m/s.",
+    "The second pupil averages ⟦100|50⟧ = 2 m/s.",
     "Their average speeds are the same. The second pupil goes further but takes proportionally longer."
   ],
   "balanced-moments": [
@@ -496,10 +496,12 @@ export const curriculum = {
     lesson("light-and-sound", "Light and Sound", "Why can you see lightning before you hear thunder?",
       { type: "flow", caption: "Two signals from the same lightning strike", panels: ["Lightning strike", "Light reaches you", "Thunder reaches you later"] },
       "Both signals start at the strike. Press “Flash reaches you”, then “Thunder reaches you”.",
-      ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
+      ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air. In the video, each firework gives out light and sound. Press “Sound on” to hear the bangs; this firework is close, so the delay between flash and bang is very short.",
        "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth.",
     "Light changes direction when it passes at an angle from one transparent material into another, such as from air into water. This bending of light is called [refraction].",
-    "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way."],
+    "White light is a mixture of colours. Each colour is refracted by a slightly different amount, so the colours spread out into a band. A glass prism does this. In a rainbow, sunlight is refracted and reflected inside raindrops, and the colours spread out in the same way.",
+    "Light travels in straight lines. An object that blocks the light makes a shadow behind it. In the video, each person in the crowd blocks the light from the lamps, so each makes a shadow.",
+    "Light also bounces off surfaces. This bouncing is called reflection. In the fish tank, the underside of the water acts like a mirror and shows the room above it."],
       [
         check("Why do you see the flash first?", "Light travels faster than sound in air.", "In the same time light can travel much further.", [
           ["Thunder is blocked by air.", "Sound does travel through air. It just takes longer than the light to arrive."],
@@ -543,7 +545,7 @@ export const curriculum = {
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the three foods and the nutrients each one contains.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
-       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs.",
+       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs. Fruit and vegetables, such as the broccoli and peppers in the photograph, supply vitamins, minerals and fibre.",
        "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
        "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to transfer energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
       [
@@ -1053,7 +1055,7 @@ export const extraChecks = {
   "journey-speed": [
     "A runner covers 120 m in 20 s. What is their average speed?",
     "6 m/s",
-    "Distance ÷ time = 120 ÷ 20.",
+    "Distance ÷ time = ⟦120|20⟧.",
     [
       [
         "0.17 m/s",

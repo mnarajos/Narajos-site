@@ -13,8 +13,35 @@
     "a1-atp": [
       ["Energy is released or transferred, never ‘made’ or ‘produced’.", "Hydrolysis of ATP"]
     ],
-    "p3e-controls": [
-      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "@"]
+    "p3s-practical": [
+      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "is a separate test in which the factor"],
+      ["‘As a control’ or ‘to compare’ on its own did not earn the mark in June 2023 (Q06.2) or June 2024 (Q02.3). Say what the control shows, for example that the factor, and not something else, caused the change. For variables to keep constant, ‘other than those stated’ means do not repeat the ones in the question.", "A good control changes"],
+      ["AQA defines valid, repeatable and reproducible. It does not define \u2018reliable\u2019, so say repeatable or reproducible, whichever you mean.", "a different person, or different equipment"]
+    ],
+    "p3s-graphstats": [
+      ["In June 2023 only 30% of students gained all three marks for drawing a graph (Q06.3). Common faults were awkward or non-linear scales and standard deviation bars that did not match the data they belonged to.", "Choose a linear scale"],
+      ["AQA accepts both ‘reject the null hypothesis’ and ‘accept the null hypothesis’ (June 2024 Paper 2 used both in one question). Whichever you write, say what it means: the difference is significant, or it is not significant. AQA also accepts ‘not due to chance’ for ‘significant’.", "At the stated threshold"],
+      ["AQA examiners report that students often write ‘no stats test’ even when the question gives a test result or says not to mention tests. In 2022 many mixed up P > 0.05 with P > 0.5, and the marks went to answers about the difference between groups, not ‘the results’.", "The P value is the probability"],
+      ["In June 2023 only 15% gained both marks for working back from a colony count to the original culture (Q03.2). The common wrong answers were the mean on its own, or the mean multiplied by 100 000 and nothing else. Use every number the question gives, and show each step.", "multiply the colonies counted"]
+    ],
+    "p3s-stats": [
+      ["AQA accepts both ‘reject the null hypothesis’ and ‘accept the null hypothesis’ (June 2024 Paper 2 used both in one question). Whichever you write, say what it means: the difference is significant, or it is not significant. AQA also accepts ‘not due to chance’ for ‘significant’.", "At the stated threshold"],
+      ["In June 2025 many students wrote ‘the results are significant’ for P < 0.01 and did not say what was significant (Q02.3). Name the difference or the correlation, and say it is significant at the stated level.", "The P value is the probability"]
+    ],
+    "p3s-logscale": [
+      ["In June 2025 (Q01.2) many students used the calculator’s log button when the question needed the 10ˣ button. Others gave the number they read off a log axis without converting it back to the real value.", "log₁₀ scale"]
+    ],
+    "p3e-evidence": [
+      ["AQA examiners ask for figures from the data when you use or justify it. In June 2023 (Q06.4) this was generally not done, or not done correctly, and in 2025 (Q04.4) many described the data when asked to explain a decision.", "Quote values from the table"],
+      ["Reports from 2022 to 2025 criticise rote criticisms: ‘no stats test’, ‘small sample size’ and ‘no control’ written when the question already gave one. In 2025 students were told not to mention sample size and did. Examiners also say to assume the scientists did the work correctly unless the question says otherwise.", "apply to the data in the question"],
+      ["‘Small sample size’ on its own does not earn the mark. AQA reports (2022, 2025) want you to check it applies, and to say why it matters, for example that the sample may not be representative.", "representative sample"],
+      ["In June 2025 (Q06.7) many students wrote ‘correlation does not equal causation’ without using the information given. In June 2024 (Q06.5, Q06.6) many ignored the time scale on the axis and suggested a species had evolved in 30 years. Name a real alternative factor, and check the time scale.", "Do not extend a conclusion beyond the data"]
+    ],
+    "p3e-graphread": [
+      ["In June 2024 (Q06.7) some students said the standard deviations showed ‘no significant difference’ while also saying no test had been done, which contradicts itself. Standard deviation bars show spread; a significance claim needs a test.", "When a question explicitly asks you to interpret"]
+    ],
+    "p3e-wordp3": [
+      ["AQA reports repeat the same command-word faults. Students gave only a suggestion or only an explanation for ‘suggest and explain’ (2023 and 2025: about half scored nothing in 2025 Q05.3), and ignored ‘other than those stated’ or ‘apart from’ (2022, 2023, 2024).", "Evaluation marks depend on precise words"]
     ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]

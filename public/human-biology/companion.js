@@ -156,7 +156,7 @@ var notes={
       "lines": [
         "Light microscopes can examine suitable living cells. Electron microscopes reveal finer structural details in prepared specimens.",
         "TEM reveals internal structures in thin sections; SEM shows detailed surface features.",
-        "Magnification = image size ÷ actual size. Convert measurements into matching units first."
+        "Magnification = ⟦image size|actual size⟧. Convert measurements into matching units first."
       ]
     },
     "a3": {
@@ -325,21 +325,62 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
+ "f170/3.3.3.pregnancy":{area:"a3",section:"3.3.3",title:"How can later pregnancy affect different people?",practice:"3.3.3",lines:["Compare biological changes with individual circumstances."]},
+ "f171/5.2.method": {area:"a5",section:"5.2",title:"Choosing a feasible research method",practice:"a5",lines:["Match the evidence collected to the question and the resources available."]},
+ "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
+ "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
+ "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
+ "f173/2.2.1":{area:"a2",section:"2.2.1",title:"What can a cell sample or a tissue section show?",practice:"a2",lines:["Compare cell features with the arrangement of a tissue."]},
+ "f173/1.3":{area:"a1",section:"1.3",title:"Which reference values fit this result?",practice:"a1",lines:["Choose a suitable population and compare results collected under similar conditions."]},
+ "f173/1.1.2":{area:"a1",section:"1.1.2",title:"Why can one patient need several laboratory disciplines?",practice:"a1",lines:["Combine a measured result and a second source of evidence."]},
+ "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
+ "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
+ "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
+ "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
+ "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
+ "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
+ "f170/3.1.2.monitoring":{area:"a3",section:"3.1.2",title:"What can a glucose monitor tell us?",practice:"3.1.2",lines:["Compare sample sites, timing and evidence of accuracy."]},
+ "f170/2.1.3.arteries":{area:"a2",section:"2.1.3",title:"How do narrowing and widening affect an artery?",practice:"2.1.3",lines:["Compare a plaque with a local bulge and follow the artery to the tissue it supplies."]},
+ "f170/2.1.3.defects":{area:"a2",section:"2.1.3",title:"How does a heart defect change the route of blood?",practice:"2.1.3",lines:["Use the connected chambers and their pressure difference to explain abnormal blood flow."]},
+ "f170/2.1.3.sections":{area:"a2",section:"2.1.3",title:"What can heart and lung sections tell us?",practice:"2.1.3",lines:["Compare visible tissue changes and infer their possible functional effects."]},
+ "f173/2.1.mounts":{area:"a2",section:"2.1",title:"Which mount suits the observation?",practice:"a2",lines:["Choose a specimen mount and separate observation errors from handling hazards."]},
+ "f174/1.2.processing":{area:"a1",section:"1.2",title:"How can preparation change the nutrients in a portion?",practice:"a1",lines:["Compare peeling, cooking and storage using the portion eaten."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
+ "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
+ "f170/2.1.3.bowel":{area:"a2",section:"2.1.3",title:"How can disease of the colon or pancreas change what the organ does?",practice:"2.1.3",lines:["Link a growth or inflammation in the colon, or a growth in the pancreas, to its effect on digestion, absorption or blood glucose."]},
+ "f170/3.1.1.sources":{area:"a3",section:"3.1.1",title:"Which gland makes each named hormone, and what does it do?",practice:"3.1.1",lines:["Name the gland or tissue that makes each hormone named in the course and say what the hormone does."]},
+ "f170/2.2.3.tools":{area:"a2",section:"2.2.3",title:"How do a radial pulse reading and a colonoscopy help diagnosis?",practice:"2.2.3",lines:["Say what each tool shows, and give a benefit and a limit of each."]},
+ "f170/3.2.2.planes":{area:"a3",section:"3.2.2",title:"How do a vertical and a transverse section show the brain and spinal cord?",practice:"3.2.2",lines:["Decide which kind of section an image shows and what it can and cannot show."]},
+ "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
+ "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
+ "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
+ "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
+ "f171/3.2.1.cancer":{area:"a3",title:"Why is cancer a topic in clinical immunology?",practice:"a3",lines:["Link a weaker immune response to cancer and say how clinical immunology tests help."]},
+ "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/3.3.1.tests":{area:"a3",section:"3.3.1",title:"What do Fehling's, Benedict's, Sudan III and emulsion tests show?",practice:"a3",lines:["Choose a chemical test for a sugar, lipid or protein and say how far the result can be trusted."]},
+ "f173/3.4.blots":{area:"a3",section:"3.4",title:"Southern, Northern and Western blots: which molecule?",practice:"a3",lines:["Match each blot to DNA, RNA or protein and say where PCR fits."]},
+ "f173/3.5.1.titration":{area:"a3",section:"3.5.1",title:"How does a titration find a concentration?",practice:"a3",lines:["Calculate a concentration from titration volumes and choose an indicator or instrument."]},
+ "f174/3.2.1.aminogroups":{area:"a3",section:"3.2.1",title:"What does the liver do with the amino groups of amino acids?",practice:"a3",lines:["Distinguish transamination from deamination and explain why urea is made."]},
+ "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
+ "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
+ "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
  ]},
+ "f170/3.1.2.water":{area:"a3",section:"3.1.2",title:"What can blood measurements tell us about water balance?",practice:"3.1.2",lines:["Compare the effects of water loss on plasma concentration and arterial pressure."]},
  "f171/1.2.1.pkd":{area:"a1",title:"Polycystic kidney disease and filtration",practice:"1.2.1",lines:[
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
   "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
  ]},
+ "f170/3.2.1.trace":{area:"a3",section:"3.2.1",title:"How do you read a nerve impulse trace?",practice:"3.2.1",lines:["Follow the voltage at one point on an axon over time."]},
+ "f174/1.1":{area:"a1",section:"1.1",title:"How do you draw glucose and an amino acid?",practice:"a1",lines:["Draw the units that form starch and proteins."]},
  "f171/1.2.1.hodgkin":{area:"a1",title:"Hodgkin lymphoma and lymph nodes",practice:"f171-hodgkin-mechanism-transfer",lines:[
   "Hodgkin lymphoma is a cancer of lymphatic tissue. Affected nodes may enlarge as tumour tissue and surrounding inflammatory cells accumulate.",
   "The effects depend on the sites involved. A swollen node or a report of night sweats alone cannot establish the diagnosis."
@@ -490,6 +531,8 @@ function areaLessons(unit,a,heading){
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
+   if(unit==="f173"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f175"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f173"&&a.code==="a2"){ indexComparisons(); h+=focusedLessonLinks(unit,a.code); }
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code,false);
@@ -504,15 +547,20 @@ function areaLessons(unit,a,heading){
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
    }
+   if(unit==="f172"&&a.code==="a1") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a1")h+=focusedLessonLinks(unit,a.code);
    if(unit==="f171"&&a.code==="a5") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f172"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
+   if(unit==="f174"&&a.code==="a2") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f174"&&a.code==="a4"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.2.1">Reading a child’s growth chart</a><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
    }
    if(unit==="f174"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
    }
+   if(unit==="f175"&&a.code==="a4") h+=focusedLessonLinks(unit,a.code);
    if(unit==="f175"&&a.code==="a2"){
-    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a></div>';
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a><a class="button secondary" href="#catchup/f175/2.4">Interpreting signs of pre-eclampsia</a></div>';
    }
    if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
@@ -913,7 +961,7 @@ function recapBody(unit,id,step,point) {
    {heading:"Renal system", text:"the renal/excretory system removes wastes and regulates water and ions.", figures:[1]}
   ],
   "f170/1.1.2/3": [
-   {heading:"Magnification", text:"Magnification = image size ÷ actual size.", figures:[0]},
+   {heading:"Magnification", text:"Magnification = ⟦image size|actual size⟧.", figures:[0]},
    {heading:"Fractionation", text:"Differential centrifugation separates components by sedimentation;", figures:[1]},
    {heading:"Cell counting", text:"a haemocytometer estimates cell concentration from a known chamber volume.", figures:[2]}
   ],

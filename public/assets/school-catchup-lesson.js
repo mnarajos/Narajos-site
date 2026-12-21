@@ -32,6 +32,7 @@ const gcsePairs = {
   "reproductive-hormones": {topic: "b5", revisions: [["repro", "Hormones in human reproduction"], ["endocrine", "The endocrine system"], ["contra", "Contraception"], ["fertility", "Treating infertility"], ["traps", "Exam traps: Homeostasis and response"]]},
   "glucose-control": {topic: "b5", revisions: [["glucose", "Control of blood glucose"], ["traps", "Exam traps: Homeostasis and response"]]},
   "reflex-response": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"], ["homeo", "Homeostasis"], ["traps", "Exam traps: Homeostasis and response"]]},
+  "resistance-wire-length": {topic: "p2", revisions: [["resistance", "Potential difference and resistance"]]},
   "ruler-drop": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"]]},
   "cell-structures": {topic: "b1", revisions: [["cells", "Animal and plant cells"]]},
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
@@ -82,18 +83,19 @@ function routeLink(label, href) {
    lesson, the lesson named in the address. */
 function gcseHubMore(routes) {
   const hub = window.GcseLessonExtras;
-  if (!hub || params.get("from") !== "gcse") return;
+  if (!hub) return;
+  const fromGcse = params.get("from") === "gcse";
   for (const link of routes.querySelectorAll("a")) {
     const label = link.firstChild?.textContent.trim().toLowerCase();
     if (["learn", "revise", "challenge"].includes(label)) link.dataset.routeIcon = label;
   }
-  let lesson = genericLearn ? id : "";
+  let lesson = fromGcse && genericLearn ? id : "";
   try {
     const opened = JSON.parse(sessionStorage.getItem("gcse-hub-lesson") || "null");
-    if (opened && opened.href && new URL(opened.href, location.origin).searchParams.get("topic") === id) lesson = opened.lesson;
+    if (fromGcse && opened && opened.href && new URL(opened.href, location.origin).searchParams.get("topic") === id) lesson = opened.lesson;
   } catch (error) {}
-  if (!lesson || (params.get("route") && params.get("route") !== "learn")) return;
-  const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash));
+  if (params.get("route") && params.get("route") !== "learn") return;
+  const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash), id);
   if (html) routes.insertAdjacentHTML("afterend", html);
 }
 
@@ -557,6 +559,10 @@ function loadLesson() {
   // The pilot and the two native-route lessons keep their own flows.
   if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
   else mountInlineJourney(model, model, journey);
+  if (nativeModes && !questionReturn) {
+    const routes = host.querySelector(".learning-routes");
+    if (routes) gcseHubMore(routes);
+  }
   if (id === "gas-exchange" && supplemental) {
     // The concentration and surface-area models extend the first check;
     // keep them before the folded-surface application, not all at the start.

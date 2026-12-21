@@ -46,7 +46,7 @@ export const depthTopics={
  },[
   label(["A","B","C","D"],"Compare the screening result with the actual condition."),
   point("Select the people the screening test missed.","C","Four people had the condition despite screening negative."),
-  number("Among the 20 people with the condition, what percentage screened positive?",80,"%","16 ÷ 20 × 100 = 80%."),
+  number("Among the 20 people with the condition, what percentage screened positive?",80,"%","⟦16|20⟧ × 100 = 80%."),
   number("Among the 28 people with a positive result, how many did not have the condition?",12,"people","Read the positive row and condition-absent column."),
   written("A second test misses fewer cases but produces more false positives. Explain one benefit and one drawback.",["More people with the condition are found.","More people without the condition may need a further assessment."])
  ]),

@@ -15,6 +15,8 @@ Written to `claude/question-audit-checklist.md` (project doc). Each Revise quest
 | f172-r-a1-transcription | 1 | short | complete | C:L R:H A:M S:L | f172/a1#dna |
 | f172-r-a1-expression | 1 | single | produce | C:M R:H A:H S:M | f172/a1#expression |
 | f172-r-a1-environment | 1 | single | produce | C:M R:M A:M S:M | f172/a1#expression |
+| f172-r-a1-variants-evolution | 1 | single | produce | C:M R:M A:M S:M | learn-gap: 1.3.1 |
+| f172-r-a1-national-limits | 1 | single | produce | C:M R:M A:M S:M | learn-gap: 1.3.2 |
 | f172-r-a1-crossing | 1 | written | transfer | C:H R:M A:H S:H | f172/a1#variation |
 | f172-r-a2-genotype | 2 | single | recognise | C:L R:M A:L S:L | f172/a2#genotype |
 | f172-r-a2-square | 2 | number | complete | C:M R:M A:L S:L | f172/a2#square |
