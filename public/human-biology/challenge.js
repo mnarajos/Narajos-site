@@ -324,7 +324,7 @@ function intro(unit,mode="learn",areaCode){
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
-  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&(unit==="f170"||unit==="f171")?'<exam-countdown data-course="human" data-paper="'+esc(unit)+'" hidden></exam-countdown>':'')+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
   (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");

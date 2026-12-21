@@ -1,0 +1,96 @@
+exam-countdown {
+  --countdown-face: #163a3a;
+  --countdown-edge: #37625e;
+  --countdown-label: #b9dfda;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .55rem;
+  margin: .5rem 0 .875rem;
+}
+
+exam-countdown[data-course="human"] {
+  --countdown-face: #233e60;
+  --countdown-edge: #496589;
+  --countdown-label: #d2def1;
+}
+
+exam-countdown[data-course="gcse"] {
+  --countdown-face: #234332;
+  --countdown-edge: #527461;
+  --countdown-label: #c5e3cc;
+}
+
+exam-countdown[hidden],
+.exam-countdown-date[hidden] { display: none; }
+
+.exam-countdown-item {
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+}
+
+.exam-countdown-name { font-size: .9rem; font-weight: 700; }
+.exam-countdown-trigger { position: relative; }
+
+exam-countdown .exam-countdown-clock {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2rem;
+  box-sizing: border-box;
+  min-width: 4.9rem;
+  min-height: 44px;
+  padding: .36rem .52rem .43rem;
+  border: 1px solid var(--countdown-edge);
+  border-radius: .55rem;
+  background: var(--countdown-face);
+  color: #f7fffe;
+  cursor: pointer;
+  font: inherit;
+}
+
+exam-countdown .exam-countdown-clock:focus-visible,
+exam-countdown .exam-countdown-clock[aria-expanded="true"] {
+  outline: 2px solid var(--skin-accent, var(--countdown-edge));
+  outline-offset: 2px;
+}
+
+.exam-countdown-unit { display: grid; justify-items: center; gap: .02rem; }
+
+.exam-countdown-unit b {
+  font: 650 1.58rem/.95 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-countdown-unit small,
+.exam-countdown-caption {
+  color: var(--countdown-label);
+  font-size: .74rem;
+  line-height: 1.15;
+}
+
+.exam-countdown-caption { grid-column: 1 / -1; margin-top: .14rem; }
+
+.exam-countdown-date {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + .5rem);
+  transform: translateY(-50%);
+  width: max-content;
+  padding: .4rem .55rem;
+  border: 1px solid var(--countdown-edge);
+  border-radius: .4rem;
+  background: var(--skin-panel, #fff);
+  color: var(--skin-ink, #24323e);
+  font-size: .85rem;
+  box-shadow: 0 3px 8px #0002;
+}
+
+.exam-countdown-date-row {
+  position: static;
+  transform: none;
+  flex-basis: 100%;
+  width: fit-content;
+  max-width: 100%;
+}
