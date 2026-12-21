@@ -30,7 +30,7 @@
       ] },
       { type: "ask", id: "which", q: kit.choice("which", "Interpret", "After a high-protein meal, blood urea rises. Which process in the liver mainly explains this?", 1, [
         ["Transamination, which makes new proteins from urea.", "Transamination does not make urea, and urea is not used to build protein."],
-        ["Deamination, which removes amino groups that are then converted to urea.", ""],
+        ["Deamination, which removes amino groups to make urea.", ""],
         ["Glycogen storage, which turns spare protein into glycogen.", "Glycogen is made from glucose, not from amino groups."]
       ], "Extra amino acids are deaminated, and the ammonia released is converted to urea, which then rises in blood.", ["Which process removes the amino group?"], "Revisit the paragraph on deamination.") },
       { type: "ask", id: "why-urea", heading: "Try it yourself", q: T.written(
