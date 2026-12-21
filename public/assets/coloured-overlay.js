@@ -56,14 +56,17 @@
   if (settings) {
     settings.append(label);
   } else {
-    const footer = document.querySelector(".narajos-footer-inner");
+    const footer = document.querySelector(".narajos-footer-links");
     if (footer) {
       const details = document.createElement("details");
       details.className = "site-overlay-settings";
       const summary = document.createElement("summary");
       summary.textContent = "Settings";
-      details.append(summary, label);
-      footer.prepend(details);
+      const panel = document.createElement("div");
+      panel.className = "site-overlay-panel";
+      panel.append(label);
+      details.append(summary, panel);
+      footer.append(details);
     }
   }
 

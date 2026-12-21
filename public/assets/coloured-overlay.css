@@ -21,16 +21,31 @@ html[data-coloured-overlay][data-theme="dark"]::after {
   mix-blend-mode: normal;
 }
 
-.site-overlay-settings {
-  margin-block-end: .75rem;
+.narajos-footer-inner:has(.site-overlay-settings) {
+  position: relative;
 }
 
 .site-overlay-settings > summary {
+  display: list-item;
   box-sizing: border-box;
   width: fit-content;
   min-height: 44px;
   padding-block: .6rem;
   cursor: pointer;
+}
+
+.site-overlay-panel {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  inset-block-end: 100%;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: .4rem .7rem;
+  border: 1px solid var(--skin-outline, var(--line, GrayText));
+  border-radius: .55rem;
+  background: var(--skin-panel, var(--card, Canvas));
+  color: var(--skin-ink, var(--ink, CanvasText));
 }
 
 .site-overlay-control {
