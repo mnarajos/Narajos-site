@@ -38,3 +38,28 @@
 .kr-more[open]>summary::after{content:"▴"}
 .kr-more>.kr-actions{margin:8px 0 12px}
 .kr-done{font-size:1.1rem;margin:0 0 14px}
+
+/* Livelier A-level review: bigger type and buttons, halfway message, end celebration */
+.kr-lively .btn{min-height:3.4rem;padding:.7rem 1.4rem;font-size:1.12rem;font-weight:700;border-radius:14px}
+.kr-lively .kr-metrics{font-size:1.15rem;gap:10px 24px}
+.kr-lively .kr-metrics strong{font-size:1.6rem}
+.kr-review-card.kr-lively .kr-question{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.kr-review-card.kr-lively .kr-answer{font-size:clamp(1.45rem,4vw,2.1rem)}
+.kr-review-card.kr-lively .kr-grade{gap:14px}
+.kr-review-card.kr-lively .kr-grade{flex-wrap:nowrap}
+.kr-review-card.kr-lively .kr-grade .btn{flex:1 1 0;min-width:0;max-width:15rem;padding-left:.6rem;padding-right:.6rem}
+.kr-review-card.kr-lively{min-height:0;padding:clamp(16px,4vw,32px)}
+.kr-review-card.kr-lively input.kr-typed{font-size:1.2rem;min-height:3.2rem}
+.kr-toast{margin:10px 0 0;padding:12px 16px;border-radius:14px;background:var(--accent,#0f766e);color:#fff;font-weight:800;font-size:1.2rem;text-align:center}
+.kr-celebrate{text-align:center}
+.kr-cheer{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;margin:0 0 6px}
+.kr-celebrate .kr-done{font-size:1.25rem;font-weight:650}
+.kr-celebrate .kr-actions{justify-content:center}
+.kr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 18px}
+.kr-tiles>div{min-width:7.5rem;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.kr-tiles strong{display:block;font-size:2.2rem;line-height:1.1}
+.kr-tiles span{font-size:.95rem;color:var(--muted)}
+.kr-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.kr-confetti span{position:absolute;top:-14px;width:10px;height:16px;border-radius:2px;opacity:.95;animation:kr-fall linear forwards}
+@keyframes kr-fall{to{top:105%;margin-left:40px;opacity:.9}}
+@media(prefers-reduced-motion:reduce){.kr-confetti{display:none}}

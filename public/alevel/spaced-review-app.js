@@ -28,6 +28,19 @@ function create(E){
  }
  function saveActive(){try{if(active&&!active.over)localStorage.setItem(storageKey,JSON.stringify(active));else localStorage.removeItem(storageKey);}catch(_){}}
  function restore(){try{var a=JSON.parse(localStorage.getItem(storageKey)||"null");if(a&&a.queue&&Array.isArray(a.queue)&&a.queue.length&&a.queue.every(function(id){return !!lookup(id);})&&Array.isArray(a.original)&&a.route&&!a.over)return a;}catch(_){}return null;}
+ var HALF=["Halfway there! 🎉","Halfway! You’re flying 🚀","Half done, brilliant going 🧠"];
+ var CHEERS=["Brilliant work! 🎉","Fantastic! 🎉","Superb! 🎉","Great going! 🎉"];
+ var QUIPS=["Cell-ebration time! 🧬","ATP-solutely brilliant! ⚡","You’ve got the active recall spark! 🧠","Another set secured! 🌟"];
+ function pickOne(list,seed){return list[Math.abs(seed)%list.length];}
+ function reducedMotion(){try{return !!(root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){return true;}}
+ function confetti(){
+  if(reducedMotion()||!root.document||!root.document.body)return;
+  var colours=["#0f766e","#f97316","#eab308","#ec4899","#6366f1","#22c55e"],box=root.document.createElement("div");
+  box.className="kr-confetti";box.setAttribute("aria-hidden","true");
+  for(var i=0;i<36;i++){var p=root.document.createElement("span");p.style.left=(Math.random()*100)+"%";p.style.background=colours[i%colours.length];p.style.animationDelay=(Math.random()*0.8)+"s";p.style.animationDuration=(2.2+Math.random()*1.6)+"s";p.style.transform="rotate("+Math.floor(Math.random()*360)+"deg)";box.appendChild(p);}
+  root.document.body.appendChild(box);
+  root.setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},4500);
+ }
  function newCards(){return cards.filter(function(c){return !engine.get(c.id);});}
  function plural(n,one,many){return n+" "+(n===1?one:many);}
  function menu(){
@@ -40,7 +53,7 @@ function create(E){
   if(engine.stats(allIds()).weak)acts.push({id:"weak",href:"#spaced-weak",label:"My weak cards"});
   var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcard review</h1>'+
-   '<section class="kr-entry"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
+   '<section class="kr-entry kr-lively"><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+sec+'</strong> secure</span></p>'+
    (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow for your next review.</p>')+'</section>'+
    '<details class="kr-more"><summary>More ways to practise</summary>'+
    (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
@@ -72,11 +85,11 @@ function create(E){
   if(!active||!active.queue.length)return finish();
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
-  var total=active.original.length;
-  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+
+  var total=active.original.length,toast=active.toast;delete active.toast;
+  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
-    '<section class="kr-review-card"><p class="kr-label">Recall the key term</p>'+
+    '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
     '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
     '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
@@ -86,7 +99,10 @@ function create(E){
     '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>';
   E.render(h,false);
   root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,function(outcome){
-   root.KeystoneReview.recordReview(active,engine,outcome);saveActive();
+   var before=active.complete;root.KeystoneReview.recordReview(active,engine,outcome);
+   var total2=active.original.length,mid=Math.ceil(total2/2);
+   if(total2>=6&&!active.halfShown&&before<mid&&active.complete>=mid&&active.queue.length){active.halfShown=true;active.toast=pickOne(HALF,total2);}
+   saveActive();
    if(active.queue.length)show();else finish();
   });
  }
@@ -98,10 +114,13 @@ function create(E){
   var gained=before?ids.filter(function(id){return engine.secure(id)&&before.indexOf(id)<0;}).length:0;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
   var breezing=total>=10&&right/total>=0.9&&newCards().length>0;
+  var first=!active.over;
   active.over=true;saveActive();
-  var line="Nicely done. "+plural(total,"card","cards")+" done, "+right+" right first time"+(gained?", "+plural(gained,"card","cards")+" now secure":"")+".";
-  E.render('<p class="crumb"><a href="#spaced">← Flashcard review</a></p><h1>'+completion+'</h1><div class="kr-entry"><p class="kr-done">'+E.esc(line)+'</p><div class="kr-actions">'+
+  var quip=right/Math.max(1,total)<0.6?"Every card you missed comes back soon. That is how memory sticks. 💪":pickOne(QUIPS,total+right);
+  var tiles='<div class="kr-tiles"><div><strong>'+total+'</strong><span>'+(total===1?"card":"cards")+' done</span></div><div><strong>'+right+'</strong><span>right first time</span></div>'+(gained?'<div><strong>'+gained+'</strong><span>now secure</span></div>':'')+'</div>';
+  E.render('<p class="crumb"><a href="#spaced">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
    (breezing?'<a href="#spaced-new" class="btn primary">Learn '+Math.min(12,newCards().length)+' new cards</a><a href="#spaced" class="btn">Back to review</a>':'<a href="#spaced" class="btn primary">Back to review</a>')+'</div></div>');
+  if(first)confetti();
   active=null;
  }
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
