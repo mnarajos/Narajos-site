@@ -59,6 +59,9 @@ try {
     assert(await p.locator('#idk').isHidden());
     for (let i = 0; i < 8 && await p.locator('#hint').isVisible(); i++) {
       await p.clock.fastForward(10001);
+      /* The page re-enables Hint on a timer. If the test's clock jump lands just short of that timer on a slow runner,
+         the press does nothing. Step the clock on until the button is ready before pressing it. */
+      for (let k = 0; k < 20 && await p.locator('#hint').isDisabled(); k++) await p.clock.runFor(250);
       await p.locator('#hint').press('Enter');
       if(i===0)assert(await p.locator('#idk').isHidden(), 'Answer not available at first Hint');
       /* Wait for this press to be drawn before reading the box. On a slow runner the box can still show the
