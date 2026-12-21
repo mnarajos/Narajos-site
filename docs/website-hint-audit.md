@@ -48,6 +48,8 @@ Add concise method decisions without giving results: align the requested unit be
 
 Verification: focused real-question checks reach both Hint stages for all three questions at 320/1280, retain wrong numeric drafts through Hint and Reteach, keep answer feedback concealed until completion, complete the correct values by keyboard and check mobile reflow. Generated `amag`, `mitidx` and `pct` applications, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
 
+Disposition: merged in PR #1223 at `b765d3a3784b0876eb97aa0e3c93f7c1e1c11064`. Public `/alevel/` was checked after deployment: all three fixed records match the merged authored records at record level. The broad course-skins job was cancelled by the hosted runner after its timeout, but all content-specific, browser, Workers, Guidance, validate, Firefox, WebKit, readability and aggregate Chromium checks passed; no course-skins code was changed here. This closes only these three fixed questions; generated applications and other variants remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.

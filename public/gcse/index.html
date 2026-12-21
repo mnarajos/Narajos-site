@@ -30,7 +30,6 @@
 *{box-sizing:border-box}
 /* Source Sans 3 looks smaller than Poppins at the same size, so the base is 17px (and the larger-text setting keeps its ratio). */
 html{font-size:106.25%}
-html.big{font-size:126.25%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 a{color:var(--acc)}
@@ -93,7 +92,7 @@ a.topic:hover{border-color:var(--acc)}
 .note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
 .ltop{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
 .ltop .bar{flex:1}
-@media (max-width:440px){.snd .sndt{display:none}.ltop{gap:.6rem}}
+@media (max-width:440px){.ltop{gap:.6rem}}
 .exit{font-weight:600;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.1rem 1.1rem 1rem;margin:1rem 0 1.25rem}
 .key h2{margin-top:1rem}
@@ -205,7 +204,6 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}.settings.gear{p
 .small{font-size:.86rem;color:var(--muted)}
 .modebar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;margin:1rem 0}
 .modebar p{margin:0;font-size:.93rem}
-.snd{margin-left:auto;min-height:44px;padding:.3rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .why-not{border-left:4px solid var(--bad);padding-left:.6rem}
 .question-table-scroll{max-width:100%;overflow-x:auto}.question-table-scroll:focus-visible{outline:3px solid var(--focus, #1f4fd1);outline-offset:2px}
 .fig{overflow-x:auto;margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem}
@@ -369,7 +367,6 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 @media (prefers-color-scheme:dark){a.topic[href^="#topic-b"] .code{color:#6fd38a}a.topic[href^="#topic-c"] .code{color:#b79bf2}a.topic[href^="#topic-p"] .code{color:#86b8f7}.topics .topic{border-bottom-color:rgba(255,255,255,.08)}}
 .concept{border-radius:18px;border-left-width:8px}
 .ltop .bar{height:16px;background:var(--line)}.ltop .bar>span{background:var(--acc);border-radius:99px}
-.snd{color:var(--muted);border-radius:12px}.snd svg{display:block}
 .hintic{border-width:1px}
 .opt{border-width:1px;border-radius:.55rem}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
@@ -466,7 +463,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
  .top-inner{gap:.5rem}
 @media(max-width:360px){.brand{font-size:.95rem;min-width:0}.brand .logo{display:none}.brand .btxt,.brand .hdtxt{min-width:0;overflow-wrap:anywhere}}
 @media(max-width:360px){.top-inner{gap:.3rem}}
-@media(max-width:430px){#gcse-tier-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#gear>summary{min-width:44px;justify-content:center;padding-inline:.5rem}}
+@media(max-width:480px){#gcse-tier-badge{display:none}#gear>summary{min-width:44px;justify-content:center;padding-inline:.5rem}}
  .top-inner>a.narajos-home{min-width:44px;padding:7px}
  .top-inner>a.narajos-home span{display:none}
 }
@@ -492,6 +489,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/gcse/lesson-videos.js"></script>
 <script src="/gcse/lesson-extras.js"></script>
 <link rel="stylesheet" href="/assets/site-footer.css">
+<script defer src="/assets/course-data-reset.js"></script>
 </head>
 <body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -501,7 +499,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
   <a class="header-dictionary" href="/dictionary/?course=gcse" aria-label="Dictionary and flashcards" title="Dictionary and flashcards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/></svg></a>
   <details class="settings gear" id="gear">
-      <summary aria-label="Settings" aria-describedby="gcse-tier-summary" title="Settings"><span id="gcse-tier-summary">Higher</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.42 10.34 L22.11 10.68 L22.11 13.32 L19.42 13.66 L18.42 16.07 L20.09 18.22 L18.22 20.09 L16.07 18.42 L13.66 19.42 L13.32 22.11 L10.68 22.11 L10.34 19.42 L7.93 18.42 L5.78 20.09 L3.91 18.22 L5.58 16.07 L4.58 13.66 L1.89 13.32 L1.89 10.68 L4.58 10.34 L5.58 7.93 L3.91 5.78 L5.78 3.91 L7.93 5.58 L10.34 4.58 L10.68 1.89 L13.32 1.89 L13.66 4.58 L16.07 5.58 L18.22 3.91 L20.09 5.78 L18.42 7.93Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></summary><div class="gearpanel"><h2 class="gearh">Settings</h2>
+      <summary aria-label="Settings" aria-describedby="gcse-tier-summary" title="Settings"><span id="gcse-tier-summary" class="sr-only">Higher</span><span id="gcse-tier-badge" aria-hidden="true">HT</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.42 10.34 L22.11 10.68 L22.11 13.32 L19.42 13.66 L18.42 16.07 L20.09 18.22 L18.22 20.09 L16.07 18.42 L13.66 19.42 L13.32 22.11 L10.68 22.11 L10.34 19.42 L7.93 18.42 L5.78 20.09 L3.91 18.22 L5.58 16.07 L4.58 13.66 L1.89 13.32 L1.89 10.68 L4.58 10.34 L5.58 7.93 L3.91 5.78 L5.78 3.91 L7.93 5.58 L10.34 4.58 L10.68 1.89 L13.32 1.89 L13.66 4.58 L16.07 5.58 L18.22 3.91 L20.09 5.78 L18.42 7.93Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></summary><div class="gearpanel"><h2 class="gearh">Settings</h2>
     <fieldset class="tier">
       <legend class="tierlg">Exam tier</legend>
       <div class="seg">
@@ -509,8 +507,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
         <label><input type="radio" name="tier" value="F"><span>Foundation only</span></label>
       </div>
     </fieldset>
-      <label><input type="checkbox" id="opt-big"> Larger text</label>
-      <label><input type="checkbox" id="opt-sound"> Play a soft chime for correct answers</label>
+      <button type="button" class="btn" id="clear-gcse-data" data-clear-course="gcse">Clear browser data for this course</button>
       <p class="small">Settings and flashcard review progress are saved in this browser. Lesson scores are not saved. There is no login and no upload of your answers.</p>
     </div></details>
   </div>
@@ -3119,7 +3116,7 @@ DATA.p2={
    {"t":"two","tier":"F","q":"A thermistor is warmed. What happens to its resistance?","opts":["It decreases","It increases","It stays the same"],"a":0,"opts2":["The resistance of a thermistor falls as temperature rises","The resistance of a thermistor rises as temperature rises","Thermistors respond to light, not temperature","Thermistors are ohmic conductors"],"a2":0,"why":"Thermistors are used in thermostats."},
    {"t":"two","tier":"F","q":"It gets dark. What happens to the resistance of an LDR?","opts":["It increases","It decreases","It stays the same"],"a":0,"opts2":["The resistance of an LDR falls as light intensity rises","The resistance of an LDR rises as light intensity rises","LDRs respond to temperature, not light","LDRs let current flow through them one way only"],"a2":0,"why":"Less light means more resistance."},
    {"t":"match","tier":"F","q":"Match each component to a use.","pairs":[["Thermistor","Thermostat"],["LDR","Switching on lights when it gets dark"],["Diode","Letting current flow one way"]],"why":"Sensors: thermistor for temperature, LDR for light.","tp":true},
-   {"t":"cloze","tier":"F","q":"Complete the sentences about components.","text":"For an ohmic conductor, current is directly {proportional} to potential difference. The resistance of an LDR decreases as {light} intensity increases. A/An {diode} lets current flow in one direction.","extra":["thermistor","sound","inversely"],"why":"Ohmic: straight line through the origin."},
+   {"t":"cloze","tier":"F","q":"Complete the sentences about components.","text":"For an ohmic conductor, current is directly {proportional} to potential difference. The resistance of an LDR decreases as {light} intensity increases. A/An {diode} lets current flow in one direction.","extra":["thermistor","inversely"],"why":"Ohmic: straight line through the origin."},
    {"t":"tap","tier":"F","mode":"label","fig":"circuitLab","q":"Label the components in this circuit.","pts":[[104,64],[207,64],[190,134],[100,134]],"labels":["cell","open switch","lamp","resistor"],"why":"A cell is drawn as a long thin line and a short thick line. An open switch is a gap with a lever. A lamp is a circle with a cross. A fixed resistor is a rectangle.","extra":["fuse"]},
    {"t":"sort","tier":"F","q":"A student finds the I–V characteristic of a resistor at constant temperature. Sort each variable into the right group.","cats":["Independent variable","Dependent variable","Control variable"],"items":[["Potential difference across the resistor",0],["Current through the resistor",1],["Temperature of the resistor",2],["The resistor used",2]],"why":"The potential difference is changed (using a variable resistor or power supply), so it is the independent variable. The current is measured. The temperature must stay the same, because resistance changes with temperature.","mt":"Mixed up"},
    {"t":"mcq","tier":"H","q":"Why is the I–V graph for a filament lamp a curve?","opts":["Its resistance increases as it gets hotter","Its resistance decreases as it gets hotter","Current flows through it in one direction","The potential difference stays the same"],"a":0,"fb":[null,"A falling resistance would make the curve steeper.","That describes a diode.","The potential difference is changed to draw the graph."],"why":"More current heats the filament, which raises its resistance, so current rises less for each extra volt."},
@@ -5155,12 +5152,12 @@ PAPERS.forEach(function(p){var lt=p.ctx[0],id="fit"+p.ctx[1].slice(3),qs=[];
 
 /* ---------- State ---------- */
 var KEY="keystone-aqa-trilogy-v1";
-var S={tier:"FH",tierSet:false,big:false,sound:true,intro:false};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","big","sound","intro"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
+var S={tier:"FH",tierSet:false,intro:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","intro"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
 if(!S.tierSet||(S.tier!=="F"&&S.tier!=="FH"))S.tier="FH";
 
 var preferredTier=S.tier;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({tier:preferredTier,tierSet:S.tierSet,big:S.big,sound:S.sound}));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({tier:preferredTier,tierSet:S.tierSet}));}catch(e){}}
 save(); /* rewrites storage with settings only, removing any progress saved by older versions */
 var requestedTier=new URLSearchParams(location.search).get("tier")?.toLowerCase();
 if(requestedTier==="foundation"||requestedTier==="f")S.tier="F";
@@ -6175,7 +6172,7 @@ function checkExtra(q,f){
   (L.cur.res=L.cur.res||[]).push(okp);msg.textContent="";
   $("#pkr").insertAdjacentHTML("beforeend",'<p class="'+(okp?'pkok':'pkno')+'">'+(okp?'✓ ':'✗ ')+fmt(q.asks[st][0])+' <strong>'+esc(sel.textContent)+'</strong></p>');
   $$(".tok",f).forEach(function(b){b.classList.remove("sel");b.setAttribute("aria-pressed","false");});
-  if(st+1<q.asks.length){L.cur.step=st+1;if(okp)chime();$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#pkq").focus({preventScroll:true});return null;}
+  if(st+1<q.asks.length){L.cur.step=st+1;$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#pkq").focus({preventScroll:true});return null;}
   var gotp=L.cur.res.filter(function(x){return x;}).length,okk=gotp===q.asks.length;
   $("#pkq").hidden=true;$$(".tok",f).forEach(function(b){b.disabled=true;});
   return {ok:okk,head:(okk?"✓ ":"✗ ")+gotp+" of "+q.asks.length+" correct",note:okk?"":"Compare the word for each part with the text."};
@@ -6212,28 +6209,6 @@ function checkExtra(q,f){
  return {ok:false};
 }
 if(window.name==="kstest")window.__k={ev:function(x){return eval(x);},order:function(t,c){return orderLesson(qsFor(DATA[t].byId[c])).map(function(q){return q.t+(q.cards?"C":"")+(q.fig?"*":"")+(q.tier!=="F"?"H":"")+" "+(q.q||"").slice(0,40);});},gen:function(g,h){var q=genQ({g:g,h:h});return {q:q.q,a:q.a,s:easyScore(q)};},fig:function(n){return figHTML(n);},eq:function(){return eqSheet();},cur:function(){return L&&L.cur?{q:L.cur.q,gaps:L.cur.gaps,step:L.cur.step,slop:!!L.slop}:null;},sort:function(){L.cur.list.sort(function(a,b){return a-b;});drawOrder(false);}};
-
-/* ---------- Sound: soft two-note chime, generated (no file) ---------- */
-var AC=null;
-function chime(notes){
- if(!S.sound)return;
- try{
-  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-  if(AC.state==="suspended")AC.resume();
-  var t=AC.currentTime+0.02;
-  (notes||[[880,0,0.09],[1318.5,0.11,0.07]]).forEach(function(n){
-   [1,2.01].forEach(function(h,k){
-    var o=AC.createOscillator(),g=AC.createGain();
-    o.type="sine";o.frequency.value=n[0]*h;
-    var peak=k?n[2]*0.25:n[2],st=t+n[1];
-    g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(peak,st+0.012);g.gain.exponentialRampToValueAtTime(0.0001,st+(k?0.35:0.7));
-    o.connect(g);g.connect(AC.destination);o.start(st);o.stop(st+0.75);
-   });
-  });
- }catch(e){}
-}
-function setSound(on){S.sound=on;save();var sb=$("#opt-sound");if(sb)sb.checked=on;var b=$(".snd");if(b){b.innerHTML=sndTxt(on);b.setAttribute("aria-label",on?"Sound on":"Sound off");}}
-function sndTxt(on){return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'+(on?'':'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2"/>')+'</svg><span class="sndt"> Sound '+(on?'on':'off')+'</span>';}
 
 var main=$("#main");
 var L=null;
@@ -7036,13 +7011,13 @@ function startLesson(t,c){
  L.phase="q";showQ();
 }
 
-function lessonTop(){return '<div class="ltop">'+(L.slop?'<a class="exit finpr" href="'+backTo(skBack()).href+'">✕ Finish practice</a>'+(L.slop.mix?bar(L.n,L.mixN,"Practice progress"):'<span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>'):'<a class="exit" href="'+backTo("#topic-"+L.t).href+'">✕ Leave lesson</a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+sndTxt(S.sound)+'</button>'+(canBack()?'<button type="button" class="qback" aria-label="Previous question" title="Previous question">←</button>':'')+'</div>'+(L.rvMode?'<p class="lookagain">Looking again – this does not change your score.</p>':'')+lvTag()+linkTag()+ctxTag();}
+function lessonTop(){return '<div class="ltop">'+(L.slop?'<a class="exit finpr" href="'+backTo(skBack()).href+'">✕ Finish practice</a>'+(L.slop.mix?bar(L.n,L.mixN,"Practice progress"):'<span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>'):'<a class="exit" href="'+backTo("#topic-"+L.t).href+'">✕ Leave lesson</a>'+bar(L.first.size,L.total,"Lesson progress"))+(canBack()?'<button type="button" class="qback" aria-label="Previous question" title="Previous question">←</button>':'')+'</div>'+(L.rvMode?'<p class="lookagain">Looking again – this does not change your score.</p>':'')+lvTag()+linkTag()+ctxTag();}
 function ctxTag(){if(L.rvMode||L.slop||!L.c||L.i!==0||!/^ctxp/.test(L.c.id))return "";var pp=PAPERS.filter(function(x){return x.ctx&&x.ctx[0]===L.t&&x.ctx[1]===L.c.id;})[0];return pp?'<p class="tipbox"><strong>New contexts:</strong> these questions put ideas from '+esc(pp.name)+' into situations you have not met before. For each one, ask: which idea is this really about?</p>':"";}
 function linkTag(){if(L.rvMode||L.slop||!L.c||L.i!==0)return "";var lp=linkPaper(L.t,L.c.id);return lp?'<p class="tipbox"><strong>Linking ideas:</strong> '+esc(linkNote(lp))+'</p>':"";}
 function lvTag(){var lv=L.slop&&lvList(L.slop.id);if(!lv)return "";var x=lv[L.lv||0];
  var need=lvNeed(lv),got=Math.min(L.lvOk||0,need),top=(L.lv||0)===lv.length-1,dots="";for(var d=0;d<need;d++)dots+=d<got?"●":'<span class="no">○</span>';
  return '<p class="lvtag">Level '+((L.lv||0)+1)+' of '+lv.length+': '+esc(x.name)+(x.h?' <span class="ht">HT</span>':'')+(L.mastered||L.slop.mix&&top?(L.mastered?' <span class="lvdots">✓ Skill complete</span>':''):' <span class="lvdots" role="img" aria-label="'+got+' of '+need+' right'+(top?' to complete the skill':' to move up')+'">'+dots+'</span>')+'</p>';}
-function wireTop(){$$(".finpr").forEach(function(a){a.onclick=function(e){if(L&&L.slop&&L.n){e.preventDefault();finishSlop();}};});var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};}
+function wireTop(){$$(".finpr").forEach(function(a){a.onclick=function(e){if(L&&L.slop&&L.n){e.preventDefault();finishSlop();}};});}
 
 function showIntro(){
  var c=L.c;
@@ -7327,7 +7302,7 @@ function legacyCheckExtra(q,f){
   (L.cur.res=L.cur.res||[]).push(okp);msg.textContent="";
   $("#pkr").insertAdjacentHTML("beforeend",'<p class="'+(okp?'pkok':'pkno')+'">'+(okp?'✓ ':'✗ ')+fmt(q.asks[st][0])+' <strong>'+esc(ans)+'</strong></p>');
   $$(".tok",f).forEach(function(b){b.classList.remove("sel");b.setAttribute("aria-pressed","false");});
-  if(st+1<q.asks.length){L.cur.step=st+1;if(okp)chime();$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#pkq").focus({preventScroll:true});return null;}
+  if(st+1<q.asks.length){L.cur.step=st+1;$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#pkq").focus({preventScroll:true});return null;}
   var gotp=L.cur.res.filter(function(x){return x;}).length,okk=gotp===q.asks.length;
   $("#pkq").hidden=true;$$(".tok",f).forEach(function(b){b.disabled=true;});
   return {ok:okk,head:(okk?"✓ ":"✗ ")+gotp+" of "+q.asks.length+" correct",note:okk?"":"Compare the word for each part with the text."};
@@ -7657,7 +7632,7 @@ function showReview(){var p=LIVE.past[RV.k];L=lclone(LIVE);L.rvMode=true;
 function goForward(){if(!RV)return false;saveReviewSnapshot();if(rvAtEnd())restoreLive();else{RV.k++;showReview();}return true;}
 function restoreLive(){var s=RV.saved;L=LIVE;LIVE=null;RV=null;main.innerHTML="";main.appendChild(s.nodes);L.cur=s.cur;L.phase=s.phase;document.body.classList.add("inl");restoreQuestionVocabulary();pfade();
  var hb=$("#hint");if(hb&&hb.disabled&&hb.classList.contains("wait")){hb.disabled=false;hb.classList.remove("wait","ring");}
- var top=$(".ltop .qback");if(!top&&canBack()){var sb=$(".ltop .snd");if(sb)sb.insertAdjacentHTML("afterend",'<button type="button" class="qback" aria-label="Previous question" title="Previous question">←</button>');}
+ var top=$(".ltop .qback");if(!top&&canBack()){var toolbar=$(".ltop");if(toolbar)toolbar.insertAdjacentHTML("beforeend",'<button type="button" class="qback" aria-label="Previous question" title="Previous question">←</button>');}
  window.scrollTo(0,s.y);var f=$("h1",main);if(f)f.focus({preventScroll:true});}
 function answered(){var P=LIVE||L;return !!P&&!P.over&&(P.slop?P.n>0:P.first.size>0);}
 /* history guard: the lesson's own entry is marked kl, a copy on top of it kg; Back pops to kl */
@@ -7875,6 +7850,7 @@ if(window.name==="kstest"&&window.__k)window.__k.jump=function(i){L.i=i;L.phase=
 /* ---------- Controls ---------- */
 function showTier(){
  $("#gcse-tier-summary").textContent=S.tier==="F"?"Foundation":"Higher";
+ $("#gcse-tier-badge").textContent=S.tier==="F"?"FT":"HT";
 }
 showTier();
 $$('input[name="tier"]').forEach(function(r){
@@ -7889,16 +7865,12 @@ $$('input[name="tier"]').forEach(function(r){
   if(L){say("Tier set to "+label+". This applies from your next lesson.");}
   else{say("Tier set to "+label+".");route(false);$("#gear > summary").focus();}};
 });
-var big=$("#opt-big"),snd=$("#opt-sound");
-big.checked=!!S.big;snd.checked=!!S.sound;
-document.documentElement.classList.toggle("big",!!S.big);
-big.onchange=function(){S.big=big.checked;save();document.documentElement.classList.toggle("big",S.big);};
 
-snd.onchange=function(){setSound(snd.checked);if(snd.checked)chime();};
 
 
 /* Confirm when a learner navigates away from an unfinished revision activity. */
 var siteLeaveAllowed=false;
+$("#clear-gcse-data").addEventListener("narajos:course-cleared",function(){siteLeaveAllowed=true;});
 function siteWorkActive(){
  var p=LIVE||L;
  return KGFC.isActive()||!!(p&&!p.over&&(document.body.dataset.view==="lesson"||!!document.querySelector(".ltop")));
