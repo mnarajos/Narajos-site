@@ -19,13 +19,13 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
-   ["Period", "The period is the time for one wave to pass a point. period = 1 ÷ frequency. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
+   ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
   watch: "Amplitude is measured from the rest position to a crest, not from the bottom of a trough to the top of a crest.",
   take: [
    "Amplitude is the maximum displacement from the rest position. Wavelength is the distance between the same point on neighbouring waves.",
-   "Frequency is the number of waves per second, in hertz.",
-   "period = 1 ÷ frequency."
+   "Frequency is the number of waves per second, in hertz (Hz).",
+   "period = ⟦1|frequency⟧."
   ]
  },
  "p6-wavespeed": {
@@ -39,7 +39,7 @@ export const gcseLearnTextP6 = {
   watch: "Check the units. Change kilohertz or megahertz into hertz, and centimetres into metres.",
   take: [
    "wave speed = frequency × wavelength.",
-   "Frequency is in hertz and wavelength is in metres.",
+   "Frequency is in hertz (Hz) and wavelength is in metres.",
    "The speed depends on the material the wave travels through."
   ]
  },

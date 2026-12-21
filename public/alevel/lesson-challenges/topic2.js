@@ -108,7 +108,7 @@
         choices: [['5060', '50 and 60 °C'], ['2040', '20 and 40 °C'], ['4050', '40 and 50 °C'], ['6070', '60 and 70 °C']], answer: '5060',
         hints: ['Find the biggest difference between neighbouring rows.'], correct: 'From 0.35 to 0.80: an increase of 0.45, the largest.', retry: 'Subtract each value from the next.', model: '50 and 60 °C.'},
       {id: 'me-percent', title: 'How much more pigment?', intro: beet, prompt: 'Calculate the percentage increase in absorbance from 50 °C to 60 °C. Give your answer to the nearest whole number.', kind: 'number', answer: 129, tolerance: 0.5, unitLabel: '%',
-        hints: ['⟦0.80 − 0.35|0.35⟧ × 100.'], correct: '⟦0.80 − 0.35|0.35⟧ × 100 = 128.6%, so 129%.', retry: 'Divide the increase by the 50 °C value.', model: '129%.'},
+        hints: ['⟦0.80 − 0.35|0.35⟧ × 100.'], correct: '⟦0.80 − 0.35|0.35⟧ × 100% = 128.6%, so 129%.', retry: 'Divide the increase by the 50 °C value.', model: '129%.'},
       {id: 'me-explain', title: 'Explain the leak', intro: beet, prompt: 'Explain why more pigment leaks out at 60 °C than at 20 °C. (3 marks)', kind: 'written',
         hints: ['What happens to phospholipids and to proteins as temperature rises?'],
         criteria: marks(['Phospholipids gain kinetic energy and move more, so the membrane becomes more permeable / fluid.', 'Membrane proteins denature (at high temperature), leaving gaps.', 'So pigment (from the vacuole) leaks out more easily, giving higher absorbance.']),

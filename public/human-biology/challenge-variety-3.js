@@ -318,7 +318,7 @@ var additions=[
  correct:75,tolerance:0,answerUnit:"%",
  numberFeedback:[[0.75,"This is the fraction. Multiply by 100 to give a percentage."],[25,"This is the percentage who still had the disease. The question asks for those free of it."]],
  model:"75%",
- explain:"Percentage = (⟦45|60⟧) × 100 = 75%.",
+ explain:"Percentage = (⟦45|60⟧) × 100% = 75%.",
  misconception:"Divide the number who were free of disease by the total, then multiply by 100.",
  hintCue:"Divide the part by the whole, then multiply by 100."
 },

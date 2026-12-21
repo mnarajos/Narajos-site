@@ -49,7 +49,7 @@ try {
       hints.push(await p.locator('#hintbox').innerText());
       assert.equal(await p.locator('#numin').inputValue(), '11');
     }
-    if(c.index!==8){assert(hints[0].includes(q.hintPrompt), JSON.stringify({width, ...c, expectedHint:q.hintPrompt, hints}));assert(hints.some(h=>/Initial rate = the gradient of the tangent:\s*change in volume\s+change in time\s*\./.test(h)));assert(!/Which equation|___/.test(hints.join(' ')));}
+    if(c.index!==8){assert(hints[0].includes(q.hintPrompt), JSON.stringify({width, ...c, expectedHint:q.hintPrompt, hints}));assert(hints.some(h=>/Initial\s+rate\s*=\s*the gradient of the tangent:\s*change in volume\s+change in time\s*\./.test(h)));assert(!/Which equation|___/.test(hints.join(' ')));}
     const hintHTML = await p.locator('#hintbox').innerHTML();
     await p.locator('.q-reteach').press('Enter');
     await p.getByRole('link', { name: 'Return to your question', exact: true }).first().press('Enter');
