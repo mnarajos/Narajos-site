@@ -159,6 +159,8 @@ jobs:
         run: node scripts/check-alevel-lesson-challenges.mjs
       - name: Check Challenge figure text is legible on a phone
         run: node scripts/check-alevel-challenge-figure-text.mjs
+      - name: Check practical figure text is legible on a phone
+        run: node scripts/check-alevel-practical-figure-text.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -238,6 +240,7 @@ jobs:
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-no-raw-fraction-markers.mjs
           node scripts/check-alevel-topic6-precision.mjs
           node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
@@ -388,6 +391,12 @@ jobs:
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
         run: node scripts/check-gcse-support.mjs
+      - name: Test GCSE button row across question types
+        run: node scripts/check-gcse-button-row.mjs
+      - name: Test GCSE hint spacing
+        run: node scripts/check-gcse-hint-spacing.mjs
+      - name: Test division fractions
+        run: node scripts/check-fractions.mjs
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
@@ -436,6 +445,8 @@ jobs:
         run: node scripts/check-ks3-practice-flow.mjs
       - name: Test longer KS3 lesson journeys
         run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test KS3 Challenges
+        run: node scripts/check-ks3-challenges.mjs
       - name: Test Year 9 lesson structure
         run: node scripts/check-ks3-year9-structure.mjs
       - name: Test Year 9 enquiries
@@ -553,6 +564,12 @@ jobs:
           node scripts/check-alevel-enzyme-factor2-choice-hints.mjs
           node scripts/check-alevel-enzyme-factor2-format-hints.mjs
 
+      - name: Test reconciled hint corrections 818
+        run: |
+          node scripts/check-alevel-enzyme-remaining-choice-hints.mjs
+          node scripts/check-alevel-enzyme-remaining-format-hints.mjs
+          node scripts/check-alevel-enzyme-order-hints.mjs
+
   chromium-lesson-support:
     runs-on: ubuntu-24.04
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
@@ -587,6 +604,7 @@ jobs:
           node scripts/check-alevel-lesson-hub.mjs
           node scripts/check-human-lesson-hub.mjs
           node scripts/check-gcse-lesson-hub.mjs
+          node scripts/check-catchup-video-links.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
       - name: Retain lesson-support screenshots for visual review

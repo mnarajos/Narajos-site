@@ -119,3 +119,15 @@ lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge {
 lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge::before {
   border-width: .55rem 0 .55rem .85rem;
 }
+
+lesson-animation .lesson-animation-sound {
+  margin: .4rem 0 0;
+  padding: .35rem .8rem;
+  min-height: 2.75rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  cursor: pointer;
+}

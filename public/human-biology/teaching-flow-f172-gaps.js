@@ -72,7 +72,7 @@
       [["Sample A has twice as many copies of the DNA gene per cell.", "The measurement is of mRNA. Gene copy number was not measured."],
        ["Sample A has exactly twice as much working protein per cell.", "Translation and protein activity were not measured."],
        ["Every cell in sample A has exactly twice as much message as every cell in B.", "A total from many cells gives an average and does not show the variation between cells."]],
-      "8 ÷ 4 = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A. A protein measurement would answer a different question.",
+      "⟦8|4⟧ = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A. A protein measurement would answer a different question.",
       ["Which molecule did the investigation measure?"], "Return to the two samples in the worked example.")),
     ask("express", mc("express", "Link", "Skin cells make keratin and do not make insulin, although they contain the insulin gene. Which explanation is correct?", 2,
       "The insulin gene is not expressed in skin cells.",

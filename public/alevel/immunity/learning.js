@@ -88,7 +88,7 @@
       prompt:'Evaluate the claim that vaccine A gives better protection because its mean antibody concentration is higher. Calculate the observed infection percentage for each group.',kind:'written',
       hints:['Divide each infection count by its own group total. Compare those results separately from the antibody means.'],
       criteria:'Calculate both infection percentages; compare these with the antibody levels; identify missing design or uncertainty information.',
-      model:'A has a higher mean antibody concentration (80 versus 50 arbitrary units). Observed infection was 12 ÷ 200 × 100 = 6% for A and 8 ÷ 200 × 100 = 4% for B: A is 2 percentage points higher in this sample. The figures do not establish why the groups differ or whether the difference is statistically significant. Exposure, allocation and antibody variation are unreported; neither illness severity nor transmission was measured.',next:'challenge-signal'
+      model:'A has a higher mean antibody concentration (80 versus 50 arbitrary units). Observed infection was ⟦12|200⟧ × 100 = 6% for A and ⟦8|200⟧ × 100 = 4% for B: A is 2 percentage points higher in this sample. The figures do not establish why the groups differ or whether the difference is statistically significant. Exposure, allocation and antibody variation are unreported; neither illness severity nor transmission was measured.',next:'challenge-signal'
     },
     'challenge-signal': {
       route:'challenge',title:'What does a stronger signal mean?',
@@ -146,8 +146,8 @@
         intro:'<p>Researchers counted helper T cells specific to one influenza antigen in a sample of blood. The results are simulated.</p>'+table('Helper T cells specific to one influenza antigen', ['Day after infection', 'Cells per µL of blood'], [['0', '50'], ['7', '3200']]),
         prompt:'Assume every cell divided into two at the same rate and no cells died. How many rounds of mitosis took place between day 0 and day 7?', kind:'number', answer:6, tolerance:0,
         hints:['How many times larger is 3200 than 50? Then: how many doublings give that factor?'],
-        correct:'3200 ÷ 50 = 64, and 2⁶ = 64, so there were 6 rounds of mitosis.', retry:'Work out the factor of increase first, then the power of 2 that gives it.',
-        model:'6: 3200 ÷ 50 = 64 = 2⁶.', next:'cm-explain'
+        correct:'⟦3200|50⟧ = 64, and 2⁶ = 64, so there were 6 rounds of mitosis.', retry:'Work out the factor of increase first, then the power of 2 that gives it.',
+        model:'6: ⟦3200|50⟧ = 64 = 2⁶.', next:'cm-explain'
       },
       'cm-explain': {
         route:'challenge', title:'Explain the increase',
@@ -224,8 +224,8 @@
         intro:`<p>A person was exposed to the same antigen twice, one year apart. The table shows the antibody concentration in their blood after each exposure. The results are simulated.</p>${antibodyTable}`,
         prompt:'How many times greater is the peak antibody concentration after the second exposure than after the first?', kind:'number', answer:15, tolerance:0,
         hints:['Find the highest value in each column.'],
-        correct:'600 ÷ 40 = 15 times greater, and the peak came at day 7, not day 14.', retry:'Divide the highest value after the second exposure by the highest value after the first.',
-        model:'15: 600 ÷ 40.', next:'hu-score'
+        correct:'⟦600|40⟧ = 15 times greater, and the peak came at day 7, not day 14.', retry:'Divide the highest value after the second exposure by the highest value after the first.',
+        model:'15: ⟦600|40⟧.', next:'hu-score'
       },
       'hu-score': {
         route:'challenge', title:'Which answer scores more?',
@@ -300,8 +300,8 @@
         route:'challenge', title:'Calculate the fall',
         intro:`<p>The table shows measles cases in one country at two levels of vaccination coverage. The results are simulated.</p>${measlesTable}`,
         prompt:'Calculate the percentage decrease in measles cases.', unitLabel:'%', kind:'number', answer:97.5, tolerance:0.05,
-        hints:['(12 000 − 300) ÷ 12 000 × 100.'],
-        correct:'(12 000 − 300) ÷ 12 000 × 100 = 97.5%.', retry:'Find the decrease, divide by the original number of cases, then multiply by 100.',
+        hints:['⟦12 000 − 300|12 000⟧ × 100.'],
+        correct:'⟦12 000 − 300|12 000⟧ × 100 = 97.5%.', retry:'Find the decrease, divide by the original number of cases, then multiply by 100.',
         model:'97.5%.', next:'va-herd'
       },
       'va-herd': {

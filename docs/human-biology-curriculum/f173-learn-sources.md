@@ -26,6 +26,12 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-rf | 3 | number | produce | C:M R:M A:M S:M | f173/a3#worked |
 | f173-r-a3-ms | 3 | single | produce | C:H R:H A:H S:M | f173/a3#separation |
 | f173-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f173/a3#separation |
+| f173-r-a3-benedict-negative | 3 | single | produce | C:M R:M A:M S:M | learn-gap: 3.3.1 |
+| f173-r-a3-fehling-aldehyde | 3 | single | recognise | C:M R:M A:M S:L | learn-gap: 3.3.1 |
+| f173-r-a3-lipid-tests | 3 | single | produce | C:M R:M A:M S:M | learn-gap: 3.3.1 |
+| f173-r-a3-blot-choice | 3 | single | produce | C:H R:M A:H S:M | learn-gap: 3.4 |
+| f173-r-a3-titration-indicator | 3 | single | produce | C:M R:M A:H S:M | learn-gap: 3.5.1 |
+| f173-r-a3-titration-calc | 3 | number | produce | C:M R:M A:M S:M | learn-gap: 3.5.1 |
 
 ## Diagrams for the added teaching
 

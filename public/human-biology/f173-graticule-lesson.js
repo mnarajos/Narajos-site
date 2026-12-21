@@ -21,14 +21,14 @@
   const kit = window.KeystoneHumanFlowKit.begin(key);
   const apply = window.KeystoneHumanTeaching.written(
     "At a different objective, 40 eyepiece divisions span 10 stage intervals of 10 µm each. A cell spans 14 eyepiece divisions. Calculate its width and explain why the earlier calibration cannot be reused.",
-    ["The known span is 10 × 10 = 100 µm.", "Each eyepiece division represents 100 ÷ 40 = 2.5 µm, giving 14 × 2.5 = 35 µm.", "Changing the objective changes the specimen length represented by one eyepiece division."],
+    ["The known span is 10 × 10 = 100 µm.", "Each eyepiece division represents ⟦100|40⟧ = 2.5 µm, giving 14 × 2.5 = 35 µm.", "Changing the objective changes the specimen length represented by one eyepiece division."],
     "The 40 eyepiece divisions cover 100 µm, so each represents 2.5 µm with this objective. The cell is 35 µm wide. The earlier factor describes a different objective and would give the wrong width.",
     ["Find the known length first. What fraction of it does the cell occupy?"]
   );
   kit.finish([
     {type: "input", key: "scales", heading: "Which scale gives a known length?", paragraphs: lesson.explain},
     {type: "input", key: "worked", heading: "From aligned marks to a cell width", paragraphs: [
-      "At one objective, eyepiece marks 5 and 25 line up with stage marks 2 and 8. Each stage interval is 10 µm. The known span is (8 − 2) × 10 = 60 µm. That length covers 25 − 5 = 20 eyepiece divisions, so one eyepiece division represents 60 ÷ 20 = 3 µm.",
+      "At one objective, eyepiece marks 5 and 25 line up with stage marks 2 and 8. Each stage interval is 10 µm. The known span is (8 − 2) × 10 = 60 µm. That length covers 25 − 5 = 20 eyepiece divisions, so one eyepiece division represents ⟦60|20⟧ = 3 µm.",
       "Replace the stage micrometer with the specimen, keeping the same objective. A cell extending from eyepiece mark 10 to mark 17 covers seven intervals. Its width is 7 × 3 = 21 µm."
     ]},
     {type: "ask", id: "intervals", q: kit.choice("intervals", "Measure", "Using that same objective, a cell extends from eyepiece mark 4 to mark 12. What is its width?", 1, [

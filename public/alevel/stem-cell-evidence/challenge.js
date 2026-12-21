@@ -15,7 +15,7 @@
       prompt: 'Calculate the percentage of cells containing M that shortened. Explain why the claim “every cell containing M functions like a muscle cell” is too strong.',
       hints: ['Only cells containing M belong in the denominator. What did the other cells in that group do?'],
       criteria: 'Use 21 out of 36. Distinguish detection of a marker protein from an observed function.',
-      model: '21 ÷ 36 × 100 = 58.3% (to one decimal place). Shortening provides evidence of a muscle-like function under these conditions. The other 15 cells with M did not shorten in this test. M is evidence of one feature, and even shortening does not establish all the properties of a mature muscle cell.',
+      model: '⟦21|36⟧ × 100 = 58.3% (to one decimal place). Shortening provides evidence of a muscle-like function under these conditions. The other 15 cells with M did not shorten in this test. M is evidence of one feature, and even shortening does not establish all the properties of a mature muscle cell.',
       next: 'challenge-potency'
     },
     'challenge-potency': {

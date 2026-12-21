@@ -156,7 +156,7 @@ var notes={
       "lines": [
         "Light microscopes can examine suitable living cells. Electron microscopes reveal finer structural details in prepared specimens.",
         "TEM reveals internal structures in thin sections; SEM shows detailed surface features.",
-        "Magnification = image size ÷ actual size. Convert measurements into matching units first."
+        "Magnification = ⟦image size|actual size⟧. Convert measurements into matching units first."
       ]
     },
     "a3": {
@@ -352,7 +352,22 @@ const focusedLessons={
  "f174/1.2.processing":{area:"a1",section:"1.2",title:"How can preparation change the nutrients in a portion?",practice:"a1",lines:["Compare peeling, cooking and storage using the portion eaten."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
+ "f170/2.1.3.bowel":{area:"a2",section:"2.1.3",title:"How can disease of the colon or pancreas change what the organ does?",practice:"2.1.3",lines:["Link a growth or inflammation in the colon, or a growth in the pancreas, to its effect on digestion, absorption or blood glucose."]},
+ "f170/3.1.1.sources":{area:"a3",section:"3.1.1",title:"Which gland makes each named hormone, and what does it do?",practice:"3.1.1",lines:["Name the gland or tissue that makes each hormone named in the course and say what the hormone does."]},
+ "f170/2.2.3.tools":{area:"a2",section:"2.2.3",title:"How do a radial pulse reading and a colonoscopy help diagnosis?",practice:"2.2.3",lines:["Say what each tool shows, and give a benefit and a limit of each."]},
+ "f170/3.2.2.planes":{area:"a3",section:"3.2.2",title:"How do a vertical and a transverse section show the brain and spinal cord?",practice:"3.2.2",lines:["Decide which kind of section an image shows and what it can and cannot show."]},
+ "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
+ "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
+ "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
+ "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
+ "f171/3.2.1.cancer":{area:"a3",title:"Why is cancer a topic in clinical immunology?",practice:"a3",lines:["Link a weaker immune response to cancer and say how clinical immunology tests help."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/3.3.1.tests":{area:"a3",section:"3.3.1",title:"What do Fehling's, Benedict's, Sudan III and emulsion tests show?",practice:"a3",lines:["Choose a chemical test for a sugar, lipid or protein and say how far the result can be trusted."]},
+ "f173/3.4.blots":{area:"a3",section:"3.4",title:"Southern, Northern and Western blots: which molecule?",practice:"a3",lines:["Match each blot to DNA, RNA or protein and say where PCR fits."]},
+ "f173/3.5.1.titration":{area:"a3",section:"3.5.1",title:"How does a titration find a concentration?",practice:"a3",lines:["Calculate a concentration from titration volumes and choose an indicator or instrument."]},
+ "f174/3.2.1.aminogroups":{area:"a3",section:"3.2.1",title:"What does the liver do with the amino groups of amino acids?",practice:"a3",lines:["Distinguish transamination from deamination and explain why urea is made."]},
+ "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
+ "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
@@ -946,7 +961,7 @@ function recapBody(unit,id,step,point) {
    {heading:"Renal system", text:"the renal/excretory system removes wastes and regulates water and ions.", figures:[1]}
   ],
   "f170/1.1.2/3": [
-   {heading:"Magnification", text:"Magnification = image size ÷ actual size.", figures:[0]},
+   {heading:"Magnification", text:"Magnification = ⟦image size|actual size⟧.", figures:[0]},
    {heading:"Fractionation", text:"Differential centrifugation separates components by sedimentation;", figures:[1]},
    {heading:"Cell counting", text:"a haemocytometer estimates cell concentration from a known chamber volume.", figures:[2]}
   ],

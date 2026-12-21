@@ -1,5 +1,20 @@
 // Learn text for unfinished GCSE Biology lessons, B2 Organisation. Text only: diagrams and questions are added later.
 export const gcseLearnTextB2 = {
+ "b2-foodtests": {
+  idea: "Food tests use a chemical reagent that changes colour when a nutrient is present. Each test is for one nutrient, so you choose the test that matches what you want to find. This shows which nutrients a food contains before it is digested.",
+  parts: [
+   ["Benedict’s test for reducing sugars", "Reducing sugars include glucose. Add a few drops of Benedict’s solution to the sample in a test tube, then heat it in a hot water bath for about five minutes. The solution starts blue. If a reducing sugar is present, it changes colour. The more sugar there is, the further the colour moves along this order: blue, green, yellow, orange and brick red. A sample that stays blue contains no reducing sugar that the test can detect. The photo below shows a series of tubes after the test. The tube numbered 0 is still blue, and the colour moves towards olive green in the tubes with increasing glucose concentration."],
+   ["Iodine test for starch", "Add a few drops of iodine solution to the sample. Iodine solution is orange-brown. If starch is present, it turns blue-black. If there is no starch, it stays orange-brown."],
+   ["Biuret test for protein", "Add biuret solution to the sample. Biuret solution is blue. If protein is present, it turns purple. If there is no protein, it stays blue. Biuret solution contains copper sulfate and sodium hydroxide, so wear eye protection and wash it off at once if it touches your skin."],
+   ["Ethanol emulsion test for lipids", "Shake the sample with ethanol, then add water. If a lipid is present, a cloudy white emulsion forms. If there is no lipid, the liquid stays clear. Ethanol is highly flammable, so keep it away from flames. The photo below shows four positive results side by side: the blue-black of the iodine test, the yellow-brown of a Benedict’s test, the purple of the biuret test and the cloudy white emulsion of the lipid test."]
+  ],
+  watch: "A colour change is the evidence. Say what the colour was before and after, and name the nutrient, not just the test.",
+  take: [
+   "Benedict’s solution is heated and goes from blue to green, yellow, orange or brick red for a reducing sugar such as glucose. A higher concentration of sugar gives a colour further along this order.",
+   "Iodine solution turns from orange-brown to blue-black for starch. Biuret solution turns from blue to purple for protein.",
+   "The ethanol emulsion test gives a cloudy white emulsion for a lipid. Ethanol is highly flammable."
+  ]
+ },
  "b2-levels": {
   idea: "Cells are organised into tissues, tissues into organs, and organs into organ systems that work together in an organism.",
   parts: [

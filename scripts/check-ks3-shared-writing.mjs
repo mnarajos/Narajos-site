@@ -33,9 +33,15 @@ try {
         const routes = page.getByRole("navigation", {name: "Learning routes"});
         const challenge = routes.getByRole("link", {name: "Challenge", exact: true});
         await challenge.focus(); await page.keyboard.press("Enter");
-        assert(await writing.isVisible(), `${path}: Challenge writing visible`);
-        assert.equal(await answer.inputValue(), draft, `${path}: draft follows Challenge`);
-        assert.equal(await review.evaluate(node => node.open), false, `${path}: model stays concealed`);
+        if (await page.locator("[data-ks3-challenge]").count()) {
+          // Lessons with an authored step-by-step Challenge show it here; the written task stays in Learn.
+          assert(await page.locator("[data-ks3-challenge]").isVisible(), `${path}: guided Challenge visible`);
+          assert.equal(await writing.isVisible(), false, `${path}: written task stays in Learn`);
+        } else {
+          assert(await writing.isVisible(), `${path}: Challenge writing visible`);
+          assert.equal(await answer.inputValue(), draft, `${path}: draft follows Challenge`);
+          assert.equal(await review.evaluate(node => node.open), false, `${path}: model stays concealed`);
+        }
         await routes.getByRole("link", {name: "Revise", exact: true}).click();
         assert.equal(await writing.isVisible(), false, `${path}: writing hidden in Revise`);
         await page.getByRole("button", {name: "Reteach", exact: true}).click();
@@ -52,9 +58,13 @@ try {
         assert.equal(await review.evaluate(node => node.open), true, `${path}: model review works by keyboard`);
         const direct = new URL(path); direct.searchParams.set("route", "challenge");
         await page.goto(direct.href);
-        assert(await writing.isVisible(), `${path}: direct Challenge entry`);
-        assert.equal(await answer.inputValue(), draft, `${path}: direct Challenge retains draft`);
-        assert.equal(await review.evaluate(node => node.open), false, `${path}: direct entry conceals model`);
+        if (await page.locator("[data-ks3-challenge]").count()) {
+          assert(await page.locator("[data-ks3-challenge]").isVisible(), `${path}: direct guided Challenge entry`);
+        } else {
+          assert(await writing.isVisible(), `${path}: direct Challenge entry`);
+          assert.equal(await answer.inputValue(), draft, `${path}: direct Challenge retains draft`);
+          assert.equal(await review.evaluate(node => node.open), false, `${path}: direct entry conceals model`);
+        }
         await page.goBack();
         assert(await writing.isVisible(), `${path}: browser return to Learn`);
         assert.equal(await answer.inputValue(), draft, `${path}: browser return retains draft`);

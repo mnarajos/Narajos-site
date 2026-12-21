@@ -319,7 +319,7 @@ try{
    seniorLessonIds.add(id);
   }
  }
- assert.equal(seniorLessonIds.size,48);
+ assert.equal(seniorLessonIds.size,49);
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=vaccine-memory&year=10");
  await pilotPage.locator("[data-catchup-check]").first().waitFor();
  {

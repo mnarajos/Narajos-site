@@ -310,7 +310,7 @@
       id: "reciprocal", term: "Reciprocal", variants: ["reciprocals", "reciprocal time", "reciprocal of time"],
       topics: [1, 5, 6], status: "prerequisite", support: "selective",
       meaning: "One divided by the original number or quantity.",
-      example: "The reciprocal of 20 seconds is 1 ÷ 20 = 0.05 s⁻¹.",
+      example: "The reciprocal of 20 seconds is ⟦1|20⟧ = 0.05 s⁻¹.",
       sources: [maths, dictionary + "reciprocal"], catchup: "#catchup-a1-enzfactors",
     },
     {
@@ -372,7 +372,7 @@
       id: "proportion", term: "Proportion", variants: ["proportions"],
       topics: allTopics, status: "prerequisite", support: "increased",
       meaning: "The share of a whole made up by one part. Divide the part by the total.",
-      example: "If 3 out of 12 cells are dividing, the proportion is 3 ÷ 12 = 0.25, or 25%.",
+      example: "If 3 out of 12 cells are dividing, the proportion is ⟦3|12⟧ = 0.25, or 25%.",
       sources: [maths, dictionary + "proportion"], catchup: "#catchup-a2-mitindex",
     },
     {

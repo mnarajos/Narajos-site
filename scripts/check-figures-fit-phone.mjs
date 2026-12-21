@@ -101,7 +101,7 @@ try {
   const failures = [];
   const queue = urls.flatMap(url => WIDTHS.map(width => [url, width]));
   let finished = 0;
-  const workers = [0, 1].map(async () => {
+  const workers = [0, 1, 2, 3].map(async () => {
     const context = await browser.newContext({viewport: {width: WIDTHS[0], height: 800}, reducedMotion: "reduce"});
     const page = await context.newPage();
     while (queue.length) {
