@@ -30,6 +30,14 @@ Source scan on3f6c665b inventories282 Topic2 entries; this is an inventory, not 
 
 Verification: focused real-question checks at320/1280 cover both reachable Hint stages, retained wrong response/exact Hint through teaching return, correct keyboard completion, answer concealment and reflow. No exhaustive random-elimination, ordinary preceding journey, physical-phone or manual assistive-technology coverage. Release requires required current-head checks, merge and public-source parity; record final disposition in the PR. The other registered unaudited scope remains open.
 
+### Source-first Topic2 follow-up: unfamiliar-context magnification
+
+Current-main source `983aeef736ec5bf9ead4f5a068f9d3a9e6b960ad` was checked against the register and open PR ownership. PR #967 does not touch `ctx2` magnification records; the separate generated `amag` source remains unreviewed for a later generator batch. The two fixed `a2/ctx2` `c2mag` variants (indices7/8) had no authored prompt and fell back to the generic numeric question, “Which equation links them?”.
+
+Add the same concise authored pair to both variants: first make the image and actual lengths use one unit; then use magnification = image size ÷ actual size and check the units cancel. Set `nomnem:true` so unrelated automatic memory selection cannot replace the method decision. Answers, figures, values, alternatives, feedback and lesson engine remain unchanged.
+
+Verification: the focused real-question check reaches both Hint stages for both variants at320/1280, enters a retained wrong numeric draft by keyboard, confirms Help timing without answer feedback, returns through Reteach with the draft and Hint text intact, completes the correct calculation and checks page reflow. The generated `amag` applications, ordinary preceding journey, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.
