@@ -30,6 +30,8 @@
     "Three test tubes in a metal rack in a school laboratory. The left tube holds a pale yellow-green liquid, the middle tube a blue-green liquid and the right tube a milky white liquid.",
     "A second photograph of silver halide precipitates, listed by the photographer as iodide, bromide and chloride. The colours look different from the first photograph because lighting changes how colour is recorded.", "Ciencies007", "CC BY-SA 4.0", sa4, "Resized");
 
+  const still = (n, width, height, alt, caption) => ({ src: "/assets/own-photos/bank/own-" + n + ".webp", width, height, alt, caption, source: docsSrc, credit: "Author's own photograph", licence: "Used by the author", licenceUrl: docsSrc, changes: n > 298 ? "Video still, cropped" : "Video still" });
+  const drawn = (file, width, height, alt, caption) => ({ src: "/assets/diagram-bank/" + file, width, height, alt, caption, source: docsSrc, credit: "Drawn for Narajos", licence: "Used by the author", licenceUrl: docsSrc, changes: "Original figure" });
   function lesson(key, title, goal, explain, takeHome) { const l = { title, goal, revision: 1, practice: "a3", explain, takeHome }; L[key] = l; return l; }
 
   // ------------------------------------------------------------ 3.1 reagent strips
@@ -173,6 +175,25 @@
         ["It makes the unknown sample more concentrated in the cuvette.", "A blank has none of the coloured substance and does not change the sample."],
         ["It chooses the wavelength of light automatically for you.", "The wavelength is selected separately, based on which light the solution absorbs most."]
       ], "The blank holds the solvent and every reagent but not the coloured substance, so only the substance's absorbance is measured.", ["What is left out of a blank?"], "Revisit the paragraph on blanks.") },
+      { type: "input", key: "cuvette", heading: "The cuvette, the blank and the reading", paragraphs: ["The sample goes in a cuvette, a small clear container that the light passes through. With a blank in place, the colorimeter is set to zero absorbance. Some colorimeters can also show percentage transmission (%T): the share of the light that passes through."],
+        photos: () => [still(295, 1280, 720, "A hand holds an empty clear square-sided cuvette beside a white colorimeter. A black handheld colorimeter lies to the left.", "A cuvette, held beside two kinds of colorimeter."),
+          still(296, 1280, 720, "A white colorimeter shows 0.00 Abs on its screen. A black handheld colorimeter lies beside it.", "The screen reads 0.00 Abs: zero absorbance."),
+          still(298, 1280, 720, "A white colorimeter shows 100 %T and a black handheld colorimeter shows 98.3 T.", "Readings of percentage transmission: 100 %T and 98.3 T."),
+          drawn("colorimetry-transmission-absorption-scales.svg", 660, 420, "A table: transmission 100%, 10% and 1% match absorbance 0.00, 1.00 and 2.00.", "Less light transmitted means a higher absorbance.")] },
+      { type: "ask", id: "transmission", q: kit.choice("transmission", "Calculate", "A display shows 93 %T. What does this mean?", 0, [
+        ["93% of the light passes through.", ""],
+        ["93% of the light is absorbed here.", "%T is transmission, the light that gets through."],
+        ["The solution is 93% pigment.", "The reading is about light, not the percentage of pigment."]
+      ], "Transmission is the share of light passing through, so only 7% is absorbed or scattered.", ["What does the T stand for?"], "Revisit percentage transmission.") },
+      { type: "input", key: "wavelength", heading: "Why the colour of light matters", paragraphs: ["The two readings below come from the same handheld colorimeter, first with red light and then with green light, taken to be on the same sample. Less green light gets through, so this sample absorbs green more than red. Choosing the colour that is absorbed most makes small differences in concentration easier to detect. A spectrophotometer lets you choose an exact wavelength, so it can be more sensitive than a simple colorimeter with a few filters or lamps."],
+        photos: () => [still(299, 560, 720, "A black handheld colorimeter with red light in its well. The screen shows 97.5 T.", "Red light: 97.5 T."),
+          still(300, 560, 720, "A black handheld colorimeter with green light in its well. The screen shows 74.0 T.", "Green light: 74.0 T."),
+          drawn("colorimetry-pigment-concentration.svg", 660, 420, "Three cuvettes with 0, 50 and 100 per cent pigment. More pigment means fewer light arrows get through.", "More pigment: less light transmitted and more absorbed.")] },
+      { type: "ask", id: "best-light", q: kit.choice("best-light", "Choose", "A sample reads 97.5 %T with red light and 74.0 %T with green light. Which light should be used?", 0, [
+        ["Green, as more of it is absorbed.", ""],
+        ["Red, as more of it gets through.", "Light that mostly passes through changes little with concentration."],
+        ["Either, as both give a number.", "The colour that is absorbed most gives the most useful readings."]
+      ], "Green light is absorbed more, so changes in concentration give bigger changes in the reading.", ["Which light had less getting through?"], "Revisit the colour of light.") },
       { type: "input", key: "curve", heading: "Standards and the calibration curve", paragraphs: [l.explain[1],
         "Serial dilution means taking a measured volume of a solution, adding a measured volume of water, mixing, and repeating. Pipetting errors build up from one tube to the next. Teaching data below are invented for practice."],
         photos: () => [own(a + "red-tubes-colour-gradient.webp", 960, 720,

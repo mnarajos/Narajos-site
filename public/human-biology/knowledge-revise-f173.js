@@ -298,4 +298,38 @@
      ["10 mmol/dm\u00b3, divided by eight", "Each step halves it; two steps divide by four, not eight."],
      ["80 mmol/dm\u00b3, unchanged", "Adding water lowers the concentration."]],
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
+
+  // ---- Instruments, separation and biosensors (3.2.2, 3.4, 3.5.3), added 21 Dec
+  S("a3-aas", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M",
+    "In atomic emission spectroscopy, what identifies the element?",
+    [["The wavelengths of light it gives out", ""], ["The mass of the pellet it forms", "A pellet belongs to centrifugation."], ["The time it takes to leave a column", "That is retention time, used in chromatography."], ["The colour of a reagent pad", "Reagent pads belong to test strips."]],
+    "Each element's hot atoms give out its own wavelengths.", "What do hot atoms give out?");
+  S("a3-icpms", "3.2.2", "core", "produce", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M",
+    "What is one disadvantage of ICP-MS for routine diagnosis?",
+    [["It is expensive and needs trained staff", ""], ["It can only measure one element", "ICP-MS measures many elements in one run."], ["It cannot detect very small amounts", "It is very sensitive."], ["It works only on gas samples", "Liquid samples are used."]],
+    "ICP-MS is powerful but costly to buy and run.", "Think about cost.");
+  S("a3-centrifuge", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M",
+    "In differential centrifugation, what is in the first, low speed pellet?",
+    [["Mainly nuclei, the largest parts", ""], ["Mainly ribosomes, the smallest", "The smallest parts need the fastest spins."], ["Only water and dissolved ions", "Dissolved substances stay in the liquid."], ["Mainly mitochondria alone", "Mitochondria need a faster spin."]],
+    "The largest, densest parts come down first.", "Which parts are largest?");
+  S("a3-flow", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M",
+    "In flow cytometry, what does forward scatter show?",
+    [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
+    "Light scattered forwards relates to cell size.", "What property affects how light passes round a cell?");
+  S("a3-hplc", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:M R:M A:M S:M",
+    "What does a larger peak area on an HPLC trace suggest?",
+    [["More of that substance", ""], ["A longer retention time", "Retention time is read along the horizontal axis."], ["A stronger hold on the column", "How strongly it is held affects time, not area."], ["A different substance", "Identity is judged from retention time against a standard."]],
+    "Peak area relates to the amount of substance.", "What does a bigger signal mean?");
+  S("a3-electro", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M",
+    "Which way does DNA move during electrophoresis, and why?",
+    [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
+    "Opposite charges attract.", "What is the charge on DNA?");
+  S("a3-biosensor", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M",
+    "What does the transducer in a biosensor do?",
+    [["Turns the change into a signal", ""], ["Recognises the target molecule", "The enzyme or antibody does the recognising."], ["Stores the sample until later", "It does not store samples."], ["Destroys any other molecules", "It does not remove other molecules."]],
+    "The transducer converts a chemical change into a measurable signal.", "What is produced for the display?");
+  S("a3-transmission", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M",
+    "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
+    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
+    "100% minus 80% is 20%.", "What is left after the transmitted light?");
 })();

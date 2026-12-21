@@ -40,6 +40,14 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-colorimeter-wavelength | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#how |
 | f173-r-a3-calibration-read | 3 | number | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#curve |
 | f173-r-a3-serial-dilution | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#curve |
+| f173-r-a3-aas | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.2.instruments#principles |
+| f173-r-a3-icpms | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.2.instruments#choosing |
+| f173-r-a3-centrifuge | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.centrifugation#steps |
+| f173-r-a3-flow | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.flowcytometry#principle |
+| f173-r-a3-hplc | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.hplc#trace |
+| f173-r-a3-electro | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.electrophoresis#gel |
+| f173-r-a3-biosensor | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.3.biosensors#parts |
+| f173-r-a3-transmission | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#cuvette |
 
 ## Diagrams for the added teaching
 
