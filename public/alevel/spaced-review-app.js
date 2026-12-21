@@ -35,7 +35,8 @@ function create(E){
  function reducedMotion(){try{return !!(root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){return true;}}
  function confetti(){
   if(reducedMotion()||!root.document||!root.document.body)return;
-  var colours=["#0f766e","#f97316","#eab308","#ec4899","#6366f1","#22c55e"],box=root.document.createElement("div");
+  var accent=(root.getComputedStyle?root.getComputedStyle(root.document.body).getPropertyValue("--skin-accent"):"").trim()||"#0a6b66";
+  var colours=[accent,"#e97620","#f5b82e","#7fd6cd","#6a6fd8"],box=root.document.createElement("div");
   box.className="kr-confetti";box.setAttribute("aria-hidden","true");
   for(var i=0;i<36;i++){var p=root.document.createElement("span");p.style.left=(Math.random()*100)+"%";p.style.background=colours[i%colours.length];p.style.animationDelay=(Math.random()*0.8)+"s";p.style.animationDuration=(2.2+Math.random()*1.6)+"s";p.style.transform="rotate("+Math.floor(Math.random()*360)+"deg)";box.appendChild(p);}
   root.document.body.appendChild(box);
