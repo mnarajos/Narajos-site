@@ -8145,7 +8145,7 @@ function showQ(){
   body='<label class="numlab" for="numin">Your answer</label><div class="numrow"><input id="numin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"'+(q.unit?' aria-describedby="numunit"':'')+'>'+(q.unit?'<span class="unit" id="numunit">'+esc(q.unit)+'</span>':'')+'</div><p class="hint">Numbers only – units are optional.</p>';
  }else if(q.t==="order"){
   var idx=q.items.map(function(_,i){return i;}),s;
-  do{s=shuffle(idx);}while(s.every(function(v,i){return v===i;})&&idx.length>1);
+  s=shuffle(idx);if(idx.length>1&&s.every(function(v,i){return v===i;}))s=idx.slice(1).concat(idx[0]);
   L.cur.list=s;
   body='<p class="hint">Use the arrow buttons to move each item up or down.</p><ol class="order" id="ord"></ol>';
  }else if(q.t==="match"){
