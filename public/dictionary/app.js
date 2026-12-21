@@ -60,10 +60,30 @@
       notice.textContent = found.length ? `Showing ${first + 1}–${end} of ${found.length} meanings.` : 'No matching meanings. Try another term or course.';
       function pager() {
         const nav = node('nav'); nav.className = 'dictionary-pages'; nav.setAttribute('aria-label', 'Dictionary results pages');
-        const move = delta => { page += delta; render(); notice.tabIndex = -1; notice.focus(); notice.scrollIntoView({block:'start'}); };
-        const previous = button('Previous 50', () => move(-1)), next = button('Next 50', () => move(1));
-        previous.disabled = page === 0; next.disabled = page >= pages - 1;
-        nav.append(previous, node('span', `Page ${page + 1} of ${pages}`), next);
+        const goTo = target => {
+          page = target;
+          render();
+          notice.tabIndex = -1;
+          notice.focus();
+          notice.scrollIntoView({block:'start'});
+        };
+        const previous = button('‹', () => goTo(page - 1));
+        const next = button('›', () => goTo(page + 1));
+        previous.setAttribute('aria-label', 'Previous page');
+        next.setAttribute('aria-label', 'Next page');
+        previous.title = 'Previous page';
+        next.title = 'Next page';
+        previous.disabled = page === 0;
+        next.disabled = page >= pages - 1;
+        const numbers = node('div');
+        numbers.className = 'dictionary-page-numbers';
+        for (let index = 0; index < pages; index++) {
+          const number = button(String(index + 1), () => goTo(index));
+          number.setAttribute('aria-label', `Page ${index + 1}`);
+          if (index === page) number.setAttribute('aria-current', 'page');
+          numbers.append(number);
+        }
+        nav.append(previous, numbers, next);
         return nav;
       }
       if (pages > 1) content.append(pager());
