@@ -62,7 +62,7 @@ assert.doesNotMatch(cardiacKey,/base \(apex\)/);
 const fibres=questions('fibres','homeo');
 const fibrePrompt='A question asks: “Compare structural adaptations of fast and slow skeletal muscle fibres for supplying ATP.” (2 marks) Which answer would score more marks?';
 const fibreComparison=question(fibres,fibrePrompt);
-assert.equal(fibres.length,11);assert.equal(fibres[8],fibreComparison);
+assert.equal(fibres.length,12);assert.equal(fibres[8],fibreComparison);
 assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
 assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
 assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
