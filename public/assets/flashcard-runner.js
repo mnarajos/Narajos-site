@@ -5,10 +5,10 @@
 function hintPattern(answer){return String(answer).replace(/[A-Za-z]+/g,function(w){return w.charAt(0)+new Array(w.length).join("_");});}
 function hintLabel(answer){var w=String(answer).match(/[A-Za-z]+/g)||[];return "Hint: "+w.length+(w.length===1?" word, starting with ":" words, starting with ")+w.map(function(x){return x.charAt(0);}).join(", ");}
 function create(E){
- var engine=root.KeystoneReview.open("aqa-alevel-biology-7402");
- var storageKey="narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
+ var engine=root.KeystoneReview.open(E.engineId||"aqa-alevel-biology-7402");
+ var storageKey=E.storageKey||"narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
  function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
- Object.keys(E.CARDS).forEach(function(deck){
+ Object.keys(E.CARDS||{}).forEach(function(deck){
   E.CARDS[deck].forEach(function(c){
    var id=deck+":"+hash(String(c[0])+"|"+String(c[1]));
    var o={id:id,deck:deck,front:String(c[0]),back:String(c[1]),aliases:Array.isArray(c[2])?c[2]:[],note:typeof c[3]==="string"?c[3]:""};
@@ -18,7 +18,7 @@ function create(E){
  });
  function allIds(){return cards.map(function(c){return c.id;});}
  /* Reverse definitions were removed (21 December 2026); an old saved set that contains them is ignored. */
- function lookup(id){return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
+ function lookup(id){if(E.lookup)return E.lookup(id);return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
  function progress(){return engine.stats(allIds());}
  function secureCards(){return cards.filter(function(c){return engine.secure(c.id);});}
@@ -45,7 +45,7 @@ function create(E){
   root.document.body.appendChild(box);
   root.setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},4500);
  }
- var modeKey="narajos-alevel-review-mode-v1";
+ var modeKey=E.modeKey||"narajos-alevel-review-mode-v1";
  function getMode(){try{return localStorage.getItem(modeKey)==="flip"?"flip":"type";}catch(_){return "type";}}
  function setMode(m){try{localStorage.setItem(modeKey,m);}catch(_){}}
  function modeButtons(){var m=getMode();
@@ -99,8 +99,8 @@ function create(E){
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
   var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
-  var typeMode=active.mode==="type",total=active.original.length,toast=active.toast;delete active.toast;
-  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
+  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base)),total=active.original.length,toast=active.toast;delete active.toast;
+  var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
     '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
@@ -137,7 +137,7 @@ function create(E){
   /* Only the card, the expected answer and the typed word are sent: no identifier, cookie or referrer. */
   try{
    if(!reportsOn()||!root.fetch)return;
-   var body=JSON.stringify({v:1,deck:base.deck,id:base.id,clue:base.front.slice(0,300),answer:base.back.slice(0,120),typed:String(typed).replace(/\s+/g," ").trim().slice(0,80)});
+   var ref=E.reportRef?E.reportRef(base):{deck:base.deck,id:base.id};var body=JSON.stringify({v:1,deck:ref.deck,id:ref.id,clue:base.front.slice(0,300),answer:base.back.slice(0,120),typed:String(typed).replace(/\s+/g," ").trim().slice(0,80)});
    root.fetch(E.reportsUrl(),{method:"POST",headers:{"content-type":"application/json"},body:body,credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(function(){});
   }catch(_){}
  }
@@ -196,19 +196,22 @@ function create(E){
   var before=Array.isArray(active.secureAtStart)?active.secureAtStart:null;
   var gained=before?ids.filter(function(id){return engine.secure(id)&&before.indexOf(id)<0;}).length:0;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
-  var breezing=total>=10&&right/total>=0.9&&newCards().length>0;
+  var good=total>=10&&right/total>=0.9;
+  var fl=E.finishLinks?E.finishLinks({good:good,total:total,right:right}):{back:"#spaced",more:good&&newCards().length>0?{href:"#spaced-new",label:"Learn "+Math.min(12,newCards().length)+" new cards"}:null};
+  var breezing=!!fl.more;
   var first=!active.over;
   active.over=true;saveActive();
-  var quip=right/Math.max(1,total)<0.6?"Every card you missed comes back soon. That is how memory sticks. 💪":pickOne(QUIPS,total+right);
+  var quip=right/Math.max(1,total)<0.6?"Every card you missed comes back soon. That is how memory sticks. 💪":pickOne(E.quips||QUIPS,total+right);
   var tiles='<div class="kr-tiles"><div><strong>'+total+'</strong><span>'+(total===1?"card":"cards")+' done</span></div><div><strong>'+right+'</strong><span>right first time</span></div>'+(gained?'<div><strong>'+gained+'</strong><span>now secure</span></div>':'')+'</div>';
-  E.render('<p class="crumb"><a href="#spaced">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
-   (breezing?'<a href="#spaced-new" class="btn primary">Learn '+Math.min(12,newCards().length)+' new cards</a><a href="#spaced" class="btn">Back to review</a>':'<a href="#spaced" class="btn primary">Back to review</a>')+'</div></div>');
+  E.render('<p class="crumb"><a href="'+E.esc(fl.back)+'">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
+   (breezing?'<a href="'+E.esc(fl.more.href)+'" class="btn primary">'+E.esc(fl.more.label)+'</a><a href="'+E.esc(fl.back)+'" class="btn">Back to review</a>':'<a href="'+E.esc(fl.back)+'" class="btn primary">Back to review</a>')+'</div></div>');
   if(first)confetti();
   active=null;
  }
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
- return {route:route,isActive:isActive,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
+ return {route:route,isActive:isActive,adopt:adopt,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
-root.KeystoneAlevelReview={create:create,hintPattern:hintPattern};
+root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern};
 })(window);

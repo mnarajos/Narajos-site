@@ -286,7 +286,7 @@ export async function checkAssessmentJourneys(browser,base) {
       page=await context.newPage();
       if(course==="gcse"){
         await open("/gcse/#flashcards");
-        await page.locator("#kr-typed").check();
+        await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
       }
       await open("/"+course+"/#"+route);
       const draft=page.locator("#kr-input");
@@ -309,7 +309,7 @@ export async function checkAssessmentJourneys(browser,base) {
       assert.equal(await resumedDraft.inputValue(),"my first draft");
       assert(await resumedDraft.evaluate(el=>el.readOnly));
       // The A-level review has two grading buttons; GCSE still offers "Finish as reviewed".
-      await page.getByRole("button",{name:course==="alevel"?"Not yet":"Finish as reviewed"}).press("Enter");
+      await page.getByRole("button",{name:"Not yet"}).press("Enter");
       const matchedId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
       // Fraction formatting removes the division glyph from DOM textContent.
       // Type the accepted source answer, rather than copying the rendered fraction's two spans.
@@ -318,13 +318,13 @@ export async function checkAssessmentJourneys(browser,base) {
         : await page.locator(".kr-answer").textContent();
       await resumedDraft.fill(typedAnswer);
       await resumedDraft.press("Enter");
-      await page.getByRole("button",{name:course==="alevel"?"I knew it":"Record typed match"}).press("Enter").catch(async error=>{
+      await page.getByRole("button",{name:"I knew it"}).press("Enter").catch(async error=>{
         const state=await page.evaluate(()=>({input:document.querySelector("#kr-input")?.value,answer:document.querySelector(".kr-answer")?.textContent,comparison:document.querySelector("#kr-comparison")?.textContent,button:document.querySelector("#kr-good")?.textContent,hash:location.hash}));
         throw new Error("Typed-match review failed for "+course+" / "+matchedId+": "+JSON.stringify(state),{cause:error});
       });
       const recalledId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
       await page.locator("#kr-reveal").tap();
-      await page.getByRole("button",{name:course==="alevel"?"I knew it":"I recalled it before revealing"}).tap();
+      await page.getByRole("button",{name:"I knew it"}).tap();
       const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storage);
       assert.equal(state.firstEvidence[id],course==="alevel"?"again":"revealed");
       assert.equal(state.firstEvidence[matchedId],"matched");
