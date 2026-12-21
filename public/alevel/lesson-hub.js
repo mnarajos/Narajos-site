@@ -16,32 +16,38 @@
   replication:{video:{id:"QNZmc5aJgSI",name:"DNA replication"}},
   nucleic:{skill:sk("basefreq","Base frequencies in DNA")},tests:{skill:sk("dil","Dilution series")},
   atp:{practice:{href:"/alevel/independent-practice/co-transport/#kidney",name:"ATP use in active transport"}},
-  enzfactors:{skill:sk("arate","Rates from enzyme results")},enzfactors2:{skill:sk("perr","Uncertainty and percentage error")}
+  enzfactors:{video:{"id":"53lF5xi-eWk","name":"Factors affecting enzyme activity"},skill:sk("arate","Rates from enzyme results")},enzfactors2:{video:{"id":"53lF5xi-eWk","name":"Enzyme concentrations and inhibitors"},skill:sk("perr","Uncertainty and percentage error")}
  },a3:{
+  insects:{video:{"id":"Zpzhwdt-uWs","name":"Gas exchange in insects"}},
   lungs:{video:{id:"Wyer9wvaxmM",name:"Ventilation and gas exchange"}},
   phloem:{video:{id:"JmyD6G0tyXU",name:"Sucrose translocation"}},
-  sav:{skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
+  sav:{video:{"id":"d8ZRi7mnCyo","name":"Surface area to volume ratio"},skill:sk("savc","Surface area to volume ratio")},lungdata:{skill:sk("ventco","Ventilation and cardiac output")},
   fish:{exam:ex("countercurrent","Countercurrent exchange"),practice:{href:"/alevel/independent-practice/haemoglobin-evidence/#fish-exchange",name:"fish-gill gradients and flow"}},
   heart:{video:{id:"2iimVfz1RYI",name:"The cardiac cycle"},exam:ex("pressures","Explain cardiac valve movements"),practice:{href:"/alevel/independent-practice/heart-dissection-evidence/#function",name:"pressure and heart valves"}}
  },a4:{
-  meiosis:{skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
+  meiosisvar:{video:{"id":"EoA82wF_dhQ","name":"Meiosis and genetic variation"}},
+  transcription:{video:{"id":"7ghUcw1c9ws","name":"Transcription and RNA processing"}},
+  meiosis:{video:{"id":"EoA82wF_dhQ","name":"Meiosis"},skill:sk("chromo","Chromosome numbers in mitosis and meiosis")},biodiv:{skill:sk("indiv","Index of diversity")},
   aseptic:{skills:[sk("zone","Area of a clear zone"),sk("logs","Logarithms")]},investdiv:{skill:sk("stats","Choosing and using a statistical test")},
-  sampling:{skill:sk("sdbar","Standard deviation bars")},translation:{video:true}
+  sampling:{skill:sk("sdbar","Standard deviation bars")},translation:{video:{"id":"7ghUcw1c9ws","name":"Protein synthesis"}}
  },a5:{
   lightdep:{video:{id:"vLcKRiE6sHE",name:"Light-dependent reaction"}},
   oxphos:{video:{id:"gh1GybbRcRU",name:"Oxidative phosphorylation"}},
   chromat:{skill:sk("rf","Rf values")},respiro:{skill:sk("respvol","Rate of respiration from a respirometer")},
-  productivity:{skill:sk("prodeff","Production and efficiency")},calvin:{video:{id:"KM61NKYvphQ",name:"The Calvin cycle"},exam:ex("calvin","Follow the Calvin cycle")}
+  productivity:{video:{"id":"R8w7ALpBh34","name":"Energy transfer and productivity"},skill:sk("prodeff","Production and efficiency")},calvin:{video:{id:"KM61NKYvphQ",name:"The Calvin cycle"},exam:ex("calvin","Follow the Calvin cycle")}
  },a6:{
+  glucose:{video:{"id":"4V83xLUxCWg","name":"Control of blood glucose"}},
   synapse:{video:{id:"DVqHoZTZedw",name:"Synaptic transmission",start:1872}},
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency")},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
-  secondmsg:{practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
+  secondmsg:{video:{"id":"4V83xLUxCWg","name":"Hormones and the second messenger model"},practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
-  muscle:{simulation:MUSCLE},sliding:{simulation:MUSCLE},sliding2:{simulation:MUSCLE},
+  muscle:{simulation:MUSCLE},sliding:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},sliding2:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},
   fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle fibre evidence"}}
  },a7:{
+  interact:{video:{"id":"g0QoqPGBEkk","name":"Competition and predation"}},
+  ecosys:{video:{"id":"g0QoqPGBEkk","name":"Populations and environmental factors"}},
   genterms:{skill:sk("gratio","Genetic ratios and probabilities")},chisq:{skill:sk("chi","Calculating chi-squared"),video:{id:"8LrPbBkflfU",name:"Chi-squared"},exam:{href:"#lesson-p3s-stats",name:"Statistical-testing written practice"}},
   hweq:{video:HW_VIDEO},hardy:{skill:sk("hw","Hardy–Weinberg"),video:HW_VIDEO,exam:ex("hardy","Hardy–Weinberg calculations")},
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
@@ -57,7 +63,7 @@
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV evidence"}},
   fract:{practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation evidence"}},
   micro:{skill:{id:"magu",name:"Magnification and units"}},
-  membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",exam:{href:"#exam-osmosis",name:"Water potential and calibration"},skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
+  membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",exam:{href:"#exam-osmosis",name:"Water potential and calibration"},skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{video:{"id":"nKRT0zWEEGw","name":"Root-tip squash and mitotic index"},practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
  }};
  /* Lessons are listed in specification order, grouped into parts of the topic. A lesson joins the first part whose
     pattern matches its specification reference. */
@@ -240,6 +246,8 @@
  function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE;}
  function lessonFromHash(){
   var h=location.hash.slice(1),m;
+  // RP2 keeps its own resource controls; only add its curated video on Learn.
+  if(/^practical-2\?route=learn(?:&.*)?$/.test(h))return {t:"a2",id:"mitindex",videoOnly:true};
   if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-\d+)?(?:\?.*)?$/.exec(h)))return {t:m[1],id:m[2],bottom:!/[-?]/.test(h.slice(("catchup-"+m[1]+"-"+m[2]).length))};
   if(/^theory-a2-osmosis(\?route=learn.*)?$/.test(h))return {t:"a2",id:"osmosis"};
   if((m=/^immunity-([a-z0-9]+)(\?route=learn.*)?$/.exec(h)))return {t:"a2",id:m[1]};
@@ -253,6 +261,7 @@
  function place(main){
   if(!main)return;
   var lesson=lessonFromHash(),x=lesson&&active(lesson.t)?extras(lesson.t,lesson.id):{skills:[]};
+  if(lesson&&lesson.videoOnly)x={video:x.video,skills:[]};
   var nav=main.querySelector("nav.learning-routes,.osm-routes");
   var anchor=nav||(x.video&&x.video.id?main.querySelector("h1"):null);
   var key=lesson&&anchor&&(x.practice||x.practical||x.skills.length||x.exam||(x.simulation&&!x.inPage)||(x.video&&x.video.id)||x.activity)?lesson.t+"-"+lesson.id:"";

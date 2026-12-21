@@ -6779,7 +6779,7 @@ function gcseLearnPairs(t,c){
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="c2"||t==="p2")return CP2_TEACHING[t].filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
-function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse';return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function gcseLearnHref(pair,c){if(pair.generic)return '/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(pair.id)+'&title='+encodeURIComponent(pair.title)+'&code='+encodeURIComponent(pair.code)+'&year=10&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'');return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(new URLSearchParams(location.search).has('tier')?'&tier='+(S.tier==='F'?'foundation':'higher'):'')+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
 // Reteach on every lesson question (14 December 2026). A question with its own reviewed teaching link opens that link.
 // Any other lesson question opens the lesson's Learn page: existing teaching, in-page teaching, or the written generic page.
 function lessonReteachPair(t,c){
@@ -6951,7 +6951,7 @@ function showTopic(t,focus,route="learn"){
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+esc(STN[d])+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var pairs=gcseLearnPairs(t,c.id),inline=inlineGcseLearn(t,c);
-   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':'/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse';
+   var learn=pairs.length?gcseLearnHref(pairs[0],c.id):inline?'#subtopic-'+t+'-'+c.id+'?route=learn':gcseLearnHref({generic:true,id:t+'-'+c.id,title:c.title,code:T.code},c.id);
    var notes=[];
    var lp=linkPaper(t,c.id);if(lp)notes.push(esc(linkNote(lp)));
    if(pairs.length){

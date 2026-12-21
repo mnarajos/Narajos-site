@@ -76,3 +76,53 @@ GCSE and A-level lesson-hub suites passed at the same widths. The
 [topic screenshot](reviews/catchup-video-links/gcse-topic-390.png) and
 [Learn screenshot](reviews/catchup-video-links/gcse-learn-390.png) were inspected.
 These are browser viewport emulations, not physical-phone or screen-reader tests.
+
+## Remaining-catalogue comparison · 21 December 2026
+
+Follow-up to #1204: the owner asked to compare the unused Cognito catalogue with
+current lessons and add good matches, without forcing a video into every lesson.
+The [catalogue audit](resource-data/catchup-video-catalogue-audit.json) records a
+selection decision for all 269 distinct Cognito videos returned by the public AQA
+Higher/Triple catalogue, plus the exact new objective-to-video mappings.
+
+This adds 90 topic/concept mappings and 76 previously unused Cognito video IDs
+(168 distinct selected Cognito videos in total). It fills existing generic/inline
+Learn pages and leaves their teaching, questions and destinations intact. Existing
+structured-lesson selections are retained rather than expanding every shared
+lesson into a long list. Direct chapter starts are used where the metadata gives
+a tighter match: uses of glucose, oxygen/electron definitions of redox, half
+equations, atmospheric history, weight and radiation hazards. The external player
+can continue beyond that section; the stated short oxygen/current-atmosphere/weight
+windows identify the useful part, not an automatic stop.
+
+The generic Learn links now retain an explicitly selected Foundation/Higher tier,
+including when a teacher's Higher link temporarily overrides saved Foundation
+settings. New Higher-only selections remain filtered in Foundation. All newly
+selected/reused IDs in this batch returned fresh HTTP 200 privacy-enhanced embed
+metadata with titles and no unavailable-video error. Evidence and chapter metadata
+are maintained in [the existing resource record](resource-data/gcse-catchup-videos.json).
+The owner-authorised metadata/link selection limits from #1204 still apply:
+playback, captions, views/likes and school-network behaviour are not claimed.
+
+These eight current lesson entries deliberately receive no forced match:
+
+| Entry | Reason for leaving it unchanged |
+| --- | --- |
+| P1 · Falling and rising: swapping stores | The available general conservation/equation videos do not specifically model its transfer task. |
+| C2 · Polymers | The available addition-polymerisation video teaches separate-science reactions beyond this bonding/properties objective. |
+| C3 · Measurements and uncertainty | No sufficiently direct video identified for the local measurement task. |
+| B4 · Metabolism | Separate photosynthesis/respiration videos do not cover the complete metabolism objective. |
+| B5 · Adrenaline and thyroxine feedback | The precise publisher lesson has no video metadata; general endocrine teaching is not substituted. |
+| C10 · Alternative extraction methods | The exact publisher entry has no video; carbon reduction/electrolysis is a different objective. |
+| P5 · Work done | The exact publisher catalogue entry has no video metadata. |
+| P6 · Uses of electromagnetic waves | Relevant applications are spread across multiple separate videos; no concise overview selected. |
+
+Verification: `scripts/check-video-catalogue-expansion.mjs` passed all 90 new
+GCSE journeys at 320/1280 CSS px, three representative journeys at 390 px,
+chapter-start URLs, reflow and explicit/saved tier handling. Existing GCSE and
+A-level lesson-hub suites passed at 320/390/1280 px. The
+[phone-width topic screenshot](reviews/video-catalogue-expansion/gcse-topic-390.png)
+was inspected. These are viewport emulations, not physical-phone/screen-reader
+tests. This is a
+video-link availability audit, not a claim that the website or selected videos
+fully teach or assess every point of the specification.

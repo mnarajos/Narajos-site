@@ -84,7 +84,7 @@ try{
   await micro.locator('a.hub-row-title').press('Enter');
   const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor();
   assert.equal(await more.locator('.hub-more-label').innerText(),'More:');
-  assert.deepEqual(await more.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+new URL(a.href).pathname+new URL(a.href).hash)),['Required practical 1>/gcse/#practical-1','Maths skill: Magnification>/gcse/#practice-mag']);
+  assert.deepEqual(await more.locator('a:not([target="_blank"])').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+new URL(a.href).pathname+new URL(a.href).hash)),['Required practical 1>/gcse/#practical-1','Maths skill: Magnification>/gcse/#practice-mag']);
   assert.deepEqual(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').evaluateAll(list=>list.map(a=>a.dataset.routeIcon)).then(list=>list.slice(0,2)),['learn','revise']);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await more.getByRole('link',{name:'Required practical 1',exact:true}).press('Enter');
