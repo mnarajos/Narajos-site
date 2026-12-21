@@ -173,3 +173,7 @@ Cleaned copies of Mr Meade's photographs that are not yet used on any page are k
 Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
 
 His own video clips (silent, trimmed where needed, with poster frames) are kept in `public/assets/own-photos/video-bank/`, listed in [own-video-bank.md](own-video-bank.md). No clip is on a page yet; the credit wording for a playing clip is not yet agreed.
+
+### Human Biology F173 titration lesson (21 December 2026)
+
+Two photographs by Mr R Meade, with permission, from the bank (`meade-b1-107`, `meade-b1-037`), resized with no crop and saved as `public/assets/contributed-photos/titration-pipette-in-flask-with-reagent-bottles.webp` and `titration-swirled-pink-flask-under-burette.webp`. Used in `f173/3.5.1.titration`. The Benedict's glucose series and the four food tests composites are reused in `f173/3.3.1.tests`.
