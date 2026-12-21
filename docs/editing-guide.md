@@ -17,6 +17,7 @@ Then read only the specialist sources needed for the change:
 | Wording and response instructions | [Instructional language](instructional-language-standard.md) and [language checklist](language-regression-checklist.md) |
 | Colours, typography, controls and spacing | [Visual conventions](visual-conventions.md); [course skins](course-skin-standard.md) for their explicitly covered resources |
 | Flashcards, spaced review, the Secure pile and their end screens in every course | [Flashcard standard](flashcard-standard.md) |
+| Accepted answers, definite rejects, spelling rules and automatic hints for flashcards | [Flashcard wording instructions](flashcard-wording-instructions.md) |
 | Diagrams, photographs, graphs and accessible alternatives | [Diagram standard](diagram-standard.md) and [diagram checklist](diagram-audit-checklist.md) |
 | Opening enquiry and return to it | [Big Picture Questions](big-picture-question-standard.md), including the practice/consolidation exception |
 | Proposed sequence/demand refinements | [Sequence and progression draft](learning-sequence-and-progression-standard.md); its draft status matters |
