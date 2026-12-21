@@ -112,7 +112,7 @@
       own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
       width: 720, height: 1280,
       title: "Fireworks going off close by",
-      caption: "Fireworks give out light and sound. The video starts silent; press Sound on to hear the bangs.",
+      caption: "Fireworks give out light and sound. The video starts silent; press the speaker button to hear the bangs.",
       description: "Fireworks burst in the dark above a garden table, with bright sparks, red and white flashes and smoke. The bangs can be heard if the sound is turned on."
     },
     "own-uv-torch-fluorescence-in-tub": {
@@ -334,18 +334,29 @@
         credit.append(" ", link);
         caption.append(credit);
       }
-      figure.append(picture, description, caption);
-      // A clip with info.sound has an audio track. It starts muted; the learner can turn the sound on.
+      // A clip with info.sound has an audio track. It starts muted. A speaker button sits on the
+      // corner of the picture, as on an ordinary video player, and switches the sound on or off.
       if (info.sound) {
-        const sound = make("button", "lesson-animation-sound", "Sound on");
+        const stage = make("div", "lesson-animation-stage");
+        const sound = make("button", "lesson-animation-sound");
         sound.type = "button";
-        sound.setAttribute("aria-pressed", "false");
+        const speaker = (on) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>' +
+          (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+        const showSound = () => {
+          sound.innerHTML = speaker(!video.muted);
+          sound.setAttribute("aria-label", video.muted ? "Sound on" : "Sound off");
+          sound.setAttribute("aria-pressed", String(!video.muted));
+        };
         sound.addEventListener("click", () => {
           video.muted = !video.muted;
-          sound.setAttribute("aria-pressed", String(!video.muted));
-          sound.textContent = video.muted ? "Sound on" : "Sound off";
+          showSound();
         });
-        figure.insertBefore(sound, caption);
+        showSound();
+        stage.append(picture, sound);
+        figure.append(stage, description, caption);
+      } else {
+        figure.append(picture, description, caption);
       }
       this.append(figure);
 
