@@ -3,9 +3,9 @@
   "name": "narajos-answer-reports",
   "main": "index.js",
   "compatibility_date": "2026-11-21",
-  "vars": { "FROM": "reports@narajos.com", "TO": "support@narajos.com" },
-  "kv_namespaces": [{ "binding": "REPORTS", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
-  "send_email": [{ "name": "EMAIL", "destination_address": "support@narajos.com" }],
+  "vars": { "FROM": "reports@narajos.com" },
+  "kv_namespaces": [{ "binding": "REPORTS", "id": "d079818bd5d84811a4ce7a7d90315e5b" }],
+  "send_email": [{ "name": "EMAIL" }],
   "triggers": { "crons": ["0 7 * * *"] },
   "routes": [{ "pattern": "narajos.com/api/answer-reports", "zone_name": "narajos.com" }]
 }

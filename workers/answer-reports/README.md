@@ -11,17 +11,28 @@ Identical reports are merged into one counter. It never reads or stores an IP ad
 referrer, and creates no identifier. Reports are deleted once emailed, and expire after 14 days regardless.
 A daily cap of 500 presses stops flooding.
 
-## Switching it on (one-off)
+## Status (21 December 2026)
 
-1. Cloudflare dashboard > Email > Email Routing: enable it for `narajos.com`, and check `support@narajos.com` is a
-   verified destination address (the Worker may only send to a verified address).
-2. Create the KV namespace: `npx wrangler kv namespace create REPORTS`, then put its id in `wrangler.jsonc`
-   (replacing `REPLACE_WITH_KV_NAMESPACE_ID`).
-3. From this folder: `npx wrangler deploy`.
-4. In the dashboard, add a rate-limiting rule for `narajos.com/api/answer-reports` (for example 10 requests a
-   minute per client). Cloudflare applies this without the Worker seeing or keeping any address.
-5. In `public/alevel/index.html` set `ANSWER_REPORTS_URL="/api/answer-reports"` and, in the same pull request,
-   add the privacy sentence below to `public/privacy/index.html`. The button stays hidden until then.
+Deployed to Cloudflare as `narajos-answer-reports`, with route `narajos.com/api/answer-reports` and a daily
+cron at 07:00 UTC. The KV namespace is `narajos-answer-reports`. The digest recipient is the Worker secret `TO`
+(the verified Email Routing destination that `support@narajos.com` forwards to), kept out of this public
+repository. Email Routing only lets a Worker send to a verified destination address, not to the alias itself.
+A test report ("Setup test, please ignore") was left in storage so the first digest proves email delivery.
+
+Still to do: confirm the first digest arrives; add a Cloudflare rate-limiting rule for the route (optional; the
+Worker already has an origin check, size limits and a daily cap of 500); then switch the button on (below).
+
+## Deploying changes
+
+`cf deploy` needs a package: copy this folder to a scratch directory, run `cf migrate`, `npm init -y`,
+`npm i -D cf wrangler`, remove the TODO lines `cf migrate` leaves in `cloudflare.config.ts`, then `cf deploy`.
+(`npx wrangler deploy` with `wrangler.jsonc` also works.) Set the recipient with
+`cf workers secrets update TO --worker narajos-answer-reports --text <verified address> --type secret_text`.
+
+## Switching the button on
+
+In `public/alevel/index.html` set `ANSWER_REPORTS_URL="/api/answer-reports"` and, in the same pull request, add the
+privacy sentence below to `public/privacy/index.html`. The button stays hidden until then.
 
 Privacy page sentence (replace "The apps do not upload revision answers or progress to Narajos servers."):
 "The apps do not upload revision answers or progress to Narajos servers. The one exception is the A-level
