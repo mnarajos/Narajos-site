@@ -77,7 +77,7 @@
     }
   }
 
-  function paperMarkup([, name, iso], today, showName) {
+  function paperMarkup([paper, name, iso], today, showName, course) {
     const remaining = (Date.parse(iso) - Date.parse(today)) / 86400000;
     const weeks = Math.floor(remaining / 7);
     const days = remaining % 7;
@@ -86,7 +86,8 @@
     const id = "exam-countdown-date-" + ++nextId;
     const unit = (value, label) => '<span class="exam-countdown-unit" aria-hidden="true"><b>'
       + String(value).padStart(2, "0") + '</b><small>' + label + '</small></span>';
-    return '<div class="exam-countdown-item">'
+    const science = course === "gcse" ? ' data-science="' + paper[0] + '"' : "";
+    return '<div class="exam-countdown-item"' + science + '>'
       + (showName ? '<span class="exam-countdown-name">' + name + '</span>' : "")
       + '<span class="exam-countdown-trigger"><button type="button" class="exam-countdown-clock"'
       + ' aria-expanded="false" aria-controls="' + id + '" aria-describedby="' + id + '" aria-label="' + name + ', '
@@ -127,7 +128,7 @@
         next = ["b", "c", "p"].map(code => next.find(([id]) => id.startsWith(code))).filter(Boolean);
       }
 
-      this.innerHTML = next.map(exam => paperMarkup(exam, today, !paper)).join("");
+      this.innerHTML = next.map(exam => paperMarkup(exam, today, !paper, course)).join("");
       this.hidden = next.length === 0;
       for (const trigger of this.querySelectorAll(".exam-countdown-trigger")) {
         const button = trigger.querySelector("button");

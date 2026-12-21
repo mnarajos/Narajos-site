@@ -21,6 +21,18 @@ exam-countdown[data-course="gcse"] {
   --countdown-label: #c5e3cc;
 }
 
+exam-countdown [data-science="c"] {
+  --countdown-face: var(--chem-sd, #4e2c93);
+  --countdown-edge: var(--chem-s, #6a3fc0);
+  --countdown-label: #e5d9ff;
+}
+
+exam-countdown [data-science="p"] {
+  --countdown-face: var(--phys-sd, #124c93);
+  --countdown-edge: var(--phys-s, #1a66c2);
+  --countdown-label: #dbeaff;
+}
+
 exam-countdown[hidden],
 .exam-countdown-date[hidden] { display: none; }
 
