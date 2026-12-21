@@ -365,7 +365,7 @@ export async function checkHumanCatchup(browser, base) {
 
     await open("cards/f171-2.3");
     await page.getByRole("textbox").fill("A saved flashcard draft.");
-    await page.getByRole("link", { name: "Overview", exact: true }).click();
+    await page.getByRole("link", { name: "Human Biology overview", exact: true }).click();
     await page.getByRole("region", { name: "Continue learning" }).getByRole("link", { name: /Resume F171 Flashcards/ }).click();
     assert.equal(await page.getByRole("textbox").inputValue(), "A saved flashcard draft.");
 
