@@ -102,7 +102,12 @@
         ["It makes many copies of the DNA so bands can be seen.", ""],
         ["It separates the DNA fragments by size.", "Separation by size is done by electrophoresis, not PCR."],
         ["It turns the DNA into protein so a Western blot can be used.", "PCR copies DNA. It does not make protein."]
-      ], "PCR increases the amount of the target DNA. Electrophoresis then separates the copies by size.", ["Which step makes more DNA, and which step separates it?"], "Revisit the paragraph on PCR.") }
+      ], "PCR increases the amount of the target DNA. Electrophoresis then separates the copies by size.", ["Which step makes more DNA, and which step separates it?"], "Revisit the paragraph on PCR.") },
+      { type: "ask", id: "western", heading: "Try it yourself", q: T.written(
+        "A gel shows many protein bands. Explain why a Western blot is needed to show whether one particular protein is present.",
+        ["The gel separates proteins by size only, so a band does not identify the protein.", "The proteins are transferred to a membrane.", "A labelled antibody binds only to the target protein, so only its band is shown."],
+        "The gel only separates proteins by size, so a band does not show which protein it is. In a Western blot the proteins are moved to a membrane and a labelled antibody binds only to the target, showing its band.",
+        ["What does a band tell you on its own? What picks out one protein?"]) }
     ]);
   })();
 

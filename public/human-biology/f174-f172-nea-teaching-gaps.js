@@ -68,7 +68,12 @@
         ["As soon as it arises, because the person's genes have evolved.", "An individual does not evolve. Evolution is a change in the population."],
         ["Only if the environment changes it into a useful allele.", "Alleles arise by chance and are not changed to suit the environment."],
         ["When its frequency in the population changes over generations.", ""]
-      ], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") }
+      ], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") },
+      { type: "ask", id: "population", heading: "Try it yourself", q: T.written(
+        "Explain why a population can evolve but one person cannot.",
+        ["An individual keeps the same alleles through life.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
+        "A person keeps the alleles they were born with. A population evolves when allele frequencies change over generations, for example if people with an allele leave more offspring.",
+        ["Does one person's allele set change? What changes between generations?"]) }
     ]);
   })();
 
@@ -99,7 +104,12 @@
         ["The groups may differ in age, sex or ethnicity.", ""],
         ["National data cannot be used to compare small groups.", "National data can be used, but the groups must be compared with care."],
         ["Height is not affected by diet or any other environment.", "Environment such as diet can affect height."]
-      ], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") }
+      ], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      { type: "ask", id: "fairer", heading: "Try it yourself", q: T.written(
+        "A Year 13 class wants a fairer comparison of its mean height with national figures. Suggest two changes to the plan.",
+        ["Use national data for the same age and sex.", "Measure every student in the same way, for example with the same equipment and shoes off.", "Ethnicity and environment can still differ, so the comparison keeps some limits."],
+        "Use national data for the same age and sex, and measure everyone in the same way. Differences in ethnicity and environment can still limit the comparison.",
+        ["Which national group is most like the class? How can the measuring be made consistent?"]) }
     ]);
   })();
 })();
