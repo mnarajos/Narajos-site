@@ -5720,7 +5720,12 @@ function bar(m,n,label,hide){var pct=n?Math.round(m/n*100):0;
 function qsFor(c,practiceOnly){var g={},out=[];var source=practiceOnly?c.qs.filter(function(q){return !q.prerequisiteOnly;}):c.qs;if(!source.length)source=c.qs;source.forEach(function(q){if(!q.alt){out.push(q);return;}if(!g[q.alt]){g[q.alt]=[];out.push(g[q.alt]);}g[q.alt].push(q);});
  var res=[];out.forEach(function(x){if(!Array.isArray(x)){res.push(x);return;}
   var vs={};x.forEach(function(q,i){var v=q.altv!=null?"v"+q.altv:"q"+i;(vs[v]=vs[v]||[]).push(q);});var keys=Object.keys(vs);vs[pick(keys)].forEach(function(q){q._sib=x.filter(function(o){return o!==q&&o.t==="num"&&q.t==="num";});res.push(q);});});
- if(c.pick&&res.length>c.pick+1){var wu=res.filter(function(q){return q.warm;}),rest=res.filter(function(q){return !q.warm;});for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}res=wu.concat(rest.slice(0,c.pick));}
+ if(c.pick&&res.length>c.pick+1){var wu=res.filter(function(q){return q.warm;}),rest=res.filter(function(q){return !q.warm;});for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}res=wu.concat(rest.slice(0,c.pick));res=keepPicked(c,res);}
+ return res;}
+/* A refresh keeps the same rotating selection while written work is saved for this lesson, so a draft's question comes back. */
+function keepPicked(c,res){try{var at=location.pathname+location.hash,key="narajos-lesson-pick-v1:"+at;
+ if(sessionStorage.getItem("narajos-lesson-writing-v1:"+at)){var old=JSON.parse(sessionStorage.getItem(key)||"null"),kept=old&&old.map(function(i){return c.qs[i];});if(kept&&kept.length&&kept.every(Boolean))return kept;}
+ sessionStorage.setItem(key,JSON.stringify(res.map(function(q){return c.qs.indexOf(q);})));}catch(e){}
  return res;}
 function bkey(t,c){return t+":"+c.id;}
 function isMastered(t,c){var old=S.best[bkey(t,c)]||{},b=old.checkedIndependent||{};return (b.FH||0)>=80;}
