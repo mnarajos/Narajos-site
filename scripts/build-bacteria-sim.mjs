@@ -83,6 +83,7 @@ export function sitePage(course) {
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
 <style>${css}</style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 ${body}
 <script>
