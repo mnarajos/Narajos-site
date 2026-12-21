@@ -4,7 +4,7 @@
 <path d="M262 142Q262 124 300 124Q338 124 338 142L338 196L352 214Q404 232 404 270Q404 330 300 330Q196 330 196 270Q196 232 248 214L262 196Z" fill="#f3d9ad" stroke="#b08a3e" stroke-width="3.5" stroke-linejoin="round"/>
 <path d="M300 30V150" stroke="#f0c9c2" stroke-width="22"/>
 <path d="M96 192H264V210H96Z M336 192H504V210H336Z" fill="#c9d3d8" stroke="#637580" stroke-width="3" stroke-linejoin="round"/>
-<path d="M130 174V192" stroke="#000" stroke-width="1.3"/><text x="96" y="166" font-size="27" font-family="system-ui,sans-serif" fill="#000">Diaphragm</text>
-<path d="M312 70H350" stroke="#000" stroke-width="1.3"/><text x="356" y="78" font-size="27" font-family="system-ui,sans-serif" fill="#000">Oesophagus</text>
-<path d="M458 266H402" stroke="#000" stroke-width="1.3"/><text x="464" y="276" font-size="27" font-family="system-ui,sans-serif" fill="#000">Stomach</text>
+<path d="M130 174V192" stroke="#000" stroke-width="2"/><text x="42" y="166" font-size="36" font-family="system-ui,sans-serif" fill="#000">Diaphragm</text>
+<path d="M312 70H350" stroke="#000" stroke-width="2"/><text x="356" y="78" font-size="36" font-family="system-ui,sans-serif" fill="#000">Oesophagus</text>
+<path d="M425 266H402" stroke="#000" stroke-width="2"/><text x="435" y="276" font-size="36" font-family="system-ui,sans-serif" fill="#000">Stomach</text>
 </svg>
