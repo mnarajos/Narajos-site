@@ -185,7 +185,7 @@ textarea:disabled{opacity:.85}
 :root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
 /* RP7 chromatography */
 .c-paper{fill:#fbfaf5;stroke:var(--ink);stroke-width:1}.c-wet{fill:#9cc7e4}.c-solv{fill:#cfe6f5;opacity:.9}.c-water{fill:#cfe6f5}.c-pool{fill:#9cc49a;opacity:.9}
-.apply-plate .f-sm{font-size:17px}
+.apply-plate .f-sm{font-size:18px}
 .c-pencil{stroke:#5a5f66;stroke-width:1.6;fill:none}.c-ink{stroke:#2f3fb0;stroke-width:2;fill:none}.c-inkrun{stroke:rgba(110,60,170,.55);stroke-width:4;fill:none}
 .c-front{stroke:#3a78b5;stroke-width:1.6;fill:none;stroke-dasharray:3 2}.c-outline{fill:none;stroke:#5a5f66;stroke-width:1.1}.c-guide{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:4 3}
 .c-pin{fill:#c9ccd1;stroke:var(--ink);stroke-width:.8}.c-plate{fill:#f4f6f8;stroke:var(--ink);stroke-width:1}
@@ -481,15 +481,16 @@ function spreadLab(items,gap){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>
  for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;
  const c=a.reduce((m,o)=>m+o.ly-o.y,0)/a.length;if(c>0)a.forEach(o=>o.ly-=c/2);
  for(let i=a.length-2;i>=0;i--)if(a[i+1].ly-a[i].ly<gap)a[i].ly=a[i+1].ly-gap;return a;}
-function labSVG(items,gap,x0,x1,fs){return spreadLab(items,gap).map(o=>(Math.abs(o.ly-o.y)>1.5?`<polyline class="f-thin" fill="none" points="${x0},${o.y} ${x1-4},${o.ly} ${x1-1},${o.ly}"/>`:"")+`<text class="f-sm"${fs?` style="font-size:${fs}px"`:""} x="${x1}" y="${o.ly+(fs?fs*.35:4)}">${o.t}</text>`).join("");}
+/* labels sit off the strip; each label line runs from just inside the feature (x) to its label */
+function labSVG(items,gap,x1,fs){return spreadLab(items,gap).map(o=>`<line class="f-thin" x1="${o.x}" y1="${o.y}" x2="${x1-4}" y2="${o.ly}"/><text class="f-sm" style="font-size:${fs}px" x="${x1}" y="${o.ly+fs*.35}">${o.t}</text>`).join("");}
 function miniStrip(s,rf,F,opt){opt=opt||{};const sc=opt.sc||1.6,H=Math.ceil(120*sc)+28,y0=H-14-20*sc,Y=d=>y0-d*sc;let g=`<rect class="c-paper" x="22" y="${Y(100)}" width="${20*sc}" height="${sc*120}"/>`;
  g+=`<line class="${s.origin==="ink"?"c-ink":"c-pencil"}" x1="22" y1="${Y(0)}" x2="${22+20*sc}" y2="${Y(0)}"/>`;
  if(F!=null)g+=`<line class="c-pencil" x1="22" y1="${Y(F)}" x2="${22+20*sc}" y2="${Y(F)}"/>`;
  const Fd=F??opt.Fhidden;const shownSpots=opt.spots||cSpots(s,rf,Fd);for(const o of shownSpots){if((opt.spots&&!o.visible)||(o.a<.08&&!opt.all))continue;g+=`<ellipse cx="${22+10*sc}" cy="${Y(o.d)}" rx="${Math.min(14,o.r*2)}" ry="${o.r*sc}" fill="${rgbA(PIG[o.p].c,Math.min(.85,o.a*.85))}"/>`;}
- if(opt.ruler){for(let mm=0;mm<=100;mm+=10)g+=`<line class="f-thin" x1="12" y1="${Y(mm)}" x2="20" y2="${Y(mm)}"/><text class="f-sm" style="font-size:9px" x="10" y="${Y(mm)+3}" text-anchor="end">${mm}</text>`;}
- if(opt.labels){const it=cSpots(s,rf,Fd).filter(o=>o.a>=.08).map(o=>({y:Y(o.d),t:opt.labels==="d"?Math.round(o.d)+" mm":PIG[o.p].n}));
-  if(F!=null)it.push({y:Y(F),t:"front"+(opt.labels==="d"?" "+Math.round(F)+" mm":"")});g+=labSVG(it,11.5,57,66,10);}
- return`<svg viewBox="-10 0 ${opt.w||150} ${H}" role="img" aria-label="${esc(opt.aria||"A chromatogram")}">${g}</svg>`;}
+ if(opt.ruler){for(let mm=0;mm<=100;mm+=10)g+=`<line class="f-thin" x1="12" y1="${Y(mm)}" x2="20" y2="${Y(mm)}"/><text class="f-sm" style="font-size:13px" x="9" y="${Y(mm)+4.5}" text-anchor="end">${mm}</text>`;}
+ if(opt.labels){const it=cSpots(s,rf,Fd).filter(o=>o.a>=.08).map(o=>({x:22+10*sc+Math.min(14,o.r*2)*.5,y:Y(o.d),t:opt.labels==="d"?Math.round(o.d)+" mm":PIG[o.p].n.replace(" (betacyanin)","")}));
+  if(F!=null)it.push({x:18+20*sc,y:Y(F),t:opt.labels==="d"?"Front "+Math.round(F)+" mm":"Solvent front"});g+=labSVG(it,16,82,13);}
+ return`<svg viewBox="${opt.w?-16:-10} 0 ${opt.w||150} ${H}" role="img" aria-label="${esc(opt.aria||"A chromatogram")}">${g}</svg>`;}
 function renderResults(){if(!cr)return;const R=cRuns;
  const strips=R.slice(-4).map(r=>`<figure class="mstrip">${miniStrip(r.s,Object.fromEntries(r.spots.map(o=>[o.p,o.d/Math.max(1,r.Ftrue)])),r.front,{Fhidden:r.Ftrue,spots:r.spots,aria:"Chromatogram for run "+r.id+(r.front==null?", solvent front not recorded":"")+(r.spots.some(o=>o.visible)?"":", no spots recorded")})}<figcaption>Run ${r.id}: ${esc(cshort(r.s))}</figcaption></figure>`).join("");
  const rows=R.map(r=>{const vis=r.spots.filter(o=>o.visible&&!o.overlap);return`<tr><td class="n">${r.id}</td><td>${esc(cshort(r.s))}</td><td class="n">${r.front??"not marked"}</td><td>${vis.length?vis.map(o=>`${PIG[o.p].col} spot: ${o.d} mm${rfShown&&r.front?` (Rf ${(o.d/r.front).toFixed(2)})`:""}`).join("<br>"):r.spots.some(o=>o.visible)?"no individually resolved spots":"no spots recorded"}${r.overlap?"<br><em>Overlapping spots cannot be measured separately.</em>":""}</td></tr>`;}).join("");
@@ -547,7 +548,7 @@ const PAIRS={
  measure:{same:"One chromatogram, measured by two students. Solvent front: 90 mm.",a:{s:S0({}),F:90,mark:"edge",txt:"Student A measured to the top edge of the xanthophyll spot: 67 mm."},b:{s:S0({}),F:90,mark:"centre",txt:"Student B measured to the centre of the xanthophyll spot: 64 mm."}}};
 function pairCard(x,L){let svg;
  if(x.mark){const sc=1.6,H=Math.ceil(120*sc)+28,y0=H-14-20*sc,Y=d=>y0-d*sc,d=x.mark==="edge"?67:64;
-  svg=miniStrip(x.s,RF0(x.s),x.F,{ruler:true,w:190,aria:"Chromatogram with a measurement marked to the "+x.mark+" of the xanthophyll spot"}).replace("</svg>",`<line class="c-guide" x1="10" y1="${Y(d)}" x2="70" y2="${Y(d)}"/><text class="f-sm" style="font-size:10px" x="72" y="${Y(d)+3}">${d} mm (${x.mark==="edge"?"top edge":"centre"})</text></svg>`);}
+  svg=miniStrip(x.s,RF0(x.s),x.F,{ruler:true,w:200,aria:"Chromatogram with a measurement marked to the "+x.mark+" of the xanthophyll spot"}).replace("</svg>",`<line class="c-guide" x1="10" y1="${Y(d)}" x2="70" y2="${Y(d)}"/><text class="f-sm" style="font-size:13px" x="73" y="${Y(d)+4.5}">${d} mm (${x.mark==="edge"?"top edge":"centre"})</text></svg>`);}
  else svg=miniStrip(x.s,RF0(x.s),x.F,{labels:x.lab,ruler:x.lab==="d",w:200,aria:"Example "+L+": "+cdesc(x.s)});
  return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${svg}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this chromatogram in the model</button></article>`;}
 function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
@@ -577,13 +578,13 @@ const DIAG={
  autumn:()=>miniStrip(S0({leaf:"autumn"}),RF0(S0({})),90,{labels:"n",w:220,all:true,aria:"Chromatogram of an autumn leaf: strong carotene and xanthophyll spots, faint chlorophyll spots and a grey-olive spot."}),
  flawed:()=>{let g=`<path class="a-glass" d="M40 30 V210 A30 30 0 0 0 100 210 V30"/><path class="c-pool" d="M42 170 H98 V210 A28 28 0 0 1 42 210 Z"/>`;
   g+=`<rect class="c-paper" x="54" y="34" width="32" height="200"/><line class="c-ink" x1="54" y1="190" x2="86" y2="190"/><ellipse cx="70" cy="190" rx="9" ry="6" fill="rgba(38,136,116,.5)"/>`;
-  g+=`<text class="f-sm" x="120" y="44">No bung: tube open</text><line class="f-thin" x1="88" y1="190" x2="140" y2="200"/><text class="f-sm" x="144" y="204">starting line drawn in ink</text>`;
-  g+=`<line class="f-thin" x1="100" y1="172" x2="140" y2="172"/><text class="f-sm" x="144" y="176">solvent above starting line</text><text class="f-sm" x="120" y="110">Student's note: "Removed the paper,</text><text class="f-sm" x="120" y="126">let it dry, then marked the front</text><text class="f-sm" x="120" y="142">where I think it reached."</text>`;
-  return`<svg viewBox="0 0 340 250" role="img" aria-label="A student's set-up: an open boiling tube with no bung, solvent above an ink starting line on the paper. A note says the front was marked after the paper dried.">${g}</svg>`;}};
+  const lab=(x,y,a,b)=>`<text class="f-sm" style="font-size:15.5px" x="${x}" y="${y}">${a} <tspan x="${x}" dy="18">${b}</tspan></text>`;
+  g+=lab(136,38,"No bung:","tube open")+`<line class="f-thin" x1="94" y1="176" x2="131" y2="146"/>`+lab(136,142,"Solvent above","starting line")+`<line class="f-thin" x1="82" y1="190" x2="131" y2="201"/>`+lab(136,197,"Starting line","drawn in ink");
+  return`<svg viewBox="16 0 274 250" role="img" aria-label="A student's set-up: an open boiling tube with no bung, and solvent above an ink starting line on the paper.">${g}</svg>`;}};
 const DIAGINFO={tlc:"A thin-layer plate (silica gel, a different stationary phase) run in a different solvent. Rf values for this plate and solvent, given for this question: carotene 0.94, chlorophyll a 0.55, chlorophyll b 0.43, xanthophyll 0.28.",
  unknown:"Paper with 1 propanone : 9 petroleum ether. Pearson reference Rf values for this paper and solvent: carotene 0.95, xanthophyll 0.71, chlorophyll a 0.65, chlorophyll b 0.45.",
  autumn:'Paper with 1 propanone : 9 petroleum ether. <span class="badge">Beyond the spec</span> Phaeophytin is a grey breakdown product of chlorophyll.',
- flawed:"The paper is 12 cm long. The student wanted to compare their Rf values with published values."};
+ flawed:"The paper is 12 cm long. The student wanted to compare their Rf values with published values. Student's note: &ldquo;Removed the paper, let it dry, then marked the front where I think it reached.&rdquo;"};
 function diagHTML(id){return`<div class="pfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DIAGINFO[id]}</p>`;}
 
 /* ================= Panel switching ================= */
