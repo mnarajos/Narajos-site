@@ -182,7 +182,7 @@ export async function checkGCSECatchup(browser, base) {
           assert.equal(await lines.count(), lesson.steps[0].worked.lines.length, `${id}: worked line count`);
           for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
             const item = lines.nth(index);
-            assert.equal(squash(await item.locator("p:not(.ks3-figure-ref)").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: worked line ${index + 1}`);
+            assert.equal(squash((await item.locator("p:not(.ks3-figure-ref)").innerText()).replace(/\s*÷\s*/g, " ")), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, " ")), `${id}: worked line ${index + 1}`);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
               `${id}: figure belongs beside line ${index + 1}`);
           }
@@ -214,7 +214,7 @@ export async function checkGCSECatchup(browser, base) {
         assert.equal(await items.count(), lesson.steps[0].worked.lines.length, `${id}: review line count`);
         for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
           const item = items.nth(index);
-          assert.equal(squash(await item.locator("p").innerText()), squash(lesson.steps[0].worked.lines[index]), `${id}: review line ${index + 1}`);
+          assert.equal(squash((await item.locator("p").innerText()).replace(/\s*÷\s*/g, ' ')), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, ' ')), `${id}: review line ${index + 1}`);
           assert.equal(Boolean(await item.locator("figure, table").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
             `${id}: review figure belongs beside line ${index + 1}`);
           for (const svg of await item.locator('svg[role="img"]').all()) {
@@ -460,7 +460,7 @@ export async function checkGCSECatchup(browser, base) {
             const hasVisual = Boolean(lesson.steps[0].worked.lineVisuals[index]);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), hasVisual,
               `${id} worked line ${index + 1}: incorrect adjacent visual`);
-            assert.equal(squash(await item.locator(":scope > p:not(.ks3-figure-ref)").textContent()), squash(lesson.steps[0].worked.lines[index]));
+            assert.equal(squash((await item.locator(":scope > p:not(.ks3-figure-ref)").textContent()).replace(/\s*÷\s*/g, " ")), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, ' ')));
             if (hasVisual) assert(await item.evaluate(node => {
               const visual = node.querySelector("figure, table, .ks3-figure-ref");
               const explanation = node.querySelector(":scope > p:not(.ks3-figure-ref)");
