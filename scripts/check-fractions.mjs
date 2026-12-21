@@ -67,6 +67,29 @@ try {
     assert(dn.y > n.y, 'denominator sits under the numerator');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no sideways scroll at ' + width);
     if (width === 320) await page.locator('#frac-test').screenshot({path: '/tmp/fractions-320.png'});
+    // Check the real answer: a split R<sub>f</sub> label used to sit above its fraction.
+    await page.goto(site.base + '/gcse/practicals/#chromatography');
+    const answer = page.locator('article[data-vocabulary-topic="c8"] details');
+    await answer.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await answer.locator('.frac').first().waitFor();
+    assert.equal(await answer.locator('.frac').count(), 3, 'formula and one substitution per spot');
+    const text = (await answer.innerText()).replace(/\s+/g, ' ');
+    assert.match(text, /2\.0 cm spot: Rf = 2\.0 8\.0 = 0\.25/);
+    assert.match(text, /6\.0 cm spot: Rf = 6\.0 8\.0 = 0\.75/);
+    assert.match(text, /Rf has no units/);
+    assert.doesNotMatch(text, /[÷⟦⟧]/);
+    const equations = await answer.locator('.frac-eq').evaluateAll(eqs => eqs.map(eq => {
+      const label = eq.querySelector('.frac-nb').firstChild;
+      const range = document.createRange();
+      range.setStart(label, 0); range.setEnd(label, label.nodeValue.indexOf('=') + 1);
+      const r = range.getBoundingClientRect(), f = eq.querySelector('.frac').getBoundingClientRect();
+      return {label: label.nodeValue, sameRow: r.top + r.height / 2 > f.top && r.top + r.height / 2 < f.bottom};
+    }));
+    assert.equal(equations.length, 3);
+    assert(equations.every(eq => eq.label.includes('Rf =') && eq.sameRow), 'Rf = stays beside each fraction at ' + width);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'practical fits at ' + width);
+    if (width === 320) await answer.screenshot({path: '/tmp/chromatography-rf-320.png'});
     await page.close();
   }
 } finally { await browser.close(); site.server.close(); }
