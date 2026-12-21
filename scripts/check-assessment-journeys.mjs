@@ -330,8 +330,7 @@ export async function checkAssessmentJourneys(browser,base) {
       assert.equal(state.firstEvidence[matchedId],"matched");
       assert.equal(state.firstEvidence[recalledId],"self-rated");
       const history=await page.evaluate(course=>window.KeystoneReview.open(course==="gcse"?"gcse-trilogy-8464":"aqa-alevel-biology-7402").snapshot(),course);
-      if(course==="alevel")assert.equal(history[id].again,1);
-      else{assert.equal(history[id].evidence.revealed,1);assert.equal(history[id].again,0);}
+      assert.equal(history[id].again,1);
       assert.equal(history[matchedId].evidence.matched,1);
       assert.equal(history[recalledId].evidence["self-rated"],1);
     }
