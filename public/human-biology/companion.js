@@ -368,6 +368,10 @@ const focusedLessons={
  "f174/3.2.1.aminogroups":{area:"a3",section:"3.2.1",title:"What does the liver do with the amino groups of amino acids?",practice:"a3",lines:["Distinguish transamination from deamination and explain why urea is made."]},
  "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
  "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
+ "f173/3.1.strips":{area:"a3",section:"3.1",title:"What do reagent test strips tell us, and how far can we trust them?",practice:"a3",lines:["Say what a strip measures, how it is read, its limits and what a result can point to."]},
+ "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
+ "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
+ "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[

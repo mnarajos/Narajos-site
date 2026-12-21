@@ -29,7 +29,7 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f174-r-a3-leptin | 3 | single | produce | C:H R:H A:H S:M | f174/a3#liver |
 | f174-r-a3-glucagon | 3 | single | recognise | C:M R:M A:M S:L | f174/a3#liver |
 | f174-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f174/a3#liver |
-| f174-r-a3-transamination | 3 | single | produce | C:H R:M A:H S:M | learn-gap: 3.2.1 |
+| f174-r-a3-transamination | 3 | single | produce | C:H R:M A:H S:M | f174/3.2.1.aminogroups#two |
 | f174-r-a4-bmi | 4 | number | produce | C:L R:M A:L S:L | f174/a4#bmi |
 | f174-r-a4-athlete | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#bmi |
 | f174-r-a4-biosensor | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#monitoring |
