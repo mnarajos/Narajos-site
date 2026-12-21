@@ -372,6 +372,12 @@ const focusedLessons={
  "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
  "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
  "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
+ "f173/3.2.2.instruments":{area:"a3",section:"3.2.2",title:"How can instruments identify and measure ions?",practice:"a3",lines:["Compare AAS, AES and ICP-MS."]},
+ "f173/3.4.centrifugation":{area:"a3",section:"3.4",title:"How does centrifugation separate blood and cell parts?",practice:"a3",lines:["Explain differential centrifugation."]},
+ "f173/3.4.flowcytometry":{area:"a3",section:"3.4",title:"How does flow cytometry identify and count cells?",practice:"a3",lines:["Read a simple scatter plot."]},
+ "f173/3.4.hplc":{area:"a3",section:"3.4",title:"How does HPLC separate and measure substances?",practice:"a3",lines:["Interpret retention times and peaks."]},
+ "f173/3.4.electrophoresis":{area:"a3",section:"3.4",title:"What can electrophoresis separate?",practice:"a3",lines:["Compare DNA, protein, cell and ion electrophoresis."]},
+ "f173/3.5.3.biosensors":{area:"a3",section:"3.5.3",title:"How do biosensors detect and measure biological molecules?",practice:"a3",lines:["Choose a biosensor and weigh its limits."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
