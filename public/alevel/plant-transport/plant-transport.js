@@ -156,7 +156,7 @@
         intro: potometerInfo,
         prompt: "Calculate the rate of water uptake in mm³ min⁻¹. Give your answer to one decimal place.", unitLabel: "mm³ min⁻¹", kind: "number", answer: 9.4, tolerance: 0.05,
         hints: ["Use the scale to find how far the bubble moved. Volume = πr²l, then divide by the time."],
-        correct: "π × 0.5² × 48 = 37.7 mm³; 37.7 ÷ 4 = 9.4 mm³ min⁻¹.", retry: "Work out the volume with πr²l, then divide by the time.",
+        correct: "π × 0.5² × 48 = 37.7 mm³; ⟦37.7|4⟧ = 9.4 mm³ min⁻¹.", retry: "Work out the volume with πr²l, then divide by the time.",
         model: "9.4 mm³ min⁻¹ (π × 0.25 × 48 = 37.7 mm³ in 4 minutes).", next: "challenge-xy-humid"
       },
       "challenge-xy-humid": {
@@ -200,7 +200,7 @@
         intro: `<p>A leaf was given carbon dioxide containing radioactive carbon, ¹⁴C. Detectors on the stem below recorded when the peak of radioactivity passed two points.</p>${tracerTable}`,
         prompt: "Calculate the mean speed of the peak between A and B in cm h⁻¹.", unitLabel: "cm h⁻¹", kind: "number", answer: 80, tolerance: 0.05,
         hints: ["Distance = 70 − 10 cm. Time = 45 minutes = 0.75 h."],
-        correct: "60 cm ÷ 0.75 h = 80 cm h⁻¹.", retry: "Use the distance between the points and convert the time to hours.",
+        correct: "⟦60 cm|0.75 h⟧ = 80 cm h⁻¹.", retry: "Use the distance between the points and convert the time to hours.",
         model: "80 cm h⁻¹ (60 cm in 0.75 h).", next: "challenge-ph-massflow"
       },
       "challenge-ph-massflow": {

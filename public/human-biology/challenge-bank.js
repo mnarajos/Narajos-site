@@ -129,7 +129,7 @@ window.KeystoneHumanChallenges={
       "correct": 3000,
       "tolerance": 0,
       "model": "×3000",
-      "explain": "36 mm = 36 000 µm; 36 000 ÷ 12 = 3000.",
+      "explain": "36 mm = 36 000 µm; ⟦36 000|12⟧ = 3000.",
       "misconception": "Convert image size and actual size to the same unit first.",
       "samAligned": true,
       "answerUnit": "×",
@@ -146,7 +146,7 @@ window.KeystoneHumanChallenges={
       "correct": 4,
       "tolerance": 0,
       "model": "4 µm",
-      "explain": "24 mm = 24 000 µm; actual size = 24 000 ÷ 6000 = 4 µm.",
+      "explain": "24 mm = 24 000 µm; actual size = ⟦24 000|6000⟧ = 4 µm.",
       "misconception": "Do not multiply image size by magnification.",
       "samAligned": false,
       "answerUnit": "µm",
@@ -206,9 +206,9 @@ window.KeystoneHumanChallenges={
       "unit": "f170",
       "area": 1,
       "section": "1.1.5",
-      "type": "single",
+      "type": "diagram",
       "level": "apply",
-      "stem": "Two groups of sister chromatids are moving towards opposite spindle poles. What stage is shown?",
+      "stem": "Which stage of mitosis is shown in the diagram?",
       "options": [
         "Anaphase",
         "Metaphase",
@@ -220,7 +220,8 @@ window.KeystoneHumanChallenges={
       "explain": "In anaphase, sister chromatids separate and move towards opposite poles.",
       "misconception": "Cytokinesis divides the cytoplasm and is distinct from nuclear division.",
       "samAligned": true,
-      "hintCue": "Use what the chromatids are physically doing, rather than simply whether they are visible."
+      "hintCue": "Look at where the chromosomes are. Have they separated, and which way are they moving?",
+      "figure": "practice-mitosis"
     },
     {
       "id": "cell-s-phase",
@@ -676,7 +677,7 @@ window.KeystoneHumanChallenges={
       "correct": 18,
       "tolerance": 0,
       "model": "18%",
-      "explain": "Percentage increase = (118 − 100) ÷ 100 × 100 = 18%.",
+      "explain": "Percentage increase = ⟦118 − 100|100⟧ × 100 = 18%.",
       "misconception": "Divide by the reference value, not the result.",
       "samAligned": true,
       "answerUnit": "%",
@@ -956,7 +957,7 @@ window.KeystoneHumanChallenges={
       "correct": 0.5,
       "tolerance": 0.0001,
       "model": "0.5 log10 units h⁻¹",
-      "explain": "Gradient = (7 − 3) ÷ 8 = 0.5 log10 units h⁻¹.",
+      "explain": "Gradient = ⟦7 − 3|8⟧ = 0.5 log10 units h⁻¹.",
       "misconception": "This is a log-scale gradient, not a change of 0.5 cells per hour.",
       "samAligned": true,
       "answerUnit": "log10 units h⁻¹",
@@ -1843,7 +1844,7 @@ window.KeystoneHumanChallenges={
         "Magnification compares the image and specimen by adding their lengths."
       ],
       "reasonCorrect": 0,
-      "model": "Magnification = image size ÷ actual size.",
+      "model": "Magnification = ⟦image size|actual size⟧.",
       "explain": "Both sizes must be in the same unit before calculating a dimensionless ratio.",
       "misconception": "Dividing actual size by image size produces the reciprocal.",
       "hints": [

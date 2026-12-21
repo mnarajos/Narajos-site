@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 await checkTopic({
   topic:'a8', concepts:'mut8 stemcells transfac epigen rnai cancer genome fragments invivo probes fingerprint endtx'.split(' '),
@@ -81,7 +82,7 @@ await checkTopic({
     await p.locator('#pl').getByRole('button',{name:term,exact:true}).press('Space');
     await p.locator('#pr').getByRole('button',{name:meaning,exact:true}).press('Space');
   }
-  await p.locator('#fb.good').waitFor();
+  await waitForGood(p,30000);
   assert.match(await p.locator('#fb').innerText(),/genes and other DNA/);
 
   await p.goto(course+'#catchup-a8-genome');
@@ -209,7 +210,7 @@ await checkTopic({
   assert.match(await passage.innerText(),/In a simulated comparison/);
   await p.locator('#numin').fill((await recurrence.innerText()).includes('second simulated') ? '35.7' : '34.4');
   await p.locator('#act').press('Enter');
-  await p.locator('#fb.good').waitFor();
+  await waitForGood(p,30000);
 
   await p.goto(course + '#topic-a8');
   await p.locator('h1').filter({hasText:'Control of gene expression'}).waitFor();

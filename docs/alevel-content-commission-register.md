@@ -1751,3 +1751,27 @@ probe requires accessible target bases; DNA sequence change differs from
 epigenetic regulation; and invasion distinguishes malignant from localised
 growth. The 2019 single-stranded DNA drug question is not an siRNA example.
 This is a targeted source check, not a complete audit of every Topic 8 item.
+
+## Catch-up video shortcuts · 21 December 2026
+
+The owner requested top-of-Learn video links and topic video icons, selected using
+metadata and link checks without watching every video. Eight existing Miss Estruch
+resources now also appear in the lesson-hub registry: `a1/replication`, `a3/lungs`,
+`a3/heart`, `a3/phloem`, `a5/lightdep`, `a5/calvin`, `a5/oxphos` and `a6/synapse`.
+The [link-check record](resource-data/alevel-catchup-video-shortcuts.json) stores
+the exact IDs and dated response titles. These reuse the IDs already maintained
+in `catchup-visuals.js`, retaining its
+video prompts and checks. Synaptic transmission starts at 31:12 (`t=1872s`), as in
+the existing recommendation; its stated useful end is 36:45. The 119 unverified
+search targets from planning are not published as video recommendations.
+
+Each of the eight IDs returned an HTTP 200 privacy-enhanced embed response with a
+video title and no unavailable-video error on 21 December 2026. Direct watch-page
+requests are proxy-blocked; playback, captions, current likes/views and newest-upload
+status are not claimed. Existing reviewed teaching is retained. This owner-scoped
+link/icon commission does not add embedded players or change the shared external
+resource standard. The focused regression checks are in
+`scripts/check-catchup-video-links.mjs`: all eight additions passed at 320, 390
+and 1280 CSS px, including the canonical plant-transport destination and synapse
+timestamp. The legacy phloem recap was checked separately. The existing A-level
+lesson-hub regression suite also passed at those widths.

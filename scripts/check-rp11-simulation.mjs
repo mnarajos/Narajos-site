@@ -423,7 +423,8 @@ try {
   await seedTask(q.si,q.ti,q.vi);
   if(q.run)await page.evaluate(q=>{const d=JSON.parse(localStorage.getItem('kst-rp11-v3'));const r={...q.run,id:++d.cid};d.runs.push(r);d.st.bind[q.id]=r.id;d.ui.settings=r.s;sessionStorage.setItem('rp11-test-seed',JSON.stringify(d));},q);
   if(q.run)await page.reload();await page.locator(`#in-${q.id}`).fill(String(value));await page.locator('[data-act="num"]').click();
-  assert((await page.locator('#tasks .fb.bad').innerText()).includes(expected),`Wrong numerical feedback ${q.id} ${q.vi}: ${value}`);numericPaths++;
+  const flat=t=>t.replace(/\s*÷\s*/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
+  assert(flat(await page.locator('#tasks .fb.bad').innerText()).includes(flat(expected)),`Wrong numerical feedback ${q.id} ${q.vi}: ${value}`);numericPaths++;
  }
  // Prediction distractors are observed before a checked correction can count.
  const predictions=await page.evaluate(()=>window.__rp11.SECTIONS.flatMap((s,si)=>s.tasks.flatMap((t,ti)=>t.type==='predict'?[{si,ti,id:t.id,out:t.out.map(o=>({ok:o.ok,fb:o.fb})),why:t.why.map(o=>({ok:o.ok,fb:o.fb}))}]:[])));

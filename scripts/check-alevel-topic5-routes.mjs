@@ -75,7 +75,7 @@ try{
   if(target==='#catchup-a5-ctx5'){
    const worked=destination.locator('figure').filter({hasText:'Energy transfer efficiency'});
    assert(await worked.isVisible(),'efficiency worked figure is visible');
-   assert.match(await worked.innerText(),/100 ÷ 1000 × 100[\s\S]*10%/);
+   assert.match(await worked.innerText(),/100\s*(?:÷\s*)?1000 × 100[\s\S]*10%/);
   }
   assert.deepEqual(destinationErrors,[],`${target}: no page error`);
   await destination.close();

@@ -147,12 +147,12 @@
       ["45 s", endpointTube(false), endpointTube(true)],
       ["60 s", endpointTube(true), endpointTube(true)]
     ]);
-    evidence.append(node("p", "At 30 °C the cross is first visible at the 60 s check. The comparative rate is 1 ÷ 60 ≈ 0.0167 s⁻¹. Under the same conditions a shorter time to the same endpoint gives a higher reciprocal time."));
+    evidence.append(node("p", "At 30 °C the cross is first visible at the 60 s check. The comparative rate is ⟦1|60⟧ ≈ 0.0167 s⁻¹. Under the same conditions a shorter time to the same endpoint gives a higher reciprocal time."));
     ui.number(evidence, {
       prompt: "Use the first visible cross to calculate the comparative rate at 40 °C in s⁻¹. Give at least two significant figures.",
       answer: 0.0222, tolerance: 0.0005, unit: "s⁻¹",
       hint: "Find the first row where the 40 °C cross is visible. Divide 1 by that time in seconds.",
-      feedback: "The first clear view at 40 °C is at 45 s, so 1 ÷ 45 ≈ 0.0222 s⁻¹. The endpoint occurred between the 30 s and 45 s checks.",
+      feedback: "The first clear view at 40 °C is at 45 s, so ⟦1|45⟧ ≈ 0.0222 s⁻¹. The endpoint occurred between the 30 s and 45 s checks.",
       retry: "Check the 40 °C column for the first visible cross, and take the reciprocal of that time."
     });
     const application = section(host, "Choose how to start a new run");
@@ -185,12 +185,12 @@
       ["0.20", "2.50", "2.60"],
       ["0.40", "2.40", "2.26"]
     ]);
-    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. Dividing by the starting mass makes changes comparable."));
+    masses.append(node("p", "Net water movement changes mass. For the cylinder in 0.20 mol dm⁻³ sucrose, percentage change = ⟦2.60 − 2.50|2.50⟧ × 100 = +4.0%. Dividing by the starting mass makes changes comparable."));
     ui.number(masses, {
       prompt: "Calculate the percentage change in mass for the 0.40 mol dm⁻³ cylinder.",
       answer: -5.8, tolerance: 0.1, unit: "%", signed: true,
       hint: "Subtract initial mass from final mass, divide by initial mass, then multiply by 100. Keep the sign.",
-      feedback: "(2.26 − 2.40) ÷ 2.40 × 100 ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
+      feedback: "⟦2.26 − 2.40|2.40⟧ × 100 ≈ −5.8%. The cylinder lost water to the more concentrated solution.",
       retry: "Use the initial mass as the denominator. A fall in mass gives a negative result."
     });
     const application = section(host, "Estimate the matching sucrose concentration");

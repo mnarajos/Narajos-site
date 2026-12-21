@@ -26,6 +26,20 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-rf | 3 | number | produce | C:M R:M A:M S:M | f173/a3#worked |
 | f173-r-a3-ms | 3 | single | produce | C:H R:H A:H S:M | f173/a3#separation |
 | f173-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f173/a3#separation |
+| f173-r-a3-benedict-negative | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.1.tests#sugars |
+| f173-r-a3-fehling-aldehyde | 3 | single | recognise | C:M R:M A:M S:L | f173/3.3.1.tests#sugars |
+| f173-r-a3-lipid-tests | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.1.tests#lipids |
+| f173-r-a3-blot-choice | 3 | single | produce | C:H R:M A:H S:M | f173/3.4.blots#which |
+| f173-r-a3-titration-indicator | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.1.titration#endpoint |
+| f173-r-a3-titration-calc | 3 | number | produce | C:M R:M A:M S:M | f173/3.5.1.titration#calc |
+| f173-r-a3-cation-ammonium | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.1.cations#gas |
+| f173-r-a3-cation-copper | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.1.cations#hydroxide |
+| f173-r-a3-anion-chloride | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.1.anions#halide |
+| f173-r-a3-anion-sulfate | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.1.anions#others |
+| f173-r-a3-strip-protein | 3 | single | produce | C:M R:M A:M S:M | f173/3.1.strips#meaning |
+| f173-r-a3-colorimeter-wavelength | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#how |
+| f173-r-a3-calibration-read | 3 | number | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#curve |
+| f173-r-a3-serial-dilution | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#curve |
 
 ## Diagrams for the added teaching
 

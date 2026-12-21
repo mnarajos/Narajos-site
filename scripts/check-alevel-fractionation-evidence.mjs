@@ -67,7 +67,7 @@ try{
    await audit(page,'#fractionation-pilot',`Challenge table ${width}`);
    await pilot.locator('#osmosis-answer').fill('156');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/total of all fractions/i);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156 ÷ 200/);
+   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156\s*(?:÷\s*)?200/);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
    await pilot.getByRole('link',{name:/Continue: Explain the supernatant/}).press('Enter');
    await pilot.getByRole('heading',{name:'Explain the supernatant'}).waitFor();await pilot.locator('textarea').fill('Some mitochondria broke.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/homogenisation/i);

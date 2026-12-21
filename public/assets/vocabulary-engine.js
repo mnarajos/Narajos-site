@@ -19,7 +19,7 @@
     "math", "svg", "sup", "sub", "table", "figure", ".fig", ".rp-diagram", ".bank", ".cloze",
     "[contenteditable]", "[hidden]", "[inert]", "[aria-hidden=true]", "[aria-live]", ".sr-only",
     ".al-saved-draft", ".al-response-review", ".psh", ".psrc", ".al-task-count",
-    ".mnemlist", "[data-word-help-ignore]"
+    ".mnemlist", ".frac", "[data-word-help-ignore]"
   ].join(",") + (profile.skipSelector ? "," + profile.skipSelector : "");
   const legacyAssessment = profile.assessmentSelector || "#qf,.al-practice,.rp-question,.rp-stretch,.al-drawing-judgement,.al-scale-practice";
   const restricted = { targets: [], incidental: [] };
@@ -277,7 +277,10 @@
         continue;
       }
       const text = nodes.map(node => node.data).join("");
-      const hits = authored ? [{ index: 0, label: text, entry: authored }] : findTerms(text, context, fullText);
+      // A stacked-fraction marker, ⟦top|bottom⟧, must stay in one piece for assets/fractions.js.
+      const markers = [...text.matchAll(/⟦[^⟧]*⟧/g)].map(m => [m.index, m.index + m[0].length]);
+      const hits = (authored ? [{ index: 0, label: text, entry: authored }] : findTerms(text, context, fullText))
+        .filter(hit => !markers.some(([from, to]) => hit.index < to && hit.index + hit.label.length > from));
       for (const { index, label, entry } of hits) {
         if ((profile.entryFits && !profile.entryFits(entry, context)) ||
             seen.has(entry.id) || !shouldHighlight(entry, policy, context, authored)) continue;
