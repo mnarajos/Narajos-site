@@ -22,6 +22,14 @@ Test readiness correction: preserve main’s focus/visibility helper and wait fo
 
 Released: all four PRs #822/#831/#834/#835 are merged through e3b2810f0f573be25f5dd283cfd64ea3b647787c (treecfb963526b301911c0fc8428e96c7e311b7ddc12). All17 hosted checks passed on250625e0, including required hint interactions and chromium-smoke. Final merge review proves exactly23 support records changed and every other A-level application line matches current main, including the other chats’ latest work. Actual merge tree equals the reviewed tree; full public A-level HTML SHA256 matches the released source. #818 separately merged/live. The pending notes below are historical, head-specific evidence. The hint-PR backlog is cleared; the wider audit remains incomplete under the stated priority and unreviewed limits.
 
+### Source-first Topic2 follow-up: osmosis warm-up
+
+Source scan on3f6c665b inventories282 Topic2 entries; this is an inventory, not audited coverage. Prior reviewed families and repeated comparison/calculation cues are excluded. Seven source-difference candidates were checked: mitotic-index12 is an already-reviewed question with fraction formatting only; euk13/14, prok22 and HIV12/13 retain their useful authored prompts (source review only; no new route/variant claim). Active Learn PR967 owns nearby HIV edits, so none are changed here.
+
+`a2/osmchain`, warm-up `osmchain-warmup` (index10): replace “Cover the options…” and automatic recap selection with an analogous membrane-bag mass-change prompt. The hint names no option or assessed substance. Suppress unrelated mnemonic selection; preserve the existing single-distractor stage, all options/keys, explanation and teaching. Only hintPrompt/nomnem change. Shared fallback routing is inspected once, not redesigned. Prior ten-definition osmchain coverage does not include this appended warm-up.
+
+Verification: focused real-question checks at320/1280 cover both reachable Hint stages, retained wrong response/exact Hint through teaching return, correct keyboard completion, answer concealment and reflow. No exhaustive random-elimination, ordinary preceding journey, physical-phone or manual assistive-technology coverage. Release requires required current-head checks, merge and public-source parity; record final disposition in the PR. The other registered unaudited scope remains open.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.
