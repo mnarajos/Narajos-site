@@ -5,7 +5,7 @@ const root="public/";
 function read(path){return readFileSync(root+path,"utf8");}
 const data=new Map();
 const elements={};
-function el(id){return elements[id]||(elements[id]={checked:false,hidden:false,value:"",readOnly:false,focus(){},click(){if(this.onclick)this.onclick();}});}
+function el(id){return elements[id]||(elements[id]={checked:false,hidden:false,value:"",readOnly:false,focus(){},setAttribute(){},click(){if(this.onclick)this.onclick();}});}
 const box={
  history:{state:null,replaceState(state){this.state=state;}},
  window:{},localStorage:{
@@ -125,6 +125,36 @@ assert(missed&&box.localStorage.getItem(ACTIVE)===null,"A finished set must be c
 data.delete(ACTIVE);nextCard();A.route("spaced-weak");assert(A.isActive()&&last.includes("I don’t know"));
 el("kr-idk").onclick();assert.equal(el("kr-result").hidden,false);el("kr-next").click();nextCard();
 data.delete(ACTIVE);
+// Hints, "My answer was right too", definite rejects and the reports switch.
+assert.equal(box.window.KeystoneAlevelReview.hintPattern("clonal selection"),"c_____ s________");
+assert.equal(box.window.KeystoneAlevelReview.hintPattern("ATP synthase"),"A__ s_______");
+const posts=[];box.window.fetch=(url,opts)=>{posts.push({url,opts});return Promise.resolve();};
+let rejectNext=false,reportsOn="/api/answer-reports";
+const A2=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},
+ fmatch:(t,a)=>a[0]===t?"exact":"",fnote:()=>"",freject:()=>rejectNext,fhintAuto:()=>false,reportsUrl:()=>reportsOn});
+const eng=()=>box.window.KeystoneReview.open("aqa-alevel-biology-7402");
+data.delete(ACTIVE);nextCard();A2.route("spaced-weak");assert(A2.isActive());
+el("kr-hintbtn").onclick();assert(el("kr-hintline").innerHTML.includes("_"),"The hint shows the starting letters");
+el("kr-input").value=shownAnswer();el("kr-form").onsubmit({preventDefault(){}});
+assert.match(last,/kr-answer/);assert.equal(el("kr-claim").hidden,true,"A right answer never offers the claim button");
+const hintedId=(()=>{el("kr-next").click();return null;})();nextCard();
+data.delete(ACTIVE);nextCard();A2.route("spaced-weak");assert(A2.isActive());
+rejectNext=true;el("kr-input").value="mitosis";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,true,"A definite reject must not offer the claim button");el("kr-next").click();
+data.delete(ACTIVE);nextCard();rejectNext=false;A2.route("spaced-weak");assert(A2.isActive());
+el("kr-input").value="my own wording";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,false,"A miss that is not a reject offers the claim button");
+el("kr-claim").click();assert.equal(posts.length,1);
+const sent=JSON.parse(posts[0].opts.body);
+assert.deepEqual(Object.keys(sent).sort(),["answer","clue","deck","id","typed","v"],"Only the card, the answer and the typed word are sent");
+assert.equal(sent.typed,"my own wording");assert.equal(posts[0].opts.credentials,"omit");assert.equal(posts[0].opts.referrerPolicy,"no-referrer");
+assert.equal(el("kr-claim").hidden,true);el("kr-next").click();
+assert.equal(eng().get(sent.id).lastEvidence,"claimed");assert(!eng().secure(sent.id),"A claimed answer never makes a card secure");
+// With reports switched off the button stays hidden.
+data.delete(ACTIVE);nextCard();reportsOn="";A2.route("spaced-weak");assert(A2.isActive());
+el("kr-input").value="another wording";el("kr-form").onsubmit({preventDefault(){}});
+assert.equal(el("kr-claim").hidden,true,"No claim button until the reports endpoint is switched on");assert.equal(posts.length,1);
+data.delete(ACTIVE);nextCard();
 // Flip it: reveal then mark yourself.
 box.localStorage.setItem("narajos-alevel-review-mode-v1","flip");
 A.route("spaced-weak");assert(A.isActive()&&last.includes("Reveal answer")&&!last.includes("Type your answer"));

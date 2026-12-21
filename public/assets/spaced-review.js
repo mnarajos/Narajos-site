@@ -14,7 +14,10 @@
     n.evidence[evidence]=(n.evidence[evidence]||0)+1;
     n.lastEvidence=evidence;
    }
-   if(gotIt){
+   if(gotIt&&(evidence==="claimed"||evidence==="hinted")){
+    // Accepted on request, or right only with a hint: counts as known this time but does not move the card towards "secure".
+    n.stage=Math.max(old.stage||0,1);n.due=now+STEPS[n.stage-1]*DAY;
+   } else if(gotIt){
     // A second success on the same day should not simulate a second spaced session.
     var repeatSameDay=old.lastGood&&old.last&&now-old.last<DAY*0.7;
     n.stage=Math.min(STEPS.length,repeatSameDay?(old.stage||1):(old.stage||0)+1);
@@ -99,10 +102,10 @@
  }
  function recordReview(session, engine, outcome){
   if(session.phase!=="back"||!session.queue.length)return;
-  var id=session.queue.shift(),known=outcome==="matched"||outcome==="self-rated";
+  var id=session.queue.shift(),known=outcome==="matched"||outcome==="self-rated"||outcome==="claimed"||outcome==="hinted";
   engine.mark(id,known,undefined,outcome);
   if(session.first[id]===undefined){
-   session.first[id]=known;
+   session.first[id]=known&&outcome!=="claimed"&&outcome!=="hinted";
    (session.firstEvidence ||= {})[id]=outcome;
   }
   if(outcome==="again"){session.queue.push(id);if(session.attempts)session.attempts[id]=(session.attempts[id]||0)+1;}
@@ -110,12 +113,12 @@
   session.phase="front";delete session.draft;delete session.draftId;
  }
  function firstReviewText(session){
-  var counts={"matched":0,"self-rated":0,"revealed":0,"again":0,"earlier":0};
+  var counts={"matched":0,"hinted":0,"claimed":0,"self-rated":0,"revealed":0,"again":0,"earlier":0};
   Object.keys(session.first).forEach(function(id){
    var outcome=session.firstEvidence?.[id];
    counts[Object.hasOwn(counts,outcome)?outcome:"earlier"]++;
   });
-  var labels={matched:["typed match","typed matches"],"self-rated":["self-reported recall","self-reported recalls"],revealed:["reviewed after revealing"],again:["marked for another try"],earlier:["earlier rating","earlier ratings"]};
+  var labels={matched:["typed match","typed matches"],hinted:["typed match with a hint","typed matches with a hint"],claimed:["answer accepted on request","answers accepted on request"],"self-rated":["self-reported recall","self-reported recalls"],revealed:["reviewed after revealing"],again:["marked for another try"],earlier:["earlier rating","earlier ratings"]};
   return "First review of each card · "+Object.keys(counts).filter(key=>counts[key]).map(key=>counts[key]+" "+(labels[key][Number(counts[key]!==1)]||labels[key][0])).join(" · ")+".";
  }
  root.KeystoneReview={nextRecord:nextRecord,open:open,bindReview:bindReview,recordReview:recordReview,firstReviewText:firstReviewText,VERSION:1};

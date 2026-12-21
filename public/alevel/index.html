@@ -7064,7 +7064,7 @@ function startQuick(sc){var ks,pp=null;
  if(!ks||!ks.length)ks=["a1","a2","a3","a4","a5","a6","a7","a8"];
  ks=ks.filter(function(k){return CARDS[k];});FCP=pp;startTimed(ks,1);}
 
-var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;}});
+var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;}});
 
 /* ---------- Views ---------- */
 function findNext(){
@@ -8501,8 +8501,13 @@ var TERMBANK=null;function termBank(){if(TERMBANK)return TERMBANK;var t={};
  BRAIN.forEach(function(b){b.a.forEach(function(x){[x[0]].concat(x[1]).forEach(function(w){t[fnorm(w)]=1;});});});
  STRICT.forEach(function(w){t[w]=1;});TWINS.forEach(function(g){g.forEach(function(w){t[fnorm(w)]=1;});});TERMBANK=Object.keys(t);return TERMBANK;}
 /* returns "exact", "near" or "" */
-function fmatch(typed,answers){FNOTE="";var g=fnorm(typed);if(!g)return "";var A=answers.map(fnorm),i,k;
- for(i=0;i<ALTS.reject.length;i++){k=ALTS.reject[i];if(A.indexOf(fnorm(k[0]))>=0&&k[1].some(function(x){return fnorm(x)===g;})){FNOTE="Not accepted: AQA does not credit “"+typed.trim()+"”. Write "+k[0]+".";return "";}}
+/* Set to "/api/answer-reports" once the Cloudflare Worker in workers/answer-reports is deployed; empty keeps the "My answer was right too" button hidden. */
+var ANSWER_REPORTS_URL="";
+/* Answers that always show their starting letters (C_____ d_______): a card whose clue could be answered several ways but wants one term. */
+var FHINT_AUTO=[];var FREJ=false;function freject(){return FREJ;}
+function fhintAuto(answer){return FHINT_AUTO.indexOf(fnorm(answer))>=0;}
+function fmatch(typed,answers){FNOTE="";FREJ=false;var g=fnorm(typed);if(!g)return "";var A=answers.map(fnorm),i,k;
+ for(i=0;i<ALTS.reject.length;i++){k=ALTS.reject[i];if(A.indexOf(fnorm(k[0]))>=0&&k[1].some(function(x){return fnorm(x)===g;})){FNOTE="Not accepted: AQA does not credit “"+typed.trim()+"”. Write "+k[0]+".";FREJ=true;return "";}}
  for(i=0;i<ALTS.avoid.length;i++){k=ALTS.avoid[i];if(A.indexOf(fnorm(k[0]))>=0&&k[1].some(function(x){return fnorm(x)===g;})){FNOTE="This card accepts that wording. Use “"+k[0]+"” in full when the question asks for the name.";return "exact";}}
  ALTS.ok.forEach(function(k){if(A.indexOf(fnorm(k[0]))>=0)k[1].forEach(function(x){A.push(fnorm(x));});});
  // Ionic symbols keep the element, charge and case. Words and abbreviations
@@ -8513,12 +8518,13 @@ function fmatch(typed,answers){FNOTE="";var g=fnorm(typed);if(!g)return "";var A
   return ions.includes(symbol)?"exact":"";
  }
  if(A.indexOf(g)>=0)return "exact";
+ if(termBank().indexOf(g)>=0){FREJ=true;return "";}
  if(answers[0]==="S phase" && /^(?:[gms]\s*[012]?|gap\s*[012]?)\s*(?:phase|stage)?$/i.test(typed.trim()))return "";
  var best=1e9,bi=-1;A.forEach(function(a,i){var d=lev(g,a);if(d<best){best=d;bi=i;}});
  var a=A[bi],tol=a.length<=4?0:a.length<=7?1:2;
  if(best>tol)return "";
- if(STRICT.indexOf(a)>=0||STRICT.indexOf(g)>=0)return "";
- var bank=termBank();for(var k=0;k<bank.length;k++){var w=bank[k];if(A.indexOf(w)>=0)continue;if(w===g)return "";if(lev(g,w)<=best)return "";}
+ if(STRICT.indexOf(a)>=0||STRICT.indexOf(g)>=0){FREJ=true;return "";}
+ var bank=termBank();for(var k=0;k<bank.length;k++){var w=bank[k];if(A.indexOf(w)>=0)continue;if(w===g){FREJ=true;return "";}if(lev(g,w)<=best){FREJ=true;return "";}}
  return "near";}
 function deckName(k){if(DATA[k])return DATA[k].code+": "+DATA[k].title;var paper=PAPERS.find(function(p){return p.id===k;});if(paper)return paper.name+" flashcards";return {where:"Where does it happen?",ions:"Ions and their roles",confused:"Commonly confused pairs",msw:"Mark-scheme words: not printed in the spec, but used by AQA",proteins:"Proteins: name it from its function",enzymes:"Enzymes: name it from its function",hormones:"Hormones and signalling molecules",mix:"Your mix"}[k]||k;}
 function backHref(k){if(/^p[123]$/.test(k))return window.ALevelCourseNavigation.parent()?.[1]||"#flashcards";if(location.hash.endsWith("?direct=1"))return "#flash-topics";if(ORIGIN&&/^(paper|flash)-/.test(ORIGIN.h))return "#"+ORIGIN.h;if(ORIGIN&&(ORIGIN.h==="flashcards"||ORIGIN.h==="timed"))return "#flashcards";if(k==="mix"&&FCP)return "#flash-"+FCP.id;return DATA[k]?"#topic-"+k:"#flashcards";}

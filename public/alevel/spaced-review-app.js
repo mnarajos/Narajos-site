@@ -1,6 +1,9 @@
 /* A-level Biology spaced reviews, alongside the existing untimed and timed decks. */
 (function(root){
 "use strict";
+/* First letter of each word with the rest hidden: "clonal selection" becomes "c_____ s_______". */
+function hintPattern(answer){return String(answer).replace(/[A-Za-z]+/g,function(w){return w.charAt(0)+new Array(w.length).join("_");});}
+function hintLabel(answer){var w=String(answer).match(/[A-Za-z]+/g)||[];return "Hint: "+w.length+(w.length===1?" word, starting with ":" words, starting with ")+w.map(function(x){return x.charAt(0);}).join(", ");}
 function create(E){
  var engine=root.KeystoneReview.open("aqa-alevel-biology-7402");
  var storageKey="narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
@@ -95,6 +98,7 @@ function create(E){
   if(!active||!active.queue.length)return finish();
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
+  var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
   var typeMode=active.mode==="type",total=active.original.length,toast=active.toast;delete active.toast;
   var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
@@ -103,11 +107,13 @@ function create(E){
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
     (typeMode?
      '<form id="kr-form" novalidate><label for="kr-input" class="kr-subtle">Type your answer</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+     (autoHint?'<p class="kr-hintline" id="kr-hintline" aria-label="'+E.esc(hintLabel(answer))+'">Hint: <span class="kr-pattern">'+E.esc(pattern)+'</span></p>':'<p class="kr-hintline" id="kr-hintline" hidden></p><button type="button" class="kr-linkbtn" id="kr-hintbtn">Hint</button>')+
      '<p class="kr-typed-feedback" id="kr-hint" aria-live="polite"></p>'+
      '<div class="kr-grade" id="kr-checkrow"><button type="button" class="btn" id="kr-idk">I don’t know</button><button type="submit" class="btn primary" id="kr-check">Check</button></div></form>'+
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<button type="button" class="btn kr-claim" id="kr-claim" hidden>My answer was right too</button>'+
      '<div class="kr-grade"><button type="button" class="btn primary" id="kr-next">Next</button></div></div></section>':
      '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
      '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
@@ -126,37 +132,61 @@ function create(E){
   if(!typeMode)return root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
   bindTyped(base,answer,advance);
  }
- /* "Type it": the site marks the answer, so there is no self-rating. A near spelling counts as right with a spelling note. */
+  function reportsOn(){return !!(E.reportsUrl&&E.reportsUrl());}
+ function sendReport(base,typed){
+  /* Only the card, the expected answer and the typed word are sent: no identifier, cookie or referrer. */
+  try{
+   if(!reportsOn()||!root.fetch)return;
+   var body=JSON.stringify({v:1,deck:base.deck,id:base.id,clue:base.front.slice(0,300),answer:base.back.slice(0,120),typed:String(typed).replace(/\s+/g," ").trim().slice(0,80)});
+   root.fetch(E.reportsUrl(),{method:"POST",headers:{"content-type":"application/json"},body:body,credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(function(){});
+  }catch(_){}
+ }
+ /* "Type it": the site marks the answer, so there is no self-rating by default. A near spelling counts as right with a spelling note.
+    "My answer was right too" appears only after a miss that is not a definite reject, and only once reports are switched on. */
  function bindTyped(base,answer,advance){
   var input=document.getElementById("kr-input"),form=document.getElementById("kr-form"),hint=document.getElementById("kr-hint");
   var result=document.getElementById("kr-result"),comparison=document.getElementById("kr-comparison"),row=document.getElementById("kr-checkrow"),next=document.getElementById("kr-next");
-  var id=active.queue[0],done=false;
+  var claim=document.getElementById("kr-claim"),hintBtn=document.getElementById("kr-hintbtn"),hintLine=document.getElementById("kr-hintline");
+  var id=active.queue[0],done=false,auto=!!(E.fhintAuto&&E.fhintAuto(answer)),pattern=hintPattern(answer);
   function judge(typed){
    var r=E.fmatch?E.fmatch(typed,[answer].concat(base.aliases)):(engine.matches(typed,answer,base.aliases)?"exact":"");
-   return {r:r,note:E.fnote?E.fnote():""};
+   return {r:r,note:E.fnote?E.fnote():"",reject:!!(E.freject&&E.freject())};
+  }
+  function showHint(){
+   if(!hintLine)return;
+   hintLine.hidden=false;hintLine.setAttribute("aria-label",hintLabel(answer));hintLine.innerHTML='Hint: <span class="kr-pattern">'+E.esc(pattern)+'</span>';
+   if(hintBtn)hintBtn.hidden=true;
   }
   function showChecked(fresh){
-   var ok=active.checked==="matched";
-   form.hidden=false;row.hidden=true;hint.textContent="";input.readOnly=true;result.hidden=false;
+   var c=active.checked,ok=c==="matched"||c==="hinted"||c==="claimed";
+   form.hidden=false;row.hidden=true;hint.textContent="";input.readOnly=true;result.hidden=false;if(hintBtn)hintBtn.hidden=true;
    var j=active.checkedNear?"Check the spelling: "+answer+".":"";
-   var msg=active.skipped?"No problem. Here is the answer. This card will come back soon.":ok?j:"Not quite. This card will come back soon.";
-   if(active.checkedNote&&!active.skipped)msg+=" "+active.checkedNote;
-   if(ok&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
+   var msg=c==="claimed"?"Counted as right this time. The word will be checked for next time.":active.skipped?"No problem. Here is the answer. This card will come back soon.":c==="hinted"?"Right, with a hint. This card will come back to check you without one.":ok?j:"Not quite. This card will come back soon.";
+   if(active.checkedNote&&!active.skipped&&c!=="claimed")msg+=" "+active.checkedNote;
+   if(ok&&c!=="claimed"&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
+   if(claim)claim.hidden=!(c==="again"&&!active.skipped&&!active.checkedReject&&reportsOn()&&String(active.checkedTyped||"").trim());
    next.focus();
   }
-  function record(matched,near,skipped,note){
-   active.phase="back";active.checked=matched?"matched":"again";active.checkedNear=!!near;active.skipped=!!skipped;active.checkedNote=note||"";active.draftId=id;active.draft=input.value;saveActive();showChecked(true);
+  function record(matched,near,skipped,note,reject,typed){
+   var used=!!(active.hinted&&active.hinted[id])&&!auto;
+   active.phase="back";active.checked=matched?(used?"hinted":"matched"):"again";active.checkedNear=!!near;active.skipped=!!skipped;active.checkedNote=note||"";active.checkedReject=!!reject;active.checkedTyped=typed||"";active.draftId=id;active.draft=input.value;saveActive();showChecked(true);
   }
   input.value=active.draftId===id?active.draft||"":"";
+  if(active.hinted&&active.hinted[id])showHint();
+  if(hintBtn)hintBtn.onclick=function(){if(active.phase==="back")return;(active.hinted||(active.hinted={}))[id]=true;saveActive();showHint();input.focus();};
   input.oninput=function(){active.draftId=id;active.draft=input.value;saveActive();hint.textContent="";};
   form.onsubmit=function(ev){
    ev.preventDefault();if(active.phase==="back")return;
    var typed=input.value.trim();
    if(!typed){hint.textContent="Type an answer, or choose “I don’t know”.";input.focus();return;}
-   var j=judge(typed);record(!!j.r,j.r==="near",false,j.note);
+   var j=judge(typed);record(!!j.r,j.r==="near",false,j.note,j.reject,typed);
   };
-  document.getElementById("kr-idk").onclick=function(){if(active.phase==="back")return;record(false,false,true,"");};
-  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;delete active.checked;delete active.checkedNear;delete active.skipped;delete active.checkedNote;advance(o);};
+  document.getElementById("kr-idk").onclick=function(){if(active.phase==="back")return;record(false,false,true,"",true,"");};
+  if(claim)claim.onclick=function(){
+   if(active.phase!=="back"||active.checked!=="again"||active.checkedReject||done)return;
+   sendReport(base,active.checkedTyped);active.checked="claimed";saveActive();showChecked(false);
+  };
+  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
   if(active.phase==="back"&&active.checked)showChecked(false);else input.focus();
  }
  function finish(){
@@ -180,5 +210,5 @@ function create(E){
  function isActive(){return !!(active&&!active.over);}
  return {route:route,isActive:isActive,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
-root.KeystoneAlevelReview={create:create};
+root.KeystoneAlevelReview={create:create,hintPattern:hintPattern};
 })(window);
