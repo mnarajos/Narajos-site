@@ -89,8 +89,8 @@ el("kr-reveal").click();
 assert.equal(el("kr-result").hidden,false);
 el("kr-good").click();
 assert(box.window.KeystoneReview.open("gcse-trilogy-8464").stats(Array.from({length:11},(_,i)=>"b1-"+String(i+1).padStart(3,"0"))).seen>=1);
-// Test reverse prompt generation as a real review session preference.
-GCSE.route("flashcards");el("kr-reverse").checked=true;el("kr-reverse").onchange();
+// Reverse definitions were removed: the review home must not offer them.
+GCSE.route("flashcards");assert(!last.includes("reverse")&&!last.includes("Reverse"),"GCSE review must not offer reverse definitions");
 GCSE.route("cards-b1");
 assert(last.includes("Flashcard review")&&GCSE.isActive());
 for(let i=0;i<decks.b1.length && GCSE.isActive();i++){
@@ -104,7 +104,7 @@ assert.equal(A.count(),2);
 A.trackExisting("a1",a1[0],false,false);
 assert.equal(A.progress().weak,1);
 A.route("spaced");assert(last.includes("Spaced flashcard review"));
-A.route("spaced");assert(last.includes("Secure cards")&&last.includes("No cards are secure yet"),"The dashboard must explain the Secure pile before any card is secure");
+A.route("spaced");assert(!last.includes("Reverse")&&!last.includes("reverse"),"A-level review must not offer reverse definitions");assert(last.includes("Secure cards")&&last.includes("No cards are secure yet"),"The dashboard must explain the Secure pile before any card is secure");
 A.route("spaced-secure");assert(!A.isActive()&&last.includes("No secure cards are ready"),"An empty Secure check must say so");
 A.route("spaced-new");assert(A.isActive()&&last.includes("Reveal answer"));
 el("kr-reveal").click();el("kr-good").click();

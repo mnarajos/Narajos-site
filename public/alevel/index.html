@@ -8553,7 +8553,6 @@ function showFlashDecks(){stopTimer();if(G)G.over=true;L=null;
   }).join("")+'</ul></section>';
  h+='<section class="kr-entry"><h2>Spaced review</h2><p>Review terms you previously missed and revisit successful cards after a delay.</p><a class="btn primary" href="#spaced">Open review dashboard</a></section>';
  FC_GROUPS.forEach(function(g){var ks=g[2]||topicDecks();h+='<section class="fcg"><h2>'+esc(g[0])+'</h2><p class="lead">'+esc(g[1])+'</p><p class="sklinks">'+ks.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k]?DATA[k].code:deckName(k).split(":")[0])+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';});
- h+='<section class="fcg"><h2>Reverse cards</h2><p class="lead">See the key word and give the definition – say it or write it, then check it and mark yourself honestly. Cards you have not got yet come back at the end.</p><p class="sklinks">'+topicDecks().map(function(k){return '<a class="btn" href="#rev-'+k+'">'+esc(DATA[k].code)+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';
  h+='<section class="fcg"><h2>Name everything</h2><p class="lead">Brainstorm: how many enzymes, proteins, hormones or ions can you name against the clock? Useful for planning essays.</p><p><a class="btn" href="#brain">Brainstorm</a></p></section>';
  render(h);wireFcToggle();}
 var SUFX=/^(bond|bridge|site|structure|selection|competition|immunity|replication|conduction|period|potential|gene|community|species|inhibitor|node|valve|factor|fluid|flow|pool|drift|capacity|production|fixation|effect|summation|diffusion|transport|index|richness|deviation|frequency|cycle|reaction|cell|cells|corpuscle|ends|speciation|rate|protein|ions)$/i;
@@ -8591,25 +8590,6 @@ function startCards(k,direct){
 function cardBack(){if(!F.hist.length||F.phase!=="q")return;var p=F.hist.pop();if(p.ok)F.done--;else{var k=F.q.lastIndexOf(p.card);if(k>=0)F.q.splice(k,1);}F.q.unshift(F.cur);F.q.unshift(p.card);showCard();}
 var F=null;
 
-/* Reverse cards: key word shown, pupil gives the definition and marks it themselves */
-var RV=null;
-function revDef(c){var d=String(c[0]);return d.indexOf("…")>=0?d.replace("…",c[1]):d;}
-function startRev(k){stopTimer();L=null;RV={k:k,q:shuffle(CARDS[k].slice()),n:CARDS[k].length,done:0,cur:null,tries:0};restoreRev();guardOn();countdown(backHref(k),showRev,true);}
-function showRev(){
- var back=backHref(RV.k);
- if(!RV.q.length){render('<p class="crumb"><a href="'+back+'">← Back</a></p><div class="fb"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You reviewed all '+RV.n+' definitions. Cards you marked “Not yet” came back for another look.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+back+'">Back</a></p>');$("#again").onclick=function(){startRev(RV.k);};return;}
- RV.cur=RV.q.shift();
- var h='<p class="crumb"><a href="'+back+'">✕ Leave flashcards</a></p><p class="spec">Reverse cards · '+esc(DATA[RV.k]?DATA[RV.k].code:deckName(RV.k))+' · '+RV.done+' of '+RV.n+' done · '+(RV.q.length+1)+' left in the queue</p>'+
-  '<p class="lead">Give the definition of:</p><h1 class="fcq">'+esc(RV.cur[1])+'</h1><p class="small">Say it out loud or write it down first.</p><div id="revans" class="fb" hidden></div>'+
-  '<div class="actions" id="revact"><button class="btn primary big" id="revshow" type="button">Show the definition</button></div>';
- render(h,false);
- $("#revshow").onclick=function(){var a=$("#revans");a.hidden=false;a.className="fb";a.innerHTML='<h2>Definition</h2><p>'+fmt(revDef(RV.cur))+'</p><p class="small">Count it as right if yours has the same key idea, even in different words.</p>';
-  $("#revact").innerHTML='<button class="btn primary big" id="revok" type="button">I had it</button><button class="btn big" id="revno" type="button">Not yet</button>';
-  $("#revok").onclick=function(){KSReview.trackExisting(RV.k,RV.cur,true,true);RV.done++;chime(TIER_CHIME[0]);showRev();};
-  $("#revno").onclick=function(){KSReview.trackExisting(RV.k,RV.cur,false,true);RV.q.push(RV.cur);showRev();};
-  $("#revok").focus();};
- $("#revshow").focus();
-}
 function showCard(){
  if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k,F.direct);};return;}
  F.cur=F.q.shift();F.phase="q";FCRET=null;
@@ -8679,10 +8659,10 @@ function fcSel(p){var ok=fcChoices(p).map(function(x){return x[0];}),s=((S.fcSel
 function mixDeck(keys){var seen={},out=[];keys.forEach(function(k){(CARDS[k]||[]).forEach(function(c){var w=String(c[0])+"|"+c[1];if(seen[w])return;seen[w]=1;out.push(c);});});return out;}
 function paperFlashHTML(p){var ds=paperDecks(p);if(!ds.length)return "";
  if(p.id==="p3")return '<section class="fctop" aria-labelledby="pp-f"><h2 id="pp-f">Flashcards</h2><p class="lead">Paper 3 can test anything, so make your own mix: choose any of the eight topics, plus decks from across the specification (where things happen, ions, proteins, enzymes, hormones, easily confused words, and mark-scheme words).</p><p><a class="btn primary big" href="#flash-p3">Choose your mix</a></p></section>';
- return '<section class="fctop" aria-labelledby="pp-f"><h2 id="pp-f">Flashcards</h2><p class="lead">Key words from each topic on this paper: read the definition and type the word.</p><p class="sklinks">'+ds.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k].code)+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p><p><a class="btn primary" href="#flash-'+p.id+'">Mix topics, play timed, or reverse cards</a></p></section>';}
-var FCM=[["u","Untimed","Cards you miss or pass come back at the end, until you have them all."],["t","Timed","Ten clues against the clock. Aim for 80% or more, then try a faster level. The words get harder as you improve."],["r","Reverse","See the key word and give the definition – say it or write it, then check it and mark yourself honestly. Topic decks only."]];
+ return '<section class="fctop" aria-labelledby="pp-f"><h2 id="pp-f">Flashcards</h2><p class="lead">Key words from each topic on this paper: read the definition and type the word.</p><p class="sklinks">'+ds.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k].code)+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p><p><a class="btn primary" href="#flash-'+p.id+'">Mix topics or play timed</a></p></section>';}
+var FCM=[["u","Untimed","Cards you miss or pass come back at the end, until you have them all."],["t","Timed","Ten clues against the clock. Aim for 80% or more, then try a faster level. The words get harder as you improve."]];
 function showFlashP(p){stopTimer();if(G)G.over=true;L=null;FCP=p;
- var ch=fcChoices(p),sel=fcSel(p),mode=/^[utr]$/.test(S.fcMode||"")?S.fcMode:"u";
+ var ch=fcChoices(p),sel=fcSel(p),mode=/^[ut]$/.test(S.fcMode||"")?S.fcMode:"u";
  var h='<p class="crumb"><a href="#paper-'+p.id+'">← '+esc(p.name)+'</a></p><h1>'+esc(p.name)+' flashcards</h1>';
  h+=qcardHTML('#quick-'+p.id,p.id==="p3"?'10 key words from the decks you tick below, against the clock':'10 key words from Topics '+pRange(p.topics.map(function(t){return +t.slice(1);}))+', against the clock');
  h+='<fieldset class="tier fctog"><legend class="sr-only">How to play</legend><div class="seg">'+FCM.map(function(x){return '<label><input type="radio" name="fcm" value="'+x[0]+'"'+(x[0]===mode?' checked':'')+'><span>'+x[1]+'</span></label>';}).join("")+'</div></fieldset><p class="lead" id="fcmd"></p>';
@@ -8696,11 +8676,11 @@ function showFlashP(p){stopTimer();if(G)G.over=true;L=null;FCP=p;
   $("#fcmd").textContent=FCM.filter(function(x){return x[0]===md;})[0][2];
   if(md==="t"){var tf=tfState();go.innerHTML=LEVELS.map(function(L0,i){var b=tf.best[i];return '<button type="button" class="btn big'+(i===tf.lv?' primary':'')+'" data-l="'+i+'">'+L0.n+': 10 words in '+secs(L0.s)+(b!==undefined?' · best '+b+'%':'')+'</button>';}).join("");
    $$("button[data-l]",go).forEach(function(b){b.onclick=function(){var t=chosen();if(!t.length){$("#msg").textContent="Tick at least one deck.";return;}keep();startTimed(t,+b.dataset.l);};});return;}
-  var use=md==="r"?ks.filter(function(k){return DATA[k];}):ks,n=mixDeck(use).length;
+  var use=ks,n=mixDeck(use).length;
   go.innerHTML='<button type="button" class="btn primary big" id="fcstart">Start'+(n?' ('+n+' cards)':'')+'</button>';
-  $("#fcstart").onclick=function(){var t=chosen();if(md==="r")t=t.filter(function(k){return DATA[k];});if(!t.length){$("#msg").textContent=md==="r"?"Tick at least one topic deck.":"Tick at least one deck.";return;}keep();
-   if(t.length===1){if(md==="r")startRev(t[0]);else startCards(t[0]);return;}
-   CARDS.mix=mixDeck(t);if(md==="r")startRev("mix");else startCards("mix");};}
+  $("#fcstart").onclick=function(){var t=chosen();if(!t.length){$("#msg").textContent="Tick at least one deck.";return;}keep();
+   if(t.length===1){startCards(t[0]);return;}
+   CARDS.mix=mixDeck(t);startCards("mix");};}
  $$("input[name=fcm]").forEach(function(x){x.onchange=draw;});$$("input[name=fcd]").forEach(function(x){x.onchange=function(){keep();draw();};});
  var a=$("#fcall"),z=$("#fcnone");if(a)a.onclick=function(){$$("input[name=fcd]").forEach(function(x){x.checked=true;});keep();draw();};if(z)z.onclick=function(){$$("input[name=fcd]").forEach(function(x){x.checked=false;});keep();draw();};
  draw();}
@@ -9280,7 +9260,6 @@ function route(focus){
  }
  if(h==="spaced"||/^spaced-(?:due|new|weak|reverse|secure|resume)$/.test(h)){L=null;stopTimer();return KSReview.route(h);}
  if((m=/^cards-([a-z0-9]+)$/.exec(h))&&CARDS[m[1]])return startCards(m[1]);
- if((m=/^rev-([a-z0-9]+)$/.exec(h))&&CARDS[m[1]]&&DATA[m[1]])return startRev(m[1]);
  if(h==="brain")return showBrainMenu();
  if(h==="timed"){FCP=null;S.fcTimed=true;return showTimedMenu();}
  if(h==="flashcards"){FCP=null;return showFlash(focus);}
@@ -9346,7 +9325,6 @@ function siteWorkActive(){
  var h=location.hash;
  if(L&&!L.fin&&(/^(#lesson-|#practice-)/.test(h)||!!document.querySelector(".ltop")))return true;
  if(/^#cards-/.test(h)&&F&&!!document.getElementById("fcf"))return true;
- if(/^#rev-/.test(h)&&RV&&!!document.getElementById("revact"))return true;
  if(G&&!G.over&&!!document.getElementById("tstop"))return true;
  if(B&&!B.over&&!!document.getElementById("bf"))return true;
  return false;
@@ -9401,16 +9379,6 @@ function restoreDeck(deck){
  if(g.bad()||!q.length)return;
  F.q=q;F.n=sv.n;F.done=sv.done;F.hist=hist;F.missed=new Set(miss);F.accepted=new Set(acc);
 }
-function snapRev(){
- if(!RV)return false;
- if(!RV.done&&RV.q.length+1>=RV.n&&!RV.tries)return true;
- try{return putAct("rev:"+RV.k,{n:RV.n,done:RV.done,q:(RV.cur?[RV.cur]:[]).concat(RV.q).map(cKey)});}catch(_){return false;}
-}
-function restoreRev(){
- var sv=takeAct("rev:"+RV.k);if(!sv)return;
- var g=cardGetter(CARDS[RV.k]),q=sv.q.map(g.get);if(g.bad()||!q.length)return;
- RV.q=q;RV.n=sv.n;RV.done=sv.done;
-}
 function timedKey(topics,lv){return "timed:"+lv+":"+topics.slice().sort().join(",");}
 function snapTimed(){
  if(!G||G.over)return false;
@@ -9446,7 +9414,6 @@ function siteWorkSaved(){
  if(L&&!L.fin&&L.slop)return snapSlop();
  if(L&&!L.fin)return snapLesson();
  if(/^#cards-/.test(h)&&F&&document.getElementById("fcf"))return snapDeck();
- if(/^#rev-/.test(h)&&RV&&document.getElementById("revact"))return snapRev();
  if(G&&!G.over&&document.getElementById("tstop"))return snapTimed();
  if(B&&!B.over&&document.getElementById("bf"))return snapBrain();
  if(KSReview.isActive())return true;

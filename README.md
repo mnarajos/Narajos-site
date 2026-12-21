@@ -74,7 +74,7 @@ These checks are not a replacement for browser testing.
 2. Start an unfinished GCSE lesson and A-level lesson/flashcard session; try the logo, an internal link, Back, refresh and browser navigation. Confirm that cancelling the leave dialog preserves the current activity.
 3. In Retrieval questions, change the year and topic, swap a question, refresh, verify the current set returns, and print the question and answer sheets.
 4. Check that all five simulations keep their primary controls visible and scrollable in portrait mobile and desktop views.
-5. Open GCSE Flashcards: test paper and topic decks, missed-card repetition, typed answers, reverse definitions, Foundation filtering, interruption and session recovery.
+5. Open GCSE Flashcards: test paper and topic decks, missed-card repetition, typed answers, Foundation filtering, interruption and session recovery.
 6. Open A-level Spaced Review: complete an untimed/timed/reverse deck and check its results contribute to review history.
 7. In Human Biology, test F170–F177 pathways, all ten question formats (including ordering, matching, diagram, numeric and manual 6/9-mark rubric), wrong-answer repeats, F170 flashcards, session recovery and leave confirmation; verify no coursework task features.
 8. Check that the A-level DNA-replication flashcard accepts `S`, `S phase` and `synthesis phase` as appropriate.
