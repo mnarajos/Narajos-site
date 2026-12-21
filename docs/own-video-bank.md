@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (50)
+## Files (51)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 | `own-drone-hovering-and-descending.mp4` | 720 x 1280 | 4.1 s | a drone hovering in the sky above a person seen from behind who raises both hands towards it, in a field at dusk (trimmed so no face is visible) |
 | `own-drone-hovering-over-field.mp4` | 720 x 736 | 3.6 s | a drone hovering over a grass field at dusk (cropped to remove the person on the left) Possible use: Forces on a hovering drone (balanced forces, thrust equals weight, GCSE Physics P5 resultant force); a drone clip with a person is already live on that lesson, so use this only in a different lesson. |
 | `own-pony-grazing-by-hedge.mp4` | 720 x 1280 | 9.8 s | a brown pony with a dark mane grazing grass beside a bramble hedge, woodland behind Possible use: Herbivore feeding, domestic animals and selective breeding (variation in ponies), or hedgerow habitat. |
+| `own-potatoes-in-water.mp4` | 720 x 880 | 5.7 s | halved and whole potatoes under water in a steel pan, seen from above (cropped to remove the hob below the pan; audio removed; added 20 December 2026). Possible use: osmosis practical (potato in water, GCSE b4 required practical on osmosis in potato cylinders, mass change) or cooking and starch; the potatoes are in plain water, not a salt or sugar solution, so do not claim mass change or osmosis is visible. Pan is on a home hob, no place. |
 | `own-mosquito-larvae-at-water-surface.mp4` | 720 x 1280 | 15.1 s | many small, thin, elongated larvae hanging at the surface of dark water in a container, some wriggling; probably mosquito larvae, not confirmed Possible use: Insect life cycle (the larvae hang at the water surface and breathe air through a tube) and vectors of disease (GCSE b3 malaria, the mosquito as a vector). Not confirmed to be mosquito larvae: confirm before captioning. |
 | `own-chicks-under-heat-lamp.mp4` | 960 x 540 | 7.2 s | young chicks on wood shavings under a heat lamp in a blue-walled enclosure, with a feeder Possible use: Temperature regulation (young birds cannot regulate temperature well, heat lamp) in GCSE b5 homeostasis, or farming and animal care (food security). Captive enclosure. |
 | `own-uv-torch-fluorescence-in-tub.mp4` | 720 x 1280 | 6.4 s | a child's hand holds a black UV torch over a clear plastic tub held by an adult; a small animal that looks like a scorpion and some objects glow blue-green (hands and arms only; trimmed to remove the part where a child's head fills the frame; species not confirmed) |
