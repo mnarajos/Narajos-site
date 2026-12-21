@@ -28,7 +28,6 @@
 *{box-sizing:border-box}
 /* Source Sans 3 looks smaller than Poppins at the same size, so the base is 17px (and the larger-text setting keeps its ratio). */
 html{font-size:106.25%}
-html.big{font-size:126.25%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",Poppins,"Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 a{color:var(--acc)}
@@ -173,7 +172,7 @@ body.inl footer{display:none}
 .opt{transition:background-color .08s,border-color .08s}
 .ptile:active,.schip:active span{transform:translateY(2px)}
 .bar{height:14px}.ltop .bar{height:14px}
-.snd svg,.ico{width:1.15em;height:1.15em;vertical-align:-.2em}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em}
 
 /* ---- Visual polish (15 Nov): topic colours, softer cards, focused lessons ---- */
 :root{--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:var(--acc)}
@@ -191,7 +190,7 @@ body.inl header.top{display:none}
 body.inl main{padding-top:.75rem}
 .ltop{gap:.6rem}
 .ltop .exit{white-space:nowrap}
-@media (max-width:480px){.snd .sndt,.exit .xt{display:none}.snd{padding:.3rem .6rem}}
+@media (max-width:480px){.exit .xt{display:none}}
 .stage h2{color:var(--tc)}
 
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;margin:0 0 .3rem}.qtop .qh{margin:0}
@@ -295,7 +294,6 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}
 .modebar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;margin:1rem 0}
 .modebar p{margin:0;font-size:.93rem}
 .modebar.topic-skills{display:block}.topic-skills summary{cursor:pointer;min-height:44px;align-content:center;font-weight:700}.topic-skills summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.topic-skills .sklinks{margin-top:.6rem}
-.snd{margin-left:auto;min-height:44px;padding:.3rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .why-not{border-left:4px solid var(--bad);padding-left:.6rem}
 .question-table-scroll{max-width:100%;overflow-x:auto}.question-table-scroll:focus-visible{outline:3px solid var(--focus, #1f4fd1);outline-offset:2px}
 .fig{overflow-x:auto;margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem}
@@ -648,6 +646,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/alevel-skin.css">
 <link rel="stylesheet" href="/alevel/lesson-hub.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
+<script defer src="/assets/course-data-reset.js"></script>
 </head>
 <body class="course-alevel" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
@@ -663,23 +662,21 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <main id="main" class="wrap" tabindex="-1"></main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><details class="settings" id="setbox">
     <summary>Settings</summary>
-    <label><input type="checkbox" id="opt-big"> Larger text</label>
     <label><input type="checkbox" id="opt-quick"> Quick tapping: a right first tap is marked straight away (if it is not marked, you can change your answer freely, then press Check)</label>
-    <label><input type="checkbox" id="opt-sound"> Play a soft chime for correct answers</label>
     <fieldset class="ovset"><legend>Coloured overlay (can make reading more comfortable, for example for pupils with dyslexia or visual stress)</legend>
       <div class="ovsw" id="ovsw"></div>
       <label>Strength <select id="ovstr"><option value="1">Light</option><option value="2">Medium</option><option value="3">Strong</option></select></label>
     </fieldset>
     <div>
-      <button type="button" class="btn" id="reset">Reset my progress</button>
+      <button type="button" class="btn" id="reset">Clear browser data for this course</button>
       <div class="confirm" id="reset-confirm" hidden>
-        <span>Delete all saved progress on this device?</span>
-        <button type="button" class="btn primary" id="reset-yes">Yes, reset</button>
+        <span>Clear saved A-level Biology progress, unfinished work and settings from this browser? This cannot be undone.</span>
+        <button type="button" class="btn primary" id="reset-yes">Yes, clear course data</button>
         <button type="button" class="btn" id="reset-no">Cancel</button>
       </div>
     </div>
     <p class="small">Progress is saved in this browser only. There is no login and nothing is sent anywhere.</p>
-  </details></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback &amp; Suggestions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+  </details></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <div id="hold" hidden></div>
 <div id="ovl" aria-hidden="true"></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
@@ -1159,7 +1156,7 @@ DATA.a2={
    {"t":"pick","err":true,"tier":"H","q":"A student wrote this about microscopes. Tap the word that is wrong.","text":"The scanning electron microscope scans a beam of electrons across the surface of a specimen. It has a higher resolution than the transmission electron microscope.","asks":[["Tap the word that is wrong.","higher"]],"why":"In the conventional microscopes compared here, the scanning electron microscope has lower resolution than the transmission electron microscope, but provides a view of surface structure.","hintPrompt":"Contrast a surface view with a thin-section view. Check the claimed relative ability to distinguish close points.","nomnem":true},
    {"t":"tick","tier":"F","q":"Tick every microscope that each statement describes.","cols":["Optical","Transmission electron","Scanning electron"],"rows":[["Uses a beam of electrons",[1,2]],["Can view living specimens",[0]],["Gives a 3-D image",[2]],["Specimen is in a vacuum",[1,2]],["Highest resolution",[1]],["Can show a specimen’s natural colours",[0]]],"why":"Electron microscopes use electron beams in a vacuum with prepared specimens. In this comparison, the transmission electron microscope gives the highest resolution and the scanning electron microscope shows surface structure. The optical microscope can show living specimens and natural colours; colour may be added to electron micrographs afterwards.","alt":"a2-micro-3","hintPrompt":"Judge each column independently using the radiation, specimen conditions and image information. A feature may apply to more than one instrument.","nomnem":true},
    {"t":"num","tier":"F","q":"An eyepiece graticule has been calibrated: one eyepiece unit = 1.5 µm. A cell is 16 eyepiece units long. What is its real length?","a":24,"unit":"µm","why":"16 × 1.5 = 24 µm.","alt":"a2-micro-7","hintPrompt":"Each eyepiece unit represents a calibrated length. How can you combine that length per unit with the number of units across the cell? Check that the resulting unit is a length."},
-   {"t":"num","tier":"F","q":"In an electron micrograph, a mitochondrion is 30 mm long. The magnification is ×12 000. Calculate its actual length in µm.","a":2.5,"unit":"µm","why":"Actual size = ⟦image size|magnification⟧. 30 mm = 30 000 µm. ⟦30 000|12 000⟧ = 2.5 µm."},
+   {"t":"num","tier":"F","q":"In an electron micrograph, a mitochondrion is 30 mm long. The magnification is ×12 000. Calculate its actual length in µm.","a":2.5,"unit":"µm","why":"Actual size = ⟦image size|magnification⟧. 30 mm = 30 000 µm. ⟦30 000|12 000⟧ = 2.5 µm.","hintPrompt":"The answer must be in µm, but the image length is in mm. Which value should you convert before using magnification?","methodHint":"Use actual size = image size ÷ magnification. Convert the image length to µm first, then divide by 12 000.","nomnem":true},
    {"t":"mcq","tier":"H","q":"What is the difference between magnification and resolution?","opts":["Magnification is how much larger the image is; resolution is the detail that can be seen","Magnification is the detail that can be seen; resolution is how much larger the image is","Magnification is for optical microscopes; resolution is for electron microscopes","Magnification and resolution both mean how large the image is"],"a":0,"fb":[null,"These are the wrong way round.","Both terms apply to every microscope.","They are different: an image can be large but blurred."],"why":"Resolution is the minimum distance apart two objects can be and still be seen as separate.","hintPrompt":"Imagine enlarging a blurred image. Which property changes, and which would require two nearby points to become distinguishable?","nomnem":true}
   ]},
 
@@ -1219,7 +1216,7 @@ DATA.a2={
    {"t":"mcq","tier":"F","q":"Required practical 2: a student forgets to add the stain to the root tip squash. What is the effect?","hintPrompt":"What needs to be visible to recognise a cell as dividing?","opts":["Chromosomes are hard to see, so dividing cells are missed","Cells divide more slowly, so fewer cells are in mitosis","The cells burst open and so cannot be counted at all","The mitotic index appears higher than it really is"],"a":0,"fb":[null,"The stain does not affect division; the root tip is already dead and fixed.","Staining does not burst cells.","Missing dividing cells makes the index lower, not higher."],"why":"The stain binds to DNA, so condensed chromosomes show up. Without it, dividing cells are easily missed and the index is underestimated."},
    {"t":"mcq","tier":"F","q":"Required practical 2: a student uses cells from the whole root instead of only the tip. What is the effect on the mitotic index?","hintPrompt":"How might the proportion of dividing cells differ across the root?","opts":["It is lower, as cells away from the tip rarely divide","It is higher, because many more cells are counted","There is no effect, because all root cells divide often","It cannot be calculated from these cells at all"],"a":0,"fb":[null,"Counting more cells does not raise the proportion dividing.","Only meristem cells at the tip divide often.","It can be calculated, but it will not represent the meristem."],"why":"Mitosis happens mainly in the meristem at the root tip, so including older cells lowers the mitotic index."},
    {"t":"mcq","tier":"F","q":"Required practical 2: a student counts cells only in the field of view where mitosis is easiest to see. What is the problem?","hintPrompt":"How might choosing the easiest field affect which cells are represented?","opts":["The sample is biased, so the index does not represent the whole root tip","The field of view is too small for the cells to be seen clearly at that magnification","Too many cells are counted, so the mitotic index will be too low","The stain will not work in the parts of the root tip with most mitosis"],"a":0,"fb":[null,"The cells can be seen; the problem is which field was chosen.","Choosing the field with most mitosis makes the index too high, not too low.","The stain works on all the cells."],"why":"Choosing the ‘best’ field biases the count. Choose several fields at random so the sample represents the root tip."},
-   {"t":"num","tier":"F","alt":"a2-mitindex-b1","q":"A student counts 200 cells in a root tip squash. 24 of these cells are in a stage of mitosis. Calculate the mitotic index.","a":0.12,"unit":"","why":"Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧ = ⟦24|200⟧ = 0.12."},
+   {"t":"num","tier":"F","alt":"a2-mitindex-b1","q":"A student counts 200 cells in a root tip squash. 24 of these cells are in a stage of mitosis. Calculate the mitotic index.","a":0.12,"unit":"","why":"Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧ = ⟦24|200⟧ = 0.12.","hintPrompt":"A mitotic index is the selected group as a fraction of the whole sample. Which count belongs in the denominator?","methodHint":"Use mitotic index = cells in mitosis ÷ total cells counted. It is a unitless proportion, not a percentage unless the question asks for one.","nomnem":true},
    {"t":"order","tier":"F","alt":"a2-mitindex-b2","q":"Required practical 2: put these steps for making a root tip squash in order.","items":["Cut the last 5 mm from a growing root","Put the tip in warm hydrochloric acid","Rinse the tip in water","Add a stain such as toluidine blue","Press down on the coverslip to squash the tip","Count cells in several fields of view"],"why":"The acid breaks down the material holding the cells together, the stain makes chromosomes visible, and squashing spreads the cells into a single layer so they can be counted.","hintPrompt":"Trace how each treatment changes the sample. What must be removed before staining, and what must be visible before counting?","nomnem":true}
   ]},
 
@@ -1287,7 +1284,7 @@ DATA.a2={
    {"t":"mcq","hintPrompt":"What does zero mass change tell you about the tissue and solution? Consider where extra measurements would most help locate that condition.","tier":"H","q":"Required practical 3: how could the student find the water potential of the potato tissue more accurately?","opts":["Add more concentrations near where the line crosses zero","Use larger potato cylinders in every one of the solutions","Leave the cylinders in the solutions for a shorter time","Use distilled water in every tube instead of sucrose"],"a":0,"fb":[null,"Bigger cylinders do not help locate the crossing point more exactly.","Less time means less change in mass, which is harder to measure.","Without a range of concentrations there is no line to read from."],"why":"More data points near zero change make the intercept, and so the water potential, more accurate."},
    {"t":"mcq","hintPrompt":"How representative might a single cylinder be? Consider which change addresses variation between cylinders at the same concentration.","tier":"F","q":"Required practical 3: a student uses one potato cylinder for each concentration. What is the best improvement?","opts":["Use three or more cylinders per concentration and find a mean % change","Use larger potato cylinders so that the change in mass is easier to measure","Leave the cylinders in the solutions for a shorter time to save time","Use a balance that reads to 1 g so the masses are easier to record"],"a":0,"fb":[null,"Larger cylinders do not deal with variation between cylinders.","A shorter time gives a smaller change, which is harder to measure.","A balance reading to 1 g has poorer resolution, not better."],"why":"Cylinders vary. Several per concentration show the variation and give a mean less affected by one unusual cylinder."},
    {"t":"order","hintPrompt":"Compare how increasing sucrose concentration affects water potential. Check each neighbouring pair against the requested highest-to-lowest direction.","tier":"F","alt":"a2-osmosis-b1","q":"Put these in order, from the highest water potential to the lowest.","items":["Pure water","0.1 mol dm⁻³ sucrose solution","0.5 mol dm⁻³ sucrose solution","1.0 mol dm⁻³ sucrose solution"],"why":"Pure water has the highest water potential, 0 kPa. Adding solute makes the water potential more negative, so the more concentrated the solution, the more negative its water potential."},
-   {"t":"num","tier":"F","q":"Required practical 3: a potato cylinder has a mass of 2.50 g at the start and 2.20 g at the end. Calculate the percentage change in mass. Use a minus sign for a loss.","a":-12,"unit":"%","why":"Change = 2.20 − 2.50 = −0.30 g. Percentage change = ⟦−0.30|2.50⟧ × 100% = −12%. Using percentage change lets you compare cylinders that started with different masses."},
+   {"t":"num","tier":"F","q":"Required practical 3: a potato cylinder has a mass of 2.50 g at the start and 2.20 g at the end. Calculate the percentage change in mass. Use a minus sign for a loss.","a":-12,"unit":"%","why":"Change = 2.20 − 2.50 = −0.30 g. Percentage change = ⟦−0.30|2.50⟧ × 100% = −12%. Using percentage change lets you compare cylinders that started with different masses.","hintPrompt":"Use the starting mass as the reference. Is the final mass larger or smaller, and what sign should that change have?","methodHint":"Use percentage change = (final mass − initial mass) ÷ initial mass × 100. Keep a negative sign when the mass decreases.","nomnem":true},
    {"t":"short","hintPrompt":"What observation would indicate equal water potentials in tissue and solution? Use that to decide what to look for in the results before converting concentration to water potential.","noAnswerHints":true,"tier":"H","q":"Required practical 3: explain how a student can use their results to find the water potential of potato tissue.","marks":["Plot percentage change in mass against concentration of sucrose solution","Draw a line or curve of best fit","Read off the concentration where the line crosses zero percentage change in mass","At this concentration there is no net movement of water by osmosis","So the water potential of that solution equals the water potential of the potato tissue","Convert this concentration to a water potential using a table or calibration graph"],"why":"Zero change in mass means the tissue and the solution have the same water potential."},
    {"t":"two","tier":"F","q":"A practice question requires the direction of osmosis to be described using water potential. A student writes: “Water moves by osmosis from a high concentration of water to a low concentration of water.” Does the response meet that requirement?","opts":["Meets the requirement","Does not meet it"],"a":1,"q2":"Which is the best reason?","opts2":["It describes concentration rather than comparing water potentials","It is correct, because osmosis is a type of diffusion of water","It needs to say that osmosis uses ATP from respiration","It should say water moves from low to high concentration"],"a2":0,"why":"This response does not meet the stated requirement. Describe the direction as higher to lower water potential. A full definition of osmosis also specifies a partially permeable membrane.","nomnem":true,"hintPrompt":"Identify exactly what the stated requirement asks for. Then check the student’s sentence against it, rather than judging only whether the wording sounds familiar."}
   ]},
@@ -5600,8 +5597,8 @@ Object.keys(DATA).forEach(function(t){
 
 /* ---------- State ---------- */
 var KEY="keystone-aqa-alevel-biology-v1";
-var S={tier:"FH",tierSet:false,big:false,guided:false,sound:true,best:{},slop:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","big","guided","sound","best","slop","intro","tf","quick","fcTimed","ov","ovs","fcSel","fcMode"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
+var S={tier:"FH",tierSet:false,guided:false,best:{},slop:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){["tier","tierSet","guided","best","slop","intro","tf","quick","fcTimed","ov","ovs","fcSel","fcMode"].forEach(function(k){if(k in p)S[k]=p[k];});}}}catch(e){}
 S.guided=false;
 S.tier="FH";
 if(!S.best||typeof S.best!=="object")S.best={};
@@ -6466,7 +6463,7 @@ var KW_FAM=[["break","breaks","breaking","broke","broken","breakdown","split","s
  ["use","uses","used","using","add","adds","added","adding","addition","require","requires","required","requiring","need","needs","needed"],
  ["increase","increases","increased","increasing","rise","rises","rose","risen","rising","raise","raises","raised","more","higher","greater"],
  ["decrease","decreases","decreased","decreasing","fall","falls","fell","fallen","falling","drop","drops","dropped","less","fewer","lower","lowers","lowered"],
- ["large","larger","largest","big","bigger","biggest"],["small","smaller","smallest","little","tiny"],["short","shorter","shortest","thin","thinner","thinnest"],["long","longer","longest","thick","thicker"],
+ ["large","larger","largest","bigger","biggest"],["small","smaller","smallest","little","tiny"],["short","shorter","shortest","thin","thinner","thinnest"],["long","longer","longest","thick","thicker"],
  ["fast","faster","fastest","rapid","rapidly","quick","quicker","quickly"],["slow","slower","slowest","slowly"],
  ["absorb","absorbs","absorbed","absorbing","absorption"],["transcribe","transcribes","transcribed","transcription"],["bind","binds","binding","bound"],["shape","shaped","shapes","conformation"],
  ["complementary","complement","fits","fit"],["acetylcholine","ach"],["peptidoglycan","murein"],["lactate","lactic"],["ammonium","ammonia"],["citrate","citric"],["pyruvate","pyruvic"],["microvilli","brush"],["powerstroke","stroke","pivot","pivots","recocks"],["sarcoplasmic","endoplasmic"],["chiasma","chiasmata"],["methylation","methylated","methylate","hypermethylation","hypermethylated"],["transport","transports","transported","transporting","carry","carries","carried","carrying","carrier","carriers"]];
@@ -6705,7 +6702,7 @@ function checkExtra(q,f){
   (L.cur.res=L.cur.res||[]).push(okp);msg.textContent="";
   $("#pkr").insertAdjacentHTML("beforeend",'<p class="'+(okp?'pkok':'pkno')+'">'+(okp?'✓ ':'✗ ')+fmt(q.asks[st][0])+' <strong>'+esc(ans)+'</strong></p>');
   $$(".tok",f).forEach(function(b){b.classList.remove("sel");b.setAttribute("aria-pressed","false");});
-  if(st+1<q.asks.length){L.cur.step=st+1;if(okp)chime();$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);$("#hint").hidden=false;$("#hintbox").hidden=true;hintWait();$("#pkq").focus({preventScroll:true});return null;}
+  if(st+1<q.asks.length){L.cur.step=st+1;$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);$("#hint").hidden=false;$("#hintbox").hidden=true;hintWait();$("#pkq").focus({preventScroll:true});return null;}
   var gotp=L.cur.res.filter(function(x){return x;}).length,okk=gotp===q.asks.length;
   $("#pkq").hidden=true;$$(".tok",f).forEach(function(b){b.disabled=true;});
   return {ok:okk,head:(okk?"✓ ":"✗ ")+gotp+" of "+q.asks.length+" correct",note:okk?"":"Compare the word for each part with the text."};
@@ -6744,30 +6741,6 @@ function checkExtra(q,f){
 }
 if(window.name==="kstest")window.__k={finishWith:function(right,total){var m=new Map();for(var n=0;n<total;n++)m.set({t:"mcq"},n<right?"independent":"supported");L.first=m;finish();},practiceSelection:function(){var c={qs:[{q:"basic",warm:true,prerequisiteOnly:true},{q:"diagnostic",warm:true},{q:"stretch",tier:"H"}]};return {practice:qsFor(c,true).map(function(q){return q.q;}),all:qsFor(c).map(function(q){return q.q;})};},tierState:function(){return {tier:S.tier,old:S.best["a1:test"],mastered:isMastered("a1",{id:"test"}),count:qsFor({qs:[{tier:"F",q:"a"},{tier:"H",q:"b"}]}).length};},selectStats:function(i){var qs=DATA.p3s.byId.stats.qs.filter(function(q){return q.noAnswerHints;});L.queue=[qs[i]];L.i=0;L.phase="q";showQ();},fig:function(n){return figHTML(n);},aqa:function(k){return aqaHTML(k);},hx:function(){if(!L||!L.cur)return null;var q=L.cur.q,mc=mnemQ(q);var c="";try{c=keyCue(q)||"";}catch(e){}return {p:hintPrompt(q)||"",c:c,m:mnemSafe(mc,q)?mc.m.replace(/<[^>]+>/g,""):""};},fm:function(t,a){return fmatch(t,a);},fcc:function(){return F&&F.cur;},rd:function(k,w){return revDef(CARDS[k].filter(function(c){return c[1]===w;})[0]);},qs:function(t,id){var c=DATA[t].concepts.filter(function(x){return x.id===id;})[0];var q=qsFor(c);return q.length+":"+q.filter(function(x){return x.alt;}).map(function(x){return x.venn?"venn":x.t;}).join();},mc:function(g){var q=genQ({g:g,h:false});return {q:q.q,o:toMC(q,g).opts,a:q.a};},fc:function(){return F&&F.cur&&F.cur[1];},gc:function(){return G&&G.cur&&G.cur[1];},tg:function(){return G;},gq:function(g,h){return genQ({g:g,h:h});},tf:function(){return S.tf;},fast:function(){return !!document.getElementById("fast");},order:function(t,c){return orderLesson(qsFor(DATA[t].byId[c])).map(function(q){return q.t+(q.cards?"C":"")+(q.fig?"*":"")+(q.tier!=="F"?"H":"")+" "+(q.q||"").slice(0,40);});},gen:function(g,h){var q=genQ({g:g,h:h});return {q:q.q,a:q.a,s:easyScore(q)};},fig:function(n){return figHTML(n);},eq:function(){return eqSheet();},cur:function(){return L&&L.cur?{q:L.cur.q,gaps:L.cur.gaps,step:L.cur.step,slop:!!L.slop}:null;},sort:function(){L.cur.list.sort(function(a,b){return a-b;});drawOrder(false);}};
 
-/* ---------- Sound: soft two-note chime, generated (no file) ---------- */
-var AC=null;
-function chime(notes){
- if(!S.sound)return;
- try{
-  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-  if(AC.state==="suspended")AC.resume();
-  var t=AC.currentTime+0.02;
-  (notes||[[880,0,0.09],[1318.5,0.11,0.07]]).forEach(function(n){
-   [1,2.01].forEach(function(h,k){
-    var o=AC.createOscillator(),g=AC.createGain();
-    o.type="sine";o.frequency.value=n[0]*h;
-    var peak=k?n[2]*0.25:n[2],st=t+n[1];
-    g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(peak,st+0.012);g.gain.exponentialRampToValueAtTime(0.0001,st+(k?0.35:0.7));
-    o.connect(g);g.connect(AC.destination);o.start(st);o.stop(st+0.75);
-   });
-  });
- }catch(e){}
-}
-var TIER_CHIME=[[[880,0,0.09],[1318.5,0.11,0.07]],[[880,0,0.08],[1108.7,0.08,0.07],[1318.5,0.16,0.07]],[[880,0,0.08],[1108.7,0.07,0.07],[1318.5,0.14,0.07],[1760,0.21,0.06]],
- [[880,0,0.08],[1318.5,0.07,0.07],[1760,0.14,0.07],[2217.5,0.21,0.05]],[[880,0,0.08],[1108.7,0.06,0.07],[1318.5,0.12,0.07],[1760,0.18,0.06],[2637,0.26,0.04]]];
-function setSound(on){S.sound=on;save();var sb=$("#opt-sound");if(sb)sb.checked=on;var b=$(".snd");if(b){b.innerHTML=(on?BELL:BELLOFF)+'<span class="sndt">'+(on?' Sound on':' Sound off')+'</span>';b.setAttribute("aria-label",on?"Sound on":"Sound off");}}
-
-var BELL='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',BELLOFF='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>';
 var main=$("#main");
 window.ALevelVocabulary.mount(main);
 var L=null;
@@ -7045,7 +7018,7 @@ function showPSkills(p,focus){L=null;var sk=pSkills(p);
  gs.forEach(function(g){h+='<h2>'+esc(g)+'</h2><ul class="rows">'+sk.filter(function(x){return grp(x)===g;}).map(function(x){return rowA("#practice-"+x.id,x.name,x.d.replace(/\s*\((MS|AT|PS)[^)]*\)\.?$/,".").replace(/\?\.$/,"?"));}).join("")+'</ul>';});
  render(h,focus);}
 function showSettings(focus){L=null;
- render('<p class="crumb"><a href="#">← Home</a></p><h1>Settings</h1><h2>Display and sound</h2><div id="setslot"></div>',focus);
+ render('<p class="crumb"><a href="#">← Home</a></p><h1>Settings</h1><div id="setslot"></div>',focus);
  var sb=$("#setbox");if(sb){sb.open=true;$("#setslot").appendChild(sb);}
 }
 /* Quick 2 minutes (20 November, teacher: Option 3 – on each paper's Flashcards page and each topic page, not on home).
@@ -7942,8 +7915,8 @@ function startLesson(t,c,firstQuestion,prerequisite){
  L.phase="q";showQ();
 }
 
-function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'"><span aria-hidden="true">×</span><span>'+(L.fromRP12?'Return to the practical':'Leave lesson')+'</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
-function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};
+function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'"><span aria-hidden="true">×</span><span>'+(L.fromRP12?'Return to the practical':'Leave lesson')+'</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'</div>';}
+function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;
  var bk=$("#qback");if(bk){if(L.i<=0&&L.slop)bk.disabled=true;bk.onclick=goBack;}
  var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0&&!siteWorkSaved()){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
  guardOn();}
@@ -8616,7 +8589,7 @@ function fcLearnHTML(k,c){var con=fcLearnConcept(k,c);return con?'<p class="fcle
 function cardResult(r){KSReview.trackExisting(F.k,F.cur,r==="exact"||r==="near",false);F.phase="a";F.hist.push({card:F.cur,ok:r==="exact"||r==="near"});var cb=$("#cback");if(cb)cb.hidden=true;var fb=$("#fb"),w=F.cur[1];$("#msg").textContent="";$("#fcin").readOnly=true;$("#pass").hidden=true;
  if(r==="exact"||r==="near"){
   var praise=KeystoneFeedback.markup(F.missed.has(F.cur)?"corrected":"correct",{key:F.accepted.size,animate:!F.accepted.has(F.cur)});
-  F.accepted.add(F.cur);F.done++;fb.className="fb good";fb.innerHTML='<h2>'+praise+'</h2>'+(r==="near"?'<p>Check the spelling: <strong>'+esc(w)+'</strong></p>':'')+(FNOTE?'<p>'+esc(FNOTE)+'</p>':'')+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'');chime(TIER_CHIME[0]);}
+  F.accepted.add(F.cur);F.done++;fb.className="fb good";fb.innerHTML='<h2>'+praise+'</h2>'+(r==="near"?'<p>Check the spelling: <strong>'+esc(w)+'</strong></p>':'')+(FNOTE?'<p>'+esc(FNOTE)+'</p>':'')+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'');}
  else{if(r==="wrong")F.missed.add(F.cur);F.q.push(F.cur);fb.className="fb bad";fb.innerHTML='<h2>'+(r==="pass"?'The answer':'✗ Not quite')+'</h2>'+(FNOTE&&r!=="pass"?'<p>'+esc(FNOTE)+'</p>':'')+'<p>The key word is <strong>'+esc(w)+'</strong>. This card will come back at the end.</p>'+(typeof F.cur[3]==="string"?'<p>'+esc(F.cur[3])+'</p>':'')+mnemHTML(mnemFind(String(F.cur[0])+" "+F.cur[1],F.k))+fcLearnHTML(F.k,F.cur);}
  fb.hidden=false;FCRET=fb.querySelector("[data-fclearn]")?"#cards-"+F.k:null;$("#act").textContent="Next card";$("#act").focus();}
 
@@ -8642,7 +8615,7 @@ function startBrain0(id,secs){stopTimer();var cat=BRAIN.filter(function(x){retur
   var note="";B.cat.a.forEach(function(x,i){if(hit>=0)return;var r=fmatch(v,[x[0]].concat(x[1]));if(FNOTE)note=FNOTE;if(r){hit=i;near=r==="near";}});
   var m=$("#msg");if(hit<0){m.textContent=note||"“"+v+"” is not on the list.";}
   else if(B.found.indexOf(hit)>=0){m.textContent="You already have "+B.cat.a[hit][0]+".";}
-  else{B.found.push(hit);m.textContent=note||(near?B.cat.a[hit][0]+" (check the spelling)":"");var li=document.createElement("li");li.innerHTML=KeystoneFeedback.markup("correct",{label:B.cat.a[hit][0],animate:true});$("#bfound").appendChild(li);$("#bcount").textContent="Found: "+B.found.length;chime(TIER_CHIME[0]);}
+  else{B.found.push(hit);m.textContent=note||(near?B.cat.a[hit][0]+" (check the spelling)":"");var li=document.createElement("li");li.innerHTML=KeystoneFeedback.markup("correct",{label:B.cat.a[hit][0],animate:true});$("#bfound").appendChild(li);$("#bcount").textContent="Found: "+B.found.length;}
   inp.value="";inp.focus();};
  FT=setInterval(function(){B.left--;var t=$("#tm");if(t){t.textContent=B.left+" s";t.classList.toggle("low",B.left<=10);}if(B.left<=0)endBrain();},1000);}
 function endBrain(){stopTimer();if(!B||B.over)return;B.over=true;var c=B.cat,tot=c.a.length;
@@ -8714,7 +8687,7 @@ function startTimed0(topics,lv){stopTimer();var tf=tfState();tf.lv=lv;save();
  $("#tstop").onclick=function(){goTimedMenu();};
  $("#gpass").onclick=function(){if(me!==G||G.busy||G.over)return;KSReview.trackExisting(null,G.cur,false,false);G.log.push({c:G.cur,a:"",r:"pass"});showAns(false);};
  $("#gf").onsubmit=function(e){e.preventDefault();if(me!==G||G.busy||G.over)return;var v=$("#fcin").value.trim();if(!v)return;var c=G.cur,r=fmatch(v,cardAns(c));
-  if(r){KSReview.trackExisting(null,c,true,false);G.got++;G.log.push({c:c,a:v,r:"ok",note:FNOTE||(r==="near"?"Spelling: "+c[1]:"")});chime(TIER_CHIME[Math.min(Math.floor(G.got/3),4)]);
+  if(r){KSReview.trackExisting(null,c,true,false);G.got++;G.log.push({c:c,a:v,r:"ok",note:FNOTE||(r==="near"?"Spelling: "+c[1]:"")});
    G.i++;if(G.i>=G.cards.length)return endTimed();
    $("#msg").innerHTML=KeystoneFeedback.markup("correct",{key:G.got-1,animate:true})+(FNOTE?" "+esc(FNOTE):r==="near"?" "+esc(c[1]):"");showTimedCard();}
   else{KSReview.trackExisting(null,c,false,false);var fn=FNOTE;G.log.push({c:c,a:v,r:"wrong"});showAns(true);if(fn)$("#msg").textContent="✗ "+fn+" Answer: "+c[1];}};
@@ -9304,10 +9277,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 /* ---------- Controls ---------- */
 (function(){var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e)hold.appendChild(e);});})();
-var big=$("#opt-big"),snd=$("#opt-sound");
-big.checked=!!S.big;snd.checked=!!S.sound;
-document.documentElement.classList.toggle("big",!!S.big);
-big.onchange=function(){S.big=big.checked;save();document.documentElement.classList.toggle("big",S.big);};
 
 /* Coloured overlay: a tinted layer over the whole page, like a coloured reading overlay. Taps pass through it. */
 var OV=[["off","Off",""],["cream","Cream","#fff1c1"],["yellow","Yellow","#ffe94a"],["peach","Peach","#ffc898"],["pink","Pink","#ffb3c7"],["lilac","Lilac","#d6bff0"],["blue","Blue","#a6d2ff"],["aqua","Aqua","#93ecea"],["green","Green","#b5efa8"],["grey","Grey","#c9c9c9"]];
@@ -9320,10 +9289,9 @@ var ovs=$("#ovstr");ovs.value=String(S.ovs||2);ovs.onchange=function(){S.ovs=+ov
 applyOverlay();
 var oqk=$("#opt-quick");oqk.checked=S.quick!==false;oqk.onchange=function(){S.quick=oqk.checked;save();};
 
-snd.onchange=function(){setSound(snd.checked);if(snd.checked)chime();};
 $("#reset").onclick=function(){$("#reset-confirm").hidden=false;$("#reset-yes").focus();};
 $("#reset-no").onclick=function(){$("#reset-confirm").hidden=true;$("#reset").focus();};
-$("#reset-yes").onclick=function(){S.best={};S.slop={};try{localStorage.removeItem("keystone.alevel.exam-skills.v1");localStorage.removeItem("keystone.alevel.plan-investigation.v1");localStorage.removeItem("narajos-alevel-genetic-crosses-v1");}catch(e){}window.ALevelPlanInvestigation?.resetMemory?.();save();$("#reset-confirm").hidden=true;$("#reset").focus();say("Progress reset.");if(!L)route(false);};
+$("#reset-yes").onclick=function(){if(window.NarajosCourseData.clear("alevel")){siteLeaveAllowed=true;location.reload();}};
 
 
 /* Prevent accidental loss of progress when navigating out of unfinished activities. */

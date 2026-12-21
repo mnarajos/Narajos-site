@@ -40,6 +40,16 @@ Verification: the focused real-question check reaches both Hint stages for both 
 
 Disposition: merged in PR #1218 at `858102c30cc9a6595a663047ad7ff7bead7f0831`. The public `/alevel/` deployment was checked after merge: both `c2mag` records match the merged authored records, and neither uses the generic fallback. This closes only the two fixed variants; generated `amag` and other Topic2 variants remain unreviewed.
 
+### Source-first Topic2 follow-up: fixed calculation prompts
+
+Current-main source `dae9903bfa62baa9b89398598e84119424672f4b` was checked against the register and open PR ownership. PR #967 does not touch these fixed records. Three Topic2 questions added in the unreviewed A2 content batch had no authored prompt and therefore used the generic numeric fallback: `micro` actual size (30 mm at ×12 000), `mitindex` (24 cells in mitosis out of 200) and `osmosis` percentage change (2.50 g to 2.20 g).
+
+Add concise method decisions without giving results: align the requested unit before dividing by magnification; choose total cells as the mitotic-index denominator; and use the initial mass as the percentage-change reference, retaining a negative sign for a loss. Set `nomnem:true` on these three records so unrelated automatic memory selection cannot replace the method cue. Answers, values, units, explanations, alternatives and the shared hint engine remain unchanged.
+
+Verification: focused real-question checks reach both Hint stages for all three questions at 320/1280, retain wrong numeric drafts through Hint and Reteach, keep answer feedback concealed until completion, complete the correct values by keyboard and check mobile reflow. Generated `amag`, `mitidx` and `pct` applications, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
+
+Disposition: merged in PR #1223 at `b765d3a3784b0876eb97aa0e3c93f7c1e1c11064`. Public `/alevel/` was checked after deployment: all three fixed records match the merged authored records at record level. The broad course-skins job was cancelled by the hosted runner after its timeout, but all content-specific, browser, Workers, Guidance, validate, Firefox, WebKit, readability and aggregate Chromium checks passed; no course-skins code was changed here. This closes only these three fixed questions; generated applications and other variants remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.

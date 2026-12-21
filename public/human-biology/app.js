@@ -40,13 +40,7 @@ function restoreSession(){try{var old=JSON.parse(localStorage.getItem(sessionKey
  if(old.type==="cards"&&!old.queue.every(function(id){return !!byCard[id];}))return null;
  if(old.type==="practice"&&!old.queue.every(function(id){return !!bySection[id];}))return null;
  return old;}catch(_){return null;}}
-function render(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true});updateNav();}
-function updateNav(){
- document.querySelectorAll(".nav a").forEach(a=>{
-  if(a.getAttribute("href")==="#"+previousRoute)a.setAttribute("aria-current",previousRoute==="home"?"page":"location");
-  else a.removeAttribute("aria-current");
- });
-}
+function render(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true});}
 function link(h,label,cls){return '<a class="button '+(cls||"secondary")+'" href="#'+esc(h)+'">'+esc(label)+'</a>';}
 function metric(n,label){return '<div class="metric"><strong>'+esc(n)+'</strong><span>'+esc(label)+'</span></div>';}
 function stats(){var ids=cards.map(function(c){return c.id;}),r=review.stats(ids);var done=Object.keys(progress).filter(function(id){return progress[id]&&progress[id].good>0;}).length;
@@ -108,7 +102,7 @@ function showHome(section){
  var h='<div class="k-wrap hb-overview">'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section><exam-countdown data-course="human" hidden></exam-countdown>';
  h+=continueLearning()+unitLinks(units);
  h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
- h+='<p class="k-privacy-small">Your progress stays in this browser. <button class="k-local-reset" id="clear-human-bio" type="button">Clear progress on this device</button></p></div>';
+ h+='<p class="k-privacy-small">Your progress stays in this browser.</p></div>';
  render(h);
  mountStudyFinder();
  const focus=section==="find"?main.querySelector("[data-topic-finder] input"):section==="units"?document.getElementById("hb-units"):null;
@@ -323,15 +317,6 @@ function showLeave(callback,stay,reteachTo){
  keep.onclick=function(){modal.hidden=true;pending=null;if(stay)stay();if(returnFocus&&returnFocus.isConnected)returnFocus.focus();};
  go.onclick=function(){var cb=pending;pending=null;modal.hidden=true;active=null;if(window.KeystoneHumanChallenge){if(reteachTo)window.KeystoneHumanChallenge.prepareReteach(reteachTo);window.KeystoneHumanChallenge.pause();}if(cb)cb();};
 }
-document.addEventListener("click",function(e){
- var btn=e.target.closest("#clear-human-bio");if(!btn)return;
- if(!window.confirm("Clear all Human Biology revision progress and unfinished sets saved in this browser? This cannot be undone."))return;
- var keys=["narajos-human-challenge-v2-session","narajos-human-challenge-v2-progress","narajos-human-challenge-v2-rotation","narajos-human-biology-session-v1","narajos-human-biology-practice-v1","narajos-keystone-review-v1-ocr-human-biology-f170"];
- if(window.KeystoneHumanTeaching)keys.push(window.KeystoneHumanTeaching.storageKey);
- if(window.KeystoneHumanChallenge)keys.push(...window.KeystoneHumanChallenge.localSessionKeys());
- keys.forEach(function(k){try{localStorage.removeItem(k);}catch(_){}});
- location.reload();
-});
 document.addEventListener("keydown",function(e){
  var modal=document.getElementById("leave-dialog");
  if(!modal||modal.hidden)return;

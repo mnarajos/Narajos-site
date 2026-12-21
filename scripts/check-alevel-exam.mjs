@@ -19,8 +19,8 @@ export async function checkExistingRoutes(browser, base) {
       await route("settings");
       await page.reload();
       assert.equal(await page.locator('input[name="tier"]').count(), 0);
-      assert(await page.getByRole("checkbox", { name: "Larger text" }).isChecked());
-      assert(await page.locator("html").evaluate(el => el.classList.contains("big")));
+      assert.equal(await page.getByRole("checkbox", { name: "Larger text" }).count(), 0);
+      assert.equal(await page.locator("html").evaluate(el => el.classList.contains("big")), false);
       await route("exam");
       await main.getByRole("heading", { name: "Exam Skills", exact: true }).waitFor();
       assert.equal(await main.locator(".al-catalogue-row").count(), 21);

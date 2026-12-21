@@ -758,7 +758,7 @@ try{
  await mobile.goto(base+"/human-biology/#skills");
  await mobile.getByRole("heading",{name:"Skills practice",exact:true}).waitFor();
  assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"Skills menu overflows on phone");
- assert.equal(await mobile.getByRole("navigation",{name:"Human Biology app navigation"}).getByRole("link").count(),3);
+ assert.equal(await mobile.getByRole("navigation",{name:"Human Biology app navigation"}).count(),0);
  await screen(mobile,"human-skills-mobile");
  await mobile.locator('a[href="#skills/f171/rate"]').click();
  await mobile.locator(".k-skill-graph svg").waitFor();
@@ -783,7 +783,7 @@ try{
  await constrained.evaluate(style=>style.remove());
  assert.equal(await homeFooter.getByRole("link",{name:"Privacy",exact:true}).getAttribute("href"),"/privacy/");
  assert.equal(await homeFooter.getByRole("link",{name:"About",exact:true}).getAttribute("href"),"/about/");
- await homeFooter.getByRole("link",{name:"Feedback & Suggestions",exact:true}).click();
+ await homeFooter.getByRole("link",{name:"Feedback",exact:true}).click();
  await navPage.waitForURL(base+"/about/#feedback");
  assert(await navPage.getByRole("heading",{name:"Feedback and suggestions"}).isVisible());
  assert.equal(await navPage.getByRole("link",{name:"support@narajos.com"}).getAttribute("href"),"mailto:support@narajos.com");

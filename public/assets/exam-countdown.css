@@ -21,6 +21,18 @@ exam-countdown[data-course="gcse"] {
   --countdown-label: #c5e3cc;
 }
 
+exam-countdown [data-science="c"] {
+  --countdown-face: var(--chem-sd, #4e2c93);
+  --countdown-edge: var(--chem-s, #6a3fc0);
+  --countdown-label: #e5d9ff;
+}
+
+exam-countdown [data-science="p"] {
+  --countdown-face: var(--phys-sd, #124c93);
+  --countdown-edge: var(--phys-s, #1a66c2);
+  --countdown-label: #dbeaff;
+}
+
 exam-countdown[hidden],
 .exam-countdown-date[hidden] { display: none; }
 
@@ -30,7 +42,17 @@ exam-countdown[hidden],
   gap: .2rem;
 }
 
-.exam-countdown-name { font-size: .9rem; font-weight: 700; }
+exam-countdown[data-course="gcse"]:not([data-paper], [data-subject]) .exam-countdown-item {
+  flex: 0 1 min(7.5rem, calc((100% - 1.1rem) / 3));
+  min-width: 0;
+}
+
+.exam-countdown-name {
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
 .exam-countdown-trigger { position: relative; }
 
 exam-countdown .exam-countdown-clock {

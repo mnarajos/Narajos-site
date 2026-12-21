@@ -172,7 +172,7 @@ h1{font-size:clamp(1.65rem,3.5vw,2.2rem);letter-spacing:-.028em}
 .k-options .k-option:has(input:checked){border-color:var(--brand);background:#eff8f5}
 @media (max-width:560px){.k-foot-actions{gap:8px}.k-foot-actions .button{padding:10px 13px}.k-justify fieldset{width:100%}}
 
-.k-privacy-small{color:var(--muted);font-size:.79rem;line-height:1.5;margin:15px 0 0}.k-local-reset{border:0;background:none;text-decoration:underline;text-underline-offset:2px;color:var(--brand);font-size:inherit;padding:3px;cursor:pointer}.k-local-reset:focus-visible{outline:3px solid var(--ring);border-radius:5px}
+.k-privacy-small{color:var(--muted);font-size:.79rem;line-height:1.5;margin:15px 0 0}.k-local-reset:focus-visible{outline:3px solid var(--ring);border-radius:5px}
 
 
 /* Quiet help appears after ten seconds without an answer interaction. */
@@ -615,7 +615,7 @@ main .k-wrap h2,.hb-next-steps,.hb-practice-pill{overflow-wrap:anywhere}
 /* Course skin: Human Biology (navy). Values come from /assets/course-skins.css;
    see docs/course-skin-standard.md. Light mode only for now. */
 body.course-human-biology{--bg:var(--skin-bg);--line:var(--skin-line);--brand:var(--skin-accent);--brandlight:var(--skin-accent-soft);--k-teal:var(--skin-accent);--k-teal-soft:var(--skin-accent-soft);--teal:var(--skin-accent);--hb-ask-bg:#eef3f9;--hb-ask-edge:var(--skin-accent);--hb-ask-line:#c3d0e0;--hb-ask-label:var(--skin-accent);--hb-primary-bg:var(--skin-accent);--hb-primary-ink:var(--skin-on-accent)}
-body.course-human-biology header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+body.course-human-biology header.top:has(> .bar > a.brand[href="#home"]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
 body.course-human-biology .top .brand,body.course-human-biology .top .nav a{color:var(--skin-header-ink)}
 body.course-human-biology header.top .nav a:hover,body.course-human-biology header.top .nav a[aria-current]{background:rgba(255,255,255,.18);color:var(--skin-header-ink)}
 body.course-human-biology .top .brand .eyebrow{color:#d5deea}

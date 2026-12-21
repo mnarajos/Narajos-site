@@ -7,8 +7,7 @@ export async function checkLearningNavigation(browser, base) {
   const main = page.locator("main");
   const app = base + "/human-biology/";
   const go = route => page.goto(app + "#" + route);
-  const overview = page.getByRole("link", { name: "Overview", exact: true });
-  const find = page.getByRole("link", { name: "Find a topic", exact: true });
+  const overview = page.locator('header a[href="#home"]');
   const search = page.getByRole("searchbox", { name: "Topic or keyword" });
   const results = main.getByRole("list", { name: "Topic results" });
   const stay = page.getByRole("button", { name: "Keep going" });
@@ -55,9 +54,9 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await main.getByRole("link", { name: "Open simulation", exact: true }).count(), unit === "f175" ? 1 : 0);
       await overview.press("Enter");
     }
-    await page.getByRole("link", { name: "Units", exact: true }).press("Enter");
+    await go("units");
     await page.waitForFunction(() => document.activeElement.id === "hb-units");
-    await find.press("Enter");
+    await go("find");
     await page.waitForFunction(() => document.activeElement.matches("[data-topic-finder] input"));
     await page.getByRole("searchbox", { name: "Topic or keyword" }).fill("FSH");
     assert.equal(await page.locator("[data-finder-chips] button").count(), 9);
@@ -137,12 +136,11 @@ export async function checkLearningNavigation(browser, base) {
       await page.setViewportSize({ width, height: 844 });
       await go("home");
       const bar = page.getByRole("navigation", { name: "Human Biology app navigation" });
-      assert(await bar.evaluate(nav => nav.scrollWidth <= nav.clientWidth + 1));
+      assert.equal(await bar.count(), 0);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
-      for (const control of await bar.getByRole("link").all()) assert((await control.boundingBox()).height >= 44);
       if (width === 320) {
         const text = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-        assert(await bar.evaluate(nav => nav.scrollWidth <= nav.clientWidth + 1));
+        assert.equal(await bar.count(), 0);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
         await text.evaluate(style => style.remove());
       }

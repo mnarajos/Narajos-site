@@ -99,7 +99,7 @@ export async function checkAboutNavigation(browser, base) {
   const footer=page.locator("footer");
   assert.doesNotMatch(await footer.innerText(),/unofficial revision tool|not (?:produced or )?endorsed/i,path);
   assert.equal(await footer.getByRole("link",{name:"About",exact:true}).getAttribute("href"),"/about/",path);
-  assert.equal(await footer.getByRole("link",{name:"Feedback & Suggestions",exact:true}).getAttribute("href"),"/about/#feedback",path);
+  assert.equal(await footer.getByRole("link",{name:"Feedback",exact:true}).getAttribute("href"),"/about/#feedback",path);
  }
  await page.goto(base+"/teaching/simulations/");
  assert.equal(await page.locator(".site-nav [aria-current=page]").textContent(),"Models and simulations");
