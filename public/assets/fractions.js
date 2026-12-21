@@ -248,7 +248,7 @@
     if (R === ai || L === ai) return;
     var start = toks[L].i, end = toks[R].e, core = text.slice(start, end), tail = core.match(/[.,;:!?]+$/), punct = "";
     if (tail) { punct = tail[0]; core = core.slice(0, -punct.length); }
-    if (!/[+]|[₀-₉⁰-⁹]|[A-Z][a-z]?\d|\d[A-Z]/.test(core) && core.split(/\s+/).length > 7) return;
+    if (!/[+]|[₀-₉⁰-⁹]|[A-Z][a-z]?\d|\d[A-Z]/.test(core)) return; /* colour changes and memory cues ("Blue → green") are not reactions */
     var pieces = core.split(/\s+([+→⇌])\s+/), visible = core.replace(/\s+/g, "").length, frag = document.createDocumentFragment(), box;
     function nb(str) { var sp = document.createElement("span"); sp.className = "rxn-nb"; sp.appendChild(document.createTextNode(str)); return sp; }
     function build(into) { /* same characters as the source; each term (with the sign before it) cannot break inside */

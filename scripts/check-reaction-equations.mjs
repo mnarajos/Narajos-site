@@ -16,7 +16,7 @@ try {
         '<p id="w">Burning is methane + oxygen → carbon dioxide + water, which releases energy.</p>' +
         '<p id="s">The symbol equation is 2Na + 2H₂O → 2NaOH + H₂, a vigorous reaction.</p>' +
         '<p id="t">Then H₂ → 2H here.</p>' +
-        '<p id="plain">The cause → effect idea.</p><button id="b">Next →</button><a id="a" href="#">Back → home</a>';
+        '<p id="plain">The cause → effect idea.</p><p id="cue">B cells: select → clone → differentiate</p><button id="b">Next →</button><a id="a" href="#">Back → home</a>';
       document.body.prepend(d);
     });
     await page.waitForSelector('#n .rxn-eq');
@@ -27,6 +27,7 @@ try {
     }
     assert.equal(await page.locator('#t .rxn-eq').count(), 0, 'a very short equation stays in the sentence');
     assert.equal(await page.locator('#t .rxn-nb').count(), 1, 'a short equation cannot split');
+    assert.equal(await page.locator('#plain .rxn-eq, #plain .rxn-nb, #cue .rxn-eq, #cue .rxn-nb').count(), 0, 'plain flows and colour changes are not reactions');
     assert.equal(await page.locator('#b .rxn-eq, #b .rxn-nb, #a .rxn-eq, #a .rxn-nb').count(), 0, 'arrows in buttons and links are untouched');
     const lines = await page.evaluate(() => {
       const out = {};
