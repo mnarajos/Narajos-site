@@ -46,7 +46,7 @@ export const gcseLearnTextB7 = {
   idea: "In a food chain, energy and biomass pass from producers to consumers, and the populations in the chain depend on each other.",
   parts: [
    ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers. The photo below shows sea lettuce, a green seaweed on the shore. It is a producer, because it makes glucose by photosynthesis."],
-   ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall together, because the number of prey affects the number of predators that can be fed."],
+   ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall in cycles, because the number of prey affects the number of predators that can be fed."],
    ["Starting to sample", "To find out how many organisms live in a habitat, scientists sample the habitat. A quadrat is a square frame, often 0.5 m or 1 m wide. Place it on the ground at random and count the organisms inside. Repeat many times to get a good estimate."]
   ],
   watch: "Arrows in a food chain show the direction of energy transfer, so they point from the food to the feeder.",
@@ -60,9 +60,9 @@ export const gcseLearnTextB7 = {
   idea: "You can estimate population size with quadrats and study how organisms are distributed with a transect.",
   parts: [
    ["Estimating population size", "Count the organisms in each quadrat and work out the mean number per quadrat. Then multiply the mean by the number of quadrats that would fit in the whole area. For example, a mean of 4 daisies in a 1 m² quadrat, in a field of 500 m², gives about 4 × 500 = 2000 daisies."],
-   ["Random sampling", "Use random sampling to avoid bias. One method is to lay out two tape measures at right angles to make a grid, and use random numbers as coordinates to place each quadrat. Use a large enough number of quadrats to give a reliable mean."],
+   ["Random sampling", "Use random sampling to avoid bias. One method is to lay out two tape measures at right angles to make a grid, and use random numbers as coordinates to place each quadrat. Use a large number of quadrats, so that the mean is representative of the whole area."],
    ["Transects", "Use a transect when conditions change across the habitat, for example from the edge of a path to under a tree. Lay a tape measure across the habitat and place a quadrat at regular intervals along it. This shows how the organisms change as the conditions change, such as light level."],
-   ["Required practical", "In the required practical, you measure the population size of a common species in a habitat, or you investigate how a factor affects its distribution. Say what you measure, how many quadrats you use and how you keep the method fair."]
+   ["Required practical", "In the required practical, you measure the population size of a common species in a habitat, or you investigate how a factor affects its distribution. Say what you measure, how many quadrats you use and how you place them without bias."]
   ],
   watch: "A mean per quadrat is not the population. You must multiply by the number of quadrats that fit in the whole area.",
   take: [
@@ -92,7 +92,7 @@ export const gcseLearnTextB7 = {
    ["Waste", "The human population is growing, and people are using more resources and making more waste. If waste is not handled properly, it causes pollution. Water is polluted by sewage, fertiliser and toxic chemicals. Air is polluted by smoke and acidic gases from burning fuels. Land is polluted by landfill and toxic chemicals."],
    ["The effect", "Pollution kills plants and animals, so it can reduce biodiversity. It can also spread, for example when fertiliser or toxic chemicals are washed into rivers."]
   ],
-  watch: "Biodiversity is the number of different species, not the number of individual organisms.",
+  watch: "Biodiversity is the variety of different species, not the number of individual organisms.",
   take: [
    "Biodiversity is the variety of different species. High biodiversity makes an ecosystem more stable.",
    "Waste can pollute water, air and land, for example with sewage, smoke and toxic chemicals.",
@@ -118,13 +118,13 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Cause", "Carbon dioxide and methane are greenhouse gases. They absorb some of the energy that is radiated from the Earth's surface and keep the Earth warm. Human activities, such as burning fossil fuels and farming, increase the amounts of these gases in the air. This increases the average temperature of the Earth, which is called global warming. The photo below was taken from space over Rondônia in Brazil: the dark areas are forest and the brown patches are cleared land."],
    ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move."],
-   ["Reading the evidence", "Scientists collect evidence about climate change from many places. News reports may simplify or exaggerate the evidence, so you need to judge how reliable a source is."]
+   ["Reading the evidence", "Scientists collect evidence about climate change from many places. News reports may simplify or exaggerate the evidence, so you need to judge whether a source may be biased."]
   ],
   watch: "Global warming is different from the ozone layer problem. It is caused by greenhouse gases.",
   take: [
    "Carbon dioxide and methane are greenhouse gases. More of them in the air increases the average global temperature.",
    "Global warming raises sea levels, changes rainfall and temperature, and changes where species can live.",
-   "Judge how reliable a source of evidence is, because reports can be biased or simplified."
+   "Judge whether a source of evidence may be biased or simplified."
   ]
  },
  "b7-maintain": {
