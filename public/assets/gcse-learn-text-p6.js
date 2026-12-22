@@ -1,16 +1,16 @@
 // Learn text for unfinished GCSE Physics lessons, P6 Waves and P7 Magnetism and electromagnetism. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
 export const gcseLearnTextP6 = {
  "p6-types": {
-  idea: "Waves transfer energy and information without transferring matter. Transverse waves vibrate at right angles to the direction of travel, and longitudinal waves vibrate along it.",
+  idea: "Waves transfer energy and information without transferring matter. In transverse waves the oscillations are perpendicular to the direction of energy transfer, and in longitudinal waves they are parallel to it.",
   parts: [
    ["Waves transfer energy", "Waves transfer energy from one place to another. The particles of the material vibrate but do not travel with the wave. For example, a ripple on a pond moves outwards, but a floating cork only moves up and down."],
-   ["Transverse waves", "In a transverse wave, the vibrations are at right angles to the direction the wave travels. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
-   ["Longitudinal waves", "In a longitudinal wave, the vibrations are parallel to the direction the wave travels. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
+   ["Transverse waves", "In a transverse wave, the oscillations (vibrations) are perpendicular, which means at right angles, to the direction of energy transfer. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
+   ["Longitudinal waves", "In a longitudinal wave, the oscillations are parallel to the direction of energy transfer. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
   ],
   watch: "Waves do not carry matter. The particles only vibrate about a fixed position.",
   take: [
    "Waves transfer energy, not matter.",
-   "Transverse waves vibrate at right angles to the direction of travel. Longitudinal waves vibrate parallel to it.",
+   "In transverse waves the oscillations are perpendicular to the direction of energy transfer. In longitudinal waves they are parallel to it.",
    "Longitudinal waves have compressions and rarefactions. Sound is longitudinal."
   ]
  },
@@ -19,13 +19,13 @@ export const gcseLearnTextP6 = {
   parts: [
    ["Amplitude and wavelength", "The amplitude is the maximum displacement of a point on the wave from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave, such as from crest to crest."],
    ["Frequency", "The frequency is the number of waves passing a point each second. It is measured in hertz (Hz). 1 Hz is one wave per second."],
-   ["Period", "The period is the time for one wave to pass a point. period = 1 ÷ frequency. If the frequency is 50 Hz, the period is 1 ÷ 50 = 0.02 s."]
+   ["Period", "The period is the time for one wave to pass a point. period = ⟦1|frequency⟧. If the frequency is 50 Hz, the period is ⟦1|50⟧ = 0.02 s."]
   ],
   watch: "Amplitude is measured from the rest position to a crest, not from the bottom of a trough to the top of a crest.",
   take: [
    "Amplitude is the maximum displacement from the rest position. Wavelength is the distance between the same point on neighbouring waves.",
-   "Frequency is the number of waves per second, in hertz.",
-   "period = 1 ÷ frequency."
+   "Frequency is the number of waves per second, in hertz (Hz).",
+   "period = ⟦1|frequency⟧."
   ]
  },
  "p6-wavespeed": {
@@ -33,13 +33,13 @@ export const gcseLearnTextP6 = {
   parts: [
    ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
    ["Worked example", "A wave has a frequency of 5 Hz and a wavelength of 2 m. Wave speed = 5 × 2 = 10 m/s."],
-   ["Rearranging", "Frequency = wave speed ÷ wavelength. Wavelength = wave speed ÷ frequency."],
+   ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
   ],
   watch: "Check the units. Change kilohertz or megahertz into hertz, and centimetres into metres.",
   take: [
    "wave speed = frequency × wavelength.",
-   "Frequency is in hertz and wavelength is in metres.",
+   "Frequency is in hertz (Hz) and wavelength is in metres.",
    "The speed depends on the material the wave travels through."
   ]
  },
@@ -47,7 +47,7 @@ export const gcseLearnTextP6 = {
   idea: "In the required practical, you measure the speed of waves in a ripple tank and the speed of waves on a string.",
   parts: [
    ["Ripple tank", "A motor makes waves in the water. Use a lamp to project the wave shadows on to a screen. Measure the distance between several waves and divide by the number of waves to find the wavelength. Measure the frequency by counting the waves passing in a set time."],
-   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean to improve reliability."],
+   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean, to reduce the effect of random errors."],
    ["Waves on a string", "Use a vibration generator to make waves on a string. Measure the wavelength between several nodes and use the known frequency from the generator. The photographs show a ripple tank with a motor fixed to a bar over the water (A) and a string vibrating in loops (B)."],
    ["Improving accuracy", "Measure across many waves, and not just one, to reduce the effect of reading errors. Use a strobe light to make the waves appear to stand still."]
   ],
@@ -55,7 +55,7 @@ export const gcseLearnTextP6 = {
   take: [
    "In a ripple tank, measure the wavelength across several waves and divide.",
    "Measure the frequency by counting waves in a set time, then use wave speed = frequency × wavelength.",
-   "Repeating measurements and finding a mean improves reliability."
+   "Repeating measurements and finding a mean reduces the effect of random errors."
   ]
  },
  "p6-em": {
@@ -76,7 +76,7 @@ export const gcseLearnTextP6 = {
  "p6-infrared": {
   idea: "All objects give out infrared radiation. Dark, matt surfaces are the best absorbers and emitters, and light, shiny surfaces are the worst.",
   parts: [
-   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time."],
+   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time. The photo below shows a hot object that also glows."],
    ["Surfaces", "A dark, matt surface is a good absorber and a good emitter of infrared radiation. A light, shiny surface is a poor absorber and a poor emitter, and it reflects more."],
    ["Required practical", "In the practical, you investigate how the amount of infrared radiation emitted depends on the surface. Use a Leslie cube, which has four different surfaces and is filled with hot water. Use an infrared detector at the same distance from each surface and compare the readings."],
    ["Keeping the test fair", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]
@@ -124,7 +124,7 @@ export const gcseLearnTextP6 = {
    ["Microwaves", "Microwaves are used for satellite communications and for cooking food. Microwaves pass through the atmosphere to a satellite. In cooking, water molecules in the food absorb them and the food heats up."],
    ["Infrared", "Infrared is used in electrical heaters, cooking food and infrared cameras."],
    ["Visible light", "Visible light is used in fibre optic communications and in photography."],
-   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning."],
+   ["Ultraviolet", "Ultraviolet is used in energy-efficient lamps and in sun tanning. Some materials absorb ultraviolet and give out visible light. In the video below, a UV torch is shone into a tub and a small animal in it glows."],
    ["X-rays and gamma rays", "X-rays are used in medical imaging and treatments, because they pass through soft tissue but are absorbed by bones. Gamma rays are used to treat cancer and to sterilise equipment."],
    ["Higher tier", "This is Higher tier content. You should be able to give brief explanations of why each type of wave is suitable for its use."]
   ],

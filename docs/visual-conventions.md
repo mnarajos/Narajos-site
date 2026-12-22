@@ -58,3 +58,11 @@ Figures checked on 10 December 2026:
 - The Human Biology circulation figure (`f170-circulation-path.svg`) shaded the right side of the heart purple and the left side orange. It has been recoloured to blue and red to follow the blood convention.
 - The KS3 and GCSE photosynthesis and respiration figures, the KS3 photosynthesis diagram (`ks3-diagrams/photosynthesis.svg`) and the two combustion and fossil fuel carbon dioxide labels have been brought in line: oxygen red, carbon dioxide dark ink, water blue.
 - Some figures use colour for a role, not for a substance, and were left alone. Examples are blue for reactants and teal for products in the respiration equations, and blue for every carbon dioxide arrow in the carbon cycle, where the black arrows already show the movement of carbon in food. The blood figures that draw oxygen entering red blood or red capillaries keep a blue oxygen arrow, so it stays visible against the red.
+
+## Site footer
+
+Owner request, 21 December 2026. Every public page uses the shared footer layout in
+`public/assets/site-footer.css`, with the copyright followed by About, Feedback, Privacy, and Terms of Use. Keep these as underlined text links with
+44px touch targets, wrapping at narrow widths. Put page-specific settings and
+progress information above the shared row. Include the links in the HTML so they
+work without JavaScript. Generated pages use the same markup in their source.

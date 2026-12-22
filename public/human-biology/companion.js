@@ -156,7 +156,7 @@ var notes={
       "lines": [
         "Light microscopes can examine suitable living cells. Electron microscopes reveal finer structural details in prepared specimens.",
         "TEM reveals internal structures in thin sections; SEM shows detailed surface features.",
-        "Magnification = image size ÷ actual size. Convert measurements into matching units first."
+        "Magnification = ⟦image size|actual size⟧. Convert measurements into matching units first."
       ]
     },
     "a3": {
@@ -352,7 +352,75 @@ const focusedLessons={
  "f174/1.2.processing":{area:"a1",section:"1.2",title:"How can preparation change the nutrients in a portion?",practice:"a1",lines:["Compare peeling, cooking and storage using the portion eaten."]},
  "f170/3.1.2.temperature":{area:"a3",section:"3.1.2",title:"What does a change in core temperature tell us?",practice:"3.1.2",lines:["Compare core readings with signs of heat loss or heat gain."]},
  "f170/2.1.3.stomach":{area:"a2",section:"2.1.3",title:"How can an ulcer or a tumour affect the stomach?",practice:"2.1.3",lines:["Use the location of a tissue change to explain bleeding or impaired stomach emptying."]},
+ "f170/2.1.3.bowel":{area:"a2",section:"2.1.3",title:"How can disease of the colon or pancreas change what the organ does?",practice:"2.1.3",lines:["Link a growth or inflammation in the colon, or a growth in the pancreas, to its effect on digestion, absorption or blood glucose."]},
+ "f170/3.1.1.sources":{area:"a3",section:"3.1.1",title:"Which gland makes each named hormone, and what does it do?",practice:"3.1.1",lines:["Name the gland or tissue that makes each hormone named in the course and say what the hormone does."]},
+ "f170/2.2.3.tools":{area:"a2",section:"2.2.3",title:"How do a radial pulse reading and a colonoscopy help diagnosis?",practice:"2.2.3",lines:["Say what each tool shows, and give a benefit and a limit of each."]},
+ "f170/3.2.2.planes":{area:"a3",section:"3.2.2",title:"How do a vertical and a transverse section show the brain and spinal cord?",practice:"3.2.2",lines:["Decide which kind of section an image shows and what it can and cannot show."]},
+ "f170/1.1.5.inheritance":{area:"a1",section:"1.1.5",title:"How are characteristics inherited?",practice:"1.1.5",lines:["Predict offspring with a Punnett square and explain mitochondrial inheritance."]},
+ "f170/1.2.2.nervousblood":{area:"a1",section:"1.2.2",title:"How are nervous tissue and blood organised?",practice:"1.2.2",lines:["Explain why neurones differ and why blood is a tissue."]},
+ "f170/2.1.2.vessels":{area:"a2",section:"2.1.2",title:"How does the structure of a blood vessel suit its function?",practice:"2.1.2",lines:["Compare arteries, veins and capillaries."]},
+ "f170/2.1.2.liver":{area:"a2",section:"2.1.2",title:"How is the liver built to process blood?",practice:"2.1.2",lines:["Describe the two blood supplies, sinusoids and canaliculi."]},
+ "f170/2.1.2.gut":{area:"a2",section:"2.1.2",title:"What happens in each part of the gut?",practice:"2.1.2",lines:["Link the stomach and intestines to their functions."]},
+ "f170/2.1.2.kidney":{area:"a2",section:"2.1.2",title:"How does a kidney make urine?",practice:"2.1.2",lines:["Explain ultrafiltration, reabsorption and kidney failure."]},
+ "f170/2.1.2.airways":{area:"a2",section:"2.1.2",title:"How does air reach the alveoli?",practice:"2.1.2",lines:["Trace the route of air and explain breathing in and out."]},
+ "f170/2.1.2.bonemuscle":{area:"a2",section:"2.1.2",title:"How do muscle and bone work as organs?",practice:"2.1.2",lines:["Explain bone repair and muscle deterioration."]},
+ "f170/2.1.4.artificial":{area:"a2",section:"2.1.4",title:"What can artificial organs and corrective surgery do?",practice:"2.1.4",lines:["Compare artificial organs with transplants."]},
+ "f170/2.2.2.transport":{area:"a2",section:"2.2.2",title:"How do the blood and lymphatic systems serve the body?",practice:"2.2.2",lines:["Compare the blood and lymphatic systems."]},
+ "f170/2.2.3.heartchecks":{area:"a2",section:"2.2.3",title:"What do blood pressure and an ECG show?",practice:"2.2.3",lines:["Say what each shows, with a benefit and a limit."]},
+ "f170/2.2.3.othertests":{area:"a2",section:"2.2.3",title:"What can ultrasound, urinalysis, spirometry and a FeNO test show?",practice:"2.2.3",lines:["Say what each tool shows, with a benefit and a limit."]},
+ "f170/3.2.1.divisions":{area:"a3",section:"3.2.1",title:"How is the nervous system organised, and how does it differ from hormonal control?",practice:"3.2.1",lines:["Relate the CNS and ANS and compare nervous with hormonal control."]},
+ "f170/4.1.4.cultures":{area:"a4",section:"4.1.4",title:"What can plates and broths show, and how is the work kept safe?",practice:"4.1.4",lines:["Describe cultures on agar and in broth, and safety records."]},
+ "f171/1.2.2.causes":{area:"a1",title:"Why do physiological disorders develop?",practice:"a1",lines:["Match disorders to causes and weigh polypharmacy."]},
+ "f171/2.1.transplants":{area:"a2",title:"What can gene, cell and organ transplants treat?",practice:"a2",lines:["Match the therapy to the level of the fault."]},
+ "f171/2.3.promotion":{area:"a2",title:"How do preventive strategies protect health?",practice:"a2",lines:["Give the reason for each preventive strategy."]},
+ "f171/3.2.2.classes":{area:"a3",title:"How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",practice:"a3",lines:["Compare vaccine types and explain boosters."]},
+ "f171/4.1.practitioners":{area:"a4",title:"Who does what in a diagnosis?",practice:"a4",lines:["Describe five practitioners' roles and interpersonal skills."]},
+ "f170/3.3.2.timing":{area:"a3",section:"3.3.2",title:"Why is ovulation periodic but sperm production continuous?",practice:"3.3.2",lines:["Explain how hormone patterns set the timing of egg release and sperm production."]},
+ "f171/2.2.autoimmune":{area:"a2",title:"How are multiple sclerosis and rheumatoid arthritis managed?",practice:"a2",lines:["Explain why these diseases are managed, and what each kind of management does."]},
+ "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
+ "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
+ "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
+ "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
+ "f171/3.2.1.cancer":{area:"a3",title:"Why is cancer a topic in clinical immunology?",practice:"a3",lines:["Link a weaker immune response to cancer and say how clinical immunology tests help."]},
  "f170/3.1.2.effects":{area:"a3",section:"3.1.2",title:"Why do changes in blood glucose produce different symptoms?",practice:"3.1.2",lines:["Connect symptoms to their causes and compare the effects of activity in the two types of diabetes."]},
+ "f173/3.3.1.tests":{area:"a3",section:"3.3.1",title:"What do Fehling's, Benedict's, Sudan III and emulsion tests show?",practice:"a3",lines:["Choose a chemical test for a sugar, lipid or protein and say how far the result can be trusted."]},
+ "f173/3.4.blots":{area:"a3",section:"3.4",title:"Southern, Northern and Western blots: which molecule?",practice:"a3",lines:["Match each blot to DNA, RNA or protein and say where PCR fits."]},
+ "f173/3.5.1.titration":{area:"a3",section:"3.5.1",title:"How does a titration find a concentration?",practice:"a3",lines:["Calculate a concentration from titration volumes and choose an indicator or instrument."]},
+ "f174/3.2.1.aminogroups":{area:"a3",section:"3.2.1",title:"What does the liver do with the amino groups of amino acids?",practice:"a3",lines:["Distinguish transamination from deamination and explain why urea is made."]},
+ "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
+ "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
+ "f173/3.1.strips":{area:"a3",section:"3.1",title:"What do reagent test strips tell us, and how far can we trust them?",practice:"a3",lines:["Say what a strip measures, how it is read, its limits and what a result can point to."]},
+ "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
+ "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
+ "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
+ "f173/3.2.2.instruments":{area:"a3",section:"3.2.2",title:"How can instruments identify and measure ions?",practice:"a3",lines:["Compare AAS, AES and ICP-MS."]},
+ "f173/3.4.centrifugation":{area:"a3",section:"3.4",title:"How does centrifugation separate blood and cell parts?",practice:"a3",lines:["Explain differential centrifugation."]},
+ "f173/3.4.flowcytometry":{area:"a3",section:"3.4",title:"How does flow cytometry identify and count cells?",practice:"a3",lines:["Read a simple scatter plot."]},
+ "f173/3.4.hplc":{area:"a3",section:"3.4",title:"How does HPLC separate and measure substances?",practice:"a3",lines:["Interpret retention times and peaks."]},
+ "f173/3.4.electrophoresis":{area:"a3",section:"3.4",title:"What can electrophoresis separate?",practice:"a3",lines:["Compare DNA, protein, cell and ion electrophoresis."]},
+ "f173/3.5.3.biosensors":{area:"a3",section:"3.5.3",title:"How do biosensors detect and measure biological molecules?",practice:"a3",lines:["Choose a biosensor and weigh its limits."]},
+ "f172/2.1.2.chisquare":{area:"a2",section:"2.1.2",title:"Do the results fit the expected ratio?",practice:"a2",lines:["Use chi-squared on a genetic cross."]},
+ "f172/2.2.1.genemutations":{area:"a2",section:"2.2.1",title:"How can a DNA sequence change?",practice:"a2",lines:["Recognise four types of gene mutation."]},
+ "f172/2.2.2.acquired":{area:"a2",section:"2.2.2",title:"Are all mutations inherited?",practice:"a2",lines:["Compare acquired and inherited mutations."]},
+ "f172/2.3.1.pedigrees":{area:"a2",section:"2.3.1",title:"What can a family tree tell us about a disorder?",practice:"a2",lines:["Classify disorders and read X-linked pedigrees."]},
+ "f175/1.3.development":{area:"a1",section:"1.3",title:"How does a zygote develop into a fetus?",practice:"a1",lines:["Order the stages of development."]},
+ "f175/2.2.careplan":{area:"a2",section:"2.2",title:"What goes into an antenatal care plan?",practice:"a2",lines:["Name the parts and the professionals."]},
+ "f175/2.5.regulators":{area:"a2",section:"2.5",title:"How do NICE and integrated care boards affect antenatal care?",practice:"a2",lines:["Compare national guidance and local planning."]},
+ "f175/3.4.fertilityplan":{area:"a3",section:"3.4",title:"What goes into a reproductive health plan?",practice:"a3",lines:["Name the parts and the professionals."]},
+ "f172/2.1.1.incomplete":{area:"a2",section:"2.1.1",title:"What happens when neither allele is dominant?",practice:"a2",lines:["Distinguish incomplete dominance from codominance."]},
+ "f173/2.3.haematology":{area:"a2",section:"2.3",title:"What can blood tests in haematology show?",practice:"a2",lines:["Describe blood counts, films, iron and blood typing."]},
+ "f173/2.4.microbiology":{area:"a2",section:"2.4",title:"How are bacteria and fungi cultured and identified safely?",practice:"a2",lines:["Describe safe culturing, plates and media."]},
+ "f173/2.5.immunoassays":{area:"a2",section:"2.5",title:"How do immunoassays detect a substance?",practice:"a2",lines:["Explain antibodies, labels and types of result."]},
+ "f173/3.3.2.gcms":{area:"a3",section:"3.3.2",title:"How do GC, LC and mass spectrometry identify substances?",practice:"a3",lines:["Explain each technique and why they are combined."]},
+ "f174/3.2.2.liverjobs":{area:"a3",section:"3.2.2",title:"What does the liver do with fats, stores and toxins?",practice:"a3",lines:["Describe fat metabolism, storage and detoxification."]},
+ "f174/3.3.3.saltwater":{area:"a3",section:"3.3.3",title:"Why must salt and water be kept in balance?",practice:"a3",lines:["Explain salt, water potential and changing needs."]},
+ "f174/4.2.2.biomarkers":{area:"a4",section:"4.2.2",title:"What can biomarkers in blood, urine, saliva and tissue show?",practice:"a4",lines:["Compare biomarkers and samples."]},
+ "f174/4.3.1.management":{area:"a4",section:"4.3.1",title:"How are nutritional disorders treated, and who helps?",practice:"a4",lines:["Match treatments and describe who supports the person."]},
+ "f175/3.3.preconception":{area:"a3",section:"3.3",title:"How can preconception care and fertility tests help?",practice:"a3",lines:["Describe preconception care and the main fertility tests."]},
+ "f175/4.1.treatments":{area:"a4",section:"4.1",title:"Which treatment suits which cause of infertility?",practice:"a4",lines:["Match treatments to causes and describe regulation."]},
+ "f173/4.2.skills":{area:"a1",section:"4.2",title:"What do hypothesis, variable, hazard and risk mean?",practice:"a1",lines:["Use the general terms of planning: hypotheses, variables, contamination, hazards and risks."]},
+ "f173/4.3.recording":{area:"a1",section:"4.3",title:"How should data be recorded?",practice:"a1",lines:["Distinguish types of data and set out a results table."]},
+ "f173/5.1.errors":{area:"a1",section:"5.1.2",title:"How are anomalies and errors recognised?",practice:"a1",lines:["Tell anomalies, measurement errors and systematic errors apart."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
  "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
@@ -547,6 +615,9 @@ function areaLessons(unit,a,heading){
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a><a class="button secondary" href="#catchup/f175/2.4">Interpreting signs of pre-eclampsia</a></div>';
    }
+   // Any focused lesson registered for this area and not listed above is listed here, so every lesson can be reached from the unit page.
+   {const unlisted=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===a.code&&!h.includes('#catchup/'+key+'"'));
+    h+=unlisted.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");}
    if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
   }
@@ -946,7 +1017,7 @@ function recapBody(unit,id,step,point) {
    {heading:"Renal system", text:"the renal/excretory system removes wastes and regulates water and ions.", figures:[1]}
   ],
   "f170/1.1.2/3": [
-   {heading:"Magnification", text:"Magnification = image size ÷ actual size.", figures:[0]},
+   {heading:"Magnification", text:"Magnification = ⟦image size|actual size⟧.", figures:[0]},
    {heading:"Fractionation", text:"Differential centrifugation separates components by sedimentation;", figures:[1]},
    {heading:"Cell counting", text:"a haemocytometer estimates cell concentration from a known chamber volume.", figures:[2]}
   ],

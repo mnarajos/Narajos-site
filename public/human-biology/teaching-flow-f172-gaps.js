@@ -27,7 +27,10 @@
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
   const PHOTOS = {
-    chromosomes: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
+    chromosomes: () => [{ src: "/assets/own-photos/bank/own-024-chromosome-spreads.webp", width: 860, height: 530, compact: true,
+      alt: "Stained human cells seen with a microscope, with a measuring scale across the view. Most cells show a round purple nucleus. In three places a cluster of small, separate purple rods and X shapes can be seen: the chromosomes of a dividing cell, spread out.",
+      caption: "A human chromosome preparation. Find the three clusters of separate chromosomes. The round purple shapes are nuclei of cells that were not dividing.",
+      source: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", changes: "Cropped" }].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
     expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
@@ -72,7 +75,7 @@
       [["Sample A has twice as many copies of the DNA gene per cell.", "The measurement is of mRNA. Gene copy number was not measured."],
        ["Sample A has exactly twice as much working protein per cell.", "Translation and protein activity were not measured."],
        ["Every cell in sample A has exactly twice as much message as every cell in B.", "A total from many cells gives an average and does not show the variation between cells."]],
-      "8 ÷ 4 = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A. A protein measurement would answer a different question.",
+      "⟦8|4⟧ = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A. A protein measurement would answer a different question.",
       ["Which molecule did the investigation measure?"], "Return to the two samples in the worked example.")),
     ask("express", mc("express", "Link", "Skin cells make keratin and do not make insulin, although they contain the insulin gene. Which explanation is correct?", 2,
       "The insulin gene is not expressed in skin cells.",
@@ -123,7 +126,7 @@
       "Many common conditions, including type 2 diabetes, involve several genes and environmental influences. A person can inherit an increased risk without necessarily developing the condition. A single-gene Punnett square cannot predict that outcome."
     ]),
     input("chromosomes", "How do you read a chromosome picture?", [
-      "A karyotype arranges chromosomes by size and banding pattern. First check the number in each labelled group. In the image, group 21 contains three chromosomes while group 22 contains two. The extra copy of chromosome 21 is evidence of trisomy 21, associated with Down syndrome.",
+      "Chromosomes can be seen separately only in a dividing cell. The cells are stained and photographed with a microscope, as in the first picture. A karyotype then arranges the chromosomes from one cell by size and banding pattern, as in the second picture. First check the number in each labelled group. In the karyotype, group 21 contains three chromosomes while group 22 contains two. The extra copy of chromosome 21 is evidence of trisomy 21, associated with Down syndrome.",
       "One way an extra copy arises is when chromosomes fail to separate during meiosis. A gamete may then carry two copies of chromosome 21. If the other gamete contributes one copy, the fertilised egg has three. A change in number can also involve sex chromosomes. For example, 47,XXY is associated with Klinefelter syndrome and 45,X with Turner syndrome.",
       "Next compare the band patterns. If a chromosome breaks and a segment is lost, one copy may be shorter than its partner. If a segment reattaches to another chromosome, its bands can appear in a different group. Either change can occur in a cell that still contains 46 chromosomes. Small changes to a DNA sequence can be too small to see in a karyotype."
     ]),

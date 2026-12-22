@@ -122,7 +122,7 @@ body.course-human-biology[data-skin-dark] .membrane-revise .word-help button{col
 /* from assets/home-link.css */
 body.course-human-biology[data-skin-dark] a.narajos-home{border:1px solid var(--line);background:var(--paper);color:#b3c4d1}
 body.course-human-biology[data-skin-dark] a.narajos-home:hover{color:#e8b89c;border-color:#d8a179;background:#3e2b19}
-body.course-human-biology[data-skin-dark] header.top:has(> .top-inner > a.narajos-home),body.course-human-biology[data-skin-dark] header.top:has(> .bar > nav[aria-label="Human Biology app navigation"]),body.course-human-biology[data-skin-dark] header.brand:has(> h1 .eyebrow):has(> a.narajos-home){background:color-mix(in srgb, var(--card, var(--paper)) 93%, #daa36f)}
+body.course-human-biology[data-skin-dark] header.top:has(> .top-inner > a.narajos-home),body.course-human-biology[data-skin-dark] header.top:has(> .bar > a.brand[href="#home"]),body.course-human-biology[data-skin-dark] header.brand:has(> h1 .eyebrow):has(> a.narajos-home){background:color-mix(in srgb, var(--card, var(--paper)) 93%, #daa36f)}
 body.course-human-biology[data-skin-dark]{--narajos-focus-ring:#e8b69c;--narajos-choice-fill:var(--paper);--narajos-choice-selected:#1c3a34}
 body.course-human-biology[data-skin-dark] main :is(.learning-primary, .osmosis-pilot .osm-primary, .school-journey .school-primary,
   .school-check .school-primary, .k-foot-actions .button.primary,
@@ -191,7 +191,7 @@ body.course-human-biology[data-skin-dark] figure video{background:#fff}
 body.course-human-biology[data-skin-dark] :is(.dp-practice,.topic-diagram-activity){padding:.75rem}
 body.course-human-biology[data-skin-dark] :is(main,form,details) img{background:#fff}
 /* The header stays solid navy with white text, as in light mode. */
-body.course-human-biology[data-skin-dark] header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+body.course-human-biology[data-skin-dark] header.top:has(> .bar > a.brand[href="#home"]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
 /* Lesson hub */
 body.course-human-biology[data-skin-dark]{--hub-paper:color-mix(in srgb,#fff 14%,transparent)}
 body.course-human-biology[data-skin-dark] .hub-icon-svg{color:#e8edf2}

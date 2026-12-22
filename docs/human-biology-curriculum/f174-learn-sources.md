@@ -29,6 +29,7 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f174-r-a3-leptin | 3 | single | produce | C:H R:H A:H S:M | f174/a3#liver |
 | f174-r-a3-glucagon | 3 | single | recognise | C:M R:M A:M S:L | f174/a3#liver |
 | f174-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f174/a3#liver |
+| f174-r-a3-transamination | 3 | single | produce | C:H R:M A:H S:M | f174/3.2.1.aminogroups#two |
 | f174-r-a4-bmi | 4 | number | produce | C:L R:M A:L S:L | f174/a4#bmi |
 | f174-r-a4-athlete | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#bmi |
 | f174-r-a4-biosensor | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#monitoring |
@@ -40,6 +41,15 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f174-r-a1-lipid | 1 | single | recognise | C:M R:M A:M S:L | f174/a1#macro |
 | f174-r-a4-percentile | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#monitoring |
 | f174-r-a4-obesity | 4 | single | produce | C:M R:H A:H S:M | f174/a4#imaging |
+| f174-r-a3-cholesterol-liver | 3 | single | produce | C:M R:M A:M S:M | f174/3.2.2.liverjobs#fats |
+| f174-r-a3-liver-store | 3 | single | produce | C:M R:M A:M S:M | f174/3.2.2.liverjobs#fats |
+| f174-r-a3-detox-drugs | 3 | single | produce | C:M R:M A:M S:M | f174/3.2.2.liverjobs#detox |
+| f174-r-a3-salt-limit | 3 | single | produce | C:M R:M A:M S:M | f174/3.3.3.saltwater#needs |
+| f174-r-a4-staff-info | 4 | single | produce | C:M R:M A:M S:M | f174/4.3.1.management#people |
+| f174-r-a4-hba1c | 4 | single | produce | C:M R:M A:M S:M | f174/4.2.2.biomarkers#markers |
+| f174-r-a4-saliva-sample | 4 | single | produce | C:M R:M A:M S:M | f174/4.2.2.biomarkers#samples |
+| f174-r-a4-nafld-plan | 4 | single | produce | C:M R:M A:M S:M | f174/4.3.1.management#treat |
+| f174-r-a4-specialist-nurse | 4 | single | produce | C:M R:M A:M S:M | f174/4.3.1.management#people |
 
 ## Diagrams for the added teaching
 

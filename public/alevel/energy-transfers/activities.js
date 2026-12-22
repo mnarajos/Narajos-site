@@ -92,8 +92,8 @@
         route: "challenge", title: "Calculate the effect",
         intro: bubbleTable,
         prompt: "Calculate the percentage decrease in the rate of oxygen release with the herbicide.", unitLabel: "%", kind: "number", answer: 75, tolerance: 0,
-        hints: ["(48 − 12) ÷ 48 × 100."],
-        correct: "(48 − 12) ÷ 48 × 100 = 75%.", retry: "Find the decrease, divide by the original rate, then multiply by 100.",
+        hints: ["⟦48 − 12|48⟧ × 100."],
+        correct: "⟦48 − 12|48⟧ × 100% = 75%.", retry: "Find the decrease, divide by the original rate, then multiply by 100.",
         model: "75%.", next: "ld-evaluate"
       },
       "ld-evaluate": {
@@ -153,8 +153,8 @@
         route: "challenge", title: "Compare the results",
         intro: jagendorfTable,
         prompt: "How many times more ATP was made with the pH 4 to pH 8 transfer than in the control?", kind: "number", answer: 50, tolerance: 0,
-        hints: ["100 ÷ 2."],
-        correct: "100 ÷ 2 = 50 times more.", retry: "Divide the larger value by the smaller one.",
+        hints: ["⟦100|2⟧."],
+        correct: "⟦100|2⟧ = 50 times more.", retry: "Divide the larger value by the smaller one.",
         model: "50 times.", next: "ch-leak"
       },
       "ch-leak": {
@@ -224,8 +224,8 @@
         route: "challenge", title: "When the light is reduced",
         intro: `<p>The light intensity on photosynthesising algae was reduced sharply. Carbon dioxide stayed the same. The table shows amounts just before and shortly after the change. The results are simulated.</p>${calvinTable}`,
         prompt: "Calculate the percentage increase in GP.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
-        hints: ["(72 − 40) ÷ 40 × 100."],
-        correct: "(72 − 40) ÷ 40 × 100 = 80%.", retry: "Find the increase, divide by the original amount, then multiply by 100.",
+        hints: ["⟦72 − 40|40⟧ × 100."],
+        correct: "⟦72 − 40|40⟧ × 100% = 80%.", retry: "Find the increase, divide by the original amount, then multiply by 100.",
         model: "80%.", next: "cv-explain"
       },
       "cv-explain": {
@@ -302,8 +302,8 @@
         route: "challenge", title: "Calculate the difference",
         intro: brownTable,
         prompt: "Calculate the percentage decrease in ATP made by brown fat mitochondria compared with muscle mitochondria.", unitLabel: "%", kind: "number", answer: 80, tolerance: 0,
-        hints: ["(100 − 20) ÷ 100 × 100."],
-        correct: "(100 − 20) ÷ 100 × 100 = 80%.", retry: "Find the decrease, divide by the muscle value, then multiply by 100.",
+        hints: ["⟦100 − 20|100⟧ × 100."],
+        correct: "⟦100 − 20|100⟧ × 100% = 80%.", retry: "Find the decrease, divide by the muscle value, then multiply by 100.",
         model: "80%.", next: "ox-evaluate"
       },
       "ox-evaluate": {
@@ -338,7 +338,7 @@
       prompt: "Calculate oxygen uptake in cm³ min⁻¹. Explain the purpose of the absorber and propose a control for changes unrelated to respiration.", kind: "written",
       hints: ["First convert the marker movement to a gas volume; then divide by time. What gas could otherwise replace oxygen in the chamber?"],
       criteria: "Calculate 0.12 cm³ and 0.020 cm³ min⁻¹; explain that removing carbon dioxide allows the volume decrease to estimate oxygen uptake under the assumptions; suggest a matched non-respiring control and its purpose.",
-      model: "3.0 cm represents 0.16 × 3.0 ÷ 4.0 = 0.12 cm³. The estimated rate is 0.12 ÷ 6.0 = 0.020 cm³ min⁻¹. Absorbing carbon dioxide prevents its production replacing oxygen in the chamber, so the volume change estimates oxygen uptake if the apparatus is airtight and temperature and pressure are stable. A matched chamber with non-respiring material helps detect changes due to apparatus or surroundings.", next: "ip-cycle"
+      model: "3.0 cm represents 0.16 × ⟦3.0|4.0⟧ = 0.12 cm³. The estimated rate is ⟦0.12|6.0⟧ = 0.020 cm³ min⁻¹. Absorbing carbon dioxide prevents its production replacing oxygen in the chamber, so the volume change estimates oxygen uptake if the apparatus is airtight and temperature and pressure are stable. A matched chamber with non-respiring material helps detect changes due to apparatus or surroundings.", next: "ip-cycle"
     },
     "ip-cycle": {
       route: "practice", title: "Explain a change in photosynthesis",
@@ -354,7 +354,7 @@
       prompt: "Calculate both Rf values in each run. Evaluate the claim that the two spots must contain the same single pigment and suggest one check that would strengthen the conclusion.", kind: "written",
       hints: ["For each run, divide the spot distance by that run's solvent-front distance. Compare the samples within each solvent."],
       criteria: "Calculate 0.60 for both spots in solvent A and 0.30 versus 0.70 in B; explain that matching A results do not establish identity and that different migration in B is evidence against a shared single pigment; propose repeats or another analytical comparison.",
-      model: "In solvent A each Rf is 48 ÷ 80 = 0.60. In solvent B the extract is 18 ÷ 60 = 0.30 and the reference is 42 ÷ 60 = 0.70. The matching A values and colour permit a possible match but do not prove it. Their different migration under the matched B conditions is evidence against the spots being the same single pigment. Repeat the runs and use another analytical method to check reproducibility and identity; a spot may also contain more than one substance.", next: "ip-compare"
+      model: "In solvent A each Rf is ⟦48|80⟧ = 0.60. In solvent B the extract is ⟦18|60⟧ = 0.30 and the reference is ⟦42|60⟧ = 0.70. The matching A values and colour permit a possible match but do not prove it. Their different migration under the matched B conditions is evidence against the spots being the same single pigment. Repeat the runs and use another analytical method to check reproducibility and identity; a spot may also contain more than one substance.", next: "ip-compare"
     },
     "ip-compare": {
       route: "practice", title: "Compare two energy-transfer systems",

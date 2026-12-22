@@ -307,7 +307,8 @@ window.KeystoneHumanLessons = {
       revision: 1,
       goal: "Read a supplied microbial population graph and explain net change from the direction of the curve.",
       activate: ["What does a viable count estimate?", "The number of living cells in the sample represented by the count."],
-      explain: ["Binary fission produces two daughter cells. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death."],
+      explain: ["Binary fission produces two daughter cells. It is asexual, so the daughter cells are identical to the parent unless a mutation occurs. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death.",
+        "Some bacteria also have sex pili. A sex pilus is a thin tube that joins two bacterial cells so that DNA can pass from one to the other. This is not reproduction, because no new cell is made."],
       graph: {times: [0, 1, 2, 3, 4, 5, 6], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
         xLabel: "Time (intervals)", yLabel: "Log₁₀ viable count", caption: "Illustrative microbial population graph"},
       nodes: ["Read the axes", "Identify each phase", "Explain the balance"],
@@ -356,20 +357,20 @@ window.KeystoneHumanLessons = {
       nodes: ["Identify the two lengths", "Compare like with like", "Calculate actual size", "Check the result and magnification"],
       model: [
         "Measure the marked width of one cell and the length of the bar on the same image. Here they are 48 pixels and 122 pixels. The 20 µm label describes the actual length represented by the bar.",
-        "Both image readings use pixels. Divide the cell width by the bar width: 48 ÷ 122 ≈ 0.39. This number is a fraction of one bar and has no units.",
+        "Both image readings use pixels. Divide the cell width by the bar width: ⟦48|122⟧ ≈ 0.39. This number is a fraction of one bar and has no units.",
         "Multiply the ratio by 20 µm: 0.39 × 20 µm ≈ 8 µm. The cell is less than half a bar wide, so the result should be below 10 µm.",
-        "If the 20 µm bar is 30 mm in print, convert 30 mm to 30,000 µm. Printed magnification is 30,000 ÷ 20 = ×1,500. Reprinting at another size changes this number, but no additional detail becomes resolvable."
+        "If the 20 µm bar is 30 mm in print, convert 30 mm to 30,000 µm. Printed magnification is ⟦30,000|20⟧ = ×1,500. Reprinting at another size changes this number, but no additional detail becomes resolvable."
       ],
       skills: ["magnification", "units"],
       guided: choice("A second cell spans 60 pixels. The 20 µm bar is 122 pixels. The cell spans about 0.49 of a bar. Use this ratio to estimate actual width.",
         1, [["41 µm", "You divided by the fraction. A cell shorter than one bar must be smaller than 20 µm."], ["10 µm", ""], ["0.49 µm", "0.49 describes a fraction of the bar. Multiply it by the actual length one bar represents."]],
         "0.49 × 20 µm ≈ 10 µm. The marked cell is just under half as wide as the bar.", ["Convert the fraction of one bar into a physical length."]),
       apply: choice("A printed image of a nucleus is 12 mm wide at ×2,000. Two structures merge into one blur. Which gives its actual width and the effect of enlarging this print?",
-        0, [["6 µm; the structures remain unresolved.", ""], ["0.006 µm; enlargement reveals the two structures.", "12 ÷ 2,000 gives 0.006 mm, which is 6 µm. Enlarging the print does not resolve the original detail."], ["24,000 µm; the structures remain unresolved.", "Actual size is image size divided by magnification. Multiply only when finding image size."]],
-        "12 mm ÷ 2,000 = 0.006 mm = 6 µm. The same blurred detail stays unresolved in a larger print.", ["Rearrange magnification = image size ÷ actual size. Check what units the division leaves."]),
+        0, [["6 µm; the structures remain unresolved.", ""], ["0.006 µm; enlargement reveals the two structures.", "⟦12|2,000⟧ gives 0.006 mm, which is 6 µm. Enlarging the print does not resolve the original detail."], ["24,000 µm; the structures remain unresolved.", "Actual size is image size divided by magnification. Multiply only when finding image size."]],
+        "⟦12 mm|2,000⟧ = 0.006 mm = 6 µm. The same blurred detail stays unresolved in a larger print.", ["Rearrange magnification = ⟦image size|actual size⟧. Check what units the division leaves."]),
       followup: choice("A printed 2 µm bar is 8 mm long. What is the magnification of that print?",
         2, [["×4", "The ratio uses one unit. Convert the 8 mm to µm before dividing."], ["×0.00025", "That reverses image size and actual size."], ["×4,000", ""]],
-        "8 mm = 8,000 µm. The image is 8,000 ÷ 2 = 4,000 times its actual size.")
+        "8 mm = 8,000 µm. The image is ⟦8,000|2⟧ = 4,000 times its actual size.")
     },
     "f170/1.1.4": {
       commonSupportPilot: true,

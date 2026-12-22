@@ -35,3 +35,8 @@
   .gen-two .gen-pick.gen-wrong { border-width: 2px; }
   .gen-two .gen-pick.gen-wrong::after { display: block; line-height: 1; }
 }
+@media (max-width: 340px) {
+  .gen-builder { padding-inline: 0; }
+  .gen-two { border-spacing: 1px; font-size: .84rem; }
+  .gen-two .gen-pick { min-width: 1.5rem; font-size: .84rem; }
+}

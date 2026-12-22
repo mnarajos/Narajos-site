@@ -1,0 +1,70 @@
+html[data-coloured-overlay]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--site-overlay-colour);
+  opacity: .5;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-coloured-overlay]:not([data-theme="light"])::after {
+    opacity: .225;
+    mix-blend-mode: normal;
+  }
+}
+
+html[data-coloured-overlay][data-theme="dark"]::after {
+  opacity: .225;
+  mix-blend-mode: normal;
+}
+
+.narajos-footer-inner:has(.site-overlay-settings) {
+  position: relative;
+}
+
+.site-overlay-settings > summary {
+  display: list-item;
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .6rem;
+  cursor: pointer;
+}
+
+.site-overlay-panel {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  inset-block-end: 100%;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: .4rem .7rem;
+  border: 1px solid var(--skin-outline, var(--line, GrayText));
+  border-radius: .55rem;
+  background: var(--skin-panel, var(--card, Canvas));
+  color: var(--skin-ink, var(--ink, CanvasText));
+}
+
+.site-overlay-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  width: fit-content;
+  max-inline-size: 100%;
+  margin-block: .4rem;
+}
+
+.site-overlay-control select {
+  min-height: 44px;
+  max-inline-size: 100%;
+  padding-inline: .4rem;
+  border: 1px solid var(--skin-outline, var(--line, GrayText));
+  border-radius: .55rem;
+  background: var(--skin-panel, var(--card, Canvas));
+  color: var(--skin-ink, var(--ink, CanvasText));
+  font: inherit;
+}
