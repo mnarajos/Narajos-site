@@ -207,7 +207,7 @@ export const gcseLearnTextC1 = {
   idea: "Polymers are very large molecules made of long chains of atoms joined by strong covalent bonds.",
   parts: [
    ["The structure", "In a polymer, the atoms are joined in very long chains. The atoms in each chain are held by strong covalent bonds. Poly(ethene) is an example."],
-   ["Why they are solid", "Between the long chains, the intermolecular forces are relatively strong, because the molecules are so large. More energy is needed to overcome them than for small molecules. So polymers are solids at room temperature."],
+   ["Why they are solid", "Between the long chains, the intermolecular forces are relatively strong, because the molecules are so large. More energy is needed to overcome them than for small molecules. So polymers are solids at room temperature. The photo below shows a polymer used as packaging."],
    ["Where they come from", "Many polymers are made from small molecules that join together in a process called polymerisation. You can learn how addition polymers are made in the hydrocarbons topic."]
   ],
   watch: "Within a chain the bonds are strong covalent bonds. Between the chains, the forces are intermolecular forces, which are weaker, but still stronger than between small molecules.",

@@ -152,7 +152,7 @@ export const gcseLearnTextC3 = {
  "c4-strong": {
   idea: "Strong acids ionise completely in water. Weak acids ionise only partly.",
   parts: [
-   ["Strong acids", "Hydrochloric, nitric and sulfuric acids are strong acids. They ionise completely in water, so every molecule releases its hydrogen ion."],
+   ["Strong acids", "Hydrochloric, nitric and sulfuric acids are strong acids. They ionise completely in water, so every molecule releases its hydrogen ion. The photo below shows a bottle of hydrochloric acid."],
    ["Weak acids", "Ethanoic, citric and carbonic acids are weak acids. They only partly ionise in solution, so most of the molecules stay as molecules. The reaction is reversible, which is shown by the equilibrium arrow ⇌."],
    ["Strength and concentration", "Strength is about the amount of ionisation. Concentration is the amount of acid in a given volume. You can have a dilute solution of a strong acid or a concentrated solution of a weak acid."],
    ["Higher tier: pH and hydrogen ions", "The lower the pH, the higher the concentration of hydrogen ions. When the pH of a solution decreases by one unit, the hydrogen ion concentration increases by a factor of 10."]

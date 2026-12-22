@@ -33,8 +33,8 @@ export const gcseLearnTextB2 = {
   idea: "The heart is a double pump: the right side sends blood to the lungs and the left side sends blood to the body.",
   parts: [
    ["Two circuits", "The circulatory system is a double circulatory system. In the first circuit, the right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. Blood picks up oxygen in the lungs and returns to the left atrium through the pulmonary vein. In the second circuit, the left ventricle pumps oxygenated blood to the body through the aorta."],
-   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body."],
-   ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate."]
+   ["Chambers and valves", "The atria receive blood from the veins and pass it to the ventricles. The ventricles pump blood out of the heart into the arteries. Valves between the chambers and in the arteries stop blood flowing backwards. The wall of the left ventricle is thicker than the right, because it pumps blood at a higher pressure around the whole body. The photo below shows part of a valve inside a heart."],
+   ["The heart muscle and its rhythm", "The heart is made of muscle tissue, and it needs its own blood supply. The coronary arteries on the surface of the heart supply it with oxygen and glucose. A group of cells in the right atrium acts as the natural pacemaker. It controls the resting heart rate. An artificial pacemaker can correct an irregular heart rate. The photo below shows the outside of a heart."]
   ],
   watch: "Do not mix up the sides. Remember that the right side sends blood to the lungs, and the left side sends it to the rest of the body.",
   take: [
@@ -46,7 +46,7 @@ export const gcseLearnTextB2 = {
  "b2-vessels": {
   idea: "Arteries, veins and capillaries have different structures that suit their different jobs.",
   parts: [
-   ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow."],
+   ["Arteries", "Arteries carry blood away from the heart. The blood is at high pressure. The walls are thick and contain muscle and elastic fibres, so they can withstand the pressure and stretch and recoil. The lumen, the space in the middle, is narrow. The photo below shows large blood vessels with thick walls."],
    ["Veins", "Veins carry blood to the heart. The blood is at lower pressure. The walls are thinner and the lumen is larger, so blood flows easily. Veins have valves that stop the blood flowing backwards."],
    ["Capillaries", "Capillaries are very small vessels that connect arteries to veins. They carry blood close to every cell. Their walls are only one cell thick and are permeable, so substances such as oxygen and glucose can diffuse in and out quickly."]
   ],

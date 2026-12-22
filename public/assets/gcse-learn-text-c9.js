@@ -49,7 +49,7 @@ export const gcseLearnTextC9 = {
   idea: "A carbon footprint is the total amount of carbon dioxide and other greenhouse gases given out over the whole life of a product, service or event. It can be reduced by cutting emissions of carbon dioxide and methane.",
   parts: [
    ["What a carbon footprint is", "The carbon footprint counts the greenhouse gases given out at every stage of a product's life cycle. For example, making, transporting and using a product all add to its footprint."],
-   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food."],
+   ["Reducing the footprint", "To reduce the carbon footprint we can use less fossil fuel and more renewable energy. We can also improve energy efficiency, use less transport, and cut down on waste. Reducing methane means reducing the amount of waste sent to landfill and the number of cattle farmed for food. The photo below shows household recycling."],
    ["Why actions are limited", "Actions may be limited because they cost money or the technology may not be ready. Some people do not agree or do not want to change how they live. Countries also have different needs and priorities. Some actions also need countries to work together."]
   ],
   watch: "The carbon footprint is not just carbon dioxide. It includes other greenhouse gases such as methane.",

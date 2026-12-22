@@ -4,7 +4,7 @@ export const gcseLearnTextP6 = {
   idea: "Waves transfer energy and information without transferring matter. Transverse waves vibrate at right angles to the direction of travel, and longitudinal waves vibrate along it.",
   parts: [
    ["Waves transfer energy", "Waves transfer energy from one place to another. The particles of the material vibrate but do not travel with the wave. For example, a ripple on a pond moves outwards, but a floating cork only moves up and down."],
-   ["Transverse waves", "In a transverse wave, the vibrations are at right angles to the direction the wave travels. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
+   ["Transverse waves", "In a transverse wave, the vibrations are at right angles to the direction the wave travels. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope. The photo below shows a transverse wave on a string."],
    ["Longitudinal waves", "In a longitudinal wave, the vibrations are parallel to the direction the wave travels. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
   ],
   watch: "Waves do not carry matter. The particles only vibrate about a fixed position.",

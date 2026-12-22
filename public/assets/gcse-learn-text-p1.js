@@ -32,7 +32,7 @@ export const gcseLearnTextP1 = {
  "p1-epe": {
   idea: "A stretched or squashed spring stores energy in its elastic potential store. The bigger the extension, the more energy is stored.",
   parts: [
-   ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far."],
+   ["Stretching a spring", "When you stretch or compress an elastic object, you do work on it. The work done is stored as elastic potential energy, as long as the object is not stretched too far. The photo below shows a stretched spring."],
    ["The equation", "elastic potential energy = 0.5 × spring constant × extension². In symbols, Ee = ½ k e². The spring constant is in N/m and the extension is in metres."],
    ["Worked example", "A spring has a spring constant of 40 N/m and is stretched by 0.1 m. Ee = 0.5 × 40 × 0.1² = 0.5 × 40 × 0.01 = 0.2 J."]
   ],

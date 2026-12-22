@@ -208,7 +208,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["Hydrogen", "Hold a lit splint at the mouth of the test tube. Hydrogen burns with a squeaky pop."],
    ["Oxygen", "Hold a glowing splint in the gas. Oxygen relights the splint."],
-   ["Carbon dioxide", "Bubble the gas through limewater. Carbon dioxide turns limewater cloudy (milky)."],
+   ["Carbon dioxide", "Bubble the gas through limewater. Carbon dioxide turns limewater cloudy (milky). The photo below shows this test."],
    ["Chlorine", "Hold damp litmus paper in the gas. Chlorine bleaches the litmus paper white. It may turn red briefly first, because chlorine solution is acidic."]
   ],
   watch: "A glowing splint relights in oxygen. A lit splint pops in hydrogen. Do not mix the two up.",
