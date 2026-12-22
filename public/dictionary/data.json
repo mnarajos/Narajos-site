@@ -1400,7 +1400,7 @@
       "courses": [
         "gcse"
       ],
-      "note": "In AQA GCSE beta-minus decay questions, the beta particle is a high-speed electron emitted from the nucleus.",
+      "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
       "aliases": [],
       "links": []
@@ -2709,13 +2709,13 @@
     {
       "id": "SCI-0168",
       "term": "closed system",
-      "sense": "chemistry / matter exchange",
+      "sense": "General",
       "definition": "A system that does not exchange matter with its surroundings.",
       "subject": "Chemistry",
       "courses": [
         "gcse"
       ],
-      "note": "This is the matter-exchange meaning used in chemistry. For GCSE momentum questions, see closed system (mechanics).",
+      "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
       "aliases": [],
       "links": []
@@ -4662,7 +4662,6 @@
       "definition": "A change in shape or length that disappears when the force is removed.",
       "subject": "Physics",
       "courses": [
-        "gcse",
         "alevel-physics"
       ],
       "note": "",
@@ -5263,7 +5262,7 @@
         "alevel-biology",
         "aaq"
       ],
-      "note": "For GCSE, add that an enzyme is a protein or that it is specific to its substrate when an extended definition is asked for.",
+      "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
       "aliases": [],
       "links": [
@@ -6354,13 +6353,13 @@
       "id": "SCI-1038",
       "term": "gene mutation",
       "sense": "General",
-      "definition": "A change in a gene's DNA base sequence.",
+      "definition": "A change in the DNA base sequence of a gene that produces a new allele.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "A change in the DNA base sequence of a gene can produce a new allele of that gene.",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf",
       "aliases": [],
       "links": []
     },
@@ -7077,7 +7076,7 @@
       "id": "SCI-0430",
       "term": "homeostasis",
       "sense": "General",
-      "definition": "The regulation of internal conditions to maintain optimum conditions for cells and their enzymes to function.",
+      "definition": "The regulation of internal conditions to keep them within limits needed for healthy functioning.",
       "subject": "Biology",
       "courses": [
         "gcse",
@@ -8278,7 +8277,7 @@
       "id": "SCI-0503",
       "term": "limiting factor",
       "sense": "General",
-      "definition": "A factor that restricts the rate of a process. Increasing this factor increases the rate until something else limits it.",
+      "definition": "A factor in shortest supply that restricts the rate of a process.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -9159,11 +9158,10 @@
       "id": "SCI-0558",
       "term": "Moments",
       "sense": "General",
-      "definition": "The turning effects of forces about a pivot. Each moment is the force multiplied by the perpendicular distance from the pivot to the line of action of the force.",
+      "definition": "Turning effects of forces around a pivot, calculated using force times perpendicular distance.",
       "subject": "Physics",
       "courses": [
-        "ks3",
-        "gcse"
+        "ks3"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -12483,7 +12481,7 @@
       "courses": [
         "gcse"
       ],
-      "note": "For a simple GCSE inheritance question with two copies of the gene, the recessive characteristic is expressed when both alleles are recessive.",
+      "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -12539,10 +12537,9 @@
       "definition": "An increase in observed wavelength, often caused by a source moving away or by expansion of space.",
       "subject": "Physics",
       "courses": [
-        "gcse",
         "alevel-physics"
       ],
-      "note": "For AQA GCSE Separate Physics, describe the increase in the wavelength of light from galaxies as they move away from us.",
+      "note": "",
       "source": "https://www.ocr.org.uk/qualifications/as-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/",
       "aliases": [],
       "links": []
@@ -15220,7 +15217,6 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse",
         "alevel-biology",
         "aaq"
       ],
@@ -16452,20 +16448,6 @@
       "links": []
     },
     {
-      "id": "SCI-1122",
-      "term": "closed system",
-      "sense": "mechanics",
-      "definition": "A system on which the resultant external force is zero. Its total momentum stays constant.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
       "id": "SCI-1123",
       "term": "tumour",
       "sense": "cell division",
@@ -16634,48 +16616,6 @@
       "links": []
     },
     {
-      "id": "SCI-1135",
-      "term": "direct potential difference",
-      "sense": "electricity",
-      "definition": "A potential difference whose polarity stays the same.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/475c8c2130e9efd93cca6ece96813d9f82d63320.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1136",
-      "term": "electric field",
-      "sense": "electrostatics",
-      "definition": "The region around a charged object where another charged object experiences an electric force.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "Assessed in AQA GCSE Separate Physics.",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/7188b187220753525bbb59e8104e2959f5069738.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1137",
-      "term": "induced magnet",
-      "sense": "magnetism",
-      "definition": "A material that becomes magnetic in an external magnetic field and usually loses most or all of that magnetism when the field is removed.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/b467a8fbdf62462b5b5d6fdd717261be60920967.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
       "id": "SCI-1138",
       "term": "inelastic deformation",
       "sense": "forces and elasticity",
@@ -16690,34 +16630,6 @@
       "links": []
     },
     {
-      "id": "SCI-1139",
-      "term": "bioleaching",
-      "sense": "metal extraction",
-      "definition": "Using bacteria to produce a solution containing soluble compounds of the metal being extracted.",
-      "subject": "Chemistry",
-      "courses": [
-        "gcse"
-      ],
-      "note": "Assessed in AQA GCSE Separate Chemistry.",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/2639704c5e10b186b8f4f6b244dafe02c0d256a1.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1140",
-      "term": "moon",
-      "sense": "astronomy",
-      "definition": "A natural satellite that orbits a planet.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "Assessed in AQA GCSE Separate Physics.",
-      "source": "https://cdn.sanity.io/files/p28bar15/green/f0b99263e7100deeb481a0e94752823ab4b7eed8.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
       "id": "SCI-1141",
       "term": "homologous chromosomes",
       "sense": "chromosome pairs",
@@ -16728,34 +16640,6 @@
       ],
       "note": "",
       "source": "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1142",
-      "term": "system",
-      "sense": "physics",
-      "definition": "An object or a group of objects being studied together. Objects in a system can interact with one another.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "",
-      "source": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-2F/MS/June%202018%20MS.pdf",
-      "aliases": [],
-      "links": []
-    },
-    {
-      "id": "SCI-1143",
-      "term": "power input",
-      "sense": "energy transfer",
-      "definition": "The energy transferred to a device each second.",
-      "subject": "Physics",
-      "courses": [
-        "gcse"
-      ],
-      "note": "",
-      "source": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/AQA/Paper-1F/MS/June%202019%20MS.pdf",
       "aliases": [],
       "links": []
     },
@@ -16847,12 +16731,12 @@
       "id": "SCI-1150",
       "term": "dose",
       "sense": "drug testing",
-      "definition": "The amount of a drug given at one time.",
+      "definition": "In drug testing, the concentration of a drug used and how often it is given.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "A dosing schedule also specifies how often the drug is given. For a liquid, concentration and volume determine the amount in each dose.",
+      "note": "AQA uses this wording in the cited drug-testing question. The amount given at one time is also called a dose; frequency forms part of the dosing schedule.",
       "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
       "aliases": [],
       "links": []

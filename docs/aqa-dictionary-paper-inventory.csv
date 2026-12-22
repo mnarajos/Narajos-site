@@ -20,7 +20,7 @@ qualification,series,paper,question_paper,mark_scheme,status
 7401,NOV20,74011,https://cdn.sanity.io/files/p28bar15/green/456d89965847d848bada81556334289d10f7e684.pdf,https://cdn.sanity.io/files/p28bar15/green/7611e464f81042f1aa5320f2b281bcc84c1ee020.pdf,Paired and screened
 7401,NOV20,74012,https://cdn.sanity.io/files/p28bar15/green/05740f5d4223a2a2854ca3795281b68bf5d41d83.pdf,https://cdn.sanity.io/files/p28bar15/green/715e63d87124b700414b56eac30cd85e343fe3f5.pdf,Paired and screened
 7401,NOV21,74011,https://cdn.sanity.io/files/p28bar15/green/43e403f81f98126a00879ccd3fcdaafbf8d97a1e.pdf,https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74011-MS-NOV21.PDF,Paired and screened
-7401,NOV21,74012,https://cdn.sanity.io/files/p28bar15/green/b8c0caa00498729c70414d9b6f05022fbddd8a9a.pdf,https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf,Paired and screened
+7401,NOV21,74012,https://cdn.sanity.io/files/p28bar15/green/b8c0caa00498729c70414d9b6f05022fbddd8a9a.pdf,https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf,Incorrect series: linked paper and scheme are June-labelled; intended November pair not verified
 7402,JUN17,74021,https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/QP/June%202017%20QP.pdf,https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202017%20MS.pdf,Paired and screened
 7402,JUN17,74022,https://cdn.sanity.io/files/p28bar15/green/88aa5e4eed79366261e07c862c3d70d800c98e69.pdf,https://cdn.sanity.io/files/p28bar15/green/4235e1401b041bcb3c191eace986e79c5415a11b.pdf,Paired and screened
 7402,JUN17,74023,https://cdn.sanity.io/files/p28bar15/green/9006666902b221a84a55de961a3edade56cbf64b.pdf,https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-3/MS/June%202017%20MS.pdf,Paired and screened
@@ -45,7 +45,7 @@ qualification,series,paper,question_paper,mark_scheme,status
 7402,JUN26,74021,,,Not located in this pass
 7402,JUN26,74022,,,Not located in this pass
 7402,JUN26,74023,,,Not located in this pass
-7402,NOV20,74021,https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf,https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf,Paired and screened
+7402,NOV20,74021,https://cdn.sanity.io/files/p28bar15/green/b545daf848e33f6129ed8b5dfe254f1894c3ba4a.pdf,https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf,Incorrect series: linked paper and scheme are June-labelled; intended November pair not verified
 7402,NOV20,74022,https://cdn.sanity.io/files/p28bar15/green/74916418e3db25403a38503a8ff4e5c92d52f2ed.pdf,https://cdn.sanity.io/files/p28bar15/green/1fc741df62ee288536921e8d7d82e617f175cd3f.pdf,Paired and screened
 7402,NOV20,74023,https://cdn.sanity.io/files/p28bar15/green/50b3fd4233e55c5ae613968641ef5dceb7bd82a6.pdf,https://cdn.sanity.io/files/p28bar15/green/70b57d8771e829d7c502180fa9e3f9e8cc5d13b1.pdf,Paired and screened
 7402,NOV21,74021,https://cdn.sanity.io/files/p28bar15/green/32ff0fd0a62e2c651d71fe845843643d7b327ec5.pdf,https://cdn.sanity.io/files/p28bar15/green/55160e8cdbd0875b7345de2fdb27e0ed698c6fe8.pdf,Paired and screened
@@ -143,7 +143,7 @@ qualification,series,paper,question_paper,mark_scheme,status
 8464,NOV20,8464C1H,https://cdn.sanity.io/files/p28bar15/green/c9ff1feffc6002f38bee165fb8dfa3ed1368a41b.pdf,https://cdn.sanity.io/files/p28bar15/green/eafb61982f3fd5703b37564f8b411b55902002df.pdf,Paired and screened
 8464,NOV20,8464C2F,https://cdn.sanity.io/files/p28bar15/green/8d215ae7ef0e6383fcc27bf829231bc41627e33f.pdf,https://cdn.sanity.io/files/p28bar15/green/ccd222c936a76b46787ef63f59621d2bd4b4073d.pdf,Paired and screened
 8464,NOV20,8464C2H,https://cdn.sanity.io/files/p28bar15/green/8e92aba23a47db644043d90d9868373e9195679d.pdf,https://cdn.sanity.io/files/p28bar15/green/54b6befbd25c74daf33c740e261dd68c913e98ce.pdf,Paired and screened
-8464,NOV20,8464P1F,https://cdn.sanity.io/files/p28bar15/green/2282a969b76d3c5797cbff5158399016df070696.pdf,https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf,Paired and screened
+8464,NOV20,8464P1F,https://cdn.sanity.io/files/p28bar15/green/2282a969b76d3c5797cbff5158399016df070696.pdf,https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf,Incorrect series: linked paper and scheme are June-labelled; intended November pair not verified
 8464,NOV20,8464P1H,https://cdn.sanity.io/files/p28bar15/green/c55c64ce6fbc907dd4e1386642347cf157f700a1.pdf,https://cdn.sanity.io/files/p28bar15/green/77abd3d9eb118dedf76405bcbff33c88329c4e01.pdf,Paired and screened
 8464,NOV20,8464P2F,https://cdn.sanity.io/files/p28bar15/green/355bae0c0f8d5c31eca81d05e3115377e98a4fed.pdf,https://cdn.sanity.io/files/p28bar15/green/a69b134671e7bc3b801417acd83c0ff2f26842c5.pdf,Paired and screened
 8464,NOV20,8464P2H,https://cdn.sanity.io/files/p28bar15/green/8a95099d0ed4575ab1353cab146890d192d94ded.pdf,https://cdn.sanity.io/files/p28bar15/green/6e2bb88d9fab95d5a43ded30c9caf4a7670a7882.pdf,Paired and screened
@@ -265,7 +265,7 @@ qualification,series,paper,question_paper,mark_scheme,status
 8463,NOV20,84632H,https://cdn.sanity.io/files/p28bar15/green/86bb907604da4822c0a8e0fa9c2cf8d945c27f2a.pdf,https://cdn.sanity.io/files/p28bar15/green/4b9cb033c63d87e019b27cf8d2bd7fe92b261f99.pdf,Paired and screened
 8463,NOV21,84631F,https://cdn.sanity.io/files/p28bar15/green/d153766a1181f43413bfd781ae38986d040f41b5.pdf,https://cdn.sanity.io/files/p28bar15/green/ac4b87ef93bf64012db51b25ecd23d7e26a03eef.pdf,Paired and screened
 8463,NOV21,84631H,https://cdn.sanity.io/files/p28bar15/green/864c92bd953e37f8f5d087b2c09024cc77615606.pdf,https://cdn.sanity.io/files/p28bar15/green/0f885e7469fe83e6eb59e7ded9fea529ebbbe8ae.pdf,Paired and screened
-8463,NOV21,84632F,https://cdn.sanity.io/files/p28bar15/green/56d200c856afc2d41d0a6672fd5abe06ca6468e7.pdf,https://cdn.sanity.io/files/p28bar15/green/ed0e87cc551e5ed7d456bee48e927c25fced5ec5.pdf,Paired and screened
+8463,NOV21,84632F,https://cdn.sanity.io/files/p28bar15/green/56d200c856afc2d41d0a6672fd5abe06ca6468e7.pdf,https://cdn.sanity.io/files/p28bar15/green/ed0e87cc551e5ed7d456bee48e927c25fced5ec5.pdf,Incorrect series: linked paper and scheme are June-labelled; intended November pair not verified
 8463,NOV21,84632H,https://cdn.sanity.io/files/p28bar15/green/bb30f0f34dbbbb95f9b0585d36a47c95079c136b.pdf,https://cdn.sanity.io/files/p28bar15/green/59092fff61a7a5ec44c469a7394c45e9c5a23d40.pdf,Paired and screened
 7402,SPECIMEN,74021,https://cdn.sanity.io/files/p28bar15/green/2bd03d882d7f20e002de603cb20bc8b0d89473c7.pdf,https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf,Paired and screened
 7402,SPECIMEN,74022,https://cdn.sanity.io/files/p28bar15/green/6daccbb80fc4d072f7b4bdb2aa07aaa704c70697.pdf,https://cdn.sanity.io/files/p28bar15/green/fcb39349e885695e74048dddfd76108825249750.pdf,Paired and screened
