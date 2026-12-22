@@ -532,6 +532,8 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/gcse/cards-physics.js"></script>
 <script src="/assets/flashcard-match.js"></script>
 <script src="/gcse/flashcard-rules.js"></script>
+<script src="/assets/flashcard-topics.js"></script>
+<script src="/assets/flashcard-reminder.js"></script>
 <script src="/assets/flashcard-runner.js"></script>
 <script src="/gcse/flashcards-app.js"></script>
 <script>
@@ -6481,9 +6483,10 @@ function toolSubjects(tool){
   return '<a href="#'+tool+'-'+sci.topics[0][0].charAt(0)+'">'+sci.name+'</a>';
  }).join("")+'</nav>';
 }
+function fcRemind(){return window.KeystoneFlashReminder&&typeof KGFC!=="undefined"&&KGFC.dueCount?KeystoneFlashReminder.markup({count:KGFC.dueCount(),href:"#flashreview",key:"narajos-gcse-flashcard-reminder-hidden-v1",esc:esc}):"";}
 function showHome(focus){
  L=null;
- var h=(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
+ var h=fcRemind()+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>Choose a subject</h1><exam-countdown data-course="gcse" hidden></exam-countdown>'+subjectShortcuts(null,"topics")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
@@ -7132,12 +7135,12 @@ function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
+ var h=fcRemind()+'<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p>'+(window.NarajosTopicFinder?window.NarajosTopicFinder.markup:"")+'<h1>'+gcseTopicName(t)+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+'</p>';
  var path="#topic-"+t;
  /* Lesson hub (docs/learning-and-ui-standards.md): a topic page has no Learn / Revise / Challenge tabs. Each lesson is
     one box that opens Learn, with Revise inside it. The earlier ?route=revise address shows the same page. */
  if(route==="revise")route="learn";
- if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'" aria-label="Revise the whole topic">'+hubIcon("revise")+'Revise</a>':'')+'</nav>';
+ if(route!=="challenge")h+='<nav class="hub-topic-actions" aria-label="Whole-topic revision"><a class="btn" href="#cards-'+t+'">'+hubIcon("cards")+'Flashcards</a>'+(pp?'<a class="btn" href="#mix-'+pp.id+'-'+t+'" aria-label="Revise the whole topic">'+hubIcon("revise")+'Revise</a>':'')+'</nav>'+(window.KGFC&&KGFC.topicButton?KGFC.topicButton(t):(typeof KGFC!=="undefined"&&KGFC.topicButton?KGFC.topicButton(t):""));
  else h+=gcseRouteNav(path,route,["learn","revise"]);
  if(route==="challenge"){
    h+=gcseDevelopment(T.title,"Challenge",path+"?route=revise");

@@ -735,7 +735,7 @@
 
   add(8, "epigen", ["a8-transfac"], [genomics, biology + "16-3-eukaryotic-epigenetic-gene-regulation"], [
     {id: "epigenetics", term: "Epigenetics", variants: ["epigenetic", "epigenetic change", "epigenetic changes"], support: "selective",
-      meaning: "Changes in how genes are used without changing the order of the DNA bases.", here: "Some of these changes can be passed on when cells divide."},
+      meaning: "Heritable changes in gene function without changes to the base sequence of DNA.", here: "Heritable changes can be passed on when cells divide; epigenetic mechanisms include DNA methylation and histone acetylation."},
     {id: "dna-methylation", term: "DNA methylation", variants: ["methylation", "methylated", "promoter methylation", "methyl group", "methyl groups"],
       meaning: "The addition of small chemical groups called methyl groups to DNA.", here: "Increased methylation in a promoter often decreases transcription of the gene."},
     {id: "histone-acetylation", term: "Histone acetylation", variants: ["acetylation", "acetylated", "acetyl group", "acetyl groups"],

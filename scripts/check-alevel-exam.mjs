@@ -5,10 +5,12 @@ import { checkALevelStatistics } from "./check-alevel-statistics.mjs";
 import { checkALevelInterpretData } from "./check-alevel-interpret-data.mjs";
 import { checkALevelScientificPrecision } from "./check-alevel-scientific-precision.mjs";
 import { checkQuestionInterpretation } from "./check-alevel-question-interpretation.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 export async function checkExistingRoutes(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await page.addInitScript(tickAllFlashcardTopics);
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {
