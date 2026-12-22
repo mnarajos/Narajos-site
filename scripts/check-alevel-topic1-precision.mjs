@@ -16,7 +16,7 @@ function questions(start, end) {
 // The exam-trap lesson is retired: its two rotating enzyme sorts now sit at the end of the enzymes lesson.
 const lipids = questions('lipids', 'proteins'), enzymes = questions('enzymes', 'enzfactors');
 const traps = enzymes.filter(q => q.alt === 'a1-traps1-2');
-assert.equal(lipids.length, 17); assert.equal(enzymes.length, 17); assert.equal(traps.length, 2);
+assert.equal(lipids.length, 18); assert.equal(enzymes.length, 18); assert.equal(traps.length, 2);
 const lipidSort = lipids[5], lipid = lipids[6], lipidPick = lipids[13];
 const specificity = enzymes[5], inducedFit = enzymes[9], mixed = traps.find(q => /and inhibitors/.test(q.q));
 assert.equal(lipidSort.q, 'Sort each feature: triglyceride or phospholipid?');

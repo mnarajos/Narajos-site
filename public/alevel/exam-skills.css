@@ -878,3 +878,26 @@ html:has(.al-revision, .al-completed-review[open]) {
 @media (max-width: 360px) {
   .al-model .al-step-check:has(.gen-two) { margin-inline: -.65rem; }
 }
+
+/* Step-by-step lessons: Previous on the left, Next on the right, and a contents list. */
+.al-teaching .al-step-controls { justify-content: space-between; align-items: center; }
+.al-step-controls > .al-step-previous,
+.al-step-controls > .al-step-next { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .6rem; text-decoration: none; }
+.al-step-controls > .al-step-next { margin-inline-start: auto; }
+.al-step-controls > .al-step-previous::before,
+.al-step-controls > .al-step-next::after { content: ""; flex: none; width: .5em; height: .5em; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.al-step-controls > .al-step-next::after { transform: rotate(225deg); }
+.al-contents { margin-block: .25rem 1rem; }
+.al-contents > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--acc, #276a62); }
+.al-contents > summary::before { content: ""; width: .45em; height: .45em; margin-inline: .15rem .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.al-contents[open] > summary::before { transform: rotate(45deg); }
+.al-contents ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line, #97aaa5); border-radius: .6rem; background: var(--card, #fff); max-width: 34rem; }
+.al-contents li { margin: 0; }
+.al-contents li + li { border-top: 1px solid var(--line, #97aaa5); }
+.al-contents li > button { display: flex; justify-content: space-between; align-items: center; gap: .75rem; width: 100%; min-height: 44px; padding: .4rem .8rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; }
+.al-contents li > button:hover { text-decoration: underline; }
+.al-contents li > button[aria-current] { font-weight: 700; box-shadow: inset 4px 0 0 var(--acc, #276a62); }
+.al-contents small { flex: none; font-size: .85rem; color: var(--muted, #52656c); }
+@media (min-width: 40rem) { .al-model { scroll-margin-block-start: 5.5rem; } }
+/* On the narrowest phones a long worked equation may wrap, so the page never scrolls sideways. */
+@media (max-width: 360px) { .al-step-check .frac-nb { white-space: normal; } }

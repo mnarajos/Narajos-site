@@ -154,7 +154,7 @@ function speedTimeline() {
   return picture("Average speed for 10 m in 5 s", diagram(
     "A line marks 10 metres over 5 seconds. Five equal intervals represent an average of 2 metres for each second.", `
     ${line(35,90,285,90,blue,3)}${[0,1,2,3,4,5].map(i=>line(35+i*50,80,35+i*50,100,ink,2)+text(35+i*50,122,String(i*2),ink,17)).join("")}
-    ${text(160,27,"10 m ÷ 5 s = 2 m/s",ink,17)}${text(60,51,"1 s",teal,17)}
+    ${text(160,27,"⟦10 m|5 s⟧ = 2 m/s",ink,17)}${text(60,51,"1 s",teal,17)}
     ${arrow(37,61,82,61,teal,2)}${text(160,153,"Distance (m)",blue,17)}`,320,170),
     "Divide total distance by total time. Equal 2 m sections illustrate an average of 2 m per second; the real speed need not have been constant.");
 }

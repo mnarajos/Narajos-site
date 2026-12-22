@@ -98,7 +98,7 @@ try {
       if (checked) await activate(page.locator('#act'));
       const fb = page.locator('#fb');
       const feedback = checked ? await fb.innerText() : '';
-      if (checked) assert.match(feedback,/20 Ω/);
+      if (checked) assert.match(feedback,/20\s*Ω/);
       await activate(learn);
       await frame.getByRole('heading',{name:lesson,exact:true}).waitFor();
       await activate(close);

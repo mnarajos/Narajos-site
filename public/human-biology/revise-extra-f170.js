@@ -514,9 +514,17 @@
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
     "An ECG measures electrical activity as the heart works, which is function. Shape and position are anatomy.", "Does the ECG measure a structure or an activity?");
-  Q("ap-xray", "2.1.1", "core", "An X-ray shows a broken femur. Which statement is correct?",
+  Q("ap-xray", "2.1.1", "core", "The X-ray shows a broken femur. Which statement is correct?",
     ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It measures the person's heart rate"], 0,
     "An X-ray image shows structure. Measuring a rate of repair or contraction would investigate function.", "Is an image of a bone about structure or function?");
+  // A real radiograph (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  db.questions.find(q => q.id === "rx-ap-xray").figure = {
+    src: "/assets/micrographs/radiopaedia-femoral-shaft-fracture-xray.webp", width: 524, height: 630,
+    alt: "A black and white X-ray of the upper left thigh and hip. The thigh bone runs from the hip joint at the top towards the knee at the bottom. Part way down, the bone is broken into several pieces, with the lower part shifted out of line and small fragments lying beside the break. A letter L marks the left side.",
+    credit: "Case courtesy of Kevan English", licenceName: "CC BY-NC-SA 3.0", adaptation: "Converted to WebP",
+    source: "https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1", licence: "https://radiopaedia.org/licence",
+    site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"
+  };
   Q("ap-posture", "2.1.1", "apply", "A person's blood pressure is measured lying down and then standing. The readings differ. What should be recorded with each reading?",
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
@@ -605,6 +613,21 @@
   Q("inv-dexa-why", "2.1.3", "core", "Why is a DEXA scan used when osteoporosis is suspected?",
     ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It counts blood cells"], 0,
     "Osteoporosis lowers bone mineral density, which a DEXA scan estimates.", "What property of bone changes in osteoporosis?");
+  Q("inv-xray-osteo", "2.1.3", "apply", "Image 1 is an X-ray of the lower legs of a person with severe osteoporosis. Image 2 is an X-ray of a normal lower leg. Which difference in Image 1 fits low bone mineral density?",
+    ["The bones look greyer and fainter, with thinner outer edges", "The bones look whiter and thicker, with solid outer edges", "The bones look exactly as white as the bones in Image 2", "The bones look the same, but the muscles look larger"], 0,
+    "Less mineral lets more X-rays pass through, so the bones look greyer. An X-ray gives only an impression; a DEXA scan estimates bone mineral density.", "Does bone with less mineral look whiter or greyer on an X-ray?");
+  // Real radiographs (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
+  const OSTEO_FB = {
+    "The bones look whiter and thicker, with solid outer edges": "That describes the normal bone in Image 2. Less mineral makes bone look greyer, not whiter.",
+    "The bones look exactly as white as the bones in Image 2": "The two images differ. Image 1 shows bone with less mineral, which absorbs fewer X-rays.",
+    "The bones look the same, but the muscles look larger": "Osteoporosis changes bone, not muscle size, and the bones in Image 1 do look different."
+  };
+  { const oq = db.questions.find(q => q.id === "rx-inv-xray-osteo"); oq.optionFeedback = oq.options.map((o, i) => i === oq.correct ? null : OSTEO_FB[o]); }
+  const RP = (src, width, height, alt, credit, source, adaptation) => ({src: "/assets/micrographs/" + src + ".webp", width, height, alt, credit, licenceName: "CC BY-NC-SA 3.0", adaptation: adaptation || "Converted to WebP", source, licence: "https://radiopaedia.org/licence", site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"});
+  db.questions.find(q => q.id === "rx-inv-xray-osteo").figure = [
+    RP("radiopaedia-severe-osteoporosis-lower-legs-xray", 570, 630, "Image 1. A black and white X-ray of both lower legs and ankles seen from the front. The bones look grey and faint, with thin outer edges and a coarse, patchy pattern inside.", "Image 1: Case courtesy of Mohammad T. Niknejad", "https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease"),
+    RP("radiopaedia-normal-tibia-fibula-xray", 219, 521, "Image 2. A black and white X-ray of the lower part of one leg seen from the front, from the middle of the shin at the top to the ankle at the bottom, with a letter L at the lower right. The two bones look bright white with clear, solid outer edges.", "Image 2: Case courtesy of Ian Bickle", "https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph", "Cropped to the lower leg; converted to WebP")
+  ];
   Q("inv-ecg-choose", "2.1.3", "apply", "A patient reports an irregular heartbeat. Which investigation best matches the property to be measured?",
     ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A urine test"], 0,
     "An irregular rhythm is an electrical property of the heart, so an ECG records it.", "Which property is affected?");
@@ -812,6 +835,27 @@
   Q("hm-fall", "3.3.2", "apply", "If no pregnancy occurs, progesterone falls. What follows?",
     ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "FSH stops permanently"], 0,
     "Without progesterone, the lining is not maintained, so it is shed.", "What did progesterone maintain?");
+  Q("cell-endosym", "1.1.1", "apply", "Why can a mitochondrion be seen as a prokaryote living inside a eukaryotic cell?",
+    ["It has its own DNA and ribosomes, similar to those of bacteria", "It has a nucleus and linear chromosomes like the host cell", "It is surrounded by a single membrane and makes no ATP", "It is much larger than the cell that contains it"], 0,
+    "This is the endosymbiotic idea. A mitochondrion has its own DNA and ribosomes, which are like those of bacteria, and it divides inside the cell.", "Which features of a mitochondrion look like a bacterium?");
+  Q("gen-monohybrid", "1.1.5", "apply", "Two parents are both carriers of a recessive allele (Ff). What is the probability that their child has the recessive condition?",
+    ["1 in 4", "1 in 2", "3 in 4", "None, because both parents are unaffected"], 0,
+    "A Punnett square for Ff × Ff gives FF, Ff, Ff and ff. Only ff, one box in four, has the recessive condition.", "Draw a Punnett square for Ff × Ff and count the ff boxes.");
+  Q("gen-dihybrid", "1.1.5", "apply", "A person has the genotype AaBb, and the two genes are on different chromosomes. How many types of gamete can they make?",
+    ["Four: AB, Ab, aB and ab", "Two: AB and ab", "Three: AB, Ab and ab", "Sixteen: every possible pairing"], 0,
+    "The alleles of each gene separate into gametes independently (random assortment), so each gamete gets A or a and B or b. That gives four combinations.", "Each gamete gets one allele of each gene. List the combinations.");
+  Q("asep-record", "4.1.4", "apply", "Which entry belongs in a health and safety record for aseptic technique?",
+    ["A risk, such as spilled culture, and the step that controls it", "The colour and shape of each colony on the plate", "The number of cells counted on each plate each day", "The final growth graph drawn from the results"], 0,
+    "A health and safety record lists risks and the steps that control them, such as disinfecting the bench or sealing used plates.", "A safety record is about hazards and how they are controlled, not results.");
+  Q("hm-preg-period", "3.3.2", "apply", "Why does a woman who is pregnant not have a period?",
+    ["Progesterone stays high and keeps the uterine lining in place", "Progesterone falls, so the uterine lining stays in place", "FSH rises, so the uterine lining is no longer needed", "Oestrogen stops being made, so no lining builds up"], 0,
+    "While progesterone, with oestrogen, stays high, the lining is kept in place, so it is not shed.", "What happens to the lining when progesterone falls?");
+  Q("hm-preg-feedback", "3.3.2", "apply", "In pregnancy, high oestrogen and progesterone stop FSH and LH being released. What does this prevent?",
+    ["A new egg developing and being released", "The embryo implanting in the uterine lining", "The placenta forming around the embryo", "The corpus luteum forming after ovulation"], 0,
+    "FSH helps follicles to develop and LH triggers ovulation. If both are held down, no new egg is released.", "Which hormones start follicle development and ovulation?");
+  Q("hm-birth", "3.3.2", "apply", "Which change in hormone levels near the end of pregnancy helps to start labour?",
+    ["Oestrogen rises compared with progesterone, so the uterus muscle contracts more easily", "Progesterone rises compared with oestrogen, so the uterus muscle stays relaxed", "FSH rises sharply, so the uterus muscle starts to contract", "Testosterone rises in the mother, so the uterus muscle contracts"], 0,
+    "Before birth the balance shifts towards oestrogen, which helps the uterus muscle to contract. Oxytocin, from the pituitary gland, then stimulates strong contractions.", "Which hormone keeps the uterus muscle relaxed in pregnancy, and what happens to the balance near birth?");
   Q("hm-pill", "3.3.2", "apply", "Combined contraceptive pills contain oestrogen and progesterone. How do they prevent pregnancy?",
     ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly in the vagina before they reach the egg", "They block the oviduct so sperm cannot reach the egg", "They increase LH to cause many ovulations"], 0,
     "High levels of these hormones inhibit FSH and LH, so follicles do not mature and no egg is released.", "Which hormones trigger ovulation?");

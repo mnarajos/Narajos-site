@@ -21,14 +21,14 @@
   const kit = window.KeystoneHumanFlowKit.begin(key);
   const apply = window.KeystoneHumanTeaching.written(
     "At a different objective, 40 eyepiece divisions span 10 stage intervals of 10 µm each. A cell spans 14 eyepiece divisions. Calculate its width and explain why the earlier calibration cannot be reused.",
-    ["The known span is 10 × 10 = 100 µm.", "Each eyepiece division represents 100 ÷ 40 = 2.5 µm, giving 14 × 2.5 = 35 µm.", "Changing the objective changes the specimen length represented by one eyepiece division."],
+    ["The known span is 10 × 10 = 100 µm.", "Each eyepiece division represents ⟦100|40⟧ = 2.5 µm, giving 14 × 2.5 = 35 µm.", "Changing the objective changes the specimen length represented by one eyepiece division."],
     "The 40 eyepiece divisions cover 100 µm, so each represents 2.5 µm with this objective. The cell is 35 µm wide. The earlier factor describes a different objective and would give the wrong width.",
     ["Find the known length first. What fraction of it does the cell occupy?"]
   );
   kit.finish([
     {type: "input", key: "scales", heading: "Which scale gives a known length?", paragraphs: lesson.explain},
     {type: "input", key: "worked", heading: "From aligned marks to a cell width", paragraphs: [
-      "At one objective, eyepiece marks 5 and 25 line up with stage marks 2 and 8. Each stage interval is 10 µm. The known span is (8 − 2) × 10 = 60 µm. That length covers 25 − 5 = 20 eyepiece divisions, so one eyepiece division represents 60 ÷ 20 = 3 µm.",
+      "At one objective, eyepiece marks 5 and 25 line up with stage marks 2 and 8. Each stage interval is 10 µm. The known span is (8 − 2) × 10 = 60 µm. That length covers 25 − 5 = 20 eyepiece divisions, so one eyepiece division represents ⟦60|20⟧ = 3 µm.",
       "Replace the stage micrometer with the specimen, keeping the same objective. A cell extending from eyepiece mark 10 to mark 17 covers seven intervals. Its width is 7 × 3 = 21 µm."
     ]},
     {type: "ask", id: "intervals", q: kit.choice("intervals", "Measure", "Using that same objective, a cell extends from eyepiece mark 4 to mark 12. What is its width?", 1, [
@@ -36,6 +36,15 @@
       ["24 µm", ""],
       ["27 µm", "Nine marks bound eight intervals. Measure the distance between the endpoints."]
     ], "The width is (12 − 4) × 3 = 24 µm.", ["Find the number of intervals across the cell."], "Revisit the cell measured between marks 10 and 17.")},
+    {type: "input", key: "reading-range", heading: "How certain is a width found from two readings?", paragraphs: [
+      "Suppose each edge of the cell at marks 10 and 17 can be read to within half a division. For this example, take the calibration of 3 µm per division as exact. The smallest possible span is 16.5 − 10.5 = 6 divisions. The largest is 17.5 − 9.5 = 8 divisions. The width estimate is therefore 21 µm, with a possible range from 18 to 24 µm.",
+      "Both edges contribute to the uncertainty in the difference. Repeating an edge reading can reveal scatter and averaging can reduce the effect of random variation. A wrong calibration factor introduces a different error: every converted width is scaled incorrectly, even when repeated readings agree."
+    ]},
+    {type: "ask", id: "two-edges", q: kit.choice("two-edges", "Interpret", "A different cell spans marks 4 to 12. Each edge reading is within half a division. Take the calibration of 2 µm per division as exact. Which range is consistent with the readings?", 2, [
+      ["15 to 17 µm.", "This allows only half a division for the whole span. Each of the two edges can shift by half a division."],
+      ["7 to 9 µm.", "These are the possible numbers of divisions. Convert both limits to micrometres."],
+      ["14 to 18 µm.", ""]
+    ], "At the shortest span the two edges move towards each other, giving 7 divisions. At the longest they move apart, giving 9. Multiplication by 2 µm per division gives 14 to 18 µm.", ["First find the smallest and largest possible separations."], "Return to the worked range from two edge readings.")},
     {type: "ask", id: "new-objective", heading: "Try it yourself", q: apply}
   ]);
 })();

@@ -27,9 +27,9 @@
       ],
       apply: T.written("A patient's blood sample was left on a bench for six hours before testing. The glucose result is lower than expected, and the potassium is higher. Explain two ways the handling could have caused these results.",
         ["Cells in the sample kept respiring and used glucose, so the measured glucose fell.",
-         "Red cells were damaged (haemolysis) over time and released potassium, raising its measured level.",
-         "The result does not reflect the patient's blood, so a correctly handled repeat sample is needed."],
-        "Delay changes the sample. Respiring cells lower glucose, and damaged red cells raise potassium, so the results describe the sample, not the patient. A new, correctly handled sample is needed.",
+         "If red cells were damaged, potassium released from them could raise the measured level. Delay alone does not show that haemolysis occurred.",
+         "The handling makes the results less dependable. A repeat under appropriate conditions helps distinguish a sample problem from a change in the patient."],
+        "Cells can continue to use glucose after collection, so a delay before separation can lower the measured value. If red cells were damaged, potassium released from them could contribute to the high result. These are possible explanations. The readings alone cannot establish the patient’s original levels or prove that the cells were damaged.",
         ["Think about what living cells in the tube do over six hours."])
     };
     const k = kit.begin("f173/a1");
@@ -60,11 +60,11 @@
         "A mislabelled sample could give one patient another patient's result, leading to the wrong treatment.",
         ["What could go wrong if two samples were confused?"], "Read the paragraph on samples."),
       mc("fluoride", "Apply", "Why is blood for a glucose test often collected into a tube containing fluoride?", 3,
-        "It stops blood cells using up the glucose.",
+        "It slows the loss of glucose from the sample.",
         [["It makes red cells release more glucose.", "Fluoride slows glucose use. It does not make cells release glucose."],
          ["It turns the glucose into glycogen.", "Glycogen is made in liver and muscle cells, not in a blood tube."],
-         ["It kills any bacteria in the sample.", "The aim is to stop the blood's own cells using glucose."]],
-        "Cells in the tube keep respiring and use glucose. Fluoride slows this, so the measured glucose stays close to the patient's level.",
+         ["It kills any bacteria in the sample.", "The purpose here is to reduce the loss of glucose through the blood cells’ own metabolism."]],
+        "Fluoride inhibits a step in glycolysis. Its effect is not immediate, so using a suitable tube still needs to be combined with timely handling.",
         ["What do living cells in the tube do with glucose?"], "Read the paragraph on samples.")
     ];
     const ranges = [
@@ -97,6 +97,15 @@
       ask("discipline", discipline),
       Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1), photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodTube || []) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
+      input("traceability", "Why does the result need a traceable identity?", [
+        "A laboratory matches the identifiers on the specimen to the request, then links the result to the same record. If the identifiers disagree, a plausible result still cannot tell the team whose sample it is. The discrepancy must be resolved under the laboratory’s identification procedure.",
+        "Access controls protect patient information. A record of who entered or changed a result helps staff investigate an error. Restricting access and checking specimen identity solve different problems."
+      ]),
+      ask("identity-mismatch", k.choice("identity-mismatch", "Interpret", "A tube carries one patient identifier that differs from the electronic request. The result is within the reference range. What does that tell the laboratory?", 1, [
+        ["A normal result confirms the tube belongs to the requested patient.", "Different people can have values within the same range."],
+        ["The value is plausible, but the identity discrepancy still needs resolving.", ""],
+        ["Restricting access to the electronic result will correct the identity discrepancy.", "Restricting access protects confidentiality. It does not identify the person who supplied the sample."]
+      ], "A reference interval describes a population. It cannot match a specimen to one individual. The team needs a verified link between the specimen, request and patient before attributing the result.", ["Could another patient have the same value?"], "Review how the specimen links to the request.")),
       Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
       ask("recap", recap, "Check the lesson"),
@@ -114,15 +123,24 @@
 
   add("f173/a2", mc => [
     Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
-      "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
+      "A fluorescent dye absorbs light of a suitable wavelength and emits light at a longer wavelength. A dye can bind a target such as DNA. A dye attached to an antibody can mark the molecule that antibody recognises. The position of the signal helps locate the target. A dark region may simply contain other material that the chosen label does not reveal.",
+      "In a thick sample, light from several depths can overlap. A confocal microscope focuses laser light into the specimen. A pinhole blocks much of the out-of-focus light before it reaches the detector. This gives an optical section: an image of a thin layer, without physically cutting the specimen. Images at successive depths can be combined to show the arrangement in three dimensions.",
+      "For example, two bright spots appear to overlap in a view of a tissue. One may lie above the other. Compare successive optical sections to test whether the signals come from different depths. This takes longer than recording a single image, and repeated illumination can fade the labels."
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and a fluorescence view showing a bright nucleus against a dark background.", "The bright nucleus shows where the DNA label gives a strong signal.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
-      "Only structures bound by the fluorescent label glow.",
+      "The chosen label reveals particular molecules.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],
        ["The laser destroys the unlabelled structures.", "The light excites the label. It does not remove other structures."],
        ["Fluorescence uses electrons instead of light.", "Fluorescence microscopy uses light, not electrons."]],
-      "The dye or antibody binds chosen molecules, so only those structures give out light.",
+      "Here the fluorescent dye provides contrast. Its signal shows where the labelled molecules are concentrated.",
       ["What makes a structure glow?"], "Read the paragraph on fluorescence.")),
+    ask("optical-depth", mc("optical-depth", "Interpret", "Two signals overlap in a single view. In a stack of optical sections, one is strongest near the surface and the other deeper in the tissue. Which conclusion is supported?", 1,
+      "Their apparent overlap may come from viewing different depths together.",
+      [["The two labels must bind to the same molecule wherever it occurs.", "Overlap in a single view does not identify a molecule or establish contact."],
+       ["The brighter signal must mark a physically larger structure.", "Brightness depends on factors such as label concentration. It does not directly measure size."],
+       ["The tissue must have been cut into slices between recordings.", "An optical section is obtained by selecting light from a depth. Physical slicing is unnecessary."]],
+      "The stack provides depth information missing from the single view. Signals at different depths can line up along the same viewing direction.",
+      ["What does moving the focus through the sample change?"], "Review the example of two spots in the same view.")),
     Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."

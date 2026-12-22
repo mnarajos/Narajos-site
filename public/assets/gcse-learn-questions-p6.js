@@ -10,7 +10,7 @@ export const gcseLearnQuestionsP6 = {
     ["Matter", "The material itself does not travel with the wave."],
     ["Mass", "The material itself does not travel with the wave."],
     ["Particles", "The particles only vibrate about a fixed position."]],
-   ["Which is a transverse wave?", "Light", "In a transverse wave, the vibrations are at right angles to the direction of travel.",
+   ["Which is a transverse wave?", "Light", "In a transverse wave, the oscillations are perpendicular to the direction of energy transfer.",
     ["Sound in air", "Sound is a longitudinal wave."],
     ["A push along a slinky spring", "That is a longitudinal wave."],
     ["Ultrasound in a body", "Ultrasound is a longitudinal wave."]],
@@ -43,7 +43,7 @@ export const gcseLearnQuestionsP6 = {
     ["The wave is one metre long", "That would be the wavelength."],
     ["The wave has one metre of height", "That would be the amplitude."]]
   ],
-  apply: ["A wave has a frequency of 50 Hz. What is its period?", "0.02 s", "Period = 1 ÷ frequency = 1 ÷ 50 = 0.02 s.",
+  apply: ["A wave has a frequency of 50 Hz. What is its period?", "0.02 s", "Period = 1 ÷ frequency = ⟦1|50⟧ = 0.02 s.",
    ["50 s", "You used the frequency as the period."],
    ["2 s", "You made a slip in dividing."],
    ["500 s", "You multiplied the frequency by ten."]]
@@ -55,32 +55,32 @@ export const gcseLearnQuestionsP6 = {
    ["Newtons", "Newtons measure force."]],
   parts: [
    ["What is the wave speed equation?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
-    ["v = f ÷ λ", "You multiply the frequency by the wavelength."],
+    ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
     ["v = f + λ", "You multiply the frequency by the wavelength."],
-    ["v = λ ÷ f", "You multiply the frequency by the wavelength."]],
+    ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
    ["A wave has f = 5 Hz and λ = 2 m. What is its speed?", "10 m/s", "v = 5 × 2 = 10 m/s.",
     ["2.5 m/s", "You divided the frequency by the wavelength."],
     ["7 m/s", "You added the numbers."],
     ["0.4 m/s", "You divided the wavelength by the frequency."]],
-   ["How do you find wavelength from speed and frequency?", "λ = v ÷ f", "Rearrange v = f λ.",
+   ["How do you find wavelength from speed and frequency?", "λ = ⟦v|f⟧", "Rearrange v = f λ.",
     ["λ = v × f", "That gives a speed."],
-    ["λ = f ÷ v", "This is upside down."],
+    ["λ = ⟦f|v⟧", "This is upside down."],
     ["λ = v − f", "You divide the speed by the frequency."]],
    ["What decides the speed of a wave in a medium?", "The medium", "The speed depends on the medium and not on the frequency.",
     ["The frequency", "The speed does not depend on the frequency."],
     ["The amplitude", "The speed does not depend on the amplitude."],
     ["The colour", "The speed depends on the medium."]]
   ],
-  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "λ = 330 ÷ 660 = 0.5 m.",
+  apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "λ = ⟦330|660⟧ = 0.5 m.",
    ["2 m", "You divided the frequency by the speed."],
    ["217 800 m", "You multiplied the numbers."],
    ["990 m", "You added the numbers."]]
  },
  "p6-waverp": {
   prior: ["What equation links wave speed, frequency and wavelength?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
-   ["v = f ÷ λ", "You multiply the frequency by the wavelength."],
+   ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
    ["v = f + λ", "You multiply the frequency by the wavelength."],
-   ["v = λ ÷ f", "You multiply the frequency by the wavelength."]],
+   ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
   parts: [
    ["In a ripple tank, what is the lamp used for?", "To show the waves on a screen", "The shadows of the waves show their positions.",
     ["To make the water warm", "The lamp is for the shadows."],
@@ -99,13 +99,13 @@ export const gcseLearnQuestionsP6 = {
     ["It changes the speed of the waves", "It does not change the speed."],
     ["It removes friction", "It does not affect friction."]]
   ],
-  apply: ["Five waves in a ripple tank cover 10 cm. What is the wavelength?", "2 cm", "The wavelength is 10 ÷ 5 = 2 cm.",
+  apply: ["Five waves in a ripple tank cover 10 cm. What is the wavelength?", "2 cm", "The wavelength is ⟦10|5⟧ = 2 cm.",
    ["50 cm", "You multiplied the numbers."],
    ["15 cm", "You added the numbers."],
    ["0.5 cm", "You divided the number of waves by the length."]]
  },
  "p6-em": {
-  prior: ["What is a transverse wave?", "One that vibrates across its direction", "In a transverse wave, the vibrations are at right angles to the direction of travel.",
+  prior: ["What is a transverse wave?", "One that vibrates across its direction", "In a transverse wave, the oscillations are perpendicular to the direction of energy transfer.",
    ["One that vibrates along its direction", "That is a longitudinal wave."],
    ["One that does not vibrate", "All waves vibrate."],
    ["One that carries matter", "Waves transfer energy, not matter."]],
@@ -323,7 +323,7 @@ export const gcseLearnQuestionsP6 = {
     ["A wire becomes shiny and smooth", "That is not the effect."],
     ["A wire stops conducting current", "That is not the effect."]],
    ["Which equation gives the force on a wire in a field?", "F = B × I × l", "Force is flux density multiplied by current multiplied by length.",
-    ["F = B ÷ I ÷ l", "You multiply the three quantities together."],
+    ["F = ⟦B|I × l⟧", "You multiply the three quantities together."],
     ["F = B + I + l", "You multiply the three quantities together."],
     ["F = m × a", "That is Newton's second law."]]
   ],

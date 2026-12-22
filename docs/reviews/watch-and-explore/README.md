@@ -19,6 +19,42 @@ Count source for every film and comparator below is the indexed YouTube watch-pa
 
 **yourgenome comparison.** Two other 2015–16 films from the same 3D DNA series supply the reference group. [DNA replication – 3D](https://www.youtube.com/watch?v=TNKWgcFPHqw) 258,000 / 15,370,919 ≈ 1.68%, [DNA Sequencing – 3D](https://www.youtube.com/watch?v=ONGdehkB8jU) 24,000 / 2,020,557 ≈ 1.19%. Midpoint median ≈ 1.43%.
 
+## Cracking demonstration, added 22 December 2026
+
+GCSE C7 Cracking and alkenes ([AQA Trilogy 8464, 5.7.1.4](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content)) has two optional clips from one film, [Cracking a hydrocarbon · Royal Society of Chemistry](https://www.youtube.com/watch?v=ZYyKUePdC2Y) (ID ZYyKUePdC2Y, 7:45, published 11 February 2011).
+
+| Placement | Window | What it adds |
+| --- | --- | --- |
+| After “How” | 3:13–4:14 | The pumice stone catalyst is kept hot, the paraffin is heated briefly to vaporise it, and gas is collected. |
+| After “Test” | 6:09–6:36 | Bromine water is shaken with the collected gas and goes colourless, which shows an alkene. |
+
+- **Review.** The site owner, a science teacher, looked at the film and approved it for a closed disclosure. The windows were chosen from the YouTube transcript, which the owner supplied as screenshots. The owner then checked both windows and approved them.
+- **Left out.** The set-up, the advice on avoiding suckback, passing a tube round to smell, lighting the gas and the potassium permanganate test are not needed for this lesson.
+- **Reception.** Views and likes were not available when the page was read, so none are recorded.
+- **Limits.** The film shows a teacher demonstration, and each box tells learners not to try it. The lesson text and questions do not depend on the clips.
+
+## Diffusion time-lapse, added 22 December 2026
+
+GCSE B1 Diffusion ([AQA Trilogy 8464, 4.1.3.1](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content)) has one optional video after “What diffusion is”: [CCC Online Biology Lab Resources - diffusion of dye in agar time lapse · Dr. E](https://www.youtube.com/watch?v=VZ1Y_ecT34M) (ID VZ1Y_ecT34M). It plays in full, because it lasts under 40 seconds.
+
+- **What it adds.** Labelled dyes spread through dishes of agar beside a running timer. Agar is a gel, so the spreading is not caused by water currents. A photo of potassium permanganate in water was rejected for this lesson because it mainly showed bulk flow.
+- **Review.** The site owner, a science teacher, looked at the video and said that it needs no start or stop times. The person adding it saw the title and the thumbnail, in which potassium permanganate has spread furthest at about one hour, but could not play it.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** Captions have not been checked. The lesson text and questions do not depend on the video.
+
+## Limiting reactants and glow sticks, added 22 December 2026
+
+Both videos play in full in a closed box, as the site owner, a science teacher, asked.
+
+| Course and placement | Video | What it adds |
+| --- | --- | --- |
+| GCSE C3 Limiting reactants (Higher tier), after “Excess and limiting” | [Limiting Reactant Demonstration · chemistryinaminute](https://www.youtube.com/watch?v=nQ-uy2l5zCw) (ID nQ-uy2l5zCw) | Three flasks with 1.50 g, 3.50 g and 5.50 g of baking soda react with vinegar, and balloons collect the gas. |
+| GCSE C6 Collision theory, after “Temperature” | [Glowsticks · North Carolina School of Science and Mathematics](https://www.youtube.com/watch?v=cpWRf9xNJM8) (ID cpWRf9xNJM8) | A glow stick in hot water is brighter than one in cold water, and later it is the dimmer one. |
+
+- **Review.** The person adding them saw the titles and four stills from each video, but could not play them. The descriptions above come from those stills. Length, sound and captions have not been checked.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** The balloon video uses the American formula style HC2H3O2 for ethanoic acid, so the prompt gives the GCSE names. The amount of vinegar was not visible in the stills, so the prompt does not state it.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.

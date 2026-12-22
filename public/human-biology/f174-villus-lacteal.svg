@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="386" viewBox="0 0 280 386" role="img" aria-labelledby="title desc">
-<title id="title">Glucose and amino acids enter capillaries; fat products enter the lacteal</title><desc id="desc">A single villus lined by epithelium contains a loop of blood capillary and a central lacteal, a lymph vessel. Short projections called microvilli cover the outer surface of the epithelium. Both vessels are continuous tubes that carry on beyond the base of the villus, which fades where it joins the gut wall. Glucose and amino acids enter the capillary. Wavy arrows show fatty acids and glycerol passing from the epithelium into the lacteal.</desc>
+<title id="title">Nutrient transport routes within a villus</title><desc id="desc">A single villus lined by epithelium contains a loop of blood capillary and a central lacteal, a lymph vessel. Short projections called microvilli cover the outer surface of the epithelium. Both vessels are continuous tubes that carry on beyond the base of the villus, which fades where it joins the gut wall. Glucose and amino acids enter the capillary. Wavy arrows show lipid-rich particles carrying most absorbed fat passing from the epithelium into the lacteal.</desc>
 <defs>
 <linearGradient id="vfill" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="318"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#fff4e6" stop-opacity="0"/></linearGradient>
 <linearGradient id="vwall" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="318"><stop offset="0" stop-color="#a5672a"/><stop offset="1" stop-color="#a5672a" stop-opacity="0"/></linearGradient>
@@ -22,5 +22,5 @@
 <text x="244" y="210" font-size="14">lacteal</text><path d="M214 206H140" stroke="#111" stroke-width="1.3"/>
 <text x="42" y="96" font-size="14">epithelium</text><path d="M54 104L88 142" stroke="#111" stroke-width="1.3"/>
 <text x="38" y="240" font-size="14">microvilli</text><path d="M70 234L81 221" stroke="#111" stroke-width="1.3"/>
-<text x="140" y="352" font-size="14">Glucose, amino acids → capillary</text><text x="140" y="372" font-size="14">Fatty acids, glycerol → lacteal (lymph)</text>
+<text x="140" y="352" font-size="14">Glucose, amino acids → capillary</text><text x="140" y="372" font-size="14">Lipid-rich particles → lacteal (lymph)</text>
 </g></svg>

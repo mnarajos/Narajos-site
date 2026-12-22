@@ -33,6 +33,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | S4 | A Challenge uses only that lesson, earlier lessons and the course's stated prior knowledge. | Owner | [Learning and UI: learning purposes](learning-and-ui-standards.md#learning-purposes-and-progression) |
 | S5 | Simulated or invented data is labelled as simulated. | Look | [Teaching content: sufficient provision](teaching-content-standards.md#sufficient-provision-decide-by-objective-not-resource-count) |
 | S6 | Online practical work is not described as hands-on competence, and one correct answer is not described as mastery. | Look | [Learning and UI: progress](learning-and-ui-standards.md#progress-simulations-and-accessibility) |
+| S7 | New invented data has realistic variation (uneven repeats, points off a perfect line), while the intended trend and answers stay clear and correct. | Owner | [Teaching content: invented data](teaching-content-standards.md#invented-data) |
 
 ## Lesson design (LRN-01)
 
@@ -88,6 +89,11 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | U14 | Key Stage 3 sentences in instructions are usually under 20 words, and the instruction uses the exact words on the control. | Look (the Key Stage 3 script checks labels and layout, not sentence length) | [Instructional language §2 and §3](instructional-language-standard.md#2-expectations-by-course) |
 | U15 | The key idea is one line beginning "Key idea:", and bold underlined key points are used only a few times a lesson. | Look | [Learning and UI: key idea and key points](learning-and-ui-standards.md#key-idea-and-key-points-decided-16-december-2026) |
 | U16 | A number and its unit never split across two lines. The shared script does this on every page, so write an ordinary space and add any new unit to its lists (compound, exponent and spelled-out units are covered). | Script: `check-site.mjs` (script on every page); `check-units-together.mjs` (values joined incl. compound and spelled-out units, content added later, narrow widths, two real questions) | [Visual conventions: numbers and units](visual-conventions.md#numbers-and-units) |
+| U17 | A division between two things or expressions (density = mass ÷ volume, 1200 ÷ 80, m/V, 1/time) is a stacked fraction in hints, feedback and lesson text as well as in marking points; a bare instruction ("divide by 1000", "then ÷ 8") and a unit (m/s, g/dm³) stay text. A slash is never used for division. | Script: `check-fractions.mjs` (conversion rules, and layout at 320, 390 and 1024 px); Look | [Learning and UI: division in hints](learning-and-ui-standards.md#division-in-hints-feedback-and-prose-and-gap-fill-hints-decided-20-december-2026) |
+| U18 | In a gap-fill hint each blanked word stays whole and neighbouring blanks are separated by space, so two blanked words never read as one word and a word never splits across a line. | Script (every GCSE key-idea hint, and the longest at 320 px): `check-gcse-hint-spacing.mjs`; Look in other courses | Same section |
+| U19 | A rule that rewrites learner-facing text (spacing, fractions, symbols) is tested on the real content, not a made-up sample, and at 320 px with text enlarged. Generated pages change in their generator. | Look | Same section |
+| U20 | An equation (with "=" and a fraction, or a word, symbol or nuclear reaction with → or ⇌) is read in one piece: it is never split across two lines and, unless it is only a few characters long, sits on its own line instead of inside a paragraph. | Script: `check-fractions.mjs` (same row at 320, 390 and 1024 px) and `check-reaction-equations.mjs`; Look | [Learning and UI: division in hints](learning-and-ui-standards.md#division-in-hints-feedback-and-prose-and-gap-fill-hints-decided-20-december-2026) |
+| U21 | A calculation that gives a percentage says "× 100%", not "× 100" (soft preference). | Script: `check-percent-times-100.mjs` | Same section |
 
 ## Navigation and saved work (NAV-01)
 
@@ -107,7 +113,7 @@ How to use it: pick the rule codes that apply to the change (the [editing checkl
 | # | Rule | Checked by | Source |
 | --- | --- | --- | --- |
 | V1 | Each figure has one job, and its title or caption states that point. | Owner | [Diagram standard §1](diagram-standard.md#1-one-diagram-one-job) |
-| V2 | The drawing, the process being shown (arrows for motion, forces, transfers) and the labels with their label lines can each be told apart; how is decided case by case, with black labels and thin straight label lines as the default. | Owner; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
+| V2 | The drawing, the process being shown (arrows for motion, forces, transfers) and the labels with their label lines can each be told apart; how is decided case by case, with black labels and thin straight label lines as the default; a neurone's name may take that neurone's colour with no label line. | Owner; Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V3 | No text sits on a line, edge, shading or another label, and labels are readable on a phone (at least 14 px as shown). | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V4 | Axes carry the quantity and unit, and arrows say what they mean. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |
 | V5 | The figure uses the words the lesson uses and introduces no new term. | Look | [Diagram standard §3](diagram-standard.md#3-labels-and-label-lines) |

@@ -9,8 +9,8 @@ const cases = [
   ['sexlink', 'carrier', '0.5', /half receive Xʰ/i],
   ['pedigree', 'Which family evidence', /Two unaffected parents have an affected daughter/, /Both parents are unshaded/i],
   ['varsel', 'resistant insects', /resistance allele may increase/i, /pass the allele/i],
-  ['fieldwork', '0.5 m² quadrat', '6', /3 ÷ 0.5 = 6/],
-  ['mrrc', 'second sample', '0.2', /12 ÷ 60 = 0.2/],
+  ['fieldwork', '0.5 m² quadrat', '6', /3\s+0\.5\s*= 6/],
+  ['mrrc', 'second sample', '0.2', /12\s+60\s*= 0\.2/],
   ['codom', 'gametes', /Iᴬ or Iᴼ/, /either Iᴬ or Iᴼ/],
   ['linkage', 'recombinant allele', /Ab and aB/, /different homologues/],
   ['speciation', 'river separates', /Gene flow between/, /reducing gene flow/],
@@ -57,7 +57,7 @@ try {
         }
         await host.getByRole('button',{name:'Next step'}).click();
       }
-      await host.getByRole('button',{name:'Try with support'}).click();
+      await host.getByRole('button',{name:'Go to the questions'}).click();
       assert.match(await host.innerText(), new RegExp(question, 'i'));
       if (route === 'sexlink') {
         await host.getByRole('textbox').fill('0.5');
