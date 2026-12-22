@@ -122,13 +122,19 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .rc-col{display:inline-flex;flex-direction:column;gap:2px}
 .rc-col .pc-b{width:15px;height:24px;font-size:12.5px}
 .rc-col .pc-b.dots{background:transparent;color:var(--dim)}
-.rc-gene{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;padding:0 6px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);font-size:10.5px;line-height:1.25;color:var(--txt);min-width:64px;text-align:center}
-.rc-gene em{font-style:normal;color:var(--accent)}
+.rc-pieces.close{flex-wrap:nowrap;gap:1.1rem}
+.rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:.5rem 0 .2rem}
+.rc-h:first-child{margin-top:0}
+.rc-map{display:flex;align-items:stretch;gap:2px;margin:.1rem 0;max-width:100%}
+.rc-map .rc-seg{flex:0 1 auto;min-width:0}
+.rc-seg{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:2px 7px;font-size:11.5px;font-weight:700;line-height:1.15;color:#10202b;background:var(--txt)}
+.rc-seg.reg{background:var(--accent)}
+.rc-seg.pl{background:var(--dim)}
 .rc-dish{display:grid;grid-template-columns:repeat(6,28px);gap:7px;margin:.3rem 0}
 .rc-cell{width:28px;height:20px;border-radius:10px;border:2px solid var(--dim);display:inline-flex;align-items:center;justify-content:center}
 .rc-cell.has::after{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--accent)}
 .rc-cell.dead{border-style:dotted;border-color:var(--line)}
-@media(max-width:430px){.rc-col .pc-b{width:13px;font-size:11.5px}}
+@media(max-width:430px){.rc-col .pc-b{width:13px;font-size:11.5px}.rc-seg{font-size:10.5px;padding:2px 4px}}
 @media(max-width:430px){.pc-b{width:17px}.pc-bonds span{width:17px}.pc-name{flex-basis:62px;font-size:10.5px}.pc-line{gap:4px}}
 </style>
 </head>
@@ -682,21 +688,27 @@ const REC=(function(){
   /* ---- drawing ---- */
   const c=(b,cls)=>b==="…"?'<span class="pc-b dots">…</span>':b?`<span class="pc-b ${b}${cls?" "+cls:""}">${b}</span>`:'<span class="pc-b none"></span>';
   const cols=pairs=>pairs.map(([t,b])=>`<span class="rc-col">${c(t)}${c(b)}</span>`).join("");
-  const gene=()=>`<span class="rc-gene">${R.promoter?"<em>promoter</em>":""}<span>insulin gene${R.method==="re"?"<br>with introns":""}</span>${R.terminator?"<em>terminator</em>":""}</span>`;
-  const FL=[["A",""],["A",""],["T",""],["T",""],["C","G"]], FR=[["G","C"],["","T"],["","T"],["","A"],["","A"]];
-  const ENDS={A:{l:[["…","…"],["G","C"],["","T"],["","T"],["","A"],["","A"]],r:[["A",""],["A",""],["T",""],["T",""],["C","G"],["…","…"]]},
-              B:{l:[["…","…"],["G","C"],["","C"],["","T"],["","A"],["","G"]],r:[["G",""],["A",""],["T",""],["C",""],["C","G"],["…","…"]]}};
-  const SITE=[["G","C"],["A","T"],["A","T"],["T","A"],["T","A"],["C","G"]];
+  /* Two pictures, to keep each one simple. The map shows the whole fragment in order, left to right, with no bases.
+     The close-up shows the bases at one join only; the other end of the fragment joins in the same way. */
+  const FRAG=[["A",""],["A",""],["T",""],["T",""],["C","G"],["…","…"]];
+  const PLAS={A:[["…","…"],["G","C"],["","T"],["","T"],["","A"],["","A"]],B:[["…","…"],["G","C"],["","C"],["","T"],["","A"],["","G"]]};
+  const JOIN=[["…","…"],["G","C"],["A","T"],["A","T"],["T","A"],["T","A"],["C","G"],["…","…"]];
   const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b><span class="rc-strip">${inner}</span></span>`;
+  const seg=(t,cls)=>`<span class="rc-seg${cls?" "+cls:""}">${t}</span>`;
+  function mapHTML(){
+    const parts=[R.promoter?"promoter":null,R.method==="re"?"insulin gene, with introns":"insulin gene",R.terminator?"terminator":null].filter(Boolean);
+    const mid=parts.map(t=>seg(t.replace(", ",",<br>"),t.startsWith("insulin")?"":"reg")).join("");
+    const ends=R.joined?[seg("plasmid","pl"),seg("plasmid","pl")]:["",""];
+    return `<p class="rc-h">${R.joined?"The recombinant plasmid, in order":"The DNA fragment, in order"}</p><div class="rc-map" role="img" aria-label="${(R.joined?"plasmid, ":"")+parts.join(", ")+(R.joined?", plasmid":"")}">${ends[0]}${mid}${ends[1]}</div>`;
+  }
   function viewHTML(){
-    if(R.joined) return '<div class="rc-pieces">'+piece("Recombinant plasmid (part of it)",cols([["…","…"],...SITE])+gene()+cols([...SITE,["…","…"]]))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
-    let h='<div class="rc-pieces">';
-    if(R.cut) h+=piece("Cut plasmid, one end",cols(ENDS[R.cut].l));
-    if(R.method) h+=piece("DNA fragment",cols(FL)+gene()+cols(FR));
-    if(R.cut) h+=piece("Cut plasmid, other end",cols(ENDS[R.cut].r));
-    h+="</div>";
-    if(!R.method) h+='<p class="ge-key">Make a DNA fragment first.</p>';
-    else h+=`<p class="ge-key">The fragment has sticky ends: short single strands with the bases AATT. ${R.cut?"The cut plasmid has sticky ends too. Compare them with the fragment's.":"The plasmid is a small circle of DNA from a bacterium. It carries a marker gene: a gene for resistance to an antibiotic. It has a recognition site for each restriction endonuclease."}</p>`;
+    if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
+    let h=mapHTML();
+    if(R.joined) return h+'<p class="rc-h">Close-up of one join</p><div class="rc-pieces close">'+piece("Plasmid and fragment, joined",cols(JOIN))+'</div><p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
+    h+=`<p class="rc-h">Close-up of ${R.cut?"one join":"one end of the fragment"}</p><div class="rc-pieces close">`+(R.cut?piece("Cut plasmid",cols(PLAS[R.cut])):"")+piece("Fragment",cols(FRAG))+"</div>";
+    h+=`<p class="ge-key">${!R.cut?"Each end of the fragment is a sticky end: a short single strand, here with the bases AATT.</p><p class=\"ge-key\">The plasmid is a small circle of DNA from a bacterium. It carries a marker gene, a gene for resistance to an antibiotic, and it has a recognition site for each restriction endonuclease."
+      :R.cut==="A"?"The plasmid's sticky end (TTAA) is complementary to the fragment's (AATT). The other end of the fragment is the same."
+      :"The plasmid's sticky end (CTAG) is not complementary to the fragment's (AATT). The other end of the fragment is the same."}</p>`;
     return h;
   }
   function describe(){

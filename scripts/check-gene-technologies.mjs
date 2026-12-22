@@ -363,16 +363,22 @@ try {
   await rclick(page, '[data-reg="terminator"]'); await rres(page, /Transcription stops at the terminator/);
   // Step 3: the wrong restriction endonuclease gives sticky ends that are not complementary
   await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC.*not complementary/);
-  assert.match((await strip(page)).join(' | '), /one end: …\/… G\/C -\/C -\/T -\/A -\/G \| DNA fragment: A\/- A\/- T\/- T\/- C\/G G\/C -\/T -\/T -\/A -\/A \| Cut plasmid, other end: G\/- A\/- T\/- C\/- C\/G …\/…/);
+  assert.deepEqual(await strip(page), ['Cut plasmid: …/… G/C -/C -/T -/A -/G', 'Fragment: A/- A/- T/- T/- C/G …/…']);
   await rclick(page, '#rc-ligase'); await rres(page, /does not join the plasmid.*not complementary/);
   assert.equal(await page.locator('#rc-mix').isDisabled(), true);
   // the same restriction endonuclease: every overhanging base of the plasmid pairs with the fragment's
   await rclick(page, '[data-cut="A"]'); await rres(page, /GAATTC.*\(TTAA\) are complementary to those of the fragment \(AATT\)/);
-  const cutA = await strip(page);
-  assert.match(cutA[0], /G\/C -\/T -\/T -\/A -\/A$/); assert.match(cutA[2], /: A\/- A\/- T\/- T\/- C\/G/);
+  assert.deepEqual(await strip(page), ['Cut plasmid: …/… G/C -/T -/T -/A -/A', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  // the two pieces sit side by side on one line, and the map reads left to right: promoter, gene, terminator
+  const [pl, fr] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.getBoundingClientRect()));
+  assert.ok(fr.left > pl.right && Math.abs(fr.top - pl.top) < 2, 'plasmid end and fragment end are on one line');
+  assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'promoter, insulin gene, terminator');
+  const segs = await page.locator('#rc-view .rc-map .rc-seg').evaluateAll(xs => xs.map(x => [x.textContent, Math.round(x.getBoundingClientRect().left), Math.round(x.getBoundingClientRect().top)]));
+  assert.deepEqual(segs.map(x => x[0]), ['promoter', 'insulin gene', 'terminator']);
+  assert.ok(segs.every((x, k) => k === 0 || (x[1] > segs[k - 1][1] && x[2] === segs[0][2])), 'the map is one row, in order');
   await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA.*hydrogen bonds between the bases.*Ligase then joins.*phosphodiester bonds/);
-  assert.match((await strip(page))[0], /Recombinant plasmid.*G\/C A\/T A\/T T\/A T\/A C\/G G\/C A\/T A\/T T\/A T\/A C\/G/);
-  assert.match(await page.locator('#rc-view .rc-gene').innerText(), /promoter\s+insulin gene\s+terminator/);
+  assert.deepEqual(await strip(page), ['Plasmid and fragment, joined: …/… G/C A/T A/T T/A T/A C/G …/…']);
+  assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'plasmid, promoter, insulin gene, terminator, plasmid');
   assert.equal(await page.locator('#rc-methods button:disabled').count(), 3, 'the fragment cannot be changed once joined');
   // Step 4
   await rclick(page, '#rc-mix'); await rres(page, /A few cells take up a plasmid: these are transformed/);
@@ -383,7 +389,7 @@ try {
   const through = async (method, regs) => { await startAgain(page); await rclick(page, `[data-method="${method}"]`); for (const r of regs) await rclick(page, `[data-reg="${r}"]`);
     await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); };
   await through('re', ['promoter', 'terminator']); await rres(page, /it is not insulin.*contains introns.*cannot remove introns/);
-  assert.match(await page.locator('#rc-view .rc-gene').innerText(), /with introns/);
+  assert.match(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), /insulin gene, with introns/);
   await through('gm', ['terminator']); await rres(page, /do not make insulin.*no promoter, so RNA polymerase cannot bind/);
   await through('rt', ['promoter']); await rres(page, /no terminator, so transcription does not stop/);
   await page.close();

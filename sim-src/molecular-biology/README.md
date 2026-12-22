@@ -58,7 +58,8 @@ Its third model, on the tab "Recombinant DNA" (`?tab=rec`, AQA 3.8.4.1), takes t
 then into bacteria in four steps: make the fragment (reverse transcriptase, restriction endonuclease, or gene machine);
 add a promoter and a terminator; cut the plasmid and add ligase; mix with bacteria and grow with an antibiotic. The
 recognition sequences GAATTC and GGATCC are real, but the enzymes are called "Restriction endonuclease 1" and "2"
-because their names are beyond the specification. Simplifications: the fragment is shown with sticky ends whichever way
+because their names are beyond the specification. Step 3 uses two pictures to keep each simple: a left-to-right map of the fragment with no bases, and a close-up of
+one join with bases. Simplifications: the fragment is shown with sticky ends whichever way
 it was made; twelve bacteria, three transformed. Wording basis: the specification, and AQA's mark scheme for Paper 2,
 June 2024, question 07.4 (restriction endonucleases cut the plasmid or produce sticky ends; ligase joins the gene and
 the plasmid, or joins sticky ends, or forms phosphodiester bonds; references to hydrogen bonds ignored).
