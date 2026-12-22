@@ -39,6 +39,7 @@ load("human-biology/progressions.js");
 load("human-biology/challenge-variety.js");
 load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
+load("human-biology/exam-unit-depth.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/scaffolds-f170-f171.js");
