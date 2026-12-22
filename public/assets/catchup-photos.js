@@ -227,7 +227,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
@@ -242,8 +242,8 @@ export function photo(id, title, note, tile = false) {
     figure.append(image, caption);
     return figure;
   }
-  if (licence === "meade") {
-    const credit = node("small", "Mr R Meade, with permission");
+  if (licence === "meade" || licence === "gray") {
+    const credit = node("small", licence === "gray" ? "Miss Gray, with permission" : "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;

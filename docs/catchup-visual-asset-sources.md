@@ -210,3 +210,7 @@ New original figures: `blood-vessels-compared.svg`, `liver-sinusoid-canaliculus.
 ### Human Biology exam-unit lessons: figures added 22 December 2026
 
 New original figures: `blood-circuit-and-lymph-return.svg` (diagram bank) and `lh-pattern-female-and-male.webp` (a sketch graph, not measured data). Existing site diagrams reused: reflex pathway, conjugate vaccine, myelin change and inflamed joint.
+
+## Photographs by Miss Gray (22 December 2026)
+
+Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
