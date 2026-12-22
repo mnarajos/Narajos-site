@@ -228,3 +228,17 @@ Five photographs from Wikimedia Commons, in `public/assets/micrographs/`. Licenc
 | `hb-elisa-plate-blue-wells.webp` | [ELISA TMB.jpg](https://commons.wikimedia.org/wiki/File:ELISA_TMB.jpg) | Ajpolino | CC0 1.0 | Resized, WebP | F173 immunoassays |
 
 New original figures in `public/assets/diagram-bank/`: `nervous-system-divisions.svg`, `gc-ms-separate-then-identify.svg`, `body-cell-and-blood-water-potential.svg`. Diagrams were chosen only where the content is a structure, a sequence or a comparison; four F171 lessons were left without a picture because a photograph would only decorate them. Not retrieved (Commons rate limit): a streak plate and a set of cloudy and clear broth tubes.
+
+### Human Biology lesson pictures added 22 December 2026 (third set)
+
+Four more photographs from Wikimedia Commons, in `public/assets/micrographs/`, fetched one at a time with long pauses because Commons rate-limits. Licences and creators were read from each Commons file page on 22 December 2026.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-streak-plate.webp` | [EMB streak plate with E. coli.jpg](https://commons.wikimedia.org/wiki/File:EMB_streak_plate_with_E._coli.jpg) | Budhavee S.N.A | CC BY-SA 4.0, credit shown | Resized, WebP | F173 microbiology |
+| `hb-antibiotic-disc-plate.webp` | [Antibiotic sensitivity test.jpg](https://commons.wikimedia.org/wiki/File:Antibiotic_sensitivity_test.jpg) | Dr Graham Beards | CC BY-SA 4.0, credit shown | Resized, WebP | F173 microbiology |
+| `hb-insulin-pump-worn.webp` | [Insulin pump with infusion set.jpg](https://commons.wikimedia.org/wiki/File:Insulin_pump_with_infusion_set.jpg) | Mbbradford, English Wikipedia | Public domain | WebP | F174 treatment and support |
+| `hb-hysterosalpingogram-normal.webp` | [Hysterosalpingography Normal.png](https://commons.wikimedia.org/wiki/File:Hysterosalpingography_Normal.png) | Jmarchn | CC BY-SA 3.0, credit shown | Resized, WebP | F175 preconception care and tests |
+
+The author's own photograph `own-024.webp` (a human chromosome preparation) is used, cropped as `own-024-chromosome-spreads.webp`, in the F172 step on reading a chromosome picture. Still not retrieved: cloudy and clear broth tubes (`Minimum Inhibitory Concentration.jpg`, Jenay DeCaussin, CC BY-SA 4.0), which Commons refused four times with a ten-minute retry notice.
+
