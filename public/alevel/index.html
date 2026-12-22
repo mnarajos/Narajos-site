@@ -7233,7 +7233,7 @@ function startQuick(sc){var ks,pp=null;
  if(!ks||!ks.length)ks=["a1","a2","a3","a4","a5","a6","a7","a8"];
  ks=ks.filter(function(k){return CARDS[k];});FCP=pp;startTimed(ks,1);}
 
-var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;}});
+var KSReview=window.KeystoneAlevelReview.create({CARDS:CARDS,render:render,esc:esc,fmt:fmt,guardOn:guardOn,fmatch:fmatch,fnote:function(){return FNOTE;},freject:freject,fhintAuto:fhintAuto,reportsUrl:function(){return ANSWER_REPORTS_URL;},learn:function(base){var con=fcLearnConcept(base.deck,[base.front,base.back]);if(con)return {href:"#catchup-a1-"+con.id};return /^a[1-8]$/.test(base.deck)&&DATA[base.deck]?{href:"#topic-"+base.deck}:null;}});
 
 /* ---------- Views ---------- */
 function findNext(){
