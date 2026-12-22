@@ -1,6 +1,6 @@
 # Independent Practice model
 
-Status: live on four A-level pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR), December 2026. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
+Status: live on six A-level pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem), December 2026. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
 ## What Independent Practice is
 
@@ -25,7 +25,7 @@ The first pilot build showed one full-sentence point at a time with I got that a
 - A small line under a point (`small` in `marking.js`) says what else to accept, what to reject, or what to ignore. Keep it to one line. Use Reject for the wording or value AQA's examiners report as the common error.
 - When a question asks for significant figures or decimal places, that precision is part of the credit.
 - Feedback that does not change the mark goes in a `note` after the part.
-- An evaluation that needs both sides uses `any: 'any three, from both sides'` with `needs`, so a one-sided answer cannot get full marks.
+- An evaluation that needs both sides uses `any: 'any three, from both sides'` with `needs`, so a one-sided answer cannot get full marks. `needs.point` is one point that must be ticked, or a list of groups with one tick needed from each, for example `[[0, 1], [2, 3]]` when two points support and two do not.
 
 ## Problem sets
 

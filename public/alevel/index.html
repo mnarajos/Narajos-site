@@ -7308,6 +7308,8 @@ function hubIndependentPractice(t,c){
  if(t==='a2'&&c.id==='active')return [base+'co-transport/','co-transport'];
  if(t==='a3'&&(c.id==='lungdata'||c.id==='ventilation'))return [base+'lung-function/','ventilation and lung disease'];
  if(t==='a8'&&(c.id==='fragments'||c.id==='invivo'))return [base+'recombinant-dna/','recombinant DNA and PCR'];
+ if(t==='a8'&&(c.id==='transfac'||c.id==='epigen'||c.id==='rnai'))return [base+'gene-control/','control of gene expression'];
+ if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))return [base+'plant-transport-evidence/','xylem and phloem'];
  var crossName={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
  if(t==='a7'&&cross[c.id])return ['/alevel/inheritance-carrier/#'+cross[c.id],'genetic crosses — '+crossName[c.id]];
  var list=[[isGeneExpressionConcept,base+'gene-expression-evidence/','DNA and protein evidence'],[isEnergyConcept,'#energy-practice','energy transfers'],[isNutrientConcept,base+'nutrient-cycles/','nutrient cycles'],
