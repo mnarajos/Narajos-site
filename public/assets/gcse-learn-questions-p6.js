@@ -10,7 +10,7 @@ export const gcseLearnQuestionsP6 = {
     ["Matter", "The material itself does not travel with the wave."],
     ["Mass", "The material itself does not travel with the wave."],
     ["Particles", "The particles only vibrate about a fixed position."]],
-   ["Which is a transverse wave?", "Light", "In a transverse wave, the vibrations are at right angles to the direction of travel.",
+   ["Which is a transverse wave?", "Light", "In a transverse wave, the oscillations are perpendicular to the direction of energy transfer.",
     ["Sound in air", "Sound is a longitudinal wave."],
     ["A push along a slinky spring", "That is a longitudinal wave."],
     ["Ultrasound in a body", "Ultrasound is a longitudinal wave."]],
@@ -105,7 +105,7 @@ export const gcseLearnQuestionsP6 = {
    ["0.5 cm", "You divided the number of waves by the length."]]
  },
  "p6-em": {
-  prior: ["What is a transverse wave?", "One that vibrates across its direction", "In a transverse wave, the vibrations are at right angles to the direction of travel.",
+  prior: ["What is a transverse wave?", "One that vibrates across its direction", "In a transverse wave, the oscillations are perpendicular to the direction of energy transfer.",
    ["One that vibrates along its direction", "That is a longitudinal wave."],
    ["One that does not vibrate", "All waves vibrate."],
    ["One that carries matter", "Waves transfer energy, not matter."]],

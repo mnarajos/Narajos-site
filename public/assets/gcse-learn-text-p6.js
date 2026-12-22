@@ -1,16 +1,16 @@
 // Learn text for unfinished GCSE Physics lessons, P6 Waves and P7 Magnetism and electromagnetism. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
 export const gcseLearnTextP6 = {
  "p6-types": {
-  idea: "Waves transfer energy and information without transferring matter. Transverse waves vibrate at right angles to the direction of travel, and longitudinal waves vibrate along it.",
+  idea: "Waves transfer energy and information without transferring matter. In transverse waves the oscillations are perpendicular to the direction of energy transfer, and in longitudinal waves they are parallel to it.",
   parts: [
    ["Waves transfer energy", "Waves transfer energy from one place to another. The particles of the material vibrate but do not travel with the wave. For example, a ripple on a pond moves outwards, but a floating cork only moves up and down."],
-   ["Transverse waves", "In a transverse wave, the vibrations are at right angles to the direction the wave travels. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope. The photo below shows a transverse wave on a string."],
-   ["Longitudinal waves", "In a longitudinal wave, the vibrations are parallel to the direction the wave travels. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
+   ["Transverse waves", "In a transverse wave, the oscillations (vibrations) are perpendicular, which means at right angles, to the direction of energy transfer. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope. The photo below shows a transverse wave on a string."],
+   ["Longitudinal waves", "In a longitudinal wave, the oscillations are parallel to the direction of energy transfer. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
   ],
   watch: "Waves do not carry matter. The particles only vibrate about a fixed position.",
   take: [
    "Waves transfer energy, not matter.",
-   "Transverse waves vibrate at right angles to the direction of travel. Longitudinal waves vibrate parallel to it.",
+   "In transverse waves the oscillations are perpendicular to the direction of energy transfer. In longitudinal waves they are parallel to it.",
    "Longitudinal waves have compressions and rarefactions. Sound is longitudinal."
   ]
  },
@@ -47,7 +47,7 @@ export const gcseLearnTextP6 = {
   idea: "In the required practical, you measure the speed of waves in a ripple tank and the speed of waves on a string.",
   parts: [
    ["Ripple tank", "A motor makes waves in the water. Use a lamp to project the wave shadows on to a screen. Measure the distance between several waves and divide by the number of waves to find the wavelength. Measure the frequency by counting the waves passing in a set time."],
-   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean to improve reliability."],
+   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean, to reduce the effect of random errors."],
    ["Waves on a string", "Use a vibration generator to make waves on a string. Measure the wavelength between several nodes and use the known frequency from the generator. The photographs show a ripple tank with a motor fixed to a bar over the water (A) and a string vibrating in loops (B)."],
    ["Improving accuracy", "Measure across many waves, and not just one, to reduce the effect of reading errors. Use a strobe light to make the waves appear to stand still."]
   ],
@@ -55,7 +55,7 @@ export const gcseLearnTextP6 = {
   take: [
    "In a ripple tank, measure the wavelength across several waves and divide.",
    "Measure the frequency by counting waves in a set time, then use wave speed = frequency × wavelength.",
-   "Repeating measurements and finding a mean improves reliability."
+   "Repeating measurements and finding a mean reduces the effect of random errors."
   ]
  },
  "p6-em": {

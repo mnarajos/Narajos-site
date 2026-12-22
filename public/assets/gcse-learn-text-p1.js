@@ -199,7 +199,7 @@ export const gcseLearnTextP1 = {
  "p5-springs": {
   idea: "Stretching a spring needs a force. For a spring within its limit of proportionality, the extension is directly proportional to the force.",
   parts: [
-   ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it is permanently changed, which is inelastic distortion."],
+   ["Elastic and inelastic", "An elastic object goes back to its original shape when the force is removed. If it is stretched too far, it does not go back to its original shape when the force is removed. This is inelastic deformation."],
    ["The equation", "force = spring constant × extension. In symbols, F = k e. Force is in newtons, extension is in metres and the spring constant is in N/m. A stiffer spring has a bigger spring constant."],
    ["Worked example", "A spring has a spring constant of 25 N/m. A force of 10 N gives an extension of ⟦10|25⟧ = 0.4 m."],
    ["Limit of proportionality", "On a force–extension graph, the line is straight while the extension is directly proportional to the force. After the limit of proportionality, the graph curves."],

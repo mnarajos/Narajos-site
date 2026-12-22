@@ -1,7 +1,7 @@
 // Learn text for unfinished GCSE Chemistry lessons, C3 Quantitative chemistry and C4 Chemical changes. Text only: diagrams and questions are added later.
 export const gcseLearnTextC3 = {
  "c3-measure": {
-  idea: "Every measurement has an uncertainty, and repeating a measurement helps you to judge how reliable it is.",
+  idea: "Every measurement has an uncertainty, and repeating a measurement shows you how precise the results are.",
   parts: [
    ["Repeat and take a mean", "Repeat a measurement and work out the mean. The mean is the total of the readings divided by the number of readings. Look for any anomalous result, which is a result that does not fit the pattern. Check it, and repeat it if you can. If you cannot find a reason to keep it, leave it out of the mean and say why."],
    ["Range and uncertainty", "The range is the largest value minus the smallest value. On this course, the uncertainty in the mean is taken as half the range. You write it as mean ± uncertainty. For example, readings of 24.0, 24.4 and 24.2 cm³ have a range of 0.4 cm³, a mean of 24.2 cm³, and an uncertainty of ± 0.2 cm³."],
