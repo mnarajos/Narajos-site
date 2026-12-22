@@ -6,7 +6,7 @@
   const HUMAN_MARKER = "narajos-human-challenge-v2-session-reteach-return";
   const RETURN = /^[←\s]*return to (your |the )?(challenge )?question$/i;
   const human = document.body.classList.contains("course-human-biology");
-  let controls = [], queued = false;
+  let controls = [], queued = false, stale = true;
 
   const holder = document.createElement("div");
   holder.className = "question-return";
@@ -32,6 +32,8 @@
   }
   function place() {
     queued = false;
+    // Look for the course's control at most once per frame, however much of the page has changed.
+    if (stale) { controls = find(); stale = false; }
     const shown = controls.filter(item => item.isConnected && item.getClientRects().length);
     const inView = shown.some(item => {
       const box = item.getBoundingClientRect();
@@ -43,7 +45,7 @@
   function queue() {
     if (!queued) { queued = true; requestAnimationFrame(place); }
   }
-  function refresh() { controls = find(); queue(); }
+  function refresh() { stale = true; queue(); }
 
   button.addEventListener("click", () => {
     const target = controls.find(item => item.isConnected && item.getClientRects().length);
