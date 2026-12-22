@@ -183,7 +183,8 @@ function explanationVisual(lesson, index) {
   }
   if (lesson.id === "health-and-lifestyle") {
     return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() :
-      index === 1 ? photo("broccoli-and-peppers", "Fruit and vegetables", "Broccoli and peppers. Fruit and vegetables supply vitamins, minerals and fibre.") : null;
+      index === 1 ? photo("broccoli-and-peppers", "Fruit and vegetables", "Broccoli and peppers. Fruit and vegetables supply vitamins, minerals and fibre.") :
+      index === 3 ? photo("yogurt-pot-nutrition-label", "Protein on a food label", "A nutrition label shows how much protein a food supplies. Find the protein in 100 g of this yogurt.") : null;
   }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
