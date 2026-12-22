@@ -46,7 +46,7 @@ try {
       const ownPhoto = photoEntries.filter(entry => !entry.animation).every(entry => photoRegistrySource.includes('"' + entry.id + '": ["", "", "own"'));
       if (!ownPhoto) {
         const credit = await figures.first().locator('figcaption small').innerText();
-        assert.match(credit, /Public domain|CC BY|CC SA|Author's own photograph|Mr R Meade, with permission/, k + ' needs a licence credit');
+        assert.match(credit, /Public domain|CC BY|CC SA|Author's own photograph|Mr R Meade, with permission|Miss Gray, with permission/, k + ' needs a licence credit');
       }
       await figures.first().scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('figure.catchup-picture img')?.complete, null, {timeout: 5000});
       assert.ok(await figures.first().locator('img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 30), k + ' image loads with alt text');

@@ -8,6 +8,9 @@ const photos = {
     "Three photos labelled A to C. A: a blue liquid is poured from a beaker through filter paper in a funnel above a conical flask. B: a blue solution in a white evaporating dish stands on a wire gauze on a tripod. C: close view of a dish with a clump of deep blue crystals and a paler blue crust around it."],
   "paper-chromatography-setup-and-result": ["", "", "meade", 960, 401,
     "Two photos labelled A and B. A: a paper strip hangs in a beaker from a paper clip and a wooden splint, with four dark spots along a pencil line near the bottom. B: the dried strip with four colour trails labelled lime, grey, brown and black, each spread into blue, purple, red, orange or yellow."],
+  // Photograph by Miss Gray, supplied by Dr Narajos on 22 December 2026 with her permission.
+  "agar-phenolphthalein-cut-shape": ["", "", "gray", 963, 589,
+    "A round slice of bright pink agar with a sad face cut into its surface, lying on graph paper."],
   "gas-syringe-rate-apparatus": ["", "", "meade", 960, 720,
     "A conical flask with a bung and a bent tube stands on a tile. The tube leads to a gas syringe held level in a clamp. A measuring cylinder, a large bottle and a digital stop-clock stand in front of a grey bench screen."],
   "disappearing-cross-clear-and-cloudy": ["", "", "meade", 960, 585,
@@ -225,7 +228,7 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt, origin] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : licence === "author" ? "/assets/own-photos/" : licence === "meade" || licence === "gray" ? "/assets/contributed-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
@@ -240,8 +243,8 @@ export function photo(id, title, note, tile = false) {
     figure.append(image, caption);
     return figure;
   }
-  if (licence === "meade") {
-    const credit = node("small", "Mr R Meade, with permission");
+  if (licence === "meade" || licence === "gray") {
+    const credit = node("small", licence === "gray" ? "Miss Gray, with permission" : "Mr R Meade, with permission");
     caption.append(node("strong", title), node("span", note), credit);
     figure.append(image, caption);
     return figure;

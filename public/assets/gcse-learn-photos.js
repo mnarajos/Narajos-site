@@ -19,8 +19,12 @@ export const gcseLearnPhotos = {
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
-  "b1-sav": {after: 2, id: "villi-human-small-intestine", title: "Villi in the human small intestine",
-    note: "Each finger-shaped projection is a villus. Together, the villi give the small intestine a large surface area for absorbing food. The colours come from stains."},
+  "b1-sav": [
+    {after: 0, id: "agar-phenolphthalein-cut-shape", title: "Agar for investigating diffusion",
+    note: "Agar containing phenolphthalein is pink when it is alkaline. As acid diffuses in, it turns colourless. A block with a larger surface area to volume ratio loses its colour all the way through sooner."},
+    {after: 2, id: "villi-human-small-intestine", title: "Villi in the human small intestine",
+    note: "Each finger-shaped projection is a villus. Together, the villi give the small intestine a large surface area for absorbing food. The colours come from stains."}
+  ],
   "b2-levels": {after: 0, id: "plant-stem-tissues-low-power", title: "Tissues in a plant stem",
     note: "A thin slice of a plant stem seen through a light microscope. The stem is an organ. The round groups of thick-walled cells and the larger, paler cells between them belong to different tissues."},
   "p5-weight": {after: 2, id: "astronaut-leaping-on-moon", title: "Jumping on the Moon",
