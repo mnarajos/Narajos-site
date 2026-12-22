@@ -2695,12 +2695,12 @@
       "id": "SCI-0167",
       "term": "clone",
       "sense": "General",
-      "definition": "A cell or organism genetically identical to another, apart from later changes such as mutations.",
+      "definition": "A cell or organism with the same genetic information as another.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Subsequent mutations can introduce genetic differences.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -5566,7 +5566,7 @@
       "id": "SCI-0340",
       "term": "evolution",
       "sense": "General",
-      "definition": "A change in the inherited characteristics of populations over generations.",
+      "definition": "The change in the inherited characteristics of a population over generations.",
       "subject": "Biology",
       "courses": [
         "ks3",
