@@ -46,7 +46,7 @@
         ["Brick-red shows protein, not sugar.", "Protein turns biuret reagent purple. Benedict's detects reducing sugar."],
         ["The colour shows more reducing sugar, not which sugar.", ""],
         ["Y must contain less sugar than X, because green is stronger.", "Colour moves towards brick-red as the amount of reducing sugar increases."]
-      ], "The colour is a rough measure of how much reducing sugar is present. Other reducing sugars give the same colours.", ["What does the test detect: one named sugar, or a group?"], "Revisit the paragraph on reducing sugars.") },
+      , ["Green shows that no sugar is present at all.", "Green shows a small amount of reducing sugar."]], "The colour is a rough measure of how much reducing sugar is present. Other reducing sugars give the same colours.", ["What does the test detect: one named sugar, or a group?"], "Revisit the paragraph on reducing sugars.") },
       { type: "input", key: "lipids", heading: "Testing for lipids and protein", paragraphs: [
         lesson.explain[1],
         "Ethanol is flammable, so keep it away from flames. Sudan III stains skin and surfaces, so wear gloves. A cloudy or coloured sample makes the emulsion test harder to read, because the white cloudiness is lost against the sample's own colour. Small amounts of lipid may be missed by either test.",
@@ -56,7 +56,7 @@
         ["No lipid was detected by this test.", ""],
         ["Protein is present, so the sample would turn purple.", "A purple colour needs biuret reagent. The emulsion test does not detect protein."],
         ["Reducing sugar is present, so heating is needed.", "Heating belongs to Benedict's and Fehling's tests, not the emulsion test."]
-      ], "A cloudy white layer shows lipid. A clear result means none was detected, although a very small amount could be missed.", ["What colour change shows lipid in the emulsion test?"], "Revisit the paragraph on lipids and protein.") },
+      , ["Starch is present, so iodine is not needed.", "The emulsion test does not detect starch; iodine does."]], "A cloudy white layer shows lipid. A clear result means none was detected, although a very small amount could be missed.", ["What colour change shows lipid in the emulsion test?"], "Revisit the paragraph on lipids and protein.") },
       { type: "ask", id: "screen", heading: "Try it yourself", q: T.written(
         "A urine reagent test for reducing sugar is positive. Explain why a doctor would not diagnose diabetes from this result alone.",
         ["Other reducing substances can also give a positive result.", "The colour only roughly measures the amount, and the test has limited sensitivity.", "A laboratory test and the patient's other evidence are needed to confirm."],
@@ -102,7 +102,7 @@
         ["It makes many copies of the DNA so bands can be seen.", ""],
         ["It separates the DNA fragments by size.", "Separation by size is done by electrophoresis, not PCR."],
         ["It turns the DNA into protein so a Western blot can be used.", "PCR copies DNA. It does not make protein."]
-      ], "PCR increases the amount of the target DNA. Electrophoresis then separates the copies by size.", ["Which step makes more DNA, and which step separates it?"], "Revisit the paragraph on PCR.") },
+      , ["It stains the DNA so that it can be seen.", "A stain is added separately; PCR copies the DNA."]], "PCR increases the amount of the target DNA. Electrophoresis then separates the copies by size.", ["Which step makes more DNA, and which step separates it?"], "Revisit the paragraph on PCR.") },
       { type: "ask", id: "western", heading: "Try it yourself", q: T.written(
         "A gel shows many protein bands. Explain why a Western blot is needed to show whether one particular protein is present.",
         ["The gel separates proteins by size only, so a band does not identify the protein.", "The proteins are transferred to a membrane.", "A labelled antibody binds only to the target protein, so only its band is shown."],
@@ -147,7 +147,7 @@
         ["21.4 cm³, the mean of all four.", "The first titre is far from the others. Include only titres that agree closely."],
         ["21.1 cm³, the mean of the three that agree.", ""],
         ["22.4 cm³, because it was done first.", "The first run is usually a rough trial and is not the best estimate."]
-      ], "Titres within a small range of each other are used. The mean of 21.1, 21.0 and 21.1 is about 21.1 cm³.", ["Which results agree closely with each other?"], "Revisit the paragraph on repeating titrations.") },
+      , ["21.0 cm³, because it is the lowest value.", "The lowest titre is not more correct than the others that agree."]], "Titres within a small range of each other are used. The mean of 21.1, 21.0 and 21.1 is about 21.1 cm³.", ["Which results agree closely with each other?"], "Revisit the paragraph on repeating titrations.") },
       { type: "input", key: "calc", heading: "Calculating the concentration", paragraphs: [
         lesson.explain[1],
         "Worked example: 25.0 cm³ of sodium hydroxide of concentration 0.100 mol/dm³ needs 21.1 cm³ of hydrochloric acid, reacting 1 to 1. Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Moles of acid are the same, so concentration = ⟦0.00250|0.0211⟧ = 0.118 mol/dm³."
@@ -156,7 +156,7 @@
         ["0.0800 mol/dm³", "That swaps the two volumes. Moles of alkali are divided by the acid volume."],
         ["0.100 mol/dm³", "The volumes differ, so the concentrations must differ."],
         ["0.125 mol/dm³", ""]
-      ], "Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Concentration of acid = ⟦0.00250|0.0200⟧ = 0.125 mol/dm³.", ["Find the moles of the known solution first."], "Revisit the worked example.") },
+      , ["0.250 mol/dm³", "This is double the answer. Divide the moles of alkali by the volume of acid in dm³."]], "Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Concentration of acid = ⟦0.00250|0.0200⟧ = 0.125 mol/dm³.", ["Find the moles of the known solution first."], "Revisit the worked example.") },
       { type: "input", key: "endpoint", heading: "Choosing an indicator or an instrument", paragraphs: [
         "An indicator is chosen so that it changes colour at the pH of the endpoint. A weak acid reacting with a strong alkali has an endpoint above pH 7, so an indicator that changes above pH 7, such as phenolphthalein, is suitable. One that changes colour well below pH 7 would change too early.",
         "A pH meter records pH as the solution is added and does not rely on judging a colour. A thermometer can follow the small temperature rise in neutralisation. An autotitrator adds the solution automatically and finds the endpoint. These are useful for coloured or cloudy samples, but cost more and need calibration."

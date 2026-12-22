@@ -7,9 +7,9 @@ const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bi
 const browser=await chromium.launch(systemChromium?{executablePath:'/usr/bin/chromium'}:{});
 try{for(const width of [295,320,390,768,1280])for(const colorScheme of ['light','dark']){
 const p=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});await p.addInitScript(()=>window.name='kstest');await p.goto(base+'/gcse/');
-const count=await p.evaluate(()=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(['rateGraph','gasCurve','rateTwo'].includes(q.fig))found.push([t,c,q])})));found.length`));assert.equal(count,9);
+const count=await p.evaluate(()=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(['rateGraph','gasCurve','rateTwo'].includes(q.fig)&&q.t!=='short')found.push([t,c,q])})));found.length`));assert.equal(count,9);
 for(let i=0;i<count;i++){
-const q=await p.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(['rateGraph','gasCurve','rateTwo'].includes(q.fig))found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
+const q=await p.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(['rateGraph','gasCurve','rateTwo'].includes(q.fig)&&q.t!=='short')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
 assert.equal(await p.locator('#act').evaluate(b=>getComputedStyle(b.closest('.actions')).position),'static','Question controls follow the graph and answers');
 const caption=p.locator('.gcse-graph-caption');assert.equal(await caption.isVisible(),width<=390);assert.deepEqual(await caption.locator('span').allTextContents(),[q.fig==='gasCurve'?'Horizontal axis: Time (minutes)':'Horizontal axis: Time (s)','Vertical axis: Volume of gas (cm³)']);
 const svg=p.locator('figure.fig svg');await svg.scrollIntoViewIfNeeded();

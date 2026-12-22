@@ -6,6 +6,8 @@ on:
     paths:
       - 'public/**'
       - 'scripts/check-site.mjs'
+      - 'sim-src/molecular-biology/**'
+      - 'scripts/build-molecular-sims.mjs'
       - 'scripts/check-flashcards.mjs'
       - 'scripts/check-answer-reports-worker.mjs'
       - 'scripts/check-flashcard-match.mjs'
@@ -32,6 +34,8 @@ on:
     paths:
       - 'public/**'
       - 'scripts/check-site.mjs'
+      - 'sim-src/molecular-biology/**'
+      - 'scripts/build-molecular-sims.mjs'
       - 'scripts/check-flashcards.mjs'
       - 'scripts/check-answer-reports-worker.mjs'
       - 'scripts/check-flashcard-match.mjs'
@@ -73,6 +77,7 @@ jobs:
       - name: Check HTML links, JavaScript syntax and key revision functions
         run: |
           node scripts/check-site.mjs
+          node scripts/build-molecular-sims.mjs --check
           node scripts/check-flashcards.mjs
           node scripts/check-answer-reports-worker.mjs
           node scripts/check-flashcard-match.mjs
