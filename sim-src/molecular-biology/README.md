@@ -46,3 +46,21 @@ link to `molecular-biology/?tab=genex&view=…` is sent on to the same view on t
 source). Its first model is the polymerase chain reaction (AQA 3.8.4.1). The fragment is twelve base pairs of the same
 beta-globin gene used in the Gene mutations section (triplets 5 to 8). Wording follows AQA's mark scheme for Paper 2,
 June 2021 question paper (autumn 2021 series), question 08. Its browser check is `scripts/check-gene-technologies.mjs`.
+
+Its second model, on the tab "Gel electrophoresis and genetic fingerprinting" (`?tab=gel`, AQA 3.8.4.3), runs a gel
+for four sets of samples: one VNTR in three people, a family, a crime scene, and two populations. The people and
+fragment lengths are invented. The fragments are VNTRs copied by PCR, as the specification describes, so no restriction
+enzymes are shown. Wording basis: the specification, and AQA's mark scheme for Paper 2, June 2024, question 07
+(fragments or a ladder of known lengths; compare the position of the bands). All models share one task panel
+(`TaskPanel` in the page script).
+
+Its third model, on the tab "Recombinant DNA" (`?tab=rec`, AQA 3.8.4.1), takes the human insulin gene into a plasmid and
+then into bacteria in four steps: make the fragment (reverse transcriptase, restriction endonuclease, or gene machine);
+add a promoter and a terminator; cut the plasmid and add ligase; mix with bacteria and grow with an antibiotic. The
+recognition sequences GAATTC and GGATCC are real, but the enzymes are left unnamed because their names are beyond the
+specification: the student chooses "Recognition site 1" or "Recognition site 2". The first Core task poses a problem
+("make a DNA fragment that has no introns") instead of naming the method, so the three buttons are a real choice. Step 3 uses two pictures to keep each simple: a left-to-right map of the fragment with no bases, and a close-up of
+one join with bases. Simplifications: the fragment is shown with sticky ends whichever way
+it was made; twelve bacteria, three transformed. Wording basis: the specification, and AQA's mark scheme for Paper 2,
+June 2024, question 07.4 (restriction endonucleases cut the plasmid or produce sticky ends; ligase joins the gene and
+the plasmid, or joins sticky ends, or forms phosphodiester bonds; references to hydrogen bonds ignored).

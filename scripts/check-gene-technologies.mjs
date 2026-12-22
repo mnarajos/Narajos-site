@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Browser check for the polymerase chain reaction model (/teaching/simulations/gene-technologies/).
+// Browser check for the Gene technologies page (/teaching/simulations/gene-technologies/): the polymerase chain
+// reaction model, the gel electrophoresis and genetic fingerprinting model, and the recombinant DNA model.
 // The expected molecule numbers and the order of events follow AQA specification 3.8.4.1 and the mark scheme
 // for A-level Biology Paper 2, June 2021 question paper (autumn 2021 series), question 08.
 import assert from 'node:assert/strict';
@@ -188,6 +189,293 @@ try {
   assert.deepEqual(small, [], 'every button is at least 44 px tall');
   await page.close();
 
+  // ================= Gel electrophoresis and genetic fingerprinting =================
+  // Wait for the result of an action before reading it (editing guide, browser-checks guidance).
+  const until = (pg, sel, re) => pg.waitForFunction(([s, r, f]) => new RegExp(r, f).test(document.querySelector(s)?.innerText || ''), [sel, re.source, 's' + re.flags.replace('s', '')], { timeout: 8000 }).catch(e => { throw new Error(`waited for ${re} in ${sel}: ${e.message}`); });
+  const gel = async (viewport = { width: 1280, height: 900 }, options = {}) => {
+    const pg = await browser.newPage({ viewport, ...options });
+    pg.on('pageerror', e => errors.push(e.message));
+    pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await pg.goto(site.base + PAGE + '?tab=gel');
+    return pg;
+  };
+  const lanes = pg => pg.locator('#ge-tablewrap tbody tr').evaluateAll(rows => Object.fromEntries(rows.map(r => [r.children[0].textContent, r.children[1].textContent])));
+  const bandY = (pg, lane, n) => pg.locator('#ge-svg .ge-band').evaluateAll((b, [lane, n]) => {
+    const xs = [...new Set(b.map(r => r.getAttribute('x')))]; return b.filter(r => r.getAttribute('x') === xs[lane]).map(r => +r.getAttribute('y'))[n];
+  }, [lane, n]);
+  const gcheck = pg => pg.locator('#ge-check').click();
+  const gchoose = (pg, text) => pg.locator('#ge-task label').filter({ hasText: text }).first().click();
+  const gfb = pg => pg.locator('#ge-fb').innerText();
+
+  // ---- tabs ----
+  page = await open();
+  assert.equal(await page.locator('#ge').isHidden(), true, 'PCR opens first');
+  await page.locator('#tabs [data-tab="gel"]').click();
+  await page.getByRole('heading', { level: 2, name: 'Gel electrophoresis and genetic fingerprinting' }).waitFor();
+  assert.equal(await page.locator('#gt').isHidden(), true);
+  assert.match(page.url(), /\?tab=gel$/);
+  await page.locator('#tabs [data-tab="pcr"]').click();
+  await page.getByRole('heading', { level: 2, name: 'The polymerase chain reaction (PCR)' }).waitFor();
+  assert.doesNotMatch(page.url(), /tab=/);
+  await page.close();
+
+  // ---- one VNTR in three people: fragment lengths follow the number of repeats ----
+  page = await gel({ width: 1280, height: 900 }, { reducedMotion: 'reduce' });
+  await page.getByRole('heading', { level: 2, name: 'Gel electrophoresis and genetic fingerprinting' }).waitFor();
+  assert.doesNotMatch(await page.locator('#ge').innerText(), /\boptional\b|\bLab\b/, 'house wording');
+  assert.match(await page.locator('#ge-vntr').innerText(), /3 repeats · 100 base pairs.*6 repeats · 160 base pairs.*4 repeats · 120.*8 repeats · 200.*5 repeats · 140.*5 repeats · 140/s);
+  assert.match(await page.locator('#ge-tablewrap').textContent(), /Run the gel/);
+  // wells at the wrong end: no bands
+  await page.locator('#ge-ends [data-end="pos"]').click();
+  await page.locator('#ge-run').click();
+  await until(page, '#ge-result', /No bands form.*moves out of the gel/);
+  assert.match(await page.locator('#ge-svg title').textContent(), /No bands/);
+  assert.match(await page.locator('#ge-tablewrap').textContent(), /Run the gel/);
+  await page.locator('#ge-reset').click();
+  await until(page, '#ge-result', /The samples are in the wells/);
+  // wells at the negative end: bands separate, shorter fragments further from the wells
+  await page.locator('#ge-run').click();
+  await until(page, '#ge-result', /separated into bands.*negatively charged.*positive electrode.*Shorter fragments moved further.*known lengths/);
+  assert.deepEqual(await lanes(page), { Ladder: '100, 200, 300, 400, 500, 600, 800', 'Person A': '100, 160', 'Person B': '120, 200', 'Person C': '140' });
+  assert.ok(await bandY(page, 2, 0) > await bandY(page, 2, 1) || await bandY(page, 2, 1) > await bandY(page, 2, 0), 'Person B has two bands apart');
+  const [y100, y200, y800] = await page.evaluate(() => [100, 200, 800].map(GEL.yOf));
+  assert.ok(y100 > y200 && y200 > y800, 'shorter fragments are drawn further from the wells');
+  assert.equal(await page.locator('#ge-svg .ge-band').count(), 7 + 2 + 2 + 1, 'Person C has one band');
+  // a gel that has been run stays run when the samples change
+  await page.locator('#ge-gels [data-gel="family"]').click();
+  await until(page, '#ge-about', /mother, her child, and two men/);
+  const fam = await lanes(page);
+  assert.equal(await page.locator('#ge-vntr').isHidden(), true);
+  // every band of the child is in the mother's lane or Man 2's lane; Man 1 lacks one
+  const set = k => new Set(fam[k].split(', '));
+  const fromFather = [...set('Child')].filter(b => !set('Mother').has(b));
+  assert.deepEqual(fromFather, ['300', '520', '700']);
+  assert.ok(fromFather.every(b => set('Man 2').has(b)) && !fromFather.every(b => set('Man 1').has(b)));
+  await page.locator('#ge-gels [data-gel="crime"]').click();
+  await until(page, '#ge-about', /crime scene/);
+  const crime = await lanes(page);
+  assert.equal(crime['Suspect 3'], crime['Crime scene']);
+  assert.ok(crime['Suspect 1'] !== crime['Crime scene'] && crime['Suspect 2'] !== crime['Crime scene']);
+  await page.locator('#ge-gels [data-gel="pops"]').click();
+  await until(page, '#ge-about', /two populations/);
+  const pops = await lanes(page);
+  assert.equal(new Set([pops.A1, pops.A2, pops.A3]).size, 2, 'population A is nearly uniform');
+  assert.equal(new Set([pops.B1, pops.B2, pops.B3]).size, 3, 'population B varies');
+  await page.close();
+
+  // ---- Core tasks, each bringing its own samples into view ----
+  page = await gel({ width: 1280, height: 900 }, { reducedMotion: 'reduce' });
+  await gcheck(page); await until(page, '#ge-fb', /Not yet\. The fragments have not separated/);
+  await page.locator('#ge-hintb').click(); await until(page, '#ge-hint', /Hint:/);
+  await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
+  await gcheck(page); await until(page, '#ge-fb', /^Correct\./);
+  const ganswers = [null, null, 'DNA is negatively charged.', 'The shorter fragment, 120 base pairs long.', 'Compare the position of its band with the ladder', 'Their VNTRs have different numbers of repeats.', 'Both of Person C', 'Man 2', 'Every band in the child', 'Suspect 3', 'The sample contains very little DNA'];
+  const gshown = { 7: 'family', 8: 'family', 9: 'crime', 10: 'crime' };
+  for (let n = 2; n <= 10; n++) {
+    await page.locator('#ge-next').click();
+    await until(page, '#ge-task', new RegExp(`Task ${n} of 10`, 'i'));
+    assert.equal(await page.locator('#ge-task input[type=radio]').count(), 4, 'four options in gel task ' + n);
+    if (gshown[n]) assert.equal(await page.locator(`#ge-gels [data-gel="${gshown[n]}"]`).getAttribute('aria-pressed'), 'true', 'task ' + n + ' shows its samples');
+    if (n === 7) { await gchoose(page, 'Man 1'); await gcheck(page); await until(page, '#ge-fb', /Not yet\..*700 base pairs/); }
+    if (n === 9) { await gchoose(page, 'Suspect 2'); await gcheck(page); await until(page, '#ge-fb', /Not yet\..*All the bands must match/); }
+    await gchoose(page, ganswers[n]); await gcheck(page);
+    await until(page, '#ge-fb', /^Correct\./);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'ge-fb', 'feedback takes focus');
+  }
+  // ---- Investigate further ----
+  await page.locator('#ge-areas').getByRole('button', { name: 'Investigate further' }).click();
+  await until(page, '#ge-task', /Task 1 of 4/i);
+  await gcheck(page); await until(page, '#ge-fb', /Not yet\. Reset the gel/);
+  await page.locator('#ge-reset').click(); await until(page, '#ge-result', /The samples are in the wells/);
+  await page.locator('#ge-ends [data-end="pos"]').click(); await page.locator('#ge-run').click();
+  await until(page, '#ge-result', /No bands form/);
+  await gcheck(page); await until(page, '#ge-fb', /^Correct\./);
+  for (const a of ['A genome has many VNTRs', 'Very little: unrelated people can share some bands', 'Population B']) {
+    await page.locator('#ge-next').click();
+    await page.locator('#ge-task input[type=radio]').first().waitFor();
+    assert.equal(await page.locator('#ge-task input[type=radio]').count(), 4);
+    await gchoose(page, a); await gcheck(page); await until(page, '#ge-fb', /^Correct\./);
+  }
+  assert.equal(await page.locator('#ge-gels [data-gel="pops"]').getAttribute('aria-pressed'), 'true');
+  // ---- Apply ----
+  await page.locator('#ge-areas').getByRole('button', { name: 'Apply' }).click();
+  await until(page, '#ge-task', /\(3 marks\).*not saved or marked/);
+  assert.equal(await page.locator('#ge-check').count(), 0);
+  await page.locator('#ge-task summary').click();
+  await until(page, '#ge-task ol', /negatively charged.*positive electrode.*Shorter fragments move further.*fragments of known lengths/);
+  await page.locator('#ge-next').click();
+  await until(page, '#ge-task', /\(2 marks\)/);
+  assert.equal(await page.locator('#ge-gels [data-gel="family"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
+  // two columns on a wide screen
+  const [gm, gs] = await Promise.all(['#ge-model', '#ge .gt-side'].map(q => page.locator(q).boundingBox()));
+  assert.ok(gs.x > gm.x + gm.width - 2, 'gel tasks sit beside the model at 1280 px');
+  await page.close();
+
+  // ---- the gel animates when motion is allowed, and can be run by keyboard ----
+  page = await gel();
+  await page.locator('#ge-run').focus(); await page.keyboard.press('Enter');
+  await until(page, '#ge-result', /The current is on/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ge-reset', 'focus moves to a control that is still enabled');
+  await until(page, '#ge-result', /separated into bands/);
+  await page.close();
+
+  // ---- phone: 320 px wide ----
+  page = await gel({ width: 320, height: 640 }, { reducedMotion: 'reduce' });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, 'gel tab: no sideways scroll at 320 px');
+  assert.equal(await page.locator('#ge-now').isVisible(), true);
+  await page.locator('#ge-run').click(); await until(page, '#ge-result', /separated into bands/);
+  for (const k of ['family', 'crime', 'pops']) {
+    await page.locator(`#ge-gels [data-gel="${k}"]`).click();
+    await page.waitForFunction(k => document.querySelector(`#ge-gels [data-gel="${k}"]`).getAttribute('aria-pressed') === 'true', k);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, k + ': no sideways scroll at 320 px');
+  }
+  const gsmall = await page.locator('#ge button:visible, #tabs button').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent));
+  assert.deepEqual(gsmall, [], 'every gel button and tab is at least 44 px tall');
+  await page.close();
+
+  // ================= Recombinant DNA =================
+  const rec = async (viewport = { width: 1280, height: 900 }) => {
+    const pg = await browser.newPage({ viewport });
+    pg.on('pageerror', e => errors.push(e.message));
+    pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await pg.goto(site.base + PAGE + '?tab=rec');
+    await pg.getByRole('heading', { level: 2, name: 'Recombinant DNA' }).waitFor();
+    return pg;
+  };
+  const rclick = (pg, sel) => pg.locator('#rc ' + sel).click();
+  const rres = (pg, re) => until(pg, '#rc-result', re);
+  const strip = pg => pg.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.querySelector('b').textContent + ': ' + [...p.querySelectorAll('.rc-col')].map(c => [...c.children].map(x => x.textContent || '-').join('/')).join(' ')));
+  const rcheck = pg => pg.locator('#rc-check').click();
+  const rchoose = (pg, text) => pg.locator('#rc-task label').filter({ hasText: text }).first().click();
+  const startAgain = async pg => { await rclick(pg, '#rc-reset'); await rres(pg, /Start with Step 1/); };
+
+  page = await rec();
+  assert.equal(await page.locator('#gt').isHidden() && await page.locator('#ge').isHidden(), true, 'only the chosen tab shows');
+  assert.doesNotMatch(await page.locator('#rc').innerText(), /\boptional\b|\bLab\b/, 'house wording');
+  assert.equal(await page.locator('#rc-ligase').isDisabled() && await page.locator('#rc-mix').isDisabled() && await page.locator('#rc-select').isDisabled(), true, 'later steps wait for earlier ones');
+  // Step 1: three ways to make the fragment
+  await rclick(page, '[data-method="re"]'); await rres(page, /cut the insulin gene out of human DNA.*specific base sequence.*different points.*sticky ends.*contains introns/);
+  // cutting the gene out is shown: both recognition sites marked on each strand, then the fragment with its sticky ends
+  assert.equal(await page.locator('#rc-fragview').isVisible(), true);
+  assert.equal(await page.locator('#rc-fragview .pc-b.cut').count(), 4, 'one cut mark on each strand at each site');
+  const fv = await page.locator('#rc-fragview .rc-piece').evaluateAll(ps => ps.map(p => [...p.querySelectorAll('.rc-col')].map(c => [...c.children].map(x => x.textContent || '-').join('/')).join(' ')));
+  assert.equal(fv[0], '…/… G/C A/T A/T T/A T/A C/G G/C A/T A/T T/A T/A C/G …/…');
+  assert.equal(fv[1], 'A/- A/- T/- T/- C/G G/C -/T -/T -/A -/A');
+  // the plasmid before cutting: both recognition sites, each strand marked where it will be cut
+  assert.deepEqual(await strip(page), ['Recognition site 1: …/… G/C A/T A/T T/A T/A C/G …/…', 'Recognition site 2: …/… G/C G/C A/T T/A C/G C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  assert.deepEqual(await page.locator('#rc-view .pc-b.cut').evaluateAll(xs => xs.map(x => x.textContent + (x === x.parentElement.firstElementChild ? ' top' : ' bottom'))), ['G top', 'A bottom', 'G top', 'G bottom']);
+  await rclick(page, '[data-method="gm"]'); await rres(page, /gene machine made the fragment from nucleotides.*no introns.*Sticky ends were then added/);
+  assert.equal(await page.locator('#rc-fragview').isHidden(), true);
+  await rclick(page, '[data-method="rt"]'); await rres(page, /Reverse transcriptase made cDNA from the mRNA.*no introns/);
+  // Step 2
+  await rclick(page, '[data-reg="promoter"]'); await rres(page, /RNA polymerase binds to the promoter/);
+  await rclick(page, '[data-reg="terminator"]'); await rres(page, /Transcription stops at the terminator/);
+  // Step 3: the wrong restriction endonuclease gives sticky ends that are not complementary
+  await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC.*not complementary/);
+  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/C -/T -/A -/G', 'The other cut end: G/- A/- T/- C/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  await rclick(page, '#rc-ligase'); await rres(page, /does not join the plasmid.*not complementary/);
+  assert.equal(await page.locator('#rc-mix').isDisabled(), true);
+  // the same restriction endonuclease: every overhanging base of the plasmid pairs with the fragment's
+  await rclick(page, '[data-cut="A"]'); await rres(page, /recognition site 1, GAATTC\. Its sticky ends are complementary/);
+  await until(page, '#rc-view', /cut at recognition site 1.*different point.*sticky end.*TTAA.*complementary.*fit into the gap/i);
+  assert.deepEqual(await strip(page), ['One cut end: …/… G/C -/T -/T -/A -/A', 'The other cut end: A/- A/- T/- T/- C/G …/…', 'Fragment: A/- A/- T/- T/- C/G …/…']);
+  assert.equal(await page.locator('#rc-view .pc-b.cut').count(), 0, 'no cut marks once it is cut');
+  // the two cut ends sit side by side on one line, with the fragment end below them
+  const [pl, pr, fr] = await page.locator('#rc-view .rc-piece').evaluateAll(ps => ps.map(p => p.getBoundingClientRect()));
+  assert.ok(pr.left > pl.right && Math.abs(pr.top - pl.top) < 2 && fr.top > pl.bottom, 'cut ends on one line, fragment end below');
+  assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'promoter, insulin gene, terminator');
+  const segs = await page.locator('#rc-view .rc-map .rc-seg').evaluateAll(xs => xs.map(x => [x.textContent, Math.round(x.getBoundingClientRect().left), Math.round(x.getBoundingClientRect().top)]));
+  assert.deepEqual(segs.map(x => x[0]), ['promoter', 'insulin gene', 'terminator']);
+  assert.ok(segs.every((x, k) => k === 0 || (x[1] > segs[k - 1][1] && x[2] === segs[0][2])), 'the map is one row, in order');
+  await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA.*hydrogen bonds between the bases.*Ligase then joins.*phosphodiester bonds/);
+  assert.deepEqual(await strip(page), ['Plasmid and fragment, joined: …/… G/C A/T A/T T/A T/A C/G …/…']);
+  assert.equal(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), 'plasmid, promoter, insulin gene, terminator, plasmid');
+  assert.equal(await page.locator('#rc-methods button:disabled').count(), 3, 'the fragment cannot be changed once joined');
+  // Step 4
+  await rclick(page, '#rc-mix'); await rres(page, /A few cells take up a plasmid: these are transformed/);
+  assert.equal(await page.locator('#rc-cells .rc-cell').count(), 12); assert.equal(await page.locator('#rc-cells .rc-cell.has').count(), 3);
+  await rclick(page, '#rc-select'); await rres(page, /agar containing the antibiotic.*Only the transformed bacteria grow.*marker gene.*make human insulin.*genetic code is universal.*amplified in vivo/);
+  assert.equal(await page.locator('#rc-cells .rc-cell.dead').count(), 9);
+  // what goes wrong: introns, no promoter, no terminator
+  const through = async (method, regs) => { await startAgain(page); await rclick(page, `[data-method="${method}"]`); for (const r of regs) await rclick(page, `[data-reg="${r}"]`);
+    await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); };
+  await through('re', ['promoter', 'terminator']); await rres(page, /it is not insulin.*contains introns.*cannot remove introns/);
+  assert.match(await page.locator('#rc-view .rc-map').getAttribute('aria-label'), /insulin gene, with introns/);
+  await through('gm', ['terminator']); await rres(page, /do not make insulin.*no promoter, so RNA polymerase cannot bind/);
+  await through('rt', ['promoter']); await rres(page, /no terminator, so transcription does not stop/);
+  await page.close();
+
+  // ---- tasks ----
+  page = await rec();
+  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Choose a way of making the fragment/);
+  await page.locator('#rc-hintb').click(); await until(page, '#rc-hint', /Hint:/);
+  // task 1 poses a problem: a fragment with introns is refused, either of the other two is accepted
+  await rclick(page, '[data-method="re"]'); await rcheck(page); await until(page, '#rc-fb', /Not yet\. This fragment contains introns/);
+  const rdo = { 1: () => rclick(page, '[data-method="gm"]'), 5: () => rclick(page, '[data-cut="A"]'), 7: () => rclick(page, '#rc-ligase'),
+    9: async () => { await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /Only the transformed/); } };
+  const rans = { 2: 'The gene contains introns, and bacteria cannot remove introns.', 3: 'It makes cDNA from mRNA.', 4: 'It cuts DNA at a specific base sequence', 6: 'It produces sticky ends that are complementary', 8: 'It joins the fragment to the plasmid', 10: 'To detect the cells', 11: 'The genetic code is universal' };
+  for (let n = 1; n <= 11; n++) {
+    await until(page, '#rc-task', new RegExp(`Task ${n} of 11`, 'i'));
+    if (rans[n]) {
+      assert.equal(await page.locator('#rc-task input[type=radio]').count(), 4, 'four options in recombinant task ' + n);
+      if (n === 8) { await rchoose(page, 'It forms hydrogen bonds'); await rcheck(page); await until(page, '#rc-fb', /Not yet\..*without an enzyme/); }
+      await rchoose(page, rans[n]);
+    } else await rdo[n]();
+    await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
+    if (n < 11) await page.locator('#rc-next').click();
+  }
+  await page.locator('#rc-areas').getByRole('button', { name: 'Investigate further' }).click();
+  await until(page, '#rc-task', /Task 1 of 4/i);
+  await rcheck(page); await until(page, '#rc-fb', /Not yet\. Cut the plasmid at recognition site 2/);
+  await startAgain(page); await rclick(page, '[data-method="re"]'); await rclick(page, '[data-cut="B"]'); await rclick(page, '#rc-ligase'); await rres(page, /does not join/);
+  await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
+  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 2 of 4/i);
+  await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /introns/);
+  await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
+  await page.locator('#rc-next').click(); await until(page, '#rc-task', /Task 3 of 4/i);
+  await startAgain(page); await rclick(page, '[data-method="gm"]'); await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /no promoter/);
+  await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
+  for (const a of ['Amplifying the DNA in vivo.']) {
+    await page.locator('#rc-next').click(); await page.locator('#rc-task input[type=radio]').first().waitFor();
+    assert.equal(await page.locator('#rc-task input[type=radio]').count(), 4);
+    await rchoose(page, a); await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
+  }
+  await page.locator('#rc-areas').getByRole('button', { name: 'Apply' }).click();
+  await until(page, '#rc-task', /\(4 marks\).*not saved or marked/);
+  assert.equal(await page.locator('#rc-check').count(), 0);
+  await page.locator('#rc-task summary').click();
+  await until(page, '#rc-task ol', /restriction endonuclease cuts the plasmid.*Ligase joins the fragment and the plasmid.*marker gene.*only cells that have taken up the plasmid survive/);
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
+  const [rm, rs] = await Promise.all(['#rc-model', '#rc .gt-side'].map(q => page.locator(q).boundingBox()));
+  assert.ok(rs.x > rm.x + rm.width - 2, 'recombinant tasks sit beside the model at 1280 px');
+  await page.close();
+
+  // ---- keyboard only, with focus always on a control that can be used ----
+  page = await rec();
+  await page.locator('#rc [data-method="rt"]').focus(); await page.keyboard.press('Enter'); await rres(page, /Reverse transcriptase made cDNA/);
+  for (const sel of ['[data-reg="promoter"]', '[data-reg="terminator"]', '[data-cut="A"]', '#rc-ligase']) { await page.locator('#rc ' + sel).focus(); await page.keyboard.press('Enter'); }
+  await rres(page, /Recombinant DNA/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'rc-mix');
+  await page.keyboard.press('Enter'); await rres(page, /transformed/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'rc-select');
+  await page.keyboard.press('Space'); await rres(page, /make human insulin/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'rc-reset');
+  await page.close();
+
+  // ---- phone: 320 px wide, at every stage ----
+  page = await rec({ width: 320, height: 640 });
+  const fits = async what => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= 320), true, what + ': no sideways scroll at 320 px');
+  await fits('start'); assert.equal(await page.locator('#rc-now').isVisible(), true);
+  await rclick(page, '[data-method="re"]'); await rclick(page, '[data-reg="promoter"]'); await rclick(page, '[data-reg="terminator"]'); await rclick(page, '[data-cut="B"]'); await rres(page, /GGATCC/); await fits('cut');
+  await rclick(page, '[data-cut="A"]'); await rclick(page, '#rc-ligase'); await rres(page, /Recombinant DNA/); await fits('joined');
+  await rclick(page, '#rc-mix'); await rres(page, /transformed/); await rclick(page, '#rc-select'); await rres(page, /introns/); await fits('end');
+  assert.deepEqual(await page.locator('#rc-methods button, #rc-cuts button, #rc-mix, #rc-select').allInnerTexts(), ['Reverse transcriptase', 'Restriction endonuclease', 'Gene machine', 'Recognition site 1', 'Recognition site 2', 'Add bacteria', 'Add the antibiotic']);
+  assert.deepEqual(await page.locator('#rc-methods button, #rc-cuts button, #rc-mix, #rc-select').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height > 50).map(e => e.textContent)), [], 'no button wraps onto two lines at 320 px');
+  const rsmall = await page.locator('#rc button:visible').evaluateAll(els => els.filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent));
+  assert.deepEqual(rsmall, [], 'every recombinant DNA button is at least 44 px tall');
+  await page.close();
+
   // ---- links in ----
   page = await browser.newPage();
   await page.goto(site.base + '/teaching/simulations/');
@@ -205,11 +493,13 @@ try {
   for (const file of ['/alevel/lesson-hub.js', '/assets/catchup-visuals.js']) {
     const text = await (await page.request.get(site.base + file)).text();
     assert.match(text, /\/teaching\/simulations\/gene-technologies\//, file + ' links to the model');
+    assert.match(text, /\/teaching\/simulations\/gene-technologies\/\?tab=gel/, file + ' links to the gel model');
+    assert.match(text, /\/teaching\/simulations\/gene-technologies\/\?tab=rec/, file + ' links to the recombinant DNA model');
   }
   await page.close();
 
   assert.deepEqual(errors, [], 'no console errors');
-  console.log('Gene technologies: PCR tube contents, temperature order, one cycle, doubling and levelling off, missing ingredients, 17 tasks, keyboard, reduced motion, 1280 px and 320 px passed.');
+  console.log('Gene technologies: PCR (tube contents, temperature order, one cycle, doubling and levelling off, missing ingredients, 17 tasks) gel electrophoresis (wells at each end, four sets of samples, 16 tasks) and recombinant DNA (three fragment methods, both restriction endonucleases, three failures, 17 tasks), tabs, keyboard, reduced motion, 1280 px and 320 px passed.');
 } finally {
   await browser.close();
   site.server.close();

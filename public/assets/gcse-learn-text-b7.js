@@ -104,7 +104,7 @@ export const gcseLearnTextB7 = {
   parts: [
    ["Land use", "As the human population grows, more land is needed for building, quarrying, farming and dumping waste. Each use removes habitats from wild plants and animals."],
    ["Peat bogs", "Peat bogs store a large amount of carbon. When peat is dug up for compost, the peat bog is destroyed and the habitat is lost. The peat decays or burns, and it releases carbon dioxide into the air."],
-   ["Deforestation", "Deforestation is the large-scale clearing of forest, mainly in tropical areas. Land is cleared to get timber, to grow crops for biofuels and to make farmland for cattle and rice fields. Deforestation reduces biodiversity, because habitats are lost. It increases the carbon dioxide in the air, because trees are burned or decay, and there are fewer trees to take in carbon dioxide by photosynthesis."]
+   ["Deforestation", "Deforestation is the large-scale clearing of forest, mainly in tropical areas. Land is cleared to get timber, to grow crops for biofuels and to make farmland for cattle and rice fields. Deforestation reduces biodiversity, because habitats are lost. It increases the carbon dioxide in the air, because trees are burned or decay, and there are fewer trees to take in carbon dioxide by photosynthesis. The photo below shows forest clearance in Brazil, seen from space."]
   ],
   watch: "When you explain the effect of deforestation on carbon dioxide, give both causes: carbon dioxide is released, and less is removed.",
   take: [
@@ -116,8 +116,8 @@ export const gcseLearnTextB7 = {
  "b7-warming": {
   idea: "Greenhouse gases such as carbon dioxide and methane cause global warming, and this affects living things.",
   parts: [
-   ["Cause", "Carbon dioxide and methane are greenhouse gases. They absorb some of the energy that is radiated from the Earth's surface and keep the Earth warm. Human activities, such as burning fossil fuels and farming, increase the amounts of these gases in the air. This increases the average temperature of the Earth, which is called global warming. The photo below was taken from space over Rondônia in Brazil: the dark areas are forest and the brown patches are cleared land."],
-   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move."],
+   ["Cause", "Carbon dioxide and methane are greenhouse gases. They absorb some of the energy that is radiated from the Earth's surface and keep the Earth warm. Human activities, such as burning fossil fuels and farming, increase the amounts of these gases in the air. This increases the average temperature of the Earth, which is called global warming."],
+   ["Biological effects", "Global warming melts ice and the sea level rises, so low-lying habitats flood. Temperature and rainfall change, so the distribution of species changes. Some species move to new areas, and changes in migration patterns can follow. Some species may die out if they cannot adapt or move. The photo below shows a glacier that is getting shorter."],
    ["Reading the evidence", "Scientists collect evidence about climate change from many places. News reports may simplify or exaggerate the evidence, so you need to judge whether a source may be biased."]
   ],
   watch: "Global warming is different from the ozone layer problem. It is caused by greenhouse gases.",

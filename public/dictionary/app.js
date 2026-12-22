@@ -252,6 +252,7 @@
     lookup(id) { const e = entryFor(cardFor(id)); return e ? {id, deck: 'dict', front: conceal(e.definition, e.term), back: e.term, aliases: e.aliases || [], note: ''} : null; },
     // A long term cannot be typed word for word, so those cards use Flip it even in Type it mode.
     typeable: base => String(base.back).trim().split(/\s+/).length <= 5,
+    learn(base) { const c = cardFor(base.id), e = entryFor(c), l = e && (e.links || []).find(x => (!x.course || x.course === c.course) && typeof x.href === 'string' && x.href.startsWith('/') && !x.href.startsWith('//')); return l ? {href: l.href} : null; },
     leaveHref: '#saved', leaveLabel: '✕ Leave flashcards',
     context(base) { const c = cardFor(base.id), e = entryFor(c); return e ? [course.value === 'all' ? level(c.course) : '', conceal(meaning(e), e.term)].filter(Boolean).join(' · ') : ''; },
     fmatch: matcher.match, fnote: matcher.note, freject: matcher.reject, fhintAuto: matcher.hintAuto,
@@ -333,7 +334,7 @@
     else content.append(node('h2', 'Saved cards'));
     selected.forEach(c => {
       const e = entries.find(x => x.id === c.id && x.courses.includes(c.course)), a = node('article'); a.className = 'dictionary-word-card';
-      const state = engine.secure(id(c)) ? 'Secure' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
+      const state = engine.secure(id(c)) ? 'Secure' : (c.review?.again || 0) >= 4 ? 'Needs more work 💪🏼' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
       a.append(node('h2', e ? e.term : 'Unavailable flashcard'), node('p', e ? [course.value === 'all' ? level(c.course) : '', meaning(e), state].filter(Boolean).join(' · ') : `The saved meaning ${c.id} is no longer available. ${level(c.course)}.`),
         button('Remove', async () => { await change(latest => { const i = latest.findIndex(x => x.id === c.id && x.course === c.course); if (i < 0) return false; latest.splice(i, 1); }); render(); $('collection').focus(); }));
       content.append(a);

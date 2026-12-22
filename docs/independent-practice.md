@@ -1,0 +1,42 @@
+# Independent Practice model
+
+Status: live on six A-level pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem), December 2026. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
+
+## What Independent Practice is
+
+Work a learner does alone, usually at home, in one sitting of about 30 to 60 minutes, at roughly the level already taught. It is open book in principle, but the page asks for a first attempt without notes. The learner writes in their exercise book in their usual pen, then self-marks in a second colour, for example purple, and corrects underneath without rubbing out. That marking in the book is the teacher's evidence; the site keeps no record beyond the learner's device.
+
+## Page structure
+
+1. **Start panel:** time, what you need, how it works, a Do now line with the title and date to copy, the problem set switch and a quiet print link.
+2. **Sections and questions.** Sections are headed "Section 1: …" and questions are labelled Q1, or Q1a and Q1b where a question has parts. Each part asks for one thing. A question stays hidden until the one before has been marked, so an early slip cannot run through the whole page. A link straight to a section, such as `#kidney`, opens that section's first question. Printing shows every question.
+3. **Commit, then the mark scheme:** "I've written my answers" opens that question's mark scheme. It does not mark anything. The mark scheme opens with "Switch to a different colour for marking", which goes away when tapped.
+4. **Marking points as tick boxes:** every point for the question is shown together under "Mark your answer", grouped by part ("Q2a · 2 marks"), with the instruction "Tick each point you made. Different correct wording counts. Underlined words are essential." Each point is a short mark-scheme phrase, as set out in "Marking points and model answers for written self-review" in the learning and UI standards. A part with more points than marks says how many count in its heading, for example "any two". Ticks can be changed at any time and are saved on the device.
+5. **Calculations:** the working is one tick and the answer is another. A small line under a point gives what else to accept (a correct answer with no working, or a value carried forward from the learner's own earlier answer) and the value a common mistake gives.
+6. **Under the points** the page says what to write next to each part in the marking colour, for example Q2a: 1/2, and then shows the purple model answer. Every question has a model answer.
+7. **End:** the learner's own total and links to Learn for any part that lost a mark or, for full marks, a next practice task and an optional beyond-the-specification video, opened in a new tab and never embedded.
+
+The first pilot build showed one full-sentence point at a time with I got that and I didn't get that buttons. On 22 December 2026 the owner replaced this with the site's tick-box layout before any use with pupils, to keep the load of marking low.
+
+## Writing mark points
+
+- Write each point as a short mark-scheme phrase that a learner can match against their page alone. Follow "Marking points and model answers for written self-review" in the learning and UI standards: "or" between alternatives and never "/", brackets for optional words, **AND** where two things are needed, and underline for essential words (`__not__` in `marking.js`).
+- Write values as they would appear on the learner's page, for example "452 (mm²)".
+- A small line under a point (`small` in `marking.js`) says what else to accept, what to reject, or what to ignore. Keep it to one line. Use Reject for the wording or value AQA's examiners report as the common error.
+- When a question asks for significant figures or decimal places, that precision is part of the credit.
+- Feedback that does not change the mark goes in a `note` after the part.
+- An evaluation that needs both sides uses `any: 'any three, from both sides'` with `needs`, so a one-sided answer cannot get full marks. `needs.point` is one point that must be ticked, or a list of groups with one tick needed from each, for example `[[0, 1], [2, 3]]` when two points support and two do not.
+
+## Problem sets
+
+A page can have one to ten fixed problem sets. Numbers come from one rule in the page's `marking.js`, so the mark scheme is always worked out from the values the learner sees. Every page opens on set A. The Problem set switch changes it, the choice is remembered on that device, and `?set=B` in the address chooses a set, for example to hand out different sets in a class. Progress is kept separately for each set.
+
+Invented data should vary as real data do. Where a page asks about overlapping standard deviations, choose values for which a statistical test would agree, because overlap alone does not settle significance.
+
+## Files
+
+- `public/assets/independent-practice.js` and `.css`: the shared component.
+- `public/alevel/independent-practice/<page>/marking.js`: one page's problem sets and mark scheme.
+- `scripts/check-independent-practice.mjs`: checks every problem set's numbers and mark points, then the page in a browser.
+
+Each question is a `<section class="ip-q" id="q1">` inside a section card. The page keeps a plain review in `<details class="answer">`, so it still works without JavaScript (showing problem set A); the check keeps the antimicrobial review in step with `marking.js`.

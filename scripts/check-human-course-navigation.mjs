@@ -35,7 +35,9 @@ try {
     if (device === "phone") await course.tap();
     else await course.press("Enter");
     await heading.filter({ hasText: /^Human Biology$/ }).waitFor();
-    assert.equal(await main.locator(".hb-unit-list a").count(), 8);
+    // Eight unit links, plus the Flashcards button under the two exam units.
+    assert.equal(await main.locator('.hb-unit-list a:not([href="#flashcards"])').count(), 8);
+    assert.equal(await main.locator('.hb-unit-list a[href="#flashcards"]').count(), 1);
     await snapshot("course");
     await main.getByRole("link", { name: /F170.*Fundamentals of human biology/ }).press("Enter");
     await main.getByRole("heading", { name: /Start with a topic/ }).waitFor();

@@ -95,6 +95,7 @@ assert.equal(box.history.state.deckReturn,"#topic-b1");
 // Long definitions cannot be typed word for word, so those cards use Flip it; short answers use Type it.
 for(let i=0;i<40&&GCSE.isActive()&&!last.includes("Type your answer");i++)gFlipStep();
 assert(GCSE.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes('id="kr-reveal"'),"GCSE: a short-answer card uses Type it by default");
+assert(!last.includes("Needs more work"),"GCSE: a card with no misses is not labelled");
 el("kr-input").value="definitely not an answer";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-result").hidden,false,"GCSE: a wrong typed answer shows the expected answer");
 assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was right too");
@@ -186,6 +187,21 @@ assert.deepEqual(Object.keys(sent).sort(),["answer","clue","deck","id","typed","
 assert.equal(sent.typed,"my own wording");assert.equal(posts[0].opts.credentials,"omit");assert.equal(posts[0].opts.referrerPolicy,"no-referrer");
 assert.equal(el("kr-claim").hidden,true);el("kr-next").click();
 assert.equal(eng().get(sent.id).lastEvidence,"claimed");assert(!eng().secure(sent.id),"A claimed answer never makes a card secure");
+// A card missed four times that is not secure is labelled, and offers the way back to its lesson after the answer.
+{const A3=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},learn:base=>({href:"#topic-"+base.deck})});
+ data.delete(ACTIVE);nextCard();A3.route("spaced-weak");assert(A3.isActive());
+ const ids=JSON.parse(box.localStorage.getItem(ACTIVE)).original;
+ for(const id of ids){const before=eng().get(id)?.again||0;for(let i=before;i<4;i++)eng().mark(id,false,Date.now());assert(eng().get(id).again>=4);}
+ // A review reads its records when it is created, so make a fresh one after the misses are recorded.
+ const A4=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},learn:base=>({href:"#topic-"+base.deck})});
+ data.delete(ACTIVE);nextCard();A4.route("spaced-weak");
+ assert(last.includes('<p class="kr-flag">Needs more work <span aria-hidden="true">💪🏼</span></p>'),"a card missed four times is labelled");
+ assert(last.includes('<p class="kr-relearn"><a class="kr-linkbtn" href="#topic-a1">Go back to the lesson</a></p>'),"the labelled card links back to its lesson");
+ assert(last.indexOf("kr-relearn")>last.indexOf('id="kr-result"'),"the link sits with the answer, not before it");
+ assert(!/missed|4 times|\b4\b misses/i.test(last),"no count is shown");
+ const plain=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){}});
+ data.delete(ACTIVE);nextCard();plain.route("spaced-weak");assert(last.includes("kr-flag")&&!last.includes("kr-relearn"),"without a lesson to link to, only the label shows");
+ data.delete(ACTIVE);nextCard();}
 // With reports switched off the button stays hidden.
 data.delete(ACTIVE);nextCard();reportsOn="";A2.route("spaced-weak");assert(A2.isActive());
 el("kr-input").value="another wording";el("kr-form").onsubmit({preventDefault(){}});

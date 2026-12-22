@@ -1,0 +1,87 @@
+/* Independent Practice: start panel, commit step and one-point-at-a-time self-marking.
+   Colours come from the course skin where it is loaded, with A-level fallbacks. */
+.ip-legacy[hidden]{display:none!important}
+.ip-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ip-start{border:2px solid var(--skin-accent,#1f6f68);border-radius:var(--skin-radius-panel,8px);background:var(--skin-panel,#fff);padding:1rem 1.25rem;margin:1rem 0 1.25rem}
+.ip-start p{margin:.45rem 0}
+.ip-time{font-weight:700;color:var(--skin-accent,#1f6f68)}
+.ip-how{margin:.25rem 0 .75rem;padding-left:1.4rem}
+.ip-how li{margin:.3rem 0}
+.ip-donow{background:var(--skin-accent-soft,#e6f2f0);border-radius:6px;padding:.6rem .9rem;margin:.9rem 0}
+.ip-start .ip-donow p{margin:.15rem 0;font-size:1.25rem;line-height:1.35}
+.ip-start .ip-donow .ip-title-line{margin-top:.4rem;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:4px}
+.ip-sets a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:6px}
+.ip-sets a[aria-current]{font-weight:700;color:inherit;text-decoration:none;border:2px solid var(--skin-accent,#1f6f68)}
+.ip-note{color:#4a5a66}
+.ip-warn{border-left:4px solid #a4561b;padding-left:.75rem}
+.ip-primary,.ip-secondary{font:inherit;font-weight:700;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--skin-radius-control,8px);cursor:pointer}
+.ip-primary{background:var(--skin-accent,#1f6f68);color:var(--skin-on-accent,#fff);border:2px solid var(--skin-accent,#1f6f68)}
+.ip-secondary{display:inline-flex;align-items:center;background:transparent;color:var(--skin-accent,#1f6f68);border:2px solid var(--skin-accent,#1f6f68);text-decoration:none}
+.ip-primary:focus-visible,.ip-secondary:focus-visible,.ip-link-btn:focus-visible,.ip-pen:focus-visible,.ip-summary:focus-visible{outline:3px solid #2469ad;outline-offset:3px}
+.ip-ready .practice-card.ip-locked > :not(h2):not(.ip-lock-note):not(.ip-keep),.ip-ready .ip-q-locked{display:none}
+.ip-lock-note{font-style:italic;color:#4a5a66}
+.ip-q{margin:1.75rem 0 0}
+.ip-q h3{margin:1.25rem 0 .35rem;font-size:1.15rem}
+.ip-q .ip-marks{font-weight:400;font-size:1rem;letter-spacing:normal}
+.ip-frame{margin:.35rem 0;padding-left:.9rem;border-left:3px solid var(--skin-line,#c9d6d3)}
+.ip-nowrap{white-space:nowrap}
+.ip-review .ip-part-note{margin:.2rem 0 .6rem;font-size:.94rem}
+.ip-review .model-points-check label small{display:block;font-size:.9rem;color:#4f5f67}
+.ip-review .ip-summary strong span{white-space:nowrap}
+.ip-note{background:#fff4d6;border-radius:10px;padding:.65rem .85rem;margin:1rem 0}
+.ip-review{margin-top:1rem}
+.ip-pen{font:inherit;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:44px;margin:0 0 .75rem;padding:.55rem 1rem;text-align:left;cursor:pointer;color:#17303d;background:#fff6d6;border:2px solid #a67c00;border-radius:var(--skin-radius-control,8px)}
+.ip-pen::after{content:"\00d7";font-size:1.3rem;line-height:1}
+.ip-part-h{margin:1rem 0 .4rem;font-size:1rem}
+.ip-help{margin:.1rem 0 .5rem}
+.ip-pick{margin:.35rem 0 .6rem;padding-left:1.2rem}
+.ip-q .ip-review-h{margin:.25rem 0 .5rem;font-size:1.05rem}
+.ip-answer-figure{margin:.5rem 0 1rem;max-width:32rem}
+.ip-answer-figure img{display:block;width:100%;height:auto}
+.ip-ask{margin:.35rem 0 .1rem;font-weight:700}
+.ip-line{margin:.35rem 0}
+.ip-ratings{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.ip-link-btn{font:inherit;background:none;border:0;padding:.2rem;color:var(--skin-accent,#1f6f68);text-decoration:underline;cursor:pointer;min-height:44px}
+.ip-feedback-note{margin:.35rem 0;padding:.4rem .7rem;border-left:4px solid #a4561b;background:#fbf3ec}
+.ip-summary{margin:.6rem 0;padding:.6rem .8rem;background:var(--skin-accent-soft,#e6f2f0);border-radius:6px}
+.ip-summary p{margin:.25rem 0}
+.ip-block-end{margin-top:.75rem}
+.ip-end h3{margin:1rem 0 .4rem}
+.ip-next{list-style:none;padding:0;display:grid;gap:.5rem}
+.ip-next a:not(.ip-video)::before{content:"\2192\00a0"}
+.ip-video{display:flex;align-items:center;gap:.75rem;max-width:34rem;padding:.65rem .85rem;border:2px solid var(--skin-line,#c9d6d3);border-radius:var(--skin-radius-panel,8px);background:var(--skin-panel,#fff);color:inherit;text-decoration:none}
+.ip-video:hover{border-color:var(--skin-accent,#1f6f68)}
+.ip-video:focus-visible{outline:3px solid #2469ad;outline-offset:3px}
+.ip-video-icon{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#c4302b;color:#fff;font-size:1rem;padding-left:.15rem}
+.ip-video-text{display:grid;gap:.1rem}
+.ip-video-kicker{font-size:.85rem;color:#4a5a66}
+.ip-video-title{font-weight:700;color:var(--skin-accent,#1f6f68);text-decoration:underline}
+.ip-video-out{margin-left:auto;font-weight:700;color:var(--skin-accent,#1f6f68)}
+
+@media print{
+  html{font-size:10.5pt}
+  #main{line-height:1.35}
+  #main p{margin:.25rem 0;line-height:1.35}
+  #main h2{margin:.6rem 0 .3rem}
+  .ip-start{padding:.4rem .8rem;margin:.4rem 0 .6rem}
+  .ip-start .ip-donow{padding:.2rem 0;margin:.2rem 0}
+  .ip-start .ip-donow p{font-size:1.05rem}
+  .homework table :is(th,td){padding:.2rem .4rem;line-height:1.25}
+  .wrap.practice-page{padding-top:0}
+  .ip-legacy[hidden]{display:none!important}
+  .refresher,button{display:none!important}
+  .practice-card figure{max-width:8.5cm;margin:.4rem auto}
+  .practice-card figure svg,.practice-card figure img{max-height:6cm;width:auto;max-width:100%;margin:0 auto}
+  .practice-card .ip-plate svg{max-height:6.5cm}
+  .topbar,.footer,.skip,.breadcrumb,.ip-noprint,.ip-review,.ip-end,.page-hero nav,.homework nav{display:none!important}
+  .ip-ready .practice-card.ip-locked > :not(h2):not(.ip-lock-note):not(.ip-keep),.ip-ready .ip-q-locked{display:revert}
+  .ip-keep{display:none!important}
+  .ip-start{border:1px solid #000;break-inside:avoid}
+  .practice-card{border:0;box-shadow:none;padding:0;margin:0 0 1rem}
+  .homework .practice-card{margin:0 0 .5rem}
+  .ip-q{margin-top:.5rem;break-inside:avoid}
+  .ip-q h3{margin:.5rem 0 .1rem;break-after:avoid}
+  figure,.data-table,table,.homework li{break-inside:avoid}
+  h2,figure,.data-table{break-after:avoid}
+  .data-table{overflow:visible}
+}
