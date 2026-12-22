@@ -12,6 +12,8 @@ const localStorage={getItem(k){return memory.has(k)?memory.get(k):null;},setItem
 const ctx=vm.createContext({window,document,location,localStorage,console,Date,Math});
 function load(p){vm.runInContext(read(p),ctx,{filename:p});}
 load("assets/spaced-review.js");
+load("assets/flashcard-match.js");
+load("human-biology/flashcard-rules.js");
 load("assets/flashcard-runner.js");
 load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
