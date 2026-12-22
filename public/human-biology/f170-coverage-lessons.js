@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   if (!window.KeystoneGapLessons) return;
-  const F = window.KeystoneGapFigure, hb = "/human-biology/", bank = "/assets/diagram-bank/", clin = "/assets/clinical-photos/";
+  const F = window.KeystoneGapFigure, C = window.KeystoneGapCommonsPhoto, mic = "/assets/micrographs/", hb = "/human-biology/", bank = "/assets/diagram-bank/", clin = "/assets/clinical-photos/";
   window.KeystoneGapLessons([
     { k: "f170/1.1.5.inheritance", p: false, t: "How are characteristics inherited?",
       g: "Use alleles, genotype and phenotype to predict offspring with a Punnett square, and explain mitochondrial inheritance.",
@@ -201,7 +201,8 @@
         ["i", "examples", "Repair, support or replace", [
           "When an organ fails it may be repaired, supported by a device or replaced. A faulty heart valve can be replaced with a mechanical valve, and a pump can support a weak ventricle. Dialysis filters the blood in kidney failure. A ventilator supports failing lungs. A broken bone can be held with a metal plate, and a worn hip joint can be replaced with an artificial one.",
           "A diseased part of the stomach or intestine can be removed by surgery. There is no long-term artificial liver, so liver failure needs a transplant. Part of a liver from a living donor can be used, because liver tissue regrows."],
-          [F(clin + "haemodialysis.webp", 640, 640, "A man sits in a reclining chair under a white blanket beside a haemodialysis machine. Tubing carries blood from his arm to the machine. A nurse in blue scrubs and gloves stands by the machine.", "Image: haemodialysis. A machine filters the blood and returns it to the body.")]],
+          [C(mic + "hb-mechanical-heart-valves.webp", 720, 764, "Nine artificial heart valves of different designs laid out on purple cloth. Each has a pale fabric ring around a ball, disc or flap that opens and closes.", "Mechanical heart valves of several designs. Each lets blood through in one direction only.", "Mechanical_heart_valves.jpg", "Z22", ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "Resized and converted to WebP"),
+           F(clin + "haemodialysis.webp", 640, 640, "A man sits in a reclining chair under a white blanket beside a haemodialysis machine. Tubing carries blood from his arm to the machine. A nurse in blue scrubs and gloves stands by the machine.", "Image: haemodialysis. A machine filters the blood and returns it to the body.")]],
         ["i", "compare", "Comparing artificial organs with transplants", [
           "Advantages of artificial organs and devices: there is no wait for a donor, and the immune system does not reject them in the way it rejects a donor organ, so immunosuppressant drugs are not needed.",
           "Disadvantages: a device usually does only part of the organ's job. Dialysis filters the blood but does not make hormones. A device may need a power supply or several hospital visits a week, can wear out, and can cause blood clots or infection. A transplant can restore full function, but donors are scarce, the organ can be rejected, and immunosuppressant drugs raise the risk of infection."]],
@@ -293,7 +294,8 @@
       s: [
         ["i", "divisions", "Central and autonomic nervous systems", [
           "The central nervous system (CNS) is the brain and spinal cord. Nerves outside the CNS carry impulses to it and away from it. The autonomic nervous system (ANS) is the part that controls actions we do not consciously control, such as heart rate, breathing rate and digestion.",
-          "The two are linked. Centres in the brain, such as the medulla, receive information from receptors and send impulses along autonomic nerves to organs. For example, during exercise the medulla sends impulses that speed up the heart."]],
+          "The two are linked. Centres in the brain, such as the medulla, receive information from receptors and send impulses along autonomic nerves to organs. For example, during exercise the medulla sends impulses that speed up the heart."],
+          [F(bank + "nervous-system-divisions.svg", 380, 246, "A branching chart. The nervous system divides into the central nervous system, CNS, and the nerves outside the CNS. The CNS divides into the brain and the spinal cord. The nerves outside the CNS include the autonomic nervous system, ANS.", "The autonomic nervous system is made of nerves outside the CNS, but centres in the brain control it.")]],
         ["c", "autonomic", "Which part of the nervous system changes the heart rate without conscious thought?", "The autonomic nervous system.",
           [["The sensory neurones alone.", "Sensory neurones carry information in; they do not control the heart."], ["The spinal reflex arc only.", "A spinal reflex arc controls actions such as withdrawing a hand."], ["The muscles of the rib cage.", "Muscles are effectors, not part of the nervous system."]],
           "The autonomic nervous system controls organs without conscious thought.", "Do you decide your own heart rate?"],
@@ -318,7 +320,8 @@
           "Rod-shaped bacteria are bacilli.", "Which word means rod-shaped?"],
         ["i", "growth", "Agar plates and nutrient broths", [
           "Bacteria can be grown on solid agar in a plate or in a liquid nutrient broth. Agar suits culturing because it is a firm jelly that holds the nutrients and that most bacteria cannot digest. On a plate, each visible colony has grown from one cell or a small group, so colonies can be counted. Only bacteria that can grow on that agar and at that temperature appear, and colonies that merge are hard to count.",
-          "In a broth, growth makes the liquid cloudy. Cloudiness shows that growth has happened and roughly how much. It does not show how many kinds of bacteria are present, and dead cells still make the broth cloudy."]],
+          "In a broth, growth makes the liquid cloudy. Cloudiness shows that growth has happened and roughly how much. It does not show how many kinds of bacteria are present, and dead cells still make the broth cloudy."],
+          [C(mic + "hb-agar-plate-colonies.webp", 720, 557, "An agar plate seen from above on a dark bench. Many small, pale, round colonies are dotted across the clear agar. Handwriting on the base of the dish shows through.", "Each pale dot is a colony. Where colonies are separate they can be counted.", "Colonies_of_Escherichia_coli_on_agar_plate.jpg", "Gaurav", ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "Cropped, resized and converted to WebP")]],
         ["c", "cloudy", "A nutrient broth turns cloudy after two days. What can be concluded?", "Microbes have grown in it.",
           [["Only one species is present.", "Cloudiness does not show how many kinds are present."], ["All the cells are still alive.", "Dead cells also make a broth cloudy."], ["The exact number of cells.", "Cloudiness gives only a rough idea of how much growth there is."]],
           "A cloudy broth shows that growth has happened, and little more.", "What makes the liquid cloudy?"],

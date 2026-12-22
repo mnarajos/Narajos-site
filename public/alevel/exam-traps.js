@@ -16,7 +16,7 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2><p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p></div>";
-    if (s.at === 0) h += '<p class="et-intro">Each one is based on an error that AQA examiners have reported. Decide what gains the marks.</p>';
+    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that AQA examiners have reported. Decide what gains the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark)" : " marks)") + "</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       q.table.rows.map(function (row) { return "<tr>" + row.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
@@ -45,15 +45,19 @@
     var k = key(), main = document.querySelector("main"), box = document.querySelector(".exam-traps");
     if (box && box.getAttribute("data-traps") !== k) { box.remove(); box = null; }
     if (!k || !main || !main.querySelector("h1")) return;
-    if (!box) {
-      var before = main.querySelector(".companion-lesson-actions, .lesson-next, .lesson-pager");
-      if (!before) return;
-      while (before.parentNode !== main) before = before.parentNode;
+    var before = main.querySelector(".companion-lesson-actions, .lesson-next, .lesson-pager");
+    while (before && before.parentNode !== main) before = before.parentNode;
+    var fresh = !box;
+    if (fresh) {
       box = document.createElement("section");
       box.className = "exam-traps"; box.setAttribute("data-traps", k); box.setAttribute("aria-labelledby", "et-h");
-      main.insertBefore(box, before);
-      draw(box);
     }
+    /* Pages without a next-lesson row (practicals, some step lessons): keep the panel last. */
+    if (before ? fresh || box.hasAttribute("data-last") : main.lastElementChild !== box) {
+      box.toggleAttribute("data-last", !before);
+      main.insertBefore(box, before || null);
+    }
+    if (fresh) draw(box);
     if (box.hidden !== !ready(k)) box.hidden = !ready(k);
   }
   document.addEventListener("change", function (e) {

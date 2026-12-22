@@ -380,7 +380,7 @@
       "aaq-fertilisation": ["SCI-0356", "aaq"], "aaq-ovulation": ["SCI-0625", "aaq"],
       "enzyme": ["SCI-0323", "alevel-biology"], "mitosis": ["SCI-0549", "alevel-biology"],
       "diffusion": ["SCI-0253", "alevel-biology"], "osmosis": ["SCI-0622", "alevel-biology"],
-      "gene": ["SCI-0388", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
+      "gene": ["SCI-1153", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
       "phenotype": ["SCI-0666", "alevel-biology"], "homeostasis": ["SCI-0430", "alevel-biology"]
     };
     const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;

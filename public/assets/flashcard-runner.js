@@ -4,6 +4,15 @@
 /* First letter of each word with the rest hidden: "clonal selection" becomes "c_____ s_______". */
 function hintPattern(answer){return String(answer).replace(/[A-Za-z]+/g,function(w){return w.charAt(0)+new Array(w.length).join("_");});}
 function hintLabel(answer){var w=String(answer).match(/[A-Za-z]+/g)||[];return "Hint: "+w.length+(w.length===1?" word, starting with ":" words, starting with ")+w.map(function(x){return x.charAt(0);}).join(", ");}
+/* A card is typed only when its answer can be typed on an ordinary keyboard and is not an equation. Anything else
+   (Greek letters, superscripts, arrows, fractions, equations) uses Flip it, so a student is never asked to type
+   something their keyboard cannot produce. An accepted alternative that is plain text keeps the card typed:
+   "Hydrogen ions (H⁺)" stays typed because "H+" is accepted. */
+function plainKeys(text){return /^[A-Za-z0-9 \-'’,.()\/+%:;&]+$/.test(String(text).trim());}
+function keyboardable(answer,aliases){
+ if(/[=→⟦]/.test(String(answer)))return false;
+ return plainKeys(answer)||(aliases||[]).some(plainKeys);
+}
 function create(E){
  /* A host may supply its own record store (the Science Dictionary keeps review history with each saved card). */
  var engine=E.engine||root.KeystoneReview.open(E.engineId||"aqa-alevel-biology-7402");
@@ -100,7 +109,7 @@ function create(E){
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
   var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
-  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base)),total=active.original.length,toast=active.toast;delete active.toast;
+  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base))&&keyboardable(answer,base.aliases),total=active.original.length,toast=active.toast;delete active.toast;
   var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
@@ -114,6 +123,7 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<form id="kr-retype-form" class="kr-retype" novalidate hidden><label for="kr-retype" class="kr-subtle">Type the answer to continue</label><input type="text" class="kr-typed" id="kr-retype" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="kr-typed-feedback" id="kr-retype-msg" aria-live="polite"></p></form>'+
      '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
      '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
      '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
@@ -159,6 +169,13 @@ function create(E){
   var result=document.getElementById("kr-result"),comparison=document.getElementById("kr-comparison"),row=document.getElementById("kr-checkrow"),next=document.getElementById("kr-next");
   var claim=document.getElementById("kr-claim"),hintBtn=document.getElementById("kr-hintbtn"),hintLine=document.getElementById("kr-hintline");
   var id=active.queue[0],done=false,auto=!!(E.fhintAuto&&E.fhintAuto(answer)),pattern=hintPattern(answer);
+  /* After a miss the student types the expected answer once before moving on. It is shown just above, so this is
+     copying for spelling, not recall, and the card is still recorded as a miss. Any accepted alternative counts
+     (for example GP). There is no way past: only cards a keyboard can type are typed at all (see keyboardable). */
+  var reForm=document.getElementById("kr-retype-form"),reInput=document.getElementById("kr-retype"),reMsg=document.getElementById("kr-retype-msg");
+  function plain(x){return String(x).toLowerCase().replace(/\s+/g," ").trim();}
+  function retypeNeeded(){return !!reForm&&active.checked==="again";}
+  function retypeOk(){var t=reInput.value.trim();if(!t)return false;if(plain(t)===plain(answer))return true;var j=judge(t);return !!j.r&&j.r!=="near";}
   function judge(typed){
    var r=E.fmatch?E.fmatch(typed,[answer].concat(base.aliases)):(engine.matches(typed,answer,base.aliases)?"exact":"");
    return {r:r,note:E.fnote?E.fnote():"",reject:!!(E.freject&&E.freject())};
@@ -176,7 +193,8 @@ function create(E){
    if(active.checkedNote&&!active.skipped&&c!=="claimed")msg+=" "+active.checkedNote;
    if(ok&&c!=="claimed"&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
    if(claim)claim.hidden=!(c==="again"&&!active.skipped&&!active.checkedReject&&reportsOn()&&String(active.checkedTyped||"").trim());
-   next.focus();
+   if(reForm)reForm.hidden=!retypeNeeded();
+   if(retypeNeeded())reInput.focus();else next.focus();
   }
   function record(matched,near,skipped,note,reject,typed){
    var used=!!(active.hinted&&active.hinted[id])&&!auto;
@@ -197,7 +215,10 @@ function create(E){
    if(active.phase!=="back"||active.checked!=="again"||active.checkedReject||done)return;
    sendReport(base,active.checkedTyped);active.checked="claimed";saveActive();showChecked(false);
   };
-  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;
+   if(retypeNeeded()&&!retypeOk()){reMsg.textContent=reInput.value.trim()?"Not quite. Copy the answer shown above: "+answer+".":"Type the answer shown above: "+answer+".";reInput.focus();return;}
+   done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  if(reForm){reForm.onsubmit=function(ev){ev.preventDefault();next.onclick();};reInput.oninput=function(){reMsg.textContent="";};}
   if(active.phase==="back"&&active.checked)showChecked(false);else input.focus();
  }
  function finish(){
@@ -225,5 +246,5 @@ function create(E){
  function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
  return {route:route,isActive:isActive,adopt:adopt,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
-root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern};
+root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);

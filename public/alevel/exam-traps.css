@@ -1,4 +1,6 @@
 .exam-traps{margin:1.75rem 0;padding:1rem 1.1rem 1.1rem;border:1px solid var(--line,#97aaa5);border-radius:12px;background:var(--card,#fff)}
+.exam-traps,.exam-traps .btn{overflow-wrap:break-word;hyphens:manual;max-width:100%;box-sizing:border-box}
+.et-opts label>span{min-width:0}
 .exam-traps[hidden]{display:none}
 .et-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem}
 .exam-traps h2{margin:0;font-size:1.25rem;scroll-margin-top:5.5rem}
@@ -13,7 +15,7 @@
 .et-table th,.et-table td{border:1px solid var(--line,#97aaa5);padding:.4rem .5rem;text-align:start;font-weight:400}
 .et-table thead th{font-weight:700}
 .et-opts{border:0;margin:0;padding:0;min-width:0}
-.et-opts legend{font-weight:700;padding:0;margin-bottom:.5rem}
+.et-opts legend{max-width:100%;font-weight:700;padding:0;margin-bottom:.5rem}
 .et-opts label{display:flex;gap:.65rem;align-items:flex-start;min-height:44px;padding:.6rem .75rem;margin:0 0 .5rem;border:1px solid var(--line,#97aaa5);border-radius:.6rem;cursor:pointer}
 .et-opts input{flex:none;margin-top:.3rem}
 .et-opts label.et-right{border:2px solid var(--acc,#276a62);font-weight:650}
@@ -24,3 +26,4 @@
 .et-hint{margin:.75rem 0 0}
 .et-fb:focus,.et-exam:focus{outline:none}
 .et-fb p{margin:.75rem 0 0}
+.exam-traps .frac-nb{white-space:normal}

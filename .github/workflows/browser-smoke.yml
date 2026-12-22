@@ -316,6 +316,8 @@ jobs:
         run: node scripts/check-plant-transport-pilot.mjs
       - name: Test A-level Topic 8 learning routes
         run: node scripts/check-alevel-topic8-routes.mjs
+      - name: Test the gene mutations simulation
+        run: node scripts/check-gene-mutations.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Check the A-level CRAS profile is up to date
@@ -400,6 +402,8 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test wording review page
+        run: node scripts/check-wording-review.mjs
       - name: Test reviewed dictionary Word help mappings
         run: node scripts/check-dictionary-word-mappings.mjs
       - name: Test GCSE answer selection and checking
