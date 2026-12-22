@@ -2193,13 +2193,13 @@
       "id": "SCI-0136",
       "term": "cell division",
       "sense": "General",
-      "definition": "The process by which one cell produces new daughter cells.",
+      "definition": "The process by which one cell splits to produce two new daughter cells.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "Meiosis involves two cell divisions and can produce four daughter cells.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
