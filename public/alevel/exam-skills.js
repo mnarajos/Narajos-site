@@ -423,7 +423,37 @@
     return box.firstElementChild ? box : null;
   }
 
-  function model(host, family, state, persist, finish, finishLabel = "Try with support", backToIdea = null) {
+  // Contents of a step-by-step lesson: one closed fold-out that says where the learner is
+  // and opens to a list of every step, so any step can be reached in one go.
+  function stepContents(family, state, { current = null, idea = null, open, questions = null }) {
+    const total = family.model.length;
+    const box = node("details", null, "al-contents");
+    box.append(node("summary", current === null ? "Contents: " + total + " steps" : "Contents: step " + (current + 1) + " of " + total));
+    const nav = node("nav");
+    nav.setAttribute("aria-label", "Steps in this lesson");
+    const list = node("ul");
+    function entry(text, action, { here = false, done = false } = {}) {
+      const item = node("li"), b = node("button", null);
+      b.type = "button";
+      b.append(node("span", text));
+      if (here) b.setAttribute("aria-current", "step");
+      if (here || done) b.append(node("small", here ? "You are here" : "Done"));
+      b.onclick = () => { box.open = false; action(); };
+      item.append(b);
+      list.append(item);
+    }
+    if (idea) entry("Key idea", idea);
+    family.model.forEach((_, i) => {
+      const saved = state.stepChecks?.[i];
+      entry(family.stepHeadings?.[i] || family.checks[i]?.label || "Step " + (i + 1), () => open(i),
+        { here: i === current, done: Boolean(saved?.correct || saved?.revealed) });
+    });
+    if (questions) entry("Questions", questions);
+    nav.append(list);
+    box.append(nav);
+    return box;
+  }
+  function model(host, family, state, persist, finish, finishLabel = family.checks ? "Go to the questions" : "Try with support", backToIdea = null) {
     const paper = paperRoutes[family.id] || (family.id === "geneExpression" ? { stimulus: "Investigation" } : null);
     const block = node("section", null, "al-teaching al-model");
     // Step-by-step lessons alternate a short input (text and figure) with a
@@ -440,18 +470,29 @@
     const controls = node("div", null, "al-controls");
     const last = family.model.length - 1;
     let index = Math.min(last, Math.max(0, state.modelIndex || 0));
+    const contentsHost = node("div", null, "al-contents-host");
     function show(i) {
       index = i;
       state.modelIndex = index;
       persist();
       update();
+      // Start each step at its top, not wherever the last button happened to be.
+      if (checks && block.getBoundingClientRect().top < 0) block.scrollIntoView({ block: "start" });
+    }
+    function jump(i) {
+      show(i);
+      const target = panel.querySelector(".al-step-heading") || checkHost.querySelector(".al-step-check-label");
+      if (target) focus(target);
     }
     const previous = button("Previous step", () => index ? show(index - 1) : backToIdea?.());
     const next = button("Next step", () => index < last ? show(index + 1) : finish());
     next.classList.add("primary");
     previous.classList.add("al-secondary");
-    controls.append(next, previous);
-    block.append(heading, panel, announcement, art, checkHost, controls);
+    previous.classList.add("al-step-previous");
+    next.classList.add("al-step-next");
+    controls.classList.add("al-step-controls");
+    controls.append(previous, next);
+    block.append(heading, ...(checks ? [contentsHost] : []), panel, announcement, art, checkHost, controls);
     const count = node("span", null, "al-task-count");
     if (paper) {
       const context = node("div", null, "al-task-stimulus");
@@ -641,6 +682,10 @@
       target.append(box);
       return done;
     }
+    function drawContents() {
+      contentsHost.replaceChildren(stepContents(family, state, { current: index, idea: backToIdea, open: jump,
+        questions: backToIdea ? finish : null }));
+    }
     function update() {
       // Keep the opening context beside each new step. Earlier steps remain
       // available with Previous without making the controls recede down a phone.
@@ -705,6 +750,7 @@
         // Next step stays available (nothing is blocked), but Check is the main
         // action until the question is answered or its answer is shown.
         const done = renderCheck(index);
+        drawContents();
         next.classList.toggle("primary", done);
         next.classList.toggle("al-secondary", !done);
       }
@@ -725,7 +771,7 @@
         state.stepLayout = family.scrollLayout;
         persist();
       }
-      block.replaceChildren(node("h2", family.scrollHeading || "Learn it step by step"));
+      block.replaceChildren(node("h2", family.scrollHeading || "Learn it step by step"), contentsHost);
       const sections = [];
       // A section is shown once every earlier question has been answered, had its
       // answer shown, or been skipped, so the learner works through them in order.
@@ -743,6 +789,14 @@
           if (open && !done) open = false;
         });
         go.hidden = sections.some(entry => entry.section.hidden);
+        contentsHost.replaceChildren(stepContents(family, state, { questions: finish, open: i => {
+          // Choosing a later section skips the unanswered questions before it.
+          sections.forEach(entry => { if (entry.i < i && !entry.skip.hidden) (state.stepChecks[entry.i] ||= {}).skipped = true; });
+          persist();
+          reveal(false);
+          const target = sections[i].section.querySelector(".al-step-heading, .al-step-check-label");
+          if (target) focus(target);
+        } }));
         if (moveTo && opened) {
           const heading = opened.querySelector(".al-step-heading, .al-step-check-label");
           if (heading) { heading.tabIndex = -1; focus(heading); }
@@ -917,6 +971,10 @@
           panel.append(related);
         }
         panel.append(start);
+        if (family.checks) panel.append(stepContents(family, state, {
+          open: i => { state.phase = "model"; state.modelIndex = i; persist(); show(true); },
+          questions: () => practiseNow(true, true),
+        }));
         if (options.notes) panel.append(options.notes);
         active.append(panel);
         if (moveFocus) focus(heading);
@@ -976,7 +1034,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && !family.scroll && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : "Skip the worked example", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : family.checks ? "Go straight to questions" : "Skip the worked example", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }

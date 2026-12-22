@@ -14,13 +14,13 @@ Rules in brief:
 | Set | Questions | Mean C / R / A / S | High demand | Low demand | Jumps | Lessons with no question totalling 8+ |
 |---|---|---|---|---|---|---|
 | a1 Biological molecules | 256 | 1.5 / 1.4 / 2.0 / 1.5 | 16% | 49% | 51 | none |
-| a2 Cells | 286 | 1.5 / 1.3 / 2.0 / 1.6 | 13% | 44% | 63 | none |
-| a3 Exchange and transport | 366 | 1.6 / 1.3 / 2.0 / 1.7 | 15% | 34% | 70 | none |
-| a4 Genetic information, variation, and relationships between organisms | 349 | 1.6 / 1.4 / 2.0 / 1.6 | 14% | 39% | 67 | none |
+| a2 Cells | 299 | 1.6 / 1.4 / 2.0 / 1.6 | 16% | 42% | 72 | none |
+| a3 Exchange and transport | 377 | 1.6 / 1.4 / 2.0 / 1.7 | 18% | 33% | 76 | none |
+| a4 Genetic information, variation, and relationships between organisms | 356 | 1.6 / 1.4 / 2.0 / 1.6 | 15% | 38% | 73 | none |
 | a5 Energy transfers in and between organisms | 321 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 38% | 71 | none |
 | a6 Organisms respond to changes in their internal and external environments | 389 | 1.5 / 1.3 / 1.9 / 1.6 | 14% | 42% | 84 | none |
-| a7 Genetics, populations, evolution, and ecosystems | 289 | 1.5 / 1.3 / 2.0 / 1.6 | 17% | 46% | 51 | none |
-| a8 The control of gene expression | 210 | 1.5 / 1.3 / 2.2 / 1.5 | 18% | 43% | 44 | none |
+| a7 Genetics, populations, evolution, and ecosystems | 300 | 1.5 / 1.4 / 2.0 / 1.6 | 20% | 44% | 58 | none |
+| a8 The control of gene expression | 213 | 1.5 / 1.4 / 2.2 / 1.5 | 19% | 43% | 46 | none |
 | p3s Practical and maths skills | 91 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
 | p3e Evaluating evidence | 93 | 1.6 / 1.3 / 1.7 / 1.7 | 9% | 35% | 17 | none |
 | p3w Essay | 153 | 1.7 / 1.4 / 1.8 / 1.6 | 22% | 39% | 32 | echecks, efix1, efix2, erel, ewhw |
