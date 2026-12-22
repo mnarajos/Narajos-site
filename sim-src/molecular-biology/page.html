@@ -25,12 +25,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="description" content="Interactive A-level Biology simulations of DNA replication, the Meselson and Stahl experiment, transcription, splicing and translation.">
 <!--@@ gx -->
-<title>Control of gene expression simulation | A-level Biology</title>
+<title>Gene expression and mutation simulation | A-level Biology</title>
 <link rel="canonical" href="https://narajos.com/teaching/simulations/gene-expression-mutation/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
-<meta property="og:title" content="Control of gene expression simulation | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology models of the control of gene expression: epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta property="og:title" content="Gene expression and mutation simulation | A-level Biology">
+<meta property="og:description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/gene-expression-mutation/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -38,13 +38,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Control of gene expression simulation | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology models of the control of gene expression: epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta name="twitter:title" content="Gene expression and mutation simulation | A-level Biology">
+<meta name="twitter:description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology models of the control of gene expression: epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta name="description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
 <!--@@ end -->
 <style>
 :root{
@@ -60,6 +60,60 @@ body{margin:0;background:var(--bg);color:var(--txt);
 h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 .sub{font-size:12.5px;color:var(--dim);margin:0 0 12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+<!--@@ gx -->
+.main[hidden],#mut[hidden]{display:none}
+#mut{max-width:1000px}
+.mu-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
+.mu-now[hidden]{display:none}
+@media(min-width:1100px){#mut{max-width:none}#mu-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}#mu-side{position:sticky;top:10px}#mu-side .mu-task{margin-top:.3rem}.mu-now{display:none}}
+@media(max-width:430px){.mu-b{width:17px}.mu-strip{padding:8px 6px;gap:5px 3px}.mu-t{padding:3px 2px 4px}}
+.mu-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.mu-row>span.mu-lab{font-size:13px;font-weight:700;color:var(--dim)}
+#mut button.act{min-height:44px;font-size:14px}
+#mut button.act[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#12212b}
+#mut button.act:disabled{opacity:.45;cursor:not-allowed}
+.mu-h{font-size:15px;margin:.9rem 0 .15rem}
+.mu-note{font-size:14px;color:var(--dim);margin:.1rem 0 .4rem;max-width:62ch;line-height:1.5}
+.mu-strip{display:flex;flex-wrap:wrap;gap:6px 5px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
+.mu-legend{display:grid;grid-template-rows:14px repeat(3,26px);gap:3px;font-size:11px;font-weight:700;color:var(--dim);align-items:center;padding-right:2px}
+.mu-t{display:grid;grid-template-rows:14px repeat(3,26px);gap:3px;justify-items:center;padding:3px 3px 4px;border:2px solid transparent;border-radius:8px}
+.mu-t.chg{border-color:var(--accent);background:rgba(224,160,33,.10)}
+.mu-t.fs{border-style:dashed}
+.mu-t.untr .mu-aa{color:var(--dim)}
+.mu-n{font-size:10.5px;color:var(--dim);font-weight:700}
+.mu-b3{display:flex;gap:1px}
+.mu-b{width:19px;height:26px;display:inline-flex;align-items:center;justify-content:center;font:700 14px ui-monospace,Menlo,Consolas,monospace;color:#10202b;border:0;border-radius:4px;padding:0}
+button.mu-b{cursor:pointer}
+button.mu-b:disabled{cursor:not-allowed;opacity:.55}
+button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.mu-b.A{background:var(--A)}.mu-b.T{background:var(--T)}.mu-b.C{background:var(--C)}.mu-b.G{background:var(--G)}.mu-b.U{background:var(--U)}
+.mu-b.new{box-shadow:0 0 0 2px #fff inset}
+.mu-b.gap{background:transparent;color:var(--dim);border:1px dashed var(--dim)}
+.mu-aa{font-size:12.5px;font-weight:700;min-width:30px;text-align:center}
+.mu-aa.stop{color:#ff9d95}
+.mu-fsmark{align-self:stretch;display:flex;align-items:center;font-size:11px;font-weight:800;color:var(--accent);writing-mode:vertical-rl;letter-spacing:.5px}
+.mu-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:.6rem 0;font-size:1rem;line-height:1.55;max-width:70ch}
+.mu-result p{margin:.2rem 0}
+.mu-count{font-weight:700}
+.mu-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.8rem;max-width:70ch}
+.mu-task h3{margin:0 0 .3rem;font-size:15px}
+.mu-task p,.mu-task li{font-size:1rem;line-height:1.55}
+.mu-task fieldset{border:0;padding:0;margin:.4rem 0}
+.mu-task legend{font-weight:700;padding:0;margin-bottom:.3rem;line-height:1.5}
+.mu-task label{display:flex;gap:.55rem;align-items:flex-start;padding:.5rem .55rem;border:1px solid var(--line);border-radius:9px;margin:.3rem 0;cursor:pointer;line-height:1.45}
+.mu-task label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.mu-task textarea{width:100%;min-height:6.5rem;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:.6rem;font:inherit}
+.mu-fb{border-left:4px solid var(--accent);padding:.35rem .7rem;margin:.5rem 0;background:var(--panel2);border-radius:0 9px 9px 0}
+.mu-fb.ok{border-left-color:#7ef2b0}
+.mu-fb.no{border-left-color:#ff9d95}
+.mu-fb:focus{outline:2px solid var(--accent);outline-offset:2px}
+.mu-code{columns:2 13rem;font-size:14px;line-height:1.7;margin:.4rem 0 0;padding:0;list-style:none}
+.mu-code b{display:inline-block;min-width:2.7em}
+#mut details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
+#mut details>summary:focus-visible,.mu-task textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#mut select.act{min-height:44px;font-size:14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+<!--@@ end -->
 .moved-note{margin:.1rem 0 .7rem;font-size:13px;color:var(--txt)}.moved-note a{color:var(--accent)}.tabs[hidden]{display:none}
 .tab{background:var(--panel2);border:1px solid var(--line);color:var(--dim);
   padding:8px 15px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
@@ -125,15 +179,41 @@ ul.facts li{margin-bottom:5px}
   <h1>Molecular biology</h1>
   <p class="sub">AQA A-level Biology · interactive molecular models</p>
 <!--@@ gx -->
-  <h1>Control of gene expression</h1>
+  <h1>Gene expression and mutation</h1>
   <p class="sub">AQA A-level Biology · Topic 8 · interactive molecular models</p>
 <!--@@ end -->
 
   <div class="tabs" id="tabs"></div>
 <!--@@ mol -->
-  <p class="moved-note">Year 13: <a href="/teaching/simulations/gene-expression-mutation/">Control of gene expression</a> now has its own simulation.</p>
+  <p class="moved-note">Year 13: <a href="/teaching/simulations/gene-expression-mutation/?tab=genex">Control of gene expression</a> now has its own simulation.</p>
 <!--@@ end -->
 
+<!--@@ gx -->
+  <section id="mut" aria-labelledby="mu-title" hidden>
+    <h2 class="mu-h" id="mu-title">Gene mutations</h2>
+    <p class="mu-note">A gene mutation is a change in the base sequence of DNA. This is the start of a real gene: the gene for one of the polypeptides of haemoglobin. Change it and see what happens to the polypeptide.</p>
+    <div id="mu-cols"><div id="mu-model">
+    <p class="mu-now" id="mu-now" aria-hidden="true" hidden></p>
+    <div class="mu-row" role="group" aria-label="Course year"><span class="mu-lab">Show mutations for</span>
+      <button type="button" class="act" id="mu-y12" aria-pressed="false">Year 12</button>
+      <button type="button" class="act" id="mu-y13" aria-pressed="true">Year 13</button></div>
+    <h3 class="mu-h">1. Choose a type of mutation</h3>
+    <div class="mu-row" id="mu-types" role="group" aria-label="Type of mutation"></div>
+    <div class="mu-row" id="mu-opts"></div>
+    <h3 class="mu-h" id="mu-pick-h">2. Choose a base in the DNA row</h3>
+    <p class="mu-note" id="mu-pick-note"></p>
+    <div class="mu-strip" id="mu-orig" role="group" aria-labelledby="mu-pick-h"></div>
+    <h3 class="mu-h" id="mu-after-h">After the mutation</h3>
+    <div class="mu-strip" id="mu-after" role="group" aria-labelledby="mu-after-h"></div>
+    <div class="mu-result" id="mu-result" role="status" aria-live="polite"></div>
+    <div class="mu-row"><button type="button" class="act" id="mu-reset">↺ Start again with the original gene</button></div>
+    <details id="mu-codewrap"><summary>The genetic code (mRNA codons)</summary><ul class="mu-code" id="mu-code"></ul></details>
+    </div><div id="mu-side">
+    <div class="mu-row" id="mu-areas" role="group" aria-label="Tasks"></div>
+    <div class="mu-task" id="mu-task"></div>
+    </div></div>
+  </section>
+<!--@@ end -->
   <div class="main">
     <div>
       <div class="stepbar">
@@ -1999,6 +2079,288 @@ function drawGX(){
 /* =======================================================================
    Stages, state, wiring
    ======================================================================= */
+//@@ gx
+/* =======================================================================
+   Gene mutations (AQA 3.4.3 and 3.8.1). A DOM section, not a canvas, so every sequence is real text.
+   The gene is the first 24 triplets of the human beta-globin gene (HBB). The DNA row is the template strand,
+   so the mRNA row is complementary to it. Task mutations are ones recorded in people (see sim-src README).
+   ======================================================================= */
+const MU=(function(){
+  const CODING="ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTT";
+  const COMP={A:"T",T:"A",C:"G",G:"C"}, RNA={A:"U",T:"A",C:"G",G:"C"};
+  const ORIG=[...CODING].map(b=>COMP[b]);                 // template strand
+  const AAS="Phe Phe Leu Leu Ser Ser Ser Ser Tyr Tyr stop stop Cys Cys stop Trp Leu Leu Leu Leu Pro Pro Pro Pro His His Gln Gln Arg Arg Arg Arg Ile Ile Ile Met Thr Thr Thr Thr Asn Asn Lys Lys Ser Ser Arg Arg Val Val Val Val Ala Ala Ala Ala Asp Asp Glu Glu Gly Gly Gly Gly".split(" ");
+  const CODE={}; { const B="UCAG"; let i=0; for(const x of B)for(const y of B)for(const z of B)CODE[x+y+z]=AAS[i++]; }
+  const TYPES=[
+    {k:"sub",name:"Substitution",year:12,pick:"Choose the base to replace.",n:false},
+    {k:"del",name:"Deletion",year:12,pick:"Choose the first base to delete.",n:true,def:1},
+    {k:"add",name:"Addition",year:13,pick:"Choose a base. The new base is added after it.",n:false},
+    {k:"dup",name:"Duplication",year:13,pick:"Choose the first base to repeat.",n:true,def:1},
+    {k:"inv",name:"Inversion",year:13,pick:"Choose the first base of the section to reverse.",n:true,def:4,min:2},
+    {k:"tra",name:"Translocation",year:13,pick:"Choose the first base of the section that moves to a different chromosome.",n:true,def:4}
+  ];
+  const M={year:13,type:"sub",n:1,base:"A",mut:null,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{},mystery:false,focus:3};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const tripletOf=pos=>Math.floor(pos/3)+1;
+
+  /* ---- the model ---- */
+  function apply(mut){
+    const a=ORIG.map((b,i)=>({b,o:i,alt:false}));
+    if(!mut) return a;
+    const p=mut.pos, n=Math.min(mut.n||1,a.length-p);
+    if(mut.type==="sub"){ a[p]={b:mut.base,o:p,alt:true}; }
+    else if(mut.type==="del"||mut.type==="tra"){ a.splice(p,n); }
+    else if(mut.type==="add"){ a.splice(p+1,0,{b:mut.base,o:-1,alt:true}); }
+    else if(mut.type==="dup"){ a.splice(p+n,0,...a.slice(p,p+n).map(x=>({b:x.b,o:-1,alt:true}))); }
+    else if(mut.type==="inv"){ const run=a.slice(p,p+n).reverse().map(x=>({b:x.b,o:-1,alt:true})); a.splice(p,n,...run); }
+    return a;
+  }
+  function read(a){                                       // triplets, codons, amino acids
+    const T=[]; let stopped=false;
+    for(let i=0;i+2<a.length;i+=3){
+      const t=a.slice(i,i+3), dna=t.map(x=>x.b).join(""), codon=t.map(x=>RNA[x.b]).join(""), aa=CODE[codon];
+      const intact=!t.some(x=>x.alt)&&t[0].o%3===0&&t[1].o===t[0].o+1&&t[2].o===t[0].o+2;
+      T.push({i:T.length,bases:t,dna,codon,aa,intact,from:intact?t[0].o/3:-1,untr:stopped});
+      if(aa==="stop") stopped=true;
+    }
+    const rest=a.slice(a.length-a.length%3);
+    return {T,rest};
+  }
+  const O=read(apply(null));
+  function analyse(mut){
+    const a=apply(mut), R=read(a), d=a.length-ORIG.length, fs=d%3!==0;
+    const changed=R.T.filter(t=>!t.intact), first=changed.length?changed[0].i:-1;
+    const stopAt=R.T.findIndex(t=>t.aa==="stop");
+    const aaM=R.T.filter(t=>!t.untr&&t.aa!=="stop").map(t=>t.aa), aaO=O.T.map(t=>t.aa);
+    const sameSeq=stopAt<0&&d===0&&aaM.join()===aaO.join();
+    // amino acids that differ, compared triplet for triplet from the point of the mutation
+    const diffs=[]; if(first>=0) for(let i=first;i<R.T.length&&!R.T[i].untr&&R.T[i].aa!=="stop";i++){ const o=O.T[i]; if(!o||o.aa!==R.T[i].aa) diffs.push(i); }
+    const kept=first>=0?R.T.filter(t=>t.i>=first&&!t.untr&&t.aa!=="stop").length-diffs.length:0;
+    // for a change that is a multiple of three: is the new sequence just the old one with a block of amino acids missing or added?
+    const k=Math.abs(d)/3;
+    let clean=false; if(!fs&&d!==0&&stopAt<0){ const L=d<0?aaO:aaM, Sh=d<0?aaM:aaO; const n=Math.min(Sh.length,L.length-k);
+      for(let i=0;i<=n&&!clean;i++) clean=L.slice(0,i).concat(L.slice(i+k)).slice(0,n).join()===Sh.slice(0,n).join(); }
+    // a triplet is shown as changed unless it is an untouched original triplet, or (with no frame shift) reads the same as the triplet it lines up with
+    R.T.forEach(t=>{ t.chg=!t.intact&&!(!fs&&((O.T[t.i]&&O.T[t.i].dna===t.dna)||(O.T[t.i-d/3]&&O.T[t.i-d/3].dna===t.dna))); });
+    return {a,R,d,fs,changed,first,stopAt,aaM,sameSeq,diffs,kept,clean,len:a.length};
+  }
+  function sentences(mut,A){
+    const s=[], t=mut.type, n=mut.n||1, tr=tripletOf(mut.pos);
+    const bases=k=>k===1?"1 base":k+" bases";
+    s.push(`<span class="mu-count">${ORIG.length} bases before, ${A.len} bases after.</span> `+(A.d===0?"The number of bases is unchanged.":A.d<0?bases(-A.d)+" fewer.":bases(A.d)+" more."));
+    if(t==="tra") s.push("In a translocation, a section of bases leaves this DNA and is inserted into a different chromosome. This is the gene that lost them.");
+    if(t==="sub"){
+      const T=A.R.T[tr-1], o=O.T[tr-1];
+      if(T.aa==="stop") s.push(`One triplet is changed. Its mRNA codon, ${T.codon}, is a stop codon, so translation stops here. The polypeptide is shorter: ${A.aaM.length} amino acids from this part of the gene instead of ${O.T.length}.`);
+      else if(T.aa===o.aa) s.push(`One triplet is changed, but it still codes for ${o.aa}. The sequence of amino acids is unchanged. This is possible because the genetic code is degenerate.`);
+      else s.push(`One triplet is changed, so one amino acid in the sequence is changed: ${o.aa} to ${T.aa}. There is no frame shift, because a substitution does not change the number of bases.`);
+    } else if(A.fs){
+      let x=`Frame shift. From triplet ${A.first+1} onwards the bases are grouped into different triplets, so the sequence of amino acids after this point is changed.`;
+      if(A.kept>0) x+=` By chance, ${A.kept} of these triplets still ${A.kept===1?"codes":"code"} for the same amino acid as before.`;
+      s.push(x);
+      if(A.stopAt>=0) s.push(`A stop codon now appears at triplet ${A.stopAt+1}, so translation stops there and the polypeptide is shorter.`);
+    } else if(A.d!==0){
+      const k=Math.abs(A.d)/3, aa=k===1?"one amino acid":k+" amino acids";
+      s.push(`No frame shift: the number of bases changed by a multiple of three, so the triplets after the mutation are unchanged. The polypeptide has ${aa} ${A.d<0?"fewer":"more"}${A.clean?", and no other amino acid is changed":", and the amino acid at the point of the mutation is changed"}.`);
+      if(A.stopAt>=0) s.push(`A stop codon now appears at triplet ${A.stopAt+1}, so the polypeptide is shorter.`);
+    } else {
+      const c=A.changed.length;
+      s.push(`No frame shift, because the number of bases is unchanged. ${c===0?"The reversed section reads the same, so no triplet is changed.":(c===1?"One triplet is":c+" triplets are")+" changed, in the inverted section only."} `+(A.stopAt>=0?`A stop codon now appears at triplet ${A.stopAt+1}, so the polypeptide is shorter.`:A.sameSeq?"The sequence of amino acids is unchanged.":`${A.diffs.length===1?"One amino acid":A.diffs.length+" amino acids"} in the sequence ${A.diffs.length===1?"is":"are"} changed.`));
+    }
+    return s;
+  }
+
+  /* ---- drawing the two strips ---- */
+  const legend='<div class="mu-legend" aria-hidden="true"><span></span><span>DNA</span><span>mRNA</span><span>Amino acid</span></div>';
+  function baseHTML(x,pos,pick,mark){
+    if(!pick) return `<span class="mu-b ${x.b}${x.alt?" new":""}">${x.b}</span>`;
+    const lock=pos<3;
+    return `<button type="button" class="mu-b ${x.b}${mark?" new":""}" data-pos="${pos}" tabindex="${pos===M.focus?0:-1}"${lock?' disabled':""} aria-label="Triplet ${tripletOf(pos)}, base ${pos%3+1}, ${x.b}${mark?", changed by the mutation":""}${lock?", the start of the gene is kept unchanged":""}">${x.b}</button>`;
+  }
+  function stripHTML(R,pick,A){
+    const m=M.mut, hit=p=>!!m&&!M.mystery&&p>=m.pos&&p<m.pos+(m.type==="sub"||m.type==="add"?1:m.n);
+    let h=legend;
+    R.T.forEach(t=>{
+      const chg=!pick&&t.chg, fsHere=!pick&&A&&A.fs&&t.i===A.first;
+      if(fsHere) h+='<span class="mu-fsmark">frame shift from here</span>';
+      h+=`<div class="mu-t${chg?" chg":""}${!pick&&A&&A.fs&&t.i>=A.first?" fs":""}${t.untr?" untr":""}"><span class="mu-n"><span class="sr-only">Triplet </span>${t.i+1}</span>`
+        +`<span class="mu-b3"><span class="sr-only">DNA </span>${t.bases.map((x,j)=>baseHTML(x,t.i*3+j,pick,pick&&hit(t.i*3+j))).join("")}</span>`
+        +`<span class="mu-b3"><span class="sr-only">mRNA </span>${[...t.codon].map(c=>`<span class="mu-b ${c}">${c}</span>`).join("")}</span>`
+        +`<span class="mu-aa${t.aa==="stop"?" stop":""}">${t.untr?'<span class="sr-only">not translated</span><span aria-hidden="true">–</span>':t.aa}${chg&&!pick?'<span class="sr-only"> (changed)</span>':""}</span></div>`;
+    });
+    if(R.rest.length) h+=`<div class="mu-t untr"><span class="mu-n">${R.T.length+1}</span><span class="mu-b3">${R.rest.map(x=>baseHTML(x,0,false)).join("")}</span><span class="mu-b3">${R.rest.map(x=>`<span class="mu-b ${RNA[x.b]}">${RNA[x.b]}</span>`).join("")}</span><span class="mu-aa"><span class="sr-only">incomplete triplet</span><span aria-hidden="true">–</span></span></div>`;
+    return h;
+  }
+  function draw(){
+    const A=M.mut?analyse(M.mut):null, ty=TYPES.find(t=>t.k===M.type);
+    $("mu-y12").setAttribute("aria-pressed",M.year===12); $("mu-y13").setAttribute("aria-pressed",M.year===13);
+    $("mu-types").innerHTML=TYPES.filter(t=>t.year<=M.year).map(t=>`<button type="button" class="act" data-type="${t.k}" aria-pressed="${t.k===M.type}">${t.name}</button>`).join("");
+    let o="";
+    if(M.type==="sub"||M.type==="add") o+=`<span class="mu-lab">${M.type==="sub"?"Replace it with":"Base to add"}</span>`+["A","T","C","G"].map(b=>`<button type="button" class="act" data-base="${b}" aria-pressed="${b===M.base}" aria-label="${b}">${b}</button>`).join("");
+    if(ty.n) o+=`<label class="mu-lab" for="mu-n">Number of bases</label><select class="act" id="mu-n">${[1,2,3,4,5,6].filter(k=>k>=(ty.min||1)).map(k=>`<option${k===M.n?" selected":""}>${k}</option>`).join("")}</select>`;
+    $("mu-opts").innerHTML=o;
+    $("mu-pick-note").textContent=ty.pick+" Use the arrow keys to move along the DNA.";
+    $("mu-orig").innerHTML=stripHTML(O,true,A);
+    $("mu-after").innerHTML=A?stripHTML(A.R,false,A):'<p class="mu-note" style="margin:.3rem">No mutation yet. The gene is unchanged.</p>';
+    $("mu-result").innerHTML=!A?"<p>Choose a type of mutation, then choose a base.</p>":M.mystery?`<p><span class="mu-count">${ORIG.length} bases before, ${A.len} bases after.</span> Compare the two genes to work out which mutation happened.</p>`:sentences(M.mut,A).map(x=>"<p>"+x+"</p>").join("");
+  }
+  function mutate(pos){
+    if(pos<3) return;
+    const ty=TYPES.find(t=>t.k===M.type);
+    if(M.type==="sub"&&M.base===ORIG[pos]){ $("mu-result").innerHTML=`<p>This base is already ${M.base}. Choose a different base to replace it with.</p>`; return; }
+    M.mystery=false; M.focus=pos;
+    M.mut={type:M.type,pos,n:ty.n?M.n:1,base:M.base};
+    draw(); const b=document.querySelector(`#mu-orig button[data-pos="${pos}"]`); if(b) b.focus({preventScroll:true});
+  }
+
+  /* ---- tasks ---- */
+  const inT=(m,t)=>m&&tripletOf(m.pos)===t;
+  const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
+  const TASKS={core:[
+    {id:"c1",type:"make",q:"Triplet 3 codes for His. Make a substitution in triplet 3 that leaves the sequence of amino acids unchanged.",
+     hint:"Open the genetic code and find both mRNA codons for His. Which base is different, and which DNA base is complementary to it?",
+     check:(m,A)=>!m||m.type!=="sub"?"Use a substitution.":!inT(m,3)?"Make the change in triplet 3.":A.sameSeq?true:"This substitution changed the amino acid. Look for a change that still gives a codon for His.",
+     ok:"The new triplet still codes for His, because the genetic code is degenerate: most amino acids are coded for by more than one triplet. Not all substitutions change the sequence of amino acids."},
+    {id:"c2",type:"make",q:"Triplet 7 is CTC and codes for Glu. Substitute its middle base, T, with A.",
+     hint:"Choose Substitution, set the replacement base to A, then choose the second base of triplet 7.",
+     check:m=>m&&m.type==="sub"&&m.pos===19&&m.base==="A"?true:"Replace the middle base of triplet 7 (the T) with A.",
+     ok:"One triplet changed, so one amino acid changed: Glu to Val. Every other triplet is unchanged. This substitution is found in people with sickle cell haemoglobin."},
+    {id:"c3",type:"mcq",q:"A student writes: “The substitution caused a frame shift.” Is the student correct?",
+     hint:"Look at the count of bases before and after the substitution.",
+     opts:[K("No. A substitution does not change the number of bases, so only one triplet is changed."),X("Yes. Changing any base changes all the triplets after it.","A base was replaced, not removed or added, so the triplets after it are still grouped the same way."),X("Yes, because an amino acid changed.","An amino acid can change without a frame shift. A frame shift needs a change in the number of bases.")],
+     ok:"Examiners report this error often. Only mutations that change the number of bases can cause a frame shift."},
+    {id:"c4",type:"make",q:"Delete one base from triplet 7.",
+     hint:"Choose Deletion, keep the number of bases at 1, then choose any base in triplet 7.",
+     check:m=>m&&m.type==="del"&&m.n===1&&inT(m,7)?true:"Delete exactly one base, in triplet 7.",
+     ok:"The bases after the deletion are grouped into different triplets: a frame shift. The sequence of amino acids after this point is changed, and a stop codon appears early."},
+    {id:"c5",type:"mcq",q:"Which answer best explains the effect of this deletion on the polypeptide?",
+     hint:"A full answer follows the change from the triplets to the sequence of amino acids.",
+     opts:[K("It changes all the triplets after the deletion (a frame shift), so the sequence of amino acids after this point is changed."),X("A frame shift occurs.","True, but not enough on its own. Say what the frame shift does to the triplets and to the sequence of amino acids."),X("A frame shift occurs, so different amino acids are formed.","A mutation does not form amino acids. It changes which amino acids are in the sequence."),X("It changes one triplet only.","That describes a substitution. A deletion changes how every later base is grouped.")],
+     ok:"In mark schemes the marks are for: triplets (or codons) after that point are changed, and the sequence of amino acids is changed."},
+    {id:"c6",type:"make",q:"Now delete three bases in a row, starting in triplet 7.",
+     hint:"Choose Deletion, set the number of bases to 3, then choose a base in triplet 7.",
+     check:m=>m&&m.type==="del"&&m.n===3&&inT(m,7)?true:"Delete exactly three bases, starting in triplet 7.",
+     ok:"Three bases make one triplet, so there is no frame shift. The polypeptide has one amino acid fewer and the triplets after the deletion are unchanged. A deletion like this is found in people with haemoglobin Leiden."},
+    {id:"c7",type:"mcq",q:"Why did deleting three bases not cause a frame shift?",
+     hint:"How many bases code for one amino acid?",
+     opts:[K("Three bases make one triplet, so the bases after the deletion are still grouped into the same triplets."),X("A deletion never causes a frame shift.","Deleting one or two bases does cause a frame shift, as you saw in the last task."),X("Because the genetic code is degenerate.","Degenerate means most amino acids have more than one triplet. That explains unchanged amino acids after some substitutions, not this.")],
+     ok:"A frame shift happens when the number of bases added or deleted is not a multiple of three."},
+    {id:"c8",type:"make",q:"Triplet 16 codes for Trp. Make a substitution in triplet 16 that gives a shorter polypeptide.",
+     hint:"Find the stop codons in the genetic code. Which one differs from the codon for Trp by one base?",
+     check:(m,A)=>!m||m.type!=="sub"||!inT(m,16)?"Use a substitution in triplet 16.":A.stopAt===15?true:"The polypeptide is not shorter yet. Change triplet 16 so that its mRNA codon is a stop codon.",
+     ok:"The codon is now a stop codon, so translation stops here and the polypeptide is shorter. A substitution like this is found in some people with beta thalassaemia."},
+    {id:"c9",type:"mcq",q:"A substitution changes one amino acid in a haemoglobin polypeptide. Which explanation of the effect on the protein would gain most credit?",
+     hint:"Good answers name the bonds, and haemoglobin is not an enzyme.",
+     opts:[K("The sequence of amino acids (primary structure) is changed, so hydrogen, ionic and disulfide bonds form in different places, which changes the tertiary structure."),X("A new amino acid is formed, which changes the shape of the protein.","Amino acids are not formed by a mutation. Say the sequence of amino acids, or primary structure, is changed. Also name the bonds."),X("The primary structure is changed, so the bonds are altered and the active site changes.","Haemoglobin is not an enzyme, so it has no active site. Name the bonds: hydrogen, ionic and disulfide."),X("The amino acids code for a different protein.","Bases code for amino acids. Amino acids do not code for anything.")],
+     ok:"The chain to remember: change in the base sequence of DNA, change in the sequence of amino acids, bonds form in different places, change in tertiary structure."},
+    {id:"c10",year:13,type:"mcq",q:"Which of these mutations changes the number of bases in a gene?",
+     hint:"Try each one in the model and read the count of bases.",
+     opts:[K("Addition"),X("Substitution","A substitution replaces one base with another, so the number stays the same."),X("Inversion","An inversion reverses a section of bases. None are added or lost.")],
+     ok:"Addition, deletion and duplication change the number of bases. Substitution and inversion do not."}
+  ],more:[
+    {id:"m1",year:13,type:"make",q:"Add one base after any base in triplet 9.",
+     hint:"Choose Addition, choose the base to add, then choose a base in triplet 9.",
+     check:m=>m&&m.type==="add"&&inT(m,9)?true:"Use an addition in triplet 9.",
+     ok:"An addition changes the number of bases by one, so it causes a frame shift, like the deletion of one base. Adding a G after triplet 9 is a mutation found in some people with beta thalassaemia."},
+    {id:"m2",year:13,type:"make",q:"Duplicate three bases in a row.",
+     hint:"Choose Duplication, set the number of bases to 3, then choose a base.",
+     check:m=>m&&m.type==="dup"&&m.n===3?true:"Use a duplication of exactly three bases.",
+     ok:"In a duplication one or more bases are repeated. Three extra bases make one extra triplet, so there is no frame shift. Duplicating one or two bases would cause a frame shift."},
+    {id:"m3",year:13,type:"make",q:"Invert a section of four bases.",
+     hint:"Choose Inversion, set the number of bases to 4, then choose the first base of the section.",
+     check:m=>m&&m.type==="inv"&&m.n===4?true:"Use an inversion of four bases.",
+     ok:"In an inversion a section of bases is reversed. The number of bases is unchanged, so there is no frame shift. Only triplets in the inverted section can change."},
+    {id:"m4",year:13,type:"make",q:"Model a translocation: move a section of bases out of this gene.",
+     hint:"Choose Translocation, then choose the first base of the section that moves.",
+     check:m=>m&&m.type==="tra"?true:"Use a translocation.",
+     ok:"In a translocation a section of bases moves to a different chromosome. This gene loses those bases, and the gene they are inserted into gains them. Either gene can have a frame shift."},
+    {id:"m5",type:"mcq",mystery:{type:"del",pos:35,n:1},q:"Press “Show the mutated gene”, then compare the two genes. Which mutation happened?",
+     hint:"Count the bases after the mutation. Then find the first triplet that is different.",
+     opts:[K("Deletion of one base from triplet 12."),X("Substitution in triplet 12.","A substitution would leave the number of bases unchanged and change one triplet only."),X("Deletion of three bases from triplet 12.","Three bases fewer would give 69 bases and no frame shift.")],
+     ok:"There is one base fewer, and every triplet from triplet 12 onwards is grouped differently. State the change in DNA bases: one A was deleted from the DNA triplet CAA."},
+    {id:"m6",type:"mcq",q:"What is a mutagenic agent?",
+     hint:"Gene mutations occur spontaneously, with or without a mutagenic agent.",
+     opts:[K("A factor that increases the rate of mutation."),X("A factor that causes the mutation an organism needs.","Mutations are random. They do not occur because they are needed."),X("An enzyme that repairs changes in DNA.","That would reduce the number of mutations.")],
+     ok:"Gene mutations occur spontaneously during DNA replication. Mutagenic agents, such as ionising radiation and some chemicals, increase the rate of mutation."},
+    {id:"m7",type:"mcq",q:"A substitution in an intron of this gene does not change the polypeptide. Why?",
+     hint:"Think about what happens to pre-mRNA before translation.",
+     opts:[K("Introns are removed from pre-mRNA by splicing, so this base sequence is not translated."),X("Introns are not transcribed.","Introns are transcribed into pre-mRNA. They are removed afterwards."),X("The genetic code is degenerate.","That can explain an unchanged amino acid in an exon. Here the changed base is never translated.")],
+     ok:"A mutation may also have no effect if the new triplet codes for the same amino acid, or if the new allele is recessive."}
+  ],apply:[
+    {id:"a1",type:"write",marks:3,q:"Sickle cell haemoglobin differs from normal haemoglobin by one amino acid. Explain how a single base substitution in a gene could lead to a change in the tertiary structure of a polypeptide.",
+     points:["Change in the base sequence of DNA (one triplet is changed), so the sequence of amino acids, or primary structure, is changed. Not: a different amino acid is formed.","Hydrogen, ionic or disulfide bonds form in different places. Name the bonds: “bonds are altered” is not enough.","This changes the tertiary structure. Not “active site”: haemoglobin is not an enzyme."],
+     model:"The substitution changes one base in the DNA, so one triplet codes for a different amino acid. The sequence of amino acids in the polypeptide is changed. Hydrogen, ionic and disulfide bonds now form in different places, so the tertiary structure of the polypeptide is changed."},
+    {id:"a2",year:13,type:"write",marks:2,q:"A mutation in a gene results in a polypeptide that is much shorter than normal. Suggest one type of gene mutation that could cause this, and explain how.",
+     points:["Names a mutation: addition, deletion or duplication of bases (not a multiple of three), or a substitution.","Explains it: a frame shift changes the triplets after the mutation, so a stop codon is produced early; or the substitution changes a triplet to a stop codon, so translation stops early. “A frame shift occurs” alone is not enough."],
+     model:"A deletion of one base. It causes a frame shift, so all the triplets after the deletion are changed. One of the new triplets is a stop codon, so translation stops early and the polypeptide is shorter."}
+  ]};
+  const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
+  const list=()=>TASKS[M.area].filter(t=>(t.year||12)<=M.year);
+  function drawTasks(focusFb){
+    $("mu-areas").innerHTML='<span class="mu-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===M.area}">${n}</button>`).join("");
+    const L=list(), i=Math.min(M.ti[M.area],L.length-1), t=L[i]; M.ti[M.area]=i;
+    let h=`<h3>Task ${i+1} of ${L.length}</h3>`;
+    if(t.type==="write"){
+      h+=`<p><label for="mu-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="mu-w" aria-describedby="mu-wn"></textarea><p class="mu-note" id="mu-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
+        +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
+    } else {
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
+      else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model above, then press Check.</p>`;
+      if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
+      if(M.hint[t.id]&&!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
+      if(M.done[t.id]) h+=`<p class="mu-fb ok" id="mu-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
+      else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not yet.</b> ${esc(M.wrong[t.id])}</p>`;
+      if(!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act go" id="mu-check">Check</button>${M.hint[t.id]?"":'<button type="button" class="act" id="mu-hintb">Hint</button>'}</div>`;
+    }
+    h+=`<div class="mu-row">${i>0?'<button type="button" class="act" id="mu-prev">← Previous task</button>':""}${i<L.length-1?`<button type="button" class="act${M.done[t.id]?" go":""}" id="mu-next">Next task →</button>`:""}</div>`;
+    $("mu-task").innerHTML=h;
+    const now=$("mu-now"), show=t.type==="make"&&!M.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
+    if(focusFb){ const f=$(focusFb); if(f) f.focus({preventScroll:false}); }
+  }
+  function check(){
+    const t=list()[M.ti[M.area]]; let r;
+    if(t.type==="mcq"){ const c=document.querySelector('input[name="mu-o"]:checked'); if(!c){ M.wrong[t.id]="Choose an answer first."; return drawTasks("mu-fb"); }
+      M.pick[t.id]=+c.value; const o=t.opts[+c.value]; r=o.ok?true:o.fb; }
+    else r=t.check(M.mystery?null:M.mut,M.mut&&!M.mystery?analyse(M.mut):null);
+    if(r===true){ M.done[t.id]=true; delete M.wrong[t.id]; if(t.mystery){ M.mystery=false; draw(); } } else M.wrong[t.id]=r;
+    drawTasks("mu-fb");
+  }
+
+  /* ---- events ---- */
+  function init(){
+    const root=$("mut");
+    $("mu-code").innerHTML=[...new Set(AAS)].sort((a,b)=>a==="stop"?1:b==="stop"?-1:a.localeCompare(b)).map(a=>`<li><b>${a}</b> ${Object.keys(CODE).filter(c=>CODE[c]===a).join(" ")}</li>`).join("");
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b) return;
+      if(b.dataset.pos!==undefined) return mutate(+b.dataset.pos);
+      if(b.dataset.type){ M.type=b.dataset.type; const ty=TYPES.find(t=>t.k===M.type); if(ty.n) M.n=ty.def; draw(); const again=root.querySelector(`[data-type="${M.type}"]`); if(again) again.focus(); return; }
+      if(b.dataset.base){ M.base=b.dataset.base; draw(); const again=root.querySelector(`[data-base="${M.base}"]`); if(again) again.focus(); return; }
+      if(b.dataset.area){ M.area=b.dataset.area; drawTasks(); const again=root.querySelector(`[data-area="${M.area}"]`); if(again) again.focus(); return; }
+      if(b.id==="mu-y12"||b.id==="mu-y13") return setYear(b.id==="mu-y12"?12:13,true);
+      if(b.id==="mu-reset"){ M.mut=null; M.mystery=false; draw(); return; }
+      if(b.id==="mu-check") return check();
+      if(b.id==="mu-hintb"){ M.hint[list()[M.ti[M.area]].id]=true; return drawTasks("mu-hint"); }
+      if(b.id==="mu-myst"){ const t=list()[M.ti[M.area]]; M.mut={...t.mystery}; M.mystery=true; draw(); $("mu-after").scrollIntoView({block:"nearest"}); return; }
+      if(b.id==="mu-next"||b.id==="mu-prev"){ M.ti[M.area]+=b.id==="mu-next"?1:-1; drawTasks(); const h=$("mu-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
+    });
+    root.addEventListener("change",e=>{ if(e.target.id==="mu-n"){ M.n=+e.target.value; } });
+    $("mu-orig").addEventListener("keydown",e=>{
+      const b=e.target.closest("button[data-pos]"); if(!b) return;
+      const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key]; if(!step) return;
+      e.preventDefault(); const p=Math.max(3,Math.min(ORIG.length-1,+b.dataset.pos+step));
+      b.tabIndex=-1; const nb=document.querySelector(`#mu-orig button[data-pos="${p}"]`); nb.tabIndex=0; nb.focus(); M.focus=p;
+    });
+    draw(); drawTasks();
+  }
+  function setYear(y,keepFocus){
+    M.year=y; if(TYPES.find(t=>t.k===M.type).year>y){ M.type="sub"; }
+    if(M.mut&&TYPES.find(t=>t.k===M.mut.type).year>y){ M.mut=null; M.mystery=false; }
+    draw(); drawTasks(); if(keepFocus) $(y===12?"mu-y12":"mu-y13").focus();
+  }
+  return {init,setYear,analyse,M};
+})();
+//@@ end
 const STAGES={
   replication:{ name:"DNA replication", type:"rp",
     facts:["DNA helicase breaks the hydrogen bonds between complementary bases.",
@@ -2021,7 +2383,10 @@ const STAGES={
       "Only the exons code for part of the polypeptide.",
       "Prokaryotes have no introns, so no splicing is needed."],
     note:"Four views: splicing alone, or with the 5\u2032 cap and poly(A) tail, alternative splicing, or both." },
-  genex:{ name:"Gene expression", type:"gx",
+//@@ gx
+  mutation:{ name:"Gene mutations", type:"mut", facts:[], note:"" },
+//@@ end
+  genex:{ name:"Control of gene expression", type:"gx",
     facts:["A transcription factor binds the promoter region so RNA polymerase can start transcription.",
       "Oestrogen is lipid-soluble; it binds a receptor site on a transcription factor.",
       "Increased DNA methylation or decreased histone acetylation switches a gene off.",
@@ -2047,7 +2412,7 @@ const STAGES={
 //@@ mol
 const ORDER=["replication","meselson","transcription","splicing","translation"];
 //@@ gx
-const ORDER=["genex"];
+const ORDER=["mutation","genex"];
 //@@ end
 const S={ sub:"replication", playing:false, speed:1.0, okazaki:false, msHeavy:true, dirs:false,
   spView:1, spCap:false, spAlt:false, gxView:1, bare:false, ff:false };
@@ -2058,8 +2423,12 @@ ORDER.forEach(k=>{ const b=document.createElement("button");
   b.addEventListener("click",()=>select(k)); tabsEl.appendChild(b); });
 tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
+// The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
+function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
+  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on) setRun(false); return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  if(showMutation(k)) return;
   if(k==="replication") RPS=null; else if(k==="transcription") TRS=null;
   else if(k==="translation") TLS=null; else if(k==="splicing") SPS=null;
   else if(k==="genex") GXS=null; else MSS=null;
@@ -2194,6 +2563,7 @@ function showStepText(id,value){
 }
 let last=performance.now();
 function frame(now){
+  if(S.sub==="mutation"){ last=now; requestAnimationFrame(frame); return; }
   let dt=(now-last)/1000; last=now;
   if(dt>0.12) dt=0.12;
   dt*=0.5;                                  // everything runs at half the old pace
@@ -2228,7 +2598,7 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
     const q=new URLSearchParams(location.search);
     if(q.get("tab")==="genex"){
       const v=GX_VIEW_KEYS.indexOf(q.get("view"))>-1?"?view="+q.get("view"):"";
-      location.replace("/teaching/simulations/gene-expression-mutation/"+v);
+      location.replace("/teaching/simulations/gene-expression-mutation/"+(v||"?tab=genex"));
       return;
     }
     if(ORDER.indexOf(q.get("tab"))>-1) tab=q.get("tab");
@@ -2236,15 +2606,19 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
   select(tab);
 })();
 //@@ gx
-/* A lesson can open one view, for example ?view=tf. Without a valid choice it opens on the overview. */
+/* The page opens on Gene mutations. A lesson can open one part: ?tab=mutation&year=12 (Year 12 mutations only),
+   ?tab=genex (the gene expression overview) or ?view=tf (one gene expression view). */
 (function(){
-  let view=1;
+  let view=1, tab="mutation", year=13;
   try{
-    const v=GX_VIEW_KEYS.indexOf(new URLSearchParams(location.search).get("view"));
+    const q=new URLSearchParams(location.search), v=GX_VIEW_KEYS.indexOf(q.get("view"));
     if(v>-1) view=v+1;
+    if(q.has("view")||q.get("tab")==="genex") tab="genex";   // an unknown view opens the gene expression overview
+    if(q.get("year")==="12") year=12;
   }catch(e){}
   S.gxView=view;
-  select("genex");
+  MU.init(); if(year===12) MU.setYear(12);
+  select(tab);
 })();
 //@@ end
 size();
