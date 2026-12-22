@@ -89,7 +89,7 @@ export const gcseLearnTextC5 = {
  "c6-reversible": {
   idea: "In a reversible reaction, the products can react to make the reactants again. In a closed system, it reaches equilibrium.",
   parts: [
-   ["Reversible reactions", "A reversible reaction is shown with the symbol ⇌. The forward reaction makes the products and the reverse reaction makes the reactants. For example, ammonium chloride ⇌ ammonia + hydrogen chloride. Blue hydrated copper sulfate ⇌ white anhydrous copper sulfate + water."],
+   ["Reversible reactions", "A reversible reaction is shown with the symbol ⇌. The forward reaction makes the products and the reverse reaction makes the reactants. For example, ammonium chloride ⇌ ammonia + hydrogen chloride. Blue hydrated copper sulfate ⇌ white anhydrous copper sulfate + water. The photo below shows both substances."],
    ["Energy", "If the forward reaction is exothermic, the reverse reaction is endothermic. The same amount of energy is transferred in each direction."],
    ["Equilibrium", "In a closed system, where nothing can get in or out, a reversible reaction reaches equilibrium. At equilibrium, the forward and reverse reactions happen at exactly the same rate. The amounts of reactants and products stay constant, but the reactions have not stopped."]
   ],
@@ -105,7 +105,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["The rule", "Le Chatelier's principle says that if a change is made to a system at equilibrium, the system moves to counteract the change."],
    ["Concentration", "Increasing the concentration of a reactant makes the system move to make more products. Reducing the concentration of a product has the same effect."],
-   ["Temperature", "If the temperature is raised, the equilibrium moves in the endothermic direction, which takes in energy. If the temperature is lowered, it moves in the exothermic direction."],
+   ["Temperature", "If the temperature is raised, the equilibrium moves in the endothermic direction, which takes in energy. If the temperature is lowered, it moves in the exothermic direction. The photo below shows this happening."],
    ["Pressure", "For gases, if the pressure is increased, the equilibrium moves to the side with fewer gas molecules. If the pressure is decreased, it moves to the side with more gas molecules."],
    ["Worked example", "N₂ + 3H₂ ⇌ 2NH₃. The forward reaction is exothermic. There are 4 gas molecules on the left and 2 on the right. A high pressure moves the equilibrium to the right, so more ammonia forms. A higher temperature moves it to the left, so less ammonia forms."]
   ],

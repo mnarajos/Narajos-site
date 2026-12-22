@@ -63,7 +63,7 @@ export const gcseLearnTextP6 = {
   parts: [
    ["The spectrum", "In order of increasing frequency, the groups are: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. In order of increasing wavelength, the order is reversed."],
    ["Same speed", "All electromagnetic waves travel at the same speed through a vacuum, which is also about the same in air. They are transverse waves."],
-   ["Continuous range", "The groups form a continuous spectrum. Our eyes can only detect a small part, which is visible light. Different colours of light have different wavelengths and frequencies."],
+   ["Continuous range", "The groups form a continuous spectrum. Our eyes can only detect a small part, which is visible light. Different colours of light have different wavelengths and frequencies. The photo below shows these colours."],
    ["Remembering the order", "A memory aid for the order from long wavelength to short wavelength is Radio, Microwave, Infrared, Visible, Ultraviolet, X-ray, Gamma."]
   ],
   watch: "Radio waves have the longest wavelength and lowest frequency. Gamma rays have the shortest wavelength and highest frequency.",
@@ -92,7 +92,7 @@ export const gcseLearnTextP6 = {
   idea: "When electromagnetic waves meet a surface or a new material, they can be reflected, absorbed, transmitted or refracted. Refraction happens because the wave speed changes.",
   parts: [
    ["What can happen", "When a wave meets a boundary, it can be reflected, absorbed or transmitted. What happens depends on the wavelength and on the substance."],
-   ["Higher tier: refraction", "This is Higher tier content. Refraction happens because waves change speed when they go from one material into another. The change of speed makes the wave change direction, unless it hits the boundary at 90 degrees. You can use wave front diagrams to show this."],
+   ["Higher tier: refraction", "This is Higher tier content. Refraction happens because waves change speed when they go from one material into another. The change of speed makes the wave change direction, unless it hits the boundary at 90 degrees. You can use wave front diagrams to show this. The photo below shows an effect of refraction."],
    ["Higher tier: radio waves", "This is Higher tier content. Radio waves can be made by oscillations in electrical circuits. When radio waves are absorbed, they can make an alternating current with the same frequency as the radio wave. So radio waves can produce oscillations in an electrical circuit."]
   ],
   watch: "Refraction is a change of direction caused by a change of speed. A wave that travels along the normal (at 90° to the boundary) does not change direction, even though its speed changes.",
@@ -108,7 +108,7 @@ export const gcseLearnTextP6 = {
    ["Ultraviolet", "Ultraviolet waves can damage the skin and the eyes. They can cause skin to age and can increase the risk of skin cancer."],
    ["X-rays and gamma rays", "X-rays and gamma rays are ionising radiation. They can cause mutations in the genes in our cells. This can cause cancer."],
    ["Radiation dose", "The risk depends on the dose. Radiation dose is measured in sieverts (Sv). It is a measure of the risk of harm from an exposure to radiation. Typical doses are measured in millisieverts."],
-   ["Staying safe", "We reduce the risk by limiting the time of exposure, wearing sun cream, and using lead shielding and protective clothing where needed."]
+   ["Staying safe", "We reduce the risk by limiting the time of exposure, wearing sun cream, and using lead shielding and protective clothing where needed. The photos below show how sun cream works."]
   ],
   watch: "Ionising radiation, not all electromagnetic radiation, damages genes. Radio waves and visible light are not ionising.",
   take: [
@@ -138,7 +138,7 @@ export const gcseLearnTextP6 = {
  "p7-poles": {
   idea: "A magnet has two poles. Like poles repel and unlike poles attract. Magnetic materials are attracted to a magnet.",
   parts: [
-   ["Poles", "The poles of a magnet are where the magnetic forces are strongest. Two like poles repel each other. Two unlike poles attract each other. These are non-contact forces."],
+   ["Poles", "The poles of a magnet are where the magnetic forces are strongest. Two like poles repel each other. Two unlike poles attract each other. These are non-contact forces. The photo below shows two magnets repelling."],
    ["Permanent and induced magnets", "A permanent magnet has its own magnetic field. An induced magnet becomes magnetic only while it is in a magnetic field. It always attracts the pole of the magnet and loses most of its magnetism when removed from the field."],
    ["Magnetic materials", "Iron, steel, cobalt and nickel are magnetic materials."]
   ],

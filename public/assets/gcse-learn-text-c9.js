@@ -34,7 +34,7 @@ export const gcseLearnTextC9 = {
   idea: "Greenhouse gases keep the Earth warm enough for life. Human activities are increasing them, which many scientists think is causing the Earth to warm and the climate to change.",
   parts: [
    ["The greenhouse effect", "Water vapour, carbon dioxide and methane are greenhouse gases. Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The Earth then gives out longer wavelength infrared radiation. Greenhouse gases absorb some of this and send it back out in all directions, so the Earth stays warm enough for life."],
-   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane."],
+   ["Human activities", "Some human activities increase the greenhouse gases. Burning fossil fuels and deforestation increase carbon dioxide. Farming cattle and rice, and landfill waste, increase methane. The photo below shows rice fields."],
    ["Global climate change", "Many scientists believe that more greenhouse gases will make the Earth's surface warmer. This is a cause of climate change. Possible effects include rising sea levels, more flooding, more extreme weather, changes to where food can be grown, and changes to the habitats of animals and plants."],
    ["Judging the evidence", "Climate is very complex, so it is hard to model. Models are simplified, so some opinions in the media may use only part of the evidence and may be biased. Peer review, where other scientists check the work, helps to make results reliable."]
   ],
@@ -78,7 +78,7 @@ export const gcseLearnTextC9 = {
   idea: "Humans use the Earth's resources for warmth, shelter, food and transport. Finite resources will run out, but renewable resources can be replaced as quickly as we use them.",
   parts: [
    ["Natural and made products", "Natural resources provide food, timber, clothing and fuels. Agriculture adds to these. Some natural products are replaced by synthetic ones. For example, synthetic fibres can replace cotton and wool, and plastics can replace wood."],
-   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used."],
+   ["Finite and renewable", "A finite resource, such as crude oil or a metal ore, will run out because it takes millions of years to form. A renewable resource, such as wood from a managed forest, can be replaced as fast as it is used. The photo below shows the source of another renewable resource, wool."],
    ["Sustainable development", "Sustainable development meets the needs of people today without stopping future generations from meeting their own needs. Chemists help by improving farming and industrial processes and by making new products."]
   ],
   watch: "Renewable does not mean it can never run out. A resource is only renewable if it is replaced as fast as it is used.",

@@ -33,7 +33,7 @@ export const gcseLearnTextC3 = {
  "c3-eqmoles": {
   idea: "The numbers in a balanced equation show the ratio of moles of each substance, so you can use them to work out masses. This is Higher tier content.",
   parts: [
-   ["Reading the equation", "In a balanced equation, the big numbers in front of the formulae show the ratio of moles. In 2Mg + O₂ → 2MgO, 2 moles of magnesium react with 1 mole of oxygen to make 2 moles of magnesium oxide."],
+   ["Reading the equation", "In a balanced equation, the big numbers in front of the formulae show the ratio of moles. In 2Mg + O₂ → 2MgO, 2 moles of magnesium react with 1 mole of oxygen to make 2 moles of magnesium oxide. The photo below shows this reaction."],
    ["Method", "Step 1: work out the moles of the substance you know, using moles = ⟦mass|Mr⟧. Step 2: use the ratio in the equation to find the moles of the substance you want. Step 3: convert those moles to a mass, using mass = moles × Mr."],
    ["Worked example", "What mass of magnesium oxide forms from 12 g of magnesium? Moles of Mg = ⟦12|24⟧ = 0.5 mol. The ratio of Mg to MgO is 2 : 2, so 0.5 mol of MgO forms. Mr of MgO = 24 + 16 = 40. Mass of MgO = 0.5 × 40 = 20 g."],
    ["Balancing from masses", "If you know the masses of the reactants and products, work out the moles of each. Divide all the numbers by the smallest number to get the simplest ratio. The ratio gives the numbers to use in the balanced equation."]
@@ -80,7 +80,7 @@ export const gcseLearnTextC3 = {
   parts: [
    ["Oxidation", "Metals react with oxygen to form metal oxides. The metal is oxidised, because it gains oxygen. Magnesium + oxygen → magnesium oxide, or 2Mg + O₂ → 2MgO."],
    ["Reduction", "A metal oxide is reduced when it loses oxygen. Iron oxide + carbon → iron + carbon dioxide. The iron oxide is reduced, because it loses oxygen. The carbon is oxidised, because it gains oxygen."],
-   ["Two changes together", "Oxidation and reduction happen at the same time in a reaction. When one substance gains oxygen, another substance loses it."]
+   ["Two changes together", "Oxidation and reduction happen at the same time in a reaction. When one substance gains oxygen, another substance loses it. The photo below shows a reaction where both happen."]
   ],
   watch: "In a reaction, say which substance is oxidised and which is reduced. Give the evidence: gain or loss of oxygen.",
   take: [
@@ -108,7 +108,7 @@ export const gcseLearnTextC3 = {
   idea: "Oxidation is the loss of electrons and reduction is the gain of electrons. This is Higher tier content.",
   parts: [
    ["OIL RIG", "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons. When a metal atom forms a positive ion, it loses electrons, so it is oxidised."],
-   ["Displacement", "In a displacement reaction, a more reactive metal displaces a less reactive metal from a solution of its compound. Iron + copper sulfate → iron sulfate + copper. The ionic equation is Fe + Cu²⁺ → Fe²⁺ + Cu."],
+   ["Displacement", "In a displacement reaction, a more reactive metal displaces a less reactive metal from a solution of its compound. Iron + copper sulfate → iron sulfate + copper. The ionic equation is Fe + Cu²⁺ → Fe²⁺ + Cu. The photo below shows iron displacing copper from a different copper compound."],
    ["Reading the ionic equation", "Fe → Fe²⁺: the iron atoms lose two electrons, so iron is oxidised. Cu²⁺ → Cu: the copper ions gain two electrons, so they are reduced. The sulfate ions do not change. They are spectator ions, and they are left out of the ionic equation."],
    ["Reactivity", "A more reactive metal has a greater tendency to form positive ions. This is why it displaces a less reactive metal."]
   ],
