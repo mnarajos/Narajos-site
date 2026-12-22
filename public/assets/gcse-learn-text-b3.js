@@ -75,7 +75,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Where and what", "Meiosis happens in the reproductive organs, which are the ovaries and testes in humans. A cell with the full set of chromosomes copies its genetic information. It then divides twice to form four gametes. Each gamete has a single set of chromosomes."],
    ["Different gametes", "The four gametes are genetically different from each other and from the parent cell. This is a source of variation. A human gamete has 23 chromosomes, and a human body cell has 46."],
-   ["Fertilisation", "In fertilisation, a sperm and an egg fuse. The new cell has the full set of 46 chromosomes. It divides by mitosis and the number of cells increases. As the embryo develops, the cells differentiate."]
+   ["Fertilisation", "In fertilisation, a sperm and an egg fuse. The new cell has the full set of 46 chromosomes. It divides by mitosis and the number of cells increases. As the embryo develops, the cells differentiate. The photo below shows a human egg soon after fertilisation."]
   ],
   watch: "Mitosis makes two identical cells. Meiosis makes four different cells with half the chromosomes.",
   take: [
