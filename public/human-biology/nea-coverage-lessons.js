@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   if (!window.KeystoneGapLessons) return;
+  const F = window.KeystoneGapFigure, C = window.KeystoneGapCommonsPhoto, mic = "/assets/micrographs/", bank = "/assets/diagram-bank/";
   window.KeystoneGapLessons([
     { k: "f172/2.1.1.incomplete", p: "a2", t: "What happens when neither allele is dominant?",
       g: "Distinguish incomplete dominance from codominance and predict the offspring of a cross.",
@@ -33,13 +34,15 @@
       s: [
         ["i", "counts", "Blood counts, blood films and iron", [
           "A full blood count gives the number of red blood cells, white blood cells and platelets in a volume of blood, and the haemoglobin concentration. Each value is compared with a reference range for a person of that age and sex. A low haemoglobin concentration shows anaemia. A high white cell count can point to infection or leukaemia.",
-          "A blood film is a thin smear of blood on a slide, stained so that the cells can be seen with a microscope. It shows the size, shape and colour of the cells, for example the small, pale red cells of iron deficiency or the curved cells of sickle cell disease. Iron levels in the blood help to find the cause of an anaemia. Samples are a biological hazard: gloves are worn, and blood and sharps go into the correct waste containers."]],
+          "A blood film is a thin smear of blood on a slide, stained so that the cells can be seen with a microscope. It shows the size, shape and colour of the cells, for example the small, pale red cells of iron deficiency or the curved cells of sickle cell disease. Iron levels in the blood help to find the cause of an anaemia. Samples are a biological hazard: gloves are worn, and blood and sharps go into the correct waste containers."],
+          [C(mic + "hb-sickle-cell-blood-film.webp", 600, 600, "A stained blood film at high magnification. Most red blood cells are round with a pale centre. One cell in the middle is long, curved and pointed at both ends.", "Blood film from a person with sickle cell disease. Compare the curved cell in the middle with the round cells around it.", "Red_Blood_Cells_in_Sickle_Cell_Disease.jpg", "Gregory Kato", ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "Resized and converted to WebP")]],
         ["c", "film", "A count shows anaemia. Which test shows whether the red blood cells are small and pale?", "A stained blood film.",
           [["A blood typing test.", "Blood typing finds the blood group."], ["A white cell count.", "A white cell count does not show the shape of red cells."], ["A urine test strip.", "A urine strip does not show blood cells' shape."]],
           "A blood film lets the cells themselves be seen.", "Which test lets you look at the cells?"],
         ["i", "typing", "Blood typing", [
           "Red blood cells carry antigens on their surface. In the ABO system a person may have antigen A, antigen B, both (group AB) or neither (group O). To find the group, blood is mixed with antibodies against A and against B. If the cells clump together (agglutinate) with anti-A, antigen A is present.",
-          "Blood is typed before a transfusion. If a patient is given blood with an antigen that their own antibodies recognise, the donated cells clump and are destroyed, which can be fatal."]],
+          "Blood is typed before a transfusion. If a patient is given blood with an antigen that their own antibodies recognise, the donated cells clump and are destroyed, which can be fatal."],
+          [C(mic + "hb-blood-group-card.webp", 370, 212, "Part of a blood grouping card with two circles of blood. In the circle labelled Anti-A the blood has formed dark clumps. In the circle labelled Anti-B the blood is smooth with no clumps.", "The blood has clumped with anti-A but not with anti-B, so the red cells carry antigen A only: group A.", "Bedside_card.jpg", "Apers0n, English Wikipedia", ["CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "Cropped to two test circles and converted to WebP")]],
         ["c", "group", "A blood sample clumps with anti-A but not with anti-B. What is the blood group?", "Group A.",
           [["Group B.", "Group B cells would clump with anti-B."], ["Group AB.", "Group AB cells would clump with both."], ["Group O.", "Group O cells would clump with neither."]],
           "Clumping with anti-A shows that antigen A is on the cells.", "Which antigen did the antibody find?"],
@@ -79,7 +82,8 @@
           "Each antibody has a binding site that fits one antigen.", "What decides what an antibody binds to?"],
         ["i", "results", "Reading the result", [
           "A qualitative result says whether the substance is present, as in the line on a pregnancy test. A quantitative result gives a concentration, as in an ELISA, where a deeper colour means more of the substance. A control shows that the test has worked: a pregnancy test with no control line is invalid.",
-          "Immunoassays are very sensitive and specific, and many are quick. Limits: a very low concentration, for example very early in pregnancy, can give a false negative, and a similar molecule can sometimes bind and give a false positive. Important results are confirmed by another test."]],
+          "Immunoassays are very sensitive and specific, and many are quick. Limits: a very low concentration, for example very early in pregnancy, can give a false negative, and a similar molecule can sometimes bind and give a false positive. Important results are confirmed by another test."],
+          [C(mic + "hb-elisa-plate-blue-wells.webp", 720, 494, "A clear plastic plate with rows of small wells. The liquid in the wells ranges from deep blue through pale blue to colourless.", "An ELISA plate. The deeper the blue in a well, the more of the substance that sample contained.", "ELISA_TMB.jpg", "Ajpolino", ["CC0 1.0 (public domain dedication)", "https://creativecommons.org/publicdomain/zero/1.0/"], "Resized and converted to WebP")]],
         ["c", "quantitative", "Which result is quantitative?", "PSA is 6.2 ng/cm³ of blood.",
           [["A second line appears on the strip.", "A line shows presence only, so it is qualitative."], ["The control line is clearly visible.", "The control line shows that the test worked."], ["The sample tests positive for hCG.", "Positive or negative is a qualitative result."]],
           "A quantitative result is a number with a unit.", "Which result gives an amount?"],
@@ -99,7 +103,8 @@
           "LC does not need the sample to be turned into a gas.", "Which technique avoids strong heating?"],
         ["i", "identify", "Identifying with mass spectrometry", [
           "A mass spectrometer (MS) turns molecules into ions and sorts them by mass. The pattern of masses is like a fingerprint that identifies the substance, and the size of the signal shows how much is present. It is extremely sensitive.",
-          "The techniques are often combined, as GC-MS or LC-MS. Chromatography first separates the mixture, and the mass spectrometer then identifies and measures each substance as it leaves the column. This is used to test for drugs and to screen newborn babies for some disorders. The equipment is expensive and needs trained staff."]],
+          "The techniques are often combined, as GC-MS or LC-MS. Chromatography first separates the mixture, and the mass spectrometer then identifies and measures each substance as it leaves the column. This is used to test for drugs and to screen newborn babies for some disorders. The equipment is expensive and needs trained staff."],
+          [F(bank + "gc-ms-separate-then-identify.svg", 380, 288, "A sample is injected into a stream of carrier gas, which carries it through a coiled, heated column. The substances in the sample leave the column one after another and enter a mass spectrometer, which gives a pattern of masses shown as bars of different heights.", "GC-MS: the column separates the substances, then the mass spectrometer identifies each one.")]],
         ["c", "combine", "Why is chromatography combined with mass spectrometry?", "One separates, the other identifies.",
           [["Both only separate mixtures.", "Mass spectrometry identifies substances by mass."], ["It makes the equipment cheaper.", "Combined instruments are expensive."], ["Neither works on its own.", "Each works alone, but together they give more information."]],
           "Separation first means that each substance reaches the mass spectrometer on its own.", "What does each technique do best?"],
@@ -197,7 +202,8 @@
       s: [
         ["i", "why", "Salt and water potential", [
           "Sodium chloride (salt) dissolved in the blood lowers its water potential. If the water potential of the blood is too low, water leaves the body's cells by osmosis and they shrink. If it is too high, water enters cells and they swell. Either change stops cells working properly, so the kidneys control how much water and salt leave in urine.",
-          "Sodium ions are also needed for nerve impulses and muscle contraction. Eating too much salt over time tends to hold more water in the blood, which raises blood pressure and the risk of heart disease and stroke. UK guidance is that adults should eat no more than 6 g of salt a day."]],
+          "Sodium ions are also needed for nerve impulses and muscle contraction. Eating too much salt over time tends to hold more water in the blood, which raises blood pressure and the risk of heart disease and stroke. UK guidance is that adults should eat no more than 6 g of salt a day."],
+          [F(bank + "body-cell-and-blood-water-potential.svg", 380, 248, "Three panels show one body cell in blood of different water potential. When the water potential of the blood is too low, water leaves the cell and it shrinks. When it is normal the cell keeps its size. When it is too high, water enters the cell and it swells.", "Water leaves a cell when the water potential of the blood is too low and enters when it is too high. Not to scale.")]],
         ["c", "pressure", "What is the main long-term health effect of eating too much salt?", "Higher blood pressure.",
           [["Lower blood pressure.", "Extra salt tends to raise blood pressure."], ["Weaker bones from less calcium.", "That is not the main effect of too much salt."], ["More glucose in the urine.", "Glucose in urine is linked to diabetes."]],
           "More salt holds more water in the blood, which raises blood pressure.", "What does salt do to the volume of blood?"],
