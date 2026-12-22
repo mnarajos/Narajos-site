@@ -548,7 +548,6 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/catchup-ileum-adaptations.js"></script>
 <script src="/alevel/catchup-plant-fungus.js"></script>
 <script src="/alevel/catchup-microscope-comparison.js"></script>
-<script src="/alevel/catchup-neural-reuse.js"></script>
 <script src="/alevel/catchup-antagonistic-muscles.js"></script>
 <script src="/alevel/catchup-context-reuse.js"></script>
 <script src="/alevel/catchup-ultrafiltration.js"></script>
@@ -1151,7 +1150,7 @@ DATA.a2={
    {"t":"mcq","tier":"H","q":"Mitochondria contain ribosomes that share features with bacterial ribosomes. An antibiotic inhibits bacterial ribosomes and can also bind mitochondrial ribosomes. How might it harm human cells?","opts":["It could stop protein synthesis inside the mitochondria","It could bind to the cell walls of the human cells","It could stop the 80S ribosomes in the cytoplasm working","It could make human DNA circular, like bacterial DNA"],"a":0,"fb":[null,"Human cells have no cell wall.","The question says the antibiotic also binds mitochondrial ribosomes; cytoplasmic ribosomes differ from bacterial ribosomes.","An antibiotic that binds ribosomes does not change DNA."],"why":"Inhibiting mitochondrial ribosomes can reduce synthesis of proteins needed for aerobic respiration.","nomnem":true,"hintPrompt":"Trace what the bound structure normally makes. Which mitochondrial activities depend on those products?"},
    {"t":"sort","tier":"F","q":"Compare the bacterial-cell and animal-cell models used in these lessons. Where can each feature occur in these models?","venn":["Bacterial cell","Animal cell"],"cats":["Bacterial model only","Both models","Animal model only"],"items":[["Plasmids",0],["Capsule",0],["Murein cell wall",0],["Ribosomes",1],["Cell-surface membrane",1],["Nucleus",2],["Mitochondria",2]],"why":"Some bacteria have plasmids and capsules. The animal-cell model used here has neither. Both models have ribosomes and a cell-surface membrane; the animal-cell model has a nucleus and mitochondria. These placements describe the named models, not every prokaryotic or eukaryotic cell.","alt":"a2-prok-2","hintPrompt":"Compare DNA organisation, membrane-bound compartments and the outer coverings in the two models. Which structures do both cells need?"},
    {"t":"table","alt":"ft-prok-1","tier":"F","q":"Complete the table comparing a typical bacterial cell and a typical eukaryotic cell.","cols":["Feature","Bacterial cell","Eukaryotic cell"],"rows":[["Nucleus","{Absent}","{Present}"],["DNA","{Circular, not associated with histones}","{Linear, associated with histones}"],["Ribosomes","{70S}","{80S}"],["Cell wall, if present","{Murein}","{Cellulose (plants) or chitin (fungi)}"],["Membrane-bound organelles","{No}","{Yes}"]],"extra":[[],["80S","Yes"],["70S","No"]],"why":"Bacteria may also have plasmids and a capsule. Eukaryotic mitochondria and chloroplasts contain 70S ribosomes and circular DNA. The bacterial comparison does not describe all archaea.","hintPrompt":"Compare where DNA is kept and how it is organised. Then consider which structures carry out the same jobs in both cell types."},
-   {"t":"mcq","tier":"F","warm":true,"alt":"prok-warmup","q":"Which of these is a living cell?","opts":["A bacterium","A virus","A protein","A DNA molecule"],"a":0,"why":"Bacteria are cells. Viruses are not cells – they are acellular – and this is one of the traps in this lesson.","hintPrompt":"Distinguish a complete cell from a particle or molecule. Which option has the organisation needed to carry out cellular processes?","nomnem":true},
+   {"t":"mcq","tier":"F","warm":true,"alt":"prok-warmup","q":"Which of these is a living cell?","opts":["A bacterium","A virus","A protein","A DNA molecule"],"a":0,"why":"Bacteria are cells. Viruses are not cells: they are acellular.","hintPrompt":"Distinguish a complete cell from a particle or molecule. Which option has the organisation needed to carry out cellular processes?","nomnem":true},
    {"t":"sort","tier":"H","q":"Sort each statement about viruses: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Viruses are acellular",0],["Viruses have ribosomes",1],["All viruses have a capsid",0],["Viruses divide by binary fission",1],["Viruses replicate inside host cells",0],["All viruses contain DNA",1]],"why":"Viruses have no organelles and cannot divide. They contain DNA or RNA, and are replicated by the host cell.","alt":"a2-traps2-1","hintPrompt":"Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?","nomnem":true},
    {"t":"two","tier":"H","q":"A question asks: “Describe the structure of a virus.” (2 marks) Which answer would score more marks?","cards":["A virus is a very small cell with a cell wall, a capsule and DNA in its cytoplasm. It is much smaller than a bacterium and can only be seen with an electron microscope.","A virus is acellular. It has genetic material, which is DNA or RNA, surrounded by a protein coat called a capsid, with attachment proteins on the outside."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":1,"q2":"What is the best reason?","opts2":["B describes viral organisation; A incorrectly treats a virus as a cell","A gives four structures, so it would score more than B, which gives three","A compares the virus with a bacterium, which adds a marking point","Both mention genetic material, so they would score the same"],"a2":0,"why":"B describes genetic material surrounded by a capsid, with attachment proteins. A incorrectly describes a virus as a cell with a cell wall and cytoplasm. Mentioning DNA alone does not make A’s description of viral organisation correct.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."},
    {"t":"sort","tier":"H","q":"Sort each statement about viruses: correct, or a common mistake?","cats":["Correct","Common mistake"],"items":[["Viruses contain either DNA or RNA",0],["Viruses use the host cell’s ribosomes to make proteins",0],["Attachment proteins bind to receptors on host cells",0],["Viruses have a cell-surface membrane",1],["Antibiotics kill viruses",1],["Viruses are prokaryotic cells",1]],"why":"Viruses are acellular: genetic material in a capsid, with attachment proteins. They use host ribosomes. Antibiotics act on bacterial structures, which viruses do not have.","alt":"a2-traps2-1","hintPrompt":"Distinguish structures a virus carries from machinery supplied by its host. Is the described reproduction consistent with that organisation?","nomnem":true},
@@ -7358,10 +7357,10 @@ function topicChallengeHref(t,c){
  return "#challenge-"+t+"-"+c.id;
 }
 function examTechniqueSet(c){
- return /^(traps[1-8]|linkp[12]|wordp[1-3])$/.test(c.id);
+ return /^(linkp[12]|wordp[1-3])$/.test(c.id);
 }
-/* Lesson hub: "Common exam traps" and "Unfamiliar contexts" are lessons like any other, with their key ideas as Learn and their questions as Revise. */
-function hubTrapsLesson(t,c){return !!(window.ALevelLessonHub&&window.ALevelLessonHub.active(t)&&c&&/^(traps|ctx)[1-8]$/.test(c.id)&&c.key&&c.key.length);}
+/* Lesson hub: "Unfamiliar contexts" sets are lessons like any other, with their key ideas as Learn and their questions as Revise. */
+function hubContextLesson(t,c){return !!(window.ALevelLessonHub&&window.ALevelLessonHub.active(t)&&c&&/^ctx[1-8]$/.test(c.id)&&c.key&&c.key.length);}
 // These passages have one primary catalogue home beside the receiving lesson.
 // Keep their original lesson routes and question IDs for bookmarks and progress.
 var applicationChallengePassages={
@@ -7387,7 +7386,7 @@ var topicChallengePassages={
 window.ALevelApplicationPassages=applicationChallengePassages; /* read by lesson-hub.js */
 var transferredPassageIds=new Set(Object.values(applicationChallengePassages).map(function(x){return x[0];}).concat(Object.values(topicChallengePassages).flat().map(function(x){return x[0];})));
 function subtopicHasRoutes(t,c){
- return /^a[1-8]$/.test(t)&&c&&!c.passage&&(!c.practiceLabel||hubTrapsLesson(t,c))&&(!examTechniqueSet(c)||hubTrapsLesson(t,c))&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c)||hubTrapsLesson(t,c));
+ return /^a[1-8]$/.test(t)&&c&&!c.passage&&(!c.practiceLabel||hubContextLesson(t,c))&&(!examTechniqueSet(c)||hubContextLesson(t,c))&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c)||hubContextLesson(t,c));
 }
 function subtopicHasLearn(t,c){
  return topicLearnAvailable(t,c)||Boolean(subtopicHasRoutes(t,c)&&c.key?.length);
@@ -7572,7 +7571,7 @@ function showTopicDevelopment(t,c,mode,focus){
  render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · '+esc(DATA[t].code)+'</p>'+
   topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
-function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a2"&&L.c&&L.c.id==="traps2")||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||transferredPassageIds.has(L.c?.id)||(L.t==="a6"&&L.c&&L.c.id==="ctx6"));}
 function showTopic(t,focus,paper){
  L=null;var T=DATA[t];window._tc=t;
  var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
@@ -7595,8 +7594,8 @@ function showTopic(t,focus,paper){
  var stages=[],coreHTML="",examHTML="";
  AL.forEach(function(c){
   var group;
-  if(t==="a7")group=/^(traps7|ctx7)$/.test(c.id)?6:c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
-  else group=/^(traps[1-8]|ctx[1-8])$/.test(c.id)?5:/^linkp[12]$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||c.practiceLabel)?4:(c.st||1)-1;
+  if(t==="a7")group=c.id==="ctx7"?6:c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1;
+  else group=/^ctx[1-8]$/.test(c.id)?5:/^linkp[12]$/.test(c.id)?3:(examTechniqueSet(c)||c.passage||c.practiceLabel)?4:(c.st||1)-1;
   if(hubGroups&&group<=3&&!/^linkp[12]$/.test(c.id))group=window.ALevelLessonHub.groupIndex(t,c.spec);
   (stages[group]=stages[group]||[]).push(c);
  });
@@ -7620,9 +7619,9 @@ function showTopic(t,focus,paper){
    /* Lesson hub: the box opens the lesson and one Revise shortcut sits inside it (public/alevel/lesson-hub.js). */
    if(hubGroups){
     var hubLearn=subtopicHasLearn(t,c)?topicLearnHref(t,c):'';
-    var hubSet=!hubTrapsLesson(t,c)&&Boolean(c.practiceLabel||c.passage||examTechniqueSet(c)||!hubLearn);
+    var hubSet=!hubContextLesson(t,c)&&Boolean(c.practiceLabel||c.passage||examTechniqueSet(c)||!hubLearn);
     h+=window.ALevelLessonHub.row({t:t,id:c.id,title:c.title,cls:cls,status:st,best:best,spec:c.spec,
-     href:hubSet?'#lesson-'+t+'-'+c.id:hubTrapsLesson(t,c)&&!topicLearnAvailable(t,c)?'#catchup-'+t+'-'+c.id:hubLearn,revise:c.passage?'':'#lesson-'+t+'-'+c.id,
+     href:hubSet?'#lesson-'+t+'-'+c.id:hubContextLesson(t,c)&&!topicLearnAvailable(t,c)?'#catchup-'+t+'-'+c.id:hubLearn,revise:c.passage?'':'#lesson-'+t+'-'+c.id,
      second:hubSet&&!c.passage&&c.key&&c.key.length?{href:'#catchup-'+t+'-'+c.id,label:'Key ideas'}:null,
      challenge:!hubSet&&topicChallengeAvailable(t,c)?topicChallengeHref(t,c):""});
     return;
@@ -7865,7 +7864,6 @@ function catchupChunks(notes,synapse,topic,concept){
    (window.ALevelIleumAdaptations?window.ALevelIleumAdaptations.render(topic,concept,i/2):'')+
    (window.ALevelPlantFungus?window.ALevelPlantFungus.render(topic,concept,i/2):'')+
    (window.ALevelMicroscopeComparison?window.ALevelMicroscopeComparison.render(topic,concept,i/2):'')+
-   (window.ALevelNeuralReuse?window.ALevelNeuralReuse.render(topic,concept,i/2):'')+
    (window.ALevelAntagonisticMuscles?window.ALevelAntagonisticMuscles.render(topic,concept,i/2):'')+
    (window.ALevelContextReuse?window.ALevelContextReuse.render(topic,concept,i/2):'')+
    (window.ALevelSegmentChanges?window.ALevelSegmentChanges.render(topic,concept,i/2):'')+
@@ -7955,7 +7953,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   if(!suspendedA1Lesson)c.qs.forEach(function(q){
    if(q.taskLabel)h+='<p><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'?task='+encodeURIComponent(q.task)+'">'+esc(q.taskLabel)+'</a></p>';
   });
-  if(suspendedA1Lesson&&(mixedMemoryTeachingReturn(suspendedA1Lesson,"catchup-"+t+"-"+c.id)||suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id||suspendedA1Lesson.lesson==="lesson-"+t+"-"+c.id||(t==='a2'&&c.id==='hiv'&&/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(suspendedA1Lesson.lesson)&&/^immunity-/.test(suspendedA1Lesson.teaching))))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
+  if(suspendedA1Lesson&&(suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id||suspendedA1Lesson.lesson==="lesson-"+t+"-"+c.id||(t==='a2'&&c.id==='hiv'&&/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(suspendedA1Lesson.lesson)&&/^immunity-/.test(suspendedA1Lesson.teaching))))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  }
  if(!mapped&&!returnRoute&&suspendedA1Lesson&&suspendedA1Lesson.teaching==='catchup-'+t+'-'+c.id&&!(t==='a2'&&c.id==='osmosis')&&!isPlantConcept(t,c))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  if(t==='a2'&&c.id==='osmosis'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-osmosis')h+='<p><a href="#lesson-a2-osmosis">Return to your question</a></p>';
@@ -9039,7 +9037,7 @@ function showPolymerEvidence(concept,params,focus){
 function showImmunityLearning(concept,params,focus){
  L=null;window._tc="a2";
  var c=DATA.a2.byId[concept],route=params.get("route")==="challenge"?"challenge":"learn";
- var returning=suspendedA1Lesson&&(suspendedA1Lesson.lesson==="lesson-a2-"+concept||mixedMemoryTeachingReturn(suspendedA1Lesson,"immunity-"+concept));
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a2-"+concept;
  render('<p class="crumb"><a href="#topic-a2">← Topic 2: Cells</a></p><h1 id="immunity-heading">'+esc(c.title)+'</h1><p class="spec">AQA AS and A-level Biology · Specific responses and antibody evidence · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'')+'<div id="immunity-pilot"></div><p><a href="#catchup-a2-'+concept+'">Review '+esc(c.title)+' key ideas</a> · <a href="/alevel/independent-practice/immunity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$("#immunity-pilot");
  leaveOsmosisPilot=window.ALevelImmunityLearning.mount(host,{concept:concept,route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
@@ -9150,16 +9148,10 @@ function resumeNestedPractice(work){
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  if(history.state&&history.state.kg){NAVG.on=true;NAVG.h=location.hash;}else guardOn();
 }
-// The mixed-memory question teaches through the existing humoral lesson and its recap.
-function mixedMemoryTeachingReturn(saved,hash){
- return !!(saved&&saved.lesson==="lesson-a2-traps2"&&/^immunity-humoral(?:\?|$)/.test(saved.teaching)&&
-   (/^immunity-humoral(?:\?|$)/.test(hash)||hash==="catchup-a2-humoral"));
-}
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
  var challengePractical=topicChallengePractical(lesson.t,lesson.c.id);
  if(challengePractical&&hash===practicalRoute(challengePractical,"challenge").slice(1))return true;
- if(lesson.t==="a2"&&lesson.c.id==="traps2"&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  if(lesson.t==="a2"&&lesson.c.id==="mitindex"&&/^practical-2(?:\?|$)/.test(hash))return true;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
  // Paper 3 lessons: Reteach opens that paper's exam-skills page, so keep the question for the way back.
@@ -9207,7 +9199,6 @@ function isLessonTeachingRoute(lesson,hash){
 function suspendedPracticalMatches(saved,hash){
  if(/^exam-(?:essaywriting|investigations)$/.test(saved.teaching)&&hash.indexOf(saved.teaching+"-")===0)return true;
  if(!saved)return false;
- if(mixedMemoryTeachingReturn(saved,hash))return true;
  var practicalLesson=/^lesson-(a[1-8])-([a-z0-9]+)$/.exec(saved.lesson);
  var challengePractical=practicalLesson&&topicChallengePractical(practicalLesson[1],practicalLesson[2]);
  if(challengePractical&&(legacyPracticalRoute(hash)||osmosisPilotRoute(hash))?.number===challengePractical)return true;
@@ -9260,6 +9251,9 @@ function suspendedPracticalMatches(saved,hash){
 function route(focus){
  var p3a=/^(catchup|lesson|challenge|learn)-(p3[sew])-([a-z0-9]+)(.*)$/.exec(location.hash.slice(1));
  if(p3a&&P3ALIAS[p3a[2]+"-"+p3a[3]]){window._p3Sec=p3a[1]==="catchup"?p3a[3]:"";history.replaceState(null,"","#"+p3a[1]+"-"+p3a[2]+"-"+P3ALIAS[p3a[2]+"-"+p3a[3]]+p3a[4]);}
+ /* The eight "Common exam traps" lessons were retired: old bookmarks open the topic, whose lessons now hold those questions. */
+ var oldTraps=/^(?:catchup|lesson|challenge|learn)-(a[1-8])-traps[1-8]\b/.exec(location.hash.slice(1));
+ if(oldTraps)history.replaceState(null,"","#topic-"+oldTraps[1]);
  var nextHash=location.hash.slice(1);
  var taskRoute=/^(lesson-([a-z0-9]+)-([a-z0-9]+))\?task=([a-z0-9-]+)$/.exec(nextHash);
  var taskConcept=taskRoute&&DATA[taskRoute[2]]?.byId[taskRoute[3]];
