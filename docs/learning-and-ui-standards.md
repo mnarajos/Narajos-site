@@ -34,7 +34,7 @@ During rollout, phase out **Catch up** as a separate route and move its useful t
 
 ### Orientation, navigation and adoption
 
-Practicals use the same grouped Learn / Revise / Challenge routes as topics. Where a simulation exists, provide a separate **Open simulation** action that opens it directly; it is not a fourth route. Independent Practice remains a distinct activity or assignment.
+Practicals use the same grouped Learn / Revise / Challenge routes as topics. Where a simulation exists, provide a separate **Open simulation** action that opens it directly; it is not a fourth route. Independent Practice remains a distinct activity or assignment. Four Independent Practice pages (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR) follow [the Independent Practice model](independent-practice.md): a closed-book first attempt, one question at a time, then self-marking with the tick-box layout below.
 
 - Give courses direct entrances from the homepage and list their topics or units before individual activities. Keep papers, flashcards and skills available where useful. GCSE students can browse by subject without selecting a school year. The homepage models and simulations catalogue gives direct access alongside links from related teaching and practicals.
 - Put relevant study shortcuts beside the course heading and keep the named content visible by default. Link paper and subject shortcuts directly to their scoped resources using stable URLs. Two entrances to the same scope use the same deck or question bank. In GCSE, show the active tier when it matters, with Higher as the initial choice and a switch in Settings.
@@ -72,7 +72,7 @@ In Revise and Challenge, an analogous example may sit behind **Show an example**
 
 Existing stepped A-level families model reasoning across their steps. Adapt them one lesson at a time, retaining useful independent transfer. The opt-in scrolling sample has its own reviewed controls; do not add its navigation to every lesson or reintroduce a retired intermediary. The [cognitive-load brief](cognitive-load-and-overcrowding-brief.md) records the sample scope; other Learn layouts retain their appropriate structure.
 
-Worked examples expose decisions and reasoning, not only the result. Do not add a second example control if the relevant example is already visible. Keep earlier teaching easy to revisit without dominating the current task. In a question, state the expected response, relevant units and precision. Keep the response, optional help and resulting feedback together. Reveals are individually controlled and do not expose unrelated answers.
+Worked examples expose decisions and reasoning, not only the result. Do not add a second example control if the relevant example is already visible. Keep earlier teaching easy to revisit without dominating the current task. In a question, state the expected response, relevant units and precision. When a question asks for a number of significant figures or decimal places, giving the answer to that precision is part of the credit, in checked answers and in mark schemes (decided 12 December 2026). Keep the response, optional help and resulting feedback together. Reveals are individually controlled and do not expose unrelated answers.
 
 | Control | Meaning |
 | --- | --- |

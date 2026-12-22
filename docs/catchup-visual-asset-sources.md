@@ -185,6 +185,19 @@ Owner decision, 22 December 2026: Narajos is non-commercial, so images under non
 
 Also fixed: a sentence about the Rondônia deforestation photograph sat in `b7-warming`, but the photograph is in `b7-land`. The sentence moved to `b7-land`.
 
+### GCSE Learn photographs added 22 December 2026 (night): first images under the non-commercial decision
+
+| File | Source | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `melanoma-with-ruler.jpg` (640 x 480) | [DermNet, Melanoma](https://dermnetnz.org/topics/melanoma) | DermNet | CC BY-NC-ND 4.0 (DermNet image licence, watermarked images) | None: original JPEG, watermark kept | GCSE Learn `b2-cancer`, after part 2 |
+| `sunburn-on-legs-sock-line.jpg` (640 x 480) | [DermNet, Sunburn](https://dermnetnz.org/topics/sunburn) | Te Whatu Ora Health New Zealand, via DermNet | CC BY-NC-ND 4.0 (DermNet image licence, watermarked images) | None: original JPEG, watermark kept | GCSE Learn `p6-hazards`, after part 1 |
+| `newly-fertilised-human-egg.webp` (960 x 624) | [Newly fertilised human egg, Wellcome Collection](https://wellcomecollection.org/works/bfsnpdbb) | Alan Handyside | CC0 1.0 | Resized, WebP | GCSE Learn `b6-meiosis`, after part 3 |
+| `atmosphere-thin-layer-from-orbit.webp` (960 x 364) | [STS067-709-007, NASA](https://images.nasa.gov/details/STS067-709-007) | NASA | Public domain (NASA) | Cropped to the horizon, resized, WebP | GCSE Learn `c9-today`, after part 1 |
+
+DermNet rules (read from https://dermnetnz.org/image-licence on 22 December 2026): watermarked images may be used for education under CC BY-NC-ND 4.0; credit DermNet with a link to the page the image came from ("Image sourced from DermNet"); do not alter the image or remove the watermark; no commercial use. So these files are served as downloaded, not cropped, resized or converted. In `catchup-photos.js` an entry's last object can name the original file with `file:`.
+
+Considered and not used: DermNet's radiation dermatitis images for `p6-hazards` (an ulcerated wound, too graphic for this age group; the mild one shows too little to teach from).
+
 ## Dr Narajos' own photographs, batch 1 (18 December 2026)
 
 Source: photographs taken by the site owner, Dr Narajos, on his own phone. Licence: own work (photographs the owner took); covered by the site's [Terms of Use](../public/terms/index.html) (personal study and classroom teaching; commercial reuse needs permission). Credit shown with each figure: "Author's own photograph", linked to `/terms/` with a faint dotted underline that is always visible (his decision, 18 December 2026; a hover-only link was rejected because it fails on touch screens, keyboards and screen readers). Registered in `public/assets/catchup-photos.js` with licence `author`; files in `public/assets/own-photos/`. All files were resized and converted to WebP, which removes location and date metadata. Composites have a letter (A, B, C) in the corner of each panel and no other added text.
@@ -313,4 +326,15 @@ Four more photographs from Wikimedia Commons, in `public/assets/micrographs/`, f
 | `hb-hysterosalpingogram-normal.webp` | [Hysterosalpingography Normal.png](https://commons.wikimedia.org/wiki/File:Hysterosalpingography_Normal.png) | Jmarchn | CC BY-SA 3.0, credit shown | Resized, WebP | F175 preconception care and tests |
 
 The author's own photograph `own-024.webp` (a human chromosome preparation) is used, cropped as `own-024-chromosome-spreads.webp`, in the F172 step on reading a chromosome picture. Still not retrieved: cloudy and clear broth tubes (`Minimum Inhibitory Concentration.jpg`, Jenay DeCaussin, CC BY-SA 4.0), which Commons refused four times with a ten-minute retry notice.
+
+### Human Biology lesson pictures added 22 December 2026 (fourth set)
+
+Chosen against the F175 specification lines on ICSI and on using semen analysis to determine sperm count, motility and malformation. Both viewed before placing; the ICSI photograph was also checked by Dr Narajos.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-icsi-micrograph.webp` | [Icsi.JPG](https://commons.wikimedia.org/wiki/File:Icsi.JPG) | Ekem, courtesy of RWJMS IVF Laboratory | Public domain (released by the author) | Resized, WebP | F175 IUI, IVF and ICSI compared |
+| `hb-broth-cultures-cloudy.webp` | [Turbidity of bacteria in Peptone water.jpg](https://commons.wikimedia.org/wiki/File:Turbidity_of_bacteria_in_Peptone_water.jpg) | Ajay Kumar Chaurasiya | CC BY-SA 4.0, credit shown | Cropped, WebP | F170 growing microorganisms |
+
+Rejected: `Minimum Inhibitory Concentration.jpg` is a drawn chart, not a photograph of broth. The stained sperm photograph (`hb-sperm-stained.webp`) was already in use in the F175 causes and investigations step.
 

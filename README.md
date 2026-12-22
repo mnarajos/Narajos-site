@@ -99,6 +99,15 @@ added to `browser-smoke.yml` must be added to the gate's `needs` list;
 `scripts/check-browser-change-scope.mjs` fails if one is missing. The main-protection
 rule itself is unchanged and still names **Browser checks gate**.
 
+Runs of the browser workflow on `main` take turns (owner decision, 22 December 2026).
+One run on `main` is in progress at a time. A merge that arrives meanwhile waits, and
+if another merge arrives before its turn, the older waiting run is cancelled and the
+newer one takes its place. A cancelled run on `main` that never started is therefore
+normal and needs no action: the next run on `main` is the full suite on a commit that
+contains the same change. A run on `main` that has started is never cancelled. The
+cost is that a failure on `main` points to the merges since the last finished run,
+not to one merge; each pull request has still passed the full suite before merging.
+
 A browser check step that fails is run once more (owner decision, 22 December 2026).
 The browser jobs use `node scripts/run-check.mjs --step {0}` as their default shell, so
 every `run:` step in them is covered and a new step needs nothing extra. A real fault
