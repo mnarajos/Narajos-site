@@ -92,7 +92,7 @@ try{
     if(['scope','chromium-smoke'].includes(name))continue;
     assert.match(block,/needs: scope/);assert.match(block,/needs.scope.outputs.browser_required == 'true'/);
     assert.match(block,/options: --ipc=host --user 1001:1001/);
-    assert.match(block,/image: mcr\.microsoft\.com\/playwright:v1\.56\.1-noble@sha256:/);
+    assert.match(block,/image: mcr\.microsoft\.com\/playwright:v1\.57\.0-noble@sha256:/);
     assert.match(block,/uses: \.\/scripts\/actions\/browser-test-environment/);
     assert(!block.includes('playwright install --with-deps'));
   }

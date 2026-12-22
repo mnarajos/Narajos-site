@@ -32,6 +32,7 @@ const COURSES = [
 const ONLY = process.env.SKIN_COURSE || "";
 const SELECTED = ONLY ? COURSES.filter(course => course.key === ONLY) : COURSES;
 assert(SELECTED.length > 0, `Unknown SKIN_COURSE "${ONLY}". Use one of: ${COURSES.map(course => course.key).join(", ")}.`);
+const ROUTE_LIMIT_MS = 90000; // far above a normal route (under 5 s); see bounded()
 const LIGHT_EVERY = 6;     // of the measured routes
 const INTERACT_EVERY = 8;  // of the measured routes
 const WORKERS = 2;
@@ -138,6 +139,25 @@ try {
       }
       return found;
     }
+    /* One route may not stall the whole crawl. On CI a route has now and then never finished, and the
+       job was cancelled at its 30-minute limit with nothing printed. A route that passes the limit is
+       named, its page is reopened and it is tried once more; a second stall is reported as a problem. */
+    async function bounded(route, scheme, id, options) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const run = check(route, scheme, id, options).then(value => ({ value }));
+        let timer;
+        const limit = new Promise(done => { timer = setTimeout(() => done(null), ROUTE_LIMIT_MS); });
+        const result = await Promise.race([run, limit]).finally(() => clearTimeout(timer));
+        if (result) return result.value;
+        run.catch(() => {});
+        console.log(`${course.name}: ${scheme} ${route} did not finish in ${ROUTE_LIMIT_MS / 1000} s (attempt ${attempt}); reopening the page.`);
+        const key = scheme + id, stuck = pages.get(key);
+        pages.delete(key);
+        void stuck?.close().catch(() => {});
+      }
+      issues.push(`${scheme} ${route} :: did not finish in ${ROUTE_LIMIT_MS / 1000} s, twice`);
+      return [];
+    }
     async function worker(_, id) {
       for (;;) {
         const route = queue.shift();
@@ -152,13 +172,14 @@ try {
           const measure = index % course.every === 0 || depth.get(route) === 0;
           const sample = measure ? measured++ : -1;
           const interact = measure && sample % INTERACT_EVERY === 0;
-          const links = await check(route, "dark", id, { links: true, measure, interact });
+          const links = await bounded(route, "dark", id, { links: true, measure, interact });
+          if (visited % 100 === 0) console.log(`${course.name}: ${visited} routes opened so far.`);
           if (depth.get(route) < course.depth) for (const link of links) {
             if (depth.has(link) || /#(?:main)?$/.test(link) || !course.allow.test(link.split(/[?#]/)[0])) continue;
             depth.set(link, depth.get(route) + 1);
             queue.push(link);
           }
-          if (measure && sample % LIGHT_EVERY === 0) { light++; await check(route, "light", id, { interact }); }
+          if (measure && sample % LIGHT_EVERY === 0) { light++; await bounded(route, "light", id, { interact }); }
         } finally {
           active--;
         }

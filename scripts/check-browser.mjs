@@ -1,6 +1,6 @@
 /* Headless real-browser smoke checks for Narajos revision tools.
  * Distinct from unit tests: these exercise rendered DOM, navigation and mobile layout.
- * Run after: npm install --no-save playwright@1.56.1 && npx playwright install chromium
+ * Run after: npm install --no-save playwright@1.57.0 && npx playwright install chromium
  */
 import {checkAboutNavigation} from "./check-about-navigation.mjs";
 import {checkAssessmentJourneys} from "./check-assessment-journeys.mjs";
@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -984,7 +984,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1019,7 +1019,13 @@ try{
  await navPage.getByText("Look for the exposed bases on the template strand.",{exact:true}).waitFor();
  await navPage.getByText("Read the explanation",{exact:true}).press("Enter");
  assert.match(await navPage.locator("#step-desc").textContent(),/hydrogen bonds between the paired bases break/);
- await navPage.getByRole("button",{name:"Gene expression",exact:true}).click();
+ assert.equal(await navPage.getByRole("button",{name:"Gene expression",exact:true}).count(),0,"Gene expression now has its own page");
+ await navPage.setViewportSize({width:320,height:800});
+ await checkReadingSpacing(navPage,"Molecular Biology");
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.getByRole("link",{name:"Control of gene expression",exact:true}).click();
+ await navPage.waitForURL(u=>u.pathname==="/teaching/simulations/gene-expression-mutation/");
+ await navPage.getByRole("heading",{level:1,name:"Control of gene expression"}).waitFor();
  const overview=navPage.getByRole("region",{name:"Explore the gene expression diagram"});
  await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).press("Enter");
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
@@ -1030,7 +1036,7 @@ try{
  await overview.getByRole("button",{name:"Ribosome",exact:true}).press("Space");
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
- await checkReadingSpacing(navPage,"Molecular Biology");
+ await checkReadingSpacing(navPage,"Control of gene expression");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
  await navPage.locator('button[data-level="3"]').click();
