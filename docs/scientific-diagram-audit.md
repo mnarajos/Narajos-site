@@ -131,6 +131,16 @@ All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: th
 
 The figure is a separate source, now visually identical to the reviewed KS3 ramp illustration. Inspected the worked-example figure at 320, 768 and 1280 px; the two labelled heights and same car are clear, with an equivalent text alternative. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source change. See Git history for this review.
 
+## RP1 colorimeter hot comparison, PR #554
+
+**Updated and verified locally.** The fixed 60 °C comparison in steps 7–8 of `public/alevel/enzyme-rate/colorimeter/index.html` asks pupils to compare the initial rate with the endpoint. The tangent annotation ran off the plot and the 40 °C reference label touched the time axis (P1). A dashed line sample identifies the tangent in clear space and the reference label sits above its curve. The curves, plotted values, axes and questions retain their original meaning. Keep static for slope and endpoint comparison.
+
+Exercised both steps through the activity at 320/390/768/1280 px in light and dark. All sixteen placements kept the labels inside the figure and fitted the page. The phone graph still has text as small as 6.37 CSS px. Defer a phone-specific graph layout for separate review. The instrument used in step 2 is recorded below. Manual screen-reader checks remain open.
+
+**Step 2 instrument face, `colSVG()` — Updated and verified, P1 (#554).** In “Zero, then read”, pupils identify which cuvette is in the instrument, set the blank to zero and read the milk sample. The blank, milk and absorbance labels were 6.37 CSS px at a 320 px viewport. They now render at 14.55 px there. In the two opposite system/site theme combinations, contrast between the absorbance label and the casing rose from 1.62–1.67:1 to 6.61–6.81:1. The wider zero indicator accommodates “zeroed”. Keep the still artwork in the existing user-controlled sequence. A GIF would duplicate the available actions.
+
+Compared the lesson before and after at 320, 390, 768 and 1280 px in both system themes. Also exercised the explicit site theme override against each opposite system preference. Checked six displayed states including a premature zero with milk, the uncorrected blank (0.06), the zeroed blank (0.00) and the corrected milk sample (1.85). Verified label bounds and separations, keyboard focus after insertion/zero, incorrect and correct reasoning feedback, and Back/reload recovery. Inspected phone renders in colour and grayscale. The ten-step practical, opening axe/viewport and site checks passed. Hosted CI and production are pending. The 6.37 px finding above still applies to the separate hot-comparison graph.
+
 ## Confirmed diagrams: A-level required practicals
 
 These site-authored schematics were added in `942b2c9`; the TLC provenance is also documented in `docs/required-practicals-chromatography.md`. Each asset is listed once with known uses; further references should still be checked. The static diagrams are distinct from simulation behaviour.
