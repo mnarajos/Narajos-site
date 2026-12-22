@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Molecular biology simulations | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology Simulations of DNA replication, transcription, splicing, translation, and gene expression.">
+<meta property="og:description" content="Interactive A-level Biology simulations of DNA replication, the Meselson and Stahl experiment, transcription, splicing and translation.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/molecular-biology/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,12 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Molecular biology simulations | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology Simulations of DNA replication, transcription, splicing, translation, and gene expression.">
+<meta name="twitter:description" content="Interactive A-level Biology simulations of DNA replication, the Meselson and Stahl experiment, transcription, splicing and translation.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology Simulations of DNA replication, transcription, splicing, translation, and gene expression.">
+<meta name="description" content="Interactive A-level Biology simulations of DNA replication, the Meselson and Stahl experiment, transcription, splicing and translation.">
 <style>
 :root{
   --bg:#0b1620; --panel:#122230; --panel2:#0e1c27; --line:#24404f;
@@ -37,6 +37,7 @@ body{margin:0;background:var(--bg);color:var(--txt);
 h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 .sub{font-size:12.5px;color:var(--dim);margin:0 0 12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.moved-note{margin:.1rem 0 .7rem;font-size:13px;color:var(--txt)}.moved-note a{color:var(--accent)}.tabs[hidden]{display:none}
 .tab{background:var(--panel2);border:1px solid var(--line);color:var(--dim);
   padding:8px 15px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
 .tab:hover{color:var(--txt)}
@@ -101,6 +102,7 @@ ul.facts li{margin-bottom:5px}
   <p class="sub">AQA A-level Biology · interactive molecular models</p>
 
   <div class="tabs" id="tabs"></div>
+  <p class="moved-note">Year 13: <a href="/teaching/simulations/gene-expression-mutation/?tab=genex">Control of gene expression</a> now has its own simulation.</p>
 
   <div class="main">
     <div>
@@ -1989,7 +1991,7 @@ const STAGES={
       "Only the exons code for part of the polypeptide.",
       "Prokaryotes have no introns, so no splicing is needed."],
     note:"Four views: splicing alone, or with the 5\u2032 cap and poly(A) tail, alternative splicing, or both." },
-  genex:{ name:"Gene expression", type:"gx",
+  genex:{ name:"Control of gene expression", type:"gx",
     facts:["A transcription factor binds the promoter region so RNA polymerase can start transcription.",
       "Oestrogen is lipid-soluble; it binds a receptor site on a transcription factor.",
       "Increased DNA methylation or decreased histone acetylation switches a gene off.",
@@ -2011,7 +2013,8 @@ const STAGES={
       "Splicing joins the exons together to form mature mRNA."],
     note:"The RNA is shown forming on the template strand, then peeling away behind the polymerase." }
 };
-const ORDER=["replication","meselson","transcription","splicing","translation","genex"];
+// One source builds two pages (scripts/build-molecular-sims.mjs): Molecular biology (Topics 1 and 4) and the Topic 8 page.
+const ORDER=["replication","meselson","transcription","splicing","translation"];
 const S={ sub:"replication", playing:false, speed:1.0, okazaki:false, msHeavy:true, dirs:false,
   spView:1, spCap:false, spAlt:false, gxView:1, bare:false, ff:false };
 
@@ -2019,9 +2022,14 @@ const tabsEl=document.getElementById("tabs");
 ORDER.forEach(k=>{ const b=document.createElement("button");
   b.className="tab"; b.textContent=STAGES[k].name; b.dataset.k=k;
   b.addEventListener("click",()=>select(k)); tabsEl.appendChild(b); });
+tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
+// The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
+function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
+  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on){ setRun(false); MU.shown(); } return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  if(showMutation(k)) return;
   if(k==="replication") RPS=null; else if(k==="transcription") TRS=null;
   else if(k==="translation") TLS=null; else if(k==="splicing") SPS=null;
   else if(k==="genex") GXS=null; else MSS=null;
@@ -2156,6 +2164,7 @@ function showStepText(id,value){
 }
 let last=performance.now();
 function frame(now){
+  if(S.sub==="mutation"){ last=now; requestAnimationFrame(frame); return; }
   let dt=(now-last)/1000; last=now;
   if(dt>0.12) dt=0.12;
   dt*=0.5;                                  // everything runs at half the old pace
@@ -2180,16 +2189,20 @@ function frame(now){
   renderTally();
   requestAnimationFrame(frame);
 }
-/* A lesson can open the model on one section, for example ?tab=genex&view=tf. Without a valid choice it opens on DNA replication, as before. */
+const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
+/* A lesson can open the model on one section, for example ?tab=translation. Without a valid choice it opens on DNA replication.
+   Control of gene expression moved to its own page; an old link such as ?tab=genex&view=tf is sent on to the same view there. */
 (function(){
-  let tab="replication",view=1;
+  let tab="replication";
   try{
     const q=new URLSearchParams(location.search);
+    if(q.get("tab")==="genex"){
+      const v=GX_VIEW_KEYS.indexOf(q.get("view"))>-1?"?view="+q.get("view"):"";
+      location.replace("/teaching/simulations/gene-expression-mutation/"+(v||"?tab=genex"));
+      return;
+    }
     if(ORDER.indexOf(q.get("tab"))>-1) tab=q.get("tab");
-    const v=["over","epi","tf","oest","si"].indexOf(q.get("view"));
-    if(tab==="genex"&&v>-1) view=v+1;
   }catch(e){}
-  S.gxView=view;
   select(tab);
 })();
 size();

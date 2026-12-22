@@ -359,6 +359,7 @@
       "ks3-independent-variable": ["SCI-0453", "ks3"], "ks3-diffusion": ["SCI-0253", "ks3"],
       "ks3-enzyme": ["SCI-0323", "ks3"], "gcse-independent-variable": ["SCI-0453", "gcse"],
       "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-0622", "gcse"],
+      "gcse-active-transport": ["SCI-0017", "gcse"], "gcse-concentration-gradient": ["SCI-0188", "gcse"],
       "gcse-enzyme": ["SCI-0323", "gcse"], "gcse-quadrat": ["SCI-0727", "gcse"],
       "aaq-diffusion": ["SCI-0253", "aaq"],
       "ks3-dependent-variable": ["SCI-0241", "ks3"], "ks3-control-variable": ["SCI-0214", "ks3"],
@@ -379,7 +380,7 @@
       "aaq-fertilisation": ["SCI-0356", "aaq"], "aaq-ovulation": ["SCI-0625", "aaq"],
       "enzyme": ["SCI-0323", "alevel-biology"], "mitosis": ["SCI-0549", "alevel-biology"],
       "diffusion": ["SCI-0253", "alevel-biology"], "osmosis": ["SCI-0622", "alevel-biology"],
-      "gene": ["SCI-0388", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
+      "gene": ["SCI-1153", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
       "phenotype": ["SCI-0666", "alevel-biology"], "homeostasis": ["SCI-0430", "alevel-biology"]
     };
     const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;

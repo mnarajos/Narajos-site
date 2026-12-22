@@ -37,7 +37,8 @@ try {
    assert(await help.isHidden());
    await page.clock.fastForward(9000);assert(await help.isHidden());
    await correct.focus();await page.keyboard.press('Space');
-   await page.clock.fastForward(1010);assert(await help.isVisible());
+   // This jump needs Playwright 1.57.0 or later: 1.56.1 could lose it and leave Help hidden (see scripts/alevel-test-waits.mjs).
+   await page.clock.fastForward(1010);assert(await help.isVisible(),'Help appears once the 10 s wait has passed');
    await help.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-help-content]').isVisible());
    assert(await correct.isChecked());

@@ -261,7 +261,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Xerophyte adaptations reduce water loss: a thick waxy cuticle, sunken stomata in pits, hairs, rolled leaves and fewer stomata. Pits, hairs and rolled leaves trap moist air, which reduces the water potential gradient so less water evaporates."
 ],
 "a3-lungdata": [
-"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation = tidal volume × ventilation rate (dm³ min⁻¹).",
+"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
 "A spirometer records lung volume against time.",
 "Fibrosis thickens the alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows the bronchioles (less airflow).",
 "When interpreting risk-factor data, describe the pattern first; a correlation is not the same as a causal relationship."
@@ -588,7 +588,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Phosphocreatine regenerates ATP by transferring a phosphate to ADP, so it works without oxygen."
 ],
 "a6-glucal": [
-"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine.",
+"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
 "Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving a paler solution. Let the precipitate settle and measure the liquid above it, blanking the colorimeter with distilled water.",
 "Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
 ],

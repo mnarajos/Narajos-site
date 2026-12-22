@@ -282,17 +282,17 @@
     ]
   });
 
-  /* Pulmonary ventilation and lung disease data */
+  /* Pulmonary ventilation rate and lung disease data */
   const spiro = table('Breathing at rest and in exercise', 'Simulated spirometer data', ['Condition', 'Tidal volume / dm³', 'Breaths per minute'], [['Rest', '0.5', '12'], ['Exercise', '2.0', '30']]);
   C.add('a3', 'lungdata', {
-    teaching: '<p>Tidal volume is the volume breathed in or out in each breath at rest; ventilation rate is breaths per minute. Pulmonary ventilation = tidal volume × ventilation rate (dm³ min⁻¹). A spirometer records lung volume against time. Fibrosis thickens alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows bronchioles (less airflow). A correlation does not prove a cause.</p>',
+    teaching: '<p>Tidal volume is the volume breathed in or out in each breath at rest; breathing rate is breaths per minute. Pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹). A spirometer records lung volume against time. Fibrosis thickens alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows bronchioles (less airflow). A correlation does not prove a cause.</p>',
     tasks: [
       {id: 'ld-term', title: 'Name the term', intro: '<p>A person breathes in 0.5 dm³ in each resting breath.</p>', prompt: 'What is this volume called?', kind: 'choice',
-        choices: [['tidal', 'Tidal volume'], ['pv', 'Pulmonary ventilation'], ['rate', 'Ventilation rate'], ['vital', 'Total lung volume']], answer: 'tidal',
-        hints: ['It is the volume per breath at rest.'], correct: 'The volume per resting breath is the tidal volume.', retry: 'Pulmonary ventilation is per minute.', model: 'Tidal volume.'},
-      {id: 'ld-rest', title: 'Calculate at rest', intro: spiro, prompt: 'Calculate the pulmonary ventilation at rest.', kind: 'number', answer: 6, tolerance: 0.001, unitLabel: 'dm³ min⁻¹',
-        hints: ['Tidal volume × ventilation rate.'], correct: '0.5 × 12 = 6 dm³ min⁻¹.', retry: 'Multiply tidal volume by breaths per minute.', model: '6 dm³ min⁻¹.'},
-      {id: 'ld-times', title: 'Compare with exercise', intro: spiro, prompt: 'How many times greater is pulmonary ventilation during exercise than at rest?', kind: 'number', answer: 10, tolerance: 0.001, unitLabel: 'times',
+        choices: [['tidal', 'Tidal volume'], ['pv', 'Pulmonary ventilation rate'], ['rate', 'Breathing rate'], ['vital', 'Total lung volume']], answer: 'tidal',
+        hints: ['It is the volume per breath at rest.'], correct: 'The volume per resting breath is the tidal volume.', retry: 'Pulmonary ventilation rate is per minute.', model: 'Tidal volume.'},
+      {id: 'ld-rest', title: 'Calculate at rest', intro: spiro, prompt: 'Calculate the pulmonary ventilation rate at rest.', kind: 'number', answer: 6, tolerance: 0.001, unitLabel: 'dm³ min⁻¹',
+        hints: ['Tidal volume × breathing rate.'], correct: '0.5 × 12 = 6 dm³ min⁻¹.', retry: 'Multiply tidal volume by breaths per minute.', model: '6 dm³ min⁻¹.'},
+      {id: 'ld-times', title: 'Compare with exercise', intro: spiro, prompt: 'How many times greater is pulmonary ventilation rate during exercise than at rest?', kind: 'number', answer: 10, tolerance: 0.001, unitLabel: 'times',
         hints: ['Exercise: 2.0 × 30.'], correct: '2.0 × 30 = 60 dm³ min⁻¹; ⟦60|6⟧ = 10 times.', retry: 'Calculate the exercise value first.', model: '10 times.'},
       {id: 'ld-disease', title: 'Match the disease', intro: '<p>A patient’s alveolar walls have broken down, leaving fewer, larger air spaces. Their lungs also recoil less well.</p>', prompt: 'Which disease is this, and how does it affect gas exchange?', kind: 'choice',
         choices: [['emph', 'Emphysema; smaller surface area for gas exchange'], ['fib', 'Fibrosis; longer diffusion distance'], ['asth', 'Asthma; narrower bronchioles'], ['none', 'No disease; larger spaces improve gas exchange']], answer: 'emph',

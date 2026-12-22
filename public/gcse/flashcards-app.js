@@ -16,7 +16,7 @@ function create(env){
   });
  });
  function valid(card){return card&&!(card.tier==="H"&&E.getTier()==="F");}
- function subjectForRoute(route){return (/^flash(?:cards|review|weak|mixed|resume)-([bcp])$|^(?:cards|paperflash)-([bcp])\d+$/.exec(route)||[]).slice(1).find(Boolean);}
+ function subjectForRoute(route){return (/^flash(?:cards|review|weak|mixed|resume|secure)-([bcp])$|^(?:cards|paperflash)-([bcp])\d+$/.exec(route)||[]).slice(1).find(Boolean);}
  function menuLink(subject){return "#flashcards"+(subject?"-"+subject:"");}
  function reviewPool(subject){return cards.filter(function(c){return valid(c)&&(!subject||c.topic.startsWith(subject));});}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -30,49 +30,63 @@ function create(env){
   }catch(_){return null;}
  }
  function stats(subject){return engine.stats(reviewPool(subject).map(function(c){return c.id;}));}
+ function secureIds(){return cards.filter(function(c){return engine.secure(c.id);}).map(function(c){return c.id;});}
  function menu(subject){
   active=null;
   var suffix=subject?"-"+subject:"";
   var sc=subject&&E.SCI.find(function(item){return item.topics[0][0].startsWith(subject);});
-  var cardsInScope=reviewPool(subject),st=stats(subject),resume=restored();
+  var pool=reviewPool(subject),ids=pool.map(function(c){return c.id;}),resume=restored();
   var hasResume=resume&&(!subject||subjectForRoute(resume.route)===subject);
+  var due=pool.filter(function(c){return engine.due(c.id)&&!engine.secure(c.id);}).length;
+  var secureAll=pool.filter(function(c){return engine.secure(c.id);}),secDue=secureAll.filter(function(c){return engine.due(c.id);}).length;
+  var fresh=pool.filter(function(c){return !engine.get(c.id);}).length,weak=engine.stats(ids).weak;
   var papers=E.PAPERS.filter(function(p){return !subject||p.id.startsWith(subject);});
+  var acts=[];
+  if(hasResume)acts.push({id:"resume",href:"#flashresume"+suffix,label:"Resume your review ("+resume.queue.length+" left)"});
+  if(due)acts.push({id:"due",href:"#flashreview"+suffix,label:"Start today’s review ("+due+" due)"});
+  if(fresh)acts.push({id:"new",href:"#flashmixed"+suffix,label:"Learn new cards"});
+  if(secDue)acts.push({id:"secure",href:"#flashsecure"+suffix,label:"Check secure cards ("+secDue+" ready)"});
+  if(weak)acts.push({id:"weak",href:"#flashweak"+suffix,label:"My weak cards"});
+  var main=acts[0],visible=acts.filter(function(a,k){return k>0&&a.id==="secure";}),more=acts.filter(function(a,k){return k>0&&a.id!=="secure";});
   var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+(sc?E.esc(sc.name)+' flashcards':'Flashcards')+'</h1>'+
    (E.subjectShortcuts?.(subject,"flashcards")||"")+(subject?"":(E.toolSubjects?.("flashcards")||""))+
    (subject?'<nav class="gcse-study-shortcuts" aria-label="Flashcards by paper">'+papers.map(function(p){
     return '<a class="btn" href="#paperflash-'+p.id+'">'+E.esc(p.name.replace(sc.name+" ",""))+'</a>';
    }).join("")+'</nav>':'')+
-   '<section class="kr-entry"><h2>Review for today</h2>'+
-   '<div class="kr-metrics"><span><strong>'+st.due+'</strong> due</span><span><strong>'+st.seen+'</strong> practised</span><span><strong>'+st.weak+'</strong> needing attention</span><span><strong>'+st.retained+'</strong> at a longer review interval</span></div>'+
-   '<div class="kr-actions"><a class="btn primary" href="#flashreview'+suffix+'">Review due cards</a><a class="btn" href="#flashweak'+suffix+'">My weak cards</a><a class="btn" href="#flashmixed'+suffix+'">Mixed new cards</a></div>'+
-   (hasResume?'<p class="kr-subtle"><a class="btn" href="#flashresume'+suffix+'">Resume unfinished flashcards ('+resume.queue.length+' remaining)</a></p>':'')+
-   '<p class="kr-subtle">Progress stays in this browser. New cards are not due until you’ve studied them.</p></section>'+
-   '<div class="kr-choice"><label><input id="kr-typed" type="checkbox"'+(pref.typed?' checked':'')+'> Type my answers (optional)</label></div>';
+   '<section class="kr-entry kr-lively"><h2>Flashcard review</h2><p class="kr-metrics"><span><strong>'+due+'</strong> due</span><span><strong>'+secureAll.length+'</strong> secure</span></p>'+
+   (main?'<div class="kr-actions"><a href="'+main.href+'" class="btn primary">'+E.esc(main.label)+'</a>'+visible.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'<p>You are all caught up. Come back tomorrow.</p>')+
+   '<details class="kr-more"><summary>More ways to practise</summary>'+runner.modeButtons()+
+   (more.length?'<div class="kr-actions">'+more.map(function(a){return '<a href="'+a.href+'" class="btn">'+E.esc(a.label)+'</a>';}).join("")+'</div>':'')+
+   '<p class="kr-subtle">A card becomes secure when you recall it on four separate days. Secure cards are checked less often. If you miss one, it returns to your daily review. Progress stays in this browser.</p></details></section>';
   papers.forEach(function(p){
-   var pcs=cardsInScope.filter(function(c){return p.topics.indexOf(c.topic)>=0;});
+   var pcs=pool.filter(function(c){return p.topics.indexOf(c.topic)>=0;});
    h+='<section class="kr-section"><h2>'+E.esc(p.name)+'</h2><p class="kr-subtle">'+pcs.length+' recall cards</p>'+
      (subject?'':'<div class="kr-actions"><a href="#paperflash-'+p.id+'" class="btn">Mixed cards for this paper</a></div>')+'<div class="kr-decks">';
    p.topics.forEach(function(t){
-    var info=topicInfo[t],list=cardsInScope.filter(function(c){return c.topic===t;}),n=engine.stats(list.map(function(c){return c.id;}));
+    var info=topicInfo[t],list=pool.filter(function(c){return c.topic===t;}),n=engine.stats(list.map(function(c){return c.id;}));
     if(info)h+='<a class="kr-deck" href="#cards-'+t+'"><strong>'+E.esc(info.name)+'</strong><small>'+list.length+' cards · '+n.seen+' practised · '+n.due+' due</small></a>';
    });
    h+='</div></section>';
   });
   E.render(h);
-  var t=document.getElementById("kr-typed");
-  t.onchange=function(){pref.typed=t.checked;storePrefs();};
+  var box=document.querySelector(".kr-mode");
+  if(box)box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("[data-krmode]"):null;if(!b)return;runner.setMode(b.getAttribute("data-krmode"));menu(subject);var d=document.querySelector(".kr-more");if(d)d.open=true;};
  }
  function select(route){
   var base=reviewPool(subjectForRoute(route)),ids=[];
   if(/^flashreview(?:-[bcp])?$/.test(route)){
-   ids=base.filter(function(c){return engine.due(c.id);});
-   return shuffle(ids).map(function(c){return c.id;});
+   ids=base.filter(function(c){return engine.due(c.id)&&!engine.secure(c.id);});
+   return shuffle(ids).slice(0,20).map(function(c){return c.id;});
+  }
+  else if(/^flashsecure(?:-[bcp])?$/.test(route)){
+   ids=base.filter(function(c){return engine.secure(c.id)&&engine.due(c.id);});
+   return shuffle(ids).slice(0,20).map(function(c){return c.id;});
   }
   else if(/^flashweak(?:-[bcp])?$/.test(route)){
    ids=base.filter(function(c){return engine.weak(c.id);});
    return shuffle(ids).map(function(c){return c.id;});
   }
-  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(function(c){return !engine.get(c.id);})).slice(0,15);
+  else if(/^flashmixed(?:-[bcp])?$/.test(route))ids=shuffle(base.filter(function(c){return !engine.get(c.id);})).slice(0,12);
   else if(/^cards-[bcp]\d+$/.test(route))ids=base.filter(function(c){return c.topic===route.slice(6);});
   else if(/^paperflash-[bcp]\d$/.test(route)){
    var p=E.PAPERS.filter(function(p){return p.id===route.slice(11);})[0];ids=p?base.filter(function(c){return p.topics.indexOf(c.topic)>=0;}):[];
@@ -90,6 +104,28 @@ function create(env){
   return session;
  }
  var deckReturn;
+ /* The card screen, Type it / Flip it, hints, "my answer was right too" and the end screen are the shared flashcard runner. */
+ /* Typed answers: the shared matcher, with this course's answer rules from /gcse/flashcard-rules.js. */
+ var rules=root.KeystoneGcseFlashRules||{},FM=root.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,hintAuto:rules.FHINT_AUTO,board:"AQA",otherTermRejects:false,
+  terms:function(){var t=[];cards.forEach(function(c){[c.back].concat(c.aliases||[]).forEach(function(w){t.push(w);});});return t;}});
+ var runner=root.KeystoneFlashRunner.create({
+  engineId:"gcse-trilogy-8464",storageKey:activeKey,modeKey:"narajos-gcse-review-mode-v1",
+  render:E.render,esc:E.esc,fmt:E.esc,lookup:function(id){var c=card(id);return c?{id:c.id,deck:c.topic,front:c.front,back:c.back,aliases:c.aliases||[],note:""}:null;},
+  get leaveHref(){return deckReturn;},
+  /* Long definitions cannot be typed word for word, so those cards use Flip it even in Type it mode. */
+  typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
+  leaveLabel:"✕ Leave flashcards",
+  context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
+  fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,
+  reportsUrl:function(){return "/api/answer-reports";},
+  reportRef:function(base){var m=/^([a-z0-9]+)-(\d+)$/.exec(base.id)||[];return {deck:m[1]||"gcse",id:(m[1]||"gcse")+":"+(m[2]||"0")};},
+  quips:["Science-tific! 🔬","You’re on a roll! 🧪","Another set secured! 🌟","Recall power activated! ⚡"],
+  finishLinks:function(ctx){
+   var subject=active?subjectForRoute(active.route):"",suffix=subject?"-"+subject:"";
+   var fresh=reviewPool(subject).filter(function(c){return !engine.get(c.id);}).length;
+   return {back:deckReturn||menuLink(subject),more:ctx.good&&fresh>0?{href:"#flashmixed"+suffix,label:"Learn "+Math.min(12,fresh)+" new cards"}:null};
+  }
+ });
  function session(route,previousHash){
   var subjectCode=subjectForRoute(route);
   var fallback=route.startsWith("paperflash-")?"#paper-"+route.slice(11):menuLink(subjectCode);
@@ -105,9 +141,8 @@ function create(env){
   }
   if(prior&&prior.route===route&&prior.queue.length){active=prior;return show();}
   var ids=select(route);
-  if(!ids.length)return empty(route.startsWith("flashreview")?"No reviews are due yet. Choose a topic to learn new cards.":route.startsWith("flashweak")?"No weak cards recorded yet. Practise some flashcards first.":"No cards are available for this selection.",subject);
-  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},attempts:{},complete:0,started:Date.now(),over:false,
-   typed:!!pref.typed,phase:"front"};
+  if(!ids.length)return empty(route.startsWith("flashreview")?"No reviews are due yet. Choose a topic to learn new cards.":route.startsWith("flashsecure")?"No secure cards are ready for a check yet.":route.startsWith("flashweak")?"No weak cards recorded yet. Practise some flashcards first.":"No cards are available for this selection.",subject);
+  active={route:route,original:ids.slice(),queue:ids.slice(),first:{},complete:0,over:false,phase:"front",mode:runner.getMode(),secureAtStart:secureIds()};
   saveActive();
   show();
  }
@@ -119,40 +154,15 @@ function create(env){
  function show(){
   if(!active||!active.queue.length)return finished();
   var c=card(active.queue[0]);if(!c||!valid(c)){var excluded=active.queue.shift();active.original=active.original.filter(function(id){return id!==excluded;});saveActive();return show();}
-  var s=active,completed=s.complete,total=s.original.length;
-  var paper=E.PAPERS.find(function(p){return s.route==="paperflash-"+p.id;});
-  var context=[paper?.name,(topicInfo[c.topic]||{}).name||"Mixed science"].filter(Boolean).join(" · ");
-  var h='<p class="crumb"><a href="'+E.esc(deckReturn)+'">✕ Leave flashcards</a></p>'+
-   '<h1>Flashcard review</h1><p class="kr-subtle">'+E.esc(context)+' · '+completed+' of '+total+' cards completed · '+s.queue.length+' remaining in queue</p>'+
-   '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(completed,total)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,completed/total))+'%"></div></div>'+
-   '<section class="kr-review-card" aria-labelledby="kr-front"><p class="kr-label">Recall the answer before revealing it</p>'+
-   '<p id="kr-front" class="kr-question">'+E.esc(c.front)+(c.tier==="H"?' <abbr class="ht" title="Higher tier">HT</abbr>':'')+'</p>'+
-   (s.typed?'<label for="kr-input" class="kr-subtle">Your answer</label><input class="kr-typed" id="kr-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">':'')+
-   '<div class="kr-actions"><button type="button" class="btn primary" id="kr-reveal">Reveal answer</button></div>'+
-   '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(c.back)+'</p>'+
-   '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
-   '<p class="kr-subtle">Did you recall the essential idea? If your scientifically correct answer uses different wording, mark it yourself.</p>'+
-   '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet — show again</button><button type="button" class="btn primary" id="kr-good">Record my recall</button><button type="button" class="btn" id="kr-reviewed">Finish as reviewed</button></div></div></section>';
-  E.render(h,false);
-  root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,c.back,c.aliases);},saveActive,function(outcome){
-   root.KeystoneReview.recordReview(active,engine,outcome);saveActive();
-   if(active.queue.length)show();else finished();
-  });
+  runner.adopt(active);
  }
  function finished(){
   if(!active)return menu();
-  var total=active.original.length,subject=subjectForRoute(active.route),back=deckReturn;
-  var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
-  active.over=true;saveActive();
-  var h='<p class="crumb"><a href="'+E.esc(back)+'">← Back</a></p><h1>'+completion+'</h1>'+
-   '<div class="kr-entry"><h2>'+total+' cards completed</h2><p>'+root.KeystoneReview.firstReviewText(active)+'</p>'+
-   '<p>Successful cards will reappear after a delay, rather than counting as permanently mastered today.</p>'+
-   '<div class="kr-actions"><a class="btn primary" href="'+E.esc(back)+'">Choose another set</a><a class="btn" href="#flashreview'+(subject?"-"+subject:"")+'">Review due cards</a></div></div>';
-  E.render(h);active=null;
+  runner.adopt(active);
  }
  function route(hash,previousHash){
   if(/^flashcards(?:-[bcp])?$/.test(hash))return menu(subjectForRoute(hash));
-  if(/^flash(?:review|weak|mixed|resume)(?:-[bcp])?$/.test(hash)||/^cards-[bcp]\d+$/.test(hash)||/^paperflash-[bcp]\d$/.test(hash))return session(hash,previousHash);
+  if(/^flash(?:review|weak|mixed|resume|secure)(?:-[bcp])?$/.test(hash)||/^cards-[bcp]\d+$/.test(hash)||/^paperflash-[bcp]\d$/.test(hash))return session(hash,previousHash);
   menu();
  }
  function isActive(){return !!(active&&!active.over);}

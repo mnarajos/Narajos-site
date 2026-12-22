@@ -19,7 +19,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/gcse/cards-*.js` — curated Biology, Chemistry and Physics recall-card banks (241 starter cards, 24 topics)
 - `public/gcse/flashcards-app.js` — GCSE topic, paper, mixed, weak and due-card review modes
 - `public/alevel/index.html` — A-level Biology revision, plus an optional stepwise catch-up companion using the already-authored AQA concept notes (existing question progression and post-error reteach preserved)
-- `public/alevel/spaced-review-app.js` — spaced-review dashboard built on its existing flashcard bank
+- `public/assets/flashcard-runner.js` — shared flashcard review screens (Type it, Flip it, hints, end screen); A-level Biology uses it for its spaced-review dashboard
 - `public/human-biology/key-terms.js`, `key-terms-app.js` — one-clue, one-word key-term decks (603 cards over 46 decks, one for every F170 section and F171 subtopic heading) with Untimed, Timed (five levels, adaptive difficulty), Reverse and Quick 2 minutes rounds; check with `node scripts/check-human-key-terms.mjs`
 - `public/human-biology/` — Cambridge OCR AAQ revision app: paper-first F170/F171 navigation, original diagram, calculation and application challenges, and separate recall cards. F170 has 28 learning sections, 112 flashcards and 28 explanation-only prompts; exam-question bank currently has 156 F170 and 130 F171 challenges. The independent F172–F177 pathway has 78 introductory knowledge checks (13 per unit), including original diagram questions. Across the eight units the app supports ten answer formats. Every F170 and F171 specification subtopic heading now has at least one varied-format question, but the banks remain starters: coverage of each individual content statement, examination skill and misconception is not complete.
 - `public/human-biology/companion.js` — optional short catch-up recaps for F170–F177, including dedicated F171 immune dysfunction and vaccine explanations, without accounts or assessed coursework support
@@ -87,8 +87,8 @@ cannot be treated as an approved skip. The existing **Browser checks gate** stil
 reads the overall browser workflow result; its workflow and main-protection
 settings are maintained separately and are not replaced by this selection logic.
 
-Browser jobs use the official Playwright 1.56.1 Ubuntu Noble image pinned by digest,
-Node 22, Playwright 1.56.1 and axe-core 4.10.3. The image contains full Chromium
+Browser jobs use the official Playwright 1.57.0 Ubuntu Noble image pinned by digest,
+Node 22, Playwright 1.57.0 and axe-core 4.10.3. The image contains full Chromium
 (including the binary used by real browser zoom), headless Chromium, Firefox,
 WebKit and their system dependencies. Jobs check readiness before long tests.
 The image is large and needs pulling on a fresh runner; it trades repeated APT
@@ -111,10 +111,10 @@ and generated files alone:
 
 ```sh
 docker run --rm --ipc=host --mount "type=bind,src=$PWD,dst=/source,readonly" \
-  mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2 \
+  mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd \
   bash -lc 'mkdir /work; tar -C /source --exclude=.git --exclude=node_modules -cf - . | tar -C /work -xf -
     cd /work
-    npm install --no-save playwright@1.56.1 axe-core@4.10.3
+    npm install --no-save playwright@1.57.0 axe-core@4.10.3
     node scripts/check-browser-environment.mjs chromium
     node scripts/check-browser.mjs'
 ```

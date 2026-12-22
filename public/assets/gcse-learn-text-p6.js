@@ -1,16 +1,16 @@
 // Learn text for unfinished GCSE Physics lessons, P6 Waves and P7 Magnetism and electromagnetism. Text only: diagrams and questions are added later. Written to the AQA Combined Science: Trilogy (8464) specification.
 export const gcseLearnTextP6 = {
  "p6-types": {
-  idea: "Waves transfer energy and information without transferring matter. Transverse waves vibrate at right angles to the direction of travel, and longitudinal waves vibrate along it.",
+  idea: "Waves transfer energy and information without transferring matter. In transverse waves the oscillations are perpendicular to the direction of energy transfer, and in longitudinal waves they are parallel to it.",
   parts: [
    ["Waves transfer energy", "Waves transfer energy from one place to another. The particles of the material vibrate but do not travel with the wave. For example, a ripple on a pond moves outwards, but a floating cork only moves up and down."],
-   ["Transverse waves", "In a transverse wave, the vibrations are at right angles to the direction the wave travels. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
-   ["Longitudinal waves", "In a longitudinal wave, the vibrations are parallel to the direction the wave travels. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
+   ["Transverse waves", "In a transverse wave, the oscillations (vibrations) are perpendicular, which means at right angles, to the direction of energy transfer. Examples are ripples on water, light and other electromagnetic waves, and waves on a rope."],
+   ["Longitudinal waves", "In a longitudinal wave, the oscillations are parallel to the direction of energy transfer. They have compressions, where the particles are close together, and rarefactions, where they are spread out. Sound waves in air are longitudinal."]
   ],
   watch: "Waves do not carry matter. The particles only vibrate about a fixed position.",
   take: [
    "Waves transfer energy, not matter.",
-   "Transverse waves vibrate at right angles to the direction of travel. Longitudinal waves vibrate parallel to it.",
+   "In transverse waves the oscillations are perpendicular to the direction of energy transfer. In longitudinal waves they are parallel to it.",
    "Longitudinal waves have compressions and rarefactions. Sound is longitudinal."
   ]
  },
@@ -47,7 +47,7 @@ export const gcseLearnTextP6 = {
   idea: "In the required practical, you measure the speed of waves in a ripple tank and the speed of waves on a string.",
   parts: [
    ["Ripple tank", "A motor makes waves in the water. Use a lamp to project the wave shadows on to a screen. Measure the distance between several waves and divide by the number of waves to find the wavelength. Measure the frequency by counting the waves passing in a set time."],
-   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean to improve reliability."],
+   ["Calculating", "Use wave speed = frequency × wavelength. Repeat and calculate a mean, to reduce the effect of random errors."],
    ["Waves on a string", "Use a vibration generator to make waves on a string. Measure the wavelength between several nodes and use the known frequency from the generator. The photographs show a ripple tank with a motor fixed to a bar over the water (A) and a string vibrating in loops (B)."],
    ["Improving accuracy", "Measure across many waves, and not just one, to reduce the effect of reading errors. Use a strobe light to make the waves appear to stand still."]
   ],
@@ -55,7 +55,7 @@ export const gcseLearnTextP6 = {
   take: [
    "In a ripple tank, measure the wavelength across several waves and divide.",
    "Measure the frequency by counting waves in a set time, then use wave speed = frequency × wavelength.",
-   "Repeating measurements and finding a mean improves reliability."
+   "Repeating measurements and finding a mean reduces the effect of random errors."
   ]
  },
  "p6-em": {
@@ -76,7 +76,7 @@ export const gcseLearnTextP6 = {
  "p6-infrared": {
   idea: "All objects give out infrared radiation. Dark, matt surfaces are the best absorbers and emitters, and light, shiny surfaces are the worst.",
   parts: [
-   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time."],
+   ["Emitting and absorbing", "All objects emit and absorb infrared radiation. The hotter an object is, the more infrared radiation it emits in a given time. The photo below shows a hot object that also glows."],
    ["Surfaces", "A dark, matt surface is a good absorber and a good emitter of infrared radiation. A light, shiny surface is a poor absorber and a poor emitter, and it reflects more."],
    ["Required practical", "In the practical, you investigate how the amount of infrared radiation emitted depends on the surface. Use a Leslie cube, which has four different surfaces and is filled with hot water. Use an infrared detector at the same distance from each surface and compare the readings."],
    ["Keeping the test fair", "Keep the temperature of the cube, the distance and the detector the same. Only the surface should change."]

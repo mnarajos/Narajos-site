@@ -99,7 +99,7 @@ const required=[
  "teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html","teaching-for-lasting-learning/index.html"
 ];
 for(const p of required)requireTrue(existsSync(path.join(root,p)),"Missing public page: "+p);
-const simSlugs=["enzyme-kinetics","enzyme-inhibition","molecular-biology","bioenergetics","cardiac-cycle"];
+const simSlugs=["enzyme-kinetics","enzyme-inhibition","molecular-biology","gene-expression-mutation","bioenergetics","cardiac-cycle"];
 for(const slug of simSlugs)requireTrue(existsSync(path.join(root,"teaching/simulations",slug,"index.html")),"Missing simulation: "+slug);
 requireTrue(existsSync(path.join(root, "favicon.svg")) && /<svg\b/.test(read("favicon.svg")), "Missing Narajos SVG favicon");
 requireTrue(pngSize("apple-touch-icon.png") === "180x180", "Expected a 180×180 PNG Apple touch icon");
@@ -217,7 +217,7 @@ const simulationDestinations=[
  "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
- "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/",
+ "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
@@ -249,7 +249,7 @@ for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");
 }
-requireTrue(alevel.includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
+requireTrue(read("alevel/flashcard-data.js").includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
 const sitemap=[...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 requireTrue(new Set(sitemap).size===sitemap.length,"Sitemap contains duplicate URLs");
 requireTrue(sitemap.includes("https://narajos.com/science-catch-up/"),"Sitemap must contain the catch-up catalogue");

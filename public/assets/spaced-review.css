@@ -64,28 +64,36 @@
 @keyframes kr-fall{to{top:105%;margin-left:40px;opacity:.9}}
 @media(prefers-reduced-motion:reduce){.kr-confetti{display:none}}
 
-/* A-level colour: the course teal from the skin, plus the Keystone logo orange (#e97620) for fills and borders.
+/* Course colour (A-level shown first): the course teal from the skin, plus the Keystone logo orange (#e97620) for fills and borders.
    Orange is never used as text colour on a light panel; text uses the darker ink below. */
 body.course-alevel{--kr-orange:#e97620;--kr-orange-soft:#fff0e0;--kr-orange-ink:#8a3f00;--kr-sand-soft:#fbf3d6;--kr-sand-ink:#6b5200;--kr-teal-soft:var(--skin-accent-soft,#e1f0ee);--kr-teal-ink:var(--skin-accent,#0a6b66)}
-body.course-alevel .kr-progress div{background:linear-gradient(90deg,var(--skin-accent,#0a6b66),var(--kr-orange))}
-body.course-alevel .kr-review-card.kr-lively{border-top:6px solid var(--skin-accent,#0a6b66)}
-body.course-alevel .kr-review-card.kr-lively .kr-label{display:inline-block;align-self:center;padding:4px 12px;border-radius:999px;background:var(--kr-teal-soft);color:var(--kr-teal-ink)}
-body.course-alevel .kr-review-card.kr-lively .kr-answer{padding:10px 16px;border-radius:12px;background:var(--kr-teal-soft)}
-body.course-alevel .kr-review-card.kr-lively #kr-again{border:2px solid var(--kr-orange);color:var(--kr-orange-ink);background:var(--kr-orange-soft)}
-body.course-alevel .kr-toast{background:linear-gradient(135deg,var(--skin-accent,#0a6b66),#0c7a73);border-bottom:4px solid var(--kr-orange)}
-body.course-alevel .kr-celebrate{background:linear-gradient(160deg,var(--kr-teal-soft),var(--kr-orange-soft));border-color:var(--kr-orange)}
-body.course-alevel .kr-cheer{color:var(--kr-teal-ink)}
-body.course-alevel .kr-tiles>div:nth-child(1){background:var(--kr-teal-soft);border-color:var(--skin-accent,#0a6b66)}
-body.course-alevel .kr-tiles>div:nth-child(1) strong{color:var(--kr-teal-ink)}
-body.course-alevel .kr-tiles>div:nth-child(2){background:var(--kr-orange-soft);border-color:var(--kr-orange)}
-body.course-alevel .kr-tiles>div:nth-child(2) strong{color:var(--kr-orange-ink)}
-body.course-alevel .kr-tiles>div:nth-child(3){background:var(--kr-sand-soft);border-color:#e0b93a}
-body.course-alevel .kr-tiles>div:nth-child(3) strong{color:var(--kr-sand-ink)}
-body.course-alevel .kr-tiles span{color:inherit}
+/* GCSE and Human Biology: the same layout, each with a second colour matched to its own skin (amber for the green GCSE skin, coral for the navy Human Biology skin). */
+body.course-gcse{--kr-orange:#e8a020;--kr-orange-soft:#fff3d9;--kr-orange-ink:#6e4a00;--kr-sand-soft:#f3f0dd;--kr-sand-ink:#5b5320;--kr-teal-soft:var(--skin-accent-soft,#e4f3e8);--kr-teal-ink:var(--skin-accent,#1e7d36)}
+body.course-human-biology{--kr-orange:#e0614a;--kr-orange-soft:#fdeae6;--kr-orange-ink:#8a2a18;--kr-sand-soft:#f6efd9;--kr-sand-ink:#5f4d12;--kr-teal-soft:var(--skin-accent-soft,#e3e9f2);--kr-teal-ink:var(--skin-accent,#1f3a5f)}
+/* Science Dictionary: navy with the orange already used on its word cards. */
+body.course-dictionary{--skin-accent:#203b5d;--skin-accent-soft:#e6edf5;--kr-orange:#c46e32;--kr-orange-soft:#fbeee4;--kr-orange-ink:#7a3d12;--kr-sand-soft:#f6efd9;--kr-sand-ink:#5f4d12;--kr-teal-soft:var(--skin-accent-soft);--kr-teal-ink:var(--skin-accent)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-progress div{background:linear-gradient(90deg,var(--skin-accent,#0a6b66),var(--kr-orange))}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively{border-top:6px solid var(--skin-accent,#0a6b66)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively .kr-label{display:inline-block;align-self:center;padding:4px 12px;border-radius:999px;background:var(--kr-teal-soft);color:var(--kr-teal-ink)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively .kr-answer{padding:10px 16px;border-radius:12px;background:var(--kr-teal-soft)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively #kr-again{border:2px solid var(--kr-orange);color:var(--kr-orange-ink);background:var(--kr-orange-soft)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-toast{background:linear-gradient(135deg,var(--skin-accent,#0a6b66),#0c7a73);border-bottom:4px solid var(--kr-orange)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-celebrate{background:linear-gradient(160deg,var(--kr-teal-soft),var(--kr-orange-soft));border-color:var(--kr-orange)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-cheer{color:var(--kr-teal-ink)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(1){background:var(--kr-teal-soft);border-color:var(--skin-accent,#0a6b66)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(1) strong{color:var(--kr-teal-ink)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(2){background:var(--kr-orange-soft);border-color:var(--kr-orange)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(2) strong{color:var(--kr-orange-ink)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(3){background:var(--kr-sand-soft);border-color:#e0b93a}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles>div:nth-child(3) strong{color:var(--kr-sand-ink)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-tiles span{color:inherit}
 @media (prefers-color-scheme:dark){
  body.course-alevel[data-skin-dark]{--kr-orange-soft:#33261a;--kr-orange-ink:#ffb470;--kr-sand-soft:#2e2a16;--kr-sand-ink:#f2d36b;--kr-teal-soft:#1f3331;--kr-teal-ink:#5ccfc4}
+ body.course-gcse[data-skin-dark],body.course-human-biology[data-skin-dark]{--kr-orange-soft:#33261a;--kr-orange-ink:#ffb470;--kr-sand-soft:#2e2a16;--kr-sand-ink:#f2d36b;--kr-teal-soft:color-mix(in srgb,var(--skin-accent,#5fd4c9) 22%,#10181b);--kr-teal-ink:var(--skin-accent,#5fd4c9)}
  body.course-alevel[data-skin-dark] .kr-celebrate{background:linear-gradient(160deg,#1f3331,#33261a)}
+ body.course-gcse[data-skin-dark] .kr-celebrate,body.course-human-biology[data-skin-dark] .kr-celebrate{background:linear-gradient(160deg,var(--kr-teal-soft),#33261a)}
  body.course-alevel[data-skin-dark] .kr-toast{color:#0f1a1e;background:linear-gradient(135deg,#5ccfc4,#7fe0d6)}
+ body.course-gcse[data-skin-dark] .kr-toast,body.course-human-biology[data-skin-dark] .kr-toast{color:#0f1a1e;background:var(--skin-accent,#5fd4c9)}
 }
 /* Answer mode switch, inside "More ways to practise" only */
 .kr-mode{display:grid;gap:10px;margin:10px 0}
@@ -107,3 +115,5 @@ body.course-alevel .kr-tiles span{color:inherit}
 .kr-actions .kr-claim{min-height:46px;height:auto;padding:10px 16px;font-weight:400;font-size:1rem;border:1px solid var(--skin-line,var(--line,#d3d1c8));background:transparent;color:var(--skin-accent,var(--acc))}
 .kr-actions .kr-claim:hover,.kr-actions .kr-claim:focus-visible{border-color:var(--skin-accent,var(--acc));text-decoration:underline}
 .kr-result .kr-typed-feedback{margin:10px 0 14px}
+.kr-retype{display:grid;gap:6px;margin-top:12px}
+.kr-retype .kr-typed{width:100%;box-sizing:border-box}

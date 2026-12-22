@@ -73,6 +73,7 @@ try {
     assert.equal(await resources.getByRole("link", {name: "Flashcards", exact: true}).getAttribute("href"), "#paperflash-p2");
     assert.equal(await resources.getByRole("link", {name: "Topics", exact: true}).getAttribute("href"), "#subject-physics");
     await capture("paper");
+    await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
     await activate(resources.getByRole("link", {name:"Flashcards",exact:true}));
     await within("paperflash-p2","Flashcard review");
     await activate(main.getByRole("button",{name:"Reveal answer"}));

@@ -14,10 +14,6 @@
   if(k==='homeo/0')return r?.render('a6','homeo',1)||'';
   if(k==='hrcontrol/0')return pack(diagrams.receptors);
   if(k==='kidney/1')return pack(diagrams.pct);
-  if(k==='traps6/0')return e?.render('a6','actionpot',0)||'';
-  if(k==='traps6/1')return (r?.render('a6','actionpot',2)||'')+(r?.render('a6','secondmsg',0)||'');
-  if(k==='traps6/2')return (m?.render('a6','muscle',1)||'')+(a?.render('a6','adh',0)||'')+(a?.render('a6','adh',1)||'');
-  if(k==='traps6/3')return (c?.render('a6','heartrate',0)||'')+pack(diagrams.cones);
   if(k==='ctx6/0')return (s?.render('a6','synapse',0)||'')+(s?.render('a6','synapse',1)||'');
   if(k==='ctx6/1')return (e?.render('a6','actionpot',0)||'')+(f?.render('a6','eye',0)||'');
   if(k==='ctx6/2')return (r?.render('a6','loop',2)||'')+(p?.render('a6','loop',1)||'');

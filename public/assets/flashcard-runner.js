@@ -4,11 +4,21 @@
 /* First letter of each word with the rest hidden: "clonal selection" becomes "c_____ s_______". */
 function hintPattern(answer){return String(answer).replace(/[A-Za-z]+/g,function(w){return w.charAt(0)+new Array(w.length).join("_");});}
 function hintLabel(answer){var w=String(answer).match(/[A-Za-z]+/g)||[];return "Hint: "+w.length+(w.length===1?" word, starting with ":" words, starting with ")+w.map(function(x){return x.charAt(0);}).join(", ");}
+/* A card is typed only when its answer can be typed on an ordinary keyboard and is not an equation. Anything else
+   (Greek letters, superscripts, arrows, fractions, equations) uses Flip it, so a student is never asked to type
+   something their keyboard cannot produce. An accepted alternative that is plain text keeps the card typed:
+   "Hydrogen ions (H⁺)" stays typed because "H+" is accepted. */
+function plainKeys(text){return /^[A-Za-z0-9 \-'’,.()\/+%:;&]+$/.test(String(text).trim());}
+function keyboardable(answer,aliases){
+ if(/[=→⟦]/.test(String(answer)))return false;
+ return plainKeys(answer)||(aliases||[]).some(plainKeys);
+}
 function create(E){
- var engine=root.KeystoneReview.open("aqa-alevel-biology-7402");
- var storageKey="narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
+ /* A host may supply its own record store (the Science Dictionary keeps review history with each saved card). */
+ var engine=E.engine||root.KeystoneReview.open(E.engineId||"aqa-alevel-biology-7402");
+ var storageKey=E.storageKey||"narajos-alevel-spaced-active-v1", cards=[],byId={},byRef=new WeakMap(),active=null;
  function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}return(x>>>0).toString(36);}
- Object.keys(E.CARDS).forEach(function(deck){
+ Object.keys(E.CARDS||{}).forEach(function(deck){
   E.CARDS[deck].forEach(function(c){
    var id=deck+":"+hash(String(c[0])+"|"+String(c[1]));
    var o={id:id,deck:deck,front:String(c[0]),back:String(c[1]),aliases:Array.isArray(c[2])?c[2]:[],note:typeof c[3]==="string"?c[3]:""};
@@ -18,7 +28,7 @@ function create(E){
  });
  function allIds(){return cards.map(function(c){return c.id;});}
  /* Reverse definitions were removed (21 December 2026); an old saved set that contains them is ignored. */
- function lookup(id){return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
+ function lookup(id){if(E.lookup)return E.lookup(id);return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
  function progress(){return engine.stats(allIds());}
  function secureCards(){return cards.filter(function(c){return engine.secure(c.id);});}
@@ -45,7 +55,7 @@ function create(E){
   root.document.body.appendChild(box);
   root.setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},4500);
  }
- var modeKey="narajos-alevel-review-mode-v1";
+ var modeKey=E.modeKey||"narajos-alevel-review-mode-v1";
  function getMode(){try{return localStorage.getItem(modeKey)==="flip"?"flip":"type";}catch(_){return "type";}}
  function setMode(m){try{localStorage.setItem(modeKey,m);}catch(_){}}
  function modeButtons(){var m=getMode();
@@ -99,8 +109,8 @@ function create(E){
   var id=active.queue[0],base=lookup(id);if(!base){active.queue.shift();saveActive();return show();}
   var front=base.front,answer=base.back;
   var pattern=hintPattern(answer),autoHint=!!(E.fhintAuto&&E.fhintAuto(answer));
-  var typeMode=active.mode==="type",total=active.original.length,toast=active.toast;delete active.toast;
-  var h='<p class="crumb"><a href="#spaced">✕ Leave review</a></p><h1>Flashcard review</h1>'+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
+  var typeMode=active.mode==="type"&&(!E.typeable||E.typeable(base))&&keyboardable(answer,base.aliases),total=active.original.length,toast=active.toast;delete active.toast;
+  var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
     '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
@@ -113,6 +123,7 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<form id="kr-retype-form" class="kr-retype" novalidate hidden><label for="kr-retype" class="kr-subtle">Type the answer to continue</label><input type="text" class="kr-typed" id="kr-retype" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="kr-typed-feedback" id="kr-retype-msg" aria-live="polite"></p></form>'+
      '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
      '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
      '<label for="kr-input" class="kr-subtle">Your answer (optional)</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" spellcheck="false">'+
@@ -129,7 +140,17 @@ function create(E){
    saveActive();
    if(active.queue.length)show();else finish();
   };
-  if(!typeMode)return root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
+  if(!typeMode){
+   root.KeystoneReview.bindReview(active,active.queue[0],function(value){return engine.matches(value,answer,base.aliases);},saveActive,advance);
+   /* Some decks (Human Biology F171) never credit a blank reveal: "I knew it" stays hidden until something was typed. */
+   if(E.requireAttempt&&E.requireAttempt(base)){
+    var rv=document.getElementById("kr-reveal"),gd=document.getElementById("kr-good"),inp=document.getElementById("kr-input");
+    var gate=function(){if(active&&active.phase==="back"&&gd){var typed=!!(inp&&inp.value.trim());gd.hidden=!typed;var cmp=document.getElementById("kr-comparison");if(!typed&&cmp)cmp.textContent="Read the model, then try typing it from memory. Choose “Not yet” and it will come back.";}};
+    if(rv){var first=rv.onclick;rv.onclick=function(ev){first.call(this,ev);gate();};}
+    gate();
+   }
+   return;
+  }
   bindTyped(base,answer,advance);
  }
   function reportsOn(){return !!(E.reportsUrl&&E.reportsUrl());}
@@ -137,7 +158,7 @@ function create(E){
   /* Only the card, the expected answer and the typed word are sent: no identifier, cookie or referrer. */
   try{
    if(!reportsOn()||!root.fetch)return;
-   var body=JSON.stringify({v:1,deck:base.deck,id:base.id,clue:base.front.slice(0,300),answer:base.back.slice(0,120),typed:String(typed).replace(/\s+/g," ").trim().slice(0,80)});
+   var ref=E.reportRef?E.reportRef(base):{deck:base.deck,id:base.id};var body=JSON.stringify({v:1,deck:ref.deck,id:ref.id,clue:base.front.slice(0,300),answer:base.back.slice(0,120),typed:String(typed).replace(/\s+/g," ").trim().slice(0,80)});
    root.fetch(E.reportsUrl(),{method:"POST",headers:{"content-type":"application/json"},body:body,credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(function(){});
   }catch(_){}
  }
@@ -148,6 +169,13 @@ function create(E){
   var result=document.getElementById("kr-result"),comparison=document.getElementById("kr-comparison"),row=document.getElementById("kr-checkrow"),next=document.getElementById("kr-next");
   var claim=document.getElementById("kr-claim"),hintBtn=document.getElementById("kr-hintbtn"),hintLine=document.getElementById("kr-hintline");
   var id=active.queue[0],done=false,auto=!!(E.fhintAuto&&E.fhintAuto(answer)),pattern=hintPattern(answer);
+  /* After a miss the student types the expected answer once before moving on. It is shown just above, so this is
+     copying for spelling, not recall, and the card is still recorded as a miss. Any accepted alternative counts
+     (for example GP). There is no way past: only cards a keyboard can type are typed at all (see keyboardable). */
+  var reForm=document.getElementById("kr-retype-form"),reInput=document.getElementById("kr-retype"),reMsg=document.getElementById("kr-retype-msg");
+  function plain(x){return String(x).toLowerCase().replace(/\s+/g," ").trim();}
+  function retypeNeeded(){return !!reForm&&active.checked==="again";}
+  function retypeOk(){var t=reInput.value.trim();if(!t)return false;if(plain(t)===plain(answer))return true;var j=judge(t);return !!j.r&&j.r!=="near";}
   function judge(typed){
    var r=E.fmatch?E.fmatch(typed,[answer].concat(base.aliases)):(engine.matches(typed,answer,base.aliases)?"exact":"");
    return {r:r,note:E.fnote?E.fnote():"",reject:!!(E.freject&&E.freject())};
@@ -165,7 +193,8 @@ function create(E){
    if(active.checkedNote&&!active.skipped&&c!=="claimed")msg+=" "+active.checkedNote;
    if(ok&&c!=="claimed"&&root.KeystoneFeedback)comparison.innerHTML=root.KeystoneFeedback.markup("correct",{key:active.complete,animate:fresh})+" "+E.esc(msg);else comparison.textContent=msg;
    if(claim)claim.hidden=!(c==="again"&&!active.skipped&&!active.checkedReject&&reportsOn()&&String(active.checkedTyped||"").trim());
-   next.focus();
+   if(reForm)reForm.hidden=!retypeNeeded();
+   if(retypeNeeded())reInput.focus();else next.focus();
   }
   function record(matched,near,skipped,note,reject,typed){
    var used=!!(active.hinted&&active.hinted[id])&&!auto;
@@ -186,7 +215,10 @@ function create(E){
    if(active.phase!=="back"||active.checked!=="again"||active.checkedReject||done)return;
    sendReport(base,active.checkedTyped);active.checked="claimed";saveActive();showChecked(false);
   };
-  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  next.onclick=function(){if(done||active.phase!=="back"||!active.checked)return;
+   if(retypeNeeded()&&!retypeOk()){reMsg.textContent=reInput.value.trim()?"Not quite. Copy the answer shown above: "+answer+".":"Type the answer shown above: "+answer+".";reInput.focus();return;}
+   done=true;var o=active.checked;["checked","checkedNear","skipped","checkedNote","checkedReject","checkedTyped"].forEach(function(k){delete active[k];});if(active.hinted)delete active.hinted[id];advance(o);};
+  if(reForm){reForm.onsubmit=function(ev){ev.preventDefault();next.onclick();};reInput.oninput=function(){reMsg.textContent="";};}
   if(active.phase==="back"&&active.checked)showChecked(false);else input.focus();
  }
  function finish(){
@@ -196,19 +228,23 @@ function create(E){
   var before=Array.isArray(active.secureAtStart)?active.secureAtStart:null;
   var gained=before?ids.filter(function(id){return engine.secure(id)&&before.indexOf(id)<0;}).length:0;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
-  var breezing=total>=10&&right/total>=0.9&&newCards().length>0;
+  var good=total>=10&&right/total>=0.9;
+  var fl=E.finishLinks?E.finishLinks({good:good,total:total,right:right}):{back:"#spaced",more:good&&newCards().length>0?{href:"#spaced-new",label:"Learn "+Math.min(12,newCards().length)+" new cards"}:null};
+  var breezing=!!fl.more;
   var first=!active.over;
   active.over=true;saveActive();
-  var quip=right/Math.max(1,total)<0.6?"Every card you missed comes back soon. That is how memory sticks. 💪":pickOne(QUIPS,total+right);
+  var quip=right/Math.max(1,total)<0.6?"Every card you missed comes back soon. That is how memory sticks. 💪":pickOne(E.quips||QUIPS,total+right);
   var tiles='<div class="kr-tiles"><div><strong>'+total+'</strong><span>'+(total===1?"card":"cards")+' done</span></div><div><strong>'+right+'</strong><span>right first time</span></div>'+(gained?'<div><strong>'+gained+'</strong><span>now secure</span></div>':'')+'</div>';
-  E.render('<p class="crumb"><a href="#spaced">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
-   (breezing?'<a href="#spaced-new" class="btn primary">Learn '+Math.min(12,newCards().length)+' new cards</a><a href="#spaced" class="btn">Back to review</a>':'<a href="#spaced" class="btn primary">Back to review</a>')+'</div></div>');
+  E.render('<p class="crumb"><a href="'+E.esc(fl.back)+'">← Flashcard review</a></p><h1 class="kr-big">'+completion+'</h1><div class="kr-entry kr-lively kr-celebrate"><p class="kr-cheer">'+E.esc(pickOne(CHEERS,total))+'</p><p class="kr-done">'+E.esc(quip)+'</p>'+tiles+'<div class="kr-actions">'+
+   (breezing?'<a href="'+E.esc(fl.more.href)+'" class="btn primary">'+E.esc(fl.more.label)+'</a><a href="'+E.esc(fl.back)+'" class="btn">Back to review</a>':'<a href="'+E.esc(fl.back)+'" class="btn primary">Back to review</a>')+'</div></div>');
   if(first)confetti();
+  if(E.onFinish)E.onFinish();
   active=null;
  }
  function route(hash){if(hash==="spaced")return menu();if(/^spaced-(?:due|new|weak|secure|resume)$/.test(hash))return start(hash);menu();}
  function isActive(){return !!(active&&!active.over);}
- return {route:route,isActive:isActive,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
+ function adopt(session){active=session;if(E.guardOn)E.guardOn();return show();}
+ return {route:route,isActive:isActive,adopt:adopt,getMode:getMode,setMode:setMode,modeButtons:modeButtons,trackExisting:trackExisting,progress:progress,count:function(){return cards.length;}};
 }
-root.KeystoneAlevelReview={create:create,hintPattern:hintPattern};
+root.KeystoneAlevelReview=root.KeystoneFlashRunner={create:create,hintPattern:hintPattern,keyboardable:keyboardable};
 })(window);

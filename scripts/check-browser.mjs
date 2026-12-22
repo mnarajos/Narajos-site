@@ -1,6 +1,6 @@
 /* Headless real-browser smoke checks for Narajos revision tools.
  * Distinct from unit tests: these exercise rendered DOM, navigation and mobile layout.
- * Run after: npm install --no-save playwright@1.56.1 && npx playwright install chromium
+ * Run after: npm install --no-save playwright@1.57.0 && npx playwright install chromium
  */
 import {checkAboutNavigation} from "./check-about-navigation.mjs";
 import {checkAssessmentJourneys} from "./check-assessment-journeys.mjs";
@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -851,17 +851,19 @@ try{
  });
  await fq.goto(base+"/teacher/");
  const setup=fq.getByRole("region",{name:"Set up",exact:true});
+ await setup.getByRole("button",{name:"Year 11",exact:true}).click(); // a first visit asks for the year group
  await setup.getByRole("button",{name:"Do Now",exact:true}).click();
- assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["1 Year","2 Topic","3 Activity","4 Purpose(s)","Course","Quiz length","Choose topics · 1 selected"]);
+ assert.deepEqual((await setup.locator(".step h2").allTextContents()).map(x=>x.trim()),["Year","Topic"]);
  for(const year of [7,8,9,10,11]){
   const toggle=setup.getByRole("button",{name:"Year "+year,exact:true});
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-pressed"),"true");
   assert(await fq.locator("#lesson option").count()>0);
  }
- const topic=setup.getByLabel("2 Topic",{exact:true});
+ const topic=setup.getByLabel("Topic",{exact:true});
  assert.equal(await topic.inputValue(),await topic.locator("option").first().getAttribute("value"));
  await topic.selectOption({index:2});
+ await setup.locator("#options summary").click();
  const remember=setup.getByRole("button",{name:"Remember",exact:true});
  const understanding=setup.getByRole("button",{name:"Check understanding",exact:true});
  if(await understanding.getAttribute("aria-pressed")==="true") await understanding.click();
@@ -869,21 +871,20 @@ try{
  assert.equal(await remember.getAttribute("aria-pressed"),"true");
  assert.equal(await understanding.getAttribute("aria-pressed"),"true");
  assert(await understanding.locator("svg").isVisible());
- await setup.getByText("Do Now settings",{exact:true}).click();
  await setup.getByRole("button",{name:"Securing basics",exact:true}).click();
  assert.equal(await setup.getByRole("button",{name:"Securing basics",exact:true}).getAttribute("aria-pressed"),"true");
- const challenge=setup.getByRole("button",{name:"+ 1 Challenge question",exact:true});
- await challenge.click();
- assert.equal(await challenge.getAttribute("aria-pressed"),"true");
- assert(await fq.getByRole("checkbox",{name:"Use challenge question",exact:true}).isChecked());
+ // The challenge question is its own card: ticking it adds it; an MWB quiz has none.
+ const challenge=fq.getByRole("checkbox",{name:"Use challenge question",exact:true});
+ await challenge.check();
+ assert(await challenge.isChecked());
  await setup.getByRole("button",{name:"MWB quiz",exact:true}).click();
- assert(await challenge.isHidden());
+ assert.equal(await challenge.count(),0);
  const startQuiz=fq.getByRole("button",{name:"Start MWB quiz",exact:true});
  await startQuiz.click();
  await fq.locator("#stage.open").getByText(/Write your answer on your whiteboard/).waitFor();
  await fq.keyboard.press("Escape");
  await setup.getByRole("button",{name:"Do Now",exact:true}).click();
- assert.equal(await challenge.getAttribute("aria-pressed"),"true");
+ assert(await challenge.isChecked());
  const startDoNow=fq.getByRole("button",{name:"Start Do Now",exact:true});
  await startDoNow.click();
  await fq.locator("#stage.open").getByRole("button",{name:"Go to answers",exact:true}).click();
@@ -897,7 +898,7 @@ try{
  await fq.reload();
  assert.deepEqual(await snapshot(),customSet);
  fq.once("dialog",dialog=>dialog.dismiss());
- const generate=fq.getByRole("button",{name:"Generate different questions",exact:true});
+ const generate=fq.getByRole("button",{name:"New set",exact:true});
  await generate.click();
  assert.deepEqual(await snapshot(),customSet);
  fq.once("dialog",dialog=>dialog.accept());
@@ -925,8 +926,8 @@ try{
  assert.doesNotMatch(await readClipboard(),/Watch for:/);
  const chosenBefore=await snapshot();
  const commonErrors=async enabled=>{
-  await fq.locator("#mark-options summary").click();
-  await fq.getByLabel("Include common errors",{exact:true}).setChecked(enabled);
+  await fq.locator("#print-menu summary").click();
+  await fq.getByLabel("Mark scheme: add common errors",{exact:true}).setChecked(enabled);
   await fq.keyboard.press("Escape");
  };
  await commonErrors(true);
@@ -974,8 +975,8 @@ try{
   const bar=fq.locator("#sumbar");
   await bar.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+200,behavior:"instant"}));
   assert((await bar.boundingBox()).y>=-1,"The question actions should stay visible while scrolling");
-  await fq.locator("#mark-options summary").click();
-  const popoverBox=await fq.locator("#mark-options .action-panel").boundingBox();
+  await fq.locator("#print-menu summary").click();
+  const popoverBox=await fq.locator("#print-menu .action-panel").boundingBox();
   assert(popoverBox.x>=0&&popoverBox.x+popoverBox.width<=width+1,"Mark scheme settings overflow at "+width);
   await fq.keyboard.press("Escape");
  }
@@ -983,7 +984,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1018,7 +1019,14 @@ try{
  await navPage.getByText("Look for the exposed bases on the template strand.",{exact:true}).waitFor();
  await navPage.getByText("Read the explanation",{exact:true}).press("Enter");
  assert.match(await navPage.locator("#step-desc").textContent(),/hydrogen bonds between the paired bases break/);
- await navPage.getByRole("button",{name:"Gene expression",exact:true}).click();
+ assert.equal(await navPage.getByRole("button",{name:"Gene expression",exact:true}).count(),0,"Gene expression now has its own page");
+ await navPage.setViewportSize({width:320,height:800});
+ await checkReadingSpacing(navPage,"Molecular Biology");
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.getByRole("link",{name:"Control of gene expression",exact:true}).click();
+ await navPage.waitForURL(u=>u.pathname==="/teaching/simulations/gene-expression-mutation/");
+ await navPage.getByRole("heading",{level:1,name:"Gene expression and mutation"}).waitFor();
+ assert.equal(await navPage.locator("#tabs .on").innerText(),"Control of gene expression");
  const overview=navPage.getByRole("region",{name:"Explore the gene expression diagram"});
  await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).press("Enter");
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
@@ -1029,7 +1037,9 @@ try{
  await overview.getByRole("button",{name:"Ribosome",exact:true}).press("Space");
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
- await checkReadingSpacing(navPage,"Molecular Biology");
+ await checkReadingSpacing(navPage,"Control of gene expression");
+ await navPage.locator("#tabs").getByRole("button",{name:"Gene mutations"}).click();
+ await checkReadingSpacing(navPage,"Gene mutations");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
  await navPage.locator('button[data-level="3"]').click();
@@ -1253,7 +1263,7 @@ try{
  await navPage.getByRole("link",{name:"Practise monitoring",exact:true}).click();
  await navPage.getByRole("button",{name:"Reveal answer"}).click();
  await navPage.getByText("Expected answer",{exact:true}).waitFor();
- await navPage.getByRole("link",{name:"← F171 flashcards",exact:true}).click();
+ await navPage.getByRole("link",{name:"✕ Leave flashcards",exact:true}).click();
  await navPage.getByRole("heading",{name:"F171 flashcards",exact:true}).waitFor();
  await navPage.goto(base+"/");
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");

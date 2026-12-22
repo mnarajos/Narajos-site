@@ -86,7 +86,7 @@ try {
     await contrast(`Expanded diagram activity at ${width}px`);
 
     await open("/gcse/#flashcards");
-    await page.getByLabel("Type my answers (optional)").check();
+    await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
     await page.locator('a[href="#cards-b1"]').click();
     await page.locator("#kr-input").fill(await gcseCardTestAnswer(page));
     await page.locator("#kr-reveal").click();
@@ -100,6 +100,7 @@ try {
   }
 
   await open("/teacher/");
+  await page.getByRole("button", { name: "Year 9", exact: true }).click(); // a first visit asks for the year group
   await page.getByRole("button", { name: "Do Now", exact: true }).click();
   await page.getByRole("button", { name: "Start Do Now" }).click();
   await contrast("Teacher presentation");
