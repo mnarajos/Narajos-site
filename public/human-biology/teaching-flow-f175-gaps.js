@@ -17,7 +17,12 @@
   };
   const PHOTOS = {
     screening: () => [].concat(window.KeystoneCourseworkPhotos?.ultrasound || []),
-    causes: () => [].concat(window.KeystoneCourseworkPhotos?.sperm || [])
+    causes: () => [].concat(window.KeystoneCourseworkPhotos?.sperm || []),
+    compare: () => [{ src: "/assets/micrographs/hb-icsi-micrograph.webp", width: 720, height: 540, compact: true,
+      source: "https://commons.wikimedia.org/wiki/File:Icsi.JPG", credit: "Ekem, courtesy of RWJMS IVF Laboratory",
+      licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Icsi.JPG", changes: "Resized and converted to WebP",
+      alt: "A grey microscope view of one large round cell. A wide glass tube on the left holds the cell still. A very fine glass needle enters from the right and reaches the middle of the cell.",
+      caption: "ICSI seen with a microscope. The fine needle on the right injects one sperm into the oocyte. The wider pipette on the left holds the oocyte still." }]
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
@@ -104,7 +109,7 @@
   // ------------------------------------------------------------ a3 fertility and infertility
   add("f175/a3", mc => [
     input("causes", "Causes and investigations", [
-      "Infertility can arise at any step. In males, sperm may be few, poorly moving or abnormally shaped. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
+      "Infertility can arise at any step. In males, sperm may be few (low sperm count), poorly moving (sperm immobility) or abnormally shaped (abnormal sperm). A semen analysis measures sperm count, motility (how well the sperm move) and malformation (abnormal shape), and compares each with the normal range. When all three are abnormal together, it is called OAT syndrome (oligoasthenoteratozoospermia): few sperm, poor movement and abnormal shape. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
       "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything.",
       "After ovulation, progesterone rises as the corpus luteum develops. Sampling about a week before the expected next period aims to capture that rise. For example, for a regular 35-day cycle this means about day 28. A sample taken on day 21 could miss the rise if ovulation occurs later. One low result, especially in an irregular cycle, cannot establish persistent anovulation.",
       "Where anovulation is the problem, a fertility medicine may stimulate follicle development and ovulation. This can make an oocyte available for fertilisation. It does not remove a blockage that prevents sperm and oocyte from meeting."
