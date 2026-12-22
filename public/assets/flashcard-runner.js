@@ -29,6 +29,10 @@ function create(E){
  function allIds(){return cards.map(function(c){return c.id;});}
  /* Reverse definitions were removed (21 December 2026); an old saved set that contains them is ignored. */
  function lookup(id){if(E.lookup)return E.lookup(id);return Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;}
+ /* A card missed four or more times that is not yet secure is labelled, and after its answer is shown it offers
+    a way back to the lesson where the course supplies one (E.learn). No count is shown to the student. */
+ function needsWork(id){var n=engine.get(id);return !!(n&&(n.again||0)>=4&&!engine.secure(id));}
+ function learnLink(base){if(!needsWork(base.id)||!E.learn)return "";var l=E.learn(base);return l&&l.href?'<p class="kr-relearn"><a class="kr-linkbtn" href="'+E.esc(l.href)+'">'+E.esc(l.label||"Go back to the lesson")+'</a></p>':"";}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
  function progress(){return engine.stats(allIds());}
  function secureCards(){return cards.filter(function(c){return engine.secure(c.id);});}
@@ -113,7 +117,7 @@ function create(E){
   var h='<p class="crumb"><a href="'+E.esc(E.leaveHref||"#spaced")+'">'+E.esc(E.leaveLabel||"✕ Leave review")+'</a></p><h1>Flashcard review</h1>'+(E.context&&E.context(base)?'<p class="kr-subtle">'+E.esc(E.context(base))+'</p>':"")+(toast?'<p class="kr-toast" role="status">'+E.esc(toast)+'</p>':'')+
     '<p class="kr-subtle">'+Math.min(total,active.complete)+' of '+total+' done</p>'+
     '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(total,active.complete)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,active.complete/total))+'%"></div></div>'+
-    '<section class="kr-review-card kr-lively"><p class="kr-label">Recall the key term</p>'+
+    '<section class="kr-review-card kr-lively">'+(needsWork(id)?'<p class="kr-flag">Needs more work <span aria-hidden="true">💪🏼</span></p>':'')+'<p class="kr-label">Recall the key term</p>'+
     '<p class="kr-question">'+E.fmt(front)+'</p>'+
     (typeMode?
      '<form id="kr-form" novalidate><label for="kr-input" class="kr-subtle">Type your answer</label><input type="text" class="kr-typed" id="kr-input" autocomplete="off" autocapitalize="off" spellcheck="false">'+
@@ -123,6 +127,7 @@ function create(E){
      '<div class="kr-result" id="kr-result" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
      '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     learnLink(base)+
      '<form id="kr-retype-form" class="kr-retype" novalidate hidden><label for="kr-retype" class="kr-subtle">Type the answer to continue</label><input type="text" class="kr-typed" id="kr-retype" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="kr-typed-feedback" id="kr-retype-msg" aria-live="polite"></p></form>'+
      '<div class="kr-actions"><button type="button" class="btn primary" id="kr-next">Next</button>'+
      '<button type="button" class="btn kr-claim" id="kr-claim" hidden>my answer was right too</button></div></div></section>':
@@ -130,7 +135,7 @@ function create(E){
      '<button type="button" class="btn primary" id="kr-reveal">Reveal answer</button>'+
      '<div class="kr-result" id="kr-result" data-simple="1" hidden><p class="kr-label">Expected answer</p><p class="kr-answer">'+E.esc(answer)+'</p>'+
      (base.note?'<p class="kr-subtle">'+E.esc(base.note)+'</p>':'')+
-     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+
+     '<p class="kr-typed-feedback" id="kr-comparison" aria-live="polite"></p>'+learnLink(base)+
      '<div class="kr-grade"><button type="button" class="btn" id="kr-again">Not yet</button><button type="button" class="btn primary" id="kr-good">I knew it</button></div></div></section>');
   E.render(h,false);
   var advance=function(outcome){
