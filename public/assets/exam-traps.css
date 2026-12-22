@@ -1,5 +1,5 @@
 .exam-traps{margin:1.75rem 0;padding:1rem 1.1rem 1.1rem;border:1px solid var(--line,#97aaa5);border-radius:12px;background:var(--card,#fff)}
-.exam-traps,.exam-traps .btn{overflow-wrap:break-word;hyphens:manual;max-width:100%;box-sizing:border-box}
+.exam-traps,.exam-traps .btn,.exam-traps .button{overflow-wrap:break-word;hyphens:manual;max-width:100%;box-sizing:border-box}
 .et-opts label>span{min-width:0}
 .exam-traps[hidden]{display:none}
 .et-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem}
@@ -20,7 +20,7 @@
 .et-opts input{flex:none;margin-top:.3rem}
 .et-opts label.et-right{border:2px solid var(--acc,#2f8f84);font-weight:650}
 .et-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
-.et-row .btn{min-height:44px}
+.et-row .btn,.et-row .button{min-height:44px}
 .et-nav{justify-content:space-between}
 .et-next{margin-inline-start:auto}
 .et-hint{margin:.75rem 0 0}
