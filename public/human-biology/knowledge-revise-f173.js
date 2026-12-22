@@ -332,4 +332,38 @@
     "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
     [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
+    "A patient has anaemia. Why is the iron level in the blood measured?",
+    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+  S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
+    "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
+    [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
+    "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
+    "Which plate is most suitable for testing antibiotic discs?",
+    [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
+    "Even growth over the surface lets clear zones around the discs be compared.", "Which plate has bacteria all over the surface?");
+  S("a2-qual-quant", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Which statement describes a qualitative result?",
+    [["It shows whether a substance is present", ""], ["It gives a concentration with a unit", "That is a quantitative result."], ["It is always more accurate", "Qualitative results are not always more accurate."], ["It needs no control to be valid", "Controls are still needed."]],
+    "Qualitative results say present or absent. Quantitative results say how much.", "Which kind of result has no number?");
+  S("a2-assay-false-negative", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Why can a pregnancy test taken very early give a false negative?",
+    [["The hCG concentration is still too low", ""], ["The antibodies bind every hormone", "The antibodies are specific to hCG."], ["The control line always fails early", "The control line does not depend on the stage of pregnancy."], ["Urine contains no hormones at all", "Urine does contain hormones."]],
+    "Every test has a lowest concentration that it can detect.", "How much hCG is there very early on?");
+  S("a3-strip-limit-other", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:M A:M S:M",
+    "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
+    [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
+    "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+  S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
+    "Which sample is most suitable for gas chromatography?",
+    [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
+    "GC suits small molecules that turn into a gas without breaking down.", "What must happen to a sample in GC?");
+  S("a3-lcms-order", "3.3.2", "core", "produce", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M",
+    "In LC-MS, what happens first?",
+    [["Chromatography separates the mixture", ""], ["The mass spectrometer sorts ions", "That happens after separation."], ["A stain is added to the column", "No stain is used."], ["The sample is spun in a centrifuge", "Centrifugation is a different technique."]],
+    "The mixture is separated first, then each substance is identified by mass.", "Which part comes first in the name?");
 })();

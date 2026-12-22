@@ -42,6 +42,14 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f175-r-a2-obstetrician | 2 | single | produce | C:M R:M A:M S:M | f175/2.2.careplan#people |
 | f175-r-a2-icb | 2 | single | produce | C:M R:M A:M S:M | f175/2.5.regulators#icb |
 | f175-r-a3-counsellor | 3 | single | produce | C:M R:M A:M S:M | f175/3.4.fertilityplan#people |
+| f175-r-a1-barrier-method | 1 | single | produce | C:M R:M A:M S:M | f175/1.4#barriers |
+| f175-r-a1-pill-method | 1 | single | produce | C:M R:M A:M S:M | f175/1.4#effectiveness |
+| f175-r-a1-sterilisation | 1 | single | produce | C:M R:M A:M S:M | f175/1.4#timing |
+| f175-r-a1-pill-interaction | 1 | single | produce | C:M R:M A:M S:M | f175/1.4#interaction |
+| f175-r-a3-folic-acid | 3 | single | produce | C:M R:M A:M S:M | f175/3.3.preconception#care |
+| f175-r-a3-laparoscopy | 3 | single | produce | C:M R:M A:M S:M | f175/3.3.preconception#tests |
+| f175-r-a3-complementary | 3 | single | produce | C:M R:M A:M S:M | f175/3.3.preconception#care |
+| f175-r-a4-clomiphene | 4 | single | produce | C:M R:M A:M S:M | f175/4.1.treatments#options |
 
 ## Diagrams for the added teaching
 
