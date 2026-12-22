@@ -3,8 +3,8 @@
 //     answers are recalculated here from the plate values, and every mark
 //     point is complete, with no unfilled {placeholder}.
 //  2. Browser: start panel, default and chosen problem sets, values in the
-//     tables and figure, questions opening in order, one-point marking,
-//     answer-first calculations, saved progress, next steps, print layout,
+//     tables and figure, questions opening in order, tick-box marking points,
+//     model answers, saved progress, next steps, print layout,
 //     accessibility and no overflow at 320 px.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -40,21 +40,23 @@ for (const page of PAGES) {
       assert.ok(!/NaN|Infinity|e[+-]/.test(v), `${cfg.id} ${set} ${k} = ${v}`);
     }
     for (const q of cfg.questions) {
-      const wording = [...(q.model || [])];
+      assert.ok(q.model && q.model.length, `${cfg.id} Q${q.n}: every question has a model answer`);
+      const wording = [...q.model];
       for (const p of q.parts) {
-        const points = p.points || [];
-        assert.ok(p.answer || p.pick || points.length >= p.marks, `${cfg.id} Q${p.id}: enough points for the marks`);
-        if (p.pick) assert.ok(p.pick.credit.length >= p.marks, `${cfg.id} Q${p.id}: enough options`);
-        for (const item of [p.answer, p.pick, ...points]) {
-          if (!item) continue;
-          assert.ok(!/[()]/.test(item.text), `${cfg.id} Q${p.id}: no brackets ("${item.text}")`);
-          wording.push(item.text, ...(item.accept || []), ...(item.reject || []), ...(item.ignore || []), ...(item.credit || []));
+        assert.ok(p.points.length >= p.marks, `${cfg.id} Q${p.id}: enough points for the marks`);
+        if (p.points.length > p.marks) assert.ok(p.any, `${cfg.id} Q${p.id}: says how many points count`);
+        for (const raw of p.points) {
+          const pt = typeof raw === 'string' ? { short: raw } : raw;
+          assert.ok(!/\s\/\s/.test(pt.short), `${cfg.id} Q${p.id}: "or", not "/", between alternatives`);
+          assert.ok(pt.short.length <= 130, `${cfg.id} Q${p.id}: a short phrase ("${pt.short}")`);
+          wording.push(pt.short, pt.small || '');
         }
+        if (p.note) wording.push(p.note);
         if (p.learn) assert.match(p.learn.href, /^\/alevel\/#/);
       }
       for (const line of wording) {
         const filled = fill(line, values);
-        assert.ok(filled.trim() && !/\{\w+\}/.test(filled), `${cfg.id} ${set} Q${q.n}: unfilled value in "${filled}"`);
+        assert.ok(!/\{\w+\}/.test(filled), `${cfg.id} ${set} Q${q.n}: unfilled value in "${filled}"`);
       }
     }
     if (cfg.id === 'alevel/antimicrobial-evidence') {
@@ -76,13 +78,13 @@ for (const page of PAGES) {
       const t = (mean(pen) - mean(str)) / Math.sqrt(sd(pen) ** 2 / 5 + sd(str) ** 2 / 5);
       assert.ok(t < 2.306, `${set}: a t-test agrees that the difference is not significant`);
       assert.ok(str[1] > pen[1] && pen[3] === str[3] && [0, 2, 4].every(i => pen[i] > str[i]), `${set}: plates 2 and 4 fit the Q6 mark points`);
-      for (const wrong of ['areaP1', 'diamP']) assert.notEqual(values[wrong], values.areaP);
+      assert.notEqual(values.diamP, values.areaP);
     }
     if (set === 'A') {
       // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
       for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `${cfg.id} page value ${m[1]}`);
       const review = plain(html);
-      for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points || []) assert.ok(review.includes(fill(pt.text, values).replace(/\?$/, '')), `${cfg.id}: no-JavaScript review has "${pt.text}"`);
+      for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points) { const short = fill(pt.short || pt, values).replace(/__/g, ''); assert.ok(review.includes(short), `${cfg.id}: no-JavaScript review has "${short}"`); }
     }
     if (cfg.id === 'alevel/lung-function') {
       // Recalculated here from the values the page shows.
@@ -96,7 +98,7 @@ for (const page of PAGES) {
       assert.equal(n('pP'), sf3(n('pF') / n('pV') * 100)); assert.equal(n('qP'), sf3(n('qF') / n('qV') * 100)); assert.equal(n('hP'), sf3(n('hF') / n('hV') * 100));
       // The data must support the answer: Q has the low FVC and a near-normal percentage; P has a low percentage.
       assert.ok(n('qV') < 0.75 * n('hV') && Math.abs(n('qP') - n('hP')) < 3 && n('pP') < 50 && n('pV') > 0.9 * n('hV'), `${set}: P fits asthma and Q fits fibrosis`);
-      for (const wrong of ['wrongInc', 'wrongInc2']) assert.notEqual(values[wrong], values.inc);
+      assert.notEqual(values.wrongInc, values.inc);
       assert.notEqual(values.wrongDec, values.dec);
     }
     if (cfg.id === 'alevel/recombinant-dna') {
@@ -117,26 +119,19 @@ const { server, base } = await servePublic();
 let browser;
 const quiet = page => page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, r => r.abort());
 const openScheme = q => q.getByRole('button', { name: /^I've written my answers?$/ }).click();
+const pointsOf = p => [...p.points].map(pt => (typeof pt === 'string' ? { short: pt } : pt));
 
-// Marks one question. `right` chooses full marks; otherwise every step gets the lower choice.
-async function markQuestion(page, q, values, right) {
-  const box = page.locator(`#q${q.n}`), current = box.locator('.ip-point-current');
+// Opens one question's marking points and ticks all of them (`all`) or none.
+async function markQuestion(page, q, values, all) {
+  const box = page.locator(`#q${q.n}`);
   await openScheme(box);
-  for (const p of q.parts) {
-    if (p.answer) {
-      assert.equal(await current.locator('.ip-ask').innerText(), fill(p.answer.text, values));
-      await current.getByRole('button', { name: right ? 'Yes' : 'No', exact: true }).click();
-      if (right) continue;
-    }
-    if (p.pick) { await current.getByRole('button', { name: right ? `I got ${p.marks}` : 'I got none', exact: true }).click(); continue; }
-    for (const [i, pt] of (p.points || []).entries()) {
-      if (p.points.length > 1) assert.equal(await current.locator('.ip-point-count').innerText(), `Point ${i + 1} of ${p.points.length}`);
-      assert.equal(await current.locator('.ip-point-text').innerText(), fill(pt.text, values));
-      await current.getByRole('button', { name: right ? 'I got that' : "I didn't get that", exact: true }).click();
-    }
-  }
-  assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${right ? p.marks : 0}/${p.marks}`).join(', '));
-  assert.equal(await box.locator('.model-answer').count(), q.model ? 1 : 0);
+  const labels = box.locator('.model-points-check label');
+  const shown = (await labels.locator(':scope > span').evaluateAll(a => a.map(x => (x.childNodes.length ? [...x.childNodes].filter(n => n.nodeName !== 'SMALL').map(n => n.textContent).join('').trim() : ''))));
+  assert.deepEqual(shown, [...q.parts].flatMap(p => [...pointsOf(p)].map(pt => fill(pt.short, values).replace(/\*\*|__/g, ''))), `Q${q.n}: the points are shown as written`);
+  assert.deepEqual(await box.locator('.model-points-group').allTextContents(), [...q.parts].map(p => `Q${p.id} · ${p.marks} mark${p.marks > 1 ? 's' : ''}${p.any ? ' · ' + p.any : ''}`));
+  if (all) for (const tick of await labels.locator('input').all()) await tick.check();
+  assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${all ? p.marks : 0}/${p.marks}`).join(', '));
+  assert.equal(await box.locator('.model-answer li').count(), q.model.length, `Q${q.n}: model answer follows the points`);
 }
 
 try {
@@ -157,7 +152,6 @@ try {
     assert.equal(await page.locator('details.answer').count(), 0, 'no-JavaScript reviews replaced');
     for (const cell of await page.locator('[data-ip-v]').all()) assert.equal(await cell.textContent(), values[await cell.getAttribute('data-ip-v')], 'the page shows the chosen set');
     if (cfg.id === 'alevel/antimicrobial-evidence') {
-      assert.deepEqual(await page.locator('#q2 table tbody td').allTextContents(), [values.P, values.S, '0']);
       assert.equal(await page.locator('#plate-p').getAttribute('r'), String(Number(values.P) * 2), 'the figure is redrawn to scale');
       assert.equal(await page.locator('#plate-s-mm').textContent(), values.S + ' mm');
     }
@@ -173,7 +167,7 @@ try {
     };
     await audit('start');
 
-    // Print shows every question and no controls or mark scheme.
+    // Print shows every question and no controls or marking points.
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.ip-q:visible').count(), qs.length, 'every question prints');
     assert.equal(await page.locator('.ip-review:visible, #main button:visible').count(), 0, 'no controls in print');
@@ -184,37 +178,32 @@ try {
     await openScheme(first);
     const pen = first.getByRole('button', { name: 'Switch to a different colour for marking' });
     await pen.click(); assert.equal(await pen.count(), 0);
+    assert.equal(await first.getByRole('button').filter({ hasText: /^(I got that|I didn't get that|Change)$/ }).count(), 0, 'points are tick boxes');
+    await first.locator('.model-points-check input').first().check();
     await audit('marking');
-    // A mark-scheme word opens its meaning.
-    await first.locator('.ip-term').first().click();
-    assert.equal(await first.locator('.ip-term-def:visible').count(), 1);
     await page.reload();
-    assert.equal(await first.locator('.ip-point-current').count(), 1, 'the open mark scheme is kept after a reload');
+    assert.equal(await first.locator('.model-points-check input').first().isChecked(), true, 'ticks are kept after a reload');
     assert.equal(await pen.count(), 0);
     await page.evaluate(() => { localStorage.clear(); }); await page.reload();
 
     for (const [i, q] of qs.entries()) {
       await markQuestion(page, q, values, false);
-      await audit(`Q${q.n} marked`);
       await page.locator(`#q${q.n}`).getByRole('button', { name: qs[i + 1] ? `Continue to Q${qs[i + 1].n}` : 'Finish', exact: true }).click();
       if (qs[i + 1]) assert.equal(await page.locator(`#q${qs[i + 1].n}`).isVisible(), true, 'the next question opens');
       if (i === 0) { await page.reload(); assert.equal(await page.locator('#q2').isVisible(), true, 'progress kept after a reload'); }
     }
-    const end = page.locator('#ip-end');
-    assert.match(await end.innerText(), /Go over these next/);
+    const end = page.locator('#ip-end'), total = qs.reduce((t, q) => t + q.parts.reduce((a, p) => a + p.marks, 0), 0);
+    assert.match(await end.innerText(), new RegExp(`0/${total}[\\s\\S]*Go over these next`));
     for (const href of await end.locator('.ip-next a').evaluateAll(a => a.map(x => x.getAttribute('href')))) assert.match(href, /^\/alevel\/#/);
     await audit('end');
-    // Tapping the other choice on a marked point changes it, with no separate Change control.
-    await first.locator('.ip-point-done').first().getByRole('button', { name: 'I got that', exact: true }).click();
-    assert.match(await first.locator('.ip-summary strong').innerText(), /^Q1a?: 1\//);
-    assert.equal(await first.locator('.ip-point-done [aria-pressed="true"]').first().innerText(), 'I got that');
-    assert.equal(await end.count(), 1, 'the total stays in view');
-    assert.equal(await page.getByRole('button', { name: /^Change/ }).count(), 0);
+    // A tick after finishing updates the total straight away.
+    await first.locator('.model-points-check input').first().check();
+    assert.match(await end.innerText(), new RegExp(`1/${total}`));
     assert.deepEqual(errors, []);
     await context.close();
   }
 
-  // Full marks, the default set, the switch, and partial credit.
+  // Full marks, the default set, the switch, and the caps on marks.
   const cfg = await loadConfig(PAGES[0]), url = base + PAGES[0].path;
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })).newPage();
   await quiet(page);
@@ -224,47 +213,23 @@ try {
   const end = page.locator('#ip-end');
   assert.match(await end.innerText(), /25\/25[\s\S]*You got every mark/);
   assert.equal(await end.getByRole('link', { name: cfg.next.practice.label }).getAttribute('href'), cfg.next.practice.href);
-  // Changing a calculation's answer to No opens its method point; Yes closes it again.
-  const q2a = page.locator('#q2 .ip-point-done').first();
-  await q2a.getByRole('button', { name: 'No', exact: true }).click();
-  assert.equal(await page.locator('#q2 .ip-point-current').count(), 1);
-  assert.equal(await end.count(), 0, 'the end panel waits for the new point');
-  await q2a.getByRole('button', { name: 'Yes', exact: true }).click();
-  await page.locator('#q2 .ip-block-end button').click();
-  assert.match(await end.innerText(), /25\/25/);
   assert.equal(await end.locator('a.ip-video').getAttribute('target'), '_blank');
   assert.match(await end.locator('a.ip-video').innerText(), /opens YouTube in a new tab/);
+  assert.equal(await page.locator('#q2 .model-answer .frac').count(), 1, 'division is a stacked fraction');
+  assert.equal(await page.locator('#q1 .model-points-check u').count() > 0, true, 'essential words are underlined');
+  // "Any three, from both sides": a one-sided evaluation cannot get full marks, and extra ticks do not add marks.
+  const q6 = page.locator('#q6 .model-points-check input');
+  assert.equal(await page.locator('#q6 .ip-summary strong').innerText(), 'Q6: 3/3');
+  await q6.nth(0).uncheck();
+  assert.equal(await page.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
+  assert.match(await end.innerText(), /24\/25[\s\S]*Go over these next/);
+  await q6.nth(0).check();
 
   await page.getByRole('link', { name: 'Problem set B', exact: true }).click();
   await page.locator('.ip-title-line', { hasText: 'problem set B' }).waitFor();
-  assert.equal(await page.locator('#q1 .ip-point-done').count(), 0, 'each set keeps its own progress');
+  assert.equal(await page.locator('#q1 .model-points-check').count(), 0, 'each set keeps its own progress');
   await page.goto(url);
   assert.equal(await page.locator('.ip-sets [aria-current]').innerText(), 'B', 'the chosen set is remembered');
-  const values = cfg.derive('B'), pick = async (n, names) => { await openScheme(page.locator(`#q${n}`)); for (const name of names) await page.locator(`#q${n} .ip-point-current`).getByRole('button', { name, exact: true }).click(); };
-  const got = 'I got that', not = "I didn't get that";
-  await pick(1, [got, not, got]);
-  assert.equal(await page.locator('#q1 .ip-summary strong').innerText(), 'Q1a: 1/2, Q1b: 1/1');
-  await page.locator('#q1 .ip-block-end button').click();
-  await pick(2, ['No', got, 'No', got, 'Yes']); // a method mark, then error carried forward
-  assert.equal(await page.locator('#q2 .ip-summary strong').innerText(), 'Q2a: 1/2, Q2b: 1/1, Q2c: 1/1');
-  assert.match(await page.locator('#q2 .model-answer').innerText(), new RegExp(values.areaP + ' mm²'));
-  assert.equal(await page.locator('#q2 .model-answer .frac').count(), 1, 'division is a stacked fraction');
-  // A whole method carried forward is worth both marks; the lungs page uses this.
-  {
-    const lungs = await loadConfig(PAGES[2]), p2 = await (await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage();
-    await quiet(p2); await p2.goto(base + PAGES[2].path);
-    await markQuestion(p2, lungs.questions[0], lungs.derive('A'), true); await p2.locator('#q1 .ip-block-end button').click();
-    await openScheme(p2.locator('#q2'));
-    for (const name of ['No', 'Yes', 'No', "I didn't get that", 'I got that']) await p2.locator('#q2 .ip-point-current').getByRole('button', { name, exact: true }).click();
-    assert.equal(await p2.locator('#q2 .ip-summary strong').innerText(), 'Q2a: 0/1, Q2b: 2/2, Q2c: 2/2');
-    await p2.context().close();
-  }
-  for (const n of [2, 3, 4, 5]) {
-    if (n > 2) await markQuestion(page, cfg.questions[n - 1], values, true);
-    await page.locator(`#q${n} .ip-block-end button`).click();
-  }
-  await pick(6, [not, got, got, got]); // a one-sided evaluation cannot get full marks
-  assert.equal(await page.locator('#q6 .ip-summary strong').innerText(), 'Q6: 2/3');
   await page.goto(url + '?set=A');
   assert.equal(await end.count(), 1, 'set A progress kept');
   await end.getByRole('button', { name: 'Clear my marking and start again' }).click();
@@ -284,7 +249,7 @@ try {
     assert.equal(await still.locator('.ip-q:visible').count(), (await loadConfig(def)).questions.length);
     assert.ok(await still.locator('details.answer').count() >= 3);
   }
-  console.log('Independent Practice passed: problem-set data, start panel, set switch, ordered questions, one-point and answer-first marking, saved progress, next steps, print, no-JavaScript and 320px accessibility.');
+  console.log('Independent Practice passed: problem-set data, start panel, set switch, ordered questions, tick-box marking points with model answers, saved progress, next steps, print, no-JavaScript and 320px accessibility.');
 } finally {
   await browser?.close();
   server.close();

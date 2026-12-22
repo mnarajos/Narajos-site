@@ -1,4 +1,4 @@
-/* Independent Practice: write an answer, then self-mark it one point at a time.
+/* Independent Practice: write an answer, then self-mark it against short marking points.
  *
  * A page supplies window.NARAJOS_IP before this script runs (see
  * docs/independent-practice.md). Each question is a <section class="ip-q"
@@ -6,10 +6,10 @@
  * <details class="answer"> review for use without JavaScript. This script:
  *   - adds the start panel (materials, how it works, Do now, problem set, print);
  *   - opens on problem set A, or the set chosen earlier, and fills in its values;
- *   - replaces each review with "I've written my answers", then the mark scheme
- *     for that question, one point at a time (I got that / I didn't get that);
- *   - for a calculation, asks about the final answer first, so that a correct
- *     answer gets full marks and the method points stay closed;
+ *   - replaces each review with "I've written my answers", then that question's
+ *     marking points as tick boxes, followed by the model answer, as set out in
+ *     "Marking points and model answers for written self-review" in
+ *     docs/learning-and-ui-standards.md;
  *   - opens each question only after the one before has been marked;
  *   - saves progress on this device, and ends with next steps.
  * It never claims to have marked the learner's work.
@@ -18,22 +18,10 @@
   'use strict';
   var cfg = window.NARAJOS_IP;
   if (!cfg || !document.querySelector) return;
-
-  var RATINGS = { met: 'I got that', work: "I didn't get that" };
-  var TERMS = {
-    accept: ['Accept', "This isn't the usual mark scheme wording, but you can get the mark for saying this."],
-    allow: ['Allow', 'Means the same as accept.'],
-    reject: ['Reject', 'This wording does not get the mark at all, usually because it is factually incorrect or ambiguous.'],
-    notaccept: ['Do not accept', 'Means the same as reject.'],
-    ignore: ['Ignore', "This wording is not relevant to the question, so mark the rest of the answer as though it wasn't there."],
-    max: ['Max', 'There are several ways to score marks for this question, but you can only have this many marks in total.'],
-    ecf: ['Error carried forward', 'If you used your own wrong answer from an earlier step correctly, you can still get the marks for the later step.']
-  };
-  var DICTIONARY = '/dictionary/?course=alevel';
   var questions = cfg.questions;
 
   /* ---------- storage ---------- */
-  var KEY = 'narajos-ip2:' + cfg.id;
+  var KEY = 'narajos-ip3:' + cfg.id;
   var storageOk = true;
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
@@ -62,7 +50,7 @@
   if (!state.started) state.started = today();
   state.q = state.q || {};
   save();
-  function qState(q) { return state.q[q.n] = state.q[q.n] || { r: {} }; }
+  function qState(q) { return state.q[q.n] = state.q[q.n] || { t: {} }; }
 
   var values = cfg.derive ? cfg.derive(setLetter) : {};
   function fill(text) {
@@ -87,11 +75,14 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
-  // Text with **bold** marking points, used in model answers.
-  function rich(tag, text) {
-    return el(tag, {}, fill(text).split('**').map(function (part, i) {
-      return i % 2 ? el('strong', { text: part }) : part;
-    }));
+  // Text with **bold** marking points and __underlined__ essential words.
+  function rich(tag, text, attrs) {
+    var node = el(tag, attrs || {});
+    fill(text).split('**').forEach(function (part, i) {
+      var host = i % 2 ? node.appendChild(el('strong')) : node;
+      part.split('__').forEach(function (bit, k) { if (bit) host.appendChild(k % 2 ? el('u', { text: bit }) : document.createTextNode(bit)); });
+    });
+    return node;
   }
   function button(cls, text, onclick) {
     var b = el('button', { type: 'button', cls: cls, text: text });
@@ -102,22 +93,6 @@
   var live = el('p', { cls: 'ip-sr', 'aria-live': 'polite' });
   document.body.appendChild(live);
   function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
-
-  var termId = 0;
-  function termButton(key) {
-    var t = TERMS[key], id = 'ip-term-' + (++termId);
-    var def = el('span', { cls: 'ip-term-def', id: id, hidden: '' }, [
-      el('strong', { text: t[0] + ': ' }), t[1] + ' ', el('a', { href: DICTIONARY, text: 'Dictionary' })
-    ]);
-    var btn = button('ip-term', t[0], function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      def.hidden = open;
-    });
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', id);
-    return [btn, def];
-  }
 
   /* ---------- the set's values in the page ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-ip-v]'), function (n) {
@@ -137,8 +112,8 @@
       el('p', { cls: 'ip-label ip-noprint' }, [el('strong', { text: 'How it works:' })]),
       el('ol', { cls: 'ip-how ip-noprint' }, [
         'Answer one question in your book, without your notes.',
-        'Tap “I’ve written my answers” to open its mark scheme.',
-        'Self-mark one point at a time in your marking colour.',
+        'Tap “I’ve written my answers” to open its marking points.',
+        'Tick each point you made, and mark your work in your marking colour.',
         'Correct your answer underneath, without rubbing anything out.'
       ].map(function (t) { return el('li', { text: t }); })),
       el('div', { cls: 'ip-donow' }, [
@@ -174,29 +149,15 @@
   });
 
   function finished(q) { return !!qState(q).done; }
-
-  // The marking steps for a question depend on the answers so far: a "No" to a
-  // calculation's final answer opens that part's method points.
-  function stepsFor(q) {
-    var r = qState(q).r, steps = [];
-    q.parts.forEach(function (p) {
-      var points = p.points || [];
-      if (p.answer) {
-        steps.push({ key: p.id + ':answer', kind: 'answer', part: p });
-        if (r[p.id + ':answer'] !== 'no') return;
-      }
-      if (p.pick) { steps.push({ key: p.id + ':pick', kind: 'pick', part: p }); return; }
-      points.forEach(function (pt, i) { steps.push({ key: p.id + ':' + i, kind: 'point', part: p, i: i }); });
-    });
-    return steps;
+  function pointOf(pt) { return typeof pt === 'string' ? { short: pt } : pt; }
+  function ticks(q, p) {
+    var t = qState(q).t;
+    return t[p.id] = t[p.id] || p.points.map(function () { return false; });
   }
+  // Marks for a part: one for each ticked point, up to the marks available.
   function score(q, p) {
-    var r = qState(q).r;
-    if (p.answer && r[p.id + ':answer'] === 'yes') return p.marks;
-    if (p.pick) return Math.min(Number(r[p.id + ':pick']) || 0, p.marks);
-    // A point is worth 1 mark unless it says otherwise, for example a whole method carried forward.
-    var met = (p.points || []).reduce(function (t, pt, i) { return t + (r[p.id + ':' + i] === 'met' ? pt.worth || 1 : 0); }, 0);
-    var limit = p.needs && r[p.id + ':' + p.needs.point] !== 'met' ? p.needs.otherwiseMax : p.marks;
+    var mine = ticks(q, p), met = mine.filter(Boolean).length;
+    var limit = p.needs && !mine[p.needs.point] ? p.needs.otherwiseMax : p.marks;
     return Math.min(met, limit);
   }
 
@@ -228,8 +189,12 @@
 
   function focusOn(node) {
     if (!node) return;
-    if (node.tagName !== 'BUTTON' && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
+    if (!/^(BUTTON|INPUT)$/.test(node.tagName) && !node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
     node.focus();
+  }
+
+  function summaryText(q) {
+    return q.parts.map(function (p) { return 'Q' + p.id + ': ' + score(q, p) + '/' + p.marks; }).join(', ');
   }
 
   function renderReview(q, qi) {
@@ -240,144 +205,58 @@
       var label = q.parts.length > 1 ? "I've written my answers" : "I've written my answer";
       review.appendChild(button('ip-primary', label, function () {
         s.open = true; save(); renderReview(q, qi);
-        focusOn(review.querySelector('.ip-point-current'));
-        say('Mark scheme open for question ' + q.n + '.');
+        focusOn(review.querySelector('.ip-pen') || review.querySelector('input'));
+        say('Marking points open for question ' + q.n + '.');
       }));
       return;
     }
     if (!s.pen && !s.done) {
       review.appendChild(button('ip-pen', 'Switch to a different colour for marking', function () {
         s.pen = true; save(); renderReview(q, qi);
-        focusOn(review.querySelector('.ip-point-current') || review.querySelector('.ip-summary'));
+        focusOn(review.querySelector('input'));
       }));
     }
-    review.appendChild(el('h3', { cls: 'ip-review-h', text: 'Mark scheme for Q' + q.n }));
-    var steps = stepsFor(q), lastPart = null, current = null;
-    steps.some(function (step, i) {
-      var p = step.part;
-      if (p !== lastPart) {
-        lastPart = p;
-        if (q.parts.length > 1) review.appendChild(el('h4', { cls: 'ip-part-h', text: 'Q' + p.id + ' · ' + marksText(p.marks) }));
-        if ((p.points || []).length > p.marks) {
-          var max = el('p', { cls: 'ip-max' }, ['Worth ' + marksText(p.marks) + '. There are ' + p.points.length + ' points; you can count up to ' + p.marks + '. ' + (p.needs ? p.needs.text + ' ' : '')]);
-          termButton('max').forEach(function (n) { max.appendChild(n); });
-          review.appendChild(max);
-        }
-      }
-      if (s.r[step.key] === undefined) { current = step; review.appendChild(stepCard(q, qi, step)); return true; }
-      review.appendChild(stepDone(q, qi, step));
-      var lastOfPart = !steps[i + 1] || steps[i + 1].part !== p;
-      if (lastOfPart && p.note) review.appendChild(el('p', { cls: 'ip-feedback-note', text: fill(p.note) }));
-      return false;
-    });
-    if (!current) questionEnd(q, qi);
-  }
-
-  function lines(card, item) {
-    ['accept', 'reject', 'ignore'].forEach(function (kind) {
-      if (!item[kind] || !item[kind].length) return;
-      var t = termButton(kind);
-      card.appendChild(el('p', { cls: 'ip-line ip-line-' + kind }, [t[0], ' ' + item[kind].map(fill).join('; ')]));
-      card.appendChild(t[1]);
-    });
-  }
-
-  function stepText(step) {
-    var p = step.part;
-    if (step.kind === 'answer') return p.answer.text;
-    if (step.kind === 'pick') return p.pick.text;
-    var pt = p.points[step.i];
-    return pt.ask ? 'Did you ' + pt.text.charAt(0).toLowerCase() + pt.text.slice(1) : pt.text;
-  }
-
-  function stepCard(q, qi, step) {
-    var p = step.part, card, choices;
-    function choose(value, spoken) {
-      return function () {
-        qState(q).r[step.key] = value; save(); renderReview(q, qi);
-        focusOn(q.review.querySelector('.ip-point-current') || q.review.querySelector('.ip-summary'));
-        say(spoken);
-      };
+    var group = el('fieldset', { cls: 'model-points-check' }, [
+      el('legend', { text: 'Mark your answer' }),
+      el('p', { cls: 'model-points-guide', text: 'Tick each point you made. Different correct wording counts. Underlined words are essential.' })
+    ]);
+    var result = el('p', { cls: 'ip-summary', role: 'status' });
+    function show() {
+      result.textContent = '';
+      result.appendChild(document.createTextNode('Write in your marking colour: '));
+      result.appendChild(el('strong', { text: summaryText(q) }));
+      result.appendChild(document.createTextNode('. This is your own review; the site has not marked your writing.'));
     }
-    card = el('div', { cls: 'ip-point ip-point-current', tabindex: '-1', role: 'group', 'aria-label': 'Q' + p.id + ' mark scheme' });
-    choices = el('div', { cls: 'ip-ratings' });
-    if (step.kind === 'answer') {
-      card.appendChild(el('p', { cls: 'ip-ask', text: fill(p.answer.text) }));
-      if (p.answer.help) card.appendChild(el('p', { cls: 'ip-help', text: fill(p.answer.help) }));
-      lines(card, p.answer);
-      choices.appendChild(button('ip-rate ip-rate-met', 'Yes', choose('yes', 'Yes.')));
-      choices.appendChild(button('ip-rate ip-rate-work', 'No', choose('no', 'No.')));
-    } else if (step.kind === 'pick') {
-      card.appendChild(el('p', { cls: 'ip-ask', text: fill(p.pick.text) }));
-      card.appendChild(el('ul', { cls: 'ip-pick' }, p.pick.credit.map(function (o) { return el('li', { text: fill(o) }); })));
-      lines(card, p.pick);
-      for (var n = p.marks; n >= 0; n--) {
-        var label = n === 0 ? 'I got none' : 'I got ' + n;
-        choices.appendChild(button('ip-rate ' + (n === p.marks ? 'ip-rate-met' : n ? '' : 'ip-rate-work'), label, choose(n, label + '.')));
-      }
-    } else {
-      var pt = p.points[step.i];
-      if (p.points.length > 1) card.appendChild(el('p', { cls: 'ip-point-count', text: 'Point ' + (step.i + 1) + ' of ' + p.points.length }));
-      if (pt.ecf) termButton('ecf').forEach(function (node, i) { card.appendChild(i ? node : el('p', { cls: 'ip-line' }, [node])); });
-      card.appendChild(el('p', { cls: 'ip-ask', text: pt.ask || 'Did you say:' }));
-      card.appendChild(el('p', { cls: 'ip-point-text', text: fill(pt.text) }));
-      lines(card, pt);
-      ['met', 'work'].forEach(function (k) { choices.appendChild(button('ip-rate ip-rate-' + k, RATINGS[k], choose(k, RATINGS[k] + '.'))); });
-    }
-    card.appendChild(choices);
-    return card;
-  }
-
-  // A marked step keeps its choices, so tapping the other one changes the marking.
-  function stepDone(q, qi, step) {
-    var s = qState(q), p = step.part, value = s.r[step.key], options = [];
-    if (step.kind === 'answer') options = [['yes', 'Yes', 'met'], ['no', 'No', 'work']];
-    else if (step.kind === 'pick') {
-      for (var n = p.marks; n >= 0; n--) options.push([n, n === 0 ? 'I got none' : 'I got ' + n, n === p.marks ? 'met' : n ? 'part' : 'work']);
-    } else options = [['met', RATINGS.met, 'met'], ['work', RATINGS.work, 'work']];
-    var choices = el('div', { cls: 'ip-done-choices', role: 'group', 'aria-label': 'Your marking for Q' + p.id + (step.kind === 'point' ? ', point ' + (step.i + 1) : '') });
-    options.forEach(function (o) {
-      var b = button('ip-done-btn ip-done-' + o[2], o[1], function () {
-        if (s.r[step.key] === o[0]) return;
-        s.r[step.key] = o[0];
-        // A changed answer can open method points that still need marking.
-        if (stepsFor(q).some(function (st) { return s.r[st.key] === undefined; })) delete s.done;
-        save(); renderAll();
-        focusOn(q.review.querySelector('.ip-point-current') || q.review.querySelector('[data-step="' + step.key + '"] [aria-pressed="true"]'));
-        say(o[1] + '.');
+    q.parts.forEach(function (p) {
+      var mine = ticks(q, p), head = 'Q' + p.id + ' · ' + marksText(p.marks);
+      if (p.any) head += ' · ' + p.any;
+      group.appendChild(el('p', { cls: 'model-points-group', text: head }));
+      p.points.forEach(function (raw, i) {
+        var pt = pointOf(raw), box = el('input', { type: 'checkbox' });
+        box.checked = !!mine[i];
+        box.addEventListener('change', function () { mine[i] = box.checked; save(); show(); if (s.done) renderEnd(); });
+        var text = rich('span', pt.short);
+        if (pt.small) { text.appendChild(document.createTextNode(' ')); text.appendChild(rich('small', pt.small)); }
+        group.appendChild(el('label', {}, [box, text]));
       });
-      b.setAttribute('aria-pressed', value === o[0] ? 'true' : 'false');
-      choices.appendChild(b);
+      if (p.note) group.appendChild(rich('p', p.note, { cls: 'ip-part-note' }));
     });
-    return el('div', { cls: 'ip-point-done', 'data-step': step.key }, [el('span', { cls: 'ip-done-text', text: fill(stepText(step)) }), choices]);
-  }
-
-  function questionEnd(q, qi) {
-    var s = qState(q), full = true;
-    var marks = q.parts.map(function (p) {
-      var got = score(q, p);
-      if (got < p.marks) full = false;
-      return 'Q' + p.id + ': ' + got + '/' + p.marks;
-    });
-    q.review.appendChild(el('div', { cls: 'ip-summary', tabindex: '-1' }, [
-      el('p', {}, ['Write in your marking colour: ', el('strong', { text: marks.join(', ') })]),
-      full ? null : el('p', { text: 'Then correct your answer underneath.' })
-    ]));
+    review.appendChild(group);
+    show();
+    review.appendChild(result);
     if (q.answerFigure) {
-      q.review.appendChild(el('figure', { cls: 'ip-answer-figure' }, [
+      review.appendChild(el('figure', { cls: 'ip-answer-figure' }, [
         el('img', { src: q.answerFigure.src, alt: q.answerFigure.alt }),
         el('figcaption', { text: q.answerFigure.caption })
       ]));
     }
-    if (q.model) {
-      q.review.appendChild(el('div', { cls: 'model-answer' }, [
-        el('p', { cls: 'model-answer-label', text: 'Model answer' }),
-        el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
-      ]));
-    }
+    review.appendChild(el('div', { cls: 'model-answer' }, [
+      el('p', { cls: 'model-answer-label', text: 'Model answer' }),
+      el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
+    ]));
     if (s.done) return;
     var next = questions[qi + 1];
-    q.review.appendChild(el('p', { cls: 'ip-block-end' }, [button('ip-primary', next ? 'Continue to Q' + next.n : 'Finish', function () {
+    review.appendChild(el('p', { cls: 'ip-block-end' }, [button('ip-primary', next ? 'Continue to Q' + next.n : 'Finish', function () {
       s.done = true; save(); renderAll();
       var target = next ? (next.card === q.card ? next.el : next.card) : document.getElementById('ip-end');
       var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;

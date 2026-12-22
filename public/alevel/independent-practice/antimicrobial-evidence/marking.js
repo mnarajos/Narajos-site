@@ -68,19 +68,17 @@
       video: { href: 'https://www.youtube.com/watch?v=YI3tsmFsrOg', creator: 'Kurzgesagt', title: 'The deadliest being on planet Earth: the bacteriophage', site: 'YouTube' }
     },
     questions: [
-      { n: 1, parts: [
+      { n: 1, model: [
+        'There is a **clear zone** around the penicillin disc, where **no bacteria are growing**.',
+        'There is **no clear zone** around the control disc.',
+        'The control disc shows that the clear zone is **caused by the antibiotic**, __not__ by the water or the disc.'
+      ], parts: [
         { id: '1a', marks: 2, points: [
-          { text: 'There is a clear zone around the penicillin disc, where no bacteria are growing.',
-            accept: ['“zone of inhibition”', '“clear area”', '“no bacteria visible”'],
-            ignore: ['“the bacteria were killed”, because the question asks what you can see'] },
-          { text: 'There is no clear zone around the control disc.',
-            accept: ['“bacteria are growing right up to the disc”'] }
+          'Clear zone around the penicillin disc or no bacteria growing there',
+          'No clear zone around the control disc or bacteria grow up to the disc'
         ] },
         { id: '1b', marks: 1, points: [
-          { text: 'It shows that a clear zone is caused by the antibiotic, and not by the water or the disc. Either the water or the disc is enough.',
-            accept: ['“so that any clear zone is caused by the antibiotic”', '“to show that water has no effect on the growth of the bacteria”'],
-            reject: ['“to make it a fair test”'],
-            ignore: ['“to compare the results”, unless you say what the comparison shows'] }
+          { short: 'Shows the clear zone is caused by the antibiotic (__not__ the water or the disc)', small: 'Reject: “to make it a fair test”.' }
         ] }
       ] },
       { n: 2, model: [
@@ -90,55 +88,45 @@
         'Area = 3.142 × {rS}² = **{areaS} mm²**',
         'Times larger = ⟦{areaP}|{areaS}⟧ = {factor}'
       ], parts: [
-        { id: '2a', marks: 2, answer: { text: 'Is your answer {areaP} mm²?' },
-          note: 'If you left out mm², add this as a correction.',
-          points: [
-            { ask: 'You can still get 1 mark. Did you:', text: 'Write 3.142 × {rP}² in your working?',
-              accept: ['{areaP1} or {areaPraw}, which are not to 3 significant figures', '{diamP}, from using the diameter instead of the radius'] }
-          ] },
-        { id: '2b', marks: 1, answer: { text: 'Is your answer {areaS} mm²?' },
-          points: [
-            { ecf: true, ask: 'You can still get the mark. Did you:', text: 'Get {diamS} because you also used the diameter in Q2a? You have already lost a mark for that mistake.',
-              reject: ['{areaS1}, which is not to 3 significant figures'] }
-          ] },
-        { id: '2c', marks: 1, answer: { text: 'Is your answer {factor}?' },
-          note: 'This answer has no units, because it compares two areas.',
-          points: [
-            { ecf: true, ask: 'You can still get the mark. Did you:', text: 'Correctly divide your own answer to Q2a by your own answer to Q2b?',
-              reject: ['{ratioD}, from dividing the diameters', '{inverse}, from dividing streptomycin by penicillin'] }
-          ] }
-      ] },
-      { n: 3, parts: [
-        { id: '3a', marks: 2, points: [
-          { text: 'There is a clear zone around the streptomycin disc, so streptomycin inhibits the growth of the bacteria. You do not need the value of {S} mm for this mark.',
-            accept: ['“streptomycin kills the bacteria”'] },
-          { text: 'There is no clear zone around the control disc, so the clear zone is caused by streptomycin.',
-            accept: ['“the control is 0 mm, so the water did not cause it”'] }
+        { id: '2a', marks: 2, points: [
+          { short: '3.142 × {rP}² or {areaPraw}', small: 'Also tick this for a correct answer with no working.' },
+          { short: '{areaP} (mm²)', small: 'Reject: {diamP}, from using the diameter as the radius.' }
         ] },
-        { id: '3b', marks: 1, points: [
-          { text: 'Streptomycin diffuses more slowly through the agar.',
-            accept: ['“it does not diffuse as far”', '“it is a larger molecule, so it diffuses more slowly”'],
-            reject: ['“the bacteria are resistant to streptomycin”'],
-            ignore: ['“less streptomycin was used”, because the concentrations were the same'] }
+        { id: '2b', marks: 1, points: [
+          { short: '{areaS} (mm²)', small: 'Or {diamS}, if you also used the diameter in Q2a.' }
+        ] },
+        { id: '2c', marks: 1, points: [
+          { short: '{factor} (no unit)', small: 'Or your Q2a answer divided by your Q2b answer.' }
         ] }
       ] },
-      { n: 4, parts: [
+      { n: 3, model: [
+        'There **is a clear zone** around the streptomycin disc, so streptomycin **inhibits the growth** of the bacteria.',
+        'There is **no clear zone around the control disc**, so the clear zone is caused by streptomycin.',
+        'Streptomycin may **diffuse more slowly** through the agar, so its clear zone is smaller.'
+      ], parts: [
+        { id: '3a', marks: 2, points: [
+          'Clear zone around the streptomycin disc, so streptomycin inhibits growth (or kills the bacteria)',
+          'No clear zone around the control disc, so streptomycin caused the clear zone'
+        ] },
+        { id: '3b', marks: 1, points: [
+          { short: 'Streptomycin diffuses more slowly (or less far) through the agar', small: 'Reject: “the bacteria are resistant”.' }
+        ] }
+      ] },
+      { n: 4, model: [
+        'The edge was not sharp, so the students **judged the edge in different places**.',
+        'Measure the diameter again **at 90°** to the first measurement and **calculate a mean**.',
+        'Measuring one plate three times only shows **how much the measuring varies**.',
+        'Measuring three separate plates shows **how much the effect of the antibiotic varies between plates**.'
+      ], parts: [
         { id: '4a', marks: 1, points: [
-          { text: 'They judged the edge of the clear zone to be in different places.',
-            accept: ['“they measured across different parts of the zone”', '“one did not measure through the centre”'],
-            reject: ['“human error” on its own'] }
+          { short: 'Judged the edge of the clear zone in different places or measured across different parts of the zone', small: 'Reject: “human error”.' }
         ] },
         { id: '4b', marks: 1, points: [
-          { text: 'Measure the diameter again at 90° to the first measurement and calculate a mean.',
-            accept: ['“measure in several directions and calculate a mean”', '“agree where the edge is before measuring”'],
-            reject: ['“be more careful”', '“use better equipment” without saying what'] }
+          { short: 'Measure again at 90° (or in several directions) AND calculate a mean', small: 'Reject: “be more careful”.' }
         ] },
         { id: '4c', marks: 2, points: [
-          { text: 'Measuring one plate three times only shows how much the measuring varies.',
-            accept: ['“it only checks the measurement”'] },
-          { text: 'Measuring three separate plates shows how much the effect of the antibiotic varies between plates.',
-            accept: ['“it shows whether the result is repeatable”', '“it lets you identify anomalies between plates”'],
-            reject: ['“it is more accurate”'] }
+          'One plate, three times: shows how much the measuring varies',
+          { short: 'Three plates: shows how much the effect varies between plates or whether the result is repeatable', small: 'Reject: “more accurate”.' }
         ] }
       ] },
       { n: 5, model: [
@@ -146,23 +134,15 @@
         'Streptomycin mean = ⟦{sumS}|5⟧ = {meanS} mm',
         'Penicillin range: {meanP} ± {twoP}, so **{loP} to {hiP} mm**',
         'Streptomycin range: {meanS} ± {twoS}, so **{loS} to {hiS} mm**',
-        '**The ranges overlap**, so the **difference between the means** is likely to be **due to chance**.'
+        '**The ranges overlap**, so the __difference__ between the means is likely to be **due to chance**.'
       ], parts: [
-        { id: '5a', marks: 1, answer: { text: 'Are your answers {meanP} mm and {meanS} mm?', help: 'You need both for the mark.',
-          reject: ['{wholeP} and {wholeS}, which are not to 3 significant figures'] } },
-        { id: '5b', marks: 1, learn: { href: '/alevel/#catchup-a4-sampling', label: 'Learn: sampling and standard deviation' },
-          answer: { text: 'Are your answers {loP} to {hiP} mm for penicillin and {loS} to {hiS} mm for streptomycin?', help: 'You need both for the mark.' },
-          points: [
-            { ecf: true, ask: 'You can still get the mark. Did you:', text: 'Correctly use your own means from Q5a, adding and subtracting 2 standard deviations?',
-              reject: ['{oneLoP} to {oneHiP} and {oneLoS} to {oneHiS}, from using only 1 standard deviation'] }
-          ] },
-        { id: '5c', marks: 1, learn: { href: '/alevel/#catchup-a4-sampling', label: 'Learn: sampling and standard deviation' },
-          note: 'An overlap only suggests this. A statistical test is needed to find out whether the difference is significant.',
-          points: [
-            { text: 'The ranges overlap, so the difference between the means is likely to be due to chance. You need both parts.',
-              accept: ['“the standard deviations overlap, so there is likely to be no significant difference between the means”'],
-              reject: ['“the results are due to chance” or “the results are not significant”, because it is the difference between the means that is due to chance or not significant'] }
-          ] }
+        { id: '5a', marks: 1, points: ['{meanP} AND {meanS} (mm)'] },
+        { id: '5b', marks: 1, learn: { href: '/alevel/#catchup-a4-sampling', label: 'Learn: sampling and standard deviation' }, points: [
+          { short: '{loP} to {hiP} AND {loS} to {hiS} (mm)', small: 'Or correct ranges from your own means.' }
+        ] },
+        { id: '5c', marks: 1, learn: { href: '/alevel/#catchup-a4-sampling', label: 'Learn: sampling and standard deviation' }, points: [
+          { short: 'Ranges overlap AND the __difference__ between the means is likely to be due to chance (or not significant)', small: 'Reject: “the results are due to chance”.' }
+        ], note: 'An overlap only suggests this. A statistical test is needed to find out whether the difference is significant.' }
       ] },
       { n: 6, model: [
         'Supports: the **mean** diameter is **larger for penicillin**, {meanP} mm compared with {meanS} mm.',
@@ -170,32 +150,32 @@
         'Does not support: the **standard deviations overlap**, so the **difference between the means** is likely to be **due to chance**.',
         'Does not support: only **one species** of bacterium was tested, so other species may give different results.'
       ], parts: [
-        { id: '6', marks: 3, needs: { point: 0, otherwiseMax: 2, text: 'To get all 3 marks, you need both sides of the argument.' }, points: [
-          { text: 'Supports: the mean diameter is larger for penicillin.', accept: ['“penicillin was larger on plates 1, 3 and 5”'] },
-          { text: 'Does not support: on plate 2, the clear zone for streptomycin was larger.', accept: ['“on plate 4 they were the same”'] },
-          { text: 'Does not support: the standard deviations overlap, so the difference between the means is likely to be due to chance.' },
-          { text: 'Does not support: she tested only one species of bacterium, so the results may be different for other species.',
-            accept: ['“only one concentration was tested”', '“only one type of agar was used”'],
-            ignore: ['“small sample size” or “no statistical test” on its own, because you need to say how it affects this conclusion'] }
+        { id: '6', marks: 3, any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
+          'Supports: mean is larger for penicillin or larger on plates 1, 3 and 5',
+          'Does not support: streptomycin larger on plate 2 or equal on plate 4',
+          'Does not support: standard deviations overlap, so the difference is likely to be due to chance',
+          { short: 'Does not support: only one species (or one concentration, or one type of agar) tested', small: 'Ignore “small sample size” or “no statistical test” on its own.' }
         ] }
       ] },
-      { n: 7, parts: [
+      { n: 7, model: [
+        'Penicillin may **diffuse further** through the second type of agar.',
+        'So the **type of agar** may have caused the larger clear zones, __not__ a change in the bacteria.'
+      ], parts: [
         { id: '7', marks: 2, points: [
-          { text: 'Penicillin may diffuse further through the second type of agar, or the bacteria may grow more slowly on it. Either is enough.',
-            accept: ['“diffuses faster”'] },
-          { text: 'So the type of agar may have caused the larger clear zones, and not a change in the bacteria.',
-            reject: ['“the bacteria became less resistant”'] }
+          'Penicillin may diffuse further (or faster) through the second agar, or the bacteria may grow more slowly on it',
+          { short: 'So the agar (__not__ a change in the bacteria) may have caused the larger clear zones', small: 'Reject: “the bacteria became less resistant”.' }
         ] }
       ] },
-      { n: 8, parts: [
-        { id: '8a', marks: 2, pick: { text: 'Did you say any two of these? You get 1 mark each, up to 2.',
-          credit: ['Species of bacterium', 'Volume of bacterial culture spread on the plate', 'Concentration of penicillin solution', 'Diameter of the filter paper disc', 'Depth of the agar', 'Temperature the plates are kept at', 'Time the plates are kept for'],
-          reject: ['“type of agar”, because this is the variable she changes'],
-          ignore: ['“amount” of anything, because you need to say volume or concentration'] } },
+      { n: 8, model: [
+        'Control variables: for example, the **concentration of the penicillin solution** and the **temperature** the plates are kept at.',
+        'Control: a disc soaked in **sterile water**, on **each type of agar**.'
+      ], parts: [
+        { id: '8a', marks: 2, any: 'any two', points: [
+          'Species of bacterium', 'Volume of bacterial culture spread on the plate', 'Concentration of penicillin solution',
+          'Diameter of the filter paper disc', 'Depth of the agar', 'Temperature the plates are kept at', 'Time the plates are kept for'
+        ], note: 'Reject “type of agar”, which is the variable she changes, and “amount” of anything.' },
         { id: '8b', marks: 1, points: [
-          { text: 'A disc soaked in sterile water, on each type of agar. You need both parts.',
-            accept: ['“a disc without penicillin on both types of agar”'],
-            reject: ['“a plate with no disc”'] }
+          { short: 'Disc soaked in sterile water (or with no penicillin) AND on each type of agar', small: 'Reject: “a plate with no disc”.' }
         ] }
       ] }
     ]

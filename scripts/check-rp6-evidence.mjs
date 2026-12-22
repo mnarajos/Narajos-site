@@ -134,7 +134,7 @@ try {
     }
     // Self-marking opens only after the learner says the answers are written, one point at a time.
     await assignment.locator('#measure').getByRole('button', { name: "I've written my answers" }).press('Enter');
-    assert.match(await assignment.locator('#measure .ip-point-current').innerText(), /Point 1 of 2[\s\S]*clear zone around the penicillin disc/);
+    assert.match(await assignment.locator('#measure .model-points-check').innerText(), /Tick each point you made[\s\S]*Clear zone around the penicillin disc/);
     assert.equal(await assignment.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `Independent Practice overflow at ${width}px`);
     assert.equal(await oldFeedback.getAttribute('data-outcome'),'independent','assignment must not discard the open practical answer');
     await assignment.getByRole('link', { name: /Return to required practical 6/ }).click();

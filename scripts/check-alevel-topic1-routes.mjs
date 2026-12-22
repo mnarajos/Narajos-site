@@ -189,11 +189,12 @@ try {
     await p.locator(`.lesson-more a[href="${kidney}"]`).press('Enter');
     await p.waitForURL(base+kidney);
     const practice = p.locator('#kidney');
-    // The link opens the kidney section itself; its answers open one point at a time.
-    const answer = practice.getByText('The sodium–potassium pump uses ATP directly.',{exact:true});
+    // The link opens the kidney section itself; each question's marking points open when its answer is written.
+    const answer = practice.locator('#q4 .model-answer li').filter({hasText:/^The sodium–potassium pump uses ATP directly\./});
     assert.equal(await answer.count(),0);
     await practice.locator('#q3').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
-    for (let point=0; point<3; point++) await practice.locator('#q3 .ip-point-current').getByRole('button',{name:'I got that',exact:true}).press('Enter');
+    for (const tick of await practice.locator('#q3 .model-points-check input').all()) await tick.check();
+    assert.match(await practice.locator('#q3 .ip-summary').innerText(),/Q3: 3\/3/);
     await practice.getByRole('button',{name:'Continue to Q4',exact:true}).press('Enter');
     await practice.locator('#q4').getByRole('button',{name:"I've written my answer",exact:true}).press('Enter');
     assert(await answer.isVisible());

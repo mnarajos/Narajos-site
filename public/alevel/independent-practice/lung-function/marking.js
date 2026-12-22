@@ -43,23 +43,20 @@
     back: { href: '/alevel/#topic-a3', label: 'Return to Topic 3: Exchange and transport' },
     next: { practice: { href: '/alevel/independent-practice/haemoglobin-evidence/', label: 'Independent Practice: haemoglobin evidence' } },
     questions: [
-      { n: 1, parts: [
+      { n: 1, model: [
+        'The **diaphragm muscles contract**, so the diaphragm **flattens**.',
+        'The **external intercostal muscles contract**, so the ribcage is pulled **up and out**.',
+        'The **volume of the thorax increases**, so the **pressure decreases** to below atmospheric pressure, and air moves in.',
+        'In forced expiration, the **internal intercostal muscles contract**. This pulls the ribcage **down and in**, so the volume of the thorax decreases more and the pressure rises higher.'
+      ], parts: [
         { id: '1a', marks: 3, learn: { href: '/alevel/#catchup-a3-ventilation', label: 'Learn: ventilation' }, points: [
-          { text: 'The diaphragm muscles contract, so the diaphragm flattens. You need both parts.',
-            accept: ['“the diaphragm is pulled down”'],
-            reject: ['“the diaphragm contracts” with nothing about what this does'] },
-          { text: 'The external intercostal muscles contract, so the ribcage is pulled up and out. You need both parts.',
-            reject: ['“the intercostal muscles contract”, because you must say which ones'] },
-          { text: 'The volume of the thorax increases, so the pressure decreases to below atmospheric pressure.',
-            accept: ['“lungs” for thorax'],
-            ignore: ['the route the air takes through the trachea and bronchi, because the question asks what causes the air to move'] }
+          { short: 'Diaphragm (muscles) contract AND diaphragm flattens (or is pulled down)', small: 'Reject: “the diaphragm contracts” with nothing about what this does.' },
+          { short: '__External__ intercostal muscles contract AND ribcage pulled up (and out)', small: 'Reject: “intercostal muscles” with no “external”.' },
+          { short: 'Volume of thorax (or lungs) increases AND pressure decreases', small: 'Ignore the route the air takes.' }
         ] },
         { id: '1b', marks: 2, learn: { href: '/alevel/#catchup-a3-ventilation', label: 'Learn: ventilation' }, points: [
-          { text: 'In forced expiration, the internal intercostal muscles contract.',
-            accept: ['“breathing out at rest is passive, but forced expiration needs muscles to contract”'],
-            reject: ['“the external intercostal muscles contract”'] },
-          { text: 'This pulls the ribcage down and in, so the volume of the thorax decreases more and the pressure rises higher.',
-            accept: ['“more air is pushed out”, if you also gave the change in volume or pressure'] }
+          '__Internal__ intercostal muscles contract or breathing out at rest is passive',
+          'Ribcage pulled down (and in), so a greater decrease in volume or a greater increase in pressure'
         ] }
       ] },
       { n: 2, model: [
@@ -67,35 +64,32 @@
         'Tidal volume = ⟦{pvrEx}|{brEx}⟧ = {tvEx} dm³',
         '⟦{pvrEx} − {pvr}|{pvr}⟧ × 100% = {inc}%'
       ], parts: [
-        { id: '2a', marks: 1, answer: { text: 'Is your answer {pvr} dm³ min⁻¹?', accept: ['{pvrWhole}'] },
-          note: 'If you left out dm³ min⁻¹, add this as a correction.' },
-        { id: '2b', marks: 2, answer: { text: 'Is your answer {tvEx} dm³?' }, points: [
-          { ask: 'You can still get 1 mark. Did you:', text: 'Show {pvrEx} divided by {brEx} in your working?',
-            reject: ['{wrongMul}, from multiplying instead of dividing'] }
+        { id: '2a', marks: 1, points: [{ short: '{pvr} dm³ min⁻¹', small: 'If you left out dm³ min⁻¹, add this as a correction.' }] },
+        { id: '2b', marks: 2, points: [
+          { short: '{pvrEx} divided by {brEx}', small: 'Also tick this for a correct answer with no working.' },
+          { short: '{tvEx} (dm³)', small: 'Reject: {wrongMul}, from multiplying.' }
         ] },
-        { id: '2c', marks: 2, answer: { text: 'Is your answer {inc}%?' }, points: [
-          { ask: 'You can still get 1 mark. Did you:', text: 'Show {pvrEx} − {pvr} = {diff} in your working?',
-            reject: ['{wrongInc}%, from dividing {pvrEx} by {pvr} without subtracting first', '{wrongInc2}%, from dividing by {pvrEx}'] },
-          { ecf: true, worth: 2, ask: 'You can still get both marks. Did you:', text: 'Use a different answer to Q2a in a correct method? Subtract your resting rate from {pvrEx}, divide by your resting rate, then multiply by 100.' }
+        { id: '2c', marks: 2, points: [
+          { short: '{pvrEx} − {pvr} = {diff}', small: 'Or {pvrEx} minus your own Q2a answer. Also tick this for a correct answer with no working.' },
+          { short: '{inc} (%)', small: 'Or the correct percentage from your own Q2a answer. Reject: {wrongInc}, from not subtracting first.' }
         ] }
       ] },
       { n: 3, model: [
         '⟦{hF} − {pF}|{hF}⟧ × 100% = {dec}%',
         'P: ⟦{pF}|{pV}⟧ × 100% = {pP}%',
         'Q: ⟦{qF}|{qV}⟧ × 100% = {qP}%',
-        '**Person Q has fibrosis.** Q’s **FVC is much lower** than the healthy person’s, so Q’s lungs hold less air. Q breathes out a **similar percentage in the first second** to the healthy person, so Q’s bronchioles are not narrowed.'
+        '**Person Q has fibrosis.** The **FVC of person Q is much lower** than the FVC of the healthy person, so the lungs of person Q hold less air.',
+        'Person Q breathes out a **similar percentage in the first second** to the healthy person, so the bronchioles of person Q are not narrowed.'
       ], parts: [
-        { id: '3a', marks: 2, answer: { text: 'Is your answer {dec}%?' }, points: [
-          { ask: 'You can still get 1 mark. Did you:', text: 'Show {hF} − {pF} = {decDiff} in your working?',
-            accept: ['{decRound} or {dec4}, which are not to 3 significant figures'],
-            reject: ['{wrongDec}%, which is the FEV₁ of person P as a percentage of the healthy value'] }
+        { id: '3a', marks: 2, points: [
+          { short: '{hF} − {pF} = {decDiff}', small: 'Also tick this for a correct answer with no working.' },
+          { short: '{dec} (%)', small: 'Reject: {decRound} or {dec4}, which are not to 3 significant figures, and {wrongDec}.' }
         ] },
-        { id: '3b', marks: 1, answer: { text: 'Are your answers {pP}% for person P and {qP}% for person Q?', help: 'You need both for the mark.' } },
+        { id: '3b', marks: 1, points: ['P: {pP} AND Q: {qP} (%)'] },
         { id: '3c', marks: 3, points: [
-          { text: 'Person Q has fibrosis.', accept: ['“person P has asthma”'] },
-          { text: 'The FVC of person Q is much lower than the FVC of the healthy person, so the lungs of person Q hold less air. You do not need the values for this mark.' },
-          { text: 'Person Q breathes out a similar percentage in the first second to the healthy person, so the bronchioles of person Q are not narrowed.',
-            accept: ['“person P breathes out a much lower percentage in the first second, so the bronchioles of person P are narrowed”', 'your own answers to Q3b, used correctly'] }
+          'Person Q has fibrosis or person P has asthma',
+          'FVC of person Q is (much) lower than healthy, so the lungs hold less air',
+          { short: 'Person Q breathes out a similar percentage in the first second to healthy, so the bronchioles are not narrowed', small: 'Or: person P breathes out a much lower percentage, so the bronchioles of person P are narrowed.' }
         ] }
       ] },
       { n: 4, model: [
@@ -103,15 +97,11 @@
         'The lungs are less elastic, so **less air is breathed in and out** in each breath.',
         'So **oxygen diffuses into the blood more slowly**, and **less oxygen reaches the muscles** for aerobic respiration.'
       ], parts: [
-        { id: '4', marks: 3, points: [
-          { text: 'Thicker alveolar walls give a longer diffusion distance.',
-            accept: ['“longer diffusion pathway”'], reject: ['“thicker cell walls”'] },
-          { text: 'The lungs are less elastic, so less air is breathed in and out in each breath.',
-            accept: ['“lower tidal volume”', '“the concentration gradient is not maintained as well”'] },
-          { text: 'So oxygen diffuses into the blood more slowly.',
-            accept: ['“lower rate of gas exchange”'], reject: ['“less oxygen is breathed in” on its own'] },
-          { text: 'So less oxygen reaches the muscles for aerobic respiration.',
-            reject: ['“less energy is made”, because you should say less ATP is produced or less energy is released'] }
+        { id: '4', marks: 3, any: 'any three', points: [
+          { short: 'Thicker alveolar walls, so a longer diffusion distance (or pathway)', small: 'Reject: “thicker cell walls”.' },
+          'Less elastic, so less air breathed in and out in each breath or a lower tidal volume',
+          { short: 'Oxygen diffuses into the blood more slowly or a lower rate of gas exchange', small: 'Reject: “less oxygen is breathed in” on its own.' },
+          { short: 'Less oxygen to the muscles for aerobic respiration', small: 'Reject: “less energy is made”.' }
         ] }
       ] },
       { n: 5, model: [
@@ -119,15 +109,12 @@
         'Does not support: this is a **correlation**, which **does not show that smoking is the cause**.',
         'Does not support: **FEV₁ was measured, not emphysema**. Other lung diseases, such as asthma, also lower FEV₁.'
       ], parts: [
-        { id: '5', marks: 3, needs: { point: 0, otherwiseMax: 2, text: 'To get all 3 marks, you need both sides of the argument.' }, points: [
-          { text: 'Supports: mean FEV₁ is lower in smokers, and lowest in those who smoked the most.',
-            accept: ['“the more cigarettes smoked, the lower the mean FEV₁”'] },
-          { text: 'Does not support: this is a correlation, and a correlation does not show that smoking is the cause.' },
-          { text: 'Does not support: other factors could differ between the groups, such as air pollution or the work people do.',
-            ignore: ['“age”, because all the adults were aged 50 to 60'] },
-          { text: 'Does not support: FEV₁ was measured, not emphysema. Other lung diseases, such as asthma, also lower FEV₁.' },
-          { text: 'Does not support: the standard deviations overlap, so some smokers had a higher FEV₁ than some people who never smoked.',
-            ignore: ['“small sample size”, because 3000 adults is a large sample'] }
+        { id: '5', marks: 3, any: 'any three, from both sides', needs: { point: 0, otherwiseMax: 2 }, points: [
+          'Supports: mean FEV₁ is lower in smokers or lowest in those who smoked the most',
+          'Does not support: a correlation does not show that smoking is the cause',
+          { short: 'Does not support: other factors could differ between the groups (e.g. air pollution or work)', small: 'Ignore “age”: all the adults were aged 50 to 60.' },
+          'Does not support: FEV₁ was measured, not emphysema, or other lung diseases also lower FEV₁',
+          { short: 'Does not support: standard deviations overlap, so some smokers had a higher FEV₁ than some who never smoked', small: 'Ignore “small sample size”: 3000 adults is a large sample.' }
         ] }
       ] }
     ]
