@@ -1559,13 +1559,13 @@
       "id": "SCI-1111",
       "term": "biuret reagent",
       "sense": "biochemical tests",
-      "definition": "A blue reagent that turns purple when protein is present.",
+      "definition": "The reagent that changes from blue to purple when protein is present.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/f2bbaa7a4762255f12bfed911dd37e7be957b89a.pdf",
       "aliases": [],
       "links": []
     },
@@ -2350,13 +2350,13 @@
       "id": "SCI-1017",
       "term": "channel protein",
       "sense": "membrane transport",
-      "definition": "A membrane protein that forms a passage for particular ions or molecules.",
+      "definition": "A membrane protein that forms a passage or pore for particular ions or molecules.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
       "aliases": [],
       "links": []
     },
@@ -8893,13 +8893,13 @@
       "id": "SCI-1119",
       "term": "metabolite",
       "sense": "water",
-      "definition": "A substance involved in a metabolic reaction; water is a metabolite in condensation and hydrolysis reactions.",
+      "definition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
       "aliases": [],
       "links": []
     },
@@ -10600,13 +10600,13 @@
       "id": "SCI-1005",
       "term": "peptide bond",
       "sense": "General",
-      "definition": "The covalent bond linking two amino acid residues in a protein.",
+      "definition": "A bond that forms between two amino acids in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Peptide bonds are covalent.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
       "aliases": [],
       "links": []
     },
@@ -10951,13 +10951,13 @@
       "id": "SCI-1112",
       "term": "phosphodiester bond",
       "sense": "nucleic acids",
-      "definition": "The covalent bond that joins nucleotides in a polynucleotide, linking the phosphate group of one nucleotide to the sugar of the next.",
+      "definition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/715e63d87124b700414b56eac30cd85e343fe3f5.pdf",
       "aliases": [],
       "links": []
     },
@@ -11021,13 +11021,13 @@
       "id": "SCI-1064",
       "term": "photolysis",
       "sense": "General",
-      "definition": "Breaking a molecule using light energy; in photosynthesis, water is split.",
+      "definition": "In photosynthesis, the splitting of water using light energy.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "The products are protons, electrons and oxygen. More generally, photolysis means splitting a molecule using light energy.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
       "aliases": [],
       "links": []
     },
@@ -11080,13 +11080,13 @@
       "id": "SCI-1041",
       "term": "phylogeny",
       "sense": "General",
-      "definition": "The evolutionary relationships among organisms or groups of organisms.",
+      "definition": "The evolutionary history and relationships of a group of organisms.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
       "aliases": [],
       "links": []
     },
@@ -11725,13 +11725,13 @@
       "id": "SCI-1008",
       "term": "primary structure",
       "sense": "protein structure",
-      "definition": "The sequence of amino acids in a polypeptide.",
+      "definition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
       "aliases": [],
       "links": []
     },
@@ -16783,6 +16783,20 @@
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1154",
+      "term": "glucagon",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "The hormone from the pancreas that raises blood glucose concentration.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Glucagon is released by pancreatic alpha cells and acts on target cells such as liver cells.",
+      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
       "aliases": [],
       "links": []
     }
