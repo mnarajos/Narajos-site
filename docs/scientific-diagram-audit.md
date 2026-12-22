@@ -2977,6 +2977,15 @@ Inspected each listed worked state and its explanatory text at 320 px, and the n
 
 Inspected all listed worked states and explanations at 320 px, and the vaccine-delivery placement at 1280 px on the PR #198 branch. Full phone page views confirmed that the figures themselves are not cropped by the narrower lesson column. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
 
+### F171 immune recognition and vaccine recap, PR #441
+
+| Source and lesson | Outcome |
+| --- | --- |
+| `public/human-biology/f171-antigen-presentation.svg`, F171 a3, The immune response | **Updated and verified, P2.** The upper example shows a helper T cell recognising a peptide presented on MHC. The lower example shows a B-cell receptor binding a feature of intact antigen. Keeping both in view supports comparison. Enlarged the two explanatory sentences and the model caveat. Keep static. |
+| `public/human-biology/f171-conjugate-vaccine.svg`, F171 3.2.2/3, Vaccine types | **Updated and verified** for smaller labels. The connected shapes show the polysaccharide and carrier. The B cell binds the polysaccharide and presents a carrier peptide to the helper T cell. The caption and alternative distinguish the two. Enlarged the explanatory labels from 14 to 16 units. The existing 15-unit “T-cell help” label remains between the arrows. Keep static for this recap. |
+
+Compared both current lessons on main `c8c2b248` before and after, at 320/390/768/1280 px in light and dark. Checked the surrounding question, figure, caption, accessible alternative and page width. At 320 px each figure displayed at 248 px wide; 16-unit text measured about 14.2 CSS px. Checked that SVG text, paths, endpoints and reading order are identical to main apart from font sizes. No clinical, assessment or simulation behaviour changed. Native zoom and manual screen-reader checks remain open. Historical review evidence is preserved at `3ef3b121` and in the cumulative inventory in #485.
+
 ## Human Biology digestive, renal and movement worked-model reuse
 
 | Source and instructional context | Outcome |
