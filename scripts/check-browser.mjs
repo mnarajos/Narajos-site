@@ -1253,7 +1253,7 @@ try{
  await navPage.getByRole("link",{name:"Practise monitoring",exact:true}).click();
  await navPage.getByRole("button",{name:"Reveal answer"}).click();
  await navPage.getByText("Expected answer",{exact:true}).waitFor();
- await navPage.getByRole("link",{name:"← F171 flashcards",exact:true}).click();
+ await navPage.getByRole("link",{name:"✕ Leave flashcards",exact:true}).click();
  await navPage.getByRole("heading",{name:"F171 flashcards",exact:true}).waitFor();
  await navPage.goto(base+"/");
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");

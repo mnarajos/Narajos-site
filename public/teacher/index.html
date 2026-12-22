@@ -2771,6 +2771,91 @@ function reasonFor(q,slot){
   return (slot==="recent"?"Recent: ":"Older: ")+where;
 }
 function slotOf(l){ return partition().recent.includes(l)||l===S.lesson?"recent":"older"; } // label by the lesson itself
+// ===================== Corrections from the independent review of the question bank (20 Nov 2026) =====================
+// These run after every bank has loaded and replace the fields named here. To change one of these questions,
+// edit it in this block, not only in the bank above, or this block will overwrite the change.
+// Corrections for lessons not yet on the site (Year 7 Forces, Year 8 Separating techniques, Year 9 P1 Energy,
+// Year 11 Waves) are added with those lessons.
+// Applied after every bank has loaded and before multiple-choice options are rotated,
+// so options here are written with the correct answer first (a:0) and "common error" letters refer to that order.
+(function(){
+const Q=id=>{const q=QS.find(x=>x.id===id); if(!q) throw new Error("review fix: no question "+id); return q;};
+const FX=(id,p)=>Object.assign(Q(id),p);
+const ACC=(id,t)=>{const q=Q(id); q.acc=q.acc?q.acc+"; "+t:t;};
+const EX=(id,p)=>{const e=EXT.find(x=>x.id===id); if(!e) throw new Error("review fix: no extension "+id); Object.assign(e,p);};
+
+// ---- ERRORS
+EX("x_an2",{a:"Run them side by side again in a different solvent, ideally with a pure reference sample. If they are the same substance they will still travel the same distance as each other; different substances are likely to separate. (Rf depends on the solvent, so only compare Rf values measured in the same solvent.)"});
+FX("ce7_3",{q:"Name two structures found in plant cells but not in animal cells."});
+
+// ---- ISSUES: wording and answers
+FX("c3b",{q:"Concentration = mass of solute ÷ volume of solution. With mass in g and volume in dm³, what is the unit?"});
+FX("o3m",{q:"In catalytic cracking, what is the hot hydrocarbon vapour passed over?",a:"A hot catalyst"});
+FX("u2i",{q:"A shopping bag is reused 20 times instead of once. Why is its impact per trip lower?",a:"Fewer bags need making and disposing of"});
+ACC("pa2_8","air is much lighter (less dense) than water");
+ACC("el8_6","if one breaks, the others still work");
+FX("ae2_9",{a:"On the left or in the centre (a metal)"});
+ACC("ca10_1","evaporation"); ACC("ca10_6","evaporation");
+FX("ae2_7",{f:"short",q:"Element X is dull and brittle and does not conduct electricity. Is it a metal or a non-metal?",a:"A non-metal",o:undefined,w:"Metal – pupils think any grey solid is a metal."});
+FX("ca4_8",{q:"Element Q is a shiny solid that forms positive ions. What is Q?",o:["A metal","A non-metal","A noble gas","A halogen"],a:0,w:"B – pupils think non-metals can lose electrons too."});
+FX("ca4_5",{why:"Metals lose electrons to form positive ions; non-metals gain electrons to form negative ions. (Hydrogen is the exception: it forms H⁺.)"});
+// half-life as a ratio (fraction left after n half-lives) is Higher tier in Trilogy
+["r5b","r5g","r5i","r5q"].forEach(id=>FX(id,{t:"HT"}));
+FX("fc4_4",{f:"tf",q:"True or false: a car’s free body diagram includes its push on the road. Correct it if false.",a:"False – only forces acting on the car"});
+FX("fc12_6",{q:"Who is right? Ivy: “In a crash, a forward force throws you towards the windscreen.” Jo: “You keep moving forwards as the car stops.”"});
+// Falling objects: keep to Trilogy (free fall, resultant force, Newton's first law) – terminal velocity is separate physics only
+FX("fc11_1",{idea:"onlyweight",q:"With no air resistance, what is the only force on a falling object?",a:"Its weight (gravity)"});
+FX("fc11_7",{idea:"dropF",q:"A 0.5 kg ball is dropped. What is the resultant force just after release? (g = 9.8 N/kg)",a:"4.9 N downwards",why:"At the moment of release it is not moving, so there is no air resistance: the resultant force is its weight, 0.5 × 9.8 = 4.9 N."});
+EX("x_fc11",{q:"An astronaut dropped a hammer and a feather on the Moon and they landed together. Why doesn’t this happen on Earth?",a:"The Moon has no air, so only gravity acts and both accelerate at the same rate. On Earth, air resistance on the feather is large compared with its weight, so its resultant force – and acceleration – is much smaller."});
+RETEACH.falling11={key:"With no air resistance, a falling object’s only force is its weight, so it accelerates at about 9.8 m/s². With air resistance, resultant force = weight − air resistance. If they are equal, the resultant force is zero and it falls at a steady speed (Newton’s first law).",vis:{t:"steps",steps:["Just released: not moving, no air resistance","Resultant force = weight → accelerates","Moving: resultant = weight − air resistance","Equal forces → resultant zero → steady speed"]},say:"Balanced forces on a falling object: steady speed, not stopped.",slip:"Pupils think balanced forces mean the object stops."};
+
+// ---- Find the error: other single changes that also make the statement true
+[["r3m","Beta → Alpha"],["r4j","mass number → atomic number"],["c2f","negative → positive"],["c4f","Oxidation → Reduction"],["c5e","exothermic → endothermic"],
+ ["o3i","rewriting it as “separates the mixture by boiling point”"],["at1h","Carbon dioxide → Oxygen"],["ce7_7","Mitochondria → Chloroplasts"],["ae5_6","copper → cobalt"],
+ ["el8_5","Like → Unlike"],["ca9_5","Helium → Neon or Argon"],["r6h","rewriting it as “radioactive atoms on or in an object”"],["ad2_5","Blood group → height"],
+ ["en7_4","Solar → coal"],["ea8_4","Burning fossil fuels → Photosynthesis"],["k2liv_0","water → carbon dioxide"],
+ ["el1_7","ammeter → voltmeter"],["el6_6","2 minutes → 2 seconds"],["el7_6","reduces → increases"],["fc2_7","weight → mass"],["fc5_5","50 cm → 50 m"],
+ ["fc6_6","inelastic → elastic"],["fc16_6","phone → icy road"]].forEach(([id,t])=>ACC(id,t));
+
+// ---- MINOR
+FX("o2g",{o:["Turns colourless","Turns clear","Turns cloudy","Stays orange"],a:0,w:"B – ‘clear’ does not score: clear can still be coloured."});
+FX("ae1_6",{o:["Co","CO","C","Cb"],a:0,w:"B – CO is carbon and oxygen together."});
+FX("u2f",{o:["Disposal","Packaging design","Transport","Recycling"],a:0,w:"D – recycling is one way of disposal, not a separate stage."});
+FX("u3g",{o:["It needs a lot of energy","It only works on rainwater","It removes too little salt","It makes the water taste of salt"],a:0,w:"C – pupils think it doesn’t work well."});
+FX("an1f",{o:["It is impure","It is pure","It has decomposed","The thermometer is faulty"],a:0,w:"B – pupils think any melting point means pure."});
+FX("ad2_7",{w:"C – pupils think ear-lobe shape can be changed by the environment."});
+FX("b2e",{w:"True – pupils think enzymes are alive and can be killed."});
+FX("ca1_5",{w:"True – pupils think most of the atom is solid."});
+FX("ca6_4",{w:"True – pupils change a small number (e.g. H₂O → H₂O₂) to make atoms balance."});
+FX("c4e",{a:"False – it must be molten so the ions can move"});
+FX("c3a",{a:"Mass of products = mass of reactants",acc:"no atoms are lost or made"});
+FX("ca8_11",{why:"Fluorine’s outer shell is nearer the nucleus, so an incoming electron is attracted more strongly: it gains an electron more easily."});
+EX("x_mp2",{a:"Air pressure outside falls as the plane climbs; the higher-pressure air inside the middle ear pushes the eardrum outwards until air escapes through the tube to the throat and the pressures equalise."});
+FX("mp6_6",{q:"On a distance–time graph, how would a bus waiting at a stop look?"});
+FX("u2h",{q:"Who is right? Viv: “Reusing a glass bottle usually uses less energy than recycling it.” Wes: “Recycling is always best.”"});
+FX("k2liv_3",{q:"Name two things plants need to grow well."});
+FX("ad3_3",{q:"Name two things animals compete for."});
+FX("r5a",{a:"The becquerel (Bq)"}); FX("p1b",{a:"The joule (J)"}); FX("mp4_2",{a:"Newton metres (N m)"}); FX("el8_0",{a:"Amperes (A)"}); FX("el8_3",{a:"Ohms (Ω)"});
+FX("ca7_5",{a:"1+"}); FX("ca8_4",{a:"1−"});
+FX("fc2_1",{acc:undefined});
+FX("el5_6",{a:"True – it is at (close to) earth potential"});
+FX("el6_5",{why:"1 kW for 2 hours: 1000 × 7200 = 7.2 MJ. 2 kW for 30 minutes: 2000 × 1800 = 3.6 MJ."});
+FX("el7_9",{a:"Power lost ∝ current²",why:"P = I²R, so halving the current quarters the power wasted heating the cables."});
+ACC("fc1_9","contact: normal contact force; non-contact: gravity (weight)");
+EX("x_fc13",{a:"Same force, larger mass: a = F ÷ m, so the acceleration is smaller."});
+EX("x_fc18",{q:"Why do car crumple zones reduce injuries?"});
+EX("x_el3",{a:"Simplest: a thermistor in series with the fan – as it warms, its resistance falls, so the current rises and the fan speeds up. (A better design uses the thermistor in a potential divider to switch a relay.)"});
+
+// ---- Near-duplicates in the same lesson: give them one shared idea, so a set never has two of them
+[["ca4_1","ca4_5","ca4_6","ca4_8"],["ca7_3","ca7_6","ca7_8","ca7_10"],["ca5_1","ca5_8"],
+ ["r4c","r4g","r4h","r4i","r4k","r4n"],["r1j","r1n"],["r1f","r1h"],["r2o","r2p"],["r5b","r5g","r5n"],["r5m","r5q"],
+ ["pm4c","pm4e","pm4g"],["pm3g","pm3h"],["o2a","o2b","o2e","o2f"],["o2g","o2h","o2i"],["o3k","o3l"],["an3c","an3g","an3h","an3j"],["an1b","an1f","an1i"],
+ ["at1g","at1h","at1i","at1l"],["at3b","at3c","at3h","at3k"],["u2b","u2f"],
+ ["pa2_1","pa2_7","pa2_8"],["ae6_4","ae6_6"],["mp3_4","mp3_6","mp3_7"],["mp4_5","mp4_7","mp4_9"],
+ ["fc3_3","fc3_7"],["fc12_3","fc12_5"],["fc10_2","fc10_4","fc10_6"],["fc14_5","fc14_6"],["fc16_4","fc16_6"],["fc15_2","fc15_5"],
+ ["el7_3","el7_4","el7_6","el7_7","el7_9"]
+].forEach((g,i)=>{const idea="dup"+i; g.forEach(id=>{Q(id).idea=idea;});});
+})();
 // Multiple-choice options are written with the correct answer first; rotate them per question
 // (fixed by its id) so the correct letter varies, and update the "common error" letter to match.
 (function spreadMCQ(){
