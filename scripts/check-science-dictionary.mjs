@@ -6,7 +6,9 @@ import { servePublic } from './browser-test-site.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
 assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
-assert.equal(data.entries.length, 1121);
+// A floor, not an exact count: wording pull requests add entries, and saved flashcards point at entry IDs, so entries
+// may be added but never lost. (The exact regenerated output is verified by check-science-dictionary-source.py.)
+assert(data.entries.length >= 1121, `The dictionary must not lose entries: ${data.entries.length}`);
 for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
 const browser = await chromium.launch();
 const { server, base } = await servePublic();
