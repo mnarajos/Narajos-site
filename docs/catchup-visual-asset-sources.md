@@ -234,6 +234,10 @@ Not used: photographs of circuits and meters without a Learn lesson that shows t
 
 Cleaned copies of Mr Meade's photographs that are not yet used on any page are kept in `public/assets/contributed-photos/bank/`, listed in [meade-photo-bank.md](meade-photo-bank.md) with the rules for using them. Dr Narajos asked on 19 December 2026 that they be committed so any chat can pick from them. Each use still carries the credit "Mr R Meade, with permission" and a licence `meade` registry entry.
 
+## Photographs by Miss Gray (22 December 2026)
+
+Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
+
 ## Dr Narajos' own photograph bank
 
 Cleaned copies of Dr Narajos' own photographs that are not yet used on any page are kept in `public/assets/own-photos/bank/`, listed in [own-photo-bank.md](own-photo-bank.md) with the rules for using them. Each use still carries the credit "Author's own photograph" (linked to `/terms/`) and a licence `author` registry entry.
@@ -277,7 +281,3 @@ Five photographs from Wikimedia Commons, in `public/assets/micrographs/`. Licenc
 | `hb-elisa-plate-blue-wells.webp` | [ELISA TMB.jpg](https://commons.wikimedia.org/wiki/File:ELISA_TMB.jpg) | Ajpolino | CC0 1.0 | Resized, WebP | F173 immunoassays |
 
 New original figures in `public/assets/diagram-bank/`: `nervous-system-divisions.svg`, `gc-ms-separate-then-identify.svg`, `body-cell-and-blood-water-potential.svg`. Diagrams were chosen only where the content is a structure, a sequence or a comparison; four F171 lessons were left without a picture because a photograph would only decorate them. Not retrieved (Commons rate limit): a streak plate and a set of cloudy and clear broth tubes.
-
-## Photographs by Miss Gray (22 December 2026)
-
-Supplied by Dr Narajos with Miss Gray's permission, on the same terms as Mr Meade's photographs (reported in chat; no written permission is on file). Credit: "Miss Gray, with permission". The bank, the edits and the two placed copies are listed in [gray-photo-bank.md](gray-photo-bank.md).
