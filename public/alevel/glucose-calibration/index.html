@@ -353,6 +353,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     <div id="p-methods" class="panel" hidden>
       <div class="fig app">
         <h3 class="figh">Two Benedict's methods</h3>
+        <p class="note"><b>Be careful: brick-red or white?</b> Qualitative (ordinary) Benedict's gives a brick-red precipitate: this is the result to expect in most questions. Quantitative Benedict's gives a white precipitate. Check which reagent the question uses.</p>
         <div class="mcomp">
           <section class="mcol"><h4>Qualitative</h4>
             <div class="mvis"><svg viewBox="0 0 120 70" role="img" aria-label="A tube of cloudy brick-red suspension, and a calibration sketch rising steeply then levelling off."><path d="M14 8 V54 a8 8 0 0 0 16 0 V8" class="mv-g"/><path d="M15 20 H29 V54 a7 7 0 0 1 -14 0 Z" fill="#b6482e" opacity=".85"/><circle cx="19" cy="34" r="1.3" class="mv-d"/><circle cx="24" cy="42" r="1.3" class="mv-d"/><circle cx="21" cy="50" r="1.3" class="mv-d"/><circle cx="26" cy="28" r="1.3" class="mv-d"/><path d="M48 8 V62 H114" class="mv-a"/><path d="M48 62 C58 30 76 20 110 14" class="mv-c"/><text x="81" y="44" class="mv-t">rises</text></svg></div>
@@ -1275,7 +1276,7 @@ const SECTIONS=[
   why:[K("Less blue Cu²⁺ is left in the liquid that is measured"),O("More white precipitate forms, and it blocks the light","The white precipitate is kept out of the cuvette, so it is not measured."),O("Glucose absorbs red light more strongly than water","Glucose solution is colourless.")],
   res:r=>`absorbance fell from ${f2(sA(r,0))} at 0 to ${f2(sA(r,10))} at 10 mmol dm⁻³.`,
   because:"Quantitative Benedict's makes a white precipitate, which is kept out of the cuvette, so the reading measures the blue Cu²⁺ left. More glucose leaves less blue. The AQA handbook warns that students may wrongly discard these results if they expect absorbance to rise.",
-  extra:'<p class="note"><span class="badge">Beyond the spec</span> Quantitative Benedict\'s contains thiocyanate, which forms white copper(I) thiocyanate.</p>'},
+  extra:'<p class="note"><b>Be careful:</b> qualitative (ordinary) Benedict\'s gives a brick-red precipitate, not a white one. Check which reagent the question uses.</p><p class="note"><span class="badge">Beyond the spec</span> Quantitative Benedict\'s contains thiocyanate, which forms white copper(I) thiocyanate.</p>'},
  {id:"q3",type:"mcq",panel:"methods",title:"Preparing the cuvettes",skill:"Describe how cuvettes are prepared for each method",help:"Ask what each method measures: a suspension, or the liquid around the precipitate?",
   v:[{q:"How should the cuvettes be prepared for each method?",opts:[K("Qualitative: shake, read at once. Quantitative: settle, take clear liquid."),O("Qualitative: settle, take clear liquid. Quantitative: shake, read at once.","Swapped: the qualitative method measures the suspended precipitate."),O("Both methods: shake each tube well, then read the cuvette at once.","For quantitative Benedict's, precipitate in the cuvette adds to the reading."),O("Both methods: let it settle, then take only the clear liquid.","For qualitative Benedict's, the precipitate is what is being measured.")],
     why:"Qualitative Benedict's is read as an evenly mixed suspension. Quantitative Benedict's measures the blue left in solution, so the precipitate must be kept out."}]},
