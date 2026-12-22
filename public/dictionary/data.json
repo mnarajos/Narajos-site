@@ -4374,7 +4374,7 @@
       "id": "SCI-0268",
       "term": "distribution",
       "sense": "General",
-      "definition": "Where organisms are found across an area.",
+      "definition": "Where organisms are found across a habitat.",
       "subject": "Biology",
       "courses": [
         "gcse"
@@ -12504,7 +12504,7 @@
       "id": "SCI-0758",
       "term": "red blood cell",
       "sense": "General",
-      "definition": "A blood cell that transports oxygen using haemoglobin.",
+      "definition": "The most common cell found in blood, which uses haemoglobin to transport oxygen around the body.",
       "subject": "Biology",
       "courses": [
         "ks3",
