@@ -3751,12 +3751,12 @@
       "id": "SCI-0233",
       "term": "decay",
       "sense": "General",
-      "definition": "Breakdown of dead material or waste by decomposers and other processes.",
+      "definition": "The breakdown of dead organisms (such as plants and animals) by microorganisms (usually bacteria and fungi).",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Decomposers also break down waste, such as faeces.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -3812,12 +3812,12 @@
       "id": "SCI-0237",
       "term": "deforestation",
       "sense": "General",
-      "definition": "Large-scale removal of trees from an area.",
+      "definition": "Cutting down large areas of forest or woodland.",
       "subject": "Biology",
       "courses": [
         "gcse"
       ],
-      "note": "",
+      "note": "Forests can also be cleared by burning or other means.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
@@ -14772,13 +14772,13 @@
       "id": "SCI-0891",
       "term": "surface area to volume ratio",
       "sense": "General",
-      "definition": "A comparison of exposed surface area with internal volume; a larger ratio usually makes exchange easier.",
+      "definition": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.",
       "subject": "Biology",
       "courses": [
         "ks3",
         "gcse"
       ],
-      "note": "",
+      "note": "A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
       "aliases": [],
       "links": []
