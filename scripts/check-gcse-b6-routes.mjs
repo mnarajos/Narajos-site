@@ -4,9 +4,9 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 // Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
-// (the two build-it squares are Q13 and Q14, so it is Q15).
+// (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,15], disorders:[1,2], traps:[2,3,12]}},
+  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], disorders:[1,2], traps:[2,3,12]}},
   'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], breeding:[5,7,9], traps:[5,6,11], resist:[12,13]}},
   'prevention-and-medicines': {year:10, sets:{resist:[5,10]}}
 };
