@@ -4,7 +4,7 @@ Draft triage for the 44 changed records in owner review batches 1–10. Same-wor
 
 AQA source used for initial triage: [GCSE Combined Science: Trilogy biology subject content](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content), sections 4.6.2.4 and 4.2.2.4. The specification is not a mark scheme; a definition question and its mark scheme take precedence.
 
-For this review, 32 public 8464 Biology question papers with paired mark schemes in the [existing paper inventory](aqa-dictionary-paper-inventory.csv), including four specimen papers, were text-screened for the proposed terms near definition commands. This found the genome and mutation questions cited below. The screen can miss a definition embedded in another question, different wording, disrupted extraction or images; it does not establish that no other mark scheme exists. Specimen answers are identified separately from live examination questions.
+For this review, 32 public 8464 Biology question papers with paired mark schemes in the [existing paper inventory](aqa-dictionary-paper-inventory.csv), including four specimen papers, were text-screened for the proposed terms near definition commands. This found the genome and mutation questions cited below. The screen can miss a definition embedded in another question, different wording, disrupted extraction or images; it does not establish that no other mark scheme exists. Specimen answers are identified separately from live examination questions. A further text screen of 34 paired 8464 Chemistry papers, including four specimens, found no direct alkali-definition question under the same search rules; the same limitations apply.
 
 | Glossary ID | Same-word GCSE dictionary candidates | Existing candidate courses | Status |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ For this review, 32 public 8464 Biology question papers with paired mark schemes
 | gcse-prokaryotic-cell | SCI-0716 | SCI-0716: ks3, gcse | Specification 4.1.1.1 says bacterial genetic material is not enclosed in a nucleus. Check the proposal's cytoplasm wording and a definition-question mark scheme before changing the shared entry. |
 | gcse-negative-feedback | SCI-0574 | SCI-0574: gcse, alevel-biology, aaq | Awaiting course and evidence review. |
 | gcse-distribution | SCI-0268 | SCI-0268: gcse | Awaiting course and evidence review. |
-| gcse-alkali | SCI-0031 | SCI-0031: ks3, gcse, alevel-chemistry | Awaiting course and evidence review. |
+| gcse-alkali | SCI-0031 | SCI-0031: ks3, gcse, alevel-chemistry | Aligned shared SCI-0031 with the owner wording by spelling out hydroxide; its meaning, ID and course flags are unchanged. [AQA Trilogy Chemistry specification 5.4.2.4](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) says aqueous alkalis contain hydroxide ions. Please independently check the shared KS3 and A-level Chemistry use. |
 | gcse-platelet | SCI-0680 | SCI-0680: ks3, gcse | Awaiting course and evidence review. |
 | gcse-stent | SCI-0870 | SCI-0870: ks3, gcse | Check claim that stents are usually used after a heart attack; AQA 4.2.2.4 says they keep coronary arteries open. |
 | gcse-cell-division | SCI-0136 | SCI-0136: ks3, gcse | Awaiting course and evidence review. |
