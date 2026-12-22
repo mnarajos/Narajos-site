@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 const {server, base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
-  for (const width of [320,1280]) {
+  for (const width of [320,768,1280]) {
     const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
@@ -23,6 +23,23 @@ try {
       await page.evaluate(f => window.__auditShow(f),fig);
       const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
       assert.ok(alt.includes(description));
+      if (fig === 'logTap1000') {
+        const geometry = await page.locator('#qf figure').evaluate(figure => {
+          const targets = [...figure.querySelectorAll('.tgt.spot')].map(target => {
+            const r = target.getBoundingClientRect();
+            return {left:r.left, right:r.right, top:r.top, bottom:r.bottom};
+          });
+          const pointers = [...figure.querySelectorAll('line.f-zero')].map(line => ({
+            x1:line.getAttribute('x1'), x2:line.getAttribute('x2'), y2:line.getAttribute('y2')
+          }));
+          return {targets,pointers};
+        });
+        const [first,second] = geometry.targets;
+        assert.ok(first.bottom <= second.top || second.bottom <= first.top || first.right <= second.left || second.right <= first.left, 'first two targets do not overlap');
+        assert.deepEqual(geometry.pointers.map(p => p.x1), ['118.3','155.4','221.7','274.8']);
+        assert.ok(geometry.pointers.every(p => p.x1 === p.x2), 'pointers remain vertical');
+        assert.equal(geometry.pointers[0].y2, '118');
+      }
       await page.getByRole('button',{name:`Point ${position} from the left`,exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
