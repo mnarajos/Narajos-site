@@ -114,6 +114,7 @@ function create(env){
   get leaveHref(){return deckReturn;},
   /* Long definitions cannot be typed word for word, so those cards use Flip it even in Type it mode. */
   typeable:function(base){return String(base.back).trim().split(/\s+/).length<=5;},
+  learn:function(base){var c=card(base.id);return c&&c.topic?{href:"#topic-"+c.topic}:null;},
   leaveLabel:"✕ Leave flashcards",
   context:function(base){var c=card(base.id),t=c&&topicInfo[c.topic],paper=active&&E.PAPERS.find(function(p){return active.route==="paperflash-"+p.id;});return [paper&&paper.name,t?t.name:"Mixed science"].filter(Boolean).join(" · ");},
   fmatch:FM.match,fnote:FM.note,freject:FM.reject,fhintAuto:FM.hintAuto,

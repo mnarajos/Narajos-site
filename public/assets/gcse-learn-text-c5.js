@@ -148,7 +148,7 @@ export const gcseLearnTextC5 = {
  "c7-props": {
   idea: "The length of a hydrocarbon chain affects its properties, and hydrocarbons release energy when they burn.",
   parts: [
-   ["Chain length", "Short chain hydrocarbons have lower boiling points, flow more easily and ignite more easily. Long chain hydrocarbons have higher boiling points, are more viscous and are harder to ignite."],
+   ["Chain length", "Short chain hydrocarbons have lower boiling points, flow more easily and ignite more easily. Long chain hydrocarbons have higher boiling points, are more viscous and are harder to ignite. Bitumen has very long chains, so it is thick and sticky. It is used to make road surfaces, as in the photo below."],
    ["Complete combustion", "Hydrocarbons burn in plenty of oxygen to release energy. In complete combustion, the carbon and hydrogen in the fuel are oxidised. The products are carbon dioxide and water. For example, methane + oxygen → carbon dioxide + water, or CH₄ + 2O₂ → CO₂ + 2H₂O."],
    ["Why this matters", "Hydrocarbons are widely used as fuels, because burning them releases a lot of energy."]
   ],

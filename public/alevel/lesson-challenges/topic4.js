@@ -266,7 +266,7 @@
     tasks: [
       {id: 'sa2-random', title: 'Random sampling', intro: '<p>A student wants to measure limpet shells on a shore.</p>', prompt: 'Why should the limpets be chosen at random?', kind: 'choice',
         choices: [['bias', 'To avoid bias, such as choosing only large or easy-to-reach limpets'], ['more', 'To get more limpets'], ['mean', 'To make the mean bigger'], ['sd', 'To make the SD zero']], answer: 'bias',
-        hints: ['What might the student do without a random method?'], correct: 'Random sampling avoids bias, such as unconsciously choosing larger limpets.', retry: 'Random sampling is about fairness, not size.', model: 'To avoid bias.'},
+        hints: ['What might the student do without a random method?'], correct: 'Random sampling avoids bias, such as unconsciously choosing larger limpets.', retry: 'Random sampling is about avoiding bias, not size.', model: 'To avoid bias.'},
       {id: 'sa2-mean', title: 'Calculate the mean', intro: '<p>Five limpets measure 30, 34, 31, 33 and 32 mm.</p>', prompt: 'Calculate the mean length.', kind: 'number', answer: 32, tolerance: 0, unitLabel: 'mm',
         hints: ['Add them and divide by 5.'], correct: '⟦160|5⟧ = 32 mm.', retry: 'Total ÷ number of limpets.', model: '32 mm.'},
       {id: 'sa2-sd', title: 'What does SD show?', intro: shells, prompt: 'What does the larger SD on the exposed shore show?', kind: 'choice',
