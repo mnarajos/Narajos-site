@@ -1,0 +1,25 @@
+# TEMPORARY diagnosis on a scratch branch. Never merge.
+name: Temporary animation diagnosis
+on:
+  push:
+    branches: [ci/anim-diag]
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Stress the keyboard play and pause sequence with event logging
+        env:
+          N: "60"
+        run: node scripts/_tmp-anim-stress.mjs
