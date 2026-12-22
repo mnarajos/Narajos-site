@@ -19,6 +19,20 @@ Count source for every film and comparator below is the indexed YouTube watch-pa
 
 **yourgenome comparison.** Two other 2015–16 films from the same 3D DNA series supply the reference group. [DNA replication – 3D](https://www.youtube.com/watch?v=TNKWgcFPHqw) 258,000 / 15,370,919 ≈ 1.68%, [DNA Sequencing – 3D](https://www.youtube.com/watch?v=ONGdehkB8jU) 24,000 / 2,020,557 ≈ 1.19%. Midpoint median ≈ 1.43%.
 
+## Cracking demonstration, added 22 December 2026
+
+GCSE C7 Cracking and alkenes ([AQA Trilogy 8464, 5.7.1.4](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content)) has two optional clips from one film, [Cracking a hydrocarbon · Royal Society of Chemistry](https://www.youtube.com/watch?v=ZYyKUePdC2Y) (ID ZYyKUePdC2Y, 7:45, published 11 February 2011).
+
+| Placement | Window | What it adds |
+| --- | --- | --- |
+| After “How” | 3:13–4:14 | The pumice stone catalyst is kept hot, the paraffin is heated briefly to vaporise it, and gas is collected. |
+| After “Test” | 6:09–6:36 | Bromine water is shaken with the collected gas and goes colourless, which shows an alkene. |
+
+- **Review.** The site owner, a science teacher, looked at the film and approved it for a closed disclosure. The windows were chosen from the YouTube transcript, which the owner supplied as screenshots. The person adding the clips could not play the film, so the exact cuts have not been checked by eye.
+- **Left out.** The set-up, the advice on avoiding suckback, passing a tube round to smell, lighting the gas and the potassium permanganate test are not needed for this lesson.
+- **Reception.** Views and likes were not available when the page was read, so none are recorded.
+- **Limits.** The film shows a teacher demonstration, and each box tells learners not to try it. The lesson text and questions do not depend on the clips.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.

@@ -9,7 +9,9 @@ const cases = [
   ["translation", "/alevel/#catchup-a4-translation", "gG7uCskUOrA", 108, 140],
   ["food-energy", "/ks3/lesson/?topic=health-and-lifestyle&guided=1", "VEQaH4LruUo", 51, 65],
   ["bile-route", "/gcse/?tier=foundation#subtopic-b2-digestion?route=learn", "wbh3SjzydnQ", 152, 160],
-  ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133]
+  ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133],
+  ["cracking-paraffin", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 193, 254],
+  ["cracking-bromine-test", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 369, 396]
 ];
 try {
   for (const width of [1280, 375, 320]) {

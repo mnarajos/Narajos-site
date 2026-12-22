@@ -19,6 +19,20 @@
       link: "TED-Ed on YouTube · 2:06–2:13",
       video: { id: "wbh3SjzydnQ", start: 126, end: 133, placement: "enrichment" }
     },
+    "cracking-paraffin": {
+      title: "Cracking paraffin with a hot catalyst",
+      prompt: "Liquid paraffin contains long-chain alkanes. Its vapour passes over hot pieces of pumice stone, which are the catalyst. Which part of the tube is heated the most? What is collected in the test tube?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Royal Society of Chemistry on YouTube · 3:13–4:14",
+      video: { id: "ZYyKUePdC2Y", start: 193, end: 254, placement: "enrichment" }
+    },
+    "cracking-bromine-test": {
+      title: "Testing the gas made by cracking",
+      prompt: "Bromine water is shaken with gas collected from cracking paraffin. What happens to the colour of the bromine water? What does this show about the gas?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Royal Society of Chemistry on YouTube · 6:09–6:36",
+      video: { id: "ZYyKUePdC2Y", start: 369, end: 396, placement: "enrichment" }
+    },
     translation: {
       title: "Follow a tRNA through the ribosome",
       prompt: "Follow one tRNA as it enters and leaves. What pairs with the mRNA codon, and what becomes part of the growing polypeptide?",

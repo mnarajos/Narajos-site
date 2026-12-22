@@ -8,6 +8,7 @@ import { schoolTakeHomeBox } from "./school-take-home.js";
 import { gcseLearnText } from "./gcse-learn-text.js";
 import { gcseLearnPhotos } from "./gcse-learn-photos.js";
 import { gcseLearnFigures } from "./gcse-learn-figures.js";
+import { gcseLearnVideos } from "./gcse-learn-videos.js";
 import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
@@ -241,8 +242,10 @@ function mountGenericLearn() {
     const topicCode = document.createElement("p"); topicCode.className = "school-code"; topicCode.textContent = id.split("-")[0].toUpperCase(); heading.before(topicCode);
     // A lesson can have one photograph or figure, or a list of photographs (each with its own "after" part).
     const pictureEntry = Object.hasOwn(gcseLearnPhotos, id) ? gcseLearnPhotos[id] : Object.hasOwn(gcseLearnFigures, id) ? gcseLearnFigures[id] : null;
-    const pictureList = pictureEntry ? [].concat(pictureEntry) : [];
+    const videoList = Object.hasOwn(gcseLearnVideos, id) ? gcseLearnVideos[id] : [];
+    const pictureList = [...(pictureEntry ? [].concat(pictureEntry) : []), ...videoList];
     const buildFor = entry => entry.build ? entry.build
+      : entry.media ? () => { const node = document.createElement("lesson-media"); node.setAttribute("resource", entry.media); return node; }
       : entry.animation ? () => { const node = document.createElement("lesson-animation"); node.setAttribute("resource", entry.animation); return node; }
       : () => photo(entry.id, entry.title, entry.note);
     const pictures = pictureList.map(entry => ({after: entry.after, build: buildFor(entry)}));
@@ -255,7 +258,7 @@ function mountGenericLearn() {
       // No "Learn" label here: the selected Learn tab above already says which route this is.
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
       model.append(textElement("h2", "Key idea"), idea);
-      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 || (picture && picture.animation) ? pictures : []);
+      const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 || (picture && (picture.animation || picture.media)) ? pictures : []);
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");
