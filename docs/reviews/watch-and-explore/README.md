@@ -42,6 +42,19 @@ GCSE B1 Diffusion ([AQA Trilogy 8464, 4.1.3.1](https://www.aqa.org.uk/subjects/s
 - **Reception.** Views and likes could not be read, so none are recorded.
 - **Limits.** Captions have not been checked. The lesson text and questions do not depend on the video.
 
+## Limiting reactants and glow sticks, added 22 December 2026
+
+Both videos play in full in a closed box, as the site owner, a science teacher, asked.
+
+| Course and placement | Video | What it adds |
+| --- | --- | --- |
+| GCSE C3 Limiting reactants (Higher tier), after “Excess and limiting” | [Limiting Reactant Demonstration · chemistryinaminute](https://www.youtube.com/watch?v=nQ-uy2l5zCw) (ID nQ-uy2l5zCw) | Three flasks with 1.50 g, 3.50 g and 5.50 g of baking soda react with vinegar, and balloons collect the gas. |
+| GCSE C6 Collision theory, after “Temperature” | [Glowsticks · North Carolina School of Science and Mathematics](https://www.youtube.com/watch?v=cpWRf9xNJM8) (ID cpWRf9xNJM8) | A glow stick in hot water is brighter than one in cold water, and later it is the dimmer one. |
+
+- **Review.** The person adding them saw the titles and four stills from each video, but could not play them. The descriptions above come from those stills. Length, sound and captions have not been checked.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** The balloon video uses the American formula style HC2H3O2 for ethanoic acid, so the prompt gives the GCSE names. The amount of vinegar was not visible in the stills, so the prompt does not state it.
+
 ## Exploring isotopes
 
 The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content) opening uses the existing sodium-23, sodium-24 and sodium-ion diagrams. Its optional link to [PhET Build an Atom](https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html) lets learners independently vary particle counts and see atomic number, mass number and charge update together in nuclide notation. On the **Symbol** screen, adding one proton and one electron produced neutral hydrogen-1. Adding a neutron changed the mass number to 2, leaving the atomic number at 1 and charge at 0. The shell diagram compresses distances and enlarges particles. The starting screen retains access to Atom, Symbol and Game.

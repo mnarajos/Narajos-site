@@ -12,6 +12,8 @@ const cases = [
   ["clotting-proteins", "/human-biology/#catchup/f170/2.1.3.cirrhosis", "wbh3SjzydnQ", 126, 133],
   // No times: the whole video plays.
   ["diffusion-agar", "/science-catch-up/lesson/?topic=b1-diffusion&generic=1", "VZ1Y_ecT34M", null, null],
+  ["limiting-balloons", "/science-catch-up/lesson/?topic=c3-limiting&generic=1", "nQ-uy2l5zCw", null, null],
+  ["glow-sticks-temperature", "/science-catch-up/lesson/?topic=c6-collision&generic=1", "cpWRf9xNJM8", null, null],
   ["cracking-paraffin", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 193, 254],
   ["cracking-bromine-test", "/science-catch-up/lesson/?topic=c7-cracking&generic=1", "ZYyKUePdC2Y", 369, 396]
 ];

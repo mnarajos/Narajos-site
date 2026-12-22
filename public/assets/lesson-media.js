@@ -25,6 +25,19 @@
       link: "Dr. E on YouTube · whole video, under 40 seconds",
       video: { id: "VZ1Y_ecT34M", placement: "enrichment" }
     },
+    "limiting-balloons": {
+      title: "Which flask makes the most gas?",
+      prompt: "Baking soda (sodium hydrogencarbonate) reacts with vinegar (ethanoic acid) and makes carbon dioxide, which fills the balloons. Each flask has a different mass of baking soda. Compare the sizes of the balloons. If adding more baking soda makes no more gas, which reactant is the limiting reactant?",
+      link: "chemistryinaminute on YouTube · whole video",
+      video: { id: "nQ-uy2l5zCw", placement: "enrichment" }
+    },
+    "glow-sticks-temperature": {
+      title: "Glow sticks in hot and cold water",
+      prompt: "A chemical reaction makes the light in a glow stick. One glow stick is in cold water and one is in hot water. Which is brighter at first? Which goes dim first? Use the collisions between particles to explain why.",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "North Carolina School of Science and Mathematics on YouTube · whole video",
+      video: { id: "cpWRf9xNJM8", placement: "enrichment" }
+    },
     "cracking-paraffin": {
       title: "Cracking paraffin with a hot catalyst",
       prompt: "Liquid paraffin contains long-chain alkanes. Its vapour passes over hot pieces of pumice stone, which are the catalyst. Which part of the tube is heated the most? What is collected in the test tube?",
