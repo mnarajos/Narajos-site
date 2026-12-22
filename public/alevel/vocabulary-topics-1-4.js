@@ -145,7 +145,7 @@
   ]);
 
   group(1, "water", ["monopoly"], [biology + "2-2-water", biology + "6-1-energy-and-metabolism"], [
-    word("metabolite", "Metabolite", "A substance made or used in a chemical reaction in a living organism.", { support: "selective", variants: ["metabolites"] }),
+    word("metabolite", "Metabolite", "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.", { support: "selective", variants: ["metabolites"] }),
     word("metabolism", "Metabolism", "All the chemical reactions occurring in a cell or organism.", { status: "prerequisite", variants: ["metabolic reactions", "metabolic reaction"], topics: [1, 5, 6] }),
     word("solute", "Solute", "A substance dissolved in a liquid.", { status: "prerequisite", support: "selective", variants: ["solutes"], topics: [1, 2, 3, 6] }),
     word("solvent", "Solvent", "A substance that dissolves another substance. Water is the main solvent in cells.", { status: "prerequisite", variants: ["solvents"], topics: [1, 2, 5] }),
@@ -239,7 +239,7 @@
     word("concentration-gradient", "Concentration gradient", "A difference in concentration between two places.", { variants: ["concentration gradients"], topics: [2, 3, 5, 6], here: "Down the gradient means from the higher concentration towards the lower one." }),
     word("diffusion", "Diffusion", "The net movement of particles from higher to lower concentration due to their random motion.", { variants: ["simple diffusion", "diffuse", "diffuses", "diffused", "diffusing"], topics: [2, 3, 5, 6] }),
     word("facilitated-diffusion", "Facilitated diffusion", "Net movement of a substance down its concentration gradient through a membrane protein.", { here: "Ions can pass through channel proteins this way, without ATP being used for the movement.", topics: [2, 3, 6] }),
-    word("carrier-protein", "Carrier protein", "A membrane protein that binds a substance and changes shape to move it across the membrane.", { variants: ["carrier proteins"], topics: [2, 3, 6] }),
+    word("carrier-protein", "Carrier protein", "A membrane protein that changes shape to move particular substances across a membrane.", { here: "It binds the substance it transports.", variants: ["carrier proteins"], topics: [2, 3, 6] }),
   ]);
 
   group(2, "osmosis", ["diffusion", "water"], [biology + "30-5-transport-of-water-and-solutes-in-plants", practical], [
@@ -479,7 +479,7 @@
   group(4, "taxonomy", ["species", "natsel"], [biology + "20-1-organizing-life-on-earth", biology + "20-2-determining-evolutionary-relationships"], [
     word("taxonomy", "Taxonomy", "The study of naming and classifying organisms.", { support: "selective" }),
     word("taxon", "Taxon", "A named group in a system that classifies organisms.", { variants: ["taxa"], support: "selective", example: "A species or a family can be a taxon." }),
-    word("phylogeny", "Phylogeny", "The evolutionary history and relationships of an organism or group of organisms.", { support: "selective" }),
+    word("phylogeny", "Phylogeny", "The evolutionary history and relationships of a group of organisms.", { support: "selective" }),
     word("phylogenetic-tree", "Phylogenetic tree", "A branching diagram showing how groups of organisms are thought to be related through common ancestors.", { variants: ["phylogenetic trees"] }),
     word("phylogenetic-classification", "Phylogenetic classification", "Grouping organisms by their evolutionary relationships.", { support: "selective" }),
     word("binomial-name", "Binomial name", "A scientific name made of two parts. The first is the genus name and the second identifies the species within that genus.", { variants: ["binomial names", "binomial system", "binomial nomenclature"] }),

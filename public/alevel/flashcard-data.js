@@ -140,7 +140,7 @@ var CARDS={
  ],
  "a5":[
   ["Chlorophyll absorbing light energy and losing electrons","photoionisation",[],4],
-  ["The splitting of water using light energy","photolysis",[],3],
+  ["In photosynthesis, the splitting of water using light energy","photolysis",[],3],
   ["Making ATP as protons diffuse through ATP synthase","chemiosmosis",[],4],
   ["The enzyme that joins carbon dioxide to RuBP","rubisco",[],3],
   ["The 5-carbon compound that combines with carbon dioxide in the Calvin cycle","ribulose bisphosphate",["RuBP"],3],
@@ -276,8 +276,8 @@ var CARDS={
   ["Binds to a specific antigen","antibody",["antibodies"]],
   ["Proteins that DNA is wound around","histones",["histone"]],
   ["Binds to DNA and controls transcription","transcription factor"],
-  ["Forms a water-filled pore for ions","channel protein"],
-  ["Binds a molecule and changes shape to move it across a membrane","carrier protein"],
+  ["A membrane protein that forms a passage or pore for particular ions or molecules","channel protein"],
+  ["A membrane protein that changes shape to move particular substances across a membrane","carrier protein"],
   ["Protein with a carbohydrate chain attached, on the cell surface","glycoprotein"],
   ["Viral protein that binds to a receptor on a host cell","attachment protein"],
   ["Water channels added to collecting duct membranes","aquaporins",["aquaporin"]]
@@ -302,7 +302,7 @@ var CARDS={
  ],
  "hormones":[
   ["Lowers blood glucose concentration","insulin"],
-  ["Raises blood glucose by activating glycogenolysis in liver cells","glucagon"],
+  ["The hormone from the pancreas that raises blood glucose concentration","glucagon"],
   ["Raises blood glucose in the fight-or-flight response","adrenaline"],
   ["Increases water reabsorption in the kidney","antidiuretic hormone",["ADH"]],
   ["Steroid hormone whose activated intracellular receptor can act as a transcription factor","oestrogen"],
@@ -366,7 +366,7 @@ var CARDS={
  "confused":[
   ["Mitosis or meiosis? Produces two genetically identical daughter cells","mitosis"],
   ["Mitosis or meiosis? Produces four genetically different haploid cells","meiosis"],
-  ["Glycogen or glucagon? The hormone that raises blood glucose concentration","glucagon"],
+  ["The hormone from the pancreas that raises blood glucose concentration","glucagon"],
   ["Glycogen or glucagon? The branched polysaccharide stored in liver and muscle cells","glycogen"],
   ["Glycogenesis or glycogenolysis? Glucose is converted to glycogen","glycogenesis"],
   ["Glycogenesis or glycogenolysis? Glycogen is broken down","glycogenolysis"],
@@ -385,7 +385,7 @@ var CARDS={
   ["Maltose or maltase? The enzyme that hydrolyses this disaccharide into two α-glucose molecules","maltase"],
   ["Hydrolysis or condensation? A reaction that breaks a chemical bond using a molecule of water","hydrolysis"],
   ["Hydrolysis or condensation? A reaction that joins two molecules and eliminates a molecule of water","condensation"],
-  ["Photolysis or photoionisation? Light energy splits water into protons, electrons, and oxygen","photolysis"],
+  ["In photosynthesis, the splitting of water using light energy","photolysis"],
   ["Photolysis or photoionisation? Chlorophyll absorbs light energy and loses electrons","photoionisation"],
   ["NAD or NADP? The coenzyme reduced in the light-dependent reaction","NADP"],
   ["NAD or NADP? The coenzyme reduced in glycolysis and the Krebs cycle","NAD"],
