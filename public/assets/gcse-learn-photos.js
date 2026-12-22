@@ -46,13 +46,13 @@ export const gcseLearnPhotos = {
   "c7-fractional": {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
     note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
   "b2-heart": [
-    {after: 1, id: "animal-heart-opened-valve", title: "Inside a heart",
-    note: "An animal heart cut open. The thin, pale flap is part of a valve, held by white cords. The cords stop the valve from being pushed the wrong way when the ventricle contracts."},
-    {after: 2, id: "animal-heart-outside", title: "The outside of a heart",
-    note: "A whole animal heart. Most of it is muscle. Blood vessels branch over the surface, and the pale areas are fat."}
+    {after: 1, id: "lamb-heart-opened-valve", title: "Inside a heart",
+    note: "A lamb heart cut open. The thin, pale flap is part of a valve, held by white cords. The cords stop the valve from being pushed the wrong way when the ventricle contracts."},
+    {after: 2, id: "lamb-heart-outside", title: "The outside of a heart",
+    note: "A whole lamb heart. Most of it is muscle. Blood vessels branch over the surface, and the pale areas are fat."}
   ],
   "b2-vessels": {after: 0, id: "heart-large-vessel-openings", title: "Large blood vessels at the top of a heart",
-    note: "Two large blood vessels, cut across where they join an animal heart. Their walls are thick, so the openings stay open. Thick walls are a feature of arteries."},
+    note: "Two large blood vessels, cut across where they join a lamb heart. Their walls are thick, so the openings stay open. Thick walls are a feature of arteries."},
   "c8-gases": {after: 2, id: "limewater-turned-cloudy", title: "Limewater turning cloudy",
     note: "Gas from the middle tube, labelled Na₂CO₃ (sodium carbonate), passes through the delivery tube into limewater. The limewater has turned cloudy, so the gas is carbon dioxide."},
   "p1-epe": {after: 0, id: "spring-stretched-by-masses", title: "A stretched spring",
@@ -65,6 +65,8 @@ export const gcseLearnPhotos = {
     note: "The clear film around this broccoli is made of a polymer. Its very long molecules make it a solid at room temperature."},
   "c9-footprint": {after: 1, id: "household-recycling-boxes", title: "Recycling from a home",
     note: "Recycling cuts down on waste sent to landfill. It can also use less energy than making new materials, which reduces the carbon footprint."},
+  "b2-chd": {after: 1, id: "coronary-artery-before-after-stent", title: "Before and after a stent",
+    note: "X-ray images of arteries on one patient's heart. A dye makes the blood show up dark. In A, one artery is blocked, so little dye reaches the area to the right. In B, a stent holds the artery open, and blood reaches that area again."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
   "c10-recycle": [

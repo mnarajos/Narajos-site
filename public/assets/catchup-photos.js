@@ -164,12 +164,12 @@ const photos = {
     "A metal catalytic converter from a car, shaped like a wide tube, with a section of its case cut away. Inside is a honeycomb of many tiny metal channels."],
   "oil-refinery-columns": ["ShellMartinez-refi.jpg", "Leonard G.", "sa/1.0", 800, 480,
     "An oil refinery under a blue sky. Three very tall, plain chimneys stand above many shorter metal towers with pipes, ladders and platforms."],
-  "animal-heart-outside": ["", "", "meade", 750, 1000,
-    "A whole dark red animal heart on a white tray, wide at the top and pointed at the bottom. Pale fat covers part of the surface, with thin branching lines of blood vessels across it."],
-  "animal-heart-opened-valve": ["", "", "meade", 750, 1000,
-    "An animal heart cut open and held in blue gloves. Inside is a deep chamber with a thick, dark red wall. Thin white cords stretch from the wall to a pale, thin flap of tissue."],
+  "lamb-heart-outside": ["", "", "meade", 750, 1000,
+    "A whole dark red lamb heart on a white tray, wide at the top and pointed at the bottom. Pale fat covers part of the surface, with thin branching lines of blood vessels across it."],
+  "lamb-heart-opened-valve": ["", "", "meade", 750, 1000,
+    "A lamb heart cut open and held in blue gloves. Inside is a deep chamber with a thick, dark red wall. Thin white cords stretch from the wall to a pale, thin flap of tissue."],
   "heart-large-vessel-openings": ["", "", "meade", 750, 1000,
-    "An animal heart held in blue gloves, seen from above. Two large blood vessels are cut across at the top. Each opening is held open by a thick, pale wall."],
+    "A lamb heart held in blue gloves, seen from above. Two large blood vessels are cut across at the top. Each opening is held open by a thick, pale wall."],
   "limewater-turned-cloudy": ["", "", "meade", 750, 1000,
     "Test tubes in a wooden rack. A tube labelled Na2CO3 has a bung and a delivery tube, which leads into a tube labelled limewater. The limewater is cloudy white."],
   "spring-stretched-by-masses": ["", "", "meade", 430, 571,
@@ -182,6 +182,9 @@ const photos = {
     "A head of broccoli held in a hand and wrapped in thin, clear plastic film."],
   "household-recycling-boxes": ["", "", "author", 960, 720,
     "Red recycling boxes, woven recycling bags and a black wheelie bin stand beside a hedge at the side of a road."],
+  "coronary-artery-before-after-stent": ["LAD occlusion with successful percutaneous intervention", "Stefan Tigges (rID 179591)", "by-nc-sa/3.0", 704, 1286,
+    "Two black and white X-ray images of arteries on the heart, with the blood vessels showing as dark lines. Image A, before treatment, has a label where one artery is blocked, and the area to its right has almost no vessels showing. Image B, after treatment, has a label at the stent, and long branching vessels now show in that area.",
+    {url: "https://radiopaedia.org/cases/179591", label: "LAD occlusion with successful percutaneous intervention, Radiopaedia.org", change: "cropped, joined, labelled and converted to WebP"}],
   "e-coli-sem": ["E. coli Bacteria (7316101966).jpg", "NIAID", "pd", 720, 605,
     "A scanning electron micrograph of many rod-shaped E. coli bacteria lying across each other. The bar at the bottom reads 2 micrometres."],
   "activated-sludge-tank": ["Beckton STP, Activated Sludge Tank - geograph.org.uk - 1481906.jpg", "John Rostron", "by-sa/2.0", 494, 640,
@@ -270,6 +273,7 @@ export function photo(id, title, note, tile = false) {
     " · " + author + " · ",
     licence === "pd" ? "Public domain" :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
+    origin && origin.change ? " · " + origin.change :
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
       id === "granite" ? " · converted to WebP" : id === "blood-film-neutrophil" ? " · cropped to one cell, resized and converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   caption.append(node("strong", title), node("span", note), credit);

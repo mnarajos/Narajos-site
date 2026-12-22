@@ -75,7 +75,7 @@ export const gcseLearnTextB2 = {
   idea: "Coronary heart disease happens when the coronary arteries are narrowed, so less blood reaches the heart muscle.",
   parts: [
    ["What goes wrong", "In coronary heart disease, layers of fatty material build up inside the coronary arteries. This narrows them and reduces the blood flow to the heart muscle. The muscle then gets less oxygen, so it cannot work as well."],
-   ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
+   ["Treatments for narrowed arteries", "A stent is a tube that is put into an artery to keep it open, so blood can flow. The images below show the blood flow before and after a stent was put in. Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the build-up of fatty material. Statins can have side effects, which may include effects on the liver or the muscles."],
    ["Heart failure and faulty valves", "In heart failure, the heart cannot pump enough blood. A donor heart can be transplanted, and artificial hearts are sometimes used to keep a patient alive while they wait for a donor. Faulty heart valves can be replaced with biological valves (from animals) or mechanical valves."]
   ],
   watch: "A stent is put inside the artery to open it. A statin is a drug that lowers blood cholesterol. They are different treatments.",

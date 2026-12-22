@@ -208,12 +208,12 @@ New original figures: `blood-vessels-compared.svg`, `liver-sinusoid-canaliculus.
 
 ## GCSE Learn photographs from the banks (22 December 2026)
 
-Chosen from Mr R Meade's bank (credited "Mr R Meade, with permission") and Dr Narajos' own bank ("Author's own photograph"). The species of the hearts is not recorded, so captions say "animal heart".
+Chosen from Mr R Meade's bank (credited "Mr R Meade, with permission") and Dr Narajos' own bank ("Author's own photograph"). Dr Narajos confirmed on 22 December 2026 that the hearts are lamb hearts.
 
 | File | Bank source | GCSE Learn lesson |
 | --- | --- | --- |
-| `animal-heart-outside.webp` (750 x 1000) | `meade-b3-039`, resized | `b2-heart`, after part 3 |
-| `animal-heart-opened-valve.webp` (750 x 1000) | `meade-b3-007`, resized | `b2-heart`, after part 2 |
+| `lamb-heart-outside.webp` (750 x 1000) | `meade-b3-039`, resized | `b2-heart`, after part 3 |
+| `lamb-heart-opened-valve.webp` (750 x 1000) | `meade-b3-007`, resized | `b2-heart`, after part 2 |
 | `heart-large-vessel-openings.webp` (750 x 1000) | `meade-b3-008`, resized | `b2-vessels`, after part 1 |
 | `limewater-turned-cloudy.webp` (750 x 1000) | `meade-b1-007`, resized | `c8-gases`, after part 3 |
 | `spring-stretched-by-masses.webp` (430 x 571) | `meade-b2-006`, cropped | `p1-epe`, after part 1 |
@@ -221,3 +221,5 @@ Chosen from Mr R Meade's bank (credited "Mr R Meade, with permission") and Dr Na
 | `hydrochloric-acid-bottle-hazards.webp` (548 x 620) | `meade-b1-022`, resized | `c4-strong`, after part 1 |
 | `broccoli-in-plastic-film.webp` (615 x 563) | `own-195`, cropped | `c2-polymers`, after part 2 |
 | `household-recycling-boxes.webp` (960 x 720) | `own-201`, resized | `c9-footprint`, after part 2 |
+
+Radiopaedia image, used under the owner decision of 20 December 2026 recorded above: `coronary-artery-before-after-stent.webp` (704 x 1286), from [LAD occlusion with successful percutaneous intervention](https://radiopaedia.org/cases/179591), Stefan Tigges, Radiopaedia.org, rID 179591, CC BY-NC-SA 3.0. Two images downloaded by Dr Narajos, cropped, joined and labelled (blockage and stent positions follow the case's own marker and findings). GCSE Learn `b2-chd`, after part 2. The adapted image stays under the same licence.
