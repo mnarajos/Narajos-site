@@ -115,10 +115,12 @@ addSequence('fq-a8',13,'Control of gene expression',[
 ]);
 for(const y of [12,13]){
  const keys=LESSONS.filter(l=>l.y===y).map(l=>l.k);
- SEQ[y]=y===13?[...LESSONS.filter(l=>l.y===12).map(l=>l.k),...keys]:[...Y9,"inf","bio",...keys];
+ // A-level Biology draws only on biology: GCSE biology topics, then the A-level topics.
+ SEQ[y]=y===13?[...LESSONS.filter(l=>l.y===12).map(l=>l.k),...keys]:["b1","b2","inf","bio",...keys];
  TODAY[y]=keys;
 }
-TODAY[11]=['fq-bond','fq-cp1','c1','c2','c3','c4','c5',...TODAY[11]];
+// Taught lessons first; whole-topic and revision sets after them.
+TODAY[11]=[...TODAY[11],'c1','c2','c3','c4','c5','fq-bond','fq-cp1'];
 SEQ[11].push('fq-bond','fq-cp1');
 function courseOf(y){return y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
 // The chosen topic first, then the rest of the course in year order.

@@ -58,6 +58,9 @@ Written to `claude/question-audit-checklist.md` (project doc). Each Revise quest
 | f172-r-a2-acquired-cell | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.2.acquired#kinds |
 | f172-r-a2-disorder-class | 2 | single | produce | C:M R:M A:M S:M | f172/2.3.1.pedigrees#classes |
 | f172-r-a2-xlinked-dominant | 2 | single | produce | C:M R:M A:M S:M | f172/2.3.1.pedigrees#xlinked |
+| f172-r-a2-mutagen | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.2.acquired#causes |
+| f172-r-a2-mutation-phenotype | 2 | single | produce | C:M R:M A:M S:M | f172/2.2.2.acquired#causes |
+| f172-r-a3-biochemical-test | 3 | single | produce | C:M R:M A:M S:M | f172/a3#kinds |
 
 ## Diagrams for the added teaching
 

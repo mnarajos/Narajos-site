@@ -88,7 +88,7 @@ export const gcseLearnTextC1 = {
  "c1-g1": {
   idea: "The alkali metals in Group 1 react more as you go down the group, because the outer electron is lost more easily.",
   parts: [
-   ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1."],
+   ["Properties", "Lithium, sodium and potassium are soft metals, and they have low melting points and low densities. Each atom has 1 electron in its outer shell. They react with non-metals to form ionic compounds, in which the metal ion has a charge of +1. The photo below shows potassium, which is stored in oil."],
    ["Reaction with water", "Alkali metals react with water to form a metal hydroxide and hydrogen. The hydroxide dissolves, and the solution is alkaline. For example, sodium + water → sodium hydroxide + hydrogen, or 2Na + 2H₂O → 2NaOH + H₂. Lithium fizzes and floats, sodium melts into a ball, and potassium burns with a lilac flame."],
    ["The trend", "Reactivity increases down the group. As the atoms get larger, the outer electron is further from the nucleus and is held less strongly, so it is lost more easily. The melting points and boiling points decrease down the group."]
   ],
@@ -102,7 +102,7 @@ export const gcseLearnTextC1 = {
  "c1-g7": {
   idea: "The halogens in Group 7 become less reactive down the group, and a more reactive halogen displaces a less reactive one.",
   parts: [
-   ["Properties", "The halogens are non-metals. They have 7 electrons in their outer shell, and they exist as molecules of two atoms (F₂, Cl₂, Br₂, I₂). Chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a dark grey solid. The melting points and boiling points increase down the group."],
+   ["Properties", "The halogens are non-metals. They have 7 electrons in their outer shell, and they exist as molecules of two atoms (F₂, Cl₂, Br₂, I₂). Chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a dark grey solid. The melting points and boiling points increase down the group. The photo below shows three halogens at room temperature."],
    ["Reactions", "Halogens react with metals to form ionic compounds that have a halide ion with a charge of −1. They react with non-metals to form molecules that have covalent bonds."],
    ["Reactivity", "Reactivity decreases down the group. The outer shell is further from the nucleus in a larger atom, so it attracts an extra electron less strongly."],
    ["Displacement", "A more reactive halogen displaces a less reactive halogen from a solution of its salt. For example, chlorine + potassium bromide → potassium chloride + bromine. The solution turns orange as bromine forms."]

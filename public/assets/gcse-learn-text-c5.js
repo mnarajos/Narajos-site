@@ -77,7 +77,7 @@ export const gcseLearnTextC5 = {
   parts: [
    ["What a catalyst does", "A catalyst increases the rate of a reaction without being used up. It provides an alternative reaction pathway, which has a lower activation energy. More collisions are then successful, so the reaction is faster."],
    ["Reaction profile", "On a reaction profile, the curve with a catalyst has a lower peak than the curve without one. The reactants and the products stay at the same energy levels."],
-   ["Using catalysts", "Enzymes are biological catalysts. Different reactions need different catalysts. In industry, catalysts allow a lower temperature to be used, which saves energy and money."]
+   ["Using catalysts", "Enzymes are biological catalysts. Different reactions need different catalysts. In industry, catalysts allow a lower temperature to be used, which saves energy and money. Cars use catalysts too, as the photo below shows."]
   ],
   watch: "A catalyst is not a reactant. It does not change the products or the amount of product that forms.",
   take: [
@@ -133,7 +133,7 @@ export const gcseLearnTextC5 = {
  "c7-fractional": {
   idea: "Fractional distillation separates crude oil into fractions, because the hydrocarbons have different boiling points.",
   parts: [
-   ["How it works", "Crude oil is heated until most of it evaporates. The vapours enter a fractionating column. The column is hot at the bottom and cooler at the top. Each hydrocarbon rises until it reaches a part of the column that is cooler than its boiling point. There it condenses and is drawn off as part of a fraction."],
+   ["How it works", "Crude oil is heated until most of it evaporates. The vapours enter a fractionating column. The column is hot at the bottom and cooler at the top. Each hydrocarbon rises until it reaches a part of the column that is cooler than its boiling point. There it condenses and is drawn off as part of a fraction. The photo below shows fractionating columns at an oil refinery."],
    ["The fractions", "From the top of the column to the bottom, the fractions are refinery gases, petrol, kerosene, diesel oil, fuel oil and bitumen. Each fraction contains hydrocarbons with a similar number of carbon atoms."],
    ["Pattern", "The longer the carbon chain, the higher the boiling point, the more viscous the liquid (the less easily it flows) and the less flammable it is. Short chains boil near the top of the column. Long chains stay liquid and are collected near the bottom."],
    ["Uses", "The fractions are used as fuels, such as petrol, diesel and kerosene. They are also used as feedstock for the petrochemical industry, to make solvents, lubricants, polymers and detergents."]

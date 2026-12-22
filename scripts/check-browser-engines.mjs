@@ -169,8 +169,8 @@ try {
   await fits();
 
   await open("/teacher/");
+  await page.getByRole("button", { name: "Year 9", exact: true }).click(); // a first visit asks for the year group
   await page.getByRole("button", { name: "Do Now", exact: true }).click();
-  await page.getByRole("button", { name: "Year 9", exact: true }).click();
   const topic = page.locator("#lesson");
   await topic.selectOption({ index: 2 });
   const start = page.getByRole("button", { name: "Start Do Now", exact: true });
