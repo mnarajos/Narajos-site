@@ -257,7 +257,7 @@
   ]);
 
   group(2, "phago", ["membrane"], [biology + "42-1-innate-immune-response", biology + "42-2-adaptive-immune-response"], [
-    word("antigen", "Antigen", "A molecule or part of a molecule that can be specifically recognised by part of the immune system.", { variants: ["antigens"], here: "An antigen on a microorganism can trigger an immune response." }),
+    word("antigen", "Antigen", "A molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.", { variants: ["antigens"], here: "An antigen on a microorganism can trigger an immune response." }),
     word("phagocytosis", "Phagocytosis", "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.", { here: "Digestive enzymes can then break down the particle." }),
     word("phagocyte", "Phagocyte", "A cell that takes in particles such as bacteria and can break them down.", { variants: ["phagocytes"] }),
     word("phagosome", "Phagosome", "A membrane sac that forms around a particle after a cell takes it in.", { variants: ["phagosomes"], support: "selective" }),
